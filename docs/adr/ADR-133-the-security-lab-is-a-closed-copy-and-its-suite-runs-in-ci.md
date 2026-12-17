@@ -145,3 +145,53 @@ steps inside memory limits (issue #325).
     has them: two of them are built by hand on the host and none exists on
     the runner. A Docker Hub rate limit (429) in CI is answered with a rerun
     of the failed job, not with a skip.
+
+## Addendum, 2026-12-17: the browser and ZAP (stage 3a)
+
+13. **The browser cases run against a web build of the lab's own.** The
+    deployment's `apps/web/.next` carries its public addresses in the bundle,
+    so a browser in the lab would open its realtime socket towards
+    production. `security-lab/scripts/build-web.mjs` builds the web app for
+    `http://localhost:8080` into `apps/web/.next-lab`, a sibling of `.next`
+    at the same depth (so Turbopack's relative symlinks stay valid), and
+    never touches `.next`, `.next-live` or `.next-releases`. It runs with an
+    environment built from nothing but the lab's constants and with
+    `__NEXT_PROCESSED_ENV` set, so `next build` does not load
+    `apps/web/.env`; the host checks prove the outcome on every run: no
+    value of the production `.env` occurs in the build, by content, with the
+    literals of the source left out. `lab.sh up` builds it before any
+    container starts, and only when the source moved (about 30 seconds in
+    CI). It puts `next-env.d.ts` and `tsconfig.json` back byte for byte.
+
+14. **The browser is Chromium in the runner, one project of the same
+    suite.** `*.browser.spec.ts` are the `browser` project, the HTTP cases
+    the `http` project; the two do not depend on each other. A page of
+    another origin is answered by `page.route` inside the browser, never by
+    a server, so the only real requests go to the lab. The runner's limit
+    rose to 768 MiB (two tabs of the editor took 512 to its end), and the
+    application's limits gave up what it needed: each stays under two
+    thirds of its limit in a full run.
+
+15. **ZAP is a container of the lab, in the gateway's namespace.** Pinned by
+    digest, profile `zap`, never beside the runner: `compose-budget.mjs`
+    counts the larger of the two. It reaches the lab's origin and nothing
+    else, runs `-silent`, and gets a synthetic session through an
+    environment variable that its plan names but never holds. The plan
+    (`src/zap.mjs`) is ZAP's Automation Framework: seed addresses, the API's
+    OpenAPI document (fetched with the session, its undeclared path
+    parameters declared for ZAP's importer and counted in the report), the
+    spider without form posts, and the passive rules. The active scanner is
+    in the plan only with `--active` and `SECURITY_LAB_ZAP_ACTIVE=1`, and
+    capped at ten minutes: inside the 768 MiB the lab can give it, an
+    uncapped one was ended by the limit after a quarter of an hour.
+    Medium and high are red unless `zap/exceptions.json` names the rule
+    (and optionally the address) with a reason and an expiry at most 90
+    days ahead, like `trivy/exceptions.json`. `zap-summary.json` is the
+    shape the release suite gathers.
+
+16. **Where they run.** The browser cases are in the PR suite: on the
+    deployment host they add about half a minute to the suite and the lab
+    web build half a minute more, well inside the three minutes stage 3
+    allowed the CI. ZAP is not: `pnpm security-lab:zap` takes about a minute
+    passive and eleven active, so it belongs to the release suite,
+    whose own command and gathered report are stage 3b.

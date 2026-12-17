@@ -457,8 +457,9 @@ bash scripts/deploy.sh --dry-run      # everything up to the first change, then 
    without a network, about three minutes, 2 GiB at most), then
    `pnpm security-lab:up`, `test` and
    `down`, a closed copy of the application built from this step's artefacts
-   on an internal network with synthetic data, and the PR suite of negative
-   tests against it. Its containers are limited to 3 GB together
+   on an internal network with synthetic data (and a web build of its own for
+   the lab's origin, `apps/web/.next-lab`, never `.next`), and the PR suite of
+   negative tests against it, HTTP and browser. Its containers are limited to 3 GB together
    (`EXOCORTEX_LAB_MEMORY_MAX`), and `down` runs whatever happens.
    `deploy.sh` sets the switch to 0: the lab never runs beside a rollout.
 
@@ -782,15 +783,16 @@ without activity for sixty days; a push re-enables them.
 
 ### What is checked here and what only in the CI
 
-| Check                                             | `deploy.sh` here         | CI on every push |
-| ------------------------------------------------- | ------------------------ | ---------------- |
-| hard gates, build, lint, format, typecheck, units | yes                      | yes              |
-| integration tests (`pnpm test:integration`)       | only with `--full-tests` | yes              |
-| styleguide gate (screenshots, axe, keyboard)      | only with `--full-tests` | yes              |
-| security lab PR suite (`pnpm security-lab:test`)  | never                    | yes              |
-| security lab static checks without images         | never                    | yes              |
-| image scans (`pnpm security-lab:static`)          | never (by hand)          | no               |
-| a checkout that has never seen this host          | no                       | yes              |
+| Check                                               | `deploy.sh` here         | CI on every push |
+| --------------------------------------------------- | ------------------------ | ---------------- |
+| hard gates, build, lint, format, typecheck, units   | yes                      | yes              |
+| integration tests (`pnpm test:integration`)         | only with `--full-tests` | yes              |
+| styleguide gate (screenshots, axe, keyboard)        | only with `--full-tests` | yes              |
+| security lab PR suite (`pnpm security-lab:test`)    | never                    | yes              |
+| security lab static checks without images           | never                    | yes              |
+| image scans (`pnpm security-lab:static`)            | never (by hand)          | no               |
+| OWASP ZAP against the lab (`pnpm security-lab:zap`) | never (by hand)          | no               |
+| a checkout that has never seen this host            | no                       | yes              |
 
 So the CI judges things the deploy does not, and for three weeks in
 September and October nobody read its verdict: master was red, the screenshot

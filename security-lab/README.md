@@ -2,8 +2,10 @@
 
 An isolated copy of eXocortex with synthetic data, the PR suite of negative
 security tests that runs against it, and the static checks beside it (issue
-#181, ADR-133). Stages 1 and 2 of 3: the lab, the fast regression suite,
-Semgrep and Trivy. The dynamic release suite (stage 3) will build on them.
+#181, ADR-133). Stages 1, 2 and 3a: the lab, the fast regression suite,
+Semgrep and Trivy, the browser cases and OWASP ZAP. Stage 3b adds the
+controlled DNS (#178), the container broker (#180), the prompt-injection case
+and the release suite's own command and report.
 
 The lab is for testing eXocortex, not a deployment: it never reads the
 repository's `.env`, never touches a production container, volume or
@@ -17,12 +19,16 @@ pnpm security-lab:test    # re-seed, host checks, suite, report
 pnpm security-lab:down    # remove containers, networks, .env.lab, temp files
 pnpm security-lab:reset   # down, then up
 pnpm security-lab:static  # Semgrep and Trivy, no lab needed (see below)
+pnpm security-lab:zap     # OWASP ZAP against the running lab, passive (see below)
 bash security-lab/scripts/lab.sh status   # what of the lab exists right now
+pnpm security-lab:test -- --project=browser   # arguments go to Playwright
 ```
 
-`up` needs Docker and the artefacts of a build (`dist/` of every package and
-`apps/web/.next`): run `bash scripts/build.sh` first on a fresh checkout. The
-reports land in `security-lab/reports/` (gitignored) and stay after `down`:
+`up` needs Docker and the artefacts of a build (`dist/` of every package):
+run `bash scripts/build.sh` first on a fresh checkout. It builds the web app
+for the lab's origin itself, into `apps/web/.next-lab`, whenever the source
+moved since the last time (see "The lab's web build"). The reports land in
+`security-lab/reports/` (gitignored) and stay after `down`:
 
 | File                    | What                                                     |
 | ----------------------- | -------------------------------------------------------- |
@@ -32,6 +38,7 @@ reports land in `security-lab/reports/` (gitignored) and stay after `down`:
 | `host-checks.junit.xml` | the host checks, JUnit                                   |
 | `suite.json`            | Playwright's own JSON report                             |
 | `host-checks.json`      | the host checks' results, counts and verdicts, no values |
+| `zap/`                  | the last ZAP run (see "OWASP ZAP"), kept across `test`   |
 
 `bash scripts/build.sh --security-lab` (or `EXOCORTEX_SECURITY_LAB=1`) runs
 `static --pr`, `up`, `test` and `down` as the last step of the build; the CI
@@ -41,10 +48,9 @@ Switches for `up`:
 
 - `SECURITY_LAB_DOOR=1` also starts the door, which publishes the gateway on
   `127.0.0.1:39080` for a look with curl. Off by default and never in CI. A
-  browser cannot sign in through it: the lab's origin is
-  `http://localhost:8080` (see below), and the web bundle carries the public
-  URLs of the build that made it. A browser suite needs its own web build,
-  which is stage 3.
+  browser on the host cannot sign in through it: the lab's origin is
+  `http://localhost:8080` (see below), and the browser cases run inside the
+  lab for that reason.
 - `EXOCORTEX_LAB_MEMORY_MAX=3G` is the budget the containers' limits must fit
   (`scripts/memory-scope.sh lab`).
 - `SECURITY_LAB_ALLOW_LOW_MEMORY=1` starts although less than 3.5 GB is free.
@@ -82,16 +88,17 @@ not as processes on the host. The decision is in ADR-133; the short version:
 
 | Service                       | Image                           | Limit   | What                                                  |
 | ----------------------------- | ------------------------------- | ------- | ----------------------------------------------------- |
-| `postgres`                    | `pgvector/pgvector:pg17`        | 448 MiB | the lab's database, tmpfs                             |
+| `postgres`                    | `pgvector/pgvector:pg17`        | 384 MiB | the lab's database, tmpfs                             |
 | `redis`                       | `redis:8-alpine`                | 64 MiB  | queues and buses, tmpfs, password                     |
 | `minio`, `minio-init`         | `pgsty/silo` (as in production) | 192 MiB | object storage, tmpfs, one bucket                     |
 | `gateway`                     | `nginx:1.29-alpine`             | 32 MiB  | the one origin, owns the network namespace            |
 | `migrate`                     | Playwright image                | 512 MiB | `prisma migrate deploy`, the model registry           |
-| `api`                         | Playwright image                | 576 MiB | `apps/api/dist`                                       |
+| `api`                         | Playwright image                | 512 MiB | `apps/api/dist`                                       |
 | `collaboration`               | Playwright image                | 256 MiB | `apps/collaboration/dist`                             |
-| `worker`                      | Playwright image                | 448 MiB | `apps/worker/dist`, AI provider `mock`                |
-| `web`                         | Playwright image                | 384 MiB | `apps/web/.next`, `next start`                        |
-| `runner` (profile `tools`)    | Playwright image                | 512 MiB | the suite, started per run and removed                |
+| `worker`                      | Playwright image                | 384 MiB | `apps/worker/dist`, AI provider `mock`                |
+| `web`                         | Playwright image                | 320 MiB | `apps/web/.next-lab`, the lab's own build             |
+| `runner` (profile `tools`)    | Playwright image                | 768 MiB | the suite and its Chromium, per run, then removed     |
+| `zap` (profile `zap`)         | `zaproxy/zaproxy` (pinned)      | 768 MiB | ZAP, per run, never beside the runner                 |
 | `door` (profile `door`)       | `nginx:1.29-alpine`             | 32 MiB  | optional, `127.0.0.1:39080` → gateway                 |
 | `semgrep` (profile `static`)  | `semgrep/semgrep` (pinned)      | 2 GiB   | static checks, no network, one run at a time          |
 | `trivy-db` (profile `static`) | `aquasecurity/trivy` (pinned)   | 512 MiB | downloads the vulnerability database, `fetch` network |
@@ -99,15 +106,17 @@ not as processes on the host. The decision is in ADR-133; the short version:
 
 Every container is unprivileged where the image allows it (`cap_drop: ALL`,
 `no-new-privileges`, read-only root, tmpfs for scratch), has a memory limit
-and no swap, and no volume: the limits add up to under 3 GiB while running
-(`scripts/compose-budget.mjs` refuses more, `src/compose-budget.test.ts`
-too). The model is the offline mock provider; mail goes to a port nobody
+and no swap, and no volume: the limits add up to under 3 GiB while running, the runner
+and ZAP counted once as the larger of the two, because lab.sh never starts
+them together (`scripts/compose-budget.mjs` refuses more,
+`src/compose-budget.test.ts` too). The model is the offline mock provider; mail goes to a port nobody
 listens on; LaTeX builds fail, because the lab holds no Docker socket.
 
 Licences of the images, none of which enters `apps/` or `packages/`:
 PostgreSQL licence and pgvector (PostgreSQL licence), Redis 8 (RSALv2, SSPLv1
 or AGPLv3, at the user's choice), SILO (AGPLv3, like the MinIO it forks), nginx
-(BSD-2-Clause), Playwright's image (Apache-2.0, with Ubuntu's packages).
+(BSD-2-Clause), Playwright's image (Apache-2.0, with Ubuntu's packages), ZAP
+(Apache-2.0).
 They run as separate programs in containers, as `docker-compose.yml` already
 runs them for development.
 
@@ -151,10 +160,13 @@ adds the whole path: nginx, the guards, the token scopes, the sockets.
 | Token scopes, propose mode, page confinement, MCP over HTTP  | `suite/scopes.spec.ts`                               | 1     |
 | Withdrawing shares, links, tokens and sessions               | `suite/revocation.spec.ts`                           | 1     |
 | Open Socket.IO and Hocuspocus connections after a withdrawal | `suite/realtime.spec.ts`                             | 1     |
-| #177 SVG inert under the application origin                  | `suite/regressions.spec.ts`                          | 1     |
+| #177 SVG inert under the application origin                  | `suite/regressions.spec.ts`, `svg.browser.spec.ts`   | 1, 3a |
+| Stored content stays content in the browser (XSS)            | `suite/xss.browser.spec.ts`                          | 3a    |
+| A session cookie writes only for the own origin (CSRF)       | `suite/csrf.spec.ts`, `csrf.browser.spec.ts`         | 3a    |
+| An open tab after signing out and after a withdrawn grant    | `suite/session.browser.spec.ts`                      | 3a    |
 | #179 no file of an archived page through a public link       | `suite/regressions.spec.ts`                          | 1     |
-| #178 the address check across a DNS change                   | skipped: needs a DNS server the suite controls       | 3     |
-| #180 the LaTeX container unprivileged and read-only          | skipped: the lab holds no Docker socket              | 3     |
+| #178 the address check across a DNS change                   | skipped: needs a DNS server the suite controls       | 3b    |
+| #180 the LaTeX container unprivileged and read-only          | skipped: the lab holds no Docker socket              | 3b    |
 
 The isolation proof has two halves. From inside, the suite tries the
 deployment's containers by their addresses and every address of the host on
@@ -165,6 +177,101 @@ and of every container's environment with the production `.env` by SHA-256
 digest (counts only; no value, digest or key of the production file is ever
 printed), and inspects every container: networks, published ports, mounts,
 the absence of `.env` inside, memory limits.
+
+## The lab's web build (stage 3a)
+
+The deployment's build in `apps/web/.next` carries the deployment's public
+addresses in its bundle (`next.config.ts`, `env`): a browser in the lab would
+open its realtime socket towards production. So `scripts/build-web.mjs`, which
+`up` calls before any container starts, builds the web app for
+`http://localhost:8080` into `apps/web/.next-lab`:
+
+- a sibling of `.next` at the same depth, never `.next`, `.next-live` or
+  `.next-releases`, which `scripts/deploy.sh` copies and the web unit serves;
+- with an environment built from nothing but the lab's constants, and with the
+  marker that keeps `next build` from loading `apps/web/.env` (the
+  repository's `.env` through a symlink). `scripts/host-checks.mjs` proves it
+  on every run: no value of the production `.env` occurs in the build, looked
+  for by content, the literals of the source left out;
+- only when the commit, the uncommitted changes under `apps/web` and
+  `packages`, or the build's environment moved (`.next-lab/LAB_BUILD`);
+  `node security-lab/scripts/build-web.mjs --force` rebuilds anyway;
+- in the `build` memory budget, about 30 seconds and 2.5 GB at its peak, and
+  `next-env.d.ts` and `tsconfig.json`, which `next build` rewrites for the
+  directory it builds into, are put back byte for byte.
+
+The directory is a build artefact like `.next`: `down` leaves it, and every
+gate and linter skips it.
+
+## The browser cases (stage 3a)
+
+`suite/*.browser.spec.ts` are the Playwright project `browser`, Chromium from
+the runner's own image, in the same namespace as the HTTP cases (project
+`http`). Neither project depends on the other. They answer what only a browser
+can decide:
+
+- **XSS** (`xss.browser.spec.ts`): a title, a page's text, a Markdown import,
+  a comment and a page behind a public link, each written with the textbook
+  ways for markup to run, then opened as the person who reads them. Red when a
+  dialog opens or a payload's flag is set in any frame, or when the rendered
+  surface holds a script, a frame, a handler attribute or a `javascript:`
+  address. A control case proves the watch sees markup that runs.
+- **CSRF** (`csrf.browser.spec.ts`, and `csrf.spec.ts` for the HTTP half): a
+  page of another site and a page of another origin on the same site post
+  forms and fetches to the lab with the reader's session. The first carries no
+  cookie (`SameSite=Lax`), the second does, and the API refuses it by origin.
+  Neither may read an answer. The application's own page still writes.
+- **Sessions** (`session.browser.spec.ts`): signing out in one tab ends the
+  session in the other one, its open editing connection included; a page
+  grant withdrawn while the guest reads the page closes it there (ADR-029).
+- **#177** (`svg.browser.spec.ts`): an SVG with a script, opened from a public
+  link, renders with scripts off in an opaque origin; from the download route
+  it is a download.
+
+A page of "another origin" is never a server: `page.route` answers its
+address from inside the browser, so every real request goes to the lab. No
+trace, video or screenshot is kept, because they would carry the synthetic
+sessions into the report directory. #179 stays an HTTP case in
+`regressions.spec.ts`, where it was since stage 1: a browser adds nothing to a
+refused download.
+
+## OWASP ZAP (stage 3a)
+
+`pnpm security-lab:zap` runs ZAP (`ghcr.io/zaproxy/zaproxy:2.17.1`, pinned by
+digest, Apache-2.0) against a lab that is up, as a container in the gateway's
+network namespace: its one target is the lab's origin, and it has no route
+anywhere else. Never in the PR suite and never beside the runner.
+
+1. `scripts/zap-prepare.mjs` runs in the runner: it signs ownerA in for a
+   session of its own, makes a page with a public link to start from, and
+   fetches the API's OpenAPI document, declaring the path parameters it uses
+   without declaring them, which ZAP's importer would refuse the whole
+   document over (the count is in the report).
+2. `scripts/zap-plan.mjs` writes the plan (`src/zap.mjs`, ZAP's Automation
+   Framework, as JSON): the session as a replacer rule that names the
+   environment variable, never its value; the seed addresses; the OpenAPI
+   import; the spider without form posts and away from sign-out; the passive
+   rules; the reports. `--active` adds the active scanner, and only together
+   with `SECURITY_LAB_ZAP_ACTIVE=1`: it attacks the lab, and the lab is
+   disposable, but it takes far longer and is asked for twice on purpose. It
+   is capped at ten minutes (about eleven in all): in the 768 MiB the budget
+   leaves ZAP, an uncapped scan was ended by the limit after a quarter of an
+   hour.
+3. ZAP runs `-silent` (no update check, no telemetry) with its home under
+   `.lab/zap/home` on disk, deleted afterwards, a heap of 352 MiB and the
+   rest of the JVM bounded (`JAVA_TOOL_OPTIONS` in compose.yml).
+4. `scripts/zap-report.mjs` decides: medium and high are red unless
+   `zap/exceptions.json` names the rule (and optionally an address pattern)
+   with a reason, the day it was added and an expiry at most 90 days later,
+   like `trivy/exceptions.json`. An expired entry is red again, an entry that
+   matches nothing is listed as removable.
+
+Reports in `security-lab/reports/zap/`: `zap-summary.md` and `zap-summary.json`
+(the verdict, counts by risk and status, every alert with its address; the
+shape the release suite of stage 3b gathers), ZAP's own `zap.json` and
+`zap.md`, `run.json` (mode, image, exit status, duration) and `prepare.json`.
+`summarize.mjs` carries the verdict into `summary.md` and `report.json`.
+About a minute passive on the deployment host, ZAP itself under 600 MiB.
 
 ## The static checks (stage 2)
 
@@ -267,8 +374,11 @@ images about a minute and a half.
 
 ## Adding a case
 
-A spec under `suite/`, its class in `src/coverage.mjs` (a unit test refuses a
-spec without one), and the fixture it needs in `suite/global-setup.ts`. A
+A spec under `suite/` (`*.browser.spec.ts` when it needs Chromium), its class
+in `src/coverage.mjs` (a unit test refuses a spec without one), and the
+fixture it needs in `suite/global-setup.ts`. The seed resets the cast's API
+tokens and data exports before every run, so a lab survives any number of
+`test` runs. A
 case that withdraws something makes its own thing to withdraw, so the next
 spec still has its starting point. Specs run in file order, one worker.
 

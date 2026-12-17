@@ -610,6 +610,7 @@ Details, ports and troubleshooting: [`docs/local-development.md`](docs/local-dev
 | `pnpm test:styleguide`                     | screenshots, axe and keyboard checks on the styleguide                                                  |
 | `pnpm security-lab:up` / `test` / `down`   | the security lab: a closed copy with synthetic data, its PR suite and report, and its removal           |
 | `pnpm security-lab:static`                 | Semgrep and Trivy in pinned containers: project rules, dependencies, configuration, images              |
+| `pnpm security-lab:zap`                    | OWASP ZAP against the running lab, passive; the active scan only when asked twice                       |
 | `pnpm db:migrate` / `db:seed` / `db:reset` | database lifecycle                                                                                      |
 | `pnpm format`                              | Prettier                                                                                                |
 | `pnpm i18n:translate --all`                | translate new or changed German messages                                                                |
@@ -652,7 +653,7 @@ packages/ui           design tokens, shadcn components on Base UI, layout primit
 docs/adr/             architecture decision records
 deploy/               nginx, systemd units, backup scripts, the render image
 e2e/                  Playwright browser and API tests
-security-lab/         the security lab: a closed copy with synthetic data, its PR suite, and its static checks
+security-lab/         the security lab: a closed copy with synthetic data, its PR suite (HTTP and browser), its static checks and ZAP
 integrations/         the Hermes memory provider (Python, standard library only)
 tools/                the Claude Code plugin: MCP server, memory hooks, setup skill
 ```

@@ -222,6 +222,8 @@ pnpm security-lab:static
                       # Semgrep and Trivy in pinned containers, no lab needed
                       # (Docker; --pr without the images, --release requires
                       # them)
+pnpm security-lab:zap # OWASP ZAP against the running lab, passive (Docker;
+                      # --active with SECURITY_LAB_ZAP_ACTIVE=1 attacks it)
 ```
 
 ### The styleguide gate
@@ -255,13 +257,16 @@ one file alone is `cd e2e && npx playwright test tests/accessibility.spec.ts`.
 
 `security-lab/` (issue #181, ADR-133) is where negative security tests run:
 cross-tenant access, token scopes, withdrawn rights, open sockets after a
-withdrawal, the regressions of #177 to #180. They run against a closed copy
+withdrawal, the regressions of #177 to #180, and in a real Chromium the cases
+only a browser decides (stored XSS, CSRF from a foreign page, an open tab
+after signing out or a withdrawn grant: `security-lab/suite/*.browser.spec.ts`). They run against a closed copy
 of the application, never against a deployment, and that is the line between
 this suite and `e2e/tests/security.spec.ts`, which asks the same kind of
 question of a running deployment. A service-level test of the same property
 stays an integration test; `security-lab/src/coverage.mjs` names both halves.
 
-`pnpm security-lab:up` builds the lab out of the existing build artefacts
+`pnpm security-lab:up` builds the lab out of the existing build artefacts,
+with a web build of its own for the lab's origin in `apps/web/.next-lab`
 (Docker, about a minute, up to 3 GB), `pnpm security-lab:test` runs the suite
 and writes `security-lab/reports/summary.md`, `pnpm security-lab:down` removes
 everything again. On this host never beside `build.sh` or `deploy.sh`; `up`
@@ -272,8 +277,12 @@ public ones, Trivy over the Python requirements, the Dockerfiles, the compose
 files, the systemd units and the images on this machine; it writes
 `security-lab/reports/static/`, and build.sh runs it without the images
 before the lab comes up. A finding is fixed or accepted with a reason in
-`security-lab/semgrep/baseline.json` or `security-lab/trivy/exceptions.json`. Services, the synthetic
-accounts and how to add a case: `security-lab/README.md`.
+`security-lab/semgrep/baseline.json` or `security-lab/trivy/exceptions.json`.
+`pnpm security-lab:zap` (stage 3a) runs OWASP ZAP against a lab that is up,
+passive unless asked twice, and decides its findings against
+`security-lab/zap/exceptions.json`; it is part of the release suite, not of
+CI. Services, the synthetic accounts and how to add a case:
+`security-lab/README.md`.
 
 ### The Firefox WebSocket harness
 

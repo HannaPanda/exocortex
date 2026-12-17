@@ -186,33 +186,33 @@ not repeated here; what this file enforces is the order:
 
 ## Repository map
 
-| Path                                  | Responsibility                                                                                                                                                                                                               |
-| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `apps/web`                            | Next.js frontend (App Router). No direct database, Redis or storage access.                                                                                                                                                  |
-| `apps/api`                            | NestJS + Fastify REST API, Better Auth handler, Socket.IO gateway. Owns business logic.                                                                                                                                      |
-| `apps/collaboration`                  | Hocuspocus server, binary Yjs persistence, ticket verification.                                                                                                                                                              |
-| `apps/worker`                         | BullMQ worker: materialization, search indexing, AI runs, maintenance.                                                                                                                                                       |
-| `apps/mcp`                            | stdio JSON-RPC MCP server for external clients (Hermes, Claude Code).                                                                                                                                                        |
-| `packages/mcp-tools`                  | The one tool catalogue: shared by `apps/mcp` and the worker's AI tool loop.                                                                                                                                                  |
-| `packages/config`                     | Runtime-validated environment schemas.                                                                                                                                                                                       |
-| `packages/contracts`                  | zod schemas for REST DTOs, WebSocket events, job payloads.                                                                                                                                                                   |
-| `packages/database`                   | Prisma schema, migrations, order keys, tree helpers, full-text and hybrid search adapters.                                                                                                                                   |
-| `packages/auth`                       | Better Auth setup, session verification, authorization policies, collaboration tickets.                                                                                                                                      |
-| `packages/features`                   | The feature registry: one hand-written entry per capability, in the words a person would use. Data only, typed against the wire contract.                                                                                    |
-| `packages/i18n`                       | The interface languages: the message catalogue per locale (German is the source), locale negotiation, the translation state and glossary the translation tool keeps.                                                         |
-| `packages/editor`                     | Canonical Tiptap schema, block IDs, block catalog, Markdown, Yjs materialization.                                                                                                                                            |
-| `packages/queue`                      | Typed BullMQ queues, workers, Redis event bus.                                                                                                                                                                               |
-| `packages/sandbox`                    | The container broker (`exocortex-sandbox`): the only process holding the Docker socket, one hardened container shape, and the client the worker asks it with. No dependencies.                                               |
-| `packages/storage`                    | S3-compatible object storage, MIME sniffing, image downscaling.                                                                                                                                                              |
-| `packages/ai`                         | Provider-neutral AI contracts, OpenRouter, embeddings, mock provider, runner contracts.                                                                                                                                      |
-| `packages/calendar`                   | iCalendar parsing and serialization, recurrence expansion, reminder scheduling.                                                                                                                                              |
-| `packages/logger`                     | Structured logging, correlation ids, the redaction list, the tracer and its OpenTelemetry implementation.                                                                                                                    |
-| `packages/mail`                       | The SMTP transport and the typed mail templates. The only code here that opens a connection to a relay; it reaches no database and decides no recipient.                                                                     |
-| `packages/ui`                         | Design tokens, shadcn components on Base UI, layout primitives, states.                                                                                                                                                      |
-| `e2e`                                 | Playwright browser and API tests.                                                                                                                                                                                            |
-| `security-lab`                        | The security lab (ADR-133): a closed copy of the application on an internal network with synthetic data, the PR suite of negative tests against it, and the static checks (Semgrep, Trivy). Depends on no workspace package. |
-| `integrations/hermes-memory-provider` | The Hermes memory provider: a small Python package that checkpoints a conversation into this deployment before Hermes compacts it away. Standard library only, and it fails closed.                                          |
-| `tools/claude-code-plugin`            | The Claude Code plugin: the MCP server over HTTP, the SessionStart/SessionEnd hooks that make this deployment Claude Code's memory, and the setup skill. Plain Node, no dependencies, silent on failure.                     |
+| Path                                  | Responsibility                                                                                                                                                                                                                                      |
+| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `apps/web`                            | Next.js frontend (App Router). No direct database, Redis or storage access.                                                                                                                                                                         |
+| `apps/api`                            | NestJS + Fastify REST API, Better Auth handler, Socket.IO gateway. Owns business logic.                                                                                                                                                             |
+| `apps/collaboration`                  | Hocuspocus server, binary Yjs persistence, ticket verification.                                                                                                                                                                                     |
+| `apps/worker`                         | BullMQ worker: materialization, search indexing, AI runs, maintenance.                                                                                                                                                                              |
+| `apps/mcp`                            | stdio JSON-RPC MCP server for external clients (Hermes, Claude Code).                                                                                                                                                                               |
+| `packages/mcp-tools`                  | The one tool catalogue: shared by `apps/mcp` and the worker's AI tool loop.                                                                                                                                                                         |
+| `packages/config`                     | Runtime-validated environment schemas.                                                                                                                                                                                                              |
+| `packages/contracts`                  | zod schemas for REST DTOs, WebSocket events, job payloads.                                                                                                                                                                                          |
+| `packages/database`                   | Prisma schema, migrations, order keys, tree helpers, full-text and hybrid search adapters.                                                                                                                                                          |
+| `packages/auth`                       | Better Auth setup, session verification, authorization policies, collaboration tickets.                                                                                                                                                             |
+| `packages/features`                   | The feature registry: one hand-written entry per capability, in the words a person would use. Data only, typed against the wire contract.                                                                                                           |
+| `packages/i18n`                       | The interface languages: the message catalogue per locale (German is the source), locale negotiation, the translation state and glossary the translation tool keeps.                                                                                |
+| `packages/editor`                     | Canonical Tiptap schema, block IDs, block catalog, Markdown, Yjs materialization.                                                                                                                                                                   |
+| `packages/queue`                      | Typed BullMQ queues, workers, Redis event bus.                                                                                                                                                                                                      |
+| `packages/sandbox`                    | The container broker (`exocortex-sandbox`): the only process holding the Docker socket, one hardened container shape, and the client the worker asks it with. No dependencies.                                                                      |
+| `packages/storage`                    | S3-compatible object storage, MIME sniffing, image downscaling.                                                                                                                                                                                     |
+| `packages/ai`                         | Provider-neutral AI contracts, OpenRouter, embeddings, mock provider, runner contracts.                                                                                                                                                             |
+| `packages/calendar`                   | iCalendar parsing and serialization, recurrence expansion, reminder scheduling.                                                                                                                                                                     |
+| `packages/logger`                     | Structured logging, correlation ids, the redaction list, the tracer and its OpenTelemetry implementation.                                                                                                                                           |
+| `packages/mail`                       | The SMTP transport and the typed mail templates. The only code here that opens a connection to a relay; it reaches no database and decides no recipient.                                                                                            |
+| `packages/ui`                         | Design tokens, shadcn components on Base UI, layout primitives, states.                                                                                                                                                                             |
+| `e2e`                                 | Playwright browser and API tests.                                                                                                                                                                                                                   |
+| `security-lab`                        | The security lab (ADR-133): a closed copy of the application on an internal network with synthetic data, the PR suite of negative tests against it (HTTP and browser), the static checks (Semgrep, Trivy) and ZAP. Depends on no workspace package. |
+| `integrations/hermes-memory-provider` | The Hermes memory provider: a small Python package that checkpoints a conversation into this deployment before Hermes compacts it away. Standard library only, and it fails closed.                                                                 |
+| `tools/claude-code-plugin`            | The Claude Code plugin: the MCP server over HTTP, the SessionStart/SessionEnd hooks that make this deployment Claude Code's memory, and the setup skill. Plain Node, no dependencies, silent on failure.                                            |
 
 ## Commands
 
@@ -288,6 +288,9 @@ pnpm security-lab:down # removes all of it; build.sh --security-lab runs the
                        # three in a row, and the CI does (ADR-133)
 pnpm security-lab:static # Semgrep and Trivy in pinned containers, no lab
                        # needed; build.sh runs it without the images first
+pnpm security-lab:zap  # OWASP ZAP against the running lab, passive; the
+                       # active scan only with --active and
+                       # SECURITY_LAB_ZAP_ACTIVE=1. Never in CI
 ```
 
 Typecheck through `pnpm typecheck`, never with a bare `tsc` inside a workspace:
@@ -1394,7 +1397,14 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   (reason, expiry within 90 days); every rule and custom check fires on a
   fixture. The pnpm lockfile stays with the dependency advisory gate. CI and
   `build.sh --security-lab` run `static --pr` (no images, about three
-  minutes); the images run in `static` and `static --release`.
+  minutes); the images run in `static` and `static --release`. Addendum
+  (stage 3a): the browser cases (`*.browser.spec.ts`, Chromium in the
+  runner) run against a web build of the lab's own origin in
+  `apps/web/.next-lab`, never `.next`, built without the repository's
+  `.env` and checked for its values by content; they are in the PR suite.
+  ZAP is a pinned container in the gateway's namespace, passive unless
+  asked twice, decided against `zap/exceptions.json` (reason, expiry within
+  90 days), and belongs to the release suite.
   Full list: `docs/adr/`.
 
 ## How to extend the system
