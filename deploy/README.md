@@ -454,7 +454,10 @@ bash scripts/deploy.sh --dry-run      # everything up to the first change, then 
    Last, and only with `--security-lab` or `EXOCORTEX_SECURITY_LAB=1`, the
    security lab (issue #181, ADR-133): first its static checks without the
    images (`lab.sh static --pr`: Semgrep and Trivy in pinned containers
-   without a network, about three minutes, 2 GiB at most), then
+   without a network, about three minutes, 2 GiB at most), then the
+   container broker as built, asked for probe containers on a socket of its
+   own (`lab.sh sandbox --pr`, a few seconds; the TeX half only where a TeX
+   image exists), then
    `pnpm security-lab:up`, `test` and
    `down`, a closed copy of the application built from this step's artefacts
    on an internal network with synthetic data (and a web build of its own for
@@ -797,6 +800,8 @@ without activity for sixty days; a push re-enables them.
 | security lab static checks without images           | never                    | yes              |
 | image scans (`pnpm security-lab:static`)            | never (by hand)          | no               |
 | OWASP ZAP against the lab (`pnpm security-lab:zap`) | never (by hand)          | no               |
+| container broker check (`lab.sh sandbox --pr`)      | never                    | yes, without TeX |
+| release suite (`pnpm security-lab:release`)         | never (before a release) | no               |
 | a checkout that has never seen this host            | no                       | yes              |
 
 So the CI judges things the deploy does not, and for three weeks in

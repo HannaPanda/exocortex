@@ -15,7 +15,7 @@ authorization mechanism.
 | WebSocket subscriptions are checked server-side             | `RealtimeGateway.subscribeWorkspace` + `canSubscribeToWorkspaceRoom`                                                                                                                                                                                                                                  | `policies.test.ts` → "realtime subscriptions"; unauthenticated sockets are disconnected in `handleConnection`                                                                                                                                                                |
 | Hocuspocus access is checked server-side                    | `apps/collaboration/src/server.ts` `onAuthenticate`                                                                                                                                                                                                                                                   | `collaboration.integration.test.ts` (4 tests)                                                                                                                                                                                                                                |
 | Withdrawn access reaches connections that are already open  | the revocation channel plus the re-authorization sweeps (ADR-029)                                                                                                                                                                                                                                     | `collaboration.integration.test.ts` → "withdrawing access from an open connection" (3 tests); `realtime.gateway.test.ts`                                                                                                                                                     |
-| Foreign text cannot make the built-in AI write              | `decideMutation` in `packages/contracts/src/ai-trust.ts`, applied in `apps/worker/src/tool-runner.ts` (ADR-030)                                                                                                                                                                                       | `ai-trust.test.ts` (10 tests); `tool-runner.test.ts` → "the tool runner as a trust boundary" (8 tests)                                                                                                                                                                       |
+| Foreign text cannot make the built-in AI write              | `decideMutation` in `packages/contracts/src/ai-trust.ts`, applied in `apps/worker/src/tool-runner.ts` (ADR-030)                                                                                                                                                                                       | `ai-trust.test.ts` (10 tests); `tool-runner.test.ts` → "the tool runner as a trust boundary" (8 tests); the whole path in `security-lab/suite/injection.spec.ts`                                                                                                             |
 | A granted page is the only write after foreign text         | `decideMutation` with `scope` (loop) and `TokenScopeGuard.grantsPage` (API) over `autonomousWriteTarget`; the grant is written by a person only (ADR-118)                                                                                                                                             | `ai-autonomy.test.ts`; `tool-runner.test.ts` → "scoped autonomy"; `token-scope.guard.integration.test.ts` → "scoped autonomy"                                                                                                                                                |
 | A granted subtree is read from the tree at every write      | `loadAncestorChain` in the loop (`mutationScopeFor`) and in `TokenScopeGuard.grantsPage`; new pages via `autonomousCreateParent`, counted per run (ADR-121)                                                                                                                                           | `ai-autonomy.test.ts` → "granted subtree"; `tool-runner.test.ts` → "granted subtrees"; `token-scope.guard.integration.test.ts` → "granted subtrees"                                                                                                                          |
 | Foreign text stays foreign past the run that read it        | `AiConversationMessage.untrustedOrigin` read by `noteForeignBeforeFirstTurn`; `WorkItem.foreignOrigins` written from the worker's header on a service token only, read by the report tools and the work item's messages (ADR-121)                                                                     | `conversation-compaction.integration.test.ts` → "keeps foreign text foreign"; `work-items.integration.test.ts` → "foreign text in reports"; `session.guard.integration.test.ts` → "foreign-origins header"                                                                   |
@@ -999,9 +999,11 @@ the synthetic cast; this section is what it guarantees and what it checks.
 artefacts, mounted read-only and in parts, never the repository root, so the
 deployment's `.env` does not exist inside the lab. Configuration is a
 synthetic `.env.lab`, generated on every `up` and deleted on `down`. Every
-container sits on an internal network whose bridge has no address on the
+container sits on internal networks whose bridges have no address on the
 host, so neither the deployment nor any service of the host nor the internet
-can be reached, whatever a configuration says. No volume, no published port
+can be reached, whatever a configuration says. The one "public" address the
+lab knows is its own controlled target (#178), in a block the address check
+counts as public that exists only inside the lab. No volume, no published port
 (an optional door binds 127.0.0.1 only), every container limited in memory,
 3 GB together at most.
 
@@ -1022,10 +1024,18 @@ personal AI connections (ADR-129) and data exports (ADR-128); token scopes,
 the propose mode and page confinement on the REST API and over MCP
 (ADR-018, ADR-044, ADR-070, ADR-120); withdrawn shares, public links, tokens,
 memberships and sessions; open Socket.IO and Hocuspocus connections after a
-withdrawal (ADR-029); the regressions for #177 and #179. #178 and #180 need a
-DNS server the suite controls and the container broker in the lab, and are
-skipped with that reason until stage 3; `security-lab/src/coverage.mjs`
-names the tests that cover them meanwhile, and the report prints both.
+withdrawal (ADR-029); stored content that must stay content in a browser
+(XSS), a session cookie that writes only for the deployment's own pages
+(CSRF), an open tab after signing out; the regressions for #177 and #179;
+the address check across a DNS change, a redirect and every spelling of a
+private address, against the lab's own name server and target (#178);
+foreign text that asks the built-in AI for a write, with a mock that obeys
+it, refused as `untrusted_context` with the page unchanged (ADR-030); and
+the container broker built from the repository, asked on the host for
+probe containers: refused requests, no pull, nobody, no capabilities, a
+read-only root, no network, and TeX that runs no shell command and writes
+nothing outside its directory (#180, ADR-081). `security-lab/src/coverage.mjs`
+names the service-level tests of each class, and the report prints both.
 
 **Static checks (stage 2).** `pnpm security-lab:static` runs Semgrep and
 Trivy as pinned containers without a network, outside the running lab.
@@ -1047,14 +1057,25 @@ why a finding is not a defect or what blocks its fix, never how it could be
 used. Every rule and custom check has a fixture it must fire on.
 `security-lab/README.md` has the details.
 
-**Where it runs.** `bash scripts/build.sh --security-lab` or
+**Where it runs.** Two suites, two commands (ADR-133, point 20). The **PR
+suite** is `bash scripts/build.sh --security-lab` or
 `EXOCORTEX_SECURITY_LAB=1`, as the last soft check: the static checks without
-the images, then the lab and its suite. The CI sets it on every push,
-`deploy.sh` never. The images are scanned by `pnpm security-lab:static` on a
-machine that has them, and `--release` makes a missing one red. Locally:
-`pnpm security-lab:up`, `:test`, `:down`, `:static`. The reports are
-`security-lab/reports/` (JUnit, JSON, Markdown) and
-`security-lab/reports/static/` (JSON, SARIF, Markdown).
+the images, the broker check, then the lab and its suite. The CI sets it on
+every push, `deploy.sh` never; the CI runner holds no TeX image, so the
+broker's TeX half is a skip there. The **release suite** is
+`pnpm security-lab:release`: the static checks with every image, the broker
+check with every TeX image, the lab and its suite, OWASP ZAP passive (active
+only when asked twice), the lab taken down, and one report per commit in
+`security-lab/reports/release/`. Locally the parts also run alone:
+`pnpm security-lab:up`, `:test`, `:down`, `:static`, `:sandbox`, `:zap`. The
+reports are `security-lab/reports/` (JUnit, JSON, Markdown) and its
+subdirectories `static/`, `sandbox/`, `zap/` and `release/`.
+
+**Before the multi-tenant launch.** The first launch with tenants nobody here
+knows needs a releasable release suite on the release commit and a
+documented approval; an open high or critical finding blocks it.
+`docs/security-launch-checklist.md` has the rule, who approves, where the
+approval is kept and what holds today.
 
 **When a case finds something.** A case that finds a hole is not committed
 until the fix is live: the repository and its CI logs are public, and a red

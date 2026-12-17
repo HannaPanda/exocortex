@@ -34,6 +34,14 @@ The code in this repository, and the deployment configuration under `deploy/`.
 Dependencies are in scope where eXocortex uses them in a way that makes a known
 weakness reachable.
 
+## Before tenants from outside
+
+The deployment is invitation only. Opening it to tenants nobody here knows
+is gated: a green release suite of the security lab on the release commit
+and a documented approval, with every open high or critical finding fixed
+first. `docs/security-launch-checklist.md` has the rule and where things
+stand.
+
 ## How findings are written about
 
 The rules this project follows for describing a vulnerability in public, in

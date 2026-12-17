@@ -224,6 +224,12 @@ pnpm security-lab:static
                       # them)
 pnpm security-lab:zap # OWASP ZAP against the running lab, passive (Docker;
                       # --active with SECURITY_LAB_ZAP_ACTIVE=1 attacks it)
+pnpm security-lab:sandbox
+                      # #180: the container broker as built, on the host,
+                      # while the lab is down (Docker)
+pnpm security-lab:release
+                      # the release suite: all of the above for one commit,
+                      # one report (security-lab/reports/release/)
 ```
 
 ### The styleguide gate
@@ -257,7 +263,9 @@ one file alone is `cd e2e && npx playwright test tests/accessibility.spec.ts`.
 
 `security-lab/` (issue #181, ADR-133) is where negative security tests run:
 cross-tenant access, token scopes, withdrawn rights, open sockets after a
-withdrawal, the regressions of #177 to #180, and in a real Chromium the cases
+withdrawal, the regressions of #177 to #180, the address check against a
+name server and target the lab controls, foreign text that asks the built-in
+AI for a write, and in a real Chromium the cases
 only a browser decides (stored XSS, CSRF from a foreign page, an open tab
 after signing out or a withdrawn grant: `security-lab/suite/*.browser.spec.ts`). They run against a closed copy
 of the application, never against a deployment, and that is the line between
@@ -281,8 +289,12 @@ before the lab comes up. A finding is fixed or accepted with a reason in
 `pnpm security-lab:zap` (stage 3a) runs OWASP ZAP against a lab that is up,
 passive unless asked twice, and decides its findings against
 `security-lab/zap/exceptions.json`; it is part of the release suite, not of
-CI. Services, the synthetic accounts and how to add a case:
-`security-lab/README.md`.
+CI. `pnpm security-lab:sandbox` checks the LaTeX container broker as built,
+on the host and while the lab is down, and build.sh runs it before the lab
+comes up. `pnpm security-lab:release` is the release suite: every part for
+one commit, one report in `security-lab/reports/release/`, and what the
+multi-tenant launch needs (`docs/security-launch-checklist.md`). Services,
+the synthetic accounts and how to add a case: `security-lab/README.md`.
 
 ### The Firefox WebSocket harness
 

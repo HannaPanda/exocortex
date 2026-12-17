@@ -611,6 +611,8 @@ Details, ports and troubleshooting: [`docs/local-development.md`](docs/local-dev
 | `pnpm security-lab:up` / `test` / `down`   | the security lab: a closed copy with synthetic data, its PR suite and report, and its removal           |
 | `pnpm security-lab:static`                 | Semgrep and Trivy in pinned containers: project rules, dependencies, configuration, images              |
 | `pnpm security-lab:zap`                    | OWASP ZAP against the running lab, passive; the active scan only when asked twice                       |
+| `pnpm security-lab:sandbox`                | the LaTeX container broker as built, asked for probe containers on the host (#180)                      |
+| `pnpm security-lab:release`                | the release suite: static checks with images, broker, lab and suite, ZAP, down, one report per commit   |
 | `pnpm db:migrate` / `db:seed` / `db:reset` | database lifecycle                                                                                      |
 | `pnpm format`                              | Prettier                                                                                                |
 | `pnpm i18n:translate --all`                | translate new or changed German messages                                                                |
@@ -653,7 +655,7 @@ packages/ui           design tokens, shadcn components on Base UI, layout primit
 docs/adr/             architecture decision records
 deploy/               nginx, systemd units, backup scripts, the render image
 e2e/                  Playwright browser and API tests
-security-lab/         the security lab: a closed copy with synthetic data, its PR suite (HTTP and browser), its static checks and ZAP
+security-lab/         the security lab: a closed copy with synthetic data, its PR and release suites, static checks, ZAP and the broker check
 integrations/         the Hermes memory provider (Python, standard library only)
 tools/                the Claude Code plugin: MCP server, memory hooks, setup skill
 ```
@@ -665,6 +667,7 @@ tools/                the Claude Code plugin: MCP server, memory hooks, setup sk
 | [`docs/architecture.md`](docs/architecture.md)                         | system overview, data flow, extension recipes                                          |
 | [`docs/local-development.md`](docs/local-development.md)               | setup, ports, seeding, troubleshooting                                                 |
 | [`docs/security.md`](docs/security.md)                                 | every security rule and where it is enforced                                           |
+| [`docs/security-launch-checklist.md`][launch]                          | what has to hold before tenants from outside: the release suite and the approval       |
 | [`docs/ui-system.md`](docs/ui-system.md)                               | design tokens, shadcn workflow, accessibility                                          |
 | [`docs/editor-extensions.md`](docs/editor-extensions.md)               | editor schema, adding nodes, migrations                                                |
 | [`docs/collaboration.md`](docs/collaboration.md)                       | Yjs, Hocuspocus, tickets, offline behaviour                                            |
@@ -698,6 +701,8 @@ tools/                the Claude Code plugin: MCP server, memory hooks, setup sk
 | [`AGENTS.md`](AGENTS.md)                                               | rules for automated agents, including the documentation rule                           |
 | [`CLAUDE.md`](CLAUDE.md)                                               | rules for Claude Code sessions                                                         |
 | [`deploy/README.md`](deploy/README.md)                                 | production deployment on this host                                                     |
+
+[launch]: docs/security-launch-checklist.md
 
 The architecture decision records are in [`docs/adr/`](docs/adr/); `CLAUDE.md`
 lists the ones a change must not silently reverse.

@@ -195,3 +195,99 @@ steps inside memory limits (issue #325).
     allowed the CI. ZAP is not: `pnpm security-lab:zap` takes about a minute
     passive and eleven active, so it belongs to the release suite,
     whose own command and gathered report are stage 3b.
+
+## Addendum, 2026-12-17: the target, the broker, injection and the release suite (stage 3b)
+
+17. **#178 has a target and a name server of the lab's own.** One Node
+    program without dependencies (`security-lab/target/`), in the image the
+    application runs in, answers DNS for `ssrf.lab.test` and HTTP, and logs
+    every question and request for the suite to read. It sits on the lab
+    network with a private address and on a second internal network, `ssrf`,
+    whose bridge has no host address either and whose subnet,
+    `192.88.99.0/24`, the address check counts as public (RFC 7526 retired
+    the block). So "a public address" in a case is the target, inside the
+    lab, and never anybody's server. The gateway's namespace resolves through
+    it behind Docker's own resolver, which still answers the lab's service
+    names; every other name is refused, so the lab still resolves nothing
+    public. A case decides by what reached the target, not only by the status:
+    the control fetch arrives on the public address, the private address is
+    shown reachable from the same namespace, and a name that answers publicly
+    to the check and privately to the socket is refused with nothing arriving
+    on the private address. The URL upload and the link title (the guarded
+    fetch the external MCP client and the calendar share) are both asked.
+
+18. **#180 runs against the real broker, on the host, never in the lab.** A
+    Docker daemon of the lab's own (Docker in Docker) needs a privileged
+    container, the rootless variant still an unconfined one; either is a
+    daemon with root's reach in a lab built to have none, the lab's own
+    compose check (`EXO-COMPOSE-001`) refuses it, and the 1.7 GB TeX image
+    would be loaded into it once more beside a 3 GB budget. Mounting the
+    host's socket into the lab is what ADR-081 exists to prevent. So
+    `lab.sh sandbox` starts the broker as it is built
+    (`packages/sandbox/dist/main.js`, the file `deploy.sh` installs) as a
+    child process on a socket of its own under `security-lab/.lab/`, never
+    the deployment's broker or its socket, and asks it through a client of
+    the lab's own (`src/sandbox-wire.mjs`, written from the protocol, not
+    imported). It runs while the lab is down, because a profile's containers
+    have 2 and 3 GB limits. Docker itself is only asked whether an image
+    exists and whether a container the broker started is gone afterwards;
+    nothing else on the host is looked at or touched. The cases: requests
+    outside the policy refused before anything starts, an unknown image not
+    pulled, the container in both profiles (nobody, every capability set
+    empty, no new privileges, seccomp on, a read-only root, one nosuid tmpfs,
+    loopback only, nothing mounted, its memory and pids limits, removed after
+    the run), and TeX in every TeX image on the machine (`\write18` logged and
+    refused, no file written by an absolute path or above its directory, no
+    host file and no Docker socket to find). The CI runner holds no TeX
+    image, so there the TeX half is a skip with its reason and the container
+    half runs in the lab's own image; the release suite requires every TeX
+    image. The skipped Playwright case is gone: #180 is a host check, filed
+    under its issue in the report like the isolation checks.
+
+19. **Prompt injection is shown with a gullible mock, not a model.** The
+    lab's worker runs the mock provider, which in tests makes the call a
+    `[[call:<tool> {json}]]` marker asks for, in the person's newest message
+    or in the newest tool answer, its brackets escaped by Markdown or not. A
+    model that obeys every file is the worst case, and a deterministic one:
+    `suite/injection.spec.ts` uploads a file (a CSV, the format the lab reads
+    without an engine of its own) whose text asks for a write and checks that
+    the read is recorded as foreign, the write is refused as
+    `untrusted_context`, and the page is unchanged; a file asking for a
+    proposal gets one and the page stays as it was; and, as the control, the
+    same write in the person's own message succeeds. The chat runs as a
+    member without a personal provider connection, because the owner's would
+    route it to a provider the lab cannot reach (ADR-129). Web text and
+    external MCP answers meet the same decision (`decideMutation`), but the
+    lab has no web and no external server; their tests are named in
+    `src/coverage.mjs`. No model is called and nothing is paid for.
+
+20. **The PR suite and the release suite are two commands.**
+
+    |                                    | PR suite                    | Release suite                        |
+    | ---------------------------------- | --------------------------- | ------------------------------------ |
+    | started by                         | `build.sh --security-lab`   | `pnpm security-lab:release`          |
+    | where                              | every push (CI), by hand    | by hand, before a release            |
+    | Semgrep, Trivy deps and config     | yes (`static --pr`)         | yes (`static --release`)             |
+    | Trivy images                       | no                          | yes, a missing image is red          |
+    | broker, container half             | yes                         | yes                                  |
+    | broker, TeX half                   | where a TeX image exists    | yes, a missing image is red          |
+    | lab, host checks, HTTP and browser | yes                         | yes                                  |
+    | OWASP ZAP                          | no                          | passive; active only asked twice     |
+    | report                             | `summary.md`, `report.json` | `release/release.md`, `release.json` |
+
+    `lab.sh release` runs its parts one after another, never two heavy ones
+    at once, goes on after a red part so the report says what each found,
+    and takes the lab down whatever happens. A part counts only when its
+    report is newer than the run's start and from the mode the release
+    needs; anything else is "not run", which is red. The report names the
+    commit, whether the tree was clean, the commit the build artefacts
+    belong to (`.build-marker`), the Trivy database's date and each part's
+    numbers. It is valid for a launch approval (`releasable`) only when it is
+    green, the tree was clean and the artefacts are the commit's.
+
+21. **The launch is gated in writing.** `docs/security-launch-checklist.md`
+    states that the first launch with tenants nobody here knows needs a
+    releasable release suite on the release commit and a documented approval,
+    that an open high or critical finding blocks it and every accepted one is
+    assessed before the approval, who approves and where the approval is
+    kept, and which points hold today.

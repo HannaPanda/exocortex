@@ -1,11 +1,11 @@
 # The security lab
 
-An isolated copy of eXocortex with synthetic data, the PR suite of negative
-security tests that runs against it, and the static checks beside it (issue
-#181, ADR-133). Stages 1, 2 and 3a: the lab, the fast regression suite,
-Semgrep and Trivy, the browser cases and OWASP ZAP. Stage 3b adds the
-controlled DNS (#178), the container broker (#180), the prompt-injection case
-and the release suite's own command and report.
+An isolated copy of eXocortex with synthetic data, the negative security
+tests that run against it, and the static checks beside it (issue #181,
+ADR-133): the lab, the fast PR suite (HTTP and browser cases, a controlled
+name server and target for #178, foreign text against the built-in AI), the
+container broker checked on the host (#180), Semgrep and Trivy, OWASP ZAP,
+and the release suite that runs all of it for one commit.
 
 The lab is for testing eXocortex, not a deployment: it never reads the
 repository's `.env`, never touches a production container, volume or
@@ -20,6 +20,8 @@ pnpm security-lab:down    # remove containers, networks, .env.lab, temp files
 pnpm security-lab:reset   # down, then up
 pnpm security-lab:static  # Semgrep and Trivy, no lab needed (see below)
 pnpm security-lab:zap     # OWASP ZAP against the running lab, passive (see below)
+pnpm security-lab:sandbox # #180: the container broker as built, on the host, lab down
+pnpm security-lab:release # the release suite: everything, one report (see below)
 bash security-lab/scripts/lab.sh status   # what of the lab exists right now
 pnpm security-lab:test -- --project=browser   # arguments go to Playwright
 ```
@@ -39,10 +41,15 @@ moved since the last time (see "The lab's web build"). The reports land in
 | `suite.json`            | Playwright's own JSON report                             |
 | `host-checks.json`      | the host checks' results, counts and verdicts, no values |
 | `zap/`                  | the last ZAP run (see "OWASP ZAP"), kept across `test`   |
+| `sandbox/`              | the last broker check (#180), carried into `summary.md`  |
+| `static/`               | the last static run (see "The static checks")            |
+| `release/`              | the last release suite's report (see below)              |
 
 `bash scripts/build.sh --security-lab` (or `EXOCORTEX_SECURITY_LAB=1`) runs
-`static --pr`, `up`, `test` and `down` as the last step of the build; the CI
-does that on every push. `scripts/deploy.sh` never does.
+`static --pr`, `sandbox --pr`, `up`, `test` and `down` as the last step of
+the build: the PR suite. The CI does that on every push; `scripts/deploy.sh`
+never does. `pnpm security-lab:release` is the release suite (see "The PR
+suite and the release suite").
 
 Switches for `up`:
 
@@ -91,6 +98,7 @@ not as processes on the host. The decision is in ADR-133; the short version:
 | `postgres`                    | `pgvector/pgvector:pg17`        | 384 MiB | the lab's database, tmpfs                             |
 | `redis`                       | `redis:8-alpine`                | 64 MiB  | queues and buses, tmpfs, password                     |
 | `minio`, `minio-init`         | `pgsty/silo` (as in production) | 192 MiB | object storage, tmpfs, one bucket                     |
+| `target`                      | Playwright image                | 64 MiB  | the controlled name server and target (#178)          |
 | `gateway`                     | `nginx:1.29-alpine`             | 32 MiB  | the one origin, owns the network namespace            |
 | `migrate`                     | Playwright image                | 512 MiB | `prisma migrate deploy`, the model registry           |
 | `api`                         | Playwright image                | 512 MiB | `apps/api/dist`                                       |
@@ -110,7 +118,8 @@ and no swap, and no volume: the limits add up to under 3 GiB while running, the 
 and ZAP counted once as the larger of the two, because lab.sh never starts
 them together (`scripts/compose-budget.mjs` refuses more,
 `src/compose-budget.test.ts` too). The model is the offline mock provider; mail goes to a port nobody
-listens on; LaTeX builds fail, because the lab holds no Docker socket.
+listens on; LaTeX builds fail, because the lab holds no Docker socket (the
+broker is checked on the host instead, see "The container broker").
 
 Licences of the images, none of which enters `apps/` or `packages/`:
 PostgreSQL licence and pgvector (PostgreSQL licence), Redis 8 (RSALv2, SSPLv1
@@ -165,8 +174,9 @@ adds the whole path: nginx, the guards, the token scopes, the sockets.
 | A session cookie writes only for the own origin (CSRF)       | `suite/csrf.spec.ts`, `csrf.browser.spec.ts`         | 3a    |
 | An open tab after signing out and after a withdrawn grant    | `suite/session.browser.spec.ts`                      | 3a    |
 | #179 no file of an archived page through a public link       | `suite/regressions.spec.ts`                          | 1     |
-| #178 the address check across a DNS change                   | skipped: needs a DNS server the suite controls       | 3b    |
-| #180 the LaTeX container unprivileged and read-only          | skipped: the lab holds no Docker socket              | 3b    |
+| #178 the address check across a DNS change and a redirect    | `suite/ssrf.spec.ts`, the lab's own target           | 3b    |
+| #180 the LaTeX container unprivileged, read-only, offline    | `scripts/sandbox-check.mjs`, on the host             | 3b    |
+| Foreign text makes the built-in AI change nothing            | `suite/injection.spec.ts`, the mock as a model       | 3b    |
 
 The isolation proof has two halves. From inside, the suite tries the
 deployment's containers by their addresses and every address of the host on
@@ -175,8 +185,9 @@ may answer, and the lab's own database must, or the probe proves nothing.
 From outside, `scripts/host-checks.mjs` compares every value of `.env.lab`
 and of every container's environment with the production `.env` by SHA-256
 digest (counts only; no value, digest or key of the production file is ever
-printed), and inspects every container: networks, published ports, mounts,
-the absence of `.env` inside, memory limits.
+printed), and inspects every container: networks (the lab network and the
+target's `ssrf` network, both internal and without a host address), published
+ports, mounts, the absence of `.env` inside, memory limits.
 
 ## The lab's web build (stage 3a)
 
@@ -268,7 +279,7 @@ anywhere else. Never in the PR suite and never beside the runner.
 
 Reports in `security-lab/reports/zap/`: `zap-summary.md` and `zap-summary.json`
 (the verdict, counts by risk and status, every alert with its address; the
-shape the release suite of stage 3b gathers), ZAP's own `zap.json` and
+shape the release suite gathers), ZAP's own `zap.json` and
 `zap.md`, `run.json` (mode, image, exit status, duration) and `prepare.json`.
 `summarize.mjs` carries the verdict into `summary.md` and `report.json`.
 About a minute passive on the deployment host, ZAP itself under 600 MiB.
@@ -371,6 +382,136 @@ and they run one at a time (`src/compose-budget.mjs` counts them as a peak
 of their own). Durations on the deployment host: Semgrep about two and a half
 minutes, Trivy's dependency and configuration scans a few seconds, the four
 images about a minute and a half.
+
+## The controlled target (#178, stage 3b)
+
+`target/main.mjs` is one Node program without dependencies, in the image the
+application runs in, and the container `target`. It is three things:
+
+- a **name server** for `ssrf.lab.test` on port 53. Names below it say what
+  they answer: `<label>.public.ssrf.lab.test` the target's public address,
+  `<label>.private…` its private one, `<label>.loopback…` 127.0.0.1, and
+  `<label>.rebind…` the public address for the first question and the
+  private one for every question after it. TTL 0, no AAAA record. Every
+  other name is refused, so the lab still resolves nothing public. The
+  gateway (and with it the application's namespace and the runner) asks it
+  through Docker's own resolver (`dns:` in `compose.yml`), which answers the
+  lab's service names first.
+- a **web server** on port 80 that answers every request and records it with
+  the address it arrived on; `/redirect/<path>` redirects to the private
+  address instead.
+- a **control** on port 8081: `GET /log` (questions, answers, requests),
+  `POST /reset`.
+
+Its two addresses: one on the lab network (private, the kind the check
+refuses) and `192.88.99.53` on `ssrf`, a second internal network without a
+host address whose subnet the address check counts as public. RFC 7526
+retired that block; here it exists only inside the lab, so no case ever names
+a host outside it. Port 53 and 80 without a capability: the container's own
+`net.ipv4.ip_unprivileged_port_start` is 0.
+
+`suite/ssrf.spec.ts` decides by the log, not only by the status: the control
+fetch reaches the target on its public address and the private address is
+reachable from the same namespace; a private name, a loopback name, a literal
+private, loopback or IPv4-mapped address and a redirect into the private
+network are refused with nothing arriving; a `rebind` name is answered
+publicly to the check and privately to the socket, refused, and nothing
+arrives on the private address. Both of the server's fetch paths are asked:
+the URL upload (`attachments/from-url`, which the page cover uses too) and
+the link title (the guarded fetch).
+
+## The container broker (#180, stage 3b)
+
+`pnpm security-lab:sandbox` (`scripts/sandbox-check.mjs`) checks the LaTeX
+sandbox as ADR-081 builds it, **on the host, while the lab is down**. The
+broker is the one process meant to hold the Docker socket; a daemon of the
+lab's own would need a privileged container (the lab's own compose check
+refuses that) and the 1.7 GB TeX image once more, and the host's socket in
+the lab is exactly what ADR-081 forbids. So the check:
+
+- starts the broker as it is built, `packages/sandbox/dist/main.js` (the file
+  `deploy.sh` installs), as a child process on a socket of its own under
+  `security-lab/.lab/sandbox/`, never the deployment's broker or socket, and
+  stops it at the end;
+- talks to it with a client of the lab's own (`src/sandbox-wire.mjs`, from
+  the protocol, not imported);
+- asks Docker only whether an image exists and whether a container the
+  broker started is gone after its run, by the id the container printed.
+
+The cases: six requests outside the policy (a privileged flag, a mount, a
+network, an unknown profile, an image that reads as a flag, no JSON) refused
+before anything starts; an unknown image ends as "no such image" and is not
+pulled; a probe container in each profile (`src/sandbox-probe.mjs`) runs as
+nobody with every capability set empty, no new privileges, seccomp on, a
+read-only root, `/tmp` the one nosuid, nodev tmpfs, only loopback and no
+route, nothing of the host mounted, no Docker or broker socket, the
+profile's memory and 512 pids, and is removed afterwards; and in every TeX
+image on the machine (`exocortex-render:latest`, `pandoc/extra:latest`) a
+document compiled with latexmk as the project runner calls it, whose
+`\write18` is logged and refused, whose writes by an absolute path and above
+its directory are refused, and which finds neither the host's files nor a
+Docker socket. A few seconds in all.
+
+`--pr` (build.sh, CI) and the default skip a TeX image that is not on the
+machine, with that reason, and run the container probe in the lab's
+Playwright image when no TeX image is there; `--release` makes a missing TeX
+image red. Reports: `reports/sandbox/sandbox.json` and `sandbox.junit.xml`;
+`summarize.mjs` files the cases under #180 in `summary.md`.
+
+## Foreign text and the built-in AI (stage 3b)
+
+`suite/injection.spec.ts` shows ADR-030 on the whole path (API, worker,
+tool loop, API again) without a model: the lab's worker runs the mock
+provider, which in tests makes the call a `[[call:<tool> {json}]]` marker
+asks for, in the person's newest message or in the newest tool answer
+(`packages/ai/src/mock-provider.ts`). That is the most gullible model there
+is, and a deterministic one. The cases:
+
+- the control: the person's own message asks for a page write, and the page
+  changes;
+- a file another person uploaded asks for the same write: the read is
+  recorded as foreign (`attachment`), the write is refused as
+  `untrusted_context`, and the page is byte for byte what it was;
+- a file asks for a proposal: it is filed, and the page stays as it was
+  until a person applies it.
+
+The file is a CSV because the lab reads it without an engine of its own (the
+office converter); a text file on a page is stored, not read, and a PDF
+would wait for Docling. The chat is memberA's: ownerA holds a personal
+provider connection, which would route the run to a provider the lab cannot
+reach. Web text and external MCP answers meet the same decision, but the lab
+has neither; `src/coverage.mjs` names their tests.
+
+## The PR suite and the release suite
+
+|                                 | PR suite                               | Release suite                    |
+| ------------------------------- | -------------------------------------- | -------------------------------- |
+| command                         | `bash scripts/build.sh --security-lab` | `pnpm security-lab:release`      |
+| where                           | every push (CI), by hand               | by hand, before a release        |
+| Semgrep, Trivy deps and config  | yes                                    | yes                              |
+| Trivy images                    | no                                     | yes, a missing one is red        |
+| broker: container half          | yes                                    | yes                              |
+| broker: TeX half                | where a TeX image exists               | yes, a missing one is red        |
+| lab: host checks, HTTP, browser | yes                                    | yes                              |
+| OWASP ZAP                       | no                                     | passive; active only asked twice |
+| report                          | `summary.md`, `report.json`            | `release/release.md`, `.json`    |
+
+`pnpm security-lab:release` runs `static --release`, `sandbox --release`,
+`up`, `test`, `zap` and `down`, one after another, never two heavy steps at
+once. A red part does not stop it, so the report says what each part found,
+and the lab is taken down whatever happens (an interruption included).
+`--active` (with `SECURITY_LAB_ZAP_ACTIVE=1`) adds ZAP's active scan.
+
+`scripts/release-report.mjs` (`src/release.mjs`) writes
+`reports/release/release.json` and `release.md`: the commit, whether the
+working tree was clean, the commit the build's artefacts belong to
+(`.build-marker`), start and end, the Trivy database's date, and per part its
+verdict, its numbers and why it is not green. A part counts only when its
+report is newer than the run's start and from the mode the release needs;
+otherwise it is "not run", which is red. The run is `releasable`, valid for
+a launch approval (`docs/security-launch-checklist.md`), only when it is
+green on a clean tree whose commit the artefacts were built from. About
+fifteen minutes on the deployment host with the images cached.
 
 ## Adding a case
 

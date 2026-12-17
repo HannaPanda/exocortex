@@ -210,7 +210,7 @@ not repeated here; what this file enforces is the order:
 | `packages/mail`                       | The SMTP transport and the typed mail templates. The only code here that opens a connection to a relay; it reaches no database and decides no recipient.                                                                                            |
 | `packages/ui`                         | Design tokens, shadcn components on Base UI, layout primitives, states.                                                                                                                                                                             |
 | `e2e`                                 | Playwright browser and API tests.                                                                                                                                                                                                                   |
-| `security-lab`                        | The security lab (ADR-133): a closed copy of the application on an internal network with synthetic data, the PR suite of negative tests against it (HTTP and browser), the static checks (Semgrep, Trivy) and ZAP. Depends on no workspace package. |
+| `security-lab`                        | The security lab (ADR-133): a closed copy, on internal networks with synthetic data, its PR and release suites (HTTP, browser, a controlled target), the broker check, the static checks (Semgrep, Trivy) and ZAP. Depends on no workspace package. |
 | `integrations/hermes-memory-provider` | The Hermes memory provider: a small Python package that checkpoints a conversation into this deployment before Hermes compacts it away. Standard library only, and it fails closed.                                                                 |
 | `tools/claude-code-plugin`            | The Claude Code plugin: the MCP server over HTTP, the SessionStart/SessionEnd hooks that make this deployment Claude Code's memory, and the setup skill. Plain Node, no dependencies, silent on failure.                                            |
 
@@ -291,6 +291,11 @@ pnpm security-lab:static # Semgrep and Trivy in pinned containers, no lab
 pnpm security-lab:zap  # OWASP ZAP against the running lab, passive; the
                        # active scan only with --active and
                        # SECURITY_LAB_ZAP_ACTIVE=1. Never in CI
+pnpm security-lab:sandbox # #180: the container broker as built, asked for
+                       # probe containers on the host while the lab is down
+pnpm security-lab:release # the release suite: static --release, sandbox
+                       # --release, up, test, zap, down, one report per
+                       # commit (security-lab/reports/release/)
 ```
 
 Typecheck through `pnpm typecheck`, never with a bare `tsc` inside a workspace:
@@ -1404,7 +1409,16 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   `.env` and checked for its values by content; they are in the PR suite.
   ZAP is a pinned container in the gateway's namespace, passive unless
   asked twice, decided against `zap/exceptions.json` (reason, expiry within
-  90 days), and belongs to the release suite.
+  90 days), and belongs to the release suite. Addendum (stage 3b): #178
+  against a name server and target of the lab's own (`security-lab/target`,
+  a second internal network whose subnet the check counts as public); #180
+  against the build's broker on the host, on a socket of its own and while
+  the lab is down, never a Docker daemon in the lab; foreign text against the
+  built-in AI with the mock obeying `[[call:…]]` markers in tool answers, no
+  model called. `pnpm security-lab:release` runs every part for one commit
+  and writes `reports/release/`; it is `releasable` only green, on a clean
+  tree, with that commit's artefacts. The multi-tenant launch needs that and
+  a documented approval (`docs/security-launch-checklist.md`).
   Full list: `docs/adr/`.
 
 ## How to extend the system

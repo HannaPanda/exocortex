@@ -164,7 +164,13 @@ read, a token scope, a socket after a withdrawal) goes into the security lab,
 `security-lab/suite/`, never against the deployment: `pnpm security-lab:up`,
 `:test`, `:down`, and `build.sh --security-lab` in CI (ADR-133); one that
 needs a real browser (markup that must not run, a foreign page's request, an
-open tab) is a `*.browser.spec.ts` there. A static rule
+open tab) is a `*.browser.spec.ts` there; one about an outgoing request uses
+the lab's own name server and target (`security-lab/target`), never a host
+outside the lab, and one about the built-in AI uses the mock's `[[call:…]]`
+markers, never a model. The container broker is checked on the host by
+`lab.sh sandbox`, never through a Docker socket in the lab. The release suite
+(`pnpm security-lab:release`) is what a launch approval rests on
+(`docs/security-launch-checklist.md`). A static rule
 for an invariant goes into `security-lab/semgrep/rules` or
 `security-lab/trivy/checks`, with a fixture it must fire on. One that finds
 a hole is not committed before the fix is live (rule 14 above).
