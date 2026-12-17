@@ -14252,6 +14252,10 @@
       "source": "7507881b0c8f342e",
       "output": "efc97145e81f49f1"
     },
+    "errors.codes.eval_pattern_unsupported": {
+      "source": "6c8e6f525044df1a",
+      "output": "842e0244b07903b2"
+    },
     "errors.codes.eval_run_too_large": {
       "source": "8f9f721f2eda8000",
       "output": "1d01c8636c458be6"
@@ -15127,6 +15131,10 @@
     "evals.dialog.problems.pages": {
       "source": "a978ab46537a8105",
       "output": "024986a15025fa6c"
+    },
+    "evals.dialog.problems.pattern": {
+      "source": "1b827a49a47822f5",
+      "output": "5dda2091bf9f0795"
     },
     "evals.dialog.problems.prompt": {
       "source": "98271070c028f9cb",
@@ -47878,6 +47886,10 @@
       "source": "7507881b0c8f342e",
       "output": "c99fe0a8d8b5fd74"
     },
+    "errors.codes.eval_pattern_unsupported": {
+      "source": "6c8e6f525044df1a",
+      "output": "3a4d5acccf2a5cd9"
+    },
     "errors.codes.eval_run_too_large": {
       "source": "8f9f721f2eda8000",
       "output": "3a307fa19d7f3bd1"
@@ -48753,6 +48765,10 @@
     "evals.dialog.problems.pages": {
       "source": "a978ab46537a8105",
       "output": "1feaa3148886cc98"
+    },
+    "evals.dialog.problems.pattern": {
+      "source": "1b827a49a47822f5",
+      "output": "692c054077d3408f"
     },
     "evals.dialog.problems.prompt": {
       "source": "98271070c028f9cb",
@@ -81504,6 +81520,10 @@
       "source": "7507881b0c8f342e",
       "output": "fe000cd806d5670c"
     },
+    "errors.codes.eval_pattern_unsupported": {
+      "source": "6c8e6f525044df1a",
+      "output": "79bb36aa76b38ea4"
+    },
     "errors.codes.eval_run_too_large": {
       "source": "8f9f721f2eda8000",
       "output": "bc64610a39b157e3"
@@ -82379,6 +82399,10 @@
     "evals.dialog.problems.pages": {
       "source": "a978ab46537a8105",
       "output": "6ae3124e4fcd8d0a"
+    },
+    "evals.dialog.problems.pattern": {
+      "source": "1b827a49a47822f5",
+      "output": "6b4eac3c09e2af18"
     },
     "evals.dialog.problems.prompt": {
       "source": "98271070c028f9cb",
@@ -115130,6 +115154,10 @@
       "source": "7507881b0c8f342e",
       "output": "67c270f783d60fca"
     },
+    "errors.codes.eval_pattern_unsupported": {
+      "source": "6c8e6f525044df1a",
+      "output": "1a941b1e292e4344"
+    },
     "errors.codes.eval_run_too_large": {
       "source": "8f9f721f2eda8000",
       "output": "9dcbc69ad02993c7"
@@ -116005,6 +116033,10 @@
     "evals.dialog.problems.pages": {
       "source": "a978ab46537a8105",
       "output": "4dfbb29e87b048d2"
+    },
+    "evals.dialog.problems.pattern": {
+      "source": "1b827a49a47822f5",
+      "output": "f003ca5827f792fd"
     },
     "evals.dialog.problems.prompt": {
       "source": "98271070c028f9cb",
@@ -148756,6 +148788,10 @@
       "source": "7507881b0c8f342e",
       "output": "1ab7b2e14d7638d4"
     },
+    "errors.codes.eval_pattern_unsupported": {
+      "source": "6c8e6f525044df1a",
+      "output": "c8480d8da12c01d8"
+    },
     "errors.codes.eval_run_too_large": {
       "source": "8f9f721f2eda8000",
       "output": "92b378880996ca88"
@@ -149631,6 +149667,10 @@
     "evals.dialog.problems.pages": {
       "source": "a978ab46537a8105",
       "output": "5742ffbd530ab1d1"
+    },
+    "evals.dialog.problems.pattern": {
+      "source": "1b827a49a47822f5",
+      "output": "83187f6bed96c633"
     },
     "evals.dialog.problems.prompt": {
       "source": "98271070c028f9cb",
@@ -182382,6 +182422,10 @@
       "source": "7507881b0c8f342e",
       "output": "0e161af9a969af29"
     },
+    "errors.codes.eval_pattern_unsupported": {
+      "source": "6c8e6f525044df1a",
+      "output": "92782d5ded3fc01b"
+    },
     "errors.codes.eval_run_too_large": {
       "source": "8f9f721f2eda8000",
       "output": "b276a9155cf73997"
@@ -183257,6 +183301,10 @@
     "evals.dialog.problems.pages": {
       "source": "a978ab46537a8105",
       "output": "ee8860b806bea120"
+    },
+    "evals.dialog.problems.pattern": {
+      "source": "1b827a49a47822f5",
+      "output": "16ab54c84464384a"
     },
     "evals.dialog.problems.prompt": {
       "source": "98271070c028f9cb",
@@ -216008,6 +216056,10 @@
       "source": "7507881b0c8f342e",
       "output": "dcd9aa0d47b36918"
     },
+    "errors.codes.eval_pattern_unsupported": {
+      "source": "6c8e6f525044df1a",
+      "output": "f2223e992bbe4382"
+    },
     "errors.codes.eval_run_too_large": {
       "source": "8f9f721f2eda8000",
       "output": "ce2c9429ac3fc4d9"
@@ -216883,6 +216935,10 @@
     "evals.dialog.problems.pages": {
       "source": "a978ab46537a8105",
       "output": "f33938cc19ae39c1"
+    },
+    "evals.dialog.problems.pattern": {
+      "source": "1b827a49a47822f5",
+      "output": "21d9eca08942cd15"
     },
     "evals.dialog.problems.prompt": {
       "source": "98271070c028f9cb",

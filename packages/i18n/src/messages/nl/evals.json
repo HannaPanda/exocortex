@@ -107,6 +107,7 @@
       "prompt": "De case heeft een taak nodig.",
       "pages": "Elke eigen pagina heeft een unieke sleutel en een titel nodig.",
       "checks": "Een controle is onvolledig, dubbel of past niet bij de modus.",
+      "pattern": "Een patroon werkt zo niet: backreferences en lookarounds worden niet ondersteund, en een patroon mag niet te diep genest zijn.",
       "limits": "Budget, toolrondes en looptijd moeten getallen zijn."
     },
     "expectedLabel": "Wat een goed resultaat is",

@@ -17,6 +17,7 @@
     "test:integration": "vitest run --passWithNoTests integration.test"
   },
   "dependencies": {
+    "re2js": "2.11.0",
     "zod": "4.6.7"
   },
   "devDependencies": {

@@ -363,3 +363,28 @@ rules:
     metadata:
       category: security
       cwe: 'CWE-250: Execution with Unnecessary Privileges'
+
+  # --- A pattern from input runs in linear time --------------------------------
+  - id: exo-regexp-not-linear
+    severity: WARNING
+    languages: [typescript, javascript]
+    message: >-
+      A regular expression is built at run time from a value that is not a
+      constant. A pattern somebody wrote goes through compileLinearPattern
+      (packages/contracts/src/linear-pattern.ts), which runs it in linear time
+      within a work budget; anything else built here is entered in the
+      baseline with the reason its source cannot carry pattern syntax.
+    paths:
+      include: ['apps/**', 'packages/**']
+      exclude: ['packages/contracts/src/linear-pattern.ts']
+    patterns:
+      - pattern-either:
+          - pattern: new RegExp($SOURCE, ...)
+          - pattern: RegExp($SOURCE, ...)
+      - pattern-not: new RegExp("...", ...)
+      - pattern-not: RegExp("...", ...)
+      - pattern-not: new RegExp(/.../, ...)
+      - pattern-not: RegExp(/.../, ...)
+    metadata:
+      category: security
+      cwe: 'CWE-1333: Inefficient Regular Expression Complexity'

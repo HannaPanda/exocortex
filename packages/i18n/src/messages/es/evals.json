@@ -107,6 +107,7 @@
       "prompt": "El caso necesita una tarea.",
       "pages": "Cada página propia necesita una clave única y un título.",
       "checks": "Una comprobación está incompleta, duplicada o no coincide con el modo.",
+      "pattern": "Un patrón no es válido: no se admiten referencias hacia atrás (backreferences) ni aserciones de entorno (lookaround), y el patrón no puede tener un anidamiento excesivo.",
       "limits": "El presupuesto, las rondas de herramientas y el tiempo de ejecución deben ser números."
     },
     "expectedLabel": "Qué es un buen resultado",

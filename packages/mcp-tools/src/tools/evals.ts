@@ -44,7 +44,8 @@ const CASE_HELP =
   'agentProfileId, toolDomains, budgetMicroUsd, maxToolIterations, maxRunSeconds, suite ' +
   '(z. B. regression), expectedOutcome (für die Prüfung in Worten). invariants und criteria ' +
   'sind Listen von Prüfungen mit id und kind: answer_contains/answer_excludes (text), ' +
-  'answer_matches (pattern, flags, min, max), tool_called (tool, min, max), tool_not_called ' +
+  'answer_matches (pattern in RE2-Syntax ohne Rückbezüge und Lookaround, flags aus i/m/s, ' +
+  'min, max), tool_called (tool, min, max), tool_not_called ' +
   '(tool), max_tool_calls (max), max_failed_tool_calls (max), max_cost (maxMicroUsd), ' +
   'max_duration (maxSeconds), no_changes, page_contains/page_excludes (page = Fixture-Schlüssel, ' +
   'text), pages_created (min, max), proposed_changes (min, max), manual (text, entscheidet ein ' +

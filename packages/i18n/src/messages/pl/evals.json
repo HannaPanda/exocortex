@@ -107,6 +107,7 @@
       "prompt": "Przypadek musi mieć zadanie.",
       "pages": "Każda własna strona musi mieć unikalny klucz i tytuł.",
       "checks": "Jedno ze sprawdzeń jest niekompletne, zduplikowane lub niezgodne z trybem.",
+      "pattern": "Wzorzec jest niepoprawny: odwołania wsteczne i asercje (lookaround) nie są obsługiwane, a wzorzec nie może być zbyt głęboko zagnieżdżony.",
       "limits": "Budżet, rundy narzędzi i czas działania muszą być liczbami."
     },
     "expectedLabel": "Co oznacza dobry wynik",

@@ -70,6 +70,15 @@ an attempt, which is one ordinary run of the built-in AI.
 - **An eval proposal never reaches a page.** `ChangesetsService.submit` raises
   nothing for one and `apply` refuses it (`eval_changeset_not_appliable`); the
   settlement rejects what was handed in and deletes drafts.
+- **A pattern runs in linear time or not at all.** `answer_matches` is
+  compiled by `compileLinearPattern` (`packages/contracts/src/linear-pattern.ts`,
+  RE2 through re2js), never by the platform's `RegExp`. Lookaround,
+  backreferences and a program over `LINEAR_PATTERN_MAX_SIZE` instructions
+  are refused when the case is saved (`eval_pattern_unsupported`), a count
+  reads no more of the answer than `LINEAR_PATTERN_WORK_BUDGET` allows for
+  the pattern's size, and a stored pattern that no longer compiles fails its
+  check. The Semgrep rule `exo-regexp-not-linear` reports a pattern built at
+  run time anywhere else.
 - **The outcome is the checks', the verdict the person's.** A review never
   overwrites `outcome`; only its answers to `manual` checks recompute it.
 

@@ -123,6 +123,7 @@
     "agent_profile_invalid": "El perfil indica algo que no existe aquí: una página de reglas fuera del espacio de trabajo o un modelo que no está habilitado.",
     "eval_case_name_taken": "Ya existe un caso de evaluación con este nombre en este espacio de trabajo.",
     "eval_case_invalid": "El caso de evaluación es incoherente: falta una página de inicio o un perfil, o una comprobación no coincide con el modo seleccionado.",
+    "eval_pattern_unsupported": "Un patrón de una prueba no es válido aquí: no se admiten referencias hacia atrás ni lookarounds, y el patrón no puede estar demasiado anidado. Simplifícalo o prueba con «La respuesta contiene».",
     "eval_run_too_large": "Serían demasiados intentos para una ejecución de evaluación. Elige menos casos, variantes o repeticiones.",
     "eval_changeset_not_appliable": "Esta propuesta proviene de un intento de evaluación y nunca se aplicará.",
     "eval_attempt_not_finished": "El intento sigue en curso. Podrás evaluarlo en cuanto termine.",

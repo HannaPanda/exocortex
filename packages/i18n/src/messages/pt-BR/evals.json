@@ -107,6 +107,7 @@
       "prompt": "O caso precisa de uma tarefa.",
       "pages": "Cada página personalizada precisa de uma chave exclusiva e de um título.",
       "checks": "Uma verificação está incompleta, duplicada ou não é compatível com o modo.",
+      "pattern": "Um padrão não pode ser assim: referências anteriores e lookaround não são suportados, e um padrão não pode ser muito aninhado.",
       "limits": "Orçamento, rodadas de ferramentas e tempo de execução devem ser números."
     },
     "expectedLabel": "O que constitui um bom resultado",

@@ -56,6 +56,7 @@ export * from './invitations';
 export * from './jobs';
 export * from './knowledge-map';
 export * from './large-uploads';
+export * from './linear-pattern';
 export * from './locale';
 export * from './lucide-icon-names';
 export * from './mail';

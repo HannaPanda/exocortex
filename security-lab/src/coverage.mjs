@@ -205,6 +205,12 @@ export const STATIC_COVERAGE = [
     title: 'The Docker socket only in the container broker (ADR-081)',
     complements: ['packages/sandbox/src/broker.test.ts'],
   },
+  {
+    id: 'exo-regexp-not-linear',
+    tool: 'semgrep',
+    title: 'A pattern built at run time goes through the linear-time helper',
+    complements: ['packages/contracts/src/linear-pattern.test.ts'],
+  },
   ...[
     ['EXO-COMPOSE-001', 'No privileged container'],
     ['EXO-COMPOSE-002', 'No Docker or containerd socket in a compose service'],

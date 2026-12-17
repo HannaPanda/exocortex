@@ -107,6 +107,7 @@
       "prompt": "Der Fall braucht eine Aufgabe.",
       "pages": "Jede eigene Seite braucht einen eindeutigen Schlüssel und einen Titel.",
       "checks": "Eine Prüfung ist unvollständig, doppelt oder passt nicht zum Modus.",
+      "pattern": "Ein Muster geht so nicht: Rückbezüge und Lookaround werden nicht unterstützt, und ein Muster darf nicht zu verschachtelt sein.",
       "limits": "Budget, Werkzeugrunden und Laufzeit müssen Zahlen sein."
     },
     "expectedLabel": "Was ein gutes Ergebnis ist",

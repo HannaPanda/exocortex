@@ -1,4 +1,5 @@
 import {
+  compileLinearPattern,
   type EvalAssertion,
   type EvalAssertionResult,
   type EvalAttemptMetrics,
@@ -14,7 +15,11 @@ import { parseEvents, type RunEventRow } from '../ai/run-inspection';
  * here, where a test can reach it without a database.
  */
 
-/** Characters of an answer a pattern is run against; a bound on the work a pattern can cause. */
+/**
+ * Characters of an answer a pattern is run against. The pattern runs in
+ * linear time and a large one reads fewer (`@exocortex/contracts`,
+ * `linear-pattern.ts`), so the work one check can cause is bounded.
+ */
 const MAX_MATCHED_CHARS = 200_000;
 
 /** What an attempt left behind, as the checks read it. */
@@ -35,14 +40,10 @@ function includes(haystack: string, needle: string, caseSensitive: boolean): boo
   return haystack.toLocaleLowerCase('de').includes(needle.toLocaleLowerCase('de'));
 }
 
-function countMatches(text: string, pattern: string, flags: string): number {
-  const expression = new RegExp(pattern, `${flags}g`);
-  let count = 0;
-  for (const match of text.slice(0, MAX_MATCHED_CHARS).matchAll(expression)) {
-    // An empty match would count every position; it says nothing.
-    if (match[0].length > 0) count += 1;
-  }
-  return count;
+/** Non-empty matches, or null for a pattern that no longer compiles within the bounds. */
+function countMatches(text: string, pattern: string, flags: string): number | null {
+  const compiled = compileLinearPattern(pattern, flags);
+  return compiled.ok ? compiled.pattern.count(text, MAX_MATCHED_CHARS) : null;
 }
 
 function within(value: number, min: number, max: number | null): boolean {
@@ -81,6 +82,8 @@ const DECIDERS: { [K in EvalAssertion['kind']]: Decider<K> } = {
   }),
   answer_matches: (assertion, facts) => {
     const count = countMatches(facts.answer, assertion.pattern, assertion.flags);
+    // A pattern saved before the linear syntax that it cannot express fails, never passes.
+    if (count === null) return { passed: false, actual: null };
     return { passed: within(count, assertion.min, assertion.max), actual: count };
   },
   tool_called: (assertion, facts) => {

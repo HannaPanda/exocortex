@@ -68,6 +68,23 @@ describe('evaluateAssertions (issue #146)', () => {
     expect(decided({ ...steps, max: 2 })).toMatchObject({ passed: false, actual: 3 });
   });
 
+  it('counts a pattern over a long answer within a fixed amount of work', () => {
+    const answer = `${'a'.repeat(100_000)}!`;
+    const started = performance.now();
+    const result = decided(
+      { id: 'n', kind: 'answer_matches', pattern: '(a+)+$', min: 0 },
+      { answer },
+    );
+    expect(performance.now() - started).toBeLessThan(200);
+    expect(result).toMatchObject({ passed: true, actual: 0 });
+  });
+
+  it('fails a stored pattern the linear syntax cannot express', () => {
+    expect(
+      decided({ id: 'n', kind: 'answer_matches', pattern: '(\\w+) \\1', min: 0 }),
+    ).toMatchObject({ passed: false, actual: null });
+  });
+
   it('reads the tools the run called', () => {
     expect(decided({ id: 't', kind: 'tool_called', tool: 'exo_search', min: 2 }).passed).toBe(true);
     expect(decided({ id: 't', kind: 'tool_not_called', tool: 'exo_page_write' }).passed).toBe(true);

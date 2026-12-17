@@ -1019,10 +1019,11 @@ names the tests that cover them meanwhile, and the report prints both.
 
 **Static checks (stage 2).** `pnpm security-lab:static` runs Semgrep and
 Trivy as pinned containers without a network, outside the running lab.
-Semgrep applies twelve rules for eXocortex's own invariants (database access
-in its package, parameterised SQL, the address check before a fetch, no
-markup into the DOM without a sanitizer, no credential in a log call, every
-route past the session guard named, the Docker socket only in the broker)
+Semgrep applies thirteen rules for eXocortex's own invariants (database
+access in its package, parameterised SQL, the address check before a fetch,
+no markup into the DOM without a sanitizer, no credential in a log call,
+every route past the session guard named, the Docker socket only in the
+broker, a pattern built at run time only through the linear-time helper)
 and the public JavaScript and TypeScript security rules of `opengrep-rules`
 at a pinned commit. Trivy scans the Python requirements of the stealth fetch
 service, the Dockerfiles, the compose files and the systemd units (thirteen

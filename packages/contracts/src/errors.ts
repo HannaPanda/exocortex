@@ -290,6 +290,11 @@ export const API_ERROR_CODES = [
    * check on a fixture page the case does not bring.
    */
   'eval_case_invalid',
+  /**
+   * An answer pattern of an eval check is not in the linear-time syntax
+   * (lookaround, backreferences) or compiles to a program over the size bound.
+   */
+  'eval_pattern_unsupported',
   /** Cases times variants times repetitions is more attempts than one eval run may start. */
   'eval_run_too_large',
   /** A proposal made by an eval attempt is evidence and is never applied (issue #146). */
@@ -681,6 +686,7 @@ export const API_ERROR_STATUS: Record<ApiErrorCode, number> = {
   agent_profile_invalid: 400,
   eval_case_name_taken: 409,
   eval_case_invalid: 422,
+  eval_pattern_unsupported: 422,
   eval_run_too_large: 422,
   eval_changeset_not_appliable: 409,
   eval_attempt_not_finished: 409,

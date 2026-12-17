@@ -4,6 +4,7 @@ import { assertPolicy, canManageWorkItems, WorkspaceAccessService } from '@exoco
 import {
   aiMessageSchema,
   assertionsProblem,
+  evalPatternProblem,
   type CreateEvalCaseRequest,
   createEvalCaseRequestSchema,
   type DeleteEvalResponse,
@@ -431,6 +432,13 @@ export class EvalCasesService {
         assertions: [...request.invariants, ...request.criteria],
       });
     if (problem !== null) throw new AppError('eval_case_invalid', problem);
+    const pattern = evalPatternProblem([...request.invariants, ...request.criteria]);
+    if (pattern !== null) {
+      throw new AppError(
+        'eval_pattern_unsupported',
+        `The pattern of the check "${pattern.id}" is not supported (${pattern.problem})`,
+      );
+    }
   }
 
   /** The columns a request sets; absent leaves a column alone, null clears it. */

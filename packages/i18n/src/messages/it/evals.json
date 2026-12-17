@@ -107,6 +107,7 @@
       "prompt": "Il caso richiede un’istruzione.",
       "pages": "Ogni pagina personalizzata richiede una chiave univoca e un titolo.",
       "checks": "Un controllo è incompleto, duplicato o incompatibile con la modalità.",
+      "pattern": "Un pattern non è valido: i backreference e i lookaround non sono supportati, e il pattern non può essere troppo annidato.",
       "limits": "Budget, cicli di strumenti e tempo di esecuzione devono essere numeri."
     },
     "expectedLabel": "Cosa costituisce un buon risultato",

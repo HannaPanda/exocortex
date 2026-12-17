@@ -162,3 +162,18 @@ function docker() {
   t('docker');
   return socket;
 }
+
+// --- exo-regexp-not-linear ------------------------------------------------------
+function patterns(input: { pattern: string; flags: string }, word: string) {
+  // ruleid: exo-regexp-not-linear
+  const fromInput = new RegExp(input.pattern, input.flags);
+  // ruleid: exo-regexp-not-linear
+  const built = RegExp(`^${word}$`);
+  // ok: exo-regexp-not-linear
+  const literal = new RegExp('^\\d+$', 'g');
+  // ok: exo-regexp-not-linear
+  const copied = new RegExp(/^\s+/, 'g');
+  // ok: exo-regexp-not-linear
+  const linear = compileLinearPattern(input.pattern, input.flags);
+  return [fromInput, built, literal, copied, linear];
+}

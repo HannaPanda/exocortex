@@ -4,6 +4,7 @@ import {
   assertionsProblem,
   createEvalCaseRequestSchema,
   evalAssertionSchema,
+  evalPatternProblem,
   evalFixtureSchema,
   evalReplayWriteMode,
   evalSuiteFileSchema,
@@ -56,7 +57,7 @@ describe('assertionsProblem', () => {
     ).toMatch(/fixture mode/);
   });
 
-  it('refuses a page the fixture does not bring, a duplicate id and a broken pattern', () => {
+  it('refuses a page the fixture does not bring and a duplicate id', () => {
     expect(
       assertionsProblem({
         replayMode: 'fixture',
@@ -74,13 +75,19 @@ describe('assertionsProblem', () => {
         ],
       }),
     ).toMatch(/duplicate/);
+  });
+
+  it('names the first answer pattern that would be refused', () => {
     expect(
-      assertionsProblem({
-        replayMode: 'read_only',
-        fixture: null,
-        assertions: [parse({ id: 'r', kind: 'answer_matches', pattern: '(' })],
-      }),
-    ).toMatch(/compile/);
+      evalPatternProblem([
+        parse({ id: 'ok', kind: 'answer_matches', pattern: '\\d+' }),
+        parse({ id: 'r', kind: 'answer_matches', pattern: '(' }),
+        parse({ id: 's', kind: 'answer_matches', pattern: 'a(?=b)' }),
+      ]),
+    ).toEqual({ id: 'r', problem: 'unsupported' });
+    expect(evalPatternProblem([parse({ id: 'ok', kind: 'answer_matches', pattern: 'x' })])).toBe(
+      null,
+    );
   });
 
   it('refuses max below min', () => {

@@ -123,6 +123,7 @@
     "agent_profile_invalid": "Profil wskazuje na coś, czego tutaj nie ma: stronę reguł spoza obszaru roboczego lub model, który nie jest odblokowany.",
     "eval_case_name_taken": "Przypadek ewaluacji o tej nazwie już istnieje w tym obszarze roboczym.",
     "eval_case_invalid": "Przypadek ewaluacji jest niepoprawny: brakuje strony początkowej lub profilu albo test nie pasuje do wybranego trybu.",
+    "eval_pattern_unsupported": "Wzorzec testu nie zadziała tutaj: odwołania wsteczne i asercje lookaround nie są obsługiwane, a wzorzec nie może być zbyt zagnieżdżony. Uprość go lub sprawdź za pomocą „Odpowiedź zawiera”.",
     "eval_run_too_large": "Zbyt wiele prób jak na jeden przebieg ewaluacji. Wybierz mniej przypadków, wariantów lub powtórzeń.",
     "eval_changeset_not_appliable": "Ta propozycja pochodzi z próby ewaluacji i nigdy nie zostanie zastosowana.",
     "eval_attempt_not_finished": "Próba wciąż trwa. Będzie można ją ocenić, gdy się zakończy.",

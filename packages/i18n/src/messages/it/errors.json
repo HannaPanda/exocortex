@@ -123,6 +123,7 @@
     "agent_profile_invalid": "Il profilo fa riferimento a qualcosa che qui non esiste: una pagina di regole esterna all’area di lavoro o un modello non abilitato.",
     "eval_case_name_taken": "Esiste già un caso di eval con questo nome in questa area di lavoro.",
     "eval_case_invalid": "Il caso di eval non è coerente: manca una pagina iniziale o un profilo, oppure una verifica non corrisponde alla modalità selezionata.",
+    "eval_pattern_unsupported": "Un pattern di una verifica non è valido qui: i backreference e i lookaround non sono supportati, e il pattern non può essere troppo annidato. Semplificalo o usa la verifica «La risposta contiene».",
     "eval_run_too_large": "I tentativi sarebbero troppi per un’esecuzione di eval. Riduci il numero di casi, varianti o ripetizioni.",
     "eval_changeset_not_appliable": "Questa proposta proviene da un tentativo di eval e non viene mai applicata.",
     "eval_attempt_not_finished": "Il tentativo è ancora in corso. Potrai valutarlo non appena sarà terminato.",

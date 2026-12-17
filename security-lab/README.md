@@ -191,14 +191,16 @@ needs no `up`. The reports land in `security-lab/reports/static/`:
 reads `apps/`, `packages/`, `scripts/` and `security-lab/`, mounted read-only
 and in parts, tests and fixtures excluded, with two rule sets:
 
-- `semgrep/rules/exocortex.yml`: twelve rules for eXocortex's own invariants
+- `semgrep/rules/exocortex.yml`: thirteen rules for eXocortex's own invariants
   (Prisma only in `packages/database`, `@exocortex/database` only in the
   server processes, no interpolated raw SQL, every `Prisma.raw` fragment from
   a closed list, no request address fetched past the address check, every
   computed server-side fetch accounted for, no markup into the DOM without a
   sanitizer, no credential in a log call, every `@Public()` route and every
   route past the guards named, controllers only in the API, the Docker socket
-  only in `packages/sandbox`). `src/coverage.mjs` (`STATIC_COVERAGE`) says
+  only in `packages/sandbox`, no pattern built at run time outside the
+  linear-time helper in `packages/contracts/src/linear-pattern.ts`).
+  `src/coverage.mjs` (`STATIC_COVERAGE`) says
   which gate or test each one complements. Each rule has fixtures in
   `semgrep/tests/` (`*.fixture`, so tsc and the linters leave the deliberately
   wrong code alone); `semgrep --test` runs them before every scan, and a rule

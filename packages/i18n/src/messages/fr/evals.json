@@ -107,6 +107,7 @@
       "prompt": "Le cas a besoin d’une tâche.",
       "pages": "Chaque page personnalisée a besoin d’une clé unique et d’un titre.",
       "checks": "Une vérification est incomplète, en double ou incompatible avec le mode.",
+      "pattern": "Un motif ne fonctionne pas ainsi : les rétro-références et le lookaround ne sont pas pris en charge, et un motif ne doit pas être trop imbriqué.",
       "limits": "Le budget, les tours d’outils et la durée d’exécution doivent être des nombres."
     },
     "expectedLabel": "Ce qui constitue un bon résultat",

@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { toolDomainSchema } from './agent-profiles';
 import { aiReasoningLevelSchema } from './ai-models';
 import { type AiWriteMode } from './ai-trust';
+import { firstPatternProblem, LINEAR_PATTERN_MAX_CHARS } from './linear-pattern';
 import { idSchema, isoDateTimeSchema } from './primitives';
 import { providerRoutingOverrideSchema } from './provider-routing';
 
@@ -46,7 +47,7 @@ export const EVAL_LIMITS = {
   expectedOutcomeMaxChars: 4_000,
   maxAssertions: 30,
   assertionTextMaxChars: 500,
-  patternMaxChars: 200,
+  patternMaxChars: LINEAR_PATTERN_MAX_CHARS,
   maxFixturePages: 20,
   fixtureMarkdownMaxChars: 100_000,
   fixtureTotalMaxChars: 300_000,
@@ -246,13 +247,6 @@ export function assertionsProblem(input: {
     ) {
       return `the check "${assertion.id}" names the page "${assertion.page}", which the fixture does not have`;
     }
-    if (assertion.kind === 'answer_matches') {
-      try {
-        new RegExp(assertion.pattern, assertion.flags);
-      } catch {
-        return `the check "${assertion.id}" has a pattern that does not compile`;
-      }
-    }
     if (
       'max' in assertion &&
       'min' in assertion &&
@@ -263,6 +257,11 @@ export function assertionsProblem(input: {
     }
   }
   return null;
+}
+
+/** The first answer pattern the linear syntax refuses (`./linear-pattern.ts`), or null. */
+export function evalPatternProblem(assertions: readonly EvalAssertion[]) {
+  return firstPatternProblem(assertions.flatMap((a) => (a.kind === 'answer_matches' ? [a] : [])));
 }
 
 const nameSchema = z.string().trim().min(1).max(EVAL_LIMITS.nameMaxChars);

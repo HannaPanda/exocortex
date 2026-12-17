@@ -1,5 +1,6 @@
 import {
   assertionsProblem,
+  evalPatternProblem,
   type CreateEvalCaseRequestInput,
   type EvalAssertion,
   evalAssertionSchema,
@@ -280,7 +281,7 @@ export function caseRequestOf(
   draft: CaseDraft,
 ):
   | { request: CreateEvalCaseRequestInput }
-  | { problem: 'name' | 'prompt' | 'pages' | 'checks' | 'limits' } {
+  | { problem: 'name' | 'prompt' | 'pages' | 'checks' | 'pattern' | 'limits' } {
   if (draft.name.trim().length === 0) return { problem: 'name' };
   if (draft.prompt.trim().length === 0) return { problem: 'prompt' };
   const fixture = fixtureOf(draft);
@@ -302,6 +303,7 @@ export function caseRequestOf(
   ) {
     return { problem: 'checks' };
   }
+  if (evalPatternProblem([...invariants, ...criteria]) !== null) return { problem: 'pattern' };
   if (!limitsComplete(draft)) return { problem: 'limits' };
   const iterations = draft.maxToolIterations.trim();
   const seconds = draft.maxRunSeconds.trim();

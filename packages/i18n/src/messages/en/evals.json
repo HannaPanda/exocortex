@@ -107,6 +107,7 @@
       "prompt": "The case needs a prompt.",
       "pages": "Each custom page needs a unique key and a title.",
       "checks": "A check is incomplete, duplicate, or doesn’t match the mode.",
+      "pattern": "A pattern won’t work like this: backreferences and lookaround are not supported, and a pattern must not be too deeply nested.",
       "limits": "Budget, tool iterations, and run time must be numbers."
     },
     "expectedLabel": "What a good outcome is",
