@@ -416,9 +416,13 @@ reachable from the same namespace; a private name, a loopback name, a literal
 private, loopback or IPv4-mapped address and a redirect into the private
 network are refused with nothing arriving; a `rebind` name is answered
 publicly to the check and privately to the socket, refused, and nothing
-arrives on the private address. Both of the server's fetch paths are asked:
-the URL upload (`attachments/from-url`, which the page cover uses too) and
-the link title (the guarded fetch).
+arrives on the private address. Three outgoing requests are asked: the URL
+upload (`attachments/from-url`, which the page cover uses too), the link
+title (the guarded fetch), and an automation's webhook (issue #63), which the
+worker sends: refused by the empty allowlist the deployment ships with, then,
+with the lab's zone allowed by the lab's admin, delivered to the public
+address and refused at the socket for a private name, refused when written
+for a literal private address, and never redirected.
 
 ## The container broker (#180, stage 3b)
 

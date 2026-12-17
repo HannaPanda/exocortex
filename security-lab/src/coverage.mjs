@@ -140,7 +140,8 @@ export const COVERAGE = [
   },
   {
     id: 'issue-178',
-    title: '#178: the address check holds across a DNS change, a redirect and every spelling',
+    title:
+      '#178 and webhooks: the address check holds across a DNS change, a redirect and every spelling',
     stage: 3,
     lab: ['ssrf.spec.ts'],
     elsewhere: [

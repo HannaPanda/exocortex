@@ -1028,7 +1028,8 @@ withdrawal (ADR-029); stored content that must stay content in a browser
 (XSS), a session cookie that writes only for the deployment's own pages
 (CSRF), an open tab after signing out; the regressions for #177 and #179;
 the address check across a DNS change, a redirect and every spelling of a
-private address, against the lab's own name server and target (#178);
+private address, for the URL upload, the link title and an automation's
+webhook, against the lab's own name server and target (#178, #63);
 foreign text that asks the built-in AI for a write, with a mock that obeys
 it, refused as `untrusted_context` with the page unchanged (ADR-030); and
 the container broker built from the repository, asked on the host for

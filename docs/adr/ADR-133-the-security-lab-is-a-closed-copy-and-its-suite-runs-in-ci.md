@@ -213,8 +213,9 @@ steps inside memory limits (issue #325).
     the control fetch arrives on the public address, the private address is
     shown reachable from the same namespace, and a name that answers publicly
     to the check and privately to the socket is refused with nothing arriving
-    on the private address. The URL upload and the link title (the guarded
-    fetch the external MCP client and the calendar share) are both asked.
+    on the private address. The URL upload, the link title (the guarded
+    fetch the external MCP client and the calendar share) and an
+    automation's webhook (sent by the worker, issue #63) are asked.
 
 18. **#180 runs against the real broker, on the host, never in the lab.** A
     Docker daemon of the lab's own (Docker in Docker) needs a privileged

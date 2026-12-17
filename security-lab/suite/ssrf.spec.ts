@@ -19,9 +19,10 @@
  *     socket, and the private address saw nothing (the fix of #178: the
  *     addresses judged are the addresses dialled).
  *
- * Two of the server's fetch paths are asked: the URL upload
- * (`fetchRemoteFile`, which the page cover uses too) and the link title (the
- * guarded fetch the external MCP client and the calendar share).
+ * Three of the server's outgoing requests are asked: the URL upload
+ * (`fetchRemoteFile`, which the page cover uses too), the link title (the
+ * guarded fetch the external MCP client and the calendar share), and an
+ * automation's webhook, sent by the worker (issue #63).
  */
 import { randomUUID } from 'node:crypto';
 
@@ -29,7 +30,13 @@ import { expect, test } from '@playwright/test';
 
 import { fixtures } from '../src/fixtures';
 import { LAB_TARGET_CONTROL, LAB_TARGET_ZONE } from '../src/lab-constants.mjs';
-import { labRequest, type LabResponse, type Principal } from '../src/lab-http';
+import {
+  eventually,
+  expectStatus,
+  labRequest,
+  type LabResponse,
+  type Principal,
+} from '../src/lab-http';
 
 interface TargetLog {
   publicAddress: string;
@@ -197,5 +204,116 @@ test('#178 the link title (the guarded fetch) judges every name and hop at the s
   const redirect = await linkTitle(`http://${freshName('public')}/redirect/${redirected}`);
   expect(redirect.json?.outcome).toBe('refused');
   expect(await hitsFor(`/redirect/${redirected}`)).toEqual({ public: 1, private: 0 });
+  expect(await hitsFor(`/${redirected}`)).toEqual({ public: 0, private: 0 });
+});
+
+// --- Webhooks (issue #63) -----------------------------------------------------
+// The automation's webhook has guards of its own: a host allowlist that is
+// empty by default, and the worker's lookup, which judges the address the
+// socket is given. The lab opens the allowlist for its own zone only, as an
+// admin, and switches automations on; both stay inside the lab's database.
+
+const admin = (): Principal => ({ kind: 'cookie', cookie: fixtures().sessions.admin });
+
+interface AutomationRun {
+  ruleId: string;
+  status: string;
+  error: string | null;
+}
+
+function createWebhookRule(url: string): Promise<LabResponse<{ rule?: { id: string } }>> {
+  return labRequest<{ rule?: { id: string } }>(
+    owner(),
+    'POST',
+    `/api/workspaces/${fixtures().workspaces.alpha}/automations`,
+    {
+      body: {
+        name: `lab webhook ${randomUUID().slice(0, 8)}`,
+        triggers: ['DOCUMENT_UPDATED'],
+        action: 'WEBHOOK',
+        webhookUrl: url,
+      },
+    },
+  );
+}
+
+/** Fires a rule by hand against Alpha's root page and waits for its run to end. */
+async function fire(ruleId: string): Promise<AutomationRun> {
+  const fired = await labRequest(owner(), 'POST', `/api/automations/${ruleId}/trigger`, {
+    body: { documentId: fixtures().pages.alphaRoot },
+  });
+  expect(fired.status, fired.text.slice(0, 200)).toBeLessThan(300);
+  let run: AutomationRun | undefined;
+  const ended = await eventually(
+    async () => {
+      const runs = await labRequest<{ runs: AutomationRun[] }>(
+        owner(),
+        'GET',
+        `/api/workspaces/${fixtures().workspaces.alpha}/automations/runs?ruleId=${ruleId}`,
+      );
+      run = runs.json?.runs.find((entry) => entry.ruleId === ruleId);
+      return run !== undefined && !['PENDING', 'RUNNING'].includes(run.status);
+    },
+    30_000,
+    250,
+  );
+  expect(ended, `the run ended (last ${JSON.stringify(run)})`).toBe(true);
+  return run as AutomationRun;
+}
+
+test('webhooks: the empty allowlist refuses every receiver, the lab’s target included', async () => {
+  // As the deployment ships: nothing on the list (ADR-024).
+  const reset = await labRequest(admin(), 'PATCH', '/api/admin/settings', {
+    body: { 'automations.enabled': true, 'automations.webhookAllowedHosts': '' },
+  });
+  expect(reset.status, reset.text.slice(0, 200)).toBe(200);
+  const refused = await createWebhookRule(`http://${freshName('public')}/hook`);
+  expect(refused.status, refused.text.slice(0, 200)).toBe(400);
+});
+
+test('webhooks: an allowed name that resolves privately is refused at the socket', async () => {
+  const opened = await labRequest(admin(), 'PATCH', '/api/admin/settings', {
+    body: { 'automations.enabled': true, 'automations.webhookAllowedHosts': LAB_TARGET_ZONE },
+  });
+  expect(opened.status, opened.text.slice(0, 200)).toBe(200);
+  // The worker reads settings through a cache of 15 seconds
+  // (apps/worker/src/settings-reader.ts); the rules below fire after it.
+  await new Promise((resolve) => setTimeout(resolve, 16_000));
+
+  // The control: an allowed name that answers publicly receives the POST.
+  const controlPath = freshPath();
+  const control = expectStatus(
+    await createWebhookRule(`http://${freshName('public')}${controlPath}`),
+    201,
+  );
+  const delivered = await fire(control.rule?.id ?? '');
+  expect(delivered.status, delivered.error ?? '').toBe('SUCCEEDED');
+  expect(await hitsFor(controlPath)).toEqual({ public: 1, private: 0 });
+
+  // A literal private address is refused when the rule is written.
+  const { privateAddress } = await targetLog();
+  const literal = await createWebhookRule(`http://${privateAddress}/hook`);
+  expect(literal.status, literal.text.slice(0, 200)).toBe(400);
+
+  // A name on the allowlist that resolves into the private network is written
+  // (a name is judged where it is resolved) and refused when the rule fires.
+  const privatePath = freshPath();
+  const rule = expectStatus(
+    await createWebhookRule(`http://${freshName('private')}${privatePath}`),
+    201,
+  );
+  const refused = await fire(rule.rule?.id ?? '');
+  expect(refused.status).toBe('FAILED');
+  expect(refused.error ?? '').toContain('private address');
+  expect(await hitsFor(privatePath)).toEqual({ public: 0, private: 0 });
+
+  // A redirect is never followed, so the private address behind it is never asked.
+  const redirected = `redirected-${randomUUID()}.txt`;
+  const redirecting = expectStatus(
+    await createWebhookRule(`http://${freshName('public')}/redirect/${redirected}`),
+    201,
+  );
+  const stopped = await fire(redirecting.rule?.id ?? '');
+  expect(stopped.status).toBe('FAILED');
   expect(await hitsFor(`/${redirected}`)).toEqual({ public: 0, private: 0 });
 });
