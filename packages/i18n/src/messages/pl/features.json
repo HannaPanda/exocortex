@@ -1696,7 +1696,7 @@
     "summary": "eXocortex może dać ci znać na twoich urządzeniach, gdy akurat nie patrzysz: tuż przed terminem, przy komentarzu na twojej stronie oraz gdy agent celowo wysyła ci powiadomienie. To, które urządzenie co odbiera, konfigurujesz osobno dla każdego z nich.",
     "details": {
       "p1": "W menu Ustawienia → Powiadomienia rejestrujesz urządzenie, przy którym akurat siedzisz. Przeglądarka zapyta raz o zgodę, a potem urządzenie pojawi się na liście. Każde urządzenie ma osobne przełączniki dla trzech typów, ponieważ telefon w kieszeni i komputer w pracy rzadko powinny odbierać to samo. Wiadomość testowa obok natychmiast pokazuje, czy wszystko dociera.",
-      "p2": "Te trzy typy to: tuż przed terminem z twojego kalendarza, komentarz na stronie twojego autorstwa lub odpowiedź w wątku, w którym już uczestniczysz, oraz wiadomości od agentów. To ostatnie jest właściwym powodem istnienia tej funkcji: długie zadanie dobiegło końca, coś poszło nie tak, pytanie blokuje dalszą pracę, a Hermes lub sesja Claude Code dociera do ciebie przez exo_push_send bezpośrednio na telefonie, zamiast zmuszać cię do ciągłego sprawdzania.",
+      "p2": "Trzy rodzaje to: krótko przed wydarzeniem z twojego kalendarza, komentarz na utworzonej przez ciebie stronie lub odpowiedź w wątku dyskusji, w którym już uczestniczysz, oraz wiadomości od agentów. To ostatnie jest głównym powodem istnienia tej funkcji: długie zadanie dobiegło końca, coś poszło nie tak, pytanie blokuje dalszą pracę – a Hermes lub sesja Claude Code dociera do ciebie przez exo_push_send bezpośrednio na telefon i na twój czat na Telegramie (jeśli został połączony), dzięki czemu nie musisz stale sprawdzać stanu ręcznie.",
       "p3": "Treść powiadomienia jest szyfrowana dla twojego urządzenia: usługa push pośrednicząca w transmisji, czyli Google, Mozilla lub Apple, przesyła kopertę, której nie może otworzyć. Dotknięcie powiadomienia otwiera daną stronę w już otwartym oknie, zamiast otwierać drugie.",
       "p4": "Na iPhonie i iPadzie powiadomienia działają tylko wtedy, gdy eXocortex jest zainstalowany przez „Do ekranu początkowego” – to ograniczenie przeglądarki Safari. Jeśli wyrejestrujesz urządzenie lub cofniesz uprawnienia w przeglądarce, powiadomienia natychmiast ustaną; urządzenie, którego usługa push już nie rozpoznaje, automatycznie znika z listy."
     },
@@ -2135,6 +2135,16 @@
     },
     "where": "Strg + K, „Wyślij wiadomość do członka” lub Ustawienia, Członkowie, przycisk „Wiadomość” obok danej osoby."
   },
+  "nachricht-an-dich-selbst": {
+    "title": "Wysyłanie wiadomości do siebie z agenta lub skryptu",
+    "summary": "Agent lub program, któremu przekazano token, może wysłać ci powiadomienie: na twoje urządzenia i na twój czat na Telegramie. Dla skryptów dostępny jest token z uprawnieniem wyłącznie do tego celu, na przykład dla skryptu monitorującego, który zgłasza niepowodzenie kopii zapasowej.",
+    "details": {
+      "p1": "Wiadomość trafia zawsze do ciebie, nigdy do kogoś innego: nie ma pola na wskazanie odbiorcy ani czatu. Przychodzi na każde urządzenie odbierające „Wiadomości od agentów” oraz na twój powiązany czat na Telegramie, o ile włączono tam „Wiadomości od agentów”. Obydwie opcje konfiguruje się w Ustawienia → Powiadomienia. Na Telegramie tekst wyświetla się jako zwykły tekst, bez formatowania, które ktoś mógłby przemycić.",
+      "p2": "Dla skryptu tworzy się w Ustawienia → Połączenia token z uprawnieniem „Tylko wiadomości do mnie”. Pozwala on dokładnie na jedną rzecz: POST na /api/me/notify z tytułem, tekstem do 2000 znaków i opcjonalnym linkiem do tej instalacji. Nie pozwala na odczyt, zapis ani MCP. Odpowiedź podaje liczbę doręczeń w toku dla każdego kanału; jeśli wszędzie jest zero, nikt nie nasłuchuje i skrypt może skorzystać z innej drogi.",
+      "p3": "Agenci używają do tego narzędzia exo_push_send, które teraz również dociera do wszystkich twoich kanałów. Aby zagubiony token nie stał się źródłem spamu: limit wynosi maksymalnie 30 wiadomości na godzinę dla jednego tokenu i 60 na godzinę łącznie dla ciebie."
+    },
+    "where": "Ustawienia, Połączenia, utwórz token z uprawnieniem „Tylko wiadomości do mnie”. Wybór kanałów odbioru znajduje się w Ustawienia, Powiadomienia."
+  },
   "selbststaendig-schreiben": {
     "title": "Samodzielne pisanie: sztuczna inteligencja może sama aktualizować określone strony po wyszukiwaniu w sieci",
     "summary": "W ramach zadania zatwierdzasz strony lub całe sekcje z podstronami, których treść wbudowana sztuczna inteligencja może samodzielnie modyfikować – nawet po przeczytaniu stron internetowych lub zewnętrznych dokumentów. W sekcji może także tworzyć nowe podstrony. Dzięki temu zadanie w stylu „sprawdź najnowsze modele i uzupełnij moją stronę” może zostać wykonane bez dodatkowych pytań. Wszystko inne AI jedynie proponuje, a żaden zewnętrzny tekst nie może rozszerzyć tego zatwierdzenia.",
@@ -2161,12 +2171,12 @@
   },
   "telegram-benachrichtigungen": {
     "title": "Powiadomienia na twoim czacie Telegrama",
-    "summary": "Gdy twój czat Telegrama jest powiązany, bot powiadomi cię tam, jeśli czeka na ciebie pytanie lub zatwierdzenie. Opcjonalnie także wtedy, gdy gotowa jest odpowiedź na czacie SI lub zbliża się termin wydarzenia. Każde powiadomienie zawiera tylko tytuł i link do przeglądarki.",
+    "summary": "Gdy twój czat na Telegramie jest połączony, bot powiadomi cię tam, jeśli czeka na ciebie pytanie lub zatwierdzenie albo gdy agent lub jeden z twoich skryptów celowo do ciebie napisze. Opcjonalnie także wtedy, gdy gotowa jest odpowiedź na czacie AI lub zbliża się termin z kalendarza. Każde powiadomienie zawiera tylko tytuł i link do otwarcia w przeglądarce.",
     "details": {
-      "p1": "W Ustawienia → Powiadomienia znajduje się osobna sekcja „Przez Telegram”. Domyślnie włączone są tylko pytania i prośby o zatwierdzenie, ponieważ zadanie, które czeka na ciebie, czeka właśnie na ciebie. Odpowiedzi na czacie SI oraz terminy włączasz samodzielnie; i tak docierają one do ciebie na twoich urządzeniach.",
+      "p1": "W sekcji Ustawienia → Powiadomienia znajduje się osobna część „Przez Telegram”. Domyślnie włączone są pytania i zatwierdzenia – ponieważ zadanie, które na ciebie czeka, czeka konkretnie na ciebie – oraz wiadomości od agentów, bo wysyła je tylko ten, komu samodzielnie nadano token. Odpowiedzi na czacie AI oraz terminy można włączyć wedle uznania; i tak docierają one już na twoje urządzenia.",
       "p2": "Powiadomienie jest krótkie: tytuł, na przykład nazwa czatu lub pytania, oraz link prowadzący do niego. Nigdy nie zawiera tekstu strony ani odpowiedzi, ponieważ serwery Telegrama mają do nich wgląd. W przypadku terminu podana jest godzina i miejsce, w przeciwnym razie przypomnienie byłoby bezużyteczne. Odpowiedzi i zatwierdzenia nadal dokonuje się w przeglądarce.",
       "p3": "Zanim bot cokolwiek wyśle, sprawdza raz jeszcze: czy twój czat jest nadal powiązany, czy twoje konto nie jest zablokowane, czy pytanie jest wciąż otwarte i czy nadal masz do niego dostęp? Jeśli nie, nic nie wyśle. Pytanie pochodzące z uruchomienia rozpoczętego przez ciebie na Telegramie znajduje się już w jego odpowiedzi i nie zostanie wysłane podwójnie.",
-      "p4": "Administratorzy mogą dodatkowo otrzymywać powiadomienia serwera na Telegramie: gdy CI na masterze jest czerwone lub znów zielone, a na życzenie także komunikaty operacyjne, które zazwyczaj przychodzą jako push. Agenci odczytują i ustawiają te przełączniki za pomocą exo_notification_preferences oraz exo_notification_preference_set; przełącznik Telegrama może jednak przestawić tylko sama osoba, nigdy uruchomienie wbudowanej SI."
+      "p4": "Administratorzy mogą dodatkowo otrzymywać na Telegramie komunikaty operacyjne, które w przeciwnym razie przychodzą jako push. Agenci odczytują i ustawiają te przełączniki za pomocą exo_notification_preferences oraz exo_notification_preference_set; przełącznik dotyczący Telegrama może zmienić wyłącznie sam użytkownik, nigdy automatyczny proces wbudowanej AI."
     },
     "where": "Ustawienia, Powiadomienia, sekcja „Przez Telegram”. Powiązanie konfiguruje się w Ustawienia, Telegram."
   }

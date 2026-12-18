@@ -39,7 +39,8 @@
       "read": "Read",
       "propose": "Propose",
       "write": "Write",
-      "admin": "Administration"
+      "admin": "Administration",
+      "notify": "Messages to me"
     },
     "noScopes": "None",
     "allPages": "all",
@@ -68,6 +69,10 @@
       "admin": {
         "label": "Full access",
         "hint": "Additionally administration and token administration."
+      },
+      "notify": {
+        "label": "Only messages to me",
+        "hint": "Can send you a message to your own channels—meaning your devices and your Telegram chat—and nothing else: no reading, no changes, no MCP. Intended for scripts, such as a backup watchdog or CI."
       }
     },
     "expiryLabel": "Expiration",
@@ -86,6 +91,7 @@
     "claudeCodeHeading": "Set up directly in Claude Code",
     "claudeCodeCopy": "Copy command for Claude Code",
     "otherClientsHint": "Commands for ChatGPT and Hermes are under “Set up”, with this token already inserted.",
+    "notifyOnlyHint": "This token can do only one thing: send you a message, via a POST to /api/me/notify with a title and text in the JSON. How a script does this is explained in the help under “Message to yourself”.",
     "closeReveal": "Got it, close",
     "revokeTitle": "Revoke token?",
     "revokeDescription": "“{name}” can no longer be used after this. This cannot be undone.",
@@ -166,7 +172,7 @@
       },
       "AGENT": {
         "label": "Messages from agents",
-        "description": "An agent gets in touch: a long run finished, something went wrong, a question is blocking."
+        "description": "An agent or a program you gave a token to is contacting you: a long run has finished, something went wrong, or a question is blocking progress."
       },
       "FAILURE": {
         "label": "Failed automations",
@@ -203,10 +209,6 @@
       "ATTENTION": {
         "label": "Questions and approvals",
         "description": "A question or approval is waiting for you, such as from an agent or a task. Mentions the title and how to get there; answered in the browser."
-      },
-      "HOST_ALERT": {
-        "label": "Server alerts (admins only)",
-        "description": "CI on master is red or green again, or a backup has failed. Comes from the server’s own scripts, not from a workspace."
       }
     }
   },

@@ -39,7 +39,8 @@
       "read": "Lectura",
       "propose": "Proponer",
       "write": "Escritura",
-      "admin": "Administración"
+      "admin": "Administración",
+      "notify": "Mensajes para mí"
     },
     "noScopes": "Ninguno",
     "allPages": "todas",
@@ -68,6 +69,10 @@
       "admin": {
         "label": "Acceso total",
         "hint": "Además, administración y administración de tokens."
+      },
+      "notify": {
+        "label": "Solo mensajes para mí",
+        "hint": "Puede enviarte un mensaje a tus propios canales, es decir, a tus dispositivos y a tu chat de Telegram, y nada más: no puede leer nada, no puede modificar nada, sin MCP. Pensado para scripts, como un monitor de copias de seguridad o de la CI."
       }
     },
     "expiryLabel": "Validez",
@@ -86,6 +91,7 @@
     "claudeCodeHeading": "Configurar directamente en Claude Code",
     "claudeCodeCopy": "Copiar comando para Claude Code",
     "otherClientsHint": "Los comandos para ChatGPT y Hermes están en «Configurar», ya con este token incluido.",
+    "notifyOnlyHint": "Este token solo puede hacer una cosa: enviarte un mensaje con un POST a /api/me/notify, con título y texto en el JSON. La ayuda explica cómo lo hace un script en «Mensaje para ti».",
     "closeReveal": "Entendido, cerrar",
     "revokeTitle": "¿Revocar token?",
     "revokeDescription": "«{name}» ya no se podrá utilizar después. Esta acción no se puede deshacer.",
@@ -166,7 +172,7 @@
       },
       "AGENT": {
         "label": "Mensajes de agentes",
-        "description": "Un agente se pone en contacto: una ejecución larga ha terminado, algo ha ido mal o una pregunta bloquea el progreso."
+        "description": "Un agente o un programa al que has dado un token se pone en contacto contigo: ha terminado una tarea larga, algo ha fallado o una pregunta lo está bloqueando."
       },
       "FAILURE": {
         "label": "Automatizaciones fallidas",
@@ -203,10 +209,6 @@
       "ATTENTION": {
         "label": "Consultas y aprobaciones",
         "description": "Tienes una consulta o aprobación pendiente, por ejemplo de un agente o de una tarea. Indica el título y cómo llegar; se responde en el navegador."
-      },
-      "HOST_ALERT": {
-        "label": "Avisos del servidor (solo admin)",
-        "description": "La CI en master está en rojo o vuelve a estar en verde, o ha fallado una copia de seguridad. Procede de los scripts del propio servidor, no de un espacio de trabajo."
       }
     }
   },

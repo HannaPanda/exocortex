@@ -33,11 +33,6 @@
       "approval": "Eine Freigabe wartet auf dich",
       "open": "Im Browser: {url}",
       "answerIn": "Beantworten im Browser: {url}"
-    },
-    "host": {
-      "ciRed": "Die CI auf master ist rot",
-      "ciGreen": "Die CI auf master ist wieder grün",
-      "backupFailed": "Ein Backup ist fehlgeschlagen"
     }
   }
 }

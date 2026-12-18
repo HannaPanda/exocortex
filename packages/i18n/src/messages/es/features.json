@@ -1696,7 +1696,7 @@
     "summary": "eXocortex puede avisarte en tus dispositivos cuando no estés mirando: poco antes de una cita, ante un comentario en tu página o cuando un agente decida notificarte expresamente. Puedes configurar por separado qué recibe cada dispositivo.",
     "details": {
       "p1": "En Ajustes → Notificaciones puedes registrar el dispositivo que estés usando en ese momento. El navegador te pedirá permiso una vez y, a partir de ahí, el dispositivo aparecerá en la lista. Cada dispositivo tiene sus propios interruptores para los tres tipos, ya que el móvil en el bolsillo y el ordenador del trabajo rara vez necesitan recibir lo mismo. Un mensaje de prueba al lado te muestra de inmediato si llegan bien.",
-      "p2": "Los tres tipos son: poco antes de una cita de tu calendario, un comentario en una página que hayas escrito (o una respuesta en un hilo en el que ya participes) y mensajes de agentes. Esto último es el verdadero motivo de esta función: finaliza una tarea larga, algo falla o una pregunta bloquea el avance, y Hermes o una sesión de Claude Code te contactan directamente al teléfono mediante exo_push_send, sin que tengas que ir a comprobarlo.",
+      "p2": "Los tres tipos son: poco antes de un evento de tu calendario, un comentario en una página que hayas escrito o una respuesta en un hilo de conversación en el que ya estés participando, y mensajes de agentes. Esto último es el motivo principal de la función: una ejecución larga ha terminado, algo ha fallado, una pregunta bloquea el progreso, y Hermes o una sesión de Claude Code se comunican contigo mediante exo_push_send directamente en el teléfono y en tu chat de Telegram, si lo has vinculado, en lugar de tener que ir a comprobarlo.",
       "p3": "El texto de la notificación viaja cifrado para tu dispositivo: el servicio push intermedio (Google, Mozilla o Apple) transporta un sobre que no puede abrir. Al pulsar sobre la notificación, se abre la página en cuestión en una ventana que ya esté abierta, en lugar de abrir una segunda.",
       "p4": "En iPhone y iPad, las notificaciones solo funcionan si eXocortex se ha instalado mediante «Añadir a la pantalla de inicio», debido a una limitación de Safari. Si das de baja un dispositivo o retiras el permiso en el navegador, dejará de recibirlas de inmediato; si el servicio push deja de reconocer un dispositivo, desaparecerá automáticamente de la lista."
     },
@@ -2135,6 +2135,16 @@
     },
     "where": "Strg + K, «Enviar mensaje a un miembro», o en Ajustes, Miembros, botón «Mensaje» junto a una persona."
   },
+  "nachricht-an-dich-selbst": {
+    "title": "Enviarte un mensaje a ti mismo, desde un agente o un script",
+    "summary": "Un agente o un programa al que hayas concedido un token puede avisarte: en tus dispositivos y en tu chat de Telegram. Para los scripts hay un token que solo tiene permiso para eso y nada más, por ejemplo para un monitor que avisa de que una copia de seguridad ha fallado.",
+    "details": {
+      "p1": "El mensaje siempre va dirigido a ti, nunca a otra persona: no hay ningún campo en el que se pueda indicar un destinatario o un chat. Llega a cualquier dispositivo que reciba «Mensajes de agentes», y a tu chat de Telegram vinculado mientras «Mensajes de agentes» esté activado allí. Ambas cosas se configuran en Ajustes → Notificaciones. En Telegram, el texto se muestra como texto sin formato, sin posibilidad de colar formato no deseado.",
+      "p2": "Para un script, crea un token en Ajustes → Conexiones con el permiso «Solo mensajes para mí». Solo puede hacer una cosa: POST a /api/me/notify con un título, un texto de hasta 2000 caracteres y, opcionalmente, un enlace a esta instalación. No puede leer, escribir ni usar MCP. La respuesta indica, para cada canal, cuántas entregas están en camino; si en todas aparece cero, nadie está escuchando y el script puede recurrir a otra vía.",
+      "p3": "Los agentes usan exo_push_send para esto, que ahora también llega a todos tus canales. Para evitar que un token perdido se convierta en un incordio: como máximo 30 mensajes por hora por token y 60 por hora para ti en total."
+    },
+    "where": "Ajustes, Conexiones, crear token con «Solo mensajes para mí». Qué canales lo reciben, en Ajustes, Notificaciones."
+  },
   "selbststaendig-schreiben": {
     "title": "Escribir de forma autónoma: la IA puede actualizar determinadas páginas por sí misma tras investigar en la web",
     "summary": "En una tarea puedes dar aprobación a páginas o secciones enteras con subpáginas para que la IA integrada modifique su texto por sí misma, incluso tras leer páginas web o documentos externos. En una sección también puede crear nuevas subpáginas. Así, una tarea como «investiga los modelos actuales y completa mi página sobre el tema» puede completarse sin hacer preguntas. Para todo lo demás, la IA solo hace sugerencias, y ningún texto externo puede ampliar la aprobación concedida.",
@@ -2161,12 +2171,12 @@
   },
   "telegram-benachrichtigungen": {
     "title": "Notificaciones en tu chat de Telegram",
-    "summary": "Si vinculas tu chat de Telegram, el bot te avisará allí cuando tengas una duda o una aprobación pendiente. Si quieres, también cuando termine una respuesta en el chat con IA o cuando se acerque un evento. Cada aviso solo incluye un título y el enlace al navegador.",
+    "summary": "Si tu chat de Telegram está vinculado, el bot te avisará allí cuando una consulta o aprobación esté esperándote o cuando un agente o uno de tus scripts te escriba a propósito. Si lo deseas, también cuando esté lista una respuesta en el chat de IA o cuando se acerque un evento. Cada aviso solo incluye un título y el enlace al navegador.",
     "details": {
-      "p1": "En Ajustes → Notificaciones hay una sección dedicada: «Por Telegram». De forma predeterminada solo vienen activadas las dudas y las aprobaciones, porque una tarea que te espera a ti no puede avanzar sin tu respuesta. Las respuestas del chat con IA y los eventos puedes añadirlos tú: de todos modos, ya te llegan a tus dispositivos.",
+      "p1": "En Ajustes → Notificaciones hay una sección propia llamada «Por Telegram». Vienen activadas de fábrica las consultas y aprobaciones, ya que una tarea pendiente te espera a ti en concreto, y los mensajes de agentes, pues solo los envía quien tú hayas autorizado con un token. Las respuestas en el chat de IA y los eventos los activas tú si quieres; ya te llegan a tus dispositivos de todos modos.",
       "p2": "El aviso es breve: un título (como el nombre del chat o de la consulta) y el enlace correspondiente. Nunca incluye el texto de una página ni de una respuesta, ya que los servidores de Telegram lo leen todo. En el caso de un evento se indican la hora y el lugar; de lo contrario, el recordatorio no serviría de nada. Las respuestas y las aprobaciones se siguen gestionando en el navegador.",
       "p3": "Antes de enviar nada, el bot hace una última comprobación: ¿sigue vinculado tu chat? ¿Tu cuenta no está bloqueada? ¿La duda sigue abierta y aún tienes permiso para verla? Si no es así, no envía nada. Si una pregunta surge de una ejecución iniciada por ti directamente desde Telegram, ya figurará en su respuesta y no te llegará por duplicado.",
-      "p4": "Quienes tengan permisos de administración pueden recibir además los avisos del servidor en Telegram: si la CI en master falla o vuelve a estar en verde y, opcionalmente, los avisos de operaciones que de otro modo llegarían como notificación push. Los agentes consultan y modifican estos ajustes con exo_notification_preferences y exo_notification_preference_set; sin embargo, solo la propia persona puede cambiar los interruptores de Telegram, nunca una ejecución de la IA integrada."
+      "p4": "Quienes administren el sistema pueden recibir además en Telegram los avisos de funcionamiento que de otro modo llegarían como notificaciones push. Los agentes leen y modifican los ajustes con exo_notification_preferences y exo_notification_preference_set; cambiar un interruptor de Telegram solo puede hacerlo la propia persona, nunca una ejecución de la IA integrada."
     },
     "where": "Ajustes, Notificaciones, sección «Por Telegram». La vinculación se realiza en Ajustes, Telegram."
   }

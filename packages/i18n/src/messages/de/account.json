@@ -39,7 +39,8 @@
       "read": "Lesen",
       "propose": "Vorschlagen",
       "write": "Schreiben",
-      "admin": "Administration"
+      "admin": "Administration",
+      "notify": "Nachrichten an mich"
     },
     "noScopes": "Keine",
     "allPages": "alle",
@@ -68,6 +69,10 @@
       "admin": {
         "label": "Voller Zugriff",
         "hint": "Zusätzlich Administration und Token-Verwaltung."
+      },
+      "notify": {
+        "label": "Nur Nachrichten an mich",
+        "hint": "Darf dir eine Nachricht auf deine eigenen Kanäle schicken, also auf deine Geräte und in deinen Telegram-Chat, und sonst nichts: nichts lesen, nichts ändern, kein MCP. Gedacht für Skripte, etwa einen Wächter für Backups oder die CI."
       }
     },
     "expiryLabel": "Gültigkeit",
@@ -86,6 +91,7 @@
     "claudeCodeHeading": "Direkt in Claude Code einrichten",
     "claudeCodeCopy": "Befehl für Claude Code kopieren",
     "otherClientsHint": "Befehle für ChatGPT und Hermes stehen unter „Einrichten“, mit diesem Token bereits eingesetzt.",
+    "notifyOnlyHint": "Dieses Token darf nur eines: dir eine Nachricht schicken, mit einem POST an /api/me/notify, Titel und Text im JSON. Wie ein Skript das macht, steht in der Hilfe unter „Nachricht an dich selbst“.",
     "closeReveal": "Verstanden, schließen",
     "revokeTitle": "Token zurückziehen?",
     "revokeDescription": "„{name}“ kann danach nicht mehr verwendet werden. Das lässt sich nicht rückgängig machen.",
@@ -166,7 +172,7 @@
       },
       "AGENT": {
         "label": "Nachrichten von Agenten",
-        "description": "Ein Agent meldet sich: ein langer Lauf ist fertig, etwas ist schiefgegangen, eine Frage blockiert."
+        "description": "Ein Agent oder ein Programm, dem du ein Token gegeben hast, meldet sich bei dir: ein langer Lauf ist fertig, etwas ist schiefgegangen, eine Frage blockiert."
       },
       "FAILURE": {
         "label": "Fehlgeschlagene Automationen",
@@ -203,10 +209,6 @@
       "ATTENTION": {
         "label": "Rückfragen und Freigaben",
         "description": "Eine Rückfrage oder Freigabe wartet auf dich, etwa von einem Agenten oder aus einem Auftrag. Nennt den Titel und den Weg dorthin; beantwortet wird im Browser."
-      },
-      "HOST_ALERT": {
-        "label": "Meldungen vom Server (nur Admins)",
-        "description": "Die CI auf master ist rot oder wieder grün, oder ein Backup ist fehlgeschlagen. Kommt von den Skripten des Servers selbst, nicht aus einem Arbeitsbereich."
       }
     }
   },

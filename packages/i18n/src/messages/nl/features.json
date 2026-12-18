@@ -1696,7 +1696,7 @@
     "summary": "eXocortex kan je op je apparaten een seintje geven wanneer je even niet oplet: vlak voor een afspraak, bij een reactie op je pagina, en wanneer een agent je bewust iets laat weten. Welk apparaat wat ontvangt, stel je per apparaat in.",
     "details": {
       "p1": "Onder Instellingen → Meldingen meld je het apparaat aan waar je nu op werkt. De browser vraagt eenmalig om toestemming, waarna het apparaat in de lijst staat. Elk apparaat heeft eigen schakelaars voor de drie soorten, want de telefoon in je zak en de computer op het werk hoeven zelden hetzelfde te horen. Een testbericht ernaast laat meteen zien of het aankomt.",
-      "p2": "De drie soorten zijn: vlak voor een afspraak uit je agenda, een reactie op een pagina die je hebt geschreven, of een antwoord in een gespreksdraad waarin je al meedoet, en berichten van agents. Dat laatste is de eigenlijke reden voor deze functie: een lange taak is klaar, er ging iets mis, een vraag blokkeert de voortgang, en Hermes of een Claude Code-sessie bereikt je via exo_push_send direct op je telefoon, zonder dat je zelf steeds hoeft te kijken.",
+      "p2": "De drie soorten zijn: kort voor een afspraak uit je agenda, een reactie op een pagina die jij hebt geschreven of een antwoord in een gespreksdraad waarin je al zit, en berichten van agenten. Dat laatste is de eigenlijke reden voor deze functie: een lange taak is klaar, er ging iets mis, een vraag blokkeert de voortgang, en Hermes of een Claude Code-sessie bereikt je via exo_push_send direct op je telefoon en in je Telegram-chat (als je die hebt gekoppeld), zonder dat je zelf hoeft te gaan kijken.",
       "p3": "De tekst van de melding is versleuteld voor jouw apparaat: de pushdienst ertussen, zoals Google, Mozilla of Apple, vervoert een envelop die hij niet kan openmaken. Aantikken opent de betreffende pagina in een al geopend venster in plaats van een tweede te openen.",
       "p4": "Op de iPhone en iPad zijn meldingen alleen beschikbaar als eXocortex via „Zet op beginscherm” is geïnstalleerd; dat is een beperking van Safari. Meld je een apparaat af of trek je de toestemming in de browser in, dan stopt het direct; een apparaat dat de pushdienst niet meer herkent, verdwijnt vanzelf uit de lijst."
     },
@@ -2135,6 +2135,16 @@
     },
     "where": "Strg + K, „Bericht naar een lid sturen”, of Instellingen, Leden, knop „Bericht” naast een persoon."
   },
+  "nachricht-an-dich-selbst": {
+    "title": "Jezelf een bericht sturen, vanuit een agent of een script",
+    "summary": "Een agent of programma waaraan je een token hebt gegeven, kan je een seintje geven: op je apparaten en in je Telegram-chat. Voor scripts is er een token dat alleen dat mag en verder niets, bijvoorbeeld voor een waakhond die meldt dat een back-up is mislukt.",
+    "details": {
+      "p1": "Het bericht gaat altijd naar jou, nooit naar iemand anders: er is geen veld waarin een ontvanger of chat kan staan. Het komt binnen op elk apparaat dat luistert naar „Berichten van agenten”, en in je gekoppelde Telegram-chat zolang „Berichten van agenten” daar aanstaat. Beide stel je in onder Instellingen → Meldingen. In Telegram verschijnt het bericht als platte tekst, zonder opmaak die iemand erin zou kunnen smokkelen.",
+      "p2": "Voor een script maak je onder Instellingen → Verbindingen een token aan met het recht „Alleen berichten aan mij”. Het mag precies één ding: een POST naar /api/me/notify met een titel, een tekst van maximaal 2000 tekens en optioneel een link binnen deze installatie. Lezen, schrijven of MCP kan het niet. Het antwoord vermeldt per kanaal hoeveel bezorgingen onderweg zijn; staat overal nul, dan luistert er niemand en kan het script op een andere manier uitwijken.",
+      "p3": "Agenten gebruiken hiervoor exo_push_send, dat nu eveneens al je kanalen bereikt. Om te voorkomen dat een verloren token een constante bel wordt: maximaal 30 berichten per uur per token en 60 per uur voor jou in totaal."
+    },
+    "where": "Instellingen, Verbindingen, token aanmaken met „Alleen berichten aan mij”. Welke kanalen ernaar luisteren, vind je onder Instellingen, Meldingen."
+  },
   "selbststaendig-schreiben": {
     "title": "Zelfstandig schrijven: de AI mag na een webresearch bepaalde pagina’s zelf bijwerken",
     "summary": "Bij een opdracht geef je pagina’s of hele gebieden met subpagina’s vrij waarvan de ingebouwde AI de tekst zelf mag aanpassen, ook nadat ze webpagina’s of externe documenten heeft gelezen. Binnen een gebied mag ze ook nieuwe subpagina’s aanmaken. Zo kan een opdracht als „doe onderzoek naar de huidige modellen en vul mijn pagina hierover aan” zonder tussenkomst worden voltooid. Al het overige stelt de AI alleen voor, en geen enkele externe tekst kan de goedkeuring uitbreiden.",
@@ -2161,12 +2171,12 @@
   },
   "telegram-benachrichtigungen": {
     "title": "Meldingen in je Telegram-chat",
-    "summary": "Als je Telegram-chat gekoppeld is, laat de bot het je daar weten wanneer er een vraag of goedkeuring op je wacht. Desgewenst ook wanneer een antwoord in de AI-chat klaar is of wanneer er een afspraak aankomt. Elk bericht bevat alleen een titel en de link naar de browser.",
+    "summary": "Als je Telegram-chat gekoppeld is, geeft de bot je daar een seintje wanneer een vraag of goedkeuring op je wacht, of wanneer een agent of een van je scripts je bewust een bericht stuurt. Naar wens ook wanneer een antwoord in de AI-chat klaar is of er een afspraak aankomt. Elk bericht bevat alleen een titel en de link naar de browser.",
     "details": {
-      "p1": "Onder Instellingen → Meldingen staat een eigen sectie „Via Telegram”. Standaard staan alleen vragen en goedkeuringen aan, want werk dat op jou wacht, wacht echt op jou. Antwoorden in de AI-chat en afspraken schakel je zelf bij; die bereiken je op je apparaten immers toch al.",
+      "p1": "Onder Instellingen → Meldingen vind je een eigen sectie „Via Telegram”. Standaard ingeschakeld zijn vragen en goedkeuringen (want werk dat op jou wacht, wacht specifiek op jou) en berichten van agenten (want die worden alleen verstuurd door wie jij zelf een token hebt gegeven). Antwoorden in de AI-chat en afspraken zet je zelf aan; die bereiken je op je apparaten sowieso al.",
       "p2": "Een melding is kort: een titel, zoals de naam van de chat of de vraag, en de link ernaartoe. Er staat nooit tekst van een pagina of antwoord in, want de servers van Telegram lezen mee. Bij een afspraak staan de tijd en locatie erbij, anders heb je niets aan de herinnering. Beantwoorden en goedkeuren doe je nog steeds in de browser.",
       "p3": "Voordat de bot iets verstuurt, controleert hij nogmaals: is je chat nog gekoppeld, is je account niet geblokkeerd, staat de vraag nog open en mag je hem nog zien? Zo niet, dan stuurt hij niets. Een vraag die voortkomt uit een run die je zelf via Telegram bent gestart, staat al in het antwoord daarvan en komt niet dubbel binnen.",
-      "p4": "Beheerders kunnen daarnaast servermeldingen in Telegram ontvangen: wanneer de CI op master rood of weer groen is, en desgewenst de operationele meldingen die anders als pushbericht binnenkomen. Agenten lezen en wijzigen de schakelaars met exo_notification_preferences en exo_notification_preference_set; een Telegram-schakelaar omzetten kan alleen de persoon zelf, nooit een run van de ingebouwde AI."
+      "p4": "Beheerders kunnen daarnaast de operationele meldingen in Telegram ontvangen die anders als pushmelding binnenkomen. Agenten lezen en wijzigen de schakelaars met exo_notification_preferences en exo_notification_preference_set; een Telegram-schakelaar omzetten kan alleen de persoon zelf, nooit een taak van de ingebouwde AI."
     },
     "where": "Instellingen, Meldingen, sectie „Via Telegram”. Koppelen doe je onder Instellingen, Telegram."
   }

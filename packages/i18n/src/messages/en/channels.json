@@ -33,11 +33,6 @@
       "approval": "An approval is waiting for you",
       "open": "In the browser: {url}",
       "answerIn": "Answer in the browser: {url}"
-    },
-    "host": {
-      "ciRed": "CI on master is red",
-      "ciGreen": "CI on master is green again",
-      "backupFailed": "A backup failed"
     }
   }
 }

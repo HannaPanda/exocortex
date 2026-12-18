@@ -39,7 +39,8 @@
       "read": "Lecture",
       "propose": "Proposer",
       "write": "Écriture",
-      "admin": "Administration"
+      "admin": "Administration",
+      "notify": "Messages pour moi"
     },
     "noScopes": "Aucun",
     "allPages": "toutes",
@@ -68,6 +69,10 @@
       "admin": {
         "label": "Accès complet",
         "hint": "En plus, administration générale et administration des jetons."
+      },
+      "notify": {
+        "label": "Uniquement les messages pour moi",
+        "hint": "Peut t’envoyer un message sur tes propres canaux (tes appareils et ton chat Telegram), et rien d’autre : aucune lecture, aucune modification, aucun MCP. Conçu pour les scripts, par exemple une surveillance de sauvegardes ou la CI."
       }
     },
     "expiryLabel": "Validité",
@@ -86,6 +91,7 @@
     "claudeCodeHeading": "Configurer directement dans Claude Code",
     "claudeCodeCopy": "Copier la commande pour Claude Code",
     "otherClientsHint": "Les commandes pour ChatGPT et Hermes figurent sous « Configurer », avec ce jeton déjà inséré.",
+    "notifyOnlyHint": "Ce jeton ne peut faire qu’une seule chose : t’envoyer un message via un POST sur /api/me/notify, avec titre et texte en JSON. Pour savoir comment un script procède, consulte l’aide sous « Message à toi-même ».",
     "closeReveal": "Compris, fermer",
     "revokeTitle": "Révoquer le jeton ?",
     "revokeDescription": "« {name} » ne pourra plus être utilisé ensuite. Cette action est irréversible.",
@@ -166,7 +172,7 @@
       },
       "AGENT": {
         "label": "Messages des agents",
-        "description": "Un agent se manifeste : une longue exécution est terminée, un problème est survenu ou une question bloque la suite."
+        "description": "Un agent ou un programme auquel tu as confié un jeton te contacte : une longue tâche est terminée, un problème est survenu, une question bloque l’avancement."
       },
       "FAILURE": {
         "label": "Automatisations en échec",
@@ -203,10 +209,6 @@
       "ATTENTION": {
         "label": "Questions et approbations",
         "description": "Une question ou une approbation t’attend, par exemple venant d’un agent ou d’une tâche. Indique le titre et l’accès direct ; la réponse se fait dans le navigateur."
-      },
-      "HOST_ALERT": {
-        "label": "Alertes du serveur (admins uniquement)",
-        "description": "L’intégration continue sur master est rouge ou redevenue verte, ou une sauvegarde a échoué. Provient des scripts du serveur lui-même, pas d’un espace de travail."
       }
     }
   },

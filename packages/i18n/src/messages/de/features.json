@@ -1696,7 +1696,7 @@
     "summary": "eXocortex kann dich auf deinen Geräten anstupsen, wenn gerade niemand hinschaut: kurz vor einem Termin, bei einem Kommentar an deiner Seite, und wenn ein Agent dir absichtlich Bescheid gibt. Welches Gerät was hört, stellst du pro Gerät ein.",
     "details": {
       "p1": "Unter Einstellungen → Benachrichtigungen meldest du das Gerät an, an dem du gerade sitzt. Der Browser fragt einmal um Erlaubnis, danach steht das Gerät in der Liste. Jedes Gerät hat eigene Schalter für die drei Arten, denn das Handy in der Tasche und der Rechner auf der Arbeit wollen selten dasselbe hören. Eine Testnachricht daneben zeigt sofort, ob es ankommt.",
-      "p2": "Die drei Arten sind: kurz vor einem Termin aus deinem Kalender, ein Kommentar an einer Seite, die du geschrieben hast, oder eine Antwort in einem Gesprächsfaden, in dem du schon steckst, und Nachrichten von Agenten. Das Letzte ist der eigentliche Grund für die Funktion: ein langer Lauf ist fertig, etwas ist schiefgegangen, eine Frage blockiert, und Hermes oder eine Claude-Code-Sitzung erreicht dich über exo_push_send direkt auf dem Telefon, statt dass du nachschauen musst.",
+      "p2": "Die drei Arten sind: kurz vor einem Termin aus deinem Kalender, ein Kommentar an einer Seite, die du geschrieben hast, oder eine Antwort in einem Gesprächsfaden, in dem du schon steckst, und Nachrichten von Agenten. Das Letzte ist der eigentliche Grund für die Funktion: ein langer Lauf ist fertig, etwas ist schiefgegangen, eine Frage blockiert, und Hermes oder eine Claude-Code-Sitzung erreicht dich über exo_push_send direkt auf dem Telefon, und in deinem Telegram-Chat, falls du einen verknüpft hast, statt dass du nachschauen musst.",
       "p3": "Der Text der Benachrichtigung ist an dein Gerät verschlüsselt: der Push-Dienst dazwischen, also Google, Mozilla oder Apple, transportiert einen Umschlag, den er nicht aufmachen kann. Antippen öffnet die Seite, um die es geht, in einem schon offenen Fenster, statt ein zweites aufzumachen.",
       "p4": "Auf dem iPhone und dem iPad gibt es Benachrichtigungen nur, wenn eXocortex über „Zum Home-Bildschirm“ installiert ist, das ist eine Einschränkung von Safari. Meldest du ein Gerät ab oder entziehst im Browser die Erlaubnis, hört es sofort auf; ein Gerät, das der Push-Dienst nicht mehr kennt, fliegt von selbst aus der Liste."
     },
@@ -2135,6 +2135,16 @@
     },
     "where": "Strg + K, „Nachricht an ein Mitglied schicken“, oder Einstellungen, Mitglieder, Knopf „Nachricht“ neben einer Person."
   },
+  "nachricht-an-dich-selbst": {
+    "title": "Dir selbst eine Nachricht schicken, aus einem Agenten oder einem Skript",
+    "summary": "Ein Agent oder ein Programm, dem du ein Token gegeben hast, kann dir Bescheid sagen: auf deine Geräte und in deinen Telegram-Chat. Für Skripte gibt es ein Token, das nur das darf und sonst nichts, etwa für einen Wächter, der meldet, dass ein Backup fehlgeschlagen ist.",
+    "details": {
+      "p1": "Die Nachricht geht immer an dich, nie an jemand anderen: es gibt kein Feld, in dem ein Empfänger oder ein Chat stehen könnte. Sie kommt auf jedes Gerät, das „Nachrichten von Agenten“ hört, und in deinen verknüpften Telegram-Chat, solange dort „Nachrichten von Agenten“ an ist. Beides schaltest du unter Einstellungen → Benachrichtigungen. In Telegram steht der Text als Klartext da, ohne Formatierung, die jemand hineinschmuggeln könnte.",
+      "p2": "Für ein Skript legst du unter Einstellungen → Verbindungen ein Token mit dem Recht „Nur Nachrichten an mich“ an. Es darf genau eins: POST an /api/me/notify mit einem Titel, einem Text bis 2000 Zeichen und auf Wunsch einem Link in diese Installation. Lesen, schreiben oder MCP kann es nicht. Die Antwort sagt je Kanal, wie viele Zustellungen unterwegs sind; steht überall null, hört niemand zu, und das Skript kann auf einen anderen Weg ausweichen.",
+      "p3": "Agenten nehmen dafür exo_push_send, das jetzt ebenfalls alle deine Kanäle erreicht. Damit ein verlorenes Token nicht zur Klingel wird: höchstens 30 Nachrichten pro Stunde je Token und 60 pro Stunde für dich insgesamt."
+    },
+    "where": "Einstellungen, Verbindungen, Token anlegen mit „Nur Nachrichten an mich“. Welche Kanäle es hören, unter Einstellungen, Benachrichtigungen."
+  },
   "selbststaendig-schreiben": {
     "title": "Selbstständig schreiben: die KI darf nach einer Webrecherche bestimmte Seiten selbst aktualisieren",
     "summary": "An einem Auftrag gibst du Seiten oder ganze Bereiche mit Unterseiten frei, deren Text die eingebaute KI selbst ändern darf, auch nachdem sie Webseiten oder fremde Dokumente gelesen hat. In einem Bereich darf sie auch neue Unterseiten anlegen. So kann ein Auftrag wie „recherchiere die aktuellen Modelle und ergänze meine Seite dazu“ ohne Rückfrage fertig werden. Alles andere schlägt die KI nur vor, und kein fremder Text kann die Freigabe erweitern.",
@@ -2161,12 +2171,12 @@
   },
   "telegram-benachrichtigungen": {
     "title": "Benachrichtigungen in deinem Telegram-Chat",
-    "summary": "Ist dein Telegram-Chat verknüpft, sagt dir der Bot dort Bescheid, wenn eine Rückfrage oder Freigabe auf dich wartet. Auf Wunsch auch, wenn eine Antwort im KI-Chat fertig ist oder ein Termin ansteht. Jede Meldung nennt nur einen Titel und den Link in den Browser.",
+    "summary": "Ist dein Telegram-Chat verknüpft, sagt dir der Bot dort Bescheid, wenn eine Rückfrage oder Freigabe auf dich wartet oder ein Agent oder eines deiner Skripte dir absichtlich schreibt. Auf Wunsch auch, wenn eine Antwort im KI-Chat fertig ist oder ein Termin ansteht. Jede Meldung nennt nur einen Titel und den Link in den Browser.",
     "details": {
-      "p1": "Unter Einstellungen → Benachrichtigungen steht ein eigener Abschnitt „Über Telegram“. Ab Werk an sind nur Rückfragen und Freigaben, denn eine Arbeit, die auf dich wartet, wartet genau auf dich. Antworten im KI-Chat und Termine schaltest du selbst dazu; sie erreichen dich auf deinen Geräten ohnehin schon.",
+      "p1": "Unter Einstellungen → Benachrichtigungen steht ein eigener Abschnitt „Über Telegram“. Ab Werk an sind Rückfragen und Freigaben, denn eine Arbeit, die auf dich wartet, wartet genau auf dich, und Nachrichten von Agenten, denn die schickt nur, wem du selbst ein Token gegeben hast. Antworten im KI-Chat und Termine schaltest du selbst dazu; sie erreichen dich auf deinen Geräten ohnehin schon.",
       "p2": "Eine Meldung ist kurz: ein Titel, etwa der Name des Chats oder der Rückfrage, und der Link dorthin. Nie steht der Text einer Seite oder einer Antwort darin, denn Telegrams Server lesen mit. Bei einem Termin stehen Uhrzeit und Ort dabei, sonst nützt die Erinnerung nichts. Beantwortet und freigegeben wird weiterhin im Browser.",
       "p3": "Bevor der Bot etwas schickt, prüft er noch einmal: Ist dein Chat noch verknüpft, ist dein Konto nicht gesperrt, ist die Rückfrage noch offen und darfst du sie noch sehen? Wenn nicht, schickt er nichts. Eine Frage, die aus einem Lauf stammt, den du selbst über Telegram gestartet hast, steht schon in dessen Antwort und kommt nicht doppelt.",
-      "p4": "Admins können zusätzlich die Meldungen des Servers in Telegram bekommen: wenn die CI auf master rot oder wieder grün ist, und auf Wunsch die Betriebsmeldungen, die sonst als Push kommen. Agenten lesen und setzen die Schalter mit exo_notification_preferences und exo_notification_preference_set; einen Telegram-Schalter umlegen kann nur die Person selbst, nie ein Lauf der eingebauten KI."
+      "p4": "Admins können zusätzlich die Betriebsmeldungen in Telegram bekommen, die sonst als Push kommen. Agenten lesen und setzen die Schalter mit exo_notification_preferences und exo_notification_preference_set; einen Telegram-Schalter umlegen kann nur die Person selbst, nie ein Lauf der eingebauten KI."
     },
     "where": "Einstellungen, Benachrichtigungen, Abschnitt „Über Telegram“. Verknüpft wird unter Einstellungen, Telegram."
   }

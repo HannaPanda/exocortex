@@ -39,7 +39,8 @@
       "read": "Lettura",
       "propose": "Proponi",
       "write": "Scrittura",
-      "admin": "Amministrazione"
+      "admin": "Amministrazione",
+      "notify": "Messaggi a me"
     },
     "noScopes": "Nessuno",
     "allPages": "tutte",
@@ -68,6 +69,10 @@
       "admin": {
         "label": "Accesso completo",
         "hint": "In più amministrazione e gestione dei token."
+      },
+      "notify": {
+        "label": "Solo messaggi a me",
+        "hint": "Può inviarti un messaggio sui tuoi canali (sui tuoi dispositivi e nella tua chat Telegram) e nient’altro: non può leggere nulla, non può modificare nulla, nessun MCP. Pensato per gli script, come un monitor per i backup o la CI."
       }
     },
     "expiryLabel": "Validità",
@@ -86,6 +91,7 @@
     "claudeCodeHeading": "Configura direttamente in Claude Code",
     "claudeCodeCopy": "Copia il comando per Claude Code",
     "otherClientsHint": "I comandi per ChatGPT e Hermes si trovano in «Configura», con questo token già inserito.",
+    "notifyOnlyHint": "Questo token può fare solo una cosa: inviarti un messaggio con una POST a /api/me/notify, con titolo e testo nel JSON. Per scoprire come farlo da uno script, consulta la guida alla voce «Messaggio a te stesso».",
     "closeReveal": "Ho capito, chiudi",
     "revokeTitle": "Revocare il token?",
     "revokeDescription": "«{name}» non potrà più essere utilizzato. L’operazione non può essere annullata.",
@@ -166,7 +172,7 @@
       },
       "AGENT": {
         "label": "Messaggi dagli agenti",
-        "description": "Un agente si fa vivo: una lunga esecuzione è terminata, qualcosa è andato storto oppure una domanda blocca l’avanzamento."
+        "description": "Un agente o un programma a cui hai fornito un token ti invia una notifica: un’esecuzione lunga è terminata, qualcosa è andato storto oppure una domanda è bloccante."
       },
       "FAILURE": {
         "label": "Automazioni non riuscite",
@@ -203,10 +209,6 @@
       "ATTENTION": {
         "label": "Domande e approvazioni",
         "description": "Una domanda o un’approvazione è in attesa, ad esempio da un agente o da un incarico. Indica il titolo e come arrivarci; si risponde nel browser."
-      },
-      "HOST_ALERT": {
-        "label": "Avvisi dal server (solo admin)",
-        "description": "La CI su master è rossa o di nuovo verde, oppure un backup non è riuscito. Proviene dagli script del server stesso, non da un’area di lavoro."
       }
     }
   },

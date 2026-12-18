@@ -39,7 +39,8 @@
       "read": "Odczyt",
       "propose": "Proponowanie",
       "write": "Zapis",
-      "admin": "Administracja"
+      "admin": "Administracja",
+      "notify": "Wiadomości do mnie"
     },
     "noScopes": "Brak",
     "allPages": "wszystkie",
@@ -68,6 +69,10 @@
       "admin": {
         "label": "Pełny dostęp",
         "hint": "Dodatkowo administracja i administracja tokenami."
+      },
+      "notify": {
+        "label": "Tylko wiadomości do mnie",
+        "hint": "Może wysyłać ci wiadomości na twoje własne kanały, czyli na twoje urządzenia i na twój czat w Telegramie, i nic poza tym: niczego nie czyta, niczego nie zmienia, brak MCP. Przeznaczone dla skryptów, na przykład monitora kopii zapasowych lub CI."
       }
     },
     "expiryLabel": "Ważność",
@@ -86,6 +91,7 @@
     "claudeCodeHeading": "Skonfiguruj bezpośrednio w Claude Code",
     "claudeCodeCopy": "Kopiuj polecenie dla Claude Code",
     "otherClientsHint": "Polecenia dla ChatGPT i Hermes znajdują się w sekcji „Konfiguracja”, z już wstawionym tym tokenem.",
+    "notifyOnlyHint": "Ten token może tylko jedno: wysłać ci wiadomość za pomocą POST na /api/me/notify, z tytułem i tekstem w formacie JSON. Informacje o tym, jak skrypt może to zrobić, znajdziesz w pomocy w sekcji „Wiadomość do samego siebie”.",
     "closeReveal": "Rozumiem, zamknij",
     "revokeTitle": "Unieważnić token?",
     "revokeDescription": "„{name}” nie będzie już można używać. Tej operacji nie można cofnąć.",
@@ -166,7 +172,7 @@
       },
       "AGENT": {
         "label": "Wiadomości od agentów",
-        "description": "Agent daje znać: długie zadanie dobiegło końca, coś poszło nie tak albo pytanie blokuje pracę."
+        "description": "Agent lub program, któremu przekazano token, kontaktuje się z tobą: długie zadanie zostało zakończone, coś poszło nie tak lub pojawiło się pytanie blokujące dalszą pracę."
       },
       "FAILURE": {
         "label": "Nieudane automatyzacje",
@@ -203,10 +209,6 @@
       "ATTENTION": {
         "label": "Pytania i zatwierdzenia",
         "description": "Pytanie lub zatwierdzenie czeka na ciebie, na przykład od agenta lub z zadania. Zawiera tytuł oraz ścieżkę do niego; odpowiedź następuje w przeglądarce."
-      },
-      "HOST_ALERT": {
-        "label": "Komunikaty z serwera (tylko administratorzy)",
-        "description": "CI na masterze jest czerwone lub znów zielone, albo kopia zapasowa się nie powiodła. Pochodzi ze skryptów samego serwera, a nie z obszaru roboczego."
       }
     }
   },

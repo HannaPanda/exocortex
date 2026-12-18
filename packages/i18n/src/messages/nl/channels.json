@@ -33,11 +33,6 @@
       "approval": "Er wacht een goedkeuring op je",
       "open": "In de browser: {url}",
       "answerIn": "Beantwoorden in de browser: {url}"
-    },
-    "host": {
-      "ciRed": "De CI op master is rood",
-      "ciGreen": "De CI op master is weer groen",
-      "backupFailed": "Een back-up is mislukt"
     }
   }
 }

@@ -39,7 +39,8 @@
       "read": "Lezen",
       "propose": "Voorstellen",
       "write": "Schrijven",
-      "admin": "Beheer"
+      "admin": "Beheer",
+      "notify": "Berichten aan mij"
     },
     "noScopes": "Geen",
     "allPages": "alle",
@@ -68,6 +69,10 @@
       "admin": {
         "label": "Volledige toegang",
         "hint": "Daarnaast beheer en tokenbeheer."
+      },
+      "notify": {
+        "label": "Alleen berichten aan mij",
+        "hint": "Mag je een bericht sturen via je eigen kanalen, dus naar je apparaten en naar je Telegram-chat, en verder niets: niets lezen, niets wijzigen, geen MCP. Bedoeld voor scripts, zoals een monitor voor back-ups of de CI."
       }
     },
     "expiryLabel": "Geldigheid",
@@ -86,6 +91,7 @@
     "claudeCodeHeading": "Direct in Claude Code instellen",
     "claudeCodeCopy": "Opdracht voor Claude Code kopiëren",
     "otherClientsHint": "Opdrachten voor ChatGPT en Hermes vind je onder „Instellen”, met dit token al ingevuld.",
+    "notifyOnlyHint": "Dit token mag maar één ding: je een bericht sturen, met een POST naar /api/me/notify, titel en tekst in de JSON. Hoe een script dat doet, staat in de help onder „Bericht aan jezelf”.",
     "closeReveal": "Begrepen, sluiten",
     "revokeTitle": "Token intrekken?",
     "revokeDescription": "„{name}” kan daarna niet meer worden gebruikt. Dit kan niet ongedaan worden gemaakt.",
@@ -166,7 +172,7 @@
       },
       "AGENT": {
         "label": "Berichten van agenten",
-        "description": "Een agent meldt zich: een lange taak is klaar, er is iets misgegaan of een vraag blokkeert de voortgang."
+        "description": "Een agent of een programma waaraan je een token hebt gegeven, meldt zich bij je: een lange taak is voltooid, er is iets misgegaan of een vraag blokkeert de voortgang."
       },
       "FAILURE": {
         "label": "Mislukte automatiseringen",
@@ -203,10 +209,6 @@
       "ATTENTION": {
         "label": "Vragen en goedkeuringen",
         "description": "Er wacht een vraag of goedkeuring op je, bijvoorbeeld van een agent of uit een opdracht. Vermeldt de titel en de route ernaartoe; beantwoorden doe je in de browser."
-      },
-      "HOST_ALERT": {
-        "label": "Meldingen van de server (alleen admins)",
-        "description": "De CI op master is rood of weer groen, of een back-up is mislukt. Is afkomstig van de scripts van de server zelf, niet uit een werkruimte."
       }
     }
   },

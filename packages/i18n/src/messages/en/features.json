@@ -1696,7 +1696,7 @@
     "summary": "eXocortex can nudge you on your devices when you are not looking: shortly before an event, on a comment on your page, and when an agent deliberately notifies you. You configure per device which device hears what.",
     "details": {
       "p1": "Under Settings → Notifications, you register the device you are currently sitting at. The browser asks for permission once; after that, the device appears in the list. Each device has separate switches for the three types, because the phone in your pocket and the computer at work rarely want to hear the same things. A test message right next to it shows immediately whether it arrives.",
-      "p2": "The three types are: shortly before an event from your calendar, a comment on a page you wrote or a reply in a thread you are already part of, and messages from agents. The last one is the real reason for the feature: a long run is finished, something went wrong, a question is blocking progress, and Hermes or a Claude Code session reaches you directly on your phone via exo_push_send instead of you having to check.",
+      "p2": "The three types are: shortly before an event from your calendar, a comment on a page you wrote, or a reply in a conversation thread you are already part of, and messages from agents. The last one is the real reason for this feature: a long run is finished, something went wrong, a question is blocking progress, and Hermes or a Claude Code session reaches you directly on your phone via exo_push_send—and in your Telegram chat, if you have linked one—instead of you having to check.",
       "p3": "The text of the notification is encrypted to your device: the push service in between, meaning Google, Mozilla, or Apple, carries an envelope it cannot open. Tapping it opens the page in question in an already open window instead of opening a second one.",
       "p4": "On iPhone and iPad, notifications are only available if eXocortex is installed via “Add to Home Screen”; this is a limitation of Safari. If you unregister a device or revoke permission in the browser, it stops immediately; a device the push service no longer recognizes is dropped from the list automatically."
     },
@@ -2135,6 +2135,16 @@
     },
     "where": "Ctrl + K, “Send message to member”, or Settings, Members, “Message” button next to a person."
   },
+  "nachricht-an-dich-selbst": {
+    "title": "Send yourself a message, from an agent or a script",
+    "summary": "An agent or program you have given a token to can notify you: on your devices and in your Telegram chat. For scripts, there is a token that can only do that and nothing else, for instance for a watchdog reporting that a backup failed.",
+    "details": {
+      "p1": "The message always goes to you, never to anyone else: there is no field where a recipient or chat could be specified. It arrives on every device listening for “Messages from agents”, and in your linked Telegram chat as long as “Messages from agents” is enabled there. You can toggle both under Settings → Notifications. In Telegram, the text appears as plain text, without any formatting anyone could smuggle in.",
+      "p2": "For a script, create a token under Settings → Connections with the “Messages to me only” permission. It can do exactly one thing: POST to /api/me/notify with a title, text up to 2,000 characters, and optionally a link into this deployment. It cannot read, write, or use MCP. The response indicates how many deliveries are on their way for each channel; if it says zero everywhere, nobody is listening, and the script can fall back to another method.",
+      "p3": "Agents use exo_push_send for this, which now also reaches all of your channels. To keep a lost token from becoming a nuisance: at most 30 messages per hour per token and 60 per hour for you overall."
+    },
+    "where": "Settings, Connections, create a token with “Messages to me only”. Which channels listen for it can be found under Settings, Notifications."
+  },
   "selbststaendig-schreiben": {
     "title": "Autonomous writing: the AI can update specific pages on its own after web research",
     "summary": "On a task, you approve pages or entire sections with subpages whose text the built-in AI may modify on its own, even after reading websites or third-party documents. Within a section, it may also create new subpages. This allows a task like “research the latest models and update my page on this” to finish without asking back. Everything else the AI only proposes, and no external text can expand the approval.",
@@ -2161,12 +2171,12 @@
   },
   "telegram-benachrichtigungen": {
     "title": "Notifications in your Telegram chat",
-    "summary": "If your Telegram chat is linked, the bot lets you know there when a follow-up question or approval is waiting for you. Optionally also when a reply in AI chat is ready or an event is coming up. Each message only includes a title and a link to the browser.",
+    "summary": "If your Telegram chat is linked, the bot will notify you there when a question or approval is waiting on you, or when an agent or one of your scripts intentionally messages you. Optionally also when an AI chat response is ready or an event is coming up. Each notification only mentions a title and a link to the browser.",
     "details": {
-      "p1": "Under Settings → Notifications, there is a dedicated section “Via Telegram”. By default, only follow-up questions and approvals are turned on, because work waiting on you is waiting specifically on you. You can turn on replies in AI chat and events yourself; they already reach you on your devices anyway.",
+      "p1": "Under Settings → Notifications, there is a dedicated “Via Telegram” section. Enabled by default are questions and approvals, because work waiting on you is waiting specifically on you, and messages from agents, because those are only sent by whoever you personally gave a token to. You can turn on AI chat replies and calendar events yourself; they already reach you on your devices anyway.",
       "p2": "A notification is brief: a title, such as the name of the chat or the follow-up question, and the link to it. It never contains the text of a page or a reply, because Telegram’s servers can read along. For an event, the time and location are included, otherwise the reminder would not be useful. Answering and approving still happen in the browser.",
       "p3": "Before the bot sends anything, it checks once more: is your chat still linked, is your account not suspended, is the follow-up question still open, and are you still allowed to see it? If not, it sends nothing. A question originating from a run that you started yourself via Telegram is already included in its reply and will not be sent twice.",
-      "p4": "Admins can additionally receive server notifications in Telegram: when CI on master is red or back to green, and optionally operational notifications that would otherwise arrive as push notifications. Agents read and set the toggles using exo_notification_preferences and exo_notification_preference_set; flipping a Telegram toggle can only be done by the person themselves, never by a run of the built-in AI."
+      "p4": "Admins can additionally receive operational notices in Telegram that would otherwise arrive as push notifications. Agents read and set these toggles using exo_notification_preferences and exo_notification_preference_set; flipping a Telegram toggle can only be done by the person themselves, never by a run of the built-in AI."
     },
     "where": "Settings, Notifications, “Via Telegram” section. Linking is done under Settings, Telegram."
   }

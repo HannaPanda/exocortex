@@ -69,12 +69,7 @@ export const PLATFORM_FEATURES: readonly RegisteredFeature[] = [
     since: '2026-09-20',
     references: ['#30', 'ADR-048'],
     ui: {},
-    tools: [
-      'exo_push_devices',
-      'exo_push_device_update',
-      'exo_push_device_remove',
-      'exo_push_send',
-    ],
+    tools: ['exo_push_devices', 'exo_push_device_update', 'exo_push_device_remove'],
   }),
   defineFeature({
     id: 'nachricht-an-mitglied',
@@ -84,6 +79,14 @@ export const PLATFORM_FEATURES: readonly RegisteredFeature[] = [
     ui: {},
     shortcuts: ['Strg+K, dann „Nachricht“'],
     tools: ['exo_member_message_recipients', 'exo_member_message_send'],
+  }),
+  defineFeature({
+    id: 'nachricht-an-dich-selbst',
+    area: 'agenten',
+    since: '2026-12-18',
+    references: ['#211', '#30', 'ADR-135', 'ADR-048'],
+    ui: { path: '/arbeitsbereich?einstellungen=connections' },
+    tools: ['exo_push_send'],
   }),
   defineFeature({
     id: 'benachrichtigungen-einstellen',

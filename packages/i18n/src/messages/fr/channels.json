@@ -33,11 +33,6 @@
       "approval": "Une approbation t’attend",
       "open": "Dans le navigateur : {url}",
       "answerIn": "Répondre dans le navigateur : {url}"
-    },
-    "host": {
-      "ciRed": "La CI sur master est rouge",
-      "ciGreen": "La CI sur master est de nouveau verte",
-      "backupFailed": "Une sauvegarde a échoué"
     }
   }
 }

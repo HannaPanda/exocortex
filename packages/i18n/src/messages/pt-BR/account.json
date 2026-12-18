@@ -39,7 +39,8 @@
       "read": "Leitura",
       "propose": "Sugerir",
       "write": "Escrita",
-      "admin": "Administração"
+      "admin": "Administração",
+      "notify": "Mensagens para mim"
     },
     "noScopes": "Nenhuma",
     "allPages": "todas",
@@ -68,6 +69,10 @@
       "admin": {
         "label": "Acesso total",
         "hint": "Além disso, administração e administração de tokens."
+      },
+      "notify": {
+        "label": "Apenas mensagens para mim",
+        "hint": "Pode enviar mensagens para os seus próprios canais, ou seja, para os seus dispositivos e no seu chat do Telegram, e nada mais: não pode ler nada, alterar nada, nem usar MCP. Pensado para scripts, como um monitor de backups ou de CI."
       }
     },
     "expiryLabel": "Validade",
@@ -86,6 +91,7 @@
     "claudeCodeHeading": "Configurar diretamente no Claude Code",
     "claudeCodeCopy": "Copiar comando para o Claude Code",
     "otherClientsHint": "Os comandos para o ChatGPT e Hermes estão em “Configurar”, já com este token inserido.",
+    "notifyOnlyHint": "Este token só pode fazer uma coisa: enviar uma mensagem para você, com um POST para /api/me/notify, com título e texto no JSON. Como um script faz isso está explicado na ajuda em “Mensagem para você mesmo”.",
     "closeReveal": "Entendi, fechar",
     "revokeTitle": "Revogar token?",
     "revokeDescription": "“{name}” não poderá mais ser usado depois disso. Essa ação não pode ser desfeita.",
@@ -166,7 +172,7 @@
       },
       "AGENT": {
         "label": "Mensagens de agentes",
-        "description": "Um agente entra em contato: uma execução longa terminou, algo deu errado ou uma pergunta está bloqueando o progresso."
+        "description": "Um agente ou programa para o qual você forneceu um token entra em contato com você: uma execução longa terminou, algo deu errado ou uma dúvida está bloqueando o processo."
       },
       "FAILURE": {
         "label": "Automações com falha",
@@ -203,10 +209,6 @@
       "ATTENTION": {
         "label": "Perguntas e aprovações",
         "description": "Uma pergunta ou aprovação está aguardando você, por exemplo, de um agente ou de uma tarefa. Informa o título e o caminho até lá; a resposta é feita no navegador."
-      },
-      "HOST_ALERT": {
-        "label": "Alertas do servidor (apenas administradores)",
-        "description": "A CI no master está vermelha ou verde novamente, ou um backup falhou. Vem dos próprios scripts do servidor, não de um espaço de trabalho."
       }
     }
   },

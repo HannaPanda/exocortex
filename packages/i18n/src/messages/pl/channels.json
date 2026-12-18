@@ -33,11 +33,6 @@
       "approval": "Czeka na ciebie zatwierdzenie",
       "open": "W przeglądarce: {url}",
       "answerIn": "Odpowiedz w przeglądarce: {url}"
-    },
-    "host": {
-      "ciRed": "CI na gałęzi master jest czerwone",
-      "ciGreen": "CI na gałęzi master znów jest zielone",
-      "backupFailed": "Tworzenie kopii zapasowej nie powiodło się"
     }
   }
 }

@@ -1696,7 +1696,7 @@
     "summary": "O eXocortex pode avisar você nos seus dispositivos quando você não estiver olhando: pouco antes de um compromisso, em um comentário na sua página ou quando um agente quiser avisar algo deliberadamente. Você escolhe por dispositivo o que cada um recebe.",
     "details": {
       "p1": "Em Configurações → Notificações, você registra o dispositivo em que está agora. O navegador pede permissão uma vez e, depois disso, o dispositivo aparece na lista. Cada dispositivo tem seus próprios seletores para os três tipos, já que o celular no bolso e o computador no trabalho raramente precisam ouvir as mesmas coisas. Uma mensagem de teste ao lado mostra imediatamente se ela está chegando.",
-      "p2": "Os três tipos são: pouco antes de um compromisso do seu calendário, um comentário em uma página que você escreveu ou uma resposta em uma conversa em que já participa, e mensagens de agentes. Este último é o verdadeiro motivo do recurso: uma tarefa longa terminou, algo deu errado, uma pergunta está bloqueando o progresso, e o Hermes ou uma sessão do Claude Code fala com você via exo_push_send direto no telefone, sem você precisar ir conferir.",
+      "p2": "Os três tipos são: pouco antes de um compromisso da sua agenda, um comentário em uma página que você escreveu ou uma resposta em uma conversa em que você já está participando, e mensagens de agentes. O último é o verdadeiro motivo do recurso: uma execução longa terminou, algo deu errado, uma dúvida está bloqueando o progresso, e o Hermes ou uma sessão do Claude Code alcança você diretamente no celular por meio de exo_push_send, além do seu chat do Telegram, caso tenha vinculado um, em vez de você ter que ir conferir.",
       "p3": "O texto da notificação é criptografado para o seu dispositivo: o serviço de push intermediário, seja Google, Mozilla ou Apple, transporta um envelope que não consegue abrir. Tocar nela abre a página em questão em uma janela já aberta, em vez de abrir uma segunda.",
       "p4": "No iPhone e no iPad, as notificações só funcionam se o eXocortex estiver instalado via \"Adicionar à Tela de Início\", uma limitação do Safari. Se você desregistrar um dispositivo ou revogar a permissão no navegador, ele para imediatamente; um dispositivo que o serviço de push não reconhece mais sai sozinho da lista."
     },
@@ -2135,6 +2135,16 @@
     },
     "where": "Ctrl + K, „Enviar mensagem para um membro”, ou Configurações, Membros, botão „Mensagem” ao lado de uma pessoa."
   },
+  "nachricht-an-dich-selbst": {
+    "title": "Enviar uma mensagem para você mesmo, a partir de um agente ou de um script",
+    "summary": "Um agente ou um programa ao qual você deu um token pode avisar você: nos seus dispositivos e no seu chat do Telegram. Para scripts, existe um token que só tem essa permissão e nada mais, como para um monitor que avisa que um backup falhou.",
+    "details": {
+      "p1": "A mensagem vai sempre para você, nunca para outra pessoa: não há campo onde possa constar um destinatário ou um chat. Ela chega a cada dispositivo que escuta „Mensagens de agentes” e ao seu chat vinculado do Telegram, desde que „Mensagens de agentes” esteja ativo lá. Você ativa ambos em Configurações → Notificações. No Telegram, o texto aparece como texto sem formatação, sem formatação que alguém possa tentar injetar.",
+      "p2": "Para um script, você cria em Configurações → Conexões um token com a permissão „Apenas mensagens para mim”. Ele tem permissão para exatamente uma coisa: POST em /api/me/notify com um título, um texto de até 2.000 caracteres e, opcionalmente, um link para esta instalação. Ler, escrever ou usar MCP não é possível com ele. A resposta indica, por canal, quantas entregas estão a caminho; se constar zero em tudo, ninguém está escutando, e o script pode recorrer a outro caminho.",
+      "p3": "Os agentes usam exo_push_send para isso, que agora também alcança todos os seus canais. Para que um token perdido não vire um incômodo constante: no máximo 30 mensagens por hora por token e 60 por hora para você no total."
+    },
+    "where": "Configurações, Conexões, criar token com „Apenas mensagens para mim”. Quais canais escutam, em Configurações, Notificações."
+  },
   "selbststaendig-schreiben": {
     "title": "Escrita autônoma: a IA pode atualizar determinadas páginas por conta própria após uma pesquisa na web",
     "summary": "Em uma tarefa, você aprova páginas ou áreas inteiras com subpáginas cujo texto a IA integrada pode alterar por conta própria, mesmo depois de ler páginas da web ou documentos externos. Em uma área, ela também pode criar novas subpáginas. Dessa forma, uma tarefa como “pesquise os modelos atuais e complemente minha página sobre isso” pode ser concluída sem perguntas adicionais. Todo o restante a IA apenas sugere, e nenhum texto externo pode ampliar essa aprovação.",
@@ -2161,12 +2171,12 @@
   },
   "telegram-benachrichtigungen": {
     "title": "Notificações no seu chat do Telegram",
-    "summary": "Com o seu chat do Telegram vinculado, o bot avisa você por lá quando houver uma dúvida ou aprovação aguardando sua resposta. Se quiser, também avisa quando uma resposta no chat de IA estiver pronta ou quando houver um compromisso próximo. Cada aviso informa apenas um título e o link para o navegador.",
+    "summary": "Se o seu chat do Telegram estiver vinculado, o bot avisa você por lá quando uma pergunta ou aprovação estiver esperando por você ou quando um agente ou um dos seus scripts escrever intencionalmente para você. Se quiser, também quando uma resposta no chat de IA estiver pronta ou um compromisso estiver próximo. Cada aviso traz apenas um título e o link para o navegador.",
     "details": {
-      "p1": "Em Configurações → Notificações, há uma seção específica chamada „Pelo Telegram“. Por padrão, apenas dúvidas e aprovações vêm ativadas, pois um trabalho que aguarda uma ação depende exclusivamente de você. Respostas no chat de IA e compromissos podem ser ativados manualmente; afinal, eles já chegam aos seus dispositivos de qualquer forma.",
+      "p1": "Em Configurações → Notificações há uma seção própria „Pelo Telegram”. Por padrão, perguntas e aprovações estão ativadas, pois um trabalho que espera por você espera especificamente por você, assim como mensagens de agentes, já que estas só são enviadas por quem você mesmo autorizou com um token. Respostas no chat de IA e compromissos você ativa por conta própria; eles já chegam aos seus dispositivos de qualquer forma.",
       "p2": "A notificação é curta: um título, como o nome do chat ou da dúvida, e o link correspondente. O texto de uma página ou de uma resposta nunca é incluído, pois os servidores do Telegram leem o conteúdo. No caso de um compromisso, o horário e o local são exibidos, caso contrário o lembrete não seria útil. As respostas e aprovações continuam sendo feitas no navegador.",
       "p3": "Antes de enviar algo, o bot faz uma nova verificação: seu chat ainda está vinculado? Sua conta não está bloqueada? A dúvida continua pendente e você ainda tem permissão para vê-la? Se não, ele não envia nada. Uma pergunta que surgiu de uma execução iniciada por você no próprio Telegram já consta na resposta dela e não é enviada em duplicata.",
-      "p4": "Administradores também podem receber notificações do servidor no Telegram: quando o CI na master estiver com falha ou voltar ao normal, e, se desejado, os alertas operacionais que normalmente chegam por push. Agentes leem e alteram essas opções com exo_notification_preferences e exo_notification_preference_set; no entanto, ativar ou desativar uma opção do Telegram só pode ser feito pela própria pessoa, nunca por uma execução da IA integrada."
+      "p4": "Admins também podem receber no Telegram os alertas operacionais que, de outro modo, chegariam como push. Os agentes leem e definem as opções com exo_notification_preferences e exo_notification_preference_set; alterar uma opção do Telegram só pode ser feito pela própria pessoa, nunca por uma execução da IA integrada."
     },
     "where": "Configurações, Notificações, seção „Pelo Telegram“. A vinculação é feita em Configurações, Telegram."
   }

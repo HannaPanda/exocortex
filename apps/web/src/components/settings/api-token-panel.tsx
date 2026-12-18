@@ -59,10 +59,11 @@ type ExpiryOption = (typeof EXPIRY_OPTIONS)[number];
 /**
  * Scopes are cumulative, so one choice is enough: sending the highest scope also
  * grants everything below it. Offering three checkboxes would only let someone
- * tick "admin" without "read" and wonder why nothing works. Worded by
- * `account.tokens.scopeOptions.<value>`.
+ * tick "admin" without "read" and wonder why nothing works. `notify` stands
+ * apart (issue #211): a message to oneself and nothing else, the token a
+ * script on a server holds. Worded by `account.tokens.scopeOptions.<value>`.
  */
-const SCOPE_OPTIONS = ['read', 'propose', 'write', 'admin'] as const;
+const SCOPE_OPTIONS = ['read', 'propose', 'write', 'admin', 'notify'] as const;
 
 type ScopeOption = (typeof SCOPE_OPTIONS)[number];
 
@@ -141,7 +142,8 @@ export function ApiTokenPanel({ onTokenCreated }: ApiTokenPanelProps = {}) {
       {
         name: trimmed,
         scopes: [scope],
-        pageScopes,
+        // A notify token reaches no page, so a page limit would only mislead.
+        pageScopes: scope === 'notify' ? [] : pageScopes,
         expiresInDays: expiry === 'never' ? null : Number(expiry),
       },
       {
@@ -153,7 +155,10 @@ export function ApiTokenPanel({ onTokenCreated }: ApiTokenPanelProps = {}) {
           setScope('read');
           setPageScopes([]);
           setScopeWorkspaceId(NO_SCOPE);
-          onTokenCreated?.(response.secret);
+          // The setup commands are MCP clients, which a notify token cannot use.
+          if (!response.token.scopes.every((granted) => granted === 'notify')) {
+            onTokenCreated?.(response.secret);
+          }
         },
       },
     );
@@ -328,14 +333,16 @@ export function ApiTokenPanel({ onTokenCreated }: ApiTokenPanelProps = {}) {
         </form>
         <p className="text-xs text-muted-foreground">{t(`scopeOptions.${scope}.hint`)}</p>
 
-        <TokenPageScopePicker
-          workspaceId={scopeWorkspaceId}
-          onWorkspaceChange={setScopeWorkspaceId}
-          workspaces={workspaces.data ?? []}
-          candidates={scopeCandidates}
-          value={pageScopes}
-          onChange={setPageScopes}
-        />
+        {scope === 'notify' ? null : (
+          <TokenPageScopePicker
+            workspaceId={scopeWorkspaceId}
+            onWorkspaceChange={setScopeWorkspaceId}
+            workspaces={workspaces.data ?? []}
+            candidates={scopeCandidates}
+            value={pageScopes}
+            onChange={setPageScopes}
+          />
+        )}
       </div>
 
       {/*
@@ -365,14 +372,19 @@ export function ApiTokenPanel({ onTokenCreated }: ApiTokenPanelProps = {}) {
                 stay available in the setup section for as long as the page
                 lives.
               */}
-              <div className="flex flex-col gap-1.5">
-                <p className="text-sm font-medium">{t('claudeCodeHeading')}</p>
-                <CopyBlock
-                  value={claudeCodeCommand(revealedToken.secret)}
-                  label={t('claudeCodeCopy')}
-                />
-                <p className="text-xs text-muted-foreground">{t('otherClientsHint')}</p>
-              </div>
+              {revealedToken.token.scopes.every((granted) => granted === 'notify') ? (
+                // No client to set up: this token reaches one route (issue #211).
+                <p className="text-sm text-muted-foreground">{t('notifyOnlyHint')}</p>
+              ) : (
+                <div className="flex flex-col gap-1.5">
+                  <p className="text-sm font-medium">{t('claudeCodeHeading')}</p>
+                  <CopyBlock
+                    value={claudeCodeCommand(revealedToken.secret)}
+                    label={t('claudeCodeCopy')}
+                  />
+                  <p className="text-xs text-muted-foreground">{t('otherClientsHint')}</p>
+                </div>
+              )}
             </div>
           ) : null}
           <DialogFooter>
