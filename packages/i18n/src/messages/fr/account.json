@@ -199,6 +199,14 @@
       "MEMBER_MESSAGE": {
         "label": "Messages des membres",
         "description": "Une personne avec qui tu collabores t’envoie un court message, ou un agent le fait en son nom. Son nom est toujours indiqué."
+      },
+      "ATTENTION": {
+        "label": "Questions et approbations",
+        "description": "Une question ou une approbation t’attend, par exemple venant d’un agent ou d’une tâche. Indique le titre et l’accès direct ; la réponse se fait dans le navigateur."
+      },
+      "HOST_ALERT": {
+        "label": "Alertes du serveur (admins uniquement)",
+        "description": "L’intégration continue sur master est rouge ou redevenue verte, ou une sauvegarde a échoué. Provient des scripts du serveur lui-même, pas d’un espace de travail."
       }
     }
   },
@@ -247,6 +255,11 @@
       "IMMEDIATE": "Immédiatement",
       "DAILY_DIGEST": "Groupé une fois par jour"
     }
+  },
+  "telegramPreferences": {
+    "title": "Via Telegram",
+    "intro": "Ce qui arrive dans ta discussion Telegram associée, en plus des réponses à ce que tu écris toi-même au bot. Une notification indique seulement un titre et le lien vers le navigateur, jamais le texte d’une page ou d’une réponse ; les serveurs de Telegram peuvent néanmoins la lire.",
+    "notLinked": "Aucune discussion Telegram n’est encore associée, rien n’arrive donc ici. <link>Associer Telegram</link>"
   },
   "dataExport": {
     "title": "Exporter mes données",

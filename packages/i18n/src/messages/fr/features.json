@@ -1704,7 +1704,7 @@
   },
   "benachrichtigungen-einstellen": {
     "title": "Décider toi-même de ce que tu reçois",
-    "summary": "Sous Paramètres → Notifications se trouve l’endroit unique pour définir quand eXocortex te contacte de lui-même : sur tes appareils et par e-mail. La partie e-mail vaut pour tout le compte, la partie appareils pour chaque appareil séparément.",
+    "summary": "Sous Paramètres → Notifications, retrouve au même endroit les moments où eXocortex te contacte de lui-même : sur tes appareils, par e-mail et dans ton chat Telegram associé. L’e-mail et Telegram s’appliquent à tout le compte, la partie appareils à chaque appareil individuellement.",
     "details": {
       "p1": "La page sépare deux questions souvent confondues. Un appareil décide pour lui-même, car ton téléphone ne doit pas forcément sonner le soir pour les mêmes choses que ton ordinateur au bureau. En revanche, ton adresse t’appartient et ne dépend pas d’un navigateur : un réglage d’e-mail s’applique donc partout de la même manière, peu importe où tu te connectes.",
       "p2": "Pour les e-mails, il y a trois entrées. La première est un interrupteur pour les pages partagées. Il couvre les trois cas qu’on te signale par un partage : une page arrive nouvellement chez toi, tes droits d’accès changent, ou ils te sont retirés. Il est activé par défaut, car un partage dont tu n’es pas au courant ne te sert à rien. Si tu le désactives, aucun e-mail n’est mis en file d’attente, au lieu d’en envoyer un puis de le jeter.",
@@ -1712,7 +1712,7 @@
       "p4": "Même l’option « immédiatement » patiente un court instant, environ deux minutes. Si quelqu’un tape quatre réponses d’affilée dans un fil, tu dois recevoir un seul courriel et non quatre. Le récapitulatif quotidien fait de même sur une journée entière et part le matin ; l’heure exacte est configurée par l’administration pour toute l’installation. Si un partage disparaît entre-temps, la page concernée est retirée du récapitulatif en attente au lieu de te montrer encore une fois son titre.",
       "p5": "La troisième signale les automatisations qui ne tournent plus : une règle qui s’est désactivée après des erreurs répétées, ou le premier échec d’une règle planifiée. Elle est activée par défaut, car sinon personne ne te prévient qu’une règle ne fait plus rien depuis des jours.",
       "p6": "Seul ce que cette installation est réellement capable de distribuer est proposé. Une combinaison de motif et de canal pour laquelle il n’existe aucun expéditeur n’apparaît pas comme interrupteur et ne peut pas non plus être définie via les outils : un réglage inopérant est pire qu’un réglage absent.",
-      "p7": "Les agents consultent et définissent les mêmes réglages via exo_notification_preferences et exo_notification_preference_set. Pour le push, exo_push_device_update reste responsable, car il vise un appareil précis et non le compte global."
+      "p7": "Les agents consultent et définissent ces mêmes paramètres via exo_notification_preferences et exo_notification_preference_set. Pour le push, exo_push_device_update reste responsable, car cela concerne l’appareil individuel et non le compte. Ce qui arrive dans ton chat Telegram ne peut pas être modifié par une exécution de l’IA intégrée, mais uniquement par toi."
     },
     "where": "Paramètres, Notifications."
   },
@@ -2154,9 +2154,20 @@
     "details": {
       "p1": "Sous Paramètres → Telegram, génère un code à usage unique et envoie-le au bot dans un chat privé sous la forme /start CODE, le plus simplement via « Ouvrir dans Telegram ». Le code est valable dix minutes et une seule fois ; ton compte Telegram est ensuite associé à ton compte. Le bot n’accepte pas les groupes ni les canaux, et toute personne non associée reçoit uniquement des instructions pour le faire.",
       "p2": "Ce que tu écris arrive sous forme de message dans une conversation de l’espace de travail de ton choix et lance une exécution standard de l’IA intégrée, avec exactement les mêmes droits et limites que dans le navigateur. La conversation apparaît dans le navigateur sous Chats et peut y être poursuivie. Si tu écris pendant que l’exécution est en cours, ton message sera traité ensuite ; /status montre ce qui tourne actuellement, /cancel interrompt l’action et /new démarre une nouvelle conversation.",
-      "p3": "La réponse arrive sous forme de texte brut, les réponses longues étant découpées en plusieurs messages. Tu réponds aux demandes de précision et aux approbations dans le navigateur, le bot t’envoyant uniquement le lien. Il n’accepte pas encore les images, les messages vocaux ni les messages transférés. Telegram est un service tiers, les réponses y transitent en clair.",
+      "p3": "La réponse arrive formatée : gras, italique, code, liens et listes tels que Telegram les affiche, et les réponses longues en plusieurs messages. Tant que l’exécution travaille, Telegram affiche « écrit… » en haut. Tu réponds aux questions et aux approbations dans le navigateur, le bot t’envoie seulement le lien. Il n’accepte pas encore les images, les messages vocaux ni les messages transférés. Telegram est un service tiers, les réponses y transitent en clair.",
       "p4": "« Dissocier » met fin immédiatement à l’association : le bot n’accepte plus rien venant de ce chat et n’y envoie plus rien. Les agents consultent l’association avec exo_telegram_status ; générer un code, choisir l’espace de travail et dissocier se fait via MCP avec exo_telegram_pairing_code, exo_telegram_workspace_set et exo_telegram_unlink, mais jamais via l’IA intégrée."
     },
     "where": "Paramètres, Telegram. C’est là que tu génères le code, choisis l’espace de travail et dissocies le compte."
+  },
+  "telegram-benachrichtigungen": {
+    "title": "Notifications dans ton chat Telegram",
+    "summary": "Si ton chat Telegram est associé, le bot t’y prévient lorsqu’une question ou une approbation t’attend. Si tu le souhaites, également lorsqu’une réponse est prête dans le chat IA ou qu’un rendez-vous approche. Chaque message n’indique qu’un titre et le lien vers le navigateur.",
+    "details": {
+      "p1": "Sous Paramètres → Notifications se trouve une section dédiée « Via Telegram ». Par défaut, seules les questions et les approbations sont activées, car un travail qui t’attend n’attend que toi. Tu actives toi-même les réponses du chat IA et les rendez-vous ; ils t’atteignent déjà de toute façon sur tes appareils.",
+      "p2": "Un message est court : un titre, par exemple le nom du chat ou de la question, et le lien pour y accéder. Le texte d’une page ou d’une réponse n’y figure jamais, car les serveurs de Telegram ont accès au contenu. Pour un rendez-vous, l’heure et le lieu sont précisés, sinon le rappel ne servirait à rien. Les réponses et les approbations continuent de se faire dans le navigateur.",
+      "p3": "Avant d’envoyer quoi que ce soit, le bot vérifie à nouveau : ton chat est-il toujours associé, ton compte n’est-il pas bloqué, la question est-elle encore ouverte et as-tu encore le droit de la voir ? Si ce n’est pas le cas, il n’envoie rien. Une question issue d’une exécution que tu as toi-même lancée via Telegram figure déjà dans sa réponse et n’arrive pas en double.",
+      "p4": "Les admins peuvent en plus recevoir les messages du serveur dans Telegram : quand la CI sur master passe au rouge ou redevient verte, et sur demande les messages d’exploitation qui arrivent habituellement par push. Les agents lisent et définissent ces options avec exo_notification_preferences et exo_notification_preference_set ; seule la personne elle-même peut basculer une option Telegram, jamais une exécution de l’IA intégrée."
+    },
+    "where": "Paramètres, Notifications, section « Via Telegram ». L’association se fait sous Paramètres, Telegram."
   }
 }

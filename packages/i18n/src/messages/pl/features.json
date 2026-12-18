@@ -1704,7 +1704,7 @@
   },
   "benachrichtigungen-einstellen": {
     "title": "Decyduj, o czym otrzymujesz wiadomości",
-    "summary": "W menu Ustawienia → Powiadomienia w jednym miejscu określasz, kiedy eXocortex kontaktuje się z tobą z własnej inicjatywy: na twoich urządzeniach i pocztą e-mail. Część e-mailowa dotyczy całego konta, a część sprzętowa – każdego urządzenia z osobna.",
+    "summary": "W Ustawienia → Powiadomienia w jednym miejscu sprawdzisz, kiedy eXocortex kontaktuje się z tobą z własnej inicjatywy: na twoich urządzeniach, przez e-mail i na powiązanym czacie Telegrama. E-mail i Telegram dotyczą całego konta, a sekcja urządzeń każdego urządzenia z osobna.",
     "details": {
       "p1": "Ta strona rozdziela dwie kwestie, które łatwo pomylić. Urządzenie decyduje samo za siebie, ponieważ twój telefon wieczorem powinien odbierać co innego niż komputer w pracy. Twój adres należy natomiast do ciebie, a nie do przeglądarki, dlatego ustawienie poczty e-mail obowiązuje wszędzie tak samo, niezależnie od tego, gdzie się logujesz.",
       "p2": "Dla poczty e-mail dostępne są trzy pozycje. Pierwsza to przełącznik udostępnionych stron. Obejmuje wszystkie trzy przypadki, o których ktoś informuje cię poprzez udostępnienie: dotarcie nowej strony do ciebie, zmianę twoich uprawnień oraz ich odebranie. Jest on domyślnie włączony, ponieważ udostępnienie, o którym nic nie wiesz, do niczego ci się nie przyda. Jeśli go wyłączysz, wiadomości w ogóle nie trafiają do kolejki, zamiast być wysyłanymi i odrzucanymi.",
@@ -1712,7 +1712,7 @@
       "p4": "Opcja „natychmiast” również zbiera wpisy przez krótką chwilę, około dwóch minut. Ktoś, kto pisze cztery odpowiedzi z rzędu w jednym wątku, powinien wygenerować dla ciebie jednego maila, a nie cztery. Dzienne podsumowanie robi to samo w skali całego dnia i wychodzi rano; dokładny czas ustala administracja dla całej instalacji. Jeśli w międzyczasie udostępnienie zniknie, dana strona odpada z oczekującego podsumowania, zamiast ponownie pokazywać ci swój tytuł.",
       "p5": "Trzecia pozycja zgłasza automatyzacje, które przestały działać: regułę, która wyłączyła się po powtarzających się błędach, lub pierwsze nieudane uruchomienie zaplanowanej reguły. Jest domyślnie włączona, bo inaczej nikt ci nie powie, że reguła od wielu dni nic nie robi.",
       "p6": "Oferowane jest tylko to, co ta instalacja rzeczywiście doręcza. Kombinacja okazji i kanału, dla której nie ma nadawcy, nie pojawia się jako przełącznik ani nie da się jej ustawić za pomocą narzędzi: przełącznik, który nic nie robi, jest gorszy niż brakujący.",
-      "p7": "Agenci widzą i modyfikują te same ustawienia za pomocą exo_notification_preferences i exo_notification_preference_set. Za push nadal odpowiada exo_push_device_update, ponieważ dotyczy ono pojedynczego urządzenia, a nie konta."
+      "p7": "Agenci odczytują i zmieniają te same ustawienia za pomocą exo_notification_preferences oraz exo_notification_preference_set. Za powiadomienia push nadal odpowiada exo_push_device_update, ponieważ dotyczy to konkretnego urządzenia, a nie konta. Tego, co trafia na twój czat w Telegramie, uruchomienie wbudowanej SI nie może zmienić – możesz to zrobić tylko ty."
     },
     "where": "Ustawienia, Powiadomienia."
   },
@@ -2154,9 +2154,20 @@
     "details": {
       "p1": "W sekcji Ustawienia → Telegram wygenerujesz jednorazowy kod i wyślesz go botowi w prywatnym czacie jako /start KOD – najprościej za pomocą „Otwórz w Telegramie”. Kod jest ważny przez dziesięć minut i tylko raz; po tym czasie twoje konto Telegram zostaje połączone z twoim kontem. Bot nie obsługuje grup ani kanałów, a osoby bez połączenia otrzymają tylko wskazówkę, jak je skonfigurować.",
       "p2": "To, co napiszesz, trafia jako wiadomość do rozmowy w wybranym obszarze roboczym i uruchamia standardowy przebieg wbudowanej AI – z dokładnie tymi samymi uprawnieniami i ograniczeniami, jakie ma ona w przeglądarce. Rozmowa jest widoczna w przeglądarce w sekcji Czaty i można ją tam kontynuować. Jeśli napiszesz coś w trakcie trwania przebiegu, twoja wiadomość poczeka na swoją kolej; polecenie /status pokazuje bieżący stan, /cancel przerywa działanie, a /new rozpoczyna nową rozmowę.",
-      "p3": "Odpowiedź przychodzi jako zwykły tekst, a długie odpowiedzi są dzielone na kilka wiadomości. Na dodatkowe pytania i prośby o zatwierdzenie odpowiadasz w przeglądarce – bot przesyła ci tylko link. Zdjęcia, wiadomości głosowe i wiadomości przekazywane dalej nie są jeszcze obsługiwane. Telegram jest usługą zewnętrzną, więc odpowiedzi są tam przesyłane w postaci jawnego tekstu.",
+      "p3": "Odpowiedź przychodzi sformatowana: pogrubienie, kursywa, kod, linki i listy tak, jak wyświetla je Telegram, a długie odpowiedzi w kilku wiadomościach. Dopóki trwa przetwarzanie, Telegram pokazuje u góry „pisze…”. Na pytania i prośby o zatwierdzenie odpowiadasz w przeglądarce – bot przesyła ci tylko link. Zdjęcia, wiadomości głosowe i wiadomości przekazane nie są jeszcze obsługiwane. Telegram to usługa zewnętrzna, odpowiedzi przechodzą przez nią w postaci zwykłego tekstu.",
       "p4": "Opcja „Rozłącz” natychmiast usuwa połączenie: bot przestaje przyjmować wiadomości z czatu i niczego już do niego nie wysyła. Agenci sprawdzają stan połączenia za pomocą exo_telegram_status; generowanie kodu, wybór obszaru roboczego i rozłączanie odbywają się przez MCP przy użyciu exo_telegram_pairing_code, exo_telegram_workspace_set i exo_telegram_unlink, ale nigdy przez wbudowaną AI."
     },
     "where": "Ustawienia, Telegram. Tam wygenerujesz kod, wybierzesz obszar roboczy i usuniesz połączenie."
+  },
+  "telegram-benachrichtigungen": {
+    "title": "Powiadomienia na twoim czacie Telegrama",
+    "summary": "Gdy twój czat Telegrama jest powiązany, bot powiadomi cię tam, jeśli czeka na ciebie pytanie lub zatwierdzenie. Opcjonalnie także wtedy, gdy gotowa jest odpowiedź na czacie SI lub zbliża się termin wydarzenia. Każde powiadomienie zawiera tylko tytuł i link do przeglądarki.",
+    "details": {
+      "p1": "W Ustawienia → Powiadomienia znajduje się osobna sekcja „Przez Telegram”. Domyślnie włączone są tylko pytania i prośby o zatwierdzenie, ponieważ zadanie, które czeka na ciebie, czeka właśnie na ciebie. Odpowiedzi na czacie SI oraz terminy włączasz samodzielnie; i tak docierają one do ciebie na twoich urządzeniach.",
+      "p2": "Powiadomienie jest krótkie: tytuł, na przykład nazwa czatu lub pytania, oraz link prowadzący do niego. Nigdy nie zawiera tekstu strony ani odpowiedzi, ponieważ serwery Telegrama mają do nich wgląd. W przypadku terminu podana jest godzina i miejsce, w przeciwnym razie przypomnienie byłoby bezużyteczne. Odpowiedzi i zatwierdzenia nadal dokonuje się w przeglądarce.",
+      "p3": "Zanim bot cokolwiek wyśle, sprawdza raz jeszcze: czy twój czat jest nadal powiązany, czy twoje konto nie jest zablokowane, czy pytanie jest wciąż otwarte i czy nadal masz do niego dostęp? Jeśli nie, nic nie wyśle. Pytanie pochodzące z uruchomienia rozpoczętego przez ciebie na Telegramie znajduje się już w jego odpowiedzi i nie zostanie wysłane podwójnie.",
+      "p4": "Administratorzy mogą dodatkowo otrzymywać powiadomienia serwera na Telegramie: gdy CI na masterze jest czerwone lub znów zielone, a na życzenie także komunikaty operacyjne, które zazwyczaj przychodzą jako push. Agenci odczytują i ustawiają te przełączniki za pomocą exo_notification_preferences oraz exo_notification_preference_set; przełącznik Telegrama może jednak przestawić tylko sama osoba, nigdy uruchomienie wbudowanej SI."
+    },
+    "where": "Ustawienia, Powiadomienia, sekcja „Przez Telegram”. Powiązanie konfiguruje się w Ustawienia, Telegram."
   }
 }

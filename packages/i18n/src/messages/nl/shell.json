@@ -478,7 +478,7 @@
         "search": "zoeken semantisch embedding vector volledige tekst",
         "mcp": "mcp connector plugin integratie koppeling",
         "calendar": "agenda afspraak herinnering ical",
-        "notifications": "melding e-mail push",
+        "notifications": "melding e-mail push telegram",
         "activity": "activiteit geschiedenis logboek",
         "automations": "automatisering regel planning webhook",
         "workflows": "workflow workflows proces processen graaf run runs stappen budget looptijd parallel",
@@ -519,7 +519,7 @@
       },
       "notifications": {
         "label": "Meldingen instellen",
-        "keywords": "notificatie mail push melding instellingen apparaat apparaten telefoon push-apparaat reactie afspraak herinnering ai chat antwoord klaar"
+        "keywords": "melding e-mail push telegram notificatie instellingen apparaat apparaten telefoon push-apparaat opmerking afspraak herinnering ai chat antwoord klaar vraag goedkeuring deling"
       },
       "calendars": {
         "label": "Eigen agenda koppelen",

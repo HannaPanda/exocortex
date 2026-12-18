@@ -1704,7 +1704,7 @@
   },
   "benachrichtigungen-einstellen": {
     "title": "Decidi in autonomia per cosa ricevere comunicazioni",
-    "summary": "In Impostazioni → Notifiche trovi riassunto quando eXocortex ti contatta di propria iniziativa: sui tuoi dispositivi e via e-mail. La parte relativa alle e-mail vale per l’intero account, mentre quella per i dispositivi vale per ciascun dispositivo singolarmente.",
+    "summary": "In Impostazioni → Notifiche trovi raccolto in un unico punto quando eXocortex ti contatta di sua iniziativa: sui tuoi dispositivi, via e-mail e nella tua chat Telegram collegata. E-mail e Telegram valgono per l’intero account, mentre la parte sui dispositivi vale per ogni singolo dispositivo.",
     "details": {
       "p1": "La pagina separa due aspetti che si possono confondere facilmente. Un dispositivo decide per sé, perché la sera il tuo telefono deve ricevere notifiche diverse rispetto al computer al lavoro. Il tuo indirizzo invece appartiene a te e non a un browser; per questo un’impostazione per le e-mail vale allo stesso modo ovunque, a prescindere da dove effettui l’accesso.",
       "p2": "Per le e-mail ci sono tre voci. La prima è un interruttore per le pagine condivise. Copre tutti e tre i casi in cui qualcuno ti invia una notifica tramite condivisione: l’arrivo di una nuova pagina, la modifica dei tuoi permessi e la revoca dell’accesso. Per impostazione predefinita è attivo, perché una condivisione di cui non sai nulla non ti serve a nulla. Se lo disattivi, non viene più inserita alcuna e-mail nella coda, anziché inviarla ed eliminarla.",
@@ -1712,7 +1712,7 @@
       "p4": "Anche l’invio «immediatamente» raggruppa brevemente, per circa due minuti. Se qualcuno scrive quattro risposte di seguito in una conversazione, deve arrivarti un’e-mail sola e non quattro. Il riepilogo giornaliero fa la stessa cosa sull’arco di una giornata e viene inviato al mattino; l’orario esatto è configurato dall’amministrazione per l’intera installazione. Se nel frattempo viene rimossa una condivisione, la pagina interessata viene esclusa dal riepilogo in attesa, invece di mostrartene di nuovo il titolo.",
       "p5": "La terza segnala le automazioni che hanno smesso di funzionare: una regola che si è disattivata dopo errori ripetuti o la prima esecuzione non riuscita di una regola pianificata. È attiva per impostazione predefinita, altrimenti nessuno ti avviserebbe che una regola è inattiva da giorni.",
       "p6": "Viene offerto solo ciò che questa installazione è effettivamente in grado di recapitare. Una combinazione di evento e canale per cui non esiste un mittente non compare come interruttore né può essere impostata tramite gli strumenti: un interruttore che non fa nulla è peggio di uno assente.",
-      "p7": "Gli agenti visualizzano e impostano le stesse preferenze tramite exo_notification_preferences ed exo_notification_preference_set. Per le notifiche push resta competente exo_push_device_update, perché riguarda il singolo dispositivo e non l’account."
+      "p7": "Gli agenti visualizzano e definiscono le stesse impostazioni tramite exo_notification_preferences ed exo_notification_preference_set. Per le notifiche push resta competente exo_push_device_update, poiché riguarda il singolo dispositivo e non l’account. Ciò che arriva nella tua chat Telegram non può essere modificato da un’esecuzione dell’IA integrata, ma solo da te."
     },
     "where": "Impostazioni, Notifiche."
   },
@@ -2154,9 +2154,20 @@
     "details": {
       "p1": "In Impostazioni → Telegram puoi generare un codice monouso e inviarlo al bot nella chat privata come /start CODICE, più semplicemente cliccando su «Apri in Telegram». Il codice è valido per dieci minuti e una sola volta; dopodiché il tuo account Telegram sarà collegato al tuo account. Il bot non accetta gruppi e canali e chiunque non sia collegato riceverà solo le istruzioni su come effettuare il collegamento.",
       "p2": "Ciò che scrivi viene registrato come messaggio in una conversazione nell’area di lavoro che preferisci e avvia una normale esecuzione dell’IA integrata, con esattamente gli stessi permessi e limiti che avrebbe nel browser. La conversazione è visibile nel browser alla voce Chat e può essere continuata lì. Se scrivi mentre l’esecuzione è ancora in corso, il tuo messaggio verrà elaborato subito dopo; /status mostra cosa è attualmente in esecuzione, /cancel interrompe l’operazione, /new avvia una nuova conversazione.",
-      "p3": "La risposta arriva come testo semplice, e le risposte lunghe vengono suddivise in più messaggi. A eventuali domande di chiarimento e richieste di approvazione rispondi nel browser; il bot ti invia solo il link. Al momento non accetta immagini, messaggi vocali né messaggi inoltrati. Telegram è un servizio esterno, quindi le risposte vi transitano in chiaro.",
+      "p3": "La risposta arriva formattata: grassetto, corsivo, codice, link ed elenchi così come li mostra Telegram; le risposte lunghe vengono suddivise in più messaggi. Finché l’elaborazione è in corso, Telegram mostra «sta scrivendo…» in alto. Rispondi a chiarimenti e approvazioni nel browser: il bot ti invia solo il link. Non accetta ancora immagini, messaggi vocali né messaggi inoltrati. Telegram è un servizio esterno, lì le risposte transitano in chiaro.",
       "p4": "«Disconnetti» interrompe immediatamente il collegamento: il bot non accetta più nulla dalla chat e non vi invia più messaggi. Gli agenti possono verificare lo stato del collegamento con exo_telegram_status; la generazione del codice, la selezione dell’area di lavoro e la disconnessione avvengono tramite MCP con exo_telegram_pairing_code, exo_telegram_workspace_set e exo_telegram_unlink, ma mai tramite l’IA integrata."
     },
     "where": "Impostazioni, Telegram. Lì puoi generare il codice, scegliere l’area di lavoro e interrompere il collegamento."
+  },
+  "telegram-benachrichtigungen": {
+    "title": "Notifiche nella tua chat Telegram",
+    "summary": "Se la tua chat Telegram è collegata, il bot ti avvisa lì quando un chiarimento o un’approvazione è in attesa. Su richiesta, anche quando una risposta nella chat IA è pronta o se è previsto un appuntamento. Ogni notifica include solo un titolo e il link al browser.",
+    "details": {
+      "p1": "In Impostazioni → Notifiche è presente una sezione dedicata «Su Telegram». Come impostazione predefinita sono attivi solo chiarimenti e approvazioni, perché un lavoro in sospeso aspetta proprio te. Le risposte nella chat IA e gli appuntamenti si attivano manualmente; ti raggiungono comunque già sui tuoi dispositivi.",
+      "p2": "Una notifica è breve: un titolo, come il nome della chat o del chiarimento, e il relativo link. Non contiene mai il testo di una pagina o di una risposta, perché i server di Telegram leggono i contenuti. Per un appuntamento sono indicati orario e luogo, altrimenti il promemoria non servirebbe. Risposte e approvazioni continuano ad avvenire nel browser.",
+      "p3": "Prima di inviare qualcosa, il bot esegue un ulteriore controllo: la tua chat è ancora collegata? Il tuo account non è bloccato? Il chiarimento è ancora aperto e hai ancora i permessi per vederlo? Se qualcosa non corrisponde, non invia nulla. Una domanda originata da un’esecuzione avviata personalmente tramite Telegram è già inclusa nella relativa risposta e non arriva due volte.",
+      "p4": "I profili admin possono inoltre ricevere i messaggi del server su Telegram: quando la CI su master è rossa o torna verde e, su richiesta, gli avvisi operativi che altrimenti arriverebbero come notifiche push. Gli agenti leggono e impostano le opzioni con exo_notification_preferences ed exo_notification_preference_set; modificare un’opzione di Telegram è consentito solo alla persona stessa, mai a un’esecuzione dell’IA integrata."
+    },
+    "where": "Impostazioni, Notifiche, sezione «Su Telegram». Il collegamento si effettua in Impostazioni, Telegram."
   }
 }

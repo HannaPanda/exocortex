@@ -199,6 +199,14 @@
       "MEMBER_MESSAGE": {
         "label": "Mensagens de membros",
         "description": "Uma pessoa com quem você colabora envia uma mensagem curta, ou um agente em nome dela. O nome dela sempre é exibido."
+      },
+      "ATTENTION": {
+        "label": "Perguntas e aprovações",
+        "description": "Uma pergunta ou aprovação está aguardando você, por exemplo, de um agente ou de uma tarefa. Informa o título e o caminho até lá; a resposta é feita no navegador."
+      },
+      "HOST_ALERT": {
+        "label": "Alertas do servidor (apenas administradores)",
+        "description": "A CI no master está vermelha ou verde novamente, ou um backup falhou. Vem dos próprios scripts do servidor, não de um espaço de trabalho."
       }
     }
   },
@@ -247,6 +255,11 @@
       "IMMEDIATE": "Imediatamente",
       "DAILY_DIGEST": "Resumo diário"
     }
+  },
+  "telegramPreferences": {
+    "title": "Pelo Telegram",
+    "intro": "O que chega na sua conversa vinculada do Telegram, além das respostas ao que você mesmo escreve para o bot. Uma notificação inclui apenas um título e o link para o navegador, nunca o texto de uma página ou de uma resposta; mesmo assim, os servidores do Telegram leem o conteúdo.",
+    "notLinked": "Nenhuma conversa do Telegram está vinculada ainda, por isso nada chega aqui. <link>Vincular Telegram</link>"
   },
   "dataExport": {
     "title": "Exportar meus dados",

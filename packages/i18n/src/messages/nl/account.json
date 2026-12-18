@@ -199,6 +199,14 @@
       "MEMBER_MESSAGE": {
         "label": "Berichten van leden",
         "description": "Iemand met wie je samenwerkt stuurt je een kort bericht, of een agent namens hen. De naam staat er altijd bij."
+      },
+      "ATTENTION": {
+        "label": "Vragen en goedkeuringen",
+        "description": "Er wacht een vraag of goedkeuring op je, bijvoorbeeld van een agent of uit een opdracht. Vermeldt de titel en de route ernaartoe; beantwoorden doe je in de browser."
+      },
+      "HOST_ALERT": {
+        "label": "Meldingen van de server (alleen admins)",
+        "description": "De CI op master is rood of weer groen, of een back-up is mislukt. Is afkomstig van de scripts van de server zelf, niet uit een werkruimte."
       }
     }
   },
@@ -247,6 +255,11 @@
       "IMMEDIATE": "Direct",
       "DAILY_DIGEST": "Eenmaal per dag gebundeld"
     }
+  },
+  "telegramPreferences": {
+    "title": "Via Telegram",
+    "intro": "Wat er binnenkomt in je gekoppelde Telegram-chat, afgezien van de antwoorden op wat je zelf naar de bot stuurt. Een melding bevat alleen een titel en de link naar de browser, nooit de tekst van een pagina of van een antwoord; de servers van Telegram lezen ze desondanks mee.",
+    "notLinked": "Er is nog geen Telegram-chat gekoppeld, daarom komt hier niets binnen. <link>Telegram koppelen</link>"
   },
   "dataExport": {
     "title": "Mijn gegevens exporteren",

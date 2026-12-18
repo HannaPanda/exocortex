@@ -24,6 +24,20 @@
     "runTimedOut": "A execução demorou demais e foi encerrada. No navegador: {url}",
     "questionOpen": "Há uma dúvida ou aprovação aguardando por você. Responda no navegador: {url}",
     "emptyAnswer": "A execução terminou, mas não gerou resposta. No navegador: {url}",
-    "overflow": "A resposta é ainda mais longa. Leia o restante no navegador: {url}"
+    "overflow": "A resposta é ainda mais longa. Leia o restante no navegador: {url}",
+    "notice": {
+      "runDone": "Sua resposta está pronta",
+      "runFailed": "Uma execução não foi concluída",
+      "untitled": "Chat sem título",
+      "question": "Uma pergunta aguarda sua resposta",
+      "approval": "Uma aprovação espera por você",
+      "open": "No navegador: {url}",
+      "answerIn": "Responder no navegador: {url}"
+    },
+    "host": {
+      "ciRed": "A CI na master está vermelha",
+      "ciGreen": "A CI na master voltou a ficar verde",
+      "backupFailed": "Um backup falhou"
+    }
   }
 }

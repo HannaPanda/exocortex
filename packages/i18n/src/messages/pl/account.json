@@ -199,6 +199,14 @@
       "MEMBER_MESSAGE": {
         "label": "Wiadomości od członków",
         "description": "Osoba, z którą współpracujesz, przesyła ci krótką wiadomość lub robi to agent w jej imieniu. Zawsze widoczne jest jej imię i nazwisko."
+      },
+      "ATTENTION": {
+        "label": "Pytania i zatwierdzenia",
+        "description": "Pytanie lub zatwierdzenie czeka na ciebie, na przykład od agenta lub z zadania. Zawiera tytuł oraz ścieżkę do niego; odpowiedź następuje w przeglądarce."
+      },
+      "HOST_ALERT": {
+        "label": "Komunikaty z serwera (tylko administratorzy)",
+        "description": "CI na masterze jest czerwone lub znów zielone, albo kopia zapasowa się nie powiodła. Pochodzi ze skryptów samego serwera, a nie z obszaru roboczego."
       }
     }
   },
@@ -247,6 +255,11 @@
       "IMMEDIATE": "Natychmiast",
       "DAILY_DIGEST": "Zbiorczo raz dziennie"
     }
+  },
+  "telegramPreferences": {
+    "title": "Przez Telegram",
+    "intro": "Co trafia do twojego połączonego czatu w Telegramie, oprócz odpowiedzi na to, co bezpośrednio piszesz do bota. Powiadomienie zawiera tylko tytuł i link do przeglądarki, nigdy treść strony czy odpowiedzi; serwery Telegrama mimo to mają do nich wgląd.",
+    "notLinked": "Żaden czat w Telegramie nie jest jeszcze połączony, dlatego nic tu nie dociera. <link>Połącz z Telegramem</link>"
   },
   "dataExport": {
     "title": "Eksportuj moje dane",

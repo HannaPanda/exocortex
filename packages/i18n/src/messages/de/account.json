@@ -199,6 +199,14 @@
       "MEMBER_MESSAGE": {
         "label": "Nachrichten von Mitgliedern",
         "description": "Eine Person, mit der du zusammenarbeitest, schickt dir eine kurze Nachricht, oder ein Agent in ihrem Auftrag. Ihr Name steht immer dabei."
+      },
+      "ATTENTION": {
+        "label": "Rückfragen und Freigaben",
+        "description": "Eine Rückfrage oder Freigabe wartet auf dich, etwa von einem Agenten oder aus einem Auftrag. Nennt den Titel und den Weg dorthin; beantwortet wird im Browser."
+      },
+      "HOST_ALERT": {
+        "label": "Meldungen vom Server (nur Admins)",
+        "description": "Die CI auf master ist rot oder wieder grün, oder ein Backup ist fehlgeschlagen. Kommt von den Skripten des Servers selbst, nicht aus einem Arbeitsbereich."
       }
     }
   },
@@ -247,6 +255,11 @@
       "IMMEDIATE": "Sofort",
       "DAILY_DIGEST": "Einmal täglich gesammelt"
     }
+  },
+  "telegramPreferences": {
+    "title": "Über Telegram",
+    "intro": "Was in deinem verknüpften Telegram-Chat ankommt, außer den Antworten auf das, was du dem Bot selbst schreibst. Eine Meldung nennt nur einen Titel und den Link in den Browser, nie den Text einer Seite oder einer Antwort; Telegrams Server lesen sie trotzdem mit.",
+    "notLinked": "Noch ist kein Telegram-Chat verknüpft, deshalb kommt hier nichts an. <link>Telegram verknüpfen</link>"
   },
   "dataExport": {
     "title": "Meine Daten exportieren",

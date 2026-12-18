@@ -24,6 +24,20 @@
     "runTimedOut": "La ejecución ha tardado demasiado y se ha detenido. En el navegador: {url}",
     "questionOpen": "Hay una consulta o aprobación esperándote. Respóndela en el navegador: {url}",
     "emptyAnswer": "La ejecución ha terminado, pero no ha generado ninguna respuesta. En el navegador: {url}",
-    "overflow": "La respuesta es más larga. Puedes leer el resto en el navegador: {url}"
+    "overflow": "La respuesta es más larga. Puedes leer el resto en el navegador: {url}",
+    "notice": {
+      "runDone": "Tu respuesta está lista",
+      "runFailed": "Una ejecución no se ha completado",
+      "untitled": "Chat sin título",
+      "question": "Tienes una pregunta pendiente",
+      "approval": "Tienes una aprobación pendiente",
+      "open": "En el navegador: {url}",
+      "answerIn": "Responder en el navegador: {url}"
+    },
+    "host": {
+      "ciRed": "La CI en master está en rojo",
+      "ciGreen": "La CI en master vuelve a estar en verde",
+      "backupFailed": "Ha fallado una copia de seguridad"
+    }
   }
 }

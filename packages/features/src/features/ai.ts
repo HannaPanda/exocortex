@@ -503,6 +503,13 @@ export const AI_FEATURES: readonly RegisteredFeature[] = [
     ],
   }),
   defineFeature({
+    id: 'telegram-benachrichtigungen',
+    area: 'ki',
+    since: '2026-12-18',
+    references: ['#211', 'ADR-135', 'ADR-052'],
+    ui: { path: '/arbeitsbereich?einstellungen=notifications' },
+  }),
+  defineFeature({
     id: 'zeitplaene',
     area: 'automationen',
     since: '2026-09-18',

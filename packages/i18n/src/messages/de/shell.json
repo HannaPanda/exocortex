@@ -478,7 +478,7 @@
         "search": "suche semantisch embedding vektor volltext",
         "mcp": "mcp connector plugin integration schnittstelle",
         "calendar": "kalender termin erinnerung ical",
-        "notifications": "benachrichtigung mail push",
+        "notifications": "benachrichtigung mail push telegram",
         "activity": "aktivität verlauf protokoll",
         "automations": "automation regel zeitplan webhook",
         "workflows": "workflow workflows ablauf abläufe graph lauf läufe schritte budget laufzeit parallel",
@@ -519,7 +519,7 @@
       },
       "notifications": {
         "label": "Benachrichtigungen einstellen",
-        "keywords": "benachrichtigung mail push hinweis einstellungen gerät geräte handy push-gerät kommentar termin erinnerung ki chat antwort fertig"
+        "keywords": "benachrichtigung mail push telegram hinweis einstellungen gerät geräte handy push-gerät kommentar termin erinnerung ki chat antwort fertig rückfrage freigabe"
       },
       "calendars": {
         "label": "Eigenen Kalender verbinden",

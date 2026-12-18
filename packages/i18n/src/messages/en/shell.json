@@ -478,7 +478,7 @@
         "search": "search semantic embedding vector fulltext",
         "mcp": "mcp connector plugin integration interface",
         "calendar": "calendar event reminder ical",
-        "notifications": "notifications mail push",
+        "notifications": "notification mail push telegram",
         "activity": "activity history log",
         "automations": "automation rule schedule webhook",
         "workflows": "workflow workflows flow flows graph run runs steps budget runtime parallel",
@@ -519,7 +519,7 @@
       },
       "notifications": {
         "label": "Set up notifications",
-        "keywords": "notification mail push alert settings device devices phone push device comment event reminder ai chat reply ready"
+        "keywords": "notification mail push telegram alert settings device devices mobile phone push-device comment appointment reminder ai chat reply done question share approval"
       },
       "calendars": {
         "label": "Connect your calendar",

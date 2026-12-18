@@ -478,7 +478,7 @@
         "search": "recherche sémantique embedding vecteur plein texte",
         "mcp": "mcp connecteur plugin intégration interface",
         "calendar": "calendrier événement rappel ical",
-        "notifications": "notification e-mail mail push",
+        "notifications": "notification e-mail push télégramme telegram",
         "activity": "activité historique journal",
         "automations": "automatisation règle planification webhook",
         "workflows": "workflow workflows flux processus graphe exécution exécutions étapes budget durée parallèle",
@@ -519,7 +519,7 @@
       },
       "notifications": {
         "label": "Régler les notifications",
-        "keywords": "notification mail push alerte paramètres appareil appareils smartphone push appareil commentaire échéance rappel ia chat réponse pret"
+        "keywords": "notification e-mail push telegram télégramme alerte paramètres appareil appareils smartphone appareil-push commentaire rendez-vous rappel ia chat réponse terminé question approbation partage"
       },
       "calendars": {
         "label": "Connecter ton propre calendrier",

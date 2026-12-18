@@ -199,6 +199,14 @@
       "MEMBER_MESSAGE": {
         "label": "Messages from members",
         "description": "A person you collaborate with sends you a quick message, or an agent on their behalf. Their name is always included."
+      },
+      "ATTENTION": {
+        "label": "Questions and approvals",
+        "description": "A question or approval is waiting for you, such as from an agent or a task. Mentions the title and how to get there; answered in the browser."
+      },
+      "HOST_ALERT": {
+        "label": "Server alerts (admins only)",
+        "description": "CI on master is red or green again, or a backup has failed. Comes from the server’s own scripts, not from a workspace."
       }
     }
   },
@@ -247,6 +255,11 @@
       "IMMEDIATE": "Immediately",
       "DAILY_DIGEST": "Daily digest"
     }
+  },
+  "telegramPreferences": {
+    "title": "Via Telegram",
+    "intro": "What arrives in your linked Telegram chat, besides replies to what you send the bot yourself. A notification only mentions a title and the link to the browser, never the text of a page or a reply; Telegram’s servers can still read along.",
+    "notLinked": "No Telegram chat is linked yet, so nothing will arrive here. <link>Link Telegram</link>"
   },
   "dataExport": {
     "title": "Export my data",

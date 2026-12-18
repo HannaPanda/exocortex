@@ -24,6 +24,20 @@
     "runTimedOut": "Der Lauf hat zu lange gedauert und wurde beendet. Im Browser: {url}",
     "questionOpen": "Es wartet eine Rückfrage oder Freigabe auf dich. Beantworte sie im Browser: {url}",
     "emptyAnswer": "Der Lauf ist fertig, hat aber keine Antwort geschrieben. Im Browser: {url}",
-    "overflow": "Die Antwort ist noch länger. Den Rest liest du im Browser: {url}"
+    "overflow": "Die Antwort ist noch länger. Den Rest liest du im Browser: {url}",
+    "notice": {
+      "runDone": "Deine Antwort ist fertig",
+      "runFailed": "Ein Lauf ist nicht fertig geworden",
+      "untitled": "Chat ohne Titel",
+      "question": "Eine Rückfrage wartet auf dich",
+      "approval": "Eine Freigabe wartet auf dich",
+      "open": "Im Browser: {url}",
+      "answerIn": "Beantworten im Browser: {url}"
+    },
+    "host": {
+      "ciRed": "Die CI auf master ist rot",
+      "ciGreen": "Die CI auf master ist wieder grün",
+      "backupFailed": "Ein Backup ist fehlgeschlagen"
+    }
   }
 }

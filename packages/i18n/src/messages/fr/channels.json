@@ -24,6 +24,20 @@
     "runTimedOut": "L’exécution a duré trop longtemps et a été interrompue. Dans le navigateur : {url}",
     "questionOpen": "Une question ou une approbation t’attend. Réponds-y dans le navigateur : {url}",
     "emptyAnswer": "L’exécution est terminée, mais n’a produit aucune réponse. Dans le navigateur : {url}",
-    "overflow": "La réponse est encore plus longue. Lis la suite dans le navigateur : {url}"
+    "overflow": "La réponse est encore plus longue. Lis la suite dans le navigateur : {url}",
+    "notice": {
+      "runDone": "Ta réponse est prête",
+      "runFailed": "Une exécution n’a pas pu se terminer",
+      "untitled": "Discussion sans titre",
+      "question": "Une question t’attend",
+      "approval": "Une approbation t’attend",
+      "open": "Dans le navigateur : {url}",
+      "answerIn": "Répondre dans le navigateur : {url}"
+    },
+    "host": {
+      "ciRed": "La CI sur master est rouge",
+      "ciGreen": "La CI sur master est de nouveau verte",
+      "backupFailed": "Une sauvegarde a échoué"
+    }
   }
 }

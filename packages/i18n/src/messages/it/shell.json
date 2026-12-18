@@ -478,7 +478,7 @@
         "search": "ricerca semantica embedding vettore testo completo",
         "mcp": "mcp connettore plugin integrazione interfaccia",
         "calendar": "calendario evento promemoria ical",
-        "notifications": "notifica email push",
+        "notifications": "notifica email push telegram",
         "activity": "attività cronologia registro",
         "automations": "automazione regola pianificazione webhook",
         "workflows": "workflow flussi lavoro flusso grafico esecuzione esecuzioni passaggi budget runtime parallelo",
@@ -519,7 +519,7 @@
       },
       "notifications": {
         "label": "Imposta le notifiche",
-        "keywords": "notifica email push avviso impostazioni dispositivo dispositivi smartphone dispositivo push commento scadenza promemoria ia chat risposta pronta"
+        "keywords": "notifica email push telegram avviso impostazioni dispositivo dispositivi cellulare dispositivo-push commento appuntamento promemoria ia chat risposta completato chiarimento condivisione approvazione"
       },
       "calendars": {
         "label": "Collega il tuo calendario",

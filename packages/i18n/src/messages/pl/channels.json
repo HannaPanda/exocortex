@@ -24,6 +24,20 @@
     "runTimedOut": "Przetwarzanie trwało zbyt długo i zostało przerwane. W przeglądarce: {url}",
     "questionOpen": "Czeka na ciebie pytanie lub zatwierdzenie. Odpowiedz w przeglądarce: {url}",
     "emptyAnswer": "Przetwarzanie zakończone, ale nie wygenerowano żadnej odpowiedzi. W przeglądarce: {url}",
-    "overflow": "Odpowiedź jest dłuższa. Resztę przeczytasz w przeglądarce: {url}"
+    "overflow": "Odpowiedź jest dłuższa. Resztę przeczytasz w przeglądarce: {url}",
+    "notice": {
+      "runDone": "Twoja odpowiedź jest gotowa",
+      "runFailed": "Uruchomienie nie powiodło się",
+      "untitled": "Czat bez tytułu",
+      "question": "Czeka na ciebie pytanie",
+      "approval": "Czeka na ciebie zatwierdzenie",
+      "open": "W przeglądarce: {url}",
+      "answerIn": "Odpowiedz w przeglądarce: {url}"
+    },
+    "host": {
+      "ciRed": "CI na gałęzi master jest czerwone",
+      "ciGreen": "CI na gałęzi master znów jest zielone",
+      "backupFailed": "Tworzenie kopii zapasowej nie powiodło się"
+    }
   }
 }

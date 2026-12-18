@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
 
@@ -23,10 +24,12 @@ import {
   Switch,
 } from '@exocortex/ui';
 
+import { SettingsDialogContext } from '@/components/settings-dialog/settings-dialog-context';
 import {
   useNotificationPreferences,
   useSetNotificationPreference,
 } from '@/lib/api/notification-queries';
+import { useTelegramChannel } from '@/lib/api/telegram-queries';
 
 /**
  * What an occasion is called and what it means, in the reader's language.
@@ -48,11 +51,14 @@ export function useNotificationKindWording() {
 }
 
 /**
- * What this account wants to hear by mail (issue #105, ADR-052; issue #106).
+ * What this account wants to hear by mail and in its linked Telegram chat
+ * (issue #105, ADR-052; issue #106; issue #211, ADR-135).
  *
- * Deliberately beside the devices and not among them: an address belongs to
- * the person, a push subscription to a browser. The heading states the
- * difference, because otherwise it looks like a duplicate.
+ * Deliberately beside the devices and not among them: an address and a
+ * linked chat belong to the person, a push subscription to a browser. Each
+ * channel is its own section with its own heading, because "by mail" and "in
+ * Telegram" are different promises: a mail carries a page, a Telegram notice
+ * only a title and a link.
  *
  * Only what this deployment actually delivers is offered. The possible modes
  * come per row from the response, not from a list here: an interface that
@@ -64,10 +70,13 @@ export function useNotificationKindWording() {
  */
 export function NotificationPreferencesPanel() {
   const query = useNotificationPreferences();
+  const telegram = useTelegramChannel();
   const set = useSetNotificationPreference();
   const [error, setError] = React.useState<string | null>(null);
   const t = useTranslations('account.emailPreferences');
+  const tTelegram = useTranslations('account.telegramPreferences');
   const tNotifications = useTranslations('account.notifications');
+  const settingsDialog = React.useContext(SettingsDialogContext);
 
   const change = (preference: NotificationPreference, mode: NotificationDeliveryMode) => {
     setError(null);
@@ -81,40 +90,90 @@ export function NotificationPreferencesPanel() {
     );
   };
 
+  const rows = (preferences: readonly NotificationPreference[]) => (
+    <ul className="flex flex-col gap-3">
+      {preferences.map((preference) => (
+        <PreferenceRow
+          key={`${preference.kind}-${preference.channel}`}
+          preference={preference}
+          pending={set.isPending}
+          onChange={(mode) => change(preference, mode)}
+        />
+      ))}
+    </ul>
+  );
+
+  const mail = query.data?.preferences.filter((preference) => preference.channel === 'EMAIL') ?? [];
+  const inTelegram =
+    query.data?.preferences.filter((preference) => preference.channel === 'TELEGRAM') ?? [];
+  // Telegram is offered where the deployment has a bot; without one nothing
+  // could ever arrive there.
+  const telegramAvailable = telegram.data?.available === true;
+  const linked = telegram.data?.link !== null && telegram.data?.link !== undefined;
+
   return (
-    <section className="flex flex-col gap-3" aria-labelledby="notification-preferences-heading">
-      <div>
-        <h2 id="notification-preferences-heading" className="text-sm font-semibold">
-          {t('title')}
-        </h2>
-        <p className="mt-1 max-w-measure text-sm text-muted-foreground">{t('intro')}</p>
-      </div>
+    <div className="flex flex-col gap-6">
+      <section className="flex flex-col gap-3" aria-labelledby="notification-preferences-heading">
+        <div>
+          <h2 id="notification-preferences-heading" className="text-sm font-semibold">
+            {t('title')}
+          </h2>
+          <p className="mt-1 max-w-measure text-sm text-muted-foreground">{t('intro')}</p>
+        </div>
 
-      {error !== null ? (
-        <Alert variant="destructive">
-          <AlertDescription>{error}</AlertDescription>
-        </Alert>
+        {error !== null ? (
+          <Alert variant="destructive">
+            <AlertDescription>{error}</AlertDescription>
+          </Alert>
+        ) : null}
+
+        {query.isPending ? (
+          <LoadingState label={t('loading')} variant="skeleton" rows={1} />
+        ) : query.isError ? (
+          <ErrorState title={t('loadError')} onRetry={() => void query.refetch()} />
+        ) : mail.length === 0 ? (
+          <EmptyState title={t('emptyTitle')} description={t('emptyDescription')} />
+        ) : (
+          rows(mail)
+        )}
+      </section>
+
+      {telegramAvailable && query.isSuccess && inTelegram.length > 0 ? (
+        <section
+          className="flex flex-col gap-3"
+          aria-labelledby="telegram-notification-preferences-heading"
+        >
+          <div>
+            <h2 id="telegram-notification-preferences-heading" className="text-sm font-semibold">
+              {tTelegram('title')}
+            </h2>
+            <p className="mt-1 max-w-measure text-sm text-muted-foreground">{tTelegram('intro')}</p>
+          </div>
+          {linked ? null : (
+            <Alert>
+              <AlertDescription>
+                {tTelegram.rich('notLinked', {
+                  link: (chunks) =>
+                    settingsDialog === null ? (
+                      chunks
+                    ) : (
+                      <Link
+                        href={settingsDialog.href('telegram')}
+                        replace
+                        scroll={false}
+                        className="underline"
+                      >
+                        {chunks}
+                      </Link>
+                    ),
+                })}
+              </AlertDescription>
+            </Alert>
+          )}
+          {rows(inTelegram)}
+        </section>
       ) : null}
-
-      {query.isPending ? (
-        <LoadingState label={t('loading')} variant="skeleton" rows={1} />
-      ) : query.isError ? (
-        <ErrorState title={t('loadError')} onRetry={() => void query.refetch()} />
-      ) : query.data.preferences.length === 0 ? (
-        <EmptyState title={t('emptyTitle')} description={t('emptyDescription')} />
-      ) : (
-        <ul className="flex flex-col gap-3">
-          {query.data.preferences.map((preference) => (
-            <PreferenceRow
-              key={`${preference.kind}-${preference.channel}`}
-              preference={preference}
-              pending={set.isPending}
-              onChange={(mode) => change(preference, mode)}
-            />
-          ))}
-        </ul>
-      )}
-    </section>
+    </div>
   );
 }
 

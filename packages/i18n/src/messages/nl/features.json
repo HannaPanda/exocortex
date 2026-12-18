@@ -1704,7 +1704,7 @@
   },
   "benachrichtigungen-einstellen": {
     "title": "Zelf bepalen waarover je berichten ontvangt",
-    "summary": "Onder Instellingen → Meldingen staat op één plek wanneer eXocortex uit zichzelf contact met je opneemt: op je apparaten en per e-mail. Het e-mailgedeelte geldt voor je hele account, het apparatengedeelte voor elk apparaat afzonderlijk.",
+    "summary": "Onder Instellingen → Meldingen vind je op één plek wanneer eXocortex uit zichzelf contact met je opneemt: op je apparaten, per e-mail en in je gekoppelde Telegram-chat. E-mail en Telegram gelden voor het hele account, het apparaatgedeelte voor elk apparaat afzonderlijk.",
     "details": {
       "p1": "De pagina scheidt twee vragen die gemakkelijk door elkaar worden gehaald. Een apparaat beslist voor zichzelf, omdat je telefoon ’s avonds iets anders moet ontvangen dan de computer op je werk. Je adres daarentegen hoort bij jou en niet bij een browser; daarom geldt een e-mailinstelling overal hetzelfde, ongeacht waar je inlogt.",
       "p2": "Per e-mail zijn er drie opties. De eerste is een schakelaar voor gedeelde pagina’s. Die dekt alle drie de situaties die iemand via een deling aan je doorgeeft: dat er een nieuwe pagina bij je binnenkomt, dat je rechten erop veranderen en dat de toegang weer wordt ingetrokken. Deze staat standaard aan, want aan een deling waar je niets van weet, heb je ook niets. Zet je hem uit, dan wordt er helemaal geen e-mail meer in de wachtrij geplaatst, in plaats van verzonden en weggegooid.",
@@ -1712,7 +1712,7 @@
       "p4": "Ook „direct” bundelt kort, ongeveer twee minuten lang. Als iemand in een draad vier antwoorden achter elkaar typt, moet je één e-mail krijgen en niet vier. Het dagelijkse overzicht doet hetzelfde over een hele dag en wordt ’s ochtends verzonden; hoe laat precies, stelt het beheer voor de hele installatie in. Vervaalt een deling tussentijds, dan valt de betreffende pagina uit het wachtende overzicht weg, in plaats van je nog een keer de titel te tonen.",
       "p5": "De derde meldt automatiseringen die niet meer werken: een regel die na herhaalde fouten is uitgeschakeld, of de eerste mislukte uitvoering van een geplande regel. Deze staat standaard aan, omdat niemand je anders vertelt dat een regel al dagen niets meer doet.",
       "p6": "Er wordt alleen getoond wat deze installatie ook daadwerkelijk aflevert. Een combinatie van aanleiding en verzendmethode waarvoor geen afzender bestaat, verschijnt niet als schakelaar en kan ook niet via de tools worden ingesteld: een schakelaar die niets doet, is erger dan een ontbrekende schakelaar.",
-      "p7": "Agents bekijken en wijzigen dezelfde instellingen via exo_notification_preferences en exo_notification_preference_set. Voor pushmeldingen blijft exo_push_device_update verantwoordelijk, omdat het daar om het individuele apparaat gaat en niet om het account."
+      "p7": "Agenten zien en wijzigen dezelfde instellingen via exo_notification_preferences en exo_notification_preference_set. Voor push blijft exo_push_device_update verantwoordelijk, omdat het daar om het individuele apparaat gaat en niet om het account. Wat er in je Telegram-chat binnenkomt, kan een run van de ingebouwde AI niet aanpassen, alleen jijzelf."
     },
     "where": "Instellingen, Meldingen."
   },
@@ -2154,9 +2154,20 @@
     "details": {
       "p1": "Onder Instellingen → Telegram genereer je een eenmalige code en stuur je die naar de bot in de privé-chat als /start CODE, het eenvoudigst via „In Telegram openen”. De code is tien minuten geldig en slechts eenmalig bruikbaar; daarna is je Telegram-account gekoppeld aan je account. Groepen en kanalen accepteert de bot niet, en wie niet gekoppeld is, krijgt alleen instructies over hoe het koppelen werkt.",
       "p2": "Wat je schrijft, komt terecht als bericht in een gesprek in de werkruimte van jouw keuze en start een gewone run van de ingebouwde AI, met exact dezelfde rechten en beperkingen als in de browser. Het gesprek staat in de browser onder Chats en kan daar worden voortgezet. Als je schrijft terwijl de run nog bezig is, komt je bericht daarna aan de beurt; /status toont wat er nu draait, /cancel breekt af, /new start een nieuw gesprek.",
-      "p3": "Het antwoord komt als platte tekst binnen, lange antwoorden in meerdere berichten. Verduidelijkingsvragen en goedkeuringen beantwoord je in de browser; de bot stuurt je alleen de link. Afbeeldingen, spraakberichten en doorgestuurde berichten accepteert hij nog niet. Telegram is een externe dienst; antwoorden gaan daar in platte tekst doorheen.",
+      "p3": "Het antwoord komt opgemaakt binnen: vet, cursief, code, links en lijsten zoals Telegram ze toont, en lange antwoorden in meerdere berichten. Zolang de run bezig is, toont Telegram bovenaan „typt …”. Vragen en goedkeuringen beantwoord je in de browser; de bot stuurt je alleen de link. Afbeeldingen, spraakberichten en doorgestuurde berichten accepteert hij nog niet. Telegram is een externe dienst; antwoorden gaan daar in platte tekst doorheen.",
       "p4": "„Ontkoppelen” verbreekt de koppeling direct: de bot accepteert niets meer uit de chat en stuurt er niets meer naartoe. Agenten lezen de koppeling uit met exo_telegram_status; een code genereren, een werkruimte kiezen en ontkoppelen kan via MCP met exo_telegram_pairing_code, exo_telegram_workspace_set en exo_telegram_unlink, maar nooit via de ingebouwde AI."
     },
     "where": "Instellingen, Telegram. Daar genereer je de code, kies je de werkruimte en verbreek je de koppeling."
+  },
+  "telegram-benachrichtigungen": {
+    "title": "Meldingen in je Telegram-chat",
+    "summary": "Als je Telegram-chat gekoppeld is, laat de bot het je daar weten wanneer er een vraag of goedkeuring op je wacht. Desgewenst ook wanneer een antwoord in de AI-chat klaar is of wanneer er een afspraak aankomt. Elk bericht bevat alleen een titel en de link naar de browser.",
+    "details": {
+      "p1": "Onder Instellingen → Meldingen staat een eigen sectie „Via Telegram”. Standaard staan alleen vragen en goedkeuringen aan, want werk dat op jou wacht, wacht echt op jou. Antwoorden in de AI-chat en afspraken schakel je zelf bij; die bereiken je op je apparaten immers toch al.",
+      "p2": "Een melding is kort: een titel, zoals de naam van de chat of de vraag, en de link ernaartoe. Er staat nooit tekst van een pagina of antwoord in, want de servers van Telegram lezen mee. Bij een afspraak staan de tijd en locatie erbij, anders heb je niets aan de herinnering. Beantwoorden en goedkeuren doe je nog steeds in de browser.",
+      "p3": "Voordat de bot iets verstuurt, controleert hij nogmaals: is je chat nog gekoppeld, is je account niet geblokkeerd, staat de vraag nog open en mag je hem nog zien? Zo niet, dan stuurt hij niets. Een vraag die voortkomt uit een run die je zelf via Telegram bent gestart, staat al in het antwoord daarvan en komt niet dubbel binnen.",
+      "p4": "Beheerders kunnen daarnaast servermeldingen in Telegram ontvangen: wanneer de CI op master rood of weer groen is, en desgewenst de operationele meldingen die anders als pushbericht binnenkomen. Agenten lezen en wijzigen de schakelaars met exo_notification_preferences en exo_notification_preference_set; een Telegram-schakelaar omzetten kan alleen de persoon zelf, nooit een run van de ingebouwde AI."
+    },
+    "where": "Instellingen, Meldingen, sectie „Via Telegram”. Koppelen doe je onder Instellingen, Telegram."
   }
 }

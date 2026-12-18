@@ -199,6 +199,14 @@
       "MEMBER_MESSAGE": {
         "label": "Messaggi dai membri",
         "description": "Una persona con cui collabori ti invia un breve messaggio, oppure lo fa un agente per suo conto. Il suo nome è sempre indicato."
+      },
+      "ATTENTION": {
+        "label": "Domande e approvazioni",
+        "description": "Una domanda o un’approvazione è in attesa, ad esempio da un agente o da un incarico. Indica il titolo e come arrivarci; si risponde nel browser."
+      },
+      "HOST_ALERT": {
+        "label": "Avvisi dal server (solo admin)",
+        "description": "La CI su master è rossa o di nuovo verde, oppure un backup non è riuscito. Proviene dagli script del server stesso, non da un’area di lavoro."
       }
     }
   },
@@ -247,6 +255,11 @@
       "IMMEDIATE": "Immediatamente",
       "DAILY_DIGEST": "Raggruppate una volta al giorno"
     }
+  },
+  "telegramPreferences": {
+    "title": "Tramite Telegram",
+    "intro": "Cosa arriva nella tua chat di Telegram collegata, oltre alle risposte a ciò che scrivi direttamente al bot. Un messaggio riporta solo un titolo e il link al browser, mai il testo di una pagina o di una risposta; i server di Telegram possono comunque leggerli.",
+    "notLinked": "Nessuna chat di Telegram è ancora collegata, quindi qui non arriverà nulla. <link>Collega Telegram</link>"
   },
   "dataExport": {
     "title": "Esporta i miei dati",

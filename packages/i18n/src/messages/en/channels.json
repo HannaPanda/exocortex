@@ -24,6 +24,20 @@
     "runTimedOut": "The run took too long and was terminated. In the browser: {url}",
     "questionOpen": "A question or approval is waiting for you. Answer it in the browser: {url}",
     "emptyAnswer": "The run finished, but did not write a reply. In the browser: {url}",
-    "overflow": "The reply is even longer. Read the rest in the browser: {url}"
+    "overflow": "The reply is even longer. Read the rest in the browser: {url}",
+    "notice": {
+      "runDone": "Your reply is ready",
+      "runFailed": "A run did not finish",
+      "untitled": "Untitled chat",
+      "question": "A question is waiting for you",
+      "approval": "An approval is waiting for you",
+      "open": "In the browser: {url}",
+      "answerIn": "Answer in the browser: {url}"
+    },
+    "host": {
+      "ciRed": "CI on master is red",
+      "ciGreen": "CI on master is green again",
+      "backupFailed": "A backup failed"
+    }
   }
 }

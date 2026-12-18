@@ -478,7 +478,7 @@
         "search": "szukaj szukanie semantyczne embedding wektor pełnotekstowe",
         "mcp": "mcp connector wtyczka integracja interfejs",
         "calendar": "kalendarz termin przypomnienie ical",
-        "notifications": "powiadomienie e-mail push",
+        "notifications": "powiadomienie powiadomienia e-mail push telegram",
         "activity": "aktywność historia dziennik",
         "automations": "automatyzacja reguła harmonogram webhook",
         "workflows": "workflow workflows przepływ przepływy pracy graf przebieg przebiegi kroki budżet czas wykonania równolegle",
@@ -519,7 +519,7 @@
       },
       "notifications": {
         "label": "Ustaw powiadomienia",
-        "keywords": "powiadomienie e-mail push uwaga ustawienia urządzenie urządzenia telefon urządzenie push komentarz termin przypomnienie ai czat odpowiedź gotowe"
+        "keywords": "powiadomienie powiadomienia e-mail push telegram uwaga ustawienia urządzenie urządzenia telefon urządzenie push komentarz termin przypomnienie ai chat czat odpowiedź gotowe pytanie zatwierdzenie udostępnienie"
       },
       "calendars": {
         "label": "Połącz własny kalendarz",
