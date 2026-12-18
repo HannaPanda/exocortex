@@ -173,8 +173,21 @@ it sends and drops after a day. The answer counts per channel
 Receipts in `self_notice` (no text) allow 30 an hour per credential and 60
 per person (`SELF_NOTICE_LIMITS`), beyond which the answer is `rate_limited`.
 `exo_push_send` calls it, and so does any script holding a token with the
-scope `notify`, which reaches this route and nothing else. The settings
-page's test button still uses `POST /api/me/push/send`, push only.
+scope `notify`, which reaches this route and the status below and nothing
+else. The settings page's test button still uses `POST /api/me/push/send`,
+push only.
+
+The answer also names the message (`id`), and `GET /api/me/notify/:id`
+(`exo_push_send_status`) says whether it arrived: per target, a device
+(`deviceId`) or the linked chat, `pending`, `sent`, `failed` or `dropped`
+with an error code, and for the message as a whole `sent` once one target
+has it, `pending` while something may still arrive, `failed` when nothing
+did and nothing will (`no_channel`: nobody listened), plus `settled` once
+nothing is pending (`deriveSelfNoticeState`). The targets are
+`self_notice_target` rows: a device's is answered by the push worker after
+it sent, the chat's is its `channel_delivery` and reads that row's status.
+Only the sender's account may ask; anybody else, and a message older than a
+day (gone with its receipt), gets `not_found`.
 
 Connecting an outside tool, on any deployment:
 
@@ -187,6 +200,10 @@ Connecting an outside tool, on any deployment:
    is 0 or the call fails. Keep the token off command lines:
    `printf 'header = "Authorization: Bearer %s"\n' "$TOKEN" | curl --config - …`
    as `deploy/notify-lib.sh` does.
+4. When it matters that it arrived, ask `GET /api/me/notify/<id>` with the
+   same token every few seconds until `status` is `sent` (done) or `failed`
+   (fall back), and fall back as well when it is still `pending` after a
+   minute or two: the worker may be down.
 
 This host's own CI watch and backup alert are such a tool
 (`deploy/notify-lib.sh`, `deploy/README.md`); nothing in the product knows
@@ -311,6 +328,7 @@ list already carries it.
 | an agent, per device   | `exo_push_devices`, `exo_push_device_update`                                              |
 | a member, to another   | `exo_member_message_recipients`, `exo_member_message_send`, `/api/me/messages/*`          |
 | anything, to oneself   | `exo_push_send`, `POST /api/me/notify` (a `notify` token is enough)                       |
+| whether that arrived   | `exo_push_send_status`, `GET /api/me/notify/:id` (a `notify` token is enough)             |
 | the API                | `GET`/`PUT /api/me/notification-preferences`, `GET`/`PATCH /api/me/push/devices/*`        |
 
 The page keeps the two sections apart rather than drawing a matrix of occasion

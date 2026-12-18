@@ -306,7 +306,10 @@ Three cumulative scopes, stored in `ApiToken.scopes`:
   the token a script on a server holds to tell its owner something: it
   satisfies the request class `notify`, which is `POST /api/me/notify` matched
   on its whole path, and nothing else, not a read, not a declared read, not
-  MCP (the door asks for `read`). Of the ranked scopes only `write` and
+  MCP (the door asks for `read`). The one exception is asking what became of
+  such a message, `GET /api/me/notify/<id>` (one segment, matched whole):
+  `tokenMayRequest` lets a `notify` token make that read too, and the answer
+  is `not_found` for any message that is not its owner's. Of the ranked scopes only `write` and
   `admin` reach the route. The route names no recipient: a message goes to
   the token's own owner, on what they switched on for `AGENT` (devices, the
   linked Telegram chat), at most 30 an hour per credential and 60 per person

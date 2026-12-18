@@ -467,7 +467,8 @@ architecture decision behind it, so the details are one search away.
   notices, each a title and a link, chosen per occasion
 - a message to yourself from an agent or a script (`POST /api/me/notify`,
   `exo_push_send`): your devices and your linked chat, with a token scope
-  `notify` that reaches nothing else
+  `notify` that reaches nothing else, and whether it arrived
+  (`GET /api/me/notify/:id`, `exo_push_send_status`)
 - rendering Markdown to PDF through Pandoc and xelatex in a container
   (ADR-026), and LaTeX projects compiled with `latexmk` (ADR-027), imported and
   exported as a `.zip`, with the result drawn by pdf.js so that SyncTeX works

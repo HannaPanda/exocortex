@@ -227,3 +227,50 @@ push as well as Telegram, and is switched off with "Nachrichten von Agenten".
 Anybody hosting eXocortex connects their own tool in three steps: a token with
 "Nur Nachrichten an mich", link a Telegram chat or register a device, and a
 POST with a title and a text.
+
+### Continued (2026-12-18): whether it arrived
+
+Point 5 left a gap: a message the API took (`total` above zero) and the
+worker then did not send (stopped for a day, Telegram refusing) fell back to
+nobody and was dropped after a day. For a failed backup that is the wrong
+risk, and an asynchronous feature owes its caller the whole loop anyway
+(rule 12). So a message can now be asked about.
+
+6. **`GET /api/me/notify/:id`, the answer's `id`.** The POST names the
+   message; the GET answers per target, a device (`deviceId`) or the linked
+   chat, with `pending`, `sent`, `failed` or `dropped`, the words of
+   `channel_delivery.status`, and an error that is always a code
+   (`push_gone`, `push_failed`, `push_retrying`, `device_gone`,
+   `push_unconfigured`, `telegram_403`, `not_linked`, `stale`, ...), never a
+   push service's or Telegram's sentence. The message as a whole is `sent` as
+   soon as one target has it, `pending` while nothing has and something may,
+   and `failed` when nothing did and nothing will (`no_channel` when nobody
+   listened); `settled` says the answer will not change any more
+   (`deriveSelfNoticeState` in the contracts, one rule for every reader).
+   The targets live in `self_notice_target`, under the receipt and gone with
+   it after a day: a push target per device, written pending by the API and
+   answered by the worker after it sent (a device that stopped listening in
+   between is `dropped`, one BullMQ will try again stays `pending`), and a
+   Telegram target that points at its `channel_delivery`, whose own status is
+   the answer, so the delivery code is untouched.
+
+7. **Only its sender's account may ask.** The lookup is by account and id
+   together, so a message of somebody else reads exactly like one that does
+   not exist (`not_found`). The route is an ordinary read (`requestClassFor`
+   says `read`, nothing is declared, it is a GET), so `read`, `propose` and a
+   read-only run reach it, and it is the one read a `notify` token may make
+   beside sending: `tokenMayRequest` in `@exocortex/auth` adds exactly
+   `GET /api/me/notify/<one segment>` to that scope, without changing the
+   route's class for anybody else. A script that may send may ask what
+   became of what it sent, and still reads nothing else. `exo_push_send_status`
+   is the same question for agents, on both surfaces.
+
+8. **The host's alerts wait for it.** `deploy/notify-lib.sh` takes
+   `EXOCORTEX_NOTIFY_WAIT`: it asks every five seconds and counts a message
+   as delivered only once a target reports `sent`; every target failed, or
+   nothing within the wait, falls back like a refusal. The backup alert waits
+   90 seconds, then Hermes. That replaces the price named in point 5 with a
+   smaller one: a message eXocortex delivers after the wait arrives twice,
+   which for a failed backup is better than not at all. The CI watch waits 60
+   seconds, because it speaks once per change and never repeats itself, so a
+   swallowed red would stay unheard; a late double there is harmless.
