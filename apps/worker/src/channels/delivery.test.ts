@@ -293,6 +293,61 @@ describe('channel delivery', () => {
     expect(admin.sent).toEqual([{ chatId: '777', text: '<b>CI rot</b>', html: true }]);
   });
 
+  it('sends a message to oneself as escaped text, never as the markup it contains', async () => {
+    const words = {
+      title: 'CI <rot> & *fett*',
+      body: '<a href="https://evil.example">klick</a>\n**nicht fett** `kein code`',
+      url: 'https://example.test/admin',
+    };
+    const test = setup({
+      row: delivery({ kind: 'notice_self', text: JSON.stringify(words) }),
+      binding: { externalChatId: '777' },
+      answers: [],
+    });
+    await test.run();
+    expect(test.sent).toHaveLength(1);
+    const sent = test.sent[0]!;
+    expect(sent).toMatchObject({ chatId: '777', html: true });
+    expect(sent.text.startsWith('<b>CI &lt;rot&gt; &amp; *fett*</b>\n')).toBe(true);
+    expect(sent.text).toContain('&lt;a href="https://evil.example"&gt;klick&lt;/a&gt;');
+    expect(sent.text).toContain('**nicht fett** `kein code`');
+    expect(sent.text).not.toContain('<a ');
+    expect(sent.text).toContain('https://example.test/admin');
+    // The words are not kept once they are out.
+    expect(test.row).toMatchObject({ status: 'SENT', text: null });
+  });
+
+  it('drops a message to oneself without a person, unreadable, or a day late', async () => {
+    const late = setup({
+      row: delivery({
+        kind: 'notice_self',
+        text: JSON.stringify({ title: 'a', body: 'b', url: null }),
+        createdAt: new Date(Date.now() - 25 * 60 * 60 * 1000),
+      }),
+      binding: { externalChatId: '777' },
+      answers: [],
+    });
+    await late.run();
+    expect(late.row).toMatchObject({ status: 'DROPPED', lastError: 'stale' });
+
+    const broken = setup({
+      row: delivery({ kind: 'notice_self', text: 'not json' }),
+      binding: { externalChatId: '777' },
+      answers: [],
+    });
+    await broken.run();
+    expect(broken.row).toMatchObject({ status: 'DROPPED', lastError: 'unreadable' });
+
+    const unlinked = setup({
+      row: delivery({ kind: 'notice_self', text: JSON.stringify({ title: 'a', body: 'b' }) }),
+      binding: null,
+      answers: [],
+    });
+    await unlinked.run();
+    expect(unlinked.row).toMatchObject({ status: 'DROPPED', lastError: 'not_linked' });
+    expect(unlinked.sent).toEqual([]);
+  });
+
   it('waits as long as Telegram asks after a 429, then continues with the next part', async () => {
     const long = 'Satz. '.repeat(1500);
     const test = setup({

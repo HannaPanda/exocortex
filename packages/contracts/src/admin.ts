@@ -373,8 +373,15 @@ export type UpdateStorageLimitRequest = z.infer<typeof updateStorageLimitRequest
  *             #141, ADR-070). Nothing that changes a page.
  *   write   - additionally creating, changing and deleting content
  *   admin   - additionally the deployment-wide admin API and token management
+ *
+ * `notify` stands beside the four rather than below them (issue #211, ADR-135
+ * addendum): it reaches exactly one route, `POST /api/me/notify`, a message
+ * to the token's own owner, and nothing else at all -- no read, no write, no
+ * MCP. It is the token a script on a server holds to say "the backup failed"
+ * without being able to read a single page. `write` and `admin` reach that
+ * route as well; `read` and `propose` do not.
  */
-export const API_TOKEN_SCOPES = ['read', 'propose', 'write', 'admin'] as const;
+export const API_TOKEN_SCOPES = ['read', 'propose', 'write', 'admin', 'notify'] as const;
 export const apiTokenScopeSchema = z.enum(API_TOKEN_SCOPES);
 export type ApiTokenScope = z.infer<typeof apiTokenScopeSchema>;
 

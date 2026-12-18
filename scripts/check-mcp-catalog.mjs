@@ -119,7 +119,12 @@ const EXEMPT = [
   {
     route: 'POST /api/me/push/devices',
     reason:
-      "Registers a browser for push notifications (issue #30, ADR-048). A subscription is minted by the browser's own push service, so an agent has nothing to register; the other three routes -- listing, retiring and notifying a device -- are tools, and they are what a caller without a browser can meaningfully do.",
+      "Registers a browser for push notifications (issue #30, ADR-048). A subscription is minted by the browser's own push service, so an agent has nothing to register; listing and retiring a device are tools, and they are what a caller without a browser can meaningfully do.",
+  },
+  {
+    route: 'POST /api/me/push/send',
+    reason:
+      "The settings page's test button, which asks whether a push reaches the devices (issue #30). An agent saying something on purpose uses `exo_push_send` over `POST /api/me/notify` (issue #211), which reaches the same devices and the linked Telegram chat, so nothing an agent can mean is missing.",
   },
   {
     route: '* /api/me/connections*',

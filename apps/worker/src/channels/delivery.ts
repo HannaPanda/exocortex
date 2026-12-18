@@ -36,6 +36,13 @@ export const MAX_ATTEMPTS = 6;
 /** A reminder this late is a reminder for the wrong minute; it is dropped instead. */
 export const NOTICE_STALE_MS = 30 * 60 * 1000;
 
+/**
+ * A message somebody's own token or agent sent them (`notice_self`) stays
+ * news longer than a reminder: the CI turning red is still worth hearing
+ * after a worker restart. A day bounds a queue that was stuck.
+ */
+export const SELF_NOTICE_STALE_MS = 24 * 60 * 60 * 1000;
+
 /** The wait before attempt `attempt + 1` when Telegram named none: 2 s, 4 s, ... capped at 5 min. */
 export function backoffMs(attempt: number): number {
   return Math.min(300_000, 2_000 * 2 ** Math.max(0, attempt - 1));
@@ -209,6 +216,38 @@ async function attentionNotice(
   };
 }
 
+/**
+ * "A message to yourself" (`POST /api/me/notify`, issue #211): the words a
+ * script or an agent sent, escaped here and never read as markup, so a
+ * stray `<` or `*` is a character and nothing the sender wrote becomes a link
+ * or formatting. The link is the one the API already held to this
+ * installation.
+ */
+function selfNotice(
+  delivery: ChannelDelivery,
+  locale: Parameters<typeof channelTranslator>[0],
+): Built {
+  let words: { title?: unknown; body?: unknown; url?: unknown };
+  try {
+    words = JSON.parse(delivery.text ?? '') as typeof words;
+  } catch {
+    return { drop: 'unreadable' };
+  }
+  if (typeof words.title !== 'string' || typeof words.body !== 'string') {
+    return { drop: 'unreadable' };
+  }
+  const t = channelTranslator(locale);
+  const url = typeof words.url === 'string' && words.url.length > 0 ? words.url : null;
+  const html = noticeHtml({
+    title: words.title,
+    lines: [words.body],
+    open: url === null ? null : t('telegram.notice.open', { url }),
+  });
+  return {
+    parts: htmlPartsForDelivery(html, '').map((text) => ({ text, html: true })),
+  };
+}
+
 async function build(
   dependencies: ChannelDeliveryDependencies,
   delivery: ChannelDelivery,
@@ -241,6 +280,12 @@ async function build(
       // An alert for the admins reaches somebody who is still one.
       if (recipient.role !== 'ADMIN') return { drop: 'not_admin' };
       return { parts: [{ text: delivery.text ?? '', html: true }] };
+    case 'notice_self':
+      if (recipient.userId === null) return { drop: 'not_addressed' };
+      if (now.getTime() - delivery.createdAt.getTime() > SELF_NOTICE_STALE_MS) {
+        return { drop: 'stale' };
+      }
+      return selfNotice(delivery, await localeOf(prisma, recipient.userId));
     default:
       return { drop: 'unknown_kind' };
   }

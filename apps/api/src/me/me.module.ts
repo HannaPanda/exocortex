@@ -24,6 +24,8 @@ import { PreferencesController } from './preferences.controller';
 import { PreferencesService } from './preferences.service';
 import { PushController } from './push.controller';
 import { PushService } from './push.service';
+import { SelfNoticeController } from './self-notice.controller';
+import { SelfNoticeService } from './self-notice.service';
 
 @Module({
   controllers: [
@@ -38,6 +40,7 @@ import { PushService } from './push.service';
     NotificationPreferencesController,
     PreferencesController,
     PushController,
+    SelfNoticeController,
   ],
   providers: [
     AccountExportService,
@@ -59,6 +62,7 @@ import { PushService } from './push.service';
     NotificationPreferencesService,
     PreferencesService,
     PushService,
+    SelfNoticeService,
   ],
 })
 export class MeModule {}

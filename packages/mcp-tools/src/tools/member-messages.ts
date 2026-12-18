@@ -57,7 +57,7 @@ export const memberMessageSendTool: AnyToolDefinition = defineTool({
     '(linkIncluded sagt es). queued false heißt: kein Gerät der Empfängerin hört auf ' +
     'Nachrichten von Mitgliedern. Höchstens 10 Nachrichten pro Stunde an dieselbe Person, 30 pro ' +
     'Stunde insgesamt; darüber antwortet die API mit rate_limited. Wem man schreiben darf, sagt ' +
-    'exo_member_message_recipients. Für Nachrichten an die eigenen Geräte ist exo_push_send da.',
+    'exo_member_message_recipients. Für Nachrichten an dich selbst (Geräte und Telegram) ist exo_push_send da.',
   inputSchema: sendMemberMessageRequestSchema,
   // MCP only, see the file comment and `SURFACE_EXEMPT`.
   surfaces: ['mcp'],

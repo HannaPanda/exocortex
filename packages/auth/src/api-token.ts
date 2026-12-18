@@ -56,7 +56,14 @@ export function apiTokenHashesMatch(a: string, b: string): boolean {
  * or read-only mode (which the worker signs into its service token), are
  * held to them here, on the server, whatever the tool loop decides.
  */
-export type RequestClass = 'read' | 'report' | 'propose' | 'write' | 'admin';
+export type RequestClass = 'read' | 'report' | 'propose' | 'write' | 'admin' | 'notify';
+
+/**
+ * The one route of the `notify` class (issue #211, ADR-135 addendum): a
+ * message to the credential's own owner on their own channels. Matched whole,
+ * so nothing beside or below it is lowered with it.
+ */
+const NOTIFY_ROUTE = '/api/me/notify';
 
 const REPORT_ROUTES: readonly [string, RegExp][] = [
   ['PATCH', /^\/api\/work-items\/[^/]+$/],
@@ -138,6 +145,11 @@ export function requestClassFor(
     return 'admin';
   }
   if (declared.readsOnly === true) return 'read';
+  // A message to oneself (issue #211): its own class, so a token that may do
+  // nothing else may do this, and a token that may do this may do nothing
+  // else. Not a read, because it makes a phone buzz; not an ordinary write,
+  // because it changes no content anybody else could see.
+  if (verb === 'POST' && path === NOTIFY_ROUTE) return 'notify';
   // Counting a tool call the token has already made (issue #402, ADR-125):
   // the stdio MCP bin reports each one here. It adds to a number and stores
   // nothing a person reads as content, and a read-only token's calls are
@@ -169,7 +181,11 @@ export function requestClassFor(
   return 'write';
 }
 
-/** Which scope a request needs: its class, with reporting counted as proposing. */
+/**
+ * Which scope a request needs: its class, with reporting counted as proposing.
+ * A `notify` request needs `notify`, which `tokenHasScope` also finds in
+ * `write` and `admin`.
+ */
 export function requiredScopeForRequest(
   method: string,
   path: string,
@@ -207,12 +223,20 @@ const STANDING_DECISIONS: readonly RegExp[] = [
 /** Safe methods in the HTTP sense: they do not change server state. */
 const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
 
-/** Rank of each scope; a scope implies every scope below it. */
-const SCOPE_RANK: Record<ApiTokenScope, number> = { read: 0, propose: 1, write: 2, admin: 3 };
+/** The scopes that stand in a line, each implying every one below it. */
+type RankedScope = Exclude<ApiTokenScope, 'notify'>;
+
+/** Rank of each ranked scope; a scope implies every scope below it. */
+const SCOPE_RANK: Record<RankedScope, number> = { read: 0, propose: 1, write: 2, admin: 3 };
 
 /**
  * Whether a token carrying `granted` may perform something that needs
  * `required`. Scopes are cumulative, so `admin` satisfies `write` and `read`.
+ *
+ * `notify` stands outside that line (issue #211): it satisfies `notify` and
+ * nothing else, not even `read`, and among the ranked scopes only `write` and
+ * `admin` satisfy it -- the two that reached a message to oneself before the
+ * scope existed. A token with `notify` and `read` may do both, and no more.
  *
  * An empty list grants nothing. Tokens issued before scopes existed have an
  * empty array in the database, and "no scopes recorded" must not be read as
@@ -220,11 +244,17 @@ const SCOPE_RANK: Record<ApiTokenScope, number> = { read: 0, propose: 1, write: 
  * migrated explicitly; anything left over fails closed.
  */
 export function tokenHasScope(granted: readonly string[], required: ApiTokenScope): boolean {
+  if (required === 'notify') {
+    return granted.some(
+      (scope) =>
+        scope === 'notify' || (isRankedScope(scope) && SCOPE_RANK[scope] >= SCOPE_RANK.write),
+    );
+  }
   const needed = SCOPE_RANK[required];
-  return granted.some((scope) => isApiTokenScope(scope) && SCOPE_RANK[scope] >= needed);
+  return granted.some((scope) => isRankedScope(scope) && SCOPE_RANK[scope] >= needed);
 }
 
-function isApiTokenScope(value: string): value is ApiTokenScope {
+function isRankedScope(value: string): value is RankedScope {
   return Object.hasOwn(SCOPE_RANK, value);
 }
 

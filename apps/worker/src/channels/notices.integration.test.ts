@@ -12,12 +12,11 @@ import { type QueueRegistry } from '@exocortex/queue';
 
 import { notifyChannelAttention } from '../processors/maintenance-tasks/channel-attention';
 import { type MaintenanceContext } from '../processors/maintenance-tasks/context';
-import { tellHostAlerts } from '../processors/maintenance-tasks/operations';
 
 /**
  * Telegram as a notification channel, against the database (issue #211,
  * ADR-135): who a notice reaches, that a question is announced once, and
- * that a host alert is claimed by exactly one side.
+ * that a message to oneself reaches the chat until the person says no.
  */
 loadDotEnv();
 
@@ -87,7 +86,6 @@ beforeAll(async () => {
 afterAll(async () => {
   const users = [personId, adminId, strangerId];
   await prisma.channelDelivery.deleteMany({ where: { userId: { in: users } } });
-  await prisma.hostAlert.deleteMany({ where: { subject: { contains: suffix } } });
   await prisma.workspace.deleteMany({ where: { id: workspaceId } });
   await prisma.user.deleteMany({ where: { id: { in: users } } });
   await prisma.$disconnect();
@@ -135,33 +133,15 @@ describe('Telegram notices', () => {
     });
   });
 
-  it('lets the worker or the fallback claim a host alert, never both', async () => {
-    const taken = await prisma.hostAlert.create({
-      data: { source: 'ci_red', subject: `Commit ${suffix}` },
-    });
-    const fallenBack = await prisma.hostAlert.create({
-      data: {
-        source: 'ci_green',
-        subject: `Commit ${suffix} grün`,
-        claimedAt: new Date(),
-        claimedBy: 'fallback',
-      },
-    });
-    await tellHostAlerts(context());
-    const row = await prisma.hostAlert.findUniqueOrThrow({ where: { id: taken.id } });
-    expect(row.claimedBy).toBe('worker');
-    expect(row.queued).toBeGreaterThanOrEqual(1);
-    const deliveries = await prisma.channelDelivery.findMany({
-      where: { idempotencyKey: { startsWith: `notice-host-${taken.id}-` } },
-    });
-    // The admin's chat, not the person's, and the sentence names the commit.
-    expect(deliveries.map((delivery) => delivery.userId)).toContain(adminId);
-    expect(deliveries.map((delivery) => delivery.userId)).not.toContain(personId);
-    expect(deliveries.find((delivery) => delivery.userId === adminId)?.text).toContain(suffix);
-    expect(
-      await prisma.channelDelivery.count({
-        where: { idempotencyKey: { startsWith: `notice-host-${fallenBack.id}-` } },
-      }),
-    ).toBe(0);
+  it('hears a message to oneself by default, until the person switches it off', async () => {
+    // AGENT/TELEGRAM starts on (ADR-135 addendum): the person issued the
+    // credential that sends it, or runs the agent that does.
+    expect(await telegramNoticeRecipients(prisma, [personId, strangerId], 'AGENT')).toEqual([
+      personId,
+    ]);
+    await setNotificationPreference(prisma, personId, 'AGENT', 'TELEGRAM', 'OFF');
+    expect(await telegramNoticeRecipients(prisma, [personId], 'AGENT')).toEqual([]);
+    await setNotificationPreference(prisma, personId, 'AGENT', 'TELEGRAM', 'IMMEDIATE');
+    expect(await telegramNoticeRecipients(prisma, [personId], 'AGENT')).toEqual([personId]);
   });
 });

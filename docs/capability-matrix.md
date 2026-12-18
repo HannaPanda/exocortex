@@ -20,7 +20,7 @@ counts for nothing here, and the gate goes red until it is rendered or
 deleted. It used to count, which is how a project build history and two
 reorder routes shipped with no way to them in the browser.
 
-390 routes are reachable from at least one client; 231 from all three.
+391 routes are reachable from at least one client; 230 from all three.
 
 | Route | UI | AI | MCP | Tools |
 | --- | :-: | :-: | :-: | --- |
@@ -346,8 +346,9 @@ reorder routes shipped with no way to them in the browser.
 | `POST /api/me/favorites/:x` | ✓ | ✓ | ✓ | `exo_favorite_add` |
 | `POST /api/me/favorites/:x/reorder` | ✓ | ✓ | ✓ | `exo_favorite_reorder` |
 | `POST /api/me/messages` | ✓ | · | ✓ | `exo_member_message_send` |
+| `POST /api/me/notify` | · | ✓ | ✓ | `exo_push_send` |
 | `POST /api/me/push/devices` | ✓ | · | · | — |
-| `POST /api/me/push/send` | ✓ | ✓ | ✓ | `exo_push_send` |
+| `POST /api/me/push/send` | ✓ | · | · | — |
 | `POST /api/memory/facts/:x/promote` | ✓ | ✓ | ✓ | `exo_memory_fact_promote` |
 | `POST /api/memory/messages` | · | ✓ | ✓ | `exo_agent_message_send` |
 | `POST /api/memory/messages/read` | · | ✓ | ✓ | `exo_agent_message_read` |
@@ -417,7 +418,7 @@ reorder routes shipped with no way to them in the browser.
 
 ## Routes the browser reaches and agents do not
 
-95 of them. Each is covered by a documented exemption; the reasons
+96 of them. Each is covered by a documented exemption; the reasons
 are in `scripts/check-mcp-catalog.mjs`, next to the route.
 
 - `DELETE /api/admin/ai-models/:x`
@@ -499,6 +500,7 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 - `POST /api/me/calendars/test` (reachable from MCP)
 - `POST /api/me/messages` (reachable from MCP)
 - `POST /api/me/push/devices`
+- `POST /api/me/push/send`
 - `POST /api/workflow-runs/:x/cancel` (reachable from MCP)
 - `POST /api/workflows/:x/activation`
 - `POST /api/workflows/:x/publish`
@@ -571,4 +573,4 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 
 ---
 
-Counted against 63 documented route exemptions.
+Counted against 64 documented route exemptions.

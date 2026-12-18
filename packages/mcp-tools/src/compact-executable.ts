@@ -73,8 +73,8 @@ export const COMPACT_WITHHELD: Readonly<Record<string, string>> = {
     'Moves a fact from the agent memory into a curated workspace; promotion stays a human act ' +
     '(ADR-021).',
   exo_push_send:
-    'A notification on somebody’s phone cannot be taken back, which is what irreversible means ' +
-    'even though no data is lost.',
+    'A notification on somebody’s phone or in their Telegram chat cannot be taken back, which ' +
+    'is what irreversible means even though no data is lost.',
   exo_ai_connections:
     'Lists the person’s own provider keys (issue #406, ADR-129): which providers they pay, ' +
     'how they are named and when they last paid. Credentials are criterion 3, and a connector ' +

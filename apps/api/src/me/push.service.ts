@@ -20,6 +20,8 @@ import { AppError } from '../common/app-error';
 import { API_ENV } from '../common/logger.provider';
 import { PRISMA, QUEUES } from '../platform/platform-tokens';
 
+import { notificationTarget } from './notification-target';
+
 /**
  * A person's notifiable devices (issue #30, ADR-048).
  *
@@ -150,13 +152,12 @@ export class PushService {
   }
 
   /**
-   * Sends a notification to one's own devices.
-   *
-   * Only to one's own, on purpose: an account that could push to somebody
-   * else's phone would be a way to make a stranger's pocket buzz, and no
-   * feature here needs that. Agents notify the person whose account they run
-   * as, which on this deployment is the whole point -- it is how Hermes or a
-   * Claude Code session reaches a phone.
+   * Sends a test notification to one's own devices: the settings page's
+   * button. Only to one's own, on purpose: an account that could push to
+   * somebody else's phone would be a way to make a stranger's pocket buzz.
+   * An agent or a script saying something on purpose goes through
+   * `POST /api/me/notify` (`SelfNoticeService`), which reaches every channel
+   * the person chose for it, Telegram included (issue #211).
    */
   async send(userId: string, request: SendPushRequest): Promise<SendPushResponse> {
     const devices = await this.prisma.pushSubscription.count({
@@ -171,34 +172,11 @@ export class PushService {
       notification: {
         title: request.title,
         body: request.body,
-        url: this.absoluteUrl(request.url),
+        url: notificationTarget(this.env.APP_URL, request.url),
         tag: request.tag ?? null,
       },
     });
     return { devices };
-  }
-
-  /**
-   * Resolves the target of a notification against this deployment.
-   *
-   * A notification is tapped without being read, so the address behind it may
-   * only ever be this application. An absolute address elsewhere is refused
-   * rather than quietly dropped: a caller that meant to link somewhere should
-   * hear that it cannot.
-   */
-  private absoluteUrl(url: string | undefined): string | null {
-    if (url === undefined || url.trim() === '') return null;
-    const base = this.env.APP_URL.replace(/\/$/, '');
-    let resolved: URL;
-    try {
-      resolved = new URL(url, `${base}/`);
-    } catch {
-      throw AppError.validation('The notification target is not a URL');
-    }
-    if (resolved.origin !== new URL(base).origin) {
-      throw AppError.validation('A notification may only point at this installation');
-    }
-    return resolved.toString();
   }
 
   private async own(userId: string, deviceId: string): Promise<void> {

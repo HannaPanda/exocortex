@@ -160,6 +160,76 @@ describe('tokenHasScope', () => {
   });
 });
 
+describe('the notify scope (issue #211)', () => {
+  /** Every route a token can reach, by what it needs: a notify token reaches one of them. */
+  const OTHER_REQUESTS: readonly [string, string][] = [
+    ['GET', '/api/workspaces'],
+    ['GET', '/api/me'],
+    ['GET', '/api/me/push/devices'],
+    ['GET', '/api/me/notification-preferences'],
+    ['GET', '/api/documents/d1/content'],
+    ['POST', '/api/workspaces/w1/search'],
+    ['POST', '/api/workspaces/w1/documents'],
+    ['POST', '/api/documents/d1/content/patch'],
+    ['PATCH', '/api/documents/d1'],
+    ['DELETE', '/api/documents/d1'],
+    ['POST', '/api/me/push/send'],
+    ['POST', '/api/me/member-messages'],
+    ['PUT', '/api/me/notification-preferences'],
+    ['POST', '/api/workspaces/w1/changesets'],
+    ['PATCH', '/api/work-items/w1'],
+    ['POST', '/api/tool-usage'],
+    ['POST', '/api/me/api-tokens'],
+    ['GET', '/api/admin/overview'],
+    ['POST', '/api/me/notify/extra'],
+    ['GET', '/api/me/notify'],
+    ['POST', '/api/me/notify2'],
+  ];
+
+  it('gives the message to oneself a class of its own', () => {
+    expect(requestClassFor('POST', '/api/me/notify')).toBe('notify');
+    expect(requiredScopeForRequest('POST', '/api/me/notify')).toBe('notify');
+    expect(requestClassFor('post', '/api/me/notify')).toBe('notify');
+  });
+
+  it('lets a notify-only token reach that route and nothing else', () => {
+    expect(tokenHasScope(['notify'], requiredScopeForRequest('POST', '/api/me/notify'))).toBe(true);
+    for (const [method, path] of OTHER_REQUESTS) {
+      expect(tokenHasScope(['notify'], requiredScopeForRequest(method, path)), path).toBe(false);
+    }
+  });
+
+  it('never counts notify as a read, not even a declared one', () => {
+    expect(tokenHasScope(['notify'], 'read')).toBe(false);
+    expect(
+      tokenHasScope(
+        ['notify'],
+        requiredScopeForRequest('POST', '/api/documents/d1/rows/query', { readsOnly: true }),
+      ),
+    ).toBe(false);
+  });
+
+  it('keeps the route open to write and admin, as exo_push_send was', () => {
+    expect(tokenHasScope(['write'], 'notify')).toBe(true);
+    expect(tokenHasScope(['admin'], 'notify')).toBe(true);
+    expect(tokenHasScope(['read'], 'notify')).toBe(false);
+    expect(tokenHasScope(['propose'], 'notify')).toBe(false);
+    expect(tokenHasScope([], 'notify')).toBe(false);
+  });
+
+  it('adds nothing to the scopes it is combined with', () => {
+    expect(tokenHasScope(['read', 'notify'], 'read')).toBe(true);
+    expect(tokenHasScope(['read', 'notify'], 'notify')).toBe(true);
+    expect(tokenHasScope(['read', 'notify'], 'propose')).toBe(false);
+    expect(tokenHasScope(['read', 'notify'], 'write')).toBe(false);
+  });
+
+  it('holds a run in a restricted write mode to what it was held to before', () => {
+    expect(writeModeAllows('propose', requestClassFor('POST', '/api/me/notify'))).toBe(false);
+    expect(writeModeAllows('read_only', requestClassFor('POST', '/api/me/notify'))).toBe(false);
+  });
+});
+
 describe('request classes (issue #141)', () => {
   it('counts a POST as a write unless its route says it only reads (issue #399)', () => {
     // A query in the body is still a POST; the route has to say it reads.

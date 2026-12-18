@@ -4,8 +4,8 @@ import {
   idSchema,
   pushDeviceListResponseSchema,
   pushNotificationKindSchema,
-  sendPushRequestSchema,
-  sendPushResponseSchema,
+  selfNoticeRequestSchema,
+  selfNoticeResponseSchema,
 } from '@exocortex/contracts';
 
 import { type AnyToolDefinition, defineTool } from '../tool.js';
@@ -13,7 +13,7 @@ import { type AnyToolDefinition, defineTool } from '../tool.js';
 /**
  * Push notifications, from an agent's side (issue #30, ADR-048).
  *
- * Three tools and deliberately not four: registering a device is missing,
+ * Four tools, and registering a device is deliberately not one of them,
  * because a subscription is minted by a browser's own push service and an
  * agent has none. Everything an agent can sensibly do with somebody's devices
  * -- see them, silence one, reach them -- is here.
@@ -26,8 +26,8 @@ export const pushDevicesTool: AnyToolDefinition = defineTool({
   description:
     'Listet die Geräte, auf denen dieses Konto Push-Benachrichtigungen empfangen kann, mit dem ' +
     'Namen, dem Push-Dienst dahinter, den zugelassenen Arten (Termine, Kommentare, Agenten) und ' +
-    'wann zuletzt etwas ankam. Vor exo_push_send nützlich: hört kein Gerät auf "AGENT", geht ' +
-    'eine Nachricht ins Leere. Angemeldet wird ein Gerät nur im Browser, unter Einstellungen → ' +
+    'wann zuletzt etwas ankam. Vor exo_push_send nützlich: hört kein Gerät auf "AGENT", kommt ' +
+    'eine Nachricht höchstens im Telegram-Chat an. Angemeldet wird ein Gerät nur im Browser, unter Einstellungen → ' +
     'Verbindungen; ein Abonnement kommt vom Push-Dienst des Browsers und lässt sich von außen ' +
     'nicht erzeugen.',
   inputSchema: z.object({}),
@@ -141,35 +141,51 @@ export const pushDeviceRemoveTool: AnyToolDefinition = defineTool({
   },
 });
 
+/**
+ * A message to oneself on every channel the person chose for it (issue #211,
+ * ADR-135 addendum): the devices that hear `AGENT` and, while its Telegram
+ * pair is on, the linked chat. The name stayed when the route moved from
+ * `/api/me/push/send` to `/api/me/notify`, because agents and their notes
+ * call it by that name, and a renamed tool is a missing one for every client
+ * that kept the old list.
+ */
 export const pushSendTool: AnyToolDefinition = defineTool({
   name: 'exo_push_send',
   description:
-    'Schickt eine Benachrichtigung auf die eigenen Geräte: ein kurzer Titel, zwei Sätze Text und ' +
-    'wahlweise eine Adresse innerhalb dieser Installation, die beim Antippen aufgeht. Dafür ' +
-    'gedacht, dass ein Agent von sich aus Bescheid gibt, wenn gerade niemand hinschaut: ein ' +
-    'langer Lauf ist fertig, etwas ist schiefgegangen, eine Frage blockiert. Nur an die eigenen ' +
-    'Geräte, nie an fremde. Die Antwort sagt, an wie viele Geräte es ging; null heißt, dass ' +
-    'kein Gerät auf Agenten-Nachrichten hört, und die Nachricht ist dann niemandem aufgefallen.',
-  inputSchema: sendPushRequestSchema,
+    'Schickt dir selbst eine Nachricht auf deine eigenen Kanäle: auf die Geräte, die ' +
+    'Agenten-Nachrichten (AGENT) hören, und in deinen verknüpften Telegram-Chat, solange ' +
+    '„Nachrichten von Agenten“ dort an ist (ab Werk an). Ein kurzer Titel, Text bis 2000 ' +
+    'Zeichen (eine Push-Nachricht zeigt den Anfang, Telegram alles, als Klartext) und ' +
+    'wahlweise eine Adresse innerhalb dieser Installation. Dafür gedacht, dass ein Agent von ' +
+    'sich aus Bescheid gibt, wenn gerade niemand hinschaut: ein langer Lauf ist fertig, etwas ' +
+    'ist schiefgegangen, eine Frage blockiert. Nur an dich, nie an jemand anderen; höchstens ' +
+    '30 Nachrichten je Stunde und Zugang. Die Antwort zählt je Kanal, wohin es ging; null ' +
+    'überall heißt, dass niemand zuhört.',
+  inputSchema: selfNoticeRequestSchema,
   surfaces: ['mcp', 'ai'],
   domain: 'notifications',
   mutating: true,
-  target: () => 'push:self',
+  target: () => 'notify:self',
   async execute(client, input) {
     const result = await client.request({
       method: 'POST',
-      path: '/api/me/push/send',
+      path: '/api/me/notify',
       body: input,
-      responseSchema: sendPushResponseSchema,
+      responseSchema: selfNoticeResponseSchema,
     });
-    return {
-      text:
-        result.devices === 0
-          ? 'Kein Gerät hört auf Agenten-Nachrichten, die Benachrichtigung ist nirgends angekommen. ' +
-            'exo_push_devices zeigt, was angemeldet ist.'
-          : `Unterwegs an ${result.devices} Gerät(e).`,
-      data: result,
-    };
+    if (result.total === 0) {
+      return {
+        text:
+          'Niemand hört zu: kein Gerät hört auf Agenten-Nachrichten und kein Telegram-Chat ' +
+          'nimmt sie an. exo_push_devices und exo_notification_preferences zeigen, was ' +
+          'eingestellt ist.',
+        data: result,
+      };
+    }
+    const parts: string[] = [];
+    if (result.channels.PUSH > 0) parts.push(`${result.channels.PUSH} Gerät(e)`);
+    if (result.channels.TELEGRAM > 0) parts.push('Telegram');
+    return { text: `Unterwegs an ${parts.join(' und ')}.`, data: result };
   },
 });
 

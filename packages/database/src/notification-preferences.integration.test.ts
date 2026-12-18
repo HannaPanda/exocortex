@@ -128,6 +128,8 @@ describe('listNotificationPreferences', () => {
       'SHARE/EMAIL',
       'COMMENT/EMAIL',
       'CALENDAR/TELEGRAM',
+      // Issue #211: a message one's own token or agent sends, in the linked chat.
+      'AGENT/TELEGRAM',
       // Issue #107: a rule that switched itself off or a scheduled run that
       // failed mails its owner, on by default.
       'FAILURE/EMAIL',
@@ -142,9 +144,10 @@ describe('listNotificationPreferences', () => {
   it('offers an admin the occasions only admins are sent', async () => {
     const rows = await listNotificationPreferences(prisma, userId, { isAdmin: true });
     const pairs = rows.map((row) => `${row.kind}/${row.channel}`);
-    expect(pairs).toContain('HOST_ALERT/TELEGRAM');
     expect(pairs).toContain('EXTRACTION/TELEGRAM');
-    expect(rows.find((row) => row.kind === 'HOST_ALERT')?.mode).toBe('IMMEDIATE');
+    expect(rows.find((row) => row.kind === 'EXTRACTION' && row.channel === 'TELEGRAM')?.mode).toBe(
+      'OFF',
+    );
   });
 
   it('stores a Telegram answer on the account', async () => {

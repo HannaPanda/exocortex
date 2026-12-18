@@ -35,7 +35,6 @@ export const notificationKinds = [
   'MEMORY_JOB',
   'MEMBER_MESSAGE',
   'ATTENTION',
-  'HOST_ALERT',
 ] as const;
 export const notificationKindSchema = z.enum(notificationKinds);
 export type NotificationKind = z.infer<typeof notificationKindSchema>;
@@ -155,7 +154,20 @@ export const NOTIFICATION_CATALOG: Readonly<Record<NotificationKind, Notificatio
   },
   AGENT: {
     channels: {
+      /**
+       * A message to oneself, on purpose (`POST /api/me/notify`, issue #30,
+       * ADR-048): an agent saying its long run is done, a script on a server
+       * saying the backup failed.
+       */
       PUSH: { modes: SWITCH, defaultMode: 'IMMEDIATE', storedOn: 'device' },
+      /**
+       * The same message in the linked chat (issue #211, ADR-135 addendum),
+       * escaped as plain text. On by default, unlike the other Telegram pairs
+       * that repeat a push: nothing sends it but a credential the person
+       * issued themselves, or an agent acting for them, and a script that
+       * reports into a chat was set up by somebody who wanted it there.
+       */
+      TELEGRAM: { modes: SWITCH, defaultMode: 'IMMEDIATE', storedOn: 'account' },
     },
   },
   FAILURE: {
@@ -266,25 +278,12 @@ export const NOTIFICATION_CATALOG: Readonly<Record<NotificationKind, Notificatio
       TELEGRAM: { modes: SWITCH, defaultMode: 'IMMEDIATE', storedOn: 'account' },
     },
   },
-  HOST_ALERT: {
-    channels: {
-      /**
-       * What the host this deployment runs on says about itself (issue #211,
-       * ADR-135): the CI on master turned red or green again, a backup unit
-       * failed. Written by the host's own scripts, never by a run. Admins only,
-       * and on by default, because it replaces a Telegram line the admins
-       * already had through Hermes; switching it off is a decision, not a
-       * side effect of the move.
-       */
-      TELEGRAM: { modes: SWITCH, defaultMode: 'IMMEDIATE', storedOn: 'account' },
-    },
-  },
 };
 
 /**
- * Occasions only the deployment's admins are ever sent (issues #384, #385,
- * #211). Offering the switch to anybody else would be a promise nothing
- * keeps, so the account-wide list leaves them out for everybody else.
+ * Occasions only the deployment's admins are ever sent (issues #384, #385).
+ * Offering the switch to anybody else would be a promise nothing keeps, so
+ * the account-wide list leaves them out for everybody else.
  */
 export const ADMIN_ONLY_NOTIFICATION_KINDS: ReadonlySet<NotificationKind> = new Set([
   'EXTRACTION',
@@ -292,7 +291,6 @@ export const ADMIN_ONLY_NOTIFICATION_KINDS: ReadonlySet<NotificationKind> = new 
   'MODEL_NOT_COVERED',
   'MODEL_UNAVAILABLE',
   'MEMORY_JOB',
-  'HOST_ALERT',
 ]);
 
 /** The pairs whose answer is a row on the account, in catalogue order. */

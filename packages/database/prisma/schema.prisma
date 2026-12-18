@@ -217,6 +217,7 @@ model User {
   channelEvents               ChannelEvent[]             @relation("ChannelEventAccount")
   sentMemberMessages          MemberMessage[]            @relation("MemberMessageSender")
   receivedMemberMessages      MemberMessage[]            @relation("MemberMessageRecipient")
+  selfNotices                 SelfNotice[]               @relation("SelfNoticeOwner")
   notificationPreferences     NotificationPreference[]   @relation("NotificationPreferenceOwner")
   commentDigestEntries        CommentDigestEntry[]       @relation("CommentDigestRecipient")
   requestedWorkItems          WorkItem[]                 @relation("WorkItemRequester")
@@ -4507,8 +4508,10 @@ enum NotificationKind {
   /// An appointment is about to start. The same sweep that sends the
   /// deployment's reminder, delivered to the calendar's owner.
   CALENDAR
-  /// An agent said something on purpose: `exo_push_send`, and the test
-  /// notification, which is the same call aimed at oneself.
+  /// Something acting for this person said something to them on purpose:
+  /// `POST /api/me/notify` (`exo_push_send`, a script holding a `notify`
+  /// token), and the settings page's test push. Push and Telegram (issue
+  /// #211, ADR-135 addendum).
   AGENT
   /// One of this person's automations switched itself off after repeated
   /// failures, or a scheduled run of it failed (issue #107). Mail only.
@@ -4539,9 +4542,6 @@ enum NotificationKind {
   /// A question or an approval waits for this person (ADR-067, ADR-068).
   /// Telegram only, on by default (issue #211, ADR-135).
   ATTENTION
-  /// The host's own scripts report the CI on master or a failed backup
-  /// (issue #211, ADR-135). Telegram only, admins only, on by default.
-  HOST_ALERT
 }
 
 /// How a notification reaches somebody.
@@ -4719,6 +4719,28 @@ model MemberMessage {
   @@index([senderId, sentAt])
   @@index([recipientId, sentAt])
   @@map("member_message")
+}
+
+/// One message a person's credential sent that person (issue #211, ADR-135
+/// addendum): `POST /api/me/notify`.
+///
+/// A receipt like `member_message`: which credential and when, which is what
+/// the rolling-hour limits count (`SELF_NOTICE_LIMITS`). The words are never
+/// kept here; they travel in the push job and the Telegram delivery and are
+/// gone once sent. Rows older than a day are deleted by the person's next
+/// message, since no limit looks further back than an hour.
+model SelfNotice {
+  id     String @id @default(cuid(2))
+  userId String
+  user   User   @relation("SelfNoticeOwner", fields: [userId], references: [id], onDelete: Cascade)
+  /// `token:<id>` for an API token, `run:<id>` for a run of the built-in AI,
+  /// `service:<user>` for an OAuth MCP client, `session` for the browser.
+  credential String
+  sentAt     DateTime @default(now())
+
+  @@index([userId, sentAt])
+  @@index([credential, sentAt])
+  @@map("self_notice")
 }
 
 // ---------------------------------------------------------------------------
@@ -6503,8 +6525,10 @@ model ChannelDelivery {
   externalChatId String?
   /// `reply`, `run_answer`, `run_failed`, or a notification (ADR-135):
   /// `notice_run` (a finished chat, from `runId`), `notice_attention` (an open
-  /// question, from `subjectId`) and `notice` (a reminder or an admin's
-  /// alert, its sentence in `text`).
+  /// question, from `subjectId`), `notice` and `notice_admin` (a reminder or
+  /// an admin's notice, its sentence in `text`) and `notice_self` (a message
+  /// to oneself, `POST /api/me/notify`: its title, text and link as JSON in
+  /// `text`, escaped when it is sent).
   kind           String
   runId          String?
   /// What a notification is about, read again when it is sent.
@@ -6544,30 +6568,4 @@ model ChannelEvent {
   @@index([userId, createdAt])
   @@index([createdAt])
   @@map("channel_event")
-}
-
-/// One alert the host's own scripts raised (issue #211, ADR-135): the CI on
-/// master turned red or green, a backup unit failed. Written by
-/// `scripts/host-alert.mjs` outside the four units, sent to the admins'
-/// linked chats by `notify-operations`. Exactly one side claims it: the
-/// worker when it queues the messages, or the script when it gave up waiting
-/// and fell back to its old sender, so an alert is never told twice.
-model HostAlert {
-  id        String    @id @default(cuid(2))
-  /// `ci_red`, `ci_green` or `backup_failed`.
-  source    String
-  /// One line: the commit and its title, or the unit.
-  subject   String
-  /// A few lines of the script's own output: the failed steps, the journal tail.
-  detail    String?
-  url       String?
-  createdAt DateTime  @default(now())
-  claimedAt DateTime?
-  /// `worker` or `fallback`.
-  claimedBy String?
-  /// How many admins' chats it was queued for.
-  queued    Int       @default(0)
-
-  @@index([claimedAt, createdAt])
-  @@map("host_alert")
 }

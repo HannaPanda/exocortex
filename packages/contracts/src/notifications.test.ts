@@ -53,6 +53,7 @@ describe('the notification catalogue', () => {
       'SHARE/EMAIL',
       'COMMENT/EMAIL',
       'CALENDAR/TELEGRAM',
+      'AGENT/TELEGRAM',
       'FAILURE/EMAIL',
       'AI_RUN/TELEGRAM',
       'EXTRACTION/TELEGRAM',
@@ -61,21 +62,20 @@ describe('the notification catalogue', () => {
       'MODEL_UNAVAILABLE/TELEGRAM',
       'MEMORY_JOB/TELEGRAM',
       'ATTENTION/TELEGRAM',
-      'HOST_ALERT/TELEGRAM',
     ]);
   });
 
   /**
    * A linked chat is told only what somebody asked for (issue #211,
-   * ADR-135): a question waiting for them, and for the admins the host's own
-   * alerts that reached Telegram through Hermes before. Everything else that
-   * can travel there starts off, and nothing on Telegram ever collects.
+   * ADR-135): a question waiting for them, and a message their own token or
+   * agent sends on purpose (`AGENT`, the addendum). Everything else that can
+   * travel there starts off, and nothing on Telegram ever collects.
    */
-  it('keeps Telegram quiet unless a question waits or a host alert moved over', () => {
+  it('keeps Telegram quiet unless a question waits or a message was sent on purpose', () => {
     const on = notificationKinds.filter(
       (kind) => notificationSupport(kind, 'TELEGRAM')?.defaultMode === 'IMMEDIATE',
     );
-    expect(on).toEqual(['ATTENTION', 'HOST_ALERT']);
+    expect(on).toEqual(['AGENT', 'ATTENTION']);
     for (const kind of notificationKinds) {
       const support = notificationSupport(kind, 'TELEGRAM');
       if (support === undefined) continue;

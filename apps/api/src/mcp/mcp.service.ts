@@ -138,7 +138,9 @@ export class McpService {
       throw new AppError('api_token_expired', 'The API token has expired');
     }
     // A token that may not even read is refused at the door rather than being
-    // let in to a catalogue where every single tool then fails.
+    // let in to a catalogue where every single tool then fails. That includes
+    // a token with only `notify` (issue #211): it reaches one REST route, and
+    // listing even one tool would tell it what this deployment can do.
     if (!tokenHasScope(apiToken.scopes, 'read')) {
       throw new AppError(
         'api_token_insufficient_scope',

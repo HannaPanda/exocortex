@@ -90,11 +90,10 @@ export class PushController {
   }
 
   /**
-   * Notifies one's own devices.
-   *
-   * The same route serves the settings page's test button and an agent saying
-   * something on purpose, because they are the same act: a message from
-   * somebody's own account to somebody's own phone.
+   * Notifies one's own devices: the settings page's test button, which asks
+   * whether a push arrives. An agent or a script saying something on purpose
+   * uses `POST /api/me/notify`, which reaches every channel the person chose
+   * for agent messages, a linked Telegram chat included (issue #211).
    */
   @Post('send')
   @ApiBody({ schema: openApiSchema(sendPushRequestSchema) })

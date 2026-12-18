@@ -92,3 +92,47 @@ describe('TokenScopeGuard and the route that says it only reads (issue #399)', (
     ).rejects.toMatchObject({ code: 'api_token_insufficient_scope' });
   });
 });
+
+describe('TokenScopeGuard and a token that may only notify (issue #211)', () => {
+  const notifyToken: Credential = {
+    exocortexCredential: 'api_token',
+    exocortexTokenScopes: ['notify'],
+  };
+  const writeToken: Credential = {
+    exocortexCredential: 'api_token',
+    exocortexTokenScopes: ['write'],
+  };
+
+  it('lets it send its owner a message, as a write token still may', async () => {
+    for (const credential of [notifyToken, writeToken]) {
+      await expect(
+        guard.canActivate(contextFor('plain', 'POST', '/api/me/notify', credential)),
+      ).resolves.toBe(true);
+    }
+    await expect(
+      guard.canActivate(contextFor('plain', 'POST', '/api/me/notify', readToken)),
+    ).rejects.toMatchObject({ code: 'api_token_insufficient_scope' });
+  });
+
+  it('reads nothing and writes nothing, declared reads and query strings included', async () => {
+    const refused: [keyof Routes, string, string][] = [
+      ['plain', 'GET', '/api/workspaces'],
+      ['plain', 'GET', '/api/me'],
+      ['plain', 'GET', '/api/documents/d1/content?format=markdown'],
+      ['query', 'POST', '/api/documents/d1/rows/query'],
+      ['plain', 'POST', '/api/workspaces/w1/documents'],
+      ['plain', 'PATCH', '/api/documents/d1'],
+      ['plain', 'DELETE', '/api/documents/d1'],
+      ['plain', 'POST', '/api/me/push/send'],
+      ['plain', 'POST', '/api/mcp'],
+      ['plain', 'POST', '/api/me/api-tokens'],
+      ['plain', 'POST', '/api/me/notify/../api-tokens'],
+    ];
+    for (const [handler, method, url] of refused) {
+      await expect(
+        guard.canActivate(contextFor(handler, method, url, notifyToken)),
+        `${method} ${url}`,
+      ).rejects.toMatchObject({ code: 'api_token_insufficient_scope' });
+    }
+  });
+});
