@@ -191,6 +191,7 @@
     "account_deletion_not_cancellable": "To usunięcie już zaczęło kasować dane lub zostało zakończone. Nie można go już cofnąć.",
     "channel_unavailable": "Na tym serwerze nie skonfigurowano bota Telegram.",
     "channel_from_run": "Swoje połączenie z Telegramem możesz zmienić tylko ty: w przeglądarce lub za pomocą własnego tokena przez MCP, nigdy przez wbudowaną SI.",
+    "channel_confined": "Token ograniczony do pojedynczych stron lub obszaru roboczego nie ma dostępu do twojego powiązania z Telegramem.",
     "channel_not_linked": "Z twoim kontem nie jest jeszcze połączony żaden czat na Telegramie.",
     "channel_code_limit": "W ciągu ostatniej godziny wygenerowano już zbyt wiele kodów. Spróbuj ponownie później.",
     "channel_workspace_invalid": "Do tego obszaru roboczego nie mogą trafiać rozmowy z Telegrama."

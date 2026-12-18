@@ -163,6 +163,8 @@ describe('EXOCORTEX_TOOLS', () => {
       // is not irreversible in the sense below, but the question itself has no
       // snapshot and no trash.
       'exo_saved_query_delete',
+      // Ends a messenger link; answers on their way are dropped (issue #211).
+      'exo_telegram_unlink',
       'exo_user_delete',
       'exo_user_set_disabled',
       'exo_work_item_delete',

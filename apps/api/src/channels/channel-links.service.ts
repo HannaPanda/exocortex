@@ -23,6 +23,7 @@ import {
 import { type Logger } from '@exocortex/logger';
 
 import { AppError } from '../common/app-error';
+import { currentConfinedWorkspace, currentPageScopeRestriction } from '../common/correlation';
 import { API_ENV, LOGGER } from '../common/logger.provider';
 import { PRISMA } from '../platform/platform.module';
 
@@ -67,6 +68,7 @@ export class ChannelLinksService {
   }
 
   async status(userId: string): Promise<TelegramChannelStatus> {
+    this.refuseConfined();
     const [binding, pending] = await Promise.all([
       this.prisma.channelBinding.findUnique({
         where: { userId_channel: { userId, channel: 'TELEGRAM' } },
@@ -237,6 +239,21 @@ export class ChannelLinksService {
       throw new AppError(
         'channel_from_run',
         "A run of the built-in AI cannot change a person's messenger link",
+      );
+    }
+    this.refuseConfined();
+  }
+
+  /**
+   * A link starts runs with the whole account's authority, so a credential
+   * confined to pages or to one workspace (ADR-044, ADR-071) may neither make
+   * one nor change one, and reading it would name a workspace past its reach.
+   */
+  private refuseConfined(): void {
+    if (currentPageScopeRestriction() !== null || currentConfinedWorkspace() !== null) {
+      throw new AppError(
+        'channel_confined',
+        'A credential confined to pages or to one workspace cannot reach a messenger link',
       );
     }
   }

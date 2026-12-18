@@ -191,6 +191,7 @@
     "account_deletion_not_cancellable": "This deletion has already started removing data or has completed. It can no longer be cancelled.",
     "channel_unavailable": "No Telegram bot is set up on this server.",
     "channel_from_run": "Only you can change your Telegram link: in the browser or with your own token via MCP, never the built-in AI.",
+    "channel_confined": "A token restricted to individual pages or a workspace cannot access your Telegram link.",
     "channel_not_linked": "No Telegram chat is linked to your account yet.",
     "channel_code_limit": "You have already generated many codes in the last hour. Try again later.",
     "channel_workspace_invalid": "Conversations from Telegram cannot be sent to this workspace."

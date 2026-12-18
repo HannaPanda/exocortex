@@ -183,6 +183,8 @@ const PINNED = [
   'exo_saved_query_reorder',
   'exo_saved_query_run',
   'exo_saved_query_update',
+  // Names a workspace and a date, never a Telegram id (issue #211).
+  'exo_telegram_status',
   'exo_template_create',
   'exo_template_delete',
   'exo_template_list',

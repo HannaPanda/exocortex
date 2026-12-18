@@ -14340,6 +14340,10 @@
       "source": "d7e6514cda9e47fd",
       "output": "b8ea9fb7f176f2c6"
     },
+    "errors.codes.channel_confined": {
+      "source": "ee7313338843600a",
+      "output": "397afb31eb226670"
+    },
     "errors.codes.channel_from_run": {
       "source": "24b707be836321e8",
       "output": "d29887858a43acc1"
@@ -48341,6 +48345,10 @@
     "errors.codes.channel_code_limit": {
       "source": "d7e6514cda9e47fd",
       "output": "1a10f77e570b429f"
+    },
+    "errors.codes.channel_confined": {
+      "source": "ee7313338843600a",
+      "output": "3a0782b2e0dc1c9c"
     },
     "errors.codes.channel_from_run": {
       "source": "24b707be836321e8",
@@ -82344,6 +82352,10 @@
       "source": "d7e6514cda9e47fd",
       "output": "ec7eab9c592bc967"
     },
+    "errors.codes.channel_confined": {
+      "source": "ee7313338843600a",
+      "output": "be603f926c1edb25"
+    },
     "errors.codes.channel_from_run": {
       "source": "24b707be836321e8",
       "output": "136f8fb767954446"
@@ -116345,6 +116357,10 @@
     "errors.codes.channel_code_limit": {
       "source": "d7e6514cda9e47fd",
       "output": "d162fa1df3d2c3bb"
+    },
+    "errors.codes.channel_confined": {
+      "source": "ee7313338843600a",
+      "output": "c4dc178d15c6c8ff"
     },
     "errors.codes.channel_from_run": {
       "source": "24b707be836321e8",
@@ -150348,6 +150364,10 @@
       "source": "d7e6514cda9e47fd",
       "output": "c3521a5be1d0776a"
     },
+    "errors.codes.channel_confined": {
+      "source": "ee7313338843600a",
+      "output": "d41c5f0ba5484850"
+    },
     "errors.codes.channel_from_run": {
       "source": "24b707be836321e8",
       "output": "7f9df87f212ef9d3"
@@ -184350,6 +184370,10 @@
       "source": "d7e6514cda9e47fd",
       "output": "0d5ed2fc9e8483b8"
     },
+    "errors.codes.channel_confined": {
+      "source": "ee7313338843600a",
+      "output": "c39b6a4af17ee21c"
+    },
     "errors.codes.channel_from_run": {
       "source": "24b707be836321e8",
       "output": "4affded0d8c97877"
@@ -218351,6 +218375,10 @@
     "errors.codes.channel_code_limit": {
       "source": "d7e6514cda9e47fd",
       "output": "6942174c07f0b560"
+    },
+    "errors.codes.channel_confined": {
+      "source": "ee7313338843600a",
+      "output": "865e3b2c6829c083"
     },
     "errors.codes.channel_from_run": {
       "source": "24b707be836321e8",

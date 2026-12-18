@@ -115,8 +115,11 @@ public address anybody can post to.
     workspace and unlinking are refused from a run's service token
     (`channel_from_run`) and kept off the built-in AI's surface
     (`SURFACE_EXEMPT`); a person does them in the browser or with their own
-    token over MCP. Locking an account (`lockAccountCredentials`) deletes its
-    links like its tokens.
+    token over MCP. A credential confined to pages or one workspace
+    (ADR-044, ADR-071) reaches none of the four routes (`channel_confined`),
+    because a link starts runs with the whole account's authority. Locking an
+    account (`lockAccountCredentials`) deletes its links like its tokens and
+    records that as `unlinked` with `account_locked`.
 
 11. **The audit trail is ids and counts.** `channel_event` records a code
     issued, a link made or removed (and by whom: the person or the account

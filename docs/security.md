@@ -597,7 +597,8 @@ person, so the link is treated like a credential:
   list, never one a message names. Forwards are refused unread and quotes are
   never read, so no foreign text enters a prompt through the channel. No tool
   writes to a chat, approvals stay in the browser, and a run cannot make a
-  code, move or remove a link (`channel_from_run`).
+  code, move or remove a link (`channel_from_run`), and neither can a
+  credential confined to pages or one workspace (`channel_confined`).
 - **Stopping.** Unlinking, or a locked account, stops new runs at once and
   drops everything still on its way: a delivery reads the chat from the link
   when it sends.

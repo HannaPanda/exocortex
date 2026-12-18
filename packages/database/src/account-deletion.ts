@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 
+import { recordChannelEvent } from './channels';
 import { type PrismaClient, type PrismaTransactionClient } from './client';
 
 /**
@@ -36,6 +37,20 @@ export async function lockAccountCredentials(
   // A messenger link is a way in, like a token: a locked account takes no
   // more messages and is sent nothing (issue #211, ADR-134). Linking again
   // after a re-enable takes a new code.
+  const links = await tx.channelBinding.findMany({
+    where: { userId },
+    select: { channel: true, externalUserId: true },
+  });
+  for (const link of links) {
+    await recordChannelEvent(tx, {
+      channel: link.channel,
+      kind: 'unlinked',
+      userId,
+      externalUserId: link.externalUserId,
+      detail: 'account_locked',
+      now,
+    });
+  }
   await tx.channelBinding.deleteMany({ where: { userId } });
   return { found: true, previousDisabledAt: user.disabledAt };
 }

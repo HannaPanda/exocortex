@@ -191,6 +191,7 @@
     "account_deletion_not_cancellable": "Questa eliminazione ha già iniziato a rimuovere dati o è completata. Non è più possibile annullarla.",
     "channel_unavailable": "Nessun bot Telegram è configurato su questo server.",
     "channel_from_run": "Il collegamento a Telegram può essere modificato solo da te: nel browser o con il tuo token tramite MCP, mai dall’IA integrata.",
+    "channel_confined": "Un token limitato a singole pagine o a un’area di lavoro non può accedere al tuo collegamento Telegram.",
     "channel_not_linked": "Nessuna chat di Telegram è ancora collegata al tuo account.",
     "channel_code_limit": "Hai già generato molti codici nell’ultima ora. Riprova più tardi.",
     "channel_workspace_invalid": "In questa area di lavoro non possono arrivare conversazioni da Telegram."

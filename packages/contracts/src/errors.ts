@@ -472,6 +472,8 @@ export const API_ERROR_CODES = [
    * does that, at the browser or with their own token.
    */
   'channel_from_run',
+  /** A credential confined to pages or one workspace asked about a messenger link. */
+  'channel_confined',
   /** The account has no linked chat on this channel. */
   'channel_not_linked',
   /** Too many pairing codes were asked for within the hour. */
@@ -783,6 +785,7 @@ export const API_ERROR_STATUS: Record<ApiErrorCode, number> = {
   account_deletion_not_cancellable: 409,
   channel_unavailable: 409,
   channel_from_run: 403,
+  channel_confined: 403,
   channel_not_linked: 404,
   channel_code_limit: 429,
   channel_workspace_invalid: 422,

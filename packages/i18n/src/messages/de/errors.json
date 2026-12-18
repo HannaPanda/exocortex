@@ -191,6 +191,7 @@
     "account_deletion_not_cancellable": "Diese Löschung hat schon begonnen, Daten zu entfernen, oder ist abgeschlossen. Sie lässt sich nicht mehr zurücknehmen.",
     "channel_unavailable": "Auf diesem Server ist kein Telegram-Bot eingerichtet.",
     "channel_from_run": "Deine Telegram-Verknüpfung änderst nur du selbst: im Browser oder mit deinem eigenen Token über MCP, nie die eingebaute KI.",
+    "channel_confined": "Ein Token, das auf einzelne Seiten oder einen Arbeitsbereich beschränkt ist, kommt nicht an deine Telegram-Verknüpfung.",
     "channel_not_linked": "Mit deinem Konto ist noch kein Telegram-Chat verknüpft.",
     "channel_code_limit": "Du hast in der letzten Stunde schon viele Codes erzeugt. Versuch es später noch einmal.",
     "channel_workspace_invalid": "In diesen Arbeitsbereich können keine Unterhaltungen aus Telegram gehen."
