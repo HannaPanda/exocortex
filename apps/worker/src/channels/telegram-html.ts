@@ -133,85 +133,93 @@ const EMPHASIS: readonly { marker: string; tag: string }[] = [
   { marker: '_', tag: 'i' },
 ];
 
+/** What one step of the inline reader wrote, and where the next one starts. */
+interface Step {
+  html: string;
+  next: number;
+}
+
+/** `\*` and the like: the character itself, never markup. */
+function readEscape(text: string, index: number): Step | null {
+  if (text[index] !== '\\' || !ASCII_PUNCTUATION.test(text[index + 1] ?? '')) return null;
+  return { html: escapeTelegramHtml(text[index + 1]!), next: index + 2 };
+}
+
+/** A code span, or the backtick run that did not open one, as text. */
+function readCode(text: string, index: number): Step | null {
+  if (text[index] !== '`') return null;
+  let run = index;
+  while (text[run] === '`') run += 1;
+  const length = run - index;
+  const close = closingBackticks(text, run, length);
+  if (close === -1) return { html: escapeTelegramHtml(text.slice(index, run)), next: run };
+  let code = text.slice(run, close);
+  if (code.startsWith(' ') && code.endsWith(' ') && code.trim().length > 0) {
+    code = code.slice(1, -1);
+  }
+  return { html: `<code>${escapeTelegramHtml(code)}</code>`, next: close + length };
+}
+
+/** A link or a picture's link; only a safe target outside another link is linked. */
+function readLinkStep(text: string, index: number, options: InlineOptions): Step | null {
+  const image = text[index] === '!' && text[index + 1] === '[';
+  if (text[index] !== '[' && !image) return null;
+  const link = readLink(text, image ? index + 1 : index);
+  if (link === null) return null;
+  const label = renderInline(link.label, { insideLink: true });
+  const shown = label.length > 0 ? label : escapeTelegramHtml(link.target);
+  if (!options.insideLink && SAFE_LINK.test(link.target)) {
+    return { html: `<a href="${escapeAttribute(link.target)}">${shown}</a>`, next: link.end };
+  }
+  if (options.insideLink || link.target.length === 0) return { html: shown, next: link.end };
+  // An address Telegram would not open, or one that could pretend to be
+  // another: shown, never linked.
+  return { html: `${shown} (${escapeTelegramHtml(link.target)})`, next: link.end };
+}
+
+/** Whether `marker` at `index` may open an emphasis at all. */
+function mayOpen(text: string, index: number, marker: string): boolean {
+  if (!text.startsWith(marker, index)) return false;
+  if (isWhitespace(text[index + marker.length])) return false;
+  if (marker.length === 1 && text[index + 1] === marker) return false;
+  return !(marker.startsWith('_') && isWordCharacter(text[index - 1]));
+}
+
+/** An emphasis with its partner, rendered around its own inside. */
+function readEmphasis(text: string, index: number, options: InlineOptions): Step | null {
+  for (const { marker, tag } of EMPHASIS) {
+    if (!mayOpen(text, index, marker)) continue;
+    const close = closingMarker(text, index, marker);
+    if (close === -1) continue;
+    const inner = renderInline(text.slice(index + marker.length, close), options);
+    return { html: `<${tag}>${inner}</${tag}>`, next: close + marker.length };
+  }
+  return null;
+}
+
+/**
+ * A run of emphasis characters without a partner stays what it is, all of it
+ * at once, so a later single marker does not pair with half of it.
+ */
+function readMarkerRun(text: string, index: number): Step | null {
+  const character = text[index];
+  if (character !== '*' && character !== '_' && character !== '~') return null;
+  let run = index;
+  while (text[run] === character) run += 1;
+  return { html: escapeTelegramHtml(text.slice(index, run)), next: run };
+}
+
 function renderInline(text: string, options: InlineOptions): string {
   let out = '';
   let index = 0;
   while (index < text.length) {
-    const character = text[index]!;
-
-    if (character === '\\' && ASCII_PUNCTUATION.test(text[index + 1] ?? '')) {
-      out += escapeTelegramHtml(text[index + 1]!);
-      index += 2;
-      continue;
-    }
-
-    if (character === '`') {
-      let run = index;
-      while (text[run] === '`') run += 1;
-      const length = run - index;
-      const close = closingBackticks(text, run, length);
-      if (close !== -1) {
-        let code = text.slice(run, close);
-        if (code.startsWith(' ') && code.endsWith(' ') && code.trim().length > 0) {
-          code = code.slice(1, -1);
-        }
-        out += `<code>${escapeTelegramHtml(code)}</code>`;
-        index = close + length;
-        continue;
-      }
-      out += escapeTelegramHtml(text.slice(index, run));
-      index = run;
-      continue;
-    }
-
-    const image = character === '!' && text[index + 1] === '[';
-    if (character === '[' || image) {
-      const link = readLink(text, image ? index + 1 : index);
-      if (link !== null) {
-        const label = renderInline(link.label, { insideLink: true });
-        const shown = label.length > 0 ? label : escapeTelegramHtml(link.target);
-        if (!options.insideLink && SAFE_LINK.test(link.target)) {
-          out += `<a href="${escapeAttribute(link.target)}">${shown}</a>`;
-        } else if (options.insideLink || link.target.length === 0) {
-          out += shown;
-        } else {
-          // An address Telegram would not open, or one that could pretend to
-          // be another: shown, never linked.
-          out += `${shown} (${escapeTelegramHtml(link.target)})`;
-        }
-        index = link.end;
-        continue;
-      }
-    }
-
-    let matched = false;
-    for (const { marker, tag } of EMPHASIS) {
-      if (!text.startsWith(marker, index)) continue;
-      if (isWhitespace(text[index + marker.length])) continue;
-      if (marker.length === 1 && text[index + 1] === marker) continue;
-      if (marker.startsWith('_') && isWordCharacter(text[index - 1])) continue;
-      const close = closingMarker(text, index, marker);
-      if (close === -1) continue;
-      const inner = renderInline(text.slice(index + marker.length, close), options);
-      out += `<${tag}>${inner}</${tag}>`;
-      index = close + marker.length;
-      matched = true;
-      break;
-    }
-    if (matched) continue;
-
-    if (character === '*' || character === '_' || character === '~') {
-      // A run without a partner stays what it is, all of it at once, so a
-      // later single marker does not pair with half of it.
-      let run = index;
-      while (text[run] === character) run += 1;
-      out += escapeTelegramHtml(text.slice(index, run));
-      index = run;
-      continue;
-    }
-
-    out += escapeTelegramHtml(character);
-    index += 1;
+    const step = readEscape(text, index) ??
+      readCode(text, index) ??
+      readLinkStep(text, index, options) ??
+      readEmphasis(text, index, options) ??
+      readMarkerRun(text, index) ?? { html: escapeTelegramHtml(text[index]!), next: index + 1 };
+    out += step.html;
+    index = step.next;
   }
   return out;
 }
@@ -243,6 +251,60 @@ function listItem(content: string): string {
   return inlineMarkdownToTelegramHtml(content);
 }
 
+/** A fenced code block from `index`, unclosed ones to the end. */
+function readFence(lines: readonly string[], index: number): { html: string; next: number } | null {
+  const fence = FENCE.exec(lines[index]!);
+  if (fence === null) return null;
+  const marker = fence[1]!;
+  const language = fence[2] ?? '';
+  const body: string[] = [];
+  let next = index + 1;
+  while (next < lines.length) {
+    const candidate = lines[next]!.trim();
+    next += 1;
+    if (candidate.startsWith(marker[0]!.repeat(marker.length)) && /^(`+|~+)$/.test(candidate)) {
+      break;
+    }
+    body.push(lines[next - 1]!);
+  }
+  const code = escapeTelegramHtml(body.join('\n'));
+  return {
+    html: LANGUAGE.test(language)
+      ? `<pre><code class="language-${language}">${code}</code></pre>`
+      : `<pre>${code}</pre>`,
+    next,
+  };
+}
+
+/** Consecutive quoted lines from `index`, as one block quote. */
+function readQuote(lines: readonly string[], index: number): { html: string; next: number } | null {
+  if (!QUOTE.test(lines[index]!)) return null;
+  const quoted: string[] = [];
+  let next = index;
+  while (next < lines.length) {
+    const line = QUOTE.exec(lines[next]!);
+    if (line === null) break;
+    quoted.push(inlineMarkdownToTelegramHtml(line[1] ?? ''));
+    next += 1;
+  }
+  return { html: `<blockquote>${quoted.join('\n')}</blockquote>`, next };
+}
+
+/** One line that is not part of a block: a heading, a rule, a list item or text. Null drops it. */
+function renderLine(line: string): string | null {
+  const heading = HEADING.exec(line);
+  if (heading !== null) return `<b>${inlineMarkdownToTelegramHtml(heading[2] ?? '')}</b>`;
+  if (RULE.test(line)) return '———';
+  const bullet = BULLET.exec(line);
+  if (bullet !== null) return `${indentOf(bullet[1] ?? '')}• ${listItem(bullet[2] ?? '')}`;
+  const numbered = NUMBERED.exec(line);
+  if (numbered !== null) {
+    return `${indentOf(numbered[1] ?? '')}${numbered[2]}. ${listItem(numbered[3] ?? '')}`;
+  }
+  if (TABLE_RULE.test(line) && line.includes('-') && line.includes('|')) return null;
+  return inlineMarkdownToTelegramHtml(line.trimEnd());
+}
+
 /**
  * A whole answer as Telegram HTML. Never throws, and never returns markup
  * Telegram's parser would refuse: unclosed code fences run to the end, an
@@ -254,67 +316,15 @@ export function markdownToTelegramHtml(markdown: string): string {
   const out: string[] = [];
   let index = 0;
   while (index < lines.length) {
-    const line = lines[index]!;
-
-    const fence = FENCE.exec(line);
-    if (fence !== null) {
-      const marker = fence[1]!;
-      const language = fence[2] ?? '';
-      const body: string[] = [];
-      index += 1;
-      while (index < lines.length) {
-        const candidate = lines[index]!.trim();
-        if (candidate.startsWith(marker[0]!.repeat(marker.length)) && /^(`+|~+)$/.test(candidate)) {
-          index += 1;
-          break;
-        }
-        body.push(lines[index]!);
-        index += 1;
-      }
-      const code = escapeTelegramHtml(body.join('\n'));
-      out.push(
-        LANGUAGE.test(language)
-          ? `<pre><code class="language-${language}">${code}</code></pre>`
-          : `<pre>${code}</pre>`,
-      );
+    const block = readFence(lines, index) ?? readQuote(lines, index);
+    if (block !== null) {
+      out.push(block.html);
+      index = block.next;
       continue;
     }
-
-    const quote = QUOTE.exec(line);
-    if (quote !== null) {
-      const quoted: string[] = [];
-      while (index < lines.length) {
-        const next = QUOTE.exec(lines[index]!);
-        if (next === null) break;
-        quoted.push(inlineMarkdownToTelegramHtml(next[1] ?? ''));
-        index += 1;
-      }
-      out.push(`<blockquote>${quoted.join('\n')}</blockquote>`);
-      continue;
-    }
-
+    const rendered = renderLine(lines[index]!);
+    if (rendered !== null) out.push(rendered);
     index += 1;
-    const heading = HEADING.exec(line);
-    if (heading !== null) {
-      out.push(`<b>${inlineMarkdownToTelegramHtml(heading[2] ?? '')}</b>`);
-      continue;
-    }
-    if (RULE.test(line)) {
-      out.push('———');
-      continue;
-    }
-    const bullet = BULLET.exec(line);
-    if (bullet !== null) {
-      out.push(`${indentOf(bullet[1] ?? '')}• ${listItem(bullet[2] ?? '')}`);
-      continue;
-    }
-    const numbered = NUMBERED.exec(line);
-    if (numbered !== null) {
-      out.push(`${indentOf(numbered[1] ?? '')}${numbered[2]}. ${listItem(numbered[3] ?? '')}`);
-      continue;
-    }
-    if (TABLE_RULE.test(line) && line.includes('-') && line.includes('|')) continue;
-    out.push(inlineMarkdownToTelegramHtml(line.trimEnd()));
   }
   return out
     .join('\n')
@@ -399,65 +409,82 @@ export function splitTelegramHtml(html: string, max: number): string[] {
   let carried: Token[] = [];
 
   while (start < tokens.length) {
-    // Leading white space of a part is not worth a character.
-    while (
-      start < tokens.length &&
-      tokens[start]!.type === 'text' &&
-      /^\s$/.test(tokens[start]!.raw)
-    ) {
-      start += 1;
-    }
+    start = skipSpace(tokens, start);
     if (start >= tokens.length) break;
-
-    const stack: Token[] = [...carried];
-    let text = opening(carried);
-    let size = 0;
-    const cuts: Record<'blank' | 'line' | 'space', Cut | null> = {
-      blank: null,
-      line: null,
-      space: null,
-    };
-    let index = start;
-    let overflow = false;
-    for (; index < tokens.length; index += 1) {
-      const token = tokens[index]!;
-      // At least one character per part, whatever `max` says, so this ends.
-      if (token.type === 'text' && size + token.size > max && size > 0) {
-        overflow = true;
-        break;
-      }
-      if (token.type === 'text' && /^\s$/.test(token.raw) && size > max / 5) {
-        const cut: Cut = { next: index + 1, text, stack: [...stack], size };
-        if (token.raw === '\n' && text.endsWith('\n')) cuts.blank = cut;
-        else if (token.raw === '\n') cuts.line = cut;
-        else cuts.space = cut;
-      }
-      text += token.raw;
-      size += token.size;
-      if (token.type === 'open') stack.push(token);
-      if (token.type === 'close') {
-        const at = stack.map((open) => open.name).lastIndexOf(token.name);
-        if (at !== -1) stack.splice(at, 1);
-      }
-    }
-
-    if (!overflow) {
-      parts.push(withoutEmptyTags(text + closing(stack)).trim());
-      break;
-    }
-    const cut = cuts.blank ?? cuts.line ?? cuts.space;
-    if (cut === null) {
-      // No place to cut in the window: a hard cut here, between two tokens.
-      parts.push(withoutEmptyTags(text + closing(stack)).trim());
-      carried = [...stack];
-      start = index;
+    const window = fill(tokens, start, carried, max);
+    if (window.cut === null) {
+      // Everything fitted, or no place to cut in the window: a hard cut
+      // here, between two tokens.
+      parts.push(withoutEmptyTags(window.text + closing(window.stack)).trim());
+      carried = [...window.stack];
+      start = window.end;
       continue;
     }
-    parts.push(withoutEmptyTags(cut.text + closing(cut.stack)).trim());
-    carried = cut.stack;
-    start = cut.next;
+    parts.push(withoutEmptyTags(window.cut.text + closing(window.cut.stack)).trim());
+    carried = window.cut.stack;
+    start = window.cut.next;
   }
   return parts.filter((part) => part.length > 0);
+}
+
+/** Leading white space of a part is not worth a character. */
+function skipSpace(tokens: readonly Token[], start: number): number {
+  let index = start;
+  while (
+    index < tokens.length &&
+    tokens[index]!.type === 'text' &&
+    /^\s$/.test(tokens[index]!.raw)
+  ) {
+    index += 1;
+  }
+  return index;
+}
+
+/**
+ * Takes tokens from `start` until `max` characters are reached. Answers the
+ * text and what is open at its end, where it ended, and the best place to cut
+ * (null when everything fitted or no place was found).
+ */
+function fill(
+  tokens: readonly Token[],
+  start: number,
+  carried: readonly Token[],
+  max: number,
+): { text: string; stack: Token[]; end: number; cut: Cut | null } {
+  const stack: Token[] = [...carried];
+  let text = opening(carried);
+  let size = 0;
+  const cuts: Record<'blank' | 'line' | 'space', Cut | null> = {
+    blank: null,
+    line: null,
+    space: null,
+  };
+  for (let index = start; index < tokens.length; index += 1) {
+    const token = tokens[index]!;
+    // At least one character per part, whatever `max` says, so this ends.
+    if (token.type === 'text' && size + token.size > max && size > 0) {
+      return { text, stack, end: index, cut: cuts.blank ?? cuts.line ?? cuts.space };
+    }
+    if (token.type === 'text' && /^\s$/.test(token.raw) && size > max / 5) {
+      const cut: Cut = { next: index + 1, text, stack: [...stack], size };
+      if (token.raw === '\n' && text.endsWith('\n')) cuts.blank = cut;
+      else if (token.raw === '\n') cuts.line = cut;
+      else cuts.space = cut;
+    }
+    text += token.raw;
+    size += token.size;
+    track(stack, token);
+  }
+  return { text, stack, end: tokens.length, cut: null };
+}
+
+/** Keeps `stack` the list of tags open after `token`. */
+function track(stack: Token[], token: Token): void {
+  if (token.type === 'open') stack.push(token);
+  if (token.type === 'close') {
+    const at = stack.map((open) => open.name).lastIndexOf(token.name);
+    if (at !== -1) stack.splice(at, 1);
+  }
 }
 
 /** What a part says without its markup, for a resend after Telegram refused to read it. */

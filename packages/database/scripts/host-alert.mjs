@@ -66,6 +66,84 @@ function cut(text, max) {
   return trimmed.length <= max ? trimmed : `${trimmed.slice(0, max - 1)}…`;
 }
 
+/** Whether any admin's linked chat would receive a host alert now. */
+async function anyRecipient(prisma) {
+  const admins = await prisma.user.findMany({
+    where: { role: 'ADMIN', disabledAt: null },
+    select: { id: true },
+  });
+  const recipients = await telegramNoticeRecipients(
+    prisma,
+    admins.map((admin) => admin.id),
+    'HOST_ALERT',
+  );
+  return recipients.length;
+}
+
+/** Waits until the worker claimed the row or the time is up; answers whether it did. */
+async function workerTook(prisma, id, waitSeconds) {
+  const deadline = Date.now() + waitSeconds * 1000;
+  while (Date.now() < deadline) {
+    await sleep(5000);
+    const row = await prisma.hostAlert.findUnique({ where: { id }, select: { claimedBy: true } });
+    if (row?.claimedBy === 'worker') return true;
+  }
+  // Claimed on the value read: either the fallback takes it now, or the
+  // worker took it a moment ago.
+  const claimed = await prisma.hostAlert.updateMany({
+    where: { id, claimedAt: null },
+    data: { claimedAt: new Date(), claimedBy: 'fallback' },
+  });
+  return claimed.count === 0;
+}
+
+/** The states of the messages queued for the alert, after waiting a little for them. */
+async function messageStates(prisma, id) {
+  const until = Date.now() + 30_000;
+  let states = [];
+  while (Date.now() < until) {
+    const deliveries = await prisma.channelDelivery.findMany({
+      where: { idempotencyKey: { startsWith: `notice-host-${id}-` } },
+      select: { status: true },
+    });
+    states = deliveries.map((delivery) => delivery.status);
+    const settled =
+      states.length > 0 && states.every((state) => state === 'FAILED' || state === 'DROPPED');
+    if (states.includes('SENT') || settled) break;
+    await sleep(3000);
+  }
+  return states;
+}
+
+async function deliver(prisma, options, detail) {
+  const chats = await anyRecipient(prisma);
+  if (chats === 0) {
+    console.log('host-alert: no admin has a linked chat that wants it; use the fallback.');
+    return 3;
+  }
+  const alert = await prisma.hostAlert.create({
+    data: {
+      source: options.source,
+      subject: cut(options.subject, LIMITS.subject),
+      detail: detail.length > 0 ? detail : null,
+      url: options.url === null ? null : cut(options.url, LIMITS.url),
+    },
+    select: { id: true },
+  });
+  console.log(`host-alert: ${alert.id} written for ${chats} chat(s).`);
+  if (!(await workerTook(prisma, alert.id, options.waitSeconds))) {
+    console.log(`host-alert: ${alert.id} not taken in time; claimed for the fallback.`);
+    return 3;
+  }
+  const states = await messageStates(prisma, alert.id);
+  const count = (state) => states.filter((value) => value === state).length;
+  console.log(
+    `host-alert: ${alert.id} sent ${count('SENT')}, pending ${count('PENDING')}, ` +
+      `failed ${count('FAILED') + count('DROPPED')}.`,
+  );
+  return count('SENT') + count('PENDING') > 0 ? 0 : 4;
+}
+
 async function main() {
   let options;
   try {
@@ -75,88 +153,9 @@ async function main() {
     return 1;
   }
   const detail = cut(await readStdin(), LIMITS.detail);
-
   const prisma = createPrismaClient();
   try {
-    const admins = await prisma.user.findMany({
-      where: { role: 'ADMIN', disabledAt: null },
-      select: { id: true },
-    });
-    const recipients = await telegramNoticeRecipients(
-      prisma,
-      admins.map((admin) => admin.id),
-      'HOST_ALERT',
-    );
-    if (recipients.length === 0) {
-      console.log('host-alert: no admin has a linked chat that wants it; use the fallback.');
-      return 3;
-    }
-
-    const alert = await prisma.hostAlert.create({
-      data: {
-        source: options.source,
-        subject: cut(options.subject, LIMITS.subject),
-        detail: detail.length > 0 ? detail : null,
-        url: options.url === null ? null : cut(options.url, LIMITS.url),
-      },
-      select: { id: true },
-    });
-    console.log(`host-alert: ${alert.id} written for ${recipients.length} chat(s).`);
-
-    const deadline = Date.now() + options.waitSeconds * 1000;
-    while (Date.now() < deadline) {
-      await sleep(5000);
-      const row = await prisma.hostAlert.findUnique({
-        where: { id: alert.id },
-        select: { claimedBy: true },
-      });
-      if (row?.claimedBy === 'worker') break;
-    }
-
-    let row = await prisma.hostAlert.findUnique({
-      where: { id: alert.id },
-      select: { claimedBy: true, queued: true },
-    });
-    if (row?.claimedBy !== 'worker') {
-      // Claimed on the value read: either the fallback takes it now, or the
-      // worker took it a moment ago and this script waits for its messages.
-      const claimed = await prisma.hostAlert.updateMany({
-        where: { id: alert.id, claimedAt: null },
-        data: { claimedAt: new Date(), claimedBy: 'fallback' },
-      });
-      if (claimed.count === 1) {
-        console.log(`host-alert: ${alert.id} not taken in time; claimed for the fallback.`);
-        return 3;
-      }
-      row = await prisma.hostAlert.findUnique({
-        where: { id: alert.id },
-        select: { claimedBy: true, queued: true },
-      });
-    }
-
-    // The worker has it. Wait a little for the messages themselves.
-    const keyPrefix = `notice-host-${alert.id}-`;
-    const until = Date.now() + 30_000;
-    let states = [];
-    while (Date.now() < until) {
-      const deliveries = await prisma.channelDelivery.findMany({
-        where: { idempotencyKey: { startsWith: keyPrefix } },
-        select: { status: true },
-      });
-      states = deliveries.map((delivery) => delivery.status);
-      if (states.some((state) => state === 'SENT')) break;
-      if (states.length > 0 && states.every((state) => state === 'FAILED' || state === 'DROPPED')) {
-        break;
-      }
-      await sleep(3000);
-    }
-    const count = (state) => states.filter((value) => value === state).length;
-    console.log(
-      `host-alert: ${alert.id} queued ${row?.queued ?? 0}, sent ${count('SENT')}, ` +
-        `pending ${count('PENDING')}, failed ${count('FAILED') + count('DROPPED')}.`,
-    );
-    if (count('SENT') + count('PENDING') > 0) return 0;
-    return 4;
+    return await deliver(prisma, options, detail);
   } catch (error) {
     // The message of a database error names no secret, but its cause may
     // quote the connection; only the kind is printed.
