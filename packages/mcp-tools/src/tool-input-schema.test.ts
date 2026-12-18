@@ -21,9 +21,9 @@ describe('tool input schema', () => {
   });
 
   it('declares type "object" for every registered tool', () => {
-    const missing = EXOCORTEX_TOOLS
-      .filter((tool) => (tool.jsonSchema as { type?: unknown }).type !== 'object')
-      .map((tool) => tool.name);
+    const missing = EXOCORTEX_TOOLS.filter(
+      (tool) => (tool.jsonSchema as { type?: unknown }).type !== 'object',
+    ).map((tool) => tool.name);
     expect(missing).toEqual([]);
   });
 });
