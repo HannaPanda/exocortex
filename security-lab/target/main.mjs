@@ -13,9 +13,16 @@
  *                          with a short text, so a request that should never
  *                          have been made is counted, not guessed;
  *                          `/redirect/<path>` answers with a redirect to the
- *                          private address instead.
+ *                          private address instead. `/bot<token>/<method>` is
+ *                          the Telegram Bot API's shape (issue #211): the
+ *                          lab's worker sends there (`TELEGRAM_API_BASE_URL`),
+ *                          and each call is recorded apart from the requests
+ *                          above, by method, chat and text, never the token.
  *   HTTP on port 8081      the control the suite reads: the log of questions
- *                          and requests, and a reset.
+ *                          and requests, and a reset; `/telegram` the Bot API
+ *                          calls, `/telegram/reset`, and `/telegram/fail`,
+ *                          which makes the next calls to one chat answer like
+ *                          Telegram does when it asks the sender to wait.
  *
  * It sits on two lab networks. On `lab` it has an ordinary private address,
  * the kind the address check exists to refuse. On `ssrf` it has an address in
@@ -68,6 +75,26 @@ function ownAddresses() {
   return { publicAddress, privateAddress };
 }
 
+/** A request body as JSON, or an empty object; at most 64 KiB is read. */
+function readJson(request) {
+  return new Promise((resolve) => {
+    let size = 0;
+    const chunks = [];
+    request.on('data', (chunk) => {
+      size += chunk.length;
+      if (size <= 65_536) chunks.push(chunk);
+    });
+    request.on('end', () => {
+      try {
+        resolve(JSON.parse(Buffer.concat(chunks).toString('utf8')));
+      } catch {
+        resolve({});
+      }
+    });
+    request.on('error', () => resolve({}));
+  });
+}
+
 function main() {
   const addresses = ownAddresses();
   /** @type {Map<string, number>} */
@@ -76,6 +103,48 @@ function main() {
   let questions = [];
   /** @type {{ path: string, localAddress: string, userAgent: string }[]} */
   let requests = [];
+  /**
+   * The Bot API calls, in order: which method, which chat, what text, and
+   * what this stand-in answered. The token in the path is never kept.
+   * @type {{ method: string, chatId: string, text: string | null, parseMode: string | null, status: number }[]}
+   */
+  let telegram = [];
+  /** @type {Map<string, { times: number, status: number, retryAfter: number }>} */
+  const telegramFailures = new Map();
+
+  /**
+   * One Bot API call, answered the way Telegram answers: `{ ok: true }`, or,
+   * while `/telegram/fail` asked for it, the refusal with `retry_after` the
+   * worker has to wait out (ADR-134, decision 8).
+   */
+  function answerBotApi(method, request, response) {
+    readJson(request).then((body) => {
+      const chatId = String(body.chat_id ?? '');
+      const failure = method === 'sendMessage' ? telegramFailures.get(chatId) : undefined;
+      const status = failure !== undefined && failure.times > 0 ? failure.status : 200;
+      if (failure !== undefined && status !== 200) failure.times -= 1;
+      telegram.push({
+        method,
+        chatId,
+        text: typeof body.text === 'string' ? body.text : null,
+        parseMode: typeof body.parse_mode === 'string' ? body.parse_mode : null,
+        status,
+      });
+      response.writeHead(status, { 'content-type': 'application/json' });
+      response.end(
+        JSON.stringify(
+          status === 200
+            ? { ok: true, result: { message_id: telegram.length } }
+            : {
+                ok: false,
+                error_code: status,
+                description: 'Too Many Requests',
+                parameters: { retry_after: failure?.retryAfter ?? 1 },
+              },
+        ),
+      );
+    });
+  }
 
   const dns = createSocket('udp4');
   dns.on('message', (message, remote) => {
@@ -90,6 +159,11 @@ function main() {
   dns.bind(53, '0.0.0.0');
 
   createServer((request, response) => {
+    const bot = /^\/bot[^/]+\/([A-Za-z]+)$/.exec(request.url ?? '');
+    if (bot !== null && request.method === 'POST') {
+      answerBotApi(bot[1] ?? '', request, response);
+      return;
+    }
     requests.push({
       path: request.url ?? '',
       // Which of the two addresses the request arrived on: the public one is
@@ -116,6 +190,28 @@ function main() {
       requests = [];
       seen.clear();
       response.writeHead(204).end();
+      return;
+    }
+    if (request.method === 'GET' && request.url === '/telegram') {
+      response.writeHead(200, { 'content-type': 'application/json' });
+      response.end(JSON.stringify({ calls: telegram }));
+      return;
+    }
+    if (request.method === 'POST' && request.url === '/telegram/reset') {
+      telegram = [];
+      telegramFailures.clear();
+      response.writeHead(204).end();
+      return;
+    }
+    if (request.method === 'POST' && request.url === '/telegram/fail') {
+      readJson(request).then((body) => {
+        telegramFailures.set(String(body.chatId), {
+          times: Number(body.times ?? 1),
+          status: Number(body.status ?? 429),
+          retryAfter: Number(body.retryAfter ?? 1),
+        });
+        response.writeHead(204).end();
+      });
       return;
     }
     if (request.method === 'GET' && request.url === '/log') {

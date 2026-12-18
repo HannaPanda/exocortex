@@ -96,11 +96,17 @@ for (const workspace of LAB_WORKSPACES) {
 // The tokens of the previous run go: each run makes five active ones for
 // ownerA, and an account may hold twenty, so a fifth run on the same lab would
 // otherwise be refused before its first case.
-// The same for the personal data exports, which allow five a day.
+// The same for the personal data exports, which allow five a day, and for
+// the Telegram links of the cast (issue #211): a person may make ten pairing
+// codes an hour, counted from `channel_event`, and the telegram cases make
+// three for memberA on every run.
 const castIds = LAB_USERS.map((user) => literal(user.id)).join(', ');
 statements.push(
   `DELETE FROM api_token WHERE "userId" IN (${castIds});`,
   `DELETE FROM account_export WHERE "userId" IN (${castIds});`,
+  `DELETE FROM channel_binding WHERE "userId" IN (${castIds});`,
+  `DELETE FROM channel_pairing_code WHERE "userId" IN (${castIds});`,
+  `DELETE FROM channel_event WHERE "userId" IN (${castIds});`,
 );
 
 statements.push('COMMIT;');

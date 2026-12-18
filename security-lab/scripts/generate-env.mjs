@@ -12,10 +12,15 @@
  *
  * Kept free of dependencies: it runs on the host before any container exists.
  */
-import { randomBytes } from 'node:crypto';
+import { randomBytes, randomInt } from 'node:crypto';
 import { writeFileSync } from 'node:fs';
 
-import { LAB_ORIGIN, LAB_STORAGE_ENDPOINT, LAB_USERS } from '../src/lab-constants.mjs';
+import {
+  LAB_ORIGIN,
+  LAB_STORAGE_ENDPOINT,
+  LAB_TELEGRAM_API_BASE,
+  LAB_USERS,
+} from '../src/lab-constants.mjs';
 
 const output = process.argv[2];
 if (output === undefined) {
@@ -87,6 +92,14 @@ const groups = [
   [
     '# The model is the offline mock provider: the lab has no internet, and no key.',
     ['AI_PROVIDER', 'mock'],
+  ],
+  [
+    '# The Telegram channel (issue #211): a token shaped like a Bot API token that Telegram never',
+    '# issued, and the address of the recording stand-in on the lab network (target/main.mjs).',
+    ['TELEGRAM_WEBHOOK_SECRET', hex(32)],
+    ['TELEGRAM_BOT_USERNAME', 'exocortex_lab_bot'],
+    ['TELEGRAM_BOT_TOKEN', `${randomInt(100_000_000, 999_999_999)}:${secret(27).slice(0, 35)}`],
+    ['TELEGRAM_API_BASE_URL', LAB_TELEGRAM_API_BASE],
   ],
   [
     '# Synthetic accounts (security-lab/src/lab-constants.mjs). Read by the seed and the suite only.',

@@ -125,6 +125,25 @@ export const COVERAGE = [
     ],
   },
   {
+    id: 'telegram',
+    title:
+      '#211: a linked Telegram chat widens nothing (webhook, senders, run rights, foreign text, approvals, unlinking, notify scope)',
+    stage: 3,
+    lab: ['telegram.spec.ts'],
+    elsewhere: [
+      'apps/api/src/channels/telegram-update.test.ts',
+      'apps/api/src/channels/telegram-webhook.service.test.ts',
+      'apps/api/src/channels/channel-links.service.test.ts',
+      'apps/api/src/me/notification-preferences.service.test.ts',
+      'apps/worker/src/channels/inbound.test.ts',
+      'apps/worker/src/channels/delivery.test.ts',
+      'apps/worker/src/channels/channels.integration.test.ts',
+      'apps/worker/src/channels/notices.integration.test.ts',
+      'packages/mcp-tools/src/tools/channels.test.ts',
+      'packages/auth/src/api-token.test.ts',
+    ],
+  },
+  {
     id: 'issue-177',
     title: '#177: an SVG is never active under the application origin',
     stage: 1,

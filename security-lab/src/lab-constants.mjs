@@ -112,3 +112,11 @@ export const LAB_TARGET_PUBLIC_ADDRESS = '192.88.99.53';
 export const LAB_TARGET_ZONE = 'ssrf.lab.test';
 /** Where the suite reads the target's log of questions and requests. */
 export const LAB_TARGET_CONTROL = `http://${LAB_TARGET_PUBLIC_ADDRESS}:8081`;
+
+/**
+ * The Telegram channel's Bot API in the lab (issue #211): the target again,
+ * answering `/bot<token>/<method>` like Telegram and recording every call, so
+ * the suite can say which chat heard what. The worker is pointed at it with
+ * `TELEGRAM_API_BASE_URL`; nothing in the lab reaches Telegram.
+ */
+export const LAB_TELEGRAM_API_BASE = `http://${LAB_TARGET_PUBLIC_ADDRESS}`;

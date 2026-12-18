@@ -615,11 +615,17 @@ person, so the link is treated like a credential:
   never read, so no foreign text enters a prompt through the channel. No tool
   writes to a chat, approvals stay in the browser, and a run cannot make a
   code, move or remove a link (`channel_from_run`), and neither can a
-  credential confined to pages or one workspace (`channel_confined`).
+  credential confined to pages or one workspace (`channel_confined`). A tool
+  kept off the built-in AI's surface is refused when a run names it
+  (`person_only`, ADR-060 addendum), so deciding a proposal stays a person's
+  whichever way the run was asked.
 - **Stopping.** Unlinking, or a locked account, stops new runs at once and
   drops everything still on its way: a delivery reads the chat from the link
   when it sends.
-- **The token.** The Bot API carries it in the request path. The worker's
+- **The token.** The Bot API carries it in the request path. It goes to
+  Telegram's own server, or to `TELEGRAM_API_BASE_URL` when a deployment runs
+  the self-hosted Bot API server (the security lab points it at a recording
+  stand-in); the address comes from the environment only. The worker's
   client never lets a URL into an error, and the logger cuts token-shaped
   values out of messages, error messages, stacks and causes
   (`scrubSecretValues` in `packages/logger/src/redaction.ts`).
@@ -643,6 +649,13 @@ person, so the link is treated like a credential:
   reads inside its own process and hands to curl on stdin, never on a command
   line. The `host_alert` table of slice B, which let a script write into the
   database, is gone (ADR-135 addendum).
+- **Tested from the outside.** `security-lab/suite/telegram.spec.ts` plays
+  Telegram against the lab: the webhook's secret, cap and redeliveries, who
+  is heard, the same run rights as the browser under the write mode, the
+  writing switch and foreign text, forwards and quotes, what a run may reach,
+  a typed "yes" to a proposal, unlinking and locking with an answer still on
+  its way, and the `notify` scope. The service-level halves are listed under
+  `telegram` in `security-lab/src/coverage.mjs`.
 
 ## The MCP endpoint and its OAuth server
 

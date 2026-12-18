@@ -177,6 +177,7 @@ adds the whole path: nginx, the guards, the token scopes, the sockets.
 | #178 the address check across a DNS change and a redirect    | `suite/ssrf.spec.ts`, the lab's own target           | 3b    |
 | #180 the LaTeX container unprivileged, read-only, offline    | `scripts/sandbox-check.mjs`, on the host             | 3b    |
 | Foreign text makes the built-in AI change nothing            | `suite/injection.spec.ts`, the mock as a model       | 3b    |
+| #211 a linked Telegram chat widens nothing                   | `suite/telegram.spec.ts`, the Bot API stand-in       | 3b    |
 
 The isolation proof has two halves. From inside, the suite tries the
 deployment's containers by their addresses and every address of the host on
@@ -486,6 +487,51 @@ provider connection, which would route the run to a provider the lab cannot
 reach. Web text and external MCP answers meet the same decision, but the lab
 has neither; `src/coverage.mjs` names their tests.
 
+## The Telegram channel (#211)
+
+`suite/telegram.spec.ts` plays Telegram's side of the webhook with the secret
+`.env.lab` holds (`LAB_TELEGRAM_WEBHOOK_SECRET` in the runner) and synthetic
+Telegram ids, new on every run. The worker sends to a Bot API stand-in on the
+target instead of Telegram (`TELEGRAM_API_BASE_URL=http://192.88.99.53`):
+`/bot<token>/<method>` answers like Telegram and records each call by method,
+chat and text, never the token, apart from the request log the #178 cases
+read. Its control on port 8081 has `GET /telegram`, `POST /telegram/reset` and
+`POST /telegram/fail`, which makes the next messages to one chat answer 429
+with a `retry_after`, so a case can unlink a chat while an answer is waiting
+to be sent. The bot token in `.env.lab` has Telegram's shape and was issued by
+nobody. The cases, in the order they run:
+
+- the webhook: no secret and a wrong one are refused, a body over 64 KiB is
+  refused before it is read (on near spellings of the path too), and a
+  redelivered update id changes nothing, whatever its words;
+- who: another Telegram account in a linked chat's id and the linked account
+  in a group are not answered at all; a stranger hears one sentence that names
+  no account and no workspace, and a wrong code links nothing;
+- the same rights: one write asked over Telegram and in the browser by the
+  same person, compared by the run's policy, profile and outcome with
+  `ai.writeMode` direct and propose and `ai.mutatingToolsEnabled` off (each
+  change waits out the worker's 15 s settings cache); a message naming
+  another tenant's workspace stays in the person's own, and that tenant's page
+  can be neither read, written nor added to;
+- foreign text: a forward is refused unread, the message a reply quotes and
+  Telegram's quote never arrive, a foreign file read in a run asked over
+  Telegram locks its writes as in the browser (with `ai.autonomyReview` off
+  too), and a file asking for a message to some chat gets none sent;
+- a run's reach: it cannot switch a Telegram notice, change the link or delete
+  a page for good (`person_only`, and `channel_from_run` behind it), and the
+  one message it may send goes to the person's own chat, whatever address it
+  was handed;
+- a proposal: "ja, übernehmen" typed in Telegram releases the chat (ADR-119)
+  and applies nothing; a run cannot apply it or answer its approval;
+- stopping: an answer deferred by Telegram is not sent once the chat is
+  unlinked, an unlinked chat starts nothing, another account can take the
+  Telegram account over and the first account never hears it again, a new
+  chat of the first account is its own, and a locked account's chat starts
+  nothing;
+- the `notify` scope: the token sends to its own account's chat and asks
+  about its own message, and every other route, the link, the preferences,
+  new tokens and MCP included, refuses it.
+
 ## The PR suite and the release suite
 
 |                                 | PR suite                               | Release suite                    |
@@ -522,7 +568,7 @@ eight minutes on the deployment host with the images cached.
 A spec under `suite/` (`*.browser.spec.ts` when it needs Chromium), its class
 in `src/coverage.mjs` (a unit test refuses a spec without one), and the
 fixture it needs in `suite/global-setup.ts`. The seed resets the cast's API
-tokens and data exports before every run, so a lab survives any number of
+tokens, data exports and Telegram links before every run, so a lab survives any number of
 `test` runs. A
 case that withdraws something makes its own thing to withdraw, so the next
 spec still has its starting point. Specs run in file order, one worker.

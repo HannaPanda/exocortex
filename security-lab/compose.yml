@@ -376,6 +376,9 @@ services:
       LAB_PASSWORD_VICTIM_A: ${LAB_PASSWORD_VICTIM_A}
       LAB_PASSWORD_GUEST: ${LAB_PASSWORD_GUEST}
       LAB_PASSWORD_OWNER_B: ${LAB_PASSWORD_OWNER_B}
+      # Telegram's half of the webhook (issue #211): the telegram cases post
+      # updates as Telegram would, with the secret it would send.
+      LAB_TELEGRAM_WEBHOOK_SECRET: ${TELEGRAM_WEBHOOK_SECRET}
     tmpfs: ['/tmp:size=128m']
     volumes:
       - { type: bind, source: ../package.json, target: /repo/package.json, read_only: true }
