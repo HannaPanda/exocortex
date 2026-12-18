@@ -1,5 +1,5 @@
 [Unit]
-Description=Ask GitHub whether the CI on master is red, and say so over Telegram (eXocortex bot, Hermes as fallback)
+Description=Ask GitHub whether the CI on master is red, and say so (eXocortex notify route, Hermes as fallback)
 Documentation=file:///var/www/exocortex/deploy/README.md
 After=network-online.target
 Wants=network-online.target
@@ -8,17 +8,18 @@ Wants=network-online.target
 Type=oneshot
 User=johanna
 Group=johanna
-# gh reads its token from ~/.config/gh, hermes its channel from ~/.hermes; the
-# eXocortex bot is reached through the database, read from the repository's
-# .env inside scripts/host-alert.mjs (issue #211, ADR-135).
+# gh reads its token from ~/.config/gh, hermes its channel from ~/.hermes;
+# eXocortex is reached over loopback with the notify-only token
+# EXOCORTEX_HOST_NOTIFY_TOKEN, read from the repository's .env inside
+# deploy/notify-lib.sh (issue #211, ADR-135 addendum).
 Environment=HOME=/home/johanna
 WorkingDirectory=/var/www/exocortex
 ExecStart=/var/www/exocortex/deploy/ci-status.sh --alert
 # 1 is the answer "red", already delivered; 2 is "GitHub could not be asked",
 # which the next run retries. Neither is a broken unit.
 SuccessExitStatus=1 2
-# Up to two minutes asking GitHub, up to two more waiting for the worker's
-# minute sweep to take the alert before falling back to Hermes.
+# Up to two minutes asking GitHub, twenty seconds for eXocortex, and Hermes
+# after that when it has to.
 TimeoutStartSec=5min
 StandardOutput=journal
 StandardError=journal

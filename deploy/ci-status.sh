@@ -3,9 +3,9 @@
 # What did the CI last say about master? (issue #192)
 #
 #   bash deploy/ci-status.sh           print the verdict; exit 0 green, 1 red, 2 unknown
-#   bash deploy/ci-status.sh --alert   the same, and tell the admins over Telegram
-#                                      when the verdict changed since the last call:
-#                                      through the eXocortex bot, Hermes as fallback
+#   bash deploy/ci-status.sh --alert   the same, and say so when the verdict changed
+#                                      since the last call: through eXocortex's
+#                                      POST /api/me/notify, Hermes as fallback
 #
 # The CI runs `build.sh --full-tests`, the deploy runs `build.sh` without it, so
 # the integration tests and the styleguide gate are only ever judged on GitHub.
@@ -94,36 +94,32 @@ if [ "$conclusion" = "success" ] && [ "$previous_conclusion" != "failure" ]; the
 fi
 
 if [ "$conclusion" = "failure" ]; then
-  source="ci_red"
   subject="eXocortex-CI rot auf $BRANCH"
-  detail="$failures"
   body="Commit: $sha $title
 $failures
 
 $url"
 else
-  source="ci_green"
   subject="eXocortex-CI wieder grün"
-  detail=""
   body="Commit: $sha $title
 $url"
 fi
 
-# First the deployment's own bot (issue #211, ADR-135): the alert is a row the
-# worker's minute sweep sends to every admin whose linked Telegram chat wants
-# `HOST_ALERT`. The script waits for that and exits 0 only when a message is
-# out or on its way; otherwise it has claimed the row for the fallback, so the
-# worker will not send it, and Hermes gets it below. Never both, never
-# neither. `CI_ALERT_VIA=hermes` skips the first step (the way back).
+# First eXocortex itself (issue #211, ADR-135 addendum): a message to the
+# owner of the `notify`-only token in .env, on the channels they chose for
+# agent messages (their devices, their linked Telegram chat). The host is one
+# more client of the general route, nothing in the product knows about it.
+# When eXocortex does not answer or nobody listens, Hermes gets it below.
+# `CI_ALERT_VIA=hermes` skips the first step (the way back).
 delivered=0
-if [ "${CI_ALERT_VIA:-exocortex}" != "hermes" ] \
-  && [ -f packages/database/dist/index.js ]; then
-  if printf '%s\n' "$detail" | node packages/database/scripts/host-alert.mjs \
-    --source "$source" --subject "Commit $sha: $title" --url "$url"; then
+if [ "${CI_ALERT_VIA:-exocortex}" != "hermes" ]; then
+  # shellcheck source=deploy/notify-lib.sh
+  . deploy/notify-lib.sh
+  if printf '%s\n' "$body" | exocortex_notify "$subject" "" "ci-$BRANCH"; then
     delivered=1
-    echo "Alert delivered through the eXocortex bot."
+    echo "Alert delivered through eXocortex."
   else
-    echo "The eXocortex bot did not take the alert; falling back to Hermes." >&2
+    echo "eXocortex did not take the alert; falling back to Hermes." >&2
   fi
 fi
 

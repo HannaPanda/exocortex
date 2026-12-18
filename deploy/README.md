@@ -116,25 +116,25 @@ sudo ufw allow from 172.18.0.0/16 to 172.17.0.1 port 3213 proto tcp \
 
 ## Files
 
-| File                                               | Installed as                                                                                          |
-| -------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| `nginx/exocortex.app.conf`                         | `/etc/nginx/sites-available/exocortex` (symlinked into `sites-enabled`)                               |
-| `systemd/exocortex-web.service`                    | `/etc/systemd/system/exocortex-web.service`                                                           |
-| `systemd/exocortex-api.service`                    | `/etc/systemd/system/exocortex-api.service`                                                           |
-| `systemd/exocortex-collaboration.service`          | `/etc/systemd/system/exocortex-collaboration.service`                                                 |
-| `systemd/exocortex-worker.service`                 | `/etc/systemd/system/exocortex-worker.service`                                                        |
-| `systemd/exocortex-sandbox.{socket,service}`       | `/etc/systemd/system/` — the container broker, see Topology                                           |
-| `systemd/exocortex-backup.{service,timer}`         | `/etc/systemd/system/` — encrypted snapshots to MEGA every 6 h                                        |
-| `systemd/exocortex-backup-verify.{service,timer}`  | `/etc/systemd/system/` — the weekly restore test                                                      |
-| `systemd/exocortex-backup-alert@.service`          | `/etc/systemd/system/` — `OnFailure` for the three above                                              |
-| `systemd/exocortex-infisical-sync.{service,timer}` | `/etc/systemd/system/` — pulls secrets into `.env`                                                    |
-| `systemd/exocortex-ci-watch.{service,timer}`       | `/etc/systemd/system/` — Telegram when the CI on master turns red (eXocortex bot, Hermes as fallback) |
-| `systemd/automation-stack-backup.{service,timer}`  | `/etc/systemd/system/` — the rest of the host, see Backups                                            |
-| `render-image/Dockerfile`                          | built by hand into the image `render.image` names                                                     |
-| `stealth-fetch/Dockerfile`                         | built by `docker compose build stealth-fetch`, see Topology                                           |
-| `playwright-image/Dockerfile`                      | built by `scripts/playwright-image.sh` for the styleguide gate and lab                                |
-| `fail2ban/filter.d/exocortex-auth.conf`            | `/etc/fail2ban/filter.d/exocortex-auth.conf`                                                          |
-| `fail2ban/jail.d/nginx.conf`                       | `/etc/fail2ban/jail.d/nginx.conf`                                                                     |
+| File                                               | Installed as                                                                                       |
+| -------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `nginx/exocortex.app.conf`                         | `/etc/nginx/sites-available/exocortex` (symlinked into `sites-enabled`)                            |
+| `systemd/exocortex-web.service`                    | `/etc/systemd/system/exocortex-web.service`                                                        |
+| `systemd/exocortex-api.service`                    | `/etc/systemd/system/exocortex-api.service`                                                        |
+| `systemd/exocortex-collaboration.service`          | `/etc/systemd/system/exocortex-collaboration.service`                                              |
+| `systemd/exocortex-worker.service`                 | `/etc/systemd/system/exocortex-worker.service`                                                     |
+| `systemd/exocortex-sandbox.{socket,service}`       | `/etc/systemd/system/` — the container broker, see Topology                                        |
+| `systemd/exocortex-backup.{service,timer}`         | `/etc/systemd/system/` — encrypted snapshots to MEGA every 6 h                                     |
+| `systemd/exocortex-backup-verify.{service,timer}`  | `/etc/systemd/system/` — the weekly restore test                                                   |
+| `systemd/exocortex-backup-alert@.service`          | `/etc/systemd/system/` — `OnFailure` for the three above                                           |
+| `systemd/exocortex-infisical-sync.{service,timer}` | `/etc/systemd/system/` — pulls secrets into `.env`                                                 |
+| `systemd/exocortex-ci-watch.{service,timer}`       | `/etc/systemd/system/` — a message when the CI on master turns red (eXocortex, Hermes as fallback) |
+| `systemd/automation-stack-backup.{service,timer}`  | `/etc/systemd/system/` — the rest of the host, see Backups                                         |
+| `render-image/Dockerfile`                          | built by hand into the image `render.image` names                                                  |
+| `stealth-fetch/Dockerfile`                         | built by `docker compose build stealth-fetch`, see Topology                                        |
+| `playwright-image/Dockerfile`                      | built by `scripts/playwright-image.sh` for the styleguide gate and lab                             |
+| `fail2ban/filter.d/exocortex-auth.conf`            | `/etc/fail2ban/filter.d/exocortex-auth.conf`                                                       |
+| `fail2ban/jail.d/nginx.conf`                       | `/etc/fail2ban/jail.d/nginx.conf`                                                                  |
 
 ## Adding a person
 
@@ -367,8 +367,8 @@ What reaches a linked chat besides the answers is the person's choice under
 Einstellungen → Benachrichtigungen, section "Über Telegram"
 (`docs/notifications.md`): questions and approvals waiting for them by default,
 finished chats, calendar reminders and, for admins, operational notices when
-switched on, and the host's own alerts (`HOST_ALERT`, on by default for
-admins). A notice is a title and a link, never a page's text. While a run
+switched on, and messages one's own token or agent sends (`AGENT`, on by
+default; this host's CI and backup alerts are such messages, below). A notice is a title and a link, never a page's text. While a run
 asked over Telegram works, the chat shows "typing...".
 
 ## Deploying a change
@@ -863,16 +863,16 @@ unseen (issue #192). Two things now carry the verdict to a person:
 - **`exocortex-ci-watch.timer` says it without a deploy.** Every half hour it
   runs `deploy/ci-status.sh --alert` as `johanna` (gh's token). It speaks only
   on a change: once per newly red run, once when master is green again. Since
-  issue #211 the message goes through the deployment's own bot first
-  (ADR-135): `packages/database/scripts/host-alert.mjs` writes a `host_alert`
-  row, the worker's minute sweep sends it to every admin whose linked
-  Telegram chat wants `HOST_ALERT` (on by default), and the script waits up
-  to 100 seconds for that. If nobody would receive it, or the worker did not
-  take it in time, the script claims the row for the fallback and the
-  message goes through `hermes send` instead; one side claims, so there is
-  never a second message and never none. `CI_ALERT_VIA=hermes` in the unit
-  skips the bot (the way back). The last judged run sits in
-  `~/.local/state/exocortex/ci-watch.last`; a message neither path could
+  issue #211 the message goes through eXocortex first, as an outside client
+  of the general route (ADR-135 addendum): `deploy/notify-lib.sh` posts it to
+  `http://127.0.0.1:3211/api/me/notify` with the `notify`-only token
+  `EXOCORTEX_HOST_NOTIFY_TOKEN`, and it reaches that token's owner on their
+  devices and their linked Telegram chat, as far as "Nachrichten von
+  Agenten" is on there. When eXocortex does not answer, refuses, or answers
+  zero deliveries, the message goes through `hermes send` instead.
+  `CI_ALERT_VIA=hermes` in the unit skips eXocortex (the way back). The last
+  judged run sits in `~/.local/state/exocortex/ci-watch.last`; a message
+  neither path could
   deliver is retried on the next tick. `journalctl -u exocortex-ci-watch`
   shows every answer and which path took it. The unit is not installed by
   `deploy.sh`; after changing it, `sudo cp deploy/systemd/exocortex-ci-watch.service
@@ -1036,14 +1036,27 @@ fails unless the tables a restore needs come back populated:
 - Infisical: secrets, projects, users.
 
 A failure in any unit triggers `exocortex-backup-alert@.service`, which sends the
-journal tail to Telegram through `hermes send`. It reads the system journal
-through the `systemd-journal` group the unit adds (`SupplementaryGroups`), not
-through sudo, so it runs with `NoNewPrivileges`. The stack snapshot cannot:
-it reads root-only files of `/opt/automation-stack` through sudo. It stays on
-Hermes on purpose while the CI watch moved to the deployment's own bot (issue
-#211, ADR-135): a failed backup can mean a failing database, and the bot's
-path goes through that database. `host-alert.mjs --source backup_failed` is
-ready for the day it moves, with Hermes as its fallback.
+journal tail first through eXocortex (`deploy/notify-lib.sh`, the same
+`notify`-only token as the CI watch) and through `hermes send` when eXocortex
+does not answer or nobody listens (issue #211, ADR-135 addendum). A failed
+backup can mean a failing database; then the API refuses or times out within
+20 seconds and Hermes carries it, which is why this path could move.
+`BACKUP_ALERT_VIA=hermes` skips eXocortex. `deploy/backup-alert.sh --test`
+sends a message marked as a test along the same path without a failed unit.
+It reads the system journal through the `systemd-journal` group the unit adds
+(`SupplementaryGroups`), not through sudo, so it runs with `NoNewPrivileges`.
+The stack snapshot cannot: it reads root-only files of `/opt/automation-stack`
+through sudo.
+
+`EXOCORTEX_HOST_NOTIFY_TOKEN` is a token of the person who should hear the
+alerts (here Johanna's, named "Host-Alarme (CI, Backup)", scope `notify`
+only), kept in Infisical (project `Exocortex`, `prod`, `/`) and merged into
+`.env` by the nightly sync, which restarts nothing for it: the scripts read it
+each time they run, inside their own process, and hand it to curl on stdin.
+Rotating it is: revoke it under Einstellungen → Verbindungen, create a new one
+with "Nur Nachrichten an mich", put it into Infisical, `sudo systemctl start
+exocortex-infisical-sync.service`. It is not in `.env.example`, because no
+application process reads it.
 
 ### Restoring
 

@@ -11,6 +11,8 @@
 #                             afterwards Telegram is told the new secret
 #   TELEGRAM_BOT_USERNAME     the API (only for the pairing link)
 #   VAPID_PUBLIC_KEY          the API (browsers subscribe with it) and the worker
+#   EXOCORTEX_HOST_NOTIFY_TOKEN  nothing: the host's alert scripts read it from
+#                             .env each time they run (deploy/notify-lib.sh)
 #   anything else             the worker (TELEGRAM_BOT_TOKEN, VAPID_PRIVATE_KEY,
 #                             VAPID_SUBJECT, the deployment's calendar account)
 set -euo pipefail
@@ -45,12 +47,16 @@ while IFS= read -r key; do
     TELEGRAM_WEBHOOK_SECRET) restart_api=1; webhook=1 ;;
     TELEGRAM_BOT_USERNAME) restart_api=1 ;;
     VAPID_PUBLIC_KEY) restart_api=1; restart_worker=1 ;;
+    EXOCORTEX_HOST_NOTIFY_TOKEN) ;;
     *) restart_worker=1 ;;
   esac
 done < "$changed_file"
 # An older sync script that names nothing: the old behaviour.
 [ -s "$changed_file" ] || restart_worker=1
 
+if [ "$restart_worker" -eq 0 ] && [ "$restart_api" -eq 0 ]; then
+  echo "infisical-sync: .env geändert, aber kein Dienst liest die geänderten Keys; nichts neu gestartet."
+fi
 if [ "$restart_worker" -eq 1 ]; then
   echo "infisical-sync: .env geändert, starte exocortex-worker neu."
   systemctl restart exocortex-worker
