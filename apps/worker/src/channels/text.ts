@@ -1,3 +1,5 @@
+import { splitTelegramHtml, telegramHtmlToPlainText } from './telegram-html';
+
 /**
  * Text helpers of the messaging channels (issue #211, ADR-134): cutting a
  * long answer into messages a messenger accepts, and reading a command.
@@ -56,6 +58,26 @@ export function splitMessage(text: string, max: number = TELEGRAM_PART_MAX): str
 export function partsForDelivery(text: string, overflowNote: string): string[] {
   const reserve = 16;
   const parts = splitMessage(text, TELEGRAM_PART_MAX - reserve - overflowNote.length - 2);
+  let shown = parts;
+  if (parts.length > TELEGRAM_MAX_PARTS) {
+    shown = parts.slice(0, TELEGRAM_MAX_PARTS);
+    shown[shown.length - 1] = `${shown[shown.length - 1]}\n\n${overflowNote}`;
+  }
+  if (shown.length === 1) return shown;
+  return shown.map((part, index) => `(${index + 1}/${shown.length})\n${part}`);
+}
+
+/**
+ * The same for an answer in Telegram HTML (ADR-135): each part closes the
+ * tags it opened and the next opens them again (`splitTelegramHtml`), the
+ * counter and the overflow note are text, and `overflowNote` is HTML already.
+ */
+export function htmlPartsForDelivery(html: string, overflowNote: string): string[] {
+  const reserve = 16;
+  const parts = splitTelegramHtml(
+    html,
+    TELEGRAM_PART_MAX - reserve - telegramHtmlToPlainText(overflowNote).length - 2,
+  );
   let shown = parts;
   if (parts.length > TELEGRAM_MAX_PARTS) {
     shown = parts.slice(0, TELEGRAM_MAX_PARTS);

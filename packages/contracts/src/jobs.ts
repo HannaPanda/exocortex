@@ -447,6 +447,13 @@ export const maintenanceJobSchema = jobBase.extend({
      * deliveries, expired pairing codes and old channel events.
      */
     'sweep-channels',
+    /**
+     * Tells a linked chat that a question or an approval waits for its person
+     * (issue #211, ADR-135), once per item, as a title and a link; and starts
+     * the typing indicator again for a run asked over a channel whose chain
+     * of indicator jobs was lost.
+     */
+    'notify-channel-attention',
   ]),
   /** Optional scope; `null` means all workspaces. */
   workspaceId: idSchema.nullable().default(null),
@@ -1020,6 +1027,12 @@ export type AccountDeletionJob = z.infer<typeof accountDeletionJobSchema>;
 export const channelInboundJobSchema = z.discriminatedUnion('kind', [
   jobBase.extend({ kind: z.literal('update'), updateRowId: idSchema }),
   jobBase.extend({ kind: z.literal('drain'), bindingId: idSchema }),
+  /**
+   * One beat of the typing indicator while a run asked over the channel works
+   * (ADR-135). Each beat queues the next; the link's `typingAt` lets only one
+   * chain live, and the run's end or its age stops it.
+   */
+  jobBase.extend({ kind: z.literal('typing'), bindingId: idSchema, runId: idSchema }),
 ]);
 export type ChannelInboundJob = z.infer<typeof channelInboundJobSchema>;
 

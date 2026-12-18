@@ -38,6 +38,7 @@ export function startChannelWorkers(
         apiClientFor: apiClientFor === null ? null : (userId) => apiClientFor(userId),
         appUrl: env.APP_URL,
         logger,
+        telegram,
       }),
     }),
     createTypedWorker({

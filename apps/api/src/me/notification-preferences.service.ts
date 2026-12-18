@@ -16,6 +16,9 @@ import { AppError } from '../common/app-error';
 import { readerLocale, type ReaderLocaleHeaders } from '../common/reader-locale';
 import { PRISMA } from '../platform/platform-tokens';
 
+/** How a session minted by the worker for a run is named (`SessionGuard`). */
+const SERVICE_SESSION_PREFIX = 'service:';
+
 /**
  * The account-wide half of "tell me about this" (issue #105, ADR-052).
  *
@@ -38,9 +41,15 @@ export class NotificationPreferencesService {
     userId: string,
     headers: ReaderLocaleHeaders,
   ): Promise<NotificationPreferencesResponse> {
+    const user = await this.prisma.user.findUnique({
+      where: { id: userId },
+      select: { role: true },
+    });
     const [locale, stored] = await Promise.all([
       readerLocale(this.prisma, userId, headers),
-      listNotificationPreferences(this.prisma, userId),
+      // The admins' occasions only for an admin (issue #211): a switch for
+      // something that never arrives is a promise nothing keeps.
+      listNotificationPreferences(this.prisma, userId, { isAdmin: user?.role === 'ADMIN' }),
     ]);
     const t = serverTranslator(locale, 'account');
     return {
@@ -53,10 +62,21 @@ export class NotificationPreferencesService {
   }
 
   async update(
-    userId: string,
+    actor: { userId: string; sessionId: string },
     body: UpdateNotificationPreferenceRequest,
     headers: ReaderLocaleHeaders,
   ): Promise<NotificationPreferencesResponse> {
+    const { userId } = actor;
+    // What reaches a person's messenger is theirs to decide, not a run's
+    // (issue #211, ADR-135): a sentence on a page somebody else wrote must
+    // not be able to switch a Telegram notice on or off. The same refusal as
+    // for the link itself (ADR-134).
+    if (body.channel === 'TELEGRAM' && actor.sessionId.startsWith(SERVICE_SESSION_PREFIX)) {
+      throw new AppError(
+        'channel_from_run',
+        "A run of the built-in AI cannot change what reaches a person's messenger",
+      );
+    }
     const refusal = notificationPreferenceRefusal(body.kind, body.channel, body.mode);
     if (refusal === 'unsupported_pair') {
       throw AppError.validation(

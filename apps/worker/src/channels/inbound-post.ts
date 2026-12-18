@@ -7,6 +7,7 @@ import { type ExocortexApiClient, ExocortexApiError } from '@exocortex/mcp-tools
 
 import { type InboundContext, openRunOf, reply, settle, type UpdateRow } from './inbound-context';
 import { type ChannelTranslator, channelTranslator, conversationUrl, localeOf } from './replies';
+import { startTyping } from './typing';
 
 /**
  * Posting a link's messages into the person's conversation (issue #211,
@@ -149,6 +150,14 @@ async function hand(
       conversationId,
       runId,
     });
+    // "typing..." in the chat at once and while the run works (ADR-135).
+    if (runId !== null && (context.dependencies.telegram ?? null) !== null) {
+      await startTyping(context.dependencies, {
+        bindingId: binding.id,
+        runId,
+        correlationId: context.correlationId,
+      });
+    }
     context.dependencies.logger.info('Channel message posted to its conversation', {
       conversationId,
       runId,

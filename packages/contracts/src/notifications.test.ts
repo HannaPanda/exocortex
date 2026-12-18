@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   ACCOUNT_NOTIFICATION_PAIRS,
+  ADMIN_ONLY_NOTIFICATION_KINDS,
   NOTIFICATION_CATALOG,
   notificationChannels,
   notificationKinds,
@@ -51,8 +52,43 @@ describe('the notification catalogue', () => {
     expect(ACCOUNT_NOTIFICATION_PAIRS.map((pair) => `${pair.kind}/${pair.channel}`)).toEqual([
       'SHARE/EMAIL',
       'COMMENT/EMAIL',
+      'CALENDAR/TELEGRAM',
       'FAILURE/EMAIL',
+      'AI_RUN/TELEGRAM',
+      'EXTRACTION/TELEGRAM',
+      'SUBSCRIPTION_FALLBACK/TELEGRAM',
+      'MODEL_NOT_COVERED/TELEGRAM',
+      'MODEL_UNAVAILABLE/TELEGRAM',
+      'MEMORY_JOB/TELEGRAM',
+      'ATTENTION/TELEGRAM',
+      'HOST_ALERT/TELEGRAM',
     ]);
+  });
+
+  /**
+   * A linked chat is told only what somebody asked for (issue #211,
+   * ADR-135): a question waiting for them, and for the admins the host's own
+   * alerts that reached Telegram through Hermes before. Everything else that
+   * can travel there starts off, and nothing on Telegram ever collects.
+   */
+  it('keeps Telegram quiet unless a question waits or a host alert moved over', () => {
+    const on = notificationKinds.filter(
+      (kind) => notificationSupport(kind, 'TELEGRAM')?.defaultMode === 'IMMEDIATE',
+    );
+    expect(on).toEqual(['ATTENTION', 'HOST_ALERT']);
+    for (const kind of notificationKinds) {
+      const support = notificationSupport(kind, 'TELEGRAM');
+      if (support === undefined) continue;
+      expect(support.storedOn).toBe('account');
+      expect(support.modes).not.toContain('DAILY_DIGEST');
+    }
+  });
+
+  it('offers the admins-only occasions to nobody else', () => {
+    for (const kind of ADMIN_ONLY_NOTIFICATION_KINDS) {
+      expect(notificationKinds).toContain(kind);
+    }
+    expect(ADMIN_ONLY_NOTIFICATION_KINDS.has('ATTENTION')).toBe(false);
   });
 
   /**

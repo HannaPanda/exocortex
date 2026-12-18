@@ -15,9 +15,10 @@ export interface SendRemindersInput {
   apiClientFor: (userId: string) => ExocortexApiClient;
   /**
    * Notifies the calendar's *owner* on their own devices (issue #30,
-   * ADR-048), the one channel a reminder takes. The deployment-wide command
-   * that once sent the same text to a messenger is gone (issue #385): it
-   * reached one fixed target, and the hardened worker could not start it.
+   * ADR-048) and in their own linked Telegram chat when they asked for it
+   * (issue #211, ADR-135). The deployment-wide command that once sent the
+   * same text to one fixed messenger target is gone (issue #385); the
+   * Telegram path is the owner's, through the notification catalogue.
    */
   pushTo: (input: {
     userId: string;

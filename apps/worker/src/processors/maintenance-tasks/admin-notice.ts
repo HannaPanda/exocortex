@@ -1,4 +1,7 @@
+import { randomUUID } from 'node:crypto';
+
 import {
+  type NotificationKind,
   type OpsNoticeMessage,
   type PushDeliveryJob,
   type PushNotificationKind,
@@ -6,6 +9,8 @@ import {
 } from '@exocortex/contracts';
 import { type OpsNoticeFacts, opsNoticeWords, resolveLocale } from '@exocortex/i18n';
 import { serverTranslator } from '@exocortex/i18n/catalog';
+
+import { noticeHtml, queueTelegramNotices } from '../../channels/notices';
 
 import { type MaintenanceContext } from './context';
 
@@ -33,12 +38,58 @@ export function adminNoticeWords(
 }
 
 /**
+ * Queues one Telegram notice of `occasion` for every admin who linked a chat
+ * and switched that pair on (issue #211, ADR-135). `key` names the notice
+ * once per admin, so a sweep that runs twice writes once. Answers how many
+ * were queued. The sentence is rendered per admin, in their language.
+ */
+export async function queueAdminTelegram(
+  context: Pick<MaintenanceContext, 'prisma' | 'queues' | 'payload'>,
+  input: {
+    occasion: NotificationKind;
+    key: (userId: string) => string;
+    words: (locale: string | null) => { title: string; lines: readonly (string | null)[] };
+    url: string | null;
+  },
+): Promise<number> {
+  const { prisma, queues } = context;
+  const admins = await prisma.user.findMany({
+    where: { role: 'ADMIN', disabledAt: null },
+    select: { id: true, locale: true },
+  });
+  if (admins.length === 0) return 0;
+  const locales = new Map(admins.map((admin) => [admin.id, admin.locale]));
+  return queueTelegramNotices(
+    { prisma, queues },
+    {
+      occasion: input.occasion,
+      userIds: admins.map((admin) => admin.id),
+      delivery: 'notice_admin',
+      key: input.key,
+      text: (userId) => {
+        const locale = locales.get(userId) ?? null;
+        const words = input.words(locale);
+        const t = serverTranslator(resolveLocale({ preference: locale }), 'channels');
+        return noticeHtml({
+          title: words.title,
+          lines: words.lines,
+          open: input.url === null ? null : t('telegram.notice.open', { url: input.url }),
+        });
+      },
+      correlationId: context.payload.correlationId,
+    },
+  );
+}
+
+/**
  * Tells the admins (issue #384 for the PDF engine, generalised in #385): every
  * notice is kept as an `ops_notice` row and pushed to each admin device that
- * lists its kind. Push is the one channel: a Telegram line through Hermes was
- * dropped, because the hardened worker cannot reach a sender under `/home`
- * (ADR-111). Never throws: a notice that cannot be delivered is logged,
- * because the sweep that found it has other work.
+ * lists its kind, and goes to each admin's linked Telegram chat where they
+ * switched its `TELEGRAM` pair on (issue #211, ADR-135; off by default). The
+ * Telegram line through Hermes that was dropped in #385 stays dropped: this
+ * one is the deployment's own sender, asked through the catalogue. Never
+ * throws: a notice that cannot be delivered is logged, because the sweep that
+ * found it has other work.
  */
 export async function notifyAdmins(
   context: MaintenanceContext,
@@ -54,8 +105,9 @@ export async function notifyAdmins(
       count: notice.count,
     });
   }
+  let ids: string[] = [];
   try {
-    await prisma.opsNotice.createMany({
+    const rows = await prisma.opsNotice.createManyAndReturn({
       data: notices.map((notice) => ({
         kind: notice.kind,
         message: notice.message,
@@ -63,7 +115,9 @@ export async function notifyAdmins(
         count: notice.count,
         costMicroUsd: notice.costMicroUsd,
       })),
+      select: { id: true },
     });
+    ids = rows.map((row) => row.id);
   } catch (error) {
     logger.warn('Could not keep the operational notices', {
       error: error instanceof Error ? error.message : String(error),
@@ -99,5 +153,25 @@ export async function notifyAdmins(
     logger.warn('Could not queue the push for the admins', {
       error: error instanceof Error ? error.message : String(error),
     });
+  }
+  for (const [index, notice] of notices.entries()) {
+    // Keyed by the kept row, so the same notice is one message; a notice
+    // that could not be kept gets a key of its own and is still told.
+    const noticeId = ids[index] ?? randomUUID();
+    try {
+      await queueAdminTelegram(context, {
+        occasion: notice.kind,
+        key: (userId) => `notice-ops-${noticeId}-${userId}`,
+        words: (locale) => {
+          const words = adminNoticeWords(notice, locale);
+          return { title: words.title, lines: [words.body] };
+        },
+        url: base.length === 0 ? null : `${base}${notice.path}`,
+      });
+    } catch (error) {
+      logger.warn('Could not queue the Telegram notice for the admins', {
+        error: error instanceof Error ? error.message : String(error),
+      });
+    }
   }
 }

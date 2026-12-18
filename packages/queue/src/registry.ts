@@ -574,6 +574,10 @@ export class QueueRegistry {
     // lost is picked up again quickly, and the prune it also does is a few
     // indexed deletes once the tables are small.
     await schedule('sweep-channels', { every: 120_000 });
+    // Every minute (issue #211, ADR-135): a question waiting for somebody
+    // with a linked chat is news now, and a lost typing indicator comes
+    // back within the minute. Two indexed queries while nothing waits.
+    await schedule('notify-channel-attention', { every: 60_000 });
     // Every ten minutes while there are passages without a heading, and
     // nothing afterwards (issue #118). Same shape and same reason as the
     // sweep above: it enqueues ordinary re-indexing, which writes the anchor

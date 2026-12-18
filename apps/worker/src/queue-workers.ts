@@ -1,5 +1,3 @@
-import { randomUUID } from 'node:crypto';
-
 import { createGuardedFetch } from '@exocortex/ai';
 import { type WorkerEnv } from '@exocortex/config';
 import {
@@ -16,6 +14,7 @@ import { type Logger } from '@exocortex/logger';
 import { createTypedWorker } from '@exocortex/queue';
 
 import { startAccountWorkers } from './account-workers';
+import { remindVia } from './calendar/remind-via';
 import { startChannelWorkers } from './channel-workers';
 import {
   decisionProviderFactory,
@@ -599,9 +598,18 @@ function startMediaWorkers(env: WorkerEnv, runtime: WorkerRuntime, logger: Logge
       credentialsFor: resolveCalendarCredentials,
       // A whole calendar's multiget can be large; past this it is not a calendar.
       guardedFetch: createGuardedFetch({ maxResponseBytes: CALENDAR_RESPONSE_LIMIT }),
-      // Null when no VAPID pair is configured, so the sweep keeps its old
-      // shape on a deployment that sends no push notifications.
-      pushReminder: pushSender === null ? null : pushReminderVia(queues),
+      // Null when neither push (a VAPID pair) nor Telegram (a bot token) is
+      // configured, so the sweep keeps its old shape on a deployment that
+      // sends no notifications at all (issue #211, ADR-135).
+      pushReminder:
+        pushSender === null && env.TELEGRAM_BOT_TOKEN === undefined
+          ? null
+          : remindVia({
+              prisma,
+              queues,
+              push: pushSender !== null,
+              telegram: env.TELEGRAM_BOT_TOKEN !== undefined,
+            }),
       settings: readSettings,
       appUrl: env.APP_URL,
     }),
@@ -752,32 +760,3 @@ function startDeliveryWorkers(
 
 /** Upper bound for one CalDAV answer from a person's own server (issue #379). */
 const CALENDAR_RESPONSE_LIMIT = 32 * 1024 * 1024;
-
-/**
- * Turns a due reminder into a push job for the calendar's owner.
- *
- * A separate function rather than a closure inside the worker factory, which
- * is at its line limit: this is the one piece of the calendar wiring that has
- * a name of its own (issue #30, ADR-048).
- */
-function pushReminderVia(queues: WorkerRuntime['queues']) {
-  return async (notification: {
-    userId: string;
-    title: string;
-    body: string;
-    url: string;
-    tag: string;
-  }): Promise<void> => {
-    await queues.enqueue(QUEUE_NAMES.push, {
-      correlationId: randomUUID(),
-      userId: notification.userId,
-      kind: 'CALENDAR',
-      notification: {
-        title: notification.title,
-        body: notification.body,
-        url: notification.url,
-        tag: notification.tag,
-      },
-    });
-  };
-}

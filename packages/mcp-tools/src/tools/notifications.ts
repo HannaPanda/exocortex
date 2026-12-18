@@ -28,7 +28,9 @@ export const notificationPreferencesTool: AnyToolDefinition = defineTool({
   name: 'exo_notification_preferences',
   description:
     'Zeigt, worüber dieses Konto benachrichtigt werden will, und zwar für die Kanäle, die am ' +
-    'Konto hängen statt an einem Gerät: derzeit E-Mail. Je Anlass steht dabei, welche ' +
+    'Konto hängen statt an einem Gerät: E-Mail (EMAIL) und der verknüpfte Telegram-Chat ' +
+    '(TELEGRAM; ankommen kann dort nur etwas, wenn ein Chat verknüpft ist, siehe ' +
+    'exo_telegram_status). Je Anlass steht dabei, welche ' +
     'Zustellarten möglich sind (OFF, IMMEDIATE und bei Kommentaren zusätzlich DAILY_DIGEST), ' +
     'was ohne eigene Entscheidung gilt und was gerade eingestellt ist. Push gehört nicht hierher: was ein einzelner Browser hören soll, ' +
     'steht in exo_push_devices, weil das Handy in der Tasche und der Rechner auf der Arbeit ' +
@@ -67,7 +69,9 @@ export const notificationPreferenceSetTool: AnyToolDefinition = defineTool({
     'Mögliche Anlässe und Zustellarten nennt exo_notification_preferences; eine Kombination, ' +
     'die diese Installation nicht zustellt, wird abgelehnt statt still gespeichert. Zurück auf ' +
     'die Voreinstellung zu stellen löscht die eigene Entscheidung wieder. Für Push ist das hier ' +
-    'der falsche Ort, dafür gibt es exo_push_device_update pro Gerät.',
+    'der falsche Ort, dafür gibt es exo_push_device_update pro Gerät. Was im Telegram-Chat ' +
+    'ankommt (channel TELEGRAM), entscheidet nur die Person selbst: ein Lauf der eingebauten ' +
+    'KI bekommt dafür channel_from_run.',
   inputSchema: updateNotificationPreferenceRequestSchema,
   surfaces: ['mcp', 'ai'],
   domain: 'notifications',

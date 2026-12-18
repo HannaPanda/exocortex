@@ -57,6 +57,6 @@ export class NotificationPreferencesController {
     body: UpdateNotificationPreferenceRequest,
     @Headers() headers: ReaderLocaleHeaders,
   ): Promise<NotificationPreferencesResponse> {
-    return this.preferences.update(session.userId, body, headers);
+    return this.preferences.update(session, body, headers);
   }
 }

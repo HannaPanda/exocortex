@@ -3,17 +3,28 @@ import { type ChannelDelivery, type PrismaClient } from '@exocortex/database';
 import { type Logger } from '@exocortex/logger';
 import { type QueueRegistry } from '@exocortex/queue';
 
+import { noticeHtml } from './notices';
 import { channelTranslator, conversationUrl, localeOf } from './replies';
 import { type TelegramClient } from './telegram-api';
-import { partsForDelivery } from './text';
+import {
+  escapeTelegramHtml,
+  markdownToTelegramHtml,
+  telegramHtmlToPlainText,
+} from './telegram-html';
+import { htmlPartsForDelivery, partsForDelivery } from './text';
 
 /**
- * Sends one message on a channel (issue #211, ADR-134).
+ * Sends one message on a channel (issue #211, ADR-134, ADR-135).
  *
  * Who receives it is decided now, not when it was queued: a delivery to a
  * person is sent to the chat of their link as it stands, so an unlinked chat
- * or a locked account receives nothing (`DROPPED`). A run's answer is read
- * from the run now as well, and only if the run is the person's own.
+ * or a locked account receives nothing (`DROPPED`). A run's answer and a
+ * notice about a run or a question are read from their subject now as well,
+ * and only while it is still the person's.
+ *
+ * A run's answer travels as Telegram HTML built from the model's Markdown
+ * (`telegram-html.ts`); a part Telegram cannot read goes again once as plain
+ * text. The bot's own sentences stay plain text.
  *
  * Retries are the row's: Telegram's `retry_after` or a growing backoff, at
  * most `MAX_ATTEMPTS` tries, and a long answer continues from the first part
@@ -21,6 +32,9 @@ import { partsForDelivery } from './text';
  */
 
 export const MAX_ATTEMPTS = 6;
+
+/** A reminder this late is a reminder for the wrong minute; it is dropped instead. */
+export const NOTICE_STALE_MS = 30 * 60 * 1000;
 
 /** The wait before attempt `attempt + 1` when Telegram named none: 2 s, 4 s, ... capped at 5 min. */
 export function backoffMs(attempt: number): number {
@@ -37,46 +51,199 @@ export interface ChannelDeliveryDependencies {
   now?: () => Date;
 }
 
-/** What the person reads for a run, built from the run as it stands. */
-async function runText(
+interface Part {
+  text: string;
+  html: boolean;
+}
+
+/** What a delivery says, or why it says nothing. */
+type Built = { parts: Part[] } | { drop: string };
+
+const ENDED = new Set(['COMPLETED', 'FAILED', 'TIMED_OUT']);
+
+/** What the person reads for a run they asked over the channel, built from the run as it stands. */
+async function runAnswer(
   prisma: PrismaClient,
   appUrl: string,
   delivery: ChannelDelivery,
   userId: string,
-): Promise<{ text: string; overflow: string } | null> {
-  if (delivery.runId === null) return null;
+): Promise<Built> {
+  if (delivery.runId === null) return { drop: 'run_unreadable' };
   const run = await prisma.aiRun.findUnique({
     where: { id: delivery.runId },
-    select: {
-      createdById: true,
-      conversationId: true,
-      status: true,
-      resultText: true,
-    },
+    select: { createdById: true, conversationId: true, status: true, resultText: true },
   });
   // A run of somebody else is never read out to this chat.
-  if (run === null || run.createdById !== userId) return null;
+  if (run === null || run.createdById !== userId) return { drop: 'run_unreadable' };
   const t = channelTranslator(await localeOf(prisma, userId));
   const url = conversationUrl(appUrl, run.conversationId);
-  const overflow = t('telegram.overflow', { url });
-  const lines: string[] = [];
+  const overflow = escapeTelegramHtml(t('telegram.overflow', { url }));
+  const blocks: string[] = [];
   if (delivery.kind === 'run_failed' || run.status === 'FAILED' || run.status === 'TIMED_OUT') {
-    lines.push(
-      run.status === 'TIMED_OUT'
-        ? t('telegram.runTimedOut', { url })
-        : t('telegram.runFailed', { url }),
+    blocks.push(
+      escapeTelegramHtml(
+        run.status === 'TIMED_OUT'
+          ? t('telegram.runTimedOut', { url })
+          : t('telegram.runFailed', { url }),
+      ),
     );
   } else {
     const answer = run.resultText?.trim() ?? '';
-    lines.push(answer.length > 0 ? answer : t('telegram.emptyAnswer', { url }));
+    blocks.push(
+      answer.length > 0
+        ? markdownToTelegramHtml(answer)
+        : escapeTelegramHtml(t('telegram.emptyAnswer', { url })),
+    );
   }
   // A question or an approval waits in the browser (ADR-103, ADR-119); the
   // messenger only points at it.
   const open = await prisma.attentionItem.count({
     where: { aiRunId: delivery.runId, status: 'OPEN' },
   });
-  if (open > 0) lines.push(t('telegram.questionOpen', { url }));
-  return { text: lines.join('\n\n'), overflow };
+  if (open > 0) blocks.push(escapeTelegramHtml(t('telegram.questionOpen', { url })));
+  return {
+    parts: htmlPartsForDelivery(blocks.join('\n\n'), overflow).map((text) => ({
+      text,
+      html: true,
+    })),
+  };
+}
+
+/** "A chat answer is ready": the chat's name and a link, never the answer (ADR-135). */
+async function runNotice(
+  prisma: PrismaClient,
+  appUrl: string,
+  delivery: ChannelDelivery,
+  userId: string,
+): Promise<Built> {
+  if (delivery.runId === null) return { drop: 'run_unreadable' };
+  const run = await prisma.aiRun.findUnique({
+    where: { id: delivery.runId },
+    select: {
+      createdById: true,
+      conversationId: true,
+      status: true,
+      conversation: { select: { title: true, document: { select: { title: true } } } },
+    },
+  });
+  if (run === null || run.createdById !== userId || !ENDED.has(run.status)) {
+    return { drop: 'run_unreadable' };
+  }
+  const t = channelTranslator(await localeOf(prisma, userId));
+  const chat =
+    run.conversation?.title?.trim() ||
+    run.conversation?.document?.title.trim() ||
+    t('telegram.notice.untitled');
+  return {
+    parts: [
+      {
+        html: true,
+        text: noticeHtml({
+          title:
+            run.status === 'COMPLETED'
+              ? t('telegram.notice.runDone')
+              : t('telegram.notice.runFailed'),
+          lines: [chat.slice(0, 300)],
+          open: t('telegram.notice.open', {
+            url: conversationUrl(appUrl, run.conversationId),
+          }),
+        }),
+      },
+    ],
+  };
+}
+
+/**
+ * "Something waits for you": the item's title and where it is answered, only
+ * while it is open, still addressed to this person, and in a workspace they
+ * are still a member of (ADR-067, ADR-135).
+ */
+async function attentionNotice(
+  prisma: PrismaClient,
+  appUrl: string,
+  delivery: ChannelDelivery,
+  userId: string,
+): Promise<Built> {
+  if (delivery.subjectId === null) return { drop: 'subject_gone' };
+  const item = await prisma.attentionItem.findUnique({
+    where: { id: delivery.subjectId },
+    select: {
+      status: true,
+      recipientId: true,
+      workspaceId: true,
+      title: true,
+      action: true,
+      kind: true,
+      aiRun: { select: { conversationId: true, createdById: true } },
+    },
+  });
+  if (item === null || item.status !== 'OPEN') return { drop: 'subject_settled' };
+  if (item.recipientId !== userId) return { drop: 'not_addressed' };
+  const member = await prisma.workspaceMember.findFirst({
+    where: { userId, workspaceId: item.workspaceId },
+    select: { userId: true },
+  });
+  if (member === null) return { drop: 'not_a_member' };
+  const t = channelTranslator(await localeOf(prisma, userId));
+  const base = appUrl.replace(/\/$/, '');
+  // A chat's question is answered in that chat (ADR-103); anything else in
+  // the list of what waits.
+  const url =
+    item.aiRun?.conversationId !== null &&
+    item.aiRun?.conversationId !== undefined &&
+    item.aiRun.createdById === userId
+      ? conversationUrl(appUrl, item.aiRun.conversationId)
+      : `${base}/wartet`;
+  const approval = item.kind === 'APPROVAL' || item.action !== null;
+  return {
+    parts: [
+      {
+        html: true,
+        text: noticeHtml({
+          title: approval ? t('telegram.notice.approval') : t('telegram.notice.question'),
+          lines: [item.title.slice(0, 300)],
+          open: t('telegram.notice.answerIn', { url }),
+        }),
+      },
+    ],
+  };
+}
+
+async function build(
+  dependencies: ChannelDeliveryDependencies,
+  delivery: ChannelDelivery,
+  recipient: { userId: string | null; role: string | null },
+  now: Date,
+): Promise<Built> {
+  const { prisma, appUrl } = dependencies;
+  switch (delivery.kind) {
+    case 'reply':
+      return {
+        parts: partsForDelivery(delivery.text ?? '', '').map((text) => ({ text, html: false })),
+      };
+    case 'run_answer':
+    case 'run_failed':
+      return recipient.userId === null
+        ? { drop: 'run_unreadable' }
+        : runAnswer(prisma, appUrl, delivery, recipient.userId);
+    case 'notice_run':
+      return recipient.userId === null
+        ? { drop: 'run_unreadable' }
+        : runNotice(prisma, appUrl, delivery, recipient.userId);
+    case 'notice_attention':
+      return recipient.userId === null
+        ? { drop: 'not_addressed' }
+        : attentionNotice(prisma, appUrl, delivery, recipient.userId);
+    case 'notice':
+      if (now.getTime() - delivery.createdAt.getTime() > NOTICE_STALE_MS) return { drop: 'stale' };
+      return { parts: [{ text: delivery.text ?? '', html: true }] };
+    case 'notice_admin':
+      // An alert for the admins reaches somebody who is still one.
+      if (recipient.role !== 'ADMIN') return { drop: 'not_admin' };
+      return { parts: [{ text: delivery.text ?? '', html: true }] };
+    default:
+      return { drop: 'unknown_kind' };
+  }
 }
 
 export function createChannelDeliveryProcessor(dependencies: ChannelDeliveryDependencies) {
@@ -108,12 +275,14 @@ export function createChannelDeliveryProcessor(dependencies: ChannelDeliveryDepe
       await end(delivery.id, 'FAILED', 'channel_unconfigured');
       return;
     }
+    const telegram = dependencies.telegram;
 
     let chatId: string;
+    let role: string | null = null;
     if (delivery.userId !== null) {
       const binding = await prisma.channelBinding.findUnique({
         where: { userId_channel: { userId: delivery.userId, channel: delivery.channel } },
-        select: { externalChatId: true, user: { select: { disabledAt: true } } },
+        select: { externalChatId: true, user: { select: { disabledAt: true, role: true } } },
       });
       if (binding === null) {
         await end(delivery.id, 'DROPPED', 'not_linked');
@@ -124,6 +293,7 @@ export function createChannelDeliveryProcessor(dependencies: ChannelDeliveryDepe
         return;
       }
       chatId = binding.externalChatId;
+      role = binding.user.role ?? null;
     } else if (delivery.externalChatId !== null) {
       chatId = delivery.externalChatId;
     } else {
@@ -131,20 +301,12 @@ export function createChannelDeliveryProcessor(dependencies: ChannelDeliveryDepe
       return;
     }
 
-    let parts: string[];
-    if (delivery.kind === 'reply') {
-      parts = partsForDelivery(delivery.text ?? '', '');
-    } else {
-      const built =
-        delivery.userId === null
-          ? null
-          : await runText(prisma, dependencies.appUrl, delivery, delivery.userId);
-      if (built === null) {
-        await end(delivery.id, 'DROPPED', 'run_unreadable');
-        return;
-      }
-      parts = partsForDelivery(built.text, built.overflow);
+    const built = await build(dependencies, delivery, { userId: delivery.userId, role }, now());
+    if ('drop' in built) {
+      await end(delivery.id, 'DROPPED', built.drop);
+      return;
     }
+    const parts = built.parts.filter((part) => part.text.trim().length > 0);
     if (parts.length === 0) {
       await end(delivery.id, 'DROPPED', 'empty');
       return;
@@ -152,7 +314,18 @@ export function createChannelDeliveryProcessor(dependencies: ChannelDeliveryDepe
 
     let sent = delivery.partsSent;
     while (sent < parts.length) {
-      const result = await dependencies.telegram.sendMessage({ chatId, text: parts[sent]! });
+      const part = parts[sent]!;
+      let result = await telegram.sendMessage({ chatId, text: part.text, html: part.html });
+      if (!result.ok && result.reason === 'telegram_parse' && part.html) {
+        // Telegram could not read the markup: the same part once more, as
+        // the plain text it says. Counted, never retried as HTML.
+        logger.info('Channel delivery part resent as plain text', { deliveryId: delivery.id });
+        result = await telegram.sendMessage({
+          chatId,
+          text: telegramHtmlToPlainText(part.text),
+          html: false,
+        });
+      }
       if (result.ok) {
         sent += 1;
         await prisma.channelDelivery.update({

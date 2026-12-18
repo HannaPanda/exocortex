@@ -17,7 +17,15 @@ export type TelegramSendResult =
   | { ok: false; retry: false; reason: string };
 
 export interface TelegramClient {
-  sendMessage(input: { chatId: string; text: string }): Promise<TelegramSendResult>;
+  /**
+   * `html` sends the text with `parse_mode: HTML` (ADR-135); the caller has
+   * built it from `telegram-html.ts`, which escapes everything it did not
+   * write as markup. Without it the text is plain and nothing is read as
+   * markup at all.
+   */
+  sendMessage(input: { chatId: string; text: string; html?: boolean }): Promise<TelegramSendResult>;
+  /** Shows "typing..." in the chat for about five seconds, or until the next message. */
+  sendChatAction(input: { chatId: string; action: 'typing' }): Promise<TelegramSendResult>;
 }
 
 type FetchLike = (url: string, init: RequestInit) => Promise<Response>;
@@ -25,6 +33,7 @@ type FetchLike = (url: string, init: RequestInit) => Promise<Response>;
 interface BotApiAnswer {
   ok?: boolean;
   error_code?: number;
+  description?: string;
   parameters?: { retry_after?: number };
 }
 
@@ -38,6 +47,7 @@ function readAnswer(value: unknown): BotApiAnswer {
   return {
     ok: typeof record['ok'] === 'boolean' ? record['ok'] : undefined,
     error_code: typeof record['error_code'] === 'number' ? record['error_code'] : undefined,
+    description: typeof record['description'] === 'string' ? record['description'] : undefined,
     parameters: {
       retry_after:
         typeof parameters['retry_after'] === 'number' ? parameters['retry_after'] : undefined,
@@ -61,42 +71,70 @@ export function classifyTelegramAnswer(status: number, body: unknown): TelegramS
   }
   if (code >= 500)
     return { ok: false, retry: true, retryAfterMs: null, reason: `telegram_${code}` };
+  // Telegram could not read the markup. Its own words are not kept (they may
+  // quote the message); the kind is enough to resend the part as plain text.
+  if (code === 400 && PARSE_REFUSAL.test(answer.description ?? '')) {
+    return { ok: false, retry: false, reason: 'telegram_parse' };
+  }
   return { ok: false, retry: false, reason: `telegram_${code}` };
 }
+
+/** How the Bot API says it could not read a message's entities. */
+const PARSE_REFUSAL =
+  /can't parse entities|can't find end|unsupported start tag|unexpected end tag|unclosed start tag/i;
+
+/** A chat action is a hint, not a message: it may not hold up the queue it runs on. */
+const CHAT_ACTION_TIMEOUT_MS = 3_000;
 
 export function createTelegramClient(options: {
   token: string;
   fetch?: FetchLike;
 }): TelegramClient {
   const doFetch: FetchLike = options.fetch ?? ((url, init) => fetch(url, init));
+
+  async function call(
+    method: string,
+    payload: Record<string, unknown>,
+    timeoutMs: number,
+  ): Promise<TelegramSendResult> {
+    let response: Response;
+    try {
+      response = await doFetch(`${API_BASE}/bot${options.token}/${method}`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(timeoutMs),
+      });
+    } catch {
+      // The error of a failed fetch may quote the address, and the address
+      // holds the token: it is dropped, not logged.
+      return { ok: false, retry: true, retryAfterMs: null, reason: 'network' };
+    }
+    let body: unknown = null;
+    try {
+      body = await response.json();
+    } catch {
+      body = null;
+    }
+    return classifyTelegramAnswer(response.status, body);
+  }
+
   return {
-    async sendMessage({ chatId, text }) {
-      let response: Response;
-      try {
-        response = await doFetch(`${API_BASE}/bot${options.token}/sendMessage`, {
-          method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          // Plain text, no `parse_mode`: nothing in the answer can be read as
-          // markup, so there is nothing to escape and nothing to inject.
-          body: JSON.stringify({
-            chat_id: chatId,
-            text,
-            link_preview_options: { is_disabled: true },
-          }),
-          signal: AbortSignal.timeout(TIMEOUT_MS),
-        });
-      } catch {
-        // The error of a failed fetch may quote the address, and the address
-        // holds the token: it is dropped, not logged.
-        return { ok: false, retry: true, retryAfterMs: null, reason: 'network' };
-      }
-      let body: unknown = null;
-      try {
-        body = await response.json();
-      } catch {
-        body = null;
-      }
-      return classifyTelegramAnswer(response.status, body);
+    async sendMessage({ chatId, text, html }) {
+      return call(
+        'sendMessage',
+        {
+          chat_id: chatId,
+          text,
+          // Without `html`, plain text: nothing in it can be read as markup.
+          ...(html === true ? { parse_mode: 'HTML' } : {}),
+          link_preview_options: { is_disabled: true },
+        },
+        TIMEOUT_MS,
+      );
+    },
+    async sendChatAction({ chatId, action }) {
+      return call('sendChatAction', { chat_id: chatId, action }, CHAT_ACTION_TIMEOUT_MS);
     },
   };
 }

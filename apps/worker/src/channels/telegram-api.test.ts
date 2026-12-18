@@ -25,6 +25,17 @@ describe('classifyTelegramAnswer', () => {
       retry: false,
     });
   });
+
+  it('names a refusal to read the markup, so the part can go again as plain text', () => {
+    expect(
+      classifyTelegramAnswer(400, {
+        ok: false,
+        error_code: 400,
+        description:
+          'Bad Request: can\'t parse entities: Unsupported start tag "x" at byte offset 3',
+      }),
+    ).toEqual({ ok: false, retry: false, reason: 'telegram_parse' });
+  });
 });
 
 describe('createTelegramClient', () => {
@@ -39,6 +50,29 @@ describe('createTelegramClient', () => {
     const sent = JSON.parse(String(init?.body)) as Record<string, unknown>;
     expect(sent).toMatchObject({ chat_id: '42', text: '<b>x</b>' });
     expect(sent).not.toHaveProperty('parse_mode');
+  });
+
+  it('asks Telegram to read HTML when told to', async () => {
+    const fetch = vi.fn(
+      async (_url: string, _init: RequestInit) =>
+        new Response(JSON.stringify({ ok: true }), { status: 200 }),
+    );
+    const client = createTelegramClient({ token: TOKEN, fetch });
+    await client.sendMessage({ chatId: '42', text: '<b>x</b>', html: true });
+    const sent = JSON.parse(String(fetch.mock.calls[0]?.[1]?.body)) as Record<string, unknown>;
+    expect(sent).toMatchObject({ parse_mode: 'HTML' });
+  });
+
+  it('sends a chat action', async () => {
+    const fetch = vi.fn(
+      async (_url: string, _init: RequestInit) =>
+        new Response(JSON.stringify({ ok: true }), { status: 200 }),
+    );
+    const client = createTelegramClient({ token: TOKEN, fetch });
+    expect(await client.sendChatAction({ chatId: '42', action: 'typing' })).toEqual({ ok: true });
+    expect(fetch.mock.calls[0]?.[0]).toMatch(/\/sendChatAction$/);
+    const sent = JSON.parse(String(fetch.mock.calls[0]?.[1]?.body)) as Record<string, unknown>;
+    expect(sent).toEqual({ chat_id: '42', action: 'typing' });
   });
 
   it('never lets the address, and with it the token, out of a failed request', async () => {

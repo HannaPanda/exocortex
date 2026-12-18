@@ -4536,6 +4536,12 @@ enum NotificationKind {
   /// Another person, or an agent acting for them, sent this person a short
   /// message on purpose (issue #394, ADR-117). Push only, on by default.
   MEMBER_MESSAGE
+  /// A question or an approval waits for this person (ADR-067, ADR-068).
+  /// Telegram only, on by default (issue #211, ADR-135).
+  ATTENTION
+  /// The host's own scripts report the CI on master or a failed backup
+  /// (issue #211, ADR-135). Telegram only, admins only, on by default.
+  HOST_ALERT
 }
 
 /// How a notification reaches somebody.
@@ -4544,6 +4550,9 @@ enum NotificationChannel {
   PUSH
   /// A named template through the mail queue (ADR-051).
   EMAIL
+  /// The person's linked private Telegram chat, through `channel-delivery`
+  /// (issue #211, ADR-134, ADR-135). Stored on the account, like mail.
+  TELEGRAM
 }
 
 /// How much of a channel somebody wants for one occasion.
@@ -6395,6 +6404,11 @@ model ChannelBinding {
   createdAt     DateTime  @default(now())
   lastInboundAt DateTime?
 
+  /// The run the chat's typing indicator is shown for, and when it was last
+  /// sent (ADR-135). One chain of indicator jobs per chat claims it.
+  typingRunId String?
+  typingAt    DateTime?
+
   @@unique([userId, channel])
   @@unique([channel, externalUserId])
   @@map("channel_binding")
@@ -6487,9 +6501,14 @@ model ChannelDelivery {
   userId         String?
   user           User?                 @relation("ChannelDeliveryRecipient", fields: [userId], references: [id], onDelete: Cascade)
   externalChatId String?
-  /// `reply`, `run_answer` or `run_failed`.
+  /// `reply`, `run_answer`, `run_failed`, or a notification (ADR-135):
+  /// `notice_run` (a finished chat, from `runId`), `notice_attention` (an open
+  /// question, from `subjectId`) and `notice` (a reminder or an admin's
+  /// alert, its sentence in `text`).
   kind           String
   runId          String?
+  /// What a notification is about, read again when it is sent.
+  subjectId      String?
   text           String?
   status         ChannelDeliveryStatus @default(PENDING)
   attempts       Int                   @default(0)
@@ -6525,4 +6544,30 @@ model ChannelEvent {
   @@index([userId, createdAt])
   @@index([createdAt])
   @@map("channel_event")
+}
+
+/// One alert the host's own scripts raised (issue #211, ADR-135): the CI on
+/// master turned red or green, a backup unit failed. Written by
+/// `scripts/host-alert.mjs` outside the four units, sent to the admins'
+/// linked chats by `notify-operations`. Exactly one side claims it: the
+/// worker when it queues the messages, or the script when it gave up waiting
+/// and fell back to its old sender, so an alert is never told twice.
+model HostAlert {
+  id        String    @id @default(cuid(2))
+  /// `ci_red`, `ci_green` or `backup_failed`.
+  source    String
+  /// One line: the commit and its title, or the unit.
+  subject   String
+  /// A few lines of the script's own output: the failed steps, the journal tail.
+  detail    String?
+  url       String?
+  createdAt DateTime  @default(now())
+  claimedAt DateTime?
+  /// `worker` or `fallback`.
+  claimedBy String?
+  /// How many admins' chats it was queued for.
+  queued    Int       @default(0)
+
+  @@index([claimedAt, createdAt])
+  @@map("host_alert")
 }

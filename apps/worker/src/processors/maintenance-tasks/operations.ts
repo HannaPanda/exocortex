@@ -3,9 +3,11 @@ import {
   TOOL_USAGE_RETENTION_DAYS,
   toolUsageDay,
 } from '@exocortex/database';
+import { resolveLocale } from '@exocortex/i18n';
+import { serverTranslator } from '@exocortex/i18n/catalog';
 
-import { type AdminNotice, notifyAdmins } from './admin-notice';
-import { type MaintenanceTask } from './context';
+import { type AdminNotice, notifyAdmins, queueAdminTelegram } from './admin-notice';
+import { type MaintenanceContext, type MaintenanceTask } from './context';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 /** The longest a daily summary ever reaches back, whatever happened to the last one. */
@@ -122,6 +124,66 @@ export const notifyOperations: MaintenanceTask = async (context) => {
   }
 
   await notifyAdmins(context, notices);
+  await tellHostAlerts(context);
+};
+
+/** An alert older than this is not claimed any more: the script fell back long ago. */
+const HOST_ALERT_WITHIN_MS = DAY_MS;
+
+/**
+ * The host's own alerts, written by `scripts/host-alert.mjs` (issue #211,
+ * ADR-135): each is claimed once, by setting `claimedAt` on the value read,
+ * and then queued for every admin whose linked chat wants `HOST_ALERT`. A
+ * script that waited too long claims it for its fallback instead, and then
+ * this sweep finds nothing to claim, so an alert is never told twice.
+ */
+export async function tellHostAlerts(context: MaintenanceContext): Promise<number> {
+  const { prisma, logger } = context;
+  const base = context.appUrl.replace(/\/$/, '');
+  const alerts = await prisma.hostAlert.findMany({
+    where: { claimedAt: null, createdAt: { gte: new Date(Date.now() - HOST_ALERT_WITHIN_MS) } },
+    orderBy: { createdAt: 'asc' },
+    take: 20,
+  });
+  let told = 0;
+  for (const alert of alerts) {
+    const claimed = await prisma.hostAlert.updateMany({
+      where: { id: alert.id, claimedAt: null },
+      data: { claimedAt: new Date(), claimedBy: 'worker' },
+    });
+    if (claimed.count === 0) continue;
+    try {
+      const queued = await queueAdminTelegram(context, {
+        occasion: 'HOST_ALERT',
+        key: (userId) => `notice-host-${alert.id}-${userId}`,
+        words: (locale) => {
+          const t = serverTranslator(resolveLocale({ preference: locale }), 'channels');
+          return {
+            title: t(HOST_ALERT_TITLES[alert.source] ?? 'telegram.host.ciRed'),
+            lines: [alert.subject, alert.detail],
+          };
+        },
+        url: alert.url ?? (base.length === 0 ? null : `${base}/admin`),
+      });
+      await prisma.hostAlert.update({ where: { id: alert.id }, data: { queued } });
+      told += 1;
+      logger.info('Host alert queued for the admins', { source: alert.source, queued });
+    } catch (error) {
+      logger.warn('Could not queue a host alert', {
+        source: alert.source,
+        error: error instanceof Error ? error.message : String(error),
+      });
+    }
+  }
+  return told;
+}
+
+const HOST_ALERT_TITLES: Readonly<
+  Record<string, 'telegram.host.ciRed' | 'telegram.host.ciGreen' | 'telegram.host.backupFailed'>
+> = {
+  ci_red: 'telegram.host.ciRed',
+  ci_green: 'telegram.host.ciGreen',
+  backup_failed: 'telegram.host.backupFailed',
 };
 
 /**
@@ -161,15 +223,20 @@ export const sendOperationsDigest: MaintenanceTask = async (context) => {
   );
 };
 
-/** Keeps the operational events and notices for 90 days (issue #385). */
+/** Keeps the operational events, notices and host alerts for 90 days (issues #385, #211). */
 export const pruneOperations: MaintenanceTask = async ({ prisma, logger }) => {
   const before = new Date(Date.now() - OPERATIONS_RETENTION_MS);
-  const [events, notices] = await Promise.all([
+  const [events, notices, hostAlerts] = await Promise.all([
     prisma.opsEvent.deleteMany({ where: { occurredAt: { lt: before } } }),
     prisma.opsNotice.deleteMany({ where: { sentAt: { lt: before } } }),
+    prisma.hostAlert.deleteMany({ where: { createdAt: { lt: before } } }),
   ]);
-  if (events.count + notices.count > 0) {
-    logger.info('Old operational events pruned', { events: events.count, notices: notices.count });
+  if (events.count + notices.count + hostAlerts.count > 0) {
+    logger.info('Old operational events pruned', {
+      events: events.count,
+      notices: notices.count,
+      hostAlerts: hostAlerts.count,
+    });
   }
 };
 

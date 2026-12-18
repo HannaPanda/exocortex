@@ -1,5 +1,6 @@
 import {
   ACCOUNT_NOTIFICATION_PAIRS,
+  ADMIN_ONLY_NOTIFICATION_KINDS,
   type NotificationChannel,
   type NotificationDeliveryMode,
   type NotificationKind,
@@ -98,10 +99,16 @@ export async function filterImmediateRecipients(
  */
 export type StoredNotificationPreference = Omit<NotificationPreference, 'label' | 'description'>;
 
-/** Everything the account-wide settings page and `exo_notification_preferences` show. */
+/**
+ * Everything the account-wide settings page and `exo_notification_preferences`
+ * show. An occasion only the admins are ever sent is left out for everybody
+ * else (`ADMIN_ONLY_NOTIFICATION_KINDS`): a switch for something that never
+ * arrives is a promise nothing keeps.
+ */
 export async function listNotificationPreferences(
   prisma: PrismaClient,
   userId: string,
+  options: { isAdmin?: boolean } = {},
 ): Promise<StoredNotificationPreference[]> {
   const rows = await prisma.notificationPreference.findMany({
     where: { userId },
@@ -109,7 +116,9 @@ export async function listNotificationPreferences(
   });
   const stored = new Map(rows.map((row) => [`${row.kind}/${row.channel}`, row.mode]));
 
-  return ACCOUNT_NOTIFICATION_PAIRS.map(({ kind, channel, support }) => ({
+  return ACCOUNT_NOTIFICATION_PAIRS.filter(
+    ({ kind }) => options.isAdmin === true || !ADMIN_ONLY_NOTIFICATION_KINDS.has(kind),
+  ).map(({ kind, channel, support }) => ({
     kind,
     channel,
     modes: [...support.modes],

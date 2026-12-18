@@ -52,10 +52,11 @@ export interface CalendarSyncDependencies {
    */
   guardedFetch: FetchLike;
   /**
-   * Enqueues a push notification for the calendar's owner, or null when this
-   * deployment sends none (issue #30, ADR-048). The one channel a reminder
-   * takes since the command sender went (issue #385); null leaves reminders
-   * off rather than half-working.
+   * Hands a reminder to the calendar's owner on every channel the
+   * deployment has: push to their devices and, when they switched it on,
+   * their linked Telegram chat (issue #30, issue #211, ADR-048, ADR-135,
+   * `calendar/remind-via.ts`). Null when the deployment sends neither, which
+   * leaves reminders off rather than half-working.
    */
   pushReminder:
     | ((input: {
@@ -202,7 +203,9 @@ async function runReminders(input: {
   logger: Logger;
 }): Promise<void> {
   if (input.pushReminder === null) {
-    input.logger.debug('Calendar reminders need push, and this deployment sends none');
+    input.logger.debug(
+      'Calendar reminders need push or Telegram, and this deployment sends neither',
+    );
     return;
   }
   const pushTo = input.pushReminder;

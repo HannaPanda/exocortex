@@ -34,11 +34,18 @@ export const notificationKinds = [
   'MODEL_UNAVAILABLE',
   'MEMORY_JOB',
   'MEMBER_MESSAGE',
+  'ATTENTION',
+  'HOST_ALERT',
 ] as const;
 export const notificationKindSchema = z.enum(notificationKinds);
 export type NotificationKind = z.infer<typeof notificationKindSchema>;
 
-export const notificationChannels = ['PUSH', 'EMAIL'] as const;
+/**
+ * `TELEGRAM` is a linked private chat (issue #211, ADR-134, ADR-135). Its
+ * answers live on the account like mail's: a person has one link, not one per
+ * browser, and nothing reaches the chat until they made that link themselves.
+ */
+export const notificationChannels = ['PUSH', 'EMAIL', 'TELEGRAM'] as const;
 export const notificationChannelSchema = z.enum(notificationChannels);
 export type NotificationChannel = z.infer<typeof notificationChannelSchema>;
 
@@ -136,6 +143,14 @@ export const NOTIFICATION_CATALOG: Readonly<Record<NotificationKind, Notificatio
       // No mail, on purpose: a reminder that arrives whenever a mail client
       // next polls is a reminder for the wrong minute.
       PUSH: { modes: SWITCH, defaultMode: 'IMMEDIATE', storedOn: 'device' },
+      /**
+       * The same reminder in the linked chat (issue #211, ADR-135): the
+       * appointment's title, time and place, and a link. Off until asked
+       * for, because push already reaches whoever registered a device, and
+       * a reminder names what somebody is doing next to a messenger's
+       * servers.
+       */
+      TELEGRAM: { modes: SWITCH, defaultMode: 'OFF', storedOn: 'account' },
     },
   },
   AGENT: {
@@ -169,6 +184,13 @@ export const NOTIFICATION_CATALOG: Readonly<Record<NotificationKind, Notificatio
        * everything, like for every other kind.
        */
       PUSH: { modes: SWITCH, defaultMode: 'IMMEDIATE', storedOn: 'device' },
+      /**
+       * The chat's title and a link, never the answer (ADR-135). Off by
+       * default: it is the same nudge push already gives. A run that was
+       * asked over Telegram is never announced here, because its answer
+       * goes to the chat anyway (ADR-134).
+       */
+      TELEGRAM: { modes: SWITCH, defaultMode: 'OFF', storedOn: 'account' },
     },
   },
   EXTRACTION: {
@@ -180,6 +202,7 @@ export const NOTIFICATION_CATALOG: Readonly<Record<NotificationKind, Notificatio
        * restart it; it names how many files wait, never a file.
        */
       PUSH: { modes: SWITCH, defaultMode: 'IMMEDIATE', storedOn: 'device' },
+      TELEGRAM: { modes: SWITCH, defaultMode: 'OFF', storedOn: 'account' },
     },
   },
   /*
@@ -193,24 +216,28 @@ export const NOTIFICATION_CATALOG: Readonly<Record<NotificationKind, Notificatio
     channels: {
       /** Daily: answers a subscription refused and OpenRouter served instead. */
       PUSH: { modes: SWITCH, defaultMode: 'IMMEDIATE', storedOn: 'device' },
+      TELEGRAM: { modes: SWITCH, defaultMode: 'OFF', storedOn: 'account' },
     },
   },
   MODEL_NOT_COVERED: {
     channels: {
       /** At once, once per model and day: the subscription's plan lacks a model. */
       PUSH: { modes: SWITCH, defaultMode: 'IMMEDIATE', storedOn: 'device' },
+      TELEGRAM: { modes: SWITCH, defaultMode: 'OFF', storedOn: 'account' },
     },
   },
   MODEL_UNAVAILABLE: {
     channels: {
       /** At once, once until it answers again: nobody serves a model any more. */
       PUSH: { modes: SWITCH, defaultMode: 'IMMEDIATE', storedOn: 'device' },
+      TELEGRAM: { modes: SWITCH, defaultMode: 'OFF', storedOn: 'account' },
     },
   },
   MEMORY_JOB: {
     channels: {
       /** Daily: memory capture or consolidation jobs that failed. */
       PUSH: { modes: SWITCH, defaultMode: 'IMMEDIATE', storedOn: 'device' },
+      TELEGRAM: { modes: SWITCH, defaultMode: 'OFF', storedOn: 'account' },
     },
   },
   MEMBER_MESSAGE: {
@@ -226,7 +253,47 @@ export const NOTIFICATION_CATALOG: Readonly<Record<NotificationKind, Notificatio
       PUSH: { modes: SWITCH, defaultMode: 'IMMEDIATE', storedOn: 'device' },
     },
   },
+  ATTENTION: {
+    channels: {
+      /**
+       * A question or an approval waits for this person (ADR-067, ADR-068,
+       * issue #211, ADR-135): its title and a link to where it is answered.
+       * Telegram only, and on by default, the one Telegram pair that is: a
+       * blocked piece of work waits for exactly this person, and somebody
+       * who linked a chat to the assistant linked it to hear when the
+       * assistant needs them. Answering stays in the browser.
+       */
+      TELEGRAM: { modes: SWITCH, defaultMode: 'IMMEDIATE', storedOn: 'account' },
+    },
+  },
+  HOST_ALERT: {
+    channels: {
+      /**
+       * What the host this deployment runs on says about itself (issue #211,
+       * ADR-135): the CI on master turned red or green again, a backup unit
+       * failed. Written by the host's own scripts, never by a run. Admins only,
+       * and on by default, because it replaces a Telegram line the admins
+       * already had through Hermes; switching it off is a decision, not a
+       * side effect of the move.
+       */
+      TELEGRAM: { modes: SWITCH, defaultMode: 'IMMEDIATE', storedOn: 'account' },
+    },
+  },
 };
+
+/**
+ * Occasions only the deployment's admins are ever sent (issues #384, #385,
+ * #211). Offering the switch to anybody else would be a promise nothing
+ * keeps, so the account-wide list leaves them out for everybody else.
+ */
+export const ADMIN_ONLY_NOTIFICATION_KINDS: ReadonlySet<NotificationKind> = new Set([
+  'EXTRACTION',
+  'SUBSCRIPTION_FALLBACK',
+  'MODEL_NOT_COVERED',
+  'MODEL_UNAVAILABLE',
+  'MEMORY_JOB',
+  'HOST_ALERT',
+]);
 
 /** The pairs whose answer is a row on the account, in catalogue order. */
 export const ACCOUNT_NOTIFICATION_PAIRS: readonly {

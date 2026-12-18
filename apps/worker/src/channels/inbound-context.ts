@@ -4,6 +4,7 @@ import { type ExocortexApiClient } from '@exocortex/mcp-tools';
 import { type QueueRegistry } from '@exocortex/queue';
 
 import { queueReply, type ReplyTarget } from './replies';
+import { type TelegramClient } from './telegram-api';
 
 /**
  * What every step of the inbound channel needs (issue #211, ADR-134): the
@@ -18,6 +19,8 @@ export interface ChannelInboundDependencies {
   apiClientFor: ((userId: string) => ExocortexApiClient) | null;
   appUrl: string;
   logger: Logger;
+  /** For the typing indicator (ADR-135); null or absent without a bot token. */
+  telegram?: TelegramClient | null;
   now?: () => Date;
 }
 

@@ -11,6 +11,7 @@ import { screenAttachments } from './maintenance-tasks/attachment-screening';
 import { retryWaitingAttachments } from './maintenance-tasks/attachment-waiting';
 import { raiseRunFailureAttention } from './maintenance-tasks/attention';
 import { runDueAutomations } from './maintenance-tasks/automation-schedules';
+import { notifyChannelAttention } from './maintenance-tasks/channel-attention';
 import { sweepChannels } from './maintenance-tasks/channels';
 import {
   collectOrphanedCovers,
@@ -149,6 +150,7 @@ const TASKS: Record<MaintenanceTaskName, MaintenanceTask> = {
   'raise-run-failure-attention': raiseRunFailureAttention,
   'checkpoint-interrupted-runs': checkpointInterruptedRuns,
   'sweep-channels': sweepChannels,
+  'notify-channel-attention': notifyChannelAttention,
 };
 
 /**

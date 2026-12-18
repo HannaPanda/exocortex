@@ -15,6 +15,7 @@ interface DeliveryRow {
   externalChatId: string | null;
   kind: string;
   runId: string | null;
+  subjectId: string | null;
   text: string | null;
   status: string;
   attempts: number;
@@ -40,6 +41,7 @@ function delivery(overrides: Partial<DeliveryRow>): DeliveryRow {
     externalChatId: null,
     kind: 'reply',
     runId: null,
+    subjectId: null,
     text: 'Hallo',
     status: 'PENDING',
     attempts: 0,
@@ -53,13 +55,15 @@ function delivery(overrides: Partial<DeliveryRow>): DeliveryRow {
 
 function setup(input: {
   row: DeliveryRow;
-  binding?: { externalChatId: string; disabled?: boolean } | null;
+  binding?: { externalChatId: string; disabled?: boolean; role?: string } | null;
   run?: { createdById: string; status: string; resultText: string | null } | null;
   openAttention?: number;
+  attention?: Record<string, unknown> | null;
+  member?: boolean;
   answers: TelegramSendResult[];
 }) {
   const row = { ...input.row };
-  const sent: { chatId: string; text: string }[] = [];
+  const sent: { chatId: string; text: string; html?: boolean }[] = [];
   const prisma = {
     channelDelivery: {
       findUnique: vi.fn(async () => ({ ...row })),
@@ -74,7 +78,10 @@ function setup(input: {
           ? null
           : {
               externalChatId: input.binding.externalChatId,
-              user: { disabledAt: input.binding.disabled === true ? new Date() : null },
+              user: {
+                disabledAt: input.binding.disabled === true ? new Date() : null,
+                role: input.binding.role ?? 'USER',
+              },
             },
       ),
     },
@@ -82,20 +89,31 @@ function setup(input: {
       findUnique: vi.fn(async () =>
         input.run === null || input.run === undefined
           ? null
-          : { ...input.run, conversationId: 'conv_0000001' },
+          : {
+              ...input.run,
+              conversationId: 'conv_0000001',
+              conversation: { title: 'Wochenplan', document: null },
+            },
       ),
     },
-    attentionItem: { count: vi.fn(async () => input.openAttention ?? 0) },
+    attentionItem: {
+      count: vi.fn(async () => input.openAttention ?? 0),
+      findUnique: vi.fn(async () => input.attention ?? null),
+    },
+    workspaceMember: {
+      findFirst: vi.fn(async () => (input.member === false ? null : { userId: 'user_0000001' })),
+    },
     user: { findUnique: vi.fn(async () => ({ locale: 'de' })) },
   } as unknown as PrismaClient;
   const enqueue = vi.fn(async () => 'job');
   const answers = [...input.answers];
   const telegram: TelegramClient = {
-    sendMessage: vi.fn(async (message: { chatId: string; text: string }) => {
+    sendMessage: vi.fn(async (message: { chatId: string; text: string; html?: boolean }) => {
       const answer = answers.shift() ?? { ok: true };
       if (answer.ok) sent.push(message);
       return answer;
     }),
+    sendChatAction: vi.fn(async () => ({ ok: true }) as const),
   };
   const process = createChannelDeliveryProcessor({
     prisma,
@@ -116,7 +134,7 @@ describe('channel delivery', () => {
   it('sends to the chat of the link as it stands now', async () => {
     const test = setup({ row: delivery({}), binding: { externalChatId: '777' }, answers: [] });
     await test.run();
-    expect(test.sent).toEqual([{ chatId: '777', text: 'Hallo' }]);
+    expect(test.sent).toEqual([{ chatId: '777', text: 'Hallo', html: false }]);
     expect(test.row.status).toBe('SENT');
     expect(test.row.text).toBeNull();
   });
@@ -168,6 +186,111 @@ describe('channel delivery', () => {
     await foreign.run();
     expect(foreign.sent).toEqual([]);
     expect(foreign.row.status).toBe('DROPPED');
+  });
+
+  it('sends a run answer as Telegram HTML built from its Markdown', async () => {
+    const test = setup({
+      row: delivery({ kind: 'run_answer', runId: 'run_0000001', text: null }),
+      binding: { externalChatId: '777' },
+      run: { createdById: 'user_0000001', status: 'COMPLETED', resultText: '**Ja** & <nein>' },
+      answers: [],
+    });
+    await test.run();
+    expect(test.sent).toEqual([
+      { chatId: '777', text: '<b>Ja</b> &amp; &lt;nein&gt;', html: true },
+    ]);
+  });
+
+  it('resends a part Telegram cannot read once, as plain text', async () => {
+    const test = setup({
+      row: delivery({ kind: 'run_answer', runId: 'run_0000001', text: null }),
+      binding: { externalChatId: '777' },
+      run: { createdById: 'user_0000001', status: 'COMPLETED', resultText: '**Ja** & mehr' },
+      answers: [{ ok: false, retry: false, reason: 'telegram_parse' }],
+    });
+    await test.run();
+    expect(test.sent).toEqual([{ chatId: '777', text: 'Ja & mehr', html: false }]);
+    expect(test.row.status).toBe('SENT');
+  });
+
+  it('announces a finished chat by its name and a link, never its answer', async () => {
+    const test = setup({
+      row: delivery({ kind: 'notice_run', runId: 'run_0000001', text: null }),
+      binding: { externalChatId: '777' },
+      run: { createdById: 'user_0000001', status: 'COMPLETED', resultText: 'geheime Antwort' },
+      answers: [],
+    });
+    await test.run();
+    expect(test.sent[0]?.text).toContain('Wochenplan');
+    expect(test.sent[0]?.text).toContain('https://example.test/chats?fortsetzen=conv_0000001');
+    expect(test.sent[0]?.text).not.toContain('geheime Antwort');
+  });
+
+  it('announces a question only while it is open, addressed and readable', async () => {
+    const item = {
+      status: 'OPEN',
+      recipientId: 'user_0000001',
+      workspaceId: 'ws_00000001',
+      title: 'Welche Variante?',
+      action: null,
+      kind: 'DECISION',
+      aiRun: null,
+    };
+    const open = setup({
+      row: delivery({ kind: 'notice_attention', subjectId: 'att_0000001', text: null }),
+      binding: { externalChatId: '777' },
+      attention: item,
+      answers: [],
+    });
+    await open.run();
+    expect(open.sent[0]?.text).toContain('Welche Variante?');
+    expect(open.sent[0]?.text).toContain('https://example.test/wartet');
+
+    const settled = setup({
+      row: delivery({ kind: 'notice_attention', subjectId: 'att_0000001', text: null }),
+      binding: { externalChatId: '777' },
+      attention: { ...item, status: 'RESOLVED' },
+      answers: [],
+    });
+    await settled.run();
+    expect(settled.sent).toEqual([]);
+    expect(settled.row).toMatchObject({ status: 'DROPPED', lastError: 'subject_settled' });
+
+    const left = setup({
+      row: delivery({ kind: 'notice_attention', subjectId: 'att_0000001', text: null }),
+      binding: { externalChatId: '777' },
+      attention: item,
+      member: false,
+      answers: [],
+    });
+    await left.run();
+    expect(left.row).toMatchObject({ status: 'DROPPED', lastError: 'not_a_member' });
+  });
+
+  it('drops a reminder that waited too long, and an admin alert for somebody no longer admin', async () => {
+    const late = setup({
+      row: delivery({ kind: 'notice', text: '<b>Termin</b>', createdAt: new Date(0) }),
+      binding: { externalChatId: '777' },
+      answers: [],
+    });
+    await late.run();
+    expect(late.row).toMatchObject({ status: 'DROPPED', lastError: 'stale' });
+
+    const demoted = setup({
+      row: delivery({ kind: 'notice_admin', text: '<b>CI rot</b>' }),
+      binding: { externalChatId: '777', role: 'USER' },
+      answers: [],
+    });
+    await demoted.run();
+    expect(demoted.row).toMatchObject({ status: 'DROPPED', lastError: 'not_admin' });
+
+    const admin = setup({
+      row: delivery({ kind: 'notice_admin', text: '<b>CI rot</b>' }),
+      binding: { externalChatId: '777', role: 'ADMIN' },
+      answers: [],
+    });
+    await admin.run();
+    expect(admin.sent).toEqual([{ chatId: '777', text: '<b>CI rot</b>', html: true }]);
   });
 
   it('waits as long as Telegram asks after a 429, then continues with the next part', async () => {

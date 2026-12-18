@@ -1,5 +1,7 @@
 import { createHash } from 'node:crypto';
 
+import { type NotificationKind, notificationSupport } from '@exocortex/contracts';
+
 import { type ChannelKind, type PrismaClient } from './client';
 
 /**
@@ -116,4 +118,41 @@ export async function recentRefusedCodes(
     select: { count: true },
   });
   return rows.reduce((sum, row) => sum + row.count, 0);
+}
+
+/**
+ * Of `userIds`, those a Telegram notification of `kind` would reach now
+ * (issue #211, ADR-135): a live link, an account that is not locked, and the
+ * `TELEGRAM` pair of this occasion switched on (ADR-052). Asked before a
+ * delivery row is written, so an unwanted notice costs no row and no job; the
+ * delivery asks about the link and the account again when it sends.
+ */
+export async function telegramNoticeRecipients(
+  prisma: Pick<PrismaClient, 'channelBinding' | 'notificationPreference'>,
+  userIds: readonly string[],
+  kind: NotificationKind,
+): Promise<string[]> {
+  const support = notificationSupport(kind, 'TELEGRAM');
+  if (support === undefined || userIds.length === 0) return [];
+  const linked = await prisma.channelBinding.findMany({
+    where: {
+      channel: 'TELEGRAM',
+      userId: { in: [...new Set(userIds)] },
+      user: { disabledAt: null },
+    },
+    select: { userId: true },
+  });
+  if (linked.length === 0) return [];
+  const linkedIds = new Set(linked.map((row) => row.userId));
+  const stored = await prisma.notificationPreference.findMany({
+    where: { userId: { in: [...linkedIds] }, kind, channel: 'TELEGRAM' },
+    select: { userId: true, mode: true },
+  });
+  const modes = new Map(stored.map((row) => [row.userId, row.mode]));
+  return userIds.filter(
+    (userId, index) =>
+      userIds.indexOf(userId) === index &&
+      linkedIds.has(userId) &&
+      (modes.get(userId) ?? support.defaultMode) === 'IMMEDIATE',
+  );
 }

@@ -4,6 +4,7 @@ import { resolveLocale } from '@exocortex/i18n';
 import { serverTranslator } from '@exocortex/i18n/catalog';
 import { type QueueRegistry } from '@exocortex/queue';
 
+import { queueTelegramNotices } from '../../channels/notices';
 import { announceRunToChannel } from '../../channels/run-end';
 import { type AiRunDependencies } from '../ai-run';
 
@@ -104,6 +105,44 @@ export async function announceRunEnd(input: {
 }
 
 /**
+ * The same occasion in the person's linked Telegram chat, when they switched
+ * `AI_RUN` on there (issue #211, ADR-135): the chat's name and a link, built
+ * when it is sent. A run asked over Telegram is skipped, because its answer
+ * goes to the chat anyway (ADR-134). Never throws.
+ */
+export async function announceRunEndToTelegram(input: {
+  prisma: PrismaClient;
+  queues: QueueRegistry;
+  run: DoneRun;
+  status: EndedStatus;
+  correlationId: string;
+  logger: { warn: (message: string, context?: Record<string, unknown>) => void };
+}): Promise<void> {
+  const { prisma, queues, run, status } = input;
+  if (!shouldAnnounceRunEnd(run, status, new Date())) return;
+  try {
+    const fromChannel = await prisma.channelInboundUpdate.count({ where: { runId: run.id } });
+    if (fromChannel > 0) return;
+    await queueTelegramNotices(
+      { prisma, queues },
+      {
+        occasion: 'AI_RUN',
+        userIds: [run.createdById],
+        delivery: 'notice_run',
+        key: () => `notice-run-${run.id}`,
+        runId: run.id,
+        correlationId: input.correlationId,
+      },
+    );
+  } catch (error) {
+    input.logger.warn('Could not queue the Telegram notice for a finished AI run', {
+      runId: run.id,
+      error: error instanceof Error ? error.message : String(error),
+    });
+  }
+}
+
+/**
  * The run's terminal write, then the push about it. After the write, so a
  * device is never told about an answer the chat cannot show yet; and only
  * when this write was the one that ended the run.
@@ -121,6 +160,14 @@ export async function endRun(
     prisma,
     queues,
     appUrl: dependencies.appUrl ?? null,
+    run: input.run,
+    status: ended,
+    correlationId: input.payload.correlationId,
+    logger: input.logger,
+  });
+  await announceRunEndToTelegram({
+    prisma,
+    queues,
     run: input.run,
     status: ended,
     correlationId: input.payload.correlationId,

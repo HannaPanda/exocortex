@@ -19,6 +19,7 @@ import {
 import { postToConversation } from './inbound-post';
 import { channelTranslator, localeOf } from './replies';
 import { type ChannelCommand, parseChannelCommand } from './text';
+import { typingBeat } from './typing';
 
 export { type ChannelInboundDependencies } from './inbound-context';
 
@@ -171,6 +172,23 @@ export function createChannelInboundProcessor(dependencies: ChannelInboundDepend
     };
     if (payload.kind === 'update') {
       await handleUpdate(context, payload.updateRowId);
+      return;
+    }
+    if (payload.kind === 'typing') {
+      await typingBeat(
+        {
+          prisma: dependencies.prisma,
+          queues: dependencies.queues,
+          telegram: dependencies.telegram ?? null,
+          logger: dependencies.logger,
+        },
+        {
+          bindingId: payload.bindingId,
+          runId: payload.runId,
+          correlationId: payload.correlationId,
+          now: context.now(),
+        },
+      );
       return;
     }
     const binding = await context.prisma.channelBinding.findUnique({

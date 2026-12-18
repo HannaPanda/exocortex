@@ -127,12 +127,31 @@ describe('listNotificationPreferences', () => {
     expect(rows.map((row) => `${row.kind}/${row.channel}`)).toEqual([
       'SHARE/EMAIL',
       'COMMENT/EMAIL',
+      'CALENDAR/TELEGRAM',
       // Issue #107: a rule that switched itself off or a scheduled run that
       // failed mails its owner, on by default.
       'FAILURE/EMAIL',
+      'AI_RUN/TELEGRAM',
+      // Issue #211: a question waiting for this person, in the linked chat.
+      'ATTENTION/TELEGRAM',
     ]);
     expect(rows[0]).toMatchObject({ mode: 'IMMEDIATE', defaultMode: 'IMMEDIATE' });
     expect(rows[0]?.modes).toEqual(['OFF', 'IMMEDIATE']);
+  });
+
+  it('offers an admin the occasions only admins are sent', async () => {
+    const rows = await listNotificationPreferences(prisma, userId, { isAdmin: true });
+    const pairs = rows.map((row) => `${row.kind}/${row.channel}`);
+    expect(pairs).toContain('HOST_ALERT/TELEGRAM');
+    expect(pairs).toContain('EXTRACTION/TELEGRAM');
+    expect(rows.find((row) => row.kind === 'HOST_ALERT')?.mode).toBe('IMMEDIATE');
+  });
+
+  it('stores a Telegram answer on the account', async () => {
+    await setNotificationPreference(prisma, userId, 'AI_RUN', 'TELEGRAM', 'IMMEDIATE');
+    expect(await resolveNotificationMode(prisma, userId, 'AI_RUN', 'TELEGRAM')).toBe('IMMEDIATE');
+    await setNotificationPreference(prisma, userId, 'AI_RUN', 'TELEGRAM', 'OFF');
+    expect(await prisma.notificationPreference.count({ where: { userId } })).toBe(0);
   });
 
   it('shows the stored answer once there is one', async () => {
