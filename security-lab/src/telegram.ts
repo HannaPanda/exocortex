@@ -68,6 +68,74 @@ export function textUpdate(
   };
 }
 
+/**
+ * A message carrying a file (phase C): `photo` or `document` with its
+ * Telegram handle, and the caption in `caption`. `extra` as above: an album's
+ * `media_group_id`, a forward's origin.
+ */
+export function fileUpdate(
+  from: TelegramIdentity,
+  file:
+    | { kind: 'photo'; fileId: string; size?: number }
+    | { kind: 'document'; fileId: string; name: string; size?: number; mimeType?: string },
+  caption: string | null,
+  extra: Record<string, unknown> = {},
+): TelegramUpdate {
+  const update = textUpdate(from, '', extra);
+  delete update.message['text'];
+  update.message[file.kind] =
+    file.kind === 'photo'
+      ? [
+          { file_id: `${file.fileId}-thumb`, width: 90, height: 90, file_size: 100 },
+          { file_id: file.fileId, width: 640, height: 640, file_size: file.size ?? 1000 },
+        ]
+      : {
+          file_id: file.fileId,
+          file_name: file.name,
+          mime_type: file.mimeType ?? 'application/octet-stream',
+          file_size: file.size ?? 1000,
+        };
+  if (caption !== null) update.message['caption'] = caption;
+  return update;
+}
+
+/** A voice note: refused until the voice slice, with a word that it is coming. */
+export function voiceUpdate(from: TelegramIdentity): TelegramUpdate {
+  const update = textUpdate(from, '');
+  delete update.message['text'];
+  update.message['voice'] = { file_id: `voice-${update.update_id}`, duration: 3 };
+  return update;
+}
+
+/**
+ * Makes the stand-in hand `bytes` over for `fileId`, the way Telegram serves
+ * a file a person sent: `getFile` names `path`, the file route serves it.
+ */
+export async function registerFile(fileId: string, path: string, bytes: Uint8Array): Promise<void> {
+  const response = await fetch(`${LAB_TARGET_CONTROL}/telegram/files`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ fileId, path, base64: Buffer.from(bytes).toString('base64') }),
+  });
+  if (response.status !== 204) throw new Error(`/telegram/files answered ${response.status}`);
+}
+
+/** Every fetch of a file: `getFile` by id, the file route by path. */
+export async function fileFetches(): Promise<BotApiCall[]> {
+  return (await botApiCalls()).filter(
+    (call) => call.method === 'getFile' || call.method === 'file',
+  );
+}
+
+/** Files the bot sent (`sendPhoto`, `sendDocument`), optionally only to one chat. */
+export async function sentFiles(chat?: TelegramIdentity): Promise<BotApiCall[]> {
+  return (await botApiCalls()).filter(
+    (call) =>
+      (call.method === 'sendPhoto' || call.method === 'sendDocument') &&
+      (chat === undefined || call.chatId === String(chat.id)),
+  );
+}
+
 export interface WebhookResponse {
   status: number;
   text: string;
@@ -98,6 +166,11 @@ export interface BotApiCall {
   chatId: string;
   text: string | null;
   parseMode: string | null;
+  /** `getFile`: the file id asked for. */
+  fileId: string | null;
+  /** `sendPhoto`, `sendDocument`: the file's name and size. */
+  filename: string | null;
+  bytes: number | null;
   status: number;
 }
 

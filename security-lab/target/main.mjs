@@ -18,11 +18,17 @@
  *                          lab's worker sends there (`TELEGRAM_API_BASE_URL`),
  *                          and each call is recorded apart from the requests
  *                          above, by method, chat and text, never the token.
+ *                          `getFile` and `/file/bot<token>/<path>` hand over
+ *                          the files the suite registered, and `sendPhoto` /
+ *                          `sendDocument` are recorded by chat, file name and
+ *                          size (phase C).
  *   HTTP on port 8081      the control the suite reads: the log of questions
  *                          and requests, and a reset; `/telegram` the Bot API
- *                          calls, `/telegram/reset`, and `/telegram/fail`,
+ *                          calls, `/telegram/reset`, `/telegram/fail`,
  *                          which makes the next calls to one chat answer like
- *                          Telegram does when it asks the sender to wait.
+ *                          Telegram does when it asks the sender to wait, and
+ *                          `/telegram/files`, which registers a file a person
+ *                          sends.
  *
  * It sits on two lab networks. On `lab` it has an ordinary private address,
  * the kind the address check exists to refuse. On `ssrf` it has an address in
@@ -75,6 +81,45 @@ function ownAddresses() {
   return { publicAddress, privateAddress };
 }
 
+/** A request body as bytes, at most `limit` of them. */
+function readBytes(request, limit) {
+  return new Promise((resolve) => {
+    let size = 0;
+    const chunks = [];
+    request.on('data', (chunk) => {
+      size += chunk.length;
+      if (size <= limit) chunks.push(chunk);
+    });
+    request.on('end', () => resolve(Buffer.concat(chunks)));
+    request.on('error', () => resolve(Buffer.alloc(0)));
+  });
+}
+
+/**
+ * The fields of a `multipart/form-data` body that the Bot API stand-in reads:
+ * text fields by name, and each file part's name and size. Enough for
+ * `sendPhoto` and `sendDocument`, nothing more.
+ */
+function readMultipart(request, body) {
+  const boundary = /boundary=(?:"([^"]+)"|([^;]+))/i.exec(request.headers['content-type'] ?? '');
+  const fields = {};
+  const files = [];
+  if (boundary === null) return { fields, files };
+  const marker = `--${boundary[1] ?? boundary[2]}`;
+  const text = body.toString('latin1');
+  for (const part of text.split(marker).slice(1, -1)) {
+    const split = part.indexOf('\r\n\r\n');
+    if (split === -1) continue;
+    const head = part.slice(0, split);
+    const value = part.slice(split + 4, part.length - 2);
+    const name = /name="([^"]*)"/.exec(head)?.[1] ?? '';
+    const filename = /filename="([^"]*)"/.exec(head)?.[1];
+    if (filename === undefined) fields[name] = value;
+    else files.push({ field: name, filename, size: value.length });
+  }
+  return { fields, files };
+}
+
 /** A request body as JSON, or an empty object; at most 64 KiB is read. */
 function readJson(request) {
   return new Promise((resolve) => {
@@ -111,6 +156,81 @@ function main() {
   let telegram = [];
   /** @type {Map<string, { times: number, status: number, retryAfter: number }>} */
   const telegramFailures = new Map();
+  /**
+   * Files a person "sent" (phase C of issue #211): what `getFile` names for a
+   * file id and what the file route serves. Registered by the suite.
+   * @type {Map<string, { path: string, bytes: Buffer, size: number }>}
+   */
+  const telegramFiles = new Map();
+
+  function record(entry) {
+    telegram.push({
+      chatId: '',
+      text: null,
+      parseMode: null,
+      fileId: null,
+      filename: null,
+      bytes: null,
+      status: 200,
+      ...entry,
+    });
+  }
+
+  /** `getFile`: the path of a registered file, or Telegram's refusal of an unknown id. */
+  function answerGetFile(request, response) {
+    void readJson(request).then((body) => {
+      const fileId = String(body.file_id ?? '');
+      const file = telegramFiles.get(fileId);
+      record({ method: 'getFile', fileId, status: file === undefined ? 400 : 200 });
+      response.writeHead(file === undefined ? 400 : 200, { 'content-type': 'application/json' });
+      response.end(
+        JSON.stringify(
+          file === undefined
+            ? { ok: false, error_code: 400, description: 'Bad Request: wrong file_id' }
+            : {
+                ok: true,
+                result: {
+                  file_id: fileId,
+                  file_unique_id: `u${fileId}`,
+                  file_size: file.size,
+                  file_path: file.path,
+                },
+              },
+        ),
+      );
+    });
+  }
+
+  /** The file route: the bytes of a registered file, by its path. */
+  function answerFile(path, response) {
+    const file = [...telegramFiles.values()].find((entry) => entry.path === path);
+    record({ method: 'file', text: path, status: file === undefined ? 404 : 200 });
+    if (file === undefined) {
+      response.writeHead(404).end();
+      return;
+    }
+    response.writeHead(200, {
+      'content-type': 'application/octet-stream',
+      'content-length': String(file.bytes.length),
+    });
+    response.end(file.bytes);
+  }
+
+  /** `sendPhoto` and `sendDocument`: which chat, which file name, how many bytes. */
+  function answerSendFile(method, request, response) {
+    void readBytes(request, 4 * 1024 * 1024).then((body) => {
+      const { fields, files } = readMultipart(request, body);
+      const file = files[0];
+      record({
+        method,
+        chatId: String(fields['chat_id'] ?? ''),
+        filename: file?.filename ?? null,
+        bytes: file?.size ?? null,
+      });
+      response.writeHead(200, { 'content-type': 'application/json' });
+      response.end(JSON.stringify({ ok: true, result: { message_id: telegram.length } }));
+    });
+  }
 
   /**
    * One Bot API call, answered the way Telegram answers: `{ ok: true }`, or,
@@ -123,7 +243,7 @@ function main() {
       const failure = method === 'sendMessage' ? telegramFailures.get(chatId) : undefined;
       const status = failure !== undefined && failure.times > 0 ? failure.status : 200;
       if (failure !== undefined && status !== 200) failure.times -= 1;
-      telegram.push({
+      record({
         method,
         chatId,
         text: typeof body.text === 'string' ? body.text : null,
@@ -161,7 +281,16 @@ function main() {
   createServer((request, response) => {
     const bot = /^\/bot[^/]+\/([A-Za-z]+)$/.exec(request.url ?? '');
     if (bot !== null && request.method === 'POST') {
-      answerBotApi(bot[1] ?? '', request, response);
+      const method = bot[1] ?? '';
+      if (method === 'getFile') answerGetFile(request, response);
+      else if (method === 'sendPhoto' || method === 'sendDocument') {
+        answerSendFile(method, request, response);
+      } else answerBotApi(method, request, response);
+      return;
+    }
+    const file = /^\/file\/bot[^/]+\/(.+)$/.exec(request.url ?? '');
+    if (file !== null && request.method === 'GET') {
+      answerFile(file[1] ?? '', response);
       return;
     }
     requests.push({
@@ -197,9 +326,22 @@ function main() {
       response.end(JSON.stringify({ calls: telegram }));
       return;
     }
+    if (request.method === 'POST' && request.url === '/telegram/files') {
+      void readJson(request).then((body) => {
+        const bytes = Buffer.from(String(body.base64 ?? ''), 'base64');
+        telegramFiles.set(String(body.fileId), {
+          path: String(body.path),
+          bytes,
+          size: typeof body.size === 'number' ? body.size : bytes.length,
+        });
+        response.writeHead(204).end();
+      });
+      return;
+    }
     if (request.method === 'POST' && request.url === '/telegram/reset') {
       telegram = [];
       telegramFailures.clear();
+      telegramFiles.clear();
       response.writeHead(204).end();
       return;
     }
