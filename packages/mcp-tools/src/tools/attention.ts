@@ -258,11 +258,16 @@ export const attentionRequestTool: AnyToolDefinition = defineTool({
 export const attentionResolveTool: AnyToolDefinition = defineTool({
   name: 'exo_attention_resolve',
   description:
-    'Erledigt einen wartenden Eintrag im Namen eines Menschen: optionId wählt eine der ' +
+    'Erledigt eine wartende Rückfrage im Namen eines Menschen: optionId wählt eine der ' +
     'angebotenen Optionen, note ist die Antwort in Worten. Nur, wenn der Mensch dir die ' +
     'Entscheidung ausdrücklich gesagt hat; beantworte nie eine Frage, die du selbst gestellt hast. ' +
-    'Eine Freigabe zu einem Änderungsvorschlag wird nicht hier erledigt, sondern durch die ' +
-    'Entscheidung über den Vorschlag (exo_changeset_apply, exo_changeset_reject). ' +
+    'Freigaben beantwortet nur ein Mensch selbst, im Browser, nie ein Agent oder die eingebaute ' +
+    'KI, auch dann nicht, wenn der Mensch dir im Chat oder in Telegram „ja“ geschrieben hat: ' +
+    'approval, budget, jeder Eintrag mit einer freizugebenden Aktion (action), einer, der an ' +
+    'Seiten oder einen Vorschlag gebunden ist, und die Freigabe eines Workflows werden mit ' +
+    'attention_human_only abgelehnt. Sag dem Menschen dann, wo er sie findet (Wartet auf dich). ' +
+    'Eine Freigabe zu einem Änderungsvorschlag wird durch die Entscheidung über den Vorschlag ' +
+    'erledigt (exo_changeset_apply, exo_changeset_reject). ' +
     'Bei Einträgen aus einem Auftrag ändert die Option den Auftrag: ' +
     Object.entries(OPTION_HELP)
       .map(([id, text]) => `${id} = ${text}`)

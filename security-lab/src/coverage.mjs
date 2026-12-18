@@ -134,6 +134,7 @@ export const COVERAGE = [
       'apps/api/src/channels/telegram-update.test.ts',
       'apps/api/src/channels/telegram-webhook.service.test.ts',
       'apps/api/src/channels/channel-links.service.test.ts',
+      'apps/api/src/attention/attention-approvals.test.ts',
       'apps/api/src/me/notification-preferences.service.test.ts',
       'apps/worker/src/channels/inbound.test.ts',
       'apps/worker/src/channels/delivery.test.ts',

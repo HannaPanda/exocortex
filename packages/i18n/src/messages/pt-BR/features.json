@@ -1968,7 +1968,7 @@
       "p4": "Enquanto houver algo esperando, o cabeçalho no canto superior direito mostra uma mão com a contagem. Os itens pendentes de uma tarefa também aparecem no topo da página dela.",
       "p5": "Os agentes trabalham com exo_attention_list, exo_attention_get, exo_attention_request, exo_attention_resolve e exo_attention_withdraw.",
       "p6": "Em um compartilhamento, fica claro exatamente o que deve acontecer e quais páginas são afetadas. Se uma dessas páginas for alterada antes de você responder, a sua resposta não libera mais nada, e o agente pergunta novamente com o estado atualizado. Uma pergunta também pode acontecer em segundo plano, sem interromper a tarefa; o cartão informa, então, que o trabalho continua.",
-      "p7": "Um workflow também pode perguntar aqui se tem permissão para continuar. O cartão informa o workflow, e a sua resposta continua a execução no ramo escolhido. Essa aprovação só pode ser concedida por uma pessoa, nunca por um agente."
+      "p7": "Um fluxo de trabalho também pode perguntar aqui se tem permissão para continuar. O cartão indica o fluxo de trabalho, e a sua resposta continua a execução dele no ramo escolhido. Uma aprovação, solicitada por um fluxo de trabalho ou por um agente, é concedida apenas por você: nenhum agente e nem a IA integrada podem fazer isso, mesmo que você escreva „sim“ para ela no chat ou no Telegram. Dúvidas comuns, por outro lado, ela pode responder em seu nome."
     },
     "where": "O ícone da mão no canto superior direito do cabeçalho, no menu da conta em „Aguardando você“, ou com Ctrl + K e „Aguardando você“."
   },

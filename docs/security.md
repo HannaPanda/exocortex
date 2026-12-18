@@ -613,7 +613,10 @@ person, so the link is treated like a credential:
   person; the workspace is the one the person chose or the first of their
   list, never one a message names. Forwards are refused unread and quotes are
   never read, so no foreign text enters a prompt through the channel. No tool
-  writes to a chat, approvals stay in the browser, and a run cannot make a
+  writes to a chat, approvals stay in the browser (an approval of any kind
+  is answered by a person only; a run or an agent gets
+  `attention_human_only`, and a typed "yes" only releases the chat that
+  waited, ADR-068 addendum), and a run cannot make a
   code, move or remove a link (`channel_from_run`), and neither can a
   credential confined to pages or one workspace (`channel_confined`). A tool
   kept off the built-in AI's surface is refused when a run names it

@@ -124,7 +124,8 @@
     "wordsPlaceholder": "Wpisz tutaj swoją odpowiedź.",
     "send": "Odpowiedz",
     "cancel": "Anuluj",
-    "hint": "Możesz też po prostu pisać dalej na czacie poniżej – wtedy pytanie zostanie uznane za nieaktualne."
+    "hint": "Możesz też po prostu pisać dalej na czacie poniżej – wtedy pytanie zostanie uznane za nieaktualne.",
+    "hintApproval": "Jeśli zamiast tego napiszesz dalej na czacie poniżej, czat przestanie na to czekać. Zatwierdzenie pozostanie otwarte i możesz go udzielić tylko osobiście – tutaj lub w sekcji „Wartet auf dich”, a nie za pomocą wiadomości."
   },
   "chatDecision": {
     "applied": "Zastosowano.",

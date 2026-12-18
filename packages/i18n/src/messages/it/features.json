@@ -1968,7 +1968,7 @@
       "p4": "Finché c’è qualcosa in sospeso, l’intestazione in alto a destra mostra una mano con il conteggio. Inoltre, le voci aperte di un incarico compaiono in cima alla relativa pagina.",
       "p5": "Gli agenti utilizzano exo_attention_list, exo_attention_get, exo_attention_request, exo_attention_resolve ed exo_attention_withdraw.",
       "p6": "Nel caso di una condivisione, viene indicato con precisione cosa dovrebbe accadere e quali pagine riguarda. Se una di queste pagine cambia prima che tu risponda, la tua risposta non approva più nulla e l’agente chiede di nuovo con lo stato aggiornato. Una richiesta di chiarimenti può svolgersi anche in parallelo, senza arrestare l’incarico; la scheda segnala quindi che il lavoro sta proseguendo.",
-      "p7": "Anche un workflow può chiedere qui il permesso di proseguire. La scheda indica il workflow e la tua risposta fa avanzare l’esecuzione sul ramo scelto. Un’approvazione di questo tipo può essere concessa solo da una persona, non da un agente."
+      "p7": "Anche un workflow può chiedere qui se può proseguire. La scheda indica il workflow e la tua risposta ne riprende l’esecuzione sul ramo scelto. Un’approvazione, che sia richiesta da un workflow o da un agente, puoi concederla solo tu: nessun agente e nemmeno l’IA integrata, neanche se le scrivi «sì» nella chat o su Telegram. Al contrario, le normali domande di chiarimento possono essere risposte dall’IA per tuo conto."
     },
     "where": "L’icona della mano in alto a destra nell’intestazione, il menu dell’account alla voce «In attesa di te», oppure Strg + K e «In attesa di te»."
   },

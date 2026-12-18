@@ -63,6 +63,49 @@ export const QUESTION_ATTENTION_KINDS: readonly AttentionKind[] = [
   'information',
 ];
 
+/**
+ * The kinds that ask for consent rather than for an answer: `approval` (yes or
+ * no to something the asker wants to do) and `budget` (spending more than
+ * the work was given).
+ */
+export const APPROVAL_ATTENTION_KINDS: readonly AttentionKind[] = ['approval', 'budget'];
+
+/**
+ * Whether an item is an approval, which only a person answers (issue #211).
+ *
+ * An approval is consent to an action, and consent given by a run or an
+ * agent in the person's name would make the checkpoint a formality: the run
+ * that asked, or any other, could open the gate itself. So the browser, the
+ * built-in AI and MCP reach the same route, and the route refuses an answer
+ * that arrived as an agent or as the built-in AI (`attention_human_only`),
+ * read from how the request arrived, the way ADR-078 refuses it for a
+ * workflow.
+ *
+ * Where the model is not explicit, the line is drawn on the cautious side:
+ * besides the two kinds, any item that names the `action` it would release
+ * (the field an approval must fill, and only an approval needs), that is
+ * bound to pages or a changeset (only approvals and the review of a proposal
+ * are), or that a workflow's approval node raised is an approval. Everything
+ * else stays a question: a decision between options, an answer in words, a
+ * chat's own question (ADR-103), a review, a blocked item, a failed run.
+ * `kind` is taken in either spelling, the wire's or the database row's.
+ */
+export function isApprovalAttention(item: {
+  kind: string;
+  action: string | null;
+  /** A subject (pages or a changeset) is stored on the item. */
+  bound: boolean;
+  /** A workflow's approval node raised the item. */
+  workflow: boolean;
+}): boolean {
+  return (
+    (APPROVAL_ATTENTION_KINDS as readonly string[]).includes(item.kind.toLowerCase()) ||
+    item.action !== null ||
+    item.bound ||
+    item.workflow
+  );
+}
+
 export const attentionStatusSchema = z.enum(['open', 'resolved', 'obsolete']);
 export type AttentionStatus = z.infer<typeof attentionStatusSchema>;
 

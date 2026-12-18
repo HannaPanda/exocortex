@@ -1968,7 +1968,7 @@
       "p4": "Solange etwas wartet, zeigt die Kopfzeile oben rechts eine Hand mit der Anzahl. Offene Einträge eines Auftrags stehen außerdem oben auf seiner Seite.",
       "p5": "Agenten arbeiten mit exo_attention_list, exo_attention_get, exo_attention_request, exo_attention_resolve und exo_attention_withdraw.",
       "p6": "Bei einer Freigabe steht genau da, was passieren soll und welche Seiten es betrifft. Ändert sich eine dieser Seiten, bevor du antwortest, gibt deine Antwort nichts mehr frei, und der Agent fragt mit dem neuen Stand noch einmal. Eine Rückfrage kann auch nebenher laufen, ohne den Auftrag anzuhalten; die Karte sagt dann, dass die Arbeit weitergeht.",
-      "p7": "Auch ein Workflow kann hier fragen, ob er weitermachen darf. Die Karte nennt den Workflow, und deine Antwort setzt seinen Lauf auf dem gewählten Zweig fort. Eine solche Freigabe kann nur ein Mensch erteilen, kein Agent."
+      "p7": "Auch ein Workflow kann hier fragen, ob er weitermachen darf. Die Karte nennt den Workflow, und deine Antwort setzt seinen Lauf auf dem gewählten Zweig fort. Eine Freigabe, ob von einem Workflow oder von einem Agenten erbeten, erteilst nur du selbst: kein Agent und auch nicht die eingebaute KI, auch dann nicht, wenn du ihr im Chat oder in Telegram „ja“ schreibst. Gewöhnliche Rückfragen dagegen kann sie in deinem Auftrag beantworten."
     },
     "where": "Die Hand oben rechts in der Kopfzeile, das Kontomenü unter „Wartet auf dich“, oder Strg + K und „Wartet auf dich“."
   },

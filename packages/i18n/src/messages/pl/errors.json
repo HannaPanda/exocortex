@@ -157,7 +157,7 @@
     "attention_note_required": "Tutaj wymagana jest odpowiedź słowna. Napisz krótko, co masz na myśli.",
     "attention_target_invalid": "Ta osoba lub to zadanie nie należy do tego obszaru roboczego.",
     "attention_subject_changed": "Jedna ze stron, których dotyczy udostępnienie, zmieniła się od czasu odczytania. Otwórz ją ponownie i zapytaj o aktualny stan.",
-    "attention_human_only": "To zatwierdzenie jest częścią przepływu pracy i musi zostać udzielone przez człowieka, a nie przez agenta ani asystenta.",
+    "attention_human_only": "Zatwierdzenia może udzielić tylko sam człowiek, a nie agent czy asystent – nawet po wpisaniu „tak” na czacie.",
     "attention_changeset_undecided": "To zatwierdzenie dotyczy propozycji zmian. Zaakceptuj ją lub odrzuć, a sprawa będzie załatwiona.",
     "changeset_not_draft": "Ta propozycja zmian została już przesłana. Zmiany można wprowadzać tylko do wersji roboczej, a decyzja zapada dopiero po jej przesłaniu.",
     "changeset_closed": "Wszystkie zmiany w tej propozycji zostały już rozstrzygnięte.",

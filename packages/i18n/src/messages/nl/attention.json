@@ -124,7 +124,8 @@
     "wordsPlaceholder": "Typ hier je antwoord.",
     "send": "Antwoorden",
     "cancel": "Annuleren",
-    "hint": "Je kunt ook gewoon hieronder verdergaan in de chat, dan vervalt deze vraag."
+    "hint": "Je kunt ook gewoon hieronder verdergaan in de chat, dan vervalt deze vraag.",
+    "hintApproval": "Als je in plaats daarvan hieronder in de chat verder schrijft, wacht de chat er niet meer op. De goedkeuring blijft openstaan en je kunt die alleen zelf verlenen, hier of onder „Wacht op jou”, niet met een bericht."
   },
   "chatDecision": {
     "applied": "Toegepast.",

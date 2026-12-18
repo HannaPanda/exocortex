@@ -1,4 +1,4 @@
-import { type ChannelDeliveryJob, QUEUE_NAMES } from '@exocortex/contracts';
+import { type ChannelDeliveryJob, isApprovalAttention, QUEUE_NAMES } from '@exocortex/contracts';
 import { type ChannelDelivery, type PrismaClient } from '@exocortex/database';
 import { type Logger } from '@exocortex/logger';
 import { type QueueRegistry } from '@exocortex/queue';
@@ -181,6 +181,8 @@ async function attentionNotice(
       title: true,
       action: true,
       kind: true,
+      subject: true,
+      workflowExecutionId: true,
       aiRun: { select: { conversationId: true, createdById: true } },
     },
   });
@@ -201,7 +203,14 @@ async function attentionNotice(
     item.aiRun.createdById === userId
       ? conversationUrl(appUrl, item.aiRun.conversationId)
       : `${base}/wartet`;
-  const approval = item.kind === 'APPROVAL' || item.action !== null;
+  // An approval is answered by a person in the browser and nowhere else
+  // (issue #211): the notice names it as one and links there, never offers it.
+  const approval = isApprovalAttention({
+    kind: item.kind,
+    action: item.action,
+    bound: item.subject !== null,
+    workflow: item.workflowExecutionId !== null,
+  });
   return {
     parts: [
       {

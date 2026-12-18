@@ -124,7 +124,8 @@
     "wordsPlaceholder": "Type your answer here.",
     "send": "Reply",
     "cancel": "Cancel",
-    "hint": "You can also just keep typing in the chat below; the question will then be marked as obsolete."
+    "hint": "You can also just keep typing in the chat below; the question will then be marked as obsolete.",
+    "hintApproval": "If you continue writing in the chat below instead, the chat will no longer wait for it. The approval remains open, and you can only grant it yourself—here or under “Waiting for you”—not with a message."
   },
   "chatDecision": {
     "applied": "Applied.",

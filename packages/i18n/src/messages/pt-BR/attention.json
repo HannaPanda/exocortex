@@ -124,7 +124,8 @@
     "wordsPlaceholder": "Escreva sua resposta aqui.",
     "send": "Responder",
     "cancel": "Cancelar",
-    "hint": "Você também pode simplesmente continuar escrevendo no chat abaixo; a pergunta será considerada obsoleta."
+    "hint": "Você também pode simplesmente continuar escrevendo no chat abaixo; a pergunta será considerada obsoleta.",
+    "hintApproval": "Se você continuar escrevendo no chat abaixo, o chat não ficará mais esperando por isso. A aprovação continuará pendente, e você só poderá concedê-la pessoalmente, aqui ou em “Aguardando você”, não por meio de uma mensagem."
   },
   "chatDecision": {
     "applied": "Aplicado.",

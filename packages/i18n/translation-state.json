@@ -5424,6 +5424,10 @@
       "source": "b7095d73fccd2f37",
       "output": "3e2ed7af2b2a0dc3"
     },
+    "attention.chatQuestion.hintApproval": {
+      "source": "37a0458633b3bff8",
+      "output": "4b46de1930c7b906"
+    },
     "attention.chatQuestion.optionsLabel": {
       "source": "375ecf6a7875421f",
       "output": "d0db8b5e364b6989"
@@ -14341,8 +14345,8 @@
       "output": "21e3d0432be0266b"
     },
     "errors.codes.attention_human_only": {
-      "source": "46a34c87fb84763b",
-      "output": "13a9ff0ec5db6691"
+      "source": "68fd1adc2525c938",
+      "output": "0341801b54b21d1a"
     },
     "errors.codes.attention_item_settled": {
       "source": "fd3452b2c58d3716",
@@ -20949,8 +20953,8 @@
       "output": "73138971972a1b3a"
     },
     "features.wartet-auf-dich.details.p7": {
-      "source": "19f7ade78cf7734d",
-      "output": "fe4f55a24a0bf631"
+      "source": "36690c4c6f641d69",
+      "output": "35d3145548fa9e2b"
     },
     "features.wartet-auf-dich.summary": {
       "source": "73554cebbb629075",
@@ -39546,6 +39550,10 @@
       "source": "b7095d73fccd2f37",
       "output": "3184beaa1d0375f4"
     },
+    "attention.chatQuestion.hintApproval": {
+      "source": "37a0458633b3bff8",
+      "output": "ed5f9c7e1ccb06d0"
+    },
     "attention.chatQuestion.optionsLabel": {
       "source": "375ecf6a7875421f",
       "output": "de4ea04c4a37395a"
@@ -48463,8 +48471,8 @@
       "output": "bf8df2a80cc4abe4"
     },
     "errors.codes.attention_human_only": {
-      "source": "46a34c87fb84763b",
-      "output": "66d485d23b9379ac"
+      "source": "68fd1adc2525c938",
+      "output": "8ab827bddabf2b2c"
     },
     "errors.codes.attention_item_settled": {
       "source": "fd3452b2c58d3716",
@@ -55071,8 +55079,8 @@
       "output": "7370a0448161d3b5"
     },
     "features.wartet-auf-dich.details.p7": {
-      "source": "19f7ade78cf7734d",
-      "output": "ff5f47c18a69b6ed"
+      "source": "36690c4c6f641d69",
+      "output": "7a3b78a78897b37a"
     },
     "features.wartet-auf-dich.summary": {
       "source": "73554cebbb629075",
@@ -73668,6 +73676,10 @@
       "source": "b7095d73fccd2f37",
       "output": "6a7eb403930e71af"
     },
+    "attention.chatQuestion.hintApproval": {
+      "source": "37a0458633b3bff8",
+      "output": "de83a2fa6741f2f8"
+    },
     "attention.chatQuestion.optionsLabel": {
       "source": "375ecf6a7875421f",
       "output": "55d8603bce414bf4"
@@ -82585,8 +82597,8 @@
       "output": "df0bf31d45744c21"
     },
     "errors.codes.attention_human_only": {
-      "source": "46a34c87fb84763b",
-      "output": "3466603528936546"
+      "source": "68fd1adc2525c938",
+      "output": "a3ad3871a6ae5c9b"
     },
     "errors.codes.attention_item_settled": {
       "source": "fd3452b2c58d3716",
@@ -89193,8 +89205,8 @@
       "output": "913af1a44a13abb5"
     },
     "features.wartet-auf-dich.details.p7": {
-      "source": "19f7ade78cf7734d",
-      "output": "43bc857d31205655"
+      "source": "36690c4c6f641d69",
+      "output": "0949638ab2bf8295"
     },
     "features.wartet-auf-dich.summary": {
       "source": "73554cebbb629075",
@@ -107790,6 +107802,10 @@
       "source": "b7095d73fccd2f37",
       "output": "e17af4fbe34e36a5"
     },
+    "attention.chatQuestion.hintApproval": {
+      "source": "37a0458633b3bff8",
+      "output": "fda00b416e2e58e7"
+    },
     "attention.chatQuestion.optionsLabel": {
       "source": "375ecf6a7875421f",
       "output": "8caceeaccb4e7e04"
@@ -116707,8 +116723,8 @@
       "output": "fefb34583c422858"
     },
     "errors.codes.attention_human_only": {
-      "source": "46a34c87fb84763b",
-      "output": "2ab0e69324282944"
+      "source": "68fd1adc2525c938",
+      "output": "c10e7bbc1ce2c30e"
     },
     "errors.codes.attention_item_settled": {
       "source": "fd3452b2c58d3716",
@@ -123315,8 +123331,8 @@
       "output": "58020d498feb3036"
     },
     "features.wartet-auf-dich.details.p7": {
-      "source": "19f7ade78cf7734d",
-      "output": "c1bbd5d078fbbe70"
+      "source": "36690c4c6f641d69",
+      "output": "499248080853285f"
     },
     "features.wartet-auf-dich.summary": {
       "source": "73554cebbb629075",
@@ -141912,6 +141928,10 @@
       "source": "b7095d73fccd2f37",
       "output": "0f0669172e07054d"
     },
+    "attention.chatQuestion.hintApproval": {
+      "source": "37a0458633b3bff8",
+      "output": "3be3f5807bf802e8"
+    },
     "attention.chatQuestion.optionsLabel": {
       "source": "375ecf6a7875421f",
       "output": "87cc2ccbae8898df"
@@ -150829,8 +150849,8 @@
       "output": "fc991779aad2c153"
     },
     "errors.codes.attention_human_only": {
-      "source": "46a34c87fb84763b",
-      "output": "f9dbd14251603f9c"
+      "source": "68fd1adc2525c938",
+      "output": "5cbc675b736e86a3"
     },
     "errors.codes.attention_item_settled": {
       "source": "fd3452b2c58d3716",
@@ -157437,8 +157457,8 @@
       "output": "e9cdb67beab1a0bb"
     },
     "features.wartet-auf-dich.details.p7": {
-      "source": "19f7ade78cf7734d",
-      "output": "f5a67e958d458ec3"
+      "source": "36690c4c6f641d69",
+      "output": "dd07e88ca46c0a63"
     },
     "features.wartet-auf-dich.summary": {
       "source": "73554cebbb629075",
@@ -176034,6 +176054,10 @@
       "source": "b7095d73fccd2f37",
       "output": "b8c1ee562a278a7c"
     },
+    "attention.chatQuestion.hintApproval": {
+      "source": "37a0458633b3bff8",
+      "output": "2e327a2e3adde582"
+    },
     "attention.chatQuestion.optionsLabel": {
       "source": "375ecf6a7875421f",
       "output": "09d20d1a83260712"
@@ -184951,8 +184975,8 @@
       "output": "4456683cfe451fd2"
     },
     "errors.codes.attention_human_only": {
-      "source": "46a34c87fb84763b",
-      "output": "7f5200e327b84a9f"
+      "source": "68fd1adc2525c938",
+      "output": "11515dded2e6bc97"
     },
     "errors.codes.attention_item_settled": {
       "source": "fd3452b2c58d3716",
@@ -191559,8 +191583,8 @@
       "output": "77e3dcfe414b76b4"
     },
     "features.wartet-auf-dich.details.p7": {
-      "source": "19f7ade78cf7734d",
-      "output": "fdb47ff26924cefd"
+      "source": "36690c4c6f641d69",
+      "output": "5f5a34cd01925de8"
     },
     "features.wartet-auf-dich.summary": {
       "source": "73554cebbb629075",
@@ -210156,6 +210180,10 @@
       "source": "b7095d73fccd2f37",
       "output": "4725ab4433ccb1ef"
     },
+    "attention.chatQuestion.hintApproval": {
+      "source": "37a0458633b3bff8",
+      "output": "80faa4d24891fcce"
+    },
     "attention.chatQuestion.optionsLabel": {
       "source": "375ecf6a7875421f",
       "output": "f818e21c26915e9c"
@@ -219073,8 +219101,8 @@
       "output": "e5a37d4ac33a196a"
     },
     "errors.codes.attention_human_only": {
-      "source": "46a34c87fb84763b",
-      "output": "34b6ac3ef5ea6de0"
+      "source": "68fd1adc2525c938",
+      "output": "972dba13656327b8"
     },
     "errors.codes.attention_item_settled": {
       "source": "fd3452b2c58d3716",
@@ -225681,8 +225709,8 @@
       "output": "894ec80e4a7e6eaf"
     },
     "features.wartet-auf-dich.details.p7": {
-      "source": "19f7ade78cf7734d",
-      "output": "242cc5f45a268034"
+      "source": "36690c4c6f641d69",
+      "output": "0d1d3864dae68a46"
     },
     "features.wartet-auf-dich.summary": {
       "source": "73554cebbb629075",

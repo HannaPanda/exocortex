@@ -157,7 +157,7 @@
     "attention_note_required": "A written reply is needed here. Briefly describe what you mean.",
     "attention_target_invalid": "The person or task doesn’t belong to this workspace.",
     "attention_subject_changed": "One of the pages involved in this share has changed since it was read. Read it again and ask with the current version.",
-    "attention_human_only": "This approval belongs to a workflow and is granted by a human, not by an agent or the assistant.",
+    "attention_human_only": "Approval can only be given by a human directly, not by an agent or the assistant, not even after a “yes” in the chat.",
     "attention_changeset_undecided": "This approval is for a suggested change. Accept or reject it to resolve it.",
     "changeset_not_draft": "This suggested change has already been submitted. Changes can only be made to a draft, and decisions are only made after submission.",
     "changeset_closed": "All changes in this suggestion have already been decided.",

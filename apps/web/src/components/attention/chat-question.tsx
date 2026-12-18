@@ -3,7 +3,7 @@
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
 
-import { type AttentionItem } from '@exocortex/contracts';
+import { type AttentionItem, isApprovalAttention } from '@exocortex/contracts';
 import { Button, Textarea } from '@exocortex/ui';
 
 import { useResolveAttention } from '@/lib/api/attention-queries';
@@ -21,7 +21,8 @@ import { AttentionCheckpoint } from './attention-checkpoint';
  * are what the model expects and words are for when none of them fit. The
  * chosen answer is posted into the chat as the person's next message, which
  * is where the conversation goes on; the composer below stays open too, and
- * writing there instead overtakes the question.
+ * writing there instead overtakes the question. An approval it only lets go
+ * of (issue #211): the card moves to what waits, still open.
  */
 
 /**
@@ -55,6 +56,14 @@ export function ChatQuestion({
   const [note, setNote] = React.useState('');
   const fieldId = `chat-question-${item.id}-answer`;
   const trimmed = note.trim();
+  // Writing on overtakes a question but only lets go of an approval, which
+  // nothing but this answer gives (issue #211).
+  const approval = isApprovalAttention({
+    kind: item.kind,
+    action: item.action,
+    bound: item.subject !== null || item.changeset !== null,
+    workflow: item.workflow !== null,
+  });
 
   // Not `mutate`'s own `onSuccess`: that one is dropped once this card has
   // unmounted, and it does, because the item is settled (and the list read
@@ -164,7 +173,7 @@ export function ChatQuestion({
         </Button>
       )}
 
-      <p className="text-xs text-muted-foreground">{t('hint')}</p>
+      <p className="text-xs text-muted-foreground">{t(approval ? 'hintApproval' : 'hint')}</p>
       {resolve.isError ? (
         <p role="alert" className="text-sm text-destructive-text">
           {resolve.error.message || tItem('failed')}

@@ -124,7 +124,8 @@
     "wordsPlaceholder": "Schreib hier deine Antwort.",
     "send": "Antworten",
     "cancel": "Abbrechen",
-    "hint": "Du kannst auch einfach unten im Chat weiterschreiben, dann gilt die Frage als überholt."
+    "hint": "Du kannst auch einfach unten im Chat weiterschreiben, dann gilt die Frage als überholt.",
+    "hintApproval": "Schreibst du stattdessen unten im Chat weiter, wartet der Chat nicht mehr darauf. Die Freigabe bleibt offen, und erteilen kannst du sie nur selbst, hier oder unter „Wartet auf dich“, nicht mit einer Nachricht."
   },
   "chatDecision": {
     "applied": "Übernommen.",

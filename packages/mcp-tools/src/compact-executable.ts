@@ -66,9 +66,9 @@ const STANDING_INSTRUCTION_DOMAINS: readonly ToolDomain[] = ['automations'];
  */
 export const COMPACT_WITHHELD: Readonly<Record<string, string>> = {
   exo_attention_resolve:
-    'Answers a question or approval addressed to a person (ADR-067, ADR-068); a workflow ' +
-    'approval refuses every agent outright (`attention_human_only`, ADR-078). A connector is ' +
-    'an agent, and the answer is the person’s to give in the browser.',
+    'Answers a question or approval addressed to a person (ADR-067, ADR-068); every ' +
+    'approval refuses every agent outright (`attention_human_only`, ADR-078, issue #211). A ' +
+    'connector is an agent, and the answer is the person’s to give in the browser.',
   exo_memory_fact_promote:
     'Moves a fact from the agent memory into a curated workspace; promotion stays a human act ' +
     '(ADR-021).',

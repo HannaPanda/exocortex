@@ -1968,7 +1968,7 @@
       "p4": "Mientras haya algo pendiente, la cabecera muestra arriba a la derecha una mano con el recuento. Las entradas pendientes de una tarea también aparecen en la parte superior de su página.",
       "p5": "Los agentes trabajan con exo_attention_list, exo_attention_get, exo_attention_request, exo_attention_resolve y exo_attention_withdraw.",
       "p6": "En una solicitud de uso compartido, se indica con exactitud qué va a ocurrir y qué páginas se ven afectadas. Si alguna de estas páginas cambia antes de que respondas, tu respuesta ya no aprueba nada y el agente vuelve a preguntar con el nuevo estado. Una consulta también puede ejecutarse en paralelo sin detener la tarea; en ese caso, la tarjeta indica que el trabajo continúa.",
-      "p7": "Un flujo de trabajo también puede preguntar aquí si tiene permiso para continuar. La tarjeta indica el flujo de trabajo y tu respuesta reanuda su ejecución en la rama elegida. Este tipo de aprobación solo puede concederla una persona, nunca un agente."
+      "p7": "Un flujo de trabajo también puede preguntar aquí si tiene permiso para continuar. La tarjeta indica el flujo de trabajo y tu respuesta reanuda su ejecución en la rama elegida. Una aprobación, ya sea solicitada por un flujo de trabajo o por un agente, solo la concedes tú: ningún agente ni tampoco la IA integrada, incluso si le escribes «sí» en el chat o en Telegram. En cambio, las preguntas habituales sí puede responderlas en tu nombre."
     },
     "where": "La mano arriba a la derecha en la cabecera, el menú de la cuenta en «Te espera», o Ctrl + K y «Te espera»."
   },

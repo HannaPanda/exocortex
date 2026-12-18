@@ -1,4 +1,8 @@
-import { type AttentionResolution, QUESTION_ATTENTION_KINDS } from '@exocortex/contracts';
+import {
+  type AttentionResolution,
+  isApprovalAttention,
+  QUESTION_ATTENTION_KINDS,
+} from '@exocortex/contracts';
 import {
   attentionDedupeKeys,
   type AttentionDraft,
@@ -325,10 +329,12 @@ export function chatQuestionsWhere(conversationId: string): Prisma.AttentionItem
  * questions its runs asked are overtaken by what they wrote, and settled as
  * `chat_moved_on` rather than left open under a conversation that moved on.
  *
- * A proposal the chat is waiting on (issue #400) is not a question: it stays
- * open and can still be decided, because the changes in it are still worth
- * taking. It only stops holding the chat, so deciding it later posts nothing
- * and starts no second run beside the one the person just started.
+ * An approval the chat is waiting on is not a question: a proposal (issue
+ * #400) and, since issue #211, every other approval (`isApprovalRow`). A
+ * typed "yes" approves nothing and decides nothing; the item stays open and
+ * can still be answered by the person, on its card or in the inbox. It only
+ * stops holding the chat, so answering it later posts nothing and starts no
+ * second run beside the one the person just started.
  * Returns the ids it settled and the ids it let go of.
  */
 export async function supersedeChatQuestions(
@@ -338,11 +344,9 @@ export async function supersedeChatQuestions(
 ): Promise<{ settled: string[]; released: string[] }> {
   const waiting = await tx.attentionItem.findMany({
     where: { ...chatQuestionsWhere(conversationId), status: 'OPEN' },
-    select: { id: true, subject: true },
+    select: { id: true, kind: true, action: true, subject: true, workflowExecutionId: true },
   });
-  const released = waiting
-    .filter((item) => isChangesetSubject(item.subject))
-    .map((item) => item.id);
+  const released = waiting.filter((item) => isApprovalRow(item)).map((item) => item.id);
   const questions = waiting.map((item) => item.id).filter((id) => !released.includes(id));
   if (released.length > 0) {
     await tx.attentionItem.updateMany({
@@ -361,12 +365,20 @@ export async function supersedeChatQuestions(
   return { settled, released };
 }
 
-/** Whether a stored subject names a changeset (issue #141), read without the full schema. */
-export function isChangesetSubject(subject: Prisma.JsonValue | null): boolean {
-  return (
-    subject !== null &&
-    typeof subject === 'object' &&
-    !Array.isArray(subject) &&
-    subject['kind'] === 'changeset'
-  );
+/**
+ * Whether a stored item is an approval, which only a person answers and a
+ * typed message never settles (issue #211, `isApprovalAttention`).
+ */
+export function isApprovalRow(row: {
+  kind: PrismaAttentionKind;
+  action: string | null;
+  subject: Prisma.JsonValue | null;
+  workflowExecutionId: string | null;
+}): boolean {
+  return isApprovalAttention({
+    kind: row.kind,
+    action: row.action,
+    bound: row.subject !== null,
+    workflow: row.workflowExecutionId !== null,
+  });
 }

@@ -1212,4 +1212,58 @@ describe('AttentionService chat questions (issue #275)', () => {
     expect(after.attentionItem.status).toBe('obsolete');
     expect(after.attentionItem.resolution?.reason).toBe('chat_moved_on');
   });
+
+  it('lets go of a chat’s approval when the person writes on, and leaves it to the person', async () => {
+    const chat = await chatRun();
+    const asked = await attention.request({
+      workspaceId,
+      actor: assistant(chat.runId),
+      request: {
+        kind: 'approval',
+        title: 'Darf ich die Seite leeren?',
+        action: 'Seite leeren',
+        options: [{ id: 'yes', label: 'Ja' }],
+      },
+      correlationId,
+    });
+    expect(asked.attentionItem).toMatchObject({ blocking: true, status: 'open' });
+
+    const moved = await supersedeChatQuestions(prisma, chat.conversationId, human(ownerId));
+    expect(moved).toEqual({ settled: [], released: [asked.attentionItem.id] });
+
+    for (const actor of [assistant(chat.runId), agent(ownerId)]) {
+      await expect(
+        attention.resolve({
+          attentionItemId: asked.attentionItem.id,
+          actor,
+          request: { optionId: 'yes' },
+          correlationId,
+        }),
+      ).rejects.toMatchObject({ code: 'attention_human_only' });
+    }
+    const open = await attention.get({ attentionItemId: asked.attentionItem.id, userId: ownerId });
+    expect(open.attentionItem).toMatchObject({ status: 'open', blocking: false, resolution: null });
+
+    const given = await attention.resolve({
+      attentionItemId: asked.attentionItem.id,
+      actor: human(ownerId),
+      request: { optionId: 'yes' },
+      correlationId,
+    });
+    expect(given.attentionItem).toMatchObject({ status: 'resolved' });
+    // Let go of, so the answer posts nothing into a chat that moved on.
+    expect(await runsAfter(chat.conversationId, chat.runId)).toHaveLength(0);
+  });
+
+  it('leaves a chat’s question to the run that answers it for the person', async () => {
+    const chat = await chatRun();
+    const asked = await ask(chat.runId, 'Kurz oder lang, bitte?');
+    const answered = await attention.resolve({
+      attentionItemId: asked.attentionItem.id,
+      actor: assistant(chat.runId),
+      request: { optionId: '1' },
+      correlationId,
+    });
+    expect(answered.attentionItem).toMatchObject({ status: 'resolved' });
+  });
 });

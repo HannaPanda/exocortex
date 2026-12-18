@@ -739,7 +739,11 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   recorded, never thrown, and the answer is never lost. The run is read from
   the signed `runId` claim of the service token, never from a request. An
   approval is bound to page revisions (`yjsUpdatedAt`) and an answer after a
-  page moved approves nothing.
+  page moved approves nothing. An approval (`isApprovalAttention`: kinds
+  `approval` and `budget`, an `action`, a subject, a workflow's) is answered
+  by a person only: a run or an agent session gets `attention_human_only`
+  before anything changes, and a typed chat message only releases it
+  (issue #211).
 - ADR-069: a working state is recorded, not reconstructed from a transcript.
   `WorkItemCheckpoint` rows are never edited and a record carries the previous
   one forward (`recordWorkCheckpoint`, one writer for the API and the worker);
@@ -1085,7 +1089,8 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   default, and the run ends after its turn; the last answer is posted into
   the chat as that person's message under a system line naming the
   questions (`ChatQuestionAnswersService`), and a message typed instead
-  settles them as `chat_moved_on`. An agent's item with options also takes
+  settles them as `chat_moved_on` (an approval it only releases, #211).
+  An agent's item with options also takes
   a free answer in words. `exo_chat_ask` is the compact, `core`, `ai`-only
   form of `exo_attention_request`.
 - ADR-104: a run's checklist is its tool call. `exo_chat_checklist`

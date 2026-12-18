@@ -186,7 +186,8 @@ export class ConversationsService {
    * The person wrote on instead of answering what a run of this chat asked
    * (issue #275): those questions are settled as overtaken, so no card waits
    * under a conversation that moved on, and a late answer cannot post into it
-   * a second time.
+   * a second time. An approval is only let go of (issue #211): a typed "yes"
+   * is a message, never the person's consent.
    */
   private async overtakeQuestions(
     conversation: ConversationRow,
@@ -206,7 +207,7 @@ export class ConversationsService {
         action: 'settled',
       });
     }
-    // A proposal stays open but no longer holds the chat (issue #400).
+    // An approval stays open but no longer holds the chat (issues #400, #211).
     if (released.length > 0) {
       await this.realtime.emit('attention.changed', conversation.workspaceId, correlationId, {
         attentionItemIds: released,

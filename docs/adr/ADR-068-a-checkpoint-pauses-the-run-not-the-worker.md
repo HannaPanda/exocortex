@@ -104,3 +104,45 @@ rename or a move does not change what an approval to write a page was about.
   deciding its last change is an answer that carries the paused run on.
   Provider-independent resume from explicit checkpoints came with #142
   (ADR-069) and builds on `workState`.
+
+## Addendum 2026-12-18: an approval is answered by a person only (issue #211)
+
+The resolve route let anybody who may answer an item answer an approval:
+the recipient, or a member who manages work, however the request arrived.
+That made one class of checkpoint a formality: an approval could be given in
+the person's name by a run of the built-in AI or by an agent, for instance
+after the person typed "yes" in a chat. ADR-078 already closed this for a
+workflow's approval; it now holds for every approval.
+
+**What an approval is.** `isApprovalAttention` in the contracts decides it
+once for the API, the worker and the browser: the kinds `approval` and
+`budget` (consent to spend beyond the work's budget), any item that names
+the `action` it would release, any item bound to a subject (pages or a
+changeset, which only an approval and the review of a proposal carry), and a
+workflow's approval node. The model does not say on its own whether a
+`decision` that names an action is consent, so such an item counts as an
+approval; in doubt the line falls on the cautious side. Everything else stays
+a question: a decision between options, an answer in words, a chat's own
+question (ADR-103), a review without a proposal, a blocked item, a failed
+run. A run or an agent answers those as before.
+
+**Who.** `AttentionService.resolve` refuses an approval to a request that
+arrived as the built-in AI (a service token, `WorkItemActor.kind`
+`assistant`) or as an agent (a named agent session, `agent`) with
+`attention_human_only`, before any other check and before anything is
+written. A person's own token without an agent session is a person, as in
+ADR-078: it is what a script the person wrote looks like, and refusing it
+would refuse the person's own tools while an agent that wanted through would
+simply announce no session. The tools say so (`exo_attention_resolve`), and
+the browser is the place to answer.
+
+**A typed message is not consent.** A message the person types in a chat
+while one of its approvals is open no longer settles that approval as
+`chat_moved_on`; it lets go of it (`blocking` false, event `released`) the
+way ADR-119 lets go of a proposal. The approval stays open in "Wartet auf
+dich" and on the chat's card, and answering it later posts nothing into the
+chat.
+
+Not changed: a work item moved out of `waiting_for_human` by a status change
+still settles its open blocking questions with the new status (ADR-067).
+That records no option and resumes no run, so it approves nothing.

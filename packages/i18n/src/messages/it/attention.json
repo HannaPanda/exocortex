@@ -124,7 +124,8 @@
     "wordsPlaceholder": "Scrivi qui la tua risposta.",
     "send": "Rispondi",
     "cancel": "Annulla",
-    "hint": "Puoi anche semplicemente continuare a scrivere in basso nella chat: in tal caso la domanda sarà considerata superata."
+    "hint": "Puoi anche semplicemente continuare a scrivere in basso nella chat: in tal caso la domanda sarà considerata superata.",
+    "hintApproval": "Se invece continui a scrivere nella chat qui sotto, la chat non rimarrà più in attesa. L’approvazione resterà in sospeso e potrai concederla solo personalmente, qui o nella sezione «In attesa», non inviando un messaggio."
   },
   "chatDecision": {
     "applied": "Applicata.",

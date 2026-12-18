@@ -48,7 +48,7 @@ import {
   subjectForRequest,
   subjectPagesFor,
 } from './attention-subject';
-import { settleOne, workItemRecipient } from './attention-sync';
+import { isApprovalRow, settleOne, workItemRecipient } from './attention-sync';
 
 /**
  * What needs a person (issue #139, ADR-067).
@@ -638,14 +638,14 @@ export class AttentionService {
   }
 
   private async assertMayAnswer(row: AttentionRow, actor: WorkItemActor): Promise<void> {
-    // A workflow's approval is a person's decision (issue #163): the agents
-    // the workflow runs, or any other, deciding it would make the gate a
-    // formality. The account is the same; how the request arrived is not.
-    if (row.workflowExecutionId !== null && actor.kind !== 'human') {
-      throw new AppError(
-        'attention_human_only',
-        'Only a person can answer an approval a workflow asks for',
-      );
+    // An approval is a person's decision (issue #163 for a workflow's, issue
+    // #211 for every other): an agent or a run of the built-in AI answering
+    // it would make the gate a formality, whoever's account it acts for and
+    // whatever the person typed in a chat. The account is the same; how the
+    // request arrived is not. Refused before anything is read further or
+    // changed, settled items and stale subjects included.
+    if (actor.kind !== 'human' && isApprovalRow(row)) {
+      throw new AppError('attention_human_only', 'Only a person can answer an approval');
     }
     if (row.recipientId === actor.userId) return;
     const role = await this.access.requireRole(row.workspaceId, actor.userId);

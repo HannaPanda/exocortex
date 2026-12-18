@@ -72,3 +72,13 @@ the run the answer started as if the message had been typed there.
   same way.
 - Answer words are posted verbatim, so an option label is part of the
   conversation. An answer is never parsed as a slash command.
+
+## Addendum 2026-12-18: writing on lets go of an approval (issue #211)
+
+Decision 3 settles questions, not approvals. An approval a chat waits on
+(`isApprovalAttention`: the kinds `approval` and `budget`, an item naming an
+`action`, one bound to pages or a changeset) is only let go of when the
+person types on (`blocking` false), like a proposal under ADR-119, and stays
+open for the person to answer on its card; a run cannot answer it
+(`attention_human_only`, ADR-068 addendum). The chat card says so in its
+hint.

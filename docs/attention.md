@@ -24,13 +24,13 @@ dich"), one list across every workspace.
 
 ## Routes
 
-| Route                                | What                                                                                                                                                                                                                     |
-| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `GET /api/attention`                 | list across the caller's workspaces; `scope` (`for_me`, `raised_by_me`, `all`), `status` (`open`, `settled`, `all`), `workspaceId`, `workItemId`, `conversationId`, `runId`, `kind`, `limit`; with `openCounts` per kind |
-| `GET /api/attention/:id`             | one item with its resolution                                                                                                                                                                                             |
-| `POST /api/workspaces/:id/attention` | ask: `decision`, `approval`, `review`, `budget`, `conflict`, `information`; `blocking`, `context`, `action`, `workState`, `subjectPages`; `key` makes it idempotent                                                      |
-| `POST /api/attention/:id/resolve`    | answer: `optionId` and/or `note`; a system option changes its work item; an approval of an undecided changeset is refused (`attention_changeset_undecided`)                                                              |
-| `POST /api/attention/:id/withdraw`   | the asker takes a request back; system items cannot be withdrawn                                                                                                                                                         |
+| Route                                | What                                                                                                                                                                                                                                |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET /api/attention`                 | list across the caller's workspaces; `scope` (`for_me`, `raised_by_me`, `all`), `status` (`open`, `settled`, `all`), `workspaceId`, `workItemId`, `conversationId`, `runId`, `kind`, `limit`; with `openCounts` per kind            |
+| `GET /api/attention/:id`             | one item with its resolution                                                                                                                                                                                                        |
+| `POST /api/workspaces/:id/attention` | ask: `decision`, `approval`, `review`, `budget`, `conflict`, `information`; `blocking`, `context`, `action`, `workState`, `subjectPages`; `key` makes it idempotent                                                                 |
+| `POST /api/attention/:id/resolve`    | answer: `optionId` and/or `note`; a system option changes its work item; an approval from an agent or a run is refused (`attention_human_only`); an approval of an undecided changeset is refused (`attention_changeset_undecided`) |
+| `POST /api/attention/:id/withdraw`   | the asker takes a request back; system items cannot be withdrawn                                                                                                                                                                    |
 
 ## Lifecycle
 
@@ -51,7 +51,7 @@ dich"), one list across every workspace.
 | last change of that changeset decided                     | the item is `resolved` with the decision; a review sends the work to `working`  |
 | a chat run asks about no work item (issue #275, ADR-103)  | blocking, addressed to the person chatting; the run ends after its turn         |
 | ... its last question answered                            | the answers are posted into the chat as the person's message, the next run      |
-| ... the person types in that chat instead                 | the open questions are `obsolete` (`chat_moved_on`)                             |
+| ... the person types in that chat instead                 | the open questions are `obsolete` (`chat_moved_on`), approvals only `released`  |
 | a chat run hands a proposal in (issue #400)               | its approval is blocking, addressed to the person chatting; the run ends        |
 | ... its last change decided, nothing else of the run open | the decision is posted into the chat as the person's message, the next run      |
 | ... the person types in that chat instead                 | the approval stays open, `blocking` false (`released`); deciding posts nothing  |
@@ -122,9 +122,22 @@ dich"), one list across every workspace.
   action `released`), because a proposal stays worth deciding.
 - **Who sees it** is `scopeFilter`: addressed to the reader, or unaddressed in
   a workspace where they may manage work. A GUEST never sees unaddressed items.
+- **An approval is answered by a person only** (issue #211, ADR-068
+  addendum). `isApprovalAttention` (contracts; `isApprovalRow` in
+  `attention-sync.ts` for a row) is the one line between an approval and a
+  question: the kinds `approval` and `budget`, an item naming an `action`,
+  one bound to a subject (pages or a changeset), and a workflow's approval.
+  `assertMayAnswer` refuses such an item to a request that arrived as the
+  built-in AI or as an agent with a session (`WorkItemActor.kind`), with
+  `attention_human_only`, before anything else; a person's own token without
+  an agent session counts as the person (ADR-078). Questions stay answerable
+  by a run in the person's name. A typed chat message lets go of an approval
+  (`supersedeChatQuestions` puts it in `released`), never settles it, and the
+  chat card's hint says so (`attention.chatQuestion.hintApproval`). The
+  Telegram notice uses the same predicate and stays a link (ADR-134).
 - **A workflow's approval** (issue #163, ADR-078) is raised by the worker, not
-  here, and carries `workflowExecutionId`. Only a person answers it: an
-  agent or the built-in AI gets `attention_human_only`. Its options
+  here, and carries `workflowExecutionId`. Only a person answers it, like
+  every approval: an agent or the built-in AI gets `attention_human_only`. Its options
   `approve`/`reject` have catalogue words (`CATALOGUED_ATTENTION_OPTIONS`) but
   no entry in `SYSTEM_EFFECTS`: they change no work item, the answer hook
   `onWorkflowAnswer` continues the run. The card names the workflow

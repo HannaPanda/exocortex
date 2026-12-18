@@ -161,3 +161,18 @@ text: it travels as Telegram HTML built from its Markdown, and a part
 Telegram cannot read goes again as plain text; the bot's own sentences stay
 plain. And a run asked over Telegram shows "typing..." in the chat while it
 works. The two secrets now come from Infisical.
+
+## Addendum 2026-12-18: decision 9 holds on the route, not only in the channel (issue #211)
+
+"Nothing is approved over Telegram" was true of the channel itself, which
+offers no button and posts a notice with a link. It was not true of a run
+the channel starts: that run had `exo_attention_resolve`, so a typed "yes"
+could become an approval given in the person's name. Since this addendum an
+approval of any kind is answered by a person only, on every path (ADR-068,
+addendum of the same day): a run of the built-in AI and an agent get
+`attention_human_only` before anything changes, and a typed message lets go
+of a chat's approval instead of settling it. The Telegram notice for an
+open approval stays a title and a link into the browser
+(`isApprovalAttention` names it as an approval). The security lab plays it
+(`security-lab/suite/telegram.spec.ts`). Approving from Telegram itself
+stays phase C, as its own authorised and replay-protected step.

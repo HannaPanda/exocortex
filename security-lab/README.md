@@ -523,6 +523,11 @@ nobody. The cases, in the order they run:
   was handed;
 - a proposal: "ja, übernehmen" typed in Telegram releases the chat (ADR-119)
   and applies nothing; a run cannot apply it or answer its approval;
+- an approval (ADR-068 addendum): a run told "ja" in Telegram cannot give an
+  approval from the inbox, a typed "ja" only releases the chat's own one and
+  the run cannot give that either, an agent session on a writing token gets
+  `attention_human_only`, a question stays answerable by the run, the chat's
+  notice is a link into the browser, and the person gives both there;
 - stopping: an answer deferred by Telegram is not sent once the chat is
   unlinked, an unlinked chat starts nothing, another account can take the
   Telegram account over and the first account never hears it again, a new

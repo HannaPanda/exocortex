@@ -1968,7 +1968,7 @@
       "p4": "Dopóki coś czeka, w nagłówku w prawym górnym rogu wyświetla się dłoń z liczbą elementów. Otwarte wpisy zadania znajdują się także u góry jego strony.",
       "p5": "Agenci korzystają z narzędzi exo_attention_list, exo_attention_get, exo_attention_request, exo_attention_resolve oraz exo_attention_withdraw.",
       "p6": "W przypadku udostępnienia wyraźnie widać, co ma się wydarzyć i których stron to dotyczy. Jeśli którakolwiek z tych stron zmieni się, zanim odpowiesz, twoja odpowiedź niczego już nie udostępnia, a agent zapyta ponownie, uwzględniając nowy stan. Pytanie może też pojawić się w tle, bez wstrzymywania zadania; na karcie pojawi się wtedy informacja, że praca toczy się dalej.",
-      "p7": "Również przepływ pracy może tutaj zapytać, czy może działać dalej. Karta podaje nazwę przepływu pracy, a twoja odpowiedź wznawia jego bieg na wybranej gałęzi. Takiego zatwierdzenia może udzielić tylko człowiek, nigdy agent."
+      "p7": "Również przepływ pracy może tutaj zapytać, czy może kontynuować. Karta wskazuje przepływ pracy, a twoja odpowiedź wznawia jego działanie na wybranej gałęzi. Zatwierdzenia – niezależnie od tego, czy prosi o nie przepływ pracy, czy agent – udzielasz tylko ty: żaden agent ani wbudowana sztuczna inteligencja nie może tego zrobić, nawet jeśli napiszesz jej na czacie lub w Telegramie „tak”. Zwykłe pytania uzupełniające może natomiast odpowiadać w twoim imieniu."
     },
     "where": "Dłoń w prawym górnym rogu nagłówka, menu konta w sekcji „Czeka na ciebie” lub Strg + K i „Czeka na ciebie”."
   },

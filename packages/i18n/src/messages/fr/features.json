@@ -1968,7 +1968,7 @@
       "p4": "Tant que des éléments attendent, l’en-tête en haut à droite affiche une main avec le décompte. Les éléments en attente d’une tâche apparaissent également en haut de sa page.",
       "p5": "Les agents utilisent exo_attention_list, exo_attention_get, exo_attention_request, exo_attention_resolve et exo_attention_withdraw.",
       "p6": "Lors d’un partage, ce qui doit se passer et les pages concernées sont clairement indiqués. Si l’une de ces pages est modifiée avant que tu ne répondes, ta réponse ne valide plus rien et l’agent repose la question avec le nouvel état. Une question peut aussi s’exécuter en parallèle sans interrompre la tâche ; la carte indique alors que le travail continue.",
-      "p7": "Un workflow peut également demander ici l’autorisation de continuer. La carte indique le workflow, et ta réponse permet à son exécution de repartir sur la branche choisie. Une telle approbation ne peut être accordée que par un être humain, jamais par un agent."
+      "p7": "Un workflow peut également demander ici la permission de continuer. La carte indique le workflow, et ta réponse poursuit son exécution sur la branche choisie. Une approbation, qu’elle soit demandée par un workflow ou par un agent, ne peut être accordée que par toi-même : aucun agent et pas non plus l’IA intégrée, même si tu lui écris « oui » dans le chat ou dans Telegram. En revanche, elle peut répondre à des questions ordinaires en ton nom."
     },
     "where": "La main en haut à droite dans l’en-tête, le menu du compte sous « Attend ton action », ou Ctrl + K et « Attend ton action »."
   },

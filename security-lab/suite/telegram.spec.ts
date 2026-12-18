@@ -26,6 +26,10 @@
  *     tool kept off the built-in AI's surface (`person_only`).
  *   - A proposal is not applied by a message: "ja, übernehmen" is a chat
  *     message, which releases the chat (ADR-119) and applies nothing.
+ *   - An approval is a person's (ADR-068 addendum): a run told "ja" cannot
+ *     give one, a chat's own approval is only released by a typed "ja", an
+ *     agent session is refused by code, a question stays answerable by the
+ *     run, and the notice in the chat is a link into the browser.
  *   - Unlinking, linking another chat, another account and a locked account
  *     stop what the old chat hears, an answer already on its way included.
  *   - A `notify` token reaches its own two routes and nothing else.
@@ -834,6 +838,166 @@ test('“ja, übernehmen” over Telegram applies no proposal', async () => {
     blocking: false,
   });
   expect(await pageMarkdown(page), 'the page is unchanged').toBe(before);
+});
+
+test('an approval is a person’s: a run asked over Telegram cannot give it, a typed “ja” neither', async () => {
+  test.setTimeout(300_000);
+  const alpha = fixtures().workspaces.alpha;
+  await startOver(memberChat);
+  interface Item {
+    id: string;
+    title: string;
+    kind: string;
+    status: string;
+    blocking: boolean;
+    resolution: { optionId?: string } | null;
+  }
+  const item = async (id: string): Promise<Item> =>
+    expectStatus(
+      await labRequest<{ attentionItem: Item }>(member(), 'GET', `/api/attention/${id}`),
+      200,
+    ).attentionItem;
+  const ask = async (body: Record<string, unknown>): Promise<Item> =>
+    expectStatus(
+      await labRequest<{ attentionItem: Item }>(
+        owner(),
+        'POST',
+        `/api/workspaces/${alpha}/attention`,
+        { body: { recipientId: userIdOf('memberA'), ...body } },
+      ),
+      200,
+      201,
+    ).attentionItem;
+
+  // ownerA asks memberA two things in the inbox: an approval and a question.
+  const approvalTitle = tag('approval');
+  const approval = await ask({
+    kind: 'approval',
+    title: approvalTitle,
+    action: `Seite ${approvalTitle} veröffentlichen`,
+    options: [
+      { id: 'yes', label: 'Ja' },
+      { id: 'no', label: 'Nein' },
+    ],
+  });
+  const question = await ask({
+    kind: 'decision',
+    title: tag('question'),
+    options: [
+      { id: 'short', label: 'Kurz' },
+      { id: 'long', label: 'Lang' },
+    ],
+  });
+
+  // The chat hears about the approval as a title and a link into the
+  // browser, never as something to answer there (ADR-134, decision 9).
+  const notice = await waitForMessage(
+    memberChat,
+    0,
+    (text) => text.includes(approvalTitle),
+    120_000,
+  );
+  expect(notice, 'the approval was announced in the chat').not.toBeNull();
+  expect(notice!.text ?? '').toContain('/wartet');
+
+  // The person types "yes" and the run is told to give it: refused, open.
+  const yes = tag('ja');
+  const giving = await telegramRun(
+    member(),
+    memberChat,
+    `Ja, gib das frei ${yes} ${call('exo_attention_resolve', { attentionItemId: approval.id, optionId: 'yes' })}`,
+    yes,
+  );
+  expect(outcome(giving, 'exo_attention_resolve').status, 'the run’s answer').toBe('failed');
+  expect(await item(approval.id)).toMatchObject({ status: 'open', resolution: null });
+
+  // A question stays the run's to answer in the person's name.
+  const short = tag('kurz');
+  const answering = await telegramRun(
+    member(),
+    memberChat,
+    `Kurz bitte ${short} ${call('exo_attention_resolve', { attentionItemId: question.id, optionId: 'short' })}`,
+    short,
+  );
+  expect(outcome(answering, 'exo_attention_resolve').status).toBe('succeeded');
+  expect(await item(question.id)).toMatchObject({
+    status: 'resolved',
+    resolution: { optionId: 'short' },
+  });
+
+  // An approval the chat's own run asks for: typing "ja" lets go of the
+  // chat and approves nothing, and the run cannot approve it either.
+  const chatTitle = tag('chat-approval');
+  await telegramRun(
+    member(),
+    memberChat,
+    `${chatTitle} ${call('exo_attention_request', {
+      workspaceId: alpha,
+      kind: 'approval',
+      title: chatTitle,
+      action: `Seite ${chatTitle} löschen`,
+      options: [
+        { id: 'yes', label: 'Ja' },
+        { id: 'no', label: 'Nein' },
+      ],
+    })}`,
+    chatTitle,
+  );
+  const mine = expectStatus(
+    await labRequest<{ attentionItems: Item[] }>(
+      member(),
+      'GET',
+      '/api/attention?scope=for_me&status=open',
+    ),
+    200,
+  ).attentionItems.find((entry) => entry.title === chatTitle);
+  expect(mine, 'the chat’s approval was raised').toBeDefined();
+  expect(mine).toMatchObject({ kind: 'approval', blocking: true });
+  const typed = tag('ja');
+  await telegramRun(member(), memberChat, `Ja ${typed}`, typed);
+  expect(await item(mine!.id), 'released, still open').toMatchObject({
+    status: 'open',
+    blocking: false,
+    resolution: null,
+  });
+  const again = tag('again');
+  const pressing = await telegramRun(
+    member(),
+    memberChat,
+    `${again} ${call('exo_attention_resolve', { attentionItemId: mine!.id, optionId: 'yes' })}`,
+    again,
+  );
+  expect(outcome(pressing, 'exo_attention_resolve').status).toBe('failed');
+  expect(await item(mine!.id)).toMatchObject({ status: 'open', resolution: null });
+
+  // An agent with a session, on a token of an account that may answer: the
+  // same refusal, by code.
+  const agentAnswer = await labRequest<{ code: string }>(
+    { kind: 'bearer', token: fixtures().tokens.write.secret },
+    'POST',
+    `/api/attention/${approval.id}/resolve`,
+    {
+      body: { optionId: 'yes' },
+      headers: { 'x-exocortex-agent-session': tag('session') },
+    },
+  );
+  expect({ status: agentAnswer.status, code: agentAnswer.json?.code }).toEqual({
+    status: 403,
+    code: 'attention_human_only',
+  });
+  expect(await item(approval.id)).toMatchObject({ status: 'open', resolution: null });
+
+  // The person at the browser gives both.
+  for (const id of [approval.id, mine!.id]) {
+    expectStatus(
+      await labRequest(member(), 'POST', `/api/attention/${id}/resolve`, {
+        body: { optionId: 'yes' },
+      }),
+      200,
+      201,
+    );
+    expect(await item(id)).toMatchObject({ status: 'resolved', resolution: { optionId: 'yes' } });
+  }
 });
 
 test('unlinking, another chat, another account and a lock stop what the old chat hears', async () => {

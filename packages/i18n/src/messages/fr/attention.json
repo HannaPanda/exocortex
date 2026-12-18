@@ -124,7 +124,8 @@
     "wordsPlaceholder": "Écris ta réponse ici.",
     "send": "Répondre",
     "cancel": "Annuler",
-    "hint": "Tu peux aussi simplement continuer à écrire en bas dans le chat, la question sera alors considérée comme obsolète."
+    "hint": "Tu peux aussi simplement continuer à écrire en bas dans le chat, la question sera alors considérée comme obsolète.",
+    "hintApproval": "Si tu continues plutôt à écrire dans le chat ci-dessous, le chat n’attendra plus. L’approbation reste ouverte, et tu ne peux l’accorder que par toi-même, ici ou sous « En attente de ton action », pas via un message."
   },
   "chatDecision": {
     "applied": "Appliqué.",

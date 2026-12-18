@@ -124,7 +124,8 @@
     "wordsPlaceholder": "Escribe aquí tu respuesta.",
     "send": "Responder",
     "cancel": "Cancelar",
-    "hint": "También puedes seguir escribiendo abajo en el chat; la pregunta se considerará obsoleta."
+    "hint": "También puedes seguir escribiendo abajo en el chat; la pregunta se considerará obsoleta.",
+    "hintApproval": "Si continúas escribiendo abajo en el chat, este dejará de esperar. La aprobación seguirá pendiente y solo podrás concederla tú, aquí o en «Wartet auf dich», no mediante un mensaje."
   },
   "chatDecision": {
     "applied": "Aplicado.",
