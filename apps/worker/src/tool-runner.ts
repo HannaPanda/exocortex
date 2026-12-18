@@ -363,9 +363,10 @@ interface ToolOffer {
  * because it is the one piece of `createToolRunner` that is about the
  * catalogue rather than about executing a call.
  *
- * Nothing here is an authorization. Every tool stays executable through
- * `findTool`, and whether a call may run is still decided by `decideMutation`
- * and by what the service token can reach.
+ * Nothing here is an authorization. Every tool of the `ai` surface stays
+ * executable through `findTool` (one off it is refused as `person_only`), and
+ * whether a call may run is still decided by `decideMutation` and by what the
+ * service token can reach.
  */
 function createToolOffer(input: CreateToolRunnerInput): ToolOffer {
   // `deny` takes the mutating tools out of the catalogue entirely rather than
@@ -501,6 +502,28 @@ function usableTool(
   const tool = findTool(name);
   if (tool === null) {
     return { refusal: { text: `Unbekanntes Werkzeug: ${name}`, isError: true, refused: false } };
+  }
+  // A tool kept off the built-in AI's surface is a person's (ADR-070,
+  // ADR-093, ADR-109, ADR-134): deciding a proposal, deleting for good,
+  // handing in a password, changing a messenger link. Leaving it out of the
+  // offer is an efficiency (ADR-060); this is the authorization, because a
+  // model can name a tool it was never offered.
+  if (!tool.surfaces.includes('ai')) {
+    input.logger.warn('Refused a tool that is not on the built-in AI surface', {
+      tool: tool.name,
+      correlationId,
+    });
+    return {
+      refusal: {
+        text:
+          `Das Werkzeug ${tool.name} steht der eingebauten KI nicht zur Verfügung: Das tut eine ` +
+          'Person selbst, im Browser oder mit ihrem eigenen Zugang. Sage in deiner Antwort, was ' +
+          'zu tun wäre.',
+        isError: true,
+        refused: true,
+        failureCode: 'person_only',
+      },
+    };
   }
   if (input.allowedDomains === null || input.allowedDomains.includes(tool.domain)) return { tool };
   input.logger.warn('Refused a tool outside the run profile', {

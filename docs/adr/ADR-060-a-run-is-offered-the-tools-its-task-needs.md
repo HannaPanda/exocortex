@@ -93,3 +93,12 @@ holds the whole catalogue has nothing to open.
 What this does not do is reduce the _content_ context. That is issue #110 and
 a different problem: this is the static block that travelled regardless of what
 the run was about.
+
+## Addendum (2026-12-18, issue #211): the surface holds when a tool runs
+
+A tool kept off the `ai` surface is a person's by decision (ADR-070, ADR-088,
+ADR-093, ADR-109, ADR-134), so the surface is enforced where the offer is
+not: the worker's tool runner refuses a catalogue tool whose `surfaces` lack
+`ai` before anything is sent, with `person_only`, the word the compact MCP
+surface already uses for the same tools. The offer stays an efficiency; the
+surface is an authorization, beside the service token and `decideMutation`.

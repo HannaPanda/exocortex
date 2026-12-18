@@ -108,6 +108,35 @@ describe('the tool runner as a trust boundary', () => {
     expect(result.refused).toBe(false);
   });
 
+  it('refuses a tool that is a person’s, named though never offered, before anything is sent', async () => {
+    // Deciding a proposal, deleting for good, changing a messenger link,
+    // compacting the run's own chat: the catalogue keeps these off the
+    // built-in AI's surface, and naming one is not a way around that. The
+    // API is never reached (port 1 would fail as `refused: false`).
+    const runner = runnerWith();
+    for (const name of [
+      'exo_changeset_apply',
+      'exo_changeset_reject',
+      'exo_page_delete',
+      'exo_telegram_unlink',
+      'exo_chat_compact',
+      'exo_attachment_download_url',
+      'search',
+    ]) {
+      expect(runner.definitions.map((definition) => definition.name)).not.toContain(name);
+      const result = await runner.run({
+        name,
+        argumentsJson: JSON.stringify({ changesetId: 'cs-1', documentId: 'doc-1' }),
+        correlationId: 'corr-1',
+      });
+      expect(result, name).toMatchObject({
+        isError: true,
+        refused: true,
+        failureCode: 'person_only',
+      });
+    }
+  });
+
   it('reports an unknown tool without calling it a refusal', async () => {
     const result = await runnerWith().run({
       name: 'exo_does_not_exist',
