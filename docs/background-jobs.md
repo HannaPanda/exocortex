@@ -1281,6 +1281,16 @@ waited as one message once no run is open. It is queued by the end of a run in
 a linked conversation (`announceRunToChannel`, after the push in `endRun`) and
 by the sweep. A row is `PROCESSING` while it is handed to the API.
 
+A photo or document (phase C, ADR-134 addendum, `inbound-media.ts`) is fetched
+from Telegram right before its message is posted (`getFile`, then the file
+route, 60 s and 20 MB at most, `TelegramClient.downloadFile`) and uploaded as
+the person through `POST /api/ai/conversations/:id/attachments`; the post
+names it in `attachmentIds`, and the row keeps `attachmentId` so a later try
+reuses the upload. A photo of an album (`mediaGroupId`) waits as `WAITING`
+(`album`) while another photo of it is still `PENDING` or until 1.5 s after
+the newest arrived; the last one queues a delayed `drain`, which posts the
+album as one message.
+
 `createChannelDeliveryProcessor` (`delivery.ts`) sends one `channel_delivery`
 row (`channelDeliveryJobSchema`: `{ deliveryId }`). It reads the person's link
 and, for a run's answer, the run itself when it sends, so an unlinked chat or a
@@ -1290,7 +1300,10 @@ ADR-135), cut by `splitTelegramHtml` so every part closes the tags it opened
 and the next opens them again; a part Telegram refuses with "can't parse
 entities" goes once more as plain text (`telegram_parse`). The bot's own
 sentences are plain text. At most eight parts under 4096 characters, each part
-recorded as it goes out. A 429 waits Telegram's `retry_after`, a 5xx or network error a
+recorded as it goes out. Pictures the run drew into its chat (ADR-106, at most
+four) follow as further parts, each read from the storage when its turn comes
+and sent with `sendPhoto` (JPEG, PNG) or `sendDocument`; one Telegram refuses is
+skipped. A 429 waits Telegram's `retry_after`, a 5xx or network error a
 doubling backoff (2 s up to 5 min); the row counts six attempts, then
 `FAILED`. Both queues have `attempts: 1`: the row is the retry clock, and a
 BullMQ retry of an inbound job could post a message twice.

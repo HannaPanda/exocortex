@@ -632,6 +632,18 @@ person, so the link is treated like a credential:
   client never lets a URL into an error, and the logger cuts token-shaped
   values out of messages, error messages, stacks and causes
   (`scrubSecretValues` in `packages/logger/src/redaction.ts`).
+- **Files (phase C).** A photo or document from the linked chat becomes a
+  chat attachment exactly as one attached in the browser: uploaded by the
+  worker as the person through the composer's own route, its type read from
+  the bytes (never from what Telegram claims), under the same upload,
+  storage and per-message limits, described and screened the same way, so
+  only a clean own file keeps writing open (ADR-096) and its pixels reach
+  only the models a browser picture would. The worker fetches it with the
+  bot token: under one 60 s deadline, streamed with a 20 MB cap, only from a
+  relative path, and the client returns kinds, never the address. Forwards
+  stay refused unread whatever they carry. A picture a run drew goes back
+  only to the chat of the person's link when it is sent, and only while it
+  is still that run's picture in that person's chat (ADR-134 addendum).
 - **What leaves.** Telegram sees what the person writes and every answer;
   the settings say so. An answer travels as Telegram HTML that
   `telegram-html.ts` builds from the model's Markdown: everything it did not
@@ -656,8 +668,11 @@ person, so the link is treated like a credential:
   Telegram against the lab: the webhook's secret, cap and redeliveries, who
   is heard, the same run rights as the browser under the write mode, the
   writing switch and foreign text, forwards and quotes, what a run may reach,
-  a typed "yes" to a proposal, unlinking and locking with an answer still on
-  its way, and the `notify` scope. The service-level halves are listed under
+  a typed "yes" to a proposal, photos, albums and documents arriving as
+  chat files, forwarded, oversized and voice files refused unfetched, a file
+  with instructions locking writes as in the browser, a drawn picture going
+  only to its own chat, unlinking and locking with an answer still on its
+  way, and the `notify` scope. The service-level halves are listed under
   `telegram` in `security-lab/src/coverage.mjs`.
 
 ## The MCP endpoint and its OAuth server

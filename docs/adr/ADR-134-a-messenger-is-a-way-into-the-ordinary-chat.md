@@ -176,3 +176,71 @@ open approval stays a title and a link into the browser
 (`isApprovalAttention` names it as an approval). The security lab plays it
 (`security-lab/suite/telegram.spec.ts`). Approving from Telegram itself
 stays phase C, as its own authorised and replay-protected step.
+
+## Addendum 2026-12-18: photos and documents (phase C, issue #211)
+
+Decision 7 said a photo or a file is refused "for a later slice". This is
+that slice, and it adds nothing beside the browser's own path:
+
+1. **A file is a chat attachment, uploaded as the person.** A `photo` (the
+   largest rendition the Bot API still hands over) or a `document` in the
+   linked private chat is fetched by the worker and uploaded through
+   `POST /api/ai/conversations/:id/attachments`, the route the composer
+   calls, with the person's service token; the message that carries it
+   names it in `attachmentIds`, and the caption is the message's text. So
+   everything ADR-095, ADR-096 and ADR-097 decided holds unchanged: an
+   `Attachment` of the conversation, uploaded by the person, bound to their
+   message and deleted with the chat; the deployment's upload limit
+   (`attachments.maxUploadBytes`), the workspace's storage limit,
+   `ai.visionMaxImagesPerRun` per message, the chat's document types and
+   the 24 000 characters a message carries; the description, the screening
+   (only a clean own file keeps writing open) and the pixels for a model
+   that sees. The picture goes to exactly the models a browser picture goes
+   to, on the connection ADR-129 resolves for the run, because it is the
+   same run. A file is not marked `fetchedFromUrl`: the person sent it, the
+   server fetched nothing for them.
+2. **The type is read from the bytes.** The worker uploads as
+   `application/octet-stream`; the upload sniffs the magic bytes, and a text
+   file is judged by the name the person gave it, as for a file the browser
+   could not type. What Telegram says the type is, is never read.
+3. **Fetching stays in the worker and keeps the token.** `getFile`, then
+   the file from `/file/bot<token>/<path>`, under one deadline of 60 s and
+   streamed with a cap of 20 MB (`TELEGRAM_FILE_MAX_BYTES`, what the Bot API
+   hands a bot at all). A file Telegram already names as larger is refused
+   before anything is fetched, with a sentence pointing at the browser. The
+   path `getFile` answers must be relative and plain (`isSafeTelegramFilePath`),
+   so a self-hosted server in `--local` mode, which answers with a path on
+   its own disk, is not read. The client returns kinds (`too_large`,
+   `retry`, `refused` and a code), never an address, and the logger's value
+   scrubbing covers the file route like the method route (tested).
+4. **An album is one message.** Telegram posts each photo of an album
+   (`media_group_id`) as its own update. A photo of an album waits
+   (`WAITING`, `album`) until no photo of it is still unprocessed and
+   `CHANNEL_ALBUM_GATHER_MS` (1.5 s) passed since the newest arrived; a
+   delayed `drain` posts them together, and a text that arrives meanwhile
+   joins them. One run answers the album.
+5. **A file uploaded for a try that did not finish is used again.** The
+   row remembers its attachment (`attachmentId`), and a later post reuses
+   it while it is still unsent in that conversation, so a worker that stops
+   between upload and post leaves no second copy; one that is never sent is
+   collected by the daily sweep like any unsent chat file.
+6. **What is still refused.** A forward stays refused unread whatever it
+   carries (decision 7); a voice note, an audio file and a round video
+   (`voice`, `audio`, `video_note`) get a sentence that voice is coming; a
+   video, an animation, a sticker and the rest are refused. A file that
+   cannot go (too large, a type the chat does not read, the storage full,
+   more than a message carries, Telegram not handing it over) is named in a
+   sentence after the message is posted; a caption whose file did not come
+   is not posted alone.
+7. **A drawn picture goes back as a photo.** A run asked over the channel
+   that draws a picture into its chat (ADR-106) sends it after its words, as
+   part of the same idempotent delivery: the pictures are listed when the
+   answer is built (marked with that run, in its conversation, uploaded as
+   the person, at most four), and each is read again from the storage when
+   its turn comes. A JPEG or PNG goes as a photo, anything else as a file; a
+   picture Telegram refuses is left to the browser and the rest goes on. The
+   chat is the person's link at send time, as for every delivery; no tool
+   names a chat.
+
+The security lab plays all of it against the stand-in, which now serves
+`getFile` and the file route and records `sendPhoto` and `sendDocument`.

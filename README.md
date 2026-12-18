@@ -458,10 +458,12 @@ architecture decision behind it, so the details are one search away.
 - Telegram as a way into the chat (issue #211, ADR-134): a private chat linked
   with a ten-minute one-time code from Einstellungen → Telegram, whose
   messages become ordinary conversations with the built-in AI, visible and
-  continued in the browser; answers come back as plain text, a message sent
+  continued in the browser; answers come back formatted, a message sent
   while a run works waits for it, `/status`, `/cancel` and `/new` steer it,
-  and questions and approvals link to the browser. Text only: forwards,
-  pictures, voice notes and groups are refused
+  and questions and approvals link to the browser. Photos, albums and
+  documents up to 20 MB arrive as the chat's own attachments, exactly as
+  in the browser, and a picture the run draws comes back as a photo;
+  forwards, voice notes, videos and groups are refused
 - Telegram as a notification channel (ADR-135): a question waiting for you,
   and on request finished chats, reminders and the admins' operational
   notices, each a title and a link, chosen per occasion
@@ -738,9 +740,9 @@ Deliberately absent, while the architecture leaves room for each:
   bearer token or a named header (ADR-086, issue #196)
 - Jev acting on a search or a memory capture. Both are measured in shadow
   mode only, until real records say whether it is worth it (ADR-127)
-- approvals, voice notes, pictures and files over Telegram (phase C of
-  issue #211): a question or an approval is announced there and answered in
-  the browser (ADR-134, ADR-135)
+- approvals and voice notes over Telegram (phase C of issue #211): a
+  question or an approval is announced there and answered in the browser
+  (ADR-134, ADR-135), and a voice note gets a sentence that it is coming
 - legal values for the retention periods: the mechanism is there, every
   period defaults to "keep for ever" until the deployment's owner decides
   (issue #150)
