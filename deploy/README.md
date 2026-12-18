@@ -868,9 +868,14 @@ unseen (issue #192). Two things now carry the verdict to a person:
   `http://127.0.0.1:3211/api/me/notify` with the `notify`-only token
   `EXOCORTEX_HOST_NOTIFY_TOKEN`, and it reaches that token's owner on their
   devices and their linked Telegram chat, as far as "Nachrichten von
-  Agenten" is on there. When eXocortex does not answer, refuses, or answers
-  zero deliveries, the message goes through `hermes send` instead.
-  `CI_ALERT_VIA=hermes` in the unit skips eXocortex (the way back). The last
+  Agenten" is on there. The script then waits up to `CI_ALERT_WAIT` seconds
+  (60) for `GET /api/me/notify/<id>` to report a device or the chat `sent`.
+  When eXocortex does not answer, refuses, answers zero deliveries, or
+  reports nothing delivered within the wait, the message goes through
+  `hermes send` instead. Waiting because the watch speaks once per change and
+  never repeats itself; a message eXocortex delivers late arrives twice,
+  which is harmless. `CI_ALERT_VIA=hermes` in the unit skips eXocortex (the
+  way back). The last
   judged run sits in `~/.local/state/exocortex/ci-watch.last`; a message
   neither path could
   deliver is retried on the next tick. `journalctl -u exocortex-ci-watch`
@@ -1038,11 +1043,25 @@ fails unless the tables a restore needs come back populated:
 A failure in any unit triggers `exocortex-backup-alert@.service`, which sends the
 journal tail first through eXocortex (`deploy/notify-lib.sh`, the same
 `notify`-only token as the CI watch) and through `hermes send` when eXocortex
-does not answer or nobody listens (issue #211, ADR-135 addendum). A failed
-backup can mean a failing database; then the API refuses or times out within
-20 seconds and Hermes carries it, which is why this path could move.
+does not deliver it (issue #211, ADR-135 addendum). Delivered means reported
+`sent`: the script asks `GET /api/me/notify/<id>` every five seconds for up
+to `BACKUP_ALERT_WAIT` seconds (90), and only a device or the chat that has
+the message counts. Hermes takes over when eXocortex does not answer, refuses,
+nobody listens, every target gave up (an unlinked chat, Telegram refusing),
+or nothing arrived within the wait (the worker stopped). Only in the last case
+can the alert come twice, should eXocortex deliver it after all, and for a
+failed backup two messages are better than none. A failed backup can mean a
+failing database; then the API refuses or times out within 20 seconds and
+Hermes carries it, which is why this path could move. The unit ends the alarm
+after five minutes at most (`TimeoutStartSec`); it is installed by hand like
+the CI watch: `sudo cp deploy/systemd/exocortex-backup-alert@.service
+/etc/systemd/system/ && sudo systemctl daemon-reload`.
 `BACKUP_ALERT_VIA=hermes` skips eXocortex. `deploy/backup-alert.sh --test`
-sends a message marked as a test along the same path without a failed unit.
+sends a message marked as a test along the same path, waiting included,
+without a failed unit. `scripts/notify-lib.test.ts` (in `pnpm test:gates`)
+plays every branch against a stand-in API and a stand-in Hermes that sends
+nothing: sent, pending until the wait is over, failed, refused, nobody
+listening, the API gone.
 It reads the system journal through the `systemd-journal` group the unit adds
 (`SupplementaryGroups`), not through sudo, so it runs with `NoNewPrivileges`.
 The stack snapshot cannot: it reads root-only files of `/opt/automation-stack`

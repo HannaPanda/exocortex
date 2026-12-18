@@ -6,6 +6,7 @@
 #   bash deploy/ci-status.sh --alert   the same, and say so when the verdict changed
 #                                      since the last call: through eXocortex's
 #                                      POST /api/me/notify, Hermes as fallback
+#                                      when nothing is reported delivered
 #
 # The CI runs `build.sh --full-tests`, the deploy runs `build.sh` without it, so
 # the integration tests and the styleguide gate are only ever judged on GitHub.
@@ -109,13 +110,19 @@ fi
 # owner of the `notify`-only token in .env, on the channels they chose for
 # agent messages (their devices, their linked Telegram chat). The host is one
 # more client of the general route, nothing in the product knows about it.
-# When eXocortex does not answer or nobody listens, Hermes gets it below.
+# When eXocortex does not answer, nobody listens, or no device and no chat
+# reports the message `sent` within `CI_ALERT_WAIT` seconds (60 by default),
+# Hermes gets it below. Waiting because this watch speaks once per change and
+# never repeats itself: a red build whose message a stopped worker swallowed
+# would stay unheard, which is the very silence the watch exists to end. A
+# message that arrives late after all arrives twice, which is harmless here.
 # `CI_ALERT_VIA=hermes` skips the first step (the way back).
 delivered=0
 if [ "${CI_ALERT_VIA:-exocortex}" != "hermes" ]; then
   # shellcheck source=deploy/notify-lib.sh
   . deploy/notify-lib.sh
-  if printf '%s\n' "$body" | exocortex_notify "$subject" "" "ci-$BRANCH"; then
+  if printf '%s\n' "$body" \
+    | EXOCORTEX_NOTIFY_WAIT="${CI_ALERT_WAIT:-60}" exocortex_notify "$subject" "" "ci-$BRANCH"; then
     delivered=1
     echo "Alert delivered through eXocortex."
   else

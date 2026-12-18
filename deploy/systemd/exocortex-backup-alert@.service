@@ -8,6 +8,10 @@ User=johanna
 Group=johanna
 Environment=HOME=/home/johanna
 ExecStart=/var/www/exocortex/deploy/backup-alert.sh %i
+# Twenty seconds for eXocortex to take the alert, ninety waiting for it to be
+# reported delivered, then Hermes. Bounded, so an alarm that hangs is ended
+# rather than left running.
+TimeoutStartSec=5min
 StandardOutput=journal
 StandardError=journal
 SyslogIdentifier=exocortex-backup-alert

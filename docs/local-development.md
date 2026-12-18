@@ -212,6 +212,9 @@ pnpm test:unit        # everything that needs no infrastructure, on half the
                       # cores (EXOCORTEX_TEST_CPUS=all|<n>, scripts/run-tests.mjs)
 pnpm test:integration # *.integration.test.ts on a throwaway stack (needs Docker)
 pnpm test             # both halves
+pnpm test:gates       # the root suite, scripts/**/*.test.ts: the gates against
+                      # the repository, and the host's alert scripts
+                      # (scripts/notify-lib.test.ts) against a stand-in API
 pnpm test:e2e         # Playwright against a running deployment
 pnpm test:styleguide  # screenshots, axe and keyboard checks on /design-system
                       # (needs the web build and Docker; see below)

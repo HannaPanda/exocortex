@@ -18,9 +18,10 @@ ExecStart=/var/www/exocortex/deploy/ci-status.sh --alert
 # 1 is the answer "red", already delivered; 2 is "GitHub could not be asked",
 # which the next run retries. Neither is a broken unit.
 SuccessExitStatus=1 2
-# Up to two minutes asking GitHub, twenty seconds for eXocortex, and Hermes
-# after that when it has to.
-TimeoutStartSec=5min
+# Up to two minutes asking GitHub, twenty seconds for eXocortex and a minute
+# waiting for it to report the message delivered, and Hermes after that when
+# it has to.
+TimeoutStartSec=6min
 StandardOutput=journal
 StandardError=journal
 SyslogIdentifier=exocortex-ci-watch

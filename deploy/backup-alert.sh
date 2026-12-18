@@ -8,9 +8,15 @@
 #
 # First through eXocortex (issue #211, ADR-135 addendum): a message to the
 # owner of the `notify`-only token in .env, on their own channels (devices,
-# linked Telegram chat). When eXocortex does not answer or nobody listens,
-# Hermes sends it, as it always did. A failed backup can mean a failing
-# database, and then the first path fails fast and the second carries it.
+# linked Telegram chat). It counts as delivered only once eXocortex reports a
+# device or the chat as `sent` (`GET /api/me/notify/<id>`, asked every five
+# seconds for up to `BACKUP_ALERT_WAIT` seconds, 90 by default). Otherwise
+# Hermes sends it, as it always did: when eXocortex does not answer, nobody
+# listens, every target gave up, or nothing arrived in time (a stopped
+# worker, Telegram refusing). Only in that last case can the alert arrive
+# twice, if eXocortex delivers it after all; for a failed backup two messages
+# are better than none. A failed backup can mean a failing database, and
+# then the first path fails fast and the second carries it.
 # `BACKUP_ALERT_VIA=hermes` skips the first step (the way back).
 #
 # Wired in as OnFailure= so it fires for a crashed run, a timeout and a
@@ -45,17 +51,23 @@ $lines"
 if [ "${BACKUP_ALERT_VIA:-exocortex}" != "hermes" ]; then
   # shellcheck source=deploy/notify-lib.sh
   . deploy/notify-lib.sh
-  if printf '%s\n' "$body" | exocortex_notify "$subject" "" "backup-$unit"; then
-    echo "Alert for $unit delivered through eXocortex."
-    exit 0
-  fi
-  echo "eXocortex did not take the alert for $unit; falling back to Hermes." >&2
+  printf '%s\n' "$body" \
+    | EXOCORTEX_NOTIFY_WAIT="${BACKUP_ALERT_WAIT:-90}" exocortex_notify "$subject" "" "backup-$unit"
+  case $? in
+    0)
+      echo "Alert for $unit delivered through eXocortex."
+      exit 0
+      ;;
+    2) echo "eXocortex took the alert for $unit but reported no delivery; falling back to Hermes." >&2 ;;
+    *) echo "eXocortex did not take the alert for $unit; falling back to Hermes." >&2 ;;
+  esac
 fi
 
 out="$(mktemp -t backup-alert-XXXXXX)"
 # --to is mandatory. Without it hermes prints its usage and sends nothing, and
 # it still exits 0 while doing so, so the alarm fails without a trace.
-/home/johanna/.local/bin/hermes send \
+# BACKUP_ALERT_HERMES is for the script's own test, which must not send.
+"${BACKUP_ALERT_HERMES:-/home/johanna/.local/bin/hermes}" send \
   --to telegram \
   --subject "$subject" \
   "$body" > "$out" 2>&1 || true
