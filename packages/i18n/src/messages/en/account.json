@@ -72,7 +72,7 @@
       },
       "notify": {
         "label": "Only messages to me",
-        "hint": "Can send you a message to your own channels—meaning your devices and your Telegram chat—and nothing else: no reading, no changes, no MCP. Intended for scripts, such as a backup watchdog or CI."
+        "hint": "Can send you a message to your own channels—to your devices and your Telegram chat—and check whether it arrived. Nothing else: cannot read, cannot change, no MCP. Intended for scripts, such as a backup watchdog or CI."
       }
     },
     "expiryLabel": "Expiration",

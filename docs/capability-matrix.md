@@ -20,7 +20,7 @@ counts for nothing here, and the gate goes red until it is rendered or
 deleted. It used to count, which is how a project build history and two
 reorder routes shipped with no way to them in the browser.
 
-391 routes are reachable from at least one client; 230 from all three.
+392 routes are reachable from at least one client; 230 from all three.
 
 | Route | UI | AI | MCP | Tools |
 | --- | :-: | :-: | :-: | --- |
@@ -145,6 +145,7 @@ reorder routes shipped with no way to them in the browser.
 | `GET /api/me/knowledge-map-appearance` | ✓ | ✓ | ✓ | `exo_knowledge_map_appearance` |
 | `GET /api/me/messages/recipients` | ✓ | ✓ | ✓ | `exo_member_message_recipients` |
 | `GET /api/me/notification-preferences` | ✓ | ✓ | ✓ | `exo_notification_preferences` |
+| `GET /api/me/notify/:x` | · | ✓ | ✓ | `exo_push_send_status` |
 | `GET /api/me/outgoing-shares` | ✓ | ✓ | ✓ | `exo_share_mine` |
 | `GET /api/me/preferences` | ✓ | ✓ | ✓ | `exo_me_preferences` |
 | `GET /api/me/push/devices` | ✓ | ✓ | ✓ | `exo_push_devices` |

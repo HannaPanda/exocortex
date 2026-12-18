@@ -6,6 +6,7 @@ import {
   pushNotificationKindSchema,
   selfNoticeRequestSchema,
   selfNoticeResponseSchema,
+  selfNoticeStatusResponseSchema,
 } from '@exocortex/contracts';
 
 import { type AnyToolDefinition, defineTool } from '../tool.js';
@@ -160,7 +161,8 @@ export const pushSendTool: AnyToolDefinition = defineTool({
     'sich aus Bescheid gibt, wenn gerade niemand hinschaut: ein langer Lauf ist fertig, etwas ' +
     'ist schiefgegangen, eine Frage blockiert. Nur an dich, nie an jemand anderen; höchstens ' +
     '30 Nachrichten je Stunde und Zugang. Die Antwort zählt je Kanal, wohin es ging; null ' +
-    'überall heißt, dass niemand zuhört.',
+    'überall heißt, dass niemand zuhört. Ob sie wirklich angekommen ist, sagt danach ' +
+    'exo_push_send_status mit der id aus der Antwort.',
   inputSchema: selfNoticeRequestSchema,
   surfaces: ['mcp', 'ai'],
   domain: 'notifications',
@@ -185,7 +187,48 @@ export const pushSendTool: AnyToolDefinition = defineTool({
     const parts: string[] = [];
     if (result.channels.PUSH > 0) parts.push(`${result.channels.PUSH} Gerät(e)`);
     if (result.channels.TELEGRAM > 0) parts.push('Telegram');
-    return { text: `Unterwegs an ${parts.join(' und ')}.`, data: result };
+    return {
+      text:
+        `Unterwegs an ${parts.join(' und ')} (id ${result.id}). Ob sie angekommen ist, sagt ` +
+        'exo_push_send_status.',
+      data: result,
+    };
+  },
+});
+
+/**
+ * Whether a message to oneself arrived (issue #211): the read half of
+ * `exo_push_send`, since counting what was set off says nothing about what
+ * got there. Per device and chat, and as a whole.
+ */
+export const pushSendStatusTool: AnyToolDefinition = defineTool({
+  name: 'exo_push_send_status',
+  description:
+    'Sagt, ob eine Nachricht aus exo_push_send angekommen ist: je Gerät und für den ' +
+    'Telegram-Chat pending (unterwegs), sent (zugestellt), failed (aufgegeben) oder dropped ' +
+    '(Ziel weg, etwa ein abgemeldetes Gerät, oder zu spät), mit einem Fehlercode. Dazu der ' +
+    'Gesamtzustand: sent, sobald ein Ziel sie hat; pending, solange noch etwas unterwegs ist; ' +
+    'failed, wenn nichts ankam und nichts mehr kommt. settled sagt, ob sich die Antwort noch ' +
+    'ändern kann. Nur für eigene Nachrichten und etwa einen Tag lang.',
+  inputSchema: z.object({ id: idSchema.describe('Die id aus der Antwort von exo_push_send.') }),
+  surfaces: ['mcp', 'ai'],
+  domain: 'notifications',
+  mutating: false,
+  async execute(client, input) {
+    const result = await client.request({
+      method: 'GET',
+      path: `/api/me/notify/${encodeURIComponent(input.id)}`,
+      responseSchema: selfNoticeStatusResponseSchema,
+    });
+    const { counts } = result;
+    const tally = `${counts.sent} zugestellt, ${counts.pending} unterwegs, ${counts.failed} aufgegeben, ${counts.dropped} ausgelassen`;
+    const head =
+      result.status === 'sent'
+        ? 'Angekommen.'
+        : result.status === 'pending'
+          ? 'Noch unterwegs.'
+          : `Nirgends angekommen (${result.error ?? 'undelivered'}).`;
+    return { text: `${head} ${tally}.`, data: result };
   },
 });
 
@@ -194,4 +237,5 @@ export const PUSH_TOOLS: readonly AnyToolDefinition[] = [
   pushDeviceUpdateTool,
   pushDeviceRemoveTool,
   pushSendTool,
+  pushSendStatusTool,
 ];

@@ -72,7 +72,7 @@
       },
       "notify": {
         "label": "Nur Nachrichten an mich",
-        "hint": "Darf dir eine Nachricht auf deine eigenen Kanäle schicken, also auf deine Geräte und in deinen Telegram-Chat, und sonst nichts: nichts lesen, nichts ändern, kein MCP. Gedacht für Skripte, etwa einen Wächter für Backups oder die CI."
+        "hint": "Darf dir eine Nachricht auf deine eigenen Kanäle schicken, also auf deine Geräte und in deinen Telegram-Chat, und nachsehen, ob sie angekommen ist. Sonst nichts: nichts lesen, nichts ändern, kein MCP. Gedacht für Skripte, etwa einen Wächter für Backups oder die CI."
       }
     },
     "expiryLabel": "Gültigkeit",

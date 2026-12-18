@@ -72,7 +72,7 @@
       },
       "notify": {
         "label": "Solo mensajes para mí",
-        "hint": "Puede enviarte un mensaje a tus propios canales, es decir, a tus dispositivos y a tu chat de Telegram, y nada más: no puede leer nada, no puede modificar nada, sin MCP. Pensado para scripts, como un monitor de copias de seguridad o de la CI."
+        "hint": "Puede enviarte un mensaje a tus propios canales, es decir, a tus dispositivos y a tu chat de Telegram, y comprobar si ha llegado. Nada más: no puede leer ni modificar nada, y no tiene acceso a MCP. Pensado para scripts, como un monitor de copias de seguridad o de la CI."
       }
     },
     "expiryLabel": "Validez",

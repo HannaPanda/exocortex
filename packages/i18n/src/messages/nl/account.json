@@ -72,7 +72,7 @@
       },
       "notify": {
         "label": "Alleen berichten aan mij",
-        "hint": "Mag je een bericht sturen via je eigen kanalen, dus naar je apparaten en naar je Telegram-chat, en verder niets: niets lezen, niets wijzigen, geen MCP. Bedoeld voor scripts, zoals een monitor voor back-ups of de CI."
+        "hint": "Mag je een bericht sturen naar je eigen kanalen, dus naar je apparaten en je Telegram-chat, en controleren of het is aangekomen. Verder niets: niets lezen, niets wijzigen, geen MCP. Bedoeld voor scripts, zoals een monitor voor back-ups of de CI."
       }
     },
     "expiryLabel": "Geldigheid",

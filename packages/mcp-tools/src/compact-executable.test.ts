@@ -165,6 +165,8 @@ const PINNED = [
   'exo_project_update',
   'exo_push_device_update',
   'exo_push_devices',
+  // A read of one's own message; sending it stays withheld (issue #211).
+  'exo_push_send_status',
   'exo_render_artifact',
   'exo_render_cancel',
   'exo_render_jobs',

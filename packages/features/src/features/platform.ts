@@ -86,7 +86,7 @@ export const PLATFORM_FEATURES: readonly RegisteredFeature[] = [
     since: '2026-12-18',
     references: ['#211', '#30', 'ADR-135', 'ADR-048'],
     ui: { path: '/arbeitsbereich?einstellungen=connections' },
-    tools: ['exo_push_send'],
+    tools: ['exo_push_send', 'exo_push_send_status'],
   }),
   defineFeature({
     id: 'benachrichtigungen-einstellen',

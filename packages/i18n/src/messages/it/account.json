@@ -72,7 +72,7 @@
       },
       "notify": {
         "label": "Solo messaggi a me",
-        "hint": "Può inviarti un messaggio sui tuoi canali (sui tuoi dispositivi e nella tua chat Telegram) e nient’altro: non può leggere nulla, non può modificare nulla, nessun MCP. Pensato per gli script, come un monitor per i backup o la CI."
+        "hint": "Può inviarti un messaggio sui tuoi canali personali, ossia sui tuoi dispositivi e nella tua chat Telegram, e verificare se è arrivato. Nient’altro: non può leggere nulla, non può modificare nulla, nessun accesso a MCP. Ideale per gli script, come un monitor per i backup o la CI."
       }
     },
     "expiryLabel": "Validità",

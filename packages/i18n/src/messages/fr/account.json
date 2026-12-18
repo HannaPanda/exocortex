@@ -72,7 +72,7 @@
       },
       "notify": {
         "label": "Uniquement les messages pour moi",
-        "hint": "Peut t’envoyer un message sur tes propres canaux (tes appareils et ton chat Telegram), et rien d’autre : aucune lecture, aucune modification, aucun MCP. Conçu pour les scripts, par exemple une surveillance de sauvegardes ou la CI."
+        "hint": "Peut t’envoyer un message sur tes propres canaux, c’est-à-dire sur tes appareils et dans ton tchat Telegram, et vérifier s’il est bien arrivé. Rien d’autre : rien lire, rien modifier, pas de MCP. Conçu pour des scripts, par exemple un outil de surveillance pour les sauvegardes ou la CI."
       }
     },
     "expiryLabel": "Validité",

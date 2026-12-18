@@ -72,7 +72,7 @@
       },
       "notify": {
         "label": "Tylko wiadomości do mnie",
-        "hint": "Może wysyłać ci wiadomości na twoje własne kanały, czyli na twoje urządzenia i na twój czat w Telegramie, i nic poza tym: niczego nie czyta, niczego nie zmienia, brak MCP. Przeznaczone dla skryptów, na przykład monitora kopii zapasowych lub CI."
+        "hint": "Może wysyłać ci wiadomości na twoje własne kanały, czyli na twoje urządzenia i na twój czat Telegrama, oraz sprawdzać, czy dotarły. Poza tym nic: żadnego czytania, żadnych zmian, bez MCP. Przeznaczone dla skryptów, np. monitora kopii zapasowych lub CI."
       }
     },
     "expiryLabel": "Ważność",
