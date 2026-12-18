@@ -156,7 +156,7 @@ services:
   minio:
     <<: *hardened
     # SILO, the maintained MinIO fork, as in docker-compose.yml.
-    image: pgsty/silo:RELEASE.2026-11-12T00-00-00Z
+    image: pgsty/silo:RELEASE.2026-12-16T00-00-00Z
     container_name: exocortex-lab-minio
     command: [server, /data]
     environment:
@@ -174,7 +174,7 @@ services:
 
   minio-init:
     <<: *hardened
-    image: pgsty/silo:RELEASE.2026-11-12T00-00-00Z
+    image: pgsty/silo:RELEASE.2026-12-16T00-00-00Z
     container_name: exocortex-lab-minio-init
     depends_on:
       minio: { condition: service_healthy }

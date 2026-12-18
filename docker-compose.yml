@@ -52,7 +52,7 @@ services:
     # fixes. It reads the existing data directory as is, accepts the same
     # `server` command and MINIO_* variables, and ships `mc` for the
     # healthcheck. The service keeps its name so nothing else has to change.
-    image: pgsty/silo:RELEASE.2026-11-12T00-00-00Z
+    image: pgsty/silo:RELEASE.2026-12-16T00-00-00Z
     container_name: exocortex-minio
     restart: unless-stopped
     command: ['server', '/data', '--console-address', ':9001']
@@ -77,7 +77,7 @@ services:
   minio-init:
     # Same image as the server: it carries `mc`, and minio/mc is no longer
     # published either.
-    image: pgsty/silo:RELEASE.2026-11-12T00-00-00Z
+    image: pgsty/silo:RELEASE.2026-12-16T00-00-00Z
     container_name: exocortex-minio-init
     depends_on:
       minio:
@@ -100,7 +100,7 @@ services:
     # there is no runtime download and no model volume to keep warm. It is also
     # ~7.7 GB on disk, which is why it stays optional: without DOCLING_BASE_URL
     # the worker simply never builds the extractor.
-    image: ghcr.io/docling-project/docling-serve-cpu:v1.29.0
+    image: ghcr.io/docling-project/docling-serve-cpu:v1.43.0
     container_name: exocortex-docling
     restart: unless-stopped
     ports:
@@ -138,7 +138,7 @@ services:
     # to a company that gets to keep them. The honest cost is that SearXNG
     # scrapes the engines itself, and a datacentre IP gets throttled by some of
     # them -- so a dead engine here is expected maintenance, not a broken build.
-    image: searxng/searxng:2026.9.18-74ffd0115
+    image: searxng/searxng:2026.12.16-8394d4f5b
     container_name: exocortex-searxng
     restart: unless-stopped
     environment:
@@ -201,7 +201,7 @@ services:
     pids_limit: 512
 
   mailpit:
-    image: axllent/mailpit:v1.27
+    image: axllent/mailpit:v1.35.1
     container_name: exocortex-mailpit
     restart: unless-stopped
     environment:

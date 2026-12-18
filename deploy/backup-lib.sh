@@ -43,7 +43,7 @@ backup_env_value() {
 backup_mc_image() {
   local image
   image="$(sed -n 's/^ *image: *\(pgsty\/silo:[^ ]*\).*/\1/p' "$REPO_ROOT/docker-compose.yml" | head -n 1)"
-  printf '%s\n' "${BACKUP_MC_IMAGE:-${image:-pgsty/silo:RELEASE.2026-11-12T00-00-00Z}}"
+  printf '%s\n' "${BACKUP_MC_IMAGE:-${image:-pgsty/silo:RELEASE.2026-12-16T00-00-00Z}}"
 }
 
 # Percent-encodes stdin for the userinfo part of a URL. Read from stdin, never
