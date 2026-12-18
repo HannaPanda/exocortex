@@ -231,12 +231,25 @@ export function inlineMarkdownToTelegramHtml(text: string): string {
 
 const FENCE = /^ {0,3}(`{3,}|~{3,})\s*([^\s`]*)[^`]*$/;
 const HEADING = /^ {0,3}(#{1,6})\s+(.*?)(?:\s+#+)?\s*$/;
-const RULE = /^ {0,3}([-*_])(?:\s*\1){2,}\s*$/;
 const BULLET = /^(\s*)[-*+]\s+(.*)$/;
 const NUMBERED = /^(\s*)(\d{1,9})[.)]\s+(.*)$/;
 const QUOTE = /^ {0,3}>\s?(.*)$/;
-const TABLE_RULE = /^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$/;
 const LANGUAGE = /^[A-Za-z0-9_+#.-]{1,32}$/;
+
+/** `---`, `***`, `_ _ _`: three or more of one marker and nothing else. */
+function isRule(line: string): boolean {
+  if (!/^ {0,3}[-*_]/.test(line)) return false;
+  const compact = line.replace(/\s/g, '');
+  return compact.length >= 3 && compact.split('').every((character) => character === compact[0]);
+}
+
+/** The line under a table's header: cells of at least three dashes, optionally aligned. */
+function isTableRule(line: string): boolean {
+  const compact = line.replace(/\s/g, '');
+  if (!compact.includes('|') || !compact.includes('-')) return false;
+  const cells = compact.replace(/^\|/, '').replace(/\|$/, '').split('|');
+  return cells.every((cell) => /^:?-{3,}:?$/.test(cell));
+}
 
 function indentOf(spaces: string): string {
   const level = Math.min(4, Math.floor(spaces.replace(/\t/g, '  ').length / 2));
@@ -294,14 +307,14 @@ function readQuote(lines: readonly string[], index: number): { html: string; nex
 function renderLine(line: string): string | null {
   const heading = HEADING.exec(line);
   if (heading !== null) return `<b>${inlineMarkdownToTelegramHtml(heading[2] ?? '')}</b>`;
-  if (RULE.test(line)) return '———';
+  if (isRule(line)) return '———';
   const bullet = BULLET.exec(line);
   if (bullet !== null) return `${indentOf(bullet[1] ?? '')}• ${listItem(bullet[2] ?? '')}`;
   const numbered = NUMBERED.exec(line);
   if (numbered !== null) {
     return `${indentOf(numbered[1] ?? '')}${numbered[2]}. ${listItem(numbered[3] ?? '')}`;
   }
-  if (TABLE_RULE.test(line) && line.includes('-') && line.includes('|')) return null;
+  if (isTableRule(line)) return null;
   return inlineMarkdownToTelegramHtml(line.trimEnd());
 }
 

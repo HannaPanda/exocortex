@@ -244,6 +244,18 @@
       "reviewed": "2026-12-17"
     },
     {
+      "rule": "html-in-template-string",
+      "path": "apps/worker/src/channels/notices.ts",
+      "reason": "A notice in Telegram's HTML subset (ADR-135): the tags are this file's own, and every interpolated value passes escapeTelegramHtml first.",
+      "reviewed": "2026-12-18"
+    },
+    {
+      "rule": "html-in-template-string",
+      "path": "apps/worker/src/channels/telegram-html.ts",
+      "reason": "The Markdown-to-Telegram-HTML writer (ADR-135): every tag is written by this module around text that passed escapeTelegramHtml or escapeAttribute, a link only for an http, https, mailto or tg target, and the result goes to Telegram's parser, never to a browser.",
+      "reviewed": "2026-12-18"
+    },
+    {
       "rule": "exo-server-fetch-dynamic-url",
       "path": "apps/worker/src/channels/telegram-api.ts",
       "reason": "The address is the fixed Bot API origin in this file plus the bot token from the validated environment and a literal method name; no message or request chooses the host.",
