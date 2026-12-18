@@ -42,6 +42,13 @@
       "reviewed": "2026-12-17"
     },
     {
+      "rule": "exo-public-route",
+      "path": "apps/api/src/channels/telegram-webhook.controller.ts",
+      "line": "async receive(",
+      "reason": "Public on purpose: Telegram's webhook (ADR-134). Telegram holds no session; the secret it sends back is compared in constant time before anything is read, the body is capped before parsing, and without a configured secret the route answers 404.",
+      "reviewed": "2026-12-18"
+    },
+    {
       "rule": "exo-server-fetch-dynamic-url",
       "path": "apps/api/src/documents/collaboration-bridge.service.ts",
       "reason": "The address is COLLABORATION_INTERNAL_URL from the validated environment plus a path built from a document id; no request chooses the host.",
@@ -235,6 +242,12 @@
       "path": "apps/web/src/lib/env.ts",
       "reason": "A validation message and check that accept ws:// for local development; the deployment's value is wss:// behind nginx.",
       "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "exo-server-fetch-dynamic-url",
+      "path": "apps/worker/src/channels/telegram-api.ts",
+      "reason": "The address is the fixed Bot API origin in this file plus the bot token from the validated environment and a literal method name; no message or request chooses the host.",
+      "reviewed": "2026-12-18"
     },
     {
       "rule": "unsafe-dynamic-method",
