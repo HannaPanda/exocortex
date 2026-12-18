@@ -14,7 +14,9 @@ import {
 } from './static-policy.mjs';
 
 const lab = fileURLToPath(new URL('..', import.meta.url));
-const today = '2026-12-17';
+// A fixed day, so the expiry checks stay deterministic; it has to be at least
+// the newest `reviewed` date in the committed lists (issue #211 moved it).
+const today = '2026-12-18';
 
 const semgrepFinding = (overrides: Record<string, unknown> = {}) => ({
   rule: 'exo-public-route',
