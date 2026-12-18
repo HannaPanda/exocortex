@@ -1419,6 +1419,22 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   and writes `reports/release/`; it is `releasable` only green, on a clean
   tree, with that commit's artefacts. The multi-tenant launch needs that and
   a documented approval (`docs/security-launch-checklist.md`).
+- ADR-134: a messenger is a way into the ordinary chat, not an agent. A
+  channel message becomes a message in one of the person's own
+  conversations, posted by the worker through the browser's route as the
+  person, so every run policy applies unchanged; `ChannelKind` and the
+  `channel_*` tables are generic, Telegram is the first adapter. Identity is
+  the channel's user id, confirmed once by a ten-minute one-time code the
+  person made signed in (hash stored, claimed by deleting it), never a
+  display name; only private chats, a stranger hears how linking works and
+  nothing else. The webhook checks its own secret (not derived from the
+  token, which only the worker holds) in constant time, caps the body,
+  stores the update under a unique id and answers 200; the worker matches,
+  holds a message behind an open run and posts what waited when it ends. A
+  delivery names a person and reads their chat and the run's answer when it
+  is sent, plain text, numbered parts, `retry_after` honoured. Forwards and
+  media are refused, questions and approvals stay in the browser, no tool
+  writes to a chat, and a run cannot change a link (`channel_from_run`).
   Full list: `docs/adr/`.
 
 ## How to extend the system

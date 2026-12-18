@@ -325,6 +325,37 @@ overwrites the `.env` value. Only the worker is restarted, because it is the
 only process that reads these; bouncing the API or collaboration server would
 drop live editing sessions for nothing.
 
+### The Telegram channel
+
+A Telegram bot as a way into the chat (issue #211, ADR-134). Three lines in
+`.env`, none of them in Infisical yet:
+
+| Variable                  | Read by    | What it is                                                                                         |
+| ------------------------- | ---------- | -------------------------------------------------------------------------------------------------- |
+| `TELEGRAM_BOT_TOKEN`      | the worker | The bot's token from @BotFather. The only process that sends; the API never reads it.              |
+| `TELEGRAM_WEBHOOK_SECRET` | the API    | What Telegram sends back in `X-Telegram-Bot-Api-Secret-Token`. Generated once, not from the token. |
+| `TELEGRAM_BOT_USERNAME`   | the API    | The bot's user name, only for the `t.me` link on the pairing screen.                               |
+
+Empty means off: the webhook answers 404, nothing can be linked, and every
+delivery ends as `channel_unconfigured`. The webhook is
+`POST /api/channels/telegram/webhook` on the public vhost, which has no basic
+auth and needs no route of its own; the API caps its body at 64 KiB and
+throttles it per address. The worker reaches `api.telegram.org` the same
+way it reaches OpenRouter.
+
+After a deploy that changed the address or the secret, tell Telegram:
+
+```bash
+node scripts/telegram-webhook.mjs set    # setWebhook: private messages only, pending updates dropped
+node scripts/telegram-webhook.mjs info   # url, pending_update_count, last error; never the token
+```
+
+The Bot API carries the token in its request path, so never paste a request
+address anywhere; the script and the worker print none, and the logger cuts
+token-shaped values out of every line (`scrubSecretValues`). Rotating the
+token means a new token in `.env`, a worker restart and `set` again; rotating
+the secret means a new secret, an API restart and `set` again.
+
 ## Deploying a change
 
 ```bash

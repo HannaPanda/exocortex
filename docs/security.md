@@ -575,6 +575,39 @@ somebody else's server (issue #196,
   flag is read per call, and a changed address clears it. A failure of ours
   is a closed code, never the server's words.
 
+## Messenger channels (Telegram)
+
+Issue #211, ADR-134. A linked Telegram chat can start ordinary runs as its
+person, so the link is treated like a credential:
+
+- **Who may write.** Only a private chat whose Telegram user id was linked by
+  a one-time code the person made while signed in (ten minutes, stored as a
+  hash, claimed by deleting the row in the transaction that writes the link).
+  A display name is never read. Five wrong codes from one sender in an hour
+  end the pairing for that sender. A group, a channel or any other chat gets
+  no answer; a stranger gets one sentence on how linking works, the same for
+  everybody, at most hourly, and is recorded in `channel_event`.
+- **The webhook.** Public, recognised by its own secret
+  (`TELEGRAM_WEBHOOK_SECRET`, compared in constant time), body capped at
+  64 KiB before parsing, throttled per address, deduplicated by Telegram's
+  update id, and off (404) without the secret. The API never holds the bot
+  token.
+- **No widening.** A message is posted through the browser's own route as the
+  person; the workspace is the one the person chose or the first of their
+  list, never one a message names. Forwards are refused unread and quotes are
+  never read, so no foreign text enters a prompt through the channel. No tool
+  writes to a chat, approvals stay in the browser, and a run cannot make a
+  code, move or remove a link (`channel_from_run`).
+- **Stopping.** Unlinking, or a locked account, stops new runs at once and
+  drops everything still on its way: a delivery reads the chat from the link
+  when it sends.
+- **The token.** The Bot API carries it in the request path. The worker's
+  client never lets a URL into an error, and the logger cuts token-shaped
+  values out of messages, error messages, stacks and causes
+  (`scrubSecretValues` in `packages/logger/src/redaction.ts`).
+- **What leaves.** Telegram sees what the person writes and every answer, in
+  plain text; the settings say so.
+
 ## The MCP endpoint and its OAuth server
 
 `POST /api/mcp` ([ADR-018](adr/ADR-018-remote-mcp-over-http.md)) is the one

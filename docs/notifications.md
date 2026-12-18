@@ -8,6 +8,13 @@ collects. The two transports have their own documents: `docs/mail.md` for how
 a mail is built and sent, and ADR-048 for how a device is subscribed and
 encrypted to.
 
+A linked Telegram chat (issue #211, ADR-134) is not a channel in this sense
+yet: it is a way into the chat, and it receives the answers to what was asked
+there and nothing else. No occasion in the catalogue reaches it, so no
+preference here is about it. Making it a `NotificationChannel` is a pair in
+the table below like any other, with the delivery job of ADR-134 as its
+sender.
+
 ## The two axes
 
 An **occasion** is what happened: `SHARE`, `COMMENT`, `CALENDAR`, `AGENT`,

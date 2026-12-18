@@ -1,0 +1,151 @@
+# ADR-134: A messenger is a way into the ordinary chat
+
+Status: accepted
+Date: 2026-12-18
+Issue: #211 (slice A of three)
+Builds on ADR-014, ADR-030, ADR-048, ADR-064, ADR-070, ADR-103, ADR-108,
+ADR-121.
+
+## Context
+
+eXocortex should be reachable without an open browser, first through
+Telegram, as the first step of replacing Hermes (#42). The obvious shortcut
+is a Telegram bot with its own little agent loop. That would be a second
+agent beside the built-in AI, with its own memory, its own permission checks
+and its own way of being wrong, and every policy this repository has written
+down (foreign text, write modes, granted subtrees, a chat's run belonging to
+the person who asked) would have to be built a second time and kept in step.
+
+A messenger is also an outside party: its user ids and chat ids are not
+accounts, its display names are whatever somebody typed, and its webhook is a
+public address anybody can post to.
+
+## Decision
+
+1. **A channel is a way into the chat, not an agent.** A message that
+   arrives on a channel becomes a message in one of the person's own
+   `ai_conversation`s and starts an ordinary `AiRun`, posted by the worker
+   through `POST /api/ai/conversations/:id/messages` as the person, with a
+   service token (ADR-014). Write modes, the foreign-text lock, granted
+   subtrees and the requester-only run (ADR-030, ADR-070, ADR-108, ADR-121)
+   apply because it is the same route the browser calls; nothing about the
+   channel can widen them. The conversation is an ordinary one: it is listed
+   under Chats and can be continued in the browser. The contract is generic
+   (`ChannelKind`, `channel_*` tables, `channel-inbound` and
+   `channel-delivery` queues); Telegram is its first adapter.
+
+2. **Identity is the channel's user id, confirmed once by a code.** A
+   signed-in person makes a one-time pairing code (8 characters of
+   Crockford's base 32, ten minutes, one per person at a time, ten per hour;
+   only its SHA-256 is stored) and sends it to the bot in a private chat
+   (`/start CODE`). Redeeming deletes the code row inside the transaction
+   that writes the link, so a code links once. The link stores Telegram's
+   `from.id` and `chat.id`, never a display name. One link per person and
+   channel, one person per Telegram account; linking again replaces the old
+   chat. Five wrong codes from one sender in an hour stop the pairing for that
+   sender. Groups, channels and any chat that is not the sender's own private
+   chat get no answer at all. A sender without a link is told how linking
+   works, at most once an hour, in a sentence that is the same for everybody
+   and names no account or workspace.
+
+3. **The webhook only stores.** `POST /api/channels/telegram/webhook` is
+   public and recognises Telegram by `X-Telegram-Bot-Api-Secret-Token`,
+   compared in constant time (both sides hashed first). A body is capped at
+   64 KiB before it is read (`http-app.ts`), the route is throttled per
+   address, and a chat over 20 messages a minute has the rest stored unread.
+   The update is written to `channel_inbound_update` under a unique
+   `(channel, updateId)`, so a redelivered update changes nothing, then
+   queued, and the call answers 200 at once. Without
+   `TELEGRAM_WEBHOOK_SECRET` the route answers 404.
+
+4. **The webhook secret is its own value, not derived from the token.** The
+   API reads only the secret; the bot token is the worker's alone, because
+   only the worker sends (the reasoning of ADR-048). A secret derived from
+   the token would make the API hold the token after all, and would tie the
+   two rotations together. `scripts/telegram-webhook.mjs set` hands the
+   secret to Telegram.
+
+5. **One conversation per link takes one thing at a time.** A link points at
+   its current conversation; `/new` forgets it, and a different workspace
+   starts a new one. A message that arrives while a run of that
+   conversation is open is stored as `WAITING`, the person is told once, and
+   everything that waited is posted as one message when the run ends (the
+   run's end queues a `drain`; `sweep-channels` is the net). A message is
+   marked `PROCESSING` before it is handed to the API, so a worker that
+   stops inside the call leaves a row the sweep can settle from the
+   conversation (a run started after it means it arrived) instead of posting
+   it twice. Both queues run at concurrency one.
+
+6. **The workspace is the person's, never the message's.** New
+   conversations go to the workspace chosen in the settings while the person
+   is still a member of it, otherwise to the first of their own list, never
+   a memory workspace. Nothing a message says names a workspace.
+
+7. **Only the person's own words go in.** A forwarded message is foreign
+   text (ADR-030) and is refused with a short sentence, its words never
+   stored; a quote or the message a reply refers to is never read; a photo,
+   a voice note or a file is refused politely (later slices). So no foreign
+   text reaches the prompt through the channel in this slice, and the run
+   starts as it would in the browser.
+
+8. **A delivery names a person, and the chat is read when it is sent.**
+   `channel_delivery` holds an idempotency key (`run-<runId>`,
+   `update-<rowId>-reply`), and a check constraint makes it name either an
+   account or, only for the neutral answer to a sender without a link, the
+   chat that just wrote. A delivery to a person reads the chat from their
+   link at send time, so unlinking or a locked account stops everything
+   still on its way (`DROPPED`). A run's answer is read from the run at send
+   time and only if the run is the person's own; no workspace text waits in
+   Redis or in the delivery row. Plain text, no `parse_mode`: nothing can be
+   read as markup, so nothing needs escaping. Long answers become at most
+   eight numbered parts of under 4096 characters, and the rest is a link.
+   Retries are the row's: Telegram's `retry_after` after a 429, a doubling
+   backoff for 5xx and network errors, six attempts, and a continuation from
+   the first part not yet sent. A refusal (403, 400) is final.
+
+9. **Questions and approvals stay in the browser.** A failed run and an open
+   question or approval of the run (ADR-103, ADR-119) are a short sentence
+   with a link to the conversation. Nothing is approved over Telegram, and
+   there is no agent tool that writes to a chat: the channel answers only
+   the chat that wrote.
+
+10. **The link is the person's.** `GET`, `PATCH`, `DELETE
+/api/me/channels/telegram` and `POST .../pairing-code` answer about the
+    caller alone and never with a Telegram id. Making a code, choosing the
+    workspace and unlinking are refused from a run's service token
+    (`channel_from_run`) and kept off the built-in AI's surface
+    (`SURFACE_EXEMPT`); a person does them in the browser or with their own
+    token over MCP. Locking an account (`lockAccountCredentials`) deletes its
+    links like its tokens.
+
+11. **The audit trail is ids and counts.** `channel_event` records a code
+    issued, a link made or removed (and by whom: the person or the account
+    lock), a sender refused and a code refused; refusals of one sender in an
+    hour are one row with a count. It is per account rather than in
+    `audit_log`, which needs a workspace, and a refused sender has none.
+
+12. **The token never reaches a log.** The Bot API carries the token in its
+    path, so the Telegram client never puts a URL into an error or a return
+    value, and the logger scrubs any value shaped like a bot token from a
+    message, an error message, a stack and its cause
+    (`scrubSecretValues`), beside the key `botToken` in the redaction list.
+
+## Consequences
+
+- Telegram's servers see what the person writes and every answer, in plain
+  text. That is said in the settings and the help; a person who does not
+  want that does not link a chat. A "notice and link only" mode belongs to
+  the notification preferences of slice B.
+- Answers are plain text, so the model's Markdown arrives as its characters.
+  Converting it into Telegram's HTML subset is a later, separate step that
+  then owns escaping.
+- `sweep-channels` runs every two minutes: it queues stored messages whose
+  job was lost, settles interrupted posts, drains waiting messages, answers
+  runs that ended without their channel hearing it, retries or expires
+  stale deliveries, and deletes processed rows after 30 days, expired codes,
+  and channel events after 400 days.
+- Slice B adds notification kinds and preferences for the channel (#105),
+  calendar reminders, backup and automation alerts and the Hermes cutover;
+  phase C adds voice, pictures and files, safe checkpoint buttons, several
+  threads and perhaps groups. Each extends this contract rather than
+  replacing it.

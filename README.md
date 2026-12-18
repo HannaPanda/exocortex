@@ -455,6 +455,13 @@ architecture decision behind it, so the details are one search away.
   (ADR-038), which fire a signed webhook, an AI prompt, the page by mail to
   the person who wrote the rule and to nobody else (ADR-054), or a work item
   about the page under an agent profile (ADR-071)
+- Telegram as a way into the chat (issue #211, ADR-134): a private chat linked
+  with a ten-minute one-time code from Einstellungen → Telegram, whose
+  messages become ordinary conversations with the built-in AI, visible and
+  continued in the browser; answers come back as plain text, a message sent
+  while a run works waits for it, `/status`, `/cancel` and `/new` steer it,
+  and questions and approvals link to the browser. Text only: forwards,
+  pictures, voice notes and groups are refused
 - rendering Markdown to PDF through Pandoc and xelatex in a container
   (ADR-026), and LaTeX projects compiled with `latexmk` (ADR-027), imported and
   exported as a `.zip`, with the result drawn by pdf.js so that SyncTeX works
@@ -723,6 +730,9 @@ Deliberately absent, while the architecture leaves room for each:
   bearer token or a named header (ADR-086, issue #196)
 - Jev acting on a search or a memory capture. Both are measured in shadow
   mode only, until real records say whether it is worth it (ADR-127)
+- Telegram as a notification channel (calendar reminders, alerts, a choice
+  per occasion) and approvals over Telegram: a linked chat receives the
+  answers to what it asked and nothing else (ADR-134)
 - legal values for the retention periods: the mechanism is there, every
   period defaults to "keep for ever" until the deployment's owner decides
   (issue #150)
