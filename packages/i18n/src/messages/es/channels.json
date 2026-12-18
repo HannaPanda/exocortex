@@ -5,7 +5,7 @@
     "alreadyLinked": "Esta cuenta de Telegram ya está vinculada. Para vincularla de nuevo, primero desconéctala en los ajustes, en Telegram.",
     "codeRefused": "Este código no es válido o ha caducado. Genera uno nuevo en los ajustes, en Telegram.",
     "tooManyAttempts": "Demasiados códigos incorrectos. Inténtalo de nuevo en una hora.",
-    "help": "Así puedes trabajar conmigo:\n• Solo escribe lo que debo hacer. Responderé en cuanto termine la ejecución.\n• /status muestra si hay algo en curso.\n• /cancel cancela la ejecución actual.\n• /new inicia una nueva conversación.\nPuedes responder a dudas y aprobaciones en el navegador; te enviaré el enlace.",
+    "help": "Así puedes trabajar conmigo:\n• Escribe directamente lo que quieres que haga. Te responderé en cuanto termine la ejecución.\n• Puedes enviarme fotos y archivos (PDF, Office, texto, Markdown, CSV, JSON); el pie de foto será tu pregunta al respecto. Varias fotos juntas formarán un solo mensaje.\n• /status muestra si hay algo en ejecución en este momento.\n• /cancel cancela la ejecución actual.\n• /new inicia una nueva conversación.\nLas dudas y aprobaciones se responden en el navegador; te enviaré el enlace. No acepto mensajes reenviados; los mensajes de voz estarán disponibles pronto.",
     "statusIdle": "No hay nada en curso ahora mismo. Los nuevos mensajes van al espacio de trabajo «{workspace}».",
     "statusRunning": "Estoy trabajando en tu mensaje desde hace {minutes, plural, one {un minuto} many {# minutos} other {# minutos}}. Espacio de trabajo: «{workspace}».",
     "statusWaiting": "{count, plural, one {Hay otro mensaje esperando} many {Hay # mensajes más esperando} other {Hay # mensajes más esperando}} a que termine la ejecución.",
@@ -16,7 +16,8 @@
     "nothingToCancel": "Ahora mismo no hay nada en curso que pueda cancelar.",
     "newConversation": "De acuerdo, tu próximo mensaje iniciará una nueva conversación.",
     "forwardRefused": "Todavía no acepto mensajes reenviados. Escríbeme con tus propias palabras lo que debo hacer.",
-    "mediaRefused": "Por ahora solo entiendo texto. Las imágenes, notas de voz y archivos llegarán más adelante.",
+    "mediaRefused": "No puedo aceptar eso. Se admiten fotos y archivos (PDF, Office, texto, Markdown, CSV, JSON), pero no vídeos, stickers ni contenidos similares.",
+    "voiceSoon": "Aún no entiendo mensajes de voz, pero llegarán pronto. Por ahora, escríbeme por favor.",
     "queued": "Aún estoy trabajando en tu último mensaje. Este irá después; /cancel cancela la ejecución.",
     "noWorkspace": "Tu cuenta no tiene ningún espacio de trabajo en el que pueda iniciar una conversación.",
     "postFailed": "No ha funcionado, tu mensaje no ha llegado. Puedes ver más en el navegador: {url}",
@@ -33,6 +34,17 @@
       "approval": "Tienes una aprobación pendiente",
       "open": "En el navegador: {url}",
       "answerIn": "Responder en el navegador: {url}"
+    },
+    "file": {
+      "skipped": "{count, plural, one {No he incluido un archivo.} many {No he incluido # archivos.} other {No he incluido # archivos.}}",
+      "tooLarge": "A través de Telegram solo puedo descargar archivos de hasta 20 MB. Si pesan más, adjúntalos en el navegador: {url}",
+      "overLimit": "El archivo supera el tamaño que eXocortex admite aquí. Puedes ver el límite en el navegador: {url}",
+      "type": "No puedo leer este tipo de archivo. Se admiten imágenes (JPEG, PNG, WebP, GIF, AVIF), PDF, archivos de Office, texto, Markdown, CSV y JSON.",
+      "storageFull": "No queda espacio de almacenamiento libre en el espacio de trabajo. En el navegador: {url}",
+      "tooMany": "Un mensaje solo admite como máximo {limit, plural, one {un archivo} many {# archivos} other {# archivos}}; he omitido el resto.",
+      "tooManyUnknown": "Un mensaje solo admite un número limitado de archivos; he omitido el resto.",
+      "downloadFailed": "No he podido descargar el archivo de Telegram en este momento. Por favor, envíalo de nuevo.",
+      "unavailable": "Ahora mismo no puedo aceptar archivos aquí."
     }
   }
 }

@@ -190,7 +190,13 @@ export async function cancelRun(
   const open = await openRunOf(context, binding.conversationId);
   const dropped = await context.prisma.channelInboundUpdate.updateMany({
     where: { channel: 'TELEGRAM', externalUserId: binding.externalUserId, status: 'WAITING' },
-    data: { status: 'IGNORED', outcome: 'cancelled', text: null, processedAt: context.now() },
+    data: {
+      status: 'IGNORED',
+      outcome: 'cancelled',
+      text: null,
+      fileName: null,
+      processedAt: context.now(),
+    },
   });
   const apiClientFor = context.dependencies.apiClientFor;
   if (open !== null && apiClientFor !== null) {
@@ -237,20 +243,32 @@ export async function startOver(
   );
 }
 
-/** Messages this slice does not take: a forward is foreign text (ADR-030), a medium is not read. */
+/**
+ * Messages the channel does not take: a forward is foreign text (ADR-030),
+ * whatever it carries; a voice note or audio waits for the voice slice; a
+ * video, a sticker and the rest are not read. Photos and documents go on.
+ */
 export async function refuseKind(
   context: InboundContext,
   row: UpdateRow,
   binding: ChannelBinding,
   t: ChannelTranslator,
 ): Promise<boolean> {
-  if (row.kind !== 'forward' && row.kind !== 'media') return false;
+  const sentence =
+    row.kind === 'forward'
+      ? t('telegram.forwardRefused')
+      : row.kind === 'voice'
+        ? t('telegram.voiceSoon')
+        : row.kind === 'media'
+          ? t('telegram.mediaRefused')
+          : null;
+  if (sentence === null) return false;
   await settleAndReply(
     context,
     row,
     { status: 'IGNORED', outcome: row.kind, userId: binding.userId },
     { userId: binding.userId },
-    row.kind === 'forward' ? t('telegram.forwardRefused') : t('telegram.mediaRefused'),
+    sentence,
   );
   return true;
 }

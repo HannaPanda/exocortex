@@ -74,7 +74,7 @@ async function settleInterrupted({ context, now }: Sweep): Promise<number> {
       data:
         run === null
           ? { status: 'WAITING', outcome: 'post_interrupted' }
-          : { status: 'DONE', outcome: 'posted', runId: run.id, text: null },
+          : { status: 'DONE', outcome: 'posted', runId: run.id, text: null, fileName: null },
     });
   }
   return stopped.length;
@@ -101,7 +101,13 @@ async function drainWaiting({ context, correlationId }: Sweep): Promise<number> 
     if (binding === null) {
       await prisma.channelInboundUpdate.updateMany({
         where: { externalUserId, status: 'WAITING' },
-        data: { status: 'IGNORED', outcome: 'unlinked', text: null, processedAt: new Date() },
+        data: {
+          status: 'IGNORED',
+          outcome: 'unlinked',
+          text: null,
+          fileName: null,
+          processedAt: new Date(),
+        },
       });
       continue;
     }

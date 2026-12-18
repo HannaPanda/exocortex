@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { type PrismaClient } from '@exocortex/database';
 import { type Logger } from '@exocortex/logger';
 import { type QueueRegistry } from '@exocortex/queue';
+import { type ObjectStorage } from '@exocortex/storage';
 
 import { backoffMs, createChannelDeliveryProcessor, MAX_ATTEMPTS } from './delivery';
 import { type TelegramClient, type TelegramSendResult } from './telegram-api';
@@ -23,6 +24,33 @@ interface DeliveryRow {
   lastError: string | null;
   createdAt: Date;
   sentAt: Date | null;
+}
+
+interface PictureRow {
+  id: string;
+  generatedByRunId: string | null;
+  conversationId: string | null;
+  createdById: string;
+  deletedAt: Date | null;
+  mimeType: string;
+  storageKey: string;
+  byteSize: number;
+  filename: string;
+}
+
+function picture(overrides: Partial<PictureRow>): PictureRow {
+  return {
+    id: 'att_0000001',
+    generatedByRunId: 'run_0000001',
+    conversationId: 'conv_0000001',
+    createdById: 'user_0000001',
+    deletedAt: null,
+    mimeType: 'image/png',
+    storageKey: 'ws/att_0000001',
+    byteSize: 2048,
+    filename: 'ki-bild.png',
+    ...overrides,
+  };
 }
 
 const logger = {
@@ -60,10 +88,26 @@ function setup(input: {
   openAttention?: number;
   attention?: Record<string, unknown> | null;
   member?: boolean;
+  /** Attachments the stand-in holds, for a run's drawn pictures. */
+  pictures?: PictureRow[];
+  pictureGoneAtSend?: boolean;
   answers: TelegramSendResult[];
+  fileAnswers?: TelegramSendResult[];
 }) {
   const row = { ...input.row };
   const sent: { chatId: string; text: string; html?: boolean }[] = [];
+  const files: { chatId: string; as: string; filename: string; bytes: number }[] = [];
+  const pictures = input.pictures ?? [];
+  const pictureMatches = (picture: PictureRow, where: Record<string, unknown>): boolean =>
+    Object.entries(where).every(([key, condition]) => {
+      const value = (picture as unknown as Record<string, unknown>)[key];
+      if (condition !== null && typeof condition === 'object') {
+        const c = condition as { in?: unknown[]; not?: unknown };
+        if (c.in !== undefined) return c.in.includes(value);
+        if ('not' in c) return value !== c.not;
+      }
+      return value === condition;
+    });
   const prisma = {
     channelDelivery: {
       findUnique: vi.fn(async () => ({ ...row })),
@@ -104,9 +148,20 @@ function setup(input: {
       findFirst: vi.fn(async () => (input.member === false ? null : { userId: 'user_0000001' })),
     },
     user: { findUnique: vi.fn(async () => ({ locale: 'de' })) },
+    attachment: {
+      findMany: vi.fn(async ({ where }: { where: Record<string, unknown> }) =>
+        pictures.filter((picture) => pictureMatches(picture, where)),
+      ),
+      findFirst: vi.fn(async ({ where }: { where: Record<string, unknown> }) =>
+        input.pictureGoneAtSend === true
+          ? null
+          : (pictures.find((picture) => pictureMatches(picture, where)) ?? null),
+      ),
+    },
   } as unknown as PrismaClient;
   const enqueue = vi.fn(async () => 'job');
   const answers = [...input.answers];
+  const fileAnswers = [...(input.fileAnswers ?? [])];
   const telegram: TelegramClient = {
     sendMessage: vi.fn(async (message: { chatId: string; text: string; html?: boolean }) => {
       const answer = answers.shift() ?? { ok: true };
@@ -114,17 +169,37 @@ function setup(input: {
       return answer;
     }),
     sendChatAction: vi.fn(async () => ({ ok: true }) as const),
+    sendFile: vi.fn(
+      async (file: { chatId: string; as: string; filename: string; bytes: Uint8Array }) => {
+        const answer = fileAnswers.shift() ?? { ok: true };
+        if (answer.ok) {
+          files.push({
+            chatId: file.chatId,
+            as: file.as,
+            filename: file.filename,
+            bytes: file.bytes.byteLength,
+          });
+        }
+        return answer;
+      },
+    ),
+    downloadFile: vi.fn(),
   };
+  const storage = {
+    readObjectHead: vi.fn(async ({ byteCount }: { byteCount: number }) => Buffer.alloc(byteCount)),
+  } as unknown as ObjectStorage;
   const process = createChannelDeliveryProcessor({
     prisma,
     queues: { enqueue } as unknown as QueueRegistry,
     telegram,
     appUrl: 'https://example.test',
     logger,
+    storage,
   });
   return {
     row,
     sent,
+    files,
     enqueue,
     run: () => process({ payload: { correlationId: 'c', deliveryId: row.id } }),
   };
@@ -210,6 +285,82 @@ describe('channel delivery', () => {
     });
     await test.run();
     expect(test.sent).toEqual([{ chatId: '777', text: 'Ja & mehr', html: false }]);
+    expect(test.row.status).toBe('SENT');
+  });
+
+  it('sends the pictures a run drew into its chat after its words, to the linked chat', async () => {
+    const test = setup({
+      row: delivery({ kind: 'run_answer', runId: 'run_0000001', text: null }),
+      binding: { externalChatId: '777' },
+      run: { createdById: 'user_0000001', status: 'COMPLETED', resultText: 'Hier ist es.' },
+      pictures: [
+        picture({ id: 'att_0000001' }),
+        picture({ id: 'att_0000002', mimeType: 'image/webp', filename: 'ki-bild.webp' }),
+        // Not this run's, not this chat's, not this person's, or deleted: never sent.
+        picture({ id: 'att_0000003', generatedByRunId: 'run_other' }),
+        picture({ id: 'att_0000004', conversationId: 'conv_other' }),
+        picture({ id: 'att_0000005', createdById: 'someone_else' }),
+        picture({ id: 'att_0000006', deletedAt: new Date() }),
+        // A file the person sent in that chat is not a drawn picture.
+        picture({ id: 'att_0000007', generatedByRunId: null }),
+      ],
+      answers: [],
+    });
+    await test.run();
+    expect(test.sent.map((message) => message.text)).toEqual(['Hier ist es.']);
+    expect(test.files).toEqual([
+      { chatId: '777', as: 'photo', filename: 'ki-bild.png', bytes: 2048 },
+      // Telegram shows a JPEG or PNG as a photo; anything else goes as a file.
+      { chatId: '777', as: 'document', filename: 'ki-bild.webp', bytes: 2048 },
+    ]);
+    expect(test.row).toMatchObject({ status: 'SENT', partsSent: 3 });
+  });
+
+  it('continues after the words when only a picture has to wait, and skips one Telegram refuses', async () => {
+    const test = setup({
+      row: delivery({ kind: 'run_answer', runId: 'run_0000001', text: null }),
+      binding: { externalChatId: '777' },
+      run: { createdById: 'user_0000001', status: 'COMPLETED', resultText: 'Bilder:' },
+      pictures: [picture({ id: 'att_0000001' }), picture({ id: 'att_0000002' })],
+      answers: [],
+      fileAnswers: [{ ok: false, retry: true, retryAfterMs: 3000, reason: 'telegram_429' }],
+    });
+    await test.run();
+    expect(test.row).toMatchObject({ status: 'PENDING', partsSent: 1, attempts: 1 });
+    expect(test.enqueue).toHaveBeenCalledWith(
+      'channel-delivery',
+      { correlationId: 'c', deliveryId: test.row.id },
+      { delay: 3000 },
+    );
+
+    // The next try sends no word twice; a picture Telegram refuses is left
+    // to the browser and the rest goes on.
+    const again = setup({
+      row: delivery({ ...test.row }),
+      binding: { externalChatId: '777' },
+      run: { createdById: 'user_0000001', status: 'COMPLETED', resultText: 'Bilder:' },
+      pictures: [picture({ id: 'att_0000001' }), picture({ id: 'att_0000002' })],
+      answers: [],
+      fileAnswers: [{ ok: false, retry: false, reason: 'telegram_400' }],
+    });
+    await again.run();
+    expect(again.sent).toEqual([]);
+    expect(again.files).toHaveLength(1);
+    expect(again.row).toMatchObject({ status: 'SENT', partsSent: 3 });
+  });
+
+  it('drops a picture that is gone by the time it is sent', async () => {
+    const test = setup({
+      row: delivery({ kind: 'run_answer', runId: 'run_0000001', text: null, partsSent: 1 }),
+      binding: { externalChatId: '777' },
+      run: { createdById: 'user_0000001', status: 'COMPLETED', resultText: 'Bild:' },
+      pictures: [picture({ id: 'att_0000001' })],
+      // Listed when the parts were built, deleted before its turn came.
+      pictureGoneAtSend: true,
+      answers: [],
+    });
+    await test.run();
+    expect(test.files).toEqual([]);
     expect(test.row.status).toBe('SENT');
   });
 

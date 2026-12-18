@@ -56,7 +56,9 @@ export async function settle(
       ...(data.userId === undefined ? {} : { userId: data.userId }),
       ...(data.conversationId === undefined ? {} : { conversationId: data.conversationId }),
       ...(data.runId === undefined ? {} : { runId: data.runId }),
-      ...(ended ? { text: null, processedAt: context.now() } : {}),
+      // A document's name goes with the words; the file itself, if it
+      // went, is the conversation's now.
+      ...(ended ? { text: null, fileName: null, processedAt: context.now() } : {}),
     },
   });
 }

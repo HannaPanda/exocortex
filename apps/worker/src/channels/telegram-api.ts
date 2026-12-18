@@ -9,6 +9,8 @@
 /** Telegram's own Bot API, unless the environment names another (`TELEGRAM_API_BASE_URL`). */
 export const TELEGRAM_API_BASE = 'https://api.telegram.org';
 const TIMEOUT_MS = 15_000;
+/** Sending a picture uploads it; that takes longer than a sentence. */
+const FILE_TIMEOUT_MS = 60_000;
 
 export type TelegramSendResult =
   | { ok: true }
@@ -27,6 +29,52 @@ export interface TelegramClient {
   sendMessage(input: { chatId: string; text: string; html?: boolean }): Promise<TelegramSendResult>;
   /** Shows "typing..." in the chat for about five seconds, or until the next message. */
   sendChatAction(input: { chatId: string; action: 'typing' }): Promise<TelegramSendResult>;
+  /**
+   * Sends a picture (`photo`) or any file (`document`) as a multipart
+   * upload, without a caption: the words of a run's answer travel as its
+   * own messages.
+   */
+  sendFile(input: {
+    chatId: string;
+    as: 'photo' | 'document';
+    bytes: Uint8Array;
+    filename: string;
+    mimeType: string;
+  }): Promise<TelegramSendResult>;
+  /**
+   * Fetches a file the person sent (phase C): `getFile` for its path, then
+   * the file itself, streamed and cut off past `maxBytes` and after
+   * `timeoutMs`. The bytes come back unjudged; what they are is the upload's
+   * question. A failure is a kind and nothing else, never an address.
+   */
+  downloadFile(input: {
+    fileId: string;
+    maxBytes: number;
+    timeoutMs?: number;
+  }): Promise<TelegramDownloadResult>;
+}
+
+export type TelegramDownloadResult =
+  | { ok: true; bytes: Buffer }
+  /**
+   * `too_large`: over `maxBytes` by Telegram's word or while streaming.
+   * `retry`: worth another try later (a 429, a 5xx, the network, the timeout).
+   * `refused`: Telegram will not hand it over (gone, or a path this client does not fetch).
+   */
+  | { ok: false; reason: 'too_large' | 'retry' | 'refused'; detail: string };
+
+/** How long one file may take to arrive, `getFile` included. */
+export const TELEGRAM_DOWNLOAD_TIMEOUT_MS = 60_000;
+
+/**
+ * The path `getFile` names. Relative and plain: a self-hosted server in
+ * `--local` mode answers with an absolute path on its own disk, which this
+ * client does not read, and nothing may climb out of `/file/bot<token>/`.
+ */
+const FILE_PATH = /^(?!\/)(?!.*(?:^|\/)\.\.(?:\/|$))[A-Za-z0-9_./-]{1,512}$/;
+
+export function isSafeTelegramFilePath(path: string): boolean {
+  return FILE_PATH.test(path);
 }
 
 type FetchLike = (url: string, init: RequestInit) => Promise<Response>;
@@ -123,7 +171,136 @@ export function createTelegramClient(options: {
     return classifyTelegramAnswer(response.status, body);
   }
 
+  async function readCapped(
+    response: Response,
+    maxBytes: number,
+  ): Promise<{ ok: true; bytes: Buffer } | { ok: false; reason: 'too_large' }> {
+    const declared = Number(response.headers.get('content-length') ?? '');
+    if (Number.isFinite(declared) && declared > maxBytes) {
+      await response.body?.cancel().catch(() => undefined);
+      return { ok: false, reason: 'too_large' };
+    }
+    const chunks: Uint8Array[] = [];
+    let size = 0;
+    const reader = response.body?.getReader();
+    if (reader === undefined) return { ok: true, bytes: Buffer.alloc(0) };
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > maxBytes) {
+        await reader.cancel().catch(() => undefined);
+        return { ok: false, reason: 'too_large' };
+      }
+      chunks.push(value);
+    }
+    return { ok: true, bytes: Buffer.concat(chunks) };
+  }
+
+  type Refusal = Extract<TelegramDownloadResult, { ok: false }>;
+
+  /** `getFile`: where the file lies, if Telegram hands it over at this size. */
+  async function filePathOf(
+    fileId: string,
+    maxBytes: number,
+    signal: AbortSignal,
+  ): Promise<{ path: string } | Refusal> {
+    const response = await doFetch(`${baseUrl}/bot${options.token}/getFile`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ file_id: fileId }),
+      signal,
+    });
+    let body: unknown = null;
+    try {
+      body = await response.json();
+    } catch {
+      body = null;
+    }
+    const answer = classifyTelegramAnswer(response.status, body);
+    if (!answer.ok) {
+      // "file is too big" is a 400; it is the one refusal worth naming.
+      if (/too big/i.test(readAnswer(body).description ?? '')) {
+        return { ok: false, reason: 'too_large', detail: 'telegram_too_big' };
+      }
+      return { ok: false, reason: answer.retry ? 'retry' : 'refused', detail: answer.reason };
+    }
+    const result = (body as { result?: { file_path?: unknown; file_size?: unknown } }).result;
+    if (typeof result?.file_size === 'number' && result.file_size > maxBytes) {
+      return { ok: false, reason: 'too_large', detail: 'declared_size' };
+    }
+    if (typeof result?.file_path !== 'string' || !isSafeTelegramFilePath(result.file_path)) {
+      return { ok: false, reason: 'refused', detail: 'file_path_invalid' };
+    }
+    return { path: result.file_path };
+  }
+
+  /** The file itself, streamed and cut off past `maxBytes`. */
+  async function fileBody(
+    path: string,
+    maxBytes: number,
+    signal: AbortSignal,
+  ): Promise<TelegramDownloadResult> {
+    const response = await doFetch(`${baseUrl}/file/bot${options.token}/${path}`, {
+      method: 'GET',
+      signal,
+    });
+    if (!response.ok) {
+      await response.body?.cancel().catch(() => undefined);
+      const retry = response.status === 429 || response.status >= 500;
+      return {
+        ok: false,
+        reason: retry ? 'retry' : 'refused',
+        detail: `telegram_${response.status}`,
+      };
+    }
+    const read = await readCapped(response, maxBytes);
+    if (!read.ok) return { ok: false, reason: 'too_large', detail: 'streamed_size' };
+    if (read.bytes.byteLength === 0) return { ok: false, reason: 'refused', detail: 'empty' };
+    return read;
+  }
+
+  async function downloadFile(input: {
+    fileId: string;
+    maxBytes: number;
+    timeoutMs?: number;
+  }): Promise<TelegramDownloadResult> {
+    // One deadline for both calls: the file has a minute, however it is spent.
+    const signal = AbortSignal.timeout(input.timeoutMs ?? TELEGRAM_DOWNLOAD_TIMEOUT_MS);
+    try {
+      const located = await filePathOf(input.fileId, input.maxBytes, signal);
+      if (!('path' in located)) return located;
+      return await fileBody(located.path, input.maxBytes, signal);
+    } catch {
+      // As in `call`: a fetch error, an abort included, may quote the
+      // address, and the address holds the token. Only the kind leaves.
+      return { ok: false, reason: 'retry', detail: 'network' };
+    }
+  }
+
   return {
+    downloadFile,
+    async sendFile({ chatId, as, bytes, filename, mimeType }) {
+      const form = new FormData();
+      form.append('chat_id', chatId);
+      form.append(as, new Blob([new Uint8Array(bytes)], { type: mimeType }), filename);
+      let response: Response;
+      try {
+        response = await doFetch(
+          `${baseUrl}/bot${options.token}/${as === 'photo' ? 'sendPhoto' : 'sendDocument'}`,
+          { method: 'POST', body: form, signal: AbortSignal.timeout(FILE_TIMEOUT_MS) },
+        );
+      } catch {
+        return { ok: false, retry: true, retryAfterMs: null, reason: 'network' };
+      }
+      let body: unknown = null;
+      try {
+        body = await response.json();
+      } catch {
+        body = null;
+      }
+      return classifyTelegramAnswer(response.status, body);
+    },
     async sendMessage({ chatId, text, html }) {
       return call(
         'sendMessage',

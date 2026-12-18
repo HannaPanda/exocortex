@@ -5,7 +5,7 @@
     "alreadyLinked": "To konto Telegram jest już połączone. Aby połączyć je ponownie, najpierw odłącz je w ustawieniach w sekcji Telegram.",
     "codeRefused": "Ten kod jest nieprawidłowy lub wygasł. Wygeneruj nowy w ustawieniach w sekcji Telegram.",
     "tooManyAttempts": "Zbyt wiele nieudanych prób wprowadzenia kodu. Spróbuj ponownie za godzinę.",
-    "help": "Oto jak ze mną pracować:\n• Po prostu napisz, co mam zrobić. Odpowiem, gdy tylko przetwarzanie się zakończy.\n• /status pokazuje, czy coś jest teraz przetwarzane.\n• /cancel anuluje bieżące przetwarzanie.\n• /new rozpoczyna nową rozmowę.\nNa dodatkowe pytania i zatwierdzenia odpowiesz w przeglądarce – wyślę ci do niej link.",
+    "help": "Tak ze mną pracujesz:\n• Po prostu napisz, co mam zrobić. Odpowiem, gdy tylko przebieg się zakończy.\n• Możesz przesyłać mi zdjęcia i pliki (PDF, Office, tekst, Markdown, CSV, JSON); podpis pod zdjęciem to twoje pytanie do niego. Kilka zdjęć naraz tworzy jedną wiadomość.\n• /status pokazuje, czy coś jest w toku.\n• /cancel przerywa bieżący przebieg.\n• /new rozpoczyna nową rozmowę.\nNa dodatkowe pytania i prośby o zatwierdzenie odpowiadasz w przeglądarce – wyślę ci link. Nie przyjmuję wiadomości przekazanych dalej, a wiadomości głosowe będą dostępne wkrótce.",
     "statusIdle": "Obecnie nic się nie przetwarza. Nowe wiadomości trafiają do obszaru roboczego „{workspace}”.",
     "statusRunning": "Właśnie pracuję nad twoją wiadomością, od {minutes, plural, one {# minuty} few {# minut} many {# minut} other {# minuty}}. Obszar roboczy: „{workspace}”.",
     "statusWaiting": "{count, plural, one {Jeszcze # wiadomość czeka} few {Jeszcze # wiadomości czekają} many {Jeszcze # wiadomości czeka} other {Jeszcze # wiadomości czeka}} na zakończenie przetwarzania.",
@@ -16,7 +16,8 @@
     "nothingToCancel": "Obecnie nic się nie przetwarza, więc nie ma czego anulować.",
     "newConversation": "Dobrze, twoja następna wiadomość rozpocznie nową rozmowę.",
     "forwardRefused": "Nie przyjmuję jeszcze przekazywanych wiadomości. Napisz własnymi słowami, co mam zrobić.",
-    "mediaRefused": "Na razie rozumiem tylko tekst. Zdjęcia, wiadomości głosowe i pliki będą obsługiwane później.",
+    "mediaRefused": "Nie mogę tego przyjąć. Obsługuję zdjęcia i pliki (PDF, Office, tekst, Markdown, CSV, JSON), ale nie filmy, naklejki ani podobne materiały.",
+    "voiceSoon": "Nie rozumiem jeszcze wiadomości głosowych, ta funkcja pojawi się wkrótce. Do tego czasu napisz mi wiadomość tekstową.",
     "queued": "Wciąż pracuję nad twoją ostatnią wiadomością. Ta zostanie przetworzona zaraz po niej; /cancel anuluje przetwarzanie.",
     "noWorkspace": "Twoje konto nie ma obszaru roboczego, w którym można rozpocząć rozmowę.",
     "postFailed": "Coś poszło nie tak, twoja wiadomość nie dotarła. Więcej szczegółów w przeglądarce: {url}",
@@ -33,6 +34,17 @@
       "approval": "Czeka na ciebie zatwierdzenie",
       "open": "W przeglądarce: {url}",
       "answerIn": "Odpowiedz w przeglądarce: {url}"
+    },
+    "file": {
+      "skipped": "{count, plural, one {Jeden plik został pominięty.} few {# pliki zostały pominięte.} many {# plików zostało pominiętych.} other {# pliku zostało pominiętych.}}",
+      "tooLarge": "Przez Telegram mogę pobrać tylko pliki do 20 MB. Większe możesz załączyć w przeglądarce: {url}",
+      "overLimit": "Plik jest większy, niż eXocortex tutaj przyjmuje. Limit sprawdzisz w przeglądarce: {url}",
+      "type": "Nie potrafię odczytać tego typu pliku. Obsługiwane są obrazy (JPEG, PNG, WebP, GIF, AVIF), PDF, pliki Office, tekst, Markdown, CSV i JSON.",
+      "storageFull": "W obszarze roboczym nie ma już wolnego miejsca. W przeglądarce: {url}",
+      "tooMany": "Wiadomość może zawierać maksymalnie {limit, plural, one {# plik} few {# pliki} many {# plików} other {# pliku}}; pozostałe zostały pominięte.",
+      "tooManyUnknown": "Wiadomość może zawierać tylko ograniczoną liczbę plików; pozostałe zostały pominięte.",
+      "downloadFailed": "Nie udało mi się teraz pobrać pliku z Telegrama. Prześlij go ponownie.",
+      "unavailable": "Nie mogę teraz przyjmować plików w tym miejscu."
     }
   }
 }

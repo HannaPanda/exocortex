@@ -87,6 +87,34 @@ describe('TelegramWebhookService', () => {
     });
   });
 
+  it('stores a photo as its handle, size and album, never its bytes', async () => {
+    const { service, create } = setup();
+    await service.receive({
+      secretHeader: SECRET,
+      body: {
+        update_id: 100,
+        message: {
+          message_id: 2,
+          from: { id: 5, is_bot: false },
+          chat: { id: 5, type: 'private' },
+          photo: [{ file_id: 'ph_1', width: 800, height: 600, file_size: 4_000_000_000 }],
+          caption: 'Schau mal',
+          media_group_id: 'album_1',
+        },
+      },
+      correlationId: 'c',
+    });
+    expect(create.mock.calls[0]?.[0].data).toMatchObject({
+      kind: 'photo',
+      text: 'Schau mal',
+      fileId: 'ph_1',
+      // Over the column's range: clamped, still far past the 20 MB the Bot API hands over.
+      fileSize: 2_147_483_647,
+      fileName: null,
+      mediaGroupId: 'album_1',
+    });
+  });
+
   it('turns a redelivered update into nothing', async () => {
     const { service, enqueue } = setup({ duplicate: true });
     expect(await service.receive({ secretHeader: SECRET, body, correlationId: 'c' })).toBe(

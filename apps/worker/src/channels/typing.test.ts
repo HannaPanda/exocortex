@@ -40,7 +40,12 @@ function setup(input: {
   } as unknown as PrismaClient;
   const enqueue = vi.fn(async () => 'job');
   const sendChatAction = vi.fn(async () => input.action ?? ({ ok: true } as const));
-  const telegram: TelegramClient = { sendMessage: vi.fn(), sendChatAction };
+  const telegram: TelegramClient = {
+    sendMessage: vi.fn(),
+    sendChatAction,
+    sendFile: vi.fn(),
+    downloadFile: vi.fn(),
+  };
   const beat = () =>
     typingBeat(
       {

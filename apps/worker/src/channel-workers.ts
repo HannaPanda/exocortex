@@ -21,7 +21,7 @@ export function startChannelWorkers(
   runtime: WorkerRuntime,
   logger: Logger,
 ): QueueWorker[] {
-  const { prisma, queues, apiClientFor } = runtime;
+  const { prisma, queues, apiClientFor, storage } = runtime;
   const telegram =
     env.TELEGRAM_BOT_TOKEN === undefined
       ? null
@@ -55,6 +55,7 @@ export function startChannelWorkers(
         telegram,
         appUrl: env.APP_URL,
         logger,
+        storage,
       }),
     }),
   ];

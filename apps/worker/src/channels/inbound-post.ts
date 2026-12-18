@@ -1,11 +1,13 @@
 import {
   createAiConversationResponseSchema,
   postConversationMessageResponseSchema,
+  QUEUE_NAMES,
 } from '@exocortex/contracts';
 import { type ChannelBinding, resolveChannelWorkspace } from '@exocortex/database';
 import { type ExocortexApiClient, ExocortexApiError } from '@exocortex/mcp-tools';
 
 import { type InboundContext, openRunOf, reply, settle, type UpdateRow } from './inbound-context';
+import { albumRows, albumWait, attachFiles, isFileRow, refusalText } from './inbound-media';
 import { type ChannelTranslator, channelTranslator, conversationUrl, localeOf } from './replies';
 import { startTyping } from './typing';
 
@@ -16,7 +18,9 @@ import { startTyping } from './typing';
  *
  * One conversation takes one thing at a time, as in the browser: a message
  * that arrives while a run of it is open waits (`WAITING`), and everything
- * that waited is posted as one message once the run is over.
+ * that waited is posted as one message once the run is over. The photos of
+ * an album wait for each other the same way, for a moment, so an album is
+ * one message and one run (phase C).
  */
 
 /** The longest message a conversation takes (`postConversationMessageRequestSchema`). */
@@ -104,6 +108,35 @@ async function holdBehindRun(
   }
 }
 
+/**
+ * While the photos of an album are still arriving, `lead` waits with them
+ * and nothing is posted; a drain is queued for when the album is quiet. A
+ * photo whose job has not run yet carries the album on itself.
+ */
+async function holdForAlbum(
+  context: InboundContext,
+  binding: ChannelBinding,
+  lead: UpdateRow | null,
+): Promise<boolean> {
+  const wait = albumWait(await albumRows(context, binding), lead?.id ?? null, context.now());
+  if (!wait.hold) return false;
+  if (lead !== null) {
+    await settle(context, [lead.id], {
+      status: 'WAITING',
+      outcome: 'album',
+      userId: binding.userId,
+    });
+  }
+  if (wait.retryInMs !== null) {
+    await context.dependencies.queues.enqueue(
+      QUEUE_NAMES.channelInbound,
+      { correlationId: context.correlationId, kind: 'drain', bindingId: binding.id },
+      { delay: wait.retryInMs },
+    );
+  }
+  return true;
+}
+
 /** Hands the joined messages to the conversation and records the run they started. */
 async function hand(
   context: InboundContext,
@@ -118,8 +151,23 @@ async function hand(
     .filter((text) => text.length > 0)
     .join('\n\n')
     .slice(0, MAX_CONTENT_CHARS);
-  if (content.length === 0) {
-    await settle(context, rowIds, { status: 'IGNORED', outcome: 'empty', userId: binding.userId });
+  // Files first, before anything is marked: an upload that fails leaves the
+  // rows as they were, and one that worked is remembered on its row.
+  const files = await attachFiles(context, api, { rows, conversationId });
+  const url = conversationUrl(context.dependencies.appUrl, conversationId);
+  const refusal = refusalText(files.refused, input.t, url);
+  // A caption alone is no question when its file did not come: it asks about
+  // something the assistant cannot see.
+  const words = rows.some((row) => !isFileRow(row) && (row.text ?? '').length > 0);
+  if (files.attachmentIds.length === 0 && !words) {
+    await settle(context, rowIds, {
+      status: 'IGNORED',
+      outcome: files.refused.length > 0 ? 'file_refused' : 'empty',
+      userId: binding.userId,
+    });
+    if (refusal !== null) {
+      await reply(context, input.replyRow, { userId: binding.userId }, refusal, 'files');
+    }
     return;
   }
   // Marked before the call, so a worker that stops inside it leaves rows
@@ -139,7 +187,11 @@ async function hand(
       method: 'POST',
       path: `/api/ai/conversations/${encodeURIComponent(conversationId)}/messages`,
       // No page: a messenger has none open, and an explicit null says so.
-      body: { content, documentId: null },
+      body: {
+        content,
+        documentId: null,
+        ...(files.attachmentIds.length > 0 ? { attachmentIds: files.attachmentIds } : {}),
+      },
       responseSchema: postConversationMessageResponseSchema,
     });
     const runId = response.run?.id ?? null;
@@ -158,10 +210,15 @@ async function hand(
         correlationId: context.correlationId,
       });
     }
+    if (refusal !== null) {
+      await reply(context, input.replyRow, { userId: binding.userId }, refusal, 'files');
+    }
     context.dependencies.logger.info('Channel message posted to its conversation', {
       conversationId,
       runId,
       messages: rowIds.length,
+      files: files.attachmentIds.length,
+      filesRefused: files.refused.length,
     });
   } catch (error) {
     // Not an answer from the API: whether the message arrived is unknown,
@@ -178,7 +235,6 @@ async function hand(
       userId: binding.userId,
       conversationId,
     });
-    const url = conversationUrl(context.dependencies.appUrl, conversationId);
     await reply(
       context,
       input.replyRow,
@@ -203,6 +259,7 @@ export async function postToConversation(
   const { rows, waited } = await collect(context, binding, lead);
   const replyRow = lead ?? rows.at(-1);
   if (replyRow === undefined) return;
+  if (await holdForAlbum(context, binding, lead)) return;
   const rowIds = rows.map((row) => row.id);
 
   const workspace = await resolveChannelWorkspace(context.prisma, {

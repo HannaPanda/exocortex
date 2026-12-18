@@ -72,6 +72,19 @@ export class TelegramWebhookService {
           kind: message.kind,
           // A message over the limit is kept as a record and never read.
           text: limited ? null : message.text,
+          ...(limited || message.file === null
+            ? {}
+            : {
+                fileId: message.file.fileId,
+                // A 4 GB file is larger than the column; past the 20 MB the
+                // Bot API hands over, only "too large" matters.
+                fileSize:
+                  message.file.fileSize === null
+                    ? null
+                    : Math.min(message.file.fileSize, 2_147_483_647),
+                fileName: message.file.fileName,
+                mediaGroupId: message.mediaGroupId,
+              }),
           receivedAt: now,
           ...(limited
             ? { status: 'IGNORED', outcome: 'rate_limited', processedAt: now }

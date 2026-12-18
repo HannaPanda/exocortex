@@ -6,6 +6,7 @@ import { type ExocortexApiClient, ExocortexApiError } from '@exocortex/mcp-tools
 import { type QueueRegistry } from '@exocortex/queue';
 
 import { createChannelInboundProcessor } from './inbound';
+import { type TelegramClient } from './telegram-api';
 
 /**
  * The inbound half against an in-memory stand-in for the few tables it
@@ -29,6 +30,11 @@ interface Row {
   userId: string | null;
   conversationId: string | null;
   runId: string | null;
+  fileId: string | null;
+  fileSize: number | null;
+  fileName: string | null;
+  mediaGroupId: string | null;
+  attachmentId: string | null;
   receivedAt: Date;
   processedAt: Date | null;
 }
@@ -69,7 +75,28 @@ function matches(record: Record<string, unknown>, where: Where): boolean {
   return true;
 }
 
-function world(options: { openRun?: boolean; conversationExists?: boolean } = {}) {
+interface Upload {
+  path: string;
+  filename: string;
+  contentType: string;
+  bytes: number;
+}
+
+function world(
+  options: {
+    openRun?: boolean;
+    conversationExists?: boolean;
+    /** What Telegram hands over for a file id; absent ids are a download that failed. */
+    files?: Record<string, Uint8Array>;
+    /** API error codes for uploads, by file name. */
+    uploadRefusals?: Record<string, { code: string; details?: unknown }>;
+    /** Attachments still unsent in the conversation, by id. */
+    unsentAttachments?: string[];
+  } = {},
+) {
+  let clock = new Date();
+  const uploads: Upload[] = [];
+  const downloads: string[] = [];
   const updates: Row[] = [];
   const bindings: Binding[] = [];
   const deliveries: {
@@ -118,6 +145,16 @@ function world(options: { openRun?: boolean; conversationExists?: boolean } = {}
         for (const row of hit) Object.assign(row, data);
         return { count: hit.length };
       }),
+      update: vi.fn(async ({ where, data }: { where: { id: string }; data: Partial<Row> }) => {
+        const row = updates.find((entry) => entry.id === where.id);
+        if (row !== undefined) Object.assign(row, data);
+        return row;
+      }),
+    },
+    attachment: {
+      findFirst: vi.fn(async ({ where }: { where: { id: string } }) =>
+        (options.unsentAttachments ?? []).includes(where.id) ? { id: where.id } : null,
+      ),
     },
     channelDelivery: {
       createManyAndReturn: vi.fn(async ({ data }: { data: (typeof deliveries)[number][] }) => {
@@ -248,15 +285,56 @@ function world(options: { openRun?: boolean; conversationExists?: boolean } = {}
       }
       return {};
     }),
+    upload: vi.fn(
+      async (input: { path: string; filename: string; contentType: string; bytes: Uint8Array }) => {
+        const refusal = options.uploadRefusals?.[input.filename];
+        if (refusal !== undefined) {
+          throw new ExocortexApiError(refusal.code, 'refused', 400, null, refusal.details);
+        }
+        uploads.push({
+          path: input.path,
+          filename: input.filename,
+          contentType: input.contentType,
+          bytes: input.bytes.byteLength,
+        });
+        return {
+          attachment: {
+            id: `att_${String(uploads.length).padStart(7, '0')}`,
+            filename: input.filename,
+            mimeType: 'image/jpeg',
+            byteSize: input.bytes.byteLength,
+            description: null,
+            textState: 'none',
+            screening: null,
+            createdAt: new Date().toISOString(),
+          },
+        };
+      },
+    ),
   } as unknown as ExocortexApiClient;
 
-  const enqueue = vi.fn(async () => 'job');
+  const telegram: TelegramClient = {
+    sendMessage: vi.fn(),
+    sendChatAction: vi.fn(async () => ({ ok: true }) as const),
+    sendFile: vi.fn(),
+    downloadFile: vi.fn(async ({ fileId }: { fileId: string; maxBytes: number }) => {
+      downloads.push(fileId);
+      const bytes = options.files?.[fileId];
+      return bytes === undefined
+        ? ({ ok: false, reason: 'retry', detail: 'network' } as const)
+        : ({ ok: true, bytes: Buffer.from(bytes) } as const);
+    }),
+  };
+
+  const enqueue = vi.fn(async (..._args: unknown[]) => 'job');
   const process = createChannelInboundProcessor({
     prisma: prisma as unknown as PrismaClient,
     queues: { enqueue } as unknown as QueueRegistry,
     apiClientFor: () => api,
     appUrl: 'https://example.test',
     logger,
+    telegram,
+    now: () => clock,
   });
 
   let nextUpdate = 100;
@@ -277,7 +355,12 @@ function world(options: { openRun?: boolean; conversationExists?: boolean } = {}
       userId: null,
       conversationId: null,
       runId: null,
-      receivedAt: new Date(),
+      fileId: null,
+      fileSize: null,
+      fileName: null,
+      mediaGroupId: null,
+      attachmentId: null,
+      receivedAt: clock,
       processedAt: null,
       ...input,
     };
@@ -295,9 +378,16 @@ function world(options: { openRun?: boolean; conversationExists?: boolean } = {}
     events,
     codes,
     requests,
+    uploads,
+    downloads,
     enqueue,
     receive,
     handle,
+    drain: (bindingId: string) =>
+      process({ payload: { correlationId: 'c', kind: 'drain', bindingId } }),
+    advance(ms: number) {
+      clock = new Date(clock.getTime() + ms);
+    },
     link(): Binding {
       const binding: Binding = {
         id: 'bind_1',
@@ -458,6 +548,222 @@ describe('channel inbound', () => {
       true,
     );
     expect(waiting).toMatchObject({ status: 'IGNORED', outcome: 'cancelled', text: null });
+  });
+});
+
+describe('channel inbound: photos and documents', () => {
+  const JPEG = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3]);
+  const messagesPost = (w: ReturnType<typeof world>) =>
+    w.requests.filter((request) => request.path.endsWith('/messages'));
+  const delayedDrains = (w: ReturnType<typeof world>) =>
+    w.enqueue.mock.calls.filter(
+      (call) =>
+        (call[1] as { kind?: string } | undefined)?.kind === 'drain' &&
+        (call[2] as { delay?: number } | undefined)?.delay !== undefined,
+    );
+
+  it('makes a photo an attachment of the conversation, uploaded as the person, with its caption', async () => {
+    const w = world({ files: { ph_1: JPEG } });
+    w.link();
+    const row = w.receive({ kind: 'photo', text: 'Was ist das?', fileId: 'ph_1', fileSize: 7 });
+    await w.handle(row);
+    expect(w.uploads).toEqual([
+      {
+        path: '/api/ai/conversations/conv_00000001/attachments',
+        filename: 'telegram-foto.jpg',
+        // Never the type Telegram claimed: the upload reads the bytes.
+        contentType: 'application/octet-stream',
+        bytes: 7,
+      },
+    ]);
+    expect(messagesPost(w)[0]?.body).toEqual({
+      content: 'Was ist das?',
+      documentId: null,
+      attachmentIds: ['att_0000001'],
+    });
+    expect(row).toMatchObject({ status: 'DONE', attachmentId: 'att_0000001', text: null });
+  });
+
+  it('posts a photo without a caption as a picture alone, and a document under its own name', async () => {
+    const w = world({ files: { ph_1: JPEG, doc_1: new TextEncoder().encode('# Notiz') } });
+    w.link();
+    await w.handle(w.receive({ kind: 'photo', text: null, fileId: 'ph_1' }));
+    expect(messagesPost(w)[0]?.body).toEqual({
+      content: '',
+      documentId: null,
+      attachmentIds: ['att_0000001'],
+    });
+    const document = w.receive({
+      kind: 'document',
+      text: null,
+      fileId: 'doc_1',
+      fileName: 'Plan.md',
+    });
+    await w.handle(document);
+    expect(w.uploads[1]).toMatchObject({
+      filename: 'Plan.md',
+      contentType: 'application/octet-stream',
+    });
+    expect(document).toMatchObject({ status: 'DONE', fileName: null });
+  });
+
+  it('gathers the photos of an album into one message and one run', async () => {
+    const w = world({ files: { a: JPEG, b: JPEG, c: JPEG } });
+    const binding = w.link();
+    const rows = [
+      w.receive({ kind: 'photo', text: 'Urlaub', fileId: 'a', mediaGroupId: 'album_1' }),
+      w.receive({ kind: 'photo', text: null, fileId: 'b', mediaGroupId: 'album_1' }),
+      w.receive({ kind: 'photo', text: null, fileId: 'c', mediaGroupId: 'album_1' }),
+    ];
+    for (const row of rows) await w.handle(row);
+    // Nothing is posted while the album may still grow, and nothing fetched.
+    expect(messagesPost(w)).toEqual([]);
+    expect(w.downloads).toEqual([]);
+    expect(rows.map((row) => row.status)).toEqual(['WAITING', 'WAITING', 'WAITING']);
+    // Only the last one, with nobody behind it, asks to be woken.
+    expect(delayedDrains(w)).toHaveLength(1);
+
+    // Too early: still gathering.
+    await w.drain(binding.id);
+    expect(messagesPost(w)).toEqual([]);
+
+    w.advance(2_000);
+    await w.drain(binding.id);
+    expect(messagesPost(w)).toHaveLength(1);
+    expect(messagesPost(w)[0]?.body).toEqual({
+      content: 'Urlaub',
+      documentId: null,
+      attachmentIds: ['att_0000001', 'att_0000002', 'att_0000003'],
+    });
+    expect(w.uploads.map((upload) => upload.filename)).toEqual([
+      'telegram-foto.jpg',
+      'telegram-foto-2.jpg',
+      'telegram-foto-3.jpg',
+    ]);
+    expect(rows.map((row) => row.status)).toEqual(['DONE', 'DONE', 'DONE']);
+  });
+
+  it('lets a text that arrives while an album gathers wait with it', async () => {
+    const w = world({ files: { a: JPEG } });
+    const binding = w.link();
+    await w.handle(w.receive({ kind: 'photo', text: null, fileId: 'a', mediaGroupId: 'album_2' }));
+    const text = w.receive({ text: 'und dazu: was siehst du?' });
+    await w.handle(text);
+    expect(text.status).toBe('WAITING');
+    w.advance(2_000);
+    await w.drain(binding.id);
+    expect(messagesPost(w)[0]?.body).toMatchObject({
+      content: 'und dazu: was siehst du?',
+      attachmentIds: ['att_0000001'],
+    });
+  });
+
+  it('refuses a file over the 20 MB Telegram hands over without fetching it, and says where it fits', async () => {
+    const w = world({ files: { big: JPEG } });
+    w.link();
+    const row = w.receive({
+      kind: 'document',
+      text: 'Lies das',
+      fileId: 'big',
+      fileName: 'gross.pdf',
+      fileSize: 25 * 1024 * 1024,
+    });
+    await w.handle(row);
+    expect(w.downloads).toEqual([]);
+    // A caption alone asks about a file the assistant cannot see: nothing is posted.
+    expect(messagesPost(w)).toEqual([]);
+    expect(row).toMatchObject({ status: 'IGNORED', outcome: 'file_refused', text: null });
+    const said = w.deliveries.at(-1)?.text ?? '';
+    expect(said).toContain('20 MB');
+    expect(said).toContain('https://example.test/chats');
+  });
+
+  it('posts what could be read and names what could not, by the upload’s own refusal', async () => {
+    const w = world({
+      files: { ok: JPEG, odd: new Uint8Array([0, 1, 2]) },
+      uploadRefusals: { 'film.mkv': { code: 'unsupported_media_type' } },
+    });
+    w.link();
+    const binding = w.bindings[0]!;
+    await w.handle(w.receive({ kind: 'photo', text: 'Bild', fileId: 'ok', mediaGroupId: 'g' }));
+    await w.handle(
+      w.receive({
+        kind: 'document',
+        text: null,
+        fileId: 'odd',
+        fileName: 'film.mkv',
+        mediaGroupId: 'g',
+      }),
+    );
+    w.advance(2_000);
+    await w.drain(binding.id);
+    expect(messagesPost(w)[0]?.body).toMatchObject({ attachmentIds: ['att_0000001'] });
+    expect(w.deliveries.at(-1)?.text).toContain('Dateityp');
+  });
+
+  it('stops fetching once the message carries as many files as a run reads', async () => {
+    const w = world({
+      files: { a: JPEG, b: JPEG, c: JPEG },
+      uploadRefusals: {
+        'telegram-foto-2.jpg': { code: 'ai_chat_attachments_limit', details: { limit: 1 } },
+      },
+    });
+    const binding = w.link();
+    for (const id of ['a', 'b', 'c']) {
+      await w.handle(w.receive({ kind: 'photo', text: null, fileId: id, mediaGroupId: 'g2' }));
+    }
+    w.advance(2_000);
+    await w.drain(binding.id);
+    expect(w.downloads).toEqual(['a', 'b']);
+    expect(messagesPost(w)[0]?.body).toMatchObject({ attachmentIds: ['att_0000001'] });
+    expect(w.deliveries.at(-1)?.text).toContain('höchstens eine Datei');
+  });
+
+  it('tells the person when Telegram did not hand a file over, and posts nothing', async () => {
+    const w = world({ files: {} });
+    w.link();
+    const row = w.receive({ kind: 'photo', text: null, fileId: 'gone' });
+    await w.handle(row);
+    expect(messagesPost(w)).toEqual([]);
+    expect(row).toMatchObject({ status: 'IGNORED', outcome: 'file_refused' });
+    expect(w.deliveries.at(-1)?.text).toContain('noch einmal');
+  });
+
+  it('uses a file again that an interrupted try already uploaded, instead of a second copy', async () => {
+    const w = world({
+      files: { a: JPEG },
+      unsentAttachments: ['att_earlier'],
+      conversationExists: true,
+    });
+    const binding = w.link();
+    binding.conversationId = 'conv_00000001';
+    const row = w.receive({
+      kind: 'photo',
+      text: 'nochmal',
+      fileId: 'a',
+      attachmentId: 'att_earlier',
+    });
+    await w.handle(row);
+    expect(w.downloads).toEqual([]);
+    expect(w.uploads).toEqual([]);
+    expect(messagesPost(w)[0]?.body).toMatchObject({ attachmentIds: ['att_earlier'] });
+  });
+
+  it('says voice comes soon, refuses other media, and fetches neither', async () => {
+    const w = world({ files: { v: JPEG } });
+    w.link();
+    const voice = w.receive({ kind: 'voice', text: null });
+    const video = w.receive({ kind: 'media', text: null });
+    await w.handle(voice);
+    await w.handle(video);
+    expect(voice).toMatchObject({ status: 'IGNORED', outcome: 'voice' });
+    expect(video).toMatchObject({ status: 'IGNORED', outcome: 'media' });
+    expect(w.deliveries.map((delivery) => delivery.text)).toEqual([
+      expect.stringContaining('kommt bald'),
+      expect.stringContaining('Videos'),
+    ]);
+    expect(w.downloads).toEqual([]);
+    expect(w.requests).toEqual([]);
   });
 });
 

@@ -5,7 +5,7 @@
     "alreadyLinked": "This Telegram account is already linked. To link it again, disconnect it first in Settings under Telegram.",
     "codeRefused": "This code is invalid or has expired. Generate a new one in Settings under Telegram.",
     "tooManyAttempts": "Too many invalid codes. Please try again in an hour.",
-    "help": "Here is how to work with me:\n• Just write what I should do. I will answer as soon as the run is finished.\n• /status shows whether something is currently running.\n• /cancel cancels the running run.\n• /new starts a new conversation.\nYou can answer follow-up questions and approvals in the browser; I will send you the link there.",
+    "help": "Here’s how to work with me:\n• Just write what I should do. I’ll reply as soon as the run is done.\n• You can send me photos and files (PDF, Office, text, Markdown, CSV, JSON); the caption is your question about it. Multiple photos sent at once become one message.\n• /status shows if something is currently running.\n• /cancel aborts the current run.\n• /new starts a new conversation.\nYou answer questions and approvals in the browser; I’ll send you the link. I don’t accept forwarded messages, voice messages are coming soon.",
     "statusIdle": "Nothing is running right now. New messages go to the workspace “{workspace}”.",
     "statusRunning": "I am currently working on your message, for {minutes, plural, one {one minute} other {# minutes}}. Workspace: “{workspace}”.",
     "statusWaiting": "{count, plural, one {Another message is waiting} other {# more messages are waiting}} for the run to finish.",
@@ -16,7 +16,8 @@
     "nothingToCancel": "Nothing is running right now that I could cancel.",
     "newConversation": "All right, your next message will start a new conversation.",
     "forwardRefused": "I do not accept forwarded messages yet. Please write in your own words what I should do.",
-    "mediaRefused": "So far I only understand text. Images, voice messages, and files will come later.",
+    "mediaRefused": "I can’t accept that. Photos and files (PDF, Office, text, Markdown, CSV, JSON) work, but videos, stickers, and the like do not.",
+    "voiceSoon": "I don’t understand voice messages yet, but that’s coming soon. Please write to me in the meantime.",
     "queued": "I am still working on your last message. This one is next; /cancel cancels the run.",
     "noWorkspace": "Your account has no workspace where I can start a conversation.",
     "postFailed": "That did not work; your message did not arrive. You can see more in the browser: {url}",
@@ -33,6 +34,17 @@
       "approval": "An approval is waiting for you",
       "open": "In the browser: {url}",
       "answerIn": "Answer in the browser: {url}"
+    },
+    "file": {
+      "skipped": "{count, plural, one {I skipped one file.} other {I skipped # files.}}",
+      "tooLarge": "Via Telegram, I can only download files up to 20 MB. You can attach larger ones in the browser: {url}",
+      "overLimit": "The file is larger than eXocortex accepts here. You can see the limit in the browser: {url}",
+      "type": "I can’t read this file type. Supported types are images (JPEG, PNG, WebP, GIF, AVIF), PDF, Office files, text, Markdown, CSV, and JSON.",
+      "storageFull": "There is no storage space left in the workspace. In the browser: {url}",
+      "tooMany": "A message takes at most {limit, plural, one {one file} other {# files}}; I left out the rest.",
+      "tooManyUnknown": "A message can only take a limited number of files; I left out the rest.",
+      "downloadFailed": "I couldn’t download the file from Telegram just now. Please send it again.",
+      "unavailable": "I can’t accept files here right now."
     }
   }
 }

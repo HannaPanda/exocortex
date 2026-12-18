@@ -43,6 +43,8 @@ describe('readTelegramUpdate', () => {
       chatType: 'private',
       kind: 'text',
       text: 'Recherchiere X',
+      file: null,
+      mediaGroupId: null,
     });
   });
 
@@ -69,11 +71,88 @@ describe('readTelegramUpdate', () => {
     expect(read?.text).toBe('ja, genau');
   });
 
-  it('marks a medium without text, and a caption is not taken as text', () => {
-    expect(readTelegramUpdate(update({ photo: [{ file_id: 'x' }], caption: 'Bild' }))?.kind).toBe(
+  it('takes the largest photo the Bot API hands over, with its caption as the text', () => {
+    const read = readTelegramUpdate(
+      update({
+        photo: [
+          { file_id: 'small', width: 90, height: 60, file_size: 1_000 },
+          { file_id: 'large', width: 1280, height: 853, file_size: 200_000 },
+          { file_id: 'huge', width: 9000, height: 6000, file_size: 25 * 1024 * 1024 },
+        ],
+        caption: '  Was ist das?  ',
+        media_group_id: '13800000000001',
+      }),
+    );
+    expect(read).toMatchObject({
+      kind: 'photo',
+      text: 'Was ist das?',
+      file: { fileId: 'large', fileSize: 200_000, fileName: null },
+      mediaGroupId: '13800000000001',
+    });
+  });
+
+  it('names a photo over the limit, so the worker can say it is too large', () => {
+    const read = readTelegramUpdate(
+      update({ photo: [{ file_id: 'huge', width: 9000, height: 6000, file_size: 30_000_000 }] }),
+    );
+    expect(read).toMatchObject({ kind: 'photo', text: null, file: { fileSize: 30_000_000 } });
+  });
+
+  it('reads a document by its handle and own name, never by the type Telegram claims', () => {
+    const read = readTelegramUpdate(
+      update({
+        document: {
+          file_id: 'doc_1',
+          file_name: '../../etc/Notizen.md',
+          mime_type: 'application/pdf',
+          file_size: 1234,
+        },
+        caption: 'Fass zusammen',
+      }),
+    );
+    expect(read).toMatchObject({
+      kind: 'document',
+      text: 'Fass zusammen',
+      file: { fileId: 'doc_1', fileName: 'Notizen.md', fileSize: 1234 },
+    });
+    expect(JSON.stringify(read)).not.toContain('application/pdf');
+  });
+
+  it('does not take a caption as a command', () => {
+    expect(
+      readTelegramUpdate(update({ document: { file_id: 'd' }, caption: '/cancel' })),
+    ).toMatchObject({ kind: 'document', text: '/cancel' });
+  });
+
+  it('refuses a forwarded photo unread, like forwarded text', () => {
+    const read = readTelegramUpdate(
+      update({ photo: [{ file_id: 'p' }], caption: 'fremd', forward_origin: { type: 'user' } }),
+    );
+    expect(read).toMatchObject({ kind: 'forward', text: null, file: null });
+  });
+
+  it('marks voice and audio for the voice slice, and other media as refused', () => {
+    expect(readTelegramUpdate(update({ voice: { file_id: 'x' } }))?.kind).toBe('voice');
+    expect(readTelegramUpdate(update({ audio: { file_id: 'x' } }))?.kind).toBe('voice');
+    expect(readTelegramUpdate(update({ video_note: { file_id: 'x' } }))?.kind).toBe('voice');
+    expect(readTelegramUpdate(update({ video: { file_id: 'x' }, caption: 'c' }))).toMatchObject({
+      kind: 'media',
+      text: null,
+      file: null,
+    });
+    expect(readTelegramUpdate(update({ sticker: { file_id: 'x' } }))?.kind).toBe('media');
+    // A GIF arrives as an animation and a document at once; it is a video.
+    expect(
+      readTelegramUpdate(update({ animation: { file_id: 'a' }, document: { file_id: 'a' } }))?.kind,
+    ).toBe('media');
+    expect(readTelegramUpdate(update({ location: { latitude: 1, longitude: 2 } }))?.kind).toBe(
       'media',
     );
-    expect(readTelegramUpdate(update({ voice: { file_id: 'x' } }))?.text).toBeNull();
+  });
+
+  it('refuses a file whose handle is not one', () => {
+    expect(readTelegramUpdate(update({ document: { file_id: '../bot/x' } }))?.kind).toBe('media');
+    expect(readTelegramUpdate(update({ photo: [] }))?.kind).toBe('media');
   });
 
   it('keeps the chat type, so the worker can refuse a group', () => {

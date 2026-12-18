@@ -1,6 +1,12 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
 
-import { type TelegramMessage, telegramUpdateSchema } from '@exocortex/contracts';
+import {
+  type ChannelFileReference,
+  pickTelegramPhoto,
+  readTelegramDocument,
+  type TelegramMessage,
+  telegramUpdateSchema,
+} from '@exocortex/contracts';
 
 /**
  * The pure half of the Telegram webhook (issue #211, ADR-134): whether a call
@@ -19,8 +25,15 @@ export function webhookSecretMatches(expected: string, provided: unknown): boole
   return timingSafeEqual(left, right);
 }
 
-/** What a received message is, as far as this slice reads it. */
-export type ReceivedKind = 'text' | 'command' | 'forward' | 'media';
+/**
+ * What a received message is, as far as the channel reads it. `photo` and
+ * `document` are files the person sent (phase C); `voice` is a voice note or
+ * an audio file, refused for now with a word that it comes soon; `media` is
+ * everything else that carries no words of the person's (a video, a sticker,
+ * a location), refused.
+ */
+export type ReceivedKind =
+  'text' | 'command' | 'forward' | 'photo' | 'document' | 'voice' | 'media';
 
 export interface ReceivedMessage {
   updateId: number;
@@ -29,8 +42,40 @@ export interface ReceivedMessage {
   externalMessageId: string;
   chatType: string;
   kind: ReceivedKind;
-  /** The sender's own words; null for a forward or a medium, whose content is never read. */
+  /**
+   * The sender's own words: the text, or a photo's or document's caption.
+   * Null for a forward or a refused medium, whose content is never read.
+   */
   text: string | null;
+  /** The file of a photo or a document, to be fetched by the worker. */
+  file: ChannelFileReference | null;
+  /** The album a photo belongs to, so its photos become one message. */
+  mediaGroupId: string | null;
+}
+
+/** Fields that make a message a voice note or audio, refused until the voice slice. */
+const VOICE_FIELDS = ['voice', 'audio', 'video_note'] as const;
+/**
+ * Fields of media the channel does not take. `animation` comes first in
+ * `read` below on purpose: Telegram sends a GIF with both `animation` and
+ * `document`, and it is a video, not a document.
+ */
+const REFUSED_MEDIA_FIELDS = [
+  'animation',
+  'video',
+  'sticker',
+  'paid_media',
+  'story',
+  'location',
+  'venue',
+  'contact',
+  'poll',
+  'dice',
+  'game',
+] as const;
+
+function has(message: TelegramMessage, field: string): boolean {
+  return (message as Record<string, unknown>)[field] !== undefined;
 }
 
 function isForward(message: TelegramMessage): boolean {
@@ -44,14 +89,48 @@ function isForward(message: TelegramMessage): boolean {
   );
 }
 
+type Content = Pick<ReceivedMessage, 'kind' | 'text' | 'file' | 'mediaGroupId'>;
+
+const NONE = { text: null, file: null, mediaGroupId: null } as const;
+
+/**
+ * What a message carries other than plain text: a forward, a voice note, a
+ * refused medium, or a photo or document with its caption. Null for a
+ * message that is plain text, or nothing.
+ */
+function readContent(message: TelegramMessage): Content | null {
+  // A forwarded photo or file is somebody else's as much as forwarded text.
+  if (isForward(message)) return { ...NONE, kind: 'forward' };
+  if (VOICE_FIELDS.some((field) => has(message, field))) return { ...NONE, kind: 'voice' };
+  if (REFUSED_MEDIA_FIELDS.some((field) => has(message, field))) {
+    return { ...NONE, kind: 'media' };
+  }
+  const raw = message as Record<string, unknown>;
+  const photo = raw['photo'] !== undefined;
+  if (!photo && raw['document'] === undefined) return null;
+  const file = photo ? pickTelegramPhoto(raw['photo']) : readTelegramDocument(raw['document']);
+  if (file === null) return { ...NONE, kind: 'media' };
+  const caption = message.caption?.trim() ?? '';
+  return {
+    kind: photo ? 'photo' : 'document',
+    // A caption is the message's text; it is never read as a command.
+    text: caption.length > 0 ? caption : null,
+    file,
+    mediaGroupId: message.media_group_id ?? null,
+  };
+}
+
 /**
  * Reads one update. Returns null for anything that is not a message from a
  * person (an edit, a channel post, a bot, an update this slice does not ask
  * for), which the webhook acknowledges and drops.
  *
  * A forwarded message is foreign text by definition (ADR-030): it is marked
- * as such and its words are not kept at all. A quote or a reply only adds
- * fields this reader ignores, so only the sender's own `text` is taken.
+ * as such and its words are not kept at all, and that holds for a forwarded
+ * photo or file too. A quote or a reply only adds fields this reader ignores,
+ * so only the sender's own `text` or `caption` is taken. A photo or a
+ * document is kept as Telegram's handle to fetch it with; its bytes are the
+ * worker's to fetch and judge.
  */
 export function readTelegramUpdate(body: unknown): ReceivedMessage | null {
   const parsed = telegramUpdateSchema.safeParse(body);
@@ -67,9 +146,9 @@ export function readTelegramUpdate(body: unknown): ReceivedMessage | null {
     externalMessageId: String(message.message_id),
     chatType: message.chat.type,
   };
-  if (isForward(message)) return { ...base, kind: 'forward', text: null };
+  const content = readContent(message);
+  if (content !== null) return { ...base, ...content };
   const text = message.text?.trim() ?? '';
-  if (message.text === undefined || text.length === 0)
-    return { ...base, kind: 'media', text: null };
-  return { ...base, kind: text.startsWith('/') ? 'command' : 'text', text };
+  if (message.text === undefined || text.length === 0) return { ...base, ...NONE, kind: 'media' };
+  return { ...base, ...NONE, kind: text.startsWith('/') ? 'command' : 'text', text };
 }

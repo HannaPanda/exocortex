@@ -3,7 +3,7 @@ import { Writable } from 'node:stream';
 import pino from 'pino';
 import { describe, expect, it } from 'vitest';
 
-import { createCorrelationId } from './logger';
+import { createCorrelationId, createLogger } from './logger';
 import { REDACTED_PATHS, REDACTION_PLACEHOLDER, scrubSecretValues } from './redaction';
 
 /**
@@ -54,6 +54,31 @@ describe('log redaction', () => {
     expect(scrubSecretValues(text)).not.toContain(token);
     expect(scrubSecretValues(text)).toContain('[redacted]');
     expect(scrubSecretValues('run 1234 of 5678 finished')).toBe('run 1234 of 5678 finished');
+  });
+});
+
+describe('createLogger', () => {
+  it('cuts the bot token out of a file download address in an error, its stack and its cause (issue #211)', () => {
+    const token = `${'8'.repeat(9)}:${'Xy_z-'.repeat(7)}`;
+    const address = `https://api.telegram.org/file/bot${token}/documents/file_3.pdf`;
+    const lines: string[] = [];
+    const destination = new Writable({
+      write(chunk, _encoding, callback) {
+        lines.push(String(chunk));
+        callback();
+      },
+    });
+    const logger = createLogger({ name: 'test', pretty: false, destination });
+    const error = new Error(`GET ${address} failed`, {
+      cause: new Error(`connect ETIMEDOUT for ${address}`),
+    });
+    logger.error(`Download of ${address} failed`, error, { updateRowId: 'u1' });
+    logger.warn(`retrying ${address}`);
+    const written = lines.join('');
+    expect(written).not.toContain(token);
+    expect(written).toContain('[redacted]');
+    expect(written).toContain('documents/file_3.pdf');
+    expect(lines).toHaveLength(2);
   });
 });
 

@@ -5,7 +5,7 @@
     "alreadyLinked": "Dieser Telegram-Account ist schon verknüpft. Um ihn neu zu verknüpfen, trenne ihn zuerst in den Einstellungen unter Telegram.",
     "codeRefused": "Dieser Code passt nicht oder ist abgelaufen. Erzeuge in den Einstellungen unter Telegram einen neuen.",
     "tooManyAttempts": "Zu viele Codes, die nicht gepasst haben. Versuch es in einer Stunde noch einmal.",
-    "help": "So arbeitest du mit mir:\n• Schreib einfach, was ich tun soll. Ich antworte, sobald der Lauf fertig ist.\n• /status zeigt, ob gerade etwas läuft.\n• /cancel bricht den laufenden Lauf ab.\n• /new beginnt eine neue Unterhaltung.\nRückfragen und Freigaben beantwortest du im Browser, ich schicke dir den Link dorthin.",
+    "help": "So arbeitest du mit mir:\n• Schreib einfach, was ich tun soll. Ich antworte, sobald der Lauf fertig ist.\n• Fotos und Dateien (PDF, Office, Text, Markdown, CSV, JSON) kannst du mir schicken, die Bildunterschrift ist deine Frage dazu. Mehrere Fotos auf einmal werden eine Nachricht.\n• /status zeigt, ob gerade etwas läuft.\n• /cancel bricht den laufenden Lauf ab.\n• /new beginnt eine neue Unterhaltung.\nRückfragen und Freigaben beantwortest du im Browser, ich schicke dir den Link dorthin. Weitergeleitetes nehme ich nicht an, Sprachnachrichten kommen bald.",
     "statusIdle": "Gerade läuft nichts. Neue Nachrichten gehen in den Arbeitsbereich „{workspace}“.",
     "statusRunning": "Ich arbeite gerade an deiner Nachricht, seit {minutes, plural, one {einer Minute} other {# Minuten}}. Arbeitsbereich: „{workspace}“.",
     "statusWaiting": "{count, plural, one {Eine weitere Nachricht wartet} other {# weitere Nachrichten warten}} darauf, dass der Lauf fertig wird.",
@@ -16,7 +16,8 @@
     "nothingToCancel": "Gerade läuft nichts, das ich abbrechen könnte.",
     "newConversation": "Gut, deine nächste Nachricht beginnt eine neue Unterhaltung.",
     "forwardRefused": "Weitergeleitete Nachrichten nehme ich noch nicht an. Schreib mir in eigenen Worten, was ich tun soll.",
-    "mediaRefused": "Bisher verstehe ich nur Text. Bilder, Sprachnachrichten und Dateien kommen später.",
+    "mediaRefused": "Das kann ich nicht annehmen. Fotos und Dateien (PDF, Office, Text, Markdown, CSV, JSON) gehen, Videos, Sticker und Ähnliches nicht.",
+    "voiceSoon": "Sprachnachrichten verstehe ich noch nicht, das kommt bald. Schreib mir bis dahin bitte.",
     "queued": "Ich arbeite noch an deiner letzten Nachricht. Diese kommt danach dran; /cancel bricht den Lauf ab.",
     "noWorkspace": "Dein Konto hat keinen Arbeitsbereich, in dem ich eine Unterhaltung beginnen kann.",
     "postFailed": "Das hat nicht geklappt, deine Nachricht ist nicht angekommen. Im Browser siehst du mehr: {url}",
@@ -33,6 +34,17 @@
       "approval": "Eine Freigabe wartet auf dich",
       "open": "Im Browser: {url}",
       "answerIn": "Beantworten im Browser: {url}"
+    },
+    "file": {
+      "skipped": "{count, plural, one {Eine Datei habe ich nicht übernommen.} other {# Dateien habe ich nicht übernommen.}}",
+      "tooLarge": "Über Telegram kann ich nur Dateien bis 20 MB laden. Größere hängst du im Browser an: {url}",
+      "overLimit": "Die Datei ist größer, als eXocortex hier annimmt. Im Browser siehst du die Grenze: {url}",
+      "type": "Diesen Dateityp kann ich nicht lesen. Es gehen Bilder (JPEG, PNG, WebP, GIF, AVIF), PDF, Office-Dateien, Text, Markdown, CSV und JSON.",
+      "storageFull": "Im Arbeitsbereich ist kein Speicherplatz mehr frei. Im Browser: {url}",
+      "tooMany": "Eine Nachricht nimmt höchstens {limit, plural, one {eine Datei} other {# Dateien}} mit; die übrigen habe ich weggelassen.",
+      "tooManyUnknown": "Eine Nachricht nimmt nur eine begrenzte Zahl von Dateien mit; die übrigen habe ich weggelassen.",
+      "downloadFailed": "Ich konnte die Datei gerade nicht von Telegram laden. Schick sie bitte noch einmal.",
+      "unavailable": "Dateien kann ich hier gerade nicht annehmen."
     }
   }
 }

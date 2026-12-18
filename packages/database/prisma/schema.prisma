@@ -6514,9 +6514,22 @@ model ChannelInboundUpdate {
   externalMessageId String?
   /// `private`, `group`, `supergroup`, `channel`: only `private` is ever answered.
   chatType          String
-  /// `text`, `command`, `forward` or `media`; what the message carried, never its foreign content.
+  /// `text`, `command`, `forward`, `photo`, `document`, `voice` or `media`;
+  /// what the message carried, never its foreign content.
   kind              String
+  /// The person's own words: the text, or a photo's or document's caption.
   text              String?
+  /// Telegram's handle for a photo or document (phase C), fetched by the
+  /// worker with `getFile`. Not a secret: only this bot's token opens it.
+  fileId            String?
+  /// The size Telegram named for the file, checked again while streaming.
+  fileSize          Int?
+  /// A document's own name, dropped with `text` once the message is settled.
+  fileName          String?
+  /// The album a photo belongs to: its photos become one message.
+  mediaGroupId      String?
+  /// The chat attachment the file became, so a repeated post reuses it.
+  attachmentId      String?
   status            ChannelUpdateStatus @default(PENDING)
   /// Why it ended the way it did, as a code (`unknown_sender`, `posted`, ...).
   outcome           String?

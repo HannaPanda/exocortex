@@ -5,7 +5,7 @@
     "alreadyLinked": "Dit Telegram-account is al gekoppeld. Om het opnieuw te koppelen, ontkoppel je het eerst in de instellingen onder Telegram.",
     "codeRefused": "Deze code klopt niet of is verlopen. Genereer een nieuwe in de instellingen onder Telegram.",
     "tooManyAttempts": "Te veel codes die niet klopten. Probeer het over een uur nog eens.",
-    "help": "Zo werk je met mij:\n• Schrijf gewoon wat ik moet doen. Ik antwoord zodra de run klaar is.\n• /status toont of er op dit moment iets draait.\n• /cancel breekt de actieve run af.\n• /new begint een nieuw gesprek.\nVragen en goedkeuringen beantwoord je in de browser; ik stuur je de link daarnaartoe.",
+    "help": "Zo werk je met mij:\n• Schrijf gewoon wat ik moet doen. Ik antwoord zodra de run klaar is.\n• Foto’s en bestanden (pdf, Office, tekst, Markdown, CSV, JSON) kun je me sturen; het bijschrift is je vraag erbij. Meerdere foto’s tegelijk worden één bericht.\n• /status laat zien of er momenteel iets loopt.\n• /cancel breekt de actieve run af.\n• /new start een nieuw gesprek.\nVragen en goedkeuringen beantwoord je in de browser; ik stuur je de link daarnaartoe. Doorgestuurde berichten neem ik niet aan, spraakberichten volgen binnenkort.",
     "statusIdle": "Er draait op dit moment niets. Nieuwe berichten gaan naar de werkruimte „{workspace}”.",
     "statusRunning": "Ik werk op dit moment aan je bericht, sinds {minutes, plural, one {één minuut} other {# minuten}}. Werkruimte: „{workspace}”.",
     "statusWaiting": "{count, plural, one {Nog één bericht wacht} other {Nog # berichten wachten}} tot de run klaar is.",
@@ -16,7 +16,8 @@
     "nothingToCancel": "Er draait op dit moment niets wat ik zou kunnen afbreken.",
     "newConversation": "Goed, je volgende bericht begint een nieuw gesprek.",
     "forwardRefused": "Doorgestuurde berichten accepteer ik nog niet. Schrijf me in je eigen woorden wat ik moet doen.",
-    "mediaRefused": "Tot nu toe begrijp ik alleen tekst. Afbeeldingen, spraakberichten en bestanden volgen later.",
+    "mediaRefused": "Dit kan ik niet aannemen. Foto’s en bestanden (pdf, Office, tekst, Markdown, CSV, JSON) kunnen wel, video’s, stickers en dergelijke niet.",
+    "voiceSoon": "Spraakberichten begrijp ik nog niet, dat volgt binnenkort. Typ tot die tijd alsjeblieft je bericht.",
     "queued": "Ik werk nog aan je vorige bericht. Dit bericht komt daarna aan de beurt; /cancel breekt de run af.",
     "noWorkspace": "Je account heeft geen werkruimte waarin ik een gesprek kan beginnen.",
     "postFailed": "Dat is niet gelukt, je bericht is niet aangekomen. In de browser zie je meer: {url}",
@@ -33,6 +34,17 @@
       "approval": "Er wacht een goedkeuring op je",
       "open": "In de browser: {url}",
       "answerIn": "Beantwoorden in de browser: {url}"
+    },
+    "file": {
+      "skipped": "{count, plural, one {Eén bestand heb ik overgeslagen.} other {# bestanden heb ik overgeslagen.}}",
+      "tooLarge": "Via Telegram kan ik alleen bestanden tot 20 MB downloaden. Grotere bestanden voeg je toe in de browser: {url}",
+      "overLimit": "Het bestand is groter dan eXocortex hier accepteert. In de browser zie je de limiet: {url}",
+      "type": "Dit bestandstype kan ik niet lezen. Afbeeldingen (JPEG, PNG, WebP, GIF, AVIF), pdf, Office-bestanden, tekst, Markdown, CSV en JSON worden ondersteund.",
+      "storageFull": "Er is geen opslagruimte meer vrij in de werkruimte. In de browser: {url}",
+      "tooMany": "Eén bericht kan hoogstens {limit, plural, one {één bestand} other {# bestanden}} bevatten; de rest heb ik weggelaten.",
+      "tooManyUnknown": "Eén bericht kan maar een beperkt aantal bestanden bevatten; de rest heb ik weggelaten.",
+      "downloadFailed": "Ik kon het bestand zojuist niet downloaden van Telegram. Stuur het alsjeblieft nog een keer.",
+      "unavailable": "Bestanden kan ik hier op dit moment niet aannemen."
     }
   }
 }
