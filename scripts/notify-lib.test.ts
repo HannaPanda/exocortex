@@ -112,7 +112,9 @@ function hermesCalls(): string[] {
   }
 }
 
-const env = (extra: Record<string, string> = {}) => ({
+/** A bare environment: nothing of this process's own reaches the scripts. */
+const env = (extra: Record<string, string> = {}): NodeJS.ProcessEnv => ({
+  NODE_ENV: 'test',
   PATH: process.env.PATH ?? '/usr/bin:/bin',
   HOME: root,
   EXOCORTEX_NOTIFY_ROOT: root,
