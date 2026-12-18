@@ -116,25 +116,25 @@ sudo ufw allow from 172.18.0.0/16 to 172.17.0.1 port 3213 proto tcp \
 
 ## Files
 
-| File                                               | Installed as                                                            |
-| -------------------------------------------------- | ----------------------------------------------------------------------- |
-| `nginx/exocortex.app.conf`                         | `/etc/nginx/sites-available/exocortex` (symlinked into `sites-enabled`) |
-| `systemd/exocortex-web.service`                    | `/etc/systemd/system/exocortex-web.service`                             |
-| `systemd/exocortex-api.service`                    | `/etc/systemd/system/exocortex-api.service`                             |
-| `systemd/exocortex-collaboration.service`          | `/etc/systemd/system/exocortex-collaboration.service`                   |
-| `systemd/exocortex-worker.service`                 | `/etc/systemd/system/exocortex-worker.service`                          |
-| `systemd/exocortex-sandbox.{socket,service}`       | `/etc/systemd/system/` — the container broker, see Topology             |
-| `systemd/exocortex-backup.{service,timer}`         | `/etc/systemd/system/` — encrypted snapshots to MEGA every 6 h          |
-| `systemd/exocortex-backup-verify.{service,timer}`  | `/etc/systemd/system/` — the weekly restore test                        |
-| `systemd/exocortex-backup-alert@.service`          | `/etc/systemd/system/` — `OnFailure` for the three above                |
-| `systemd/exocortex-infisical-sync.{service,timer}` | `/etc/systemd/system/` — pulls secrets into `.env`                      |
-| `systemd/exocortex-ci-watch.{service,timer}`       | `/etc/systemd/system/` — Telegram when the CI on master turns red       |
-| `systemd/automation-stack-backup.{service,timer}`  | `/etc/systemd/system/` — the rest of the host, see Backups              |
-| `render-image/Dockerfile`                          | built by hand into the image `render.image` names                       |
-| `stealth-fetch/Dockerfile`                         | built by `docker compose build stealth-fetch`, see Topology             |
-| `playwright-image/Dockerfile`                      | built by `scripts/playwright-image.sh` for the styleguide gate and lab  |
-| `fail2ban/filter.d/exocortex-auth.conf`            | `/etc/fail2ban/filter.d/exocortex-auth.conf`                            |
-| `fail2ban/jail.d/nginx.conf`                       | `/etc/fail2ban/jail.d/nginx.conf`                                       |
+| File                                               | Installed as                                                                                          |
+| -------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `nginx/exocortex.app.conf`                         | `/etc/nginx/sites-available/exocortex` (symlinked into `sites-enabled`)                               |
+| `systemd/exocortex-web.service`                    | `/etc/systemd/system/exocortex-web.service`                                                           |
+| `systemd/exocortex-api.service`                    | `/etc/systemd/system/exocortex-api.service`                                                           |
+| `systemd/exocortex-collaboration.service`          | `/etc/systemd/system/exocortex-collaboration.service`                                                 |
+| `systemd/exocortex-worker.service`                 | `/etc/systemd/system/exocortex-worker.service`                                                        |
+| `systemd/exocortex-sandbox.{socket,service}`       | `/etc/systemd/system/` — the container broker, see Topology                                           |
+| `systemd/exocortex-backup.{service,timer}`         | `/etc/systemd/system/` — encrypted snapshots to MEGA every 6 h                                        |
+| `systemd/exocortex-backup-verify.{service,timer}`  | `/etc/systemd/system/` — the weekly restore test                                                      |
+| `systemd/exocortex-backup-alert@.service`          | `/etc/systemd/system/` — `OnFailure` for the three above                                              |
+| `systemd/exocortex-infisical-sync.{service,timer}` | `/etc/systemd/system/` — pulls secrets into `.env`                                                    |
+| `systemd/exocortex-ci-watch.{service,timer}`       | `/etc/systemd/system/` — Telegram when the CI on master turns red (eXocortex bot, Hermes as fallback) |
+| `systemd/automation-stack-backup.{service,timer}`  | `/etc/systemd/system/` — the rest of the host, see Backups                                            |
+| `render-image/Dockerfile`                          | built by hand into the image `render.image` names                                                     |
+| `stealth-fetch/Dockerfile`                         | built by `docker compose build stealth-fetch`, see Topology                                           |
+| `playwright-image/Dockerfile`                      | built by `scripts/playwright-image.sh` for the styleguide gate and lab                                |
+| `fail2ban/filter.d/exocortex-auth.conf`            | `/etc/fail2ban/filter.d/exocortex-auth.conf`                                                          |
+| `fail2ban/jail.d/nginx.conf`                       | `/etc/fail2ban/jail.d/nginx.conf`                                                                     |
 
 ## Adding a person
 
@@ -293,15 +293,18 @@ Some credentials are not edited in `.env` at all. Infisical (project
 `Exocortex`, id `83526c90-de12-446f-afcd-26adc138c01c`, environment `prod`,
 secret path `/`) is the source of truth, and a nightly timer merges them in:
 
-| File                                                      | Role                                                                                                                                                                                                                             |
-| --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `deploy/infisical-sync-env.py`                            | Pulls the managed keys and merges them into the root `.env`. **Merge-only**: it never deletes and never rewrites a key Infisical does not manage. Dry run by default, `--apply` writes and backs up first. Never prints a value. |
-| `deploy/infisical-sync-reload.sh`                         | Runs the sync and restarts `exocortex-worker` **only** if the file actually changed (the script exits 10 for that). A no-change run touches no live unit.                                                                        |
-| `deploy/systemd/exocortex-infisical-sync.{service,timer}` | Nightly at 03:40, `Persistent=true` so a rotated secret is not missed after a reboot.                                                                                                                                            |
-| `deploy/infisical-sync.env.example`                       | Template for `/var/www/exocortex/.infisical-sync.env`, which holds the machine-identity credentials and is git-ignored.                                                                                                          |
+| File                                                      | Role                                                                                                                                                                                                                                                                                                                                                                                        |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `deploy/infisical-sync-env.py`                            | Pulls the managed keys and merges them into the root `.env`. **Merge-only**: it never deletes and never rewrites a key Infisical does not manage. Dry run by default, `--apply` writes and backs up first. Never prints a value.                                                                                                                                                            |
+| `deploy/infisical-sync-reload.sh`                         | Runs the sync and, **only** if the file actually changed (the script exits 10 for that), restarts the units that read a changed key: the API for `TELEGRAM_WEBHOOK_SECRET` (then tells Telegram the new secret), `TELEGRAM_BOT_USERNAME` and `VAPID_PUBLIC_KEY`, the worker for everything else. The sync names the changed keys, never their values. A no-change run touches no live unit. |
+| `deploy/systemd/exocortex-infisical-sync.{service,timer}` | Nightly at 03:40, `Persistent=true` so a rotated secret is not missed after a reboot.                                                                                                                                                                                                                                                                                                       |
+| `deploy/infisical-sync.env.example`                       | Template for `/var/www/exocortex/.infisical-sync.env`, which holds the machine-identity credentials and is git-ignored.                                                                                                                                                                                                                                                                     |
 
 Managed today: `MAILBOX_CALDAV_URL`, `MAILBOX_CALDAV_USERNAME`,
-`MAILBOX_CALDAV_PASSWORD`. A secret still sitting at the placeholder
+`MAILBOX_CALDAV_PASSWORD`, `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`,
+`VAPID_SUBJECT`, and since 2026-12-18 `TELEGRAM_BOT_TOKEN` and
+`TELEGRAM_WEBHOOK_SECRET` (issue #211, ADR-135). Every key in the project's
+path is managed; there is no list to extend in the script. A secret still sitting at the placeholder
 `BITTE_EINTRAGEN` is skipped rather than written, so a half-configured project
 cannot put that literal string into the environment.
 
@@ -321,14 +324,16 @@ sudo journalctl -u exocortex-infisical-sync -n 20 --no-pager
 ```
 
 Rotating a credential means editing it in Infisical, not here: the next run
-overwrites the `.env` value. Only the worker is restarted, because it is the
-only process that reads these; bouncing the API or collaboration server would
-drop live editing sessions for nothing.
+overwrites the `.env` value. Only the units that read a changed key are
+restarted; bouncing the collaboration server would drop live editing sessions
+for nothing.
 
 ### The Telegram channel
 
-A Telegram bot as a way into the chat (issue #211, ADR-134). Three lines in
-`.env`, none of them in Infisical yet:
+A Telegram bot as a way into the chat (issue #211, ADR-134) and a channel for
+notifications (ADR-135). Three lines in `.env`; the token and the webhook
+secret come from Infisical (project `Exocortex`, environment `prod`, path `/`),
+the user name is no secret and is kept in `.env` by hand:
 
 | Variable                  | Read by    | What it is                                                                                         |
 | ------------------------- | ---------- | -------------------------------------------------------------------------------------------------- |
@@ -353,8 +358,18 @@ node scripts/telegram-webhook.mjs info   # url, pending_update_count, last error
 The Bot API carries the token in its request path, so never paste a request
 address anywhere; the script and the worker print none, and the logger cuts
 token-shaped values out of every line (`scrubSecretValues`). Rotating the
-token means a new token in `.env`, a worker restart and `set` again; rotating
-the secret means a new secret, an API restart and `set` again.
+token means a new value in Infisical; the nightly sync writes it and restarts
+the worker. Rotating the secret means a new value in Infisical; the sync
+restarts the API and runs `set` itself. `sudo systemctl start
+exocortex-infisical-sync.service` does either at once.
+
+What reaches a linked chat besides the answers is the person's choice under
+Einstellungen → Benachrichtigungen, section "Über Telegram"
+(`docs/notifications.md`): questions and approvals waiting for them by default,
+finished chats, calendar reminders and, for admins, operational notices when
+switched on, and the host's own alerts (`HOST_ALERT`, on by default for
+admins). A notice is a title and a link, never a page's text. While a run
+asked over Telegram works, the chat shows "typing...".
 
 ## Deploying a change
 
@@ -846,12 +861,22 @@ unseen (issue #192). Two things now carry the verdict to a person:
   warns and goes on, on purpose: a switch for emergencies would become the
   habit.
 - **`exocortex-ci-watch.timer` says it without a deploy.** Every half hour it
-  runs `deploy/ci-status.sh --alert` as `johanna` (gh's token, hermes's
-  channel). It speaks only on a change: once per newly red run, once when
-  master is green again. The last judged run sits in
-  `~/.local/state/exocortex/ci-watch.last`; a message hermes could not deliver
-  is retried on the next tick. `journalctl -u exocortex-ci-watch` shows every
-  answer.
+  runs `deploy/ci-status.sh --alert` as `johanna` (gh's token). It speaks only
+  on a change: once per newly red run, once when master is green again. Since
+  issue #211 the message goes through the deployment's own bot first
+  (ADR-135): `packages/database/scripts/host-alert.mjs` writes a `host_alert`
+  row, the worker's minute sweep sends it to every admin whose linked
+  Telegram chat wants `HOST_ALERT` (on by default), and the script waits up
+  to 100 seconds for that. If nobody would receive it, or the worker did not
+  take it in time, the script claims the row for the fallback and the
+  message goes through `hermes send` instead; one side claims, so there is
+  never a second message and never none. `CI_ALERT_VIA=hermes` in the unit
+  skips the bot (the way back). The last judged run sits in
+  `~/.local/state/exocortex/ci-watch.last`; a message neither path could
+  deliver is retried on the next tick. `journalctl -u exocortex-ci-watch`
+  shows every answer and which path took it. The unit is not installed by
+  `deploy.sh`; after changing it, `sudo cp deploy/systemd/exocortex-ci-watch.service
+/etc/systemd/system/ && sudo systemctl daemon-reload`.
 
 ## Operations
 
@@ -1014,7 +1039,11 @@ A failure in any unit triggers `exocortex-backup-alert@.service`, which sends th
 journal tail to Telegram through `hermes send`. It reads the system journal
 through the `systemd-journal` group the unit adds (`SupplementaryGroups`), not
 through sudo, so it runs with `NoNewPrivileges`. The stack snapshot cannot:
-it reads root-only files of `/opt/automation-stack` through sudo.
+it reads root-only files of `/opt/automation-stack` through sudo. It stays on
+Hermes on purpose while the CI watch moved to the deployment's own bot (issue
+#211, ADR-135): a failed backup can mean a failing database, and the bot's
+path goes through that database. `host-alert.mjs --source backup_failed` is
+ready for the day it moves, with Hermes as its fallback.
 
 ### Restoring
 

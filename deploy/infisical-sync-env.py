@@ -136,6 +136,10 @@ def merge_env(path: Path, managed: dict[str, str]) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Infisical -> Exocortex .env sync (merge-only)")
     parser.add_argument("--apply", action="store_true", help="Änderungen wirklich schreiben (sonst nur Dry-Run)")
+    parser.add_argument(
+        "--changed-keys-file",
+        help="Schreibt mit --apply die Namen der geänderten Keys (nie Werte) zeilenweise in diese Datei",
+    )
     args = parser.parse_args()
 
     config = load_kv_file(CONFIG_FILE)
@@ -202,8 +206,12 @@ def main() -> int:
         print(f"\nBackup: {backup}")
     merge_env(target, managed)
     os.chmod(target, 0o600)
-    print("Angewendet. Die Prozesse lesen .env beim Start, für Live-Wirkung:")
-    print("  sudo systemctl restart exocortex-worker")
+    if args.changed_keys_file:
+        # Names only: the reload wrapper decides from them which unit reads
+        # what changed (issue #211), and a name is not a secret.
+        Path(args.changed_keys_file).write_text("".join(f"{key}\n" for key in differ + missing), encoding="utf-8")
+    print("Angewendet. Die Prozesse lesen .env beim Start; infisical-sync-reload.sh startet")
+    print("die Units neu, die einen geänderten Key lesen.")
     return 10
 
 

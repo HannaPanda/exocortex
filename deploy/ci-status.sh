@@ -3,8 +3,9 @@
 # What did the CI last say about master? (issue #192)
 #
 #   bash deploy/ci-status.sh           print the verdict; exit 0 green, 1 red, 2 unknown
-#   bash deploy/ci-status.sh --alert   the same, and tell Johanna over Telegram
-#                                      when the verdict changed since the last call
+#   bash deploy/ci-status.sh --alert   the same, and tell the admins over Telegram
+#                                      when the verdict changed since the last call:
+#                                      through the eXocortex bot, Hermes as fallback
 #
 # The CI runs `build.sh --full-tests`, the deploy runs `build.sh` without it, so
 # the integration tests and the styleguide gate are only ever judged on GitHub.
@@ -93,28 +94,52 @@ if [ "$conclusion" = "success" ] && [ "$previous_conclusion" != "failure" ]; the
 fi
 
 if [ "$conclusion" = "failure" ]; then
+  source="ci_red"
   subject="eXocortex-CI rot auf $BRANCH"
+  detail="$failures"
   body="Commit: $sha $title
 $failures
 
 $url"
 else
+  source="ci_green"
   subject="eXocortex-CI wieder grün"
+  detail=""
   body="Commit: $sha $title
 $url"
 fi
 
-out="$(mktemp -t ci-alert-XXXXXX)"
-# --to is mandatory, see backup-alert.sh: without it hermes exits 0 and sends nothing.
-/home/johanna/.local/bin/hermes send --to telegram --subject "$subject" "$body" > "$out" 2>&1 || true
-if grep -q '^Sent' "$out"; then
-  echo "Alert delivered: $(head -n 1 "$out")"
-else
-  echo "Alert NOT delivered. hermes said:" >&2
-  cat "$out" >&2
-  # Forget the run, so the next call tries again instead of staying silent.
-  printf '%s\n' "$previous" > "$STATE_FILE"
+# First the deployment's own bot (issue #211, ADR-135): the alert is a row the
+# worker's minute sweep sends to every admin whose linked Telegram chat wants
+# `HOST_ALERT`. The script waits for that and exits 0 only when a message is
+# out or on its way; otherwise it has claimed the row for the fallback, so the
+# worker will not send it, and Hermes gets it below. Never both, never
+# neither. `CI_ALERT_VIA=hermes` skips the first step (the way back).
+delivered=0
+if [ "${CI_ALERT_VIA:-exocortex}" != "hermes" ] \
+  && [ -f packages/database/dist/index.js ]; then
+  if printf '%s\n' "$detail" | node packages/database/scripts/host-alert.mjs \
+    --source "$source" --subject "Commit $sha: $title" --url "$url"; then
+    delivered=1
+    echo "Alert delivered through the eXocortex bot."
+  else
+    echo "The eXocortex bot did not take the alert; falling back to Hermes." >&2
+  fi
 fi
-rm -f "$out"
+
+if [ "$delivered" -eq 0 ]; then
+  out="$(mktemp -t ci-alert-XXXXXX)"
+  # --to is mandatory, see backup-alert.sh: without it hermes exits 0 and sends nothing.
+  /home/johanna/.local/bin/hermes send --to telegram --subject "$subject" "$body" > "$out" 2>&1 || true
+  if grep -q '^Sent' "$out"; then
+    echo "Alert delivered through Hermes: $(head -n 1 "$out")"
+  else
+    echo "Alert NOT delivered. hermes said:" >&2
+    cat "$out" >&2
+    # Forget the run, so the next call tries again instead of staying silent.
+    printf '%s\n' "$previous" > "$STATE_FILE"
+  fi
+  rm -f "$out"
+fi
 
 exit "$verdict"
