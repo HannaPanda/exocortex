@@ -75,3 +75,10 @@ notes written beside the appointments.
   create pages in; the memory area is refused.
 - `CREDENTIAL_ENCRYPTION_KEY` now also guards calendar passwords. Losing it
   stops every personal calendar until its owner enters the password again.
+
+## Addendum 2026-12-18: Telegram (issue #211, ADR-135)
+
+"Pushed to its owner's devices" now reads "to its owner, on the channels they
+chose": the same reminder also goes to the owner's linked Telegram chat when
+they switched `CALENDAR`/`TELEGRAM` on (off by default), through the
+notification catalogue and `remind-via.ts`, never to a fixed target.

@@ -152,3 +152,12 @@ public address anybody can post to.
   phase C adds voice, pictures and files, safe checkpoint buttons, several
   threads and perhaps groups. Each extends this contract rather than
   replacing it.
+
+## Addendum 2026-12-18: slice B
+
+ADR-135 makes the linked chat a `NotificationChannel` of the catalogue
+(ADR-052) and changes two sentences above. A run's answer is no longer plain
+text: it travels as Telegram HTML built from its Markdown, and a part
+Telegram cannot read goes again as plain text; the bot's own sentences stay
+plain. And a run asked over Telegram shows "typing..." in the chat while it
+works. The two secrets now come from Infisical.

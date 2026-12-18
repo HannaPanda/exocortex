@@ -606,8 +606,22 @@ person, so the link is treated like a credential:
   client never lets a URL into an error, and the logger cuts token-shaped
   values out of messages, error messages, stacks and causes
   (`scrubSecretValues` in `packages/logger/src/redaction.ts`).
-- **What leaves.** Telegram sees what the person writes and every answer, in
-  plain text; the settings say so.
+- **What leaves.** Telegram sees what the person writes and every answer;
+  the settings say so. An answer travels as Telegram HTML that
+  `telegram-html.ts` builds from the model's Markdown: everything it did not
+  write as markup is escaped, a link is made only for `http`, `https`,
+  `mailto` and `tg` targets, and a part Telegram cannot read goes again as
+  plain text.
+- **Notices (ADR-135).** A notification on the channel is a title and a link,
+  never a page's text; it goes only to a person with a live link, an
+  unlocked account and the pair switched on, and its subject (a run, an
+  attention item, an admin's role) is read again when it is sent. A run's
+  token cannot switch a `TELEGRAM` pair (`channel_from_run`), and there is
+  still no tool that names a chat.
+- **Host alerts.** `host-alert.mjs` runs outside the units, reads the
+  database address from `.env` inside its process and never sees the bot
+  token; a row is claimed by the worker or by the script's fallback, never
+  both.
 
 ## The MCP endpoint and its OAuth server
 

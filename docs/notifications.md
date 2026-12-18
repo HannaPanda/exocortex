@@ -8,19 +8,17 @@ collects. The two transports have their own documents: `docs/mail.md` for how
 a mail is built and sent, and ADR-048 for how a device is subscribed and
 encrypted to.
 
-A linked Telegram chat (issue #211, ADR-134) is not a channel in this sense
-yet: it is a way into the chat, and it receives the answers to what was asked
-there and nothing else. No occasion in the catalogue reaches it, so no
-preference here is about it. Making it a `NotificationChannel` is a pair in
-the table below like any other, with the delivery job of ADR-134 as its
-sender.
+A linked Telegram chat (issue #211) is both a way into the chat (ADR-134) and,
+since slice B, a channel in this sense (ADR-135): `TELEGRAM`, stored on the
+account like mail, delivered by the `channel-delivery` job of ADR-134 as a
+notice that names its subject and is built when it is sent.
 
 ## The two axes
 
 An **occasion** is what happened: `SHARE`, `COMMENT`, `CALENDAR`, `AGENT`,
 `FAILURE`, `AI_RUN`, `EXTRACTION`, `SUBSCRIPTION_FALLBACK`, `MODEL_NOT_COVERED`,
-`MODEL_UNAVAILABLE`, `MEMORY_JOB`, `MEMBER_MESSAGE`. A
-**channel** is how it travels: `PUSH` or `EMAIL`. They are separate on purpose.
+`MODEL_UNAVAILABLE`, `MEMORY_JOB`, `MEMBER_MESSAGE`, `ATTENTION`, `HOST_ALERT`. A
+**channel** is how it travels: `PUSH`, `EMAIL` or `TELEGRAM`. They are separate on purpose.
 Before issue #105 they were not — push knew three kinds on a device, mail knew
 six template names, and the same event was called different things on each
 side.
@@ -36,21 +34,43 @@ settings page reads it, and the API fills `label` and `description` of
 `GET /api/me/notification-preferences` from the same entries in the
 requester's language (ADR-062).
 
-| Occasion                | Channel | Modes                            | Default     | Preference lives |
-| ----------------------- | ------- | -------------------------------- | ----------- | ---------------- |
-| `SHARE`                 | `EMAIL` | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the account      |
-| `COMMENT`               | `PUSH`  | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the device       |
-| `COMMENT`               | `EMAIL` | `OFF`/`IMMEDIATE`/`DAILY_DIGEST` | `OFF`       | the account      |
-| `CALENDAR`              | `PUSH`  | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the device       |
-| `AGENT`                 | `PUSH`  | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the device       |
-| `FAILURE`               | `EMAIL` | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the account      |
-| `AI_RUN`                | `PUSH`  | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the device       |
-| `EXTRACTION`            | `PUSH`  | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the device       |
-| `SUBSCRIPTION_FALLBACK` | `PUSH`  | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the device       |
-| `MODEL_NOT_COVERED`     | `PUSH`  | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the device       |
-| `MODEL_UNAVAILABLE`     | `PUSH`  | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the device       |
-| `MEMORY_JOB`            | `PUSH`  | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the device       |
-| `MEMBER_MESSAGE`        | `PUSH`  | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the device       |
+| Occasion                                                                                                            | Channel    | Modes                            | Default     | Preference lives |
+| ------------------------------------------------------------------------------------------------------------------- | ---------- | -------------------------------- | ----------- | ---------------- |
+| `SHARE`                                                                                                             | `EMAIL`    | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the account      |
+| `COMMENT`                                                                                                           | `PUSH`     | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the device       |
+| `COMMENT`                                                                                                           | `EMAIL`    | `OFF`/`IMMEDIATE`/`DAILY_DIGEST` | `OFF`       | the account      |
+| `CALENDAR`                                                                                                          | `PUSH`     | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the device       |
+| `AGENT`                                                                                                             | `PUSH`     | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the device       |
+| `FAILURE`                                                                                                           | `EMAIL`    | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the account      |
+| `AI_RUN`                                                                                                            | `PUSH`     | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the device       |
+| `EXTRACTION`                                                                                                        | `PUSH`     | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the device       |
+| `SUBSCRIPTION_FALLBACK`                                                                                             | `PUSH`     | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the device       |
+| `MODEL_NOT_COVERED`                                                                                                 | `PUSH`     | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the device       |
+| `MODEL_UNAVAILABLE`                                                                                                 | `PUSH`     | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the device       |
+| `MEMORY_JOB`                                                                                                        | `PUSH`     | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the device       |
+| `MEMBER_MESSAGE`                                                                                                    | `PUSH`     | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the device       |
+| `ATTENTION`                                                                                                         | `TELEGRAM` | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the account      |
+| `HOST_ALERT`                                                                                                        | `TELEGRAM` | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the account      |
+| `CALENDAR`, `AI_RUN`, `EXTRACTION`, `SUBSCRIPTION_FALLBACK`, `MODEL_NOT_COVERED`, `MODEL_UNAVAILABLE`, `MEMORY_JOB` | `TELEGRAM` | `OFF`/`IMMEDIATE`                | `OFF`       | the account      |
+
+**Telegram** (issue #211, ADR-135) is off for everything except two
+occasions. `ATTENTION` is a question or an approval waiting for exactly one
+person (`recipientId` set), announced by the minute sweep
+`notify-channel-attention` with its title and a link; a question for a whole
+workspace is not, and neither is one raised by a run that was asked over
+Telegram, whose answer already says so. `HOST_ALERT` is the host's own scripts
+reporting the CI on master (and later a failed backup), admins only; it
+replaces a Telegram line the admins had through Hermes, which is why it starts
+on. The others repeat what push already says and stay off until asked for:
+`AI_RUN` (the chat's name and a link, never the answer, and never for a run
+asked over Telegram), `CALENDAR` (title, time and place of the appointment)
+and the admins' operational notices through `notifyAdmins`. A notice is a
+title and a link because Telegram's servers read it. Before anything is
+queued `telegramNoticeRecipients` asks for a live link, an unlocked account
+and the pair switched on; when it is sent, the link, the account and the
+subject are read again. A run's token cannot change a `TELEGRAM` pair
+(`channel_from_run`), and `ADMIN_ONLY_NOTIFICATION_KINDS` keeps the admins'
+occasions out of everybody else's list.
 
 `SHARE` has no push row because a share is not a moment: the person it concerns
 is usually not here when it happens, and may have no device registered at all.
@@ -60,9 +80,9 @@ a mirrored appointment, and a date in a database column a person asked to be
 reminded of (issue #372). The second is the same occasion on purpose: to the
 person it is the same nudge about a time, and a new occasion would have reached
 no existing device, because a device's `kinds` are never widened by a
-migration. Push is also the only way a mirrored appointment is announced: the
-deployment-wide Telegram sender beside it was removed on 2026-12-10 (issue
-#385), for the reason the admins' notices lost theirs.
+migration. The deployment-wide Telegram sender beside it was removed on 2026-12-10
+(issue #385); since issue #211 the owner's own linked chat can hear it through
+`CALENDAR`/`TELEGRAM`, off by default.
 
 `COMMENT` is the only pair with both, and the only one that can collect. It is
 also the only mail row that is `OFF` by default: push already reaches whoever
@@ -89,9 +109,10 @@ admins' existing devices, because they asked for exactly this message. The
 per outage: one message when a file has waited five minutes
 (`OUTAGE_ANNOUNCE_AFTER_MS`), one when nothing waits any more and the engine
 read something again, one per batch of files given up. It names counts, never
-a file or a workspace, and opens `/admin`. Push is the only channel: a
-Telegram line through Hermes was dropped on 2026-12-10, because the hardened
-worker cannot reach a sender under `/home` (ADR-111).
+a file or a workspace, and opens `/admin`. A Telegram line through Hermes was
+dropped on 2026-12-10, because the hardened worker cannot reach a sender under
+`/home` (ADR-111); the deployment's own bot can carry it again since issue
+#211, through `EXTRACTION`/`TELEGRAM`, off by default.
 
 The operational notices (issue #385, ADR-111) take the same path and the same
 rules: admins only, offered on admin devices only, given to the admins'
@@ -151,6 +172,8 @@ switched on.
 ## Where a preference is stored
 
 `storedOn` on the catalogue entry decides, and there are exactly two answers.
+`EMAIL` and `TELEGRAM` are both `account`: an address and a linked chat belong
+to the person, not to a browser.
 
 **`device`** is ADR-048 unchanged: the `kinds` column on `push_subscription`.
 The phone in a pocket and the desktop at work are allowed to disagree, and one
@@ -249,14 +272,14 @@ list already carries it.
 
 ## The surfaces
 
-| Who                    | How                                                                                |
-| ---------------------- | ---------------------------------------------------------------------------------- |
-| a person, account-wide | settings dialog `?einstellungen=notifications`, section "Per E-Mail"               |
-| a person, per device   | the same group, section "Auf deinen Geräten"                                       |
-| an agent, account-wide | `exo_notification_preferences`, `exo_notification_preference_set`                  |
-| an agent, per device   | `exo_push_devices`, `exo_push_device_update`                                       |
-| a member, to another   | `exo_member_message_recipients`, `exo_member_message_send`, `/api/me/messages/*`   |
-| the API                | `GET`/`PUT /api/me/notification-preferences`, `GET`/`PATCH /api/me/push/devices/*` |
+| Who                    | How                                                                                       |
+| ---------------------- | ----------------------------------------------------------------------------------------- |
+| a person, account-wide | settings dialog `?einstellungen=notifications`, sections "Per E-Mail" and "Über Telegram" |
+| a person, per device   | the same group, section "Auf deinen Geräten"                                              |
+| an agent, account-wide | `exo_notification_preferences`, `exo_notification_preference_set`                         |
+| an agent, per device   | `exo_push_devices`, `exo_push_device_update`                                              |
+| a member, to another   | `exo_member_message_recipients`, `exo_member_message_send`, `/api/me/messages/*`          |
+| the API                | `GET`/`PUT /api/me/notification-preferences`, `GET`/`PATCH /api/me/push/devices/*`        |
 
 The page keeps the two sections apart rather than drawing a matrix of occasion
 by channel. A matrix would hide the difference between them and would offer

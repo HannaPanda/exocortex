@@ -1432,9 +1432,25 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   stores the update under a unique id and answers 200; the worker matches,
   holds a message behind an open run and posts what waited when it ends. A
   delivery names a person and reads their chat and the run's answer when it
-  is sent, plain text, numbered parts, `retry_after` honoured. Forwards and
+  is sent, numbered parts, `retry_after` honoured. Forwards and
   media are refused, questions and approvals stay in the browser, no tool
   writes to a chat, and a run cannot change a link (`channel_from_run`).
+- ADR-135: a messenger notice names its subject and is built when it is
+  sent. `TELEGRAM` is a `NotificationChannel` stored on the account; pairs
+  exist only where something sends them, off except `ATTENTION` (a question
+  for exactly one person) and `HOST_ALERT` (admins, replacing Hermes' line).
+  `telegramNoticeRecipients` asks link, unlocked account and pair before a
+  `channel_delivery` row is written; `notice_run` and `notice_attention` read
+  their subject again when sent, and a notice is a title and a link, never
+  a page. Reminders fan out through `remindVia` (push and Telegram, one
+  occasion). A host script writes a `host_alert` that the worker or the
+  script's Hermes fallback claims, never both. Answers go as Telegram HTML
+  built from Markdown, well nested by construction, split with tags closed
+  and reopened, resent once as plain text on a parse refusal; "typing" is a
+  chain of claimed beats on `channel-inbound`, capped at 30 minutes. A run
+  cannot set a `TELEGRAM` pair (`channel_from_run`); token and webhook
+  secret come from Infisical, and the sync restarts only the unit that reads
+  a changed key.
   Full list: `docs/adr/`.
 
 ## How to extend the system
