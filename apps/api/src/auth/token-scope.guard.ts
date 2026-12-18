@@ -14,7 +14,7 @@ import {
   isAutonomousResearchRoute,
   requestClassFor,
   requiredScopeForRequest,
-  tokenHasScope,
+  tokenMayRequest,
   writeModeAllows,
 } from '@exocortex/auth';
 import { MAX_AUTONOMOUS_NEW_PAGES_PER_RUN } from '@exocortex/contracts';
@@ -89,8 +89,11 @@ export class TokenScopeGuard implements CanActivate {
     }
     if (request.exocortexCredential !== 'api_token') return true;
 
-    const required = requiredScopeForRequest(request.method, pathOf(request.url), declared);
-    if (tokenHasScope(request.exocortexTokenScopes ?? [], required)) return true;
+    const path = pathOf(request.url);
+    if (tokenMayRequest(request.exocortexTokenScopes ?? [], request.method, path, declared)) {
+      return true;
+    }
+    const required = requiredScopeForRequest(request.method, path, declared);
 
     throw new AppError(
       'api_token_insufficient_scope',

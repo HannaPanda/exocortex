@@ -65,6 +65,14 @@ export type RequestClass = 'read' | 'report' | 'propose' | 'write' | 'admin' | '
  */
 const NOTIFY_ROUTE = '/api/me/notify';
 
+/**
+ * What became of one such message (issue #211): an ordinary read of the
+ * sender's own data, which every ranked scope reaches as a read, and the one
+ * read a `notify` token may make beside sending (`tokenMayRequest`). One path
+ * segment, matched whole, so nothing below it comes with it.
+ */
+const NOTIFY_STATUS_ROUTE = /^\/api\/me\/notify\/[A-Za-z0-9_-]{1,64}$/;
+
 const REPORT_ROUTES: readonly [string, RegExp][] = [
   ['PATCH', /^\/api\/work-items\/[^/]+$/],
   ['POST', /^\/api\/work-items\/[^/]+\/(notes|checkpoints)$/],
@@ -256,6 +264,27 @@ export function tokenHasScope(granted: readonly string[], required: ApiTokenScop
 
 function isRankedScope(value: string): value is RankedScope {
   return Object.hasOwn(SCOPE_RANK, value);
+}
+
+/**
+ * Whether a token carrying `granted` may make this request: the scope its
+ * class needs (`requiredScopeForRequest`), or, for a `notify` token, asking
+ * what became of a message it may send (issue #211). That route stays a
+ * read for every other purpose, a run's write mode included; the exception
+ * is the token's, not the route's class.
+ */
+export function tokenMayRequest(
+  granted: readonly string[],
+  method: string,
+  path: string,
+  declared: DeclaredRequestClass = {},
+): boolean {
+  if (tokenHasScope(granted, requiredScopeForRequest(method, path, declared))) return true;
+  return (
+    method.toUpperCase() === 'GET' &&
+    NOTIFY_STATUS_ROUTE.test(path) &&
+    granted.includes('notify' satisfies ApiTokenScope)
+  );
 }
 
 /**

@@ -715,6 +715,12 @@ export type ProjectBuildJob = z.infer<typeof projectBuildJobSchema>;
 export const pushDeliveryJobSchema = jobBase.extend({
   userId: idSchema,
   kind: pushNotificationKindSchema,
+  /**
+   * A message to oneself (`POST /api/me/notify`, issue #211): the worker
+   * writes each device's outcome on that message's targets, so its sender can
+   * ask `GET /api/me/notify/:id` whether it arrived.
+   */
+  selfNoticeId: idSchema.optional(),
   notification: z.object({
     title: z.string().min(1).max(200),
     body: z.string().min(1).max(500),

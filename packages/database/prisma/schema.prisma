@@ -4730,17 +4730,51 @@ model MemberMessage {
 /// gone once sent. Rows older than a day are deleted by the person's next
 /// message, since no limit looks further back than an hour.
 model SelfNotice {
-  id     String @id @default(cuid(2))
-  userId String
-  user   User   @relation("SelfNoticeOwner", fields: [userId], references: [id], onDelete: Cascade)
+  id         String             @id @default(cuid(2))
+  userId     String
+  user       User               @relation("SelfNoticeOwner", fields: [userId], references: [id], onDelete: Cascade)
   /// `token:<id>` for an API token, `run:<id>` for a run of the built-in AI,
   /// `service:<user>` for an OAuth MCP client, `session` for the browser.
   credential String
-  sentAt     DateTime @default(now())
+  sentAt     DateTime           @default(now())
+  /// Where it went, so its sender can ask whether it arrived
+  /// (`GET /api/me/notify/:id`). Gone with the receipt, after a day.
+  targets    SelfNoticeTarget[]
 
   @@index([userId, sentAt])
   @@index([credential, sentAt])
   @@map("self_notice")
+}
+
+/// Which channel a message to oneself went out on.
+enum SelfNoticeChannel {
+  PUSH
+  TELEGRAM
+}
+
+/// One place a message to oneself was sent to (issue #211): a device or the
+/// linked chat. Written by the API when it sets the message off, answered by
+/// the worker when it sends. Codes only, never the words.
+model SelfNoticeTarget {
+  id                String                @id @default(cuid(2))
+  selfNoticeId      String
+  selfNotice        SelfNotice            @relation(fields: [selfNoticeId], references: [id], onDelete: Cascade)
+  channel           SelfNoticeChannel
+  /// PUSH: the `push_subscription` it went to. No foreign key: a device
+  /// removed afterwards keeps the answer it got.
+  deviceId          String?
+  /// TELEGRAM: the delivery carrying it, whose status is the answer.
+  channelDeliveryId String?               @unique
+  channelDelivery   ChannelDelivery?      @relation(fields: [channelDeliveryId], references: [id], onDelete: SetNull)
+  /// PUSH only; a TELEGRAM target reads its delivery.
+  status            ChannelDeliveryStatus @default(PENDING)
+  /// A code (`push_gone`, `push_failed`, `push_retrying`, `device_gone`,
+  /// `push_unconfigured`), never a push service's words.
+  reason            String?
+  updatedAt         DateTime              @updatedAt
+
+  @@unique([selfNoticeId, deviceId])
+  @@map("self_notice_target")
 }
 
 // ---------------------------------------------------------------------------
@@ -6517,30 +6551,32 @@ enum ChannelDeliveryStatus {
 /// the chat that just wrote. A run's answer is read from the run when it is
 /// sent, so `text` holds only the bot's own sentences.
 model ChannelDelivery {
-  id             String                @id @default(cuid(2))
-  channel        ChannelKind
-  idempotencyKey String                @unique
-  userId         String?
-  user           User?                 @relation("ChannelDeliveryRecipient", fields: [userId], references: [id], onDelete: Cascade)
-  externalChatId String?
+  id               String                @id @default(cuid(2))
+  channel          ChannelKind
+  idempotencyKey   String                @unique
+  userId           String?
+  user             User?                 @relation("ChannelDeliveryRecipient", fields: [userId], references: [id], onDelete: Cascade)
+  externalChatId   String?
   /// `reply`, `run_answer`, `run_failed`, or a notification (ADR-135):
   /// `notice_run` (a finished chat, from `runId`), `notice_attention` (an open
   /// question, from `subjectId`), `notice` and `notice_admin` (a reminder or
   /// an admin's notice, its sentence in `text`) and `notice_self` (a message
   /// to oneself, `POST /api/me/notify`: its title, text and link as JSON in
   /// `text`, escaped when it is sent).
-  kind           String
-  runId          String?
+  kind             String
+  runId            String?
   /// What a notification is about, read again when it is sent.
-  subjectId      String?
-  text           String?
-  status         ChannelDeliveryStatus @default(PENDING)
-  attempts       Int                   @default(0)
+  subjectId        String?
+  text             String?
+  status           ChannelDeliveryStatus @default(PENDING)
+  attempts         Int                   @default(0)
   /// How many parts of a long message are out already, so a retry continues.
-  partsSent      Int                   @default(0)
-  lastError      String?
-  createdAt      DateTime              @default(now())
-  sentAt         DateTime?
+  partsSent        Int                   @default(0)
+  lastError        String?
+  createdAt        DateTime              @default(now())
+  sentAt           DateTime?
+  /// The message to oneself this carries (`notice_self`), if any.
+  selfNoticeTarget SelfNoticeTarget?
 
   @@index([status, createdAt])
   @@index([externalChatId, createdAt])

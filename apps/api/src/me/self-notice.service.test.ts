@@ -9,7 +9,12 @@ import { type AuthenticatedRequest } from '../auth/session.guard';
 import { AppError } from '../common/app-error';
 
 import { selfNoticeCredential } from './self-notice.controller';
-import { cutForPush, selfNoticeLimitExceeded, SelfNoticeService } from './self-notice.service';
+import {
+  cutForPush,
+  selfNoticeLimitExceeded,
+  SelfNoticeService,
+  selfNoticeTargetOf,
+} from './self-notice.service';
 
 /** A message to oneself (issue #211), without a database. */
 
@@ -36,15 +41,24 @@ function harness(world: World) {
           : (world.sentByCredential ?? 0),
       create: async (args: { data: Record<string, unknown> }) => {
         receipts.push(args.data);
-        return args.data;
+        return { id: `notice-${receipts.length}` };
       },
     },
   };
+  const targets: Record<string, unknown>[] = [];
   const prisma = {
     $transaction: async (run: (client: typeof tx) => Promise<unknown>) => run(tx),
     pushSubscription: {
-      count: async (args: { where: { userId: string } }) =>
-        args.where.userId === 'owner' ? world.devices : 0,
+      findMany: async (args: { where: { userId: string } }) =>
+        args.where.userId === 'owner'
+          ? Array.from({ length: world.devices }, (_, index) => ({ id: `device-${index + 1}` }))
+          : [],
+    },
+    selfNoticeTarget: {
+      createMany: async (args: { data: Record<string, unknown>[] }) => {
+        targets.push(...args.data);
+        return { count: args.data.length };
+      },
     },
     channelBinding: {
       findMany: async (args: { where: { userId: { in: string[] } } }) =>
@@ -70,17 +84,24 @@ function harness(world: World) {
     APP_URL: 'https://exo.example',
     TELEGRAM_WEBHOOK_SECRET: world.bot === false ? undefined : 's'.repeat(40),
   } as unknown as ApiEnv;
-  return { service: new SelfNoticeService(prisma, queues, env), jobs, deliveries, receipts };
+  return {
+    service: new SelfNoticeService(prisma, queues, env),
+    jobs,
+    deliveries,
+    receipts,
+    targets,
+  };
 }
 
 const message = { title: 'CI rot', body: 'Commit abc: <b>kaputt</b> & *fett*' };
 
 describe('SelfNoticeService', () => {
   it('reaches the devices and the chat that listen to AGENT, and counts each channel', async () => {
-    const { service, jobs, deliveries, receipts } = harness({ devices: 2, linked: true });
+    const { service, jobs, deliveries, receipts, targets } = harness({ devices: 2, linked: true });
     const answer = await service.send('owner', 'token:t1', { ...message, url: '/admin' });
 
     expect(answer).toEqual({
+      id: 'notice-1',
       channels: { PUSH: 2, TELEGRAM: 1 },
       total: 3,
       remainingThisHour: SELF_NOTICE_LIMITS.perCredentialPerHour - 1,
@@ -90,8 +111,15 @@ describe('SelfNoticeService', () => {
     expect(push?.payload).toMatchObject({
       userId: 'owner',
       kind: 'AGENT',
+      selfNoticeId: 'notice-1',
       notification: { title: 'CI rot', url: 'https://exo.example/admin' },
     });
+    // One pending target per device, answered by the worker; the chat's
+    // target travels with its delivery.
+    expect(targets).toEqual([
+      { selfNoticeId: 'notice-1', channel: 'PUSH', deviceId: 'device-1' },
+      { selfNoticeId: 'notice-1', channel: 'PUSH', deviceId: 'device-2' },
+    ]);
     // The chat is never named: the delivery names the owner, and the worker
     // reads the chat from their link when it sends.
     expect(deliveries).toHaveLength(1);
@@ -99,6 +127,7 @@ describe('SelfNoticeService', () => {
       channel: 'TELEGRAM',
       userId: 'owner',
       kind: 'notice_self',
+      selfNoticeTarget: { create: { selfNoticeId: 'notice-1', channel: 'TELEGRAM' } },
     });
     expect(deliveries[0]).not.toHaveProperty('externalChatId');
     // Raw words: escaping is the worker's, when it builds the message.
@@ -237,5 +266,119 @@ describe('selfNoticeCredential', () => {
       'service:u1',
     );
     expect(selfNoticeCredential(request({ exocortexCredential: 'session' }), 'u1')).toBe('session');
+  });
+});
+
+describe('what became of a message (GET /api/me/notify/:id)', () => {
+  const at = new Date('2026-12-18T20:00:00Z');
+
+  function statusHarness() {
+    const asked: unknown[] = [];
+    const prisma = {
+      selfNotice: {
+        findFirst: async (args: { where: { id: string; userId: string } }) => {
+          asked.push(args.where);
+          if (args.where.id !== 'notice-1' || args.where.userId !== 'owner') return null;
+          return {
+            id: 'notice-1',
+            sentAt: at,
+            targets: [
+              {
+                channel: 'PUSH',
+                deviceId: 'device-1',
+                status: 'FAILED',
+                reason: 'push_failed',
+                updatedAt: at,
+                channelDelivery: null,
+              },
+              {
+                channel: 'TELEGRAM',
+                deviceId: null,
+                status: 'PENDING',
+                reason: null,
+                updatedAt: at,
+                channelDelivery: { status: 'SENT', lastError: null, sentAt: at },
+              },
+            ],
+          };
+        },
+      },
+    } as unknown as PrismaClient;
+    const service = new SelfNoticeService(
+      prisma,
+      {} as QueueRegistry,
+      { APP_URL: 'https://exo.example' } as unknown as ApiEnv,
+    );
+    return { service, asked };
+  }
+
+  it('answers its sender per target and as a whole', async () => {
+    const { service, asked } = statusHarness();
+    const answer = await service.status('owner', 'notice-1');
+    expect(asked).toEqual([{ id: 'notice-1', userId: 'owner' }]);
+    expect(answer).toEqual({
+      id: 'notice-1',
+      sentAt: at.toISOString(),
+      status: 'sent',
+      settled: true,
+      error: null,
+      counts: { pending: 0, sent: 1, failed: 1, dropped: 0 },
+      targets: [
+        {
+          channel: 'PUSH',
+          deviceId: 'device-1',
+          status: 'failed',
+          error: 'push_failed',
+          updatedAt: at.toISOString(),
+        },
+        {
+          channel: 'TELEGRAM',
+          deviceId: null,
+          status: 'sent',
+          error: null,
+          updatedAt: at.toISOString(),
+        },
+      ],
+    });
+  });
+
+  it('answers another account exactly as a message that does not exist', async () => {
+    const { service } = statusHarness();
+    const foreign = await service.status('somebody-else', 'notice-1').catch((error) => error);
+    const missing = await service.status('owner', 'notice-404').catch((error) => error);
+    expect(foreign).toBeInstanceOf(AppError);
+    expect(foreign).toMatchObject({ code: 'not_found' });
+    expect(missing).toMatchObject({ code: 'not_found', message: foreign.message });
+  });
+
+  it('reads a chat target from its delivery, and passes reasons on only as codes', () => {
+    const base = { deviceId: null, status: 'PENDING' as const, reason: null, updatedAt: at };
+    expect(
+      selfNoticeTargetOf({
+        ...base,
+        channel: 'TELEGRAM',
+        channelDelivery: { status: 'PENDING', lastError: 'telegram_429', sentAt: null },
+      }),
+    ).toMatchObject({ status: 'pending', error: 'telegram_429' });
+    expect(
+      selfNoticeTargetOf({
+        ...base,
+        channel: 'TELEGRAM',
+        channelDelivery: { status: 'DROPPED', lastError: 'not_linked', sentAt: null },
+      }),
+    ).toMatchObject({ status: 'dropped', error: 'not_linked' });
+    expect(
+      selfNoticeTargetOf({ ...base, channel: 'TELEGRAM', channelDelivery: null }),
+    ).toMatchObject({ status: 'dropped', error: 'delivery_gone' });
+    expect(
+      selfNoticeTargetOf({
+        ...base,
+        channel: 'PUSH',
+        deviceId: 'device-1',
+        status: 'FAILED',
+        reason: 'Push service answered 500: something a stranger wrote',
+        channelDelivery: null,
+      }),
+    ).toMatchObject({ status: 'failed', error: 'error' });
   });
 });

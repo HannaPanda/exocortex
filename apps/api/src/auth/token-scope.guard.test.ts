@@ -114,7 +114,7 @@ describe('TokenScopeGuard and a token that may only notify (issue #211)', () => 
     ).rejects.toMatchObject({ code: 'api_token_insufficient_scope' });
   });
 
-  it('reads nothing and writes nothing, declared reads and query strings included', async () => {
+  it('reads and writes nothing else, declared reads and query strings included', async () => {
     const refused: [keyof Routes, string, string][] = [
       ['plain', 'GET', '/api/workspaces'],
       ['plain', 'GET', '/api/me'],
@@ -127,12 +127,22 @@ describe('TokenScopeGuard and a token that may only notify (issue #211)', () => 
       ['plain', 'POST', '/api/mcp'],
       ['plain', 'POST', '/api/me/api-tokens'],
       ['plain', 'POST', '/api/me/notify/../api-tokens'],
+      ['plain', 'GET', '/api/me/notify/n1/../../api-tokens'],
+      ['plain', 'GET', '/api/me/notify'],
     ];
     for (const [handler, method, url] of refused) {
       await expect(
         guard.canActivate(contextFor(handler, method, url, notifyToken)),
         `${method} ${url}`,
       ).rejects.toMatchObject({ code: 'api_token_insufficient_scope' });
+    }
+  });
+
+  it('lets it ask what became of a message, as every other scope may (issue #211)', async () => {
+    for (const credential of [notifyToken, readToken, proposeToken, writeToken]) {
+      await expect(
+        guard.canActivate(contextFor('plain', 'GET', '/api/me/notify/n1?x=1', credential)),
+      ).resolves.toBe(true);
     }
   });
 });

@@ -2,11 +2,16 @@ import { Inject, Injectable } from '@nestjs/common';
 
 import { type ApiEnv } from '@exocortex/config';
 import {
+  deriveSelfNoticeState,
   type PushNotificationKind,
   QUEUE_NAMES,
   SELF_NOTICE_LIMITS,
+  type SelfNoticeDeliveryState,
+  selfNoticeErrorCode,
   type SelfNoticeRequest,
   type SelfNoticeResponse,
+  type SelfNoticeStatusResponse,
+  type SelfNoticeTarget,
 } from '@exocortex/contracts';
 import { type PrismaClient, telegramNoticeRecipients } from '@exocortex/database';
 import { type QueueRegistry } from '@exocortex/queue';
@@ -93,17 +98,29 @@ export class SelfNoticeService {
     // Refused before anything is counted: a link elsewhere is the caller's
     // mistake, not a message.
     const url = notificationTarget(this.env.APP_URL, request.url);
-    const remainingThisHour = await this.recordWithinLimits(userId, credential);
+    const { id, remainingThisHour } = await this.recordWithinLimits(userId, credential);
     const correlationId = crypto.randomUUID();
 
-    const devices = await this.prisma.pushSubscription.count({
+    const subscriptions = await this.prisma.pushSubscription.findMany({
       where: { userId, kinds: { has: 'AGENT' satisfies PushNotificationKind } },
+      select: { id: true },
     });
+    const devices = subscriptions.length;
     if (devices > 0) {
+      // Pending until the worker answers for each device; a device that
+      // stops listening before then is answered `dropped` by the worker.
+      await this.prisma.selfNoticeTarget.createMany({
+        data: subscriptions.map((subscription) => ({
+          selfNoticeId: id,
+          channel: 'PUSH' as const,
+          deviceId: subscription.id,
+        })),
+      });
       await this.queues.enqueue(QUEUE_NAMES.push, {
         correlationId,
         userId,
         kind: 'AGENT',
+        selfNoticeId: id,
         notification: {
           title: request.title,
           body: cutForPush(request.body),
@@ -113,13 +130,14 @@ export class SelfNoticeService {
       });
     }
 
-    const telegram = await this.queueTelegram(userId, correlationId, {
+    const telegram = await this.queueTelegram(userId, id, correlationId, {
       title: request.title,
       body: request.body,
       url,
     });
 
     return {
+      id,
       channels: { PUSH: devices, TELEGRAM: telegram },
       total: devices + telegram,
       remainingThisHour,
@@ -133,6 +151,7 @@ export class SelfNoticeService {
    */
   private async queueTelegram(
     userId: string,
+    selfNoticeId: string,
     correlationId: string,
     words: SelfNoticeWords,
   ): Promise<number> {
@@ -148,6 +167,8 @@ export class SelfNoticeService {
         userId,
         kind: 'notice_self',
         text: JSON.stringify(words),
+        // The delivery's own status is the target's answer.
+        selfNoticeTarget: { create: { selfNoticeId, channel: 'TELEGRAM' } },
       },
       select: { id: true },
     });
@@ -164,7 +185,10 @@ export class SelfNoticeService {
    * last slot. The receipt is written even when nobody listens: the limits
    * are about how often something writes, not about whether it arrives.
    */
-  private async recordWithinLimits(userId: string, credential: string): Promise<number> {
+  private async recordWithinLimits(
+    userId: string,
+    credential: string,
+  ): Promise<{ id: string; remainingThisHour: number }> {
     return this.prisma.$transaction(async (tx) => {
       await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${`self-notice:${userId}`}))`;
       const now = Date.now();
@@ -183,11 +207,102 @@ export class SelfNoticeService {
           max: SELF_NOTICE_LIMITS[exceeded],
         });
       }
-      await tx.selfNotice.create({ data: { userId, credential } });
-      return Math.min(
-        SELF_NOTICE_LIMITS.perCredentialPerHour - fromCredential - 1,
-        SELF_NOTICE_LIMITS.perPersonPerHour - forPerson - 1,
-      );
+      const receipt = await tx.selfNotice.create({
+        data: { userId, credential },
+        select: { id: true },
+      });
+      return {
+        id: receipt.id,
+        remainingThisHour: Math.min(
+          SELF_NOTICE_LIMITS.perCredentialPerHour - fromCredential - 1,
+          SELF_NOTICE_LIMITS.perPersonPerHour - forPerson - 1,
+        ),
+      };
     });
   }
+
+  /**
+   * How far one's own message got (`GET /api/me/notify/:id`). Asked by
+   * account, never by credential: any credential of the sender may read it,
+   * and for anybody else a message that exists reads exactly like one that
+   * does not (`not_found`), so an id says nothing about whose it is.
+   */
+  async status(userId: string, id: string): Promise<SelfNoticeStatusResponse> {
+    const notice = await this.prisma.selfNotice.findFirst({
+      where: { id, userId },
+      select: {
+        id: true,
+        sentAt: true,
+        targets: {
+          orderBy: [{ channel: 'asc' }, { deviceId: 'asc' }],
+          select: {
+            channel: true,
+            deviceId: true,
+            status: true,
+            reason: true,
+            updatedAt: true,
+            channelDelivery: { select: { status: true, lastError: true, sentAt: true } },
+          },
+        },
+      },
+    });
+    if (notice === null) throw AppError.notFound('Message');
+    const targets = notice.targets.map(selfNoticeTargetOf);
+    return {
+      id: notice.id,
+      sentAt: notice.sentAt.toISOString(),
+      ...deriveSelfNoticeState(targets),
+      targets,
+    };
+  }
+}
+
+type StoredTarget = {
+  channel: 'PUSH' | 'TELEGRAM';
+  deviceId: string | null;
+  status: 'PENDING' | 'SENT' | 'FAILED' | 'DROPPED';
+  reason: string | null;
+  updatedAt: Date;
+  channelDelivery: {
+    status: 'PENDING' | 'SENT' | 'FAILED' | 'DROPPED';
+    lastError: string | null;
+    sentAt: Date | null;
+  } | null;
+};
+
+/**
+ * One target as its sender reads it. A Telegram target answers with its
+ * delivery's status; one whose delivery is gone (pruned, never by itself
+ * within the day a message is kept) has nothing left to say and is dropped.
+ * A reason is passed on only as a code.
+ */
+export function selfNoticeTargetOf(target: StoredTarget): SelfNoticeTarget {
+  if (target.channel === 'TELEGRAM') {
+    const delivery = target.channelDelivery;
+    if (delivery === null) {
+      return {
+        channel: 'TELEGRAM',
+        deviceId: null,
+        status: 'dropped',
+        error: 'delivery_gone',
+        updatedAt: target.updatedAt.toISOString(),
+      };
+    }
+    const status = delivery.status.toLowerCase() as SelfNoticeDeliveryState;
+    return {
+      channel: 'TELEGRAM',
+      deviceId: null,
+      status,
+      error: status === 'sent' ? null : selfNoticeErrorCode(delivery.lastError),
+      updatedAt: (delivery.sentAt ?? target.updatedAt).toISOString(),
+    };
+  }
+  const status = target.status.toLowerCase() as SelfNoticeDeliveryState;
+  return {
+    channel: 'PUSH',
+    deviceId: target.deviceId,
+    status,
+    error: status === 'sent' ? null : selfNoticeErrorCode(target.reason),
+    updatedAt: target.updatedAt.toISOString(),
+  };
 }

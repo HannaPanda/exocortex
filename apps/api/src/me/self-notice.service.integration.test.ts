@@ -117,7 +117,42 @@ describe('SelfNoticeService against the database', () => {
     expect(enqueued.map((job) => job.queue).sort()).toEqual(['channel-delivery', 'push']);
     expect(enqueued.find((job) => job.queue === 'push')?.payload).toMatchObject({
       userId: ownerId,
+      selfNoticeId: answer.id,
     });
+
+    // What became of it: pending on both until the worker answers, then
+    // read from the delivery for the chat.
+    const before = await service.status(ownerId, answer.id);
+    expect(before).toMatchObject({ status: 'pending', settled: false });
+    expect(before.targets.map((target) => [target.channel, target.status])).toEqual([
+      ['PUSH', 'pending'],
+      ['TELEGRAM', 'pending'],
+    ]);
+    await prisma.channelDelivery.update({
+      where: { id: deliveries[0]!.id },
+      data: { status: 'SENT', sentAt: new Date() },
+    });
+    expect(await service.status(ownerId, answer.id)).toMatchObject({
+      status: 'sent',
+      settled: false,
+      counts: { pending: 1, sent: 1, failed: 0, dropped: 0 },
+    });
+    // Nobody else learns that it exists.
+    await expect(service.status(otherId, answer.id)).rejects.toMatchObject({ code: 'not_found' });
+  });
+
+  it('answers failed, no_channel, when nobody listened', async () => {
+    await setNotificationPreference(prisma, otherId, 'AGENT', 'TELEGRAM', 'OFF');
+    await prisma.pushSubscription.deleteMany({ where: { userId: otherId } });
+    const answer = await service.send(otherId, 'token:quiet', { title: 'Leer', body: 'Leer.' });
+    expect(answer.total).toBe(0);
+    expect(await service.status(otherId, answer.id)).toMatchObject({
+      status: 'failed',
+      settled: true,
+      error: 'no_channel',
+      targets: [],
+    });
+    await setNotificationPreference(prisma, otherId, 'AGENT', 'TELEGRAM', 'IMMEDIATE');
   });
 
   it('leaves the chat out once the person switched AGENT off for Telegram', async () => {
@@ -166,6 +201,11 @@ describe('SelfNoticeService against the database', () => {
       },
     });
     await service.send(otherId, 'token:new', { title: 'Neu', body: 'Neu.' });
-    expect(await prisma.selfNotice.count({ where: { userId: otherId } })).toBe(1);
+    expect(
+      await prisma.selfNotice.count({ where: { userId: otherId, credential: 'token:old' } }),
+    ).toBe(0);
+    expect(
+      await prisma.selfNotice.count({ where: { userId: otherId, credential: 'token:new' } }),
+    ).toBe(1);
   });
 });

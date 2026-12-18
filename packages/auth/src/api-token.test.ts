@@ -11,6 +11,7 @@ import {
   requestClassFor,
   requiredScopeForRequest,
   tokenHasScope,
+  tokenMayRequest,
   writeModeAllows,
 } from './api-token';
 
@@ -160,32 +161,32 @@ describe('tokenHasScope', () => {
   });
 });
 
-describe('the notify scope (issue #211)', () => {
-  /** Every route a token can reach, by what it needs: a notify token reaches one of them. */
-  const OTHER_REQUESTS: readonly [string, string][] = [
-    ['GET', '/api/workspaces'],
-    ['GET', '/api/me'],
-    ['GET', '/api/me/push/devices'],
-    ['GET', '/api/me/notification-preferences'],
-    ['GET', '/api/documents/d1/content'],
-    ['POST', '/api/workspaces/w1/search'],
-    ['POST', '/api/workspaces/w1/documents'],
-    ['POST', '/api/documents/d1/content/patch'],
-    ['PATCH', '/api/documents/d1'],
-    ['DELETE', '/api/documents/d1'],
-    ['POST', '/api/me/push/send'],
-    ['POST', '/api/me/member-messages'],
-    ['PUT', '/api/me/notification-preferences'],
-    ['POST', '/api/workspaces/w1/changesets'],
-    ['PATCH', '/api/work-items/w1'],
-    ['POST', '/api/tool-usage'],
-    ['POST', '/api/me/api-tokens'],
-    ['GET', '/api/admin/overview'],
-    ['POST', '/api/me/notify/extra'],
-    ['GET', '/api/me/notify'],
-    ['POST', '/api/me/notify2'],
-  ];
+/** Every route a token can reach, by what it needs: a notify token reaches none of them. */
+const OTHER_REQUESTS: readonly [string, string][] = [
+  ['GET', '/api/workspaces'],
+  ['GET', '/api/me'],
+  ['GET', '/api/me/push/devices'],
+  ['GET', '/api/me/notification-preferences'],
+  ['GET', '/api/documents/d1/content'],
+  ['POST', '/api/workspaces/w1/search'],
+  ['POST', '/api/workspaces/w1/documents'],
+  ['POST', '/api/documents/d1/content/patch'],
+  ['PATCH', '/api/documents/d1'],
+  ['DELETE', '/api/documents/d1'],
+  ['POST', '/api/me/push/send'],
+  ['POST', '/api/me/member-messages'],
+  ['PUT', '/api/me/notification-preferences'],
+  ['POST', '/api/workspaces/w1/changesets'],
+  ['PATCH', '/api/work-items/w1'],
+  ['POST', '/api/tool-usage'],
+  ['POST', '/api/me/api-tokens'],
+  ['GET', '/api/admin/overview'],
+  ['POST', '/api/me/notify/extra'],
+  ['GET', '/api/me/notify'],
+  ['POST', '/api/me/notify2'],
+];
 
+describe('the notify scope (issue #211)', () => {
   it('gives the message to oneself a class of its own', () => {
     expect(requestClassFor('POST', '/api/me/notify')).toBe('notify');
     expect(requiredScopeForRequest('POST', '/api/me/notify')).toBe('notify');
@@ -227,6 +228,47 @@ describe('the notify scope (issue #211)', () => {
   it('holds a run in a restricted write mode to what it was held to before', () => {
     expect(writeModeAllows('propose', requestClassFor('POST', '/api/me/notify'))).toBe(false);
     expect(writeModeAllows('read_only', requestClassFor('POST', '/api/me/notify'))).toBe(false);
+  });
+});
+
+describe('asking what became of a message to oneself (issue #211)', () => {
+  const STATUS = '/api/me/notify/notice-1';
+
+  it('is an ordinary read, which every ranked scope and a read-only run reach', () => {
+    expect(requestClassFor('GET', STATUS)).toBe('read');
+    for (const scope of ['read', 'propose', 'write', 'admin']) {
+      expect(tokenMayRequest([scope], 'GET', STATUS), scope).toBe(true);
+    }
+    expect(writeModeAllows('read_only', requestClassFor('GET', STATUS))).toBe(true);
+  });
+
+  it('is the one read a notify-only token may make beside sending', () => {
+    expect(tokenMayRequest(['notify'], 'GET', STATUS)).toBe(true);
+    expect(tokenMayRequest(['notify'], 'POST', '/api/me/notify')).toBe(true);
+    for (const [method, path] of [
+      ['GET', '/api/me/notify'],
+      ['GET', '/api/me/notify/notice-1/targets'],
+      ['GET', '/api/me/notify/..'],
+      ['GET', '/api/me/notify/notice.1'],
+      ['POST', STATUS],
+      ['DELETE', STATUS],
+      ['GET', '/api/me'],
+      ['GET', '/api/me/push/devices'],
+      ...OTHER_REQUESTS,
+    ] as const) {
+      expect(tokenMayRequest(['notify'], method, path), `${method} ${path}`).toBe(false);
+    }
+    expect(tokenMayRequest([], 'GET', STATUS)).toBe(false);
+  });
+
+  it('answers as tokenHasScope everywhere else', () => {
+    for (const [method, path] of OTHER_REQUESTS) {
+      for (const scope of ['read', 'propose', 'write', 'admin']) {
+        expect(tokenMayRequest([scope], method, path), `${scope} ${method} ${path}`).toBe(
+          tokenHasScope([scope], requiredScopeForRequest(method, path)),
+        );
+      }
+    }
   });
 });
 
