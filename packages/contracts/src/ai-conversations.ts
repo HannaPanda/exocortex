@@ -340,6 +340,10 @@ export const createAiConversationRequestSchema = z.object({
 });
 export type CreateAiConversationRequest = z.infer<typeof createAiConversationRequestSchema>;
 
+/** What creating a conversation answers. */
+export const createAiConversationResponseSchema = z.object({ conversation: aiConversationSchema });
+export type CreateAiConversationResponse = z.infer<typeof createAiConversationResponseSchema>;
+
 export const updateAiConversationRequestSchema = z.object({
   title: z.string().trim().min(1).max(160).optional(),
   modelSlug: z.string().trim().min(1).max(120).optional(),

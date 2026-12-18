@@ -78,6 +78,10 @@ export interface JobProgressEvent {
     // Nor does an account deletion: its progress is on its row, and the
     // person it is about can no longer sign in to watch (issue #150).
     | typeof QUEUE_NAMES.accountDeletion
+    // Nor does a channel message: the person it is about is in a messenger,
+    // not in a browser here, and its outcome is on its row (issue #211).
+    | typeof QUEUE_NAMES.channelInbound
+    | typeof QUEUE_NAMES.channelDelivery
   >;
   workspaceId: string;
   correlationId: string;

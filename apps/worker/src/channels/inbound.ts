@@ -1,0 +1,181 @@
+import { type ChannelInboundJob } from '@exocortex/contracts';
+import { type ChannelBinding, recordChannelEvent } from '@exocortex/database';
+
+import {
+  answerStranger,
+  cancelRun,
+  pair,
+  refuseKind,
+  sendStatus,
+  startOver,
+} from './inbound-commands';
+import {
+  type ChannelInboundDependencies,
+  type InboundContext,
+  settle,
+  settleAndReply,
+  type UpdateRow,
+} from './inbound-context';
+import { postToConversation } from './inbound-post';
+import { channelTranslator, localeOf } from './replies';
+import { type ChannelCommand, parseChannelCommand } from './text';
+
+export { type ChannelInboundDependencies } from './inbound-context';
+
+/**
+ * What happens to a message a person sent on a channel (issue #211, ADR-134).
+ *
+ * The webhook only stored it. Here it is matched to a link by the sender's
+ * Telegram id, never by a name, and then it is a pairing, a command, a
+ * refusal, or an ordinary message in the person's own conversation
+ * (`inbound-post.ts`). There is no second agent loop: the run that answers
+ * is an ordinary chat run with every policy of one.
+ */
+
+async function bindingOf(
+  context: InboundContext,
+  externalUserId: string,
+): Promise<ChannelBinding | null> {
+  return context.prisma.channelBinding.findUnique({
+    where: { channel_externalUserId: { channel: 'TELEGRAM', externalUserId } },
+  });
+}
+
+/** `/start CODE` from a chat that is linked already, or one that is not. */
+async function handleStartWithCode(
+  context: InboundContext,
+  row: UpdateRow,
+  argument: string,
+): Promise<void> {
+  const existing = await bindingOf(context, row.externalUserId);
+  if (existing === null) {
+    await pair(context, row, argument);
+    return;
+  }
+  const t = channelTranslator(await localeOf(context.prisma, existing.userId));
+  await settleAndReply(
+    context,
+    row,
+    { status: 'IGNORED', outcome: 'already_linked', userId: existing.userId },
+    { userId: existing.userId },
+    t('telegram.alreadyLinked'),
+  );
+}
+
+/** A sender without a link: recorded, and told only how linking works. */
+async function refuseStranger(context: InboundContext, row: UpdateRow): Promise<void> {
+  await recordChannelEvent(context.prisma, {
+    channel: 'TELEGRAM',
+    kind: 'sender_refused',
+    externalUserId: row.externalUserId,
+    detail: 'unknown_sender',
+    now: context.now(),
+  });
+  await settle(context, [row.id], { status: 'IGNORED', outcome: 'unknown_sender' });
+  await answerStranger(context, row);
+}
+
+async function handleCommand(
+  context: InboundContext,
+  row: UpdateRow,
+  binding: ChannelBinding,
+  command: ChannelCommand,
+): Promise<void> {
+  const t = channelTranslator(await localeOf(context.prisma, binding.userId));
+  switch (command.name) {
+    case 'status':
+      await sendStatus(context, row, binding, t);
+      return;
+    case 'cancel':
+      await cancelRun(context, row, binding, t);
+      return;
+    case 'new':
+      await startOver(context, row, binding, t);
+      return;
+    case 'start':
+    case 'help':
+    case 'unknown':
+      await settleAndReply(
+        context,
+        row,
+        { status: 'DONE', outcome: 'help', userId: binding.userId },
+        { userId: binding.userId },
+        t('telegram.help'),
+      );
+      return;
+  }
+}
+
+/** A message from a linked chat whose account may still write. */
+async function handleLinked(
+  context: InboundContext,
+  row: UpdateRow,
+  binding: ChannelBinding,
+  command: ChannelCommand | null,
+): Promise<void> {
+  await context.prisma.channelBinding.update({
+    where: { id: binding.id },
+    data: { lastInboundAt: context.now(), externalChatId: row.externalChatId },
+  });
+  if (command !== null) {
+    await handleCommand(context, row, binding, command);
+    return;
+  }
+  const t = channelTranslator(await localeOf(context.prisma, binding.userId));
+  if (await refuseKind(context, row, binding, t)) return;
+  await postToConversation(context, binding, row);
+}
+
+async function handleUpdate(context: InboundContext, rowId: string): Promise<void> {
+  const row = await context.prisma.channelInboundUpdate.findUnique({ where: { id: rowId } });
+  if (row === null || row.status !== 'PENDING') return;
+
+  // Only a person's private chat with the bot is a way in; a group, a
+  // channel or a chat that is not the sender's own gets no answer at all.
+  if (row.chatType !== 'private' || row.externalChatId !== row.externalUserId) {
+    await settle(context, [row.id], { status: 'IGNORED', outcome: 'not_private' });
+    return;
+  }
+  const command = row.kind === 'command' ? parseChannelCommand(row.text ?? '') : null;
+  if (command?.name === 'start' && command.argument !== null) {
+    await handleStartWithCode(context, row, command.argument);
+    return;
+  }
+  const binding = await bindingOf(context, row.externalUserId);
+  if (binding === null) {
+    await refuseStranger(context, row);
+    return;
+  }
+  const user = await context.prisma.user.findUnique({
+    where: { id: binding.userId },
+    select: { disabledAt: true },
+  });
+  if (user === null || user.disabledAt !== null) {
+    await settle(context, [row.id], {
+      status: 'IGNORED',
+      outcome: 'account_locked',
+      userId: binding.userId,
+    });
+    return;
+  }
+  await handleLinked(context, row, binding, command);
+}
+
+export function createChannelInboundProcessor(dependencies: ChannelInboundDependencies) {
+  return async ({ payload }: { payload: ChannelInboundJob }): Promise<void> => {
+    const context: InboundContext = {
+      dependencies,
+      prisma: dependencies.prisma,
+      now: () => dependencies.now?.() ?? new Date(),
+      correlationId: payload.correlationId,
+    };
+    if (payload.kind === 'update') {
+      await handleUpdate(context, payload.updateRowId);
+      return;
+    }
+    const binding = await context.prisma.channelBinding.findUnique({
+      where: { id: payload.bindingId },
+    });
+    if (binding !== null) await postToConversation(context, binding, null);
+  };
+}

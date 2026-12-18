@@ -33,6 +33,10 @@ export async function lockAccountCredentials(
   await tx.apiToken.updateMany({ where: { userId, revokedAt: null }, data: { revokedAt: now } });
   await tx.oauthAccessToken.deleteMany({ where: { userId } });
   await tx.oauthRefreshToken.deleteMany({ where: { userId } });
+  // A messenger link is a way in, like a token: a locked account takes no
+  // more messages and is sent nothing (issue #211, ADR-134). Linking again
+  // after a re-enable takes a new code.
+  await tx.channelBinding.deleteMany({ where: { userId } });
   return { found: true, previousDisabledAt: user.disabledAt };
 }
 

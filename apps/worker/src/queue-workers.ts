@@ -16,6 +16,7 @@ import { type Logger } from '@exocortex/logger';
 import { createTypedWorker } from '@exocortex/queue';
 
 import { startAccountWorkers } from './account-workers';
+import { startChannelWorkers } from './channel-workers';
 import {
   decisionProviderFactory,
   decisionRecorder,
@@ -82,6 +83,7 @@ export function startQueueWorkers(
     startDecisionShadowWorker(env, runtime, logger),
     startImageGenerationWorker(env, runtime, logger),
     ...startImportExportWorkers(env, runtime, logger),
+    ...startChannelWorkers(env, runtime, logger),
   ];
 }
 

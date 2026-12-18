@@ -11,6 +11,7 @@ import { screenAttachments } from './maintenance-tasks/attachment-screening';
 import { retryWaitingAttachments } from './maintenance-tasks/attachment-waiting';
 import { raiseRunFailureAttention } from './maintenance-tasks/attention';
 import { runDueAutomations } from './maintenance-tasks/automation-schedules';
+import { sweepChannels } from './maintenance-tasks/channels';
 import {
   collectOrphanedCovers,
   pruneAgentJournal,
@@ -147,6 +148,7 @@ const TASKS: Record<MaintenanceTaskName, MaintenanceTask> = {
   'reap-project-builds': reapProjectBuilds,
   'raise-run-failure-attention': raiseRunFailureAttention,
   'checkpoint-interrupted-runs': checkpointInterruptedRuns,
+  'sweep-channels': sweepChannels,
 };
 
 /**

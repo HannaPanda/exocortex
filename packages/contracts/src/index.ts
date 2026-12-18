@@ -24,6 +24,7 @@ export * from './automation-schedule';
 export * from './automations';
 export * from './calendar';
 export * from './changesets';
+export * from './channels';
 export * from './clips';
 export * from './collaboration';
 export * from './comments';

@@ -196,6 +196,44 @@ export const pushSchema = z.object({
   VAPID_SUBJECT: z.string().trim().optional(),
 });
 
+/** An optional line that may be present but empty in `.env`: empty means unset. */
+const optionalSecret = z.preprocess(
+  (value) => (typeof value === 'string' && value.trim().length === 0 ? undefined : value),
+  z.string().trim().optional(),
+);
+
+/**
+ * The Telegram channel's half the API needs (issue #211, ADR-134): the secret
+ * Telegram sends with every webhook call, and the bot's user name for the
+ * pairing link. Never the bot token: the process answering the public
+ * internet only has to recognise Telegram, not speak as the bot. Unset or
+ * empty means the channel is off and the webhook answers 404.
+ */
+export const telegramWebhookSchema = z.object({
+  TELEGRAM_WEBHOOK_SECRET: z.preprocess(
+    (value) => (typeof value === 'string' && value.trim().length === 0 ? undefined : value),
+    z
+      .string()
+      .trim()
+      .regex(/^[A-Za-z0-9_-]{32,256}$/, {
+        message: 'TELEGRAM_WEBHOOK_SECRET must be 32-256 characters of A-Z, a-z, 0-9, _ and -',
+      })
+      .optional(),
+  ),
+  /** The bot's user name without `@`; only used to build the `t.me` pairing link. */
+  TELEGRAM_BOT_USERNAME: optionalSecret,
+});
+
+/**
+ * The bot token (issue #211, ADR-134), the worker's alone: it is the only
+ * process that sends. The Bot API carries the token in its path, so nothing
+ * builds a log line from a request URL. Unset or empty means nothing is sent
+ * and every delivery ends as `channel_unconfigured`.
+ */
+export const telegramBotSchema = z.object({
+  TELEGRAM_BOT_TOKEN: optionalSecret,
+});
+
 export const sandboxSchema = z.object({
   /**
    * The container broker's socket (issue #183). The worker asks it for every
@@ -269,6 +307,7 @@ export const apiEnvSchema = baseSchema
   .extend(serviceTokenSchema.shape)
   .extend(credentialEncryptionSchema.shape)
   .extend(pushSchema.shape)
+  .extend(telegramWebhookSchema.shape)
   .extend(internalCollaborationSchema.shape)
   .extend(tracingSchema.shape);
 
@@ -286,6 +325,7 @@ export const workerEnvSchema = baseSchema
   .extend(serviceTokenSchema.shape)
   .extend(credentialEncryptionSchema.shape)
   .extend(pushSchema.shape)
+  .extend(telegramBotSchema.shape)
   .extend(sandboxSchema.shape)
   .extend(internalApiSchema.shape)
   .extend(tracingSchema.shape);

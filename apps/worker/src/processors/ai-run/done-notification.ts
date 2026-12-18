@@ -4,6 +4,7 @@ import { resolveLocale } from '@exocortex/i18n';
 import { serverTranslator } from '@exocortex/i18n/catalog';
 import { type QueueRegistry } from '@exocortex/queue';
 
+import { announceRunToChannel } from '../../channels/run-end';
 import { type AiRunDependencies } from '../ai-run';
 
 import { writeOutcome } from './completion';
@@ -120,6 +121,15 @@ export async function endRun(
     prisma,
     queues,
     appUrl: dependencies.appUrl ?? null,
+    run: input.run,
+    status: ended,
+    correlationId: input.payload.correlationId,
+    logger: input.logger,
+  });
+  // The messenger the question came from, if it came from one (issue #211).
+  await announceRunToChannel({
+    prisma,
+    queues,
     run: input.run,
     status: ended,
     correlationId: input.payload.correlationId,

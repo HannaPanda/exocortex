@@ -211,6 +211,10 @@ model User {
   grantedShares               DocumentShare[]            @relation("DocumentShareCreatedBy")
   receivedShares              DocumentShare[]            @relation("DocumentShareGrantee")
   pushSubscriptions           PushSubscription[]         @relation("PushSubscriptionOwner")
+  channelBindings             ChannelBinding[]           @relation("ChannelBindingOwner")
+  channelPairingCodes         ChannelPairingCode[]       @relation("ChannelPairingCodeOwner")
+  channelDeliveries           ChannelDelivery[]          @relation("ChannelDeliveryRecipient")
+  channelEvents               ChannelEvent[]             @relation("ChannelEventAccount")
   sentMemberMessages          MemberMessage[]            @relation("MemberMessageSender")
   receivedMemberMessages      MemberMessage[]            @relation("MemberMessageRecipient")
   notificationPreferences     NotificationPreference[]   @relation("NotificationPreferenceOwner")
@@ -6348,4 +6352,177 @@ enum AccountDeletionStatus {
   FAILED
   DONE
   CANCELLED
+}
+
+// ---------------------------------------------------------------------------
+// Messaging channels (issue #211, ADR-134)
+// ---------------------------------------------------------------------------
+
+/// The external messengers a person can reach their chat from. Telegram is
+/// the first adapter; a binding, a received message and a delivery all name
+/// the channel they belong to so a second adapter adds a value, not tables.
+enum ChannelKind {
+  TELEGRAM
+}
+
+/// A person's link to one channel: who they are there and where answers go.
+///
+/// Identity is the channel's own user id, confirmed once by a pairing code the
+/// person made while signed in. A display name is never stored, because it is
+/// never identity. One link per person and channel, and one person per
+/// external account: linking again replaces the old chat.
+///
+/// `workspaceId` and `conversationId` are plain columns, not relations: a
+/// workspace the person left or a conversation they deleted is simply not
+/// used again, and the next message starts over in the first workspace of
+/// their list (ADR-134).
+model ChannelBinding {
+  id      String      @id @default(cuid(2))
+  userId  String
+  user    User        @relation("ChannelBindingOwner", fields: [userId], references: [id], onDelete: Cascade)
+  channel ChannelKind
+
+  /// The channel's user id (Telegram `from.id`), as a decimal string.
+  externalUserId String
+  /// The private chat answers go to (Telegram `chat.id`), as a decimal string.
+  externalChatId String
+
+  /// The workspace chosen for new conversations; null is the first in the person's list.
+  workspaceId    String?
+  /// The conversation the next message continues; null starts a new one.
+  conversationId String?
+
+  createdAt     DateTime  @default(now())
+  lastInboundAt DateTime?
+
+  @@unique([userId, channel])
+  @@unique([channel, externalUserId])
+  @@map("channel_binding")
+}
+
+/// A one-time code that links a channel account to the person who made it.
+/// Only the SHA-256 of the code is stored; redeeming it deletes the row.
+model ChannelPairingCode {
+  id        String      @id @default(cuid(2))
+  userId    String
+  user      User        @relation("ChannelPairingCodeOwner", fields: [userId], references: [id], onDelete: Cascade)
+  channel   ChannelKind
+  codeHash  String      @unique
+  expiresAt DateTime
+  createdAt DateTime    @default(now())
+
+  @@index([userId, channel])
+  @@index([expiresAt])
+  @@map("channel_pairing_code")
+}
+
+/// Where a received message stands. `WAITING` holds it behind a run of its
+/// conversation that is still open; `PROCESSING` marks the moment it is
+/// handed to the conversation, so a worker that stopped right there can be
+/// told apart from one that never started.
+enum ChannelUpdateStatus {
+  PENDING
+  WAITING
+  PROCESSING
+  DONE
+  IGNORED
+  FAILED
+}
+
+/// One message the channel delivered to the webhook. The unique update id is
+/// the deduplication: a redelivered update finds its row and changes nothing.
+///
+/// The text is kept only until it is in a conversation (or refused); after
+/// that the conversation is where it lives, and the row is ids and codes.
+model ChannelInboundUpdate {
+  id                String              @id @default(cuid(2))
+  channel           ChannelKind
+  /// Telegram's `update_id`, increasing per bot.
+  updateId          BigInt
+  externalChatId    String
+  externalUserId    String
+  externalMessageId String?
+  /// `private`, `group`, `supergroup`, `channel`: only `private` is ever answered.
+  chatType          String
+  /// `text`, `command`, `forward` or `media`; what the message carried, never its foreign content.
+  kind              String
+  text              String?
+  status            ChannelUpdateStatus @default(PENDING)
+  /// Why it ended the way it did, as a code (`unknown_sender`, `posted`, ...).
+  outcome           String?
+  /// The account the message was resolved to, once it was.
+  userId            String?
+  conversationId    String?
+  runId             String?
+  receivedAt        DateTime            @default(now())
+  processedAt       DateTime?
+
+  @@unique([channel, updateId])
+  @@index([channel, externalChatId, receivedAt])
+  @@index([status, receivedAt])
+  @@index([runId])
+  @@map("channel_inbound_update")
+}
+
+/// Where a delivery stands. `DROPPED` is a message that was not sent on
+/// purpose: the link is gone, or the account is locked.
+enum ChannelDeliveryStatus {
+  PENDING
+  SENT
+  FAILED
+  DROPPED
+}
+
+/// One message to send on a channel, with its idempotency key.
+///
+/// A delivery to a person names the account, never a chat: the chat is read
+/// from their link when it is sent, so an unlinked chat is never written to.
+/// Only the neutral answer to a sender without a link names a chat, and only
+/// the chat that just wrote. A run's answer is read from the run when it is
+/// sent, so `text` holds only the bot's own sentences.
+model ChannelDelivery {
+  id             String                @id @default(cuid(2))
+  channel        ChannelKind
+  idempotencyKey String                @unique
+  userId         String?
+  user           User?                 @relation("ChannelDeliveryRecipient", fields: [userId], references: [id], onDelete: Cascade)
+  externalChatId String?
+  /// `reply`, `run_answer` or `run_failed`.
+  kind           String
+  runId          String?
+  text           String?
+  status         ChannelDeliveryStatus @default(PENDING)
+  attempts       Int                   @default(0)
+  /// How many parts of a long message are out already, so a retry continues.
+  partsSent      Int                   @default(0)
+  lastError      String?
+  createdAt      DateTime              @default(now())
+  sentAt         DateTime?
+
+  @@index([status, createdAt])
+  @@index([externalChatId, createdAt])
+  @@map("channel_delivery")
+}
+
+/// The channel's audit trail (ADR-134): a code issued, a link made or
+/// removed, a sender refused, a code that did not fit. Ids and counts only.
+/// Refusals of one sender within an hour are one row with a count, so a
+/// stranger writing a thousand times writes one row.
+model ChannelEvent {
+  id             String      @id @default(cuid(2))
+  channel        ChannelKind
+  /// `code_issued`, `linked`, `unlinked`, `sender_refused`, `code_refused`.
+  kind           String
+  userId         String?
+  user           User?       @relation("ChannelEventAccount", fields: [userId], references: [id], onDelete: SetNull)
+  externalUserId String?
+  /// Why, as a code: who unlinked (`person`, `account_locked`), why a sender was refused.
+  detail         String?
+  count          Int         @default(1)
+  createdAt      DateTime    @default(now())
+
+  @@index([channel, kind, externalUserId, createdAt])
+  @@index([userId, createdAt])
+  @@index([createdAt])
+  @@map("channel_event")
 }

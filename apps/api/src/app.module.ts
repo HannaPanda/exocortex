@@ -16,6 +16,7 @@ import { SessionGuard } from './auth/session.guard';
 import { TokenScopeGuard } from './auth/token-scope.guard';
 import { AutomationsModule } from './automations/automations.module';
 import { ChangesetsModule } from './changesets/changesets.module';
+import { ChannelsModule } from './channels/channels.module';
 import { CommentsModule } from './comments/comments.module';
 import { ApiExceptionFilter } from './common/exception.filter';
 import { isHttpContext } from './common/http-context';
@@ -88,6 +89,7 @@ import { WorkspacesModule } from './workspaces/workspaces.module';
     AgentProfilesModule,
     AttentionModule,
     ChangesetsModule,
+    ChannelsModule,
     EvalsModule,
     WorkflowsModule,
     ExternalMcpModule,

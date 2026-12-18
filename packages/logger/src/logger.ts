@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 
 import pino, { type Logger as PinoLogger, type LoggerOptions } from 'pino';
 
-import { REDACTED_PATHS, REDACTION_PLACEHOLDER } from './redaction';
+import { REDACTED_PATHS, REDACTION_PLACEHOLDER, scrubSecretValues } from './redaction';
 import { currentTraceIds } from './tracing';
 
 export type LogLevel = 'trace' | 'debug' | 'info' | 'warn' | 'error' | 'fatal' | 'silent';
@@ -50,28 +50,28 @@ function normalizeError(error: unknown): Record<string, unknown> | undefined {
     return {
       err: {
         type: error.name,
-        message: error.message,
-        stack: error.stack,
+        message: scrubSecretValues(error.message),
+        stack: error.stack === undefined ? undefined : scrubSecretValues(error.stack),
         ...(error.cause instanceof Error
-          ? { cause: { type: error.cause.name, message: error.cause.message } }
+          ? { cause: { type: error.cause.name, message: scrubSecretValues(error.cause.message) } }
           : {}),
       },
     };
   }
-  return { err: { type: 'UnknownError', message: String(error) } };
+  return { err: { type: 'UnknownError', message: scrubSecretValues(String(error)) } };
 }
 
 function wrap(instance: PinoLogger): Logger {
   return {
     raw: instance,
-    trace: (message, context) => instance.trace(context ?? {}, message),
-    debug: (message, context) => instance.debug(context ?? {}, message),
-    info: (message, context) => instance.info(context ?? {}, message),
-    warn: (message, context) => instance.warn(context ?? {}, message),
+    trace: (message, context) => instance.trace(context ?? {}, scrubSecretValues(message)),
+    debug: (message, context) => instance.debug(context ?? {}, scrubSecretValues(message)),
+    info: (message, context) => instance.info(context ?? {}, scrubSecretValues(message)),
+    warn: (message, context) => instance.warn(context ?? {}, scrubSecretValues(message)),
     error: (message, error, context) =>
-      instance.error({ ...context, ...normalizeError(error) }, message),
+      instance.error({ ...context, ...normalizeError(error) }, scrubSecretValues(message)),
     fatal: (message, error, context) =>
-      instance.fatal({ ...context, ...normalizeError(error) }, message),
+      instance.fatal({ ...context, ...normalizeError(error) }, scrubSecretValues(message)),
     child: (context) => wrap(instance.child(context)),
   };
 }

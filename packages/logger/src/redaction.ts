@@ -53,6 +53,33 @@ export const REDACTED_PATHS: readonly string[] = [
   '*.secret',
   '*.apiKey',
   '*.yjsState',
+  // The Telegram bot token (issue #211, ADR-134), under the name the worker
+  // gives it. The value scrubbing below is what catches it inside a string.
+  'botToken',
+  '*.botToken',
 ];
+
+/**
+ * Credentials that travel inside a URL rather than in a header, recognised
+ * by their shape so they are cut out of any string a log line carries: the
+ * message, an error's message and stack, the error behind it.
+ *
+ * The Telegram Bot API puts the bot token in the request path
+ * (`/bot<id>:<secret>/sendMessage`, issue #211), so one `fetch` error that
+ * quotes its URL, or one careless `${url}`, would write the token into the
+ * journal. Path redaction cannot see that: it matches keys, not values.
+ */
+// No `\b`: in `/bot123:abc` the digits follow letters, so there is no word
+// boundary in front of them.
+const SECRET_VALUE_PATTERNS: readonly RegExp[] = [/(?<![0-9])\d{5,16}:[A-Za-z0-9_-]{30,}/g];
+
+/** `text` with every value of a known credential shape replaced by the placeholder. */
+export function scrubSecretValues(text: string): string {
+  let scrubbed = text;
+  for (const pattern of SECRET_VALUE_PATTERNS) {
+    scrubbed = scrubbed.replace(pattern, '[redacted]');
+  }
+  return scrubbed;
+}
 
 export const REDACTION_PLACEHOLDER = '[redacted]';

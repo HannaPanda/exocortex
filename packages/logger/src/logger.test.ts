@@ -4,7 +4,7 @@ import pino from 'pino';
 import { describe, expect, it } from 'vitest';
 
 import { createCorrelationId } from './logger';
-import { REDACTED_PATHS, REDACTION_PLACEHOLDER } from './redaction';
+import { REDACTED_PATHS, REDACTION_PLACEHOLDER, scrubSecretValues } from './redaction';
 
 /**
  * The redaction list is the security-relevant part of the logger, so it is
@@ -45,6 +45,15 @@ describe('log redaction', () => {
   it('redacts collaboration tickets', () => {
     const line = captureLine({ ticket: 'signed.payload.value' });
     expect(line.ticket).toBe(REDACTION_PLACEHOLDER);
+  });
+
+  it('cuts a bot token out of any string, the way a request path would carry it (issue #211)', () => {
+    // Built at run time, so no token-shaped literal sits in the repository.
+    const token = `${'7'.repeat(9)}:${'Ab_c-'.repeat(7)}`;
+    const text = `request to https://api.example/bot${token}/sendMessage failed`;
+    expect(scrubSecretValues(text)).not.toContain(token);
+    expect(scrubSecretValues(text)).toContain('[redacted]');
+    expect(scrubSecretValues('run 1234 of 5678 finished')).toBe('run 1234 of 5678 finished');
   });
 });
 

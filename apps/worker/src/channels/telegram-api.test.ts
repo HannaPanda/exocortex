@@ -1,0 +1,53 @@
+import { describe, expect, it, vi } from 'vitest';
+
+import { classifyTelegramAnswer, createTelegramClient } from './telegram-api';
+
+// Built at run time, so no token-shaped literal sits in the repository.
+const TOKEN = `${'1'.repeat(9)}:${'Zz_-y'.repeat(7)}`;
+
+describe('classifyTelegramAnswer', () => {
+  it('reads success', () => {
+    expect(classifyTelegramAnswer(200, { ok: true, result: {} })).toEqual({ ok: true });
+  });
+
+  it('waits as long as Telegram asks after a 429', () => {
+    expect(
+      classifyTelegramAnswer(429, { ok: false, error_code: 429, parameters: { retry_after: 7 } }),
+    ).toEqual({ ok: false, retry: true, retryAfterMs: 7000, reason: 'telegram_429' });
+  });
+
+  it('retries a server error, and gives up on a refusal', () => {
+    expect(classifyTelegramAnswer(502, null)).toMatchObject({ ok: false, retry: true });
+    expect(
+      classifyTelegramAnswer(403, { ok: false, error_code: 403, description: 'bot was blocked' }),
+    ).toEqual({ ok: false, retry: false, reason: 'telegram_403' });
+    expect(classifyTelegramAnswer(400, { ok: false, error_code: 400 })).toMatchObject({
+      retry: false,
+    });
+  });
+});
+
+describe('createTelegramClient', () => {
+  it('sends plain text without a parse mode', async () => {
+    const fetch = vi.fn(
+      async (_url: string, _init: RequestInit) =>
+        new Response(JSON.stringify({ ok: true }), { status: 200 }),
+    );
+    const client = createTelegramClient({ token: TOKEN, fetch });
+    expect(await client.sendMessage({ chatId: '42', text: '<b>x</b>' })).toEqual({ ok: true });
+    const init = fetch.mock.calls[0]?.[1];
+    const sent = JSON.parse(String(init?.body)) as Record<string, unknown>;
+    expect(sent).toMatchObject({ chat_id: '42', text: '<b>x</b>' });
+    expect(sent).not.toHaveProperty('parse_mode');
+  });
+
+  it('never lets the address, and with it the token, out of a failed request', async () => {
+    const fetch = vi.fn(async (url: string) => {
+      throw new TypeError(`fetch failed for ${url}`);
+    });
+    const client = createTelegramClient({ token: TOKEN, fetch });
+    const result = await client.sendMessage({ chatId: '42', text: 'x' });
+    expect(result).toEqual({ ok: false, retry: true, retryAfterMs: null, reason: 'network' });
+    expect(JSON.stringify(result)).not.toContain(TOKEN);
+  });
+});

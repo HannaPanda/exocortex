@@ -41,6 +41,8 @@ export const QUEUE_NAMES = {
   decisionShadow: 'decision-shadow',
   accountExport: 'account-export',
   accountDeletion: 'account-deletion',
+  channelInbound: 'channel-inbound',
+  channelDelivery: 'channel-delivery',
 } as const;
 
 export const queueNameSchema = z.enum([
@@ -71,6 +73,8 @@ export const queueNameSchema = z.enum([
   QUEUE_NAMES.decisionShadow,
   QUEUE_NAMES.accountExport,
   QUEUE_NAMES.accountDeletion,
+  QUEUE_NAMES.channelInbound,
+  QUEUE_NAMES.channelDelivery,
 ]);
 export type QueueName = z.infer<typeof queueNameSchema>;
 
@@ -435,6 +439,14 @@ export const maintenanceJobSchema = jobBase.extend({
      * one defaults to 0, which skips it, so the default deletes nothing.
      */
     'apply-retention',
+    /**
+     * Keeps the messaging channels moving and small (issue #211, ADR-134):
+     * queues a received message whose job was lost, settles one whose
+     * processing stopped halfway, posts the messages waiting behind a run
+     * that ended without saying so, and deletes processed messages,
+     * deliveries, expired pairing codes and old channel events.
+     */
+    'sweep-channels',
   ]),
   /** Optional scope; `null` means all workspaces. */
   workspaceId: idSchema.nullable().default(null),
@@ -999,6 +1011,29 @@ export const accountDeletionJobSchema = jobBase.extend({
 });
 export type AccountDeletionJob = z.infer<typeof accountDeletionJobSchema>;
 
+/**
+ * A message that arrived on a channel (issue #211, ADR-134). `update` names
+ * the stored row and nothing else: who sent it and what it says are read from
+ * the row, so a job queued twice processes once. `drain` posts the messages
+ * that waited behind a run of the link's conversation, once that run is over.
+ */
+export const channelInboundJobSchema = z.discriminatedUnion('kind', [
+  jobBase.extend({ kind: z.literal('update'), updateRowId: idSchema }),
+  jobBase.extend({ kind: z.literal('drain'), bindingId: idSchema }),
+]);
+export type ChannelInboundJob = z.infer<typeof channelInboundJobSchema>;
+
+/**
+ * One message to send on a channel (issue #211, ADR-134). Names the delivery
+ * row only: the recipient's chat is read from the person's link when it is
+ * sent, so an unlinked chat is never written to, and a run's answer is read
+ * from the run, so no workspace text waits in Redis.
+ */
+export const channelDeliveryJobSchema = jobBase.extend({
+  deliveryId: idSchema,
+});
+export type ChannelDeliveryJob = z.infer<typeof channelDeliveryJobSchema>;
+
 export const JOB_SCHEMAS = {
   [QUEUE_NAMES.documentMaterialization]: materializeDocumentJobSchema,
   [QUEUE_NAMES.searchIndexing]: indexDocumentJobSchema,
@@ -1027,6 +1062,8 @@ export const JOB_SCHEMAS = {
   [QUEUE_NAMES.decisionShadow]: decisionShadowJobSchema,
   [QUEUE_NAMES.accountExport]: accountExportJobSchema,
   [QUEUE_NAMES.accountDeletion]: accountDeletionJobSchema,
+  [QUEUE_NAMES.channelInbound]: channelInboundJobSchema,
+  [QUEUE_NAMES.channelDelivery]: channelDeliveryJobSchema,
 } as const;
 
 export type JobPayloadMap = {
@@ -1057,4 +1094,6 @@ export type JobPayloadMap = {
   [QUEUE_NAMES.decisionShadow]: DecisionShadowJob;
   [QUEUE_NAMES.accountExport]: AccountExportJob;
   [QUEUE_NAMES.accountDeletion]: AccountDeletionJob;
+  [QUEUE_NAMES.channelInbound]: ChannelInboundJob;
+  [QUEUE_NAMES.channelDelivery]: ChannelDeliveryJob;
 };

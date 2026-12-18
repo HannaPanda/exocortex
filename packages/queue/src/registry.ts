@@ -139,6 +139,23 @@ export const QUEUE_JOB_OPTIONS: Partial<Record<QueueName, JobsOptions>> = {
     removeOnComplete: { age: 3_600, count: 100 },
     removeOnFail: { age: 86_400, count: 100 },
   },
+  // A channel message (issue #211, ADR-134) records its outcome on its row;
+  // one stopped halfway is settled by `sweep-channels`, which can tell from
+  // the conversation whether the message was already posted. A blind retry
+  // could post it twice and start a second run.
+  [QUEUE_NAMES.channelInbound]: {
+    attempts: 1,
+    removeOnComplete: { age: 3_600, count: 1_000 },
+    removeOnFail: { age: 86_400, count: 1_000 },
+  },
+  // A delivery counts its own attempts on its row and queues the next one
+  // itself, delayed by Telegram's `retry_after` or a backoff, so BullMQ's
+  // retry would only add a second clock beside the row's.
+  [QUEUE_NAMES.channelDelivery]: {
+    attempts: 1,
+    removeOnComplete: { age: 3_600, count: 1_000 },
+    removeOnFail: { age: 86_400, count: 1_000 },
+  },
   // A notification ages out of usefulness faster than anything else in this
   // list (issue #30, ADR-048): three quick attempts are worth it because a
   // push service does have bad minutes, but the fourth would arrive long
@@ -553,6 +570,10 @@ export class QueueRegistry {
     // stage 3): one indexed query per retention setting that is switched on,
     // and nothing at all while every `retention.*` setting is 0, the default.
     await schedule('apply-retention', { pattern: '10 5 * * *' });
+    // Every two minutes (issue #211): a message from a messenger whose job was
+    // lost is picked up again quickly, and the prune it also does is a few
+    // indexed deletes once the tables are small.
+    await schedule('sweep-channels', { every: 120_000 });
     // Every ten minutes while there are passages without a heading, and
     // nothing afterwards (issue #118). Same shape and same reason as the
     // sweep above: it enqueues ordinary re-indexing, which writes the anchor

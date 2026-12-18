@@ -6,9 +6,11 @@ import { DocumentBuilder, type OpenAPIObject, SwaggerModule } from '@nestjs/swag
 import { errorCodes as fastifyErrorCodes, type FastifyInstance } from 'fastify';
 
 import { type ApiEnv } from '@exocortex/config';
+import { TELEGRAM_WEBHOOK_MAX_BYTES } from '@exocortex/contracts';
 import { createCorrelationId, type Logger } from '@exocortex/logger';
 
 import { AuthService } from './auth/auth.service';
+import { TELEGRAM_WEBHOOK_PATH } from './channels/telegram-webhook.controller';
 import {
   CORRELATION_HEADER,
   enterRequestContext,
@@ -94,6 +96,27 @@ export async function configureApiHttp(app: NestFastifyApplication): Promise<voi
   });
 
   installHttpTracing(fastify);
+
+  // The Telegram webhook (issue #211, ADR-134) is public and only ever
+  // carries one short message, so its body is capped far below the API's
+  // 8 MiB before a byte of it is read. Telegram always sends a length; a call
+  // without one is not Telegram.
+  fastify.addHook('onRequest', (request, reply, done) => {
+    if (request.method !== 'POST' || request.url.split('?')[0] !== TELEGRAM_WEBHOOK_PATH) {
+      done();
+      return;
+    }
+    const length = Number(request.headers['content-length'] ?? Number.NaN);
+    if (!Number.isFinite(length) || length > TELEGRAM_WEBHOOK_MAX_BYTES) {
+      void reply.code(413).send({
+        code: 'payload_too_large',
+        message: 'The webhook body is too large',
+        correlationId: reply.getHeader(CORRELATION_HEADER),
+      });
+      return;
+    }
+    done();
+  });
 
   // CORS for the MCP endpoint, which needs different rules than the rest of
   // the API and must therefore be answered before the global CORS middleware

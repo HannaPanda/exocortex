@@ -465,6 +465,19 @@ export const API_ERROR_CODES = [
   'account_deletion_pending',
   /** The deletion already started removing data, or is finished: it cannot be taken back. */
   'account_deletion_not_cancellable',
+  /** This deployment has no Telegram bot configured (issue #211, ADR-134). */
+  'channel_unavailable',
+  /**
+   * A run of the built-in AI asked to change a messenger link. Only the person
+   * does that, at the browser or with their own token.
+   */
+  'channel_from_run',
+  /** The account has no linked chat on this channel. */
+  'channel_not_linked',
+  /** Too many pairing codes were asked for within the hour. */
+  'channel_code_limit',
+  /** The chosen workspace cannot take a channel's conversations (a memory workspace). */
+  'channel_workspace_invalid',
 ] as const;
 
 export const apiErrorCodeSchema = z.enum(API_ERROR_CODES);
@@ -768,4 +781,9 @@ export const API_ERROR_STATUS: Record<ApiErrorCode, number> = {
   account_deletion_sole_owner: 409,
   account_deletion_pending: 409,
   account_deletion_not_cancellable: 409,
+  channel_unavailable: 409,
+  channel_from_run: 403,
+  channel_not_linked: 404,
+  channel_code_limit: 429,
+  channel_workspace_invalid: 422,
 };
