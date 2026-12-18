@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { EnvironmentValidationError, loadApiEnv } from './load';
+import { EnvironmentValidationError, loadApiEnv, loadWorkerEnv } from './load';
 
 const validApiEnv = {
   NODE_ENV: 'test',
@@ -52,5 +52,24 @@ describe('loadApiEnv', () => {
     expect(() =>
       loadApiEnv({ ...validApiEnv, PUBLIC_COLLABORATION_URL: 'http://localhost:3212' }),
     ).toThrowError(/PUBLIC_COLLABORATION_URL/);
+  });
+});
+
+describe('loadWorkerEnv', () => {
+  it('speaks to Telegram’s own Bot API unless another one is named', () => {
+    expect(loadWorkerEnv(validApiEnv).TELEGRAM_API_BASE_URL).toBe('https://api.telegram.org');
+    expect(loadWorkerEnv({ ...validApiEnv, TELEGRAM_API_BASE_URL: '' }).TELEGRAM_API_BASE_URL).toBe(
+      'https://api.telegram.org',
+    );
+    expect(
+      loadWorkerEnv({ ...validApiEnv, TELEGRAM_API_BASE_URL: 'http://127.0.0.1:8081/' })
+        .TELEGRAM_API_BASE_URL,
+    ).toBe('http://127.0.0.1:8081');
+  });
+
+  it('refuses a Bot API address that is not http or https', () => {
+    expect(() =>
+      loadWorkerEnv({ ...validApiEnv, TELEGRAM_API_BASE_URL: 'file:///etc/passwd' }),
+    ).toThrowError(/TELEGRAM_API_BASE_URL/);
   });
 });

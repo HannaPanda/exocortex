@@ -25,7 +25,10 @@ export function startChannelWorkers(
   const telegram =
     env.TELEGRAM_BOT_TOKEN === undefined
       ? null
-      : createTelegramClient({ token: env.TELEGRAM_BOT_TOKEN });
+      : createTelegramClient({
+          token: env.TELEGRAM_BOT_TOKEN,
+          baseUrl: env.TELEGRAM_API_BASE_URL,
+        });
   return [
     createTypedWorker({
       name: QUEUE_NAMES.channelInbound,

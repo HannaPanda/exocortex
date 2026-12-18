@@ -232,6 +232,19 @@ export const telegramWebhookSchema = z.object({
  */
 export const telegramBotSchema = z.object({
   TELEGRAM_BOT_TOKEN: optionalSecret,
+  /**
+   * Where the Bot API answers: Telegram's own server unless a deployment runs
+   * the self-hosted Bot API server (`telegram-bot-api`) or, in the security
+   * lab, a recording stand-in on its own internal network. The token goes to
+   * this address, so it comes from the environment and from nowhere else.
+   */
+  TELEGRAM_API_BASE_URL: z.preprocess(
+    (value) => (typeof value === 'string' && value.trim().length === 0 ? undefined : value),
+    z
+      .url({ protocol: /^https?$/ })
+      .transform((value) => value.replace(/\/+$/, ''))
+      .default('https://api.telegram.org'),
+  ),
 });
 
 export const sandboxSchema = z.object({

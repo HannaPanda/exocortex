@@ -11,8 +11,9 @@
  *                                              updates that waited meanwhile
  *   node scripts/telegram-webhook.mjs delete   stops the webhook
  *
- * Reads `TELEGRAM_BOT_TOKEN`, `TELEGRAM_WEBHOOK_SECRET` and `APP_URL` from the
- * environment or the repository's `.env`. Prints neither the token nor the
+ * Reads `TELEGRAM_BOT_TOKEN`, `TELEGRAM_WEBHOOK_SECRET`, `APP_URL` and, when a
+ * self-hosted Bot API server answers instead of Telegram's,
+ * `TELEGRAM_API_BASE_URL` from the environment or the repository's `.env`. Prints neither the token nor the
  * secret, and never a request address, because the Bot API carries the token
  * in its path. Run it after a deploy that changed the address or the secret.
  */
@@ -42,7 +43,7 @@ function readEnvironment() {
 async function call(token, method, body) {
   let response;
   try {
-    response = await fetch(`https://api.telegram.org/bot${token}/${method}`, {
+    response = await fetch(`${apiBase}/bot${token}/${method}`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify(body ?? {}),
@@ -64,6 +65,15 @@ const env = readEnvironment();
 const token = (env.TELEGRAM_BOT_TOKEN ?? '').trim();
 const secret = (env.TELEGRAM_WEBHOOK_SECRET ?? '').trim();
 const appUrl = (env.APP_URL ?? '').trim().replace(/\/$/, '');
+// The same default and the same rule as the worker (`TELEGRAM_API_BASE_URL`).
+const apiBase = ((env.TELEGRAM_API_BASE_URL ?? '').trim() || 'https://api.telegram.org').replace(
+  /\/+$/,
+  '',
+);
+if (!/^https?:\/\/[^/]/.test(apiBase)) {
+  console.error('TELEGRAM_API_BASE_URL is not an http or https address.');
+  process.exit(1);
+}
 
 if (token.length === 0) {
   console.error('TELEGRAM_BOT_TOKEN is not set; the channel is off.');

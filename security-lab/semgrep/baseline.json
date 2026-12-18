@@ -258,7 +258,7 @@
     {
       "rule": "exo-server-fetch-dynamic-url",
       "path": "apps/worker/src/channels/telegram-api.ts",
-      "reason": "The address is the fixed Bot API origin in this file plus the bot token from the validated environment and a literal method name; no message or request chooses the host.",
+      "reason": "The address is the Bot API origin (Telegram's own, or TELEGRAM_API_BASE_URL from the validated environment) plus the bot token from the validated environment and a literal method name; no message or request chooses the host.",
       "reviewed": "2026-12-18"
     },
     {

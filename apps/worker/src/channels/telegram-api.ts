@@ -6,7 +6,8 @@
  * value. A failure is reported as a kind and a status code, nothing else.
  */
 
-const API_BASE = 'https://api.telegram.org';
+/** Telegram's own Bot API, unless the environment names another (`TELEGRAM_API_BASE_URL`). */
+export const TELEGRAM_API_BASE = 'https://api.telegram.org';
 const TIMEOUT_MS = 15_000;
 
 export type TelegramSendResult =
@@ -88,9 +89,12 @@ const CHAT_ACTION_TIMEOUT_MS = 3_000;
 
 export function createTelegramClient(options: {
   token: string;
+  /** The validated `TELEGRAM_API_BASE_URL`, without a trailing slash; Telegram's own by default. */
+  baseUrl?: string;
   fetch?: FetchLike;
 }): TelegramClient {
   const doFetch: FetchLike = options.fetch ?? ((url, init) => fetch(url, init));
+  const baseUrl = (options.baseUrl ?? TELEGRAM_API_BASE).replace(/\/+$/, '');
 
   async function call(
     method: string,
@@ -99,7 +103,7 @@ export function createTelegramClient(options: {
   ): Promise<TelegramSendResult> {
     let response: Response;
     try {
-      response = await doFetch(`${API_BASE}/bot${options.token}/${method}`, {
+      response = await doFetch(`${baseUrl}/bot${options.token}/${method}`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify(payload),

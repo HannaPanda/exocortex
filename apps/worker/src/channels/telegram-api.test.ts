@@ -75,6 +75,21 @@ describe('createTelegramClient', () => {
     expect(sent).toEqual({ chat_id: '42', action: 'typing' });
   });
 
+  it('speaks to Telegram unless another Bot API server is configured', async () => {
+    const fetch = vi.fn(
+      async (_url: string, _init: RequestInit) =>
+        new Response(JSON.stringify({ ok: true }), { status: 200 }),
+    );
+    await createTelegramClient({ token: TOKEN, fetch }).sendMessage({ chatId: '42', text: 'x' });
+    await createTelegramClient({
+      token: TOKEN,
+      baseUrl: 'http://bot-api.internal:8081/',
+      fetch,
+    }).sendMessage({ chatId: '42', text: 'x' });
+    expect(fetch.mock.calls[0]?.[0]).toBe(`https://api.telegram.org/bot${TOKEN}/sendMessage`);
+    expect(fetch.mock.calls[1]?.[0]).toBe(`http://bot-api.internal:8081/bot${TOKEN}/sendMessage`);
+  });
+
   it('never lets the address, and with it the token, out of a failed request', async () => {
     const fetch = vi.fn(async (url: string) => {
       throw new TypeError(`fetch failed for ${url}`);

@@ -331,7 +331,7 @@ for nothing.
 ### The Telegram channel
 
 A Telegram bot as a way into the chat (issue #211, ADR-134) and a channel for
-notifications (ADR-135). Three lines in `.env`; the token and the webhook
+notifications (ADR-135). Three lines in `.env` (a fourth stays empty); the token and the webhook
 secret come from Infisical (project `Exocortex`, environment `prod`, path `/`),
 the user name is no secret and is kept in `.env` by hand:
 
@@ -340,6 +340,7 @@ the user name is no secret and is kept in `.env` by hand:
 | `TELEGRAM_BOT_TOKEN`      | the worker | The bot's token from @BotFather. The only process that sends; the API never reads it.              |
 | `TELEGRAM_WEBHOOK_SECRET` | the API    | What Telegram sends back in `X-Telegram-Bot-Api-Secret-Token`. Generated once, not from the token. |
 | `TELEGRAM_BOT_USERNAME`   | the API    | The bot's user name, only for the `t.me` link on the pairing screen.                               |
+| `TELEGRAM_API_BASE_URL`   | the worker | Empty here. Only for a self-hosted Bot API server; the security lab points it at its stand-in.     |
 
 Empty means off: the webhook answers 404, nothing can be linked, and every
 delivery ends as `channel_unconfigured`. The webhook is
