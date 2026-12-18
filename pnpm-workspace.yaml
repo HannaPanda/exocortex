@@ -41,3 +41,6 @@ minimumReleaseAgeExclude:
 overrides:
   fastify: 5.12.8
   prosemirror-view: 1.42.3
+  # Prisma's config loader pins effect 3.20.0 (ReDoS in Schema.TemplateLiteral,
+  # GHSA advisory for effect <=3.22.0). Same major, drop once prisma moves on.
+  effect: ^3.22.1
