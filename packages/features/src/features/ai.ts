@@ -489,6 +489,20 @@ export const AI_FEATURES: readonly RegisteredFeature[] = [
     settings: ['automations.maxConsecutiveFailures', 'notifications.digestTimeZone'],
   }),
   defineFeature({
+    id: 'telegram-chat',
+    area: 'ki',
+    since: '2026-12-18',
+    references: ['#211', 'ADR-134'],
+    ui: { path: '/arbeitsbereich?einstellungen=telegram' },
+    shortcuts: ['Strg+K, dann „Telegram verknüpfen“'],
+    tools: [
+      'exo_telegram_status',
+      'exo_telegram_pairing_code',
+      'exo_telegram_workspace_set',
+      'exo_telegram_unlink',
+    ],
+  }),
+  defineFeature({
     id: 'zeitplaene',
     area: 'automationen',
     since: '2026-09-18',

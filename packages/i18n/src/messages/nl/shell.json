@@ -525,6 +525,10 @@
         "label": "Eigen agenda koppelen",
         "keywords": "agenda kalender calendar caldav afspraken afspraak mailbox.org nextcloud posteo icloud verbinden koppelen verbinding wachtwoord app-wachtwoord synchronisatie synchroniseren sync herinnering ontkoppelen"
       },
+      "telegram": {
+        "label": "Telegram koppelen",
+        "keywords": "telegram bot messenger chat mobiel onderweg bericht koppelen verbinden pairing code start ontkoppelen hermes kanaal"
+      },
       "connections": {
         "label": "Verbindingen openen",
         "keywords": "verbinding connector plugin integratie mcp token api sleutel claude chatgpt toegangstoken oauth toepassing ontkoppelen hermes codex instellen"

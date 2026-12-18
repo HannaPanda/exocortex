@@ -49,6 +49,8 @@ export const SETTINGS_SECTIONS = [
   { id: 'notifications', area: 'account', audience: 'everyone' },
   // One's own CalDAV calendars (issue #379): a login is a person's, not a workspace's.
   { id: 'calendars', area: 'account', audience: 'everyone' },
+  // One's own Telegram chat as a way into the chat (issue #211): a messenger account is a person's.
+  { id: 'telegram', area: 'account', audience: 'everyone' },
   { id: 'connections', area: 'account', audience: 'everyone' },
   // What the deployment keeps about the account, and the export of it (issue #150).
   { id: 'data', area: 'account', audience: 'everyone' },

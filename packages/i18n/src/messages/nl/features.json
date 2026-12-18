@@ -2147,5 +2147,16 @@
       "p6": "Heeft de run van tevoren een webpagina, een bestand of een andere externe bron gelezen, dan werpt vóór elke schrijfopdracht in de goedkeuring een tweede controle een blik op de wijziging: een afzonderlijke, kleine modelaanroep zonder tools, die alleen vraagt of de wijziging de opdracht uitvoert en geen externe instructies volgt. Alleen bij een duidelijke ja wordt er geschreven. Bij twijfel, een fout of geen antwoord wordt de wijziging een voorstel dat je met de goedkeuringskaart accepteert of weigert, en gaat de run verder. De instelling „Tweede controle bij zelfstandig schrijven” stelt dit in: laten controleren (standaard), altijd voorstellen of zonder controle schrijven; een werkruimte kan dit alleen strenger instellen. In de Run Inspector staat bij elke wijziging wat de controle heeft beslist."
     },
     "where": "Op de pagina van een opdracht onder „AI-instellingen” bij „Zelfstandig schrijven”."
+  },
+  "telegram-chat": {
+    "title": "Met de AI chatten via Telegram",
+    "summary": "Koppel je privé-Telegram-chat aan je account, stuur de eXocortex-bot wat hij moet doen en ontvang het antwoord in Telegram, ook als er geen browser geopend is. Elk bericht is een heel normaal gesprek met de ingebouwde AI.",
+    "details": {
+      "p1": "Onder Instellingen → Telegram genereer je een eenmalige code en stuur je die naar de bot in de privé-chat als /start CODE, het eenvoudigst via „In Telegram openen”. De code is tien minuten geldig en slechts eenmalig bruikbaar; daarna is je Telegram-account gekoppeld aan je account. Groepen en kanalen accepteert de bot niet, en wie niet gekoppeld is, krijgt alleen instructies over hoe het koppelen werkt.",
+      "p2": "Wat je schrijft, komt terecht als bericht in een gesprek in de werkruimte van jouw keuze en start een gewone run van de ingebouwde AI, met exact dezelfde rechten en beperkingen als in de browser. Het gesprek staat in de browser onder Chats en kan daar worden voortgezet. Als je schrijft terwijl de run nog bezig is, komt je bericht daarna aan de beurt; /status toont wat er nu draait, /cancel breekt af, /new start een nieuw gesprek.",
+      "p3": "Het antwoord komt als platte tekst binnen, lange antwoorden in meerdere berichten. Verduidelijkingsvragen en goedkeuringen beantwoord je in de browser; de bot stuurt je alleen de link. Afbeeldingen, spraakberichten en doorgestuurde berichten accepteert hij nog niet. Telegram is een externe dienst; antwoorden gaan daar in platte tekst doorheen.",
+      "p4": "„Ontkoppelen” verbreekt de koppeling direct: de bot accepteert niets meer uit de chat en stuurt er niets meer naartoe. Agenten lezen de koppeling uit met exo_telegram_status; een code genereren, een werkruimte kiezen en ontkoppelen kan via MCP met exo_telegram_pairing_code, exo_telegram_workspace_set en exo_telegram_unlink, maar nooit via de ingebouwde AI."
+    },
+    "where": "Instellingen, Telegram. Daar genereer je de code, kies je de werkruimte en verbreek je de koppeling."
   }
 }

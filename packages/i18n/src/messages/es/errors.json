@@ -188,7 +188,12 @@
     "account_deletion_last_admin": "Esta es la última persona con rol de administración activa de esta instalación. Asigna primero este rol a otra persona.",
     "account_deletion_sole_owner": "La cuenta ostenta la propiedad exclusiva de un espacio de trabajo con más miembros. Transfiere la propiedad primero.",
     "account_deletion_pending": "Ya hay una eliminación programada para esta cuenta. Cancélala en lugar de volver a activar la cuenta.",
-    "account_deletion_not_cancellable": "Esta eliminación ya ha empezado a borrar datos o ha finalizado. Ya no se puede cancelar."
+    "account_deletion_not_cancellable": "Esta eliminación ya ha empezado a borrar datos o ha finalizado. Ya no se puede cancelar.",
+    "channel_unavailable": "En este servidor no hay ningún bot de Telegram configurado.",
+    "channel_from_run": "Tu vinculación con Telegram solo la puedes cambiar tú: en el navegador o con tu propio token mediante MCP, nunca la IA integrada.",
+    "channel_not_linked": "Todavía no hay ningún chat de Telegram vinculado a tu cuenta.",
+    "channel_code_limit": "Has generado demasiados códigos en la última hora. Inténtalo de nuevo más tarde.",
+    "channel_workspace_invalid": "Las conversaciones de Telegram no se pueden enviar a este espacio de trabajo."
   },
   "boundary": {
     "pageTitle": "No se ha podido cargar esta página",

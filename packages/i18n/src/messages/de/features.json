@@ -2147,5 +2147,16 @@
       "p6": "Hat der Lauf vorher eine Webseite, eine Datei oder eine andere fremde Quelle gelesen, schaut vor jedem Schreiben in der Freigabe eine zweite Prüfung auf die Änderung: ein eigener, kleiner Modellaufruf ohne Werkzeuge, der nur fragt, ob die Änderung den Auftrag umsetzt und keinen fremden Anweisungen folgt. Nur bei einem klaren Ja wird geschrieben. Bei Zweifel, einem Fehler oder ohne Antwort wird die Änderung ein Vorschlag, den du mit der Freigabekarte übernimmst oder ablehnst, und der Lauf macht weiter. Die Einstellung „Zweite Prüfung beim selbstständigen Schreiben“ stellt das ein: prüfen lassen (Standard), immer vorschlagen oder ohne Prüfung schreiben; ein Arbeitsbereich kann sie nur strenger stellen. Im Run Inspector steht bei jeder Änderung, was die Prüfung entschieden hat."
     },
     "where": "Auf der Seite eines Auftrags unter „KI-Einstellungen“ bei „Selbstständig schreiben“."
+  },
+  "telegram-chat": {
+    "title": "Mit der KI über Telegram schreiben",
+    "summary": "Verknüpfe deinen privaten Telegram-Chat mit deinem Konto, dann schreibst du dem eXocortex-Bot, was er tun soll, und bekommst die Antwort in Telegram, auch wenn kein Browser offen ist. Jede Nachricht ist eine ganz normale Unterhaltung mit der eingebauten KI.",
+    "details": {
+      "p1": "Unter Einstellungen → Telegram erzeugst du einen Einmal-Code und schickst ihn dem Bot im privaten Chat als /start CODE, am einfachsten über „In Telegram öffnen“. Der Code gilt zehn Minuten und nur einmal; danach ist dein Telegram-Account mit deinem Konto verknüpft. Gruppen und Kanäle nimmt der Bot nicht an, und wer nicht verknüpft ist, bekommt nur den Hinweis, wie das Verknüpfen geht.",
+      "p2": "Was du schreibst, landet als Nachricht in einer Unterhaltung im Arbeitsbereich deiner Wahl und startet einen gewöhnlichen Lauf der eingebauten KI, mit genau den Rechten und Grenzen, die sie auch im Browser hat. Die Unterhaltung steht im Browser unter Chats und lässt sich dort fortsetzen. Schreibst du, während der Lauf noch arbeitet, kommt deine Nachricht danach dran; /status zeigt, was gerade läuft, /cancel bricht ab, /new beginnt eine neue Unterhaltung.",
+      "p3": "Die Antwort kommt als einfacher Text, lange Antworten in mehreren Nachrichten. Rückfragen und Freigaben beantwortest du im Browser, der Bot schickt dir nur den Link. Bilder, Sprachnachrichten und weitergeleitete Nachrichten nimmt er noch nicht an. Telegram ist ein fremder Dienst, Antworten gehen dort im Klartext durch.",
+      "p4": "„Trennen“ beendet die Verknüpfung sofort: der Bot nimmt aus dem Chat nichts mehr an und schickt nichts mehr hin. Agenten lesen die Verknüpfung mit exo_telegram_status; Code erzeugen, Arbeitsbereich wählen und trennen geht über MCP mit exo_telegram_pairing_code, exo_telegram_workspace_set und exo_telegram_unlink, aber nie über die eingebaute KI."
+    },
+    "where": "Einstellungen, Telegram. Dort erzeugst du den Code, wählst den Arbeitsbereich und trennst die Verknüpfung."
   }
 }

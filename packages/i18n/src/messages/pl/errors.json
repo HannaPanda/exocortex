@@ -188,7 +188,12 @@
     "account_deletion_last_admin": "To ostatnie aktywne konto administratora w tej instalacji. Najpierw mianuj kogoś innego administratorem.",
     "account_deletion_sole_owner": "To konto jest jedynym właścicielem obszaru roboczego, w którym są też inni członkowie. Najpierw przekaż własność.",
     "account_deletion_pending": "Dla tego konta zaplanowano już usunięcie. Anuluj je zamiast ponownie aktywować konto.",
-    "account_deletion_not_cancellable": "To usunięcie już zaczęło kasować dane lub zostało zakończone. Nie można go już cofnąć."
+    "account_deletion_not_cancellable": "To usunięcie już zaczęło kasować dane lub zostało zakończone. Nie można go już cofnąć.",
+    "channel_unavailable": "Na tym serwerze nie skonfigurowano bota Telegram.",
+    "channel_from_run": "Swoje połączenie z Telegramem możesz zmienić tylko ty: w przeglądarce lub za pomocą własnego tokena przez MCP, nigdy przez wbudowaną SI.",
+    "channel_not_linked": "Z twoim kontem nie jest jeszcze połączony żaden czat na Telegramie.",
+    "channel_code_limit": "W ciągu ostatniej godziny wygenerowano już zbyt wiele kodów. Spróbuj ponownie później.",
+    "channel_workspace_invalid": "Do tego obszaru roboczego nie mogą trafiać rozmowy z Telegrama."
   },
   "boundary": {
     "pageTitle": "Nie udało się załadować tej strony",

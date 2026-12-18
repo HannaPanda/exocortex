@@ -525,6 +525,10 @@
         "label": "Eigenen Kalender verbinden",
         "keywords": "kalender calendar caldav termine termin mailbox.org nextcloud posteo icloud verbinden verbindung passwort app-passwort abgleich synchronisieren sync erinnerung trennen"
       },
+      "telegram": {
+        "label": "Telegram verknüpfen",
+        "keywords": "telegram bot messenger chat handy unterwegs nachricht verknüpfen verbinden koppeln pairing code start trennen hermes kanal"
+      },
       "connections": {
         "label": "Verbindungen öffnen",
         "keywords": "verbindung connector plugin integration mcp token api schlüssel claude chatgpt zugangstoken oauth anwendung trennen hermes codex einrichten"

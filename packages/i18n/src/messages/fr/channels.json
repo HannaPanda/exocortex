@@ -1,0 +1,29 @@
+{
+  "telegram": {
+    "unknownSender": "Bonjour ! Je suis l’accès Telegram pour eXocortex. Pour m’utiliser, ouvre les paramètres dans eXocortex, section Telegram, génères-y un code et envoie-le-moi sous la forme /start CODE.",
+    "linked": "Associé. Écris-moi simplement ce que je dois faire ; je te répondrai dès que l’exécution sera terminée. Tu trouveras aussi ta conversation dans le navigateur sous Chats. /help t’indique ce que je comprends d’autre.",
+    "alreadyLinked": "Ce compte Telegram est déjà associé. Pour le réassocier, dissocie-le d’abord dans les paramètres sous Telegram.",
+    "codeRefused": "Ce code est incorrect ou a expiré. Génères-en un nouveau dans les paramètres sous Telegram.",
+    "tooManyAttempts": "Trop de codes incorrects. Réessaie dans une heure.",
+    "help": "Voici comment travailler avec moi :\n• Écris simplement ce que je dois faire. Je réponds dès que l’exécution est terminée.\n• /status indique si quelque chose est en cours.\n• /cancel annule l’exécution en cours.\n• /new commence une nouvelle conversation.\nTu réponds aux questions et approbations dans le navigateur, je t’envoie le lien pour y accéder.",
+    "statusIdle": "Rien n’est en cours pour le moment. Les nouveaux messages vont dans l’espace de travail « {workspace} ».",
+    "statusRunning": "Je traite ton message depuis {minutes, plural, one {une minute} many {# minutes} other {# minutes}}. Espace de travail : « {workspace} ».",
+    "statusWaiting": "{count, plural, one {Un autre message attend} many {# autres messages attendent} other {# autres messages attendent}} que l’exécution se termine.",
+    "statusLink": "Dans le navigateur : {url}",
+    "noWorkspaceName": "aucun pour l’instant",
+    "cancelled": "Annulé.",
+    "cancelledDropped": "{count, plural, one {J’ai ignoré un message en attente.} many {J’ai ignoré # messages en attente.} other {J’ai ignoré # messages en attente.}}",
+    "nothingToCancel": "Rien n’est en cours que je puisse annuler.",
+    "newConversation": "Très bien, ton prochain message commencera une nouvelle conversation.",
+    "forwardRefused": "Je n’accepte pas encore les messages transférés. Écris-moi avec tes propres mots ce que je dois faire.",
+    "mediaRefused": "Pour l’instant, je ne comprends que le texte. Les images, messages vocaux et fichiers viendront plus tard.",
+    "queued": "Je travaille encore sur ton dernier message. Celui-ci sera traité ensuite ; /cancel annule l’exécution.",
+    "noWorkspace": "Ton compte n’a aucun espace de travail dans lequel je peux commencer une conversation.",
+    "postFailed": "Cela n’a pas fonctionné, ton message n’est pas arrivé. Tu en sauras plus dans le navigateur : {url}",
+    "runFailed": "L’exécution ne s’est pas terminée. Regarde dans le navigateur pour voir ce qui s’est passé : {url}",
+    "runTimedOut": "L’exécution a duré trop longtemps et a été interrompue. Dans le navigateur : {url}",
+    "questionOpen": "Une question ou une approbation t’attend. Réponds-y dans le navigateur : {url}",
+    "emptyAnswer": "L’exécution est terminée, mais n’a produit aucune réponse. Dans le navigateur : {url}",
+    "overflow": "La réponse est encore plus longue. Lis la suite dans le navigateur : {url}"
+  }
+}

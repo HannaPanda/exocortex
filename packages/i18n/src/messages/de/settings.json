@@ -38,6 +38,10 @@
         "label": "Kalender",
         "intro": "Verbinde deinen eigenen Kalender über CalDAV. Deine Termine landen als Datenbanken in einem Arbeitsbereich und erinnern dich per Push."
       },
+      "telegram": {
+        "label": "Telegram",
+        "intro": "Verknüpfe deinen privaten Telegram-Chat mit eXocortex. Dann nimmt der Bot deine Nachrichten als Aufträge an und schickt dir die Antwort, auch wenn kein Browser offen ist."
+      },
       "connections": {
         "label": "Verbindungen",
         "intro": "Hier hängen deine Agenten an eXocortex: Anwendungen, die sich in deinem Namen anmelden, Token für alles andere, und die fertigen Befehle zum Einrichten. Wann eXocortex dich von sich aus erreicht, steht unter <link>Benachrichtigungen</link>."

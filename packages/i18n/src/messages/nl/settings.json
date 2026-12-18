@@ -38,6 +38,10 @@
         "label": "Agenda’s",
         "intro": "Verbind je eigen agenda via CalDAV. Je afspraken komen als databases in een werkruimte terecht en herinneren je via pushmeldingen."
       },
+      "telegram": {
+        "label": "Telegram",
+        "intro": "Koppel je persoonlijke Telegram-chat aan eXocortex. De bot neemt je berichten dan aan als opdrachten en stuurt je het antwoord, zelfs als er geen browser geopend is."
+      },
       "connections": {
         "label": "Verbindingen",
         "intro": "Hier zijn je agenten aan eXocortex gekoppeld: toepassingen die namens jou inloggen, tokens voor al het overige en kant-en-klare opdrachten voor de configuratie. Wanneer eXocortex uit zichzelf contact met je opneemt, vind je onder <link>Meldingen</link>."

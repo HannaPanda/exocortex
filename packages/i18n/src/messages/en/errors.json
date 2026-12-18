@@ -188,7 +188,12 @@
     "account_deletion_last_admin": "This is the last active admin of this installation. Make someone else an admin first.",
     "account_deletion_sole_owner": "This account is the sole owner of a workspace that has other members. Transfer ownership first.",
     "account_deletion_pending": "A deletion is already scheduled for this account. Cancel it instead of reactivating the account.",
-    "account_deletion_not_cancellable": "This deletion has already started removing data or has completed. It can no longer be cancelled."
+    "account_deletion_not_cancellable": "This deletion has already started removing data or has completed. It can no longer be cancelled.",
+    "channel_unavailable": "No Telegram bot is set up on this server.",
+    "channel_from_run": "Only you can change your Telegram link: in the browser or with your own token via MCP, never the built-in AI.",
+    "channel_not_linked": "No Telegram chat is linked to your account yet.",
+    "channel_code_limit": "You have already generated many codes in the last hour. Try again later.",
+    "channel_workspace_invalid": "Conversations from Telegram cannot be sent to this workspace."
   },
   "boundary": {
     "pageTitle": "This page could not be loaded",

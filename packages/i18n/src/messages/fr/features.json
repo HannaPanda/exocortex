@@ -2147,5 +2147,16 @@
       "p6": "Si l’exécution a préalablement lu une page web, un fichier ou une autre source externe, une seconde vérification examine la modification avant chaque écriture soumise à approbation : un petit appel de modèle distinct, sans outils, qui se demande uniquement si la modification réalise la consigne et ne suit aucune instruction étrangère. L’écriture n’a lieu qu’en cas de oui catégorique. En cas de doute, d’erreur ou d’absence de réponse, la modification devient une proposition que tu acceptes ou refuses via la carte d’approbation, et l’exécution poursuit son cours. Le paramètre « Seconde vérification lors de l’écriture autonome » permet de régler cela : faire vérifier (par défaut), toujours proposer ou écrire sans vérification ; un espace de travail peut uniquement le rendre plus strict. Dans le Run Inspector, la décision issue de la vérification est indiquée pour chaque modification."
     },
     "where": "Sur la page d’une tâche, sous « Paramètres de l’IA », à la rubrique « Écriture autonome »."
+  },
+  "telegram-chat": {
+    "title": "Échanger avec l’IA via Telegram",
+    "summary": "Associe ton chat Telegram privé à ton compte pour indiquer au bot eXocortex ce qu’il doit faire et recevoir sa réponse dans Telegram, même sans navigateur ouvert. Chaque message est une conversation tout à fait normale avec l’IA intégrée.",
+    "details": {
+      "p1": "Sous Paramètres → Telegram, génère un code à usage unique et envoie-le au bot dans un chat privé sous la forme /start CODE, le plus simplement via « Ouvrir dans Telegram ». Le code est valable dix minutes et une seule fois ; ton compte Telegram est ensuite associé à ton compte. Le bot n’accepte pas les groupes ni les canaux, et toute personne non associée reçoit uniquement des instructions pour le faire.",
+      "p2": "Ce que tu écris arrive sous forme de message dans une conversation de l’espace de travail de ton choix et lance une exécution standard de l’IA intégrée, avec exactement les mêmes droits et limites que dans le navigateur. La conversation apparaît dans le navigateur sous Chats et peut y être poursuivie. Si tu écris pendant que l’exécution est en cours, ton message sera traité ensuite ; /status montre ce qui tourne actuellement, /cancel interrompt l’action et /new démarre une nouvelle conversation.",
+      "p3": "La réponse arrive sous forme de texte brut, les réponses longues étant découpées en plusieurs messages. Tu réponds aux demandes de précision et aux approbations dans le navigateur, le bot t’envoyant uniquement le lien. Il n’accepte pas encore les images, les messages vocaux ni les messages transférés. Telegram est un service tiers, les réponses y transitent en clair.",
+      "p4": "« Dissocier » met fin immédiatement à l’association : le bot n’accepte plus rien venant de ce chat et n’y envoie plus rien. Les agents consultent l’association avec exo_telegram_status ; générer un code, choisir l’espace de travail et dissocier se fait via MCP avec exo_telegram_pairing_code, exo_telegram_workspace_set et exo_telegram_unlink, mais jamais via l’IA intégrée."
+    },
+    "where": "Paramètres, Telegram. C’est là que tu génères le code, choisis l’espace de travail et dissocies le compte."
   }
 }

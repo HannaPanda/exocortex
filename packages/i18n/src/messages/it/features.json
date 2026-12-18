@@ -2147,5 +2147,16 @@
       "p6": "Se l’esecuzione ha precedentemente letto una pagina web, un file o un’altra fonte esterna, prima di ogni scrittura nell’approvazione viene eseguito un secondo controllo sulla modifica: una chiamata separata e più leggera a un modello senza strumenti, che si limita a verificare se la modifica rispetta l’incarico e non segue istruzioni esterne. La scrittura avviene solo in caso di sì esplicito. In caso di dubbio, errore o mancata risposta, la modifica diventa una proposta che puoi accettare o rifiutare tramite la scheda di approvazione, mentre l’esecuzione prosegue. L’impostazione «Secondo controllo per la scrittura autonoma» permette di configurare questo comportamento: verifica (predefinito), proponi sempre o scrivi senza verifica; un’area di lavoro può solo renderla più restrittiva. Nel Run Inspector puoi visualizzare l’esito del controllo per ciascuna modifica."
     },
     "where": "Nella pagina di un incarico, sotto «Impostazioni IA» alla voce «Scrittura autonoma»."
+  },
+  "telegram-chat": {
+    "title": "Scrivere all’IA tramite Telegram",
+    "summary": "Collega la tua chat privata di Telegram al tuo account: potrai dire al bot di eXocortex cosa fare e ricevere la risposta su Telegram, anche senza aprire il browser. Ogni messaggio è una normale conversazione con l’IA integrata.",
+    "details": {
+      "p1": "In Impostazioni → Telegram puoi generare un codice monouso e inviarlo al bot nella chat privata come /start CODICE, più semplicemente cliccando su «Apri in Telegram». Il codice è valido per dieci minuti e una sola volta; dopodiché il tuo account Telegram sarà collegato al tuo account. Il bot non accetta gruppi e canali e chiunque non sia collegato riceverà solo le istruzioni su come effettuare il collegamento.",
+      "p2": "Ciò che scrivi viene registrato come messaggio in una conversazione nell’area di lavoro che preferisci e avvia una normale esecuzione dell’IA integrata, con esattamente gli stessi permessi e limiti che avrebbe nel browser. La conversazione è visibile nel browser alla voce Chat e può essere continuata lì. Se scrivi mentre l’esecuzione è ancora in corso, il tuo messaggio verrà elaborato subito dopo; /status mostra cosa è attualmente in esecuzione, /cancel interrompe l’operazione, /new avvia una nuova conversazione.",
+      "p3": "La risposta arriva come testo semplice, e le risposte lunghe vengono suddivise in più messaggi. A eventuali domande di chiarimento e richieste di approvazione rispondi nel browser; il bot ti invia solo il link. Al momento non accetta immagini, messaggi vocali né messaggi inoltrati. Telegram è un servizio esterno, quindi le risposte vi transitano in chiaro.",
+      "p4": "«Disconnetti» interrompe immediatamente il collegamento: il bot non accetta più nulla dalla chat e non vi invia più messaggi. Gli agenti possono verificare lo stato del collegamento con exo_telegram_status; la generazione del codice, la selezione dell’area di lavoro e la disconnessione avvengono tramite MCP con exo_telegram_pairing_code, exo_telegram_workspace_set e exo_telegram_unlink, ma mai tramite l’IA integrata."
+    },
+    "where": "Impostazioni, Telegram. Lì puoi generare il codice, scegliere l’area di lavoro e interrompere il collegamento."
   }
 }

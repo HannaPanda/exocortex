@@ -1,0 +1,29 @@
+{
+  "telegram": {
+    "unknownSender": "Ciao! Sono l’accesso Telegram a eXocortex. Per usarmi, apri le impostazioni in eXocortex nella sezione Telegram, genera un codice e inviamelo come /start CODICE.",
+    "linked": "Collegato. Scrivimi pure cosa fare; risponderò non appena l’esecuzione sarà completata. Trovi la tua conversazione anche nel browser alla voce Chat. /help mostra cos’altro posso fare.",
+    "alreadyLinked": "Questo account Telegram è già collegato. Per ricollegarlo, prima disconnettilo nelle impostazioni sotto Telegram.",
+    "codeRefused": "Questo codice non è corretto o è scaduto. Generane uno nuovo nelle impostazioni sotto Telegram.",
+    "tooManyAttempts": "Troppi codici non corretti. Riprova tra un’ora.",
+    "help": "Ecco come lavorare con me:\n• Scrivi semplicemente cosa devo fare. Risponderò non appena l’esecuzione sarà completata.\n• /status mostra se c’è qualcosa in corso.\n• /cancel interrompe l’esecuzione in corso.\n• /new avvia una nuova conversazione.\nPuoi rispondere a domande e approvazioni nel browser; ti invierò il link.",
+    "statusIdle": "Al momento non c’è nulla in corso. I nuovi messaggi andranno nell’area di lavoro «{workspace}».",
+    "statusRunning": "Sto elaborando il tuo messaggio da {minutes, plural, one {un minuto} many {# minuti} other {# minuti}}. Area di lavoro: «{workspace}».",
+    "statusWaiting": "{count, plural, one {Un altro messaggio è in attesa} many {# altri messaggi sono in attesa} other {# altri messaggi sono in attesa}} che l’esecuzione finisca.",
+    "statusLink": "Nel browser: {url}",
+    "noWorkspaceName": "nessuna ancora",
+    "cancelled": "Interrotto.",
+    "cancelledDropped": "{count, plural, one {Ho scartato un messaggio in attesa.} many {Ho scartato # messaggi in attesa.} other {Ho scartato # messaggi in attesa.}}",
+    "nothingToCancel": "Al momento non c’è nulla in corso da poter interrompere.",
+    "newConversation": "D’accordo, il tuo prossimo messaggio avvierà una nuova conversazione.",
+    "forwardRefused": "Non accetto ancora messaggi inoltrati. Scrivimi a parole tue cosa devo fare.",
+    "mediaRefused": "Per ora capisco solo il testo. Immagini, messaggi vocali e file arriveranno più avanti.",
+    "queued": "Sto ancora lavorando al tuo ultimo messaggio. Questo verrà elaborato dopo; /cancel interrompe l’esecuzione.",
+    "noWorkspace": "Il tuo account non ha un’area di lavoro in cui iniziare una conversazione.",
+    "postFailed": "Non ha funzionato, il tuo messaggio non è arrivato. Maggiori informazioni nel browser: {url}",
+    "runFailed": "L’esecuzione non è andata a buon fine. Nel browser puoi vedere il motivo: {url}",
+    "runTimedOut": "L’esecuzione ha richiesto troppo tempo ed è stata terminata. Nel browser: {url}",
+    "questionOpen": "C’è una domanda o un’approvazione che ti aspetta. Rispondi nel browser: {url}",
+    "emptyAnswer": "L’esecuzione è terminata, ma non ha prodotto alcuna risposta. Nel browser: {url}",
+    "overflow": "La risposta è ancora più lunga. Puoi leggere il resto nel browser: {url}"
+  }
+}

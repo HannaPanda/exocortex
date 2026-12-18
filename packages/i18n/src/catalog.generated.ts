@@ -10,6 +10,7 @@ import de_auth from './messages/de/auth.json';
 import de_automations from './messages/de/automations.json';
 import de_calendar from './messages/de/calendar.json';
 import de_changesets from './messages/de/changesets.json';
+import de_channels from './messages/de/channels.json';
 import de_commands from './messages/de/commands.json';
 import de_database from './messages/de/database.json';
 import de_diagnostics from './messages/de/diagnostics.json';
@@ -45,6 +46,7 @@ import en_auth from './messages/en/auth.json';
 import en_automations from './messages/en/automations.json';
 import en_calendar from './messages/en/calendar.json';
 import en_changesets from './messages/en/changesets.json';
+import en_channels from './messages/en/channels.json';
 import en_commands from './messages/en/commands.json';
 import en_database from './messages/en/database.json';
 import en_diagnostics from './messages/en/diagnostics.json';
@@ -80,6 +82,7 @@ import es_auth from './messages/es/auth.json';
 import es_automations from './messages/es/automations.json';
 import es_calendar from './messages/es/calendar.json';
 import es_changesets from './messages/es/changesets.json';
+import es_channels from './messages/es/channels.json';
 import es_commands from './messages/es/commands.json';
 import es_database from './messages/es/database.json';
 import es_diagnostics from './messages/es/diagnostics.json';
@@ -115,6 +118,7 @@ import fr_auth from './messages/fr/auth.json';
 import fr_automations from './messages/fr/automations.json';
 import fr_calendar from './messages/fr/calendar.json';
 import fr_changesets from './messages/fr/changesets.json';
+import fr_channels from './messages/fr/channels.json';
 import fr_commands from './messages/fr/commands.json';
 import fr_database from './messages/fr/database.json';
 import fr_diagnostics from './messages/fr/diagnostics.json';
@@ -150,6 +154,7 @@ import it_auth from './messages/it/auth.json';
 import it_automations from './messages/it/automations.json';
 import it_calendar from './messages/it/calendar.json';
 import it_changesets from './messages/it/changesets.json';
+import it_channels from './messages/it/channels.json';
 import it_commands from './messages/it/commands.json';
 import it_database from './messages/it/database.json';
 import it_diagnostics from './messages/it/diagnostics.json';
@@ -185,6 +190,7 @@ import nl_auth from './messages/nl/auth.json';
 import nl_automations from './messages/nl/automations.json';
 import nl_calendar from './messages/nl/calendar.json';
 import nl_changesets from './messages/nl/changesets.json';
+import nl_channels from './messages/nl/channels.json';
 import nl_commands from './messages/nl/commands.json';
 import nl_database from './messages/nl/database.json';
 import nl_diagnostics from './messages/nl/diagnostics.json';
@@ -220,6 +226,7 @@ import pl_auth from './messages/pl/auth.json';
 import pl_automations from './messages/pl/automations.json';
 import pl_calendar from './messages/pl/calendar.json';
 import pl_changesets from './messages/pl/changesets.json';
+import pl_channels from './messages/pl/channels.json';
 import pl_commands from './messages/pl/commands.json';
 import pl_database from './messages/pl/database.json';
 import pl_diagnostics from './messages/pl/diagnostics.json';
@@ -255,6 +262,7 @@ import pt_BR_auth from './messages/pt-BR/auth.json';
 import pt_BR_automations from './messages/pt-BR/automations.json';
 import pt_BR_calendar from './messages/pt-BR/calendar.json';
 import pt_BR_changesets from './messages/pt-BR/changesets.json';
+import pt_BR_channels from './messages/pt-BR/channels.json';
 import pt_BR_commands from './messages/pt-BR/commands.json';
 import pt_BR_database from './messages/pt-BR/database.json';
 import pt_BR_diagnostics from './messages/pt-BR/diagnostics.json';
@@ -282,7 +290,7 @@ import pt_BR_ui from './messages/pt-BR/ui.json';
 import pt_BR_workItems from './messages/pt-BR/workItems.json';
 import pt_BR_workflows from './messages/pt-BR/workflows.json';
 
-export const NAMESPACES = ["account","admin","agentProfiles","ai","attention","auth","automations","calendar","changesets","commands","database","diagnostics","dialogs","document","editor","entities","errors","evals","features","help","invitations","knowledgeMap","mail","memory","projects","push","render","runInspector","search","settings","shares","shell","ui","workItems","workflows"] as const;
+export const NAMESPACES = ["account","admin","agentProfiles","ai","attention","auth","automations","calendar","changesets","channels","commands","database","diagnostics","dialogs","document","editor","entities","errors","evals","features","help","invitations","knowledgeMap","mail","memory","projects","push","render","runInspector","search","settings","shares","shell","ui","workItems","workflows"] as const;
 
 /** The source locale's shape, which is every locale's shape. */
 export type CatalogMessages = {
@@ -295,6 +303,7 @@ export type CatalogMessages = {
   readonly "automations": typeof de_automations;
   readonly "calendar": typeof de_calendar;
   readonly "changesets": typeof de_changesets;
+  readonly "channels": typeof de_channels;
   readonly "commands": typeof de_commands;
   readonly "database": typeof de_database;
   readonly "diagnostics": typeof de_diagnostics;
@@ -334,6 +343,7 @@ export const CATALOG: { readonly [locale in 'de' | 'en' | 'es' | 'fr' | 'it' | '
     "automations": de_automations,
     "calendar": de_calendar,
     "changesets": de_changesets,
+    "channels": de_channels,
     "commands": de_commands,
     "database": de_database,
     "diagnostics": de_diagnostics,
@@ -371,6 +381,7 @@ export const CATALOG: { readonly [locale in 'de' | 'en' | 'es' | 'fr' | 'it' | '
     "automations": en_automations,
     "calendar": en_calendar,
     "changesets": en_changesets,
+    "channels": en_channels,
     "commands": en_commands,
     "database": en_database,
     "diagnostics": en_diagnostics,
@@ -408,6 +419,7 @@ export const CATALOG: { readonly [locale in 'de' | 'en' | 'es' | 'fr' | 'it' | '
     "automations": es_automations,
     "calendar": es_calendar,
     "changesets": es_changesets,
+    "channels": es_channels,
     "commands": es_commands,
     "database": es_database,
     "diagnostics": es_diagnostics,
@@ -445,6 +457,7 @@ export const CATALOG: { readonly [locale in 'de' | 'en' | 'es' | 'fr' | 'it' | '
     "automations": fr_automations,
     "calendar": fr_calendar,
     "changesets": fr_changesets,
+    "channels": fr_channels,
     "commands": fr_commands,
     "database": fr_database,
     "diagnostics": fr_diagnostics,
@@ -482,6 +495,7 @@ export const CATALOG: { readonly [locale in 'de' | 'en' | 'es' | 'fr' | 'it' | '
     "automations": it_automations,
     "calendar": it_calendar,
     "changesets": it_changesets,
+    "channels": it_channels,
     "commands": it_commands,
     "database": it_database,
     "diagnostics": it_diagnostics,
@@ -519,6 +533,7 @@ export const CATALOG: { readonly [locale in 'de' | 'en' | 'es' | 'fr' | 'it' | '
     "automations": nl_automations,
     "calendar": nl_calendar,
     "changesets": nl_changesets,
+    "channels": nl_channels,
     "commands": nl_commands,
     "database": nl_database,
     "diagnostics": nl_diagnostics,
@@ -556,6 +571,7 @@ export const CATALOG: { readonly [locale in 'de' | 'en' | 'es' | 'fr' | 'it' | '
     "automations": pl_automations,
     "calendar": pl_calendar,
     "changesets": pl_changesets,
+    "channels": pl_channels,
     "commands": pl_commands,
     "database": pl_database,
     "diagnostics": pl_diagnostics,
@@ -593,6 +609,7 @@ export const CATALOG: { readonly [locale in 'de' | 'en' | 'es' | 'fr' | 'it' | '
     "automations": pt_BR_automations,
     "calendar": pt_BR_calendar,
     "changesets": pt_BR_changesets,
+    "channels": pt_BR_channels,
     "commands": pt_BR_commands,
     "database": pt_BR_database,
     "diagnostics": pt_BR_diagnostics,

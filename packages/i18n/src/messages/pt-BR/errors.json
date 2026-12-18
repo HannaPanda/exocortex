@@ -188,7 +188,12 @@
     "account_deletion_last_admin": "Esta é a última pessoa administradora ativa desta instalação. Primeiro, defina outra pessoa como administradora.",
     "account_deletion_sole_owner": "Esta conta é a única proprietária de um espaço de trabalho que possui outras pessoas como membros. Transfira a propriedade primeiro.",
     "account_deletion_pending": "Já há uma exclusão agendada para esta conta. Cancele o agendamento em vez de reativar a conta.",
-    "account_deletion_not_cancellable": "Esta exclusão já começou a remover dados ou foi concluída. Não é mais possível desfazê-la."
+    "account_deletion_not_cancellable": "Esta exclusão já começou a remover dados ou foi concluída. Não é mais possível desfazê-la.",
+    "channel_unavailable": "Nenhum bot do Telegram está configurado neste servidor.",
+    "channel_from_run": "Apenas você altera sua vinculação do Telegram: no navegador ou com seu próprio token via MCP, nunca a IA integrada.",
+    "channel_not_linked": "Nenhuma conversa do Telegram está vinculada à sua conta ainda.",
+    "channel_code_limit": "Você já gerou muitos códigos na última hora. Tente novamente mais tarde.",
+    "channel_workspace_invalid": "Nenhuma conversa do Telegram pode ser enviada para este espaço de trabalho."
   },
   "boundary": {
     "pageTitle": "Não foi possível carregar esta página",

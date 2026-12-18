@@ -188,7 +188,12 @@
     "account_deletion_last_admin": "Das ist die letzte aktive Admin-Person dieser Installation. Mach zuerst jemand anderen zur Admin-Person.",
     "account_deletion_sole_owner": "Das Konto ist die einzige Eigentümerschaft eines Arbeitsbereichs, in dem auch andere Mitglied sind. Übertrage sie zuerst.",
     "account_deletion_pending": "Für dieses Konto ist schon eine Löschung geplant. Nimm sie zurück, statt das Konto wieder zu aktivieren.",
-    "account_deletion_not_cancellable": "Diese Löschung hat schon begonnen, Daten zu entfernen, oder ist abgeschlossen. Sie lässt sich nicht mehr zurücknehmen."
+    "account_deletion_not_cancellable": "Diese Löschung hat schon begonnen, Daten zu entfernen, oder ist abgeschlossen. Sie lässt sich nicht mehr zurücknehmen.",
+    "channel_unavailable": "Auf diesem Server ist kein Telegram-Bot eingerichtet.",
+    "channel_from_run": "Deine Telegram-Verknüpfung änderst nur du selbst: im Browser oder mit deinem eigenen Token über MCP, nie die eingebaute KI.",
+    "channel_not_linked": "Mit deinem Konto ist noch kein Telegram-Chat verknüpft.",
+    "channel_code_limit": "Du hast in der letzten Stunde schon viele Codes erzeugt. Versuch es später noch einmal.",
+    "channel_workspace_invalid": "In diesen Arbeitsbereich können keine Unterhaltungen aus Telegram gehen."
   },
   "boundary": {
     "pageTitle": "Diese Seite konnte nicht geladen werden",

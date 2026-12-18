@@ -1,0 +1,29 @@
+{
+  "telegram": {
+    "unknownSender": "Olá! Sou o acesso do Telegram ao eXocortex. Para me usar, abra as configurações no eXocortex, na seção Telegram, gere um código lá e me envie como /start CÓDIGO.",
+    "linked": "Conectado. Apenas escreva o que devo fazer; responderei assim que a execução terminar. Você também encontra sua conversa no navegador em Chats. /help mostra o que mais eu entendo.",
+    "alreadyLinked": "Esta conta do Telegram já está conectada. Para reconectá-la, desconecte-a primeiro nas configurações em Telegram.",
+    "codeRefused": "Este código não é válido ou expirou. Gere um novo nas configurações em Telegram.",
+    "tooManyAttempts": "Muitas tentativas com códigos inválidos. Tente novamente em uma hora.",
+    "help": "Como trabalhar comigo:\n• Apenas escreva o que devo fazer. Responderei assim que a execução terminar.\n• /status mostra se algo está em execução no momento.\n• /cancel cancela a execução atual.\n• /new inicia uma nova conversa.\nDúvidas e aprovações você responde no navegador; eu envio o link para lá.",
+    "statusIdle": "Nada em execução no momento. Novas mensagens vão para o espaço de trabalho “{workspace}”.",
+    "statusRunning": "Estou trabalhando na sua mensagem há {minutes, plural, one {um minuto} many {# minutos} other {# minutos}}. Espaço de trabalho: “{workspace}”.",
+    "statusWaiting": "{count, plural, one {Mais uma mensagem está aguardando} many {# outras mensagens estão aguardando} other {# outras mensagens estão aguardando}} o término da execução.",
+    "statusLink": "No navegador: {url}",
+    "noWorkspaceName": "nenhum ainda",
+    "cancelled": "Cancelado.",
+    "cancelledDropped": "{count, plural, one {Descartei uma mensagem em espera.} many {Descartei # mensagens em espera.} other {Descartei # mensagens em espera.}}",
+    "nothingToCancel": "Não há nada em execução no momento que eu possa cancelar.",
+    "newConversation": "Certo, sua próxima mensagem iniciará uma nova conversa.",
+    "forwardRefused": "Ainda não aceito mensagens encaminhadas. Escreva com suas próprias palavras o que devo fazer.",
+    "mediaRefused": "Por enquanto, só entendo texto. Imagens, mensagens de voz e arquivos virão depois.",
+    "queued": "Ainda estou trabalhando na sua última mensagem. Esta será processada em seguida; /cancel cancela a execução.",
+    "noWorkspace": "Sua conta não tem um espaço de trabalho no qual eu possa iniciar uma conversa.",
+    "postFailed": "Não deu certo, sua mensagem não chegou. Veja mais detalhes no navegador: {url}",
+    "runFailed": "A execução não foi concluída. Veja no navegador o que aconteceu: {url}",
+    "runTimedOut": "A execução demorou demais e foi encerrada. No navegador: {url}",
+    "questionOpen": "Há uma dúvida ou aprovação aguardando por você. Responda no navegador: {url}",
+    "emptyAnswer": "A execução terminou, mas não gerou resposta. No navegador: {url}",
+    "overflow": "A resposta é ainda mais longa. Leia o restante no navegador: {url}"
+  }
+}

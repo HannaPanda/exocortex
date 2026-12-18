@@ -2147,5 +2147,16 @@
       "p6": "Jeśli przebieg odczytał wcześniej stronę internetową, plik lub inne obce źródło, przed każdym zapisem do zatwierdzenia zmianie przygląda się druga weryfikacja: osobne, małe wywołanie modelu bez narzędzi, które pyta jedynie o to, czy zmiana realizuje polecenie i nie podąża za obcymi instrukcjami. Zapis następuje tylko przy jednoznacznym „tak”. W razie wątpliwości, błędu lub braku odpowiedzi zmiana staje się propozycją, którą przyjmujesz lub odrzucasz za pomocą karty zatwierdzenia, a przebieg działa dalej. Konfiguruje to ustawienie „Druga weryfikacja przy samodzielnym pisaniu”: weryfikuj (domyślnie), zawsze proponuj lub zapisuj bez weryfikacji; obszar roboczy może je tylko zaostrzyć. W Run Inspectorze przy każdej zmianie widać, co zadecydowała weryfikacja."
     },
     "where": "Na stronie zadania w sekcji „Ustawienia AI” przy opcji „Samodzielne pisanie”."
+  },
+  "telegram-chat": {
+    "title": "Rozmowa z AI przez Telegram",
+    "summary": "Połącz swój prywatny czat w Telegramie ze swoim kontem, aby pisać botowi eXocortex, co ma zrobić, i otrzymywać odpowiedzi w Telegramie – nawet gdy nie masz otwartej przeglądarki. Każda wiadomość to zwykła rozmowa z wbudowaną AI.",
+    "details": {
+      "p1": "W sekcji Ustawienia → Telegram wygenerujesz jednorazowy kod i wyślesz go botowi w prywatnym czacie jako /start KOD – najprościej za pomocą „Otwórz w Telegramie”. Kod jest ważny przez dziesięć minut i tylko raz; po tym czasie twoje konto Telegram zostaje połączone z twoim kontem. Bot nie obsługuje grup ani kanałów, a osoby bez połączenia otrzymają tylko wskazówkę, jak je skonfigurować.",
+      "p2": "To, co napiszesz, trafia jako wiadomość do rozmowy w wybranym obszarze roboczym i uruchamia standardowy przebieg wbudowanej AI – z dokładnie tymi samymi uprawnieniami i ograniczeniami, jakie ma ona w przeglądarce. Rozmowa jest widoczna w przeglądarce w sekcji Czaty i można ją tam kontynuować. Jeśli napiszesz coś w trakcie trwania przebiegu, twoja wiadomość poczeka na swoją kolej; polecenie /status pokazuje bieżący stan, /cancel przerywa działanie, a /new rozpoczyna nową rozmowę.",
+      "p3": "Odpowiedź przychodzi jako zwykły tekst, a długie odpowiedzi są dzielone na kilka wiadomości. Na dodatkowe pytania i prośby o zatwierdzenie odpowiadasz w przeglądarce – bot przesyła ci tylko link. Zdjęcia, wiadomości głosowe i wiadomości przekazywane dalej nie są jeszcze obsługiwane. Telegram jest usługą zewnętrzną, więc odpowiedzi są tam przesyłane w postaci jawnego tekstu.",
+      "p4": "Opcja „Rozłącz” natychmiast usuwa połączenie: bot przestaje przyjmować wiadomości z czatu i niczego już do niego nie wysyła. Agenci sprawdzają stan połączenia za pomocą exo_telegram_status; generowanie kodu, wybór obszaru roboczego i rozłączanie odbywają się przez MCP przy użyciu exo_telegram_pairing_code, exo_telegram_workspace_set i exo_telegram_unlink, ale nigdy przez wbudowaną AI."
+    },
+    "where": "Ustawienia, Telegram. Tam wygenerujesz kod, wybierzesz obszar roboczy i usuniesz połączenie."
   }
 }

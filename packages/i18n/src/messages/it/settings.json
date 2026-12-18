@@ -38,6 +38,10 @@
         "label": "Calendari",
         "intro": "Collega il tuo calendario tramite CalDAV. I tuoi eventi verranno inseriti come database in un’area di lavoro e riceverai promemoria tramite notifiche push."
       },
+      "telegram": {
+        "label": "Telegram",
+        "intro": "Collega la tua chat privata di Telegram a eXocortex. In questo modo il bot accetterà i tuoi messaggi come incarichi e ti invierà la risposta, anche se non hai nessun browser aperto."
+      },
       "connections": {
         "label": "Connessioni",
         "intro": "Qui i tuoi agenti si collegano a eXocortex: applicazioni che accedono a tuo nome, token per tutto il resto e i comandi pronti per la configurazione. Per scegliere quando eXocortex può contattarti di sua iniziativa, vedi <link>Notifiche</link>."

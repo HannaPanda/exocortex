@@ -1180,6 +1180,138 @@
       "source": "375145ada9647c4a",
       "output": "7013af4c42fe4380"
     },
+    "account.telegram.codeExpires": {
+      "source": "cefa8b3b8543b7c8",
+      "output": "d7a4194b67cadcbc"
+    },
+    "account.telegram.codeLabel": {
+      "source": "9be9db0d3eb652b5",
+      "output": "0fbb1c74468d73b1"
+    },
+    "account.telegram.copied": {
+      "source": "c2756e0294f8cf4c",
+      "output": "8d525e5f158b9afe"
+    },
+    "account.telegram.copy": {
+      "source": "472050b730a60f23",
+      "output": "e21f935f11d7e966"
+    },
+    "account.telegram.createCode": {
+      "source": "b3ac6b2f0ff7a572",
+      "output": "4774c20db4485d79"
+    },
+    "account.telegram.createNewCode": {
+      "source": "d04063321a7ef288",
+      "output": "c7730178f40c359c"
+    },
+    "account.telegram.howBrowser": {
+      "source": "8a1e09ecee5b45d1",
+      "output": "764b2ab9526862b8"
+    },
+    "account.telegram.howCommands": {
+      "source": "5747b9aa75d47d03",
+      "output": "2403ffa3896e35f0"
+    },
+    "account.telegram.howMessage": {
+      "source": "80b230b14c539885",
+      "output": "42f58d4a89090c4f"
+    },
+    "account.telegram.howPrivacy": {
+      "source": "31f34c8a4e67e73e",
+      "output": "c44c49510c03fa48"
+    },
+    "account.telegram.howTitle": {
+      "source": "69ced07e16bc857e",
+      "output": "9c870aa6e5e93270"
+    },
+    "account.telegram.intro": {
+      "source": "aeafca8ac654a16b",
+      "output": "d52ed0bf42448be7"
+    },
+    "account.telegram.lastMessage": {
+      "source": "dd7c83509526c82c",
+      "output": "72c0f365dc3e3e81"
+    },
+    "account.telegram.linkedSince": {
+      "source": "48579c8fe49b09d2",
+      "output": "1550794b36af0a94"
+    },
+    "account.telegram.linkedTitle": {
+      "source": "a12f00c9ea058b4e",
+      "output": "01f82faa22ab51d3"
+    },
+    "account.telegram.linkedTitleNoBot": {
+      "source": "54e991ccb41c8604",
+      "output": "c906116794e334ec"
+    },
+    "account.telegram.loading": {
+      "source": "e4cda660acdbbed4",
+      "output": "8dc34e2280afd215"
+    },
+    "account.telegram.openBot": {
+      "source": "e8ef0e7f6b3e7db3",
+      "output": "23ab8c3a0b8ef8fa"
+    },
+    "account.telegram.openConversation": {
+      "source": "4050ea06785c6828",
+      "output": "d9e46bc093f17010"
+    },
+    "account.telegram.pairSteps": {
+      "source": "7daa0debdd76ee45",
+      "output": "5165839f0b286c89"
+    },
+    "account.telegram.pairStepsNoBot": {
+      "source": "44bf0e9471c51f11",
+      "output": "d5619a1fb5c3e4e4"
+    },
+    "account.telegram.pendingHint": {
+      "source": "c4bb7c1e47f6c472",
+      "output": "a8e817f91c7d04be"
+    },
+    "account.telegram.title": {
+      "source": "0d6a7d5fd4908f31",
+      "output": "b4123bd3256ea523"
+    },
+    "account.telegram.unavailableDescription": {
+      "source": "15b5a72e70acd359",
+      "output": "25ed680ccacd399b"
+    },
+    "account.telegram.unavailableTitle": {
+      "source": "d4407d59afc98a36",
+      "output": "6f06799af996c250"
+    },
+    "account.telegram.unlink": {
+      "source": "6a5ca09ccfe00939",
+      "output": "acfc5be785a9bb3d"
+    },
+    "account.telegram.unlinkDescription": {
+      "source": "10250a2e6d51fce2",
+      "output": "80397c9c50be6de6"
+    },
+    "account.telegram.unlinkTitle": {
+      "source": "faa35c98f6fafaa8",
+      "output": "fe008ae606277bef"
+    },
+    "account.telegram.waiting": {
+      "source": "8c29edf287e53617",
+      "output": "2ede6d22eb9454b0"
+    },
+    "account.telegram.workspaceFirst": {
+      "source": "28e4f0868c538265",
+      "output": "8b57a8b1c010eccc"
+    },
+    "account.telegram.workspaceFirstPlain": {
+      "source": "970fd7b59754f378",
+      "output": "f7074ff523349265"
+    },
+    "account.telegram.workspaceHint": {
+      "source": "428d98c66d7a3039",
+      "output": "f91d91b67cfef267"
+    },
+    "account.telegram.workspaceLabel": {
+      "source": "7cf3581c68d38b46",
+      "output": "1d841ac86702cf88"
+    },
     "account.tokens.allPages": {
       "source": "2146a029ad5e62ec",
       "output": "5ef5ef0364b6939c"
@@ -6859,6 +6991,106 @@
     "changesets.workItem.writeModeLabel": {
       "source": "6e59791c23f67170",
       "output": "2129a5180ae45a80"
+    },
+    "channels.telegram.alreadyLinked": {
+      "source": "922bb6fe131a847d",
+      "output": "9b604777bb2ebb92"
+    },
+    "channels.telegram.cancelled": {
+      "source": "f629eb18bf7f13a7",
+      "output": "4b5ea033faf01811"
+    },
+    "channels.telegram.cancelledDropped": {
+      "source": "807fa62959989dc8",
+      "output": "e9673e67288cfc2b"
+    },
+    "channels.telegram.codeRefused": {
+      "source": "09ac6762015c6576",
+      "output": "18c4e2ffea536b85"
+    },
+    "channels.telegram.emptyAnswer": {
+      "source": "e664646c19ebf985",
+      "output": "2369bb0498d2c79c"
+    },
+    "channels.telegram.forwardRefused": {
+      "source": "577924d948647c0d",
+      "output": "174e098b1ec38b82"
+    },
+    "channels.telegram.help": {
+      "source": "e22f98f9e42dcd6f",
+      "output": "79285c29d0cf030d"
+    },
+    "channels.telegram.linked": {
+      "source": "35feb9e3b042bf97",
+      "output": "824ad8d348167b52"
+    },
+    "channels.telegram.mediaRefused": {
+      "source": "39c893eb924da1ff",
+      "output": "59e34540277c7520"
+    },
+    "channels.telegram.newConversation": {
+      "source": "c913412b45ffc5a5",
+      "output": "50deb428015183ac"
+    },
+    "channels.telegram.noWorkspace": {
+      "source": "993a3db9cf458367",
+      "output": "71a8be6868ff2f2c"
+    },
+    "channels.telegram.noWorkspaceName": {
+      "source": "0e370a9362dc6a25",
+      "output": "98ca0d518997f8a4"
+    },
+    "channels.telegram.nothingToCancel": {
+      "source": "96620ff12ea047a9",
+      "output": "40f8dd4204bb51f0"
+    },
+    "channels.telegram.overflow": {
+      "source": "394dc7142562716a",
+      "output": "d12a39cc1524abd1"
+    },
+    "channels.telegram.postFailed": {
+      "source": "a4cfce2dd766e33a",
+      "output": "ad072f7aa494531b"
+    },
+    "channels.telegram.questionOpen": {
+      "source": "2f8722bea4f61262",
+      "output": "e2eec12b6428b842"
+    },
+    "channels.telegram.queued": {
+      "source": "05ebe39e726e096c",
+      "output": "d2b613d6bd27bc9e"
+    },
+    "channels.telegram.runFailed": {
+      "source": "32e44a01f5a8662e",
+      "output": "907992d15d9aca69"
+    },
+    "channels.telegram.runTimedOut": {
+      "source": "29a36c20fa792a9d",
+      "output": "e2c32ce0e911dcc4"
+    },
+    "channels.telegram.statusIdle": {
+      "source": "b9bbf787b9502e7b",
+      "output": "12c1c20146d7ba6d"
+    },
+    "channels.telegram.statusLink": {
+      "source": "429d3183cab7cb38",
+      "output": "797628a9478d3f6e"
+    },
+    "channels.telegram.statusRunning": {
+      "source": "4bce26ca1ca852db",
+      "output": "28305c59a38eb52b"
+    },
+    "channels.telegram.statusWaiting": {
+      "source": "716e575343de33df",
+      "output": "6b50bb8ab9d49814"
+    },
+    "channels.telegram.tooManyAttempts": {
+      "source": "d30d506c63d5f21e",
+      "output": "ee6ef1afc1300497"
+    },
+    "channels.telegram.unknownSender": {
+      "source": "b19b4e448a5c0227",
+      "output": "50b47eb862cb6224"
     },
     "commands.clear.done": {
       "source": "b0757bcf575b14f1",
@@ -14104,6 +14336,26 @@
       "source": "4aa8b4c19a1eba12",
       "output": "0a64f02e340f03f4"
     },
+    "errors.codes.channel_code_limit": {
+      "source": "d7e6514cda9e47fd",
+      "output": "b8ea9fb7f176f2c6"
+    },
+    "errors.codes.channel_from_run": {
+      "source": "24b707be836321e8",
+      "output": "d29887858a43acc1"
+    },
+    "errors.codes.channel_not_linked": {
+      "source": "5361d3f0bb36647a",
+      "output": "8be6bdef4f278f2e"
+    },
+    "errors.codes.channel_unavailable": {
+      "source": "f373b8d60d9e7db8",
+      "output": "37a5a2b6867671ee"
+    },
+    "errors.codes.channel_workspace_invalid": {
+      "source": "993cb53e78ff6346",
+      "output": "5e93472d71ce5be5"
+    },
     "errors.codes.collaboration_read_only": {
       "source": "cd057fa458c970c5",
       "output": "f4f48d6c55d73510"
@@ -20104,6 +20356,34 @@
       "source": "070b28172149d010",
       "output": "38eaafbf4025c99d"
     },
+    "features.telegram-chat.details.p1": {
+      "source": "81bc31cb4af1b19f",
+      "output": "b29e3967407032fd"
+    },
+    "features.telegram-chat.details.p2": {
+      "source": "ac7ed06e33cc5239",
+      "output": "b5de9633fb53313c"
+    },
+    "features.telegram-chat.details.p3": {
+      "source": "4fc7547fabb2e122",
+      "output": "58dbaacab01338f0"
+    },
+    "features.telegram-chat.details.p4": {
+      "source": "f20c166e94ac3107",
+      "output": "9bfbc8d219b45962"
+    },
+    "features.telegram-chat.summary": {
+      "source": "aeb622e27de77eaa",
+      "output": "d59710f47b940581"
+    },
+    "features.telegram-chat.title": {
+      "source": "5616dee83e52f61c",
+      "output": "285dbaee9cc1b011"
+    },
+    "features.telegram-chat.where": {
+      "source": "d3ee5c29d2d3a6d8",
+      "output": "828676120294dfbe"
+    },
     "features.texterkennung.details.p1": {
       "source": "ff38a10c8b426de8",
       "output": "db57eec174c69931"
@@ -25087,6 +25367,14 @@
     "settings.dialog.sections.providers.label": {
       "source": "4841e547fcd48441",
       "output": "2c4aed90f68a9826"
+    },
+    "settings.dialog.sections.telegram.intro": {
+      "source": "c96bfdec30254d7b",
+      "output": "cd496a0cd9159997"
+    },
+    "settings.dialog.sections.telegram.label": {
+      "source": "acdd1e734125f341",
+      "output": "acdd1e734125f341"
     },
     "settings.dialog.sections.tools.intro": {
       "source": "2c87954ec35125b3",
@@ -30240,6 +30528,14 @@
       "source": "f15a4f674d28b8c8",
       "output": "94c3807661e3f887"
     },
+    "shell.paletteCommands.settingsSections.telegram.keywords": {
+      "source": "59193365804b4efb",
+      "output": "858950f82ef47564"
+    },
+    "shell.paletteCommands.settingsSections.telegram.label": {
+      "source": "0e5fead5721b8ada",
+      "output": "76588f3dda962e27"
+    },
     "shell.paletteCommands.settingsSections.tools.keywords": {
       "source": "0006d62d1d8bea82",
       "output": "f0ead0d10738ed18"
@@ -34885,6 +35181,138 @@
     "account.setup.title": {
       "source": "375145ada9647c4a",
       "output": "bb507137e3631379"
+    },
+    "account.telegram.codeExpires": {
+      "source": "cefa8b3b8543b7c8",
+      "output": "c982e419e9fe55ee"
+    },
+    "account.telegram.codeLabel": {
+      "source": "9be9db0d3eb652b5",
+      "output": "10a10081dc677231"
+    },
+    "account.telegram.copied": {
+      "source": "c2756e0294f8cf4c",
+      "output": "d8dd878fb14359e9"
+    },
+    "account.telegram.copy": {
+      "source": "472050b730a60f23",
+      "output": "39dcf1cbeb5adbd0"
+    },
+    "account.telegram.createCode": {
+      "source": "b3ac6b2f0ff7a572",
+      "output": "de8aac8cd4a568ea"
+    },
+    "account.telegram.createNewCode": {
+      "source": "d04063321a7ef288",
+      "output": "bc3864e1365bc6e2"
+    },
+    "account.telegram.howBrowser": {
+      "source": "8a1e09ecee5b45d1",
+      "output": "fbdfea7964fb1e00"
+    },
+    "account.telegram.howCommands": {
+      "source": "5747b9aa75d47d03",
+      "output": "9088f52a2e61b8e2"
+    },
+    "account.telegram.howMessage": {
+      "source": "80b230b14c539885",
+      "output": "f8fee1fbe403f4a1"
+    },
+    "account.telegram.howPrivacy": {
+      "source": "31f34c8a4e67e73e",
+      "output": "8e945618c44ac3e6"
+    },
+    "account.telegram.howTitle": {
+      "source": "69ced07e16bc857e",
+      "output": "7229dd01bd789d8d"
+    },
+    "account.telegram.intro": {
+      "source": "aeafca8ac654a16b",
+      "output": "4ffc55d41d831ab0"
+    },
+    "account.telegram.lastMessage": {
+      "source": "dd7c83509526c82c",
+      "output": "ef67b1de5e796b48"
+    },
+    "account.telegram.linkedSince": {
+      "source": "48579c8fe49b09d2",
+      "output": "5618e4abd6e052e1"
+    },
+    "account.telegram.linkedTitle": {
+      "source": "a12f00c9ea058b4e",
+      "output": "76524d332fb47aee"
+    },
+    "account.telegram.linkedTitleNoBot": {
+      "source": "54e991ccb41c8604",
+      "output": "d68ef3c9b7772239"
+    },
+    "account.telegram.loading": {
+      "source": "e4cda660acdbbed4",
+      "output": "80559e1aeef62a4a"
+    },
+    "account.telegram.openBot": {
+      "source": "e8ef0e7f6b3e7db3",
+      "output": "71ee3d543968d6b5"
+    },
+    "account.telegram.openConversation": {
+      "source": "4050ea06785c6828",
+      "output": "c02400279a0cbedc"
+    },
+    "account.telegram.pairSteps": {
+      "source": "7daa0debdd76ee45",
+      "output": "47d9025e37f1b0b4"
+    },
+    "account.telegram.pairStepsNoBot": {
+      "source": "44bf0e9471c51f11",
+      "output": "94e117e4acd4b9b2"
+    },
+    "account.telegram.pendingHint": {
+      "source": "c4bb7c1e47f6c472",
+      "output": "61fe7ae545380933"
+    },
+    "account.telegram.title": {
+      "source": "0d6a7d5fd4908f31",
+      "output": "88ded7862a4208be"
+    },
+    "account.telegram.unavailableDescription": {
+      "source": "15b5a72e70acd359",
+      "output": "5c73cafb8b2bb494"
+    },
+    "account.telegram.unavailableTitle": {
+      "source": "d4407d59afc98a36",
+      "output": "f7d1befa457220d4"
+    },
+    "account.telegram.unlink": {
+      "source": "6a5ca09ccfe00939",
+      "output": "66667c6166614268"
+    },
+    "account.telegram.unlinkDescription": {
+      "source": "10250a2e6d51fce2",
+      "output": "fc1f732240311aed"
+    },
+    "account.telegram.unlinkTitle": {
+      "source": "faa35c98f6fafaa8",
+      "output": "99e10939bda5b6a5"
+    },
+    "account.telegram.waiting": {
+      "source": "8c29edf287e53617",
+      "output": "fdac31287d1a5e66"
+    },
+    "account.telegram.workspaceFirst": {
+      "source": "28e4f0868c538265",
+      "output": "79cfb3220cad0efb"
+    },
+    "account.telegram.workspaceFirstPlain": {
+      "source": "970fd7b59754f378",
+      "output": "8b0b6c5ba7332f1d"
+    },
+    "account.telegram.workspaceHint": {
+      "source": "428d98c66d7a3039",
+      "output": "3c6a850ff33bbe97"
+    },
+    "account.telegram.workspaceLabel": {
+      "source": "7cf3581c68d38b46",
+      "output": "f0ff589eed3fc40a"
     },
     "account.tokens.allPages": {
       "source": "2146a029ad5e62ec",
@@ -40565,6 +40993,106 @@
     "changesets.workItem.writeModeLabel": {
       "source": "6e59791c23f67170",
       "output": "7b43ac365beda308"
+    },
+    "channels.telegram.alreadyLinked": {
+      "source": "922bb6fe131a847d",
+      "output": "0599e3bc92f5d94c"
+    },
+    "channels.telegram.cancelled": {
+      "source": "f629eb18bf7f13a7",
+      "output": "807c3ab405a5f62b"
+    },
+    "channels.telegram.cancelledDropped": {
+      "source": "807fa62959989dc8",
+      "output": "dee9df27efe63c5a"
+    },
+    "channels.telegram.codeRefused": {
+      "source": "09ac6762015c6576",
+      "output": "cebc455fefe1f955"
+    },
+    "channels.telegram.emptyAnswer": {
+      "source": "e664646c19ebf985",
+      "output": "c84869144ca34d51"
+    },
+    "channels.telegram.forwardRefused": {
+      "source": "577924d948647c0d",
+      "output": "8a954fc552dc9fba"
+    },
+    "channels.telegram.help": {
+      "source": "e22f98f9e42dcd6f",
+      "output": "905045592e02c3bf"
+    },
+    "channels.telegram.linked": {
+      "source": "35feb9e3b042bf97",
+      "output": "36f60275627e6fc5"
+    },
+    "channels.telegram.mediaRefused": {
+      "source": "39c893eb924da1ff",
+      "output": "45b7e2015685e5aa"
+    },
+    "channels.telegram.newConversation": {
+      "source": "c913412b45ffc5a5",
+      "output": "66fb5b5a7b1ade38"
+    },
+    "channels.telegram.noWorkspace": {
+      "source": "993a3db9cf458367",
+      "output": "989982a194484753"
+    },
+    "channels.telegram.noWorkspaceName": {
+      "source": "0e370a9362dc6a25",
+      "output": "2b49fc6ff3b004d3"
+    },
+    "channels.telegram.nothingToCancel": {
+      "source": "96620ff12ea047a9",
+      "output": "7ee4590f06bff252"
+    },
+    "channels.telegram.overflow": {
+      "source": "394dc7142562716a",
+      "output": "885f2a43ef0b252a"
+    },
+    "channels.telegram.postFailed": {
+      "source": "a4cfce2dd766e33a",
+      "output": "68944b7101658b68"
+    },
+    "channels.telegram.questionOpen": {
+      "source": "2f8722bea4f61262",
+      "output": "78ab268b666567ed"
+    },
+    "channels.telegram.queued": {
+      "source": "05ebe39e726e096c",
+      "output": "fe05b151bffd7970"
+    },
+    "channels.telegram.runFailed": {
+      "source": "32e44a01f5a8662e",
+      "output": "1a366fb61b5dd6a0"
+    },
+    "channels.telegram.runTimedOut": {
+      "source": "29a36c20fa792a9d",
+      "output": "73411db839a819af"
+    },
+    "channels.telegram.statusIdle": {
+      "source": "b9bbf787b9502e7b",
+      "output": "8bcb1d96c9422868"
+    },
+    "channels.telegram.statusLink": {
+      "source": "429d3183cab7cb38",
+      "output": "4cb69264b67be525"
+    },
+    "channels.telegram.statusRunning": {
+      "source": "4bce26ca1ca852db",
+      "output": "e792ad9ae255c910"
+    },
+    "channels.telegram.statusWaiting": {
+      "source": "716e575343de33df",
+      "output": "7f8e348971a4a08f"
+    },
+    "channels.telegram.tooManyAttempts": {
+      "source": "d30d506c63d5f21e",
+      "output": "238324a2386efda0"
+    },
+    "channels.telegram.unknownSender": {
+      "source": "b19b4e448a5c0227",
+      "output": "086a4b8d410d3248"
     },
     "commands.clear.done": {
       "source": "b0757bcf575b14f1",
@@ -47810,6 +48338,26 @@
       "source": "4aa8b4c19a1eba12",
       "output": "69d8b061e012ce8f"
     },
+    "errors.codes.channel_code_limit": {
+      "source": "d7e6514cda9e47fd",
+      "output": "1a10f77e570b429f"
+    },
+    "errors.codes.channel_from_run": {
+      "source": "24b707be836321e8",
+      "output": "9a09ed9884706f22"
+    },
+    "errors.codes.channel_not_linked": {
+      "source": "5361d3f0bb36647a",
+      "output": "9adb9b02a08b62a1"
+    },
+    "errors.codes.channel_unavailable": {
+      "source": "f373b8d60d9e7db8",
+      "output": "d7397fdc20d48f6e"
+    },
+    "errors.codes.channel_workspace_invalid": {
+      "source": "993cb53e78ff6346",
+      "output": "328903b8fb81b155"
+    },
     "errors.codes.collaboration_read_only": {
       "source": "cd057fa458c970c5",
       "output": "82ef50c6cd0f58df"
@@ -53810,6 +54358,34 @@
       "source": "070b28172149d010",
       "output": "b3f4a5cd1c3b2554"
     },
+    "features.telegram-chat.details.p1": {
+      "source": "81bc31cb4af1b19f",
+      "output": "0eaa106e18a9f2c7"
+    },
+    "features.telegram-chat.details.p2": {
+      "source": "ac7ed06e33cc5239",
+      "output": "456400232a2454de"
+    },
+    "features.telegram-chat.details.p3": {
+      "source": "4fc7547fabb2e122",
+      "output": "d3c6757eb297a5ab"
+    },
+    "features.telegram-chat.details.p4": {
+      "source": "f20c166e94ac3107",
+      "output": "db57868532309889"
+    },
+    "features.telegram-chat.summary": {
+      "source": "aeb622e27de77eaa",
+      "output": "55748e40aeb27353"
+    },
+    "features.telegram-chat.title": {
+      "source": "5616dee83e52f61c",
+      "output": "7bfeebd976a354df"
+    },
+    "features.telegram-chat.where": {
+      "source": "d3ee5c29d2d3a6d8",
+      "output": "f8220d3f1ea3199f"
+    },
     "features.texterkennung.details.p1": {
       "source": "ff38a10c8b426de8",
       "output": "430f29ee49a3ef4c"
@@ -58793,6 +59369,14 @@
     "settings.dialog.sections.providers.label": {
       "source": "4841e547fcd48441",
       "output": "017d2cbb9bda2d31"
+    },
+    "settings.dialog.sections.telegram.intro": {
+      "source": "c96bfdec30254d7b",
+      "output": "73e3a8c98dbf770e"
+    },
+    "settings.dialog.sections.telegram.label": {
+      "source": "acdd1e734125f341",
+      "output": "acdd1e734125f341"
     },
     "settings.dialog.sections.tools.intro": {
       "source": "2c87954ec35125b3",
@@ -63946,6 +64530,14 @@
       "source": "f15a4f674d28b8c8",
       "output": "b2a1ff46096c31ab"
     },
+    "shell.paletteCommands.settingsSections.telegram.keywords": {
+      "source": "59193365804b4efb",
+      "output": "99dc681324f4a2a7"
+    },
+    "shell.paletteCommands.settingsSections.telegram.label": {
+      "source": "0e5fead5721b8ada",
+      "output": "93f81fbae0b0baba"
+    },
     "shell.paletteCommands.settingsSections.tools.keywords": {
       "source": "0006d62d1d8bea82",
       "output": "0e3bebdd3238bca6"
@@ -68591,6 +69183,138 @@
     "account.setup.title": {
       "source": "375145ada9647c4a",
       "output": "b332c3492d5eb10a"
+    },
+    "account.telegram.codeExpires": {
+      "source": "cefa8b3b8543b7c8",
+      "output": "ebd9a8c4517ad5d1"
+    },
+    "account.telegram.codeLabel": {
+      "source": "9be9db0d3eb652b5",
+      "output": "14ad3756bc02040c"
+    },
+    "account.telegram.copied": {
+      "source": "c2756e0294f8cf4c",
+      "output": "00181a49f63e44b6"
+    },
+    "account.telegram.copy": {
+      "source": "472050b730a60f23",
+      "output": "84b03702780e4858"
+    },
+    "account.telegram.createCode": {
+      "source": "b3ac6b2f0ff7a572",
+      "output": "ca7a640cdbb13125"
+    },
+    "account.telegram.createNewCode": {
+      "source": "d04063321a7ef288",
+      "output": "8bc58e80d1b6817a"
+    },
+    "account.telegram.howBrowser": {
+      "source": "8a1e09ecee5b45d1",
+      "output": "8a76bb598367417b"
+    },
+    "account.telegram.howCommands": {
+      "source": "5747b9aa75d47d03",
+      "output": "9db137b89f9fc8d0"
+    },
+    "account.telegram.howMessage": {
+      "source": "80b230b14c539885",
+      "output": "7054d670748615c5"
+    },
+    "account.telegram.howPrivacy": {
+      "source": "31f34c8a4e67e73e",
+      "output": "df41e261a8128874"
+    },
+    "account.telegram.howTitle": {
+      "source": "69ced07e16bc857e",
+      "output": "1f1912d4dd294bf6"
+    },
+    "account.telegram.intro": {
+      "source": "aeafca8ac654a16b",
+      "output": "4a9b6f6b582a25a9"
+    },
+    "account.telegram.lastMessage": {
+      "source": "dd7c83509526c82c",
+      "output": "615aec630def79ec"
+    },
+    "account.telegram.linkedSince": {
+      "source": "48579c8fe49b09d2",
+      "output": "d81c82cfe112b4ed"
+    },
+    "account.telegram.linkedTitle": {
+      "source": "a12f00c9ea058b4e",
+      "output": "26062d9ef024b9d1"
+    },
+    "account.telegram.linkedTitleNoBot": {
+      "source": "54e991ccb41c8604",
+      "output": "274f80b9cf74d28b"
+    },
+    "account.telegram.loading": {
+      "source": "e4cda660acdbbed4",
+      "output": "a24a7c3f21e36dfa"
+    },
+    "account.telegram.openBot": {
+      "source": "e8ef0e7f6b3e7db3",
+      "output": "9a38a7f625bd7373"
+    },
+    "account.telegram.openConversation": {
+      "source": "4050ea06785c6828",
+      "output": "5d95deded67a7b86"
+    },
+    "account.telegram.pairSteps": {
+      "source": "7daa0debdd76ee45",
+      "output": "d00537ce6337fdd0"
+    },
+    "account.telegram.pairStepsNoBot": {
+      "source": "44bf0e9471c51f11",
+      "output": "f99322a8152fc068"
+    },
+    "account.telegram.pendingHint": {
+      "source": "c4bb7c1e47f6c472",
+      "output": "5ddf944c6f002d8b"
+    },
+    "account.telegram.title": {
+      "source": "0d6a7d5fd4908f31",
+      "output": "db5a3c627256045d"
+    },
+    "account.telegram.unavailableDescription": {
+      "source": "15b5a72e70acd359",
+      "output": "4399306635f06bfb"
+    },
+    "account.telegram.unavailableTitle": {
+      "source": "d4407d59afc98a36",
+      "output": "f38868e05330ed0f"
+    },
+    "account.telegram.unlink": {
+      "source": "6a5ca09ccfe00939",
+      "output": "6518ea92ea2ac03e"
+    },
+    "account.telegram.unlinkDescription": {
+      "source": "10250a2e6d51fce2",
+      "output": "430d0afb4737fd11"
+    },
+    "account.telegram.unlinkTitle": {
+      "source": "faa35c98f6fafaa8",
+      "output": "110b7960faf4d3fc"
+    },
+    "account.telegram.waiting": {
+      "source": "8c29edf287e53617",
+      "output": "358da7435ceb02f1"
+    },
+    "account.telegram.workspaceFirst": {
+      "source": "28e4f0868c538265",
+      "output": "087ea6b7e1b59693"
+    },
+    "account.telegram.workspaceFirstPlain": {
+      "source": "970fd7b59754f378",
+      "output": "adf6e144169f3a88"
+    },
+    "account.telegram.workspaceHint": {
+      "source": "428d98c66d7a3039",
+      "output": "587ad9264ad3d309"
+    },
+    "account.telegram.workspaceLabel": {
+      "source": "7cf3581c68d38b46",
+      "output": "4931a62185040f97"
     },
     "account.tokens.allPages": {
       "source": "2146a029ad5e62ec",
@@ -74271,6 +74995,106 @@
     "changesets.workItem.writeModeLabel": {
       "source": "6e59791c23f67170",
       "output": "e9612bd834a5b1cc"
+    },
+    "channels.telegram.alreadyLinked": {
+      "source": "922bb6fe131a847d",
+      "output": "7d5cd2ade5da9d34"
+    },
+    "channels.telegram.cancelled": {
+      "source": "f629eb18bf7f13a7",
+      "output": "c7e05b5d90afd0c7"
+    },
+    "channels.telegram.cancelledDropped": {
+      "source": "807fa62959989dc8",
+      "output": "709bf63ad7d1f2d1"
+    },
+    "channels.telegram.codeRefused": {
+      "source": "09ac6762015c6576",
+      "output": "a6658e063d02a2f9"
+    },
+    "channels.telegram.emptyAnswer": {
+      "source": "e664646c19ebf985",
+      "output": "faa047f439544f48"
+    },
+    "channels.telegram.forwardRefused": {
+      "source": "577924d948647c0d",
+      "output": "e3effdc8805cc581"
+    },
+    "channels.telegram.help": {
+      "source": "e22f98f9e42dcd6f",
+      "output": "f84e5d86386c39ce"
+    },
+    "channels.telegram.linked": {
+      "source": "35feb9e3b042bf97",
+      "output": "2c6131168324cd63"
+    },
+    "channels.telegram.mediaRefused": {
+      "source": "39c893eb924da1ff",
+      "output": "83f2ca4deb8b5830"
+    },
+    "channels.telegram.newConversation": {
+      "source": "c913412b45ffc5a5",
+      "output": "693f43c42d669e90"
+    },
+    "channels.telegram.noWorkspace": {
+      "source": "993a3db9cf458367",
+      "output": "4fc0c9f8de460aa8"
+    },
+    "channels.telegram.noWorkspaceName": {
+      "source": "0e370a9362dc6a25",
+      "output": "ec6fd4f65e251562"
+    },
+    "channels.telegram.nothingToCancel": {
+      "source": "96620ff12ea047a9",
+      "output": "4fc332dc30986a6b"
+    },
+    "channels.telegram.overflow": {
+      "source": "394dc7142562716a",
+      "output": "1d3f414d062dbe5d"
+    },
+    "channels.telegram.postFailed": {
+      "source": "a4cfce2dd766e33a",
+      "output": "678680c17d8e09f8"
+    },
+    "channels.telegram.questionOpen": {
+      "source": "2f8722bea4f61262",
+      "output": "be499700a6c71545"
+    },
+    "channels.telegram.queued": {
+      "source": "05ebe39e726e096c",
+      "output": "b8d9cdf010714895"
+    },
+    "channels.telegram.runFailed": {
+      "source": "32e44a01f5a8662e",
+      "output": "e84d8e6bcfbf7ea0"
+    },
+    "channels.telegram.runTimedOut": {
+      "source": "29a36c20fa792a9d",
+      "output": "6d3489a23b4db205"
+    },
+    "channels.telegram.statusIdle": {
+      "source": "b9bbf787b9502e7b",
+      "output": "15a3efbe1af076a9"
+    },
+    "channels.telegram.statusLink": {
+      "source": "429d3183cab7cb38",
+      "output": "d5e5fe844e2a2ed0"
+    },
+    "channels.telegram.statusRunning": {
+      "source": "4bce26ca1ca852db",
+      "output": "b8b86d313752309b"
+    },
+    "channels.telegram.statusWaiting": {
+      "source": "716e575343de33df",
+      "output": "dff49c785e97fd66"
+    },
+    "channels.telegram.tooManyAttempts": {
+      "source": "d30d506c63d5f21e",
+      "output": "f8ab45572e283da6"
+    },
+    "channels.telegram.unknownSender": {
+      "source": "b19b4e448a5c0227",
+      "output": "e8652d9d4e7d41e3"
     },
     "commands.clear.done": {
       "source": "b0757bcf575b14f1",
@@ -81516,6 +82340,26 @@
       "source": "4aa8b4c19a1eba12",
       "output": "a52133c5f9761694"
     },
+    "errors.codes.channel_code_limit": {
+      "source": "d7e6514cda9e47fd",
+      "output": "ec7eab9c592bc967"
+    },
+    "errors.codes.channel_from_run": {
+      "source": "24b707be836321e8",
+      "output": "136f8fb767954446"
+    },
+    "errors.codes.channel_not_linked": {
+      "source": "5361d3f0bb36647a",
+      "output": "fbc903d372f25332"
+    },
+    "errors.codes.channel_unavailable": {
+      "source": "f373b8d60d9e7db8",
+      "output": "fbb459496d44fe80"
+    },
+    "errors.codes.channel_workspace_invalid": {
+      "source": "993cb53e78ff6346",
+      "output": "0dfa29fd66dada6d"
+    },
     "errors.codes.collaboration_read_only": {
       "source": "cd057fa458c970c5",
       "output": "e2491f28cb075bbc"
@@ -87516,6 +88360,34 @@
       "source": "070b28172149d010",
       "output": "c762882000b34c39"
     },
+    "features.telegram-chat.details.p1": {
+      "source": "81bc31cb4af1b19f",
+      "output": "9875b9c3fde63d11"
+    },
+    "features.telegram-chat.details.p2": {
+      "source": "ac7ed06e33cc5239",
+      "output": "7148970456ce41d5"
+    },
+    "features.telegram-chat.details.p3": {
+      "source": "4fc7547fabb2e122",
+      "output": "5d6b749b5bfa5c21"
+    },
+    "features.telegram-chat.details.p4": {
+      "source": "f20c166e94ac3107",
+      "output": "20025e6f905ddd57"
+    },
+    "features.telegram-chat.summary": {
+      "source": "aeb622e27de77eaa",
+      "output": "381204d10d0eaaca"
+    },
+    "features.telegram-chat.title": {
+      "source": "5616dee83e52f61c",
+      "output": "a82bfc07e05621b0"
+    },
+    "features.telegram-chat.where": {
+      "source": "d3ee5c29d2d3a6d8",
+      "output": "da312a10a982a417"
+    },
     "features.texterkennung.details.p1": {
       "source": "ff38a10c8b426de8",
       "output": "d6bf0bea8277838d"
@@ -92499,6 +93371,14 @@
     "settings.dialog.sections.providers.label": {
       "source": "4841e547fcd48441",
       "output": "0b82237b9e752924"
+    },
+    "settings.dialog.sections.telegram.intro": {
+      "source": "c96bfdec30254d7b",
+      "output": "9d9b204ad98b16db"
+    },
+    "settings.dialog.sections.telegram.label": {
+      "source": "acdd1e734125f341",
+      "output": "acdd1e734125f341"
     },
     "settings.dialog.sections.tools.intro": {
       "source": "2c87954ec35125b3",
@@ -97652,6 +98532,14 @@
       "source": "f15a4f674d28b8c8",
       "output": "1069db2e9c8254e0"
     },
+    "shell.paletteCommands.settingsSections.telegram.keywords": {
+      "source": "59193365804b4efb",
+      "output": "9de414fb57f2d13a"
+    },
+    "shell.paletteCommands.settingsSections.telegram.label": {
+      "source": "0e5fead5721b8ada",
+      "output": "abe22f93ed0e6636"
+    },
     "shell.paletteCommands.settingsSections.tools.keywords": {
       "source": "0006d62d1d8bea82",
       "output": "064dccf2abe4d4a1"
@@ -102297,6 +103185,138 @@
     "account.setup.title": {
       "source": "375145ada9647c4a",
       "output": "7c585e06d4ec6429"
+    },
+    "account.telegram.codeExpires": {
+      "source": "cefa8b3b8543b7c8",
+      "output": "71f0223332cacbde"
+    },
+    "account.telegram.codeLabel": {
+      "source": "9be9db0d3eb652b5",
+      "output": "885036ebda85de4a"
+    },
+    "account.telegram.copied": {
+      "source": "c2756e0294f8cf4c",
+      "output": "284895bd60e03eb6"
+    },
+    "account.telegram.copy": {
+      "source": "472050b730a60f23",
+      "output": "ebd162e1c0531e20"
+    },
+    "account.telegram.createCode": {
+      "source": "b3ac6b2f0ff7a572",
+      "output": "20e6ff72576f1a37"
+    },
+    "account.telegram.createNewCode": {
+      "source": "d04063321a7ef288",
+      "output": "f15864473d1e1a1d"
+    },
+    "account.telegram.howBrowser": {
+      "source": "8a1e09ecee5b45d1",
+      "output": "9f8d6f3c936ce41d"
+    },
+    "account.telegram.howCommands": {
+      "source": "5747b9aa75d47d03",
+      "output": "29241c0991a61b80"
+    },
+    "account.telegram.howMessage": {
+      "source": "80b230b14c539885",
+      "output": "ced3db6739fa2f29"
+    },
+    "account.telegram.howPrivacy": {
+      "source": "31f34c8a4e67e73e",
+      "output": "2f7b1cbea8dd6ac8"
+    },
+    "account.telegram.howTitle": {
+      "source": "69ced07e16bc857e",
+      "output": "795814993fb99a87"
+    },
+    "account.telegram.intro": {
+      "source": "aeafca8ac654a16b",
+      "output": "9a4dd4a9687890f0"
+    },
+    "account.telegram.lastMessage": {
+      "source": "dd7c83509526c82c",
+      "output": "0307f9e81e9642e6"
+    },
+    "account.telegram.linkedSince": {
+      "source": "48579c8fe49b09d2",
+      "output": "080dc1a0153e3d3a"
+    },
+    "account.telegram.linkedTitle": {
+      "source": "a12f00c9ea058b4e",
+      "output": "79f2c0dfa38f4f79"
+    },
+    "account.telegram.linkedTitleNoBot": {
+      "source": "54e991ccb41c8604",
+      "output": "14a8f89c8050e431"
+    },
+    "account.telegram.loading": {
+      "source": "e4cda660acdbbed4",
+      "output": "d57f1501d8c7ffd4"
+    },
+    "account.telegram.openBot": {
+      "source": "e8ef0e7f6b3e7db3",
+      "output": "2ddf8f77e5c07fd6"
+    },
+    "account.telegram.openConversation": {
+      "source": "4050ea06785c6828",
+      "output": "0f1a01b5afc79d2e"
+    },
+    "account.telegram.pairSteps": {
+      "source": "7daa0debdd76ee45",
+      "output": "a570e1df154deb2c"
+    },
+    "account.telegram.pairStepsNoBot": {
+      "source": "44bf0e9471c51f11",
+      "output": "90d47285b27d9dd5"
+    },
+    "account.telegram.pendingHint": {
+      "source": "c4bb7c1e47f6c472",
+      "output": "bb10531d5a24bab6"
+    },
+    "account.telegram.title": {
+      "source": "0d6a7d5fd4908f31",
+      "output": "81c9a5a8478ab312"
+    },
+    "account.telegram.unavailableDescription": {
+      "source": "15b5a72e70acd359",
+      "output": "02399cb90f409a39"
+    },
+    "account.telegram.unavailableTitle": {
+      "source": "d4407d59afc98a36",
+      "output": "4c22c2dce17e3740"
+    },
+    "account.telegram.unlink": {
+      "source": "6a5ca09ccfe00939",
+      "output": "b004b5fe0bf8e11f"
+    },
+    "account.telegram.unlinkDescription": {
+      "source": "10250a2e6d51fce2",
+      "output": "2a0942063526b0c1"
+    },
+    "account.telegram.unlinkTitle": {
+      "source": "faa35c98f6fafaa8",
+      "output": "fd88903ea18d4ffa"
+    },
+    "account.telegram.waiting": {
+      "source": "8c29edf287e53617",
+      "output": "b8cc5bfeba875330"
+    },
+    "account.telegram.workspaceFirst": {
+      "source": "28e4f0868c538265",
+      "output": "c42b774481b2b732"
+    },
+    "account.telegram.workspaceFirstPlain": {
+      "source": "970fd7b59754f378",
+      "output": "e7738e990660dde8"
+    },
+    "account.telegram.workspaceHint": {
+      "source": "428d98c66d7a3039",
+      "output": "d4762b3e7f225187"
+    },
+    "account.telegram.workspaceLabel": {
+      "source": "7cf3581c68d38b46",
+      "output": "568fca699da652c3"
     },
     "account.tokens.allPages": {
       "source": "2146a029ad5e62ec",
@@ -107977,6 +108997,106 @@
     "changesets.workItem.writeModeLabel": {
       "source": "6e59791c23f67170",
       "output": "ab8700043114d002"
+    },
+    "channels.telegram.alreadyLinked": {
+      "source": "922bb6fe131a847d",
+      "output": "7fe4c6fc4aedcad7"
+    },
+    "channels.telegram.cancelled": {
+      "source": "f629eb18bf7f13a7",
+      "output": "8e3cbe18554bdee2"
+    },
+    "channels.telegram.cancelledDropped": {
+      "source": "807fa62959989dc8",
+      "output": "2cb450475d3b19f2"
+    },
+    "channels.telegram.codeRefused": {
+      "source": "09ac6762015c6576",
+      "output": "56b17aa1891789e7"
+    },
+    "channels.telegram.emptyAnswer": {
+      "source": "e664646c19ebf985",
+      "output": "6932c94786366986"
+    },
+    "channels.telegram.forwardRefused": {
+      "source": "577924d948647c0d",
+      "output": "97d1d7fc1f1b1425"
+    },
+    "channels.telegram.help": {
+      "source": "e22f98f9e42dcd6f",
+      "output": "986fa9ab1657ed5c"
+    },
+    "channels.telegram.linked": {
+      "source": "35feb9e3b042bf97",
+      "output": "50cd2b0753c1dfc8"
+    },
+    "channels.telegram.mediaRefused": {
+      "source": "39c893eb924da1ff",
+      "output": "58221d34ef271689"
+    },
+    "channels.telegram.newConversation": {
+      "source": "c913412b45ffc5a5",
+      "output": "a744c62830f382b9"
+    },
+    "channels.telegram.noWorkspace": {
+      "source": "993a3db9cf458367",
+      "output": "508deaab71ad8661"
+    },
+    "channels.telegram.noWorkspaceName": {
+      "source": "0e370a9362dc6a25",
+      "output": "41405996d7679707"
+    },
+    "channels.telegram.nothingToCancel": {
+      "source": "96620ff12ea047a9",
+      "output": "316a379893cb8429"
+    },
+    "channels.telegram.overflow": {
+      "source": "394dc7142562716a",
+      "output": "8e17462f13380fe5"
+    },
+    "channels.telegram.postFailed": {
+      "source": "a4cfce2dd766e33a",
+      "output": "be2878a6c2f931e4"
+    },
+    "channels.telegram.questionOpen": {
+      "source": "2f8722bea4f61262",
+      "output": "1dae7f72029f8e8b"
+    },
+    "channels.telegram.queued": {
+      "source": "05ebe39e726e096c",
+      "output": "a0ce41377de72580"
+    },
+    "channels.telegram.runFailed": {
+      "source": "32e44a01f5a8662e",
+      "output": "ecd6fa1b1ed12b9d"
+    },
+    "channels.telegram.runTimedOut": {
+      "source": "29a36c20fa792a9d",
+      "output": "7dad8b84dac61505"
+    },
+    "channels.telegram.statusIdle": {
+      "source": "b9bbf787b9502e7b",
+      "output": "f50a697d9eb4cc60"
+    },
+    "channels.telegram.statusLink": {
+      "source": "429d3183cab7cb38",
+      "output": "384fea108d23fb60"
+    },
+    "channels.telegram.statusRunning": {
+      "source": "4bce26ca1ca852db",
+      "output": "87bfb9b2113a6a52"
+    },
+    "channels.telegram.statusWaiting": {
+      "source": "716e575343de33df",
+      "output": "e5c50bde51ef5eff"
+    },
+    "channels.telegram.tooManyAttempts": {
+      "source": "d30d506c63d5f21e",
+      "output": "8dd3152ad9393fa2"
+    },
+    "channels.telegram.unknownSender": {
+      "source": "b19b4e448a5c0227",
+      "output": "e49c4f08e3395509"
     },
     "commands.clear.done": {
       "source": "b0757bcf575b14f1",
@@ -115222,6 +116342,26 @@
       "source": "4aa8b4c19a1eba12",
       "output": "ddd47538d1a5b1f4"
     },
+    "errors.codes.channel_code_limit": {
+      "source": "d7e6514cda9e47fd",
+      "output": "d162fa1df3d2c3bb"
+    },
+    "errors.codes.channel_from_run": {
+      "source": "24b707be836321e8",
+      "output": "7b87c49206972fea"
+    },
+    "errors.codes.channel_not_linked": {
+      "source": "5361d3f0bb36647a",
+      "output": "c985b30efa5e6e8b"
+    },
+    "errors.codes.channel_unavailable": {
+      "source": "f373b8d60d9e7db8",
+      "output": "acb320cf6b834f72"
+    },
+    "errors.codes.channel_workspace_invalid": {
+      "source": "993cb53e78ff6346",
+      "output": "707a31eefb52105b"
+    },
     "errors.codes.collaboration_read_only": {
       "source": "cd057fa458c970c5",
       "output": "e364d3cf79bd03ba"
@@ -121222,6 +122362,34 @@
       "source": "070b28172149d010",
       "output": "de969cb4d8fbd1e3"
     },
+    "features.telegram-chat.details.p1": {
+      "source": "81bc31cb4af1b19f",
+      "output": "874d18f2ca479cb8"
+    },
+    "features.telegram-chat.details.p2": {
+      "source": "ac7ed06e33cc5239",
+      "output": "4c41634928c1d34e"
+    },
+    "features.telegram-chat.details.p3": {
+      "source": "4fc7547fabb2e122",
+      "output": "10e270f7ae92a1ae"
+    },
+    "features.telegram-chat.details.p4": {
+      "source": "f20c166e94ac3107",
+      "output": "bdb33fd5a2714c5d"
+    },
+    "features.telegram-chat.summary": {
+      "source": "aeb622e27de77eaa",
+      "output": "b49893dcb05367e7"
+    },
+    "features.telegram-chat.title": {
+      "source": "5616dee83e52f61c",
+      "output": "94b4d42d0b32e9a1"
+    },
+    "features.telegram-chat.where": {
+      "source": "d3ee5c29d2d3a6d8",
+      "output": "9beea5dd43eff7e3"
+    },
     "features.texterkennung.details.p1": {
       "source": "ff38a10c8b426de8",
       "output": "222b124b9eb0198f"
@@ -126205,6 +127373,14 @@
     "settings.dialog.sections.providers.label": {
       "source": "4841e547fcd48441",
       "output": "a37167493447ebc2"
+    },
+    "settings.dialog.sections.telegram.intro": {
+      "source": "c96bfdec30254d7b",
+      "output": "e776213c24f178b9"
+    },
+    "settings.dialog.sections.telegram.label": {
+      "source": "acdd1e734125f341",
+      "output": "acdd1e734125f341"
     },
     "settings.dialog.sections.tools.intro": {
       "source": "2c87954ec35125b3",
@@ -131358,6 +132534,14 @@
       "source": "f15a4f674d28b8c8",
       "output": "e9d67a9272404a06"
     },
+    "shell.paletteCommands.settingsSections.telegram.keywords": {
+      "source": "59193365804b4efb",
+      "output": "81dd7162a58ed248"
+    },
+    "shell.paletteCommands.settingsSections.telegram.label": {
+      "source": "0e5fead5721b8ada",
+      "output": "f78c580bb6ddc997"
+    },
     "shell.paletteCommands.settingsSections.tools.keywords": {
       "source": "0006d62d1d8bea82",
       "output": "2974871929426ecf"
@@ -136003,6 +137187,138 @@
     "account.setup.title": {
       "source": "375145ada9647c4a",
       "output": "4f44e7ada71a3477"
+    },
+    "account.telegram.codeExpires": {
+      "source": "cefa8b3b8543b7c8",
+      "output": "367c09991ed1b4cf"
+    },
+    "account.telegram.codeLabel": {
+      "source": "9be9db0d3eb652b5",
+      "output": "c498cc0a14c7edb2"
+    },
+    "account.telegram.copied": {
+      "source": "c2756e0294f8cf4c",
+      "output": "c3103636b4ebac8e"
+    },
+    "account.telegram.copy": {
+      "source": "472050b730a60f23",
+      "output": "0a42fc138a08ed9c"
+    },
+    "account.telegram.createCode": {
+      "source": "b3ac6b2f0ff7a572",
+      "output": "2ed05e8699ee8a6a"
+    },
+    "account.telegram.createNewCode": {
+      "source": "d04063321a7ef288",
+      "output": "19dbf5dd11791ef0"
+    },
+    "account.telegram.howBrowser": {
+      "source": "8a1e09ecee5b45d1",
+      "output": "5b4ebaa797e06259"
+    },
+    "account.telegram.howCommands": {
+      "source": "5747b9aa75d47d03",
+      "output": "5a2f26096dabf1f2"
+    },
+    "account.telegram.howMessage": {
+      "source": "80b230b14c539885",
+      "output": "1893040a7be7fbbb"
+    },
+    "account.telegram.howPrivacy": {
+      "source": "31f34c8a4e67e73e",
+      "output": "23082a708f14327e"
+    },
+    "account.telegram.howTitle": {
+      "source": "69ced07e16bc857e",
+      "output": "b7106166ad7a146d"
+    },
+    "account.telegram.intro": {
+      "source": "aeafca8ac654a16b",
+      "output": "47eaf94d8d7e758c"
+    },
+    "account.telegram.lastMessage": {
+      "source": "dd7c83509526c82c",
+      "output": "fde38a924d9dd13b"
+    },
+    "account.telegram.linkedSince": {
+      "source": "48579c8fe49b09d2",
+      "output": "bace49dce64cab5b"
+    },
+    "account.telegram.linkedTitle": {
+      "source": "a12f00c9ea058b4e",
+      "output": "889a5c4e8496e0da"
+    },
+    "account.telegram.linkedTitleNoBot": {
+      "source": "54e991ccb41c8604",
+      "output": "73a358545fd0e396"
+    },
+    "account.telegram.loading": {
+      "source": "e4cda660acdbbed4",
+      "output": "42e1f6c8a6735be2"
+    },
+    "account.telegram.openBot": {
+      "source": "e8ef0e7f6b3e7db3",
+      "output": "016efbea209833f6"
+    },
+    "account.telegram.openConversation": {
+      "source": "4050ea06785c6828",
+      "output": "561cea7952b4763d"
+    },
+    "account.telegram.pairSteps": {
+      "source": "7daa0debdd76ee45",
+      "output": "13f25f76697bd98b"
+    },
+    "account.telegram.pairStepsNoBot": {
+      "source": "44bf0e9471c51f11",
+      "output": "6f713ef0f1cd9b27"
+    },
+    "account.telegram.pendingHint": {
+      "source": "c4bb7c1e47f6c472",
+      "output": "a018c7c008483609"
+    },
+    "account.telegram.title": {
+      "source": "0d6a7d5fd4908f31",
+      "output": "1f0a5e2c6acf1ae3"
+    },
+    "account.telegram.unavailableDescription": {
+      "source": "15b5a72e70acd359",
+      "output": "20805b666277d40f"
+    },
+    "account.telegram.unavailableTitle": {
+      "source": "d4407d59afc98a36",
+      "output": "89c49f2a963bb509"
+    },
+    "account.telegram.unlink": {
+      "source": "6a5ca09ccfe00939",
+      "output": "0917bf0e91467035"
+    },
+    "account.telegram.unlinkDescription": {
+      "source": "10250a2e6d51fce2",
+      "output": "edab7710041920e6"
+    },
+    "account.telegram.unlinkTitle": {
+      "source": "faa35c98f6fafaa8",
+      "output": "3a261ea6ebef0f1a"
+    },
+    "account.telegram.waiting": {
+      "source": "8c29edf287e53617",
+      "output": "c284300d261c3d36"
+    },
+    "account.telegram.workspaceFirst": {
+      "source": "28e4f0868c538265",
+      "output": "49b6ca49f4d11d8e"
+    },
+    "account.telegram.workspaceFirstPlain": {
+      "source": "970fd7b59754f378",
+      "output": "a2f75073da25cb42"
+    },
+    "account.telegram.workspaceHint": {
+      "source": "428d98c66d7a3039",
+      "output": "6abdc9ad5ce4427a"
+    },
+    "account.telegram.workspaceLabel": {
+      "source": "7cf3581c68d38b46",
+      "output": "a58191b7bd10c5ed"
     },
     "account.tokens.allPages": {
       "source": "2146a029ad5e62ec",
@@ -141683,6 +142999,106 @@
     "changesets.workItem.writeModeLabel": {
       "source": "6e59791c23f67170",
       "output": "4798b39ad60dea8d"
+    },
+    "channels.telegram.alreadyLinked": {
+      "source": "922bb6fe131a847d",
+      "output": "f2554291414a0f8c"
+    },
+    "channels.telegram.cancelled": {
+      "source": "f629eb18bf7f13a7",
+      "output": "8c9138e36dd9bae3"
+    },
+    "channels.telegram.cancelledDropped": {
+      "source": "807fa62959989dc8",
+      "output": "b7d0b0e0737b6e53"
+    },
+    "channels.telegram.codeRefused": {
+      "source": "09ac6762015c6576",
+      "output": "9e135f49f6da86da"
+    },
+    "channels.telegram.emptyAnswer": {
+      "source": "e664646c19ebf985",
+      "output": "606f98d149876056"
+    },
+    "channels.telegram.forwardRefused": {
+      "source": "577924d948647c0d",
+      "output": "0557505bd9db4dae"
+    },
+    "channels.telegram.help": {
+      "source": "e22f98f9e42dcd6f",
+      "output": "a41fd6504f362a4b"
+    },
+    "channels.telegram.linked": {
+      "source": "35feb9e3b042bf97",
+      "output": "76d9dc9a7a722dec"
+    },
+    "channels.telegram.mediaRefused": {
+      "source": "39c893eb924da1ff",
+      "output": "1c1f1435d59cab20"
+    },
+    "channels.telegram.newConversation": {
+      "source": "c913412b45ffc5a5",
+      "output": "4808ee9bc17b0747"
+    },
+    "channels.telegram.noWorkspace": {
+      "source": "993a3db9cf458367",
+      "output": "37f16d13f86f7402"
+    },
+    "channels.telegram.noWorkspaceName": {
+      "source": "0e370a9362dc6a25",
+      "output": "611086f0205a3526"
+    },
+    "channels.telegram.nothingToCancel": {
+      "source": "96620ff12ea047a9",
+      "output": "42a857602bcdf5d2"
+    },
+    "channels.telegram.overflow": {
+      "source": "394dc7142562716a",
+      "output": "2a596b70bc3d1189"
+    },
+    "channels.telegram.postFailed": {
+      "source": "a4cfce2dd766e33a",
+      "output": "5d53c31c4a0e99e2"
+    },
+    "channels.telegram.questionOpen": {
+      "source": "2f8722bea4f61262",
+      "output": "c08902d965816cfc"
+    },
+    "channels.telegram.queued": {
+      "source": "05ebe39e726e096c",
+      "output": "239c2fe4f78bd718"
+    },
+    "channels.telegram.runFailed": {
+      "source": "32e44a01f5a8662e",
+      "output": "fb64cba4105fbacd"
+    },
+    "channels.telegram.runTimedOut": {
+      "source": "29a36c20fa792a9d",
+      "output": "f62a3aaaf5756b19"
+    },
+    "channels.telegram.statusIdle": {
+      "source": "b9bbf787b9502e7b",
+      "output": "ba70cec9dacb14be"
+    },
+    "channels.telegram.statusLink": {
+      "source": "429d3183cab7cb38",
+      "output": "7f47053950511028"
+    },
+    "channels.telegram.statusRunning": {
+      "source": "4bce26ca1ca852db",
+      "output": "3669880c5bf2cae1"
+    },
+    "channels.telegram.statusWaiting": {
+      "source": "716e575343de33df",
+      "output": "a095deec583dc861"
+    },
+    "channels.telegram.tooManyAttempts": {
+      "source": "d30d506c63d5f21e",
+      "output": "d4ecf73c12e633fd"
+    },
+    "channels.telegram.unknownSender": {
+      "source": "b19b4e448a5c0227",
+      "output": "8b9128b4a0c65080"
     },
     "commands.clear.done": {
       "source": "b0757bcf575b14f1",
@@ -148928,6 +150344,26 @@
       "source": "4aa8b4c19a1eba12",
       "output": "0a20b659aecf85b6"
     },
+    "errors.codes.channel_code_limit": {
+      "source": "d7e6514cda9e47fd",
+      "output": "c3521a5be1d0776a"
+    },
+    "errors.codes.channel_from_run": {
+      "source": "24b707be836321e8",
+      "output": "7f9df87f212ef9d3"
+    },
+    "errors.codes.channel_not_linked": {
+      "source": "5361d3f0bb36647a",
+      "output": "1a93f4dd56e3c06c"
+    },
+    "errors.codes.channel_unavailable": {
+      "source": "f373b8d60d9e7db8",
+      "output": "11f08d5d1d360f86"
+    },
+    "errors.codes.channel_workspace_invalid": {
+      "source": "993cb53e78ff6346",
+      "output": "0cd528d5bee449e8"
+    },
     "errors.codes.collaboration_read_only": {
       "source": "cd057fa458c970c5",
       "output": "c767b31ab081716e"
@@ -154928,6 +156364,34 @@
       "source": "070b28172149d010",
       "output": "87d83b95ea0745ed"
     },
+    "features.telegram-chat.details.p1": {
+      "source": "81bc31cb4af1b19f",
+      "output": "96ba75507d60cd06"
+    },
+    "features.telegram-chat.details.p2": {
+      "source": "ac7ed06e33cc5239",
+      "output": "93eaccab775e8e29"
+    },
+    "features.telegram-chat.details.p3": {
+      "source": "4fc7547fabb2e122",
+      "output": "75f8d15b0f896edb"
+    },
+    "features.telegram-chat.details.p4": {
+      "source": "f20c166e94ac3107",
+      "output": "920e1eb09e4d66dd"
+    },
+    "features.telegram-chat.summary": {
+      "source": "aeb622e27de77eaa",
+      "output": "7e68e37e27b0473a"
+    },
+    "features.telegram-chat.title": {
+      "source": "5616dee83e52f61c",
+      "output": "f2458d6ab142464b"
+    },
+    "features.telegram-chat.where": {
+      "source": "d3ee5c29d2d3a6d8",
+      "output": "4a57c517c129db8c"
+    },
     "features.texterkennung.details.p1": {
       "source": "ff38a10c8b426de8",
       "output": "16f1c07b00a5ae34"
@@ -159911,6 +161375,14 @@
     "settings.dialog.sections.providers.label": {
       "source": "4841e547fcd48441",
       "output": "9a84555e058f33e5"
+    },
+    "settings.dialog.sections.telegram.intro": {
+      "source": "c96bfdec30254d7b",
+      "output": "6e9bfef422349d54"
+    },
+    "settings.dialog.sections.telegram.label": {
+      "source": "acdd1e734125f341",
+      "output": "acdd1e734125f341"
     },
     "settings.dialog.sections.tools.intro": {
       "source": "2c87954ec35125b3",
@@ -165064,6 +166536,14 @@
       "source": "f15a4f674d28b8c8",
       "output": "3ee667232ddabe2d"
     },
+    "shell.paletteCommands.settingsSections.telegram.keywords": {
+      "source": "59193365804b4efb",
+      "output": "08254a95c8999ab8"
+    },
+    "shell.paletteCommands.settingsSections.telegram.label": {
+      "source": "0e5fead5721b8ada",
+      "output": "8be65780c003bc85"
+    },
     "shell.paletteCommands.settingsSections.tools.keywords": {
       "source": "0006d62d1d8bea82",
       "output": "31be7c3aac0ae3a5"
@@ -169709,6 +171189,138 @@
     "account.setup.title": {
       "source": "375145ada9647c4a",
       "output": "29384aae157d3c39"
+    },
+    "account.telegram.codeExpires": {
+      "source": "cefa8b3b8543b7c8",
+      "output": "0415b31cd68509c1"
+    },
+    "account.telegram.codeLabel": {
+      "source": "9be9db0d3eb652b5",
+      "output": "4301bccea1b43c8c"
+    },
+    "account.telegram.copied": {
+      "source": "c2756e0294f8cf4c",
+      "output": "76f317523aac7bcf"
+    },
+    "account.telegram.copy": {
+      "source": "472050b730a60f23",
+      "output": "8af76074739c6428"
+    },
+    "account.telegram.createCode": {
+      "source": "b3ac6b2f0ff7a572",
+      "output": "ac79b09265fbef4d"
+    },
+    "account.telegram.createNewCode": {
+      "source": "d04063321a7ef288",
+      "output": "b2cfdd4243e0849e"
+    },
+    "account.telegram.howBrowser": {
+      "source": "8a1e09ecee5b45d1",
+      "output": "6ff1ecfb3f6ec0f4"
+    },
+    "account.telegram.howCommands": {
+      "source": "5747b9aa75d47d03",
+      "output": "2495fa0c714b9179"
+    },
+    "account.telegram.howMessage": {
+      "source": "80b230b14c539885",
+      "output": "4e74183d1ca68f9e"
+    },
+    "account.telegram.howPrivacy": {
+      "source": "31f34c8a4e67e73e",
+      "output": "b6a55b647c5f2807"
+    },
+    "account.telegram.howTitle": {
+      "source": "69ced07e16bc857e",
+      "output": "304acb65f7052501"
+    },
+    "account.telegram.intro": {
+      "source": "aeafca8ac654a16b",
+      "output": "3a143de5d24742a7"
+    },
+    "account.telegram.lastMessage": {
+      "source": "dd7c83509526c82c",
+      "output": "dccc4ae7e292c12c"
+    },
+    "account.telegram.linkedSince": {
+      "source": "48579c8fe49b09d2",
+      "output": "f4aad22f89d2ab89"
+    },
+    "account.telegram.linkedTitle": {
+      "source": "a12f00c9ea058b4e",
+      "output": "da91c113efeb1d7c"
+    },
+    "account.telegram.linkedTitleNoBot": {
+      "source": "54e991ccb41c8604",
+      "output": "269013434bc3e229"
+    },
+    "account.telegram.loading": {
+      "source": "e4cda660acdbbed4",
+      "output": "60eeed85b5ccaffc"
+    },
+    "account.telegram.openBot": {
+      "source": "e8ef0e7f6b3e7db3",
+      "output": "046652319cbe1404"
+    },
+    "account.telegram.openConversation": {
+      "source": "4050ea06785c6828",
+      "output": "1d87679e4033d10e"
+    },
+    "account.telegram.pairSteps": {
+      "source": "7daa0debdd76ee45",
+      "output": "b34e7426a5460097"
+    },
+    "account.telegram.pairStepsNoBot": {
+      "source": "44bf0e9471c51f11",
+      "output": "62fd588ecd8a76cb"
+    },
+    "account.telegram.pendingHint": {
+      "source": "c4bb7c1e47f6c472",
+      "output": "530813ff41eee70e"
+    },
+    "account.telegram.title": {
+      "source": "0d6a7d5fd4908f31",
+      "output": "ac0159fbd68d182a"
+    },
+    "account.telegram.unavailableDescription": {
+      "source": "15b5a72e70acd359",
+      "output": "753876bb019bcd43"
+    },
+    "account.telegram.unavailableTitle": {
+      "source": "d4407d59afc98a36",
+      "output": "d98e53f4c4329ab1"
+    },
+    "account.telegram.unlink": {
+      "source": "6a5ca09ccfe00939",
+      "output": "2499bba2a47f83ef"
+    },
+    "account.telegram.unlinkDescription": {
+      "source": "10250a2e6d51fce2",
+      "output": "ab36a2e12b224e82"
+    },
+    "account.telegram.unlinkTitle": {
+      "source": "faa35c98f6fafaa8",
+      "output": "88b31c5f237bccfb"
+    },
+    "account.telegram.waiting": {
+      "source": "8c29edf287e53617",
+      "output": "1521a7da0200a6e2"
+    },
+    "account.telegram.workspaceFirst": {
+      "source": "28e4f0868c538265",
+      "output": "a555a10bcfa86231"
+    },
+    "account.telegram.workspaceFirstPlain": {
+      "source": "970fd7b59754f378",
+      "output": "041f9b215a041167"
+    },
+    "account.telegram.workspaceHint": {
+      "source": "428d98c66d7a3039",
+      "output": "3edce4675d498d34"
+    },
+    "account.telegram.workspaceLabel": {
+      "source": "7cf3581c68d38b46",
+      "output": "d278a58e5a05028c"
     },
     "account.tokens.allPages": {
       "source": "2146a029ad5e62ec",
@@ -175389,6 +177001,106 @@
     "changesets.workItem.writeModeLabel": {
       "source": "6e59791c23f67170",
       "output": "8dd57d65289731ed"
+    },
+    "channels.telegram.alreadyLinked": {
+      "source": "922bb6fe131a847d",
+      "output": "163e9c0b6313f9e8"
+    },
+    "channels.telegram.cancelled": {
+      "source": "f629eb18bf7f13a7",
+      "output": "2627daf166237f67"
+    },
+    "channels.telegram.cancelledDropped": {
+      "source": "807fa62959989dc8",
+      "output": "c23c22ca958e1625"
+    },
+    "channels.telegram.codeRefused": {
+      "source": "09ac6762015c6576",
+      "output": "f9ac369123e5061c"
+    },
+    "channels.telegram.emptyAnswer": {
+      "source": "e664646c19ebf985",
+      "output": "490f2ff3334102f6"
+    },
+    "channels.telegram.forwardRefused": {
+      "source": "577924d948647c0d",
+      "output": "9e02da20ac474ad4"
+    },
+    "channels.telegram.help": {
+      "source": "e22f98f9e42dcd6f",
+      "output": "8c5b3030ddbdc152"
+    },
+    "channels.telegram.linked": {
+      "source": "35feb9e3b042bf97",
+      "output": "5576a095a94dc102"
+    },
+    "channels.telegram.mediaRefused": {
+      "source": "39c893eb924da1ff",
+      "output": "343eab270c1fd93e"
+    },
+    "channels.telegram.newConversation": {
+      "source": "c913412b45ffc5a5",
+      "output": "be26cca813cc821f"
+    },
+    "channels.telegram.noWorkspace": {
+      "source": "993a3db9cf458367",
+      "output": "126e226b4eb558b2"
+    },
+    "channels.telegram.noWorkspaceName": {
+      "source": "0e370a9362dc6a25",
+      "output": "90689b1b4264209a"
+    },
+    "channels.telegram.nothingToCancel": {
+      "source": "96620ff12ea047a9",
+      "output": "c671a4bc6cb3800e"
+    },
+    "channels.telegram.overflow": {
+      "source": "394dc7142562716a",
+      "output": "9c2042844a3d145e"
+    },
+    "channels.telegram.postFailed": {
+      "source": "a4cfce2dd766e33a",
+      "output": "6de9609a20184177"
+    },
+    "channels.telegram.questionOpen": {
+      "source": "2f8722bea4f61262",
+      "output": "21d14106b7954b0b"
+    },
+    "channels.telegram.queued": {
+      "source": "05ebe39e726e096c",
+      "output": "4ff15cec5e35757e"
+    },
+    "channels.telegram.runFailed": {
+      "source": "32e44a01f5a8662e",
+      "output": "441491e76f35a5ee"
+    },
+    "channels.telegram.runTimedOut": {
+      "source": "29a36c20fa792a9d",
+      "output": "e8cc93d51387dcc4"
+    },
+    "channels.telegram.statusIdle": {
+      "source": "b9bbf787b9502e7b",
+      "output": "542d814854a6426a"
+    },
+    "channels.telegram.statusLink": {
+      "source": "429d3183cab7cb38",
+      "output": "658c7f3daae6f3b2"
+    },
+    "channels.telegram.statusRunning": {
+      "source": "4bce26ca1ca852db",
+      "output": "2411d412141ec8d3"
+    },
+    "channels.telegram.statusWaiting": {
+      "source": "716e575343de33df",
+      "output": "e26c0697adf93d8c"
+    },
+    "channels.telegram.tooManyAttempts": {
+      "source": "d30d506c63d5f21e",
+      "output": "04e47c204b1e86fe"
+    },
+    "channels.telegram.unknownSender": {
+      "source": "b19b4e448a5c0227",
+      "output": "27c9ce7603baf4c0"
     },
     "commands.clear.done": {
       "source": "b0757bcf575b14f1",
@@ -182634,6 +184346,26 @@
       "source": "4aa8b4c19a1eba12",
       "output": "076e02cd3cd47d1f"
     },
+    "errors.codes.channel_code_limit": {
+      "source": "d7e6514cda9e47fd",
+      "output": "0d5ed2fc9e8483b8"
+    },
+    "errors.codes.channel_from_run": {
+      "source": "24b707be836321e8",
+      "output": "4affded0d8c97877"
+    },
+    "errors.codes.channel_not_linked": {
+      "source": "5361d3f0bb36647a",
+      "output": "de2b3c7a13b0500d"
+    },
+    "errors.codes.channel_unavailable": {
+      "source": "f373b8d60d9e7db8",
+      "output": "ae6fd733854573db"
+    },
+    "errors.codes.channel_workspace_invalid": {
+      "source": "993cb53e78ff6346",
+      "output": "68857996993e8969"
+    },
     "errors.codes.collaboration_read_only": {
       "source": "cd057fa458c970c5",
       "output": "deed44b88848b00b"
@@ -188634,6 +190366,34 @@
       "source": "070b28172149d010",
       "output": "15d9082eff01405f"
     },
+    "features.telegram-chat.details.p1": {
+      "source": "81bc31cb4af1b19f",
+      "output": "ec716d764c9b53e0"
+    },
+    "features.telegram-chat.details.p2": {
+      "source": "ac7ed06e33cc5239",
+      "output": "98642bd2e5bf07a8"
+    },
+    "features.telegram-chat.details.p3": {
+      "source": "4fc7547fabb2e122",
+      "output": "aac7c99fcafce2bb"
+    },
+    "features.telegram-chat.details.p4": {
+      "source": "f20c166e94ac3107",
+      "output": "bf09d977a4cb4def"
+    },
+    "features.telegram-chat.summary": {
+      "source": "aeb622e27de77eaa",
+      "output": "ae9c0d7f376c1dd6"
+    },
+    "features.telegram-chat.title": {
+      "source": "5616dee83e52f61c",
+      "output": "b6b80abfab1172b1"
+    },
+    "features.telegram-chat.where": {
+      "source": "d3ee5c29d2d3a6d8",
+      "output": "05eb7916de7fd4c1"
+    },
     "features.texterkennung.details.p1": {
       "source": "ff38a10c8b426de8",
       "output": "b8b59c51eb79bc92"
@@ -193617,6 +195377,14 @@
     "settings.dialog.sections.providers.label": {
       "source": "4841e547fcd48441",
       "output": "4a3586f88bf6d10e"
+    },
+    "settings.dialog.sections.telegram.intro": {
+      "source": "c96bfdec30254d7b",
+      "output": "a7c4c41fa4afe01c"
+    },
+    "settings.dialog.sections.telegram.label": {
+      "source": "acdd1e734125f341",
+      "output": "acdd1e734125f341"
     },
     "settings.dialog.sections.tools.intro": {
       "source": "2c87954ec35125b3",
@@ -198770,6 +200538,14 @@
       "source": "f15a4f674d28b8c8",
       "output": "c27e70ae5ae01562"
     },
+    "shell.paletteCommands.settingsSections.telegram.keywords": {
+      "source": "59193365804b4efb",
+      "output": "203b2b81027a93d7"
+    },
+    "shell.paletteCommands.settingsSections.telegram.label": {
+      "source": "0e5fead5721b8ada",
+      "output": "dac6abd22ace7f7b"
+    },
     "shell.paletteCommands.settingsSections.tools.keywords": {
       "source": "0006d62d1d8bea82",
       "output": "aea63354b30cb6cd"
@@ -203415,6 +205191,138 @@
     "account.setup.title": {
       "source": "375145ada9647c4a",
       "output": "8d60e1df88057e9f"
+    },
+    "account.telegram.codeExpires": {
+      "source": "cefa8b3b8543b7c8",
+      "output": "327c6b6f3813ce49"
+    },
+    "account.telegram.codeLabel": {
+      "source": "9be9db0d3eb652b5",
+      "output": "e29e420d40139f11"
+    },
+    "account.telegram.copied": {
+      "source": "c2756e0294f8cf4c",
+      "output": "d8dd878fb14359e9"
+    },
+    "account.telegram.copy": {
+      "source": "472050b730a60f23",
+      "output": "39dcf1cbeb5adbd0"
+    },
+    "account.telegram.createCode": {
+      "source": "b3ac6b2f0ff7a572",
+      "output": "dde91d7f432a3e27"
+    },
+    "account.telegram.createNewCode": {
+      "source": "d04063321a7ef288",
+      "output": "4710aaf3341c4c16"
+    },
+    "account.telegram.howBrowser": {
+      "source": "8a1e09ecee5b45d1",
+      "output": "5aea83403bb1b5fa"
+    },
+    "account.telegram.howCommands": {
+      "source": "5747b9aa75d47d03",
+      "output": "18c5ff88392deeb6"
+    },
+    "account.telegram.howMessage": {
+      "source": "80b230b14c539885",
+      "output": "3c1dbaceb12fda66"
+    },
+    "account.telegram.howPrivacy": {
+      "source": "31f34c8a4e67e73e",
+      "output": "fb18e4fdc068a494"
+    },
+    "account.telegram.howTitle": {
+      "source": "69ced07e16bc857e",
+      "output": "991f80d4356d46fd"
+    },
+    "account.telegram.intro": {
+      "source": "aeafca8ac654a16b",
+      "output": "b12206145f6bfa69"
+    },
+    "account.telegram.lastMessage": {
+      "source": "dd7c83509526c82c",
+      "output": "1fa91da3f0119f10"
+    },
+    "account.telegram.linkedSince": {
+      "source": "48579c8fe49b09d2",
+      "output": "1a57bf8779f611d0"
+    },
+    "account.telegram.linkedTitle": {
+      "source": "a12f00c9ea058b4e",
+      "output": "4a1798ae99894169"
+    },
+    "account.telegram.linkedTitleNoBot": {
+      "source": "54e991ccb41c8604",
+      "output": "b4bdf1eb85d8dbcd"
+    },
+    "account.telegram.loading": {
+      "source": "e4cda660acdbbed4",
+      "output": "ec46063e1f7df1ca"
+    },
+    "account.telegram.openBot": {
+      "source": "e8ef0e7f6b3e7db3",
+      "output": "44202fabfe4eff94"
+    },
+    "account.telegram.openConversation": {
+      "source": "4050ea06785c6828",
+      "output": "5cbafb1cfa47fe43"
+    },
+    "account.telegram.pairSteps": {
+      "source": "7daa0debdd76ee45",
+      "output": "ff1940e43299a52d"
+    },
+    "account.telegram.pairStepsNoBot": {
+      "source": "44bf0e9471c51f11",
+      "output": "4fc2785d0f65bb3b"
+    },
+    "account.telegram.pendingHint": {
+      "source": "c4bb7c1e47f6c472",
+      "output": "ab771780cfc08da9"
+    },
+    "account.telegram.title": {
+      "source": "0d6a7d5fd4908f31",
+      "output": "201289908d03cb1e"
+    },
+    "account.telegram.unavailableDescription": {
+      "source": "15b5a72e70acd359",
+      "output": "7e5d4a7b828f5836"
+    },
+    "account.telegram.unavailableTitle": {
+      "source": "d4407d59afc98a36",
+      "output": "0357f4b06346ed43"
+    },
+    "account.telegram.unlink": {
+      "source": "6a5ca09ccfe00939",
+      "output": "89130f77b7fa436b"
+    },
+    "account.telegram.unlinkDescription": {
+      "source": "10250a2e6d51fce2",
+      "output": "91a1a03378f41a45"
+    },
+    "account.telegram.unlinkTitle": {
+      "source": "faa35c98f6fafaa8",
+      "output": "5e3717ceb869d281"
+    },
+    "account.telegram.waiting": {
+      "source": "8c29edf287e53617",
+      "output": "4b4fafd0f941c7b3"
+    },
+    "account.telegram.workspaceFirst": {
+      "source": "28e4f0868c538265",
+      "output": "722740132edf1385"
+    },
+    "account.telegram.workspaceFirstPlain": {
+      "source": "970fd7b59754f378",
+      "output": "d4e7d86d14c9107a"
+    },
+    "account.telegram.workspaceHint": {
+      "source": "428d98c66d7a3039",
+      "output": "8371ffa493b61e81"
+    },
+    "account.telegram.workspaceLabel": {
+      "source": "7cf3581c68d38b46",
+      "output": "138d86dd7e86a855"
     },
     "account.tokens.allPages": {
       "source": "2146a029ad5e62ec",
@@ -209095,6 +211003,106 @@
     "changesets.workItem.writeModeLabel": {
       "source": "6e59791c23f67170",
       "output": "5511713aecd2c26b"
+    },
+    "channels.telegram.alreadyLinked": {
+      "source": "922bb6fe131a847d",
+      "output": "72f5045ec57b9783"
+    },
+    "channels.telegram.cancelled": {
+      "source": "f629eb18bf7f13a7",
+      "output": "807c3ab405a5f62b"
+    },
+    "channels.telegram.cancelledDropped": {
+      "source": "807fa62959989dc8",
+      "output": "01a14b902bc11b22"
+    },
+    "channels.telegram.codeRefused": {
+      "source": "09ac6762015c6576",
+      "output": "a6ab735960a8f677"
+    },
+    "channels.telegram.emptyAnswer": {
+      "source": "e664646c19ebf985",
+      "output": "1085e5b3f15f43dc"
+    },
+    "channels.telegram.forwardRefused": {
+      "source": "577924d948647c0d",
+      "output": "6965b193d05e7504"
+    },
+    "channels.telegram.help": {
+      "source": "e22f98f9e42dcd6f",
+      "output": "c7f8b3838e81ce78"
+    },
+    "channels.telegram.linked": {
+      "source": "35feb9e3b042bf97",
+      "output": "d07e644ec01aed4e"
+    },
+    "channels.telegram.mediaRefused": {
+      "source": "39c893eb924da1ff",
+      "output": "e7eb9ccb533f0ea4"
+    },
+    "channels.telegram.newConversation": {
+      "source": "c913412b45ffc5a5",
+      "output": "b271f89069cc5982"
+    },
+    "channels.telegram.noWorkspace": {
+      "source": "993a3db9cf458367",
+      "output": "c966ba6dcac79372"
+    },
+    "channels.telegram.noWorkspaceName": {
+      "source": "0e370a9362dc6a25",
+      "output": "622002f2047eeaab"
+    },
+    "channels.telegram.nothingToCancel": {
+      "source": "96620ff12ea047a9",
+      "output": "cabee6fb420e4131"
+    },
+    "channels.telegram.overflow": {
+      "source": "394dc7142562716a",
+      "output": "1814422f46cddc22"
+    },
+    "channels.telegram.postFailed": {
+      "source": "a4cfce2dd766e33a",
+      "output": "d9ea3a32b4621ae7"
+    },
+    "channels.telegram.questionOpen": {
+      "source": "2f8722bea4f61262",
+      "output": "4147b3fbea3c5a84"
+    },
+    "channels.telegram.queued": {
+      "source": "05ebe39e726e096c",
+      "output": "514e19ff05e6c057"
+    },
+    "channels.telegram.runFailed": {
+      "source": "32e44a01f5a8662e",
+      "output": "968a8ebe80097a86"
+    },
+    "channels.telegram.runTimedOut": {
+      "source": "29a36c20fa792a9d",
+      "output": "1ce38489ebc60476"
+    },
+    "channels.telegram.statusIdle": {
+      "source": "b9bbf787b9502e7b",
+      "output": "ccb6d47f876342d9"
+    },
+    "channels.telegram.statusLink": {
+      "source": "429d3183cab7cb38",
+      "output": "21da079927fd2f7e"
+    },
+    "channels.telegram.statusRunning": {
+      "source": "4bce26ca1ca852db",
+      "output": "8d45caa1155c5f3b"
+    },
+    "channels.telegram.statusWaiting": {
+      "source": "716e575343de33df",
+      "output": "ab14eb98b8bbe42d"
+    },
+    "channels.telegram.tooManyAttempts": {
+      "source": "d30d506c63d5f21e",
+      "output": "56453e87ebc4ef37"
+    },
+    "channels.telegram.unknownSender": {
+      "source": "b19b4e448a5c0227",
+      "output": "437becce1e372b2b"
     },
     "commands.clear.done": {
       "source": "b0757bcf575b14f1",
@@ -216340,6 +218348,26 @@
       "source": "4aa8b4c19a1eba12",
       "output": "b2ad0980e480460f"
     },
+    "errors.codes.channel_code_limit": {
+      "source": "d7e6514cda9e47fd",
+      "output": "6942174c07f0b560"
+    },
+    "errors.codes.channel_from_run": {
+      "source": "24b707be836321e8",
+      "output": "15b42b20a3075908"
+    },
+    "errors.codes.channel_not_linked": {
+      "source": "5361d3f0bb36647a",
+      "output": "d4bee8c0f0d0ea33"
+    },
+    "errors.codes.channel_unavailable": {
+      "source": "f373b8d60d9e7db8",
+      "output": "0db32697d4c906a2"
+    },
+    "errors.codes.channel_workspace_invalid": {
+      "source": "993cb53e78ff6346",
+      "output": "33bbe7eb9c494198"
+    },
     "errors.codes.collaboration_read_only": {
       "source": "cd057fa458c970c5",
       "output": "4042b59a94f8d4bf"
@@ -222340,6 +224368,34 @@
       "source": "070b28172149d010",
       "output": "4bcdc9d2d8bdeabb"
     },
+    "features.telegram-chat.details.p1": {
+      "source": "81bc31cb4af1b19f",
+      "output": "b2ff79577a519002"
+    },
+    "features.telegram-chat.details.p2": {
+      "source": "ac7ed06e33cc5239",
+      "output": "383b09635297dbbf"
+    },
+    "features.telegram-chat.details.p3": {
+      "source": "4fc7547fabb2e122",
+      "output": "7681cf4f1e25eb70"
+    },
+    "features.telegram-chat.details.p4": {
+      "source": "f20c166e94ac3107",
+      "output": "3b2b2b9cba30136c"
+    },
+    "features.telegram-chat.summary": {
+      "source": "aeb622e27de77eaa",
+      "output": "a719630aa70300c5"
+    },
+    "features.telegram-chat.title": {
+      "source": "5616dee83e52f61c",
+      "output": "9d8a18f7d7b53c45"
+    },
+    "features.telegram-chat.where": {
+      "source": "d3ee5c29d2d3a6d8",
+      "output": "89eb5a8ec0398c06"
+    },
     "features.texterkennung.details.p1": {
       "source": "ff38a10c8b426de8",
       "output": "a55571fb18514c84"
@@ -227323,6 +229379,14 @@
     "settings.dialog.sections.providers.label": {
       "source": "4841e547fcd48441",
       "output": "94faef448c97aaaa"
+    },
+    "settings.dialog.sections.telegram.intro": {
+      "source": "c96bfdec30254d7b",
+      "output": "dd59fa74278013e2"
+    },
+    "settings.dialog.sections.telegram.label": {
+      "source": "acdd1e734125f341",
+      "output": "acdd1e734125f341"
     },
     "settings.dialog.sections.tools.intro": {
       "source": "2c87954ec35125b3",
@@ -232475,6 +234539,14 @@
     "shell.paletteCommands.settingsSections.providers.label": {
       "source": "f15a4f674d28b8c8",
       "output": "a1ae6eca1b4d2383"
+    },
+    "shell.paletteCommands.settingsSections.telegram.keywords": {
+      "source": "59193365804b4efb",
+      "output": "c3e2c0e90f49f2e8"
+    },
+    "shell.paletteCommands.settingsSections.telegram.label": {
+      "source": "0e5fead5721b8ada",
+      "output": "93f81fbae0b0baba"
     },
     "shell.paletteCommands.settingsSections.tools.keywords": {
       "source": "0006d62d1d8bea82",

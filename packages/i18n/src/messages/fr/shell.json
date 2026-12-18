@@ -525,6 +525,10 @@
         "label": "Connecter ton propre calendrier",
         "keywords": "calendrier agenda caldav rendez-vous évènements mailbox.org nextcloud posteo icloud connecter connexion mot de passe mot de passe d’application synchronisation synchroniser sync rappel déconnecter"
       },
+      "telegram": {
+        "label": "Associer Telegram",
+        "keywords": "telegram bot messagerie chat mobile en déplacement message associer connecter lier jumelage code démarrer déconnecter hermes canal"
+      },
       "connections": {
         "label": "Ouvrir les connexions",
         "keywords": "connexion connecteur plugin intégration mcp jeton api clé claude chatgpt jeton d’accès oauth application déconnecter hermes codex configurer"

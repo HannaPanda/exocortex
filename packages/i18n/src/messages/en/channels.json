@@ -1,0 +1,29 @@
+{
+  "telegram": {
+    "unknownSender": "Hello! I am the Telegram access for eXocortex. To use me, open Settings in eXocortex, go to the Telegram section, generate a code there, and send it to me as /start CODE.",
+    "linked": "Linked. Just text me what you would like me to do; I will reply as soon as the run is finished. You can also find your conversation in the browser under Chats. /help shows what else I understand.",
+    "alreadyLinked": "This Telegram account is already linked. To link it again, disconnect it first in Settings under Telegram.",
+    "codeRefused": "This code is invalid or has expired. Generate a new one in Settings under Telegram.",
+    "tooManyAttempts": "Too many invalid codes. Please try again in an hour.",
+    "help": "Here is how to work with me:\n• Just write what I should do. I will answer as soon as the run is finished.\n• /status shows whether something is currently running.\n• /cancel cancels the running run.\n• /new starts a new conversation.\nYou can answer follow-up questions and approvals in the browser; I will send you the link there.",
+    "statusIdle": "Nothing is running right now. New messages go to the workspace “{workspace}”.",
+    "statusRunning": "I am currently working on your message, for {minutes, plural, one {one minute} other {# minutes}}. Workspace: “{workspace}”.",
+    "statusWaiting": "{count, plural, one {Another message is waiting} other {# more messages are waiting}} for the run to finish.",
+    "statusLink": "In the browser: {url}",
+    "noWorkspaceName": "none yet",
+    "cancelled": "Cancelled.",
+    "cancelledDropped": "{count, plural, one {I discarded one waiting message.} other {I discarded # waiting messages.}}",
+    "nothingToCancel": "Nothing is running right now that I could cancel.",
+    "newConversation": "All right, your next message will start a new conversation.",
+    "forwardRefused": "I do not accept forwarded messages yet. Please write in your own words what I should do.",
+    "mediaRefused": "So far I only understand text. Images, voice messages, and files will come later.",
+    "queued": "I am still working on your last message. This one is next; /cancel cancels the run.",
+    "noWorkspace": "Your account has no workspace where I can start a conversation.",
+    "postFailed": "That did not work; your message did not arrive. You can see more in the browser: {url}",
+    "runFailed": "The run did not finish. Check the browser to see what happened: {url}",
+    "runTimedOut": "The run took too long and was terminated. In the browser: {url}",
+    "questionOpen": "A question or approval is waiting for you. Answer it in the browser: {url}",
+    "emptyAnswer": "The run finished, but did not write a reply. In the browser: {url}",
+    "overflow": "The reply is even longer. Read the rest in the browser: {url}"
+  }
+}

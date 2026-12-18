@@ -1,0 +1,29 @@
+{
+  "telegram": {
+    "unknownSender": "Cześć! Jestem botem eXocortex na Telegramie. Aby ze mnie korzystać, otwórz ustawienia w eXocortex, przejdź do sekcji Telegram, wygeneruj tam kod i wyślij mi go jako /start KOD.",
+    "linked": "Połączono. Po prostu napisz mi, co mam zrobić; odpowiem, gdy tylko przetwarzanie się zakończy. Swoją rozmowę znajdziesz też w przeglądarce w sekcji Czaty. /help pokazuje inne polecenia.",
+    "alreadyLinked": "To konto Telegram jest już połączone. Aby połączyć je ponownie, najpierw odłącz je w ustawieniach w sekcji Telegram.",
+    "codeRefused": "Ten kod jest nieprawidłowy lub wygasł. Wygeneruj nowy w ustawieniach w sekcji Telegram.",
+    "tooManyAttempts": "Zbyt wiele nieudanych prób wprowadzenia kodu. Spróbuj ponownie za godzinę.",
+    "help": "Oto jak ze mną pracować:\n• Po prostu napisz, co mam zrobić. Odpowiem, gdy tylko przetwarzanie się zakończy.\n• /status pokazuje, czy coś jest teraz przetwarzane.\n• /cancel anuluje bieżące przetwarzanie.\n• /new rozpoczyna nową rozmowę.\nNa dodatkowe pytania i zatwierdzenia odpowiesz w przeglądarce – wyślę ci do niej link.",
+    "statusIdle": "Obecnie nic się nie przetwarza. Nowe wiadomości trafiają do obszaru roboczego „{workspace}”.",
+    "statusRunning": "Właśnie pracuję nad twoją wiadomością, od {minutes, plural, one {# minuty} few {# minut} many {# minut} other {# minuty}}. Obszar roboczy: „{workspace}”.",
+    "statusWaiting": "{count, plural, one {Jeszcze # wiadomość czeka} few {Jeszcze # wiadomości czekają} many {Jeszcze # wiadomości czeka} other {Jeszcze # wiadomości czeka}} na zakończenie przetwarzania.",
+    "statusLink": "W przeglądarce: {url}",
+    "noWorkspaceName": "jeszcze żaden",
+    "cancelled": "Anulowano.",
+    "cancelledDropped": "{count, plural, one {Odrzucono # oczekującą wiadomość.} few {Odrzucono # oczekujące wiadomości.} many {Odrzucono # oczekujących wiadomości.} other {Odrzucono # oczekującej wiadomości.}}",
+    "nothingToCancel": "Obecnie nic się nie przetwarza, więc nie ma czego anulować.",
+    "newConversation": "Dobrze, twoja następna wiadomość rozpocznie nową rozmowę.",
+    "forwardRefused": "Nie przyjmuję jeszcze przekazywanych wiadomości. Napisz własnymi słowami, co mam zrobić.",
+    "mediaRefused": "Na razie rozumiem tylko tekst. Zdjęcia, wiadomości głosowe i pliki będą obsługiwane później.",
+    "queued": "Wciąż pracuję nad twoją ostatnią wiadomością. Ta zostanie przetworzona zaraz po niej; /cancel anuluje przetwarzanie.",
+    "noWorkspace": "Twoje konto nie ma obszaru roboczego, w którym można rozpocząć rozmowę.",
+    "postFailed": "Coś poszło nie tak, twoja wiadomość nie dotarła. Więcej szczegółów w przeglądarce: {url}",
+    "runFailed": "Przetwarzanie nie powiodło się. W przeglądarce sprawdzisz przyczynę: {url}",
+    "runTimedOut": "Przetwarzanie trwało zbyt długo i zostało przerwane. W przeglądarce: {url}",
+    "questionOpen": "Czeka na ciebie pytanie lub zatwierdzenie. Odpowiedz w przeglądarce: {url}",
+    "emptyAnswer": "Przetwarzanie zakończone, ale nie wygenerowano żadnej odpowiedzi. W przeglądarce: {url}",
+    "overflow": "Odpowiedź jest dłuższa. Resztę przeczytasz w przeglądarce: {url}"
+  }
+}

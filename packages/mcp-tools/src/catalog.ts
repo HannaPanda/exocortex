@@ -13,6 +13,7 @@ import { ATTENTION_TOOLS } from './tools/attention.js';
 import { AUTOMATION_TOOLS } from './tools/automations.js';
 import { CALENDAR_ACCOUNT_TOOLS } from './tools/calendar-accounts.js';
 import { CHANGESET_TOOLS } from './tools/changesets.js';
+import { CHANNEL_TOOLS } from './tools/channels.js';
 import { chatChecklistTool } from './tools/chat-checklist.js';
 import { CHAT_QUESTION_TOOLS } from './tools/chat-questions.js';
 import { CHAT_TOOLS } from './tools/chats.js';
@@ -129,6 +130,7 @@ const CATALOGUED_TOOLS: readonly AnyToolDefinition[] = [
   ...MEMBER_MESSAGE_TOOLS,
   ...NOTIFICATION_TOOLS,
   ...CALENDAR_ACCOUNT_TOOLS,
+  ...CHANNEL_TOOLS,
   ...AI_CONNECTION_TOOLS,
   ...PREFERENCE_TOOLS,
   ...ACCOUNT_EXPORT_TOOLS,

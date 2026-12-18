@@ -440,7 +440,7 @@ const DOMAIN_SPECS: Readonly<Record<ToolDomain, DomainSpec>> = {
   },
   notifications: {
     label:
-      'Push-Geräte, Benachrichtigungen, die Sprache der Oberfläche, das Aussehen der Wissenskarte, die eigenen Favoriten und der Export der eigenen Daten.',
+      'Push-Geräte, Benachrichtigungen, die Telegram-Verknüpfung, die Sprache der Oberfläche, das Aussehen der Wissenskarte, die eigenen Favoriten und der Export der eigenen Daten.',
     keywords: [
       'benachricht',
       'push',
@@ -459,6 +459,7 @@ const DOMAIN_SPECS: Readonly<Record<ToolDomain, DomainSpec>> = {
       'meine daten',
       'dsgvo',
       'datenauskunft',
+      'telegram',
     ],
   },
   projects: {

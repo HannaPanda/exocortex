@@ -525,6 +525,10 @@
         "label": "Connect your calendar",
         "keywords": "calendar caldav events event appointments appointment mailbox.org nextcloud posteo icloud connect connection password app password sync synchronize synchronization reminder disconnect"
       },
+      "telegram": {
+        "label": "Link Telegram",
+        "keywords": "telegram bot messenger chat mobile on the go message link connect pair pairing code start disconnect hermes channel"
+      },
       "connections": {
         "label": "Open connections",
         "keywords": "connection connector plugin integration mcp token api key claude chatgpt access token oauth app disconnect hermes codex set up"

@@ -188,7 +188,12 @@
     "account_deletion_last_admin": "Dit is de laatste actieve beheerder van deze installatie. Maak eerst iemand anders beheerder.",
     "account_deletion_sole_owner": "Dit account is de enige eigenaar van een werkruimte waarin ook anderen lid zijn. Draag het eigenaarschap eerst over.",
     "account_deletion_pending": "Er is al een verwijdering gepland voor dit account. Trek deze in in plaats van het account opnieuw te activeren.",
-    "account_deletion_not_cancellable": "Deze verwijdering is al begonnen met het wissen van gegevens of is al voltooid. Je kunt dit niet meer ongedaan maken."
+    "account_deletion_not_cancellable": "Deze verwijdering is al begonnen met het wissen van gegevens of is al voltooid. Je kunt dit niet meer ongedaan maken.",
+    "channel_unavailable": "Op deze server is geen Telegram-bot geconfigureerd.",
+    "channel_from_run": "Je Telegram-koppeling wijzig je alleen zelf: in de browser of met je eigen token via MCP, nooit de ingebouwde AI.",
+    "channel_not_linked": "Er is nog geen Telegram-chat aan je account gekoppeld.",
+    "channel_code_limit": "Je hebt het afgelopen uur al veel codes gegenereerd. Probeer het later nog eens.",
+    "channel_workspace_invalid": "Gesprekken vanuit Telegram kunnen niet naar deze werkruimte gaan."
   },
   "boundary": {
     "pageTitle": "Deze pagina kon niet worden geladen",

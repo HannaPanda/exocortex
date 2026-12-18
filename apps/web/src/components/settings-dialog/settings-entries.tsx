@@ -17,6 +17,7 @@ import { DataExportSettings } from '@/components/settings/data-export-settings';
 import { EditorSettings } from '@/components/settings/editor-settings';
 import { LanguageSettings } from '@/components/settings/language-settings';
 import { NotificationSettings } from '@/components/settings/notification-settings';
+import { TelegramSettings } from '@/components/settings/telegram-settings';
 import {
   WorkspaceAiSettings,
   WorkspaceGeneralSettings,
@@ -62,6 +63,7 @@ const RENDER: Record<SettingsSectionId, (workspace: WorkspaceDetail | null) => R
   providers: () => <AiProviderSettings />,
   notifications: () => <NotificationSettings />,
   calendars: () => <CalendarSettings />,
+  telegram: () => <TelegramSettings />,
   connections: () => <ConnectionSettings />,
   data: () => (
     <div className="flex flex-col gap-10">

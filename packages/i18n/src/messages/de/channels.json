@@ -1,0 +1,29 @@
+{
+  "telegram": {
+    "unknownSender": "Hallo! Ich bin der Telegram-Zugang zu eXocortex. Um mich zu nutzen, öffne in eXocortex die Einstellungen, Bereich Telegram, erzeuge dort einen Code und schick ihn mir als /start CODE.",
+    "linked": "Verknüpft. Schreib mir einfach, was ich tun soll; ich antworte, sobald der Lauf fertig ist. Deine Unterhaltung findest du auch im Browser unter Chats. /help zeigt, was ich sonst verstehe.",
+    "alreadyLinked": "Dieser Telegram-Account ist schon verknüpft. Um ihn neu zu verknüpfen, trenne ihn zuerst in den Einstellungen unter Telegram.",
+    "codeRefused": "Dieser Code passt nicht oder ist abgelaufen. Erzeuge in den Einstellungen unter Telegram einen neuen.",
+    "tooManyAttempts": "Zu viele Codes, die nicht gepasst haben. Versuch es in einer Stunde noch einmal.",
+    "help": "So arbeitest du mit mir:\n• Schreib einfach, was ich tun soll. Ich antworte, sobald der Lauf fertig ist.\n• /status zeigt, ob gerade etwas läuft.\n• /cancel bricht den laufenden Lauf ab.\n• /new beginnt eine neue Unterhaltung.\nRückfragen und Freigaben beantwortest du im Browser, ich schicke dir den Link dorthin.",
+    "statusIdle": "Gerade läuft nichts. Neue Nachrichten gehen in den Arbeitsbereich „{workspace}“.",
+    "statusRunning": "Ich arbeite gerade an deiner Nachricht, seit {minutes, plural, one {einer Minute} other {# Minuten}}. Arbeitsbereich: „{workspace}“.",
+    "statusWaiting": "{count, plural, one {Eine weitere Nachricht wartet} other {# weitere Nachrichten warten}} darauf, dass der Lauf fertig wird.",
+    "statusLink": "Im Browser: {url}",
+    "noWorkspaceName": "noch keiner",
+    "cancelled": "Abgebrochen.",
+    "cancelledDropped": "{count, plural, one {Eine wartende Nachricht habe ich verworfen.} other {# wartende Nachrichten habe ich verworfen.}}",
+    "nothingToCancel": "Gerade läuft nichts, das ich abbrechen könnte.",
+    "newConversation": "Gut, deine nächste Nachricht beginnt eine neue Unterhaltung.",
+    "forwardRefused": "Weitergeleitete Nachrichten nehme ich noch nicht an. Schreib mir in eigenen Worten, was ich tun soll.",
+    "mediaRefused": "Bisher verstehe ich nur Text. Bilder, Sprachnachrichten und Dateien kommen später.",
+    "queued": "Ich arbeite noch an deiner letzten Nachricht. Diese kommt danach dran; /cancel bricht den Lauf ab.",
+    "noWorkspace": "Dein Konto hat keinen Arbeitsbereich, in dem ich eine Unterhaltung beginnen kann.",
+    "postFailed": "Das hat nicht geklappt, deine Nachricht ist nicht angekommen. Im Browser siehst du mehr: {url}",
+    "runFailed": "Der Lauf ist nicht fertig geworden. Im Browser siehst du, woran es lag: {url}",
+    "runTimedOut": "Der Lauf hat zu lange gedauert und wurde beendet. Im Browser: {url}",
+    "questionOpen": "Es wartet eine Rückfrage oder Freigabe auf dich. Beantworte sie im Browser: {url}",
+    "emptyAnswer": "Der Lauf ist fertig, hat aber keine Antwort geschrieben. Im Browser: {url}",
+    "overflow": "Die Antwort ist noch länger. Den Rest liest du im Browser: {url}"
+  }
+}

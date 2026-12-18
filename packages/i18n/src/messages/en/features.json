@@ -2147,5 +2147,16 @@
       "p6": "If the run previously read a webpage, a file, or another untrusted source, a second check inspects the change before each write in the approval: a separate, small model call without tools that only asks whether the change fulfills the task and does not follow untrusted instructions. It only writes if there is a clear yes. In case of doubt, an error, or no answer, the change becomes a suggestion that you accept or reject using the approval card, and the run continues. The setting “Second check during autonomous writing” controls this: have it checked (default), always suggest, or write without a check; a workspace can only make it stricter. In the Run Inspector, you can see what the check decided for each change."
     },
     "where": "On a work item page under “AI settings” at “Autonomous writing”."
+  },
+  "telegram-chat": {
+    "title": "Chat with the AI via Telegram",
+    "summary": "Link your private Telegram chat to your account, then tell the eXocortex bot what to do and get the reply in Telegram, even without a browser open. Every message is a regular conversation with the built-in AI.",
+    "details": {
+      "p1": "Under Settings → Telegram, generate a one-time code and send it to the bot in a private chat as /start CODE, most easily via “Open in Telegram”. The code is valid for ten minutes and only once; after that, your Telegram account is linked to your account. The bot does not accept groups or channels, and anyone who is not linked only receives instructions on how to link.",
+      "p2": "What you write ends up as a message in a conversation in the workspace of your choice and starts a regular run of the built-in AI, with exactly the same permissions and limits it has in the browser. The conversation appears in the browser under Chats and can be continued there. If you write while a run is still working, your message will be queued next; /status shows what is currently running, /cancel cancels, and /new starts a new conversation.",
+      "p3": "The answer arrives as plain text, with long replies split across multiple messages. You answer follow-up questions and approvals in the browser; the bot just sends you the link. It does not accept images, voice messages, or forwarded messages yet. Telegram is a third-party service, and replies pass through there in plain text.",
+      "p4": "“Disconnect” unlinks immediately: the bot will no longer accept anything from the chat nor send anything there. Agents read the link status with exo_telegram_status; generating codes, choosing workspaces, and disconnecting can be done via MCP with exo_telegram_pairing_code, exo_telegram_workspace_set, and exo_telegram_unlink, but never via the built-in AI."
+    },
+    "where": "Settings, Telegram. That is where you generate the code, choose the workspace, and disconnect the link."
   }
 }

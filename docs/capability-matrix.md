@@ -20,7 +20,7 @@ counts for nothing here, and the gate goes red until it is rendered or
 deleted. It used to count, which is how a project build history and two
 reorder routes shipped with no way to them in the browser.
 
-386 routes are reachable from at least one client; 231 from all three.
+390 routes are reachable from at least one client; 231 from all three.
 
 | Route | UI | AI | MCP | Tools |
 | --- | :-: | :-: | :-: | --- |
@@ -48,6 +48,7 @@ reorder routes shipped with no way to them in the browser.
 | `DELETE /api/me/ai-connections/:x` | ✓ | ✓ | ✓ | `exo_ai_connection_delete` |
 | `DELETE /api/me/api-tokens/:x` | ✓ | · | · | — |
 | `DELETE /api/me/calendars/:x` | ✓ | ✓ | ✓ | `exo_calendar_account_disconnect` |
+| `DELETE /api/me/channels/telegram` | · | · | ✓ | `exo_telegram_unlink` |
 | `DELETE /api/me/connections/:x` | ✓ | · | · | — |
 | `DELETE /api/me/favorites/:x` | ✓ | ✓ | ✓ | `exo_favorite_remove` |
 | `DELETE /api/me/knowledge-map-appearance` | · | ✓ | ✓ | `exo_knowledge_map_appearance_set` |
@@ -136,6 +137,7 @@ reorder routes shipped with no way to them in the browser.
 | `GET /api/me/ai-usage` | ✓ | ✓ | ✓ | `exo_ai_usage_mine` |
 | `GET /api/me/api-tokens` | ✓ | · | · | — |
 | `GET /api/me/calendars` | ✓ | ✓ | ✓ | `exo_calendar_accounts` |
+| `GET /api/me/channels/telegram` | · | ✓ | ✓ | `exo_telegram_status` |
 | `GET /api/me/connections` | ✓ | · | · | — |
 | `GET /api/me/data-exports` | ✓ | ✓ | ✓ | `exo_account_export_list` |
 | `GET /api/me/data-exports/:x` | · | ✓ | ✓ | `exo_account_export_get` |
@@ -238,6 +240,7 @@ reorder routes shipped with no way to them in the browser.
 | `PATCH /api/me/ai-connections/routes/:x` | ✓ | ✓ | ✓ | `exo_ai_connection_route_set` |
 | `PATCH /api/me/ai-privacy` | ✓ | · | ✓ | `exo_ai_privacy_set` |
 | `PATCH /api/me/calendars/:x` | ✓ | · | ✓ | `exo_calendar_account_update` |
+| `PATCH /api/me/channels/telegram` | · | · | ✓ | `exo_telegram_workspace_set` |
 | `PATCH /api/me/knowledge-map-appearance` | · | ✓ | ✓ | `exo_knowledge_map_appearance_set` |
 | `PATCH /api/me/notification-preferences` | ✓ | ✓ | ✓ | `exo_notification_preference_set` |
 | `PATCH /api/me/preferences` | ✓ | ✓ | ✓ | `exo_me_preferences_set` |
@@ -338,6 +341,7 @@ reorder routes shipped with no way to them in the browser.
 | `POST /api/me/calendars` | ✓ | · | ✓ | `exo_calendar_account_connect` |
 | `POST /api/me/calendars/:x/sync` | ✓ | ✓ | ✓ | `exo_calendar_account_sync` |
 | `POST /api/me/calendars/test` | ✓ | · | ✓ | `exo_calendar_account_test` |
+| `POST /api/me/channels/telegram/pairing-code` | · | · | ✓ | `exo_telegram_pairing_code` |
 | `POST /api/me/data-exports` | ✓ | ✓ | ✓ | `exo_account_export_start` |
 | `POST /api/me/favorites/:x` | ✓ | ✓ | ✓ | `exo_favorite_add` |
 | `POST /api/me/favorites/:x/reorder` | ✓ | ✓ | ✓ | `exo_favorite_reorder` |
@@ -552,6 +556,9 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 - `exo_member_message_send` — mcp: A message to another member (issue #394, ADR-117) lands on somebody else's phone and cannot be taken back. The built-in AI reads pages other people wrote, and ADR-030 locks its writes only after it read fenced foreign text, not after a shared page somebody else wrote; one sentence on such a page could make it write to a third person without the person chatting ever seeing the words. A person sends from the browser, an agent with the person's own token over MCP; the built-in AI can list who may be written to and draft the words.
 - `exo_page_delete` — mcp: The one operation no snapshot brings back. The built-in AI's loop has no confirmation gate -- it is governed by `ai.mutatingToolsEnabled`, one decision for every write there is -- so this stays with the surfaces that ask twice (`packages/mcp-tools/src/confirm.ts`).
 - `exo_search_answer` — mcp: The search area's short AI answer (issue #298) asks a model to read passages and answer. A run of the built-in AI is that model already: it reads the same passages through exo_context_compile, and a second model call would pay twice for the same reading.
+- `exo_telegram_pairing_code` — mcp: A messenger link (issue #211, ADR-134) decides which outside chat may start runs as the person and receive their answers. A run of the built-in AI reads text other people wrote, and one sentence on such a page must not be able to make a code, move the person's Telegram conversations to another workspace or cut the link behind their back; the API refuses these routes from a run's service token as well (`channel_from_run`). A person does it in the browser or with their own token over MCP; reading the link (`exo_telegram_status`) is on both surfaces.
+- `exo_telegram_unlink` — mcp: A messenger link (issue #211, ADR-134) decides which outside chat may start runs as the person and receive their answers. A run of the built-in AI reads text other people wrote, and one sentence on such a page must not be able to make a code, move the person's Telegram conversations to another workspace or cut the link behind their back; the API refuses these routes from a run's service token as well (`channel_from_run`). A person does it in the browser or with their own token over MCP; reading the link (`exo_telegram_status`) is on both surfaces.
+- `exo_telegram_workspace_set` — mcp: A messenger link (issue #211, ADR-134) decides which outside chat may start runs as the person and receive their answers. A run of the built-in AI reads text other people wrote, and one sentence on such a page must not be able to make a code, move the person's Telegram conversations to another workspace or cut the link behind their back; the API refuses these routes from a run's service token as well (`channel_from_run`). A person does it in the browser or with their own token over MCP; reading the link (`exo_telegram_status`) is on both surfaces.
 - `exo_tool_execute` — mcp: The spike's single dispatcher (issue #256), kept callable but unlisted for ChatGPT connectors that cached their tool list before issue #265; it is `exo_tool_write` under its old name, with the same checks. Same reason as the pair: nothing to reach indirectly on any other surface.
 - `exo_tool_read` — mcp: Runs a reading tool `exo_tool_search` found, through the connection's own dispatcher, and only what passes the criteria of `packages/mcp-tools/src/compact-executable.ts` (issue #265). Same reason as the search: a surface that lists everything has nothing to reach indirectly, and the built-in loop calls an opened tool directly. It reaches no route of its own; every call is the target tool's.
 - `exo_tool_search` — mcp: Finds tools the connection was not listed (issue #256). Only `/api/mcp/compact` is listed less than its surface, because ChatGPT refuses the whole catalogue; the full MCP endpoint and stdio list everything and have nothing to find, and the built-in loop opens a missing domain with `exo_toolbox`. It reaches no route and is built per connection, never put in the catalogue.
@@ -564,4 +571,4 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 
 ---
 
-Counted against 62 documented route exemptions.
+Counted against 63 documented route exemptions.
