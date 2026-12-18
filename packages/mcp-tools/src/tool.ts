@@ -301,18 +301,31 @@ function withoutLookaroundPatterns(schema: unknown): unknown {
 }
 
 /**
+ * MCP requires `inputSchema.type` to be "object". A union of object schemas
+ * converts to a bare `anyOf`, which strict clients (Hermes validates with
+ * pydantic) reject, and with it every other tool of the server.
+ */
+function withObjectType(schema: unknown): unknown {
+  if (schema === null || typeof schema !== 'object' || Array.isArray(schema)) return schema;
+  if ('type' in schema) return schema;
+  return { type: 'object', ...schema };
+}
+
+/**
  * Erases the input type while keeping validation. `run` parses `rawInput` with
  * the tool's own schema before calling `execute`, so an unvalidated value can
  * never reach a tool body — this is the one place a cast happens, and it is
  * guarded by the parse immediately above it.
  */
 export function defineTool<TInput>(definition: ToolDefinition<TInput>): AnyToolDefinition {
-  const jsonSchema = withoutLookaroundPatterns(
-    z.toJSONSchema(definition.inputSchema, {
-      target: 'draft-2020-12',
-      io: 'input',
-      unrepresentable: 'any',
-    }),
+  const jsonSchema = withObjectType(
+    withoutLookaroundPatterns(
+      z.toJSONSchema(definition.inputSchema, {
+        target: 'draft-2020-12',
+        io: 'input',
+        unrepresentable: 'any',
+      }),
+    ),
   );
 
   return {
