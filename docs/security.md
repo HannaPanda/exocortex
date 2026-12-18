@@ -295,11 +295,25 @@ token — a CI log, a chat message, a stolen laptop — is a full account takeov
 
 Three cumulative scopes, stored in `ApiToken.scopes`:
 
-| Scope   | May do                                               |
-| ------- | ---------------------------------------------------- |
-| `read`  | safe requests, and a `POST` marked `@ReadsOnly()`    |
-| `write` | additionally create, change and delete content       |
-| `admin` | additionally `/api/admin/*` and `/api/me/api-tokens` |
+| Scope    | May do                                                    |
+| -------- | --------------------------------------------------------- |
+| `read`   | safe requests, and a `POST` marked `@ReadsOnly()`         |
+| `write`  | additionally create, change and delete content            |
+| `admin`  | additionally `/api/admin/*` and `/api/me/api-tokens`      |
+| `notify` | `POST /api/me/notify` and nothing else (not in that line) |
+
+- **`notify` stands outside the line** (issue #211, ADR-135 addendum). It is
+  the token a script on a server holds to tell its owner something: it
+  satisfies the request class `notify`, which is `POST /api/me/notify` matched
+  on its whole path, and nothing else, not a read, not a declared read, not
+  MCP (the door asks for `read`). Of the ranked scopes only `write` and
+  `admin` reach the route. The route names no recipient: a message goes to
+  the token's own owner, on what they switched on for `AGENT` (devices, the
+  linked Telegram chat), at most 30 an hour per credential and 60 per person
+  (`self_notice` receipts under an advisory lock). Its text reaches Telegram
+  escaped, never as markup, and a link must stay inside the installation. A
+  page-confined token may send too, because the message reads and writes no
+  page; it still may not link a chat (`channel_confined`).
 
 - `TokenScopeGuard` enforces them, running after `SessionGuard` (which resolves
   the credential and its scopes) and before `AdminGuard` (which checks the
@@ -618,10 +632,14 @@ person, so the link is treated like a credential:
   attention item, an admin's role) is read again when it is sent. A run's
   token cannot switch a `TELEGRAM` pair (`channel_from_run`), and there is
   still no tool that names a chat.
-- **Host alerts.** `host-alert.mjs` runs outside the units, reads the
-  database address from `.env` inside its process and never sees the bot
-  token; a row is claimed by the worker or by the script's fallback, never
-  both.
+- **Messages to oneself.** `POST /api/me/notify` is the one way a tool
+  outside the deployment reaches a chat, and only its own owner's: the
+  delivery names the person and the chat is read from their link when it is
+  sent. This host's CI and backup alerts use it with a `notify`-only token
+  (`EXOCORTEX_HOST_NOTIFY_TOKEN`, from Infisical) that `deploy/notify-lib.sh`
+  reads inside its own process and hands to curl on stdin, never on a command
+  line. The `host_alert` table of slice B, which let a script write into the
+  database, is gone (ADR-135 addendum).
 
 ## The MCP endpoint and its OAuth server
 

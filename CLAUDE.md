@@ -1234,7 +1234,8 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   it changes no content (a paid model call, web research, a calendar sign-in)
   says `@CountsAsWrite(reason)`. `check-mcp-catalog.mjs` demands one of the
   two on every POST a reading tool calls, and refuses a read mark on a route
-  a writing tool calls.
+  a writing tool calls. `POST /api/me/notify` is a class of its own
+  (`notify`), reached by the scope `notify` alone or by `write`/`admin`.
 - ADR-121 (on ADR-118): a granted subtree is read from the tree at every
   write. A person at the browser grants pages and up to five roots on a work
   item; under a root a proposing run may change text and create ordinary
@@ -1438,13 +1439,17 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
 - ADR-135: a messenger notice names its subject and is built when it is
   sent. `TELEGRAM` is a `NotificationChannel` stored on the account; pairs
   exist only where something sends them, off except `ATTENTION` (a question
-  for exactly one person) and `HOST_ALERT` (admins, replacing Hermes' line).
+  for exactly one person) and `AGENT` (a message one's own credential sends).
   `telegramNoticeRecipients` asks link, unlocked account and pair before a
   `channel_delivery` row is written; `notice_run` and `notice_attention` read
   their subject again when sent, and a notice is a title and a link, never
   a page. Reminders fan out through `remindVia` (push and Telegram, one
-  occasion). A host script writes a `host_alert` that the worker or the
-  script's Hermes fallback claims, never both. Answers go as Telegram HTML
+  occasion). `POST /api/me/notify` is a message to the credential's own
+  owner on what they chose for `AGENT` (push, Telegram), counted per
+  channel, 30 an hour per credential; the token scope `notify` reaches that
+  route and nothing else (REST only). This host's CI and backup alerts are
+  clients of it (`deploy/notify-lib.sh`, Hermes as fallback); the product
+  knows no host (addendum). Answers go as Telegram HTML
   built from Markdown, well nested by construction, split with tags closed
   and reopened, resent once as plain text on a parse refusal; "typing" is a
   chain of claimed beats on `channel-inbound`, capped at 30 minutes. A run

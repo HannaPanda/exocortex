@@ -155,3 +155,75 @@ host-alert.mjs` runs as the script's own user, reads `DATABASE_URL` inside
 - Phase C (voice, pictures and files, approving in Telegram, several
   threads, groups) extends this contract: an approval button would be a new,
   authorised, replay-protected step, not a notice with a button on it.
+
+## Addendum (2026-12-18): host alerts are a client of a general route
+
+Decision 5 built the host this deployment runs on into the product: a
+`host_alert` table with three fixed sources (`ci_red`, `ci_green`,
+`backup_failed`), an occasion `HOST_ALERT` in the catalogue, a part of the
+`notify-operations` sweep and a script that wrote into the database from
+outside the units. None of that is any use to somebody else who hosts
+eXocortex: their CI and their backups are not this server's. What they can
+use is the general thing underneath: a tool outside the deployment telling a
+person something, with that person's permission. So that is what exists now,
+and this host's alerts are one client of it.
+
+1. **`POST /api/me/notify`, a message to oneself.** A title (120
+   characters), a text (2,000), an optional link inside this installation and
+   an optional push tag. The recipient is always the credential's own
+   account; no field names a person, a device or a chat. It reaches what the
+   person switched on for `AGENT`: every device that hears it and, new, the
+   linked Telegram chat (`AGENT`/`TELEGRAM`, **on by default**: nothing sends
+   it but a credential the person issued themselves or an agent acting for
+   them, and somebody who points a script at their own chat wanted it there).
+   The answer counts per channel (`channels.PUSH`, `channels.TELEGRAM`,
+   `total`), so a script that hears zero knows nobody listens and can fall
+   back. Receipts in `self_notice` (never the words) hold each credential to
+   30 messages an hour and the person to 60 in all, under an advisory lock.
+   The Telegram half is a `channel_delivery` of kind `notice_self` holding the
+   words as JSON; the worker escapes them when it sends, so nothing a script
+   writes is read as markup, and drops them once they are out, or after a day.
+
+2. **A token scope `notify`.** It stands beside the four ranked scopes, not
+   in their line: it satisfies the `notify` request class, which is exactly
+   that one route, and nothing else, not even a read or a declared read.
+   `write` and `admin` reach the route as well, as they reached
+   `exo_push_send` before; `read` and `propose` do not. The MCP door refuses
+   it like any token without `read`: it is REST only, because a script that
+   wants to say one sentence does not speak MCP, and listing even one tool
+   would tell the token what the deployment can do. A page-confined token may
+   send too: the message reads and writes no page and reaches the token's own
+   owner, who opens any link in it with their own rights (linking a chat stays
+   refused to it, ADR-134).
+
+3. **`exo_push_send` kept its name** and now calls the new route, so it
+   reaches Telegram as well. Agents and their notes call it by that name, and
+   a renamed tool is a missing one for every client that kept the old list.
+   `POST /api/me/push/send` stays as the settings page's push test.
+
+4. **Gone from the product:** the `host_alert` table, the occasion
+   `HOST_ALERT` (the enum is rebuilt without it; its stored preferences go),
+   the claim in `notify-operations`, `packages/database/scripts/host-alert.mjs`
+   and its words in every language. The admins' operational notices
+   (`EXTRACTION`, `SUBSCRIPTION_FALLBACK`, `MODEL_NOT_COVERED`,
+   `MODEL_UNAVAILABLE`, `MEMORY_JOB`) stay: every installation has a PDF
+   engine, models and a memory.
+
+5. **This host's alerts are an external client.** `deploy/ci-status.sh
+--alert` and, for the first time, `deploy/backup-alert.sh` send through
+   `deploy/notify-lib.sh`: curl over loopback with a `notify`-only token of
+   the person who should hear it (`EXOCORTEX_HOST_NOTIFY_TOKEN` in `.env`,
+   managed in Infisical), handed to curl on stdin so it is never on a command
+   line or in a journal. When eXocortex does not answer, refuses, or answers
+   zero deliveries, the script sends through Hermes as before. That replaces
+   the claim of decision 5 with a simpler promise: eXocortex is asked first
+   and Hermes is the fallback, at the price that a message eXocortex accepted
+   and then could not deliver (a worker down for a day) is not repeated over
+   Hermes. A failed backup with a failing database fails the first path fast,
+   which is why the backup alert could move now.
+
+Consequences: an alert reaches its token owner rather than every admin, on
+push as well as Telegram, and is switched off with "Nachrichten von Agenten".
+Anybody hosting eXocortex connects their own tool in three steps: a token with
+"Nur Nachrichten an mich", link a Telegram chat or register a device, and a
+POST with a title and a text.

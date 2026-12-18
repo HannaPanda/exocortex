@@ -55,3 +55,13 @@ carries both marks or marks a `GET`.
   proposing run, as before.
 - `ai.mutatingToolsEnabled` and the tool switch decide by the tool's own
   `mutating` flag and are untouched.
+
+## Addendum (2026-12-18, issue #211): a class that is neither read nor write
+
+`POST /api/me/notify`, a message to the credential's own owner, has a request
+class of its own, `notify`, matched on the whole path. A declaration cannot
+reach it and it lowers nothing else. The token scope of the same name stands
+outside the line `read` < `propose` < `write` < `admin`: it satisfies only
+this class, and of the line only `write` and `admin` satisfy it (ADR-135,
+addendum). A run held to `read_only` or `propose` is refused it, as it was
+refused `exo_push_send` before.

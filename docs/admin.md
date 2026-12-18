@@ -767,8 +767,11 @@ Long-lived bearer credentials for external clients (the MCP server, scripts,
 cron jobs). A token carries **at most its user's permissions** — never more —
 because `TokenOrSessionGuard` resolves it into the same `VerifiedSession` a
 cookie produces (ADR/decision D1). It can carry less: `ApiToken.scopes`
-(`read` / `write` / `admin`, cumulative) is enforced by `TokenScopeGuard`, and
-an empty array grants **nothing**.
+(`read` / `propose` / `write` / `admin`, cumulative) is enforced by
+`TokenScopeGuard`, and an empty array grants **nothing**. `notify` stands
+apart (issue #211): a token with only that scope reaches `POST /api/me/notify`,
+a message to its owner, and nothing else; it is what a script on a server
+holds (`docs/notifications.md`).
 
 ```bash
 pnpm --filter @exocortex/api token:create -- \

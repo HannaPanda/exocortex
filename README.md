@@ -462,6 +462,12 @@ architecture decision behind it, so the details are one search away.
   while a run works waits for it, `/status`, `/cancel` and `/new` steer it,
   and questions and approvals link to the browser. Text only: forwards,
   pictures, voice notes and groups are refused
+- Telegram as a notification channel (ADR-135): a question waiting for you,
+  and on request finished chats, reminders and the admins' operational
+  notices, each a title and a link, chosen per occasion
+- a message to yourself from an agent or a script (`POST /api/me/notify`,
+  `exo_push_send`): your devices and your linked chat, with a token scope
+  `notify` that reaches nothing else
 - rendering Markdown to PDF through Pandoc and xelatex in a container
   (ADR-026), and LaTeX projects compiled with `latexmk` (ADR-027), imported and
   exported as a `.zip`, with the result drawn by pdf.js so that SyncTeX works
@@ -474,7 +480,8 @@ architecture decision behind it, so the details are one search away.
   deployment-wide keys a workspace may override (ADR-023)
 - a daily count of every tool call on the built-in AI, MCP over HTTP and MCP
   over stdio, by outcome, with the tools nobody calls (ADR-125)
-- API tokens with read/write/admin scopes, OAuth for remote MCP clients
+- API tokens with read/propose/write/admin scopes and a `notify`-only scope
+  for scripts that message their owner, OAuth for remote MCP clients
   (ADR-018), and an agent journal that records what an agent changed (ADR-022)
 - all three halves of MCP on both transports: tools, resources and prompts a
   person attaches, and subscriptions that notify a client when an attached page
@@ -730,9 +737,9 @@ Deliberately absent, while the architecture leaves room for each:
   bearer token or a named header (ADR-086, issue #196)
 - Jev acting on a search or a memory capture. Both are measured in shadow
   mode only, until real records say whether it is worth it (ADR-127)
-- Telegram as a notification channel (calendar reminders, alerts, a choice
-  per occasion) and approvals over Telegram: a linked chat receives the
-  answers to what it asked and nothing else (ADR-134)
+- approvals, voice notes, pictures and files over Telegram (phase C of
+  issue #211): a question or an approval is announced there and answered in
+  the browser (ADR-134, ADR-135)
 - legal values for the retention periods: the mechanism is there, every
   period defaults to "keep for ever" until the deployment's owner decides
   (issue #150)

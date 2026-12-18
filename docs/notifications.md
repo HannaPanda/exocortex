@@ -17,7 +17,7 @@ notice that names its subject and is built when it is sent.
 
 An **occasion** is what happened: `SHARE`, `COMMENT`, `CALENDAR`, `AGENT`,
 `FAILURE`, `AI_RUN`, `EXTRACTION`, `SUBSCRIPTION_FALLBACK`, `MODEL_NOT_COVERED`,
-`MODEL_UNAVAILABLE`, `MEMORY_JOB`, `MEMBER_MESSAGE`, `ATTENTION`, `HOST_ALERT`. A
+`MODEL_UNAVAILABLE`, `MEMORY_JOB`, `MEMBER_MESSAGE`, `ATTENTION`. A
 **channel** is how it travels: `PUSH`, `EMAIL` or `TELEGRAM`. They are separate on purpose.
 Before issue #105 they were not — push knew three kinds on a device, mail knew
 six template names, and the same event was called different things on each
@@ -50,7 +50,7 @@ requester's language (ADR-062).
 | `MEMORY_JOB`                                                                                                        | `PUSH`     | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the device       |
 | `MEMBER_MESSAGE`                                                                                                    | `PUSH`     | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the device       |
 | `ATTENTION`                                                                                                         | `TELEGRAM` | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the account      |
-| `HOST_ALERT`                                                                                                        | `TELEGRAM` | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the account      |
+| `AGENT`                                                                                                             | `TELEGRAM` | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the account      |
 | `CALENDAR`, `AI_RUN`, `EXTRACTION`, `SUBSCRIPTION_FALLBACK`, `MODEL_NOT_COVERED`, `MODEL_UNAVAILABLE`, `MEMORY_JOB` | `TELEGRAM` | `OFF`/`IMMEDIATE`                | `OFF`       | the account      |
 
 **Telegram** (issue #211, ADR-135) is off for everything except two
@@ -58,10 +58,10 @@ occasions. `ATTENTION` is a question or an approval waiting for exactly one
 person (`recipientId` set), announced by the minute sweep
 `notify-channel-attention` with its title and a link; a question for a whole
 workspace is not, and neither is one raised by a run that was asked over
-Telegram, whose answer already says so. `HOST_ALERT` is the host's own scripts
-reporting the CI on master (and later a failed backup), admins only; it
-replaces a Telegram line the admins had through Hermes, which is why it starts
-on. The others repeat what push already says and stay off until asked for:
+Telegram, whose answer already says so. `AGENT` is a message somebody's own
+credential sends them on purpose (`POST /api/me/notify`, below); it starts on
+because nothing sends it but a token the person issued or an agent acting for
+them. The others repeat what push already says and stay off until asked for:
 `AI_RUN` (the chat's name and a link, never the answer, and never for a run
 asked over Telegram), `CALENDAR` (title, time and place of the appointment)
 and the admins' operational notices through `notifyAdmins`. A notice is a
@@ -160,6 +160,37 @@ a rolling hour: 10 per pair, 30 per sender, 30 per recipient
 (`MEMBER_MESSAGE_LIMITS`), beyond which the answer is `rate_limited`. Sending
 is MCP and browser only, the built-in AI may list recipients but not send
 (`SURFACE_EXEMPT`).
+
+`AGENT` is a message to oneself (issues #30 and #211, ADR-048, ADR-135
+addendum): `POST /api/me/notify` with a title (120 characters), a text (2,000;
+a push carries the first 500), an optional link inside the installation and
+an optional push tag. The recipient is the credential's own account and no
+field names anybody else. It goes to every device listing `AGENT` and, while
+`AGENT`/`TELEGRAM` is on (the default), to the linked chat as a
+`channel_delivery` of kind `notice_self`, whose words the worker escapes when
+it sends and drops after a day. The answer counts per channel
+(`channels.PUSH`, `channels.TELEGRAM`, `total`): zero means nobody listens.
+Receipts in `self_notice` (no text) allow 30 an hour per credential and 60
+per person (`SELF_NOTICE_LIMITS`), beyond which the answer is `rate_limited`.
+`exo_push_send` calls it, and so does any script holding a token with the
+scope `notify`, which reaches this route and nothing else. The settings
+page's test button still uses `POST /api/me/push/send`, push only.
+
+Connecting an outside tool, on any deployment:
+
+1. Einstellungen → Verbindungen → new token with "Nur Nachrichten an mich"
+   (scope `notify`).
+2. Link a Telegram chat (Einstellungen → Telegram) or register a device, and
+   leave "Nachrichten von Agenten" on.
+3. `POST /api/me/notify` with `Authorization: Bearer <token>` and
+   `{"title": "…", "body": "…"}`; fall back to something else when `total`
+   is 0 or the call fails. Keep the token off command lines:
+   `printf 'header = "Authorization: Bearer %s"\n' "$TOKEN" | curl --config - …`
+   as `deploy/notify-lib.sh` does.
+
+This host's own CI watch and backup alert are such a tool
+(`deploy/notify-lib.sh`, `deploy/README.md`); nothing in the product knows
+about them.
 
 **The mail an automation sends is not in this table, on purpose** (issue #104,
 ADR-054). Everything here is an occasion somebody is _told_ about, where a
@@ -279,6 +310,7 @@ list already carries it.
 | an agent, account-wide | `exo_notification_preferences`, `exo_notification_preference_set`                         |
 | an agent, per device   | `exo_push_devices`, `exo_push_device_update`                                              |
 | a member, to another   | `exo_member_message_recipients`, `exo_member_message_send`, `/api/me/messages/*`          |
+| anything, to oneself   | `exo_push_send`, `POST /api/me/notify` (a `notify` token is enough)                       |
 | the API                | `GET`/`PUT /api/me/notification-preferences`, `GET`/`PATCH /api/me/push/devices/*`        |
 
 The page keeps the two sections apart rather than drawing a matrix of occasion
