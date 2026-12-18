@@ -47,6 +47,7 @@ import { describeToolImages, type ToolImageDescriber } from './tool-images';
 import { appendedHint, repeatHint, ToolCallLedger, type ToolCallTally } from './tool-ledger';
 import { schemaByDomain, type ToolSchemaPart } from './tool-schema-parts';
 import { type AncestorChain } from './tool-scope';
+import { personOnlyRefusal } from './tool-surface';
 
 /** Every tool result is capped here so a single call can never eat the run's whole context. */
 const MAX_RESULT_CHARS = 30_000;
@@ -503,28 +504,8 @@ function usableTool(
   if (tool === null) {
     return { refusal: { text: `Unbekanntes Werkzeug: ${name}`, isError: true, refused: false } };
   }
-  // A tool kept off the built-in AI's surface is a person's (ADR-070,
-  // ADR-093, ADR-109, ADR-134): deciding a proposal, deleting for good,
-  // handing in a password, changing a messenger link. Leaving it out of the
-  // offer is an efficiency (ADR-060); this is the authorization, because a
-  // model can name a tool it was never offered.
-  if (!tool.surfaces.includes('ai')) {
-    input.logger.warn('Refused a tool that is not on the built-in AI surface', {
-      tool: tool.name,
-      correlationId,
-    });
-    return {
-      refusal: {
-        text:
-          `Das Werkzeug ${tool.name} steht der eingebauten KI nicht zur Verfügung: Das tut eine ` +
-          'Person selbst, im Browser oder mit ihrem eigenen Zugang. Sage in deiner Antwort, was ' +
-          'zu tun wäre.',
-        isError: true,
-        refused: true,
-        failureCode: 'person_only',
-      },
-    };
-  }
+  // A person's tool, named though never offered (ADR-060 addendum).
+  if (!tool.surfaces.includes('ai')) return personOnlyRefusal(tool, input.logger, correlationId);
   if (input.allowedDomains === null || input.allowedDomains.includes(tool.domain)) return { tool };
   input.logger.warn('Refused a tool outside the run profile', {
     tool: tool.name,

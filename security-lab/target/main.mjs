@@ -118,7 +118,7 @@ function main() {
    * worker has to wait out (ADR-134, decision 8).
    */
   function answerBotApi(method, request, response) {
-    readJson(request).then((body) => {
+    void readJson(request).then((body) => {
       const chatId = String(body.chat_id ?? '');
       const failure = method === 'sendMessage' ? telegramFailures.get(chatId) : undefined;
       const status = failure !== undefined && failure.times > 0 ? failure.status : 200;
@@ -204,7 +204,7 @@ function main() {
       return;
     }
     if (request.method === 'POST' && request.url === '/telegram/fail') {
-      readJson(request).then((body) => {
+      void readJson(request).then((body) => {
         telegramFailures.set(String(body.chatId), {
           times: Number(body.times ?? 1),
           status: Number(body.status ?? 429),
