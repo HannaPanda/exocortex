@@ -189,7 +189,6 @@ export class PublicSharesService {
       where: { tokenHash: hashShareToken(token) },
       select: {
         id: true,
-        workspaceId: true,
         documentId: true,
         kind: true,
         scope: true,
@@ -197,7 +196,9 @@ export class PublicSharesService {
         revokedAt: true,
         expiresAt: true,
         createdBy: { select: { name: true } },
-        workspace: { select: { name: true } },
+        // Where the shared page lives now, not the grant's copy of it (issue
+        // #421): a link follows its page into another workspace.
+        document: { select: { workspaceId: true, workspace: { select: { name: true } } } },
       },
     });
     if (
@@ -210,8 +211,8 @@ export class PublicSharesService {
     }
     return {
       shareId: row.id,
-      workspaceId: row.workspaceId,
-      workspaceName: row.workspace.name,
+      workspaceId: row.document.workspaceId,
+      workspaceName: row.document.workspace.name,
       rootId: row.documentId,
       scope: row.scope,
       permission: row.permission,

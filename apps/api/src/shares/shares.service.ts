@@ -81,7 +81,13 @@ interface ShareRow {
   createdById: string;
   createdBy: { name: string };
   createdAt: Date;
-  document: { title: string; icon: string | null };
+  /**
+   * The page, and through it the workspace the grant belongs to. Read from the
+   * page rather than from the grant's own `workspaceId` (issue #421): the
+   * page is where the grant lives, and a column copied from it can only ever
+   * agree with it or be wrong.
+   */
+  document: { title: string; icon: string | null; workspaceId: string };
 }
 
 const SHARE_SELECT = {
@@ -103,7 +109,7 @@ const SHARE_SELECT = {
   createdById: true,
   createdBy: { select: { name: true } },
   createdAt: true,
-  document: { select: { title: true, icon: true } },
+  document: { select: { title: true, icon: true, workspaceId: true } },
 } as const;
 
 /**
@@ -153,7 +159,7 @@ function revealToken(row: ShareRow, reveal: Reveal): string | null {
 function toContract(row: ShareRow, reveal: Reveal = {}): DocumentShare {
   return {
     id: row.id,
-    workspaceId: row.workspaceId,
+    workspaceId: row.document.workspaceId,
     documentId: row.documentId,
     documentTitle: row.document.title,
     documentIcon: row.document.icon,
@@ -533,7 +539,7 @@ export class SharesService {
           select: SHARE_SELECT,
         });
         await this.outbox.writeAudit(tx, {
-          workspaceId: row.workspaceId,
+          workspaceId: row.document.workspaceId,
           actorId: input.userId,
           action: 'document.share_revoked',
           targetType: 'document',
@@ -572,7 +578,7 @@ export class SharesService {
     // creation would mean mailing whoever created it about what they just did.
     if (row.kind !== 'USER' || row.granteeId === null) return;
     await this.outbox.writeEvent(tx, {
-      workspaceId: row.workspaceId,
+      workspaceId: row.document.workspaceId,
       type: 'document.share.changed',
       payload: {
         shareId: row.id,
@@ -590,7 +596,7 @@ export class SharesService {
     if (row.granteeId === null) return;
     await this.realtime.revoke({
       userId: row.granteeId,
-      workspaceId: row.workspaceId,
+      workspaceId: row.document.workspaceId,
       reason: 'document_share_changed',
       correlationId,
     });
@@ -617,9 +623,11 @@ export class SharesService {
     const scoped = await this.access.requireScopedRole(workspaceId, userId);
     assertPolicy(canReadShares(scoped.role));
 
+    // By the page's workspace, not the grant's copy of it (issue #421): a
+    // grant is listed where its page is.
     const rows = await this.prisma.documentShare.findMany({
       where: {
-        workspaceId,
+        document: { workspaceId },
         ...(scoped.documentIds === null ? {} : { documentId: { in: [...scoped.documentIds] } }),
       },
       select: SHARE_SELECT,
@@ -649,16 +657,17 @@ export class SharesService {
 
     const names = new Map<string, string>();
     const revocable = new Set<string>();
-    const filters: { workspaceId: string; documentId?: { in: string[] } }[] = [];
+    const filters: { document: { workspaceId: string }; documentId?: { in: string[] } }[] = [];
     for (const membership of memberships) {
       if (!canReadShares(membership.role).allowed) continue;
       const scoped = await this.access.requireScopedRole(membership.workspaceId, userId);
       names.set(membership.workspaceId, membership.workspace.name);
       if (canManageShares(scoped.role).allowed) revocable.add(membership.workspaceId);
+      const home = { workspaceId: membership.workspaceId };
       filters.push(
         scoped.documentIds === null
-          ? { workspaceId: membership.workspaceId }
-          : { workspaceId: membership.workspaceId, documentId: { in: [...scoped.documentIds] } },
+          ? { document: home }
+          : { document: home, documentId: { in: [...scoped.documentIds] } },
       );
     }
     if (filters.length === 0) return { shares: [], truncated: false };
@@ -672,9 +681,9 @@ export class SharesService {
     });
     return {
       shares: rows.slice(0, MAX_MY_SHARES).map((row) => ({
-        ...toContract(row, revocable.has(row.workspaceId) ? { key } : {}),
-        workspaceName: names.get(row.workspaceId) ?? '',
-        canRevoke: revocable.has(row.workspaceId),
+        ...toContract(row, revocable.has(row.document.workspaceId) ? { key } : {}),
+        workspaceName: names.get(row.document.workspaceId) ?? '',
+        canRevoke: revocable.has(row.document.workspaceId),
       })),
       truncated: rows.length > MAX_MY_SHARES,
     };
@@ -698,17 +707,18 @@ export class SharesService {
       },
       select: {
         id: true,
-        workspaceId: true,
         permission: true,
         scope: true,
         expiresAt: true,
         createdAt: true,
         createdBy: { select: { name: true } },
-        workspace: { select: { name: true } },
+        // The workspace is the page's (issue #421), like everywhere a grant
+        // is listed.
         document: {
           select: {
             id: true,
             workspaceId: true,
+            workspace: { select: { name: true } },
             parentId: true,
             type: true,
             title: true,
@@ -734,8 +744,8 @@ export class SharesService {
 
     const shares: IncomingShare[] = rows.map((row) => ({
       id: row.id,
-      workspaceId: row.workspaceId,
-      workspaceName: row.workspace.name,
+      workspaceId: row.document.workspaceId,
+      workspaceName: row.document.workspace.name,
       document: toSummary(row.document),
       permission: row.permission,
       scope: row.scope,

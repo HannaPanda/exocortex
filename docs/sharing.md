@@ -223,6 +223,18 @@ Two things to keep in mind when changing this feature:
   nothing and a confined credential only about pages it reaches, like the
   share list.
 
+- **A grant goes where its page goes** (issue #421). Moving a page into
+  another workspace takes every grant on it and on the pages below it along,
+  links and personal grants alike, live or withdrawn: `DocumentMoveService`
+  updates `document_share.workspaceId` in the transaction that moves the
+  pages. A link keeps working and its new workspace's admins see and withdraw
+  it; the workspace the page left lists nothing it no longer holds. The
+  listings (`listOutgoing`, `listMine`, `listIncoming`) and a link's public
+  page read the workspace from the page rather than from the grant's copy, so
+  the copy cannot put a grant under the wrong workspace again, and the data
+  migration `20270110010000_document_share_follows_its_page` brought the
+  grants of pages moved earlier into line.
+
 - **What was shared with you stands in the navigation** (issue #232). Every
   workspace's navigation ends, above the trash, with "Mit mir geteilt": the
   incoming grants, each with its title and its origin (who shared it, out of

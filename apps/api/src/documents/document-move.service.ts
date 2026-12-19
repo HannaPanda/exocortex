@@ -211,6 +211,11 @@ export class DocumentMoveService {
    *  - `Attachment`: `workspaceId` is what `canDownloadAttachment` checks, so
    *    leaving it behind would make every file on the moved pages either
    *    inaccessible or governed by the workspace they left.
+   *  - `DocumentShare`: every grant on a moved page, links and personal ones,
+   *    live or withdrawn, goes with it (issue #421). A grant belongs to its
+   *    page, which is where access is decided; its `workspaceId` is a copy for
+   *    the listings, and one left behind put a link under the old workspace's
+   *    overview, where nobody who now owns the page would see or withdraw it.
    *  - `DatabaseProperty`/`DatabaseView`/`DocumentPropertyValue`/
    *    `DocumentEmbedding` carry no `workspaceId` of their own (ADR-011: a
    *    collection and its rows are ordinary `Document`s); they follow through
@@ -297,6 +302,11 @@ export class DocumentMoveService {
       });
 
       await tx.attachment.updateMany({
+        where: { documentId: { in: allIds } },
+        data: { workspaceId: targetWorkspaceId },
+      });
+
+      await tx.documentShare.updateMany({
         where: { documentId: { in: allIds } },
         data: { workspaceId: targetWorkspaceId },
       });

@@ -1,4 +1,6 @@
 import { randomBytes } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 
@@ -1280,5 +1282,139 @@ describe('the grants a move target would hand on', () => {
     expect(inherited.inherited.map((entry) => entry.documentId)).toEqual([sharedPageId]);
     const listed = await shares.list(childPageId, ownerId);
     expect(listed.inherited.map((entry) => entry.documentId)).toEqual([sharedPageId]);
+  });
+});
+
+/**
+ * A grant goes where its page goes (issue #421).
+ *
+ * Moving a page into another workspace takes every grant on it and on the
+ * pages below it along, links and personal grants alike, so the listings name
+ * the workspace the page is in now: its admins see the link and can withdraw
+ * it, and the workspace it left lists nothing it no longer holds. The listings
+ * read the page's workspace rather than the grant's copy, so a grant written
+ * before the move took them along is listed where its page is, and the data
+ * migration brings such a grant's copy into line.
+ */
+describe('a grant goes where its page goes', () => {
+  const link = {
+    kind: 'PUBLIC_LINK',
+    permission: 'READ',
+    scope: 'SUBTREE',
+    expiresInDays: null,
+  } as const;
+  let targetWorkspaceId: string;
+  let targetName: string;
+
+  beforeAll(async () => {
+    const suffix = Date.now().toString(36);
+    targetName = `Shares moved here ${suffix}`;
+    const target = await prisma.workspace.create({
+      data: {
+        name: targetName,
+        slug: `shares-moved-${suffix}`,
+        members: { create: { userId: ownerId, role: 'OWNER' } },
+      },
+    });
+    targetWorkspaceId = target.id;
+  });
+
+  afterAll(async () => {
+    await prisma.documentShare.deleteMany({ where: { workspaceId: targetWorkspaceId } });
+    await prisma.document.deleteMany({ where: { workspaceId: targetWorkspaceId } });
+    await prisma.workspace.deleteMany({ where: { id: targetWorkspaceId } });
+  });
+
+  async function grantsOn(documentIds: readonly string[]): Promise<string[]> {
+    const rows = await prisma.documentShare.findMany({
+      where: { documentId: { in: [...documentIds] } },
+      select: { workspaceId: true },
+    });
+    return rows.map((row) => row.workspaceId);
+  }
+
+  it('takes every grant on the moved pages into the new workspace', async () => {
+    const root = await createPage('Zieht um');
+    const below = await createPage('Zieht mit', root);
+    const outsider = await prisma.user.findUniqueOrThrow({ where: { id: outsiderId } });
+    const created = await shares.create({
+      documentId: root,
+      userId: ownerId,
+      request: link,
+      correlationId,
+    });
+    const token = created.share.token ?? '';
+    await shareWith(below, outsider.email, 'READ', 'PAGE_ONLY');
+    const withdrawn = await shareWith(root, outsider.email, 'READ', 'PAGE_ONLY');
+    await shares.revoke({ shareId: withdrawn, userId: ownerId, correlationId });
+
+    await documents.move({
+      documentId: root,
+      userId: ownerId,
+      request: { parentId: null, workspaceId: targetWorkspaceId },
+      correlationId,
+    });
+
+    expect(await grantsOn([root, below])).toEqual([
+      targetWorkspaceId,
+      targetWorkspaceId,
+      targetWorkspaceId,
+    ]);
+    const here = await shares.listOutgoing(targetWorkspaceId, ownerId);
+    expect(here.shares.map((share) => share.documentId).sort()).toEqual([root, root, below].sort());
+    expect(here.shares.every((share) => share.workspaceId === targetWorkspaceId)).toBe(true);
+    // The admin of the page's new workspace sees the link's address.
+    expect(here.shares.find((share) => share.kind === 'PUBLIC_LINK')?.token).toBe(token);
+    const left = await shares.listOutgoing(workspaceId, ownerId);
+    expect(left.shares.filter((share) => [root, below].includes(share.documentId))).toEqual([]);
+
+    const mine = await shares.listMine(ownerId);
+    const moved = mine.shares.filter((share) => [root, below].includes(share.documentId));
+    expect(moved.map((share) => share.workspaceName)).toEqual([targetName, targetName, targetName]);
+    const incoming = await shares.listIncoming(outsiderId);
+    expect(incoming.shares.find((share) => share.document.id === below)?.workspaceName).toBe(
+      targetName,
+    );
+    const page = await publicShares.read(token);
+    expect(page.page.workspaceName).toBe(targetName);
+  });
+
+  it('lists a grant whose copy of the workspace was left behind where its page is, and the migration repairs it', async () => {
+    const root = await createPage('Schon früher umgezogen');
+    const created = await shares.create({
+      documentId: root,
+      userId: ownerId,
+      request: link,
+      correlationId,
+    });
+    await documents.move({
+      documentId: root,
+      userId: ownerId,
+      request: { parentId: null, workspaceId: targetWorkspaceId },
+      correlationId,
+    });
+    // The state a move left behind before it took its grants along.
+    await prisma.documentShare.update({
+      where: { id: created.share.id },
+      data: { workspaceId },
+    });
+
+    const here = await shares.listOutgoing(targetWorkspaceId, ownerId);
+    expect(here.shares.map((share) => share.id)).toContain(created.share.id);
+    const left = await shares.listOutgoing(workspaceId, ownerId);
+    expect(left.shares.map((share) => share.id)).not.toContain(created.share.id);
+
+    const migration = readFileSync(
+      join(
+        __dirname,
+        '../../../../packages/database/prisma/migrations',
+        '20270110010000_document_share_follows_its_page/migration.sql',
+      ),
+      'utf8',
+    );
+    expect(await prisma.$executeRawUnsafe(migration)).toBeGreaterThanOrEqual(1);
+    expect(await grantsOn([root])).toEqual([targetWorkspaceId]);
+    // Idempotent: nothing is left for a second run to change.
+    expect(await prisma.$executeRawUnsafe(migration)).toBe(0);
   });
 });
