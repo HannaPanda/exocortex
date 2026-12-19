@@ -1053,7 +1053,10 @@ async function askedFiles(): Promise<string[]> {
 }
 
 test('a photo, an album and a document arrive as files of the conversation, as in the browser', async () => {
-  test.setTimeout(240_000);
+  test.setTimeout(300_000);
+  // The cases before sent this chat more than its 20 messages a minute, and
+  // the webhook keeps what is over the limit unread; let the minute pass.
+  await new Promise((resolve) => setTimeout(resolve, 61_000));
   await startOver(memberChat);
 
   // One photo: the largest rendition is fetched, and its type is read from
