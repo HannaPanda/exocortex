@@ -184,7 +184,7 @@ function start(extra: Record<string, string> = {}) {
     finish = resolve;
   });
   const child = execFile(
-    'node',
+    process.execPath,
     [script],
     { cwd: repo, env: environment },
     (error, stdout, stderr) => {
@@ -532,6 +532,9 @@ describe('the reviewer', () => {
   });
 
   it('says so when there is no claude to ask', async () => {
+    // Only the system directories: git is there, claude is not (the gate
+    // itself is started through the running node, wherever that lives).
+    expect(existsSync('/usr/bin/claude') || existsSync('/bin/claude')).toBe(false);
     const outcome = await gate({ PATH: '/usr/bin:/bin' });
     expect(outcome.code).toBe(2);
     expect(outcome.output).toContain('no claude program');
