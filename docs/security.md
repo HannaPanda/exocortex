@@ -361,6 +361,9 @@ Three cumulative scopes, stored in `ApiToken.scopes`:
   classification, `ApiTokensService.create` never mints a token wider than the
   credential asking (issue #420): a token only scopes it holds itself, a run's
   service token none at all, a person at the browser whatever the account may.
+- `AdminGuard` asks `requireGlobalAdmin`, which asks the credential as well as
+  the account: a credential confined to pages, or a run confined to one
+  workspace by its agent profile, administers nothing, whoever it acts for.
 - An empty scope list grants **nothing**. Tokens issued before scoping have an
   empty array; migration `20260808230000_api_token_scopes` backfills the ones in
   use to `read,write`, and anything left over fails closed.

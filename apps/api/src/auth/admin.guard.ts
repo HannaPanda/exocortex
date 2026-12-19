@@ -1,7 +1,7 @@
 import { type CanActivate, type ExecutionContext, Injectable, SetMetadata } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 
-import { canAdministerDeployment, WorkspaceAccessService } from '@exocortex/auth';
+import { WorkspaceAccessService } from '@exocortex/auth';
 
 import { AppError } from '../common/app-error';
 import { isHttpContext } from '../common/http-context';
@@ -38,12 +38,10 @@ export class AdminGuard implements CanActivate {
       throw AppError.unauthenticated('Route is not protected by SessionGuard');
     }
 
-    const role = await this.access.findGlobalRole(session.userId);
-    const decision = canAdministerDeployment(role);
-    if (!decision.allowed) {
-      throw new AppError(decision.code, decision.reason);
-    }
-
+    // The account's role, and the credential's reach as well (issue #420): a
+    // token confined to pages, or a run confined to one workspace by its
+    // agent profile, administers nothing, whoever's account it acts for.
+    await this.access.requireGlobalAdmin(session.userId);
     return true;
   }
 }
