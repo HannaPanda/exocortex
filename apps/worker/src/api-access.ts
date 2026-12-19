@@ -94,3 +94,27 @@ export function buildRunApiClientFactory(
       }).token,
     });
 }
+
+/**
+ * An API client for one route only: redeeming a button pressed under a
+ * Telegram notice about an approval (ADR-137). Its token has the purpose
+ * `channel-approval`, which `SessionGuard` never accepts, so it opens no
+ * other route; and the route accepts no other token, a run's included.
+ * Short-lived, minted per press.
+ */
+export function buildChannelApprovalClientFactory(
+  env: WorkerEnv,
+): ((userId: string) => ExocortexApiClient) | null {
+  if (env.SERVICE_TOKEN_SECRET === undefined) return null;
+  const serviceTokenSecret = env.SERVICE_TOKEN_SECRET;
+  return (userId) =>
+    createFetchApiClient({
+      baseUrl: env.API_URL,
+      token: issueServiceToken({
+        secret: serviceTokenSecret,
+        userId,
+        purpose: 'channel-approval',
+        ttlSeconds: 60,
+      }).token,
+    });
+}

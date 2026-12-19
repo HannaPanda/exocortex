@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 
 import { type TranscriptionGate } from '@exocortex/auth';
+import { type ChannelApprovalAnswerResponse } from '@exocortex/contracts';
 import { hashChannelPairingCode, type PrismaClient } from '@exocortex/database';
 import { type Logger } from '@exocortex/logger';
 import { type ExocortexApiClient, ExocortexApiError } from '@exocortex/mcp-tools';
@@ -38,6 +39,8 @@ interface Row {
   fileDuration: number | null;
   mediaGroupId: string | null;
   attachmentId: string | null;
+  callbackQueryId: string | null;
+  callbackDataHash: string | null;
   receivedAt: Date;
   processedAt: Date | null;
 }
@@ -97,6 +100,8 @@ function world(
     unsentAttachments?: string[];
     /** Hearing voice messages (ADR-136); absent refuses them as switched off. */
     voice?: ChannelVoice;
+    /** What the API answers about a pressed approval button (ADR-137); an Error fails the call. */
+    approval?: ChannelApprovalAnswerResponse | Error;
   } = {},
 ) {
   let clock = new Date();
@@ -129,6 +134,16 @@ function world(
     expiresAt: Date;
   }[] = [];
   let openRun = options.openRun ?? false;
+  let locked = false;
+  const approvalCalls: { userId: string; path: string }[] = [];
+  const approvalClientFor = (userId: string): ExocortexApiClient =>
+    ({
+      request: vi.fn(async ({ path }: { path: string }) => {
+        approvalCalls.push({ userId, path });
+        if (options.approval instanceof Error) throw options.approval;
+        return options.approval ?? { outcome: 'invalid', attentionItemId: null, optionId: null };
+      }),
+    }) as unknown as ExocortexApiClient;
   const transcriptions: Record<string, unknown>[] = [];
 
   const prisma = {
@@ -281,7 +296,18 @@ function world(
         return binding;
       }),
     },
-    user: { findUnique: vi.fn(async () => ({ locale: 'de', disabledAt: null })) },
+    user: {
+      findUnique: vi.fn(async () => ({ locale: 'de', disabledAt: locked ? new Date() : null })),
+    },
+    attentionItem: {
+      findUnique: vi.fn(async () => ({
+        title: 'Seite veröffentlichen?',
+        options: [
+          { id: 'yes', label: 'Ja' },
+          { id: 'no', label: 'Nein' },
+        ],
+      })),
+    },
     aiRun: {
       findFirst: vi.fn(async () => (openRun ? { id: 'run_open', createdAt: new Date() } : null)),
     },
@@ -343,6 +369,9 @@ function world(
   const telegram: TelegramClient = {
     sendMessage: vi.fn(),
     sendChatAction: vi.fn(async () => ({ ok: true }) as const),
+    answerCallbackQuery: vi.fn(async () => ({ ok: true }) as const),
+    editMessageText: vi.fn(async () => ({ ok: true }) as const),
+    removeKeyboard: vi.fn(async () => ({ ok: true }) as const),
     sendFile: vi.fn(),
     downloadFile: vi.fn(async ({ fileId }: { fileId: string; maxBytes: number }) => {
       downloads.push(fileId);
@@ -358,6 +387,7 @@ function world(
     prisma: prisma as unknown as PrismaClient,
     queues: { enqueue } as unknown as QueueRegistry,
     apiClientFor: () => api,
+    approvalClientFor,
     appUrl: 'https://example.test',
     logger,
     telegram,
@@ -389,6 +419,8 @@ function world(
       fileDuration: null,
       mediaGroupId: null,
       attachmentId: null,
+      callbackQueryId: null,
+      callbackDataHash: null,
       receivedAt: clock,
       processedAt: null,
       ...input,
@@ -401,6 +433,11 @@ function world(
 
   return {
     prisma,
+    telegram,
+    approvalCalls,
+    lock() {
+      locked = true;
+    },
     transcriptions,
     updates,
     bindings,
@@ -441,6 +478,119 @@ function world(
     },
   };
 }
+
+describe('a pressed approval button (ADR-137)', () => {
+  const press = (w: ReturnType<typeof world>, overrides: Partial<Row> = {}): Row =>
+    w.receive({
+      kind: 'callback',
+      text: null,
+      externalMessageId: '55',
+      callbackQueryId: 'cbq_1',
+      callbackDataHash: 'a'.repeat(64),
+      ...overrides,
+    });
+
+  it('carries a press of a linked chat to the API, answers it and shows what was chosen', async () => {
+    const w = world({
+      approval: { outcome: 'answered', attentionItemId: 'att_0000001', optionId: 'yes' },
+    });
+    w.link();
+    const row = press(w);
+    await w.handle(row);
+    expect(w.approvalCalls).toEqual([
+      { userId: 'user_0000001', path: `/api/channels/telegram/approvals/${row.id}` },
+    ]);
+    expect(row).toMatchObject({
+      status: 'DONE',
+      outcome: 'approval_answered',
+      callbackDataHash: null,
+    });
+    expect(w.telegram.answerCallbackQuery).toHaveBeenCalledWith({
+      callbackQueryId: 'cbq_1',
+      text: 'Erledigt.',
+    });
+    const edit = vi.mocked(w.telegram.editMessageText).mock.calls[0]?.[0];
+    expect(edit).toMatchObject({ chatId: '4242', messageId: '55', html: true });
+    expect(edit?.text).toContain('Deine Antwort: Ja');
+    // Nothing is posted into the conversation: a press is not a message.
+    expect(w.requests).toEqual([]);
+  });
+
+  it('says only "no longer valid" for every refusal, and takes the buttons away', async () => {
+    const refused = world();
+    refused.link();
+    const row = press(refused);
+    await refused.handle(row);
+    expect(row).toMatchObject({ status: 'IGNORED', outcome: 'approval_invalid' });
+    expect(refused.telegram.answerCallbackQuery).toHaveBeenCalledWith({
+      callbackQueryId: 'cbq_1',
+      text: 'Dieser Knopf ist nicht mehr gültig.',
+    });
+    expect(refused.telegram.removeKeyboard).toHaveBeenCalledWith({
+      chatId: '4242',
+      messageId: '55',
+    });
+    expect(refused.telegram.editMessageText).not.toHaveBeenCalled();
+
+    // A stranger's press never reaches the API, and hears no linking hint.
+    const stranger = world({
+      approval: { outcome: 'answered', attentionItemId: 'att_0000001', optionId: 'yes' },
+    });
+    const foreign = press(stranger);
+    await stranger.handle(foreign);
+    expect(stranger.approvalCalls).toEqual([]);
+    expect(foreign).toMatchObject({ status: 'IGNORED', outcome: 'unknown_sender' });
+    expect(stranger.deliveries).toEqual([]);
+    expect(stranger.events.find((event) => event.kind === 'approval_refused')?.detail).toBe(
+      'unknown_sender',
+    );
+
+    // A locked account's press neither.
+    const locked = world({
+      approval: { outcome: 'answered', attentionItemId: 'att_0000001', optionId: 'yes' },
+    });
+    locked.link();
+    locked.lock();
+    await locked.handle(press(locked));
+    expect(locked.approvalCalls).toEqual([]);
+
+    // A press in a group is not answered at all.
+    const group = world();
+    group.link();
+    const inGroup = press(group, { chatType: 'group', externalChatId: '-100' });
+    await group.handle(inGroup);
+    expect(group.approvalCalls).toEqual([]);
+    expect(group.telegram.answerCallbackQuery).not.toHaveBeenCalled();
+
+    // A value that was not an approval button's shape never reaches the API.
+    const shapeless = world({
+      approval: { outcome: 'answered', attentionItemId: 'att_0000001', optionId: 'yes' },
+    });
+    shapeless.link();
+    await shapeless.handle(press(shapeless, { callbackDataHash: null }));
+    expect(shapeless.approvalCalls).toEqual([]);
+  });
+
+  it('names a stale approval as not given, and a failed call as not known', async () => {
+    const stale = world({
+      approval: { outcome: 'stale', attentionItemId: 'att_0000001', optionId: 'yes' },
+    });
+    stale.link();
+    const row = press(stale);
+    await stale.handle(row);
+    expect(row.outcome).toBe('approval_stale');
+    expect(vi.mocked(stale.telegram.editMessageText).mock.calls[0]?.[0].text).toContain(
+      'Nicht freigegeben',
+    );
+
+    const failing = world({ approval: new Error('down') });
+    failing.link();
+    const failed = press(failing);
+    await failing.handle(failed);
+    expect(failed).toMatchObject({ status: 'FAILED', outcome: 'approval_failed' });
+    expect(failing.telegram.editMessageText).not.toHaveBeenCalled();
+  });
+});
 
 describe('channel inbound', () => {
   it('answers nothing in a group or a chat that is not the sender’s own', async () => {

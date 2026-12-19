@@ -1,12 +1,16 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { type PrismaClient } from '@exocortex/database';
+import { hashChannelApprovalToken, type PrismaClient } from '@exocortex/database';
 import { type Logger } from '@exocortex/logger';
 import { type QueueRegistry } from '@exocortex/queue';
 import { type ObjectStorage } from '@exocortex/storage';
 
 import { backoffMs, createChannelDeliveryProcessor, MAX_ATTEMPTS } from './delivery';
-import { type TelegramClient, type TelegramSendResult } from './telegram-api';
+import {
+  type TelegramClient,
+  type TelegramInlineKeyboard,
+  type TelegramSendResult,
+} from './telegram-api';
 
 interface DeliveryRow {
   id: string;
@@ -83,7 +87,12 @@ function delivery(overrides: Partial<DeliveryRow>): DeliveryRow {
 
 function setup(input: {
   row: DeliveryRow;
-  binding?: { externalChatId: string; disabled?: boolean; role?: string } | null;
+  binding?: {
+    externalChatId: string;
+    disabled?: boolean;
+    role?: string;
+    approvalButtons?: boolean;
+  } | null;
   run?: { createdById: string; status: string; resultText: string | null } | null;
   openAttention?: number;
   attention?: Record<string, unknown> | null;
@@ -95,7 +104,13 @@ function setup(input: {
   fileAnswers?: TelegramSendResult[];
 }) {
   const row = { ...input.row };
-  const sent: { chatId: string; text: string; html?: boolean }[] = [];
+  const sent: {
+    chatId: string;
+    text: string;
+    html?: boolean;
+    keyboard?: TelegramInlineKeyboard;
+  }[] = [];
+  const buttons: Record<string, unknown>[] = [];
   const files: { chatId: string; as: string; filename: string; bytes: number }[] = [];
   const pictures = input.pictures ?? [];
   const pictureMatches = (picture: PictureRow, where: Record<string, unknown>): boolean =>
@@ -121,7 +136,9 @@ function setup(input: {
         input.binding === null || input.binding === undefined
           ? null
           : {
+              id: 'bind_0000001',
               externalChatId: input.binding.externalChatId,
+              approvalButtons: input.binding.approvalButtons ?? false,
               user: {
                 disabledAt: input.binding.disabled === true ? new Date() : null,
                 role: input.binding.role ?? 'USER',
@@ -148,6 +165,19 @@ function setup(input: {
       findFirst: vi.fn(async () => (input.member === false ? null : { userId: 'user_0000001' })),
     },
     user: { findUnique: vi.fn(async () => ({ locale: 'de' })) },
+    channelApprovalButton: {
+      deleteMany: vi.fn(async ({ where }: { where: { deliveryId: string } }) => {
+        const before = buttons.length;
+        for (let index = buttons.length - 1; index >= 0; index -= 1) {
+          if (buttons[index]?.['deliveryId'] === where.deliveryId) buttons.splice(index, 1);
+        }
+        return { count: before - buttons.length };
+      }),
+      createMany: vi.fn(async ({ data }: { data: Record<string, unknown>[] }) => {
+        buttons.push(...data);
+        return { count: data.length };
+      }),
+    },
     attachment: {
       findMany: vi.fn(async ({ where }: { where: Record<string, unknown> }) =>
         pictures.filter((picture) => pictureMatches(picture, where)),
@@ -159,15 +189,28 @@ function setup(input: {
       ),
     },
   } as unknown as PrismaClient;
+  (prisma as unknown as { $transaction: unknown }).$transaction = vi.fn(
+    async (work: (tx: PrismaClient) => Promise<unknown>) => work(prisma),
+  );
   const enqueue = vi.fn(async () => 'job');
   const answers = [...input.answers];
   const fileAnswers = [...(input.fileAnswers ?? [])];
   const telegram: TelegramClient = {
-    sendMessage: vi.fn(async (message: { chatId: string; text: string; html?: boolean }) => {
-      const answer = answers.shift() ?? { ok: true };
-      if (answer.ok) sent.push(message);
-      return answer;
-    }),
+    sendMessage: vi.fn(
+      async (message: {
+        chatId: string;
+        text: string;
+        html?: boolean;
+        keyboard?: TelegramInlineKeyboard;
+      }) => {
+        const answer = answers.shift() ?? { ok: true };
+        if (answer.ok) sent.push(message);
+        return answer;
+      },
+    ),
+    answerCallbackQuery: vi.fn(async () => ({ ok: true }) as const),
+    editMessageText: vi.fn(async () => ({ ok: true }) as const),
+    removeKeyboard: vi.fn(async () => ({ ok: true }) as const),
     sendChatAction: vi.fn(async () => ({ ok: true }) as const),
     sendFile: vi.fn(
       async (file: { chatId: string; as: string; filename: string; bytes: Uint8Array }) => {
@@ -200,6 +243,7 @@ function setup(input: {
     row,
     sent,
     files,
+    buttons,
     enqueue,
     run: () => process({ payload: { correlationId: 'c', deliveryId: row.id } }),
   };
@@ -416,6 +460,100 @@ describe('channel delivery', () => {
     });
     await left.run();
     expect(left.row).toMatchObject({ status: 'DROPPED', lastError: 'not_a_member' });
+  });
+
+  it('puts buttons under an approval only where the person switched them on (ADR-137)', async () => {
+    const approval = {
+      status: 'OPEN',
+      recipientId: 'user_0000001',
+      workspaceId: 'ws_00000001',
+      title: 'Seite veröffentlichen?',
+      action: 'Seite veröffentlichen',
+      kind: 'APPROVAL',
+      subject: null,
+      options: [
+        { id: 'yes', label: 'Ja' },
+        { id: 'no', label: 'Nein' },
+      ],
+      noteMode: 'OPTIONAL',
+      workflowExecutionId: null,
+      aiRun: null,
+    };
+    const row = (): DeliveryRow =>
+      delivery({ kind: 'notice_attention', subjectId: 'att_0000001', text: null });
+
+    const on = setup({
+      row: row(),
+      binding: { externalChatId: '777', approvalButtons: true },
+      attention: approval,
+      answers: [],
+    });
+    await on.run();
+    const keyboard = on.sent[0]?.keyboard ?? [];
+    const keys = keyboard.flat();
+    expect(keys.map((key) => key.text)).toEqual(['Ja', 'Nein']);
+    for (const key of keys) {
+      expect(key.callbackData).toMatch(/^a1:[A-Za-z0-9_-]{43}$/);
+      expect(Buffer.byteLength(key.callbackData)).toBeLessThanOrEqual(64);
+    }
+    // Only the hash is stored, bound to the item, the option, the person and the link.
+    expect(on.buttons).toEqual(
+      keys.map((key, index) =>
+        expect.objectContaining({
+          tokenHash: hashChannelApprovalToken(key.callbackData),
+          attentionItemId: 'att_0000001',
+          optionId: index === 0 ? 'yes' : 'no',
+          userId: 'user_0000001',
+          bindingId: 'bind_0000001',
+          deliveryId: 'del_00000001',
+        }),
+      ),
+    );
+    expect(JSON.stringify(on.buttons)).not.toContain(keys[0]!.callbackData);
+
+    // A workflow's approval: the reader's own words for its catalogued options.
+    const workflow = setup({
+      row: row(),
+      binding: { externalChatId: '777', approvalButtons: true },
+      attention: {
+        ...approval,
+        options: [
+          { id: 'approve', label: null },
+          { id: 'reject', label: null },
+        ],
+        workflowExecutionId: 'exec_0000001',
+      },
+      answers: [],
+    });
+    await workflow.run();
+    expect((workflow.sent[0]?.keyboard ?? []).flat().map((key) => key.text)).toEqual([
+      'Freigeben',
+      'Ablehnen',
+    ]);
+
+    const cases: [string, Record<string, unknown>, boolean][] = [
+      ['switched off', approval, false],
+      [
+        'a changeset',
+        { ...approval, subject: { kind: 'changeset', changesetId: 'c', hash: 'h' } },
+        true,
+      ],
+      ['words required', { ...approval, noteMode: 'REQUIRED' }, true],
+      ['no options', { ...approval, options: [] }, true],
+      ['a question', { ...approval, kind: 'DECISION', action: null }, true],
+    ];
+    for (const [label, attention, switchedOn] of cases) {
+      const test = setup({
+        row: row(),
+        binding: { externalChatId: '777', approvalButtons: switchedOn },
+        attention,
+        answers: [],
+      });
+      await test.run();
+      expect(test.sent[0]?.keyboard, label).toBeUndefined();
+      expect(test.buttons, label).toEqual([]);
+      expect(test.sent[0]?.text, label).toContain('https://example.test/wartet');
+    }
   });
 
   it('drops a reminder that waited too long, and an admin alert for somebody no longer admin', async () => {

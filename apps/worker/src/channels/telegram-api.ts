@@ -19,14 +19,50 @@ export type TelegramSendResult =
   /** Not worth another try: the chat is gone, the bot was blocked, the request was refused. */
   | { ok: false; retry: false; reason: string };
 
+/**
+ * Buttons under a message (ADR-137): rows of a label and the value Telegram
+ * hands back when one is pressed, at most 64 bytes.
+ */
+export type TelegramInlineKeyboard = readonly (readonly {
+  text: string;
+  callbackData: string;
+}[])[];
+
 export interface TelegramClient {
   /**
    * `html` sends the text with `parse_mode: HTML` (ADR-135); the caller has
    * built it from `telegram-html.ts`, which escapes everything it did not
    * write as markup. Without it the text is plain and nothing is read as
-   * markup at all.
+   * markup at all. `keyboard` puts buttons under it (ADR-137).
    */
-  sendMessage(input: { chatId: string; text: string; html?: boolean }): Promise<TelegramSendResult>;
+  sendMessage(input: {
+    chatId: string;
+    text: string;
+    html?: boolean;
+    keyboard?: TelegramInlineKeyboard;
+  }): Promise<TelegramSendResult>;
+  /**
+   * Answers a pressed button (ADR-137), once: Telegram stops the spinner on
+   * it and shows `text` as a short notice. Without an answer the button
+   * spins for a while and nothing else happens.
+   */
+  answerCallbackQuery(input: {
+    callbackQueryId: string;
+    text: string;
+  }): Promise<TelegramSendResult>;
+  /**
+   * Replaces the text of one of the bot's own messages and takes its buttons
+   * away (no `reply_markup`), so a notice that was answered shows what
+   * became of it and offers nothing any more.
+   */
+  editMessageText(input: {
+    chatId: string;
+    messageId: string;
+    text: string;
+    html?: boolean;
+  }): Promise<TelegramSendResult>;
+  /** Takes the buttons away from one of the bot's own messages and leaves its text. */
+  removeKeyboard(input: { chatId: string; messageId: string }): Promise<TelegramSendResult>;
   /** Shows "typing..." in the chat for about five seconds, or until the next message. */
   sendChatAction(input: { chatId: string; action: 'typing' }): Promise<TelegramSendResult>;
   /**
@@ -134,6 +170,60 @@ const PARSE_REFUSAL =
 
 /** A chat action is a hint, not a message: it may not hold up the queue it runs on. */
 const CHAT_ACTION_TIMEOUT_MS = 3_000;
+
+/** One Bot API call as the client makes it: method, payload, deadline. */
+type BotApiCall = (
+  method: string,
+  payload: Record<string, unknown>,
+  timeoutMs: number,
+) => Promise<TelegramSendResult>;
+
+/** Buttons under a message as the Bot API takes them, or nothing (ADR-137). */
+function replyMarkup(keyboard: TelegramInlineKeyboard | undefined): Record<string, unknown> {
+  if (keyboard === undefined || keyboard.length === 0) return {};
+  return {
+    reply_markup: {
+      inline_keyboard: keyboard.map((row) =>
+        row.map((button) => ({ text: button.text, callback_data: button.callbackData })),
+      ),
+    },
+  };
+}
+
+/** Answering a press and changing the message it was under (ADR-137). */
+function buttonMethods(
+  call: BotApiCall,
+): Pick<TelegramClient, 'answerCallbackQuery' | 'removeKeyboard' | 'editMessageText'> {
+  return {
+    async answerCallbackQuery({ callbackQueryId, text }) {
+      return call(
+        'answerCallbackQuery',
+        { callback_query_id: callbackQueryId, text: text.slice(0, 200) },
+        CHAT_ACTION_TIMEOUT_MS,
+      );
+    },
+    async removeKeyboard({ chatId, messageId }) {
+      return call(
+        'editMessageReplyMarkup',
+        { chat_id: chatId, message_id: Number(messageId), reply_markup: { inline_keyboard: [] } },
+        CHAT_ACTION_TIMEOUT_MS,
+      );
+    },
+    async editMessageText({ chatId, messageId, text, html }) {
+      return call(
+        'editMessageText',
+        {
+          chat_id: chatId,
+          message_id: Number(messageId),
+          text,
+          ...(html === true ? { parse_mode: 'HTML' } : {}),
+          link_preview_options: { is_disabled: true },
+        },
+        TIMEOUT_MS,
+      );
+    },
+  };
+}
 
 export function createTelegramClient(options: {
   token: string;
@@ -301,7 +391,7 @@ export function createTelegramClient(options: {
       }
       return classifyTelegramAnswer(response.status, body);
     },
-    async sendMessage({ chatId, text, html }) {
+    async sendMessage({ chatId, text, html, keyboard }) {
       return call(
         'sendMessage',
         {
@@ -310,10 +400,12 @@ export function createTelegramClient(options: {
           // Without `html`, plain text: nothing in it can be read as markup.
           ...(html === true ? { parse_mode: 'HTML' } : {}),
           link_preview_options: { is_disabled: true },
+          ...replyMarkup(keyboard),
         },
         TIMEOUT_MS,
       );
     },
+    ...buttonMethods(call),
     async sendChatAction({ chatId, action }) {
       return call('sendChatAction', { chat_id: chatId, action }, CHAT_ACTION_TIMEOUT_MS);
     },

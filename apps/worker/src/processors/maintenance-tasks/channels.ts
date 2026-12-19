@@ -200,7 +200,8 @@ async function resendStale({ context, now, correlationId }: Sweep): Promise<void
 
 /**
  * 6. Old rows go: processed messages and finished deliveries after 30 days,
- * expired pairing codes at once, the audit trail after 400 days.
+ * expired pairing codes and dead approval buttons at once, the audit trail
+ * after 400 days.
  */
 async function prune({ context, now }: Sweep): Promise<Record<string, number>> {
   const { prisma } = context;
@@ -217,11 +218,20 @@ async function prune({ context, now }: Sweep): Promise<Record<string, number>> {
   const events = await prisma.channelEvent.deleteMany({
     where: { createdAt: { lt: new Date(now - EVENT_RETENTION_MS) } },
   });
+  // Approval buttons (ADR-137) that can answer nothing any more: expired, or
+  // under an item settled meanwhile. A press would be refused either way;
+  // deleting them keeps the table to live buttons.
+  const buttons = await prisma.channelApprovalButton.deleteMany({
+    where: {
+      OR: [{ expiresAt: { lt: new Date(now) } }, { attentionItem: { status: { not: 'OPEN' } } }],
+    },
+  });
   return {
     prunedUpdates: updates.count,
     prunedDeliveries: deliveries.count,
     prunedCodes: codes.count,
     prunedEvents: events.count,
+    prunedButtons: buttons.count,
   };
 }
 

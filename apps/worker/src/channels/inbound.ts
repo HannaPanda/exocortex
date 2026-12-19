@@ -1,6 +1,7 @@
 import { type ChannelInboundJob } from '@exocortex/contracts';
 import { type ChannelBinding, recordChannelEvent } from '@exocortex/database';
 
+import { handleApprovalPress, refusePress } from './inbound-approval';
 import {
   answerStranger,
   cancelRun,
@@ -136,6 +137,28 @@ async function handleLinked(
   await postToConversation(context, binding, row);
 }
 
+/**
+ * A pressed button (ADR-137). A sender without a link and a locked account
+ * hear "no longer valid" like any other refusal, and nothing about linking:
+ * a press is not a message, and the button they pressed was the bot's own.
+ */
+async function handlePress(context: InboundContext, row: UpdateRow): Promise<void> {
+  const binding = await bindingOf(context, row.externalUserId);
+  if (binding === null) {
+    await refusePress(context, row, 'unknown_sender', null);
+    return;
+  }
+  const user = await context.prisma.user.findUnique({
+    where: { id: binding.userId },
+    select: { disabledAt: true },
+  });
+  if (user === null || user.disabledAt !== null) {
+    await refusePress(context, row, 'account_locked', binding.userId);
+    return;
+  }
+  await handleApprovalPress(context, row, binding);
+}
+
 async function handleUpdate(context: InboundContext, rowId: string): Promise<void> {
   const row = await context.prisma.channelInboundUpdate.findUnique({ where: { id: rowId } });
   if (row === null || row.status !== 'PENDING') return;
@@ -144,6 +167,10 @@ async function handleUpdate(context: InboundContext, rowId: string): Promise<voi
   // channel or a chat that is not the sender's own gets no answer at all.
   if (row.chatType !== 'private' || row.externalChatId !== row.externalUserId) {
     await settle(context, [row.id], { status: 'IGNORED', outcome: 'not_private' });
+    return;
+  }
+  if (row.kind === 'callback') {
+    await handlePress(context, row);
     return;
   }
   const command = row.kind === 'command' ? parseChannelCommand(row.text ?? '') : null;

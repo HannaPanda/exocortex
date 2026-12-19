@@ -7,7 +7,8 @@
  *                                              waiting updates, last error
  *   node scripts/telegram-webhook.mjs set      registers `<APP_URL>/api/channels/
  *                                              telegram/webhook` with the secret,
- *                                              private messages only, and drops
+ *                                              messages and button presses
+ *                                              only, and drops
  *                                              updates that waited meanwhile
  *   node scripts/telegram-webhook.mjs delete   stops the webhook
  *
@@ -89,7 +90,8 @@ try {
     await call(token, 'setWebhook', {
       url: `${appUrl}${WEBHOOK_PATH}`,
       secret_token: secret,
-      allowed_updates: ['message'],
+      // Messages, and presses on the approval buttons under a notice (ADR-137).
+      allowed_updates: ['message', 'callback_query'],
       drop_pending_updates: true,
       max_connections: 10,
     });

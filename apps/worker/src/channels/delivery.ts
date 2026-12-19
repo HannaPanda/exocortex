@@ -1,12 +1,22 @@
-import { type ChannelDeliveryJob, isApprovalAttention, QUEUE_NAMES } from '@exocortex/contracts';
+import {
+  channelApprovalButtonOptions,
+  type ChannelDeliveryJob,
+  isApprovalAttention,
+  QUEUE_NAMES,
+} from '@exocortex/contracts';
 import { type ChannelDelivery, type PrismaClient } from '@exocortex/database';
 import { type Logger } from '@exocortex/logger';
 import { type QueueRegistry } from '@exocortex/queue';
 import { type ObjectStorage } from '@exocortex/storage';
 
+import { issueApprovalButtons } from './approval-buttons';
 import { noticeHtml } from './notices';
 import { channelTranslator, conversationUrl, localeOf } from './replies';
-import { type TelegramClient, type TelegramSendResult } from './telegram-api';
+import {
+  type TelegramClient,
+  type TelegramInlineKeyboard,
+  type TelegramSendResult,
+} from './telegram-api';
 import {
   escapeTelegramHtml,
   markdownToTelegramHtml,
@@ -60,11 +70,14 @@ export interface ChannelDeliveryDependencies {
   logger: Logger;
   /** Where a drawn picture's bytes are read from; without it pictures stay in the browser. */
   storage?: ObjectStorage | null;
+  /** How long an approval button answers (ADR-137); a day unless the environment shortens it. */
+  approvalButtonTtlMs?: number;
   now?: () => Date;
 }
 
 type Part =
-  | { text: string; html: boolean }
+  /** `keyboard`: buttons under the words, for a notice about an approval (ADR-137). */
+  | { text: string; html: boolean; keyboard?: TelegramInlineKeyboard }
   /** A picture the run drew into its chat, by attachment id (phase C). */
   | { picture: string };
 
@@ -212,12 +225,40 @@ async function runNotice(
  * while it is open, still addressed to this person, and in a workspace they
  * are still a member of (ADR-067, ADR-135).
  */
+/** What an item is bound to, read from its stored subject (ADR-068, ADR-070). */
+function subjectKindOf(subject: unknown): 'pages' | 'changeset' | null {
+  if (subject === null || typeof subject !== 'object') return null;
+  const kind = (subject as { kind?: unknown }).kind;
+  // Anything bound that is not plainly a page list is treated like a
+  // changeset: it gets no buttons, only the link.
+  return kind === 'pages' ? 'pages' : 'changeset';
+}
+
+/** The stored options of an item, read leniently: a malformed entry is left out. */
+function optionsOf(value: unknown): { id: string; label: string | null }[] {
+  if (!Array.isArray(value)) return [];
+  return value.flatMap((entry: unknown) => {
+    if (entry === null || typeof entry !== 'object') return [];
+    const { id, label } = entry as { id?: unknown; label?: unknown };
+    if (typeof id !== 'string' || id.length === 0) return [];
+    return [{ id, label: typeof label === 'string' ? label : null }];
+  });
+}
+
+/** The recipient's link as the delivery read it, for the approval buttons. */
+interface RecipientLink {
+  bindingId: string;
+  approvalButtons: boolean;
+}
+
 async function attentionNotice(
-  prisma: PrismaClient,
-  appUrl: string,
+  dependencies: ChannelDeliveryDependencies,
   delivery: ChannelDelivery,
   userId: string,
+  link: RecipientLink | null,
+  now: Date,
 ): Promise<Built> {
+  const { prisma, appUrl } = dependencies;
   if (delivery.subjectId === null) return { drop: 'subject_gone' };
   const item = await prisma.attentionItem.findUnique({
     where: { id: delivery.subjectId },
@@ -229,6 +270,8 @@ async function attentionNotice(
       action: true,
       kind: true,
       subject: true,
+      options: true,
+      noteMode: true,
       workflowExecutionId: true,
       aiRun: { select: { conversationId: true, createdById: true } },
     },
@@ -240,7 +283,8 @@ async function attentionNotice(
     select: { userId: true },
   });
   if (member === null) return { drop: 'not_a_member' };
-  const t = channelTranslator(await localeOf(prisma, userId));
+  const locale = await localeOf(prisma, userId);
+  const t = channelTranslator(locale);
   const base = appUrl.replace(/\/$/, '');
   // A chat's question is answered in that chat (ADR-103); anything else in
   // the list of what waits.
@@ -250,23 +294,54 @@ async function attentionNotice(
     item.aiRun.createdById === userId
       ? conversationUrl(appUrl, item.aiRun.conversationId)
       : `${base}/wartet`;
-  // An approval is answered by a person in the browser and nowhere else
-  // (issue #211): the notice names it as one and links there, never offers it.
+  // An approval is answered by a person (issue #211): in the browser, or,
+  // where the person switched it on at the browser, by a button under this
+  // notice that answers as the same click would (ADR-137). Everything else
+  // keeps the link alone.
   const approval = isApprovalAttention({
     kind: item.kind,
     action: item.action,
     bound: item.subject !== null,
     workflow: item.workflowExecutionId !== null,
   });
+  const offered =
+    link?.approvalButtons === true
+      ? channelApprovalButtonOptions({
+          status: item.status,
+          kind: item.kind,
+          action: item.action,
+          subjectKind: subjectKindOf(item.subject),
+          workflow: item.workflowExecutionId !== null,
+          options: optionsOf(item.options),
+          noteMode: item.noteMode,
+        })
+      : [];
+  const keyboard =
+    link !== null && offered.length > 0
+      ? await issueApprovalButtons(prisma, {
+          deliveryId: delivery.id,
+          bindingId: link.bindingId,
+          userId,
+          attentionItemId: delivery.subjectId,
+          options: offered,
+          locale,
+          now,
+          ttlMs: dependencies.approvalButtonTtlMs,
+        })
+      : undefined;
   return {
     parts: [
       {
         html: true,
         text: noticeHtml({
           title: approval ? t('telegram.notice.approval') : t('telegram.notice.question'),
-          lines: [item.title.slice(0, 300)],
+          lines: [
+            item.title.slice(0, 300),
+            keyboard === undefined ? null : t('telegram.notice.approvalButtons'),
+          ],
           open: t('telegram.notice.answerIn', { url }),
         }),
+        ...(keyboard === undefined ? {} : { keyboard }),
       },
     ],
   };
@@ -351,7 +426,7 @@ async function sendPicture(
 async function build(
   dependencies: ChannelDeliveryDependencies,
   delivery: ChannelDelivery,
-  recipient: { userId: string | null; role: string | null },
+  recipient: { userId: string | null; role: string | null; link: RecipientLink | null },
   now: Date,
 ): Promise<Built> {
   const { prisma, appUrl } = dependencies;
@@ -372,7 +447,7 @@ async function build(
     case 'notice_attention':
       return recipient.userId === null
         ? { drop: 'not_addressed' }
-        : attentionNotice(prisma, appUrl, delivery, recipient.userId);
+        : attentionNotice(dependencies, delivery, recipient.userId, recipient.link, now);
     case 'notice':
       if (now.getTime() - delivery.createdAt.getTime() > NOTICE_STALE_MS) return { drop: 'stale' };
       return { parts: [{ text: delivery.text ?? '', html: true }] };
@@ -389,6 +464,38 @@ async function build(
     default:
       return { drop: 'unknown_kind' };
   }
+}
+
+/**
+ * Where a delivery goes, read now: the chat of the person's link while it
+ * stands and the account is not locked, or, only for the neutral answer to
+ * a sender without a link, the chat that wrote.
+ */
+async function recipientOf(
+  prisma: PrismaClient,
+  delivery: ChannelDelivery,
+): Promise<{ chatId: string; role: string | null; link: RecipientLink | null } | { drop: string }> {
+  if (delivery.userId === null) {
+    return delivery.externalChatId === null
+      ? { drop: 'no_target' }
+      : { chatId: delivery.externalChatId, role: null, link: null };
+  }
+  const binding = await prisma.channelBinding.findUnique({
+    where: { userId_channel: { userId: delivery.userId, channel: delivery.channel } },
+    select: {
+      id: true,
+      externalChatId: true,
+      approvalButtons: true,
+      user: { select: { disabledAt: true, role: true } },
+    },
+  });
+  if (binding === null) return { drop: 'not_linked' };
+  if (binding.user.disabledAt !== null) return { drop: 'account_locked' };
+  return {
+    chatId: binding.externalChatId,
+    role: binding.user.role ?? null,
+    link: { bindingId: binding.id, approvalButtons: binding.approvalButtons },
+  };
 }
 
 export function createChannelDeliveryProcessor(dependencies: ChannelDeliveryDependencies) {
@@ -460,31 +567,19 @@ export function createChannelDeliveryProcessor(dependencies: ChannelDeliveryDepe
     }
     const telegram = dependencies.telegram;
 
-    let chatId: string;
-    let role: string | null = null;
-    if (delivery.userId !== null) {
-      const binding = await prisma.channelBinding.findUnique({
-        where: { userId_channel: { userId: delivery.userId, channel: delivery.channel } },
-        select: { externalChatId: true, user: { select: { disabledAt: true, role: true } } },
-      });
-      if (binding === null) {
-        await end(delivery.id, 'DROPPED', 'not_linked');
-        return;
-      }
-      if (binding.user.disabledAt !== null) {
-        await end(delivery.id, 'DROPPED', 'account_locked');
-        return;
-      }
-      chatId = binding.externalChatId;
-      role = binding.user.role ?? null;
-    } else if (delivery.externalChatId !== null) {
-      chatId = delivery.externalChatId;
-    } else {
-      await end(delivery.id, 'DROPPED', 'no_target');
+    const target = await recipientOf(prisma, delivery);
+    if ('drop' in target) {
+      await end(delivery.id, 'DROPPED', target.drop);
       return;
     }
+    const { chatId, role, link } = target;
 
-    const built = await build(dependencies, delivery, { userId: delivery.userId, role }, now());
+    const built = await build(
+      dependencies,
+      delivery,
+      { userId: delivery.userId, role, link },
+      now(),
+    );
     if ('drop' in built) {
       await end(delivery.id, 'DROPPED', built.drop);
       return;
@@ -525,7 +620,12 @@ export function createChannelDeliveryProcessor(dependencies: ChannelDeliveryDepe
         await deferOrGiveUp(delivery, result, payload.correlationId);
         return;
       }
-      let result = await telegram.sendMessage({ chatId, text: part.text, html: part.html });
+      let result = await telegram.sendMessage({
+        chatId,
+        text: part.text,
+        html: part.html,
+        ...(part.keyboard === undefined ? {} : { keyboard: part.keyboard }),
+      });
       if (!result.ok && result.reason === 'telegram_parse' && part.html) {
         // Telegram could not read the markup: the same part once more, as
         // the plain text it says. Counted, never retried as HTML.
@@ -534,6 +634,7 @@ export function createChannelDeliveryProcessor(dependencies: ChannelDeliveryDepe
           chatId,
           text: telegramHtmlToPlainText(part.text),
           html: false,
+          ...(part.keyboard === undefined ? {} : { keyboard: part.keyboard }),
         });
       }
       if (result.ok) {

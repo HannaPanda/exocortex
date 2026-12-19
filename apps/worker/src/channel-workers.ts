@@ -3,6 +3,7 @@ import { QUEUE_NAMES } from '@exocortex/contracts';
 import { type Logger } from '@exocortex/logger';
 import { createTypedWorker } from '@exocortex/queue';
 
+import { buildChannelApprovalClientFactory } from './api-access';
 import { createChannelDeliveryProcessor } from './channels/delivery';
 import { createChannelInboundProcessor } from './channels/inbound';
 import { createTelegramClient } from './channels/telegram-api';
@@ -43,6 +44,7 @@ export function startChannelWorkers(
         prisma,
         queues,
         apiClientFor: apiClientFor === null ? null : (userId) => apiClientFor(userId),
+        approvalClientFor: buildChannelApprovalClientFactory(env),
         appUrl: env.APP_URL,
         logger,
         telegram,
@@ -64,6 +66,7 @@ export function startChannelWorkers(
         appUrl: env.APP_URL,
         logger,
         storage,
+        approvalButtonTtlMs: env.TELEGRAM_APPROVAL_BUTTON_TTL_SECONDS * 1000,
       }),
     }),
   ];

@@ -43,6 +43,9 @@ function setup(input: {
   const telegram: TelegramClient = {
     sendMessage: vi.fn(),
     sendChatAction,
+    answerCallbackQuery: vi.fn(),
+    editMessageText: vi.fn(),
+    removeKeyboard: vi.fn(),
     sendFile: vi.fn(),
     downloadFile: vi.fn(),
   };

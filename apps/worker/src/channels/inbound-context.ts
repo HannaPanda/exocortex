@@ -18,6 +18,11 @@ export interface ChannelInboundDependencies {
   queues: QueueRegistry;
   /** The REST API as one person; null without `SERVICE_TOKEN_SECRET`. */
   apiClientFor: ((userId: string) => ExocortexApiClient) | null;
+  /**
+   * The one route that redeems an approval button (ADR-137), with a token no
+   * other route takes; null or absent refuses every press as not valid.
+   */
+  approvalClientFor?: ((userId: string) => ExocortexApiClient) | null;
   appUrl: string;
   logger: Logger;
   /** For the typing indicator (ADR-135); null or absent without a bot token. */
