@@ -31,6 +31,7 @@ import { rematerializeStaleContent } from './maintenance-tasks/content';
 import { type MaintenanceTask } from './maintenance-tasks/context';
 import { backfillLinks, repairLinks, resolveLinks } from './maintenance-tasks/links';
 import { consolidateMemories, decayMemoryFacts } from './maintenance-tasks/memory-facts';
+import { pruneOauthClients } from './maintenance-tasks/oauth-clients';
 import {
   notifyOperations,
   pruneDecisionRecords,
@@ -135,6 +136,7 @@ const TASKS: Record<MaintenanceTaskName, MaintenanceTask> = {
   'backfill-attachment-search-passages': backfillAttachmentSearchPassages,
   'prune-memories': pruneMemories,
   'prune-invitations': pruneInvitations,
+  'prune-oauth-clients': pruneOauthClients,
   'prune-upload-tickets': pruneUploadTickets,
   'prune-agent-messages': pruneAgentMessages,
   'consolidate-memories': consolidateMemories,

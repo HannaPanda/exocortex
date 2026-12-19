@@ -7,6 +7,7 @@ import { type PrismaClient } from '@exocortex/database';
 import { type Logger } from '@exocortex/logger';
 
 import { type AuthMailer, type AuthMailLocale, type MailLocaleHeaders } from './auth-mailer';
+import { OAUTH_CLIENT_REGISTRATION_RATE_LIMIT } from './oauth-client-registration';
 
 export const AUTH_BASE_PATH = '/api/auth';
 
@@ -250,6 +251,10 @@ export function createAuth(options: CreateAuthOptions) {
         '/sign-up/email': { window: 60, max: 5 },
         '/request-password-reset': { window: 300, max: 5 },
         '/reset-password': { window: 300, max: 5 },
+        // Open client registration (issue #421): spelled out here, where it
+        // replaces the plugin's own five a minute, and explained beside the
+        // other bounds on it in `oauth-client-registration.ts`.
+        '/oauth2/register': { ...OAUTH_CLIENT_REGISTRATION_RATE_LIMIT },
       },
     },
 

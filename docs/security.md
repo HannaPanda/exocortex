@@ -794,6 +794,18 @@ the request, to the query string and the form body alike. Without that, a
 website could redirect a signed-in visitor to the authorization endpoint and
 collect a token with nothing visible happening.
 
+Open is not unbounded (issue #421). A registration body larger than 8 KiB is
+refused before it is parsed, and one without a declared length is refused
+too; nginx always forwards one. Each field is bounded in length and each list
+in entries before Better Auth sees the request
+(`packages/auth/src/oauth-client-registration.ts`), the path judged in every
+spelling the relay would hand on. One address may register ten clients an
+hour, a rule in `createAuth` that replaces the plugin's five a minute. And the
+`prune-oauth-clients` sweep deletes, hourly, every anonymously registered
+client that is a day old and was never consented to and never given a token,
+so the table holds the clients people connected and a day of strangers'
+attempts at most.
+
 Access tokens here are stored nowhere at all, unlike `ApiToken`: since
 better-auth 1.7 they are signed `at+jwt` tokens (RFC 9068) bound to the
 resource `https://exocortex.app/api/mcp`, verified against the public keys in

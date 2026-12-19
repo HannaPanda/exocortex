@@ -9,6 +9,7 @@ export * from './document-grants';
 export * from './download-ticket';
 export * from './invitation-token';
 export * from './mcp-oauth';
+export * from './oauth-client-registration';
 export * from './policies';
 export * from './service-token';
 export * from './share-token';

@@ -5,6 +5,10 @@ import { FastifyAdapter, type NestFastifyApplication } from '@nestjs/platform-fa
 import { DocumentBuilder, type OpenAPIObject, SwaggerModule } from '@nestjs/swagger';
 import { errorCodes as fastifyErrorCodes, type FastifyInstance } from 'fastify';
 
+import {
+  isOAuthClientRegistrationPath,
+  OAUTH_CLIENT_REGISTRATION_MAX_BYTES,
+} from '@exocortex/auth';
 import { type ApiEnv } from '@exocortex/config';
 import { TELEGRAM_WEBHOOK_MAX_BYTES } from '@exocortex/contracts';
 import { createCorrelationId, type Logger } from '@exocortex/logger';
@@ -115,6 +119,39 @@ export async function configureApiHttp(app: NestFastifyApplication): Promise<voi
         code: 'payload_too_large',
         message: 'The webhook body is too large',
         correlationId: reply.getHeader(CORRELATION_HEADER),
+      });
+      return;
+    }
+    done();
+  });
+
+  // Open OAuth client registration (issue #421) takes a body of a few hundred
+  // bytes, so it is capped far below the API's 8 MiB before a byte of it is
+  // read. The path is judged the way the auth relay resolves it, which is the
+  // path Better Auth routes by. Behind nginx every body arrives with a length,
+  // so a request without one is refused rather than read to find out. The
+  // fields inside are bounded once parsed, in `AuthService`.
+  fastify.addHook('onRequest', (request, reply, done) => {
+    if (
+      request.method !== 'POST' ||
+      !isOAuthClientRegistrationPath(new URL(request.url, 'http://api.invalid').pathname)
+    ) {
+      done();
+      return;
+    }
+    const declared = request.headers['content-length'];
+    const length = Number(declared ?? Number.NaN);
+    if (declared === undefined || !Number.isFinite(length)) {
+      void reply.code(411).send({
+        error: 'invalid_request',
+        error_description: 'A client registration must declare its length',
+      });
+      return;
+    }
+    if (length > OAUTH_CLIENT_REGISTRATION_MAX_BYTES) {
+      void reply.code(413).send({
+        error: 'invalid_client_metadata',
+        error_description: `A client registration may be at most ${String(OAUTH_CLIENT_REGISTRATION_MAX_BYTES)} bytes`,
       });
       return;
     }

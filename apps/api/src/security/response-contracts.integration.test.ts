@@ -5,7 +5,7 @@ import { type OpenAPIObject } from '@nestjs/swagger';
 import { Test } from '@nestjs/testing';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
-import { generateApiToken } from '@exocortex/auth';
+import { generateApiToken, OAUTH_CLIENT_REGISTRATION_MAX_BYTES } from '@exocortex/auth';
 import { loadDotEnv } from '@exocortex/config';
 import { createPrismaClient, type PrismaClient } from '@exocortex/database';
 import { createLogger } from '@exocortex/logger';
@@ -1412,6 +1412,62 @@ describe('response audit: Better Auth', () => {
       `/api/auth/oauth2/public-client?client_id=${ownClientId}`,
     );
     expect(anonymous.status).toBe(401);
+  });
+
+  it('bounds open client registration in size, fields and rate', async () => {
+    // Issue #421. Each case comes from an address of its own, which is what the
+    // per-address limit counts by (nginx sets the header to the peer).
+    async function register(
+      address: string,
+      payload: Record<string, unknown>,
+      url = '/api/auth/oauth2/register',
+    ): Promise<{ status: number; body: { error?: string; client_id?: string } }> {
+      const response = await app.inject({
+        method: 'POST',
+        url,
+        headers: {
+          origin: process.env.APP_URL ?? '',
+          'content-type': 'application/json',
+          'x-forwarded-for': address,
+        },
+        payload: JSON.stringify(payload),
+      });
+      return {
+        status: response.statusCode,
+        body: JSON.parse(response.body) as { error?: string; client_id?: string },
+      };
+    }
+    const client = {
+      redirect_uris: ['https://client.example/cb'],
+      client_name: 'Audit bounded',
+      token_endpoint_auth_method: 'none',
+    };
+    const before = await prisma.oauthClient.count();
+
+    const oversized = { ...client, client_name: 'x'.repeat(OAUTH_CLIENT_REGISTRATION_MAX_BYTES) };
+    expect((await register('198.51.100.1', oversized)).status).toBe(413);
+    // Another spelling of the same endpoint meets the same bound.
+    expect((await register('198.51.100.1', oversized, '/api/auth/oauth2/regist%65r')).status).toBe(
+      413,
+    );
+
+    const tooLong = await register('198.51.100.2', { ...client, client_name: 'x'.repeat(201) });
+    expect(tooLong.status).toBe(400);
+    expect(tooLong.body.error).toBe('invalid_client_metadata');
+    const tooMany = await register('198.51.100.2', {
+      ...client,
+      redirect_uris: Array.from({ length: 11 }, (_, index) => `https://client.example/${index}`),
+    });
+    expect(tooMany.status).toBe(400);
+    expect(await prisma.oauthClient.count()).toBe(before);
+
+    for (let attempt = 0; attempt < 10; attempt += 1) {
+      expect((await register('198.51.100.3', client)).status, `attempt ${attempt}`).toBe(201);
+    }
+    expect((await register('198.51.100.3', client)).status).toBe(429);
+    // The limit is the address's, not everybody's.
+    expect((await register('198.51.100.4', client)).status).toBe(201);
+    expect(await prisma.oauthClient.count()).toBe(before + 11);
   });
 
   it("keeps another account's OAuth client out of reach", async () => {

@@ -5,6 +5,8 @@ import {
   AUTH_BASE_PATH,
   createAuth,
   type ExocortexAuth,
+  isOAuthClientRegistrationPath,
+  oauthClientRegistrationProblem,
   toWebHeaders,
   type VerifiedSession,
   verifySessionFromHeaders,
@@ -192,6 +194,18 @@ export class AuthService {
         status: 404,
         headers: { 'content-type': 'application/json' },
       });
+    }
+    // Open client registration stores what an anonymous caller sends, so its
+    // fields are bounded before Better Auth sees them (issue #421); the body
+    // as a whole was capped before it was parsed (`http-app.ts`).
+    if (request.method.toUpperCase() === 'POST' && isOAuthClientRegistrationPath(url.pathname)) {
+      const problem = oauthClientRegistrationProblem(request.body);
+      if (problem !== null) {
+        return new Response(
+          JSON.stringify({ error: 'invalid_client_metadata', error_description: problem }),
+          { status: 400, headers: { 'content-type': 'application/json' } },
+        );
+      }
     }
     forceConsentPrompt(url);
     const headers = toWebHeaders(request.headers as Record<string, string | string[] | undefined>);

@@ -609,6 +609,11 @@ export class QueueRegistry {
     // after that, so this only ever has work in a deployment that invites people
     // and gets ignored (issue #3).
     await schedule('prune-invitations', { pattern: '45 4 * * *' });
+    // Hourly, because client registration is open to anyone and a day of
+    // registrations nobody used is all this table should ever hold beyond the
+    // clients people connected (issue #421). One indexed query that finds
+    // nothing on almost every run.
+    await schedule('prune-oauth-clients', { pattern: '40 * * * *' });
     // Daily, beside it. Tickets live ten minutes and are kept a day after
     // that, so a failed upload can still be read back the next morning; the
     // files they produced do not depend on them (ADR-064).

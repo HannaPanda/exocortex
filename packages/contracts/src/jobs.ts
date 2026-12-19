@@ -252,6 +252,13 @@ export const maintenanceJobSchema = jobBase.extend({
      */
     'prune-invitations',
     /**
+     * Deletes OAuth clients that open registration produced and nothing ever
+     * used (issue #421): registered anonymously more than a day ago, never
+     * consented to, never given a token. A client a person connected,
+     * registered in a session or switched off stays.
+     */
+    'prune-oauth-clients',
+    /**
      * Deletes upload tickets a day after they expired (ADR-064), and the
      * download tickets with them (issue #204). A ticket is a ten-minute
      * address, used or not; the file it produced or handed out does not
