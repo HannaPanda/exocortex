@@ -192,6 +192,10 @@ const PINNED = [
   'exo_template_list',
   'exo_template_update',
   'exo_template_use',
+  // Lengths, outcome codes and the terms of a consent, never what was said
+  // (issue #211, ADR-136); consenting is the browser's alone.
+  'exo_transcription_get',
+  'exo_transcription_status',
   'exo_work_item_await_children',
   'exo_work_item_checkpoint',
   'exo_work_item_checkpoints',
