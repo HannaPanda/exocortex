@@ -98,11 +98,20 @@ authorization mechanism.
   half of the credentials was wrong stays unsaid, and that is the part that
   would enumerate accounts.
 - Those limits are only worth anything if the client address cannot be chosen by
-  the client. Two things guarantee that, and both are load-bearing: nginx sets
-  `X-Forwarded-For` to `$remote_addr` rather than appending to what the caller
-  sent, and Fastify runs with `trustProxy: 'loopback'`, so a forwarded header is
-  only read at all when the connection itself comes from the reverse proxy, and
-  the chain is then read from the right-hand end. With `trustProxy: true` and an
+  the client. Two things guarantee that, and both are load-bearing: every
+  location in `deploy/nginx/exocortex.app.conf` that proxies sets
+  `X-Forwarded-For` (and `X-Real-IP`) to `$remote_addr` itself rather than
+  appending to what the caller sent, and Fastify runs with
+  `trustProxy: 'loopback'`, so a forwarded header is only read at all when the
+  connection itself comes from the reverse proxy, and the chain is then read
+  from the right-hand end. "Every location" is the part that broke once (issue
+  #421): nginx gives a location the server's `proxy_set_header` lines only
+  when the location sets none of its own, so the headers are set per location,
+  and `scripts/nginx-proxy-headers.test.ts` reads the deployment's file and
+  the security lab's gateway the way nginx inherits and fails the build for a
+  location that would pass the caller's header on. The lab routes with the
+  same per-location structure and asks the running stack too
+  (`regressions.spec.ts`, a forged address does not reset the count). With `trustProxy: true` and an
   appending nginx, the leftmost entry -- the caller's own -- won, and rotating a
   fake value reset every limit.
 - The hop count this used to name (`trustProxy: 1`) is gone, and replacing it was
