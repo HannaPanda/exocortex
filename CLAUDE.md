@@ -230,8 +230,10 @@ point rather than four:
 ```bash
 bash scripts/build.sh  # working tree, hard gates, sequential build, lint,
                        # format, typecheck, gate tests, tests. Starts no service.
-bash scripts/deploy.sh # build.sh, then migrations, nginx, the four units,
-                       # readiness, and the deploy marker last.
+bash scripts/deploy.sh # build.sh, then a review of the change by a separate
+                       # read-only Claude (no approval, no rollout), then
+                       # migrations, nginx, the four units, readiness, and the
+                       # deploy marker last.
 ```
 
 `build.sh` is the one to reach for: it runs the seventeen hard gates that have no

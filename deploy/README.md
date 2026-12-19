@@ -397,7 +397,7 @@ bash scripts/build.sh                 # validate and build, touch no service
 bash scripts/build.sh --skip-checks   # hard gates only, no lint/typecheck/tests
 bash scripts/build.sh --full-tests    # also integration tests and the styleguide gate (Docker)
 bash scripts/build.sh --security-lab  # also the security lab's static checks and PR suite (Docker, up to 3 GB)
-bash scripts/deploy.sh --dry-run      # everything up to the first change, then stop
+bash scripts/deploy.sh --dry-run      # the build and the review, then stop before the first change
 ```
 
 ### What build.sh does
@@ -552,14 +552,121 @@ socket and need no password.
 7. **Where we are.** Refuses when `origin/master` has commits this checkout does
    not; warns when HEAD is unpushed. No `git pull` — development and deployment
    are the same host here, so there is nothing to fetch.
-8. **Migrations.** `prisma migrate status` first so the pending list is on screen,
+8. **Review** (issue #422), after the build and before anything on the live
+   system changes: `scripts/review.mjs` has `git diff <live commit> HEAD` read
+   by a separate `claude -p` that knows nothing of the author's reasons.
+   `deploy.sh` tells it which commit it is rolling out
+   (`EXOCORTEX_REVIEW_HEAD`), and it gives no verdict for any other; from
+   here on, every step that changes the live system first checks that HEAD is
+   still that commit and the tree still clean (`refuse_if_moved`), so what
+   was reviewed is what goes live.
+
+   The live commit is `.last-deployed-sha`. Without one, or with one this
+   repository does not know, the step refuses and asks for
+   `EXOCORTEX_REVIEW_BASE=<sha>`. A base named by hand has to be an ancestor
+   of HEAD with another tree, and with a readable marker the marker or an
+   ancestor of it: it can widen the review, never narrow it. Naming one is
+   recorded and reported like the emergency switch below. HEAD equal to the
+   live commit, or with its tree, needs no review.
+
+   **The gate runs as the live commit has it.** `deploy.sh` decides which
+   copy runs, from the marker alone: when the live commit has
+   `scripts/review.mjs`, its `scripts/` and `deploy/` are taken out of it
+   (`git archive`) into a directory made with `mktemp` and the gate runs from
+   there, template `scripts/review/prompt.md` included; the directory is
+   removed afterwards, and only that one. The gate's code and instructions
+   are then the live ones, and a change to the gate takes effect one deploy
+   later. The commit being rolled out runs its own gate
+   whenever the live commit offers none: while it has no gate (the first
+   deploy with this step), and also when the marker is missing or is not a
+   full 40-character commit name this repository has. The gate then refuses
+   for want of a base unless one is named by hand, but that refusal is the
+   new commit's own code.
+
+   **The reviewer can only read.** Its working directory is a copy of HEAD
+   written straight from git's objects into a directory of its own under the
+   temporary directory: no checkout, so no hook, filter or attribute of the
+   commit runs or decides what is written, and a symbolic link arrives as a
+   file holding its target. There are no ignored files in it, so no `.env`.
+   The directory names the process that made it and is removed afterwards;
+   one an interrupted run left is removed by the next run once that process
+   is gone. Its tools are Read, Grep and Glob, in `dontAsk` mode, which
+   refuses everything else, a path outside its directory included. It has no
+   shell: several git options name a file to read or write, so a read-only
+   git allowlist is not one. What git would tell it is written into
+   `review-material/` in its directory: `diff.patch` (lockfile included),
+   `commits.txt` with the full messages, `stat.txt`, and under `base/` the
+   changed files as the live commit has them; up to 100,000 characters the
+   diff is in the prompt too. It loads no settings file, so no hook, plugin
+   or permission of this machine and none from a `.claude/` inside the
+   change, no MCP server, no auto memory, and it saves no session; the memory
+   hooks' own switch `EXOCORTEX_MEMORY_DISABLED=1` is set as well, because
+   the result can describe an open gap and must not reach the agents'
+   memory. Its environment is built from an allowlist (PATH, HOME, locale,
+   terminal, temporary and XDG directories, proxy and certificate settings,
+   and how `claude` signs in), so nothing of a surrounding Claude Code
+   session and nothing else a shell exported reaches it. `claude` is found in
+   PATH, then in `~/.local/bin`; no variable names another binary. Every git
+   call of the gate runs without hooks, file system monitor, system or global
+   configuration, and its diffs without external diff programs or text
+   conversion. Ctrl+C or a SIGTERM to the gate ends the reviewer's whole
+   process group, and the run is no verdict.
+
+   The template tells the reviewer to treat any change to `scripts/deploy.sh`,
+   the gate, the marker or another deploy check as security-critical, and a
+   change that weakens one as a `blocker`, and to read the lockfile's hunks
+   when `pnpm-lock.yaml` changed.
+
+   The answer is a structured verdict (`--json-schema`): `approve` or
+   `changes_required`, the latter exactly when a finding is a `blocker`, each
+   finding with severity, file, line and its sequence of events. It is kept
+   in `${XDG_STATE_HOME:-~/.local/state}/exocortex/reviews/<base>-<tree>-<messages>.json`
+   (directory 700, files 600, never in the repository, rule 17), bound to the
+   live commit, HEAD's tree and a hash of the commit messages (public text
+   too, so a reworded commit is a new question). The same question is never
+   asked twice: a re-run after a deploy that failed further down costs no
+   review, and asking again cannot turn a refusal into an approval. A wrong
+   finding: delete that one file by hand, or use the switch below. Anything
+   else is no verdict and is not kept, and the step stops with exit 2 rather
+   than "changes required": no answer within
+   `EXOCORTEX_REVIEW_TIMEOUT_SECONDS` (1800 by default, at most 3600, below
+   the age at which a later run takes a reviewer's copy for left behind; a
+   larger value is itself no verdict), an answer that is not
+   a consistent verdict (raw output beside the verdicts as
+   `*.unreadable-*.txt`), no `claude` program, a `claude` that is not signed
+   in (start it interactively as this user and sign in again), or any error of
+   the gate itself. `EXOCORTEX_REVIEW_MODEL` picks the model, otherwise the
+   account's default.
+
+   The emergency switch is `EXOCORTEX_REVIEW_BYPASS="<reason>"`, only with a
+   reason. It skips the review, appends time, HEAD, base, tree and reason to
+   `protocol.log` beside the verdicts (as it does for a base named by hand),
+   and tells Johanna through `deploy/notify-lib.sh` (Hermes when that fails)
+   which commit went out unreviewed, without the reason or anything else
+   about the change.
+
+   What this step cannot hold on its own: the gate trusts files and
+   environment variables the deploying user can write, and code of the commit
+   being rolled out runs as that user before the gate does. S2 and S3 of
+   issue #422 close that for agents. The live template tells the reviewer
+   that any change to `scripts/deploy.sh` or to the gate is security-critical.
+
+   One deploy runs at a time: `deploy.sh` takes a lock (`flock`) outside the
+   repository before anything else and refuses while another holds it.
+
+   `--dry-run` runs this step too: it changes nothing live, and its verdict is
+   kept for the real deploy. `scripts/review.test.ts` (in `pnpm test:gates`)
+   holds the decisions against a stand-in for `claude`, and that
+   `deploy.sh` asks before every live step.
+
+9. **Migrations.** `prisma migrate status` first so the pending list is on screen,
    then `pnpm db:migrate` (`prisma migrate deploy`). Never `migrate dev` against
    this database: it offers a reset when it sees drift, and the drift it sees
    here is the search index it cannot model.
-9. **Model registry**, only when `seed-ai-models.ts` changed since the deployed
-   commit. Idempotent either way — it upserts by slug and re-wires vision
-   companions — but it is still a write against the live database.
-10. **nginx**, only when the configuration changed. The new file is installed,
+10. **Model registry**, only when `seed-ai-models.ts` changed since the deployed
+    commit. Idempotent either way — it upserts by slug and re-wires vision
+    companions — but it is still a write against the live database.
+11. **nginx**, only when the configuration changed. The new file is installed,
     tested with `nginx -t`, and restored from a backup if the test fails: `nginx -t`
     can only judge what is installed, so without the restore a rejected file
     would sit in `sites-available` waiting for an unrelated reload days later.
@@ -570,7 +677,7 @@ socket and need no password.
     `POST /api/ai/runs` and `.../conversations/:id/messages` answer as soon as
     the job is enqueued. `/` stays at 120s; Next.js has no long-running routes.
 
-11. **The API's module graph**, compiled once before any unit is touched
+12. **The API's module graph**, compiled once before any unit is touched
     (`app.module.integration.test.ts`). It catches the one failure that is invisible to
     everything else: a module that injects a provider it does not list compiles,
     type-checks, passes every unit test and then refuses to boot. The test needs
@@ -584,7 +691,7 @@ socket and need no password.
     and compiling the graph no longer has Better Auth write its OAuth resource
     rows into production on every deploy.
 
-12. **Web release** (issue #130). The web unit never serves `apps/web/.next`:
+13. **Web release** (issue #130). The web unit never serves `apps/web/.next`:
     `next build` rewrites that directory in place for minutes, and a server
     reading it meanwhile hands out pages whose stylesheets are already gone.
     The unit sets `EXOCORTEX_WEB_DIST_DIR=.next-live`, which `next.config.ts`
@@ -607,7 +714,7 @@ socket and need no password.
     copied as files: Node resolves a package's own imports from its real path,
     and only the real path inside `.pnpm` has its dependencies beside it.
 
-13. **systemd units.** The four service units are installed from
+14. **systemd units.** The four service units are installed from
     `deploy/systemd/` when they differ, followed by `daemon-reload`, which
     restarts nothing. Without it a web unit that lagged behind would quietly
     keep serving the directory the next build writes into.
@@ -620,7 +727,7 @@ socket and need no password.
     restarts next can no longer reach Docker, so the broker has to be
     listening already.
 
-14. **Restart**, API first (everything talks to it), web last (it is what people
+15. **Restart**, API first (everything talks to it), web last (it is what people
     have open):
 
     ```text
@@ -646,15 +753,15 @@ socket and need no password.
     Switching back by hand is the same two lines against an older directory
     under `.next-releases/`, followed by `sudo systemctl restart exocortex-web`.
 
-15. **Readiness**, `/health/ready` with up to fifteen tries two seconds apart,
+16. **Readiness**, `/health/ready` with up to fifteen tries two seconds apart,
     then `systemctl is-active` for all four and for `exocortex-sandbox`, and
     for all four that the running unit has `ProtectSystem=strict`, no
     `ReadWritePaths` (ADR-082) and `NoNewPrivileges`.
-16. **The marker.** `.last-deployed-sha` is written last and only on full
+17. **The marker.** `.last-deployed-sha` is written last and only on full
     success, so a rollout that fell over halfway leaves nothing behind claiming
     it worked, and the next run does everything again rather than believing this
     one.
-17. **Old web releases.** The three newest stay, so there is always one to
+18. **Old web releases.** The three newest stay, so there is always one to
     switch back to, and the one being served is never removed whatever its age.
     Leftover `.partial` copies from an interrupted deploy go too.
 
