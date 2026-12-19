@@ -540,6 +540,7 @@ function AiPanelBody({
         focusRequest={focusRequest}
         attachments={attachments}
         dragging={fileDrop.dragging}
+        workspaceId={workspaceId}
       />
       <SourcePicker
         workspaceId={workspaceId}

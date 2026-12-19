@@ -25,6 +25,7 @@ import { useSharedWithMeCommands } from './shared-with-me-commands';
 import { useTimeFormatCommands } from './time-format-commands';
 import { useTimeZoneCommands } from './time-zone-commands';
 import { workspaceCommands } from './workspace-commands';
+import { voiceCommands } from './voice-commands';
 
 /**
  * Everything the command palette offers besides pages and saved searches.
@@ -60,6 +61,7 @@ export function usePaletteCommands({
   const tNavigation = useTranslations('shell.paletteCommands.navigation');
   const tSettings = useTranslations('shell.paletteCommands.settings');
   const tSections = useTranslations('shell.paletteCommands.settingsSections');
+  const tVoice = useTranslations('shell.paletteCommands.voice');
   // A settings group opens over the page being read, so its address is this
   // one with the dialog's parameter added (issue #279).
   const pathname = usePathname();
@@ -101,6 +103,7 @@ export function usePaletteCommands({
       ...sections,
       ...settings,
       ...chatScroll,
+      ...voiceCommands(tVoice, settingsAddress({ pathname, search: searchString }, 'chat')),
       ...chatModels,
       ...outline,
       ...timeFormat,
@@ -128,6 +131,7 @@ export function usePaletteCommands({
     tNavigation,
     tSections,
     tSettings,
+    tVoice,
     tWorkspace,
     timeFormat,
     timeZone,

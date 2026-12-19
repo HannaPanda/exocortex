@@ -228,6 +228,7 @@ export function AiPanelFooter({
   focusRequest,
   attachments,
   dragging,
+  workspaceId,
 }: {
   openDocument: DocumentDetail | null;
   pageContextEnabled: boolean;
@@ -249,6 +250,8 @@ export function AiPanelFooter({
   attachments: ChatAttachments;
   /** Files are being dragged over the panel: the footer says where they go. */
   dragging: boolean;
+  /** Where a voice message is transcribed (issue #211, ADR-136). */
+  workspaceId: string;
 }) {
   const t = useTranslations('ai.composer');
   return (
@@ -294,6 +297,7 @@ export function AiPanelFooter({
         waiting={busy}
         onSubmit={onSubmit}
         focusRequest={focusRequest}
+        voiceWorkspaceId={workspaceId}
         files={{
           onFiles: attachments.add,
           ready: attachments.readyIds.length > 0,

@@ -4,7 +4,7 @@ import { Loader2Icon, PaperclipIcon, SendIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
 
-import { CHAT_COMMANDS } from '@exocortex/contracts';
+import { AUDIO_FILE_INPUT_ACCEPT, CHAT_COMMANDS } from '@exocortex/contracts';
 import { Button, Textarea, Tooltip, TooltipContent, TooltipTrigger } from '@exocortex/ui';
 
 import { useSpellcheckAttributes } from '@/lib/api/preferences-queries';
@@ -12,6 +12,8 @@ import { useSpellcheckAttributes } from '@/lib/api/preferences-queries';
 import { CommandHint } from './command-hint';
 import { CHAT_FILE_INPUT_ACCEPT } from './use-chat-attachments';
 import { useComposerEmoji } from './use-composer-emoji';
+import { type ComposerVoice, useComposerVoice, VoiceControl, VoiceStatusLine } from './voice-input';
+import { isAudioFile, withTranscript } from './voice-recorder';
 
 export interface ChatComposerProps {
   /**
@@ -45,6 +47,13 @@ export interface ChatComposerProps {
    * the clipboard and the file picker and hands them on. Absent, it takes none.
    */
   files?: ComposerFiles;
+  /**
+   * The workspace a voice message is transcribed in (issue #211, ADR-136).
+   * Present, the composer offers the microphone and takes audio files where
+   * voice messages work for the reader; the text lands in the field, to be
+   * read and corrected before it is sent. Absent, there is no voice input.
+   */
+  voiceWorkspaceId?: string;
 }
 
 export interface ComposerFiles {
@@ -107,6 +116,7 @@ export function ChatComposer({
   variant = 'panel',
   files,
   focusRequest = 0,
+  voiceWorkspaceId,
 }: ChatComposerProps) {
   const t = useTranslations('ai.composer');
   const look = VARIANTS[variant];
@@ -125,6 +135,16 @@ export function ChatComposer({
   React.useEffect(() => {
     if (focusRequest > 0) textareaRef.current?.focus();
   }, [focusRequest]);
+
+  const voice = useComposerVoice({
+    workspaceId: voiceWorkspaceId ?? null,
+    onText: (text) => {
+      setValue((current) => withTranscript(current, text));
+      requestAnimationFrame(() => textareaRef.current?.focus());
+    },
+  });
+  // Audio is a voice message, not an attachment, wherever voice messages work.
+  const takeFiles = files === undefined ? undefined : routeAudio(files, voice);
 
   const prefixMatch = COMMAND_PREFIX_PATTERN.exec(value);
   const commandQuery = prefixMatch?.[1]?.toLowerCase() ?? null;
@@ -209,7 +229,7 @@ export function ChatComposer({
             setCaret(caretOf(event.target));
           }}
           onSelect={(event) => setCaret(caretOf(event.currentTarget))}
-          onPaste={(event) => pasteFiles(event, files)}
+          onPaste={(event) => pasteFiles(event, takeFiles)}
           ref={textareaRef}
           onKeyDown={(event) => {
             if (emoji.onKeyDown(event)) return;
@@ -250,9 +270,12 @@ export function ChatComposer({
           }}
           className={look.textarea}
         />
-        {files === undefined ? null : (
-          <ComposerAttachButton files={files} disabled={waiting || sending} />
-        )}
+        <ComposerTools
+          voice={voice}
+          files={takeFiles}
+          sending={sending}
+          disabled={waiting || sending}
+        />
         <Button
           size="icon"
           aria-label={t('send')}
@@ -274,8 +297,51 @@ export function ChatComposer({
           {sending ? <Loader2Icon className="animate-spin" aria-hidden /> : <SendIcon />}
         </Button>
       </div>
+      <VoiceStatusLine voice={voice} />
+      {voice.dialog}
     </div>
   );
+}
+
+/** The microphone and the file picker beside the field, each only where it works. */
+function ComposerTools({
+  voice,
+  files,
+  sending,
+  disabled,
+}: {
+  voice: ComposerVoice;
+  files: ComposerFiles | undefined;
+  sending: boolean;
+  disabled: boolean;
+}) {
+  return (
+    <>
+      {voice.offered ? <VoiceControl voice={voice} disabled={sending} /> : null}
+      {files === undefined ? null : (
+        <ComposerAttachButton files={files} disabled={disabled} acceptAudio={voice.offered} />
+      )}
+    </>
+  );
+}
+
+/**
+ * The files the composer takes, with audio turned into a voice message where
+ * voice messages work: the first audio file is transcribed into the field,
+ * everything else goes on as an attachment.
+ */
+function routeAudio(files: ComposerFiles, voice: ComposerVoice): ComposerFiles {
+  if (!voice.offered) return files;
+  return {
+    ...files,
+    onFiles: (picked) => {
+      const audio = picked.filter((file) => isAudioFile(file));
+      const rest = picked.filter((file) => !isAudioFile(file));
+      const [first] = audio;
+      if (first !== undefined) voice.takeFile(first);
+      if (rest.length > 0) files.onFiles(rest);
+    },
+  };
 }
 
 /** The caret of a field, or `null` while a range is selected. */
@@ -308,7 +374,16 @@ function pasteFiles(
 }
 
 /** The file picker for pictures (issue #223): a hidden input behind an icon button. */
-function ComposerAttachButton({ files, disabled }: { files: ComposerFiles; disabled: boolean }) {
+function ComposerAttachButton({
+  files,
+  disabled,
+  acceptAudio,
+}: {
+  files: ComposerFiles;
+  disabled: boolean;
+  /** Voice messages work here, so an audio file is offered too. */
+  acceptAudio: boolean;
+}) {
   const t = useTranslations('ai.composer');
   const inputRef = React.useRef<HTMLInputElement | null>(null);
   return (
@@ -316,7 +391,11 @@ function ComposerAttachButton({ files, disabled }: { files: ComposerFiles; disab
       <input
         ref={inputRef}
         type="file"
-        accept={CHAT_FILE_INPUT_ACCEPT}
+        accept={
+          acceptAudio
+            ? `${CHAT_FILE_INPUT_ACCEPT},${AUDIO_FILE_INPUT_ACCEPT}`
+            : CHAT_FILE_INPUT_ACCEPT
+        }
         multiple
         hidden
         data-testid="ai-attach-input"
