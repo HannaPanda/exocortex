@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
 import {
-  type InferenceConnectionCandidate,
   INFERENCE_PURPOSES,
+  type InferenceConnectionCandidate,
   resolveInferenceConnection,
   transcriptionInferencePolicy,
   USER_CONNECTION_PURPOSES,

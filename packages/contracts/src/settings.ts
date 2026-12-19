@@ -20,6 +20,11 @@ import { isUsableTimeZone } from './zoned-time';
  * is defaults < environment < database (see `resolveSettings`), which is what
  * lets the deployment keep booting from `.env` alone.
  */
+/** A model's OpenRouter slug, as a setting names one. */
+const modelSlugSchema = z.string().trim().min(1).max(120);
+/** No provider that stores or trains on a voice message (ADR-136). */
+const TRANSCRIPTION_ROUTING = { data_collection: 'deny' as const, zdr: true };
+
 export const settingsSchema = z.object({
   'ai.enabled': z.boolean().default(true),
   /** Slug from the `ai_model` registry. Null falls back to the env default. */
@@ -339,24 +344,12 @@ export const settingsSchema = z.object({
    */
   'ai.transcriptionEnabled': z.boolean().default(false),
   /** The speech-to-text model (OpenRouter slug); a new one asks every person to consent again. */
-  'ai.transcriptionModel': z
-    .string()
-    .trim()
-    .min(1)
-    .max(120)
-    .default('openai/whisper-large-v3-turbo'),
+  'ai.transcriptionModel': modelSlugSchema.default('openai/whisper-large-v3-turbo'),
   /**
-   * How OpenRouter chooses the provider for a voice message (ADR-063): the
-   * same object as `ai.providerRouting`, laid over it key by key. The
-   * default keeps the audio away from providers that store or train on it:
-   * `data_collection: "deny"` and only zero-data-retention endpoints. The
-   * consent text says so only while both hold; changing either asks for a
-   * new consent.
+   * Laid over `ai.providerRouting` for voice messages (ADR-063, ADR-136); the
+   * default keeps audio from providers that store or train on it.
    */
-  'ai.transcriptionProviderRouting': providerRoutingSchema.default({
-    data_collection: 'deny',
-    zdr: true,
-  }),
+  'ai.transcriptionProviderRouting': providerRoutingSchema.default(TRANSCRIPTION_ROUTING),
   /**
    * Whether a workspace may connect somebody else's MCP server for the
    * built-in AI (issue #196, ADR-086).

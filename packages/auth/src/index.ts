@@ -1,6 +1,5 @@
 export * from './access';
 export * from './ai-connections';
-export * from './transcription-gate';
 export * from './api-token';
 export * from './auth';
 export * from './auth-mailer';
@@ -13,4 +12,5 @@ export * from './mcp-oauth';
 export * from './policies';
 export * from './service-token';
 export * from './share-token';
+export * from './transcription-gate';
 export * from './upload-ticket';

@@ -58,13 +58,13 @@ import { TOOL_ROUTING_TOOLS } from './tools/tool-routing.js';
 import { TOOL_USAGE_REPORT_TOOLS } from './tools/tool-usage-report.js';
 import { createToolboxTool } from './tools/toolbox.js';
 import { TRANSCLUSION_TOOLS } from './tools/transclusion.js';
+import { TRANSCRIPTION_TOOLS } from './tools/transcription.js';
 import { WEB_TOOLS } from './tools/web.js';
 import { WORK_CHECKPOINT_TOOLS } from './tools/work-item-checkpoints.js';
 import { WORK_ITEM_DELEGATION_TOOLS } from './tools/work-item-delegation.js';
 import { WORK_ITEM_TOOLS } from './tools/work-items.js';
 import { WORKFLOW_TOOLS } from './tools/workflows.js';
 import { WORKSPACE_TOOLS } from './tools/workspaces.js';
-import { TRANSCRIPTION_TOOLS } from './tools/transcription.js';
 
 /**
  * The catalogue, apart from the one tool that is made out of it.

@@ -1,11 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
 
+import { type TranscriptionGate } from '@exocortex/auth';
 import { hashChannelPairingCode, type PrismaClient } from '@exocortex/database';
 import { type Logger } from '@exocortex/logger';
 import { type ExocortexApiClient, ExocortexApiError } from '@exocortex/mcp-tools';
 import { type QueueRegistry } from '@exocortex/queue';
-
-import { type TranscriptionGate } from '@exocortex/auth';
 
 import { createChannelInboundProcessor } from './inbound';
 import { type ChannelVoice } from './inbound-voice';

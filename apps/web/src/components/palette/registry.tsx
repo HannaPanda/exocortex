@@ -24,8 +24,8 @@ import { settingsCommands, settingsMenu, settingsSectionCommands } from './setti
 import { useSharedWithMeCommands } from './shared-with-me-commands';
 import { useTimeFormatCommands } from './time-format-commands';
 import { useTimeZoneCommands } from './time-zone-commands';
-import { workspaceCommands } from './workspace-commands';
 import { voiceCommands } from './voice-commands';
+import { workspaceCommands } from './workspace-commands';
 
 /**
  * Everything the command palette offers besides pages and saved searches.

@@ -49,8 +49,8 @@ import {
 } from '../src/lab-http';
 import {
   failNextMessages,
-  fileFetches,
   fakeVoice,
+  fileFetches,
   fileUpdate,
   link,
   linkStatus,

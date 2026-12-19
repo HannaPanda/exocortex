@@ -12,8 +12,8 @@ import {
   TRANSCRIPTION_MAX_BYTES,
   type TranscriptionRecord,
   transcriptionRecordSchema,
-  type TranscriptionStatusResponse,
   transcriptionStatusQuerySchema,
+  type TranscriptionStatusResponse,
   transcriptionStatusResponseSchema,
 } from '@exocortex/contracts';
 
