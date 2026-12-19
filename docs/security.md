@@ -824,7 +824,15 @@ The architecture is cookie-based, so CSRF protection matters:
   alone would leave another origin of the same site; the check above covers it.
 - The browser only ever calls its own origin; CORS allows exactly `APP_URL` and
   `PUBLIC_API_URL` with credentials.
-- The API rejects unknown origins rather than reflecting them.
+- The API rejects unknown origins rather than reflecting them, and that holds
+  for the realtime channel too (issue #421): `browserOrigins`
+  (`apps/api/src/common/browser-origins.ts`) is the one list, read by the REST
+  CORS and by `RealtimeIoAdapter`, which gives the Socket.IO server that list
+  as its CORS and refuses a handshake from any other origin. CORS alone would
+  not be enough there, because a WebSocket upgrade is not subject to it; the
+  handshake check is. A handshake without `Origin` passes unless
+  `Sec-Fetch-Site` names another site, as above
+  (`realtime-io.adapter.test.ts`).
 - The security lab holds all of it from the outside: `security-lab/suite/csrf.spec.ts`
   over HTTP and `csrf.browser.spec.ts` from foreign pages in a real Chromium.
 

@@ -121,13 +121,15 @@ const SUBSCRIPTION_RECHECK_INTERVAL_MS = 60_000;
  *  * a reader holding only a page grant follows single pages instead
  *    (`page.subscribe`, issue #315): a short allowlist of event types, each
  *    delivery re-authorized against the database
+ *  * the handshake is only accepted from the browser origins the REST API
+ *    allows; `RealtimeIoAdapter` sets that list (issue #421), because it comes
+ *    from the environment and this decorator is read before there is one
  */
 @Injectable()
 @WebSocketGateway({
   path: REALTIME_SOCKET_PATH,
   serveClient: false,
   transports: ['websocket', 'polling'],
-  cors: { origin: true, credentials: true },
 })
 export class RealtimeGateway
   implements OnGatewayConnection, OnGatewayDisconnect, OnModuleInit, OnModuleDestroy

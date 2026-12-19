@@ -12,6 +12,7 @@ import { createCorrelationId, type Logger } from '@exocortex/logger';
 import { AuthService } from './auth/auth.service';
 import { routedPathOf } from './auth/request-path';
 import { TELEGRAM_WEBHOOK_PATH } from './channels/telegram-webhook.controller';
+import { browserOrigins } from './common/browser-origins';
 import {
   CORRELATION_HEADER,
   enterRequestContext,
@@ -21,6 +22,7 @@ import {
 } from './common/correlation';
 import { API_ENV, LOGGER } from './common/logger.provider';
 import { installHttpTracing } from './common/tracing';
+import { RealtimeIoAdapter } from './realtime/realtime-io.adapter';
 
 /**
  * The HTTP layer of the API, apart from the process around it.
@@ -186,9 +188,12 @@ export async function configureApiHttp(app: NestFastifyApplication): Promise<voi
   });
 
   // The browser talks to the API through the same origin in production; the
-  // explicit allow list exists for local development on a separate port.
+  // explicit allow list exists for local development on a separate port. The
+  // realtime channel's handshake is held to the same list (issue #421).
+  const origins = browserOrigins(env);
+  app.useWebSocketAdapter(new RealtimeIoAdapter(app, origins));
   app.enableCors({
-    origin: [env.APP_URL, env.PUBLIC_API_URL],
+    origin: origins,
     credentials: true,
     methods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['content-type', 'x-correlation-id'],
