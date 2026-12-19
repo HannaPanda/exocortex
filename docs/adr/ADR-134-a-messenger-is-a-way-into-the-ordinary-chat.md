@@ -261,3 +261,12 @@ never stored. The bot repeats what it heard ("Verstanden: …", cut at about
 become the row's text: from there the message waits, joins and is posted
 exactly like typed text, as the person's own words without a foreign-text
 fence. A forwarded voice message stays a forward, refused unread.
+
+## Addendum (2026-12-19): approving by button
+
+Decision 9 and the addendum "decision 9 holds on the route" are narrowed,
+not reversed, by ADR-137: a person who switched it on at the browser may
+answer an approval with a one-time button under its notice. The press is the
+person's own click, redeemed through the browser's service; a run started
+over the channel still cannot give an approval, and a proposal is still
+decided in the browser.

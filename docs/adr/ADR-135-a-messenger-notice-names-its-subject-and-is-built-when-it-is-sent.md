@@ -274,3 +274,10 @@ risk, and an asynchronous feature owes its caller the whole loop anyway
    which for a failed backup is better than not at all. The CI watch waits 60
    seconds, because it speaks once per change and never repeats itself, so a
    swallowed red would stay unheard; a late double there is harmless.
+
+## Addendum (2026-12-19): buttons under an approval
+
+Decision 3 says answering and approving stay in the browser. Since ADR-137 an
+approval's notice may carry one-time buttons, when the person switched them
+on at the browser; the notice still names the title alone, and its buttons
+are made when it is sent, like its words.

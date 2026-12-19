@@ -656,6 +656,20 @@ person, so the link is treated like a credential:
   attention item, an admin's role) is read again when it is sent. A run's
   token cannot switch a `TELEGRAM` pair (`channel_from_run`), and there is
   still no tool that names a chat.
+- **Approval buttons (ADR-137).** Off until the person switches them on at
+  the browser (every token refused, `channel_approval_buttons_browser_only`).
+  A button holds 32 random bytes and no id; only its SHA-256 is stored, bound
+  to the item, the option, the person, their link and 24 hours, and the
+  webhook keeps the hash of a press, never its value. The API claims the
+  button by deleting its row before anything else, so a replay finds nothing,
+  then reads the link, the sender, the private chat, the lock, the switch and
+  the expiry again and answers through `AttentionService.resolve` as the
+  person, so membership, recipient, open status and the page revisions
+  (ADR-068) decide as for a click in the browser. Its route takes a
+  `channel-approval` service token only, which `SessionGuard` never accepts;
+  a run and an agent still get `attention_human_only`. Every refusal is the
+  same sentence, its reason only in `channel_event`. A proposal never gets a
+  button.
 - **Messages to oneself.** `POST /api/me/notify` is the one way a tool
   outside the deployment reaches a chat, and only its own owner's: the
   delivery names the person and the chat is read from their link when it is
@@ -672,7 +686,10 @@ person, so the link is treated like a credential:
   chat files, forwarded, oversized and voice files refused unfetched, a file
   with instructions locking writes as in the browser, a drawn picture going
   only to its own chat, unlinking and locking with an answer still on its
-  way, and the `notify` scope. The service-level halves are listed under
+  way, the `notify` scope, and the approval buttons (a replayed press, a
+  foreign sender, an expired button, a settled item, an unlinked chat, a
+  locked account, the switch off, another person's button, and a run trying
+  the same answer through its tool). The service-level halves are listed under
   `telegram` in `security-lab/src/coverage.mjs`.
 
 ## Voice messages

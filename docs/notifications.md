@@ -72,6 +72,29 @@ subject are read again. A run's token cannot change a `TELEGRAM` pair
 (`channel_from_run`), and `ADMIN_ONLY_NOTIFICATION_KINDS` keeps the admins'
 occasions out of everybody else's list.
 
+**Approval buttons** (issue #211, ADR-137). An `ATTENTION` notice about an
+open approval carries one inline button per option when the person switched
+"Freigaben per Knopf in Telegram beantworten" on under Einstellungen →
+Telegram (`channel_binding.approvalButtons`, off by default, browser only:
+`PUT /api/me/channels/telegram/approval-buttons` refuses every token with
+`channel_approval_buttons_browser_only`). Only approvals that offer one to six
+options and need no words get buttons; an approval of a changeset never does,
+because deciding a proposal needs its preview (ADR-119), and it keeps the
+link. The buttons are made when the notice is sent (`approval-buttons.ts`):
+each holds 32 random bytes, only the hash is stored in
+`channel_approval_button` with the item, option, person, link and 24 hours,
+and a retried send replaces them. A press arrives through the same webhook as
+a message (`callback_query`, stored as a `callback` row with the hash), the
+worker hands it to `POST /api/channels/telegram/approvals/:id` with a
+`channel-approval` service token, and the API claims the button, checks the
+link, sender, chat, lock, switch and expiry again and answers the item through
+`AttentionService.resolve` as the person. The chat then sees the notice edited
+to the answer, without buttons; every refusal is the same "Dieser Knopf ist
+nicht mehr gültig." and its reason goes into `channel_event` only. The notice
+still names the title alone; what exactly is approved stays in the browser.
+`scripts/telegram-webhook.mjs set` asks Telegram for `callback_query` beside
+`message`.
+
 `SHARE` has no push row because a share is not a moment: the person it concerns
 is usually not here when it happens, and may have no device registered at all.
 `CALENDAR` has no mail row because a reminder that arrives whenever a mail

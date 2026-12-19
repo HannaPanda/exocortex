@@ -135,7 +135,22 @@ dich"), one list across every workspace.
   by a run in the person's name. A typed chat message lets go of an approval
   (`supersedeChatQuestions` puts it in `released`), never settles it, and the
   chat card's hint says so (`attention.chatQuestion.hintApproval`). The
-  Telegram notice uses the same predicate and stays a link (ADR-134).
+  Telegram notice uses the same predicate and stays a link (ADR-134), unless
+  the person switched approval buttons on at the browser (ADR-137).
+- **A button in Telegram is the person's click** (issue #211, ADR-137). With
+  `channel_binding.approvalButtons` on, the notice about an open approval
+  that offers one to six options and needs no words carries one button per
+  option (`channelApprovalButtonOptions` in the contracts); a changeset's
+  approval never does (ADR-119), it needs its preview. A press is redeemed by
+  `ChannelApprovalsService`: the button row is claimed by deleting it, the
+  link, sender, chat, lock, switch and expiry are read again, and the item is
+  answered by `AttentionService.resolve` with a `human` actor, the same call
+  the card makes, so `assertMayAnswer`, `validateAnswer` and the revision
+  check (`subjectMoved`) decide exactly as in the browser. The route takes a
+  `channel-approval` service token only, so a run and an agent still reach
+  approvals through `exo_attention_resolve` alone and get
+  `attention_human_only`. A new kind of item that should get buttons changes
+  `channelApprovalButtonOptions`, nothing else.
 - **A workflow's approval** (issue #163, ADR-078) is raised by the worker, not
   here, and carries `workflowExecutionId`. Only a person answers it, like
   every approval: an agent or the built-in AI gets `attention_human_only`. Its options

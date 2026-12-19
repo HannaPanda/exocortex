@@ -1484,6 +1484,20 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   the text into the composer, Telegram posts it as the person's message after
   "Verstanden: …". Each call is an `ai_run` of kind `TRANSCRIPTION`, the
   `transcription` row a receipt without audio or text; 600 s and 20 MiB.
+- ADR-137: an approval button is a one-time press, not a right. A Telegram
+  notice about an open approval (`isApprovalAttention`, one to six options,
+  no words required, never a changeset) carries one button per option when
+  the person switched `channel_binding.approvalButtons` on at the browser
+  (`PUT /api/me/channels/telegram/approval-buttons`, every token refused,
+  `channel_approval_buttons_browser_only`). A button's data is 32 random
+  bytes; only its SHA-256 is stored in `channel_approval_button`, bound to
+  item, option, person, link and 24 hours. The webhook stores a press as a
+  `callback` row with the hash; the API claims the button by deleting it
+  before anything else, then reads sender, private chat, link, lock, switch
+  and expiry again and answers through `AttentionService.resolve` as a
+  `human`, so revisions (ADR-068) and every other check hold. Its route takes
+  only a `channel-approval` service token, which `SessionGuard` never
+  accepts; every refusal is "nicht mehr gültig".
   Full list: `docs/adr/`.
 
 ## How to extend the system
