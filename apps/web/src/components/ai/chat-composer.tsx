@@ -54,6 +54,12 @@ export interface ChatComposerProps {
    * read and corrected before it is sent. Absent, there is no voice input.
    */
   voiceWorkspaceId?: string;
+  /**
+   * Told the composer's way of taking files, for a drop target around it: a
+   * file dropped on the panel then goes where a picked or pasted one goes,
+   * audio to the voice message where voice messages work (issue #211).
+   */
+  registerDrop?: (take: ((files: File[]) => void) | null) => void;
 }
 
 export interface ComposerFiles {
@@ -117,6 +123,7 @@ export function ChatComposer({
   files,
   focusRequest = 0,
   voiceWorkspaceId,
+  registerDrop,
 }: ChatComposerProps) {
   const t = useTranslations('ai.composer');
   const look = VARIANTS[variant];
@@ -145,6 +152,14 @@ export function ChatComposer({
   });
   // Audio is a voice message, not an attachment, wherever voice messages work.
   const takeFiles = files === undefined ? undefined : routeAudio(files, voice);
+  // A drop on the panel takes the same way (issue #211): what the picker and
+  // the clipboard route, a drop routes too.
+  const takeDropped = takeFiles?.onFiles ?? null;
+  React.useEffect(() => {
+    if (registerDrop === undefined) return;
+    registerDrop(takeDropped);
+    return () => registerDrop(null);
+  }, [registerDrop, takeDropped]);
 
   const prefixMatch = COMMAND_PREFIX_PATTERN.exec(value);
   const commandQuery = prefixMatch?.[1]?.toLowerCase() ?? null;

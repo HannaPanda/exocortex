@@ -36,7 +36,7 @@ import { ContextMeter } from './context-meter';
 import { ConversationSwitcher } from './conversation-switcher';
 import { type ModelChoice } from './model-choice';
 import { ModelPicker } from './model-picker';
-import { type ChatAttachments } from './use-chat-attachments';
+import { type ChatAttachments, type ComposerDrop } from './use-chat-attachments';
 
 /**
  * The fixed parts of the AI panel around its transcript: the conversation
@@ -227,7 +227,7 @@ export function AiPanelFooter({
   onSubmit,
   focusRequest,
   attachments,
-  dragging,
+  drop,
   workspaceId,
 }: {
   openDocument: DocumentDetail | null;
@@ -248,12 +248,17 @@ export function AiPanelFooter({
   focusRequest: number;
   /** The pictures waiting for the next message (issue #223). */
   attachments: ChatAttachments;
-  /** Files are being dragged over the panel: the footer says where they go. */
-  dragging: boolean;
+  /**
+   * The panel as a drop target: `dragging` while files are over it, so the
+   * footer says where they go, and `registerDrop`, which the composer tells
+   * its own way of taking files, audio included (issue #211).
+   */
+  drop: Pick<ComposerDrop, 'dragging' | 'registerDrop'>;
   /** Where a voice message is transcribed (issue #211, ADR-136). */
   workspaceId: string;
 }) {
   const t = useTranslations('ai.composer');
+  const { dragging } = drop;
   return (
     <div
       className={cn(
@@ -298,6 +303,7 @@ export function AiPanelFooter({
         onSubmit={onSubmit}
         focusRequest={focusRequest}
         voiceWorkspaceId={workspaceId}
+        registerDrop={drop.registerDrop}
         files={{
           onFiles: attachments.add,
           ready: attachments.readyIds.length > 0,

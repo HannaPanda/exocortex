@@ -326,3 +326,22 @@ export function useFileDrop(onFiles: (files: File[]) => void): {
     },
   };
 }
+
+/**
+ * The panel as a drop target that sends a file where the composer sends a
+ * picked or pasted one (issue #211): audio to the voice message wherever voice
+ * messages work (ADR-136), everything else to `fallback`, the attachments.
+ * The composer tells it its way of taking files through `registerDrop`.
+ */
+export type ComposerDrop = ReturnType<typeof useFileDrop> & {
+  registerDrop: (take: ((files: File[]) => void) | null) => void;
+};
+
+export function useComposerDrop(fallback: (files: File[]) => void): ComposerDrop {
+  const routed = React.useRef<((files: File[]) => void) | null>(null);
+  const registerDrop = React.useCallback((take: ((files: File[]) => void) | null) => {
+    routed.current = take;
+  }, []);
+  const drop = useFileDrop((files) => (routed.current ?? fallback)(files));
+  return { ...drop, registerDrop };
+}

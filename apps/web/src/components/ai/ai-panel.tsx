@@ -52,7 +52,7 @@ import { SourcePicker } from './source-picker';
 import { currentTurnLive } from './stream-segments';
 import { useActiveConversation } from './use-active-conversation';
 import { useAiRunTracker, useLastRunFailure } from './use-ai-run-tracker';
-import { useChatAttachments, useChatFileUpload, useFileDrop } from './use-chat-attachments';
+import { useChatAttachments, useChatFileUpload, useComposerDrop } from './use-chat-attachments';
 import { useConversationSettings } from './use-conversation-settings';
 import { useLastRunUndo, useSharedChatRoom } from './use-last-run-undo';
 import { usePinnedSources } from './use-pinned-sources';
@@ -353,7 +353,7 @@ function AiPanelBody({
     ensureConversation: startNewConversation,
     onError: setError,
   });
-  const fileDrop = useFileDrop(attachments.add);
+  const fileDrop = useComposerDrop(attachments.add);
   const uploadStartFiles = useChatFileUpload(setError);
 
   /**
@@ -539,7 +539,7 @@ function AiPanelBody({
         onSubmit={(content) => handleSubmit(content)}
         focusRequest={focusRequest}
         attachments={attachments}
-        dragging={fileDrop.dragging}
+        drop={fileDrop}
         workspaceId={workspaceId}
       />
       <SourcePicker
