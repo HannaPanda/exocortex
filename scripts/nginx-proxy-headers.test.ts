@@ -40,7 +40,39 @@ interface Directive {
   line: number;
 }
 
-/** Splits a configuration into words, `{`, `}` and `;`, dropping comments. */
+/**
+ * Syntax this reader does not model, and so refuses rather than misreads
+ * (fail closed): a variable in braces, whose `{` it would take for a block.
+ */
+class UnreadableConfiguration extends Error {}
+
+/**
+ * The only file a configuration may include: Certbot's TLS options, which hold
+ * no `location` and no `proxy_set_header`. Anything else could hold either,
+ * out of this reader's sight.
+ */
+const KNOWN_INCLUDES = new Set(['/etc/letsencrypt/options-ssl-nginx.conf']);
+
+/** Where the word starting at `index` ends; refuses a variable in braces. */
+function wordEnd(source: string, index: number, line: number): number {
+  let end = index;
+  while (end < source.length && !/[\s{};]/u.test(source[end] ?? '')) {
+    if (source[end] === '$' && source[end + 1] === '{') {
+      throw new UnreadableConfiguration(
+        `line ${String(line)}: a variable in braces, which this check does not read`,
+      );
+    }
+    end += 1;
+  }
+  return end;
+}
+
+/**
+ * Splits a configuration into words, `{`, `}` and `;`, dropping comments. A
+ * `#` opens a comment only where a word could start (at the start of a line,
+ * after white space or after `{`, `}` or `;`), as in nginx; inside a word it
+ * is part of the word.
+ */
 function tokenize(source: string): { text: string; line: number }[] {
   const tokens: { text: string; line: number }[] = [];
   let line = 1;
@@ -63,8 +95,7 @@ function tokenize(source: string): { text: string; line: number }[] {
       tokens.push({ text: source.slice(index + 1, end), line });
       index = end + 1;
     } else {
-      let end = index;
-      while (end < source.length && !/[\s{};#]/u.test(source[end] ?? '')) end += 1;
+      const end = wordEnd(source, index, line);
       tokens.push({ text: source.slice(index, end), line });
       index = end;
     }
@@ -145,10 +176,36 @@ function proxiedLocations(
   return found;
 }
 
+/**
+ * What this reader cannot vouch for: an `include` it cannot follow, and a
+ * `proxy_pass` anywhere but directly in a `location` (in an `if` or a
+ * `limit_except`, say), where the inheritance above would not describe it.
+ */
+function unreadable(directives: readonly Directive[], parent: string): string[] {
+  const found: string[] = [];
+  for (const directive of directives) {
+    const at = `line ${String(directive.line)}`;
+    if (directive.name === 'include' && !KNOWN_INCLUDES.has(directive.args.join(' '))) {
+      found.push(`${at}: includes ${directive.args.join(' ')}, which this check does not read`);
+    }
+    if (directive.name === 'proxy_pass' && parent !== 'location') {
+      found.push(`${at}: proxy_pass outside a location of its own (in ${parent})`);
+    }
+    if (directive.block !== null) found.push(...unreadable(directive.block, directive.name));
+  }
+  return found;
+}
+
 /** What is wrong with each proxied location of a configuration. */
 function problems(source: string): string[] {
-  const found: string[] = [];
-  const directives = parse(source);
+  let directives: Directive[];
+  try {
+    directives = parse(source);
+  } catch (error) {
+    if (error instanceof UnreadableConfiguration) return [error.message];
+    throw error;
+  }
+  const found = unreadable(directives, 'the top level');
   const everywhere = (list: readonly Directive[]): Directive[] =>
     list.flatMap((directive) => [directive, ...everywhere(directive.block ?? [])]);
   if (
@@ -175,8 +232,8 @@ describe('the forwarded address in every proxied location', () => {
   for (const file of CONFIGURATIONS) {
     it(`is set by nginx itself in ${file}`, () => {
       const source = readFileSync(join(root, file), 'utf8');
-      expect(proxiedLocations(parse(source), new Map(), 'server').length).toBeGreaterThan(3);
       expect(problems(source)).toEqual([]);
+      expect(proxiedLocations(parse(source), new Map(), 'server').length).toBeGreaterThan(3);
     });
   }
 });
@@ -220,5 +277,60 @@ describe('the reading of nginx inheritance this rests on', () => {
       'server location /docs (line 5): does not set x-real-ip',
       'server location /docs (line 5): does not set x-forwarded-for',
     ]);
+  });
+
+  it('reads a # inside a word as part of the word, not as a comment', () => {
+    const source = `server {
+      location /api/ { proxy_pass http://api; proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $remote_addr#x; }
+    }`;
+    expect(problems(source)).toEqual([
+      'server location /api/ (line 2): sets x-forwarded-for to $remote_addr#x, not $remote_addr',
+    ]);
+  });
+
+  it('refuses a variable in braces rather than misread it', () => {
+    const source = `server {
+      location /api/ { proxy_pass http://api; proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For \${remote_addr}; }
+    }`;
+    expect(problems(source)).toEqual([
+      'line 4: a variable in braces, which this check does not read',
+    ]);
+  });
+
+  it('refuses an include it cannot follow, and accepts the Certbot options', () => {
+    const headers = `proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $remote_addr;`;
+    expect(
+      problems(`server {
+      include /etc/letsencrypt/options-ssl-nginx.conf;
+      location /api/ { proxy_pass http://api; ${headers} }
+    }`),
+    ).toEqual([]);
+    expect(
+      problems(`server {
+      location /api/ { proxy_pass http://api; include snippets/proxy.conf; ${headers} }
+    }`),
+    ).toEqual(['line 2: includes snippets/proxy.conf, which this check does not read']);
+  });
+
+  it('refuses a proxy_pass that is not directly in a location', () => {
+    const headers = `proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $remote_addr;`;
+    expect(
+      problems(`server {
+      location /api/ { ${headers} if ($request_method = POST) { proxy_pass http://api; } }
+    }`),
+    ).toEqual(['line 4: proxy_pass outside a location of its own (in if)']);
+    expect(
+      problems(`server {
+      location /api/ { ${headers} limit_except GET { proxy_pass http://api; } }
+    }`),
+    ).toEqual(['line 4: proxy_pass outside a location of its own (in limit_except)']);
   });
 });
