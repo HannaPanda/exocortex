@@ -36,7 +36,23 @@ const OGG = new Uint8Array(
   readFileSync(join(process.cwd(), '../../packages/contracts/src/__fixtures__/audio/tone.ogg')),
 );
 
-const SYSTEM_CONNECTION = {
+interface Connection {
+  id: string;
+  scope: string;
+  ownerUserId: string | null;
+  workspaceId: string | null;
+  provider: string;
+  status: string;
+  purposes: string[];
+  credentialRef: string | null;
+  secretCiphertext: null;
+  secretIv: null;
+  secretAuthTag: null;
+  secretKeyVersion: null;
+  secretBinding: null;
+}
+
+const SYSTEM_CONNECTION: Connection = {
   id: 'aic_system_openrouter',
   scope: 'SYSTEM',
   ownerUserId: null,
@@ -56,7 +72,7 @@ function world(options: {
   consent?: typeof TERMS | null;
   allowed?: boolean;
   workspaceEnabled?: boolean;
-  connections?: (typeof SYSTEM_CONNECTION)[];
+  connections?: Connection[];
   heard?: string;
   fail?: boolean;
 }) {
@@ -211,7 +227,7 @@ describe('transcribe', () => {
   });
 
   it('lets the person’s own connection pay where the workspace is off', async () => {
-    const own = {
+    const own: Connection = {
       ...SYSTEM_CONNECTION,
       id: 'own',
       scope: 'USER',
