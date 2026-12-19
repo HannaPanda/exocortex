@@ -21,7 +21,9 @@
  *                          `getFile` and `/file/bot<token>/<path>` hand over
  *                          the files the suite registered, and `sendPhoto` /
  *                          `sendDocument` are recorded by chat, file name and
- *                          size (phase C).
+ *                          size (phase C). Buttons under a message, and the
+ *                          press id and message id of `answerCallbackQuery`
+ *                          and the edits, are recorded too (ADR-137).
  *   HTTP on port 8081      the control the suite reads: the log of questions
  *                          and requests, and a reset; `/telegram` the Bot API
  *                          calls, `/telegram/reset`, `/telegram/fail`,
@@ -140,6 +142,29 @@ function readJson(request) {
   });
 }
 
+/**
+ * Buttons under a message (ADR-137): each one's words and the value Telegram
+ * would hand back when it is pressed; null for a message without any.
+ */
+function readKeyboard(body) {
+  const rows = body.reply_markup?.inline_keyboard;
+  if (!Array.isArray(rows)) return null;
+  return rows.flat().map((button) => ({
+    text: String(button?.text ?? ''),
+    data: String(button?.callback_data ?? ''),
+  }));
+}
+
+/**
+ * For an edit, the message it names; for a message sent, the id the answer
+ * gives it (the count of calls once it is recorded), so a case can press a
+ * button under it.
+ */
+function messageIdOf(method, body, status, recorded) {
+  if (typeof body.message_id === 'number') return body.message_id;
+  return method === 'sendMessage' && status === 200 ? recorded + 1 : null;
+}
+
 function main() {
   const addresses = ownAddresses();
   /** @type {Map<string, number>} */
@@ -168,6 +193,9 @@ function main() {
       chatId: '',
       text: null,
       parseMode: null,
+      keyboard: null,
+      callbackQueryId: null,
+      messageId: null,
       fileId: null,
       filename: null,
       bytes: null,
@@ -243,11 +271,15 @@ function main() {
       const failure = method === 'sendMessage' ? telegramFailures.get(chatId) : undefined;
       const status = failure !== undefined && failure.times > 0 ? failure.status : 200;
       if (failure !== undefined && status !== 200) failure.times -= 1;
+      const keyboard = readKeyboard(body);
       record({
         method,
         chatId,
         text: typeof body.text === 'string' ? body.text : null,
         parseMode: typeof body.parse_mode === 'string' ? body.parse_mode : null,
+        keyboard,
+        callbackQueryId: typeof body.callback_query_id === 'string' ? body.callback_query_id : null,
+        messageId: messageIdOf(method, body, status, telegram.length),
         status,
       });
       response.writeHead(status, { 'content-type': 'application/json' });

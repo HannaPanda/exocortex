@@ -100,6 +100,8 @@ const groups = [
     ['TELEGRAM_BOT_USERNAME', 'exocortex_lab_bot'],
     ['TELEGRAM_BOT_TOKEN', `${randomInt(100_000_000, 999_999_999)}:${secret(27).slice(0, 35)}`],
     ['TELEGRAM_API_BASE_URL', LAB_TELEGRAM_API_BASE],
+    // Short, so the suite can show an expired approval button refused (ADR-137).
+    ['TELEGRAM_APPROVAL_BUTTON_TTL_SECONDS', '90'],
   ],
   [
     '# Synthetic accounts (security-lab/src/lab-constants.mjs). Read by the seed and the suite only.',

@@ -43,6 +43,48 @@ export interface TelegramUpdate {
   message: Record<string, unknown>;
 }
 
+/** A button press as Telegram posts it (ADR-137). */
+export interface PressUpdate {
+  update_id: number;
+  callback_query: Record<string, unknown>;
+}
+
+/**
+ * A press on a button under one of the bot's messages (ADR-137), as Telegram
+ * posts it: `from` pressed `data` under message `messageId` in `chat` (the
+ * presser's own private chat unless named). Every press gets a fresh update
+ * id, so pressing the same value twice is two updates, the replay a case
+ * wants to show refused.
+ */
+export function pressUpdate(
+  from: TelegramIdentity,
+  data: string,
+  messageId: number,
+  chat: TelegramIdentity = from,
+): PressUpdate {
+  nextUpdateId += 1;
+  return {
+    update_id: nextUpdateId,
+    callback_query: {
+      id: `press-${nextUpdateId}`,
+      from: { id: from.id, is_bot: false, first_name: from.name, language_code: 'de' },
+      message: {
+        message_id: messageId,
+        chat: { id: chat.id, type: 'private', first_name: chat.name },
+        date: Math.floor(Date.now() / 1000),
+        text: 'Freigabe',
+      },
+      chat_instance: String(chat.id),
+      data,
+    },
+  };
+}
+
+/** The answers to presses (`answerCallbackQuery`), by press id. */
+export async function pressAnswers(): Promise<BotApiCall[]> {
+  return (await botApiCalls()).filter((call) => call.method === 'answerCallbackQuery');
+}
+
 /**
  * A private text message from `from`, in its own chat unless `chat` names
  * another. `extra` lays further message fields over it: a forward's origin,
@@ -222,6 +264,12 @@ export interface BotApiCall {
   /** `sendPhoto`, `sendDocument`: the file's name and size. */
   filename: string | null;
   bytes: number | null;
+  /** Buttons under a message (ADR-137): their words and the value a press hands back. */
+  keyboard: { text: string; data: string }[] | null;
+  /** `answerCallbackQuery`: which press it answered. */
+  callbackQueryId: string | null;
+  /** `editMessageText`, `editMessageReplyMarkup`: which message. */
+  messageId: number | null;
   status: number;
 }
 
@@ -284,6 +332,8 @@ export interface TelegramStatus {
     workspaceId: string | null;
     effectiveWorkspaceId: string | null;
     conversationId: string | null;
+    /** The approval buttons under a notice (ADR-137). */
+    approvalButtons: boolean;
   } | null;
 }
 

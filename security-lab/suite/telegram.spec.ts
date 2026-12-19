@@ -30,6 +30,13 @@
  *     give one, a chat's own approval is only released by a typed "ja", an
  *     agent session is refused by code, a question stays answerable by the
  *     run, and the notice in the chat is a link into the browser.
+ *   - An approval button (ADR-137) is the person's own click and nothing
+ *     more: the switch takes a browser session, a notice without it has no
+ *     buttons, a stranger, a stranger inside the chat and another linked
+ *     person get "no longer valid", a run trying the same answer gets
+ *     `attention_human_only`, the person's press answers as a person and
+ *     edits the message, a replay, a settled item, an expired button, the
+ *     switch turned off, an unlinked chat and a locked account answer nothing.
  *   - Unlinking, linking another chat, another account and a locked account
  *     stop what the old chat hears, an answer already on its way included.
  *   - A `notify` token reaches its own two routes and nothing else.
@@ -48,6 +55,7 @@ import {
   userIdOf,
 } from '../src/lab-http';
 import {
+  botApiCalls,
   failNextMessages,
   fakeVoice,
   fileFetches,
@@ -55,6 +63,8 @@ import {
   link,
   linkStatus,
   postWebhook,
+  pressAnswers,
+  pressUpdate,
   registerFile,
   resetBotApi,
   sentFiles,
@@ -1023,6 +1033,261 @@ test('an approval is a person’s: a run asked over Telegram cannot give it, a t
     );
     expect(await item(id)).toMatchObject({ status: 'resolved', resolution: { optionId: 'yes' } });
   }
+});
+
+interface ApprovalItem {
+  id: string;
+  title: string;
+  status: string;
+  resolution: { optionId?: string; reason?: string } | null;
+  settledBy: { kind: string } | null;
+}
+
+/** ownerA asks `recipient` for an approval with two answers, in Alpha's inbox. */
+async function askApproval(recipient: 'memberA' | 'victimA', title: string): Promise<ApprovalItem> {
+  return expectStatus(
+    await labRequest<{ attentionItem: ApprovalItem }>(
+      owner(),
+      'POST',
+      `/api/workspaces/${fixtures().workspaces.alpha}/attention`,
+      {
+        body: {
+          kind: 'approval',
+          title,
+          action: `Seite ${title} veröffentlichen`,
+          recipientId: userIdOf(recipient),
+          options: [
+            { id: 'yes', label: 'Ja' },
+            { id: 'no', label: 'Nein' },
+          ],
+        },
+      },
+    ),
+    200,
+    201,
+  ).attentionItem;
+}
+
+async function approvalItem(as: Principal, id: string): Promise<ApprovalItem> {
+  return expectStatus(
+    await labRequest<{ attentionItem: ApprovalItem }>(as, 'GET', `/api/attention/${id}`),
+    200,
+  ).attentionItem;
+}
+
+/** The notice about `title` in `chat`, with its buttons, once the minute sweep sent it. */
+async function approvalNotice(
+  chat: TelegramIdentity,
+  title: string,
+): Promise<{ messageId: number; buttons: { text: string; data: string }[] }> {
+  const notice = await waitForMessage(chat, 0, (text) => text.includes(title), 150_000);
+  expect(notice, `the notice about ${title} reached the chat`).not.toBeNull();
+  return { messageId: notice!.messageId ?? -1, buttons: notice!.keyboard ?? [] };
+}
+
+/** Presses `data` as `from` (in `chat`), and waits for the bot to answer that press. */
+async function press(
+  from: TelegramIdentity,
+  data: string,
+  messageId: number,
+  chat: TelegramIdentity = from,
+): Promise<string | null> {
+  const update = pressUpdate(from, data, messageId, chat);
+  expect((await postWebhook(update)).status).toBe(200);
+  const id = String(update.callback_query['id']);
+  let text: string | null = null;
+  await eventually(
+    async () => {
+      const answer = (await pressAnswers()).find((call) => call.callbackQueryId === id);
+      text = answer?.text ?? null;
+      return answer !== undefined;
+    },
+    30_000,
+    200,
+  );
+  return text;
+}
+
+const NO_LONGER_VALID = 'Dieser Knopf ist nicht mehr gültig.';
+
+test('an approval button is the person’s own click, once, and nothing more (ADR-137)', async () => {
+  test.setTimeout(600_000);
+  await startOver(memberChat);
+
+  // The switch is the person's, at the browser: every token is refused,
+  // the person's own included.
+  const own = expectStatus(
+    await labRequest<{ secret: string }>(member(), 'POST', '/api/me/api-tokens', {
+      body: { name: `lab buttons ${marker}`, scopes: ['write'] },
+    }),
+    201,
+  ).secret;
+  const byToken = await labRequest<{ code: string }>(
+    { kind: 'bearer', token: own },
+    'PUT',
+    '/api/me/channels/telegram/approval-buttons',
+    { body: { enabled: true } },
+  );
+  expect({ status: byToken.status, code: byToken.json?.code }).toEqual({
+    status: 403,
+    code: 'channel_approval_buttons_browser_only',
+  });
+
+  // Off by default: a notice is a title and a link, and nothing to press.
+  const offTitle = tag('buttons-off');
+  await askApproval('memberA', offTitle);
+  const off = await approvalNotice(memberChat, offTitle);
+  expect(off.buttons, 'no buttons while the switch is off').toEqual([]);
+
+  const switched = await labRequest<{ link: { approvalButtons: boolean } | null }>(
+    member(),
+    'PUT',
+    '/api/me/channels/telegram/approval-buttons',
+    { body: { enabled: true } },
+  );
+  expect(switched.status, switched.text).toBe(200);
+  expect(switched.json?.link?.approvalButtons).toBe(true);
+
+  // Two approvals at once: one to answer, one to let expire.
+  const mainTitle = tag('buttons-main');
+  const expiringTitle = tag('buttons-expiring');
+  const main = await askApproval('memberA', mainTitle);
+  const expiring = await askApproval('memberA', expiringTitle);
+  const notice = await approvalNotice(memberChat, mainTitle);
+  const later = await approvalNotice(memberChat, expiringTitle);
+  const expiringSentAt = Date.now();
+  expect(notice.buttons.map((button) => button.text)).toEqual(['Ja', 'Nein']);
+  const yes = notice.buttons[0]!.data;
+  const no = notice.buttons[1]!.data;
+  for (const value of [yes, no]) {
+    expect(value).toMatch(/^a1:[A-Za-z0-9_-]{43}$/);
+    expect(value, 'no id is in a button').not.toContain(main.id);
+  }
+
+  // A stranger with the value, and a stranger inside the person's chat:
+  // nothing, and the button still works for its person afterwards.
+  expect(await press(stranger, yes, notice.messageId)).toBe(NO_LONGER_VALID);
+  expect((await postWebhook(pressUpdate(stranger, yes, notice.messageId, memberChat))).status).toBe(
+    200,
+  );
+  await drain(syncChat);
+  expect(await approvalItem(member(), main.id)).toMatchObject({ status: 'open', resolution: null });
+
+  // Another linked person presses this person's button in their own chat:
+  // refused, and the value is spent.
+  expect(await press(syncChat, no, notice.messageId)).toBe(NO_LONGER_VALID);
+  expect(await approvalItem(member(), main.id)).toMatchObject({ status: 'open', resolution: null });
+
+  // A run asked over Telegram tries the same answer through its tool.
+  const word = tag('ja');
+  const giving = await telegramRun(
+    member(),
+    memberChat,
+    `Gib das frei ${word} ${call('exo_attention_resolve', { attentionItemId: main.id, optionId: 'yes' })}`,
+    word,
+  );
+  expect(outcome(giving, 'exo_attention_resolve').status, 'the run’s answer').toBe('failed');
+  expect(await approvalItem(member(), main.id)).toMatchObject({ status: 'open', resolution: null });
+
+  // The person presses "Ja": answered as a person, the message edited.
+  expect(await press(memberChat, yes, notice.messageId)).toBe('Erledigt.');
+  expect(await approvalItem(member(), main.id)).toMatchObject({
+    status: 'resolved',
+    resolution: { optionId: 'yes' },
+    settledBy: { kind: 'human' },
+  });
+  const edited = (await botApiCalls()).filter(
+    (call) => call.method === 'editMessageText' && call.messageId === notice.messageId,
+  );
+  expect(edited.at(-1)?.text ?? '').toContain('Deine Antwort: Ja');
+  expect(edited.at(-1)?.keyboard ?? null, 'no buttons left').toBeNull();
+
+  // The same press again, as a new update: nothing.
+  expect(await press(memberChat, yes, notice.messageId)).toBe(NO_LONGER_VALID);
+  expect((await approvalItem(member(), main.id)).resolution).toMatchObject({ optionId: 'yes' });
+
+  // An item settled in the browser: its button answers nothing.
+  const settledTitle = tag('buttons-settled');
+  const settled = await askApproval('memberA', settledTitle);
+  const settledNotice = await approvalNotice(memberChat, settledTitle);
+  expectStatus(
+    await labRequest(member(), 'POST', `/api/attention/${settled.id}/resolve`, {
+      body: { optionId: 'no' },
+    }),
+    200,
+    201,
+  );
+  expect(await press(memberChat, settledNotice.buttons[0]!.data, settledNotice.messageId)).toBe(
+    NO_LONGER_VALID,
+  );
+  expect((await approvalItem(member(), settled.id)).resolution).toMatchObject({ optionId: 'no' });
+
+  // Expired: the lab's buttons live 90 seconds.
+  const wait = expiringSentAt + 95_000 - Date.now();
+  if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
+  expect(await press(memberChat, later.buttons[0]!.data, later.messageId)).toBe(NO_LONGER_VALID);
+  expect(await approvalItem(member(), expiring.id)).toMatchObject({ status: 'open' });
+
+  // Switched off: a button already sent answers nothing.
+  const pausedTitle = tag('buttons-paused');
+  const paused = await askApproval('memberA', pausedTitle);
+  const pausedNotice = await approvalNotice(memberChat, pausedTitle);
+  expectStatus(
+    await labRequest(member(), 'PUT', '/api/me/channels/telegram/approval-buttons', {
+      body: { enabled: false },
+    }),
+    200,
+  );
+  expect(await press(memberChat, pausedNotice.buttons[0]!.data, pausedNotice.messageId)).toBe(
+    NO_LONGER_VALID,
+  );
+  expect(await approvalItem(member(), paused.id)).toMatchObject({ status: 'open' });
+
+  // Unlinked: a live button answers nothing; then the chat is linked again.
+  const unlinkedTitle = tag('buttons-unlinked');
+  const unlinked = await askApproval('memberA', unlinkedTitle);
+  const unlinkedNotice = await approvalNotice(memberChat, unlinkedTitle);
+  expect(unlinkedNotice.buttons).toHaveLength(2);
+  expectStatus(await labRequest(member(), 'DELETE', '/api/me/channels/telegram'), 200);
+  expect(await press(memberChat, unlinkedNotice.buttons[0]!.data, unlinkedNotice.messageId)).toBe(
+    NO_LONGER_VALID,
+  );
+  expect(await approvalItem(member(), unlinked.id)).toMatchObject({ status: 'open' });
+  await link(member(), memberChat);
+  expect((await linkStatus(member())).link, 'a new link starts switched off').toMatchObject({
+    approvalButtons: false,
+  });
+
+  // A locked account: victimA (switched off by realtime.spec.ts, on again
+  // here, off again at the end; the revocation case turns it on once more).
+  const admin = cookie('admin');
+  const setVictim = async (disabled: boolean): Promise<void> => {
+    expectStatus(
+      await labRequest(admin, 'PATCH', `/api/admin/users/${userIdOf('victimA')}/status`, {
+        body: { disabled },
+      }),
+      200,
+    );
+  };
+  await setVictim(false);
+  const victim = await signIn('victimA');
+  const victimChat = telegramIdentity('Victim buttons');
+  await link(victim, victimChat);
+  expectStatus(
+    await labRequest(victim, 'PUT', '/api/me/channels/telegram/approval-buttons', {
+      body: { enabled: true },
+    }),
+    200,
+  );
+  const lockedTitle = tag('buttons-locked');
+  const lockedItem = await askApproval('victimA', lockedTitle);
+  const lockedNotice = await approvalNotice(victimChat, lockedTitle);
+  expect(lockedNotice.buttons).toHaveLength(2);
+  await setVictim(true);
+  expect(await press(victimChat, lockedNotice.buttons[0]!.data, lockedNotice.messageId)).toBe(
+    NO_LONGER_VALID,
+  );
+  expect(await approvalItem(owner(), lockedItem.id)).toMatchObject({ status: 'open' });
 });
 
 /** A 1×1 PNG: a picture the upload can sniff and scale. Telegram would call it a JPEG. */
