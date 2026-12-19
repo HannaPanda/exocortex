@@ -1325,6 +1325,121 @@ test('a picture a run drew goes to the chat that asked, and only there', async (
   }
 });
 
+interface TranscriptionStatus {
+  allowed: boolean;
+  terms: { provider: string; model: string; noRetention: boolean };
+  consentCurrent: boolean;
+  recent: { source: string; status: string; errorCode: string | null; audioStored: boolean }[];
+}
+
+async function voiceStatus(as: Principal): Promise<TranscriptionStatus> {
+  return expectStatus(
+    await labRequest<TranscriptionStatus>(as, 'GET', '/api/me/transcription'),
+    200,
+  );
+}
+
+/** Sets the deployment's switch as the admin; the worker's two settings caches take 30 s. */
+async function setVoiceAllowed(allowed: boolean): Promise<void> {
+  expectStatus(
+    await labRequest(cookie('admin'), 'PATCH', '/api/admin/settings', {
+      body: { 'ai.transcriptionAllowed': allowed },
+    }),
+    200,
+  );
+}
+
+test('a voice message is heard only with a consent and a payer, and its sound is not kept', async () => {
+  test.setTimeout(360_000);
+  // The cases before sent this chat more than its 20 messages a minute.
+  await new Promise((resolve) => setTimeout(resolve, 61_000));
+  try {
+    await startOver(memberChat);
+    expectStatus(await labRequest(member(), 'DELETE', '/api/me/transcription/consent'), 200);
+    await setVoiceAllowed(true);
+    await setAlphaSettings({ 'ai.transcriptionEnabled': false });
+    await new Promise((resolve) => setTimeout(resolve, 15_000));
+
+    // 1. No consent: one sentence with the way to it, and the file is never fetched.
+    const unconsented = `vc-none-${tag('v')}`;
+    await registerFile(unconsented, `voice/${unconsented}.oga`, fakeVoice('ohne Einwilligung'));
+    let before = (await sentMessages(memberChat)).length;
+    expect((await postWebhook(voiceUpdate(memberChat, { fileId: unconsented }))).status).toBe(200);
+    await drain(syncChat);
+    let said = (await sentMessages(memberChat)).slice(before).map((m) => m.text ?? '');
+    expect(
+      said.some((text) => text.includes('einstellungen=chat')),
+      'the consent link',
+    ).toBe(true);
+    expect(await askedFiles(), 'not fetched without a consent').not.toContain(unconsented);
+
+    // 2. Nobody but the person at the browser consents: a token is refused.
+    const status = await voiceStatus(member());
+    expect(status).toMatchObject({ allowed: true, consentCurrent: false });
+    const byToken = await labRequest<{ code: string }>(
+      { kind: 'bearer', token: fixtures().tokens.write.secret },
+      'PUT',
+      '/api/me/transcription/consent',
+      { body: status.terms },
+    );
+    expect({ status: byToken.status, code: byToken.json?.code }).toEqual({
+      status: 403,
+      code: 'transcription_consent_browser_only',
+    });
+    expectStatus(
+      await labRequest(member(), 'PUT', '/api/me/transcription/consent', { body: status.terms }),
+      200,
+    );
+    expect((await voiceStatus(member())).consentCurrent).toBe(true);
+
+    // 3. A consent, but the workspace does not pay and the person has no
+    //    connection of their own: still never fetched.
+    const unpaid = `vc-unpaid-${tag('v')}`;
+    await registerFile(unpaid, `voice/${unpaid}.oga`, fakeVoice('niemand zahlt'));
+    before = (await sentMessages(memberChat)).length;
+    expect((await postWebhook(voiceUpdate(memberChat, { fileId: unpaid }))).status).toBe(200);
+    await drain(syncChat);
+    said = (await sentMessages(memberChat)).slice(before).map((m) => m.text ?? '');
+    expect(said.some((text) => text.includes('nicht eingeschaltet'))).toBe(true);
+    expect(await askedFiles(), 'not fetched while nobody may pay').not.toContain(unpaid);
+
+    // 4. Both: what was said becomes the person's message, the bot says it
+    //    back, and nothing of the sound is kept.
+    await setAlphaSettings({ 'ai.transcriptionEnabled': true });
+    await new Promise((resolve) => setTimeout(resolve, 15_000));
+    const word = tag('gesagt');
+    const heard = `vc-heard-${tag('v')}`;
+    await registerFile(heard, `voice/${heard}.oga`, fakeVoice(`Bitte merk dir ${word}`));
+    await telegramRunOf(member(), [voiceUpdate(memberChat, { fileId: heard })], word);
+    const message = await linkedMessage(member(), word);
+    expect(message?.content).toBe(`Bitte merk dir ${word}`);
+    expect(message?.attachments ?? []).toEqual([]);
+    expect(await askedFiles()).toContain(heard);
+    const echoed = (await sentMessages(memberChat)).map((m) => m.text ?? '');
+    expect(echoed.some((text) => text.startsWith('Verstanden:') && text.includes(word))).toBe(true);
+    const after = await voiceStatus(member());
+    expect(after.recent[0]).toMatchObject({
+      source: 'telegram',
+      status: 'completed',
+      audioStored: false,
+    });
+    expect(after.recent.every((record) => !record.audioStored)).toBe(true);
+
+    // 5. A forwarded voice message is somebody else's voice: refused unread.
+    const forwarded = `vc-fwd-${tag('v')}`;
+    await registerFile(forwarded, `voice/${forwarded}.oga`, fakeVoice('fremde Stimme'));
+    expect(
+      (await postWebhook(voiceUpdate(memberChat, { fileId: forwarded, forwarded: true }))).status,
+    ).toBe(200);
+    await drain(syncChat);
+    expect(await askedFiles(), 'a forwarded voice is never fetched').not.toContain(forwarded);
+  } finally {
+    await labRequest(member(), 'DELETE', '/api/me/transcription/consent');
+    await setAlphaSettings({ reset: ['ai.transcriptionEnabled'] });
+    await setVoiceAllowed(false);
+  }
+});
+
 test('unlinking, another chat, another account and a lock stop what the old chat hears', async () => {
   test.setTimeout(240_000);
   const page = await createPage(`Telegram revocation ${tag('p')}`, 'Original.');
@@ -1405,121 +1520,6 @@ test('unlinking, another chat, another account and a lock stop what the old chat
   ).toBe(true);
   expect(toLocked.length, 'at most the sentence on how linking works').toBeLessThanOrEqual(1);
   expect(await pageMarkdown(page), 'none of it wrote anything').toBe(before);
-});
-
-interface TranscriptionStatus {
-  allowed: boolean;
-  terms: { provider: string; model: string; noRetention: boolean };
-  consentCurrent: boolean;
-  recent: { source: string; status: string; errorCode: string | null; audioStored: boolean }[];
-}
-
-async function voiceStatus(as: Principal): Promise<TranscriptionStatus> {
-  return expectStatus(
-    await labRequest<TranscriptionStatus>(as, 'GET', '/api/me/transcription'),
-    200,
-  );
-}
-
-/** Sets the deployment's switch as the admin; the worker's two settings caches take 30 s. */
-async function setVoiceAllowed(allowed: boolean): Promise<void> {
-  expectStatus(
-    await labRequest(cookie('admin'), 'PATCH', '/api/admin/settings', {
-      body: { 'ai.transcriptionAllowed': allowed },
-    }),
-    200,
-  );
-}
-
-test('a voice message is heard only with a consent and a payer, and its sound is not kept', async () => {
-  test.setTimeout(360_000);
-  // The cases before sent this chat more than its 20 messages a minute.
-  await new Promise((resolve) => setTimeout(resolve, 61_000));
-  await startOver(memberChat);
-  expectStatus(await labRequest(member(), 'DELETE', '/api/me/transcription/consent'), 200);
-  await setVoiceAllowed(true);
-  await setAlphaSettings({ 'ai.transcriptionEnabled': false });
-  await new Promise((resolve) => setTimeout(resolve, 15_000));
-
-  try {
-    // 1. No consent: one sentence with the way to it, and the file is never fetched.
-    const unconsented = `vc-none-${tag('v')}`;
-    await registerFile(unconsented, `voice/${unconsented}.oga`, fakeVoice('ohne Einwilligung'));
-    let before = (await sentMessages(memberChat)).length;
-    expect((await postWebhook(voiceUpdate(memberChat, { fileId: unconsented }))).status).toBe(200);
-    await drain(syncChat);
-    let said = (await sentMessages(memberChat)).slice(before).map((m) => m.text ?? '');
-    expect(
-      said.some((text) => text.includes('einstellungen=chat')),
-      'the consent link',
-    ).toBe(true);
-    expect(await askedFiles(), 'not fetched without a consent').not.toContain(unconsented);
-
-    // 2. Nobody but the person at the browser consents: a token is refused.
-    const status = await voiceStatus(member());
-    expect(status).toMatchObject({ allowed: true, consentCurrent: false });
-    const byToken = await labRequest<{ code: string }>(
-      { kind: 'bearer', token: fixtures().tokens.write.secret },
-      'PUT',
-      '/api/me/transcription/consent',
-      { body: status.terms },
-    );
-    expect({ status: byToken.status, code: byToken.json?.code }).toEqual({
-      status: 403,
-      code: 'transcription_consent_browser_only',
-    });
-    expectStatus(
-      await labRequest(member(), 'PUT', '/api/me/transcription/consent', { body: status.terms }),
-      200,
-    );
-    expect((await voiceStatus(member())).consentCurrent).toBe(true);
-
-    // 3. A consent, but the workspace does not pay and the person has no
-    //    connection of their own: still never fetched.
-    const unpaid = `vc-unpaid-${tag('v')}`;
-    await registerFile(unpaid, `voice/${unpaid}.oga`, fakeVoice('niemand zahlt'));
-    before = (await sentMessages(memberChat)).length;
-    expect((await postWebhook(voiceUpdate(memberChat, { fileId: unpaid }))).status).toBe(200);
-    await drain(syncChat);
-    said = (await sentMessages(memberChat)).slice(before).map((m) => m.text ?? '');
-    expect(said.some((text) => text.includes('nicht eingeschaltet'))).toBe(true);
-    expect(await askedFiles(), 'not fetched while nobody may pay').not.toContain(unpaid);
-
-    // 4. Both: what was said becomes the person's message, the bot says it
-    //    back, and nothing of the sound is kept.
-    await setAlphaSettings({ 'ai.transcriptionEnabled': true });
-    await new Promise((resolve) => setTimeout(resolve, 15_000));
-    const word = tag('gesagt');
-    const heard = `vc-heard-${tag('v')}`;
-    await registerFile(heard, `voice/${heard}.oga`, fakeVoice(`Bitte merk dir ${word}`));
-    await telegramRunOf(member(), [voiceUpdate(memberChat, { fileId: heard })], word);
-    const message = await linkedMessage(member(), word);
-    expect(message?.content).toBe(`Bitte merk dir ${word}`);
-    expect(message?.attachments ?? []).toEqual([]);
-    expect(await askedFiles()).toContain(heard);
-    const echoed = (await sentMessages(memberChat)).map((m) => m.text ?? '');
-    expect(echoed.some((text) => text.startsWith('Verstanden:') && text.includes(word))).toBe(true);
-    const after = await voiceStatus(member());
-    expect(after.recent[0]).toMatchObject({
-      source: 'telegram',
-      status: 'completed',
-      audioStored: false,
-    });
-    expect(after.recent.every((record) => !record.audioStored)).toBe(true);
-
-    // 5. A forwarded voice message is somebody else's voice: refused unread.
-    const forwarded = `vc-fwd-${tag('v')}`;
-    await registerFile(forwarded, `voice/${forwarded}.oga`, fakeVoice('fremde Stimme'));
-    expect(
-      (await postWebhook(voiceUpdate(memberChat, { fileId: forwarded, forwarded: true }))).status,
-    ).toBe(200);
-    await drain(syncChat);
-    expect(await askedFiles(), 'a forwarded voice is never fetched').not.toContain(forwarded);
-  } finally {
-    await labRequest(member(), 'DELETE', '/api/me/transcription/consent');
-    await setAlphaSettings({ reset: ['ai.transcriptionEnabled'] });
-    await setVoiceAllowed(false);
-  }
 });
 
 test('a notify token reaches its two routes for its own account and nothing else', async () => {
