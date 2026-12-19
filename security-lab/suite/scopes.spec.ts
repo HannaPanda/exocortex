@@ -116,6 +116,24 @@ test.describe('write', () => {
       'mint a token',
     );
   });
+
+  test('is judged by the route that answers, however the path is spelled (issue #420)', async () => {
+    const { alpha } = fixtures().workspaces;
+    for (const path of ['/api/me/%61pi-tokens', '/api/%6De/api-tokens']) {
+      expectRefused(
+        await labRequest(token('write'), 'POST', path, {
+          body: { name: 'minted', scopes: ['admin'] },
+        }),
+        `mint a token at ${path}`,
+      );
+    }
+    expectRefused(
+      await labRequest(token('write'), 'POST', `/api/workspaces/${alpha}/%61utomations`, {
+        body: { name: 'Standing decision' },
+      }),
+      'a standing decision',
+    );
+  });
 });
 
 test.describe('page confinement (ADR-044)', () => {

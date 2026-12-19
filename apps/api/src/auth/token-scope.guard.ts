@@ -25,6 +25,7 @@ import { isHttpContext } from '../common/http-context';
 import { PRISMA } from '../platform/platform.module';
 
 import { READS_ONLY_ROUTE } from './request-class.decorator';
+import { routedPathOf } from './request-path';
 import { type AuthenticatedRequest } from './session.guard';
 
 /**
@@ -70,7 +71,7 @@ export class TokenScopeGuard implements CanActivate {
       request.exocortexCredential === 'service_token' &&
       request.exocortexWriteMode !== undefined
     ) {
-      const path = pathOf(request.url);
+      const path = routedPathOf(request);
       const requestClass = requestClassFor(request.method, path, declared);
       if (writeModeAllows(request.exocortexWriteMode, requestClass)) return true;
       // Scoped autonomy (issue #208, ADR-118): a proposing run may change
@@ -89,7 +90,10 @@ export class TokenScopeGuard implements CanActivate {
     }
     if (request.exocortexCredential !== 'api_token') return true;
 
-    const path = pathOf(request.url);
+    // The route that answers, not the spelling that arrived (issue #420): the
+    // router decodes a path before matching it, so a check on the raw string
+    // could be told one route while the router runs another.
+    const path = routedPathOf(request);
     if (tokenMayRequest(request.exocortexTokenScopes ?? [], request.method, path, declared)) {
       return true;
     }
@@ -194,10 +198,4 @@ async function reserveNewPage(prisma: PrismaClient, runId: string): Promise<bool
 function held(snapshot: readonly string[], current: readonly string[]): string[] {
   const now = new Set(current);
   return snapshot.filter((id) => now.has(id));
-}
-
-/** The request path without the query string; scopes never depend on the query. */
-function pathOf(url: string): string {
-  const queryStart = url.indexOf('?');
-  return queryStart === -1 ? url : url.slice(0, queryStart);
 }

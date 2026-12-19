@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Param, Post } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Post, Req } from '@nestjs/common';
 import { ApiBody, ApiCreatedResponse, ApiOkResponse, ApiTags } from '@nestjs/swagger';
 import { z } from 'zod';
 
@@ -12,7 +12,7 @@ import {
   createApiTokenResponseSchema,
 } from '@exocortex/contracts';
 
-import { CurrentSession } from '../auth/session.guard';
+import { type AuthenticatedRequest, CurrentSession } from '../auth/session.guard';
 import { openApiResponseSchema, openApiSchema, zodPipe } from '../common/zod';
 
 import { ApiTokensService } from './api-tokens.service';
@@ -38,8 +38,13 @@ export class ApiTokensController {
   async create(
     @CurrentSession() session: VerifiedSession,
     @Body(zodPipe(createApiTokenRequestSchema)) body: CreateApiTokenRequest,
+    @Req() request: AuthenticatedRequest,
   ): Promise<CreateApiTokenResponse> {
-    return this.tokens.create(session.userId, body);
+    // An unknown credential is treated as a token holding nothing: fails closed.
+    return this.tokens.create(session.userId, body, {
+      credential: request.exocortexCredential ?? 'api_token',
+      scopes: request.exocortexTokenScopes ?? [],
+    });
   }
 
   @Delete(':tokenId')

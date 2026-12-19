@@ -940,6 +940,17 @@ describe('response audit: access matrix and contracts', () => {
     expect(JSON.stringify(body)).not.toContain(fixture.secretPageId);
   });
 
+  it('answers the MCP endpoint’s preflight with its own CORS rules', async () => {
+    const response = await app.inject({
+      method: 'OPTIONS',
+      url: '/api/mcp',
+      headers: { origin: 'https://client.example', 'access-control-request-method': 'POST' },
+    });
+    expect(response.statusCode).toBe(204);
+    expect(response.headers['access-control-allow-origin']).toBe('*');
+    expect(response.headers['access-control-expose-headers']).toContain('Mcp-Session-Id');
+  });
+
   it('refuses the MCP endpoint without a bearer credential', async () => {
     const { status } = await call('anonymous', 'POST', '/api/mcp', {
       jsonrpc: '2.0',
@@ -1004,6 +1015,15 @@ describe('response audit: tampered writes', () => {
       scopes: ['read', 'write', 'admin'],
     });
     expect(status).toBe(403);
+  });
+
+  it('classifies a request by the route that answers it, however its path is spelled', async () => {
+    const { status } = await call('member', 'POST', '/api/me/%61pi-tokens', {
+      name: 'spelled differently',
+      scopes: ['read', 'write', 'admin'],
+    });
+    expect(status).toBe(403);
+    expect(await prisma.apiToken.count({ where: { name: 'spelled differently' } })).toBe(0);
   });
 
   it('does not let a read-only token write', async () => {

@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 
-import { generateApiToken, WorkspaceAccessService } from '@exocortex/auth';
+import { generateApiToken, tokenHasScope, WorkspaceAccessService } from '@exocortex/auth';
 import {
   type ApiToken,
   type ApiTokenListResponse,
@@ -13,6 +13,7 @@ import {
 } from '@exocortex/contracts';
 import { type PrismaClient } from '@exocortex/database';
 
+import { type ExocortexCredential } from '../auth/session.guard';
 import { AppError } from '../common/app-error';
 import { currentPageScopeRestriction } from '../common/correlation';
 import { PRISMA } from '../platform/platform-tokens';
@@ -20,6 +21,17 @@ import { PRISMA } from '../platform/platform-tokens';
 /** Every user manages their own tokens; a 21st active one is refused rather than silently allowed to grow unbounded. */
 const MAX_ACTIVE_TOKENS_PER_USER = 20;
 const MILLISECONDS_PER_DAY = 24 * 60 * 60 * 1000;
+
+/**
+ * The credential asking for a new token (issue #420): a cookie session is the
+ * person, an `exo_` token carries its own scopes, a service token is a run.
+ */
+export interface TokenMintingCaller {
+  credential: ExocortexCredential;
+  scopes?: readonly string[];
+}
+
+const PERSON: TokenMintingCaller = { credential: 'session' };
 
 function isApiTokenScope(value: string): value is ApiTokenScope {
   return apiTokenScopeSchema.safeParse(value).success;
@@ -87,6 +99,20 @@ function toContract(row: ApiTokenRow): ApiToken {
   };
 }
 
+function assertMayMint(caller: TokenMintingCaller, scopes: readonly ApiTokenScope[]): void {
+  if (caller.credential === 'session') return;
+  if (caller.credential === 'service_token') {
+    throw new AppError('token_scope_exceeded', 'A run cannot create a lasting credential');
+  }
+  const held = caller.scopes ?? [];
+  if (!scopes.every((scope) => tokenHasScope(held, scope))) {
+    throw new AppError(
+      'token_scope_exceeded',
+      'A token cannot create a token with a scope it does not hold itself',
+    );
+  }
+}
+
 /**
  * Personal API token management. Every user manages only their own tokens --
  * `revoke` scopes its `where` to `{ id, userId }` so one user can never revoke
@@ -109,7 +135,19 @@ export class ApiTokensService {
     return { tokens: rows.map(toContract) };
   }
 
-  async create(userId: string, request: CreateApiTokenRequest): Promise<CreateApiTokenResponse> {
+  async create(
+    userId: string,
+    request: CreateApiTokenRequest,
+    caller: TokenMintingCaller = PERSON,
+  ): Promise<CreateApiTokenResponse> {
+    // A new token is never wider than the credential asking for it (issue
+    // #420). `TokenScopeGuard` already keeps every token below `admin` off this
+    // route; this holds on its own, so a mistake in the classification can
+    // never be turned into a wider credential. A person at the browser may
+    // mint what the account may do; a run of the built-in AI mints nothing,
+    // because a token would outlive the run it was granted for.
+    assertMayMint(caller, request.scopes);
+
     const activeCount = await this.prisma.apiToken.count({ where: { userId, revokedAt: null } });
     if (activeCount >= MAX_ACTIVE_TOKENS_PER_USER) {
       throw new AppError(

@@ -326,6 +326,13 @@ Three cumulative scopes, stored in `ApiToken.scopes`:
 - The required scope is **derived** from method and path, not declared per route.
   A `@RequiredScope()` decorator would have to be remembered on every new route,
   and the one that gets forgotten is the one a read-only token can reach.
+- **The path is the route that answered** (issue #420, ADR-120 addendum):
+  `routedPathOf` (`apps/api/src/auth/request-path.ts`) rebuilds it from the
+  matched route's pattern and the values the router extracted, never from the
+  raw request line, because the router decodes a path before matching it.
+  Every other decision made by path in the API (the webhook's body limit, the
+  session check in front of `/docs`, the MCP endpoint's CORS) asks the same
+  function. A new check by path uses it too, never `request.url`.
 - **One thing a route declares: that a `POST` only reads** (issue #399). A
   question that travels in a body (`rows/query`, `saved-queries/preview`,
   `suggest-parent`, a workflow graph to check, a download ticket's hash) is a
@@ -349,7 +356,10 @@ Three cumulative scopes, stored in `ApiToken.scopes`:
   lowers nothing beside it, and it is no `@ReadsOnly()` route, because that
   mark promises that not even a counter moves.
 - Token management needs `admin`, because managing tokens with a token is how a
-  narrow credential widens itself into a broad one.
+  narrow credential widens itself into a broad one. Independently of that
+  classification, `ApiTokensService.create` never mints a token wider than the
+  credential asking (issue #420): a token only scopes it holds itself, a run's
+  service token none at all, a person at the browser whatever the account may.
 - An empty scope list grants **nothing**. Tokens issued before scoping have an
   empty array; migration `20260808230000_api_token_scopes` backfills the ones in
   use to `read,write`, and anything left over fails closed.

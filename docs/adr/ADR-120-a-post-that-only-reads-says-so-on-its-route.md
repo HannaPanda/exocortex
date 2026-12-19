@@ -65,3 +65,16 @@ outside the line `read` < `propose` < `write` < `admin`: it satisfies only
 this class, and of the line only `write` and `admin` satisfy it (ADR-135,
 addendum). A run held to `read_only` or `propose` is refused it, as it was
 refused `exo_push_send` before.
+
+## Addendum (2026-12-19, issue #420): the route that answers
+
+A request is classified by the route that answers it: the matched route's
+pattern with the values the router extracted put back in
+(`apps/api/src/auth/request-path.ts`, `routedPathOf`), never the raw request
+line. The router decodes a path before it matches it, so a check on the raw
+string and the router could disagree about which route a request is. The
+other decisions made by path (the webhook's body limit, the session check in
+front of `/docs`, the MCP endpoint's CORS and body parser) ask the same
+function. Independently, `ApiTokensService.create` never mints a token wider
+than the credential asking: a token only scopes it holds itself, a run of
+the built-in AI none at all.

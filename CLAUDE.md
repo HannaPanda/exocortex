@@ -1241,8 +1241,11 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   it changes no content (a paid model call, web research, a calendar sign-in)
   says `@CountsAsWrite(reason)`. `check-mcp-catalog.mjs` demands one of the
   two on every POST a reading tool calls, and refuses a read mark on a route
-  a writing tool calls. `POST /api/me/notify` is a class of its own
-  (`notify`), reached by the scope `notify` alone or by `write`/`admin`.
+  a writing tool calls. The path classified is the route that answered
+  (`routedPathOf`), never the raw request line, and a token never mints a
+  token wider than itself (issue #420). `POST /api/me/notify` is a class of
+  its own (`notify`), reached by the scope `notify` alone or by
+  `write`/`admin`.
 - ADR-121 (on ADR-118): a granted subtree is read from the tree at every
   write. A person at the browser grants pages and up to five roots on a work
   item; under a root a proposing run may change text and create ordinary

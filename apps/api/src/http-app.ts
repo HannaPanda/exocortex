@@ -10,6 +10,7 @@ import { TELEGRAM_WEBHOOK_MAX_BYTES } from '@exocortex/contracts';
 import { createCorrelationId, type Logger } from '@exocortex/logger';
 
 import { AuthService } from './auth/auth.service';
+import { routedPathOf } from './auth/request-path';
 import { TELEGRAM_WEBHOOK_PATH } from './channels/telegram-webhook.controller';
 import {
   CORRELATION_HEADER,
@@ -102,7 +103,7 @@ export async function configureApiHttp(app: NestFastifyApplication): Promise<voi
   // 8 MiB before a byte of it is read. Telegram always sends a length; a call
   // without one is not Telegram.
   fastify.addHook('onRequest', (request, reply, done) => {
-    if (request.method !== 'POST' || request.url.split('?')[0] !== TELEGRAM_WEBHOOK_PATH) {
+    if (request.method !== 'POST' || routedPathOf(request) !== TELEGRAM_WEBHOOK_PATH) {
       done();
       return;
     }
@@ -128,7 +129,7 @@ export async function configureApiHttp(app: NestFastifyApplication): Promise<voi
   // handed it. `WWW-Authenticate` is exposed because that header is how a
   // client discovers the authorization server after a 401.
   fastify.addHook('onRequest', (request, reply, done) => {
-    if (!request.url.startsWith('/api/mcp')) {
+    if (!routedPathOf(request).startsWith('/api/mcp')) {
       done();
       return;
     }
@@ -154,7 +155,7 @@ export async function configureApiHttp(app: NestFastifyApplication): Promise<voi
   // check failed and ChatGPT reported that the connection could not be
   // verified. Everywhere else an unknown type is still refused with 415.
   fastify.addContentTypeParser('*', { parseAs: 'string' }, (request, body, done) => {
-    if (!request.url.startsWith('/api/mcp')) {
+    if (!routedPathOf(request).startsWith('/api/mcp')) {
       done(new fastifyErrorCodes.FST_ERR_CTP_INVALID_MEDIA_TYPE(request.headers['content-type']));
       return;
     }
@@ -201,7 +202,9 @@ export async function configureApiHttp(app: NestFastifyApplication): Promise<voi
   // This hook applies the same session check the rest of the API uses.
   const authService = app.get(AuthService);
   fastify.addHook('onRequest', async (request, reply) => {
-    if (!request.url.startsWith('/docs')) return;
+    // By the route that answers, like every other decision by path (issue
+    // #420): the router decodes the path before it matches it.
+    if (!routedPathOf(request).startsWith('/docs')) return;
     const headers = request.headers as Record<string, string | string[] | undefined>;
     const session = await authService.verifySession(headers);
     if (session !== null) return;
