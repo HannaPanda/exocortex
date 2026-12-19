@@ -49,6 +49,13 @@
       "reviewed": "2026-12-18"
     },
     {
+      "rule": "exo-public-route",
+      "path": "apps/api/src/channels/channel-approvals.controller.ts",
+      "line": "async answer(",
+      "reason": "Public so that SessionGuard steps aside: the worker's call to redeem a pressed approval button (ADR-137). The route verifies a service token of the purpose channel-approval itself, which no session and no other route accepts, names only a stored press, and answers 404 without the service secret or the channel.",
+      "reviewed": "2026-12-19"
+    },
+    {
       "rule": "exo-server-fetch-dynamic-url",
       "path": "apps/api/src/documents/collaboration-bridge.service.ts",
       "reason": "The address is COLLABORATION_INTERNAL_URL from the validated environment plus a path built from a document id; no request chooses the host.",
