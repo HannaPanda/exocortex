@@ -219,3 +219,30 @@ Still no new table: an import gains `additionalParts`, an entry `claimedAt`.
   checked when it is stored.
 - **Pace.** The worker still creates pages through the API at 400 ms per
   write. A dedicated path stays a later decision.
+
+## Addendum: a directory named by the title alone (issue #423, 2026-12-19)
+
+Newer exports name the directory beside a page or a database by the title
+alone (`Aufgaben/` beside `Aufgaben <32 hex>.csv`), where older ones repeated
+the id. Read by the exact name only, such a directory became a `FOLDER` entry
+of its own: the database arrived with its rows from the CSV but without their
+text, and beside it a page of the same title held the same pages again, with
+their text and without their values.
+
+- **The exact name still wins.** A directory named `Title <32 hex>` belongs to
+  the file of that base name, as before.
+- **Otherwise the title, and only while it is unambiguous.** A page or
+  database without such a directory takes the directory named by its title
+  when it is the only page or database of that title in its directory;
+  `X.csv` and `X_all.csv` count as one. Two claimants (two pages, a page and a
+  database, or a page and a database sharing one base name) leave the
+  directory a `FOLDER`, as before: which one Notion meant is not guessed. The
+  decision is made per directory before any entry is built
+  (`childDirectories` in `notion-export.ts`), so the order of the files in the
+  archive cannot change it. The rows then go the stage 2 way: matched to
+  their CSV rows, their text through the Markdown import, their values after.
+- **The tree is decided once, when the export is analysed.** An import whose
+  preview was built before this change keeps its entries when it is started;
+  it gets the new tree only by being created again (in the browser: uploading
+  the export again; through `exo_notion_import_create`, the same attachment
+  ids are enough).
