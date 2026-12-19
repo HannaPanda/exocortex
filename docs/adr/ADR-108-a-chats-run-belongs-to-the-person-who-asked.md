@@ -94,3 +94,25 @@ asked. Until now it asked membership first and then answered `forbidden`,
 which told a caller that the id was real. The creator still needs their
 membership. The lab's `tenant.spec.ts` holds the answer for a member, an
 admin and a stranger.
+
+## Addendum (2026-12-19, issue #420): what a chat's run asks is the chat's
+
+An attention item a requester-only run raised about no work item belongs to
+that run's chat, so it follows the same rule. `AttentionService` asks one
+predicate, `privateTo` (`apps/api/src/attention/attention-privacy.ts`), in
+every place it reads or answers an item:
+
+- Anybody but the person chatting and the person the item was put to is
+  answered `not_found`, whatever their role, on reading, answering and
+  withdrawing; the list leaves such items out by the same rule as a filter.
+- Answering is the recipient's alone; no admin answers in their place. An
+  answer that carries the chat on (a blocking item) is posted as the person
+  chatting, so it is accepted only from them, and `AttentionCarryOnService`
+  posts into a chat only an answer the person chatting gave.
+- A chat run's question put to somebody else is not a chat question: it
+  does not hold the chat, and its answer carries nothing on.
+- Naming a run (`runId`) or a chat (`conversationId`) in the list is reading
+  it: `requireRunReader` and the conversation's owner decide, with the same
+  `not_found` as for an id that does not exist.
+- A credential confined to pages is refused the list, as it already was
+  every single item.

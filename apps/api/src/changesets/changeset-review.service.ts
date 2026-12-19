@@ -139,7 +139,7 @@ export class ChangesetReviewService {
         system: true,
         blocking: true,
         workItemId: true,
-        aiRun: { select: { conversationId: true } },
+        aiRun: { select: { conversationId: true, createdById: true } },
       },
     });
     if (item?.status !== 'OPEN') return;

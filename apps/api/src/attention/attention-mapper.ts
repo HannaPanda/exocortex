@@ -83,7 +83,19 @@ export const ATTENTION_SELECT = {
   agentLabel: true,
   system: true,
   workItem: { select: { id: true, title: true, status: true, foreignOrigins: true } },
-  aiRun: { select: { id: true, conversationId: true, errorCode: true } },
+  aiRun: {
+    select: {
+      id: true,
+      conversationId: true,
+      errorCode: true,
+      // Who may see the item at all (issue #420): a chat's run is its
+      // requester's alone (ADR-108), and so is what it asks.
+      createdById: true,
+      kind: true,
+      workItemId: true,
+      evalAttemptId: true,
+    },
+  },
   options: true,
   noteMode: true,
   blocking: true,

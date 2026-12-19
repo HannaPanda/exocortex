@@ -74,6 +74,7 @@ function prismaWith(row: Row): { prisma: PrismaClient; findUnique: ReturnType<ty
     recipientId: USER,
     system: false,
     workItem: null,
+    aiRun: null,
     options: [{ id: 'yes', label: 'Ja' }],
     noteMode: 'OPTIONAL',
     ...row,

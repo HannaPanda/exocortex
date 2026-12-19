@@ -14,6 +14,7 @@ import { createLogger } from '@exocortex/logger';
 import { AgentProfilesService } from '../agent-profiles/agent-profiles.service';
 import { type ConversationsService } from '../ai/conversations.service';
 import { AppError } from '../common/app-error';
+import { runWithRequestContext } from '../common/correlation';
 import { OutboxService } from '../common/outbox.service';
 import { SettingsService } from '../platform/settings.service';
 import { type RealtimeService } from '../realtime/realtime.service';
@@ -1265,5 +1266,157 @@ describe('AttentionService chat questions (issue #275)', () => {
       correlationId,
     });
     expect(answered.attentionItem).toMatchObject({ status: 'resolved' });
+  });
+});
+
+/**
+ * A chat's question belongs to the chat (issue #420, ADR-108). Its run is the
+ * requester's alone, and so is what it asks: anybody else is answered as if
+ * the item did not exist, whatever their role, and an answer is carried into
+ * the chat only when it comes from the person chatting.
+ */
+describe('AttentionService keeps a chat’s questions with the person chatting', () => {
+  let colleagueId: string;
+
+  beforeAll(async () => {
+    const suffix = Date.now().toString(36);
+    const colleague = await prisma.user.create({
+      data: { email: `att-admin-${suffix}@exocortex.test`, name: 'Admin', emailVerified: true },
+    });
+    colleagueId = colleague.id;
+    await prisma.workspaceMember.create({
+      data: { workspaceId, userId: colleagueId, role: 'ADMIN' },
+    });
+  });
+
+  afterAll(async () => {
+    await prisma.workspaceMember.deleteMany({ where: { workspaceId, userId: colleagueId } });
+    await prisma.user.deleteMany({ where: { id: colleagueId } });
+  });
+
+  async function chatRun() {
+    const conversation = await prisma.aiConversation.create({
+      data: { workspaceId, createdById: ownerId, title: 'Privat' },
+    });
+    const run = await prisma.aiRun.create({
+      data: {
+        workspaceId,
+        createdById: ownerId,
+        provider: 'mock',
+        model: 'mock/model',
+        messages: [],
+        conversationId: conversation.id,
+        status: 'COMPLETED',
+      },
+    });
+    return { conversationId: conversation.id, runId: run.id };
+  }
+
+  async function ask(runId: string, recipientId?: string) {
+    return attention.request({
+      workspaceId,
+      actor: { kind: 'assistant', userId: ownerId, agentLabel: null, runId },
+      request: {
+        kind: 'decision',
+        title: 'Welche Fassung?',
+        options: [
+          { id: '1', label: 'Erste' },
+          { id: '2', label: 'Zweite' },
+        ],
+        noteMode: 'optional',
+        ...(recipientId === undefined ? {} : { recipientId }),
+      },
+      correlationId,
+    });
+  }
+
+  async function laterRuns(conversationId: string, askingRunId: string) {
+    return prisma.aiRun.count({ where: { conversationId, id: { not: askingRunId } } });
+  }
+
+  it('answers anybody else as if the question did not exist', async () => {
+    const chat = await chatRun();
+    const asked = await ask(chat.runId);
+    const id = asked.attentionItem.id;
+
+    for (const userId of [colleagueId, guestId]) {
+      await expect(attention.get({ attentionItemId: id, userId })).rejects.toMatchObject({
+        code: 'not_found',
+      });
+      await expect(
+        attention.resolve({
+          attentionItemId: id,
+          actor: human(userId),
+          request: { optionId: '1' },
+          correlationId,
+        }),
+      ).rejects.toMatchObject({ code: 'not_found' });
+    }
+    expect(await laterRuns(chat.conversationId, chat.runId)).toBe(0);
+    const still = await attention.get({ attentionItemId: id, userId: ownerId });
+    expect(still.attentionItem.status).toBe('open');
+  });
+
+  it('leaves a chat’s questions out of everybody else’s lists', async () => {
+    const chat = await chatRun();
+    const asked = await ask(chat.runId);
+
+    for (const userId of [colleagueId, guestId]) {
+      const all = await attention.list({
+        userId,
+        query: { scope: 'all', status: 'all', limit: 100 },
+      });
+      expect(all.attentionItems.map((item) => item.id)).not.toContain(asked.attentionItem.id);
+      await expect(
+        attention.list({
+          userId,
+          query: { scope: 'all', status: 'all', runId: chat.runId, limit: 100 },
+        }),
+      ).rejects.toMatchObject({ code: 'not_found' });
+      await expect(
+        attention.list({
+          userId,
+          query: { scope: 'all', status: 'all', conversationId: chat.conversationId, limit: 100 },
+        }),
+      ).rejects.toMatchObject({ code: 'not_found' });
+    }
+
+    const own = await attention.list({
+      userId: ownerId,
+      query: { scope: 'all', status: 'open', runId: chat.runId, limit: 100 },
+    });
+    expect(own.attentionItems.map((item) => item.id)).toEqual([asked.attentionItem.id]);
+  });
+
+  it('never carries somebody else’s answer into the chat', async () => {
+    const chat = await chatRun();
+    const asked = await ask(chat.runId, colleagueId);
+    expect(asked.attentionItem.blocking).toBe(false);
+
+    const theirs = await attention.list({
+      userId: colleagueId,
+      query: { scope: 'for_me', status: 'open', limit: 100 },
+    });
+    expect(theirs.attentionItems.map((item) => item.id)).toContain(asked.attentionItem.id);
+    await attention.resolve({
+      attentionItemId: asked.attentionItem.id,
+      actor: human(colleagueId),
+      request: { optionId: '2' },
+      correlationId,
+    });
+    expect(await laterRuns(chat.conversationId, chat.runId)).toBe(0);
+  });
+
+  it('refuses the list to a credential confined to pages', async () => {
+    await expect(
+      runWithRequestContext(
+        {
+          correlationId,
+          pageScopes: { tokenId: 'test-token', declared: true, scopes: [] },
+        },
+        () =>
+          attention.list({ userId: ownerId, query: { scope: 'all', status: 'all', limit: 100 } }),
+      ),
+    ).rejects.toMatchObject({ code: 'token_scope_exceeded' });
   });
 });

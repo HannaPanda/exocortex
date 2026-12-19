@@ -16,6 +16,7 @@ dich"), one list across every workspace.
 | Checkpoints   | `attention-subject.ts` (approval binding), `work-item-resume.service.ts` and `work-item-resume-prompt.ts`    |
 | Carrying on   | `attention-carry-on.service.ts`: after any settlement, the resume (ADR-068) or the chat post (ADR-103)       |
 | Chat question | `chat-question-answers.service.ts`, `chat-question-answer.ts`, `supersedeChatQuestions` in `attention-sync`  |
+| Who may see   | `attention-privacy.ts`: a chat's item is the chat's (issue #420, ADR-108 addendum)                           |
 | REST          | `apps/api/src/attention/` (controller, service), questions in `work-item-questions.service.ts`               |
 | Failed runs   | maintenance task `raise-run-failure-attention` (`apps/worker/src/processors/maintenance-tasks/attention.ts`) |
 | Tools         | `packages/mcp-tools/src/tools/attention.ts`, domain `attention`; `exo_chat_ask` in `chat-questions.ts`       |
@@ -81,6 +82,17 @@ dich"), one list across every workspace.
   follows the conversation's newest run while it is in flight, whoever
   started it (`runToFollow` in `apps/web/src/components/ai/panel-view.ts`,
   issue #345).
+- **A chat's item is the chat's own** (issue #420, ADR-108 addendum). An
+  item a requester-only run raised about no work item (`privateTo` in
+  `attention-privacy.ts`) is read by the person chatting and the person it
+  was put to, and by nobody else, whatever their role: everybody else gets
+  `not_found`, and the list leaves it out by the same rule. It is answered
+  by its recipient alone; a blocking one, whose answer is posted as the
+  person chatting, only by them, and `AttentionCarryOnService` posts into a
+  chat only an answer that person gave. A chat run's question put to
+  somebody else does not hold the chat. `runId` and `conversationId` in the
+  list are checked like reading the run or the chat, and a credential
+  confined to pages is refused the list, as it is every item.
 - **System options have effects, agent options do not.** The effect table is
   `SYSTEM_EFFECTS` in `attention.service.ts`; a new system option needs an
   entry there, a word in `attention.option`, and a line in `OPTION_HELP` in the

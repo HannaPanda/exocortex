@@ -183,6 +183,24 @@ test.describe('personal things inside one workspace', () => {
     }
   });
 
+  test("a chat's questions belong to the person who asked (issue #420)", async () => {
+    const { id, runId } = fixtures().conversation;
+    for (const outsider of ['memberA', 'ownerB'] as const) {
+      await expectSameAsMissing(
+        as(outsider),
+        'GET',
+        (x) => `/api/attention?scope=all&status=all&runId=${x}`,
+        runId,
+      );
+      await expectSameAsMissing(
+        as(outsider),
+        'GET',
+        (x) => `/api/attention?scope=all&status=all&conversationId=${x}`,
+        id,
+      );
+    }
+  });
+
   test('a personal AI connection is reached by its owner only, not by an admin (ADR-129)', async () => {
     const { id } = fixtures().aiConnection;
     for (const outsider of ['memberA', 'ownerB', 'admin'] as const) {

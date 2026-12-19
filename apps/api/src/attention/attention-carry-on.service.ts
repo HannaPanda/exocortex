@@ -12,7 +12,7 @@ export interface SettledItem {
   workspaceId: string;
   blocking: boolean;
   workItemId: string | null;
-  aiRun: { conversationId: string | null } | null;
+  aiRun: { conversationId: string | null; createdById: string } | null;
 }
 
 /**
@@ -48,8 +48,14 @@ export class AttentionCarryOnService {
     if (item.aiRun === null) return;
     if (item.workItemId !== null) {
       await this.resume.afterAnswer({ attentionItemId: item.id, actor, correlationId });
-    } else if (item.blocking && item.aiRun.conversationId !== null) {
+    } else if (
+      item.blocking &&
+      item.aiRun.conversationId !== null &&
+      actor.userId === item.aiRun.createdById
+    ) {
       // A chat's own question (issue #275): the answer carries the chat on.
+      // It is posted as the person chatting, so it only ever comes from them
+      // (issue #420); anybody else's answer settles the item and goes nowhere.
       await this.chatAnswers.afterAnswer({ attentionItemId: item.id, correlationId });
       // Said once more now that the answer is in the chat and its run has
       // started (or `resumeError` says why not): the first announcement went

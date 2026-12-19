@@ -1133,6 +1133,9 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   `failed`) with `recipientUserId`, and the gateway gives the room a copy
   without delta, answer, usage, reason or diagnosis, which the page's "AI
   works here" hint still needs. `tool_call` and `phase` stay with the room.
+  What such a run asks about no work item is the chat's too: read by the
+  person chatting and its recipient only, answered by the recipient alone
+  (issue #420).
 - ADR-109: a person's own calendar password goes one way. `calendar_account`
   holds either the deployment's `credentialRef` or an AES-256-GCM secret
   bound to owner, address and login (a check constraint, exactly one); no

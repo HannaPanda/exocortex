@@ -42,6 +42,12 @@ import {
   workflowOriginsFor,
 } from './attention-mapper';
 import {
+  assertMayList,
+  mayAnswerPrivate,
+  mayReadPrivate,
+  notPrivateToOthers,
+} from './attention-privacy';
+import {
   parseSubject,
   subjectChanged,
   subjectChangesetsFor,
@@ -180,6 +186,8 @@ export class AttentionService {
 
   async list(input: { userId: string; query: ListAttentionQuery }): Promise<AttentionListResponse> {
     const { query, userId } = input;
+    // Confined credentials, and a run or a chat named (issue #420).
+    await assertMayList(this.prisma, this.access, query, userId);
     const scope = await this.scopeFilter(userId, query);
     const where: Prisma.AttentionItemWhereInput = { ...scope };
     if (query.status === 'open') where.status = 'OPEN';
@@ -544,8 +552,11 @@ export class AttentionService {
       // eval's replay asks nobody to carry it on: its attempt is over when the
       // run is.
       if (asking?.conversationId != null && asking.evalAttemptId === null) {
-        chat = { conversationId: asking.conversationId };
         recipientId ??= asking.createdById;
+        // Only a question put to the person chatting waits in the chat: its
+        // answer is posted there as theirs (issue #420). One put to somebody
+        // else stands on its own and carries nothing on.
+        if (recipientId === asking.createdById) chat = { conversationId: asking.conversationId };
       }
       // A question about no work in particular needs the standing of somebody
       // who may hand work out; one about a work item is checked by the item,
@@ -615,7 +626,11 @@ export class AttentionService {
       .filter((entry) => canManageWorkItems(entry.role).allowed)
       .map((entry) => entry.workspaceId);
 
-    const where: Prisma.AttentionItemWhereInput = { workspaceId: { in: readable } };
+    // What a chat's run asked is the chat's (issue #420, ADR-108).
+    const where: Prisma.AttentionItemWhereInput = {
+      workspaceId: { in: readable },
+      ...notPrivateToOthers(userId),
+    };
     if (query.workItemId !== undefined) where.workItemId = query.workItemId;
     if (query.scope === 'for_me') {
       where.OR = [{ recipientId: userId }, { recipientId: null, workspaceId: { in: managing } }];
@@ -634,6 +649,7 @@ export class AttentionService {
     if (row === null) throw AppError.notFound('Attention item');
     const role = await this.access.findRole(row.workspaceId, userId);
     if (role === null) throw AppError.notFound('Attention item');
+    if (!mayReadPrivate(row, userId)) throw AppError.notFound('Attention item');
     return row;
   }
 
@@ -647,6 +663,11 @@ export class AttentionService {
     if (actor.kind !== 'human' && isApprovalRow(row)) {
       throw new AppError('attention_human_only', 'Only a person can answer an approval');
     }
+    // A chat's item is its recipient's to answer, and nobody stands in for
+    // them, whatever their role (issue #420); anybody else hears it is gone.
+    const privateAnswer = mayAnswerPrivate(row, actor.userId);
+    if (privateAnswer === false) throw AppError.notFound('Attention item');
+    if (privateAnswer === true) return;
     if (row.recipientId === actor.userId) return;
     const role = await this.access.requireRole(row.workspaceId, actor.userId);
     assertPolicy(canManageWorkItems(role));
