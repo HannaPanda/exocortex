@@ -90,3 +90,16 @@ stale.
   the run, which is in German and names tool ids.
 - An item that a person could formerly dismiss without deciding now needs a
   decision; rejecting is the way to dismiss a proposal.
+
+## Addendum (2026-12-19, issue #420): a chat's proposal is the chat's
+
+A proposal a chat run handed in about no work item belongs to that chat's
+person, like the run that made it (ADR-108) and the approval it raises. Only
+they read it, apply it, reject it or discard it: `ChangesetsService` asks
+`privateRunOwner` (`apps/api/src/ai/run-access.ts`) when it loads a set, and
+everybody else, whatever their role, is answered `not_found`; the list leaves
+such sets out by the same rule (`othersPrivateRun`). So the decision that
+settles the approval always comes from the person chatting, and
+`AttentionCarryOnService` posts into the chat only a decision they made. A
+proposal on a work item and an eval attempt's proposal are read and decided
+as before.

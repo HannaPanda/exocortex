@@ -90,7 +90,9 @@ dich"), one list across every workspace.
   by its recipient alone; a blocking one, whose answer is posted as the
   person chatting, only by them, and `AttentionCarryOnService` posts into a
   chat only an answer that person gave. A chat run's question put to
-  somebody else does not hold the chat. `runId` and `conversationId` in the
+  somebody else does not hold the chat; one raised before that rule stopped
+  holding it in migration `20270109010000_chat_questions_to_others_stop_waiting`.
+  Somebody who may read such an item but not answer it is told `forbidden`. `runId` and `conversationId` in the
   list are checked like reading the run or the chat, and a credential
   confined to pages is refused the list, as it is every item.
 - **System options have effects, agent options do not.** The effect table is

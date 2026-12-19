@@ -1,8 +1,13 @@
 import { type WorkspaceAccessService } from '@exocortex/auth';
-import { aiRunIsRequesterOnly, type ListAttentionQuery } from '@exocortex/contracts';
+import { type ListAttentionQuery } from '@exocortex/contracts';
 import { type Prisma, type PrismaClient } from '@exocortex/database';
 
-import { requireRunReader, RUN_ACCESS_SELECT } from '../ai/run-access';
+import {
+  othersPrivateRun,
+  privateRunOwner,
+  requireRunReader,
+  RUN_ACCESS_SELECT,
+} from '../ai/run-access';
 import { AppError } from '../common/app-error';
 import { currentPageScopeRestriction } from '../common/correlation';
 
@@ -20,8 +25,7 @@ import { type AttentionRow } from './attention-mapper';
 
 /** The person an item belongs to alone, or null for an item the workspace shares. */
 export function privateTo(row: Pick<AttentionRow, 'workItem' | 'aiRun'>): string | null {
-  if (row.workItem !== null || row.aiRun === null) return null;
-  return aiRunIsRequesterOnly(row.aiRun) ? row.aiRun.createdById : null;
+  return row.workItem === null ? privateRunOwner(row.aiRun) : null;
 }
 
 /** Whether this reader is one of the two an item that `privateTo` someone may show itself to. */
@@ -47,14 +51,7 @@ export function notPrivateToOthers(userId: string): Prisma.AttentionItemWhereInp
   return {
     NOT: {
       workItemId: null,
-      aiRun: {
-        is: {
-          workItemId: null,
-          evalAttemptId: null,
-          kind: { not: 'FILL' },
-          createdById: { not: userId },
-        },
-      },
+      aiRun: { is: othersPrivateRun(userId) },
       OR: [{ recipientId: null }, { recipientId: { not: userId } }],
     },
   };

@@ -110,7 +110,9 @@ every place it reads or answers an item:
   chatting, so it is accepted only from them, and `AttentionCarryOnService`
   posts into a chat only an answer the person chatting gave.
 - A chat run's question put to somebody else is not a chat question: it
-  does not hold the chat, and its answer carries nothing on.
+  does not hold the chat, and its answer carries nothing on. Open ones raised
+  before this rule stop holding the chat in a data migration.
+- The same holds for a proposal such a run hands in (ADR-119 addendum).
 - Naming a run (`runId`) or a chat (`conversationId`) in the list is reading
   it: `requireRunReader` and the conversation's owner decide, with the same
   `not_found` as for an id that does not exist.

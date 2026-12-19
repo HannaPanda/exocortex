@@ -116,6 +116,9 @@ export type ChangesetSummaryRow = Prisma.ChangesetGetPayload<{
 
 export const CHANGESET_DETAIL_SELECT = {
   ...CHANGESET_SUMMARY_SELECT,
+  // Who may see the set at all (issue #420): a chat run's proposal about no
+  // work item is its requester's alone (ADR-108, ADR-119).
+  aiRun: { select: { createdById: true, kind: true, workItemId: true, evalAttemptId: true } },
   changes: { select: CHANGE_SELECT, orderBy: { position: 'asc' } },
   revisions: { select: { id: true }, orderBy: { createdAt: 'asc' } },
 } satisfies Prisma.ChangesetSelect;

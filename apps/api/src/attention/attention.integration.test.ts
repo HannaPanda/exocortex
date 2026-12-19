@@ -1,3 +1,6 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { AuthorizationError, WorkspaceAccessService } from '@exocortex/auth';
@@ -1402,6 +1405,52 @@ describe('AttentionService keeps a chat’s questions with the person chatting',
       attentionItemId: asked.attentionItem.id,
       actor: human(colleagueId),
       request: { optionId: '2' },
+      correlationId,
+    });
+    expect(await laterRuns(chat.conversationId, chat.runId)).toBe(0);
+  });
+
+  it('lets a question raised before this rule stop holding the chat', async () => {
+    const chat = await chatRun();
+    // The shape the old rule left behind: blocking, and put to somebody else.
+    const legacy = await prisma.attentionItem.create({
+      data: {
+        workspaceId,
+        kind: 'DECISION',
+        title: 'Alte Frage',
+        recipientId: colleagueId,
+        raisedByKind: 'ASSISTANT',
+        raisedById: ownerId,
+        aiRunId: chat.runId,
+        options: [{ id: '1', label: 'Ja' }],
+        noteMode: 'OPTIONAL',
+        blocking: true,
+      },
+    });
+    for (const userId of [colleagueId, ownerId]) {
+      await expect(
+        attention.resolve({
+          attentionItemId: legacy.id,
+          actor: human(userId),
+          request: { optionId: '1' },
+          correlationId,
+        }),
+      ).rejects.toMatchObject({ code: 'forbidden' });
+    }
+
+    const migration = join(
+      __dirname,
+      '../../../../packages/database/prisma/migrations',
+      '20270109010000_chat_questions_to_others_stop_waiting/migration.sql',
+    );
+    await prisma.$executeRawUnsafe(readFileSync(migration, 'utf8'));
+    const after = await prisma.attentionItem.findUniqueOrThrow({ where: { id: legacy.id } });
+    expect(after).toMatchObject({ blocking: false, status: 'OPEN' });
+
+    await attention.resolve({
+      attentionItemId: legacy.id,
+      actor: human(colleagueId),
+      request: { optionId: '1' },
       correlationId,
     });
     expect(await laterRuns(chat.conversationId, chat.runId)).toBe(0);

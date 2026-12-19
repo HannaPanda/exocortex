@@ -664,9 +664,12 @@ export class AttentionService {
       throw new AppError('attention_human_only', 'Only a person can answer an approval');
     }
     // A chat's item is its recipient's to answer, and nobody stands in for
-    // them, whatever their role (issue #420); anybody else hears it is gone.
+    // them, whatever their role (issue #420). Whoever gets this far may read
+    // it (`loadReadable`), so a refusal here says no rather than "gone".
     const privateAnswer = mayAnswerPrivate(row, actor.userId);
-    if (privateAnswer === false) throw AppError.notFound('Attention item');
+    if (privateAnswer === false) {
+      throw AppError.forbidden('Only the person this was put to answers it');
+    }
     if (privateAnswer === true) return;
     if (row.recipientId === actor.userId) return;
     const role = await this.access.requireRole(row.workspaceId, actor.userId);

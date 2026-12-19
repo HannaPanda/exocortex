@@ -19,6 +19,7 @@ import {
 } from '@exocortex/contracts';
 import { type Prisma, type PrismaClient, type PrismaTransactionClient } from '@exocortex/database';
 
+import { othersPrivateRun, privateRunOwner } from '../ai/run-access';
 import { AppError } from '../common/app-error';
 import { PRISMA } from '../platform/platform.module';
 import { RealtimeService } from '../realtime/realtime.service';
@@ -70,7 +71,11 @@ export class ChangesetsService {
   }): Promise<ChangesetListResponse> {
     await this.access.requireRole(input.workspaceId, input.userId);
     const { query } = input;
-    const where: Prisma.ChangesetWhereInput = { workspaceId: input.workspaceId };
+    const where: Prisma.ChangesetWhereInput = {
+      workspaceId: input.workspaceId,
+      // A chat run's proposal is the person chatting's (issue #420).
+      NOT: { workItemId: null, aiRun: { is: othersPrivateRun(input.userId) } },
+    };
     if (query.state === 'open') where.closedAt = null;
     else if (query.state === 'closed') where.closedAt = { not: null };
     if (query.workItemId !== undefined) where.workItemId = query.workItemId;
@@ -393,6 +398,11 @@ export class ChangesetsService {
     if (row === null) throw AppError.notFound('Changeset');
     const role = await this.access.findRole(row.workspaceId, userId);
     if (role === null) throw AppError.notFound('Changeset');
+    // A chat run's proposal about no work item is the person chatting's
+    // alone, to read and to decide (issue #420, ADR-119 addendum): everybody
+    // else is told it does not exist.
+    const owner = row.workItem === null ? privateRunOwner(row.aiRun) : null;
+    if (owner !== null && owner !== userId) throw AppError.notFound('Changeset');
     await this.access.requireRole(row.workspaceId, userId);
     return row;
   }

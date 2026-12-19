@@ -1,5 +1,6 @@
 import { type WorkspaceAccessService } from '@exocortex/auth';
 import { aiRunIsRequesterOnly } from '@exocortex/contracts';
+import { type Prisma } from '@exocortex/database';
 
 import { AppError } from '../common/app-error';
 
@@ -39,4 +40,28 @@ export async function requireRunReader<Row extends RunAccessRow>(
   }
   await access.requireRole(run.workspaceId, userId);
   return run;
+}
+
+/**
+ * The person a run belongs to alone (ADR-108), or null for a run its
+ * workspace shares. What such a run leaves behind about no work item, a
+ * question or a proposal, is that person's too (issue #420).
+ */
+export function privateRunOwner(run: Omit<RunAccessRow, 'workspaceId'> | null): string | null {
+  if (run === null) return null;
+  return aiRunIsRequesterOnly(run) ? run.createdById : null;
+}
+
+/**
+ * `privateRunOwner` as a filter on runs: a run that is somebody else's alone.
+ * A list puts it under `NOT`, beside "about no work item", to leave out what
+ * such a run made.
+ */
+export function othersPrivateRun(userId: string): Prisma.AiRunWhereInput {
+  return {
+    workItemId: null,
+    evalAttemptId: null,
+    kind: { not: 'FILL' },
+    createdById: { not: userId },
+  };
 }

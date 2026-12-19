@@ -40,6 +40,11 @@ ADR-055 without their revision), `page` (`replace` or `append`) or `create`
 
 ## Rules worth knowing before changing anything
 
+- **A chat's proposal is the chat's** (issue #420, ADR-119 addendum). A set
+  a requester-only run handed in about no work item is read and decided by
+  the person chatting alone; `loadReadable` answers everybody else
+  `not_found`, and the list leaves it out.
+
 - **Nothing here writes a page.** Proposing previews through the write
   services; applying replays the stored request through `writeByKind` or
   `DocumentContentService.write` as the person applying, with the change's

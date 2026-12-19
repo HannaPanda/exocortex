@@ -796,6 +796,35 @@ describe('deciding from the approval card (issue #398)', () => {
     expect(settled.attentionItem.resolution?.note).toContain('Der zweite nicht');
   });
 
+  it('keeps a chat’s proposal with the person chatting', async () => {
+    const { runId } = await chatRun();
+    const page = await pageWith('Eins.\n\nZwei.');
+    const { changeset } = await proposeTwo(runId, page);
+
+    await expect(
+      service.get({ changesetId: changeset.id, userId: memberId }),
+    ).rejects.toMatchObject({ code: 'not_found' });
+    for (const decide of [service.apply.bind(service), service.reject.bind(service)]) {
+      await expect(
+        decide({ changesetId: changeset.id, actor: human(memberId), request: {}, correlationId }),
+      ).rejects.toMatchObject({ code: 'not_found' });
+    }
+    const theirs = await service.list({
+      workspaceId,
+      userId: memberId,
+      query: { state: 'all', limit: 100 },
+    });
+    expect(theirs.changesets.map((entry) => entry.id)).not.toContain(changeset.id);
+    const own = await service.list({
+      workspaceId,
+      userId: ownerId,
+      query: { state: 'all', limit: 100 },
+    });
+    expect(own.changesets.map((entry) => entry.id)).toContain(changeset.id);
+    const still = await service.get({ changesetId: changeset.id, userId: ownerId });
+    expect(still.changeset.closedAt).toBeNull();
+  });
+
   it('says a page moved before anybody applies, and the apply records it as stale', async () => {
     const { runId } = await chatRun();
     const page = await pageWith('Eins.\n\nZwei.');
