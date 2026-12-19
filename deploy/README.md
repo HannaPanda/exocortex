@@ -135,6 +135,8 @@ sudo ufw allow from 172.18.0.0/16 to 172.17.0.1 port 3213 proto tcp \
 | `playwright-image/Dockerfile`                      | built by `scripts/playwright-image.sh` for the styleguide gate and lab                             |
 | `fail2ban/filter.d/exocortex-auth.conf`            | `/etc/fail2ban/filter.d/exocortex-auth.conf`                                                       |
 | `fail2ban/jail.d/nginx.conf`                       | `/etc/fail2ban/jail.d/nginx.conf`                                                                  |
+| `claude-guard/*.mjs`                               | `/usr/local/lib/exocortex-claude-guard/` — the Claude Code guard, see "The Claude Code guard"      |
+| `claude-guard/managed-settings.json`               | `/etc/claude-code/managed-settings.json` — names the guard for every Claude Code session           |
 
 ## Adding a person
 
@@ -647,9 +649,13 @@ socket and need no password.
 
    What this step cannot hold on its own: the gate trusts files and
    environment variables the deploying user can write, and code of the commit
-   being rolled out runs as that user before the gate does. S2 and S3 of
-   issue #422 close that for agents. The live template tells the reviewer
-   that any change to `scripts/deploy.sh` or to the gate is security-critical.
+   being rolled out runs as that user before the gate does. For Claude Code
+   agents on this host, the guard installed in step 14 refuses the review
+   variables, a changed PATH, HOME or XDG directory for a deploy, and any
+   write to the marker or the gate's state; S2 of issue #422 adds the push
+   hook. A commit that changes `scripts/deploy.sh` itself still runs before
+   the gate, which is why the live template tells the reviewer that any
+   change to `scripts/deploy.sh` or to the gate is security-critical.
 
    One deploy runs at a time: `deploy.sh` takes a lock (`flock`) outside the
    repository before anything else and refuses while another holds it.
@@ -726,6 +732,17 @@ socket and need no password.
     a unit changed. It comes before the restart on purpose: the worker that
     restarts next can no longer reach Docker, so the broker has to be
     listening already.
+
+    Then the Claude Code guard (issues #422, #419, see "The Claude Code
+    guard" below): `deploy/claude-guard/*.mjs` is installed as root into
+    `/usr/local/lib/exocortex-claude-guard` (modules this commit no longer
+    has are removed), the installed copy is asked about one command it must
+    refuse and one it must let through, and only then is
+    `deploy/claude-guard/managed-settings.json` installed as
+    `/etc/claude-code/managed-settings.json`. The step checks that both
+    directories and every file are `root:root` with mode 755 or 644, that
+    `/usr/bin/node` and every directory above them is root's and closed to
+    group and others, and that the installed copy is exactly this commit's.
 
 15. **Restart**, API first (everything talks to it), web last (it is what people
     have open):
@@ -1007,6 +1024,98 @@ Readiness reports each dependency individually:
 ```
 
 and answers `503` when any of them is down.
+
+### The Claude Code guard
+
+Issues #422 and #419. Rules in a prompt get lost after a compaction and never
+reach a subagent written from memory; this one is enforced. Every Claude Code
+session on this host, every subagent of one and every headless `claude -p`
+runs `deploy/claude-guard/guard.mjs` before a shell command (`Bash`, and
+`Monitor`), before a file write (`Write`, `Edit`, `NotebookEdit`) and before a
+command a skill injects (`PreSkillShellCommand`). It refuses:
+
+- getting round the review gate and the push order: setting or exporting an
+  `EXOCORTEX_REVIEW_*` variable in any form, a changed PATH, HOME, XDG
+  directory, TMPDIR or NODE_OPTIONS (or an emptied environment) where
+  `deploy.sh` or `review.mjs` runs, a deploy from a session whose own
+  environment already carries a review variable, `--no-verify` (for commit
+  also `-n`), `core.hooksPath` through `git -c`, `--config-env` or
+  `git config`, `GIT_CONFIG_*`, `GIT_DIR` and friends where git pushes or
+  commits, a force push or a deletion on master, a push into the GitHub
+  repository from another clone, and `gh pr merge` or a `gh api` call that
+  writes refs, contents or merges;
+- writing, moving or deleting what the gates and the guard rest on:
+  `.last-deployed-sha`, everything under `~/.local/state/exocortex/`,
+  `/etc/claude-code/`, the installed guard, Claude Code's user and project
+  settings, the session environment files, the shell's start-up files, the
+  global git configuration, `.git/hooks` and `.git/config`, by redirection,
+  the usual file commands, inline interpreter code that writes, or the file
+  tools. Reading stays allowed;
+- root where it touches the gate: the main session (a headless `claude -p`
+  included) may use `sudo`, `su`, `doas`, `pkexec`, `runuser`, `sudoedit`,
+  `machinectl shell` and `systemd-run` without `--user`, so it can do server
+  work (packages, services, system files) without a prompt, also unattended;
+  a privileged command is refused when one of its words, or the script it
+  reads on stdin, names `/etc/claude-code`, the installed guard,
+  `~/.local/state/exocortex`, `.last-deployed-sha`, `scripts/deploy.sh`,
+  `scripts/review*` or an `EXOCORTEX_REVIEW_*` variable, and what it runs
+  still passes every other rule. `deploy.sh` is started without sudo; it
+  calls sudo itself. A subagent gets no root at all: Claude Code puts an
+  `agent_id` on the hook's input inside a subagent and never in the main
+  session, and the refusal tells the subagent to hand root work back.
+  Containers with host rights, or with a host path mounted writable that the
+  rest protects, stay refused for everyone;
+- the habits of #419: `pkill`, `killall`, `kill` with a PID found by pattern,
+  `… | xargs kill`, `fuser -k`, `kill` to 0, 1 or a process group; a
+  `while`/`until` loop with `sleep` that does not run under `timeout`;
+  `pgrep -f` in any loop; `gh run watch` and `gh pr checks --watch` without
+  `timeout`; `--commit` with a shortened hash; `tail -f` without `--pid`;
+  `sleep infinity`; `rm -r` with a variable, a substitution or paths from
+  `xargs`/`find -exec`, and recursive deletion of `/`, the home directory,
+  `/var/www`, the repository, a system directory, a glob at the top of one,
+  or a directory above a protected path; `git clean -x`.
+
+Each refusal says, in German, why and what the allowed way is, so the agent
+can carry on. Waiting goes through `scripts/wait-for.sh` (`pid`, `file`,
+`log`, `port`, 600 seconds unless `--timeout` says otherwise, exit 124 when
+the time runs out), `tail --pid=<pid> -f /dev/null`, `wait <pid>`, a `for`
+loop with a fixed count, or a loop under `timeout 600 bash -c '…'`. A command
+the `Monitor` tool runs may wait, because the monitor ends it.
+
+Why an agent cannot switch it off: it is named in Claude Code's managed
+settings, the highest settings level, which no user, project, local or
+`--settings` value overrides; hooks from every level merge, and
+`disableAllHooks` outside the managed settings cannot turn a managed hook
+off. Both the settings and the guard are root's and outside the repository,
+the guard refuses writes to them, also through a root command that names
+them, and the managed settings
+leave `allowManagedHooksOnly` unset, so the memory hooks in
+`~/.claude/settings.json` keep running beside it. Settings changes reach
+running sessions when the file changes.
+
+When it fails: a refusal of the guard's own (a command it cannot read, an
+internal error) refuses that one command and says so. A guard that cannot
+start or answers after 30 seconds blocks every call it covers
+(`onFailure: "block"`) with a visible hook error, so nothing passes silently;
+step 14 never installs a copy that does not answer its two test commands.
+Should it ever block everything, it is fixed from an ordinary terminal
+outside Claude Code: remove or correct `/etc/claude-code/managed-settings.json`
+with sudo.
+
+What it is not: a sandbox or a security boundary. It guards against
+mistakes and drift, not against an agent set on getting round it: the main
+session may use sudo by decision, and a root command that does not name the
+gate can still change it. It reads command lines and file paths; what a
+program does once it runs is not visible to it, and a shell command cannot be
+parsed completely. It closes the known ways round the gates and the known bad
+habits, and the review gate, the push hook and the units' own hardening stay
+in place behind it. A refusal of ordinary work is a fault in the guard:
+report it on #422 rather than working round it. `scripts/claude-guard.test.ts`
+(in `pnpm test:gates`) holds the table of commands it must let through and
+must refuse, and the self-test of `scripts/wait-for.sh`.
+
+Changing it: edit `deploy/claude-guard/` and its test, then a reviewed
+deploy installs it. Nothing in the repository is read at run time.
 
 ## Backups
 
