@@ -72,6 +72,10 @@ export class TelegramWebhookService {
           kind: message.kind,
           // A message over the limit is kept as a record and never read.
           text: limited ? null : message.text,
+          // A pressed button (ADR-137): the press's id and the hash of its
+          // value, never the value. Over the limit it is not even looked at.
+          callbackQueryId: limited ? null : message.callbackQueryId,
+          callbackDataHash: limited ? null : message.callbackDataHash,
           ...(limited || message.file === null
             ? {}
             : {

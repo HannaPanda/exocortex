@@ -85,4 +85,17 @@ describe('ChannelLinksService refusals', () => {
       },
     );
   });
+
+  it('switches the approval buttons for a browser session only, every token refused (ADR-137)', async () => {
+    const links = service();
+    for (const credential of ['service_token', 'api_token', undefined] as const) {
+      await expect(
+        links.setApprovalButtons({
+          userId: person.userId,
+          credential,
+          request: { enabled: true },
+        }),
+      ).rejects.toMatchObject({ code: 'channel_approval_buttons_browser_only', status: 403 });
+    }
+  });
 });

@@ -2,12 +2,15 @@ import { createHash, timingSafeEqual } from 'node:crypto';
 
 import {
   type ChannelFileReference,
+  isChannelApprovalCallbackData,
   pickTelegramPhoto,
   readTelegramDocument,
   readTelegramVoice,
+  type TelegramCallbackQuery,
   type TelegramMessage,
   telegramUpdateSchema,
 } from '@exocortex/contracts';
+import { hashChannelApprovalToken } from '@exocortex/database';
 
 /**
  * The pure half of the Telegram webhook (issue #211, ADR-134): whether a call
@@ -35,7 +38,7 @@ export function webhookSecretMatches(expected: string, provided: unknown): boole
  * a location), refused.
  */
 export type ReceivedKind =
-  'text' | 'command' | 'forward' | 'photo' | 'document' | 'voice' | 'media';
+  'text' | 'command' | 'forward' | 'photo' | 'document' | 'voice' | 'media' | 'callback';
 
 export interface ReceivedMessage {
   updateId: number;
@@ -53,6 +56,13 @@ export interface ReceivedMessage {
   file: ChannelFileReference | null;
   /** The album a photo belongs to, so its photos become one message. */
   mediaGroupId: string | null;
+  /** A pressed button (ADR-137): Telegram's id for the press, to answer it once. */
+  callbackQueryId: string | null;
+  /**
+   * The SHA-256 of the button's value, when it has the shape of an approval
+   * button's; null for anything else. The value itself is never stored.
+   */
+  callbackDataHash: string | null;
 }
 
 /** Fields that make a message a voice message: what is heard becomes its text (ADR-136). */
@@ -94,6 +104,7 @@ function isForward(message: TelegramMessage): boolean {
 type Content = Pick<ReceivedMessage, 'kind' | 'text' | 'file' | 'mediaGroupId'>;
 
 const NONE = { text: null, file: null, mediaGroupId: null } as const;
+const NO_CALLBACK = { callbackQueryId: null, callbackDataHash: null } as const;
 
 /**
  * What a message carries other than plain text: a forward, a voice note, a
@@ -147,6 +158,9 @@ function readContent(message: TelegramMessage): Content | null {
 export function readTelegramUpdate(body: unknown): ReceivedMessage | null {
   const parsed = telegramUpdateSchema.safeParse(body);
   if (!parsed.success) return null;
+  if (parsed.data.callback_query !== undefined) {
+    return readCallback(parsed.data.update_id, parsed.data.callback_query);
+  }
   const message = parsed.data.message;
   if (message === undefined || message.from === undefined) return null;
   if (message.from.is_bot === true) return null;
@@ -157,10 +171,34 @@ export function readTelegramUpdate(body: unknown): ReceivedMessage | null {
     externalUserId: String(message.from.id),
     externalMessageId: String(message.message_id),
     chatType: message.chat.type,
+    ...NO_CALLBACK,
   };
   const content = readContent(message);
   if (content !== null) return { ...base, ...content };
   const text = message.text?.trim() ?? '';
   if (message.text === undefined || text.length === 0) return { ...base, ...NONE, kind: 'media' };
   return { ...base, ...NONE, kind: text.startsWith('/') ? 'command' : 'text', text };
+}
+
+/**
+ * A pressed button (ADR-137). Kept as the sender, the chat and the message
+ * the button is under, Telegram's id for the press and the hash of the
+ * button's value; the value is a one-time secret and is not kept. A press
+ * under a message the bot did not send into a chat (inline mode) has no
+ * message and is dropped, as is one from a bot.
+ */
+function readCallback(updateId: number, query: TelegramCallbackQuery): ReceivedMessage | null {
+  if (query.from.is_bot === true || query.message === undefined) return null;
+  const data = query.data ?? '';
+  return {
+    updateId,
+    externalChatId: String(query.message.chat.id),
+    externalUserId: String(query.from.id),
+    externalMessageId: String(query.message.message_id),
+    chatType: query.message.chat.type,
+    kind: 'callback',
+    ...NONE,
+    callbackQueryId: query.id,
+    callbackDataHash: isChannelApprovalCallbackData(data) ? hashChannelApprovalToken(data) : null,
+  };
 }

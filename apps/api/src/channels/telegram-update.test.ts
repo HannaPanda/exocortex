@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
+import { hashChannelApprovalToken } from '@exocortex/database';
+
 import { readTelegramUpdate, webhookSecretMatches } from './telegram-update';
 
 const SECRET = 'a'.repeat(64);
@@ -45,6 +47,8 @@ describe('readTelegramUpdate', () => {
       text: 'Recherchiere X',
       file: null,
       mediaGroupId: null,
+      callbackQueryId: null,
+      callbackDataHash: null,
     });
   });
 
@@ -187,5 +191,51 @@ describe('readTelegramUpdate', () => {
     expect(readTelegramUpdate(update({ text: 'x', from: { id: 1, is_bot: true } }))).toBeNull();
     expect(readTelegramUpdate({ nonsense: true })).toBeNull();
     expect(readTelegramUpdate(null)).toBeNull();
+  });
+});
+
+describe('readTelegramUpdate, a pressed button (ADR-137)', () => {
+  const value = `a1:${'Q'.repeat(43)}`;
+  const press = (data: string | undefined, extra: Record<string, unknown> = {}): unknown => ({
+    update_id: 11,
+    callback_query: {
+      id: 'cbq_77',
+      from: { id: 4242, is_bot: false, first_name: 'Name' },
+      message: { message_id: 9, chat: { id: 4242, type: 'private' }, text: 'Freigabe' },
+      chat_instance: '1',
+      ...(data === undefined ? {} : { data }),
+      ...extra,
+    },
+  });
+
+  it('keeps the sender, the chat, the message, the press id and the hash, never the value', () => {
+    const read = readTelegramUpdate(press(value));
+    expect(read).toEqual({
+      updateId: 11,
+      externalChatId: '4242',
+      externalUserId: '4242',
+      externalMessageId: '9',
+      chatType: 'private',
+      kind: 'callback',
+      text: null,
+      file: null,
+      mediaGroupId: null,
+      callbackQueryId: 'cbq_77',
+      callbackDataHash: hashChannelApprovalToken(value),
+    });
+    expect(JSON.stringify(read)).not.toContain(value);
+  });
+
+  it('hashes nothing that is not an approval button’s value', () => {
+    expect(readTelegramUpdate(press('a1:short'))?.callbackDataHash).toBeNull();
+    expect(readTelegramUpdate(press(undefined))?.callbackDataHash).toBeNull();
+    expect(readTelegramUpdate(press(`${value}x`))?.callbackDataHash).toBeNull();
+  });
+
+  it('drops a press without a message (inline mode) and one from a bot', () => {
+    expect(readTelegramUpdate(press(value, { message: undefined }))).toBeNull();
+    expect(
+      readTelegramUpdate(press(value, { from: { id: 1, is_bot: true, first_name: 'Bot' } })),
+    ).toBeNull();
   });
 });

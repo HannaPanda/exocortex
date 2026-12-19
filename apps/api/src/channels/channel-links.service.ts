@@ -9,6 +9,7 @@ import {
   CHANNEL_PAIRING_CODE_LENGTH,
   CHANNEL_PAIRING_CODE_TTL_MS,
   CHANNEL_PAIRING_CODES_PER_HOUR,
+  type SetTelegramApprovalButtonsRequest,
   type TelegramChannelStatus,
   type TelegramPairingCodeResponse,
   type UnlinkTelegramChannelResponse,
@@ -22,6 +23,7 @@ import {
 } from '@exocortex/database';
 import { type Logger } from '@exocortex/logger';
 
+import { type ExocortexCredential } from '../auth/session.guard';
 import { AppError } from '../common/app-error';
 import { currentConfinedWorkspace, currentPageScopeRestriction } from '../common/correlation';
 import { API_ENV, LOGGER } from '../common/logger.provider';
@@ -92,6 +94,7 @@ export class ChannelLinksService {
         effectiveWorkspaceId: effective?.id ?? null,
         effectiveWorkspaceName: effective?.name ?? null,
         conversationId: binding.conversationId,
+        approvalButtons: binding.approvalButtons,
       };
     }
     return {
@@ -191,6 +194,61 @@ export class ChannelLinksService {
       });
     }
     return this.status(actor.userId);
+  }
+
+  /**
+   * Switches the buttons under a notice about an approval on or off
+   * (ADR-137). A person decides that signed in at the browser and nowhere
+   * else: a button in a messenger answers approvals in their name, and no
+   * token, an agent's or a run's, may open that door for them. Switching it
+   * off takes every button already sent out of the table, so none answers
+   * any more.
+   */
+  async setApprovalButtons(input: {
+    userId: string;
+    credential: ExocortexCredential | undefined;
+    request: SetTelegramApprovalButtonsRequest;
+  }): Promise<TelegramChannelStatus> {
+    if (input.credential !== 'session') {
+      throw new AppError(
+        'channel_approval_buttons_browser_only',
+        'Approval buttons in a messenger are switched by the person, signed in at the browser',
+      );
+    }
+    this.refuseConfined();
+    const binding = await this.prisma.channelBinding.findUnique({
+      where: { userId_channel: { userId: input.userId, channel: 'TELEGRAM' } },
+      select: { id: true, externalUserId: true, approvalButtons: true },
+    });
+    if (binding === null) {
+      throw new AppError('channel_not_linked', 'No Telegram chat is linked to this account');
+    }
+    const enabled = input.request.enabled;
+    if (binding.approvalButtons !== enabled) {
+      const now = new Date();
+      await this.prisma.$transaction(async (tx) => {
+        await tx.channelBinding.update({
+          where: { id: binding.id },
+          data: { approvalButtons: enabled },
+        });
+        if (!enabled) {
+          await tx.channelApprovalButton.deleteMany({ where: { bindingId: binding.id } });
+        }
+        await recordChannelEvent(tx, {
+          channel: 'TELEGRAM',
+          kind: 'approval_buttons',
+          userId: input.userId,
+          externalUserId: binding.externalUserId,
+          detail: enabled ? 'on' : 'off',
+          now,
+        });
+      });
+      this.logger.info('Telegram approval buttons switched', {
+        userId: input.userId,
+        enabled,
+      });
+    }
+    return this.status(input.userId);
   }
 
   async unlink(actor: {

@@ -1,9 +1,11 @@
-import { Body, Controller, Delete, Get, Patch, Post } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Patch, Post, Put, Req } from '@nestjs/common';
 import { ApiBody, ApiCreatedResponse, ApiOkResponse, ApiTags } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
 
 import { type VerifiedSession } from '@exocortex/auth';
 import {
+  type SetTelegramApprovalButtonsRequest,
+  setTelegramApprovalButtonsRequestSchema,
   type TelegramChannelStatus,
   telegramChannelStatusSchema,
   type TelegramPairingCodeResponse,
@@ -14,7 +16,7 @@ import {
   updateTelegramChannelRequestSchema,
 } from '@exocortex/contracts';
 
-import { CurrentSession } from '../auth/session.guard';
+import { type AuthenticatedRequest, CurrentSession } from '../auth/session.guard';
 import { openApiResponseSchema, openApiSchema, zodPipe } from '../common/zod';
 
 import { ChannelLinksService } from './channel-links.service';
@@ -53,6 +55,26 @@ export class ChannelLinksController {
     @Body(zodPipe(updateTelegramChannelRequestSchema)) body: UpdateTelegramChannelRequest,
   ): Promise<TelegramChannelStatus> {
     return this.links.update(session, body);
+  }
+
+  /**
+   * Buttons to answer an approval under its notice (ADR-137). A browser
+   * session only; every token is refused, as for the consent to voice
+   * messages (ADR-136). Read back on `GET` as `link.approvalButtons`.
+   */
+  @Put('approval-buttons')
+  @ApiBody({ schema: openApiSchema(setTelegramApprovalButtonsRequestSchema) })
+  @ApiOkResponse({ schema: openApiResponseSchema(telegramChannelStatusSchema) })
+  async setApprovalButtons(
+    @CurrentSession() session: VerifiedSession,
+    @Req() request: AuthenticatedRequest,
+    @Body(zodPipe(setTelegramApprovalButtonsRequestSchema)) body: SetTelegramApprovalButtonsRequest,
+  ): Promise<TelegramChannelStatus> {
+    return this.links.setApprovalButtons({
+      userId: session.userId,
+      credential: request.exocortexCredential,
+      request: body,
+    });
   }
 
   @Delete()
