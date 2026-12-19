@@ -10,8 +10,8 @@
 #
 # `build.sh` answers "is this commit healthy" and starts nothing. This script
 # calls it and then does the parts that touch the running system: migrations,
-# the model registry, nginx, the four units, the container broker, and the
-# readiness check afterwards.
+# the model registry, nginx, the four units, the container broker, the Claude
+# Code guard, and the readiness check afterwards.
 # Everything below the build is here and nothing above it is, so the question
 # and the act stay separable.
 #
@@ -548,6 +548,81 @@ else
   sudo systemctl start exocortex-sandbox.service || fail "exocortex-sandbox did not start" \
     "Check: journalctl -u exocortex-sandbox -n 50 --no-pager"
   info "Broker unchanged — skipped."
+fi
+
+# --- 5f. The Claude Code guard -----------------------------------------------
+# Issues #422 and #419. Every Claude Code session on this host, and every
+# subagent of one, asks `deploy/claude-guard/` before a shell command
+# or a file write: no way round this script's review gate or the push order,
+# no root command that names the gate (and no root in a subagent), no pkill by
+# pattern, no wait without a limit, no `rm -r` of a variable. It is named in Claude Code's managed settings, which a user's own
+# settings can neither override nor switch off, and it runs from a root-owned
+# copy outside the repository, for the reason the broker above does: a file
+# the agents it governs could edit would not govern them.
+#
+# The installed copy is tried on one refused and one allowed command before
+# the managed settings name it, so a copy that cannot start is never what
+# every session runs. The managed settings block a tool call when the hook
+# fails or times out (`onFailure: "block"`).
+step "Step 5f — Claude Code guard"
+refuse_if_moved "the steps above ran; this one and everything after it did not"
+GUARD_DIR=/usr/local/lib/exocortex-claude-guard
+GUARD_SOURCE_DIR=deploy/claude-guard
+MANAGED_DIR=/etc/claude-code
+MANAGED_SOURCE=deploy/claude-guard/managed-settings.json
+MANAGED_FILE=/etc/claude-code/managed-settings.json
+NODE_BIN=/usr/bin/node
+[ "$(stat -c '%U %a' "$NODE_BIN")" = "root 755" ] || fail "$NODE_BIN is not a root-owned program" \
+  "The managed settings run the guard with it. Nothing about the guard was changed."
+"$NODE_BIN" -e 'JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"))' "$MANAGED_SOURCE" \
+  || fail "$MANAGED_SOURCE is not valid JSON" "Claude Code refuses to start on a managed settings file it cannot parse. Nothing about the guard was changed."
+GUARD_CHANGED=0
+sudo install -d -o root -g root -m 0755 "$GUARD_DIR"
+for file in "$GUARD_SOURCE_DIR"/*.mjs; do
+  if ! sudo cmp -s "$file" "$GUARD_DIR/$(basename "$file")"; then
+    sudo install -o root -g root -m 0644 "$file" "$GUARD_DIR/$(basename "$file")"
+    GUARD_CHANGED=1
+  fi
+done
+# A module this commit no longer has goes, so the copy is exactly the source.
+for file in "$GUARD_DIR"/*.mjs; do
+  [ -e "$file" ] && [ ! -e "$GUARD_SOURCE_DIR/$(basename "$file")" ] || continue
+  sudo rm -f -- "$file"
+  GUARD_CHANGED=1
+done
+guard_answer() {
+  printf '{"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"%s"},"cwd":"%s"}' "$1" "$ROOT_DIR" \
+    | "$NODE_BIN" "$GUARD_DIR/guard.mjs"
+}
+DENIED="$(guard_answer 'pkill -f exocortex-guard-self-test')" || DENIED=""
+PASSED="$(guard_answer 'git status')" || PASSED="failed"
+[[ "$DENIED" == *'"permissionDecision":"deny"'* ]] && [ -z "$PASSED" ] || fail "The installed guard does not answer as it should" \
+  "Refused command answered: ${DENIED:-<nothing>}; allowed command answered: ${PASSED:-<nothing>}. The managed settings were not changed."
+sudo install -d -o root -g root -m 0755 "$MANAGED_DIR"
+if ! sudo cmp -s "$MANAGED_SOURCE" "$MANAGED_FILE"; then
+  sudo install -o root -g root -m 0644 "$MANAGED_SOURCE" "$MANAGED_FILE"
+  GUARD_CHANGED=1
+fi
+# Proven, not assumed: whoever can write the guard, the settings or a
+# directory above them can switch the guard off.
+for path in "$MANAGED_FILE:644" "$GUARD_DIR:755" "$MANAGED_DIR:755" "$GUARD_DIR"/*.mjs; do
+  file="${path%:*}"
+  mode="644"
+  [ "$file" = "$path" ] || mode="${path##*:}"
+  actual="$(stat -c '%U:%G:%a' "$file")"
+  [ "$actual" = "root:root:$mode" ] || fail "$file is $actual, expected root:root:$mode" \
+    "An agent that can write it can switch the guard off. Restore it with this step."
+done
+for dir in /usr/local/lib /usr/local /usr /etc /; do
+  [ "$(stat -c '%U' "$dir")" = "root" ] && [ $(( 0$(stat -c '%a' "$dir") & 022 )) -eq 0 ] \
+    || fail "$dir is not root-owned and closed to group and others" "Whoever can write it can replace the guard."
+done
+cmp -s "$MANAGED_SOURCE" "$MANAGED_FILE" && diff -rq -x managed-settings.json "$GUARD_SOURCE_DIR" "$GUARD_DIR" >/dev/null \
+  || fail "The installed guard differs from this commit's" "Check: diff -r $GUARD_SOURCE_DIR $GUARD_DIR"
+if [ "$GUARD_CHANGED" -eq 1 ]; then
+  ok "Guard installed; sessions pick the managed settings up when they change."
+else
+  info "Guard unchanged — skipped."
 fi
 
 # --- 6. Restart --------------------------------------------------------------
