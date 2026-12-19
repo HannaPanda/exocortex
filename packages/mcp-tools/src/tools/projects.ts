@@ -244,7 +244,8 @@ export const projectReadFileTool: AnyToolDefinition = defineTool({
   async execute(client, input) {
     const result = await client.request({
       method: 'GET',
-      path: `/api/projects/${input.projectId}/file?path=${encodeURIComponent(input.path)}`,
+      path: `/api/projects/${input.projectId}/file`,
+      query: { path: input.path },
       responseSchema: projectFileContentResponseSchema,
     });
     if (result.kind === 'ASSET') {
@@ -467,10 +468,10 @@ export const projectBuildsTool: AnyToolDefinition = defineTool({
   domain: 'projects',
   mutating: false,
   async execute(client, input) {
-    const query = input.projectId === undefined ? '' : `?projectId=${input.projectId}`;
     const result = await client.request({
       method: 'GET',
-      path: `/api/workspaces/${input.workspaceId}/projects/builds${query}`,
+      path: `/api/workspaces/${input.workspaceId}/projects/builds`,
+      query: { projectId: input.projectId },
       responseSchema: projectBuildListResponseSchema,
     });
     if (result.builds.length === 0) return { text: 'Noch keine Bauten.', data: result };

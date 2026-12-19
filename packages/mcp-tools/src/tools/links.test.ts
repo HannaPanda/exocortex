@@ -7,6 +7,7 @@ import { knowledgeMapActivityTool, pageBacklinksTool, pageRelatedTool } from './
 interface RecordedCall {
   method: string;
   path: string;
+  query?: Readonly<Record<string, string | number | boolean | undefined>>;
 }
 
 function createFakeClient(response: unknown): {
@@ -16,7 +17,11 @@ function createFakeClient(response: unknown): {
   const calls: RecordedCall[] = [];
   const client: ExocortexApiClient = {
     async request(input) {
-      calls.push({ method: input.method, path: input.path });
+      calls.push({
+        method: input.method,
+        path: input.path,
+        ...(input.query === undefined ? {} : { query: input.query }),
+      });
       return input.responseSchema.parse(response);
     },
     async upload(input) {
@@ -227,7 +232,7 @@ describe('knowledgeMapActivityTool (issue #191)', () => {
       hours: 6,
     });
     expect(calls).toEqual([
-      { method: 'GET', path: '/api/workspaces/ws12345678/map/activity?hours=6' },
+      { method: 'GET', path: '/api/workspaces/ws12345678/map/activity', query: { hours: 6 } },
     ]);
     expect(result.text).toContain('3 Zugriffe');
     expect(result.text).toContain('1 gelesen, 1 geschrieben, 1 neu angelegt');

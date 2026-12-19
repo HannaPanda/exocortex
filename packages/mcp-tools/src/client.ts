@@ -136,13 +136,24 @@ const DEFAULT_TIMEOUT_MS = 30_000;
  */
 const MOVING_SEGMENT = /^(?:\.|%2e){1,2}$/iu;
 
+/**
+ * A path is a path and nothing else (issue #421). A `?` would end it and turn
+ * the rest into a query the request's own `query` object never saw, and a `#`
+ * would cut it short; either can only have come from a value spliced into the
+ * path. Query parameters travel in `query`, where the client encodes them.
+ */
 function assertPathStays(path: string): void {
-  const [route = ''] = path.split('?');
-  if (route.includes('\\') || /%5c/iu.test(route)) {
-    throw new Error(`Refusing a request path with a backslash: ${route}`);
+  if (path.includes('?')) {
+    throw new Error(`Refusing a request path with a query in it: ${path}`);
   }
-  if (route.split('/').some((segment) => MOVING_SEGMENT.test(segment))) {
-    throw new Error(`Refusing a request path with a dot segment: ${route}`);
+  if (path.includes('#')) {
+    throw new Error(`Refusing a request path with a fragment in it: ${path}`);
+  }
+  if (path.includes('\\') || /%5c/iu.test(path)) {
+    throw new Error(`Refusing a request path with a backslash: ${path}`);
+  }
+  if (path.split('/').some((segment) => MOVING_SEGMENT.test(segment))) {
+    throw new Error(`Refusing a request path with a dot segment: ${path}`);
   }
 }
 

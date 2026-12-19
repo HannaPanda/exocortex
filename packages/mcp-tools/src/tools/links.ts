@@ -257,13 +257,15 @@ export const knowledgeMapTool: AnyToolDefinition = defineTool({
   domain: 'pages',
   mutating: false,
   async execute(client, input) {
-    const query =
-      input.exclude !== undefined && input.exclude.length > 0
-        ? `?exclude=${encodeURIComponent(input.exclude.join(','))}`
-        : '';
     const result = await client.request({
       method: 'GET',
-      path: `/api/workspaces/${input.workspaceId}/map${query}`,
+      path: `/api/workspaces/${input.workspaceId}/map`,
+      query: {
+        exclude:
+          input.exclude !== undefined && input.exclude.length > 0
+            ? input.exclude.join(',')
+            : undefined,
+      },
       responseSchema: knowledgeMapResponseSchema,
     });
     return {
@@ -330,10 +332,10 @@ export const knowledgeMapActivityTool: AnyToolDefinition = defineTool({
   domain: 'pages',
   mutating: false,
   async execute(client, input) {
-    const query = input.hours === undefined ? '' : `?hours=${input.hours}`;
     const result = await client.request({
       method: 'GET',
-      path: `/api/workspaces/${input.workspaceId}/map/activity${query}`,
+      path: `/api/workspaces/${input.workspaceId}/map/activity`,
+      query: { hours: input.hours },
       responseSchema: knowledgeMapActivityResponseSchema,
     });
     return {

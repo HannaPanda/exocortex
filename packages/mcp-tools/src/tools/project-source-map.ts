@@ -42,9 +42,8 @@ export const projectBuildSourceAtTool: AnyToolDefinition = defineTool({
   async execute(client, input) {
     const result = await client.request({
       method: 'GET',
-      path:
-        `/api/project-builds/${input.buildId}/source-map/source` +
-        `?page=${String(input.page)}&x=${String(input.x)}&y=${String(input.y)}`,
+      path: `/api/project-builds/${input.buildId}/source-map/source`,
+      query: { page: input.page, x: input.x, y: input.y },
       responseSchema: projectSourceLookupResponseSchema,
     });
     const where = result.file ?? `${result.inputPath} (nicht im Projekt)`;
@@ -70,9 +69,8 @@ export const projectBuildPositionOfTool: AnyToolDefinition = defineTool({
   async execute(client, input) {
     const result = await client.request({
       method: 'GET',
-      path:
-        `/api/project-builds/${input.buildId}/source-map/position` +
-        `?file=${encodeURIComponent(input.file)}&line=${String(input.line)}`,
+      path: `/api/project-builds/${input.buildId}/source-map/position`,
+      query: { file: input.file, line: input.line },
       responseSchema: projectPositionLookupResponseSchema,
     });
     const moved =

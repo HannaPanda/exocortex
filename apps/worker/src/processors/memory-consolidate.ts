@@ -230,7 +230,8 @@ async function knownFacts(
 ): Promise<{ id: string; statement: string }[]> {
   const listed = await client.request({
     method: 'GET',
-    path: `/api/memory/facts?project=${encodeURIComponent(projectKey)}&limit=${MAX_KNOWN_FACTS}`,
+    path: '/api/memory/facts',
+    query: { project: projectKey, limit: MAX_KNOWN_FACTS },
     responseSchema: memoryFactListResponseSchema,
   });
   return listed.facts.map((fact) => ({ id: fact.id, statement: fact.statement }));
