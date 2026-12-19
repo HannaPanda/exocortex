@@ -11,8 +11,11 @@ import { pruneOauthClients } from './oauth-clients';
 /**
  * The sweep that removes OAuth clients nobody used (issue #421), against a
  * real database. Open registration lets anybody create a client row; the
- * sweep may take the ones nothing ever came of, and must never take one a
- * person connected, made in a session, switched off or is connecting now.
+ * sweep may take the ones nothing ever came of for a week, and must never
+ * take one a person connected, made in a session or switched off. A client
+ * younger than a week stays unused or not, so a connector whose first consent
+ * was broken off can still come back with its `client_id`; one on its consent
+ * screen past that week is not protected (see `UNUSED_OAUTH_CLIENT_GRACE_MS`).
  */
 const HOUR_MS = 60 * 60 * 1000;
 const ago = (hours: number): Date => new Date(Date.now() - hours * HOUR_MS);
@@ -79,15 +82,18 @@ afterAll(async () => {
 
 describe('prune-oauth-clients', () => {
   it('removes the clients nothing ever came of, and only those', async () => {
-    const unused = await client('unused', { createdAt: ago(25) });
+    const unused = await client('unused', { createdAt: ago(24 * 8) });
     const unusedLong = await client('unused-long', { createdAt: ago(24 * 90) });
     const fresh = await client('fresh', { createdAt: ago(2) });
+    // Two days unused: a connector that broke off its first consent and will
+    // come back with the same registration.
+    const returning = await client('returning', { createdAt: ago(24 * 2) });
 
-    const consented = await client('consented', { createdAt: ago(48) });
+    const consented = await client('consented', { createdAt: ago(24 * 10) });
     await prisma.oauthConsent.create({
       data: { clientId: consented, userId, scopes: ['openid'] },
     });
-    const refreshed = await client('refreshed', { createdAt: ago(48) });
+    const refreshed = await client('refreshed', { createdAt: ago(24 * 10) });
     await prisma.oauthRefreshToken.create({
       data: {
         token: `refresh-${randomUUID()}`,
@@ -99,7 +105,7 @@ describe('prune-oauth-clients', () => {
         revoked: ago(30),
       },
     });
-    const tokened = await client('tokened', { createdAt: ago(48) });
+    const tokened = await client('tokened', { createdAt: ago(24 * 10) });
     await prisma.oauthAccessToken.create({
       data: {
         token: `access-${randomUUID()}`,
@@ -109,13 +115,13 @@ describe('prune-oauth-clients', () => {
         expiresAt: ago(40),
       },
     });
-    const own = await client('own', { createdAt: ago(48), userId });
-    const disabled = await client('disabled', { createdAt: ago(48), disabled: true });
-    const trusted = await client('trusted', { createdAt: ago(48), skipConsent: true });
+    const own = await client('own', { createdAt: ago(24 * 10), userId });
+    const disabled = await client('disabled', { createdAt: ago(24 * 10), disabled: true });
+    const trusted = await client('trusted', { createdAt: ago(24 * 10), skipConsent: true });
 
     await pruneOauthClients(context());
 
-    const kept = [fresh, consented, refreshed, tokened, own, disabled, trusted].sort();
+    const kept = [fresh, returning, consented, refreshed, tokened, own, disabled, trusted].sort();
     expect(await remaining()).toEqual(kept);
     expect(
       await prisma.oauthClient.count({ where: { clientId: { in: [unused, unusedLong] } } }),

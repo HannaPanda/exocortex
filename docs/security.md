@@ -810,10 +810,12 @@ in entries before Better Auth sees the request
 (`packages/auth/src/oauth-client-registration.ts`), the path judged in every
 spelling the relay would hand on. One address may register ten clients an
 hour, a rule in `createAuth` that replaces the plugin's five a minute. And the
-`prune-oauth-clients` sweep deletes, hourly, every anonymously registered
-client that is a day old and was never consented to and never given a token,
-so the table holds the clients people connected and a day of strangers'
-attempts at most.
+`prune-oauth-clients` sweep deletes, hourly, anonymously registered clients
+that are more than a week old and were never consented to and never given a
+token, at most 10,000 a run. Clients a person connected, registered in a
+session, switched off or allowed to skip consent stay, so the table holds
+those, plus whatever strangers registered in the last week and anything a
+burst left beyond one run's share, which the next runs take.
 
 Access tokens here are stored nowhere at all, unlike `ApiToken`: since
 better-auth 1.7 they are signed `at+jwt` tokens (RFC 9068) bound to the

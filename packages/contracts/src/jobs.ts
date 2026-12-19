@@ -253,7 +253,7 @@ export const maintenanceJobSchema = jobBase.extend({
     'prune-invitations',
     /**
      * Deletes OAuth clients that open registration produced and nothing ever
-     * used (issue #421): registered anonymously more than a day ago, never
+     * used (issue #421): registered anonymously more than a week ago, never
      * consented to, never given a token. A client a person connected,
      * registered in a session or switched off stays.
      */

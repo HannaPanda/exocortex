@@ -4,10 +4,15 @@ import { DAY_MS, type MaintenanceTask } from './context';
 
 /**
  * How long a client registered by nobody in particular may wait for its first
- * use. A day: a person connecting a client goes from registration to the
- * consent screen within minutes, and an authorization code lives ten.
+ * use, counted from its registration. A week, not the minutes a connection
+ * takes: a connector keeps its `client_id` when a consent is broken off, and
+ * the next attempt may come days later. Deleting it then would answer that
+ * attempt with `invalid_client`, and the connector would have to be set up
+ * again. The clock is the registration and nothing later, so a client still
+ * unused after a week goes even if somebody is on its consent screen right
+ * then; a week makes that the rare case, it does not rule it out.
  */
-export const UNUSED_OAUTH_CLIENT_GRACE_MS = DAY_MS;
+export const UNUSED_OAUTH_CLIENT_GRACE_MS = 7 * DAY_MS;
 
 /** Clients removed per statement, and statements per run. */
 const BATCH_SIZE = 500;
@@ -15,7 +20,7 @@ const MAX_BATCHES_PER_RUN = 20;
 
 /**
  * The clients that open registration produced and nothing ever used (issue
- * #421): registered anonymously more than a day ago, and never consented to,
+ * #421): registered anonymously more than a week ago, and never consented to,
  * never given a token and never given a refresh token.
  *
  * Everything else stays, and each exclusion is deliberate:

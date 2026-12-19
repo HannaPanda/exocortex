@@ -688,7 +688,7 @@ used, not a page somebody wrote.
 ### `prune-oauth-clients`: open registration does not pile up
 
 Hourly at :40, in batches of 500 (at most twenty a run), the OAuth clients
-nothing ever came of (issue #421): registered anonymously more than a day ago,
+nothing ever came of (issue #421): registered anonymously more than a week ago,
 and never consented to, never given an access token and never given a refresh
 token. Client registration is open, because remote MCP clients such as ChatGPT
 register themselves seconds before they ask for a token, so without this sweep
@@ -698,10 +698,14 @@ What stays is the point of the rule. A client with a consent or any token,
 live or long expired, is one a person connected, and "connected applications"
 is where they take it back. A client registered in a session, one allowed to
 skip the consent screen, and one a person switched off (`disabled`, which
-disconnecting sets) were each made or decided by somebody. A day is far longer
-than any connection takes: registration, sign-in and consent happen within
-minutes, and an authorization code lives ten. The delete repeats the whole
-condition, so a client consented to between the read and the delete is kept.
+disconnecting sets) were each made or decided by somebody. The week is counted
+from the registration and is far longer than a connection takes, because a
+connector keeps its `client_id` when a consent is broken off and may come back
+days later; deleted by then, it would get `invalid_client` and have to be set
+up again. A client still unused after a week goes even if somebody happens to
+be on its consent screen at that moment: the week makes that rare, it does not
+rule it out. The delete repeats the whole condition, so a client consented to
+between the read and the delete is kept.
 A hard delete with no trash stage, like the invitations above, because an
 unused registration is a row a stranger made, not something anybody wrote.
 
@@ -1541,7 +1545,7 @@ so. See `docs/mail.md`.
 | abandoned project builds                 | closed 25 s after the last heartbeat (`reap-project-builds`, every 2 minutes), with `errorCode: worker_lost`                                                                                                                                                                                                                                  |
 | failed runs behind open work             | one attention item per latest failed run within a minute (`raise-run-failure-attention`, every minute, a sweep deduplicated by the run's id; issue #139, ADR-067)                                                                                                                                                                             |
 | unfinished runs behind open work         | one `run_interrupted` working state per latest failed, timed-out or cancelled run within a minute (`checkpoint-interrupted-runs`, every minute, a sweep deduplicated by a partial unique index over the run's id; issue #142, ADR-069)                                                                                                        |
-| OAuth clients nobody used                | deleted a day after an anonymous registration that was never consented to and never given a token (`prune-oauth-clients`, hourly; issue #421)                                                                                                                                                                                                 |
+| OAuth clients nobody used                | deleted a week after an anonymous registration that was never consented to and never given a token (`prune-oauth-clients`, hourly; issue #421)                                                                                                                                                                                                |
 | personal data export archives            | 7 days after they are ready, then deleted from the storage; the row stays a receipt for 30 days, and an export unfinished 6 h after the request is closed as `worker_lost` (`prune-account-exports`, hourly; issue #150, ADR-128)                                                                                                             |
 | account deletions                        | locked at the request, deleted 7 days later within ten minutes (`run-account-deletions`); a failed attempt retried after 1 h × attempts, at most 5; the `account_deletion` row stays as a receipt without an address until `retention.deletionReceiptDays` (default 0, for ever); the register stays always (issue #150, ADR-131, ADR-132)    |
 | retention periods                        | every `retention.*` setting, default 0 (for ever), applied by `apply-retention` daily at 05:10 (issue #150 stage 3, ADR-132)                                                                                                                                                                                                                  |
