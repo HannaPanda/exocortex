@@ -503,6 +503,15 @@ export const AI_FEATURES: readonly RegisteredFeature[] = [
     ],
   }),
   defineFeature({
+    id: 'sprachnachrichten',
+    area: 'ki',
+    since: '2026-12-19',
+    references: ['#211', 'ADR-136'],
+    ui: { path: '/arbeitsbereich?einstellungen=chat' },
+    shortcuts: ['Strg+K, dann „Sprachnachrichten einrichten“'],
+    tools: ['exo_transcription_status', 'exo_transcription_get'],
+  }),
+  defineFeature({
     id: 'telegram-benachrichtigungen',
     area: 'ki',
     since: '2026-12-18',

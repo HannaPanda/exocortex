@@ -137,7 +137,20 @@
     "doneAsk": "Deze browser heeft nog geen toestemming gegeven.",
     "doneAllow": "Toestaan in browser",
     "doneDenied": "Deze browser heeft meldingen voor eXocortex geblokkeerd. Dit kan alleen worden gewijzigd in de website-instellingen van de browser (meestal via het slotje naast het adres).",
-    "doneUnsupported": "Deze browser kan geen meldingen tonen."
+    "doneUnsupported": "Deze browser kan geen meldingen tonen.",
+    "voice": {
+      "heading": "Spraakberichten",
+      "loading": "Spraakberichten worden geladen …",
+      "loadError": "De status van de spraakberichten kon niet worden geladen.",
+      "offHere": "Op deze server zijn spraakberichten uitgeschakeld.",
+      "intro": "In de chat kun je praten in plaats van typen, met de microfoonknop of een bijgevoegd audiobestand, en in Telegram een spraakbericht sturen. Voordat dit werkt, geef je hier eenmalig toestemming.",
+      "noConsent": "Geen toestemming gegeven",
+      "consentSince": "Toestemming gegeven op {date}",
+      "consentOutdated": "Je toestemming gold voor {provider}, model {model}; dit is gewijzigd",
+      "grant": "Toestemming geven",
+      "revoke": "Toestemming intrekken",
+      "workspaceHint": "Of de AI-toegang van een werkruimte je spraakberichten betaalt, stellen de eigenaren en beheerders ervan in. Met een eigen AI-toegang onder „AI-aanbieders” kan het ook zonder."
+    }
   },
   "editor": {
     "outlineHeading": "Vastgezette inhoudsopgave",
@@ -438,6 +451,22 @@
       "providerClineAllowed": {
         "label": "Cline mag inhoud zien",
         "help": "Of verzoeken met inhoud van deze werkruimte naar Cline mogen worden verzonden. Uit betekent: een dergelijk verzoek wordt geweigerd en niet doorgestuurd naar een andere provider; de zoekfunctie werkt dan zonder semantisch zoeken en alleen met trefwoorden, als Cline de teksten voor de zoekfunctie verwerkt. Een werkruimte kan een provider alleen uitschakelen, nooit inschakelen tegen de instellingen van de installatie in. Iedereen kan zijn eigen providers daarnaast nog verder beperken."
+      },
+      "transcriptionAllowed": {
+        "label": "Spraakberichten toestaan",
+        "help": "Schakelt spraakberichten in voor deze installatie: in de chat in de browser en via Telegram. Uit betekent overal uit, ook met een eigen AI-toegang. Aan betekent dat ze pas bruikbaar zijn als een werkruimte ze inschakelt of de persoon een eigen toegang heeft, en iedereen geeft vóór het eerste spraakbericht toestemming."
+      },
+      "transcriptionEnabled": {
+        "label": "Spraakberichten in deze werkruimte",
+        "help": "Staat toe dat de AI-toegang van de werkruimte en de installatie spraakberichten van de leden betaalt. Uit betekent dat alleen getranscribeerd kan worden met een eigen AI-toegang. Werkt alleen als de installatie spraakberichten toestaat; iedereen geeft zelf toestemming."
+      },
+      "transcriptionModel": {
+        "label": "Model voor spraakberichten",
+        "help": "Het spraak-naar-tekst-model bij OpenRouter waar de audio naartoe gaat. Een ander model vereist van iedereen een nieuwe toestemming, omdat de toestemming het model noemt."
+      },
+      "transcriptionProviderRouting": {
+        "label": "Aanbieder-routing voor spraakberichten",
+        "help": "Wordt voor spraakberichten over de algemene aanbieder-routing heen gelegd. Standaard: geen opslag en geen training bij de aanbieder (data_collection „deny”, alleen eindpunten zonder gegevensopslag). Wie dit versoepelt, vereist een nieuwe toestemming, en de toestemmingstekst vermeldt dan niet langer „zonder opslag”."
       }
     },
     "memory": {

@@ -99,6 +99,7 @@ describe('the lists stay in step', () => {
       'compaction',
       'fill',
       'automation',
+      'transcription',
     ]);
   });
 
@@ -112,6 +113,7 @@ describe('the lists stay in step', () => {
       'compaction',
       'fill',
       'automation',
+      'transcription',
     ]);
   });
 });

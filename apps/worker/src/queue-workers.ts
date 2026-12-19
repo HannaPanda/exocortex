@@ -48,6 +48,7 @@ import { createRenderProcessor } from './processors/render';
 import { createSearchAnswerProcessor } from './processors/search-answer';
 import { createWorkflowProcessor } from './processors/workflow';
 import { type WorkerRuntime } from './runtime';
+import { startTranscriptionWorker } from './transcription/workers';
 
 /**
  * What the shutdown path needs from a started worker, and nothing else.
@@ -81,6 +82,7 @@ export function startQueueWorkers(
     startSearchAnswerWorker(env, runtime, logger),
     startDecisionShadowWorker(env, runtime, logger),
     startImageGenerationWorker(env, runtime, logger),
+    startTranscriptionWorker(env, runtime, logger),
     ...startImportExportWorkers(env, runtime, logger),
     ...startChannelWorkers(env, runtime, logger),
   ];

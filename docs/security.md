@@ -675,6 +675,39 @@ person, so the link is treated like a credential:
   way, and the `notify` scope. The service-level halves are listed under
   `telegram` in `security-lab/src/coverage.mjs`.
 
+## Voice messages
+
+Issue #211, ADR-136. A voice message is audio leaving the host for a
+provider, so it is gated three times and kept nowhere.
+
+- **Off until three people said yes.** The deployment
+  (`ai.transcriptionAllowed`, default off, also off for a person's own
+  connection), a workspace (`ai.transcriptionEnabled`, default off, decides
+  only whether its own and the deployment's connection may pay) and the
+  person (a consent). `loadTranscriptionGate` asks all three before the API
+  stores audio, again in the worker before it reads it, and on Telegram before
+  the file is downloaded at all.
+- **Consent is the person's, at the browser.** `PUT` and
+  `DELETE /api/me/transcription/consent` refuse every bearer token
+  (`transcription_consent_browser_only`): no agent, no script and no run of
+  the built-in AI gives or withdraws it. The request names the terms the
+  person read (provider, model, retention); a change in between is refused
+  (`transcription_terms_changed`), and a consent covers a voice message only
+  while all three still match.
+- **A run cannot speak.** `POST /api/ai/transcriptions` refuses a run's
+  service token (`transcription_from_run`), and no tool sends audio. A
+  forwarded voice message on Telegram is refused unread, like every forward.
+- **The bytes go one way.** The audio goes as `input_audio` in the body of
+  one request to OpenRouter's speech-to-text route, never as an address, with
+  the configured provider preferences (`data_collection: "deny"` and
+  zero-data-retention endpoints by default). The format and length are read
+  from the container before anything is sent; 600 s and 20 MiB at most.
+- **Nothing is kept.** The browser's audio is one object for the seconds of
+  the call, deleted in a `finally` and by the minute sweep at the latest; the
+  backup skips `transcriptions/`. Telegram's audio never touches the storage.
+  The `transcription` row and the `ai_run` hold a length and an outcome,
+  never the audio or the words; the words are only the person's message.
+
 ## The MCP endpoint and its OAuth server
 
 `POST /api/mcp` ([ADR-018](adr/ADR-018-remote-mcp-over-http.md)) is the one

@@ -511,7 +511,7 @@
       },
       "chat": {
         "label": "Ajustes del chat de IA",
-        "keywords": "ia chat asistente ajustes configuracion desplazamiento scroll seguir inicio de respuesta modelo modelos menu desplegable visible ocultar notificacion avisar lista"
+        "keywords": "ia chat asistente ajustes configuracion scroll desplazamiento seguir inicio de respuesta modelo modelos menu desplegable visible ocultar notificacion notificar avisar listo mensajes de voz microfono consentimiento"
       },
       "providers": {
         "label": "Crear conexión de IA propia",
@@ -798,7 +798,12 @@
       "resetKeywords": "inicio resumen restablecer predeterminado distribución diseño original"
     },
     "sendMessage": "Enviar mensaje a un miembro",
-    "sendMessageKeywords": "mensaje push aviso escribir móvil toque notificar persona compañero colega"
+    "sendMessageKeywords": "mensaje push aviso escribir móvil toque notificar persona compañero colega",
+    "voice": {
+      "label": "Configurar mensajes de voz",
+      "hint": "Ajustes del chat de IA",
+      "keywords": "mensaje de voz mensajes de voz voz microfono dictar grabar audio consentimiento transcripcion transcribir telegram"
+    }
   },
   "documentTopBar": {
     "aiRuleAlways": "Regla de IA",

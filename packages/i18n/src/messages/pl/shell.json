@@ -511,7 +511,7 @@
       },
       "chat": {
         "label": "Ustawienia czatu AI",
-        "keywords": "ai czat asystent ustawienia przewijanie podążanie początek odpowiedzi model modele menu wyboru widoczny ukryj powiadomienie powiadom gotowe zgłoś"
+        "keywords": "ai chat asystent ustawienia przewijanie podążanie początek odpowiedzi model modele menu wyboru widoczny ukryj powiadomienie powiadom gotowe zgłoś wiadomości głosowe mikrofon zgoda"
       },
       "providers": {
         "label": "Dodaj własne połączenie AI",
@@ -798,7 +798,12 @@
       "resetKeywords": "strona główna przegląd przywróć domyślne układ pierwotny"
     },
     "sendMessage": "Wyślij wiadomość do członka",
-    "sendMessageKeywords": "wiadomość push powiadomienie napisz telefon szturchnij powiadom osoba współpracownik"
+    "sendMessageKeywords": "wiadomość push powiadomienie napisz telefon szturchnij powiadom osoba współpracownik",
+    "voice": {
+      "label": "Skonfiguruj wiadomości głosowe",
+      "hint": "Ustawienia czatu AI",
+      "keywords": "wiadomość głosowa wiadomości głosowe głos mikrofon dyktowanie nagrywanie audio zgoda transkrypcja przepisywanie telegram"
+    }
   },
   "documentTopBar": {
     "aiRuleAlways": "Reguła AI",

@@ -5,7 +5,7 @@
     "alreadyLinked": "Questo account Telegram è già collegato. Per ricollegarlo, prima disconnettilo nelle impostazioni sotto Telegram.",
     "codeRefused": "Questo codice non è corretto o è scaduto. Generane uno nuovo nelle impostazioni sotto Telegram.",
     "tooManyAttempts": "Troppi codici non corretti. Riprova tra un’ora.",
-    "help": "Ecco come lavorare con me:\n• Scrivi semplicemente cosa devo fare. Risponderò non appena l’esecuzione sarà completata.\n• Puoi inviarmi foto e file (PDF, Office, testo, Markdown, CSV, JSON); la didascalia sarà la tua domanda a riguardo. Più foto inviate insieme diventeranno un unico messaggio.\n• /status mostra se c’è qualcosa in esecuzione in questo momento.\n• /cancel interrompe l’esecuzione in corso.\n• /new avvia una nuova conversazione.\nPuoi rispondere a chiarimenti e approvazioni nel browser; ti invierò il link corrispondente. Non accetto messaggi inoltrati, i messaggi vocali arriveranno presto.",
+    "help": "Ecco come puoi collaborare con me:\n• Scrivi semplicemente cosa devo fare. Ti risponderò non appena l’esecuzione sarà completata.\n• Puoi inviarmi foto e file (PDF, Office, testo, Markdown, CSV, JSON); la didascalia sarà la tua domanda. Più foto inviate insieme formano un unico messaggio.\n• Trascrivo i messaggi vocali in testo, se hai dato il consenso nel browser e la tua area di lavoro li consente.\n• /status mostra se c’è qualcosa in esecuzione.\n• /cancel interrompe l’esecuzione in corso.\n• /new avvia una nuova conversazione.\nPer rispondere a domande e approvazioni usa il browser; ti invierò il link per farlo. Non accetto messaggi inoltrati.",
     "statusIdle": "Al momento non c’è nulla in corso. I nuovi messaggi andranno nell’area di lavoro «{workspace}».",
     "statusRunning": "Sto elaborando il tuo messaggio da {minutes, plural, one {un minuto} many {# minuti} other {# minuti}}. Area di lavoro: «{workspace}».",
     "statusWaiting": "{count, plural, one {Un altro messaggio è in attesa} many {# altri messaggi sono in attesa} other {# altri messaggi sono in attesa}} che l’esecuzione finisca.",
@@ -17,7 +17,6 @@
     "newConversation": "D’accordo, il tuo prossimo messaggio avvierà una nuova conversazione.",
     "forwardRefused": "Non accetto ancora messaggi inoltrati. Scrivimi a parole tue cosa devo fare.",
     "mediaRefused": "Non posso accettare questo contenuto. Foto e file (PDF, Office, testo, Markdown, CSV, JSON) vanno bene, video, adesivi e simili no.",
-    "voiceSoon": "Non capisco ancora i messaggi vocali, arriveranno presto. Nel frattempo, scrivimi pure.",
     "queued": "Sto ancora lavorando al tuo ultimo messaggio. Questo verrà elaborato dopo; /cancel interrompe l’esecuzione.",
     "noWorkspace": "Il tuo account non ha un’area di lavoro in cui iniziare una conversazione.",
     "postFailed": "Non ha funzionato, il tuo messaggio non è arrivato. Maggiori informazioni nel browser: {url}",
@@ -45,6 +44,18 @@
       "tooManyUnknown": "Un messaggio può contenere solo un numero limitato di file; ho tralasciato i rimanenti.",
       "downloadFailed": "Non sono riuscito a scaricare il file da Telegram in questo momento. Invialo di nuovo, per favore.",
       "unavailable": "Al momento non posso accettare file qui."
+    },
+    "voice": {
+      "heard": "Ricevuto: «{text}»",
+      "consentRequired": "Trascrivo i messaggi vocali solo dopo che hai dato il consenso nel browser. Lì viene spiegato anche dove viene inviato l’audio: {url}",
+      "disabled": "I messaggi vocali sono disattivati su questo server. Per favore, scrivimi un messaggio di testo.",
+      "unavailable": "I messaggi vocali non sono attivati nella tua area di lavoro e non hai un accesso IA personale per questo scopo. Per favore, scrivimi un messaggio di testo oppure controlla qui: {url}",
+      "connectionRefused": "L’accesso IA per i messaggi vocali al momento non accetta richieste. Controlla qui: {url}",
+      "tooLong": "Accetto messaggi vocali fino a {minutes} minuti. Per favore, dividili o scrivimi un messaggio di testo.",
+      "tooLarge": "Questo messaggio vocale è troppo grande per me. Per favore, dividilo o scrivimi un messaggio di testo.",
+      "unsupported": "Non riesco a leggere questa registrazione. Per favore, inviala come un normale messaggio vocale.",
+      "empty": "Non ho sentito alcuna parola in questo messaggio vocale.",
+      "failed": "Non sono riuscito a trascrivere il messaggio vocale in questo momento. Per favore, riprova o scrivimi un messaggio di testo."
     }
   }
 }

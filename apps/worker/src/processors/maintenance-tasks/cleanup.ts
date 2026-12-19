@@ -11,6 +11,7 @@ import {
   type MaintenanceTask,
   memoryWorkspaceIds,
 } from './context';
+import { sweepTranscriptions } from './transcriptions';
 
 /**
  * How long an expired, unredeemed invitation stays in the list before the sweep
@@ -253,6 +254,9 @@ export const reapStaleAiRuns: MaintenanceTask = async (context) => {
     reaped += 1;
   }
   logger.info('Stale AI runs reaped', { reaped, candidates: candidates.length });
+  // The same minute is the net under voice messages (ADR-136): no audio
+  // outlives its call by more than a few minutes.
+  await sweepTranscriptions(context);
 };
 
 /**

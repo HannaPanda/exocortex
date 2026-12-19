@@ -511,7 +511,7 @@
       },
       "chat": {
         "label": "AI-chatinstellingen",
-        "keywords": "ai chat assistent instellingen scrollen meelopen antwoordbegin model modellen selectiemenu zichtbaar verbergen notificatie melding klaar melden"
+        "keywords": "ai chat assistent instellingen scrollen meelopen begin van antwoord model modellen keuzemenu zichtbaar verbergen melding melden klaar spraakberichten microfoon toestemming"
       },
       "providers": {
         "label": "Eigen AI-verbinding toevoegen",
@@ -798,7 +798,12 @@
       "resetKeywords": "startpagina overzicht terugzetten standaard indeling layout oorspronkelijk"
     },
     "sendMessage": "Bericht naar een lid sturen",
-    "sendMessageKeywords": "bericht push melding schrijven mobiel porren waarschuwen persoon collega"
+    "sendMessageKeywords": "bericht push melding schrijven mobiel porren waarschuwen persoon collega",
+    "voice": {
+      "label": "Spraakberichten instellen",
+      "hint": "AI-chatinstellingen",
+      "keywords": "spraakbericht spraakberichten spraak microfoon dicteren opnemen audio toestemming transcriptie uitschrijven telegram"
+    }
   },
   "documentTopBar": {
     "aiRuleAlways": "AI-regel",

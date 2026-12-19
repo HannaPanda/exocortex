@@ -85,7 +85,36 @@
     "startPlaceholder": "Vraag de AI iets …",
     "attach": "Bestand bijvoegen",
     "attachHint": "Afbeelding of bestand bijvoegen: selecteren, hierheen slepen of plakken",
-    "dropHint": "Laat los om het bestand aan het volgende bericht toe te voegen"
+    "dropHint": "Laat los om het bestand aan het volgende bericht toe te voegen",
+    "voice": {
+      "record": "Spraakbericht opnemen",
+      "recordHint": "Inspreken in plaats van typen, tot {minutes} minuten. De tekst verschijnt hier om te lezen en te corrigeren.",
+      "recordingGroup": "Opname loopt",
+      "recordingAnnounce": "Opname loopt. ’Klaar’ verstuurt voor transcriptie, Escape breekt af.",
+      "done": "Opname voltooien en transcriberen",
+      "cancel": "Opname weggooien",
+      "transcribing": "Spraakbericht wordt getranscribeerd …",
+      "dismiss": "Sluiten",
+      "errors": {
+        "disabled": "Spraakberichten zijn op deze server uitgeschakeld.",
+        "unavailable": "Spraakberichten zijn in deze werkruimte niet ingeschakeld, en je hebt er geen eigen AI-toegang voor.",
+        "consent_required": "Voor spraakberichten is eerst je toestemming nodig.",
+        "too_long": "De opname is te lang. Maximaal tien minuten is toegestaan.",
+        "too_large": "De opname is te groot. Maximaal 20 MB is toegestaan.",
+        "unsupported_format": "Dit bestand kan ik niet als audio lezen.",
+        "empty": "In de opname waren geen woorden te horen.",
+        "connection_refused": "De AI-toegang voor spraakberichten accepteert momenteel niets.",
+        "key_unreadable": "De sleutel van de AI-toegang kan niet worden gelezen.",
+        "provider_failed": "Het transcriberen is mislukt. Probeer het alsjeblieft nog eens.",
+        "timed_out": "Het transcriberen duurde te lang. Probeer het alsjeblieft nog eens.",
+        "download_failed": "De opname kwam niet aan.",
+        "abandoned": "De opname kwam niet aan.",
+        "microphone_denied": "De browser geeft de microfoon niet vrij. Geef toestemming in de instellingen van de pagina.",
+        "microphone_missing": "Geen microfoon gevonden.",
+        "recorder_unsupported": "Deze browser kan niet opnemen. Voeg in plaats daarvan een audiobestand toe.",
+        "request_failed": "De opname kon niet worden verzonden. Probeer het alsjeblieft nog eens."
+      }
+    }
   },
   "commands": {
     "clear": "Context wissen, geschiedenis blijft leesbaar",
@@ -411,5 +440,18 @@
     "doneTitle": "Je antwoord in de AI-chat is klaar",
     "failedTitle": "Je antwoord in de AI-chat kon niet worden voltooid",
     "untitled": "AI-chat"
+  },
+  "voiceConsent": {
+    "title": "Spraakberichten inschakelen",
+    "intro": "Lees voordat je spreekt kort wat er met je opname gebeurt.",
+    "where": "Je opname gaat naar {provider}, model {model}.",
+    "noRetention": "Zonder opslag en zonder training bij de aanbieder.",
+    "retentionNotPromised": "Of de aanbieder deze opslaat, is hier niet uitgesloten.",
+    "deleted": "eXocortex verwijdert de audio zodra deze is getranscribeerd naar tekst, ook als dat mislukt. Alleen de tekst blijft bewaard.",
+    "text": "In de browser verschijnt de tekst in je invoerveld; je leest en corrigeert deze vóór het verzenden. In Telegram gaat deze direct als jouw bericht, en de bot toont wat hij heeft begrepen.",
+    "renew": "De toestemming geldt voor dit model. Als het verandert, vragen we het opnieuw. Je kunt dit op elk moment intrekken in de instellingen onder „AI-chat”.",
+    "grant": "Toestemmen",
+    "cancel": "Annuleren",
+    "changed": "Inmiddels is gewijzigd waar de audio naartoe gaat. Sluit het venster en lees het opnieuw."
   }
 }

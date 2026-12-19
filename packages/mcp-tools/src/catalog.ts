@@ -64,6 +64,7 @@ import { WORK_ITEM_DELEGATION_TOOLS } from './tools/work-item-delegation.js';
 import { WORK_ITEM_TOOLS } from './tools/work-items.js';
 import { WORKFLOW_TOOLS } from './tools/workflows.js';
 import { WORKSPACE_TOOLS } from './tools/workspaces.js';
+import { TRANSCRIPTION_TOOLS } from './tools/transcription.js';
 
 /**
  * The catalogue, apart from the one tool that is made out of it.
@@ -131,6 +132,7 @@ const CATALOGUED_TOOLS: readonly AnyToolDefinition[] = [
   ...NOTIFICATION_TOOLS,
   ...CALENDAR_ACCOUNT_TOOLS,
   ...CHANNEL_TOOLS,
+  ...TRANSCRIPTION_TOOLS,
   ...AI_CONNECTION_TOOLS,
   ...PREFERENCE_TOOLS,
   ...ACCOUNT_EXPORT_TOOLS,

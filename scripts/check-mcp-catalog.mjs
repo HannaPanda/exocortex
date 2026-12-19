@@ -139,6 +139,16 @@ const EXEMPT = [
       'A short-lived ticket for the collaboration websocket (ADR-008). Only an editor session can use one.',
   },
   {
+    route: 'POST /api/ai/transcriptions',
+    reason:
+      "Turns a person's recorded or attached voice message into text for their composer (issue #211, ADR-136). The API refuses a run's service token (`transcription_from_run`): the built-in AI and an agent have text, and a voice is a person's input, sent as audio by a browser or by Telegram, never by a tool. How every voice message ended is a tool on both surfaces (`exo_transcription_status`, `exo_transcription_get`).",
+  },
+  {
+    route: '* /api/me/transcription/consent',
+    reason:
+      'Consent to voice messages, given and withdrawn by the person signed in at the browser (issue #211, ADR-136). The service refuses every bearer token for it (`transcription_consent_browser_only`), an agent’s and a run’s alike, because a voice leaving the host for a provider is not a decision any credential makes on somebody’s behalf. Reading the consent and what it covers is `exo_transcription_status` on both surfaces.',
+  },
+  {
     route: 'POST /api/me/account-deletion',
     reason:
       "A person deletes their own account at the browser, confirmed with their password or a fresh sign-in (issue #150, ADR-131). The service refuses every bearer token for it, an agent's and a run's alike: no credential deletes the account it belongs to. `exo_account_deletion_preview` reads what it would do; an admin's agent asks for another account's deletion with `exo_user_delete`.",

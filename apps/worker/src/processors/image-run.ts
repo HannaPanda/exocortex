@@ -24,7 +24,7 @@ export interface ImageRunRecord {
    * symbols (issue #351): one call, written once when it is over, exactly
    * like a picture, so it shares this row and this recorder.
    */
-  kind?: 'IMAGE' | 'SUGGESTION' | 'EXTRACTION';
+  kind?: 'IMAGE' | 'SUGGESTION' | 'EXTRACTION' | 'TRANSCRIPTION';
   workspaceId: string;
   /**
    * The page the picture was drawn for, or the page a chat stands on; null

@@ -395,7 +395,8 @@
       "kindImage": "Immagini di copertina",
       "kindFill": "Colonne IA",
       "kindSuggestion": "Suggerimenti",
-      "kindExtraction": "Estrazione da PDF"
+      "kindExtraction": "Estrazione da PDF",
+      "kindTranscription": "Messaggi vocali"
     },
     "connectionTable": {
       "caption": "Chi ha pagato: la connessione dell’installazione, quella di un’area di lavoro o quella personale di qualcuno.",

@@ -5,7 +5,10 @@ import { type Logger } from '@exocortex/logger';
 import { type ExocortexApiClient, ExocortexApiError } from '@exocortex/mcp-tools';
 import { type QueueRegistry } from '@exocortex/queue';
 
+import { type TranscriptionGate } from '@exocortex/auth';
+
 import { createChannelInboundProcessor } from './inbound';
+import { type ChannelVoice } from './inbound-voice';
 import { type TelegramClient } from './telegram-api';
 
 /**
@@ -33,6 +36,7 @@ interface Row {
   fileId: string | null;
   fileSize: number | null;
   fileName: string | null;
+  fileDuration: number | null;
   mediaGroupId: string | null;
   attachmentId: string | null;
   receivedAt: Date;
@@ -92,6 +96,8 @@ function world(
     uploadRefusals?: Record<string, { code: string; details?: unknown }>;
     /** Attachments still unsent in the conversation, by id. */
     unsentAttachments?: string[];
+    /** Hearing voice messages (ADR-136); absent refuses them as switched off. */
+    voice?: ChannelVoice;
   } = {},
 ) {
   let clock = new Date();
@@ -124,8 +130,30 @@ function world(
     expiresAt: Date;
   }[] = [];
   let openRun = options.openRun ?? false;
+  const transcriptions: Record<string, unknown>[] = [];
 
   const prisma = {
+    transcription: {
+      create: vi.fn(async ({ data }: { data: Record<string, unknown> }) => {
+        const row = { id: `tr_${transcriptions.length + 1}`, ...data };
+        transcriptions.push(row);
+        return row;
+      }),
+      update: vi.fn(
+        async ({ where, data }: { where: { id: string }; data: Record<string, unknown> }) => {
+          const row = transcriptions.find((entry) => entry['id'] === where.id);
+          if (row !== undefined) Object.assign(row, data);
+          return row;
+        },
+      ),
+      updateMany: vi.fn(
+        async ({ where, data }: { where: { id: string }; data: Record<string, unknown> }) => {
+          const row = transcriptions.find((entry) => entry['id'] === where.id);
+          if (row !== undefined) Object.assign(row, data);
+          return { count: row === undefined ? 0 : 1 };
+        },
+      ),
+    },
     channelInboundUpdate: {
       findUnique: vi.fn(
         async ({ where }: { where: { id: string } }) =>
@@ -334,6 +362,7 @@ function world(
     appUrl: 'https://example.test',
     logger,
     telegram,
+    voice: options.voice ?? null,
     now: () => clock,
   });
 
@@ -358,6 +387,7 @@ function world(
       fileId: null,
       fileSize: null,
       fileName: null,
+      fileDuration: null,
       mediaGroupId: null,
       attachmentId: null,
       receivedAt: clock,
@@ -372,6 +402,7 @@ function world(
 
   return {
     prisma,
+    transcriptions,
     updates,
     bindings,
     deliveries,
@@ -475,7 +506,9 @@ describe('channel inbound', () => {
       userId: 'user_0000001',
       channel: 'TELEGRAM',
       codeHash: hashChannelPairingCode('ABCD2345'),
-      expiresAt: new Date(Date.now() - 1),
+      // Well before the world's clock, which was read a moment earlier: a
+      // millisecond would race it and sometimes leave the code valid.
+      expiresAt: new Date(Date.now() - 60_000),
     });
     for (let attempt = 0; attempt < 6; attempt += 1) {
       await w.handle(w.receive({ kind: 'command', text: '/start ABCD2345' }));
@@ -749,21 +782,142 @@ describe('channel inbound: photos and documents', () => {
     expect(messagesPost(w)[0]?.body).toMatchObject({ attachmentIds: ['att_earlier'] });
   });
 
-  it('says voice comes soon, refuses other media, and fetches neither', async () => {
+  it('refuses other media and fetches nothing', async () => {
     const w = world({ files: { v: JPEG } });
     w.link();
-    const voice = w.receive({ kind: 'voice', text: null });
     const video = w.receive({ kind: 'media', text: null });
-    await w.handle(voice);
     await w.handle(video);
-    expect(voice).toMatchObject({ status: 'IGNORED', outcome: 'voice' });
     expect(video).toMatchObject({ status: 'IGNORED', outcome: 'media' });
     expect(w.deliveries.map((delivery) => delivery.text)).toEqual([
-      expect.stringContaining('kommt bald'),
       expect.stringContaining('Videos'),
     ]);
     expect(w.downloads).toEqual([]);
     expect(w.requests).toEqual([]);
+  });
+});
+
+/**
+ * Voice messages over Telegram (issue #211, ADR-136): nothing is fetched
+ * until the gate holds; what was heard becomes the message's text, the bot
+ * says what it understood, and the audio is never stored.
+ */
+describe('channel inbound: voice messages', () => {
+  const OPEN_GATE: TranscriptionGate = {
+    allowed: true,
+    terms: { provider: 'openrouter', model: 'openai/whisper-large-v3-turbo', noRetention: true },
+    consent: null,
+    consentCurrent: true,
+    workspaceEnabled: true,
+    payer: { scope: 'SYSTEM', refusal: null },
+    blockedBy: null,
+  };
+
+  function voiceWith(
+    gate: Partial<TranscriptionGate>,
+    heard = 'Bitte fass meine Notizen zusammen',
+  ) {
+    const transcribe = vi.fn(async (_input: Parameters<ChannelVoice['transcribe']>[0]) =>
+      Promise.resolve({ outcome: 'ready' as const, text: heard }),
+    );
+    const voice: ChannelVoice = {
+      gate: vi.fn(async () => Promise.resolve({ ...OPEN_GATE, ...gate })),
+      transcribe,
+    };
+    return { voice, transcribe };
+  }
+
+  it('without a consent answers with the link and never downloads the file', async () => {
+    const { voice, transcribe } = voiceWith({
+      consentCurrent: false,
+      blockedBy: 'consent_required',
+    });
+    const w = world({ files: { v1: new Uint8Array([1, 2, 3]) }, voice });
+    w.link();
+    const row = w.receive({ kind: 'voice', text: null, fileId: 'v1', fileDuration: 4 });
+    await w.handle(row);
+    expect(row).toMatchObject({ status: 'IGNORED', outcome: 'voice_consent_required' });
+    expect(w.downloads).toEqual([]);
+    expect(transcribe).not.toHaveBeenCalled();
+    expect(w.requests).toEqual([]);
+    expect(w.deliveries.map((delivery) => delivery.text)).toEqual([
+      expect.stringContaining('https://example.test/arbeitsbereich?einstellungen=chat'),
+    ]);
+    expect(w.transcriptions).toEqual([
+      expect.objectContaining({
+        status: 'FAILED',
+        errorCode: 'consent_required',
+        source: 'TELEGRAM',
+      }),
+    ]);
+  });
+
+  it('with a consent but switched off in the workspace fetches nothing either', async () => {
+    const { voice, transcribe } = voiceWith({ blockedBy: 'unavailable', workspaceEnabled: false });
+    const w = world({ files: { v1: new Uint8Array([1]) }, voice });
+    w.link();
+    const row = w.receive({ kind: 'voice', text: null, fileId: 'v1' });
+    await w.handle(row);
+    expect(row).toMatchObject({ status: 'IGNORED', outcome: 'voice_unavailable' });
+    expect(w.downloads).toEqual([]);
+    expect(transcribe).not.toHaveBeenCalled();
+  });
+
+  it('refuses one longer than the limit by Telegram’s own figure, before fetching it', async () => {
+    const { voice, transcribe } = voiceWith({});
+    const w = world({ files: { v1: new Uint8Array([1]) }, voice });
+    w.link();
+    const row = w.receive({ kind: 'voice', text: null, fileId: 'v1', fileDuration: 601 });
+    await w.handle(row);
+    expect(row).toMatchObject({ status: 'IGNORED', outcome: 'voice_too_long' });
+    expect(w.downloads).toEqual([]);
+    expect(transcribe).not.toHaveBeenCalled();
+  });
+
+  it('posts what was heard as the person’s message, after saying it back', async () => {
+    const { voice, transcribe } = voiceWith({});
+    const w = world({ files: { v1: new Uint8Array([7, 7, 7]) }, voice });
+    w.link();
+    const row = w.receive({ kind: 'voice', text: 'Kontext:', fileId: 'v1', fileDuration: 5 });
+    await w.handle(row);
+    expect(w.downloads).toEqual(['v1']);
+    expect(transcribe).toHaveBeenCalledTimes(1);
+    expect(transcribe.mock.calls[0]?.[0]).toMatchObject({
+      userId: 'user_0000001',
+      declaredSeconds: 5,
+    });
+    const posted = w.requests.find((request) => request.path.endsWith('/messages'));
+    expect(posted?.body).toMatchObject({
+      content: 'Kontext:\n\nBitte fass meine Notizen zusammen',
+    });
+    expect(w.deliveries[0]?.text).toBe('Verstanden: „Bitte fass meine Notizen zusammen“');
+    // The handle went with the audio; nothing of it is kept on the row.
+    expect(row.fileId).toBeNull();
+    expect(row).toMatchObject({ status: 'DONE', outcome: 'posted' });
+  });
+
+  it('says so when the call gave no words, and posts nothing', async () => {
+    const voice: ChannelVoice = {
+      gate: vi.fn(async () => Promise.resolve(OPEN_GATE)),
+      transcribe: vi.fn(async () =>
+        Promise.resolve({ outcome: 'failed' as const, code: 'empty' as const }),
+      ),
+    };
+    const w = world({ files: { v1: new Uint8Array([1]) }, voice });
+    w.link();
+    const row = w.receive({ kind: 'voice', text: null, fileId: 'v1' });
+    await w.handle(row);
+    expect(row).toMatchObject({ status: 'IGNORED', outcome: 'voice_empty' });
+    expect(w.requests).toEqual([]);
+    expect(w.deliveries[0]?.text).toContain('keine Worte');
+  });
+
+  it('refuses voice as switched off where the worker has no voice at all', async () => {
+    const w = world({ files: { v1: new Uint8Array([1]) } });
+    w.link();
+    const row = w.receive({ kind: 'voice', text: null, fileId: 'v1' });
+    await w.handle(row);
+    expect(row).toMatchObject({ status: 'IGNORED', outcome: 'voice_disabled' });
+    expect(w.downloads).toEqual([]);
   });
 });
 

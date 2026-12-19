@@ -20,7 +20,7 @@ counts for nothing here, and the gate goes red until it is rendered or
 deleted. It used to count, which is how a project build history and two
 reorder routes shipped with no way to them in the browser.
 
-392 routes are reachable from at least one client; 230 from all three.
+395 routes are reachable from at least one client; 230 from all three.
 
 | Route | UI | AI | MCP | Tools |
 | --- | :-: | :-: | :-: | --- |
@@ -93,6 +93,7 @@ reorder routes shipped with no way to them in the browser.
 | `GET /api/ai/runs/:x` | ✓ | · | ✓ | `exo_ai_run_get` |
 | `GET /api/ai/runs/:x/changes` | ✓ | ✓ | ✓ | `exo_ai_run_changes` |
 | `GET /api/ai/runs/:x/inspection` | ✓ | · | ✓ | `exo_ai_run_inspect` |
+| `GET /api/ai/transcriptions/:x` | · | ✓ | ✓ | `exo_transcription_get` |
 | `GET /api/attachments/:x/download-url` | · | · | ✓ | `exo_attachment_download_url` |
 | `GET /api/attachments/:x/image` | · | ✓ | ✓ | `exo_attachment_read_image` |
 | `GET /api/attachments/:x/text` | ✓ | ✓ | ✓ | `exo_attachment_read_text` |
@@ -150,6 +151,7 @@ reorder routes shipped with no way to them in the browser.
 | `GET /api/me/preferences` | ✓ | ✓ | ✓ | `exo_me_preferences` |
 | `GET /api/me/push/devices` | ✓ | ✓ | ✓ | `exo_push_devices` |
 | `GET /api/me/shares` | ✓ | ✓ | ✓ | `exo_shared_with_me` |
+| `GET /api/me/transcription` | · | ✓ | ✓ | `exo_transcription_status` |
 | `GET /api/memory/facts` | ✓ | ✓ | ✓ | `exo_memory_facts` |
 | `GET /api/memory/messages` | · | ✓ | ✓ | `exo_agent_messages` |
 | `GET /api/memory/recall` | · | · | · | `recall` |
@@ -282,6 +284,7 @@ reorder routes shipped with no way to them in the browser.
 | `POST /api/ai/runs/:x/cancel` | ✓ | · | ✓ | `exo_ai_run_cancel` |
 | `POST /api/ai/runs/:x/eval-case` | ✓ | · | ✓ | `exo_eval_case_from_run` |
 | `POST /api/ai/runs/:x/revert` | ✓ | · | · | — |
+| `POST /api/ai/transcriptions` | ✓ | · | · | — |
 | `POST /api/attachments/:x/copy` | ✓ | ✓ | ✓ | `exo_attachment_copy` |
 | `POST /api/attachments/:x/download-tickets` | · | · | ✓ | `exo_attachment_download_ticket` |
 | `POST /api/attachments/:x/edit` | ✓ | ✓ | ✓ | `exo_attachment_edit_image` |
@@ -419,7 +422,7 @@ reorder routes shipped with no way to them in the browser.
 
 ## Routes the browser reaches and agents do not
 
-96 of them. Each is covered by a documented exemption; the reasons
+97 of them. Each is covered by a documented exemption; the reasons
 are in `scripts/check-mcp-catalog.mjs`, next to the route.
 
 - `DELETE /api/admin/ai-models/:x`
@@ -483,6 +486,7 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 - `POST /api/ai/runs/:x/cancel` (reachable from MCP)
 - `POST /api/ai/runs/:x/eval-case` (reachable from MCP)
 - `POST /api/ai/runs/:x/revert`
+- `POST /api/ai/transcriptions`
 - `POST /api/auth/oauth2/consent`
 - `POST /api/documents/:x/collaboration-ticket`
 - `POST /api/documents/:x/cover`
@@ -574,4 +578,4 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 
 ---
 
-Counted against 64 documented route exemptions.
+Counted against 66 documented route exemptions.

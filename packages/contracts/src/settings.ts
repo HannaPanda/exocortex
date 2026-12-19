@@ -318,6 +318,46 @@ export const settingsSchema = z.object({
    */
   'ai.webStealthFetchEnabled': z.boolean().default(false),
   /**
+   * Voice messages (issue #211, ADR-136): whether this deployment turns
+   * speech into text at all, in the browser's chat and over Telegram.
+   *
+   * Off by default, and the deployment's alone: a voice is personal data
+   * that leaves the host for a provider, so an update must never start doing
+   * it on somebody's server. Off here means off everywhere, a person's own
+   * provider connection included. On, it is still off in every workspace
+   * until that workspace's `ai.transcriptionEnabled` says otherwise, and
+   * every person still consents before their first voice message.
+   */
+  'ai.transcriptionAllowed': z.boolean().default(false),
+  /**
+   * Whether a workspace's own and the deployment's provider connection may
+   * pay for voice messages in this workspace (issue #211, ADR-136). Off by
+   * default in every workspace, switched on by its owner or an admin. Off, a
+   * person may still transcribe with a provider connection of their own; on,
+   * the workspace's connection and then the deployment's step in for people
+   * without one. Never more than `ai.transcriptionAllowed` permits.
+   */
+  'ai.transcriptionEnabled': z.boolean().default(false),
+  /** The speech-to-text model (OpenRouter slug); a new one asks every person to consent again. */
+  'ai.transcriptionModel': z
+    .string()
+    .trim()
+    .min(1)
+    .max(120)
+    .default('openai/whisper-large-v3-turbo'),
+  /**
+   * How OpenRouter chooses the provider for a voice message (ADR-063): the
+   * same object as `ai.providerRouting`, laid over it key by key. The
+   * default keeps the audio away from providers that store or train on it:
+   * `data_collection: "deny"` and only zero-data-retention endpoints. The
+   * consent text says so only while both hold; changing either asks for a
+   * new consent.
+   */
+  'ai.transcriptionProviderRouting': providerRoutingSchema.default({
+    data_collection: 'deny',
+    zdr: true,
+  }),
+  /**
    * Whether a workspace may connect somebody else's MCP server for the
    * built-in AI (issue #196, ADR-086).
    *
@@ -1147,6 +1187,18 @@ export const SETTING_SCOPES = {
   'ai.webSearchMaxResults': 'workspace',
   /** Like `ai.webResearchEnabled`: a workspace may only switch it off. */
   'ai.webStealthFetchEnabled': 'workspace',
+  /** Whether voice messages exist at all is a fact about the host (ADR-136). */
+  'ai.transcriptionAllowed': 'deployment',
+  /**
+   * Who pays for a workspace's voice messages is its owner's or admin's
+   * decision, off unless they switch it on (ADR-136). The deployment's
+   * `ai.transcriptionAllowed` is the ceiling, read beside it, because a
+   * ceiling on this key would also be its default and switch every
+   * workspace on at once.
+   */
+  'ai.transcriptionEnabled': 'workspace',
+  'ai.transcriptionModel': 'deployment',
+  'ai.transcriptionProviderRouting': 'deployment',
   /** Which hosts this deployment talks to is a fact about the host, not a workspace's choice. */
   'ai.externalMcpEnabled': 'deployment',
   /**

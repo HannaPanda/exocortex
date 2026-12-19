@@ -85,7 +85,36 @@
     "startPlaceholder": "Chiedi qualcosa all’IA…",
     "attach": "Allega file",
     "attachHint": "Allega un’immagine o un file: seleziona, trascina o incolla",
-    "dropHint": "Rilascia per allegare il file al prossimo messaggio"
+    "dropHint": "Rilascia per allegare il file al prossimo messaggio",
+    "voice": {
+      "record": "Registra messaggio vocale",
+      "recordHint": "Parla invece di digitare, fino a {minutes} minuti. Il testo apparirà qui per essere letto e corretto.",
+      "recordingGroup": "Registrazione in corso",
+      "recordingAnnounce": "Registrazione in corso. Fine la invia per la trascrizione, Esc annulla.",
+      "done": "Termina registrazione e trascrivi",
+      "cancel": "Scarta registrazione",
+      "transcribing": "Trascrizione del messaggio vocale in corso…",
+      "dismiss": "Chiudi",
+      "errors": {
+        "disabled": "I messaggi vocali sono disattivati su questo server.",
+        "unavailable": "I messaggi vocali non sono attivati in quest’area di lavoro e non hai un accesso IA personale dedicato.",
+        "consent_required": "Per i messaggi vocali serve prima il tuo consenso.",
+        "too_long": "La registrazione è troppo lunga. La durata massima è di dieci minuti.",
+        "too_large": "La registrazione è troppo grande. La dimensione massima è di 20 MB.",
+        "unsupported_format": "Non riesco a leggere questo file come audio.",
+        "empty": "Non si sentiva alcuna parola nella registrazione.",
+        "connection_refused": "L’accesso IA per i messaggi vocali al momento non accetta richieste.",
+        "key_unreadable": "Impossibile leggere la chiave dell’accesso IA.",
+        "provider_failed": "Trascrizione non riuscita. Riprova tra poco.",
+        "timed_out": "La trascrizione ha richiesto troppo tempo. Riprova tra poco.",
+        "download_failed": "La registrazione non è arrivata.",
+        "abandoned": "La registrazione non è arrivata.",
+        "microphone_denied": "Il browser non consente l’accesso al microfono. Autorizzalo nelle impostazioni della pagina.",
+        "microphone_missing": "Nessun microfono trovato.",
+        "recorder_unsupported": "Questo browser non supporta la registrazione. Allega invece un file audio.",
+        "request_failed": "Impossibile inviare la registrazione. Riprova tra poco."
+      }
+    }
   },
   "commands": {
     "clear": "Svuota il contesto, la cronologia rimane leggibile",
@@ -411,5 +440,18 @@
     "doneTitle": "La tua risposta nella chat IA è pronta",
     "failedTitle": "Non è stato possibile completare la risposta nella chat IA",
     "untitled": "Chat IA"
+  },
+  "voiceConsent": {
+    "title": "Attiva messaggi vocali",
+    "intro": "Prima di parlare, leggi brevemente cosa succede alla tua registrazione.",
+    "where": "La tua registrazione viene inviata a {provider}, modello {model}.",
+    "noRetention": "Senza memorizzazione e senza addestramento presso il fornitore.",
+    "retentionNotPromised": "Non è escluso che il fornitore possa memorizzarla.",
+    "deleted": "eXocortex elimina l’audio non appena trascritto in testo, anche in caso di errore. Rimane solo il testo.",
+    "text": "Nel browser il testo appare nel tuo campo di inserimento: puoi leggerlo e correggerlo prima di inviarlo. In Telegram viene inviato direttamente come tuo messaggio e il bot ti mostra cosa ha capito.",
+    "renew": "Il consenso è valido per questo modello. Se cambia, lo chiederemo di nuovo. Puoi revocarlo in qualsiasi momento nelle impostazioni sotto «Chat IA».",
+    "grant": "Acconsenti",
+    "cancel": "Annulla",
+    "changed": "Nel frattempo è cambiata la destinazione dell’audio. Chiudi la finestra e rileggi le informazioni."
   }
 }

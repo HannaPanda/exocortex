@@ -137,7 +137,20 @@
     "doneAsk": "Este navegador ainda não concedeu permissão.",
     "doneAllow": "Permitir no navegador",
     "doneDenied": "Este navegador bloqueou as notificações do eXocortex. Isso só pode ser alterado nas configurações de site do navegador (geralmente pelo cadeado ao lado do endereço).",
-    "doneUnsupported": "Este navegador não suporta notificações."
+    "doneUnsupported": "Este navegador não suporta notificações.",
+    "voice": {
+      "heading": "Mensagens de voz",
+      "loading": "Carregando mensagens de voz…",
+      "loadError": "Não foi possível carregar o status das mensagens de voz.",
+      "offHere": "As mensagens de voz estão desativadas neste servidor.",
+      "intro": "No chat, você pode falar em vez de digitar, usando o botão do microfone ou um arquivo de áudio anexado, e enviar uma mensagem de voz no Telegram. Antes de poder fazer isso, você precisa dar o seu consentimento aqui uma vez.",
+      "noConsent": "Sem consentimento",
+      "consentSince": "Consentido em {date}",
+      "consentOutdated": "Seu consentimento era válido para {provider}, modelo {model}; isso mudou",
+      "grant": "Dar consentimento",
+      "revoke": "Revogar consentimento",
+      "workspaceHint": "Se o acesso de IA de um espaço de trabalho cobre suas mensagens de voz é algo definido pelos proprietários e administradores dele. Com seu próprio acesso de IA em „Provedores de IA“, você também pode usá-las sem depender disso."
+    }
   },
   "editor": {
     "outlineHeading": "Estrutura fixada",
@@ -438,6 +451,22 @@
       "providerClineAllowed": {
         "label": "Cline pode ver conteúdo",
         "help": "Se solicitações com conteúdo deste espaço de trabalho podem ir para o Cline. Desativado significa: tal solicitação será rejeitada e não será repassada a outro provedor; a busca funcionará sem busca semântica, apenas por palavras, caso o Cline prepare os textos para a busca. Um espaço de trabalho só pode desativar um provedor, nunca ativá-lo se desativado na instalação. Cada pessoa pode restringir ainda mais os seus próprios provedores."
+      },
+      "transcriptionAllowed": {
+        "label": "Permitir mensagens de voz",
+        "help": "Ativa as mensagens de voz para esta instalação: no chat do navegador e via Telegram. Desativado significa desativado em todos os lugares, mesmo com acesso próprio de IA. Ativado, elas só podem ser usadas se um espaço de trabalho as ativar ou se a pessoa tiver acesso próprio, e cada pessoa deve consentir antes da primeira mensagem de voz."
+      },
+      "transcriptionEnabled": {
+        "label": "Mensagens de voz neste espaço de trabalho",
+        "help": "Permite que o acesso de IA do espaço de trabalho e da instalação pague pelas mensagens de voz de seus membros. Desativado, apenas quem tiver seu próprio acesso de IA poderá transcrever. Só tem efeito se a instalação permitir mensagens de voz; cada pessoa deve dar seu próprio consentimento."
+      },
+      "transcriptionModel": {
+        "label": "Modelo para mensagens de voz",
+        "help": "O modelo de fala para texto no OpenRouter para o qual o áudio é enviado. Mudar para outro modelo exige um novo consentimento de cada pessoa, pois o consentimento especifica o modelo."
+      },
+      "transcriptionProviderRouting": {
+        "label": "Roteamento de provedores para mensagens de voz",
+        "help": "Sobrepõe o roteamento geral de provedores para mensagens de voz. Padrão: sem armazenamento e sem treinamento pelo provedor (data_collection „deny“, apenas endpoints sem retenção de dados). Flexibilizar isso exige um novo consentimento, e o texto de consentimento não mencionará mais „sem armazenamento“."
       }
     },
     "memory": {

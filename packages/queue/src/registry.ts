@@ -156,6 +156,14 @@ export const QUEUE_JOB_OPTIONS: Partial<Record<QueueName, JobsOptions>> = {
     removeOnComplete: { age: 3_600, count: 1_000 },
     removeOnFail: { age: 86_400, count: 1_000 },
   },
+  // A voice message (issue #211, ADR-136) is waited on like a picture and is
+  // a paid call whose audio is deleted after the one try: no retry, and the
+  // payload is an id, so keeping it briefly keeps nothing personal.
+  [QUEUE_NAMES.transcription]: {
+    attempts: 1,
+    removeOnComplete: { age: 300, count: 200 },
+    removeOnFail: { age: 3_600, count: 200 },
+  },
   // A notification ages out of usefulness faster than anything else in this
   // list (issue #30, ADR-048): three quick attempts are worth it because a
   // push service does have bad minutes, but the fourth would arrive long

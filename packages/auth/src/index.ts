@@ -1,5 +1,6 @@
 export * from './access';
 export * from './ai-connections';
+export * from './transcription-gate';
 export * from './api-token';
 export * from './auth';
 export * from './auth-mailer';

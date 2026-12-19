@@ -137,7 +137,20 @@
     "doneAsk": "W tej przeglądarce nie udzielono jeszcze zgody.",
     "doneAllow": "Zezwól w przeglądarce",
     "doneDenied": "Ta przeglądarka zablokowała powiadomienia dla eXocortex. Można to zmienić tylko w ustawieniach witryny w przeglądarce (najczęściej pod ikoną kłódki obok adresu).",
-    "doneUnsupported": "Ta przeglądarka nie obsługuje powiadomień."
+    "doneUnsupported": "Ta przeglądarka nie obsługuje powiadomień.",
+    "voice": {
+      "heading": "Wiadomości głosowe",
+      "loading": "Wczytywanie wiadomości głosowych…",
+      "loadError": "Nie udało się wczytać stanu wiadomości głosowych.",
+      "offHere": "Na tym serwerze wiadomości głosowe są wyłączone.",
+      "intro": "Na czacie możesz mówić zamiast pisać – za pomocą przycisku mikrofonu lub załączonego pliku audio – a w Telegramie możesz wysłać wiadomość głosową. Zanim to zadziała, musisz wyrazić tutaj jednorazową zgodę.",
+      "noConsent": "Brak zgody",
+      "consentSince": "Zgoda wyrażona w dniu {date}",
+      "consentOutdated": "Twoja zgoda dotyczyła dostawcy {provider}, model {model}; to uległo zmianie",
+      "grant": "Wyraź zgodę",
+      "revoke": "Wycofaj zgodę",
+      "workspaceHint": "O tym, czy dostęp AI danego obszaru roboczego pokrywa koszty twoich wiadomości głosowych, decydują jego właściciele i administratorzy. Z własnym dostępem do AI w sekcji „Dostawcy AI” zadziała to również bez tego."
+    }
   },
   "editor": {
     "outlineHeading": "Przypięty spis treści",
@@ -438,6 +451,22 @@
       "providerClineAllowed": {
         "label": "Cline może widzieć zawartość",
         "help": "Określa, czy zapytania z zawartością tego obszaru roboczego mogą trafiać do Cline. Wyłączenie oznacza: takie zapytanie zostanie odrzucone i nie zostanie przekazane do innego dostawcy; wyszukiwanie działa wtedy bez wyszukiwania semantycznego, wyłącznie na słowach, jeśli to Cline przetwarza teksty na potrzeby wyszukiwania. Obszar roboczy może dostawcę tylko wyłączyć, nigdy włączyć wbrew ustawieniom instalacji. Każda osoba może dodatkowo ograniczyć swoich własnych dostawców."
+      },
+      "transcriptionAllowed": {
+        "label": "Zezwalaj na wiadomości głosowe",
+        "help": "Włącza wiadomości głosowe dla tej instalacji: na czacie w przeglądarce i przez Telegram. Wyłączenie oznacza całkowity brak dostępu, nawet z własnym dostępem do AI. Po włączeniu funkcja jest dostępna tylko wtedy, gdy włączy ją obszar roboczy lub użytkownik ma własny dostęp, a każda osoba musi wyrazić zgodę przed pierwszą wiadomością głosową."
+      },
+      "transcriptionEnabled": {
+        "label": "Wiadomości głosowe w tym obszarze roboczym",
+        "help": "Pozwala na pokrywanie kosztów wiadomości głosowych członków z dostępu do AI obszaru roboczego i instalacji. Gdy opcja jest wyłączona, transkrybować mogą tylko osoby z własnym dostępem do AI. Działa tylko wtedy, gdy instalacja zezwala na wiadomości głosowe; każda osoba wyraża zgodę samodzielnie."
+      },
+      "transcriptionModel": {
+        "label": "Model do wiadomości głosowych",
+        "help": "Model mowy na tekst w OpenRouter, do którego trafia dźwięk. Wybór innego modelu wymaga ponownej zgody od każdej osoby, ponieważ treść zgody zawiera nazwę modelu."
+      },
+      "transcriptionProviderRouting": {
+        "label": "Routing dostawców dla wiadomości głosowych",
+        "help": "Nadpisuje ogólny routing dostawców dla wiadomości głosowych. Domyślnie: brak przechowywania danych i brak trenowania u dostawcy (data_collection „deny”, tylko punkty końcowe bez zapisywania danych). Złagodzenie tych zasad wymaga nowej zgody, a tekst zgody nie będzie już zawierać sformułowania „bez przechowywania”."
       }
     },
     "memory": {

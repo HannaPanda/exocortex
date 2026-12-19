@@ -137,7 +137,20 @@
     "doneAsk": "Questo browser non ha ancora fornito l’autorizzazione.",
     "doneAllow": "Consenti nel browser",
     "doneDenied": "Questo browser ha bloccato le notifiche per eXocortex. Puoi modificare questa opzione solo nelle impostazioni del sito del browser (di solito tramite l’icona del lucchetto accanto all’indirizzo).",
-    "doneUnsupported": "Questo browser non supporta le notifiche."
+    "doneUnsupported": "Questo browser non supporta le notifiche.",
+    "voice": {
+      "heading": "Messaggi vocali",
+      "loading": "Caricamento messaggi vocali…",
+      "loadError": "Impossibile caricare lo stato dei messaggi vocali.",
+      "offHere": "Su questo server i messaggi vocali sono disattivati.",
+      "intro": "Nella chat puoi parlare invece di digitare, usando il pulsante del microfono o un file audio allegato, oppure inviare un messaggio vocale su Telegram. Prima di poterlo fare, dai qui il tuo consenso una volta sola.",
+      "noConsent": "Nessun consenso fornito",
+      "consentSince": "Consenso fornito il {date}",
+      "consentOutdated": "Il tuo consenso era valido per {provider}, modello {model}; la configurazione è cambiata",
+      "grant": "Presta consenso",
+      "revoke": "Revoca consenso",
+      "workspaceHint": "I proprietari e gli amministratori di un’area di lavoro decidono se l’accesso AI dell’area copre i tuoi messaggi vocali. Con un accesso AI personale configurato in „Provider AI“ puoi usarli comunque."
+    }
   },
   "editor": {
     "outlineHeading": "Struttura appuntata",
@@ -438,6 +451,22 @@
       "providerClineAllowed": {
         "label": "Cline può vedere i contenuti",
         "help": "Stabilisce se le richieste contenenti dati di questa area di lavoro possono essere inviate a Cline. Se disattivata: queste richieste verranno rifiutate e non inoltrate a un altro provider; se Cline elabora i testi per la ricerca, quest’ultima funzionerà solo basandosi sulle parole senza ricerca semantica. Un’area di lavoro può solo disattivare un provider, mai attivarlo contro le impostazioni dell’installazione. Ciascuna persona può limitare ulteriormente i propri provider."
+      },
+      "transcriptionAllowed": {
+        "label": "Consenti messaggi vocali",
+        "help": "Attiva i messaggi vocali per questa installazione: nella chat del browser e tramite Telegram. Se disattivata, la funzione è disattivata ovunque, anche con un accesso AI personale. Se attivata, è utilizzabile solo quando un’area di lavoro la abilita o la persona dispone di un accesso personale; ciascuna persona deve dare il proprio consenso prima del primo messaggio vocale."
+      },
+      "transcriptionEnabled": {
+        "label": "Messaggi vocali in questa area di lavoro",
+        "help": "Consente che l’accesso AI dell’area di lavoro e dell’installazione copra i messaggi vocali dei suoi membri. Se disattivata, solo chi dispone di un accesso AI personale può trascrivere l’audio. Ha effetto solo se l’installazione consente i messaggi vocali; ciascuna persona deve dare il proprio consenso individualmente."
+      },
+      "transcriptionModel": {
+        "label": "Modello per messaggi vocali",
+        "help": "Il modello speech-to-text su OpenRouter a cui inviare l’audio. Selezionare un altro modello richiede un nuovo consenso da parte di ogni persona, poiché il testo del consenso include il nome del modello."
+      },
+      "transcriptionProviderRouting": {
+        "label": "Routing dei provider per i messaggi vocali",
+        "help": "Ha priorità sul routing generale dei provider per i messaggi vocali. Di fabbrica: nessuna memorizzazione né addestramento presso il provider (data_collection „deny“, solo endpoint senza conservazione dei dati). Chi riduce queste restrizioni richiede un nuovo consenso, e il relativo testo non indicherà più „senza memorizzazione“."
       }
     },
     "memory": {

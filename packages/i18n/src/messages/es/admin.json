@@ -395,7 +395,8 @@
       "kindImage": "Imágenes de portada",
       "kindFill": "Columnas de IA",
       "kindSuggestion": "Sugerencias",
-      "kindExtraction": "Extracción de PDF"
+      "kindExtraction": "Extracción de PDF",
+      "kindTranscription": "Mensajes de voz"
     },
     "connectionTable": {
       "caption": "Quién ha pagado: la conexión de la instalación, la de un espacio de trabajo o la propia de una persona.",

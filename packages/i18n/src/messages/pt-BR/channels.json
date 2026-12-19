@@ -5,7 +5,7 @@
     "alreadyLinked": "Esta conta do Telegram já está conectada. Para reconectá-la, desconecte-a primeiro nas configurações em Telegram.",
     "codeRefused": "Este código não é válido ou expirou. Gere um novo nas configurações em Telegram.",
     "tooManyAttempts": "Muitas tentativas com códigos inválidos. Tente novamente em uma hora.",
-    "help": "Como trabalhar comigo:\n• Basta escrever o que devo fazer. Eu respondo assim que a execução terminar.\n• Você pode me enviar fotos e arquivos (PDF, Office, texto, Markdown, CSV, JSON); a legenda será sua pergunta sobre eles. Várias fotos juntas viram uma única mensagem.\n• /status mostra se algo está em execução no momento.\n• /cancel cancela a execução atual.\n• /new inicia uma nova conversa.\nDúvidas e aprovações você responde no navegador; eu envio o link para lá. Não aceito mensagens encaminhadas, e mensagens de voz chegarão em breve.",
+    "help": "Como trabalhar comigo:\n• Basta escrever o que você quer que eu faça. Eu respondo assim que a execução terminar.\n• Você pode me enviar fotos e arquivos (PDF, Office, texto, Markdown, CSV, JSON); a legenda é a sua pergunta sobre eles. Várias fotos juntas viram uma única mensagem.\n• Mensagens de voz eu transcrevo em texto, caso você tenha concordado no navegador e seu espaço de trabalho permitir.\n• /status mostra se há algo em execução no momento.\n• /cancel cancela a execução atual.\n• /new começa uma nova conversa.\nPerguntas de confirmação e aprovações você responde no navegador; eu envio o link para lá. Não aceito mensagens encaminhadas.",
     "statusIdle": "Nada em execução no momento. Novas mensagens vão para o espaço de trabalho “{workspace}”.",
     "statusRunning": "Estou trabalhando na sua mensagem há {minutes, plural, one {um minuto} many {# minutos} other {# minutos}}. Espaço de trabalho: “{workspace}”.",
     "statusWaiting": "{count, plural, one {Mais uma mensagem está aguardando} many {# outras mensagens estão aguardando} other {# outras mensagens estão aguardando}} o término da execução.",
@@ -17,7 +17,6 @@
     "newConversation": "Certo, sua próxima mensagem iniciará uma nova conversa.",
     "forwardRefused": "Ainda não aceito mensagens encaminhadas. Escreva com suas próprias palavras o que devo fazer.",
     "mediaRefused": "Não posso aceitar isso. Fotos e arquivos (PDF, Office, texto, Markdown, CSV, JSON) são aceitos; vídeos, figurinhas e afins não.",
-    "voiceSoon": "Ainda não entendo mensagens de voz, mas isso chegará em breve. Por enquanto, escreva para mim, por favor.",
     "queued": "Ainda estou trabalhando na sua última mensagem. Esta será processada em seguida; /cancel cancela a execução.",
     "noWorkspace": "Sua conta não tem um espaço de trabalho no qual eu possa iniciar uma conversa.",
     "postFailed": "Não deu certo, sua mensagem não chegou. Veja mais detalhes no navegador: {url}",
@@ -45,6 +44,18 @@
       "tooManyUnknown": "Uma mensagem só aceita um número limitado de arquivos; deixei os demais de fora.",
       "downloadFailed": "Não consegui baixar o arquivo do Telegram agora. Por favor, envie novamente.",
       "unavailable": "Não posso aceitar arquivos aqui no momento."
+    },
+    "voice": {
+      "heard": "Entendido: “{text}”",
+      "consentRequired": "Só transcrevo mensagens de voz depois que você concordar uma vez no navegador. Lá também é explicado para onde o áudio é enviado: {url}",
+      "disabled": "Mensagens de voz estão desativadas neste servidor. Por favor, envie por escrito.",
+      "unavailable": "Mensagens de voz não estão ativadas no seu espaço de trabalho e você não tem um acesso próprio de IA para isso. Por favor, envie por escrito ou confira aqui: {url}",
+      "connectionRefused": "O acesso de IA para mensagens de voz não está aceitando conexões no momento. Confira aqui: {url}",
+      "tooLong": "Aceito mensagens de voz de até {minutes} minutos. Por favor, divida o áudio ou envie por escrito.",
+      "tooLarge": "Esta mensagem de voz é grande demais para mim. Por favor, divida o áudio ou envie por escrito.",
+      "unsupported": "Não consigo ler esta gravação. Por favor, envie como uma mensagem de voz normal.",
+      "empty": "Não ouvi nenhuma palavra nesta mensagem de voz.",
+      "failed": "Não consegui transcrever a mensagem de voz agora. Por favor, tente novamente ou envie por escrito."
     }
   }
 }

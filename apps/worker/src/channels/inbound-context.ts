@@ -3,6 +3,7 @@ import { type Logger } from '@exocortex/logger';
 import { type ExocortexApiClient } from '@exocortex/mcp-tools';
 import { type QueueRegistry } from '@exocortex/queue';
 
+import { type ChannelVoice } from './inbound-voice';
 import { queueReply, type ReplyTarget } from './replies';
 import { type TelegramClient } from './telegram-api';
 
@@ -21,6 +22,8 @@ export interface ChannelInboundDependencies {
   logger: Logger;
   /** For the typing indicator (ADR-135); null or absent without a bot token. */
   telegram?: TelegramClient | null;
+  /** Hearing voice messages (ADR-136); null or absent refuses them as switched off. */
+  voice?: ChannelVoice | null;
   now?: () => Date;
 }
 

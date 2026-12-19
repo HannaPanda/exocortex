@@ -24,6 +24,8 @@ import { RunChangesService } from './run-changes.service';
 import { RunInspectionService } from './run-inspection.service';
 import { SearchAnswerController } from './search-answer.controller';
 import { SearchAnswerService } from './search-answer.service';
+import { OwnTranscriptionController, TranscriptionController } from './transcription.controller';
+import { TranscriptionService } from './transcription.service';
 
 @Module({
   // `DocumentsModule` so a conversation can be saved as an ordinary page
@@ -41,6 +43,8 @@ import { SearchAnswerService } from './search-answer.service';
     PageIconSuggestionController,
     ImageGenerationController,
     SearchAnswerController,
+    TranscriptionController,
+    OwnTranscriptionController,
   ],
   providers: [
     AiService,
@@ -55,6 +59,7 @@ import { SearchAnswerService } from './search-answer.service';
     PageIconSuggestionService,
     ImageGenerationService,
     SearchAnswerService,
+    TranscriptionService,
   ],
   exports: [
     AiService,

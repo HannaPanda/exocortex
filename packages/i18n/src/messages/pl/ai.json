@@ -85,7 +85,36 @@
     "startPlaceholder": "Zapytaj AI o cokolwiek…",
     "attach": "Załącz plik",
     "attachHint": "Załącz obraz lub plik: wybierz, przeciągnij lub wklej",
-    "dropHint": "Upuść, aby załączyć plik do następnej wiadomości"
+    "dropHint": "Upuść, aby załączyć plik do następnej wiadomości",
+    "voice": {
+      "record": "Nagraj wiadomość głosową",
+      "recordHint": "Mów zamiast pisać, do {minutes} min. Tekst pojawi się tutaj do przeczytania i poprawienia.",
+      "recordingGroup": "Nagrywanie trwa",
+      "recordingAnnounce": "Nagrywanie trwa. Przycisk Gotowe wysyła do transkrypcji, Escape anuluje.",
+      "done": "Zakończ nagrywanie i transkrybuj",
+      "cancel": "Odrzuć nagranie",
+      "transcribing": "Trwa transkrypcja wiadomości głosowej…",
+      "dismiss": "Zamknij",
+      "errors": {
+        "disabled": "Wiadomości głosowe są wyłączone na tym serwerze.",
+        "unavailable": "Wiadomości głosowe nie są włączone w tym obszarze roboczym i nie masz własnego dostępu do AI w tym celu.",
+        "consent_required": "Do korzystania z wiadomości głosowych potrzebna jest najpierw twoja zgoda.",
+        "too_long": "Nagranie jest za długie. Maksymalna długość to dziesięć minut.",
+        "too_large": "Nagranie jest za duże. Maksymalny rozmiar to 20 MB.",
+        "unsupported_format": "Nie można odczytać tego pliku jako audio.",
+        "empty": "W nagraniu nie było słychać żadnych słów.",
+        "connection_refused": "Dostęp do AI dla wiadomości głosowych niczego teraz nie przyjmuje.",
+        "key_unreadable": "Nie można odczytać klucza dostępu do AI.",
+        "provider_failed": "Transkrypcja nie powiodła się. Spróbuj ponownie.",
+        "timed_out": "Transkrypcja trwała zbyt długo. Spróbuj ponownie.",
+        "download_failed": "Nagranie nie dotarło.",
+        "abandoned": "Nagranie nie dotarło.",
+        "microphone_denied": "Przeglądarka nie zezwala na dostęp do mikrofonu. Włącz go w ustawieniach strony.",
+        "microphone_missing": "Nie znaleziono mikrofonu.",
+        "recorder_unsupported": "Ta przeglądarka nie obsługuje nagrywania. Dołącz zamiast tego plik audio.",
+        "request_failed": "Nie udało się wysłać nagrania. Spróbuj ponownie."
+      }
+    }
   },
   "commands": {
     "clear": "Wyczyść kontekst, historia pozostaje czytelna",
@@ -411,5 +440,18 @@
     "doneTitle": "Twoja odpowiedź na czacie z AI jest gotowa",
     "failedTitle": "Twoja odpowiedź na czacie z AI nie mogła zostać ukończona",
     "untitled": "Czat z AI"
+  },
+  "voiceConsent": {
+    "title": "Włącz wiadomości głosowe",
+    "intro": "Zanim zaczniesz mówić, przeczytaj krótko, co dzieje się z twoim nagraniem.",
+    "where": "Twoje nagranie trafia do {provider}, model {model}.",
+    "noRetention": "Bez zapisywania i bez trenowania modeli u dostawcy.",
+    "retentionNotPromised": "Nie można wykluczyć, że dostawca zapisuje te dane.",
+    "deleted": "eXocortex usuwa dźwięk od razu po przepisaniu na tekst, nawet jeśli transkrypcja się nie powiedzie. Pozostaje tylko tekst.",
+    "text": "W przeglądarce tekst pojawi się w twoim polu wprowadzania – możesz go przeczytać i poprawić przed wysłaniem. W Telegramie zostanie wysłany bezpośrednio jako twoja wiadomość, a bot pokaże, co zrozumiał.",
+    "renew": "Zgoda dotyczy tego modelu. Jeśli model się zmieni, zapytamy ponownie. Zgodę możesz wycofać w dowolnym momencie w ustawieniach w sekcji „Czat AI”.",
+    "grant": "Wyrażam zgodę",
+    "cancel": "Anuluj",
+    "changed": "W międzyczasie zmieniło się miejsce docelowe przetwarzania dźwięku. Zamknij to okno i przeczytaj informację jeszcze raz."
   }
 }

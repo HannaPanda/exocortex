@@ -511,7 +511,7 @@
       },
       "chat": {
         "label": "Impostazioni chat IA",
-        "keywords": "ia chat assistente impostazioni scorrimento inizio risposta modello modelli menu a discesa visibile nascondi notifica avvisare pronta avvisa"
+        "keywords": "ia chat assistente impostazioni scorrimento seguire inizio risposta modello modelli menu selezione visibile nascondere notifica notificare pronto completato messaggi vocali microfono consenso"
       },
       "providers": {
         "label": "Crea la tua connessione IA",
@@ -798,7 +798,12 @@
       "resetKeywords": "pagina iniziale panoramica ripristina predefinito disposizione layout originale"
     },
     "sendMessage": "Invia un messaggio a un membro",
-    "sendMessageKeywords": "messaggio push comunicazione scrivere cellulare poke notificare persona collega"
+    "sendMessageKeywords": "messaggio push comunicazione scrivere cellulare poke notificare persona collega",
+    "voice": {
+      "label": "Configura i messaggi vocali",
+      "hint": "Impostazioni chat IA",
+      "keywords": "messaggio vocale messaggi vocali voce microfono dettare registrare audio consenso trascrizione trascrivere telegram"
+    }
   },
   "documentTopBar": {
     "aiRuleAlways": "Regola IA",

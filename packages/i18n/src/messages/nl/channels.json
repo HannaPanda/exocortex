@@ -5,7 +5,7 @@
     "alreadyLinked": "Dit Telegram-account is al gekoppeld. Om het opnieuw te koppelen, ontkoppel je het eerst in de instellingen onder Telegram.",
     "codeRefused": "Deze code klopt niet of is verlopen. Genereer een nieuwe in de instellingen onder Telegram.",
     "tooManyAttempts": "Te veel codes die niet klopten. Probeer het over een uur nog eens.",
-    "help": "Zo werk je met mij:\n• Schrijf gewoon wat ik moet doen. Ik antwoord zodra de run klaar is.\n• Foto’s en bestanden (pdf, Office, tekst, Markdown, CSV, JSON) kun je me sturen; het bijschrift is je vraag erbij. Meerdere foto’s tegelijk worden één bericht.\n• /status laat zien of er momenteel iets loopt.\n• /cancel breekt de actieve run af.\n• /new start een nieuw gesprek.\nVragen en goedkeuringen beantwoord je in de browser; ik stuur je de link daarnaartoe. Doorgestuurde berichten neem ik niet aan, spraakberichten volgen binnenkort.",
+    "help": "Zo werk je met mij:\n• Schrijf gewoon wat ik moet doen. Ik antwoord zodra de run klaar is.\n• Foto’s en bestanden (pdf, Office, tekst, Markdown, csv, JSON) kun je me sturen; het bijschrift is je vraag erover. Meerdere foto’s tegelijk worden één bericht.\n• Spraakberichten zet ik om in tekst als je daar in de browser toestemming voor hebt gegeven en je werkruimte het toestaat.\n• /status toont of er op dit moment iets draait.\n• /cancel breekt de actieve run af.\n• /new begint een nieuw gesprek.\nVragen en goedkeuringen beantwoord je in de browser; ik stuur je de link daarnaartoe. Doorgestuurde berichten neem ik niet aan.",
     "statusIdle": "Er draait op dit moment niets. Nieuwe berichten gaan naar de werkruimte „{workspace}”.",
     "statusRunning": "Ik werk op dit moment aan je bericht, sinds {minutes, plural, one {één minuut} other {# minuten}}. Werkruimte: „{workspace}”.",
     "statusWaiting": "{count, plural, one {Nog één bericht wacht} other {Nog # berichten wachten}} tot de run klaar is.",
@@ -17,7 +17,6 @@
     "newConversation": "Goed, je volgende bericht begint een nieuw gesprek.",
     "forwardRefused": "Doorgestuurde berichten accepteer ik nog niet. Schrijf me in je eigen woorden wat ik moet doen.",
     "mediaRefused": "Dit kan ik niet aannemen. Foto’s en bestanden (pdf, Office, tekst, Markdown, CSV, JSON) kunnen wel, video’s, stickers en dergelijke niet.",
-    "voiceSoon": "Spraakberichten begrijp ik nog niet, dat volgt binnenkort. Typ tot die tijd alsjeblieft je bericht.",
     "queued": "Ik werk nog aan je vorige bericht. Dit bericht komt daarna aan de beurt; /cancel breekt de run af.",
     "noWorkspace": "Je account heeft geen werkruimte waarin ik een gesprek kan beginnen.",
     "postFailed": "Dat is niet gelukt, je bericht is niet aangekomen. In de browser zie je meer: {url}",
@@ -45,6 +44,18 @@
       "tooManyUnknown": "Eén bericht kan maar een beperkt aantal bestanden bevatten; de rest heb ik weggelaten.",
       "downloadFailed": "Ik kon het bestand zojuist niet downloaden van Telegram. Stuur het alsjeblieft nog een keer.",
       "unavailable": "Bestanden kan ik hier op dit moment niet aannemen."
+    },
+    "voice": {
+      "heard": "Begrepen: „{text}”",
+      "consentRequired": "Spraakberichten zet ik pas om nadat je eenmalig toestemming hebt gegeven in de browser. Daar staat ook waar de audio naartoe gaat: {url}",
+      "disabled": "Spraakberichten zijn uitgeschakeld op deze server. Stuur me alsjeblieft een getypt bericht.",
+      "unavailable": "Spraakberichten zijn niet ingeschakeld in je werkruimte, en je hebt er geen eigen AI-toegang voor ingesteld. Stuur me alsjeblieft een getypt bericht, of kijk hier: {url}",
+      "connectionRefused": "De AI-toegang voor spraakberichten accepteert op dit moment geen verzoeken. Kijk hier: {url}",
+      "tooLong": "Spraakberichten accepteer ik tot {minutes} minuten. Splits het bericht alsjeblieft op of stuur een getypt bericht.",
+      "tooLarge": "Dit spraakbericht is te groot voor mij. Splits het bericht alsjeblieft op of stuur een getypt bericht.",
+      "unsupported": "Deze opname kan ik niet lezen. Stuur het alsjeblieft als een normaal spraakbericht.",
+      "empty": "In dit spraakbericht heb ik geen woorden gehoord.",
+      "failed": "Ik kon het spraakbericht net niet omzetten. Probeer het alsjeblieft nog eens of stuur een getypt bericht."
     }
   }
 }

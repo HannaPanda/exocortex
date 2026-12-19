@@ -1463,6 +1463,27 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   cannot set a `TELEGRAM` pair (`channel_from_run`); token and webhook
   secret come from Infisical, and the sync restarts only the unit that reads
   a changed key.
+- ADR-136: a voice message is the person's text, and its sound is not kept.
+  Off until three said yes: the deployment (`ai.transcriptionAllowed`,
+  default off, off for own keys too), the workspace
+  (`ai.transcriptionEnabled`, default off, only decides whether its own and
+  the deployment's connection pay) and the person, whose consent names
+  provider, model and `noRetention` and covers a call only while all three
+  match (`consentCovers`); it is given and withdrawn at the browser only,
+  never with a token. `transcription` is a resolver purpose:
+  `transcriptionInferencePolicy` lets the person's own connection pay always
+  and the shared ones only where the workspace switched it on, never the
+  subscription fallback. `loadTranscriptionGate` is asked by the API before
+  it stores audio, by the worker before it reads it, by Telegram before it
+  downloads it. One call to `ai.transcriptionModel` through OpenRouter's
+  speech-to-text route, routed by `ai.transcriptionProviderRouting` over
+  `ai.providerRouting` (default `data_collection: deny`, `zdr: true`);
+  `Transcriber` is the seam for a local engine. The audio is an object for
+  the seconds of the call (deleted in a `finally`, by the minute sweep at the
+  latest, skipped by the backup), Telegram's never stored; the browser puts
+  the text into the composer, Telegram posts it as the person's message after
+  "Verstanden: …". Each call is an `ai_run` of kind `TRANSCRIPTION`, the
+  `transcription` row a receipt without audio or text; 600 s and 20 MiB.
   Full list: `docs/adr/`.
 
 ## How to extend the system

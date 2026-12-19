@@ -91,6 +91,7 @@ export async function collectAccountData(
     pages,
     featuresSeen,
     sharedPages,
+    voiceConsent,
   ] = await Promise.all([
     prisma.session.findMany({
       where: { userId },
@@ -179,6 +180,12 @@ export async function collectAccountData(
     }),
     prisma.userFeatureSeen.findUnique({ where: { userId }, select: { seenUpTo: true } }),
     sharedReach(prisma, userId, readable),
+    // What the person consented to for voice messages (ADR-136); the voice
+    // messages themselves keep nothing a person said.
+    prisma.transcriptionConsent.findUnique({
+      where: { userId },
+      select: { provider: true, model: true, noRetention: true, grantedAt: true },
+    }),
   ]);
   const authoredShared = await sharedAuthoredPages(prisma, userId, sharedPages);
 
@@ -215,6 +222,12 @@ export async function collectAccountData(
       ),
       uploads: uploads.map(uploadRecord),
       'features-seen': { seenUpTo: featuresSeen?.seenUpTo.toISOString().slice(0, 10) ?? null },
+      'voice-consent': {
+        consent:
+          voiceConsent === null
+            ? null
+            : { ...voiceConsent, grantedAt: voiceConsent.grantedAt.toISOString() },
+      },
     },
     pages: [
       ...pages.map((row) =>

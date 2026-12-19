@@ -43,6 +43,7 @@ export const QUEUE_NAMES = {
   accountDeletion: 'account-deletion',
   channelInbound: 'channel-inbound',
   channelDelivery: 'channel-delivery',
+  transcription: 'transcription',
 } as const;
 
 export const queueNameSchema = z.enum([
@@ -75,6 +76,7 @@ export const queueNameSchema = z.enum([
   QUEUE_NAMES.accountDeletion,
   QUEUE_NAMES.channelInbound,
   QUEUE_NAMES.channelDelivery,
+  QUEUE_NAMES.transcription,
 ]);
 export type QueueName = z.infer<typeof queueNameSchema>;
 
@@ -955,6 +957,20 @@ export const imageGenerationJobSchema = jobBase.extend({
 export type ImageGenerationJob = z.infer<typeof imageGenerationJobSchema>;
 
 /**
+ * A voice message from the browser to turn into text (issue #211, ADR-136).
+ *
+ * Waited on like a picture (`QueueRegistry.enqueueAndWait`) and run in the
+ * worker, because only the worker reads a person's or a workspace's own key.
+ * The job carries the row's id and nothing else: the audio is an object the
+ * row names, read once and deleted, and consent, availability and the payer
+ * are asked again when the job runs. Answers a `TranscriptionResult`.
+ */
+export const transcriptionJobSchema = jobBase.extend({
+  transcriptionId: idSchema,
+});
+export type TranscriptionJob = z.infer<typeof transcriptionJobSchema>;
+
+/**
  * A database column filled by its AI instruction (issue #237, ADR-099).
  *
  * - `run` works through one batch the API created: an `ai_run` of kind FILL
@@ -1083,6 +1099,7 @@ export const JOB_SCHEMAS = {
   [QUEUE_NAMES.accountDeletion]: accountDeletionJobSchema,
   [QUEUE_NAMES.channelInbound]: channelInboundJobSchema,
   [QUEUE_NAMES.channelDelivery]: channelDeliveryJobSchema,
+  [QUEUE_NAMES.transcription]: transcriptionJobSchema,
 } as const;
 
 export type JobPayloadMap = {
@@ -1115,4 +1132,5 @@ export type JobPayloadMap = {
   [QUEUE_NAMES.accountDeletion]: AccountDeletionJob;
   [QUEUE_NAMES.channelInbound]: ChannelInboundJob;
   [QUEUE_NAMES.channelDelivery]: ChannelDeliveryJob;
+  [QUEUE_NAMES.transcription]: TranscriptionJob;
 };

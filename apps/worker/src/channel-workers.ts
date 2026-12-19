@@ -8,6 +8,8 @@ import { createChannelInboundProcessor } from './channels/inbound';
 import { createTelegramClient } from './channels/telegram-api';
 import { type QueueWorker } from './queue-workers';
 import { type WorkerRuntime } from './runtime';
+import { transcribe, transcriptionGateFor } from './transcription/transcribe';
+import { transcriptionDependencies } from './transcription/workers';
 
 /**
  * The messaging channels (issue #211, ADR-134): what arrives, and what goes
@@ -29,6 +31,8 @@ export function startChannelWorkers(
           token: env.TELEGRAM_BOT_TOKEN,
           baseUrl: env.TELEGRAM_API_BASE_URL,
         });
+  // Voice messages (ADR-136): the same gate and call as the browser's queue.
+  const transcription = transcriptionDependencies(env, runtime, logger);
   return [
     createTypedWorker({
       name: QUEUE_NAMES.channelInbound,
@@ -42,6 +46,10 @@ export function startChannelWorkers(
         appUrl: env.APP_URL,
         logger,
         telegram,
+        voice: {
+          gate: (input) => transcriptionGateFor(transcription, input),
+          transcribe: (input) => transcribe(transcription, input),
+        },
       }),
     }),
     createTypedWorker({

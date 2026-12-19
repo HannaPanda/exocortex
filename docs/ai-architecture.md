@@ -133,7 +133,10 @@ explicit list of scopes (ADR-129). Three families:
 for the provider, else the workspace's, else the deployment's; **P/shared**
 the same in the owner's personal workspace, the workspace's or the
 deployment's anywhere else; **WS** the workspace's, else the deployment's;
-**DEP** the deployment's connection (the variable its row names, as before).
+**DEP** the deployment's connection (the variable its row names, as before);
+**P/voice** the person's own connection, and the workspace's or the
+deployment's only where the workspace switched voice messages on
+(`transcriptionInferencePolicy`, ADR-136).
 
 | #   | Purpose (`INFERENCE_PURPOSES`) | Entry point                                                                                                                                         | Triggered by                                       | Principal                                                   | Key      |
 | --- | ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- | ----------------------------------------------------------- | -------- |
@@ -168,9 +171,36 @@ deployment's anywhere else; **WS** the workspace's, else the deployment's;
 | 29  | `extraction`                   | Hosted PDF reader, `processors/attachment-text.ts` (`media-factories.ts`, key resolved per call)                                                    | a person's upload or re-read                       | `system`                                                    | DEP      |
 | 30  | `decision`                     | Screening a file's text, `attachment-screening.ts` (`backgroundDecisions('decision')`)                                                              | an upload, a correction, or the screening sweep    | `system`                                                    | DEP      |
 | 31  | `embedding`                    | Index, backfill and query embeddings, `packages/database/src/semantic-search.ts`, `passage-search.ts`; API `search.service.ts`, worker `runtime.ts` | the system, or a person's search                   | `system`; one model space per index (`EmbeddingSpaceGuard`) | DEP      |
+| 32  | `transcription`                | Voice message, `apps/worker/src/transcription/transcribe.ts`; queue `transcription` (browser) and `channels/inbound-voice.ts` (Telegram)            | a person who consented (ADR-136)                   | the person                                                  | P/voice  |
 
 No model is called by entity extraction, related pages, the knowledge map's
 similarity, link titles, web search or fetch, or the model catalogue refresh.
+
+### Voice messages (issue #211, ADR-136)
+
+A voice message is speech to text and nothing else: one call to
+`ai.transcriptionModel` (default `openai/whisper-large-v3-turbo`) through
+OpenRouter's `POST /audio/transcriptions`, the bytes as `input_audio`, the
+routing `ai.providerRouting` with `ai.transcriptionProviderRouting` laid over
+it (default `data_collection: "deny"`, `zdr: true`). The engine is
+`Transcriber` in `packages/ai/src/transcription.ts` (`OpenRouterTranscriber`,
+and `MockTranscriber` for tests and the lab, which hears the words after
+`MOCK-SPEECH:` in the bytes); a local Whisper would be another implementation
+and another provider, nothing else.
+
+Before any audio is stored, fetched or sent, `loadTranscriptionGate`
+(`packages/auth/src/transcription-gate.ts`) answers three questions in order:
+`ai.enabled` and `ai.transcriptionAllowed` (the deployment's switch), the
+person's consent against the terms in force (`consentCovers`: provider,
+model, `noRetention`), and who may pay (`transcriptionInferencePolicy`: the
+person's own connection, the workspace's and the deployment's only with
+`ai.transcriptionEnabled`). The API asks it before it writes the object, the
+worker again before it reads one, Telegram before it downloads one. The
+limits are 600 s and 20 MiB, the length read from the container
+(`packages/contracts/src/audio.ts`) or, where it does not say, the declared
+one. Each call is an `ai_run` of kind `TRANSCRIPTION` without the text; the
+`transcription` row is the receipt. The browser puts the text into the
+composer; Telegram posts it as the person's message after "Verstanden: …".
 
 ### Who paid, and which providers may see what (issue #406 stage 4)
 

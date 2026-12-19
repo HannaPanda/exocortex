@@ -2948,6 +2948,10 @@
       "source": "4238ec18355e579f",
       "output": "16c1d601fc669504"
     },
+    "admin.usage.modelTable.kindTranscription": {
+      "source": "01f50135fc18e8c5",
+      "output": "45a7e7b9cb445ce8"
+    },
     "admin.usage.modelTable.median": {
       "source": "daab7c435134742a",
       "output": "daab7c435134742a"
@@ -4140,6 +4144,106 @@
       "source": "451b6754cd52b91c",
       "output": "7230bff6133d0594"
     },
+    "ai.composer.voice.cancel": {
+      "source": "1280a090493e8e62",
+      "output": "ae9e10026615c184"
+    },
+    "ai.composer.voice.dismiss": {
+      "source": "b808f6e97075772f",
+      "output": "7d9eb7acb13e2462"
+    },
+    "ai.composer.voice.done": {
+      "source": "b1f0ade5115fef3e",
+      "output": "c3b20b5de87f2d44"
+    },
+    "ai.composer.voice.errors.abandoned": {
+      "source": "95ff6772ce09347b",
+      "output": "93db8f501dc518fe"
+    },
+    "ai.composer.voice.errors.connection_refused": {
+      "source": "5fafee3defb22c58",
+      "output": "076f53e71b04cce5"
+    },
+    "ai.composer.voice.errors.consent_required": {
+      "source": "015ca0c7f26988e3",
+      "output": "b9017c9cbb2995fa"
+    },
+    "ai.composer.voice.errors.disabled": {
+      "source": "67f5f7cc48b25ceb",
+      "output": "d16805e5e5ce4d39"
+    },
+    "ai.composer.voice.errors.download_failed": {
+      "source": "95ff6772ce09347b",
+      "output": "93db8f501dc518fe"
+    },
+    "ai.composer.voice.errors.empty": {
+      "source": "d3a79d0a95e30925",
+      "output": "a1d3ae6bba531455"
+    },
+    "ai.composer.voice.errors.key_unreadable": {
+      "source": "80ec1e6cedd40ce9",
+      "output": "c05425725d498847"
+    },
+    "ai.composer.voice.errors.microphone_denied": {
+      "source": "55416b677f9b8229",
+      "output": "7665734015329cd9"
+    },
+    "ai.composer.voice.errors.microphone_missing": {
+      "source": "c0adb9f1e984cf6d",
+      "output": "fc89ddd285bb7b40"
+    },
+    "ai.composer.voice.errors.provider_failed": {
+      "source": "d0a83bef2afe7118",
+      "output": "b1ad1691b20a0d57"
+    },
+    "ai.composer.voice.errors.recorder_unsupported": {
+      "source": "75c0d7c2f2cc8e90",
+      "output": "e7d07481bd499beb"
+    },
+    "ai.composer.voice.errors.request_failed": {
+      "source": "ec2ee59e938f6773",
+      "output": "22484edb22c402ae"
+    },
+    "ai.composer.voice.errors.timed_out": {
+      "source": "126460692ee04d1a",
+      "output": "25f210dac023292d"
+    },
+    "ai.composer.voice.errors.too_large": {
+      "source": "883e50a31b1a8f4a",
+      "output": "979729ed0ac44a1f"
+    },
+    "ai.composer.voice.errors.too_long": {
+      "source": "efa84e0ce4fb5376",
+      "output": "e2b32008f0bc8d07"
+    },
+    "ai.composer.voice.errors.unavailable": {
+      "source": "718be54c1fa01227",
+      "output": "9d7cda002e773609"
+    },
+    "ai.composer.voice.errors.unsupported_format": {
+      "source": "3cb210615ee3b71c",
+      "output": "05312f1125368de8"
+    },
+    "ai.composer.voice.record": {
+      "source": "abeb5e5ce0c5ee0d",
+      "output": "dbb8dce1e037ab40"
+    },
+    "ai.composer.voice.recordHint": {
+      "source": "7644b0a09a3749ec",
+      "output": "77d200b34f884467"
+    },
+    "ai.composer.voice.recordingAnnounce": {
+      "source": "64e7c5d9da40b5e8",
+      "output": "966555e3168cecb3"
+    },
+    "ai.composer.voice.recordingGroup": {
+      "source": "fbd4a1803a5b89ad",
+      "output": "e5d347ab89f57b07"
+    },
+    "ai.composer.voice.transcribing": {
+      "source": "81c8fda23f7f2566",
+      "output": "30f0a33629df56bc"
+    },
     "ai.context.costChars": {
       "source": "9b7365f0cbef49af",
       "output": "822e86845d02cb06"
@@ -5295,6 +5399,50 @@
     "ai.transcript.unavailableTitle": {
       "source": "eaa10a795753d17d",
       "output": "a45aae80dcc1570c"
+    },
+    "ai.voiceConsent.cancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "19766ed6ccb2f4a3"
+    },
+    "ai.voiceConsent.changed": {
+      "source": "df26d076b19d9c5d",
+      "output": "d59c6dcf07194575"
+    },
+    "ai.voiceConsent.deleted": {
+      "source": "6aaa782b5b107f88",
+      "output": "efac832cbee97911"
+    },
+    "ai.voiceConsent.grant": {
+      "source": "e3f9e858313a53a3",
+      "output": "1976b353d6f71043"
+    },
+    "ai.voiceConsent.intro": {
+      "source": "0580ad46d9ecb89a",
+      "output": "8a7d10a233982d5e"
+    },
+    "ai.voiceConsent.noRetention": {
+      "source": "b9c9172f461c77e1",
+      "output": "edf0376ba6470ddd"
+    },
+    "ai.voiceConsent.renew": {
+      "source": "5e0fe956de7c80eb",
+      "output": "b3bbfebd84f9327c"
+    },
+    "ai.voiceConsent.retentionNotPromised": {
+      "source": "2145c38dfd51735d",
+      "output": "35acb909d2c1e3fc"
+    },
+    "ai.voiceConsent.text": {
+      "source": "115c18d9bd11d087",
+      "output": "d0deec0f69190d06"
+    },
+    "ai.voiceConsent.title": {
+      "source": "4b2c61e29f721a24",
+      "output": "a5ec7945d4705c6d"
+    },
+    "ai.voiceConsent.where": {
+      "source": "0644782b9b664e4c",
+      "output": "53d507c8e1129dd9"
     },
     "attention.changeset.applied": {
       "source": "1b8fa340d81315dd",
@@ -7097,8 +7245,8 @@
       "output": "174e098b1ec38b82"
     },
     "channels.telegram.help": {
-      "source": "3207e303af7030d7",
-      "output": "597c5e8c4d5225ab"
+      "source": "ac71130e329d649c",
+      "output": "21f5574b85bc9b26"
     },
     "channels.telegram.linked": {
       "source": "35feb9e3b042bf97",
@@ -7200,9 +7348,45 @@
       "source": "b19b4e448a5c0227",
       "output": "50b47eb862cb6224"
     },
-    "channels.telegram.voiceSoon": {
-      "source": "9ec073a930476ebf",
-      "output": "d7726f812fb0a33e"
+    "channels.telegram.voice.connectionRefused": {
+      "source": "42ba8e65b32a888a",
+      "output": "082529efdca52bad"
+    },
+    "channels.telegram.voice.consentRequired": {
+      "source": "fbb58a5defbaf68d",
+      "output": "767336bb8e0ccb26"
+    },
+    "channels.telegram.voice.disabled": {
+      "source": "bc8d4a1c2196e0ae",
+      "output": "e2c80d3d82bcd982"
+    },
+    "channels.telegram.voice.empty": {
+      "source": "a76b58fe8b40c383",
+      "output": "8a585ef94ec0f1a4"
+    },
+    "channels.telegram.voice.failed": {
+      "source": "aa1878eb9a57f87b",
+      "output": "7c583d8f71b81664"
+    },
+    "channels.telegram.voice.heard": {
+      "source": "8553daa9f6dd88d0",
+      "output": "e1ad77a517d5443b"
+    },
+    "channels.telegram.voice.tooLarge": {
+      "source": "e30be4a33637fcfd",
+      "output": "111256b9a01b5c3f"
+    },
+    "channels.telegram.voice.tooLong": {
+      "source": "a3a08a7ec0d3473f",
+      "output": "b586cb40b80f13c8"
+    },
+    "channels.telegram.voice.unavailable": {
+      "source": "2f9feb390689148d",
+      "output": "937235d3eb8f761b"
+    },
+    "channels.telegram.voice.unsupported": {
+      "source": "cba62e10db0f0054",
+      "output": "18358889e3b8198b"
     },
     "commands.clear.done": {
       "source": "b0757bcf575b14f1",
@@ -14836,6 +15020,18 @@
       "source": "7e127ee8d3c457ac",
       "output": "e68779b34beb2220"
     },
+    "errors.codes.transcription_consent_browser_only": {
+      "source": "6f292d22f1092564",
+      "output": "c456094acd6cc8a9"
+    },
+    "errors.codes.transcription_from_run": {
+      "source": "cc3dac90fe480465",
+      "output": "30be910af60d3325"
+    },
+    "errors.codes.transcription_terms_changed": {
+      "source": "a43888f0e6cfbb50",
+      "output": "323f5f7f9672561f"
+    },
     "errors.codes.unauthenticated": {
       "source": "9fab7b4be1b1f17f",
       "output": "cc8da3727eb3e890"
@@ -20320,6 +20516,34 @@
       "source": "b6e80d74cc3cd0d4",
       "output": "74767ccc6e68739b"
     },
+    "features.sprachnachrichten.details.p1": {
+      "source": "54ec6c6ad13fec5c",
+      "output": "52e0cc445496d61d"
+    },
+    "features.sprachnachrichten.details.p2": {
+      "source": "23d30f7f33918335",
+      "output": "c7c912210b6441ed"
+    },
+    "features.sprachnachrichten.details.p3": {
+      "source": "6903379c0af3a96f",
+      "output": "3e159694924a479e"
+    },
+    "features.sprachnachrichten.details.p4": {
+      "source": "5e46e39a62e232c2",
+      "output": "7a59c0e3ece6db48"
+    },
+    "features.sprachnachrichten.summary": {
+      "source": "ad266aa8211cd456",
+      "output": "4250a0021eeda095"
+    },
+    "features.sprachnachrichten.title": {
+      "source": "28ad3ec81431e544",
+      "output": "d570cece5d006574"
+    },
+    "features.sprachnachrichten.where": {
+      "source": "bae0f8e70d62d50c",
+      "output": "8f62e5ec7af737d0"
+    },
     "features.startseite-anpassen.details.p1": {
       "source": "19d7f38d9ef74347",
       "output": "277f72dd9ad7af16"
@@ -20537,8 +20761,8 @@
       "output": "b25e861554564671"
     },
     "features.telegram-chat.details.p4": {
-      "source": "731a382c668e4f9a",
-      "output": "71466a4f4cc40116"
+      "source": "0ce3d909d6ff12a1",
+      "output": "85f1f8240dd05c81"
     },
     "features.telegram-chat.details.p5": {
       "source": "f20c166e94ac3107",
@@ -25296,6 +25520,50 @@
       "source": "512023634b24f5ae",
       "output": "85f913b04f30b4d1"
     },
+    "settings.chat.voice.consentOutdated": {
+      "source": "a7d556ad5c380e64",
+      "output": "58da1b2913263fa2"
+    },
+    "settings.chat.voice.consentSince": {
+      "source": "83614d043e276f1c",
+      "output": "9a3932cab381ab3b"
+    },
+    "settings.chat.voice.grant": {
+      "source": "e3f9e858313a53a3",
+      "output": "c0fde1ef494df250"
+    },
+    "settings.chat.voice.heading": {
+      "source": "01f50135fc18e8c5",
+      "output": "45a7e7b9cb445ce8"
+    },
+    "settings.chat.voice.intro": {
+      "source": "ba1e8e6f7e66495d",
+      "output": "fe5029bdc596f5fe"
+    },
+    "settings.chat.voice.loadError": {
+      "source": "8ee9c1a53e2af5ac",
+      "output": "09e31c6b34bd2fb4"
+    },
+    "settings.chat.voice.loading": {
+      "source": "485a6c205c95db6b",
+      "output": "da96534d04bc730a"
+    },
+    "settings.chat.voice.noConsent": {
+      "source": "5286817a84337461",
+      "output": "c5b14af631809808"
+    },
+    "settings.chat.voice.offHere": {
+      "source": "fbb4d84eb1472ee9",
+      "output": "d16805e5e5ce4d39"
+    },
+    "settings.chat.voice.revoke": {
+      "source": "c5bda0fdeab868ec",
+      "output": "12ab34770438a957"
+    },
+    "settings.chat.voice.workspaceHint": {
+      "source": "54dfaaf7efb79e52",
+      "output": "023c52d0919e0e49"
+    },
     "settings.credentials.deploymentKey": {
       "source": "275ebb45cfb973d2",
       "output": "11c47f5a4736c5c0"
@@ -26659,6 +26927,38 @@
     "settings.keys.ai.toolsEnabled.label": {
       "source": "9e56ad9e64f7db97",
       "output": "5b7f1367b9ff398d"
+    },
+    "settings.keys.ai.transcriptionAllowed.help": {
+      "source": "26395efb0716fa16",
+      "output": "8f532d0ca8d62d81"
+    },
+    "settings.keys.ai.transcriptionAllowed.label": {
+      "source": "d64cbb84c7780b29",
+      "output": "2a9555d5e6cf81c5"
+    },
+    "settings.keys.ai.transcriptionEnabled.help": {
+      "source": "e242b68303e99638",
+      "output": "f1e5d8f5d79aa203"
+    },
+    "settings.keys.ai.transcriptionEnabled.label": {
+      "source": "f3b9693ec8a5a9fd",
+      "output": "847d0ef09f702748"
+    },
+    "settings.keys.ai.transcriptionModel.help": {
+      "source": "9b88fa166aed8c36",
+      "output": "f6f4f2dfcf893bb4"
+    },
+    "settings.keys.ai.transcriptionModel.label": {
+      "source": "f6ab3bae1f63d7a5",
+      "output": "c2adfc0cb5b4b6ee"
+    },
+    "settings.keys.ai.transcriptionProviderRouting.help": {
+      "source": "ae861cb505ffc449",
+      "output": "8f592f8af00f0de9"
+    },
+    "settings.keys.ai.transcriptionProviderRouting.label": {
+      "source": "b778a3264ac85baa",
+      "output": "88b0b0f1b4f61d72"
     },
     "settings.keys.ai.untrustedContentPolicy.help": {
       "source": "0f41644dea71dd10",
@@ -30621,8 +30921,8 @@
       "output": "9bcb1c92bdaae6e3"
     },
     "shell.paletteCommands.settingsSections.chat.keywords": {
-      "source": "b8a7fd86ac6a7467",
-      "output": "b509b8a6fdc898dc"
+      "source": "1e4d7a6dfde61767",
+      "output": "a3215a78dbbd4b53"
     },
     "shell.paletteCommands.settingsSections.chat.label": {
       "source": "a705ceb71c57116b",
@@ -30843,6 +31143,18 @@
     "shell.paletteCommands.undoLastRunKeywords": {
       "source": "5ab9ce7571d4746a",
       "output": "0767db57235ae082"
+    },
+    "shell.paletteCommands.voice.hint": {
+      "source": "a705ceb71c57116b",
+      "output": "329af0537869e4c4"
+    },
+    "shell.paletteCommands.voice.keywords": {
+      "source": "cb078a40e42efb88",
+      "output": "6f6932bfcbe06839"
+    },
+    "shell.paletteCommands.voice.label": {
+      "source": "6ae4ab35653c433b",
+      "output": "afae6d66a0c19981"
     },
     "shell.paletteCommands.workspace.menu": {
       "source": "763a7af6a594ad29",
@@ -37122,6 +37434,10 @@
       "source": "4238ec18355e579f",
       "output": "70cf296fe178d5d4"
     },
+    "admin.usage.modelTable.kindTranscription": {
+      "source": "01f50135fc18e8c5",
+      "output": "2492e40da3ba96ae"
+    },
     "admin.usage.modelTable.median": {
       "source": "daab7c435134742a",
       "output": "2b30d652958a5480"
@@ -38314,6 +38630,106 @@
       "source": "451b6754cd52b91c",
       "output": "a60088b6c2051766"
     },
+    "ai.composer.voice.cancel": {
+      "source": "1280a090493e8e62",
+      "output": "f70bc5fd789ffa8e"
+    },
+    "ai.composer.voice.dismiss": {
+      "source": "b808f6e97075772f",
+      "output": "aeccae342e4bd0a7"
+    },
+    "ai.composer.voice.done": {
+      "source": "b1f0ade5115fef3e",
+      "output": "70c5430edb55c6c2"
+    },
+    "ai.composer.voice.errors.abandoned": {
+      "source": "95ff6772ce09347b",
+      "output": "6de77703bf21395c"
+    },
+    "ai.composer.voice.errors.connection_refused": {
+      "source": "5fafee3defb22c58",
+      "output": "96bd1c15b16b7881"
+    },
+    "ai.composer.voice.errors.consent_required": {
+      "source": "015ca0c7f26988e3",
+      "output": "24ae379a7aa00362"
+    },
+    "ai.composer.voice.errors.disabled": {
+      "source": "67f5f7cc48b25ceb",
+      "output": "336105532fdd210e"
+    },
+    "ai.composer.voice.errors.download_failed": {
+      "source": "95ff6772ce09347b",
+      "output": "6de77703bf21395c"
+    },
+    "ai.composer.voice.errors.empty": {
+      "source": "d3a79d0a95e30925",
+      "output": "bd41210ed546a54d"
+    },
+    "ai.composer.voice.errors.key_unreadable": {
+      "source": "80ec1e6cedd40ce9",
+      "output": "9750766317d74966"
+    },
+    "ai.composer.voice.errors.microphone_denied": {
+      "source": "55416b677f9b8229",
+      "output": "967b06cdf8022c93"
+    },
+    "ai.composer.voice.errors.microphone_missing": {
+      "source": "c0adb9f1e984cf6d",
+      "output": "9a9e6f35226ab3f2"
+    },
+    "ai.composer.voice.errors.provider_failed": {
+      "source": "d0a83bef2afe7118",
+      "output": "1e55f93d9e1072dd"
+    },
+    "ai.composer.voice.errors.recorder_unsupported": {
+      "source": "75c0d7c2f2cc8e90",
+      "output": "669edb07cbc0066e"
+    },
+    "ai.composer.voice.errors.request_failed": {
+      "source": "ec2ee59e938f6773",
+      "output": "8a013f551135ee3b"
+    },
+    "ai.composer.voice.errors.timed_out": {
+      "source": "126460692ee04d1a",
+      "output": "eccedaa1a688d234"
+    },
+    "ai.composer.voice.errors.too_large": {
+      "source": "883e50a31b1a8f4a",
+      "output": "6a74996905252eaa"
+    },
+    "ai.composer.voice.errors.too_long": {
+      "source": "efa84e0ce4fb5376",
+      "output": "543f7e6abfe3be00"
+    },
+    "ai.composer.voice.errors.unavailable": {
+      "source": "718be54c1fa01227",
+      "output": "593dd82c646a8398"
+    },
+    "ai.composer.voice.errors.unsupported_format": {
+      "source": "3cb210615ee3b71c",
+      "output": "51f1de4c13dc6c57"
+    },
+    "ai.composer.voice.record": {
+      "source": "abeb5e5ce0c5ee0d",
+      "output": "c14c5dea84b85fbc"
+    },
+    "ai.composer.voice.recordHint": {
+      "source": "7644b0a09a3749ec",
+      "output": "b4a5203c4f995a59"
+    },
+    "ai.composer.voice.recordingAnnounce": {
+      "source": "64e7c5d9da40b5e8",
+      "output": "69a8f4eab2d9904d"
+    },
+    "ai.composer.voice.recordingGroup": {
+      "source": "fbd4a1803a5b89ad",
+      "output": "afe302848757da0b"
+    },
+    "ai.composer.voice.transcribing": {
+      "source": "81c8fda23f7f2566",
+      "output": "e4c2e993c1c153fe"
+    },
     "ai.context.costChars": {
       "source": "9b7365f0cbef49af",
       "output": "492291acca6795c8"
@@ -39469,6 +39885,50 @@
     "ai.transcript.unavailableTitle": {
       "source": "eaa10a795753d17d",
       "output": "7f66f12857d0330b"
+    },
+    "ai.voiceConsent.cancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "bb9dbb406dcbd524"
+    },
+    "ai.voiceConsent.changed": {
+      "source": "df26d076b19d9c5d",
+      "output": "34bd5b42ec3e3aab"
+    },
+    "ai.voiceConsent.deleted": {
+      "source": "6aaa782b5b107f88",
+      "output": "613252c2f042932a"
+    },
+    "ai.voiceConsent.grant": {
+      "source": "e3f9e858313a53a3",
+      "output": "640d6761c178f2ad"
+    },
+    "ai.voiceConsent.intro": {
+      "source": "0580ad46d9ecb89a",
+      "output": "282a3b8caa87325c"
+    },
+    "ai.voiceConsent.noRetention": {
+      "source": "b9c9172f461c77e1",
+      "output": "926936a413f949bd"
+    },
+    "ai.voiceConsent.renew": {
+      "source": "5e0fe956de7c80eb",
+      "output": "4e653a3cc6d47615"
+    },
+    "ai.voiceConsent.retentionNotPromised": {
+      "source": "2145c38dfd51735d",
+      "output": "7bb806b092402550"
+    },
+    "ai.voiceConsent.text": {
+      "source": "115c18d9bd11d087",
+      "output": "87c169c5f9c2e23b"
+    },
+    "ai.voiceConsent.title": {
+      "source": "4b2c61e29f721a24",
+      "output": "91d0aebcd75b3110"
+    },
+    "ai.voiceConsent.where": {
+      "source": "0644782b9b664e4c",
+      "output": "8d727b6c4a670d34"
     },
     "attention.changeset.applied": {
       "source": "1b8fa340d81315dd",
@@ -41271,8 +41731,8 @@
       "output": "8a954fc552dc9fba"
     },
     "channels.telegram.help": {
-      "source": "3207e303af7030d7",
-      "output": "e7b9e608bd4bb740"
+      "source": "ac71130e329d649c",
+      "output": "2b0a3fa64bc1a10e"
     },
     "channels.telegram.linked": {
       "source": "35feb9e3b042bf97",
@@ -41374,9 +41834,45 @@
       "source": "b19b4e448a5c0227",
       "output": "086a4b8d410d3248"
     },
-    "channels.telegram.voiceSoon": {
-      "source": "9ec073a930476ebf",
-      "output": "1c31c8797076ad09"
+    "channels.telegram.voice.connectionRefused": {
+      "source": "42ba8e65b32a888a",
+      "output": "70159ee15a0c4f0f"
+    },
+    "channels.telegram.voice.consentRequired": {
+      "source": "fbb58a5defbaf68d",
+      "output": "50eba77f91063984"
+    },
+    "channels.telegram.voice.disabled": {
+      "source": "bc8d4a1c2196e0ae",
+      "output": "bb245628ff3c313a"
+    },
+    "channels.telegram.voice.empty": {
+      "source": "a76b58fe8b40c383",
+      "output": "c73f48d60567300f"
+    },
+    "channels.telegram.voice.failed": {
+      "source": "aa1878eb9a57f87b",
+      "output": "05d8f35ca34839f1"
+    },
+    "channels.telegram.voice.heard": {
+      "source": "8553daa9f6dd88d0",
+      "output": "6a32216dc75550ed"
+    },
+    "channels.telegram.voice.tooLarge": {
+      "source": "e30be4a33637fcfd",
+      "output": "2a36bfd2bc6ca3e4"
+    },
+    "channels.telegram.voice.tooLong": {
+      "source": "a3a08a7ec0d3473f",
+      "output": "db91fb66f58f2a99"
+    },
+    "channels.telegram.voice.unavailable": {
+      "source": "2f9feb390689148d",
+      "output": "fe0d8cf6cb2a3b36"
+    },
+    "channels.telegram.voice.unsupported": {
+      "source": "cba62e10db0f0054",
+      "output": "df1429136fd82c64"
     },
     "commands.clear.done": {
       "source": "b0757bcf575b14f1",
@@ -49010,6 +49506,18 @@
       "source": "7e127ee8d3c457ac",
       "output": "2749bcbff332f390"
     },
+    "errors.codes.transcription_consent_browser_only": {
+      "source": "6f292d22f1092564",
+      "output": "24058c5ac0346e9b"
+    },
+    "errors.codes.transcription_from_run": {
+      "source": "cc3dac90fe480465",
+      "output": "8d39794f3d314a2e"
+    },
+    "errors.codes.transcription_terms_changed": {
+      "source": "a43888f0e6cfbb50",
+      "output": "65cff2c6374d8999"
+    },
     "errors.codes.unauthenticated": {
       "source": "9fab7b4be1b1f17f",
       "output": "508448c15ea1e469"
@@ -54494,6 +55002,34 @@
       "source": "b6e80d74cc3cd0d4",
       "output": "c1cceee4f5040f33"
     },
+    "features.sprachnachrichten.details.p1": {
+      "source": "54ec6c6ad13fec5c",
+      "output": "5fdeac8adbf4f8b7"
+    },
+    "features.sprachnachrichten.details.p2": {
+      "source": "23d30f7f33918335",
+      "output": "761d27f1655645f7"
+    },
+    "features.sprachnachrichten.details.p3": {
+      "source": "6903379c0af3a96f",
+      "output": "2da9d6728be7d6e5"
+    },
+    "features.sprachnachrichten.details.p4": {
+      "source": "5e46e39a62e232c2",
+      "output": "ea512feea924d2c2"
+    },
+    "features.sprachnachrichten.summary": {
+      "source": "ad266aa8211cd456",
+      "output": "0270bf7280e44358"
+    },
+    "features.sprachnachrichten.title": {
+      "source": "28ad3ec81431e544",
+      "output": "eb49513660325fa5"
+    },
+    "features.sprachnachrichten.where": {
+      "source": "bae0f8e70d62d50c",
+      "output": "5823936ab7c95f3c"
+    },
     "features.startseite-anpassen.details.p1": {
       "source": "19d7f38d9ef74347",
       "output": "1d0880925b9e7ce0"
@@ -54711,8 +55247,8 @@
       "output": "9f38edea36a31323"
     },
     "features.telegram-chat.details.p4": {
-      "source": "731a382c668e4f9a",
-      "output": "dc560aa2efaa9a3f"
+      "source": "0ce3d909d6ff12a1",
+      "output": "f029db0810d16ffa"
     },
     "features.telegram-chat.details.p5": {
       "source": "f20c166e94ac3107",
@@ -59470,6 +60006,50 @@
       "source": "512023634b24f5ae",
       "output": "a86914c5c74667f2"
     },
+    "settings.chat.voice.consentOutdated": {
+      "source": "a7d556ad5c380e64",
+      "output": "12d18e04a24a156f"
+    },
+    "settings.chat.voice.consentSince": {
+      "source": "83614d043e276f1c",
+      "output": "6916962533ab3404"
+    },
+    "settings.chat.voice.grant": {
+      "source": "e3f9e858313a53a3",
+      "output": "a21de1f0ac800308"
+    },
+    "settings.chat.voice.heading": {
+      "source": "01f50135fc18e8c5",
+      "output": "2492e40da3ba96ae"
+    },
+    "settings.chat.voice.intro": {
+      "source": "ba1e8e6f7e66495d",
+      "output": "b44795d0c64147c6"
+    },
+    "settings.chat.voice.loadError": {
+      "source": "8ee9c1a53e2af5ac",
+      "output": "87cf9c729296f9b1"
+    },
+    "settings.chat.voice.loading": {
+      "source": "485a6c205c95db6b",
+      "output": "aebff4feb475e3a6"
+    },
+    "settings.chat.voice.noConsent": {
+      "source": "5286817a84337461",
+      "output": "beb56c82742bfe64"
+    },
+    "settings.chat.voice.offHere": {
+      "source": "fbb4d84eb1472ee9",
+      "output": "336105532fdd210e"
+    },
+    "settings.chat.voice.revoke": {
+      "source": "c5bda0fdeab868ec",
+      "output": "4e47ee02ae0abd16"
+    },
+    "settings.chat.voice.workspaceHint": {
+      "source": "54dfaaf7efb79e52",
+      "output": "48d2d89ba84c5dbe"
+    },
     "settings.credentials.deploymentKey": {
       "source": "275ebb45cfb973d2",
       "output": "146f7503512795d2"
@@ -60833,6 +61413,38 @@
     "settings.keys.ai.toolsEnabled.label": {
       "source": "9e56ad9e64f7db97",
       "output": "d7eb7ec09ba3440e"
+    },
+    "settings.keys.ai.transcriptionAllowed.help": {
+      "source": "26395efb0716fa16",
+      "output": "51ca1096229b470b"
+    },
+    "settings.keys.ai.transcriptionAllowed.label": {
+      "source": "d64cbb84c7780b29",
+      "output": "3423cf5979de6f94"
+    },
+    "settings.keys.ai.transcriptionEnabled.help": {
+      "source": "e242b68303e99638",
+      "output": "a7e46f0ad85d97d3"
+    },
+    "settings.keys.ai.transcriptionEnabled.label": {
+      "source": "f3b9693ec8a5a9fd",
+      "output": "1e55d3fb51f08dbd"
+    },
+    "settings.keys.ai.transcriptionModel.help": {
+      "source": "9b88fa166aed8c36",
+      "output": "1a3876f2bcefeb7f"
+    },
+    "settings.keys.ai.transcriptionModel.label": {
+      "source": "f6ab3bae1f63d7a5",
+      "output": "ff791df537acf731"
+    },
+    "settings.keys.ai.transcriptionProviderRouting.help": {
+      "source": "ae861cb505ffc449",
+      "output": "61b59fb3d7cd12c4"
+    },
+    "settings.keys.ai.transcriptionProviderRouting.label": {
+      "source": "b778a3264ac85baa",
+      "output": "20239a6b67a99f1a"
     },
     "settings.keys.ai.untrustedContentPolicy.help": {
       "source": "0f41644dea71dd10",
@@ -64795,8 +65407,8 @@
       "output": "edbdcbeb1c59d528"
     },
     "shell.paletteCommands.settingsSections.chat.keywords": {
-      "source": "b8a7fd86ac6a7467",
-      "output": "a96c36cf8814be51"
+      "source": "1e4d7a6dfde61767",
+      "output": "d91a76c7348aae84"
     },
     "shell.paletteCommands.settingsSections.chat.label": {
       "source": "a705ceb71c57116b",
@@ -65017,6 +65629,18 @@
     "shell.paletteCommands.undoLastRunKeywords": {
       "source": "5ab9ce7571d4746a",
       "output": "50db0578beab1cb7"
+    },
+    "shell.paletteCommands.voice.hint": {
+      "source": "a705ceb71c57116b",
+      "output": "2e853ca697625e18"
+    },
+    "shell.paletteCommands.voice.keywords": {
+      "source": "cb078a40e42efb88",
+      "output": "2270b36ddcdfab4b"
+    },
+    "shell.paletteCommands.voice.label": {
+      "source": "6ae4ab35653c433b",
+      "output": "7254fb529122a6e2"
     },
     "shell.paletteCommands.workspace.menu": {
       "source": "763a7af6a594ad29",
@@ -71296,6 +71920,10 @@
       "source": "4238ec18355e579f",
       "output": "16c1d601fc669504"
     },
+    "admin.usage.modelTable.kindTranscription": {
+      "source": "01f50135fc18e8c5",
+      "output": "b7933d171b9fd94b"
+    },
     "admin.usage.modelTable.median": {
       "source": "daab7c435134742a",
       "output": "958eccb4b081256c"
@@ -72488,6 +73116,106 @@
       "source": "451b6754cd52b91c",
       "output": "a889cd5de2091d22"
     },
+    "ai.composer.voice.cancel": {
+      "source": "1280a090493e8e62",
+      "output": "a5d95f2dd7ffb63d"
+    },
+    "ai.composer.voice.dismiss": {
+      "source": "b808f6e97075772f",
+      "output": "711e5f2e198df1b6"
+    },
+    "ai.composer.voice.done": {
+      "source": "b1f0ade5115fef3e",
+      "output": "e9fbf629cfbdaa58"
+    },
+    "ai.composer.voice.errors.abandoned": {
+      "source": "95ff6772ce09347b",
+      "output": "1c67ec5123807967"
+    },
+    "ai.composer.voice.errors.connection_refused": {
+      "source": "5fafee3defb22c58",
+      "output": "1e892f7127424064"
+    },
+    "ai.composer.voice.errors.consent_required": {
+      "source": "015ca0c7f26988e3",
+      "output": "9c90f262ab76b17d"
+    },
+    "ai.composer.voice.errors.disabled": {
+      "source": "67f5f7cc48b25ceb",
+      "output": "825260fdf3fdad9e"
+    },
+    "ai.composer.voice.errors.download_failed": {
+      "source": "95ff6772ce09347b",
+      "output": "1c67ec5123807967"
+    },
+    "ai.composer.voice.errors.empty": {
+      "source": "d3a79d0a95e30925",
+      "output": "759ecf7d92a1148e"
+    },
+    "ai.composer.voice.errors.key_unreadable": {
+      "source": "80ec1e6cedd40ce9",
+      "output": "73c7a3e2b13046b9"
+    },
+    "ai.composer.voice.errors.microphone_denied": {
+      "source": "55416b677f9b8229",
+      "output": "a7726bebdeff2bc3"
+    },
+    "ai.composer.voice.errors.microphone_missing": {
+      "source": "c0adb9f1e984cf6d",
+      "output": "4dfee30185eeee2f"
+    },
+    "ai.composer.voice.errors.provider_failed": {
+      "source": "d0a83bef2afe7118",
+      "output": "5089d1ddfccdab98"
+    },
+    "ai.composer.voice.errors.recorder_unsupported": {
+      "source": "75c0d7c2f2cc8e90",
+      "output": "8211f1c6c35370f7"
+    },
+    "ai.composer.voice.errors.request_failed": {
+      "source": "ec2ee59e938f6773",
+      "output": "d9b51afdd3982434"
+    },
+    "ai.composer.voice.errors.timed_out": {
+      "source": "126460692ee04d1a",
+      "output": "8f6856e6b23e9460"
+    },
+    "ai.composer.voice.errors.too_large": {
+      "source": "883e50a31b1a8f4a",
+      "output": "fe0a0b6b4af8b4a2"
+    },
+    "ai.composer.voice.errors.too_long": {
+      "source": "efa84e0ce4fb5376",
+      "output": "825cf1797c9c05b8"
+    },
+    "ai.composer.voice.errors.unavailable": {
+      "source": "718be54c1fa01227",
+      "output": "4c8161d44312c436"
+    },
+    "ai.composer.voice.errors.unsupported_format": {
+      "source": "3cb210615ee3b71c",
+      "output": "e6a976bea938a7da"
+    },
+    "ai.composer.voice.record": {
+      "source": "abeb5e5ce0c5ee0d",
+      "output": "76b78a23bb1a45a6"
+    },
+    "ai.composer.voice.recordHint": {
+      "source": "7644b0a09a3749ec",
+      "output": "2fd8d5ab9e0bfce9"
+    },
+    "ai.composer.voice.recordingAnnounce": {
+      "source": "64e7c5d9da40b5e8",
+      "output": "1b0c8c2fc69ea1ca"
+    },
+    "ai.composer.voice.recordingGroup": {
+      "source": "fbd4a1803a5b89ad",
+      "output": "d46273338d289454"
+    },
+    "ai.composer.voice.transcribing": {
+      "source": "81c8fda23f7f2566",
+      "output": "93ef3ed6f05f7dbe"
+    },
     "ai.context.costChars": {
       "source": "9b7365f0cbef49af",
       "output": "18da81af7644301f"
@@ -73643,6 +74371,50 @@
     "ai.transcript.unavailableTitle": {
       "source": "eaa10a795753d17d",
       "output": "6f265e4bb8c0b313"
+    },
+    "ai.voiceConsent.cancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "46ad3916f6a09798"
+    },
+    "ai.voiceConsent.changed": {
+      "source": "df26d076b19d9c5d",
+      "output": "ccf1ba02147769e0"
+    },
+    "ai.voiceConsent.deleted": {
+      "source": "6aaa782b5b107f88",
+      "output": "d8543ffa4ee2733f"
+    },
+    "ai.voiceConsent.grant": {
+      "source": "e3f9e858313a53a3",
+      "output": "8393b7bd1e85c13e"
+    },
+    "ai.voiceConsent.intro": {
+      "source": "0580ad46d9ecb89a",
+      "output": "1caa93e17fad70c5"
+    },
+    "ai.voiceConsent.noRetention": {
+      "source": "b9c9172f461c77e1",
+      "output": "741b7b0038087436"
+    },
+    "ai.voiceConsent.renew": {
+      "source": "5e0fe956de7c80eb",
+      "output": "4dd2c50cac0c7a8e"
+    },
+    "ai.voiceConsent.retentionNotPromised": {
+      "source": "2145c38dfd51735d",
+      "output": "ddbbd5378a8c47f9"
+    },
+    "ai.voiceConsent.text": {
+      "source": "115c18d9bd11d087",
+      "output": "098634e463528802"
+    },
+    "ai.voiceConsent.title": {
+      "source": "4b2c61e29f721a24",
+      "output": "494f93d7527aff4e"
+    },
+    "ai.voiceConsent.where": {
+      "source": "0644782b9b664e4c",
+      "output": "79b1de3f65026c91"
     },
     "attention.changeset.applied": {
       "source": "1b8fa340d81315dd",
@@ -75445,8 +76217,8 @@
       "output": "e3effdc8805cc581"
     },
     "channels.telegram.help": {
-      "source": "3207e303af7030d7",
-      "output": "beeede9d148a1788"
+      "source": "ac71130e329d649c",
+      "output": "2950d5e2e834f5ce"
     },
     "channels.telegram.linked": {
       "source": "35feb9e3b042bf97",
@@ -75548,9 +76320,45 @@
       "source": "b19b4e448a5c0227",
       "output": "e8652d9d4e7d41e3"
     },
-    "channels.telegram.voiceSoon": {
-      "source": "9ec073a930476ebf",
-      "output": "df7392cb330a4dd5"
+    "channels.telegram.voice.connectionRefused": {
+      "source": "42ba8e65b32a888a",
+      "output": "dac1ad359c0af62f"
+    },
+    "channels.telegram.voice.consentRequired": {
+      "source": "fbb58a5defbaf68d",
+      "output": "bb61bc39ebb0da55"
+    },
+    "channels.telegram.voice.disabled": {
+      "source": "bc8d4a1c2196e0ae",
+      "output": "7d0eb4c672230ef0"
+    },
+    "channels.telegram.voice.empty": {
+      "source": "a76b58fe8b40c383",
+      "output": "399f42663e0638d6"
+    },
+    "channels.telegram.voice.failed": {
+      "source": "aa1878eb9a57f87b",
+      "output": "fec51caff5ace1de"
+    },
+    "channels.telegram.voice.heard": {
+      "source": "8553daa9f6dd88d0",
+      "output": "d30abbd876db73ef"
+    },
+    "channels.telegram.voice.tooLarge": {
+      "source": "e30be4a33637fcfd",
+      "output": "b41db34f87e80f08"
+    },
+    "channels.telegram.voice.tooLong": {
+      "source": "a3a08a7ec0d3473f",
+      "output": "dbf5cf0f05ba5a71"
+    },
+    "channels.telegram.voice.unavailable": {
+      "source": "2f9feb390689148d",
+      "output": "c754897c781e116f"
+    },
+    "channels.telegram.voice.unsupported": {
+      "source": "cba62e10db0f0054",
+      "output": "ec84e2342f28a93c"
     },
     "commands.clear.done": {
       "source": "b0757bcf575b14f1",
@@ -83184,6 +83992,18 @@
       "source": "7e127ee8d3c457ac",
       "output": "296a7e6aacfcabb7"
     },
+    "errors.codes.transcription_consent_browser_only": {
+      "source": "6f292d22f1092564",
+      "output": "5643d56372f43a92"
+    },
+    "errors.codes.transcription_from_run": {
+      "source": "cc3dac90fe480465",
+      "output": "b1f9f31fd7d4e64b"
+    },
+    "errors.codes.transcription_terms_changed": {
+      "source": "a43888f0e6cfbb50",
+      "output": "d935e0701bfc46ee"
+    },
     "errors.codes.unauthenticated": {
       "source": "9fab7b4be1b1f17f",
       "output": "ca8092faf396adc7"
@@ -88668,6 +89488,34 @@
       "source": "b6e80d74cc3cd0d4",
       "output": "2b49deef7bf02408"
     },
+    "features.sprachnachrichten.details.p1": {
+      "source": "54ec6c6ad13fec5c",
+      "output": "9343ec1f57865712"
+    },
+    "features.sprachnachrichten.details.p2": {
+      "source": "23d30f7f33918335",
+      "output": "f2ad0d7c553ba031"
+    },
+    "features.sprachnachrichten.details.p3": {
+      "source": "6903379c0af3a96f",
+      "output": "01f357df3431babb"
+    },
+    "features.sprachnachrichten.details.p4": {
+      "source": "5e46e39a62e232c2",
+      "output": "12f380d72fb1d54b"
+    },
+    "features.sprachnachrichten.summary": {
+      "source": "ad266aa8211cd456",
+      "output": "e06f419791e48cd4"
+    },
+    "features.sprachnachrichten.title": {
+      "source": "28ad3ec81431e544",
+      "output": "95967a6d6e783f75"
+    },
+    "features.sprachnachrichten.where": {
+      "source": "bae0f8e70d62d50c",
+      "output": "741ff1b2b673e6be"
+    },
     "features.startseite-anpassen.details.p1": {
       "source": "19d7f38d9ef74347",
       "output": "00594cd9f24e237d"
@@ -88885,8 +89733,8 @@
       "output": "592106cbfbe06387"
     },
     "features.telegram-chat.details.p4": {
-      "source": "731a382c668e4f9a",
-      "output": "3571021f03660da0"
+      "source": "0ce3d909d6ff12a1",
+      "output": "dc09dceef5f957f2"
     },
     "features.telegram-chat.details.p5": {
       "source": "f20c166e94ac3107",
@@ -93644,6 +94492,50 @@
       "source": "512023634b24f5ae",
       "output": "ab4d666a09698dac"
     },
+    "settings.chat.voice.consentOutdated": {
+      "source": "a7d556ad5c380e64",
+      "output": "3f75d618c629126e"
+    },
+    "settings.chat.voice.consentSince": {
+      "source": "83614d043e276f1c",
+      "output": "cf90bd7318a7c603"
+    },
+    "settings.chat.voice.grant": {
+      "source": "e3f9e858313a53a3",
+      "output": "35fc48d75b593051"
+    },
+    "settings.chat.voice.heading": {
+      "source": "01f50135fc18e8c5",
+      "output": "b7933d171b9fd94b"
+    },
+    "settings.chat.voice.intro": {
+      "source": "ba1e8e6f7e66495d",
+      "output": "a660ab100465eba1"
+    },
+    "settings.chat.voice.loadError": {
+      "source": "8ee9c1a53e2af5ac",
+      "output": "5590d5e5f50cf397"
+    },
+    "settings.chat.voice.loading": {
+      "source": "485a6c205c95db6b",
+      "output": "45a1817af44b6b3d"
+    },
+    "settings.chat.voice.noConsent": {
+      "source": "5286817a84337461",
+      "output": "6f770c078b2a5f0f"
+    },
+    "settings.chat.voice.offHere": {
+      "source": "fbb4d84eb1472ee9",
+      "output": "825260fdf3fdad9e"
+    },
+    "settings.chat.voice.revoke": {
+      "source": "c5bda0fdeab868ec",
+      "output": "b67f3db5fde5fe19"
+    },
+    "settings.chat.voice.workspaceHint": {
+      "source": "54dfaaf7efb79e52",
+      "output": "d30ab34c74b614b3"
+    },
     "settings.credentials.deploymentKey": {
       "source": "275ebb45cfb973d2",
       "output": "51904b488f3c30ef"
@@ -95007,6 +95899,38 @@
     "settings.keys.ai.toolsEnabled.label": {
       "source": "9e56ad9e64f7db97",
       "output": "b6912c911d2a7b1c"
+    },
+    "settings.keys.ai.transcriptionAllowed.help": {
+      "source": "26395efb0716fa16",
+      "output": "fdc749baad4fac2b"
+    },
+    "settings.keys.ai.transcriptionAllowed.label": {
+      "source": "d64cbb84c7780b29",
+      "output": "a12dd08be75b27b5"
+    },
+    "settings.keys.ai.transcriptionEnabled.help": {
+      "source": "e242b68303e99638",
+      "output": "96c20c1f370a85c3"
+    },
+    "settings.keys.ai.transcriptionEnabled.label": {
+      "source": "f3b9693ec8a5a9fd",
+      "output": "b45ee24faa089724"
+    },
+    "settings.keys.ai.transcriptionModel.help": {
+      "source": "9b88fa166aed8c36",
+      "output": "80f4c63442cb67ee"
+    },
+    "settings.keys.ai.transcriptionModel.label": {
+      "source": "f6ab3bae1f63d7a5",
+      "output": "648dc7ab580f01a7"
+    },
+    "settings.keys.ai.transcriptionProviderRouting.help": {
+      "source": "ae861cb505ffc449",
+      "output": "797d54d45cd13be0"
+    },
+    "settings.keys.ai.transcriptionProviderRouting.label": {
+      "source": "b778a3264ac85baa",
+      "output": "96b4f41b70ef37a9"
     },
     "settings.keys.ai.untrustedContentPolicy.help": {
       "source": "0f41644dea71dd10",
@@ -98969,8 +99893,8 @@
       "output": "2eb22db9bbd5e157"
     },
     "shell.paletteCommands.settingsSections.chat.keywords": {
-      "source": "b8a7fd86ac6a7467",
-      "output": "da1077deb2351b32"
+      "source": "1e4d7a6dfde61767",
+      "output": "98448f33850cb09e"
     },
     "shell.paletteCommands.settingsSections.chat.label": {
       "source": "a705ceb71c57116b",
@@ -99191,6 +100115,18 @@
     "shell.paletteCommands.undoLastRunKeywords": {
       "source": "5ab9ce7571d4746a",
       "output": "bea024374f7de82c"
+    },
+    "shell.paletteCommands.voice.hint": {
+      "source": "a705ceb71c57116b",
+      "output": "f895b2b81ce423fc"
+    },
+    "shell.paletteCommands.voice.keywords": {
+      "source": "cb078a40e42efb88",
+      "output": "37ba0c7861599046"
+    },
+    "shell.paletteCommands.voice.label": {
+      "source": "6ae4ab35653c433b",
+      "output": "bf971d957050a541"
     },
     "shell.paletteCommands.workspace.menu": {
       "source": "763a7af6a594ad29",
@@ -105470,6 +106406,10 @@
       "source": "4238ec18355e579f",
       "output": "682ad8cec952c851"
     },
+    "admin.usage.modelTable.kindTranscription": {
+      "source": "01f50135fc18e8c5",
+      "output": "b18acf6778c8e08f"
+    },
     "admin.usage.modelTable.median": {
       "source": "daab7c435134742a",
       "output": "2b30d652958a5480"
@@ -106662,6 +107602,106 @@
       "source": "451b6754cd52b91c",
       "output": "995b564eb5a1d02e"
     },
+    "ai.composer.voice.cancel": {
+      "source": "1280a090493e8e62",
+      "output": "5939ddc8945dacd5"
+    },
+    "ai.composer.voice.dismiss": {
+      "source": "b808f6e97075772f",
+      "output": "32d4079b315b720b"
+    },
+    "ai.composer.voice.done": {
+      "source": "b1f0ade5115fef3e",
+      "output": "cdd60ff61a1de6d9"
+    },
+    "ai.composer.voice.errors.abandoned": {
+      "source": "95ff6772ce09347b",
+      "output": "a6444fc9ac12b16d"
+    },
+    "ai.composer.voice.errors.connection_refused": {
+      "source": "5fafee3defb22c58",
+      "output": "b51fbe60e38bf111"
+    },
+    "ai.composer.voice.errors.consent_required": {
+      "source": "015ca0c7f26988e3",
+      "output": "e88b0bec953631ee"
+    },
+    "ai.composer.voice.errors.disabled": {
+      "source": "67f5f7cc48b25ceb",
+      "output": "c4628d3ea9d19ceb"
+    },
+    "ai.composer.voice.errors.download_failed": {
+      "source": "95ff6772ce09347b",
+      "output": "a6444fc9ac12b16d"
+    },
+    "ai.composer.voice.errors.empty": {
+      "source": "d3a79d0a95e30925",
+      "output": "86b52b312aa37974"
+    },
+    "ai.composer.voice.errors.key_unreadable": {
+      "source": "80ec1e6cedd40ce9",
+      "output": "c2f5f3f400fcc9c8"
+    },
+    "ai.composer.voice.errors.microphone_denied": {
+      "source": "55416b677f9b8229",
+      "output": "da21965195d629fd"
+    },
+    "ai.composer.voice.errors.microphone_missing": {
+      "source": "c0adb9f1e984cf6d",
+      "output": "9429d7785944ca44"
+    },
+    "ai.composer.voice.errors.provider_failed": {
+      "source": "d0a83bef2afe7118",
+      "output": "22f737a48d637651"
+    },
+    "ai.composer.voice.errors.recorder_unsupported": {
+      "source": "75c0d7c2f2cc8e90",
+      "output": "6061da4d4e1e4249"
+    },
+    "ai.composer.voice.errors.request_failed": {
+      "source": "ec2ee59e938f6773",
+      "output": "3d3bc3d4da9777fb"
+    },
+    "ai.composer.voice.errors.timed_out": {
+      "source": "126460692ee04d1a",
+      "output": "303367ae3ebe1059"
+    },
+    "ai.composer.voice.errors.too_large": {
+      "source": "883e50a31b1a8f4a",
+      "output": "212a14f520c81c6f"
+    },
+    "ai.composer.voice.errors.too_long": {
+      "source": "efa84e0ce4fb5376",
+      "output": "2146d0f6d005e2cf"
+    },
+    "ai.composer.voice.errors.unavailable": {
+      "source": "718be54c1fa01227",
+      "output": "a0190fada0e1762f"
+    },
+    "ai.composer.voice.errors.unsupported_format": {
+      "source": "3cb210615ee3b71c",
+      "output": "d14f49995ee9ad26"
+    },
+    "ai.composer.voice.record": {
+      "source": "abeb5e5ce0c5ee0d",
+      "output": "30e8cc9de8b4720c"
+    },
+    "ai.composer.voice.recordHint": {
+      "source": "7644b0a09a3749ec",
+      "output": "09f46913acc5100e"
+    },
+    "ai.composer.voice.recordingAnnounce": {
+      "source": "64e7c5d9da40b5e8",
+      "output": "6f7353f7f4afaa9c"
+    },
+    "ai.composer.voice.recordingGroup": {
+      "source": "fbd4a1803a5b89ad",
+      "output": "167cda96a6bf48f6"
+    },
+    "ai.composer.voice.transcribing": {
+      "source": "81c8fda23f7f2566",
+      "output": "6e379b2c4b9d3e51"
+    },
     "ai.context.costChars": {
       "source": "9b7365f0cbef49af",
       "output": "d538bb09d6dbfd7f"
@@ -107817,6 +108857,50 @@
     "ai.transcript.unavailableTitle": {
       "source": "eaa10a795753d17d",
       "output": "eb345b00e98a9c10"
+    },
+    "ai.voiceConsent.cancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "18c9d912a21072dd"
+    },
+    "ai.voiceConsent.changed": {
+      "source": "df26d076b19d9c5d",
+      "output": "4cfa72eadb03b66a"
+    },
+    "ai.voiceConsent.deleted": {
+      "source": "6aaa782b5b107f88",
+      "output": "7de2cbc2ab673ffc"
+    },
+    "ai.voiceConsent.grant": {
+      "source": "e3f9e858313a53a3",
+      "output": "86a18153820ef17f"
+    },
+    "ai.voiceConsent.intro": {
+      "source": "0580ad46d9ecb89a",
+      "output": "a0b460b6e6f14294"
+    },
+    "ai.voiceConsent.noRetention": {
+      "source": "b9c9172f461c77e1",
+      "output": "788c33031fc0114c"
+    },
+    "ai.voiceConsent.renew": {
+      "source": "5e0fe956de7c80eb",
+      "output": "fa90e1c265866a34"
+    },
+    "ai.voiceConsent.retentionNotPromised": {
+      "source": "2145c38dfd51735d",
+      "output": "aa49915cdfd871be"
+    },
+    "ai.voiceConsent.text": {
+      "source": "115c18d9bd11d087",
+      "output": "78bbc137c82ec53a"
+    },
+    "ai.voiceConsent.title": {
+      "source": "4b2c61e29f721a24",
+      "output": "b9579b2e9c8ac900"
+    },
+    "ai.voiceConsent.where": {
+      "source": "0644782b9b664e4c",
+      "output": "f96e1290a85df9fb"
     },
     "attention.changeset.applied": {
       "source": "1b8fa340d81315dd",
@@ -109619,8 +110703,8 @@
       "output": "97d1d7fc1f1b1425"
     },
     "channels.telegram.help": {
-      "source": "3207e303af7030d7",
-      "output": "857827770c615949"
+      "source": "ac71130e329d649c",
+      "output": "7c70c8a7941cdd08"
     },
     "channels.telegram.linked": {
       "source": "35feb9e3b042bf97",
@@ -109722,9 +110806,45 @@
       "source": "b19b4e448a5c0227",
       "output": "e49c4f08e3395509"
     },
-    "channels.telegram.voiceSoon": {
-      "source": "9ec073a930476ebf",
-      "output": "570d7a34957e8bb3"
+    "channels.telegram.voice.connectionRefused": {
+      "source": "42ba8e65b32a888a",
+      "output": "011175f45be66635"
+    },
+    "channels.telegram.voice.consentRequired": {
+      "source": "fbb58a5defbaf68d",
+      "output": "6c544d5ab2d65c75"
+    },
+    "channels.telegram.voice.disabled": {
+      "source": "bc8d4a1c2196e0ae",
+      "output": "7cfc7a271a587a62"
+    },
+    "channels.telegram.voice.empty": {
+      "source": "a76b58fe8b40c383",
+      "output": "ebc0c73cd5106e1b"
+    },
+    "channels.telegram.voice.failed": {
+      "source": "aa1878eb9a57f87b",
+      "output": "4c6c1bc3036e8840"
+    },
+    "channels.telegram.voice.heard": {
+      "source": "8553daa9f6dd88d0",
+      "output": "6d0d00cfde2c04e8"
+    },
+    "channels.telegram.voice.tooLarge": {
+      "source": "e30be4a33637fcfd",
+      "output": "9af33b2e1a82b7d7"
+    },
+    "channels.telegram.voice.tooLong": {
+      "source": "a3a08a7ec0d3473f",
+      "output": "1382ada23f66e3ba"
+    },
+    "channels.telegram.voice.unavailable": {
+      "source": "2f9feb390689148d",
+      "output": "af2d3e0c786e5e07"
+    },
+    "channels.telegram.voice.unsupported": {
+      "source": "cba62e10db0f0054",
+      "output": "72133d1fe51f482b"
     },
     "commands.clear.done": {
       "source": "b0757bcf575b14f1",
@@ -117358,6 +118478,18 @@
       "source": "7e127ee8d3c457ac",
       "output": "4b4abd43c0a8675a"
     },
+    "errors.codes.transcription_consent_browser_only": {
+      "source": "6f292d22f1092564",
+      "output": "89f8609380ceb8cd"
+    },
+    "errors.codes.transcription_from_run": {
+      "source": "cc3dac90fe480465",
+      "output": "3b55b6071106ec79"
+    },
+    "errors.codes.transcription_terms_changed": {
+      "source": "a43888f0e6cfbb50",
+      "output": "ba316ee6941a618e"
+    },
     "errors.codes.unauthenticated": {
       "source": "9fab7b4be1b1f17f",
       "output": "9ccd50acdad95bef"
@@ -122842,6 +123974,34 @@
       "source": "b6e80d74cc3cd0d4",
       "output": "d2993f2c7cb3164c"
     },
+    "features.sprachnachrichten.details.p1": {
+      "source": "54ec6c6ad13fec5c",
+      "output": "8910d23ec15cb2b4"
+    },
+    "features.sprachnachrichten.details.p2": {
+      "source": "23d30f7f33918335",
+      "output": "ce13bdee9e14f4da"
+    },
+    "features.sprachnachrichten.details.p3": {
+      "source": "6903379c0af3a96f",
+      "output": "7c33ab10290bfe96"
+    },
+    "features.sprachnachrichten.details.p4": {
+      "source": "5e46e39a62e232c2",
+      "output": "26371aee8df07746"
+    },
+    "features.sprachnachrichten.summary": {
+      "source": "ad266aa8211cd456",
+      "output": "66d6ce3a7ef608ae"
+    },
+    "features.sprachnachrichten.title": {
+      "source": "28ad3ec81431e544",
+      "output": "e8d4a04bf8c05339"
+    },
+    "features.sprachnachrichten.where": {
+      "source": "bae0f8e70d62d50c",
+      "output": "1a34a529404a5297"
+    },
     "features.startseite-anpassen.details.p1": {
       "source": "19d7f38d9ef74347",
       "output": "fdc17bd5ab2e01c6"
@@ -123059,8 +124219,8 @@
       "output": "294d3f53d687a718"
     },
     "features.telegram-chat.details.p4": {
-      "source": "731a382c668e4f9a",
-      "output": "2017001be75faa35"
+      "source": "0ce3d909d6ff12a1",
+      "output": "a8db2320efe67a05"
     },
     "features.telegram-chat.details.p5": {
       "source": "f20c166e94ac3107",
@@ -127818,6 +128978,50 @@
       "source": "512023634b24f5ae",
       "output": "477ef5defd3e4c80"
     },
+    "settings.chat.voice.consentOutdated": {
+      "source": "a7d556ad5c380e64",
+      "output": "a9f795bfffe0ae97"
+    },
+    "settings.chat.voice.consentSince": {
+      "source": "83614d043e276f1c",
+      "output": "cf827128a38492cb"
+    },
+    "settings.chat.voice.grant": {
+      "source": "e3f9e858313a53a3",
+      "output": "c03ce2224c65cfe8"
+    },
+    "settings.chat.voice.heading": {
+      "source": "01f50135fc18e8c5",
+      "output": "b18acf6778c8e08f"
+    },
+    "settings.chat.voice.intro": {
+      "source": "ba1e8e6f7e66495d",
+      "output": "ef54557f6d193dfd"
+    },
+    "settings.chat.voice.loadError": {
+      "source": "8ee9c1a53e2af5ac",
+      "output": "6734ba8925b3a0aa"
+    },
+    "settings.chat.voice.loading": {
+      "source": "485a6c205c95db6b",
+      "output": "dd6f42d5442ee1fa"
+    },
+    "settings.chat.voice.noConsent": {
+      "source": "5286817a84337461",
+      "output": "3015f271fac1f184"
+    },
+    "settings.chat.voice.offHere": {
+      "source": "fbb4d84eb1472ee9",
+      "output": "97a49b5eccea163e"
+    },
+    "settings.chat.voice.revoke": {
+      "source": "c5bda0fdeab868ec",
+      "output": "80157332e750de21"
+    },
+    "settings.chat.voice.workspaceHint": {
+      "source": "54dfaaf7efb79e52",
+      "output": "25e5281f538a4409"
+    },
     "settings.credentials.deploymentKey": {
       "source": "275ebb45cfb973d2",
       "output": "3b95723ed8676505"
@@ -129181,6 +130385,38 @@
     "settings.keys.ai.toolsEnabled.label": {
       "source": "9e56ad9e64f7db97",
       "output": "d45f53bff79ec1aa"
+    },
+    "settings.keys.ai.transcriptionAllowed.help": {
+      "source": "26395efb0716fa16",
+      "output": "089a211e2b5a365d"
+    },
+    "settings.keys.ai.transcriptionAllowed.label": {
+      "source": "d64cbb84c7780b29",
+      "output": "8b308e778b502585"
+    },
+    "settings.keys.ai.transcriptionEnabled.help": {
+      "source": "e242b68303e99638",
+      "output": "4e24d1d499ca3189"
+    },
+    "settings.keys.ai.transcriptionEnabled.label": {
+      "source": "f3b9693ec8a5a9fd",
+      "output": "979abb20eceeb107"
+    },
+    "settings.keys.ai.transcriptionModel.help": {
+      "source": "9b88fa166aed8c36",
+      "output": "e3564225c285e913"
+    },
+    "settings.keys.ai.transcriptionModel.label": {
+      "source": "f6ab3bae1f63d7a5",
+      "output": "f9f54c3c01df9873"
+    },
+    "settings.keys.ai.transcriptionProviderRouting.help": {
+      "source": "ae861cb505ffc449",
+      "output": "6dd10a65be40b951"
+    },
+    "settings.keys.ai.transcriptionProviderRouting.label": {
+      "source": "b778a3264ac85baa",
+      "output": "01cf6b188a9b2c24"
     },
     "settings.keys.ai.untrustedContentPolicy.help": {
       "source": "0f41644dea71dd10",
@@ -133143,8 +134379,8 @@
       "output": "aa2d0675d84babba"
     },
     "shell.paletteCommands.settingsSections.chat.keywords": {
-      "source": "b8a7fd86ac6a7467",
-      "output": "8dc47e3924975fe3"
+      "source": "1e4d7a6dfde61767",
+      "output": "383c522c7c78fd35"
     },
     "shell.paletteCommands.settingsSections.chat.label": {
       "source": "a705ceb71c57116b",
@@ -133365,6 +134601,18 @@
     "shell.paletteCommands.undoLastRunKeywords": {
       "source": "5ab9ce7571d4746a",
       "output": "61b3fc64fb632462"
+    },
+    "shell.paletteCommands.voice.hint": {
+      "source": "a705ceb71c57116b",
+      "output": "0260c721399bf35a"
+    },
+    "shell.paletteCommands.voice.keywords": {
+      "source": "cb078a40e42efb88",
+      "output": "b9a46c894ad05bba"
+    },
+    "shell.paletteCommands.voice.label": {
+      "source": "6ae4ab35653c433b",
+      "output": "c63dd900cc37bb7b"
     },
     "shell.paletteCommands.workspace.menu": {
       "source": "763a7af6a594ad29",
@@ -139644,6 +140892,10 @@
       "source": "4238ec18355e579f",
       "output": "d9c8d3f42426cfe5"
     },
+    "admin.usage.modelTable.kindTranscription": {
+      "source": "01f50135fc18e8c5",
+      "output": "02dd927a5c487365"
+    },
     "admin.usage.modelTable.median": {
       "source": "daab7c435134742a",
       "output": "db0762aed29752d8"
@@ -140836,6 +142088,106 @@
       "source": "451b6754cd52b91c",
       "output": "1f4faa1ff8e4a86d"
     },
+    "ai.composer.voice.cancel": {
+      "source": "1280a090493e8e62",
+      "output": "167bdfac36b92cee"
+    },
+    "ai.composer.voice.dismiss": {
+      "source": "b808f6e97075772f",
+      "output": "5a468430f8781796"
+    },
+    "ai.composer.voice.done": {
+      "source": "b1f0ade5115fef3e",
+      "output": "1e6716eabacf3f62"
+    },
+    "ai.composer.voice.errors.abandoned": {
+      "source": "95ff6772ce09347b",
+      "output": "badd29cc97296f2e"
+    },
+    "ai.composer.voice.errors.connection_refused": {
+      "source": "5fafee3defb22c58",
+      "output": "177ad3e9b80e874b"
+    },
+    "ai.composer.voice.errors.consent_required": {
+      "source": "015ca0c7f26988e3",
+      "output": "16aad6cb6ee39d72"
+    },
+    "ai.composer.voice.errors.disabled": {
+      "source": "67f5f7cc48b25ceb",
+      "output": "b2f676f180e65eea"
+    },
+    "ai.composer.voice.errors.download_failed": {
+      "source": "95ff6772ce09347b",
+      "output": "badd29cc97296f2e"
+    },
+    "ai.composer.voice.errors.empty": {
+      "source": "d3a79d0a95e30925",
+      "output": "4298c3592d53a8fd"
+    },
+    "ai.composer.voice.errors.key_unreadable": {
+      "source": "80ec1e6cedd40ce9",
+      "output": "fde5c7df8b0a5618"
+    },
+    "ai.composer.voice.errors.microphone_denied": {
+      "source": "55416b677f9b8229",
+      "output": "375c434ddbf050ae"
+    },
+    "ai.composer.voice.errors.microphone_missing": {
+      "source": "c0adb9f1e984cf6d",
+      "output": "a46d679b273a394d"
+    },
+    "ai.composer.voice.errors.provider_failed": {
+      "source": "d0a83bef2afe7118",
+      "output": "ede3cde09932fbb7"
+    },
+    "ai.composer.voice.errors.recorder_unsupported": {
+      "source": "75c0d7c2f2cc8e90",
+      "output": "fa3659fb64c39b68"
+    },
+    "ai.composer.voice.errors.request_failed": {
+      "source": "ec2ee59e938f6773",
+      "output": "73a9c9d23a8469e1"
+    },
+    "ai.composer.voice.errors.timed_out": {
+      "source": "126460692ee04d1a",
+      "output": "875fa854fcdee6d6"
+    },
+    "ai.composer.voice.errors.too_large": {
+      "source": "883e50a31b1a8f4a",
+      "output": "fa858b6857fa4db1"
+    },
+    "ai.composer.voice.errors.too_long": {
+      "source": "efa84e0ce4fb5376",
+      "output": "097f15a80a51c308"
+    },
+    "ai.composer.voice.errors.unavailable": {
+      "source": "718be54c1fa01227",
+      "output": "c06f97b3ed2d1661"
+    },
+    "ai.composer.voice.errors.unsupported_format": {
+      "source": "3cb210615ee3b71c",
+      "output": "b7af246728168fe8"
+    },
+    "ai.composer.voice.record": {
+      "source": "abeb5e5ce0c5ee0d",
+      "output": "3fcbc7e0402f77a2"
+    },
+    "ai.composer.voice.recordHint": {
+      "source": "7644b0a09a3749ec",
+      "output": "e1aa95b6d50e452a"
+    },
+    "ai.composer.voice.recordingAnnounce": {
+      "source": "64e7c5d9da40b5e8",
+      "output": "dc48ee2a66af388a"
+    },
+    "ai.composer.voice.recordingGroup": {
+      "source": "fbd4a1803a5b89ad",
+      "output": "d3b3696ba61c2e96"
+    },
+    "ai.composer.voice.transcribing": {
+      "source": "81c8fda23f7f2566",
+      "output": "02a7b39d05722b81"
+    },
     "ai.context.costChars": {
       "source": "9b7365f0cbef49af",
       "output": "b44fd227aaca5a19"
@@ -141991,6 +143343,50 @@
     "ai.transcript.unavailableTitle": {
       "source": "eaa10a795753d17d",
       "output": "fa8f9d7a2d2150e6"
+    },
+    "ai.voiceConsent.cancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "c6a8d25fe37a7cc5"
+    },
+    "ai.voiceConsent.changed": {
+      "source": "df26d076b19d9c5d",
+      "output": "ac6bc7c5fa8fc0e2"
+    },
+    "ai.voiceConsent.deleted": {
+      "source": "6aaa782b5b107f88",
+      "output": "824d08a387cd5549"
+    },
+    "ai.voiceConsent.grant": {
+      "source": "e3f9e858313a53a3",
+      "output": "ba6b43ec6b84924c"
+    },
+    "ai.voiceConsent.intro": {
+      "source": "0580ad46d9ecb89a",
+      "output": "b606a282d9826c3b"
+    },
+    "ai.voiceConsent.noRetention": {
+      "source": "b9c9172f461c77e1",
+      "output": "9c52796a24e92ded"
+    },
+    "ai.voiceConsent.renew": {
+      "source": "5e0fe956de7c80eb",
+      "output": "081b54a2a2a2445e"
+    },
+    "ai.voiceConsent.retentionNotPromised": {
+      "source": "2145c38dfd51735d",
+      "output": "0d2e580789395ba6"
+    },
+    "ai.voiceConsent.text": {
+      "source": "115c18d9bd11d087",
+      "output": "6064d9beaecc7afe"
+    },
+    "ai.voiceConsent.title": {
+      "source": "4b2c61e29f721a24",
+      "output": "0d967a5a10f76932"
+    },
+    "ai.voiceConsent.where": {
+      "source": "0644782b9b664e4c",
+      "output": "a62f872be92c50e0"
     },
     "attention.changeset.applied": {
       "source": "1b8fa340d81315dd",
@@ -143793,8 +145189,8 @@
       "output": "0557505bd9db4dae"
     },
     "channels.telegram.help": {
-      "source": "3207e303af7030d7",
-      "output": "e47a453b13262fa4"
+      "source": "ac71130e329d649c",
+      "output": "ab4a2354b106517c"
     },
     "channels.telegram.linked": {
       "source": "35feb9e3b042bf97",
@@ -143896,9 +145292,45 @@
       "source": "b19b4e448a5c0227",
       "output": "8b9128b4a0c65080"
     },
-    "channels.telegram.voiceSoon": {
-      "source": "9ec073a930476ebf",
-      "output": "b6819cd1a0eac36d"
+    "channels.telegram.voice.connectionRefused": {
+      "source": "42ba8e65b32a888a",
+      "output": "e628a3e187b52036"
+    },
+    "channels.telegram.voice.consentRequired": {
+      "source": "fbb58a5defbaf68d",
+      "output": "da1b52f921ba25d9"
+    },
+    "channels.telegram.voice.disabled": {
+      "source": "bc8d4a1c2196e0ae",
+      "output": "034f4acce2e9963e"
+    },
+    "channels.telegram.voice.empty": {
+      "source": "a76b58fe8b40c383",
+      "output": "ef447b26959c7315"
+    },
+    "channels.telegram.voice.failed": {
+      "source": "aa1878eb9a57f87b",
+      "output": "234757ac618f2ed1"
+    },
+    "channels.telegram.voice.heard": {
+      "source": "8553daa9f6dd88d0",
+      "output": "43308c573b9a9c22"
+    },
+    "channels.telegram.voice.tooLarge": {
+      "source": "e30be4a33637fcfd",
+      "output": "a3e4e4d65219a336"
+    },
+    "channels.telegram.voice.tooLong": {
+      "source": "a3a08a7ec0d3473f",
+      "output": "9806a59b47d953df"
+    },
+    "channels.telegram.voice.unavailable": {
+      "source": "2f9feb390689148d",
+      "output": "d967631799472b4d"
+    },
+    "channels.telegram.voice.unsupported": {
+      "source": "cba62e10db0f0054",
+      "output": "9534743f544004fe"
     },
     "commands.clear.done": {
       "source": "b0757bcf575b14f1",
@@ -151532,6 +152964,18 @@
       "source": "7e127ee8d3c457ac",
       "output": "80961ce4d6bdd0f9"
     },
+    "errors.codes.transcription_consent_browser_only": {
+      "source": "6f292d22f1092564",
+      "output": "ce1d7edfcfbb50fe"
+    },
+    "errors.codes.transcription_from_run": {
+      "source": "cc3dac90fe480465",
+      "output": "fd7ca7d98360e3d9"
+    },
+    "errors.codes.transcription_terms_changed": {
+      "source": "a43888f0e6cfbb50",
+      "output": "8ccdc65e675175b3"
+    },
     "errors.codes.unauthenticated": {
       "source": "9fab7b4be1b1f17f",
       "output": "1d2e4889f2e17ff1"
@@ -157016,6 +158460,34 @@
       "source": "b6e80d74cc3cd0d4",
       "output": "0e2eec718c18476a"
     },
+    "features.sprachnachrichten.details.p1": {
+      "source": "54ec6c6ad13fec5c",
+      "output": "f1274a55b5240bfa"
+    },
+    "features.sprachnachrichten.details.p2": {
+      "source": "23d30f7f33918335",
+      "output": "99e705f31df7c049"
+    },
+    "features.sprachnachrichten.details.p3": {
+      "source": "6903379c0af3a96f",
+      "output": "c0db418406394cf4"
+    },
+    "features.sprachnachrichten.details.p4": {
+      "source": "5e46e39a62e232c2",
+      "output": "03868cdfd5443be0"
+    },
+    "features.sprachnachrichten.summary": {
+      "source": "ad266aa8211cd456",
+      "output": "8a38ddd5522d8159"
+    },
+    "features.sprachnachrichten.title": {
+      "source": "28ad3ec81431e544",
+      "output": "6307247899a83361"
+    },
+    "features.sprachnachrichten.where": {
+      "source": "bae0f8e70d62d50c",
+      "output": "008994d4f1d14f2b"
+    },
     "features.startseite-anpassen.details.p1": {
       "source": "19d7f38d9ef74347",
       "output": "2c546a0e46012c3b"
@@ -157233,8 +158705,8 @@
       "output": "d6531c623b104c78"
     },
     "features.telegram-chat.details.p4": {
-      "source": "731a382c668e4f9a",
-      "output": "6d130f754c1bb18b"
+      "source": "0ce3d909d6ff12a1",
+      "output": "ac12e41e789e1c6d"
     },
     "features.telegram-chat.details.p5": {
       "source": "f20c166e94ac3107",
@@ -161992,6 +163464,50 @@
       "source": "512023634b24f5ae",
       "output": "27570b5c7a6a0050"
     },
+    "settings.chat.voice.consentOutdated": {
+      "source": "a7d556ad5c380e64",
+      "output": "0d44da3cf12302da"
+    },
+    "settings.chat.voice.consentSince": {
+      "source": "83614d043e276f1c",
+      "output": "ade9b087192cd346"
+    },
+    "settings.chat.voice.grant": {
+      "source": "e3f9e858313a53a3",
+      "output": "1c8c63b960b18ef3"
+    },
+    "settings.chat.voice.heading": {
+      "source": "01f50135fc18e8c5",
+      "output": "02dd927a5c487365"
+    },
+    "settings.chat.voice.intro": {
+      "source": "ba1e8e6f7e66495d",
+      "output": "7181972e5a4ab4c3"
+    },
+    "settings.chat.voice.loadError": {
+      "source": "8ee9c1a53e2af5ac",
+      "output": "04979af9b8670885"
+    },
+    "settings.chat.voice.loading": {
+      "source": "485a6c205c95db6b",
+      "output": "b23862018c4697ed"
+    },
+    "settings.chat.voice.noConsent": {
+      "source": "5286817a84337461",
+      "output": "6144bd7f3d45017e"
+    },
+    "settings.chat.voice.offHere": {
+      "source": "fbb4d84eb1472ee9",
+      "output": "89f2638d9831d59d"
+    },
+    "settings.chat.voice.revoke": {
+      "source": "c5bda0fdeab868ec",
+      "output": "7f93ffe028c3f657"
+    },
+    "settings.chat.voice.workspaceHint": {
+      "source": "54dfaaf7efb79e52",
+      "output": "156b152239945335"
+    },
     "settings.credentials.deploymentKey": {
       "source": "275ebb45cfb973d2",
       "output": "09d13a37747af966"
@@ -163355,6 +164871,38 @@
     "settings.keys.ai.toolsEnabled.label": {
       "source": "9e56ad9e64f7db97",
       "output": "2af36b7aae5550e6"
+    },
+    "settings.keys.ai.transcriptionAllowed.help": {
+      "source": "26395efb0716fa16",
+      "output": "a104f46303369704"
+    },
+    "settings.keys.ai.transcriptionAllowed.label": {
+      "source": "d64cbb84c7780b29",
+      "output": "670d54d2aaa52525"
+    },
+    "settings.keys.ai.transcriptionEnabled.help": {
+      "source": "e242b68303e99638",
+      "output": "20dceda4747a8dc0"
+    },
+    "settings.keys.ai.transcriptionEnabled.label": {
+      "source": "f3b9693ec8a5a9fd",
+      "output": "944b4693899a85da"
+    },
+    "settings.keys.ai.transcriptionModel.help": {
+      "source": "9b88fa166aed8c36",
+      "output": "8dd042bdb37b30f6"
+    },
+    "settings.keys.ai.transcriptionModel.label": {
+      "source": "f6ab3bae1f63d7a5",
+      "output": "634f5502e82adb6c"
+    },
+    "settings.keys.ai.transcriptionProviderRouting.help": {
+      "source": "ae861cb505ffc449",
+      "output": "6dfee9df74349994"
+    },
+    "settings.keys.ai.transcriptionProviderRouting.label": {
+      "source": "b778a3264ac85baa",
+      "output": "3831f3dc875381ab"
     },
     "settings.keys.ai.untrustedContentPolicy.help": {
       "source": "0f41644dea71dd10",
@@ -167317,8 +168865,8 @@
       "output": "f160c2fba361d8a2"
     },
     "shell.paletteCommands.settingsSections.chat.keywords": {
-      "source": "b8a7fd86ac6a7467",
-      "output": "971c399c77f105fd"
+      "source": "1e4d7a6dfde61767",
+      "output": "d1d953b97c3f5163"
     },
     "shell.paletteCommands.settingsSections.chat.label": {
       "source": "a705ceb71c57116b",
@@ -167539,6 +169087,18 @@
     "shell.paletteCommands.undoLastRunKeywords": {
       "source": "5ab9ce7571d4746a",
       "output": "9602fb32c00bde83"
+    },
+    "shell.paletteCommands.voice.hint": {
+      "source": "a705ceb71c57116b",
+      "output": "d2749e31a734ed5b"
+    },
+    "shell.paletteCommands.voice.keywords": {
+      "source": "cb078a40e42efb88",
+      "output": "474d6171ef76a9bb"
+    },
+    "shell.paletteCommands.voice.label": {
+      "source": "6ae4ab35653c433b",
+      "output": "1656c2064ba80845"
     },
     "shell.paletteCommands.workspace.menu": {
       "source": "763a7af6a594ad29",
@@ -173818,6 +175378,10 @@
       "source": "4238ec18355e579f",
       "output": "f72cef9845010121"
     },
+    "admin.usage.modelTable.kindTranscription": {
+      "source": "01f50135fc18e8c5",
+      "output": "090ada2838853125"
+    },
     "admin.usage.modelTable.median": {
       "source": "daab7c435134742a",
       "output": "2b30d652958a5480"
@@ -175010,6 +176574,106 @@
       "source": "451b6754cd52b91c",
       "output": "d76faf33a2f728f0"
     },
+    "ai.composer.voice.cancel": {
+      "source": "1280a090493e8e62",
+      "output": "01c1c46075f188ce"
+    },
+    "ai.composer.voice.dismiss": {
+      "source": "b808f6e97075772f",
+      "output": "00b8d851752c5295"
+    },
+    "ai.composer.voice.done": {
+      "source": "b1f0ade5115fef3e",
+      "output": "df3c53539d54a395"
+    },
+    "ai.composer.voice.errors.abandoned": {
+      "source": "95ff6772ce09347b",
+      "output": "be2597f77348982b"
+    },
+    "ai.composer.voice.errors.connection_refused": {
+      "source": "5fafee3defb22c58",
+      "output": "d7126b2560288670"
+    },
+    "ai.composer.voice.errors.consent_required": {
+      "source": "015ca0c7f26988e3",
+      "output": "70be201e09a37fdf"
+    },
+    "ai.composer.voice.errors.disabled": {
+      "source": "67f5f7cc48b25ceb",
+      "output": "420547a2876d1420"
+    },
+    "ai.composer.voice.errors.download_failed": {
+      "source": "95ff6772ce09347b",
+      "output": "be2597f77348982b"
+    },
+    "ai.composer.voice.errors.empty": {
+      "source": "d3a79d0a95e30925",
+      "output": "9855c2d119705151"
+    },
+    "ai.composer.voice.errors.key_unreadable": {
+      "source": "80ec1e6cedd40ce9",
+      "output": "bc2df595a1db6060"
+    },
+    "ai.composer.voice.errors.microphone_denied": {
+      "source": "55416b677f9b8229",
+      "output": "d54394633b75ab3e"
+    },
+    "ai.composer.voice.errors.microphone_missing": {
+      "source": "c0adb9f1e984cf6d",
+      "output": "8223cc4aa38acd3c"
+    },
+    "ai.composer.voice.errors.provider_failed": {
+      "source": "d0a83bef2afe7118",
+      "output": "8fef2b78c65b1c80"
+    },
+    "ai.composer.voice.errors.recorder_unsupported": {
+      "source": "75c0d7c2f2cc8e90",
+      "output": "e533319b181f457d"
+    },
+    "ai.composer.voice.errors.request_failed": {
+      "source": "ec2ee59e938f6773",
+      "output": "767750c2f9cbfb2f"
+    },
+    "ai.composer.voice.errors.timed_out": {
+      "source": "126460692ee04d1a",
+      "output": "1e3c07e7753dd17d"
+    },
+    "ai.composer.voice.errors.too_large": {
+      "source": "883e50a31b1a8f4a",
+      "output": "cb9d5fe0dfd0cd31"
+    },
+    "ai.composer.voice.errors.too_long": {
+      "source": "efa84e0ce4fb5376",
+      "output": "cfb4b4e918929601"
+    },
+    "ai.composer.voice.errors.unavailable": {
+      "source": "718be54c1fa01227",
+      "output": "2c932af61f1ee397"
+    },
+    "ai.composer.voice.errors.unsupported_format": {
+      "source": "3cb210615ee3b71c",
+      "output": "36332888def56640"
+    },
+    "ai.composer.voice.record": {
+      "source": "abeb5e5ce0c5ee0d",
+      "output": "51a16e3a8aa48363"
+    },
+    "ai.composer.voice.recordHint": {
+      "source": "7644b0a09a3749ec",
+      "output": "2eb9a10a5f86b924"
+    },
+    "ai.composer.voice.recordingAnnounce": {
+      "source": "64e7c5d9da40b5e8",
+      "output": "83ed5b727ad3eba8"
+    },
+    "ai.composer.voice.recordingGroup": {
+      "source": "fbd4a1803a5b89ad",
+      "output": "ef72ae5fa5575c93"
+    },
+    "ai.composer.voice.transcribing": {
+      "source": "81c8fda23f7f2566",
+      "output": "58e3eb6e4e38735c"
+    },
     "ai.context.costChars": {
       "source": "9b7365f0cbef49af",
       "output": "2d46fa604ec7e067"
@@ -176165,6 +177829,50 @@
     "ai.transcript.unavailableTitle": {
       "source": "eaa10a795753d17d",
       "output": "c40c7abf3cf0d76e"
+    },
+    "ai.voiceConsent.cancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "49285f0029725b67"
+    },
+    "ai.voiceConsent.changed": {
+      "source": "df26d076b19d9c5d",
+      "output": "439541e530b91153"
+    },
+    "ai.voiceConsent.deleted": {
+      "source": "6aaa782b5b107f88",
+      "output": "fc9f7e8f1aa80476"
+    },
+    "ai.voiceConsent.grant": {
+      "source": "e3f9e858313a53a3",
+      "output": "cc82af534ad18217"
+    },
+    "ai.voiceConsent.intro": {
+      "source": "0580ad46d9ecb89a",
+      "output": "987e198fe6b9bf29"
+    },
+    "ai.voiceConsent.noRetention": {
+      "source": "b9c9172f461c77e1",
+      "output": "549a7db47569338f"
+    },
+    "ai.voiceConsent.renew": {
+      "source": "5e0fe956de7c80eb",
+      "output": "820db15cb18bf258"
+    },
+    "ai.voiceConsent.retentionNotPromised": {
+      "source": "2145c38dfd51735d",
+      "output": "5dfdb393d0edc701"
+    },
+    "ai.voiceConsent.text": {
+      "source": "115c18d9bd11d087",
+      "output": "0928b4a243f91db4"
+    },
+    "ai.voiceConsent.title": {
+      "source": "4b2c61e29f721a24",
+      "output": "b1213c8efc64442f"
+    },
+    "ai.voiceConsent.where": {
+      "source": "0644782b9b664e4c",
+      "output": "99cd7089407ab367"
     },
     "attention.changeset.applied": {
       "source": "1b8fa340d81315dd",
@@ -177967,8 +179675,8 @@
       "output": "9e02da20ac474ad4"
     },
     "channels.telegram.help": {
-      "source": "3207e303af7030d7",
-      "output": "969ea8440315f35f"
+      "source": "ac71130e329d649c",
+      "output": "82cbe28eb8d11bf7"
     },
     "channels.telegram.linked": {
       "source": "35feb9e3b042bf97",
@@ -178070,9 +179778,45 @@
       "source": "b19b4e448a5c0227",
       "output": "27c9ce7603baf4c0"
     },
-    "channels.telegram.voiceSoon": {
-      "source": "9ec073a930476ebf",
-      "output": "791c109da1e3a829"
+    "channels.telegram.voice.connectionRefused": {
+      "source": "42ba8e65b32a888a",
+      "output": "788d2667caaf2ef4"
+    },
+    "channels.telegram.voice.consentRequired": {
+      "source": "fbb58a5defbaf68d",
+      "output": "83abf7bbc1a8648a"
+    },
+    "channels.telegram.voice.disabled": {
+      "source": "bc8d4a1c2196e0ae",
+      "output": "47fcfdc47b9f4b5f"
+    },
+    "channels.telegram.voice.empty": {
+      "source": "a76b58fe8b40c383",
+      "output": "2a94f04838f60995"
+    },
+    "channels.telegram.voice.failed": {
+      "source": "aa1878eb9a57f87b",
+      "output": "2efe4bc2aa5bc4f5"
+    },
+    "channels.telegram.voice.heard": {
+      "source": "8553daa9f6dd88d0",
+      "output": "6c72034fe1955f6d"
+    },
+    "channels.telegram.voice.tooLarge": {
+      "source": "e30be4a33637fcfd",
+      "output": "baa7224ea920f469"
+    },
+    "channels.telegram.voice.tooLong": {
+      "source": "a3a08a7ec0d3473f",
+      "output": "536c953c2b38ef57"
+    },
+    "channels.telegram.voice.unavailable": {
+      "source": "2f9feb390689148d",
+      "output": "a0c7f02549b6a38b"
+    },
+    "channels.telegram.voice.unsupported": {
+      "source": "cba62e10db0f0054",
+      "output": "6d6156a1432eee3f"
     },
     "commands.clear.done": {
       "source": "b0757bcf575b14f1",
@@ -185706,6 +187450,18 @@
       "source": "7e127ee8d3c457ac",
       "output": "974d7992518da23e"
     },
+    "errors.codes.transcription_consent_browser_only": {
+      "source": "6f292d22f1092564",
+      "output": "5ee7216836760309"
+    },
+    "errors.codes.transcription_from_run": {
+      "source": "cc3dac90fe480465",
+      "output": "45a6caf621b7b219"
+    },
+    "errors.codes.transcription_terms_changed": {
+      "source": "a43888f0e6cfbb50",
+      "output": "126b84f34e162c02"
+    },
     "errors.codes.unauthenticated": {
       "source": "9fab7b4be1b1f17f",
       "output": "3766cba3d8ee9868"
@@ -191190,6 +192946,34 @@
       "source": "b6e80d74cc3cd0d4",
       "output": "2f03ffc9fbed0dd2"
     },
+    "features.sprachnachrichten.details.p1": {
+      "source": "54ec6c6ad13fec5c",
+      "output": "71ac5262ce65196b"
+    },
+    "features.sprachnachrichten.details.p2": {
+      "source": "23d30f7f33918335",
+      "output": "7daacd843ec3fa20"
+    },
+    "features.sprachnachrichten.details.p3": {
+      "source": "6903379c0af3a96f",
+      "output": "0a7dccd0ffcc13fb"
+    },
+    "features.sprachnachrichten.details.p4": {
+      "source": "5e46e39a62e232c2",
+      "output": "d3d8292f5695aac8"
+    },
+    "features.sprachnachrichten.summary": {
+      "source": "ad266aa8211cd456",
+      "output": "71e7be8170d90b33"
+    },
+    "features.sprachnachrichten.title": {
+      "source": "28ad3ec81431e544",
+      "output": "d073891a36660d98"
+    },
+    "features.sprachnachrichten.where": {
+      "source": "bae0f8e70d62d50c",
+      "output": "df3a3402112447b4"
+    },
     "features.startseite-anpassen.details.p1": {
       "source": "19d7f38d9ef74347",
       "output": "d0b66cc32ae2b06b"
@@ -191407,8 +193191,8 @@
       "output": "9ea959a5dcb5f4f5"
     },
     "features.telegram-chat.details.p4": {
-      "source": "731a382c668e4f9a",
-      "output": "d501bed9da1f8512"
+      "source": "0ce3d909d6ff12a1",
+      "output": "73930328e5a7d89c"
     },
     "features.telegram-chat.details.p5": {
       "source": "f20c166e94ac3107",
@@ -196166,6 +197950,50 @@
       "source": "512023634b24f5ae",
       "output": "0a169c2baa833d49"
     },
+    "settings.chat.voice.consentOutdated": {
+      "source": "a7d556ad5c380e64",
+      "output": "1354cf22cd309171"
+    },
+    "settings.chat.voice.consentSince": {
+      "source": "83614d043e276f1c",
+      "output": "41668c27d1beaaf7"
+    },
+    "settings.chat.voice.grant": {
+      "source": "e3f9e858313a53a3",
+      "output": "7c08b989c3919eab"
+    },
+    "settings.chat.voice.heading": {
+      "source": "01f50135fc18e8c5",
+      "output": "090ada2838853125"
+    },
+    "settings.chat.voice.intro": {
+      "source": "ba1e8e6f7e66495d",
+      "output": "73b2433fd80a9e92"
+    },
+    "settings.chat.voice.loadError": {
+      "source": "8ee9c1a53e2af5ac",
+      "output": "09ebead972fb59c0"
+    },
+    "settings.chat.voice.loading": {
+      "source": "485a6c205c95db6b",
+      "output": "fa4a37f74618a5a3"
+    },
+    "settings.chat.voice.noConsent": {
+      "source": "5286817a84337461",
+      "output": "7235793c9b72d8d8"
+    },
+    "settings.chat.voice.offHere": {
+      "source": "fbb4d84eb1472ee9",
+      "output": "1e768c595e3c1587"
+    },
+    "settings.chat.voice.revoke": {
+      "source": "c5bda0fdeab868ec",
+      "output": "0cb8ba08ee924c05"
+    },
+    "settings.chat.voice.workspaceHint": {
+      "source": "54dfaaf7efb79e52",
+      "output": "249674f488a9e97b"
+    },
     "settings.credentials.deploymentKey": {
       "source": "275ebb45cfb973d2",
       "output": "df801ff53f0742b7"
@@ -197529,6 +199357,38 @@
     "settings.keys.ai.toolsEnabled.label": {
       "source": "9e56ad9e64f7db97",
       "output": "0776a51d0ad1a318"
+    },
+    "settings.keys.ai.transcriptionAllowed.help": {
+      "source": "26395efb0716fa16",
+      "output": "7e405f2e166f48dd"
+    },
+    "settings.keys.ai.transcriptionAllowed.label": {
+      "source": "d64cbb84c7780b29",
+      "output": "6639d58e449d1785"
+    },
+    "settings.keys.ai.transcriptionEnabled.help": {
+      "source": "e242b68303e99638",
+      "output": "1683f40fd8a6f9c7"
+    },
+    "settings.keys.ai.transcriptionEnabled.label": {
+      "source": "f3b9693ec8a5a9fd",
+      "output": "8c1360e7448ca16e"
+    },
+    "settings.keys.ai.transcriptionModel.help": {
+      "source": "9b88fa166aed8c36",
+      "output": "76042291ef890f59"
+    },
+    "settings.keys.ai.transcriptionModel.label": {
+      "source": "f6ab3bae1f63d7a5",
+      "output": "903e41a178b65a04"
+    },
+    "settings.keys.ai.transcriptionProviderRouting.help": {
+      "source": "ae861cb505ffc449",
+      "output": "fa8aac4603785595"
+    },
+    "settings.keys.ai.transcriptionProviderRouting.label": {
+      "source": "b778a3264ac85baa",
+      "output": "234789edb9950246"
     },
     "settings.keys.ai.untrustedContentPolicy.help": {
       "source": "0f41644dea71dd10",
@@ -201491,8 +203351,8 @@
       "output": "17f05ced2af77d11"
     },
     "shell.paletteCommands.settingsSections.chat.keywords": {
-      "source": "b8a7fd86ac6a7467",
-      "output": "2a0683aab8533243"
+      "source": "1e4d7a6dfde61767",
+      "output": "02a11e76e92bb5e4"
     },
     "shell.paletteCommands.settingsSections.chat.label": {
       "source": "a705ceb71c57116b",
@@ -201713,6 +203573,18 @@
     "shell.paletteCommands.undoLastRunKeywords": {
       "source": "5ab9ce7571d4746a",
       "output": "5753067e2c148a7b"
+    },
+    "shell.paletteCommands.voice.hint": {
+      "source": "a705ceb71c57116b",
+      "output": "06f94e5182ae90fa"
+    },
+    "shell.paletteCommands.voice.keywords": {
+      "source": "cb078a40e42efb88",
+      "output": "f89bba6596a07b28"
+    },
+    "shell.paletteCommands.voice.label": {
+      "source": "6ae4ab35653c433b",
+      "output": "38244ad6f1676603"
     },
     "shell.paletteCommands.workspace.menu": {
       "source": "763a7af6a594ad29",
@@ -207992,6 +209864,10 @@
       "source": "4238ec18355e579f",
       "output": "74ca271fc5c1b4ad"
     },
+    "admin.usage.modelTable.kindTranscription": {
+      "source": "01f50135fc18e8c5",
+      "output": "12d529347831a4b5"
+    },
     "admin.usage.modelTable.median": {
       "source": "daab7c435134742a",
       "output": "daab7c435134742a"
@@ -209184,6 +211060,106 @@
       "source": "451b6754cd52b91c",
       "output": "a3bc49c82815ca50"
     },
+    "ai.composer.voice.cancel": {
+      "source": "1280a090493e8e62",
+      "output": "5f177448fa4f6381"
+    },
+    "ai.composer.voice.dismiss": {
+      "source": "b808f6e97075772f",
+      "output": "0f2bd88ef0acbda9"
+    },
+    "ai.composer.voice.done": {
+      "source": "b1f0ade5115fef3e",
+      "output": "ba9b43bb8f53b5ba"
+    },
+    "ai.composer.voice.errors.abandoned": {
+      "source": "95ff6772ce09347b",
+      "output": "5d90a3c6ebec132c"
+    },
+    "ai.composer.voice.errors.connection_refused": {
+      "source": "5fafee3defb22c58",
+      "output": "6483271613cac41b"
+    },
+    "ai.composer.voice.errors.consent_required": {
+      "source": "015ca0c7f26988e3",
+      "output": "ee3c66bbbf3aad00"
+    },
+    "ai.composer.voice.errors.disabled": {
+      "source": "67f5f7cc48b25ceb",
+      "output": "240cf62da0cdb80d"
+    },
+    "ai.composer.voice.errors.download_failed": {
+      "source": "95ff6772ce09347b",
+      "output": "5d90a3c6ebec132c"
+    },
+    "ai.composer.voice.errors.empty": {
+      "source": "d3a79d0a95e30925",
+      "output": "f27c9412fc491045"
+    },
+    "ai.composer.voice.errors.key_unreadable": {
+      "source": "80ec1e6cedd40ce9",
+      "output": "15ba78c9c103a070"
+    },
+    "ai.composer.voice.errors.microphone_denied": {
+      "source": "55416b677f9b8229",
+      "output": "ce6968adeb8e40fa"
+    },
+    "ai.composer.voice.errors.microphone_missing": {
+      "source": "c0adb9f1e984cf6d",
+      "output": "fc4ffccbc72ade27"
+    },
+    "ai.composer.voice.errors.provider_failed": {
+      "source": "d0a83bef2afe7118",
+      "output": "14473150c51e25d6"
+    },
+    "ai.composer.voice.errors.recorder_unsupported": {
+      "source": "75c0d7c2f2cc8e90",
+      "output": "8d158a356ad893c5"
+    },
+    "ai.composer.voice.errors.request_failed": {
+      "source": "ec2ee59e938f6773",
+      "output": "48832baad7750e2c"
+    },
+    "ai.composer.voice.errors.timed_out": {
+      "source": "126460692ee04d1a",
+      "output": "71828717e2d78668"
+    },
+    "ai.composer.voice.errors.too_large": {
+      "source": "883e50a31b1a8f4a",
+      "output": "a2d9c0776210e1ac"
+    },
+    "ai.composer.voice.errors.too_long": {
+      "source": "efa84e0ce4fb5376",
+      "output": "a951476b7b91a891"
+    },
+    "ai.composer.voice.errors.unavailable": {
+      "source": "718be54c1fa01227",
+      "output": "ad2749e71e030134"
+    },
+    "ai.composer.voice.errors.unsupported_format": {
+      "source": "3cb210615ee3b71c",
+      "output": "ab12ff0dc64fc801"
+    },
+    "ai.composer.voice.record": {
+      "source": "abeb5e5ce0c5ee0d",
+      "output": "b7d2e2d597b39a3b"
+    },
+    "ai.composer.voice.recordHint": {
+      "source": "7644b0a09a3749ec",
+      "output": "d5e0da3167a69715"
+    },
+    "ai.composer.voice.recordingAnnounce": {
+      "source": "64e7c5d9da40b5e8",
+      "output": "8a709d7ef5abeed7"
+    },
+    "ai.composer.voice.recordingGroup": {
+      "source": "fbd4a1803a5b89ad",
+      "output": "b69c3e2ad8b0acec"
+    },
+    "ai.composer.voice.transcribing": {
+      "source": "81c8fda23f7f2566",
+      "output": "a300570e07a0757a"
+    },
     "ai.context.costChars": {
       "source": "9b7365f0cbef49af",
       "output": "492291acca6795c8"
@@ -210339,6 +212315,50 @@
     "ai.transcript.unavailableTitle": {
       "source": "eaa10a795753d17d",
       "output": "8efa078cd234ef09"
+    },
+    "ai.voiceConsent.cancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "bb9dbb406dcbd524"
+    },
+    "ai.voiceConsent.changed": {
+      "source": "df26d076b19d9c5d",
+      "output": "49f45cf57bdc0923"
+    },
+    "ai.voiceConsent.deleted": {
+      "source": "6aaa782b5b107f88",
+      "output": "43dda11faed02758"
+    },
+    "ai.voiceConsent.grant": {
+      "source": "e3f9e858313a53a3",
+      "output": "1e446aea5db0c520"
+    },
+    "ai.voiceConsent.intro": {
+      "source": "0580ad46d9ecb89a",
+      "output": "82cb9d915d7eaab6"
+    },
+    "ai.voiceConsent.noRetention": {
+      "source": "b9c9172f461c77e1",
+      "output": "11050acc94d7bc2b"
+    },
+    "ai.voiceConsent.renew": {
+      "source": "5e0fe956de7c80eb",
+      "output": "a7128b8fb5df632c"
+    },
+    "ai.voiceConsent.retentionNotPromised": {
+      "source": "2145c38dfd51735d",
+      "output": "ad57add5150f0122"
+    },
+    "ai.voiceConsent.text": {
+      "source": "115c18d9bd11d087",
+      "output": "59dec259d7f8ef86"
+    },
+    "ai.voiceConsent.title": {
+      "source": "4b2c61e29f721a24",
+      "output": "799f241e994bbf21"
+    },
+    "ai.voiceConsent.where": {
+      "source": "0644782b9b664e4c",
+      "output": "367827fb396f3d07"
     },
     "attention.changeset.applied": {
       "source": "1b8fa340d81315dd",
@@ -212141,8 +214161,8 @@
       "output": "6965b193d05e7504"
     },
     "channels.telegram.help": {
-      "source": "3207e303af7030d7",
-      "output": "30ec4e4b67f15ecf"
+      "source": "ac71130e329d649c",
+      "output": "b62cfcddd781c256"
     },
     "channels.telegram.linked": {
       "source": "35feb9e3b042bf97",
@@ -212244,9 +214264,45 @@
       "source": "b19b4e448a5c0227",
       "output": "437becce1e372b2b"
     },
-    "channels.telegram.voiceSoon": {
-      "source": "9ec073a930476ebf",
-      "output": "a1478e8d2ee76602"
+    "channels.telegram.voice.connectionRefused": {
+      "source": "42ba8e65b32a888a",
+      "output": "f981a759c9fd63c5"
+    },
+    "channels.telegram.voice.consentRequired": {
+      "source": "fbb58a5defbaf68d",
+      "output": "9334449c5c5a0356"
+    },
+    "channels.telegram.voice.disabled": {
+      "source": "bc8d4a1c2196e0ae",
+      "output": "81ad9838261a83e3"
+    },
+    "channels.telegram.voice.empty": {
+      "source": "a76b58fe8b40c383",
+      "output": "9e77aab72afa6fdf"
+    },
+    "channels.telegram.voice.failed": {
+      "source": "aa1878eb9a57f87b",
+      "output": "220ddb97da1e247f"
+    },
+    "channels.telegram.voice.heard": {
+      "source": "8553daa9f6dd88d0",
+      "output": "2bf67742d70c80d6"
+    },
+    "channels.telegram.voice.tooLarge": {
+      "source": "e30be4a33637fcfd",
+      "output": "c6b73b60b84472a1"
+    },
+    "channels.telegram.voice.tooLong": {
+      "source": "a3a08a7ec0d3473f",
+      "output": "c4bf9ff6e11af2d7"
+    },
+    "channels.telegram.voice.unavailable": {
+      "source": "2f9feb390689148d",
+      "output": "a336eebae4232836"
+    },
+    "channels.telegram.voice.unsupported": {
+      "source": "cba62e10db0f0054",
+      "output": "76dc34fd787eb712"
     },
     "commands.clear.done": {
       "source": "b0757bcf575b14f1",
@@ -219880,6 +221936,18 @@
       "source": "7e127ee8d3c457ac",
       "output": "5e4f8f2141c42e95"
     },
+    "errors.codes.transcription_consent_browser_only": {
+      "source": "6f292d22f1092564",
+      "output": "cafef0a7dbeec3d3"
+    },
+    "errors.codes.transcription_from_run": {
+      "source": "cc3dac90fe480465",
+      "output": "881bd44f8100e3f6"
+    },
+    "errors.codes.transcription_terms_changed": {
+      "source": "a43888f0e6cfbb50",
+      "output": "9b122bd15b7233d9"
+    },
     "errors.codes.unauthenticated": {
       "source": "9fab7b4be1b1f17f",
       "output": "6895f01fae63ffcc"
@@ -225364,6 +227432,34 @@
       "source": "b6e80d74cc3cd0d4",
       "output": "b0c64a4d3aec7c8a"
     },
+    "features.sprachnachrichten.details.p1": {
+      "source": "54ec6c6ad13fec5c",
+      "output": "88124eeeb87f500f"
+    },
+    "features.sprachnachrichten.details.p2": {
+      "source": "23d30f7f33918335",
+      "output": "3718fcefba88cfa0"
+    },
+    "features.sprachnachrichten.details.p3": {
+      "source": "6903379c0af3a96f",
+      "output": "3ecd5afd03fa6bd1"
+    },
+    "features.sprachnachrichten.details.p4": {
+      "source": "5e46e39a62e232c2",
+      "output": "f397858b4481366e"
+    },
+    "features.sprachnachrichten.summary": {
+      "source": "ad266aa8211cd456",
+      "output": "489e8f2d220d671f"
+    },
+    "features.sprachnachrichten.title": {
+      "source": "28ad3ec81431e544",
+      "output": "0583b6ebca660248"
+    },
+    "features.sprachnachrichten.where": {
+      "source": "bae0f8e70d62d50c",
+      "output": "20015bcb5dc6dc0e"
+    },
     "features.startseite-anpassen.details.p1": {
       "source": "19d7f38d9ef74347",
       "output": "cb259da293b77e8a"
@@ -225581,8 +227677,8 @@
       "output": "9946c38003bcbbcd"
     },
     "features.telegram-chat.details.p4": {
-      "source": "731a382c668e4f9a",
-      "output": "99556c0123477156"
+      "source": "0ce3d909d6ff12a1",
+      "output": "45305b4a69fac0b4"
     },
     "features.telegram-chat.details.p5": {
       "source": "f20c166e94ac3107",
@@ -230340,6 +232436,50 @@
       "source": "512023634b24f5ae",
       "output": "2aaa1257bfdb38ec"
     },
+    "settings.chat.voice.consentOutdated": {
+      "source": "a7d556ad5c380e64",
+      "output": "5fc56b3b2f7cd380"
+    },
+    "settings.chat.voice.consentSince": {
+      "source": "83614d043e276f1c",
+      "output": "3dd20930be8b6233"
+    },
+    "settings.chat.voice.grant": {
+      "source": "e3f9e858313a53a3",
+      "output": "9f47845ebe8bb457"
+    },
+    "settings.chat.voice.heading": {
+      "source": "01f50135fc18e8c5",
+      "output": "12d529347831a4b5"
+    },
+    "settings.chat.voice.intro": {
+      "source": "ba1e8e6f7e66495d",
+      "output": "456d76494b91b930"
+    },
+    "settings.chat.voice.loadError": {
+      "source": "8ee9c1a53e2af5ac",
+      "output": "2e89c48c859078fb"
+    },
+    "settings.chat.voice.loading": {
+      "source": "485a6c205c95db6b",
+      "output": "9cb8f4f100236ea6"
+    },
+    "settings.chat.voice.noConsent": {
+      "source": "5286817a84337461",
+      "output": "2d727eae8df57b14"
+    },
+    "settings.chat.voice.offHere": {
+      "source": "fbb4d84eb1472ee9",
+      "output": "6b00281bd2b049f3"
+    },
+    "settings.chat.voice.revoke": {
+      "source": "c5bda0fdeab868ec",
+      "output": "bc8bda440ea22907"
+    },
+    "settings.chat.voice.workspaceHint": {
+      "source": "54dfaaf7efb79e52",
+      "output": "f03e54a8684d2cf7"
+    },
     "settings.credentials.deploymentKey": {
       "source": "275ebb45cfb973d2",
       "output": "736e1486432132b2"
@@ -231703,6 +233843,38 @@
     "settings.keys.ai.toolsEnabled.label": {
       "source": "9e56ad9e64f7db97",
       "output": "d6f56e67e709dff2"
+    },
+    "settings.keys.ai.transcriptionAllowed.help": {
+      "source": "26395efb0716fa16",
+      "output": "bde6f2b45ae60e02"
+    },
+    "settings.keys.ai.transcriptionAllowed.label": {
+      "source": "d64cbb84c7780b29",
+      "output": "ea00c59c048e8522"
+    },
+    "settings.keys.ai.transcriptionEnabled.help": {
+      "source": "e242b68303e99638",
+      "output": "7c6e38d3323f5b2d"
+    },
+    "settings.keys.ai.transcriptionEnabled.label": {
+      "source": "f3b9693ec8a5a9fd",
+      "output": "69332fab12995234"
+    },
+    "settings.keys.ai.transcriptionModel.help": {
+      "source": "9b88fa166aed8c36",
+      "output": "4c43f80d480f15c1"
+    },
+    "settings.keys.ai.transcriptionModel.label": {
+      "source": "f6ab3bae1f63d7a5",
+      "output": "25296c1759a0ee63"
+    },
+    "settings.keys.ai.transcriptionProviderRouting.help": {
+      "source": "ae861cb505ffc449",
+      "output": "56b9156ab24bcf68"
+    },
+    "settings.keys.ai.transcriptionProviderRouting.label": {
+      "source": "b778a3264ac85baa",
+      "output": "cc39635deb4fe2d2"
     },
     "settings.keys.ai.untrustedContentPolicy.help": {
       "source": "0f41644dea71dd10",
@@ -235665,8 +237837,8 @@
       "output": "05d01ff6de956cf9"
     },
     "shell.paletteCommands.settingsSections.chat.keywords": {
-      "source": "b8a7fd86ac6a7467",
-      "output": "c7f244888964056b"
+      "source": "1e4d7a6dfde61767",
+      "output": "613df827e5e7145c"
     },
     "shell.paletteCommands.settingsSections.chat.label": {
       "source": "a705ceb71c57116b",
@@ -235887,6 +238059,18 @@
     "shell.paletteCommands.undoLastRunKeywords": {
       "source": "5ab9ce7571d4746a",
       "output": "9e5a8c5fffc772c9"
+    },
+    "shell.paletteCommands.voice.hint": {
+      "source": "a705ceb71c57116b",
+      "output": "f9e1bae532eb5368"
+    },
+    "shell.paletteCommands.voice.keywords": {
+      "source": "cb078a40e42efb88",
+      "output": "964f736ae163786b"
+    },
+    "shell.paletteCommands.voice.label": {
+      "source": "6ae4ab35653c433b",
+      "output": "e104ecadffae3c41"
     },
     "shell.paletteCommands.workspace.menu": {
       "source": "763a7af6a594ad29",

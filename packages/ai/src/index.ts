@@ -32,4 +32,5 @@ export * from './searxng';
 export * from './stealth-fetch';
 export * from './steel';
 export * from './token-estimate';
+export * from './transcription';
 export * from './vision-preprocessor';

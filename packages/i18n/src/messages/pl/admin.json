@@ -395,7 +395,8 @@
       "kindImage": "Zdjęcia na okładkę",
       "kindFill": "Kolumny AI",
       "kindSuggestion": "Sugestie",
-      "kindExtraction": "Ekstrakcja PDF"
+      "kindExtraction": "Ekstrakcja PDF",
+      "kindTranscription": "Wiadomości głosowe"
     },
     "connectionTable": {
       "caption": "Kto zapłacił: połączenie instalacji, obszaru roboczego czy własne danej osoby.",

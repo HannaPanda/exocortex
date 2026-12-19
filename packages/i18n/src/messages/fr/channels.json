@@ -5,7 +5,7 @@
     "alreadyLinked": "Ce compte Telegram est déjà associé. Pour le réassocier, dissocie-le d’abord dans les paramètres sous Telegram.",
     "codeRefused": "Ce code est incorrect ou a expiré. Génères-en un nouveau dans les paramètres sous Telegram.",
     "tooManyAttempts": "Trop de codes incorrects. Réessaie dans une heure.",
-    "help": "Voici comment travailler avec moi :\n• Écris simplement ce que je dois faire. Je réponds dès que l’exécution est terminée.\n• Tu peux m’envoyer des photos et des fichiers (PDF, Office, texte, Markdown, CSV, JSON), la légende servira de question. Plusieurs photos à la fois formeront un seul message.\n• /status indique si une tâche est en cours.\n• /cancel interrompt l’exécution en cours.\n• /new commence une nouvelle conversation.\nTu réponds aux questions et aux approbations dans le navigateur, je t’enverrai le lien. Je n’accepte pas les messages transférés, les messages vocaux arrivent bientôt.",
+    "help": "Voici comment travailler avec moi :\n• Écris simplement ce que je dois faire. Je réponds dès que l’exécution est terminée.\n• Tu peux m’envoyer des photos et des fichiers (PDF, Office, texte, Markdown, CSV, JSON) ; la légende sert de question. Plusieurs photos envoyées d’un coup forment un seul message.\n• Je transcris les messages vocaux si tu as donné ton accord dans le navigateur et que ton espace de travail les autorise.\n• /status indique si une tâche est en cours.\n• /cancel interrompt l’exécution en cours.\n• /new commence une nouvelle conversation.\nTu réponds aux questions et aux approbations dans le navigateur, je t’envoie le lien pour y accéder. Je n’accepte pas les messages transférés.",
     "statusIdle": "Rien n’est en cours pour le moment. Les nouveaux messages vont dans l’espace de travail « {workspace} ».",
     "statusRunning": "Je traite ton message depuis {minutes, plural, one {une minute} many {# minutes} other {# minutes}}. Espace de travail : « {workspace} ».",
     "statusWaiting": "{count, plural, one {Un autre message attend} many {# autres messages attendent} other {# autres messages attendent}} que l’exécution se termine.",
@@ -17,7 +17,6 @@
     "newConversation": "Très bien, ton prochain message commencera une nouvelle conversation.",
     "forwardRefused": "Je n’accepte pas encore les messages transférés. Écris-moi avec tes propres mots ce que je dois faire.",
     "mediaRefused": "Je ne peux pas accepter cela. Les photos et fichiers (PDF, Office, texte, Markdown, CSV, JSON) sont acceptés, mais pas les vidéos, autocollants et éléments similaires.",
-    "voiceSoon": "Je ne comprends pas encore les messages vocaux, cela arrive bientôt. Écris-moi d’ici là.",
     "queued": "Je travaille encore sur ton dernier message. Celui-ci sera traité ensuite ; /cancel annule l’exécution.",
     "noWorkspace": "Ton compte n’a aucun espace de travail dans lequel je peux commencer une conversation.",
     "postFailed": "Cela n’a pas fonctionné, ton message n’est pas arrivé. Tu en sauras plus dans le navigateur : {url}",
@@ -45,6 +44,18 @@
       "tooManyUnknown": "Un message n’accepte qu’un nombre limité de fichiers ; j’ai ignoré le reste.",
       "downloadFailed": "Je n’ai pas pu télécharger le fichier depuis Telegram. Merci de le renvoyer.",
       "unavailable": "Je ne peux pas accepter de fichiers ici pour le moment."
+    },
+    "voice": {
+      "heard": "Compris : « {text} »",
+      "consentRequired": "Je ne transcris les messages vocaux qu’après ton accord préalable dans le navigateur. Il y est aussi indiqué où part l’audio : {url}",
+      "disabled": "Les messages vocaux sont désactivés sur ce serveur. Écris-moi plutôt par texte.",
+      "unavailable": "Les messages vocaux ne sont pas activés dans ton espace de travail et tu n’as pas d’accès IA configuré pour cela. Écris-moi plutôt par texte, ou regarde ici : {url}",
+      "connectionRefused": "L’accès IA pour les messages vocaux n’accepte rien pour le moment. Regarde ici : {url}",
+      "tooLong": "J’accepte les messages vocaux jusqu’à {minutes} minutes. Découpe-les s’il te plaît, ou écris-moi.",
+      "tooLarge": "Ce message vocal est trop volumineux pour moi. Découpe-le s’il te plaît, ou écris-moi.",
+      "unsupported": "Je ne peux pas lire cet enregistrement. Envoie-le sous forme de message vocal standard, s’il te plaît.",
+      "empty": "Je n’ai entendu aucun mot dans ce message vocal.",
+      "failed": "Je n’ai pas pu transcrire le message vocal pour le moment. Réessaie s’il te plaît, ou écris-moi."
     }
   }
 }

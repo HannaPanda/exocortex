@@ -84,6 +84,12 @@ export class TelegramWebhookService {
                     : Math.min(message.file.fileSize, 2_147_483_647),
                 fileName: message.file.fileName,
                 mediaGroupId: message.mediaGroupId,
+                // A voice message's declared length (ADR-136), bounded like the size.
+                fileDuration:
+                  message.file.durationSeconds === undefined ||
+                  message.file.durationSeconds === null
+                    ? null
+                    : Math.min(message.file.durationSeconds, 2_147_483_647),
               }),
           receivedAt: now,
           ...(limited

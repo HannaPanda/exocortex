@@ -137,7 +137,20 @@
     "doneAsk": "Ce navigateur n’a pas encore donné son accord.",
     "doneAllow": "Autoriser dans le navigateur",
     "doneDenied": "Ce navigateur a bloqué les notifications pour eXocortex. Tu ne peux modifier cela que dans les paramètres de site du navigateur (généralement via le cadenas près de l’adresse).",
-    "doneUnsupported": "Ce navigateur ne prend pas en charge les notifications."
+    "doneUnsupported": "Ce navigateur ne prend pas en charge les notifications.",
+    "voice": {
+      "heading": "Messages vocaux",
+      "loading": "Chargement des messages vocaux…",
+      "loadError": "Impossible de charger l’état des messages vocaux.",
+      "offHere": "Les messages vocaux sont désactivés sur ce serveur.",
+      "intro": "Dans le chat, tu peux parler au lieu d’écrire, grâce au bouton microphone ou en joignant un fichier audio, et envoyer un message vocal dans Telegram. Avant de pouvoir le faire, donne ton consentement ici une première fois.",
+      "noConsent": "Non consenti",
+      "consentSince": "Consenti le {date}",
+      "consentOutdated": "Ton consentement valait pour {provider}, modèle {model} ; cela a changé",
+      "grant": "Donner son consentement",
+      "revoke": "Révoquer le consentement",
+      "workspaceHint": "Les propriétaires et admins d’un espace de travail décident si son accès IA prend en charge tes messages vocaux. Avec ton propre accès IA sous « Fournisseurs d’IA », cela fonctionne aussi sans."
+    }
   },
   "editor": {
     "outlineHeading": "Plan épinglé",
@@ -438,6 +451,22 @@
       "providerClineAllowed": {
         "label": "Cline peut voir les contenus",
         "help": "Détermine si les requêtes contenant des contenus de cet espace de travail peuvent être envoyées à Cline. Désactivé signifie qu’une telle requête est refusée et non transmise à un autre fournisseur ; la recherche fonctionne alors sans recherche sémantique, uniquement par mots-clés, si Cline prépare les textes pour la recherche. Un espace de travail peut seulement désactiver un fournisseur, jamais l’activer à l’encontre des paramètres de l’installation. Chaque personne peut en outre restreindre ses propres fournisseurs."
+      },
+      "transcriptionAllowed": {
+        "label": "Autoriser les messages vocaux",
+        "help": "Active les messages vocaux pour cette installation : dans le chat du navigateur et via Telegram. Désactivé signifie désactivé partout, même avec un accès IA personnel. Activé, ils ne sont utilisables que si un espace de travail les active ou si la personne dispose de son propre accès, et chaque personne doit donner son consentement avant son premier message vocal."
+      },
+      "transcriptionEnabled": {
+        "label": "Messages vocaux dans cet espace de travail",
+        "help": "Permet à l’accès IA de l’espace de travail et de l’installation de prendre en charge les messages vocaux de ses membres. Désactivé, seules les personnes ayant leur propre accès IA peuvent transcrire. N’a d’effet que si l’installation autorise les messages vocaux ; chaque personne donne son consentement individuellement."
+      },
+      "transcriptionModel": {
+        "label": "Modèle pour les messages vocaux",
+        "help": "Le modèle de reconnaissance vocale chez OpenRouter auquel le son est envoyé. Changer de modèle exige un nouveau consentement de chaque personne, car le texte de consentement mentionne le modèle."
+      },
+      "transcriptionProviderRouting": {
+        "label": "Routage des fournisseurs pour les messages vocaux",
+        "help": "Remplace le routage général des fournisseurs pour les messages vocaux. Par défaut : pas de stockage ni d’entraînement chez le fournisseur (data_collection « deny », uniquement des points de terminaison sans stockage de données). Assouplir ce paramètre exige un nouveau consentement, et le texte n’indiquera plus « sans stockage »."
       }
     },
     "memory": {

@@ -137,7 +137,20 @@
     "doneAsk": "This browser has not granted permission yet.",
     "doneAllow": "Allow in browser",
     "doneDenied": "This browser has blocked notifications for eXocortex. This can only be changed in the browser’s site settings (usually via the lock icon next to the address).",
-    "doneUnsupported": "This browser cannot show notifications."
+    "doneUnsupported": "This browser cannot show notifications.",
+    "voice": {
+      "heading": "Voice messages",
+      "loading": "Loading voice messages…",
+      "loadError": "Could not load the voice message status.",
+      "offHere": "Voice messages are turned off on this server.",
+      "intro": "In chat, you can speak instead of typing—using the microphone button or an attached audio file—and send a voice message in Telegram. Before doing so, give your consent here once.",
+      "noConsent": "Not consented",
+      "consentSince": "Consented on {date}",
+      "consentOutdated": "Your consent applied to {provider}, model {model}; that has changed",
+      "grant": "Give consent",
+      "revoke": "Revoke consent",
+      "workspaceHint": "Whether a workspace’s AI access pays for your voice messages is configured by its owners and admins. With your own AI access under “AI providers”, it also works without that."
+    }
   },
   "editor": {
     "outlineHeading": "Pinned outline",
@@ -438,6 +451,22 @@
       "providerClineAllowed": {
         "label": "Cline may see content",
         "help": "Whether requests containing content from this workspace may be sent to Cline. Off means: such a request will be rejected and not forwarded to another provider; search will then operate using word matching only without semantic search if Cline prepares text for search. A workspace can only disable a provider, never enable it against the installation’s settings. Everyone can additionally restrict their own providers."
+      },
+      "transcriptionAllowed": {
+        "label": "Allow voice messages",
+        "help": "Enables voice messages for this installation: in chat in the browser and via Telegram. Off means off everywhere, even with personal AI access. When on, they can still only be used once a workspace turns them on or the person has their own access, and each person gives consent before their first voice message."
+      },
+      "transcriptionEnabled": {
+        "label": "Voice messages in this workspace",
+        "help": "Allows the workspace’s and installation’s AI access to pay for its members’ voice messages. When off, only members with their own AI access can transcribe. Only takes effect if the installation allows voice messages; each person consents individually."
+      },
+      "transcriptionModel": {
+        "label": "Model for voice messages",
+        "help": "The speech-to-text model on OpenRouter that receives the audio. Changing the model requires fresh consent from each person because the consent names the model."
+      },
+      "transcriptionProviderRouting": {
+        "label": "Provider routing for voice messages",
+        "help": "Overrides general provider routing for voice messages. By default: no storage and no training at the provider (data_collection “deny”, only endpoints without data storage). Relaxing this requires fresh consent, and the consent text will no longer state “without storage”."
       }
     },
     "memory": {

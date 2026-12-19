@@ -5,7 +5,7 @@
     "alreadyLinked": "To konto Telegram jest już połączone. Aby połączyć je ponownie, najpierw odłącz je w ustawieniach w sekcji Telegram.",
     "codeRefused": "Ten kod jest nieprawidłowy lub wygasł. Wygeneruj nowy w ustawieniach w sekcji Telegram.",
     "tooManyAttempts": "Zbyt wiele nieudanych prób wprowadzenia kodu. Spróbuj ponownie za godzinę.",
-    "help": "Tak ze mną pracujesz:\n• Po prostu napisz, co mam zrobić. Odpowiem, gdy tylko przebieg się zakończy.\n• Możesz przesyłać mi zdjęcia i pliki (PDF, Office, tekst, Markdown, CSV, JSON); podpis pod zdjęciem to twoje pytanie do niego. Kilka zdjęć naraz tworzy jedną wiadomość.\n• /status pokazuje, czy coś jest w toku.\n• /cancel przerywa bieżący przebieg.\n• /new rozpoczyna nową rozmowę.\nNa dodatkowe pytania i prośby o zatwierdzenie odpowiadasz w przeglądarce – wyślę ci link. Nie przyjmuję wiadomości przekazanych dalej, a wiadomości głosowe będą dostępne wkrótce.",
+    "help": "Tak ze mną pracujesz:\n• Po prostu napisz, co mam zrobić. Odpowiem, gdy tylko zadanie się zakończy.\n• Możesz przesyłać mi zdjęcia i pliki (PDF, Office, tekst, Markdown, CSV, JSON); podpis pod zdjęciem to twoje pytanie. Kilka zdjęć naraz tworzy jedną wiadomość.\n• Wiadomości głosowe przekształcam na tekst, jeśli wyrazisz na to zgodę w przeglądarce, a twój obszar roboczy na to pozwala.\n• /status pokazuje, czy coś aktualnie trwa.\n• /cancel anuluje bieżące zadanie.\n• /new rozpoczyna nową rozmowę.\nNa pytania i prośby o zatwierdzenie odpowiadasz w przeglądarce – wyślę ci do niej link. Nie przyjmuję wiadomości przekazanych dalej.",
     "statusIdle": "Obecnie nic się nie przetwarza. Nowe wiadomości trafiają do obszaru roboczego „{workspace}”.",
     "statusRunning": "Właśnie pracuję nad twoją wiadomością, od {minutes, plural, one {# minuty} few {# minut} many {# minut} other {# minuty}}. Obszar roboczy: „{workspace}”.",
     "statusWaiting": "{count, plural, one {Jeszcze # wiadomość czeka} few {Jeszcze # wiadomości czekają} many {Jeszcze # wiadomości czeka} other {Jeszcze # wiadomości czeka}} na zakończenie przetwarzania.",
@@ -17,7 +17,6 @@
     "newConversation": "Dobrze, twoja następna wiadomość rozpocznie nową rozmowę.",
     "forwardRefused": "Nie przyjmuję jeszcze przekazywanych wiadomości. Napisz własnymi słowami, co mam zrobić.",
     "mediaRefused": "Nie mogę tego przyjąć. Obsługuję zdjęcia i pliki (PDF, Office, tekst, Markdown, CSV, JSON), ale nie filmy, naklejki ani podobne materiały.",
-    "voiceSoon": "Nie rozumiem jeszcze wiadomości głosowych, ta funkcja pojawi się wkrótce. Do tego czasu napisz mi wiadomość tekstową.",
     "queued": "Wciąż pracuję nad twoją ostatnią wiadomością. Ta zostanie przetworzona zaraz po niej; /cancel anuluje przetwarzanie.",
     "noWorkspace": "Twoje konto nie ma obszaru roboczego, w którym można rozpocząć rozmowę.",
     "postFailed": "Coś poszło nie tak, twoja wiadomość nie dotarła. Więcej szczegółów w przeglądarce: {url}",
@@ -45,6 +44,18 @@
       "tooManyUnknown": "Wiadomość może zawierać tylko ograniczoną liczbę plików; pozostałe zostały pominięte.",
       "downloadFailed": "Nie udało mi się teraz pobrać pliku z Telegrama. Prześlij go ponownie.",
       "unavailable": "Nie mogę teraz przyjmować plików w tym miejscu."
+    },
+    "voice": {
+      "heard": "Zrozumiano: „{text}”",
+      "consentRequired": "Wiadomości głosowe przepiszę na tekst dopiero wtedy, gdy wyrazisz na to zgodę w przeglądarce. Tam też sprawdzisz, dokąd trafia nagranie: {url}",
+      "disabled": "Wiadomości głosowe są wyłączone na tym serwerze. Napisz do mnie, proszę.",
+      "unavailable": "Wiadomości głosowe nie są włączone w twoim obszarze roboczym i nie masz własnego dostępu do AI dla tej funkcji. Napisz do mnie, proszę, lub zajrzyj tutaj: {url}",
+      "connectionRefused": "Dostęp do AI dla wiadomości głosowych w tej chwili niczego nie przyjmuje. Zajrzyj tutaj: {url}",
+      "tooLong": "Przyjmuję wiadomości głosowe o długości do {minutes} min. Podziel nagranie na części lub napisz do mnie.",
+      "tooLarge": "Ta wiadomość głosowa jest dla mnie za duża. Podziel nagranie na części lub napisz do mnie.",
+      "unsupported": "Nie potrafię odczytać tego nagrania. Prześlij je, proszę, jako zwykłą wiadomość głosową.",
+      "empty": "W tej wiadomości głosowej nie słychać żadnych słów.",
+      "failed": "W tej chwili nie udało się przekształcić wiadomości głosowej na tekst. Spróbuj jeszcze raz lub napisz do mnie."
     }
   }
 }

@@ -131,6 +131,13 @@ export const INFERENCE_PURPOSES = [
   'embedding',
   /** The hosted PDF reader. */
   'extraction',
+  /**
+   * A voice message turned into text (issue #211, ADR-136), in the browser's
+   * chat or over Telegram. Asked for by a person, paid like their chat, but
+   * reaching a shared connection only where the workspace switched voice
+   * messages on (`transcriptionInferencePolicy`).
+   */
+  'transcription',
 ] as const;
 export type InferencePurpose = (typeof INFERENCE_PURPOSES)[number];
 
@@ -183,6 +190,7 @@ export const INFERENCE_POLICIES: Readonly<Record<InferencePurpose, readonly AiCo
     decision: ['SYSTEM'],
     embedding: ['SYSTEM'],
     extraction: ['SYSTEM'],
+    transcription: ['USER', 'WORKSPACE', 'SYSTEM'],
   };
 
 /**
@@ -238,6 +246,21 @@ export function automationInferencePolicy(input: {
         principal: { kind: 'system' },
         policy: sharedInferencePolicy(INFERENCE_POLICIES.automation),
       };
+}
+
+/**
+ * Who may pay for a voice message (issue #211, ADR-136; Johanna's decision
+ * of 2026-12-19). The person's own connection first, always: they asked and
+ * they consented. The workspace's and then the deployment's connection only
+ * where the workspace switched voice messages on (`ai.transcriptionEnabled`);
+ * otherwise a person without a connection of their own gets `no_connection`
+ * and nothing is sent. Never `ai.subscriptionFallback`: no subscription
+ * preset serves speech to text.
+ */
+export function transcriptionInferencePolicy(
+  workspaceEnabled: boolean,
+): readonly AiConnectionScope[] {
+  return workspaceEnabled ? INFERENCE_POLICIES.transcription : ['USER'];
 }
 
 /**

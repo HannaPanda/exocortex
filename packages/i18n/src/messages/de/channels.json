@@ -5,7 +5,7 @@
     "alreadyLinked": "Dieser Telegram-Account ist schon verknüpft. Um ihn neu zu verknüpfen, trenne ihn zuerst in den Einstellungen unter Telegram.",
     "codeRefused": "Dieser Code passt nicht oder ist abgelaufen. Erzeuge in den Einstellungen unter Telegram einen neuen.",
     "tooManyAttempts": "Zu viele Codes, die nicht gepasst haben. Versuch es in einer Stunde noch einmal.",
-    "help": "So arbeitest du mit mir:\n• Schreib einfach, was ich tun soll. Ich antworte, sobald der Lauf fertig ist.\n• Fotos und Dateien (PDF, Office, Text, Markdown, CSV, JSON) kannst du mir schicken, die Bildunterschrift ist deine Frage dazu. Mehrere Fotos auf einmal werden eine Nachricht.\n• /status zeigt, ob gerade etwas läuft.\n• /cancel bricht den laufenden Lauf ab.\n• /new beginnt eine neue Unterhaltung.\nRückfragen und Freigaben beantwortest du im Browser, ich schicke dir den Link dorthin. Weitergeleitetes nehme ich nicht an, Sprachnachrichten kommen bald.",
+    "help": "So arbeitest du mit mir:\n• Schreib einfach, was ich tun soll. Ich antworte, sobald der Lauf fertig ist.\n• Fotos und Dateien (PDF, Office, Text, Markdown, CSV, JSON) kannst du mir schicken, die Bildunterschrift ist deine Frage dazu. Mehrere Fotos auf einmal werden eine Nachricht.\n• Sprachnachrichten schreibe ich in Text um, wenn du im Browser eingewilligt hast und dein Arbeitsbereich sie erlaubt.\n• /status zeigt, ob gerade etwas läuft.\n• /cancel bricht den laufenden Lauf ab.\n• /new beginnt eine neue Unterhaltung.\nRückfragen und Freigaben beantwortest du im Browser, ich schicke dir den Link dorthin. Weitergeleitetes nehme ich nicht an.",
     "statusIdle": "Gerade läuft nichts. Neue Nachrichten gehen in den Arbeitsbereich „{workspace}“.",
     "statusRunning": "Ich arbeite gerade an deiner Nachricht, seit {minutes, plural, one {einer Minute} other {# Minuten}}. Arbeitsbereich: „{workspace}“.",
     "statusWaiting": "{count, plural, one {Eine weitere Nachricht wartet} other {# weitere Nachrichten warten}} darauf, dass der Lauf fertig wird.",
@@ -17,7 +17,6 @@
     "newConversation": "Gut, deine nächste Nachricht beginnt eine neue Unterhaltung.",
     "forwardRefused": "Weitergeleitete Nachrichten nehme ich noch nicht an. Schreib mir in eigenen Worten, was ich tun soll.",
     "mediaRefused": "Das kann ich nicht annehmen. Fotos und Dateien (PDF, Office, Text, Markdown, CSV, JSON) gehen, Videos, Sticker und Ähnliches nicht.",
-    "voiceSoon": "Sprachnachrichten verstehe ich noch nicht, das kommt bald. Schreib mir bis dahin bitte.",
     "queued": "Ich arbeite noch an deiner letzten Nachricht. Diese kommt danach dran; /cancel bricht den Lauf ab.",
     "noWorkspace": "Dein Konto hat keinen Arbeitsbereich, in dem ich eine Unterhaltung beginnen kann.",
     "postFailed": "Das hat nicht geklappt, deine Nachricht ist nicht angekommen. Im Browser siehst du mehr: {url}",
@@ -45,6 +44,18 @@
       "tooManyUnknown": "Eine Nachricht nimmt nur eine begrenzte Zahl von Dateien mit; die übrigen habe ich weggelassen.",
       "downloadFailed": "Ich konnte die Datei gerade nicht von Telegram laden. Schick sie bitte noch einmal.",
       "unavailable": "Dateien kann ich hier gerade nicht annehmen."
+    },
+    "voice": {
+      "heard": "Verstanden: „{text}“",
+      "consentRequired": "Sprachnachrichten schreibe ich erst um, wenn du einmal im Browser eingewilligt hast. Dort steht auch, wohin der Ton geht: {url}",
+      "disabled": "Sprachnachrichten sind auf diesem Server ausgeschaltet. Schreib mir bitte.",
+      "unavailable": "Sprachnachrichten sind in deinem Arbeitsbereich nicht eingeschaltet, und du hast keinen eigenen KI-Zugang dafür. Schreib mir bitte, oder sieh hier nach: {url}",
+      "connectionRefused": "Der KI-Zugang für Sprachnachrichten nimmt gerade nichts an. Sieh hier nach: {url}",
+      "tooLong": "Sprachnachrichten nehme ich bis {minutes} Minuten an. Teil sie bitte auf oder schreib mir.",
+      "tooLarge": "Diese Sprachnachricht ist zu groß für mich. Teil sie bitte auf oder schreib mir.",
+      "unsupported": "Diese Aufnahme kann ich nicht lesen. Schick sie bitte als normale Sprachnachricht.",
+      "empty": "In dieser Sprachnachricht habe ich keine Worte gehört.",
+      "failed": "Die Sprachnachricht konnte ich gerade nicht umschreiben. Versuch es bitte noch einmal oder schreib mir."
     }
   }
 }

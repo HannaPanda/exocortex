@@ -85,7 +85,36 @@
     "startPlaceholder": "Pose une question à l’IA…",
     "attach": "Joindre un fichier",
     "attachHint": "Joindre une image ou un fichier : sélectionner, glisser-déposer ou coller",
-    "dropHint": "Relâche pour joindre le fichier au prochain message"
+    "dropHint": "Relâche pour joindre le fichier au prochain message",
+    "voice": {
+      "record": "Enregistrer un message vocal",
+      "recordHint": "Parle au lieu d’écrire, jusqu’à {minutes} minutes. Le texte apparaîtra ici pour lecture et correction.",
+      "recordingGroup": "Enregistrement en cours",
+      "recordingAnnounce": "Enregistrement en cours. Terminer l’envoie pour transcription, Échap annule.",
+      "done": "Terminer l’enregistrement et transcrire",
+      "cancel": "Abandonner l’enregistrement",
+      "transcribing": "Transcription du message vocal en cours…",
+      "dismiss": "Fermer",
+      "errors": {
+        "disabled": "Les messages vocaux sont désactivés sur ce serveur.",
+        "unavailable": "Les messages vocaux ne sont pas activés dans cet espace de travail, et tu n’as pas d’accès IA configuré pour cela.",
+        "consent_required": "Ton consentement est requis avant de pouvoir utiliser les messages vocaux.",
+        "too_long": "L’enregistrement est trop long. La limite est de dix minutes.",
+        "too_large": "L’enregistrement est trop volumineux. La limite est de 20 Mo.",
+        "unsupported_format": "Impossible de lire ce fichier comme de l’audio.",
+        "empty": "Aucune parole n’a été détectée dans l’enregistrement.",
+        "connection_refused": "L’accès IA pour les messages vocaux n’accepte aucune requête pour le moment.",
+        "key_unreadable": "Impossible de lire la clé de l’accès IA.",
+        "provider_failed": "La transcription a échoué. Réessaie s’il te plaît.",
+        "timed_out": "La transcription a pris trop de temps. Réessaie s’il te plaît.",
+        "download_failed": "L’enregistrement n’a pas pu être reçu.",
+        "abandoned": "L’enregistrement n’a pas pu être reçu.",
+        "microphone_denied": "Le navigateur n’autorise pas l’accès au micro. Autorise-le dans les paramètres du site.",
+        "microphone_missing": "Aucun micro trouvé.",
+        "recorder_unsupported": "Ce navigateur ne peut pas enregistrer. Joins plutôt un fichier audio.",
+        "request_failed": "Impossible d’envoyer l’enregistrement. Réessaie s’il te plaît."
+      }
+    }
   },
   "commands": {
     "clear": "Effacer le contexte, l’historique reste lisible",
@@ -411,5 +440,18 @@
     "doneTitle": "Ta réponse dans le chat IA est prête",
     "failedTitle": "Ta réponse dans le chat IA n’a pas pu aboutir",
     "untitled": "Chat IA"
+  },
+  "voiceConsent": {
+    "title": "Activer les messages vocaux",
+    "intro": "Avant d’enregistrer, lis brièvement ce qu’il advient de ton enregistrement.",
+    "where": "Ton enregistrement est envoyé à {provider}, modèle {model}.",
+    "noRetention": "Sans conservation ni entraînement chez le fournisseur.",
+    "retentionNotPromised": "Il n’est pas garanti que le fournisseur ne le conserve pas.",
+    "deleted": "eXocortex supprime le son dès qu’il est transcrit en texte, même en cas d’échec. Seul le texte est conservé.",
+    "text": "Dans le navigateur, le texte apparaît dans ton champ de saisie : tu peux le lire et le corriger avant l’envoi. Dans Telegram, il part directement comme ton message, et le bot t’indique ce qu’il a compris.",
+    "renew": "Ce consentement vaut pour ce modèle. S’il change, nous te redemanderons ton accord. Tu peux le révoquer à tout moment dans les paramètres sous « Chat IA ».",
+    "grant": "Accepter",
+    "cancel": "Annuler",
+    "changed": "La destination du son a changé entre-temps. Ferme cette fenêtre et relis les informations."
   }
 }

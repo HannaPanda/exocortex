@@ -395,7 +395,8 @@
       "kindImage": "Cover images",
       "kindFill": "AI columns",
       "kindSuggestion": "Suggestions",
-      "kindExtraction": "PDF extraction"
+      "kindExtraction": "PDF extraction",
+      "kindTranscription": "Voice messages"
     },
     "connectionTable": {
       "caption": "Who paid: the installation’s connection, a workspace’s connection, or a person’s own connection.",

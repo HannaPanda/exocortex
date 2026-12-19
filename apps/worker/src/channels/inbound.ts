@@ -17,6 +17,7 @@ import {
   type UpdateRow,
 } from './inbound-context';
 import { postToConversation } from './inbound-post';
+import { hearVoice } from './inbound-voice';
 import { channelTranslator, localeOf } from './replies';
 import { type ChannelCommand, parseChannelCommand } from './text';
 import { typingBeat } from './typing';
@@ -124,6 +125,14 @@ async function handleLinked(
   }
   const t = channelTranslator(await localeOf(context.prisma, binding.userId));
   if (await refuseKind(context, row, binding, t)) return;
+  if (row.kind === 'voice') {
+    // What the person said becomes the message's text (ADR-136), or the
+    // message is refused here with one sentence.
+    const heard = await hearVoice(context, row, binding, t);
+    if (heard === null) return;
+    await postToConversation(context, binding, heard);
+    return;
+  }
   await postToConversation(context, binding, row);
 }
 

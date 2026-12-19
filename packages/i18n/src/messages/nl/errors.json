@@ -194,7 +194,10 @@
     "channel_confined": "Een token dat beperkt is tot afzonderlijke pagina’s of een werkruimte, heeft geen toegang tot je Telegram-koppeling.",
     "channel_not_linked": "Er is nog geen Telegram-chat aan je account gekoppeld.",
     "channel_code_limit": "Je hebt het afgelopen uur al veel codes gegenereerd. Probeer het later nog eens.",
-    "channel_workspace_invalid": "Gesprekken vanuit Telegram kunnen niet naar deze werkruimte gaan."
+    "channel_workspace_invalid": "Gesprekken vanuit Telegram kunnen niet naar deze werkruimte gaan.",
+    "transcription_from_run": "Spraakberichten worden alleen door een persoon verzonden, nooit door de ingebouwde AI.",
+    "transcription_consent_browser_only": "Toestemming voor spraakberichten geef je alleen zelf, ingelogd in de browser, nooit met een token of via een agent.",
+    "transcription_terms_changed": "Inmiddels is veranderd waar de audio naartoe gaat. Lees het alsjeblieft nog eens door en geef dan toestemming."
   },
   "boundary": {
     "pageTitle": "Deze pagina kon niet worden geladen",

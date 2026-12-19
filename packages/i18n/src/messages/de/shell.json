@@ -511,7 +511,7 @@
       },
       "chat": {
         "label": "KI-Chat-Einstellungen",
-        "keywords": "ki chat assistent einstellungen scrollen mitlaufen antwortanfang modell modelle auswahlmenü sichtbar ausblenden benachrichtigung benachrichtigen fertig melden"
+        "keywords": "ki chat assistent einstellungen scrollen mitlaufen antwortanfang modell modelle auswahlmenü sichtbar ausblenden benachrichtigung benachrichtigen fertig melden sprachnachrichten mikrofon einwilligung"
       },
       "providers": {
         "label": "Eigene KI-Verbindung anlegen",
@@ -798,7 +798,12 @@
       "resetKeywords": "startseite übersicht zurücksetzen standard anordnung layout ursprünglich"
     },
     "sendMessage": "Nachricht an ein Mitglied schicken",
-    "sendMessageKeywords": "nachricht push mitteilung schreiben handy anstupsen benachrichtigen person kollegin"
+    "sendMessageKeywords": "nachricht push mitteilung schreiben handy anstupsen benachrichtigen person kollegin",
+    "voice": {
+      "label": "Sprachnachrichten einrichten",
+      "hint": "KI-Chat-Einstellungen",
+      "keywords": "sprachnachricht sprachnachrichten sprache mikrofon diktieren aufnehmen audio einwilligung transkription umschreiben telegram"
+    }
   },
   "documentTopBar": {
     "aiRuleAlways": "KI-Regel",

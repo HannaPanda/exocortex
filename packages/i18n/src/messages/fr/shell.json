@@ -511,7 +511,7 @@
       },
       "chat": {
         "label": "Paramètres du chat IA",
-        "keywords": "ia chat assistant paramètres défilement suivre début réponse modèle modèles menu sélection visible masquer notification avertir pret alerte"
+        "keywords": "ia chat assistant paramètres défilement suivre début réponse modèle modèles menu sélection visible masquer notification notifier terminé signaler messages vocaux microphone consentement"
       },
       "providers": {
         "label": "Ajouter une connexion IA personnalisée",
@@ -798,7 +798,12 @@
       "resetKeywords": "accueil vue d'ensemble réinitialiser par défaut disposition mise en page initial"
     },
     "sendMessage": "Envoyer un message à un membre",
-    "sendMessageKeywords": "message push notification écrire mobile envoyer notifier personne collègue"
+    "sendMessageKeywords": "message push notification écrire mobile envoyer notifier personne collègue",
+    "voice": {
+      "label": "Configurer les messages vocaux",
+      "hint": "Paramètres du chat IA",
+      "keywords": "message vocal messages vocaux voix microphone dicter enregistrer audio consentement transcription transcrire telegram"
+    }
   },
   "documentTopBar": {
     "aiRuleAlways": "Règle IA",

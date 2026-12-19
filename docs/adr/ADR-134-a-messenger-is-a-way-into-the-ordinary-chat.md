@@ -244,3 +244,20 @@ that slice, and it adds nothing beside the browser's own path:
 
 The security lab plays all of it against the stand-in, which now serves
 `getFile` and the file route and records `sendPhoto` and `sendDocument`.
+
+## Addendum (2026-12-19): voice messages
+
+Point 6 above is superseded for voice: a voice note, an audio file and the
+sound of a round video (`voice`, `audio`, `video_note`) are now heard, under
+ADR-136. Before anything is fetched the worker asks the same gate the
+browser does (the deployment allows voice messages, the person's consent
+covers the provider, model and retention in force, a connection may pay in
+the link's workspace) and Telegram's declared size and length against the
+limits; any refusal is one sentence, with a link to the consent in the
+browser where that is what is missing, and the file is never downloaded.
+Otherwise the file is fetched, transcribed once in memory and dropped; it is
+never stored. The bot repeats what it heard ("Verstanden: …", cut at about
+400 characters) and the words, behind the person's caption if there was one,
+become the row's text: from there the message waits, joins and is posted
+exactly like typed text, as the person's own words without a foreign-text
+fence. A forwarded voice message stays a forward, refused unread.

@@ -245,8 +245,8 @@ export async function startOver(
 
 /**
  * Messages the channel does not take: a forward is foreign text (ADR-030),
- * whatever it carries; a voice note or audio waits for the voice slice; a
- * video, a sticker and the rest are not read. Photos and documents go on.
+ * whatever it carries; a video, a sticker and the rest are not read. Photos,
+ * documents and voice messages (`inbound-voice.ts`) go on.
  */
 export async function refuseKind(
   context: InboundContext,
@@ -257,11 +257,9 @@ export async function refuseKind(
   const sentence =
     row.kind === 'forward'
       ? t('telegram.forwardRefused')
-      : row.kind === 'voice'
-        ? t('telegram.voiceSoon')
-        : row.kind === 'media'
-          ? t('telegram.mediaRefused')
-          : null;
+      : row.kind === 'media'
+        ? t('telegram.mediaRefused')
+        : null;
   if (sentence === null) return false;
   await settleAndReply(
     context,

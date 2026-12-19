@@ -85,7 +85,36 @@
     "startPlaceholder": "Frag die KI etwas …",
     "attach": "Datei anhängen",
     "attachHint": "Bild oder Datei anhängen: auswählen, hineinziehen oder einfügen",
-    "dropHint": "Loslassen, um die Datei an die nächste Nachricht zu hängen"
+    "dropHint": "Loslassen, um die Datei an die nächste Nachricht zu hängen",
+    "voice": {
+      "record": "Sprachnachricht aufnehmen",
+      "recordHint": "Sprechen statt tippen, bis {minutes} Minuten. Der Text erscheint hier zum Lesen und Korrigieren.",
+      "recordingGroup": "Aufnahme läuft",
+      "recordingAnnounce": "Aufnahme läuft. Fertig schickt sie zum Umschreiben, Escape bricht ab.",
+      "done": "Aufnahme beenden und umschreiben",
+      "cancel": "Aufnahme verwerfen",
+      "transcribing": "Sprachnachricht wird umgeschrieben …",
+      "dismiss": "Schließen",
+      "errors": {
+        "disabled": "Sprachnachrichten sind auf diesem Server ausgeschaltet.",
+        "unavailable": "Sprachnachrichten sind in diesem Arbeitsbereich nicht eingeschaltet, und du hast keinen eigenen KI-Zugang dafür.",
+        "consent_required": "Für Sprachnachrichten brauchst du zuerst deine Einwilligung.",
+        "too_long": "Die Aufnahme ist zu lang. Bis zehn Minuten gehen.",
+        "too_large": "Die Aufnahme ist zu groß. Bis 20 MB gehen.",
+        "unsupported_format": "Diese Datei kann ich nicht als Audio lesen.",
+        "empty": "In der Aufnahme waren keine Worte zu hören.",
+        "connection_refused": "Der KI-Zugang für Sprachnachrichten nimmt gerade nichts an.",
+        "key_unreadable": "Der Schlüssel des KI-Zugangs lässt sich nicht lesen.",
+        "provider_failed": "Das Umschreiben ist gerade fehlgeschlagen. Versuch es bitte noch einmal.",
+        "timed_out": "Das Umschreiben hat zu lange gedauert. Versuch es bitte noch einmal.",
+        "download_failed": "Die Aufnahme kam nicht an.",
+        "abandoned": "Die Aufnahme kam nicht an.",
+        "microphone_denied": "Der Browser gibt das Mikrofon nicht frei. Erlaube es in den Einstellungen der Seite.",
+        "microphone_missing": "Kein Mikrofon gefunden.",
+        "recorder_unsupported": "Dieser Browser kann nicht aufnehmen. Häng stattdessen eine Audiodatei an.",
+        "request_failed": "Die Aufnahme ließ sich nicht senden. Versuch es bitte noch einmal."
+      }
+    }
   },
   "commands": {
     "clear": "Kontext leeren, Verlauf bleibt lesbar",
@@ -411,5 +440,18 @@
     "doneTitle": "Deine Antwort im KI-Chat ist da",
     "failedTitle": "Deine Antwort im KI-Chat ist nicht fertig geworden",
     "untitled": "KI-Chat"
+  },
+  "voiceConsent": {
+    "title": "Sprachnachrichten einschalten",
+    "intro": "Bevor du sprichst, lies kurz, was mit deiner Aufnahme passiert.",
+    "where": "Deine Aufnahme geht an {provider}, Modell {model}.",
+    "noRetention": "Ohne Speicherung und ohne Training beim Anbieter.",
+    "retentionNotPromised": "Ob der Anbieter sie speichert, ist hier nicht ausgeschlossen.",
+    "deleted": "eXocortex löscht den Ton, sobald er in Text umgeschrieben ist, auch wenn das schiefgeht. Es bleibt nur der Text.",
+    "text": "Im Browser erscheint der Text in deinem Eingabefeld, du liest und korrigierst ihn vor dem Senden. In Telegram geht er direkt als deine Nachricht, und der Bot zeigt dir, was er verstanden hat.",
+    "renew": "Die Einwilligung gilt für dieses Modell. Ändert es sich, fragen wir neu. Widerrufen kannst du jederzeit in den Einstellungen unter „KI-Chat“.",
+    "grant": "Einwilligen",
+    "cancel": "Abbrechen",
+    "changed": "Inzwischen hat sich geändert, wohin der Ton geht. Schließ das Fenster und lies es noch einmal."
   }
 }

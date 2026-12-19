@@ -115,6 +115,10 @@ with open(listing, encoding="utf-8") as lines:
         # increment lives, which is exactly what its expiry is there to stop.
         if key.startswith("account-exports/"):
             continue
+        # A voice message's audio (issue #211, ADR-136) lives for the seconds
+        # of its call and is never kept; a backup must not keep it either.
+        if key.startswith("transcriptions/"):
+            continue
         if any(c in key for c in "\t\n\r") or key.startswith("/") or ".." in key.split("/"):
             sys.exit("Objektschlüssel, den das Backup nicht ablegen kann: " + repr(key))
         current[key] = (int(entry["size"]), entry.get("etag", ""))

@@ -85,7 +85,36 @@
     "startPlaceholder": "Ask the AI something …",
     "attach": "Attach file",
     "attachHint": "Attach image or file: select, drag in, or paste",
-    "dropHint": "Release to attach file to the next message"
+    "dropHint": "Release to attach file to the next message",
+    "voice": {
+      "record": "Record voice message",
+      "recordHint": "Speak instead of typing, up to {minutes} minutes. The text will appear here for you to read and edit.",
+      "recordingGroup": "Recording in progress",
+      "recordingAnnounce": "Recording in progress. Done sends it for transcription, Escape cancels.",
+      "done": "Stop recording and transcribe",
+      "cancel": "Discard recording",
+      "transcribing": "Transcribing voice message …",
+      "dismiss": "Close",
+      "errors": {
+        "disabled": "Voice messages are turned off on this server.",
+        "unavailable": "Voice messages are not turned on in this workspace, and you do not have your own AI access for them.",
+        "consent_required": "Voice messages require your consent first.",
+        "too_long": "The recording is too long. Up to ten minutes is supported.",
+        "too_large": "The recording is too large. Up to 20 MB is supported.",
+        "unsupported_format": "This file cannot be read as audio.",
+        "empty": "No spoken words were heard in the recording.",
+        "connection_refused": "The AI access for voice messages is not accepting requests right now.",
+        "key_unreadable": "The AI access key cannot be read.",
+        "provider_failed": "Transcription just failed. Please try again.",
+        "timed_out": "Transcription took too long. Please try again.",
+        "download_failed": "The recording did not arrive.",
+        "abandoned": "The recording did not arrive.",
+        "microphone_denied": "The browser is blocking the microphone. Allow it in your page settings.",
+        "microphone_missing": "No microphone found.",
+        "recorder_unsupported": "This browser cannot record audio. Attach an audio file instead.",
+        "request_failed": "The recording could not be sent. Please try again."
+      }
+    }
   },
   "commands": {
     "clear": "Clear context, history remains readable",
@@ -411,5 +440,18 @@
     "doneTitle": "Your answer in the AI chat is ready",
     "failedTitle": "Your answer in the AI chat couldn’t be completed",
     "untitled": "AI chat"
+  },
+  "voiceConsent": {
+    "title": "Turn on voice messages",
+    "intro": "Before you speak, take a moment to read what happens to your recording.",
+    "where": "Your recording goes to {provider}, model {model}.",
+    "noRetention": "No retention and no training by the provider.",
+    "retentionNotPromised": "Retention by the provider is not ruled out here.",
+    "deleted": "eXocortex deletes the audio as soon as it is transcribed into text, even if transcription fails. Only the text remains.",
+    "text": "In the browser, the text appears in your composer for you to review and edit before sending. In Telegram, it is sent directly as your message, and the bot shows you what it heard.",
+    "renew": "This consent applies to this model. If it changes, we will ask again. You can revoke it at any time in settings under “AI chat”.",
+    "grant": "I consent",
+    "cancel": "Cancel",
+    "changed": "Where the audio goes has changed in the meantime. Close this dialog and review it again."
   }
 }

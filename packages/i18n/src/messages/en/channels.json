@@ -5,7 +5,7 @@
     "alreadyLinked": "This Telegram account is already linked. To link it again, disconnect it first in Settings under Telegram.",
     "codeRefused": "This code is invalid or has expired. Generate a new one in Settings under Telegram.",
     "tooManyAttempts": "Too many invalid codes. Please try again in an hour.",
-    "help": "Here’s how to work with me:\n• Just write what I should do. I’ll reply as soon as the run is done.\n• You can send me photos and files (PDF, Office, text, Markdown, CSV, JSON); the caption is your question about it. Multiple photos sent at once become one message.\n• /status shows if something is currently running.\n• /cancel aborts the current run.\n• /new starts a new conversation.\nYou answer questions and approvals in the browser; I’ll send you the link. I don’t accept forwarded messages, voice messages are coming soon.",
+    "help": "Here’s how to work with me:\n• Just write what you want me to do. I’ll reply as soon as the run is finished.\n• You can send me photos and files (PDF, Office, text, Markdown, CSV, JSON); the caption is your question about them. Multiple photos sent at once become a single message.\n• I transcribe voice messages into text if you’ve consented in the browser and your workspace allows them.\n• /status shows if something is currently running.\n• /cancel cancels the current run.\n• /new starts a new conversation.\nYou answer follow-up questions and approvals in the browser; I’ll send you the link there. I don’t accept forwarded messages.",
     "statusIdle": "Nothing is running right now. New messages go to the workspace “{workspace}”.",
     "statusRunning": "I am currently working on your message, for {minutes, plural, one {one minute} other {# minutes}}. Workspace: “{workspace}”.",
     "statusWaiting": "{count, plural, one {Another message is waiting} other {# more messages are waiting}} for the run to finish.",
@@ -17,7 +17,6 @@
     "newConversation": "All right, your next message will start a new conversation.",
     "forwardRefused": "I do not accept forwarded messages yet. Please write in your own words what I should do.",
     "mediaRefused": "I can’t accept that. Photos and files (PDF, Office, text, Markdown, CSV, JSON) work, but videos, stickers, and the like do not.",
-    "voiceSoon": "I don’t understand voice messages yet, but that’s coming soon. Please write to me in the meantime.",
     "queued": "I am still working on your last message. This one is next; /cancel cancels the run.",
     "noWorkspace": "Your account has no workspace where I can start a conversation.",
     "postFailed": "That did not work; your message did not arrive. You can see more in the browser: {url}",
@@ -45,6 +44,18 @@
       "tooManyUnknown": "A message can only take a limited number of files; I left out the rest.",
       "downloadFailed": "I couldn’t download the file from Telegram just now. Please send it again.",
       "unavailable": "I can’t accept files here right now."
+    },
+    "voice": {
+      "heard": "Understood: “{text}”",
+      "consentRequired": "I only transcribe voice messages once you’ve consented in the browser. You can also see where the audio goes there: {url}",
+      "disabled": "Voice messages are turned off on this server. Please write to me instead.",
+      "unavailable": "Voice messages aren’t enabled in your workspace, and you don’t have your own AI access for them. Please write to me instead, or check here: {url}",
+      "connectionRefused": "The AI access for voice messages isn’t accepting anything right now. Check here: {url}",
+      "tooLong": "I accept voice messages up to {minutes} minutes long. Please split it up or write to me.",
+      "tooLarge": "This voice message is too large for me. Please split it up or write to me.",
+      "unsupported": "I can’t read this recording. Please send it as a regular voice message.",
+      "empty": "I didn’t hear any words in this voice message.",
+      "failed": "I couldn’t transcribe the voice message just now. Please try again or write to me."
     }
   }
 }

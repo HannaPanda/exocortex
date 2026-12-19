@@ -191,6 +191,12 @@ export interface ChannelFileReference {
   fileSize: number | null;
   /** A document's own name; null for a photo. */
   fileName: string | null;
+  /**
+   * How long a voice message lasts, as Telegram declared it (ADR-136); absent
+   * for a photo or a document. Checked against the limit before the file is
+   * fetched, and again against the container once it is.
+   */
+  durationSeconds?: number | null;
 }
 
 const photoSizeSchema = z
@@ -248,6 +254,30 @@ export function readTelegramDocument(value: unknown): ChannelFileReference | nul
     fileId: parsed.data.file_id,
     fileSize: parsed.data.file_size ?? null,
     fileName: name.length > 0 ? name : null,
+  };
+}
+
+const voiceSchema = z
+  .object({
+    file_id: z.string().regex(TELEGRAM_FILE_ID),
+    file_size: z.number().int().nonnegative().optional(),
+    duration: z.number().int().nonnegative().optional(),
+  })
+  .passthrough();
+
+/**
+ * A voice note, an audio file or a round video (whose sound is what is
+ * heard), as a handle to fetch it with and its declared length (issue
+ * #211, ADR-136). Null when it cannot be read.
+ */
+export function readTelegramVoice(value: unknown): ChannelFileReference | null {
+  const parsed = voiceSchema.safeParse(value);
+  if (!parsed.success) return null;
+  return {
+    fileId: parsed.data.file_id,
+    fileSize: parsed.data.file_size ?? null,
+    fileName: null,
+    durationSeconds: parsed.data.duration ?? null,
   };
 }
 

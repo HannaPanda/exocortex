@@ -480,6 +480,18 @@ export const API_ERROR_CODES = [
   'channel_code_limit',
   /** The chosen workspace cannot take a channel's conversations (a memory workspace). */
   'channel_workspace_invalid',
+  /**
+   * A run of the built-in AI asked to transcribe a voice message (issue #211,
+   * ADR-136). Voice is a person's input; a run has text.
+   */
+  'transcription_from_run',
+  /**
+   * Consent to voice messages was given or withdrawn with a token. Only the
+   * person does that, signed in at the browser (ADR-136).
+   */
+  'transcription_consent_browser_only',
+  /** The consent named other terms than the ones in force: read them again and consent to those. */
+  'transcription_terms_changed',
 ] as const;
 
 export const apiErrorCodeSchema = z.enum(API_ERROR_CODES);
@@ -789,4 +801,7 @@ export const API_ERROR_STATUS: Record<ApiErrorCode, number> = {
   channel_not_linked: 404,
   channel_code_limit: 429,
   channel_workspace_invalid: 422,
+  transcription_from_run: 403,
+  transcription_consent_browser_only: 403,
+  transcription_terms_changed: 409,
 };

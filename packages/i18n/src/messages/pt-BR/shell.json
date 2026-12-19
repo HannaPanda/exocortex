@@ -511,7 +511,7 @@
       },
       "chat": {
         "label": "Configurações do chat de IA",
-        "keywords": "ia chat assistente configurações rolar rolagem início da resposta modelo modelos menu suspenso visível ocultar notificação notificar pronta avisar"
+        "keywords": "ia chat assistente configurações rolar rolar automaticamente início da resposta modelo modelos menu suspenso visível ocultar notificação notificar avisar mensagens de voz microfone consentimento"
       },
       "providers": {
         "label": "Adicionar conexão de IA própria",
@@ -798,7 +798,12 @@
       "resetKeywords": "página inicial visão geral redefinir restaurar padrão organização layout original"
     },
     "sendMessage": "Enviar mensagem a um membro",
-    "sendMessageKeywords": "mensagem push aviso escrever celular cutucar notificar pessoa colega"
+    "sendMessageKeywords": "mensagem push aviso escrever celular cutucar notificar pessoa colega",
+    "voice": {
+      "label": "Configurar mensagens de voz",
+      "hint": "Configurações do chat de IA",
+      "keywords": "mensagem de voz mensagens de voz voz microfone ditar gravar áudio consentimento transcrição transcrever telegram"
+    }
   },
   "documentTopBar": {
     "aiRuleAlways": "Regra de IA",

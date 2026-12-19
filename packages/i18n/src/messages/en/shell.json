@@ -511,7 +511,7 @@
       },
       "chat": {
         "label": "AI chat settings",
-        "keywords": "ai chat assistant settings scroll autoscroll reply start model models dropdown visible hide notification notify ready"
+        "keywords": "ai chat assistant settings scroll autoscroll follow response top model models dropdown menu visible hide notification notify done alert voice messages microphone consent"
       },
       "providers": {
         "label": "Add custom AI connection",
@@ -798,7 +798,12 @@
       "resetKeywords": "start page home overview reset default arrangement layout original"
     },
     "sendMessage": "Send message to a member",
-    "sendMessageKeywords": "message push text write mobile nudge notify person colleague"
+    "sendMessageKeywords": "message push text write mobile nudge notify person colleague",
+    "voice": {
+      "label": "Set up voice messages",
+      "hint": "AI chat settings",
+      "keywords": "voice message voice messages voice microphone dictate record audio consent transcription transcribe telegram"
+    }
   },
   "documentTopBar": {
     "aiRuleAlways": "AI rule",

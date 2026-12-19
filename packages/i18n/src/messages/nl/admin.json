@@ -395,7 +395,8 @@
       "kindImage": "Omslagafbeeldingen",
       "kindFill": "AI-kolommen",
       "kindSuggestion": "Suggesties",
-      "kindExtraction": "Pdf-extractie"
+      "kindExtraction": "Pdf-extractie",
+      "kindTranscription": "Spraakberichten"
     },
     "connectionTable": {
       "caption": "Wie er betaald heeft: de verbinding van de installatie, die van een werkruimte of de eigen verbinding van een persoon.",

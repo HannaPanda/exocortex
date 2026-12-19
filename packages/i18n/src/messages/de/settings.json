@@ -137,7 +137,20 @@
     "doneAsk": "Dieser Browser hat noch nicht zugestimmt.",
     "doneAllow": "Im Browser erlauben",
     "doneDenied": "Dieser Browser hat Benachrichtigungen für eXocortex blockiert. Ändern lässt sich das nur in den Website-Einstellungen des Browsers (meist über das Schloss neben der Adresse).",
-    "doneUnsupported": "Dieser Browser kann keine Benachrichtigungen zeigen."
+    "doneUnsupported": "Dieser Browser kann keine Benachrichtigungen zeigen.",
+    "voice": {
+      "heading": "Sprachnachrichten",
+      "loading": "Sprachnachrichten werden geladen …",
+      "loadError": "Der Stand der Sprachnachrichten ließ sich nicht laden.",
+      "offHere": "Auf diesem Server sind Sprachnachrichten ausgeschaltet.",
+      "intro": "Im Chat kannst du sprechen statt tippen, mit dem Mikrofon-Knopf oder einer angehängten Audiodatei, und in Telegram eine Sprachnachricht schicken. Bevor das geht, willigst du hier einmal ein.",
+      "noConsent": "Nicht eingewilligt",
+      "consentSince": "Eingewilligt am {date}",
+      "consentOutdated": "Deine Einwilligung galt für {provider}, Modell {model}; das hat sich geändert",
+      "grant": "Einwilligen",
+      "revoke": "Einwilligung widerrufen",
+      "workspaceHint": "Ob der KI-Zugang eines Arbeitsbereichs deine Sprachnachrichten bezahlt, stellen seine Eigentümer und Admins ein. Mit einem eigenen KI-Zugang unter „KI-Anbieter“ geht es auch ohne."
+    }
   },
   "editor": {
     "outlineHeading": "Angepinnte Gliederung",
@@ -438,6 +451,22 @@
       "providerClineAllowed": {
         "label": "Cline darf Inhalte sehen",
         "help": "Ob Anfragen mit Inhalten dieses Arbeitsbereichs an Cline gehen dürfen. Aus heißt: eine solche Anfrage wird abgelehnt und nicht an einen anderen Anbieter weitergegeben; die Suche arbeitet dann ohne Bedeutungssuche nur mit Wörtern, wenn Cline die Texte für die Suche aufbereitet. Ein Arbeitsbereich kann einen Anbieter nur ausschalten, nie gegen die Installation einschalten. Jede Person kann ihre eigenen Anbieter zusätzlich einschränken."
+      },
+      "transcriptionAllowed": {
+        "label": "Sprachnachrichten erlauben",
+        "help": "Schaltet Sprachnachrichten für diese Installation ein: im Chat im Browser und über Telegram. Aus heißt überall aus, auch mit eigenem KI-Zugang. An, sind sie trotzdem erst nutzbar, wenn ein Arbeitsbereich sie einschaltet oder die Person einen eigenen Zugang hat, und jede Person willigt vor der ersten Sprachnachricht ein."
+      },
+      "transcriptionEnabled": {
+        "label": "Sprachnachrichten in diesem Arbeitsbereich",
+        "help": "Erlaubt, dass der KI-Zugang des Arbeitsbereichs und der Installation Sprachnachrichten seiner Mitglieder bezahlt. Aus, kann nur umschreiben, wer einen eigenen KI-Zugang hat. Wirkt nur, wenn die Installation Sprachnachrichten erlaubt; jede Person willigt selbst ein."
+      },
+      "transcriptionModel": {
+        "label": "Modell für Sprachnachrichten",
+        "help": "Das Sprache-zu-Text-Modell bei OpenRouter, an das der Ton geht. Ein anderes Modell verlangt von jeder Person eine neue Einwilligung, weil die Einwilligung das Modell nennt."
+      },
+      "transcriptionProviderRouting": {
+        "label": "Anbieter-Routing für Sprachnachrichten",
+        "help": "Wird für Sprachnachrichten über das allgemeine Anbieter-Routing gelegt. Ab Werk: keine Speicherung und kein Training beim Anbieter (data_collection „deny“, nur Endpunkte ohne Datenspeicherung). Wer das lockert, verlangt eine neue Einwilligung, und der Einwilligungstext sagt dann nicht mehr „ohne Speicherung“."
       }
     },
     "memory": {

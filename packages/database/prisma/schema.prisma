@@ -244,6 +244,8 @@ model User {
   changeDecisions             ChangesetChange[]          @relation("ChangesetChangeDecidedBy")
   favorites                   DocumentFavorite[]         @relation("DocumentFavoriteOwner")
   accountExports              AccountExport[]            @relation("AccountExportOwner")
+  transcriptionConsent        TranscriptionConsent?      @relation("TranscriptionConsentOwner")
+  transcriptions              Transcription[]            @relation("TranscriptionOwner")
 
   @@map("user")
 }
@@ -805,6 +807,7 @@ model Workspace {
   workflows               Workflow[]
   workflowRuns            WorkflowRun[]
   workflowTriggers        WorkflowTrigger[]
+  transcriptions          Transcription[]
 
   @@index([isMemory])
   @@map("workspace")
@@ -2871,6 +2874,10 @@ enum AiRunKind {
   /// a whole document as output tokens, so every call is a row like a
   /// picture, written once when it is over.
   EXTRACTION
+  /// One voice message turned into text (issue #211, ADR-136), written once
+  /// when the call is over like a picture. Holds the length, never the
+  /// audio and never the text.
+  TRANSCRIPTION
 }
 
 model AiRun {
@@ -6530,6 +6537,9 @@ model ChannelInboundUpdate {
   mediaGroupId      String?
   /// The chat attachment the file became, so a repeated post reuses it.
   attachmentId      String?
+  /// How long a voice message lasts, as Telegram declared it (ADR-136):
+  /// checked against the limit before anything is fetched.
+  fileDuration      Int?
   status            ChannelUpdateStatus @default(PENDING)
   /// Why it ended the way it did, as a code (`unknown_sender`, `posted`, ...).
   outcome           String?
@@ -6617,4 +6627,65 @@ model ChannelEvent {
   @@index([userId, createdAt])
   @@index([createdAt])
   @@map("channel_event")
+}
+
+/// A person's consent to voice messages (issue #211, ADR-136): which
+/// provider, model and retention promise they agreed to, and when. One row
+/// per person; withdrawing it deletes the row. A consent covers a voice
+/// message only while all three match what the deployment names now
+/// (`consentCovers`), so a new model asks again. Given at the browser only.
+model TranscriptionConsent {
+  userId      String   @id
+  user        User     @relation("TranscriptionConsentOwner", fields: [userId], references: [id], onDelete: Cascade)
+  provider    String
+  model       String
+  noRetention Boolean
+  grantedAt   DateTime @default(now())
+
+  @@map("transcription_consent")
+}
+
+enum TranscriptionSource {
+  BROWSER
+  TELEGRAM
+}
+
+enum TranscriptionStatus {
+  PENDING
+  COMPLETED
+  FAILED
+}
+
+/// One voice message (issue #211, ADR-136): how long, from where, how it
+/// ended and the `ai_run` that paid. Never the text, and the audio only for
+/// the moments between the browser's upload and the worker's call:
+/// `storageKey` is set while an object exists and cleared when it is
+/// deleted, which happens after the call whatever its outcome, or by the
+/// minute sweep `TRANSCRIPTION_AUDIO_GRACE_MS` after the row was written.
+/// A voice message from Telegram is never stored at all. The row stays,
+/// without the object, as the receipt the status route and the tools read,
+/// for `TRANSCRIPTION_RECORD_DAYS`.
+model Transcription {
+  id              String              @id @default(cuid(2))
+  userId          String
+  user            User                @relation("TranscriptionOwner", fields: [userId], references: [id], onDelete: Cascade)
+  workspaceId     String
+  workspace       Workspace           @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  source          TranscriptionSource
+  status          TranscriptionStatus @default(PENDING)
+  /// `AUDIO_FORMATS`, read from the bytes; null when they were no audio.
+  format          String?
+  byteSize        Int
+  durationSeconds Float?
+  storageKey      String?
+  errorCode       String?
+  /// The `ai_run` of kind TRANSCRIPTION, once a call was made. No foreign
+  /// key: the usage row outlives this receipt and the other way round.
+  aiRunId         String?
+  createdAt       DateTime            @default(now())
+  finishedAt      DateTime?
+
+  @@index([userId, createdAt])
+  @@index([createdAt])
+  @@map("transcription")
 }

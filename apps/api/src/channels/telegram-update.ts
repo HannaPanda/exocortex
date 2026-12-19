@@ -4,6 +4,7 @@ import {
   type ChannelFileReference,
   pickTelegramPhoto,
   readTelegramDocument,
+  readTelegramVoice,
   type TelegramMessage,
   telegramUpdateSchema,
 } from '@exocortex/contracts';
@@ -27,8 +28,9 @@ export function webhookSecretMatches(expected: string, provided: unknown): boole
 
 /**
  * What a received message is, as far as the channel reads it. `photo` and
- * `document` are files the person sent (phase C); `voice` is a voice note or
- * an audio file, refused for now with a word that it comes soon; `media` is
+ * `document` are files the person sent (phase C); `voice` is a voice note,
+ * an audio file or a round video, whose speech becomes the message's text
+ * once the person consented (ADR-136); `media` is
  * everything else that carries no words of the person's (a video, a sticker,
  * a location), refused.
  */
@@ -47,13 +49,13 @@ export interface ReceivedMessage {
    * Null for a forward or a refused medium, whose content is never read.
    */
   text: string | null;
-  /** The file of a photo or a document, to be fetched by the worker. */
+  /** The file of a photo, a document or a voice message, to be fetched by the worker. */
   file: ChannelFileReference | null;
   /** The album a photo belongs to, so its photos become one message. */
   mediaGroupId: string | null;
 }
 
-/** Fields that make a message a voice note or audio, refused until the voice slice. */
+/** Fields that make a message a voice message: what is heard becomes its text (ADR-136). */
 const VOICE_FIELDS = ['voice', 'audio', 'video_note'] as const;
 /**
  * Fields of media the channel does not take. `animation` comes first in
@@ -101,7 +103,17 @@ const NONE = { text: null, file: null, mediaGroupId: null } as const;
 function readContent(message: TelegramMessage): Content | null {
   // A forwarded photo or file is somebody else's as much as forwarded text.
   if (isForward(message)) return { ...NONE, kind: 'forward' };
-  if (VOICE_FIELDS.some((field) => has(message, field))) return { ...NONE, kind: 'voice' };
+  const voiceField = VOICE_FIELDS.find((field) => has(message, field));
+  if (voiceField !== undefined) {
+    const caption = message.caption?.trim() ?? '';
+    return {
+      kind: 'voice',
+      // A caption is the person's own words beside what they said.
+      text: caption.length > 0 ? caption : null,
+      file: readTelegramVoice((message as Record<string, unknown>)[voiceField]),
+      mediaGroupId: null,
+    };
+  }
   if (REFUSED_MEDIA_FIELDS.some((field) => has(message, field))) {
     return { ...NONE, kind: 'media' };
   }

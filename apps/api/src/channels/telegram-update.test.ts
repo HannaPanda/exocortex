@@ -131,7 +131,28 @@ describe('readTelegramUpdate', () => {
     expect(read).toMatchObject({ kind: 'forward', text: null, file: null });
   });
 
-  it('marks voice and audio for the voice slice, and other media as refused', () => {
+  it('reads a voice message with its handle, its declared length and its caption', () => {
+    expect(
+      readTelegramUpdate(
+        update({ voice: { file_id: 'v1', file_size: 9_000, duration: 7 }, caption: ' dazu ' }),
+      ),
+    ).toMatchObject({
+      kind: 'voice',
+      text: 'dazu',
+      file: { fileId: 'v1', fileSize: 9_000, fileName: null, durationSeconds: 7 },
+    });
+    expect(
+      readTelegramUpdate(update({ video_note: { file_id: 'r1', duration: 12 } }))?.file,
+    ).toMatchObject({ fileId: 'r1', durationSeconds: 12 });
+    // A forwarded voice message is somebody else's voice: refused unread.
+    expect(
+      readTelegramUpdate(update({ voice: { file_id: 'v2' }, forward_origin: { type: 'user' } })),
+    ).toMatchObject({ kind: 'forward', file: null });
+    // A handle that is not one is no file to fetch.
+    expect(readTelegramUpdate(update({ voice: { file_id: '../x' } }))?.file).toBeNull();
+  });
+
+  it('marks voice and audio as voice, and other media as refused', () => {
     expect(readTelegramUpdate(update({ voice: { file_id: 'x' } }))?.kind).toBe('voice');
     expect(readTelegramUpdate(update({ audio: { file_id: 'x' } }))?.kind).toBe('voice');
     expect(readTelegramUpdate(update({ video_note: { file_id: 'x' } }))?.kind).toBe('voice');

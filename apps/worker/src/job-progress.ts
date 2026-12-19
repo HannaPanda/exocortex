@@ -63,6 +63,8 @@ export interface JobProgressEvent {
     | typeof QUEUE_NAMES.searchAnswer
     // Nor does a picture: the request that asked for it receives it (issue #350).
     | typeof QUEUE_NAMES.imageGeneration
+    // Nor does a voice message: the request that sent it receives the text (issue #211).
+    | typeof QUEUE_NAMES.transcription
     // Nor does an AI fill: its cells are its progress, and each one reports
     // as `database.ai_fill.changed` or as the row it wrote (issue #237).
     | typeof QUEUE_NAMES.databaseAiFill

@@ -191,9 +191,12 @@ export const aiUsageModelRowSchema = z.object({
    * What the rows were (issue #252, ADR-090): runs of the built-in AI, or
    * pictures drawn for page covers, database cells filled, or short
    * suggestions such as page symbols (issue #351), or PDFs read by the hosted
-   * extraction engine (issue #384). A model that did several has a row of each.
+   * extraction engine (issue #384), or voice messages turned into text
+   * (issue #211, ADR-136). A model that did several has a row of each.
    */
-  kind: z.enum(['chat', 'image', 'fill', 'suggestion', 'extraction']).default('chat'),
+  kind: z
+    .enum(['chat', 'image', 'fill', 'suggestion', 'extraction', 'transcription'])
+    .default('chat'),
   /** The registry's display name, or null for a model the registry no longer holds. */
   displayName: z.string().nullable(),
   runs: z.number().int().nonnegative(),

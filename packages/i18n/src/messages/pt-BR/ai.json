@@ -85,7 +85,36 @@
     "startPlaceholder": "Pergunte algo à IA…",
     "attach": "Anexar arquivo",
     "attachHint": "Anexar imagem ou arquivo: selecione, arraste ou cole",
-    "dropHint": "Solte para anexar o arquivo à próxima mensagem"
+    "dropHint": "Solte para anexar o arquivo à próxima mensagem",
+    "voice": {
+      "record": "Gravar mensagem de voz",
+      "recordHint": "Fale em vez de digitar, até {minutes} minutos. O texto aparece aqui para leitura e correção.",
+      "recordingGroup": "Gravando",
+      "recordingAnnounce": "Gravando. Concluir envia para transcrição, Escape cancela.",
+      "done": "Concluir gravação e transcrever",
+      "cancel": "Descartar gravação",
+      "transcribing": "Transcrevendo mensagem de voz…",
+      "dismiss": "Fechar",
+      "errors": {
+        "disabled": "Mensagens de voz estão desativadas neste servidor.",
+        "unavailable": "Mensagens de voz não estão ativadas neste espaço de trabalho e você não tem uma chave de IA própria para isso.",
+        "consent_required": "Para usar mensagens de voz, é necessário o seu consentimento primeiro.",
+        "too_long": "A gravação é longa demais. O limite é de dez minutos.",
+        "too_large": "A gravação é grande demais. O limite é de 20 MB.",
+        "unsupported_format": "Não foi possível ler este arquivo como áudio.",
+        "empty": "Nenhuma palavra foi ouvida na gravação.",
+        "connection_refused": "O acesso à IA para mensagens de voz não está aceitando conexões no momento.",
+        "key_unreadable": "Não foi possível ler a chave de acesso à IA.",
+        "provider_failed": "A transcrição falhou no momento. Tente novamente.",
+        "timed_out": "A transcrição demorou demais. Tente novamente.",
+        "download_failed": "A gravação não chegou.",
+        "abandoned": "A gravação não chegou.",
+        "microphone_denied": "O navegador não liberou o microfone. Permita o acesso nas configurações da página.",
+        "microphone_missing": "Nenhum microfone encontrado.",
+        "recorder_unsupported": "Este navegador não suporta gravação. Anexe um arquivo de áudio.",
+        "request_failed": "Não foi possível enviar a gravação. Tente novamente."
+      }
+    }
   },
   "commands": {
     "clear": "Limpar contexto, histórico continua visível",
@@ -411,5 +440,18 @@
     "doneTitle": "Sua resposta no chat de IA está pronta",
     "failedTitle": "Sua resposta no chat de IA não pôde ser concluída",
     "untitled": "Chat de IA"
+  },
+  "voiceConsent": {
+    "title": "Ativar mensagens de voz",
+    "intro": "Antes de falar, leia rapidamente o que acontece com a sua gravação.",
+    "where": "Sua gravação vai para {provider}, modelo {model}.",
+    "noRetention": "Sem armazenamento e sem treinamento no provedor.",
+    "retentionNotPromised": "Não é garantido que o provedor não armazene os dados.",
+    "deleted": "O eXocortex exclui o áudio assim que ele é transcrito em texto, mesmo que ocorra um erro. Apenas o texto permanece.",
+    "text": "No navegador, o texto aparece no seu campo de entrada para você ler e corrigir antes de enviar. No Telegram, ele vai direto como sua mensagem, e o bot mostra o que entendeu.",
+    "renew": "O consentimento vale para este modelo. Se ele mudar, perguntaremos novamente. Você pode revogar a qualquer momento nas configurações em „Chat de IA“.",
+    "grant": "Concordar",
+    "cancel": "Cancelar",
+    "changed": "O destino do áudio mudou nesse meio-tempo. Feche a janela e leia novamente."
   }
 }

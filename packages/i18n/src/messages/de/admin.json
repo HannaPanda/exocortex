@@ -395,7 +395,8 @@
       "kindImage": "Titelbilder",
       "kindFill": "KI-Spalten",
       "kindSuggestion": "Vorschläge",
-      "kindExtraction": "PDF-Auslesen"
+      "kindExtraction": "PDF-Auslesen",
+      "kindTranscription": "Sprachnachrichten"
     },
     "connectionTable": {
       "caption": "Wer bezahlt hat: die Verbindung der Installation, die eines Arbeitsbereichs oder die eigene einer Person.",

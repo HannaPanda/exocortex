@@ -194,7 +194,10 @@
     "channel_confined": "Token ograniczony do pojedynczych stron lub obszaru roboczego nie ma dostępu do twojego powiązania z Telegramem.",
     "channel_not_linked": "Z twoim kontem nie jest jeszcze połączony żaden czat na Telegramie.",
     "channel_code_limit": "W ciągu ostatniej godziny wygenerowano już zbyt wiele kodów. Spróbuj ponownie później.",
-    "channel_workspace_invalid": "Do tego obszaru roboczego nie mogą trafiać rozmowy z Telegrama."
+    "channel_workspace_invalid": "Do tego obszaru roboczego nie mogą trafiać rozmowy z Telegrama.",
+    "transcription_from_run": "Wiadomości głosowe wysyła tylko człowiek, nigdy wbudowana SI.",
+    "transcription_consent_browser_only": "Zgodę na wiadomości głosowe wyrażasz tylko osobiście po zalogowaniu w przeglądarce, nigdy za pomocą tokena ani przez agenta.",
+    "transcription_terms_changed": "W międzyczasie zmieniło się miejsce, do którego trafia dźwięk. Przeczytaj informacje jeszcze raz i wyraź zgodę."
   },
   "boundary": {
     "pageTitle": "Nie udało się załadować tej strony",
