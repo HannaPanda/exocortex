@@ -5,7 +5,7 @@
     "alreadyLinked": "To konto Telegram jest już połączone. Aby połączyć je ponownie, najpierw odłącz je w ustawieniach w sekcji Telegram.",
     "codeRefused": "Ten kod jest nieprawidłowy lub wygasł. Wygeneruj nowy w ustawieniach w sekcji Telegram.",
     "tooManyAttempts": "Zbyt wiele nieudanych prób wprowadzenia kodu. Spróbuj ponownie za godzinę.",
-    "help": "Tak ze mną pracujesz:\n• Po prostu napisz, co mam zrobić. Odpowiem, gdy tylko zadanie się zakończy.\n• Możesz przesyłać mi zdjęcia i pliki (PDF, Office, tekst, Markdown, CSV, JSON); podpis pod zdjęciem to twoje pytanie. Kilka zdjęć naraz tworzy jedną wiadomość.\n• Wiadomości głosowe przekształcam na tekst, jeśli wyrazisz na to zgodę w przeglądarce, a twój obszar roboczy na to pozwala.\n• /status pokazuje, czy coś aktualnie trwa.\n• /cancel anuluje bieżące zadanie.\n• /new rozpoczyna nową rozmowę.\nNa pytania i prośby o zatwierdzenie odpowiadasz w przeglądarce – wyślę ci do niej link. Nie przyjmuję wiadomości przekazanych dalej.",
+    "help": "Oto jak możesz ze mną pracować:\n• Po prostu napisz, co mam zrobić. Odpowiem, gdy tylko zadanie zostanie ukończone.\n• Możesz przesyłać mi zdjęcia i pliki (PDF, Office, tekst, Markdown, CSV, JSON); podpis pod zdjęciem to twoje pytanie. Kilka zdjęć naraz połączy się w jedną wiadomość.\n• Wiadomości głosowe przepisuję na tekst, jeśli wyrazisz na to zgodę w przeglądarce i twój obszar roboczy na to zezwala.\n• /status pokazuje, czy coś się teraz wykonuje.\n• /cancel przerywa bieżące zadanie.\n• /new rozpoczyna nową rozmowę.\nNa pytania i prośby o zatwierdzenie odpowiadasz w przeglądarce – wyślę ci do niej link. Zatwierdzać można też za pomocą przycisku pod moją wiadomością, jeśli włączysz tę opcję w ustawieniach w sekcji Telegram. Nie przyjmuję wiadomości przekazanych dalej.",
     "statusIdle": "Obecnie nic się nie przetwarza. Nowe wiadomości trafiają do obszaru roboczego „{workspace}”.",
     "statusRunning": "Właśnie pracuję nad twoją wiadomością, od {minutes, plural, one {# minuty} few {# minut} many {# minut} other {# minuty}}. Obszar roboczy: „{workspace}”.",
     "statusWaiting": "{count, plural, one {Jeszcze # wiadomość czeka} few {Jeszcze # wiadomości czekają} many {Jeszcze # wiadomości czeka} other {Jeszcze # wiadomości czeka}} na zakończenie przetwarzania.",
@@ -32,7 +32,18 @@
       "question": "Czeka na ciebie pytanie",
       "approval": "Czeka na ciebie zatwierdzenie",
       "open": "W przeglądarce: {url}",
-      "answerIn": "Odpowiedz w przeglądarce: {url}"
+      "answerIn": "Odpowiedz w przeglądarce: {url}",
+      "approvalButtons": "Możesz odpowiedzieć poniższym przyciskiem. Szczegóły dotyczące zatwierdzenia znajdziesz w przeglądarce."
+    },
+    "approval": {
+      "invalid": "Ten przycisk nie jest już aktywny.",
+      "answered": "Zrobione.",
+      "stale": "Nie zatwierdzono: strona zmieniła się w międzyczasie.",
+      "failed": "Coś poszło nie tak. Sprawdź w przeglądarce w sekcji „Czeka na ciebie”.",
+      "answeredTitle": "Odpowiedziano na Telegramie",
+      "answeredLine": "Twoja odpowiedź: {option}",
+      "staleTitle": "Nie zatwierdzono",
+      "staleLine": "Strona zmieniła się od momentu zadania pytania. Nic nie zostało zatwierdzone."
     },
     "file": {
       "skipped": "{count, plural, one {Jeden plik został pominięty.} few {# pliki zostały pominięte.} many {# plików zostało pominiętych.} other {# pliku zostało pominiętych.}}",

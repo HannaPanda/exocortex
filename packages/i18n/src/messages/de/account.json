@@ -377,11 +377,13 @@
     "workspaceFirst": "Der erste meiner Liste (jetzt „{name}“)",
     "workspaceFirstPlain": "Der erste meiner Liste",
     "workspaceHint": "Hier beginnen neue Unterhaltungen aus Telegram. Wechselst du den Arbeitsbereich, beginnt deine nächste Nachricht eine neue Unterhaltung.",
+    "approvalButtonsLabel": "Freigaben per Knopf in Telegram beantworten",
+    "approvalButtonsHint": "Eine Mitteilung über eine Freigabe bekommt dann Knöpfe mit ihren Antworten, etwa „Freigeben“ und „Ablehnen“. Ein Knopf gilt einen Tag und nur einmal, und er kann nichts, was derselbe Klick im Browser nicht kann: Ändert sich eine betroffene Seite vorher, wird nichts freigegeben. Die Mitteilung nennt nur den Titel; was genau freigegeben wird, liest du im Browser. Vorschläge mit Änderungen an Seiten entscheidest du weiter im Browser, weil du dafür die Vorschau brauchst. Diesen Schalter gibt es nur hier, kein Token und keine KI kann ihn umlegen.",
     "howTitle": "So funktioniert es",
     "howMessage": "Jede Nachricht startet einen ganz normalen Lauf der eingebauten KI. Schreibst du, während sie noch arbeitet, kommt die neue Nachricht danach dran.",
     "howCommands": "/status zeigt, ob gerade etwas läuft, /cancel bricht ab, /new beginnt eine neue Unterhaltung, /help erklärt alles.",
-    "howBrowser": "Die Unterhaltung steht auch im Browser unter Chats und lässt sich dort fortsetzen. Rückfragen und Freigaben beantwortest du im Browser; der Bot schickt dir den Link.",
-    "howPrivacy": "Telegram ist ein fremder Dienst: Antworten gehen dort im Klartext durch. Bilder, Sprachnachrichten und weitergeleitete Nachrichten nimmt der Bot noch nicht an."
+    "howBrowser": "Die Unterhaltung steht auch im Browser unter Chats und lässt sich dort fortsetzen. Rückfragen und Freigaben beantwortest du im Browser; der Bot schickt dir den Link. Freigaben gehen auch per Knopf, wenn du das oben einschaltest.",
+    "howPrivacy": "Telegram ist ein fremder Dienst: Antworten gehen dort im Klartext durch. Weitergeleitete Nachrichten nimmt der Bot nicht an."
   },
   "aiProviders": {
     "loading": "Verbindungen werden geladen …",

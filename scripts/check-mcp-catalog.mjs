@@ -90,6 +90,16 @@ const EXEMPT = [
       "Telegram's webhook (issue #211, ADR-134). Telegram calls it with the secret it was given, nobody else; a tool that called it would be an agent pretending to be a messenger. What a person does with the channel (reading the link, making a pairing code, choosing the workspace, unlinking) is a tool each.",
   },
   {
+    route: 'POST /api/channels/telegram/approvals/:x',
+    reason:
+      "Redeems a button pressed under a Telegram notice about an approval (issue #211, ADR-137). The worker calls it with a service token of the purpose `channel-approval`, which no session, no run and no `exo_` token holds and which reaches no other route; it names a press the webhook stored, nothing more. A tool that called it would be an agent pretending to be a person's thumb in their messenger. Answering an approval is the ordinary route, `exo_attention_resolve`, which refuses an agent and a run (`attention_human_only`).",
+  },
+  {
+    route: 'PUT /api/me/channels/telegram/approval-buttons',
+    reason:
+      "Switches the approval buttons in the person's linked Telegram chat on or off (issue #211, ADR-137). The service refuses every bearer token (`channel_approval_buttons_browser_only`), an agent's and a run's alike: a button that answers approvals in the person's name is a door no credential opens on their behalf, the reasoning of the voice consent (ADR-136). Reading the switch is `exo_telegram_status` on both surfaces (`link.approvalButtons`).",
+  },
+  {
     route: 'POST /api/attachments/upload/*',
     reason:
       "Redeems an upload ticket (ADR-064). The agent's script calls it with the file, not the agent: the whole point is that the bytes never pass through a tool call. Minting and reading the ticket are tools (`exo_attachment_upload_ticket`, `exo_attachment_upload_ticket_get`), so the loop is complete on the agent's side.",

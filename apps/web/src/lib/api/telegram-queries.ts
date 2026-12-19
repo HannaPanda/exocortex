@@ -3,6 +3,7 @@
 import { useMutation, useQuery, useQueryClient, type UseQueryResult } from '@tanstack/react-query';
 
 import {
+  type SetTelegramApprovalButtonsRequest,
   type TelegramChannelStatus,
   type TelegramPairingCodeResponse,
   type UnlinkTelegramChannelResponse,
@@ -52,6 +53,22 @@ export function useUpdateTelegramChannel() {
   return useMutation({
     mutationFn: (request: UpdateTelegramChannelRequest) =>
       apiRequest<TelegramChannelStatus>(PATH, { method: 'PATCH', body: request }),
+    onSuccess: (status) => client.setQueryData(telegramKeys.status, status),
+  });
+}
+
+/**
+ * The approval buttons under a notice (ADR-137). Only a browser session may
+ * switch them, which is what this page is.
+ */
+export function useSetTelegramApprovalButtons() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (request: SetTelegramApprovalButtonsRequest) =>
+      apiRequest<TelegramChannelStatus>(`${PATH}/approval-buttons`, {
+        method: 'PUT',
+        body: request,
+      }),
     onSuccess: (status) => client.setQueryData(telegramKeys.status, status),
   });
 }

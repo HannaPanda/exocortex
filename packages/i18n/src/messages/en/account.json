@@ -377,11 +377,13 @@
     "workspaceFirst": "The first in my list (currently “{name}”)",
     "workspaceFirstPlain": "The first in my list",
     "workspaceHint": "This is where new conversations from Telegram begin. If you switch workspaces, your next message will start a new conversation.",
+    "approvalButtonsLabel": "Respond to approvals via button in Telegram",
+    "approvalButtonsHint": "A notification about an approval will then include buttons for its responses, such as “Approve” and “Reject”. A button is valid for one day and only once, and it cannot do anything that the same click in the browser cannot do: if an affected page changes beforehand, nothing is approved. The notification mentions only the title; you can read what exactly is being approved in the browser. You continue to decide on proposals with changes to pages in the browser because you need the preview for that. This toggle is only available here; no token and no AI can switch it.",
     "howTitle": "How it works",
     "howMessage": "Every message starts a regular run of the built-in AI. If you write while it is still working, the new message will be handled next.",
     "howCommands": "/status shows whether something is currently running, /cancel cancels it, /new starts a new conversation, /help explains everything.",
-    "howBrowser": "The conversation is also available in the browser under Chats and can be continued there. You answer follow-up questions and approvals in the browser; the bot will send you the link.",
-    "howPrivacy": "Telegram is a third-party service: replies pass through in plain text there. The bot does not yet accept images, voice messages, or forwarded messages."
+    "howBrowser": "The conversation is also available in the browser under Chats and can be continued there. You answer follow-up questions and approvals in the browser; the bot sends you the link. Approvals can also be handled via button if you enable that above.",
+    "howPrivacy": "Telegram is a third-party service: responses pass through there in plain text. The bot does not accept forwarded messages."
   },
   "aiProviders": {
     "loading": "Loading connections …",

@@ -5,7 +5,7 @@
     "alreadyLinked": "This Telegram account is already linked. To link it again, disconnect it first in Settings under Telegram.",
     "codeRefused": "This code is invalid or has expired. Generate a new one in Settings under Telegram.",
     "tooManyAttempts": "Too many invalid codes. Please try again in an hour.",
-    "help": "Here’s how to work with me:\n• Just write what you want me to do. I’ll reply as soon as the run is finished.\n• You can send me photos and files (PDF, Office, text, Markdown, CSV, JSON); the caption is your question about them. Multiple photos sent at once become a single message.\n• I transcribe voice messages into text if you’ve consented in the browser and your workspace allows them.\n• /status shows if something is currently running.\n• /cancel cancels the current run.\n• /new starts a new conversation.\nYou answer follow-up questions and approvals in the browser; I’ll send you the link there. I don’t accept forwarded messages.",
+    "help": "Here is how to work with me:\n• Simply write what I should do. I will reply once the run is finished.\n• You can send me photos and files (PDF, Office, text, Markdown, CSV, JSON); the caption is your question about them. Multiple photos at once become a single message.\n• I transcribe voice messages into text if you have consented in the browser and your workspace allows them.\n• /status shows whether something is currently running.\n• /cancel aborts the current run.\n• /new starts a new conversation.\nYou answer follow-up questions and approvals in the browser; I will send you the link there. Approvals can also be given via buttons below my message if you have enabled this in the settings under Telegram. I do not accept forwarded messages.",
     "statusIdle": "Nothing is running right now. New messages go to the workspace “{workspace}”.",
     "statusRunning": "I am currently working on your message, for {minutes, plural, one {one minute} other {# minutes}}. Workspace: “{workspace}”.",
     "statusWaiting": "{count, plural, one {Another message is waiting} other {# more messages are waiting}} for the run to finish.",
@@ -32,7 +32,18 @@
       "question": "A question is waiting for you",
       "approval": "An approval is waiting for you",
       "open": "In the browser: {url}",
-      "answerIn": "Answer in the browser: {url}"
+      "answerIn": "Answer in the browser: {url}",
+      "approvalButtons": "You can reply using the buttons below. The details of what is being approved can be found in the browser."
+    },
+    "approval": {
+      "invalid": "This button is no longer valid.",
+      "answered": "Done.",
+      "stale": "Not approved: A page has changed since then.",
+      "failed": "That didn’t work just now. Please check the browser under “Waiting for you”.",
+      "answeredTitle": "Answered in Telegram",
+      "answeredLine": "Your answer: {option}",
+      "staleTitle": "Not approved",
+      "staleLine": "An affected page has changed since the request was made. Nothing was approved."
     },
     "file": {
       "skipped": "{count, plural, one {I skipped one file.} other {I skipped # files.}}",

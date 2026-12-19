@@ -5,7 +5,7 @@
     "alreadyLinked": "Dieser Telegram-Account ist schon verknüpft. Um ihn neu zu verknüpfen, trenne ihn zuerst in den Einstellungen unter Telegram.",
     "codeRefused": "Dieser Code passt nicht oder ist abgelaufen. Erzeuge in den Einstellungen unter Telegram einen neuen.",
     "tooManyAttempts": "Zu viele Codes, die nicht gepasst haben. Versuch es in einer Stunde noch einmal.",
-    "help": "So arbeitest du mit mir:\n• Schreib einfach, was ich tun soll. Ich antworte, sobald der Lauf fertig ist.\n• Fotos und Dateien (PDF, Office, Text, Markdown, CSV, JSON) kannst du mir schicken, die Bildunterschrift ist deine Frage dazu. Mehrere Fotos auf einmal werden eine Nachricht.\n• Sprachnachrichten schreibe ich in Text um, wenn du im Browser eingewilligt hast und dein Arbeitsbereich sie erlaubt.\n• /status zeigt, ob gerade etwas läuft.\n• /cancel bricht den laufenden Lauf ab.\n• /new beginnt eine neue Unterhaltung.\nRückfragen und Freigaben beantwortest du im Browser, ich schicke dir den Link dorthin. Weitergeleitetes nehme ich nicht an.",
+    "help": "So arbeitest du mit mir:\n• Schreib einfach, was ich tun soll. Ich antworte, sobald der Lauf fertig ist.\n• Fotos und Dateien (PDF, Office, Text, Markdown, CSV, JSON) kannst du mir schicken, die Bildunterschrift ist deine Frage dazu. Mehrere Fotos auf einmal werden eine Nachricht.\n• Sprachnachrichten schreibe ich in Text um, wenn du im Browser eingewilligt hast und dein Arbeitsbereich sie erlaubt.\n• /status zeigt, ob gerade etwas läuft.\n• /cancel bricht den laufenden Lauf ab.\n• /new beginnt eine neue Unterhaltung.\nRückfragen und Freigaben beantwortest du im Browser, ich schicke dir den Link dorthin. Freigaben gehen auch per Knopf unter meiner Mitteilung, wenn du das in den Einstellungen unter Telegram eingeschaltet hast. Weitergeleitetes nehme ich nicht an.",
     "statusIdle": "Gerade läuft nichts. Neue Nachrichten gehen in den Arbeitsbereich „{workspace}“.",
     "statusRunning": "Ich arbeite gerade an deiner Nachricht, seit {minutes, plural, one {einer Minute} other {# Minuten}}. Arbeitsbereich: „{workspace}“.",
     "statusWaiting": "{count, plural, one {Eine weitere Nachricht wartet} other {# weitere Nachrichten warten}} darauf, dass der Lauf fertig wird.",
@@ -32,7 +32,18 @@
       "question": "Eine Rückfrage wartet auf dich",
       "approval": "Eine Freigabe wartet auf dich",
       "open": "Im Browser: {url}",
-      "answerIn": "Beantworten im Browser: {url}"
+      "answerIn": "Beantworten im Browser: {url}",
+      "approvalButtons": "Du kannst unten per Knopf antworten. Was genau freigegeben wird, steht im Browser."
+    },
+    "approval": {
+      "invalid": "Dieser Knopf ist nicht mehr gültig.",
+      "answered": "Erledigt.",
+      "stale": "Nicht freigegeben: Eine Seite hat sich seitdem geändert.",
+      "failed": "Das hat gerade nicht geklappt. Sieh bitte im Browser unter „Wartet auf dich“ nach.",
+      "answeredTitle": "Beantwortet in Telegram",
+      "answeredLine": "Deine Antwort: {option}",
+      "staleTitle": "Nicht freigegeben",
+      "staleLine": "Eine betroffene Seite hat sich geändert, seit gefragt wurde. Nichts wurde freigegeben."
     },
     "file": {
       "skipped": "{count, plural, one {Eine Datei habe ich nicht übernommen.} other {# Dateien habe ich nicht übernommen.}}",

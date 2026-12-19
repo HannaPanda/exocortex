@@ -195,6 +195,7 @@
     "channel_not_linked": "Aucune discussion Telegram n’est encore associée à ton compte.",
     "channel_code_limit": "Tu as généré beaucoup de codes au cours de la dernière heure. Réessaie plus tard.",
     "channel_workspace_invalid": "Les conversations provenant de Telegram ne peuvent pas être intégrées à cet espace de travail.",
+    "channel_approval_buttons_browser_only": "Tu ne peux activer ou désactiver les approbations par bouton dans Telegram que toi-même, connecté dans le navigateur, jamais avec un jeton ou via un agent.",
     "transcription_from_run": "Les messages vocaux ne peuvent être envoyés que par une personne, jamais par l’IA intégrée.",
     "transcription_consent_browser_only": "Tu ne peux consentir aux messages vocaux que toi-même, connecté dans le navigateur, jamais avec un jeton ou via un agent.",
     "transcription_terms_changed": "La destination du flux audio a changé entre-temps. Merci de relire les conditions puis de donner ton consentement."

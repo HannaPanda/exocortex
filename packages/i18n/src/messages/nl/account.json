@@ -377,11 +377,13 @@
     "workspaceFirst": "De eerste in mijn lijst (nu „{name}”)",
     "workspaceFirstPlain": "De eerste in mijn lijst",
     "workspaceHint": "Hier beginnen nieuwe gesprekken uit Telegram. Als je van werkruimte wisselt, begint je volgende bericht een nieuw gesprek.",
+    "approvalButtonsLabel": "Goedkeuringen via knop in Telegram beantwoorden",
+    "approvalButtonsHint": "Een melding over een goedkeuring krijgt dan knoppen met de mogelijke antwoorden, zoals „Goedkeuren” en „Weigeren”. Een knop is één dag geldig en slechts één keer te gebruiken, en kan niets wat dezelfde klik in de browser niet kan: als een betrokken pagina tussentijds verandert, wordt er niets goedgekeurd. De melding noemt alleen de titel; wat er precies wordt goedgekeurd, lees je in de browser. Voorstellen met wijzigingen aan pagina’s beoordeel je nog steeds in de browser, omdat je daarvoor het voorbeeld nodig hebt. Deze schakelaar bestaat alleen hier; geen token of AI kan deze omzetten.",
     "howTitle": "Zo werkt het",
     "howMessage": "Elk bericht start een gewone sessie van de ingebouwde AI. Als je typt terwijl hij nog bezig is, komt het nieuwe bericht daarna aan de beurt.",
     "howCommands": "/status toont of er iets bezig is, /cancel breekt af, /new begint een nieuw gesprek, /help legt alles uit.",
-    "howBrowser": "Het gesprek staat ook in de browser onder Chats en kan daar worden voortgezet. Vragen en goedkeuringen beantwoord je in de browser; de bot stuurt je de link.",
-    "howPrivacy": "Telegram is een externe dienst: antwoorden gaan daar als leesbare tekst doorheen. Afbeeldingen, spraakberichten en doorgestuurde berichten accepteert de bot nog niet."
+    "howBrowser": "Het gesprek staat ook in de browser onder Chats en kan daar worden voortgezet. Vragen en goedkeuringen beantwoord je in de browser; de bot stuurt je de link. Goedkeuringen kunnen ook via een knop als je dat hierboven inschakelt.",
+    "howPrivacy": "Telegram is een externe dienst: antwoorden worden daar als leesbare tekst verzonden. Doorgestuurde berichten accepteert de bot niet."
   },
   "aiProviders": {
     "loading": "Verbindingen laden …",

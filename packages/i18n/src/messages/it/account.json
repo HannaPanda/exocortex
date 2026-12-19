@@ -377,11 +377,13 @@
     "workspaceFirst": "La prima del mio elenco (ora «{name}»)",
     "workspaceFirstPlain": "La prima del mio elenco",
     "workspaceHint": "Le nuove conversazioni da Telegram iniziano qui. Se cambi area di lavoro, il tuo prossimo messaggio avvierà una nuova conversazione.",
+    "approvalButtonsLabel": "Rispondi alle approvazioni con pulsanti in Telegram",
+    "approvalButtonsHint": "Una notifica su un’approvazione mostrerà dei pulsanti con le possibili risposte, come „Approva“ e „Rifiuta“. Un pulsante è valido per un giorno e una sola volta, e non può fare nulla che lo stesso clic nel browser non possa fare: se una pagina interessata cambia prima, non viene approvato nulla. La notifica indica solo il titolo; cosa viene approvato esattamente lo leggi nel browser. I suggerimenti con modifiche alle pagine continuerai a deciderli nel browser, perché serve l’anteprima. Questa opzione è disponibile solo qui: nessun token e nessuna IA può modificarla.",
     "howTitle": "Come funziona",
     "howMessage": "Ogni messaggio avvia una normale esecuzione dell’IA integrata. Se scrivi mentre sta ancora lavorando, il nuovo messaggio verrà elaborato subito dopo.",
     "howCommands": "/status mostra se c’è un’attività in corso, /cancel interrompe, /new inizia una nuova conversazione, /help spiega tutto.",
-    "howBrowser": "La conversazione è disponibile anche nel browser sotto Chat e può essere proseguita lì. Puoi rispondere a chiarimenti e approvazioni nel browser; il bot ti invierà il link.",
-    "howPrivacy": "Telegram è un servizio esterno: le risposte viaggiano in chiaro. Immagini, messaggi vocali e messaggi inoltrati non sono ancora supportati dal bot."
+    "howBrowser": "La conversazione è disponibile anche nel browser sotto Chat e può essere proseguita lì. Rispondi a domande e approvazioni nel browser; il bot ti invia il link. Le approvazioni funzionano anche tramite pulsante, se attivi l’opzione sopra.",
+    "howPrivacy": "Telegram è un servizio esterno: le risposte transitano in chiaro. Il bot non accetta messaggi inoltrati."
   },
   "aiProviders": {
     "loading": "Caricamento delle connessioni in corso…",

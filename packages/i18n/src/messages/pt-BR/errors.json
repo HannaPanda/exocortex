@@ -195,6 +195,7 @@
     "channel_not_linked": "Nenhuma conversa do Telegram está vinculada à sua conta ainda.",
     "channel_code_limit": "Você já gerou muitos códigos na última hora. Tente novamente mais tarde.",
     "channel_workspace_invalid": "Nenhuma conversa do Telegram pode ser enviada para este espaço de trabalho.",
+    "channel_approval_buttons_browser_only": "Você só pode ativar ou desativar as aprovações por botão no Telegram por conta própria, conectado no navegador — nunca com um token ou por meio de um agente.",
     "transcription_from_run": "Mensagens de voz são enviadas apenas por uma pessoa, nunca pela IA integrada.",
     "transcription_consent_browser_only": "Você só pode consentir com mensagens de voz pessoalmente, com login no navegador, nunca com um token ou por meio de um agente.",
     "transcription_terms_changed": "O destino do áudio mudou nesse meio-tempo. Por favor, leia novamente e confirme o consentimento."

@@ -195,6 +195,7 @@
     "channel_not_linked": "No Telegram chat is linked to your account yet.",
     "channel_code_limit": "You have already generated many codes in the last hour. Try again later.",
     "channel_workspace_invalid": "Conversations from Telegram cannot be sent to this workspace.",
+    "channel_approval_buttons_browser_only": "You can only turn button approvals in Telegram on or off yourself while logged in via the browser, never using a token or through an agent.",
     "transcription_from_run": "Voice messages are only sent by a person, never by the built-in AI.",
     "transcription_consent_browser_only": "You can only consent to voice messages yourself, signed in via browser, never with a token or through an agent.",
     "transcription_terms_changed": "Where the audio goes has changed in the meantime. Please read it again and then give your consent."

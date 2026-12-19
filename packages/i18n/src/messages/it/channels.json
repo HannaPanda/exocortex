@@ -5,7 +5,7 @@
     "alreadyLinked": "Questo account Telegram è già collegato. Per ricollegarlo, prima disconnettilo nelle impostazioni sotto Telegram.",
     "codeRefused": "Questo codice non è corretto o è scaduto. Generane uno nuovo nelle impostazioni sotto Telegram.",
     "tooManyAttempts": "Troppi codici non corretti. Riprova tra un’ora.",
-    "help": "Ecco come puoi collaborare con me:\n• Scrivi semplicemente cosa devo fare. Ti risponderò non appena l’esecuzione sarà completata.\n• Puoi inviarmi foto e file (PDF, Office, testo, Markdown, CSV, JSON); la didascalia sarà la tua domanda. Più foto inviate insieme formano un unico messaggio.\n• Trascrivo i messaggi vocali in testo, se hai dato il consenso nel browser e la tua area di lavoro li consente.\n• /status mostra se c’è qualcosa in esecuzione.\n• /cancel interrompe l’esecuzione in corso.\n• /new avvia una nuova conversazione.\nPer rispondere a domande e approvazioni usa il browser; ti invierò il link per farlo. Non accetto messaggi inoltrati.",
+    "help": "Ecco come puoi collaborare con me:\n• Scrivi semplicemente cosa devo fare. Risponderò non appena l’esecuzione sarà terminata.\n• Puoi inviarmi foto e file (PDF, Office, testo, Markdown, CSV, JSON); la didascalia sarà la tua domanda. Più foto inviate insieme diventeranno un unico messaggio.\n• Trascrivo i messaggi vocali in testo, se hai dato il consenso nel browser e la tua area di lavoro lo consente.\n• /status mostra se c’è qualcosa in esecuzione.\n• /cancel interrompe l’esecuzione in corso.\n• /new avvia una nuova conversazione.\nPuoi rispondere a domande e approvazioni nel browser; ti invierò il link per farlo. Le approvazioni possono essere gestite anche tramite i pulsanti sotto il mio messaggio, se hai abilitato questa opzione nelle impostazioni sotto Telegram. Non accetto messaggi inoltrati.",
     "statusIdle": "Al momento non c’è nulla in corso. I nuovi messaggi andranno nell’area di lavoro «{workspace}».",
     "statusRunning": "Sto elaborando il tuo messaggio da {minutes, plural, one {un minuto} many {# minuti} other {# minuti}}. Area di lavoro: «{workspace}».",
     "statusWaiting": "{count, plural, one {Un altro messaggio è in attesa} many {# altri messaggi sono in attesa} other {# altri messaggi sono in attesa}} che l’esecuzione finisca.",
@@ -32,7 +32,18 @@
       "question": "C’è una domanda che ti aspetta",
       "approval": "C’è un’approvazione che ti aspetta",
       "open": "Nel browser: {url}",
-      "answerIn": "Rispondi nel browser: {url}"
+      "answerIn": "Rispondi nel browser: {url}",
+      "approvalButtons": "Puoi rispondere con il pulsante qui sotto. I dettagli su cosa viene approvato sono disponibili nel browser."
+    },
+    "approval": {
+      "invalid": "Questo pulsante non è più valido.",
+      "answered": "Fatto.",
+      "stale": "Non approvato: una pagina è cambiata nel frattempo.",
+      "failed": "Non è stato possibile completare l’operazione. Controlla nel browser sotto «In attesa».",
+      "answeredTitle": "Risposta inviata su Telegram",
+      "answeredLine": "La tua risposta: {option}",
+      "staleTitle": "Non approvato",
+      "staleLine": "Una delle pagine interessate è cambiata da quando è stata fatta la richiesta. Nulla è stato approvato."
     },
     "file": {
       "skipped": "{count, plural, one {Non ho acquisito un file.} many {Non ho acquisito # file.} other {Non ho acquisito # file.}}",

@@ -19,6 +19,7 @@ import {
   SelectTrigger,
   SelectValue,
   Separator,
+  Switch,
 } from '@exocortex/ui';
 
 import { useDestructiveConfirmDialog } from '@/components/editor/destructive-confirm';
@@ -26,6 +27,7 @@ import { ApiError } from '@/lib/api/client';
 import { messageForCode } from '@/lib/api/error-messages';
 import {
   useCreateTelegramPairingCode,
+  useSetTelegramApprovalButtons,
   useTelegramChannel,
   useUnlinkTelegramChannel,
   useUpdateTelegramChannel,
@@ -52,7 +54,7 @@ function errorText(error: unknown): string | null {
 /**
  * "Telegram" in the settings dialog (issue #211, ADR-134): link a private
  * Telegram chat to the account with a one-time code, choose where its
- * conversations go, unlink it. The code is shown once, right here, and the
+ * conversations go, switch the approval buttons (ADR-137), unlink it. The code is shown once, right here, and the
  * page watches for the pairing while it waits, because it happens in the
  * messenger and nothing else would tell this page.
  */
@@ -217,8 +219,9 @@ function LinkedPanel({
   const workspaces = useWorkspaces();
   const update = useUpdateTelegramChannel();
   const unlink = useUnlinkTelegramChannel();
+  const buttons = useSetTelegramApprovalButtons();
   const confirmDialog = useDestructiveConfirmDialog();
-  const failure = errorText(update.error ?? unlink.error);
+  const failure = errorText(update.error ?? unlink.error ?? buttons.error);
 
   const targets = (workspaces.data ?? []).filter((workspace) => !workspace.isMemory);
   const selected = link.workspaceId ?? FIRST_WORKSPACE;
@@ -310,6 +313,27 @@ function LinkedPanel({
           </SelectContent>
         </Select>
         <p className="text-xs text-muted-foreground">{t('workspaceHint')}</p>
+      </div>
+
+      <div className="flex items-start gap-3">
+        <Switch
+          id="telegram-approval-buttons"
+          checked={link.approvalButtons}
+          onCheckedChange={(enabled) => buttons.mutate({ enabled })}
+          disabled={buttons.isPending}
+          aria-describedby="telegram-approval-buttons-hint"
+          data-testid="telegram-approval-buttons"
+          className="mt-0.5"
+        />
+        <div className="flex flex-col gap-1">
+          <Label htmlFor="telegram-approval-buttons">{t('approvalButtonsLabel')}</Label>
+          <p
+            id="telegram-approval-buttons-hint"
+            className="max-w-measure text-xs text-muted-foreground"
+          >
+            {t('approvalButtonsHint')}
+          </p>
+        </div>
       </div>
 
       {failure === null ? null : (

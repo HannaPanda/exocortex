@@ -5,7 +5,7 @@
     "alreadyLinked": "Dit Telegram-account is al gekoppeld. Om het opnieuw te koppelen, ontkoppel je het eerst in de instellingen onder Telegram.",
     "codeRefused": "Deze code klopt niet of is verlopen. Genereer een nieuwe in de instellingen onder Telegram.",
     "tooManyAttempts": "Te veel codes die niet klopten. Probeer het over een uur nog eens.",
-    "help": "Zo werk je met mij:\n• Schrijf gewoon wat ik moet doen. Ik antwoord zodra de run klaar is.\n• Foto’s en bestanden (pdf, Office, tekst, Markdown, csv, JSON) kun je me sturen; het bijschrift is je vraag erover. Meerdere foto’s tegelijk worden één bericht.\n• Spraakberichten zet ik om in tekst als je daar in de browser toestemming voor hebt gegeven en je werkruimte het toestaat.\n• /status toont of er op dit moment iets draait.\n• /cancel breekt de actieve run af.\n• /new begint een nieuw gesprek.\nVragen en goedkeuringen beantwoord je in de browser; ik stuur je de link daarnaartoe. Doorgestuurde berichten neem ik niet aan.",
+    "help": "Zo werk je met mij:\n• Schrijf gewoon wat ik moet doen. Ik antwoord zodra de run klaar is.\n• Je kunt me foto’s en bestanden (pdf, Office, tekst, Markdown, CSV, JSON) sturen; het bijschrift is je vraag erbij. Meerdere foto’s tegelijk worden één bericht.\n• Spraakberichten zet ik om in tekst als je daar in de browser toestemming voor hebt gegeven en je werkruimte dit toestaat.\n• /status toont of er op dit moment iets draait.\n• /cancel breekt de huidige run af.\n• /new start een nieuw gesprek.\nVragen en goedkeuringen beantwoord je in de browser; ik stuur je de link daarnaartoe. Goedkeuren kan ook met de knop onder mijn bericht als je dat in de instellingen onder Telegram hebt ingeschakeld. Doorgestuurde berichten neem ik niet aan.",
     "statusIdle": "Er draait op dit moment niets. Nieuwe berichten gaan naar de werkruimte „{workspace}”.",
     "statusRunning": "Ik werk op dit moment aan je bericht, sinds {minutes, plural, one {één minuut} other {# minuten}}. Werkruimte: „{workspace}”.",
     "statusWaiting": "{count, plural, one {Nog één bericht wacht} other {Nog # berichten wachten}} tot de run klaar is.",
@@ -32,7 +32,18 @@
       "question": "Er wacht een vraag op je",
       "approval": "Er wacht een goedkeuring op je",
       "open": "In de browser: {url}",
-      "answerIn": "Beantwoorden in de browser: {url}"
+      "answerIn": "Beantwoorden in de browser: {url}",
+      "approvalButtons": "Je kunt hieronder met een knop antwoorden. Wat er precies wordt goedgekeurd, zie je in de browser."
+    },
+    "approval": {
+      "invalid": "Deze knop is niet meer geldig.",
+      "answered": "Afgehandeld.",
+      "stale": "Niet goedgekeurd: een pagina is sindsdien gewijzigd.",
+      "failed": "Dat is zojuist niet gelukt. Kijk alsjeblieft in de browser onder „Wacht op jou”.",
+      "answeredTitle": "Beantwoord in Telegram",
+      "answeredLine": "Je antwoord: {option}",
+      "staleTitle": "Niet goedgekeurd",
+      "staleLine": "Een betrokken pagina is gewijzigd sinds de vraag werd gesteld. Er is niets goedgekeurd."
     },
     "file": {
       "skipped": "{count, plural, one {Eén bestand heb ik overgeslagen.} other {# bestanden heb ik overgeslagen.}}",

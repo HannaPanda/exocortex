@@ -46,9 +46,12 @@ function describe(status: TelegramChannelStatus): string {
     status.link.conversationId === null
       ? 'die nächste Nachricht beginnt eine neue Unterhaltung'
       : `Unterhaltung ${status.link.conversationId}`;
+  const buttons = status.link.approvalButtons
+    ? 'Freigaben lassen sich per Knopf unter der Mitteilung in Telegram beantworten.'
+    : 'Freigaben per Knopf sind aus; eine Mitteilung nennt nur Titel und Link.';
   return (
     `Telegram verknüpft seit ${status.link.linkedAt} mit ${bot} (${last}). ` +
-    `Nachrichten gehen in ${workspace}${chosen}; ${conversation}.`
+    `Nachrichten gehen in ${workspace}${chosen}; ${conversation}. ${buttons}`
   );
 }
 
@@ -57,7 +60,8 @@ export const telegramStatusTool: AnyToolDefinition = defineTool({
   description:
     'Zeigt die eigene Telegram-Verknüpfung: ob der Server einen Bot hat, ob ein Chat verknüpft ist, ' +
     'seit wann, in welchen Arbeitsbereich Nachrichten aus Telegram gehen und welche Unterhaltung ' +
-    'gerade fortgesetzt wird. Telegram-Kennungen stehen nie darin.',
+    'gerade fortgesetzt wird, und ob Freigaben per Knopf in Telegram beantwortet werden können ' +
+    '(den Schalter legt nur die Person im Browser um). Telegram-Kennungen stehen nie darin.',
   inputSchema: z.object({}),
   surfaces: ['mcp', 'ai'],
   domain: 'notifications',

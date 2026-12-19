@@ -503,6 +503,13 @@ export const AI_FEATURES: readonly RegisteredFeature[] = [
     ],
   }),
   defineFeature({
+    id: 'telegram-freigaben',
+    area: 'ki',
+    since: '2026-12-19',
+    references: ['#211', 'ADR-137', 'ADR-068'],
+    ui: { path: '/arbeitsbereich?einstellungen=telegram' },
+  }),
+  defineFeature({
     id: 'sprachnachrichten',
     area: 'ki',
     since: '2026-12-19',

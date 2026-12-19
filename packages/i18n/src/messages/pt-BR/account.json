@@ -377,11 +377,13 @@
     "workspaceFirst": "O primeiro da minha lista (agora “{name}”)",
     "workspaceFirstPlain": "O primeiro da minha lista",
     "workspaceHint": "É aqui que começam novas conversas vindas do Telegram. Se você trocar de espaço de trabalho, sua próxima mensagem iniciará uma nova conversa.",
+    "approvalButtonsLabel": "Responder a aprovações por botão no Telegram",
+    "approvalButtonsHint": "Uma notificação sobre uma aprovação recebe botões com as respostas, como „Aprovar“ e „Recusar“. Um botão vale por um dia e apenas uma vez, e não faz nada além do que o mesmo clique no navegador faria: se uma página afetada for alterada antes, nada será aprovado. A notificação mostra apenas o título; os detalhes do que será aprovado você confere no navegador. Sugestões com alterações em páginas continuam sendo decididas no navegador, pois você precisa da prévia. Esta opção só existe aqui; nenhum token ou IA pode alterá-la.",
     "howTitle": "Como funciona",
     "howMessage": "Cada mensagem inicia uma execução normal da IA integrada. Se você escrever enquanto ela ainda estiver trabalhando, a nova mensagem será processada em seguida.",
     "howCommands": "/status mostra se algo está em execução, /cancel cancela, /new inicia uma nova conversa e /help explica tudo.",
-    "howBrowser": "A conversa também aparece no navegador em Chats e pode ser continuada por lá. Você responde a dúvidas e aprovações no navegador; o bot envia o link para você.",
-    "howPrivacy": "O Telegram é um serviço externo: as respostas passam por lá em texto simples. O bot ainda não aceita imagens, mensagens de voz ou mensagens encaminhadas."
+    "howBrowser": "A conversa também fica disponível no navegador em Chats e pode ser continuada por lá. Dúvidas e aprovações você responde no navegador; o bot envia o link para você. Aprovações também funcionam por botão, se você ativar a opção acima.",
+    "howPrivacy": "O Telegram é um serviço de terceiros: as respostas passam por lá em texto simples. O bot não aceita mensagens encaminhadas."
   },
   "aiProviders": {
     "loading": "Carregando conexões…",

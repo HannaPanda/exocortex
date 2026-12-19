@@ -377,11 +377,13 @@
     "workspaceFirst": "Pierwszy z mojej listy (teraz „{name}”)",
     "workspaceFirstPlain": "Pierwszy z mojej listy",
     "workspaceHint": "Tutaj zaczynają się nowe rozmowy z Telegramu. Jeśli zmienisz obszar roboczy, twoja następna wiadomość rozpocznie nową rozmowę.",
+    "approvalButtonsLabel": "Odpowiadaj na zatwierdzenia przyciskiem w Telegramie",
+    "approvalButtonsHint": "Powiadomienie o zatwierdzeniu otrzyma wtedy przyciski z odpowiedziami, np. „Zatwierdź” i „Odrzuć”. Przycisk jest ważny przez jeden dzień i tylko raz, i nie może zrobić niczego, czego nie potrafi to samo kliknięcie w przeglądarce: jeśli dana strona zmieni się wcześniej, nic nie zostanie zatwierdzone. Powiadomienie podaje tylko tytuł; co dokładnie jest zatwierdzane, sprawdzisz w przeglądarce. O propozycjach ze zmianami na stronach nadal decydujesz w przeglądarce, ponieważ potrzebujesz do tego podglądu. Ten przełącznik znajduje się tylko tutaj, żaden token ani sztuczna inteligencja nie może go przestawić.",
     "howTitle": "Jak to działa",
     "howMessage": "Każda wiadomość uruchamia zwykłe działanie wbudowanej sztucznej inteligencji. Jeśli napiszesz, gdy jeszcze pracuje, nowa wiadomość poczeka na swoją kolej.",
     "howCommands": "/status pokazuje, czy coś jest w toku, /cancel anuluje, /new rozpoczyna nową rozmowę, a /help wszystko wyjaśnia.",
-    "howBrowser": "Rozmowa jest widoczna także w przeglądarce w sekcji Czaty i można ją tam kontynuować. Na pytania i zatwierdzenia odpowiadasz w przeglądarce; bot wyśle ci link.",
-    "howPrivacy": "Telegram to usługa zewnętrzna: odpowiedzi przesyłane są tam otwartym tekstem. Zdjęcia, wiadomości głosowe i wiadomości przekazane dalej nie są jeszcze obsługiwane przez bota."
+    "howBrowser": "Rozmowa jest dostępna także w przeglądarce w sekcji Czaty i można ją tam kontynuować. Na pytania i zatwierdzenia odpowiadasz w przeglądarce; bot wyśle ci link. Zatwierdzenia działają też za pomocą przycisku, jeśli włączysz to powyżej.",
+    "howPrivacy": "Telegram jest usługą zewnętrzną: odpowiedzi przechodzą tam w postaci zwykłego tekstu. Bot nie przyjmuje przekazanych wiadomości."
   },
   "aiProviders": {
     "loading": "Ładowanie połączeń…",

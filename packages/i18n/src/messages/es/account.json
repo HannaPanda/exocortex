@@ -377,11 +377,13 @@
     "workspaceFirst": "El primero de mi lista (ahora «{name}»)",
     "workspaceFirstPlain": "El primero de mi lista",
     "workspaceHint": "Aquí comienzan las nuevas conversaciones de Telegram. Si cambias de espacio de trabajo, tu siguiente mensaje iniciará una nueva conversación.",
+    "approvalButtonsLabel": "Responder a aprobaciones con botones en Telegram",
+    "approvalButtonsHint": "Las notificaciones sobre una aprobación incluirán botones con sus respuestas, como «Aprobar» y «Rechazar». Cada botón es válido durante un día y solo una vez, y no puede hacer nada que el mismo clic en el navegador no pueda: si una página afectada cambia antes, no se aprueba nada. La notificación solo indica el título; para ver con detalle qué se aprueba, consúltalo en el navegador. Las propuestas con cambios en páginas se siguen decidiendo en el navegador, ya que necesitas la vista previa. Este interruptor solo está disponible aquí; ningún token ni ninguna IA pueden cambiarlo.",
     "howTitle": "Cómo funciona",
     "howMessage": "Cada mensaje inicia una ejecución normal de la IA integrada. Si escribes mientras aún está procesando, el nuevo mensaje se atenderá después.",
     "howCommands": "/status muestra si hay algo en curso, /cancel cancela, /new inicia una nueva conversación y /help lo explica todo.",
-    "howBrowser": "La conversación también está disponible en el navegador, en Chats, y se puede continuar allí. Las dudas y aprobaciones se responden en el navegador; el bot te enviará el enlace.",
-    "howPrivacy": "Telegram es un servicio externo: las respuestas se transmiten allí en texto sin formato. Por ahora, el bot no admite imágenes, notas de voz ni mensajes reenviados."
+    "howBrowser": "La conversación también está disponible en el navegador, en Chats, y se puede continuar allí. Las consultas y aprobaciones se responden en el navegador; el bot te enviará el enlace. Las aprobaciones también se pueden gestionar mediante botones si activas la opción de arriba.",
+    "howPrivacy": "Telegram es un servicio externo: las respuestas se transmiten en texto no cifrado. El bot no acepta mensajes reenviados."
   },
   "aiProviders": {
     "loading": "Cargando conexiones…",
