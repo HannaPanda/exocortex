@@ -71,7 +71,8 @@
       "superseded": "Una ejecución más reciente tomó el relevo.",
       "subject_changed": "No se aprobó: una de las páginas había cambiado desde la consulta.",
       "workflow_ended": "La ejecución del flujo de trabajo que hizo la pregunta ha terminado antes.",
-      "chat_moved_on": "El chat continuó sin esta respuesta."
+      "chat_moved_on": "El chat continuó sin esta respuesta.",
+      "approval_not_given": "Sin aprobación: la tarea continuó sin que nadie diera su aprobación."
     },
     "quotedNote": "«{note}»",
     "nonBlocking": "La tarea sigue en marcha mientras esta pregunta siga abierta.",

@@ -71,7 +71,8 @@
       "superseded": "Uma execução mais recente assumiu o controle.",
       "subject_changed": "Não aprovado: uma das páginas foi alterada desde a solicitação.",
       "workflow_ended": "A execução do fluxo de trabalho que fez a solicitação terminou antes.",
-      "chat_moved_on": "A conversa continuou sem essa resposta."
+      "chat_moved_on": "A conversa continuou sem essa resposta.",
+      "approval_not_given": "Não aprovado: a tarefa continuou sem que ninguém concedesse a aprovação."
     },
     "quotedNote": "“{note}”",
     "nonBlocking": "A tarefa continua em andamento enquanto esta pergunta estiver aberta.",

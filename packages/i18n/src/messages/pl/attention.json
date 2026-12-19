@@ -71,7 +71,8 @@
       "superseded": "Nowszy przebieg przejął zadanie.",
       "subject_changed": "Nie zatwierdzono: jedna ze stron zmieniła się od czasu pytania.",
       "workflow_ended": "Uruchomienie przepływu pracy, które zadało to pytanie, zakończyło się wcześniej.",
-      "chat_moved_on": "Rozmowa na czacie była kontynuowana bez tej odpowiedzi."
+      "chat_moved_on": "Rozmowa na czacie była kontynuowana bez tej odpowiedzi.",
+      "approval_not_given": "Brak zatwierdzenia: zadanie było kontynuowane bez czyjegokolwiek zatwierdzenia."
     },
     "quotedNote": "„{note}”",
     "nonBlocking": "Zadanie jest kontynuowane, gdy to pytanie pozostaje otwarte.",

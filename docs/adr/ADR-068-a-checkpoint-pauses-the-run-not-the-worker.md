@@ -143,6 +143,17 @@ way ADR-119 lets go of a proposal. The approval stays open in "Wartet auf
 dich" and on the chat's card, and answering it later posts nothing into the
 chat.
 
-Not changed: a work item moved out of `waiting_for_human` by a status change
-still settles its open blocking questions with the new status (ADR-067).
-That records no option and resumes no run, so it approves nothing.
+A work item moved out of `waiting_for_human` by a status change still
+settles its open blocking questions with the new status (ADR-067); that
+records no option and resumes no run.
+
+**Moving on is not consent either (2026-12-19, Johanna's decision).** Until
+this date an approval among those questions was settled `resolved` like the
+rest, which reads like an approval that was given. Now `syncWorkItemTransition`
+settles every open approval (by `isApprovalAttention`) as `obsolete` with the
+reason `approval_not_given` whenever the work leaves `waiting_for_human`,
+whoever moved it: a run with `exo_work_item_update`, an agent, a person
+changing the status by hand. Ordinary questions are resolved as before, and
+the approval a person answers on its own card (`resolving`) stays
+`resolved`, because that answer is the person's decision. Cancelling is
+unchanged: everything ends `obsolete` with `work_item_cancelled`.

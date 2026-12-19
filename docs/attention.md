@@ -38,6 +38,7 @@ dich"), one list across every workspace.
 | --------------------------------------------------------- | ------------------------------------------------------------------------------- |
 | work item enters `review`, `blocked`, `waiting_for_human` | one system item (`review`, `blocked`, `information`), unless a question is open |
 | work item leaves that state                               | the item is `resolved` with the new status                                      |
+| ... leaving `waiting_for_human` with an approval open     | the approval is `obsolete` (`approval_not_given`), questions `resolved`         |
 | work item becomes `done`, `failed`                        | everything open on it is `resolved`                                             |
 | work item becomes `cancelled` or is deleted               | everything open on it is `obsolete`                                             |
 | latest run behind open work fails                         | one `run_failed` item within a minute (the sweep)                               |

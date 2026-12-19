@@ -71,7 +71,8 @@
       "superseded": "Ein neuerer Lauf hat übernommen.",
       "subject_changed": "Nicht freigegeben: eine der Seiten hatte sich seit der Frage geändert.",
       "workflow_ended": "Der Workflow-Lauf, der gefragt hat, ist vorher zu Ende gegangen.",
-      "chat_moved_on": "Im Chat ging es ohne diese Antwort weiter."
+      "chat_moved_on": "Im Chat ging es ohne diese Antwort weiter.",
+      "approval_not_given": "Nicht freigegeben: der Auftrag ging weiter, ohne dass jemand die Freigabe erteilt hat."
     },
     "quotedNote": "„{note}“",
     "nonBlocking": "Der Auftrag läuft weiter, während diese Frage offen ist.",

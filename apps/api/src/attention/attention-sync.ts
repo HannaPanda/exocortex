@@ -144,6 +144,42 @@ async function settle(
 }
 
 /**
+ * The open approvals among `where`, settled as `obsolete` with the reason
+ * `approval_not_given`: the work left the state that waited on them, and an
+ * approval nobody gave must never be recorded as given.
+ */
+async function settleApprovalsUngranted(
+  tx: PrismaTransactionClient,
+  where: Prisma.AttentionItemWhereInput,
+  input: {
+    actor: WorkItemActor;
+    workItemStatus: AttentionResolution['workItemStatus'];
+    exceptId: string | null;
+  },
+): Promise<string[]> {
+  const open = await tx.attentionItem.findMany({
+    where: { ...where, status: 'OPEN' },
+    select: { id: true, kind: true, action: true, subject: true, workflowExecutionId: true },
+  });
+  const approvals = open
+    .filter((row) => row.id !== input.exceptId && isApprovalRow(row))
+    .map((row) => row.id);
+  if (approvals.length === 0) return [];
+  return settle(
+    tx,
+    { id: { in: approvals } },
+    {
+      status: 'OBSOLETE',
+      actor: input.actor,
+      resolution: {
+        ...(input.workItemStatus === undefined ? {} : { workItemStatus: input.workItemStatus }),
+        reason: 'approval_not_given',
+      },
+    },
+  );
+}
+
+/**
  * What a checkpoint asked for adds to the item a state raises (issue #140):
  * an agent that asks for review hands over its context and where the work
  * stands, and the review item carries them.
@@ -226,6 +262,20 @@ export async function syncWorkItemTransition(
   const where: Prisma.AttentionItemWhereInput = CLOSED.includes(to)
     ? { workItemId: item.id }
     : { workItemId: item.id, OR: leaving };
+  // Leaving the wait without an answer grants no approval (issue #211,
+  // Johanna's decision of 2026-12-19): a run or anybody else moving the work
+  // on leaves an open approval `obsolete`, never `resolved`, so nothing
+  // reads as consent that nobody gave. The approval being answered itself
+  // (`resolving`) is a person's decision and stays resolved.
+  if (from === 'WAITING_FOR_HUMAN' && !cancelled) {
+    changes.settled.push(
+      ...(await settleApprovalsUngranted(tx, where, {
+        actor,
+        workItemStatus: STATUS_FROM_PRISMA[to],
+        exceptId: resolving?.attentionItemId ?? null,
+      })),
+    );
+  }
   changes.settled.push(...(await settle(tx, where, outcome)));
 
   const state = WAITING_STATES[to];

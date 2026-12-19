@@ -71,7 +71,8 @@
       "superseded": "Une exécution plus récente a pris le relais.",
       "subject_changed": "Non approuvé : l’une des pages a été modifiée depuis la demande.",
       "workflow_ended": "L’exécution du workflow à l’origine de la demande s’est terminée entre-temps.",
-      "chat_moved_on": "Le chat a continué sans cette réponse."
+      "chat_moved_on": "Le chat a continué sans cette réponse.",
+      "approval_not_given": "Non approuvé : la tâche a continué sans que personne ne donne son approbation."
     },
     "quotedNote": "« {note} »",
     "nonBlocking": "La tâche continue pendant que cette question reste en attente.",

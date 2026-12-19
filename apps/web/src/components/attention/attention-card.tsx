@@ -286,6 +286,7 @@ const OBSOLETE_REASONS = [
   'subject_changed',
   'workflow_ended',
   'chat_moved_on',
+  'approval_not_given',
 ] as const;
 
 function obsoleteReason(reason: string | undefined): (typeof OBSOLETE_REASONS)[number] | null {

@@ -5520,6 +5520,10 @@
       "source": "827164448c6eeca9",
       "output": "7f6c19bdbcaadb7b"
     },
+    "attention.item.obsoleteReason.approval_not_given": {
+      "source": "0817b83ff2c82540",
+      "output": "d3cc4fe944ad9729"
+    },
     "attention.item.obsoleteReason.chat_moved_on": {
       "source": "533e8e42c3cb1cf0",
       "output": "dadf5e7c302a397e"
@@ -39689,6 +39693,10 @@
     "attention.item.notePlaceholderRequired": {
       "source": "827164448c6eeca9",
       "output": "94a8a91bf8776a93"
+    },
+    "attention.item.obsoleteReason.approval_not_given": {
+      "source": "0817b83ff2c82540",
+      "output": "8b232295f1d35477"
     },
     "attention.item.obsoleteReason.chat_moved_on": {
       "source": "533e8e42c3cb1cf0",
@@ -73860,6 +73868,10 @@
       "source": "827164448c6eeca9",
       "output": "8a73ecbc4a18911c"
     },
+    "attention.item.obsoleteReason.approval_not_given": {
+      "source": "0817b83ff2c82540",
+      "output": "c7d2356e95e6692c"
+    },
     "attention.item.obsoleteReason.chat_moved_on": {
       "source": "533e8e42c3cb1cf0",
       "output": "f2a30a683558fabe"
@@ -108029,6 +108041,10 @@
     "attention.item.notePlaceholderRequired": {
       "source": "827164448c6eeca9",
       "output": "70c5d9e863e197bc"
+    },
+    "attention.item.obsoleteReason.approval_not_given": {
+      "source": "0817b83ff2c82540",
+      "output": "b413828e484ccb3a"
     },
     "attention.item.obsoleteReason.chat_moved_on": {
       "source": "533e8e42c3cb1cf0",
@@ -142200,6 +142216,10 @@
       "source": "827164448c6eeca9",
       "output": "0029e0ed74a0d4f7"
     },
+    "attention.item.obsoleteReason.approval_not_given": {
+      "source": "0817b83ff2c82540",
+      "output": "41003e3138772fa9"
+    },
     "attention.item.obsoleteReason.chat_moved_on": {
       "source": "533e8e42c3cb1cf0",
       "output": "32743582c79b49cf"
@@ -176370,6 +176390,10 @@
       "source": "827164448c6eeca9",
       "output": "b32cbe7d6e055132"
     },
+    "attention.item.obsoleteReason.approval_not_given": {
+      "source": "0817b83ff2c82540",
+      "output": "8cdd60aa581630fd"
+    },
     "attention.item.obsoleteReason.chat_moved_on": {
       "source": "533e8e42c3cb1cf0",
       "output": "32e183cdb7c4dd20"
@@ -210539,6 +210563,10 @@
     "attention.item.notePlaceholderRequired": {
       "source": "827164448c6eeca9",
       "output": "3eb26a099ca27507"
+    },
+    "attention.item.obsoleteReason.approval_not_given": {
+      "source": "0817b83ff2c82540",
+      "output": "3832a6f45874655f"
     },
     "attention.item.obsoleteReason.chat_moved_on": {
       "source": "533e8e42c3cb1cf0",

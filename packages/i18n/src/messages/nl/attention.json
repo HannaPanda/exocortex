@@ -71,7 +71,8 @@
       "superseded": "Een nieuwere sessie heeft het overgenomen.",
       "subject_changed": "Niet goedgekeurd: een van de pagina’s was veranderd sinds de vraag.",
       "workflow_ended": "De workflow-uitvoering die de vraag stelde, is al beëindigd.",
-      "chat_moved_on": "In de chat is al verdergegaan zonder dit antwoord."
+      "chat_moved_on": "In de chat is al verdergegaan zonder dit antwoord.",
+      "approval_not_given": "Niet goedgekeurd: de opdracht ging verder zonder dat iemand goedkeuring heeft gegeven."
     },
     "quotedNote": "„{note}”",
     "nonBlocking": "De opdracht loopt door zolang deze vraag openstaat.",

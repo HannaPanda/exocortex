@@ -223,7 +223,8 @@ export const attentionResolutionSchema = z.object({
    * answered after what it was bound to had moved (issue #140), or
    * `workflow_ended` when the workflow run that asked ended first (issue #163),
    * `chat_moved_on` when the person wrote on in the chat that asked instead
-   * of answering (issue #275).
+   * of answering (issue #275), `approval_not_given` when the work left
+   * `waiting_for_human` without anybody granting the approval (issue #211).
    */
   reason: z.string().optional(),
   /** The run the answer carried the paused work on in (issue #140). */

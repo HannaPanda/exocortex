@@ -71,7 +71,8 @@
       "superseded": "È subentrata un’esecuzione più recente.",
       "subject_changed": "Non approvato: una delle pagine è cambiata dopo la richiesta.",
       "workflow_ended": "L’esecuzione del workflow che l’aveva richiesto è terminata prima.",
-      "chat_moved_on": "La chat è andata avanti senza questa risposta."
+      "chat_moved_on": "La chat è andata avanti senza questa risposta.",
+      "approval_not_given": "Non approvato: l’incarico è proseguito senza che nessuno abbia concesso l’approvazione."
     },
     "quotedNote": "«{note}»",
     "nonBlocking": "L’attività prosegue mentre questa domanda resta aperta.",

@@ -71,7 +71,8 @@
       "superseded": "A newer run took over.",
       "subject_changed": "Not approved: one of the pages had changed since the request.",
       "workflow_ended": "The workflow run that asked ended earlier.",
-      "chat_moved_on": "The chat moved on without this answer."
+      "chat_moved_on": "The chat moved on without this answer.",
+      "approval_not_given": "Not approved: the work item continued without anyone granting approval."
     },
     "quotedNote": "“{note}”",
     "nonBlocking": "Work continues while this question is open.",
