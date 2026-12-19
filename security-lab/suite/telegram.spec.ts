@@ -1244,6 +1244,12 @@ test('an approval button is the person’s own click, once, and nothing more (AD
   expect(await approvalItem(member(), paused.id)).toMatchObject({ status: 'open' });
 
   // Unlinked: a live button answers nothing; then the chat is linked again.
+  expectStatus(
+    await labRequest(member(), 'PUT', '/api/me/channels/telegram/approval-buttons', {
+      body: { enabled: true },
+    }),
+    200,
+  );
   const unlinkedTitle = tag('buttons-unlinked');
   const unlinked = await askApproval('memberA', unlinkedTitle);
   const unlinkedNotice = await approvalNotice(memberChat, unlinkedTitle);
