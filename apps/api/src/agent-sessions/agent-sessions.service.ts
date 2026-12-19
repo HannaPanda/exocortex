@@ -1,5 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 
+import { WorkspaceAccessService } from '@exocortex/auth';
 import {
   type AgentSession,
   type AgentSessionDetailResponse,
@@ -74,6 +75,7 @@ export class AgentSessionsService {
     @Inject(PRISMA) private readonly prisma: PrismaClient,
     @Inject(LOGGER) private readonly logger: Logger,
     private readonly revertService: AgentSessionRevertService,
+    private readonly access: WorkspaceAccessService,
   ) {}
 
   /**
@@ -233,12 +235,12 @@ export class AgentSessionsService {
     return summaries;
   }
 
+  /**
+   * The account's role and the credential's reach (issue #420): a credential
+   * confined to pages or to one workspace sees its own sessions, like anybody.
+   */
   private async isGlobalAdmin(userId: string): Promise<boolean> {
-    const user = await this.prisma.user.findUnique({
-      where: { id: userId },
-      select: { role: true },
-    });
-    return user?.role === 'ADMIN';
+    return this.access.isGlobalAdmin(userId);
   }
 }
 

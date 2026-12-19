@@ -4,6 +4,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 
 import {
   AuthorizationError,
+  generateApiToken,
   type PageScopeRestriction,
   WorkspaceAccessService,
 } from '@exocortex/auth';
@@ -21,6 +22,7 @@ import { DocumentMoveService } from '../documents/document-move.service';
 import { DocumentTrashService } from '../documents/document-trash.service';
 import { DocumentTreeService } from '../documents/document-tree.service';
 import { DocumentsService } from '../documents/documents.service';
+import { ApiTokensService } from '../me/api-tokens.service';
 import { type RealtimeService } from '../realtime/realtime.service';
 
 import { PublicSharesService } from './public-shares.service';
@@ -845,6 +847,45 @@ describe('a page-scoped token', () => {
     await prisma.document.delete({ where: { id: allowed.id } });
   });
 
+  it('hands on no branch it only reaches page by page', async () => {
+    const tokens = new ApiTokensService(prisma, access);
+    const generated = generateApiToken();
+    const own = await prisma.apiToken.create({
+      data: {
+        userId: ownerId,
+        name: 'confined minter',
+        tokenHash: generated.tokenHash,
+        prefix: generated.prefix,
+        scopes: ['admin'],
+      },
+    });
+    const caller = { credential: 'api_token' as const, scopes: ['admin'], tokenId: own.id };
+    const ask = (scope: 'PAGE_ONLY' | 'SUBTREE') =>
+      tokens.create(
+        ownerId,
+        {
+          name: `minted ${scope}`,
+          scopes: ['read'],
+          pageScopes: [{ documentId: sharedPageId, scope }],
+          expiresInDays: null,
+        },
+        caller,
+      );
+    try {
+      confineTo(sharedPageId, 'PAGE_ONLY');
+      await expect(ask('SUBTREE')).rejects.toMatchObject({ code: 'token_scope_exceeded' });
+      const narrow = await ask('PAGE_ONLY');
+      expect(narrow.token.pageScopes.map((entry) => entry.scope)).toEqual(['PAGE_ONLY']);
+
+      confineTo(sectionId, 'SUBTREE');
+      const branch = await ask('SUBTREE');
+      expect(branch.token.pageScopes.map((entry) => entry.scope)).toEqual(['SUBTREE']);
+    } finally {
+      restriction = null;
+      await prisma.apiToken.deleteMany({ where: { userId: ownerId } });
+    }
+  });
+
   it('reaches nothing once the pages it named are gone', async () => {
     restriction = { tokenId: 'test-token', declared: true, scopes: [] };
     expect(await access.findDocumentContext(sharedPageId, ownerId)).toBeNull();
@@ -1139,6 +1180,29 @@ describe('a move stays inside what the mover may reach', () => {
       }),
     ).rejects.toBeInstanceOf(AuthorizationError);
     expect(await access.findDocumentContext(branchA, outsiderId)).toBeNull();
+  });
+
+  it('keeps a confined credential from moving a page whose branch it does not reach', async () => {
+    restriction = {
+      tokenId: 'test-token',
+      declared: true,
+      scopes: [
+        { documentId: childPageId, scope: 'PAGE_ONLY' },
+        { documentId: secretPageId, scope: 'SUBTREE' },
+      ],
+    };
+    await expect(
+      documents.move({
+        documentId: childPageId,
+        userId: ownerId,
+        request: { parentId: secretPageId },
+        correlationId,
+      }),
+    ).rejects.toMatchObject({ code: 'token_scope_exceeded' });
+    restriction = null;
+    expect((await prisma.document.findUniqueOrThrow({ where: { id: childPageId } })).parentId).toBe(
+      sharedPageId,
+    );
   });
 
   it('keeps a confined credential inside its branch', async () => {

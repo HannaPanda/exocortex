@@ -44,6 +44,9 @@ export class ApiTokensController {
     return this.tokens.create(session.userId, body, {
       credential: request.exocortexCredential ?? 'api_token',
       scopes: request.exocortexTokenScopes ?? [],
+      ...(request.exocortexApiTokenId === undefined
+        ? {}
+        : { tokenId: request.exocortexApiTokenId }),
     });
   }
 

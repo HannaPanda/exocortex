@@ -29,6 +29,8 @@ const MILLISECONDS_PER_DAY = 24 * 60 * 60 * 1000;
 export interface TokenMintingCaller {
   credential: ExocortexCredential;
   scopes?: readonly string[];
+  /** The row of the `exo_` token asking, whose expiry the new one may not outlast. */
+  tokenId?: string;
 }
 
 const PERSON: TokenMintingCaller = { credential: 'session' };
@@ -176,12 +178,14 @@ export class ApiTokensService {
     // this check is about not issuing a token that was wrong from the start.
     await this.assertScopesAreReachable(userId, request.pageScopes);
 
-    // The raw secret is returned exactly once, here, and never logged or stored.
-    const generated = generateApiToken();
     const expiresAt =
       request.expiresInDays === null
         ? null
         : new Date(Date.now() + request.expiresInDays * MILLISECONDS_PER_DAY);
+    await this.assertOutlivesNothing(caller, expiresAt);
+
+    // The raw secret is returned exactly once, here, and never logged or stored.
+    const generated = generateApiToken();
 
     const created = await this.prisma.apiToken.create({
       data: {
@@ -207,6 +211,37 @@ export class ApiTokensService {
     return { token: toContract(created), secret: generated.secret };
   }
 
+  /**
+   * A token never mints one that outlives it (issue #420). Refused rather
+   * than shortened, so the new token never carries an expiry nobody asked
+   * for; the caller asks again for fewer days. A token without an expiry,
+   * and a person at the browser, set no bound.
+   */
+  private async assertOutlivesNothing(
+    caller: TokenMintingCaller,
+    expiresAt: Date | null,
+  ): Promise<void> {
+    if (caller.credential !== 'api_token') return;
+    const own =
+      caller.tokenId === undefined
+        ? null
+        : await this.prisma.apiToken.findUnique({
+            where: { id: caller.tokenId },
+            select: { expiresAt: true },
+          });
+    // A token that cannot be found bounds the new one to nothing: fails closed.
+    if (own === null) {
+      throw new AppError('token_scope_exceeded', 'The asking token could not be found');
+    }
+    if (own.expiresAt === null) return;
+    if (expiresAt === null || expiresAt > own.expiresAt) {
+      throw new AppError(
+        'token_scope_exceeded',
+        'A token cannot create a token that expires later than itself',
+      );
+    }
+  }
+
   /** Every named page has to be one this account may read today. */
   private async assertScopesAreReachable(
     userId: string,
@@ -223,6 +258,11 @@ export class ApiTokensService {
         throw AppError.validation(
           'A page named in the scope list does not exist or is not visible to you',
         );
+      }
+      // A branch is only as wide as the asking credential's own reach
+      // (issue #420): a page it reaches on its own is no branch to hand on.
+      if (entry.scope === 'SUBTREE') {
+        await this.access.requireBranchInConfinement(entry.documentId);
       }
     }
   }

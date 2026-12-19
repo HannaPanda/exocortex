@@ -380,8 +380,9 @@ export class DocumentMoveService {
    * not exist.
    *
    * The page itself travels with everything below it, so a grant has to cover
-   * that whole branch: a `PAGE_ONLY` grant would otherwise carry pages it
-   * never named into a branch the person can read.
+   * that whole branch, and so does a confined credential: a `PAGE_ONLY` grant
+   * or scope would otherwise carry pages it never named into a branch the
+   * person or the token can read.
    */
   private async reachableTarget(
     context: DocumentAccessContext,
@@ -394,6 +395,7 @@ export class DocumentMoveService {
         'A page shared on its own cannot be moved, because the pages below it were not shared',
       );
     }
+    await this.access.requireBranchInConfinement(context.document.id);
     if (parentId === null) {
       const role = await this.access.requireRoleAnchoredAt(context.workspaceId, userId, null);
       if (role === null) {

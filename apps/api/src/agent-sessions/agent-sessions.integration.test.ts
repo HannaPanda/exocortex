@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-import { WorkspaceAccessService } from '@exocortex/auth';
+import { type PageScopeRestriction, WorkspaceAccessService } from '@exocortex/auth';
 import { type ApiEnv, loadDotEnv } from '@exocortex/config';
 import { agentSessionListQuerySchema } from '@exocortex/contracts';
 import { createPrismaClient, type PrismaClient } from '@exocortex/database';
@@ -65,6 +65,8 @@ let sessions: AgentSessionsService;
 let workspaceId: string;
 let agentUserId: string;
 let humanUserId: string;
+/** What `SessionGuard` would have put in the request context. */
+let restriction: PageScopeRestriction | null = null;
 
 const realtime = { emit: async () => {} } as unknown as RealtimeService;
 const liveResult: ApplyToLiveSessionResult = {
@@ -173,6 +175,7 @@ beforeAll(async () => {
     prisma,
     logger,
     new AgentSessionRevertService(prisma, logger, snapshots),
+    new WorkspaceAccessService(prisma, { current: () => restriction }),
   );
 
   const suffix = Date.now().toString(36);
@@ -312,6 +315,36 @@ describe('the bulk revert', () => {
 
     expect(result.reverted).toEqual([]);
     expect(result.skipped[0]?.reason).toBe('no_snapshot');
+  });
+});
+
+describe('an administrator’s confined credential (issue #420)', () => {
+  it('sees its own sessions, never the deployment’s', async () => {
+    const documentId = await createPage('Admin-Sicht');
+    await asAgent('sess-of-agent', agentUserId, () => write(documentId, 'Vom Agenten'));
+    const theirs = await prisma.agentSession.findFirstOrThrow({
+      where: { externalId: 'sess-of-agent', userId: agentUserId },
+      select: { id: true },
+    });
+    await prisma.user.update({ where: { id: humanUserId }, data: { role: 'ADMIN' } });
+    try {
+      const open = await sessions.list(
+        humanUserId,
+        agentSessionListQuerySchema.parse({ limit: 100 }),
+      );
+      expect(open.sessions.map((session) => session.id)).toContain(theirs.id);
+
+      restriction = { tokenId: 'test-token', declared: true, scopes: [] };
+      const confined = await sessions.list(
+        humanUserId,
+        agentSessionListQuerySchema.parse({ limit: 100 }),
+      );
+      expect(confined.sessions.map((session) => session.id)).not.toContain(theirs.id);
+      await expect(sessions.detail(theirs.id, humanUserId)).rejects.toThrow(/not found/i);
+    } finally {
+      restriction = null;
+      await prisma.user.update({ where: { id: humanUserId }, data: { role: 'USER' } });
+    }
   });
 });
 

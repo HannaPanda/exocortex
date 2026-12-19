@@ -12,9 +12,15 @@ import { ApiTokensService } from './api-tokens.service';
  * classified wrongly. No database: the refusal comes before the first write.
  */
 const created: unknown[] = [];
+const IN_TWO_DAYS = new Date(Date.now() + 2 * 24 * 60 * 60 * 1000);
 const prisma = {
   apiToken: {
     count: async () => 0,
+    findUnique: async (input: { where: { id: string } }) =>
+      ({
+        never: { expiresAt: null },
+        soon: { expiresAt: IN_TWO_DAYS },
+      })[input.where.id] ?? null,
     create: async (input: { data: { name: string; scopes: string[] } }) => {
       created.push(input.data);
       return {
@@ -34,8 +40,11 @@ const prisma = {
 } as unknown as PrismaClient;
 const service = new ApiTokensService(prisma, {} as WorkspaceAccessService);
 
-function request(scopes: ('read' | 'propose' | 'write' | 'admin' | 'notify')[]) {
-  return { name: 'Neu', scopes, pageScopes: [], expiresInDays: null };
+function request(
+  scopes: ('read' | 'propose' | 'write' | 'admin' | 'notify')[],
+  expiresInDays: number | null = null,
+) {
+  return { name: 'Neu', scopes, pageScopes: [], expiresInDays };
 }
 
 describe('ApiTokensService.create', () => {
@@ -48,6 +57,7 @@ describe('ApiTokensService.create', () => {
     const result = await service.create('u1', request(['read', 'write']), {
       credential: 'api_token',
       scopes: ['write'],
+      tokenId: 'never',
     });
     expect(result.token.scopes).toEqual(['read', 'write']);
   });
@@ -61,7 +71,11 @@ describe('ApiTokensService.create', () => {
       [[], ['read']],
     ] as const) {
       await expect(
-        service.create('u1', request([...asked]), { credential: 'api_token', scopes: held }),
+        service.create('u1', request([...asked]), {
+          credential: 'api_token',
+          scopes: held,
+          tokenId: 'never',
+        }),
       ).rejects.toMatchObject({ code: 'token_scope_exceeded' });
     }
     expect(created.length).toBe(before);
@@ -71,5 +85,33 @@ describe('ApiTokensService.create', () => {
     await expect(
       service.create('u1', request(['read']), { credential: 'service_token' }),
     ).rejects.toMatchObject({ code: 'token_scope_exceeded' });
+  });
+
+  it('refuses a token one that would outlive it', async () => {
+    const before = created.length;
+    for (const days of [null, 30]) {
+      await expect(
+        service.create('u1', request(['read'], days), {
+          credential: 'api_token',
+          scopes: ['admin'],
+          tokenId: 'soon',
+        }),
+      ).rejects.toMatchObject({ code: 'token_scope_exceeded' });
+    }
+    await expect(
+      service.create('u1', request(['read']), {
+        credential: 'api_token',
+        scopes: ['admin'],
+        tokenId: 'gone',
+      }),
+    ).rejects.toMatchObject({ code: 'token_scope_exceeded' });
+    expect(created.length).toBe(before);
+
+    const shorter = await service.create('u1', request(['read'], 1), {
+      credential: 'api_token',
+      scopes: ['admin'],
+      tokenId: 'soon',
+    });
+    expect(shorter.token.scopes).toEqual(['read']);
   });
 });

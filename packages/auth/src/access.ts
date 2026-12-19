@@ -625,19 +625,54 @@ export class WorkspaceAccessService {
 
   /** Throws AuthorizationError when the user is not a global admin. */
   async requireGlobalAdmin(userId: string): Promise<void> {
-    if (isRestricted(this.currentRestriction())) {
-      throw new AuthorizationError(
-        'token_scope_exceeded',
-        'A page-scoped credential can never administer the deployment',
-      );
-    }
-    if ((this.restrictions?.workspace?.() ?? null) !== null) {
-      throw new AuthorizationError(
-        'token_scope_exceeded',
-        'A run confined to one workspace can never administer the deployment',
-      );
-    }
+    const confinement = this.deploymentConfinement();
+    if (confinement !== null) throw new AuthorizationError('token_scope_exceeded', confinement);
     const role = await this.findGlobalRole(userId);
     assertPolicy(canAdministerDeployment(role));
+  }
+
+  /**
+   * Whether this request may act as a global admin (issue #420): the
+   * account's role, and a credential that is confined neither to pages nor to
+   * one workspace. For the readers that widen an answer for an admin rather
+   * than refuse everybody else, so a confined credential gets what any
+   * account gets, never the deployment's view.
+   */
+  async isGlobalAdmin(userId: string): Promise<boolean> {
+    if (this.deploymentConfinement() !== null) return false;
+    return canAdministerDeployment(await this.findGlobalRole(userId)).allowed;
+  }
+
+  /** Why the credential can never administer the deployment, or null when it may. */
+  private deploymentConfinement(): string | null {
+    if (isRestricted(this.currentRestriction())) {
+      return 'A page-scoped credential can never administer the deployment';
+    }
+    if ((this.restrictions?.workspace?.() ?? null) !== null) {
+      return 'A run confined to one workspace can never administer the deployment';
+    }
+    return null;
+  }
+
+  /**
+   * Refuses a confined credential unless it reaches this page's whole branch
+   * (issue #420): a `SUBTREE` entry at the page or above it. For an operation
+   * that carries the page's descendants along, such as a move, because a
+   * `PAGE_ONLY` entry never reached them and the operation would put them
+   * somewhere the credential can read.
+   */
+  async requireBranchInConfinement(documentId: string): Promise<void> {
+    const restriction = this.currentRestriction();
+    if (!isRestricted(restriction)) return;
+    const chain = await loadAncestorChain(this.prisma, documentId);
+    const covered = (restriction as PageScopeRestriction).scopes.some(
+      (entry) => entry.scope === 'SUBTREE' && chain.includes(entry.documentId),
+    );
+    if (!covered) {
+      throw new AuthorizationError(
+        'token_scope_exceeded',
+        'This credential reaches this page but not the pages below it',
+      );
+    }
   }
 }

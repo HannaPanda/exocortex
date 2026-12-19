@@ -359,11 +359,15 @@ Three cumulative scopes, stored in `ApiToken.scopes`:
 - Token management needs `admin`, because managing tokens with a token is how a
   narrow credential widens itself into a broad one. Independently of that
   classification, `ApiTokensService.create` never mints a token wider than the
-  credential asking (issue #420): a token only scopes it holds itself, a run's
-  service token none at all, a person at the browser whatever the account may.
+  credential asking (issue #420): a token only scopes it holds itself, no later
+  expiry than its own (refused, not shortened), and a `SUBTREE` page scope only
+  where its own confinement reaches the whole branch; a run's service token
+  mints none at all, a person at the browser whatever the account may.
 - `AdminGuard` asks `requireGlobalAdmin`, which asks the credential as well as
   the account: a credential confined to pages, or a run confined to one
   workspace by its agent profile, administers nothing, whoever it acts for.
+  A reader that widens its answer for an admin instead (the agent sessions)
+  asks `isGlobalAdmin`, the same question as a yes or no.
 - An empty scope list grants **nothing**. Tokens issued before scoping have an
   empty array; migration `20260808230000_api_token_scopes` backfills the ones in
   use to `read,write`, and anything left over fails closed.
@@ -437,7 +441,8 @@ workspace a page goes only where the mover could have created one
 branch, a recipient inside the `SUBTREE` grants they hold, and the top of the
 workspace is the workspace's; a target the mover cannot see answers
 `not_found`. A `PAGE_ONLY` grant moves nothing, because the pages below the
-page were never shared.
+page were never shared, and a confined credential moves only a page inside
+one of its `SUBTREE` entries, for the same reason.
 
 **A page-scoped token is confined by the credential, not by the request.**
 `ApiTokenPageScope` rows are read by `SessionGuard` into the request context and

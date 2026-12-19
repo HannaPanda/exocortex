@@ -238,4 +238,11 @@ a page may go. Three rules follow, all decided in
 `GET /documents/:id/inherited-shares` answers like the share list: empty for
 somebody who is here through a share, and cut to the pages a confined
 credential reaches, for the target as for the page itself
-(`SharesService.reachableChain`).
+(`reachableChain` in `apps/api/src/shares/share-reach.ts`).
+
+A confined credential is held to the same rule as a grant when it moves a
+page: the page has to lie inside a `SUBTREE` entry of its confinement
+(`WorkspaceAccessService.requireBranchInConfinement`), because a `PAGE_ONLY`
+entry never reached the pages below it. The same question bounds a token
+minted by a confined token: a `SUBTREE` scope only where the minting
+credential reaches the whole branch.
