@@ -99,12 +99,63 @@ export function fileUpdate(
   return update;
 }
 
-/** A voice note: refused until the voice slice, with a word that it is coming. */
-export function voiceUpdate(from: TelegramIdentity): TelegramUpdate {
+/**
+ * A voice note (ADR-136). `fileId` names the file the stand-in serves for it;
+ * without one the file exists nowhere, which is what a case wants that
+ * shows it is never fetched.
+ */
+export function voiceUpdate(
+  from: TelegramIdentity,
+  options: { fileId?: string; duration?: number; forwarded?: boolean } = {},
+): TelegramUpdate {
   const update = textUpdate(from, '');
   delete update.message['text'];
-  update.message['voice'] = { file_id: `voice-${update.update_id}`, duration: 3 };
+  update.message['voice'] = {
+    file_id: options.fileId ?? `voice-${update.update_id}`,
+    duration: options.duration ?? 3,
+    mime_type: 'audio/ogg',
+    file_size: 200,
+  };
+  if (options.forwarded === true) {
+    update.message['forward_origin'] = { type: 'hidden_user', sender_user_name: 'Jemand' };
+    update.message['forward_date'] = Math.floor(Date.now() / 1000) - 60;
+  }
   return update;
+}
+
+function oggPage(type: number, granule: bigint, payload: Uint8Array): Uint8Array {
+  const header = new Uint8Array(27 + 1);
+  header.set(new TextEncoder().encode('OggS'), 0);
+  header[4] = 0;
+  header[5] = type;
+  new DataView(header.buffer).setBigUint64(6, granule, true);
+  header[26] = 1;
+  header[27] = payload.length;
+  const page = new Uint8Array(header.length + payload.length);
+  page.set(header, 0);
+  page.set(payload, header.length);
+  return page;
+}
+
+/**
+ * A voice message the lab's offline engine can hear (`MockTranscriber`): an
+ * Ogg/Opus container that reads as `seconds` long, whose last page carries
+ * `MOCK-SPEECH: <words>`, the words the engine answers with. No sound in it;
+ * the lab calls no model.
+ */
+export function fakeVoice(words: string, seconds = 3): Uint8Array {
+  const head = new Uint8Array(19);
+  head.set(new TextEncoder().encode('OpusHead'), 0);
+  head[8] = 1;
+  head[9] = 1;
+  new DataView(head.buffer).setUint32(12, 48_000, true);
+  const speech = new TextEncoder().encode(`MOCK-SPEECH: ${words}\n`.slice(0, 250));
+  const first = oggPage(2, 0n, head);
+  const last = oggPage(4, BigInt(seconds * 48_000), speech);
+  const bytes = new Uint8Array(first.length + last.length);
+  bytes.set(first, 0);
+  bytes.set(last, first.length);
+  return bytes;
 }
 
 /**

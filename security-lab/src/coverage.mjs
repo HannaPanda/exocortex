@@ -127,7 +127,7 @@ export const COVERAGE = [
   {
     id: 'telegram',
     title:
-      '#211: a linked Telegram chat widens nothing (webhook, senders, run rights, foreign text, approvals, files, drawn pictures, unlinking, notify scope)',
+      '#211: a linked Telegram chat widens nothing (webhook, senders, run rights, foreign text, approvals, files, voice messages, drawn pictures, unlinking, notify scope)',
     stage: 3,
     lab: ['telegram.spec.ts'],
     elsewhere: [
@@ -144,6 +144,10 @@ export const COVERAGE = [
       'apps/worker/src/channels/notices.integration.test.ts',
       'packages/mcp-tools/src/tools/channels.test.ts',
       'packages/auth/src/api-token.test.ts',
+      'apps/api/src/ai/transcription.service.test.ts',
+      'apps/api/src/attention/attention-transition.test.ts',
+      'apps/worker/src/transcription/transcribe.test.ts',
+      'packages/contracts/src/transcription.test.ts',
     ],
   },
   {
