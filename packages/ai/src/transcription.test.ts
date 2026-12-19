@@ -23,7 +23,7 @@ const logger = {
   error: vi.fn(),
   debug: vi.fn(),
 } as unknown as Logger;
-const KEY = 'sk-or-v1-testkeytestkeytestkey';
+const KEY = 'sk-or-v1-test-key-not-a-real-one';
 
 afterEach(() => {
   vi.unstubAllGlobals();
