@@ -18,7 +18,7 @@ import {
   webSearchResponseSchema,
 } from '@exocortex/contracts';
 
-import { CountsAsWrite, ReadsOnly } from '../auth/request-class.decorator';
+import { CountsAsWrite } from '../auth/request-class.decorator';
 import { CurrentSession } from '../auth/session.guard';
 import { openApiResponseSchema, zodPipe } from '../common/zod';
 
@@ -63,12 +63,16 @@ export class ResearchController {
   }
 
   /**
-   * The title of a web page, for a pasted link (issue #322). A member's read,
-   * not web research: it answers whether or not the AI may use the web.
-   * Throttled, because every paste of an address asks it.
+   * The title of a web page, for a pasted link (issue #322). Not web research:
+   * it answers whether or not the AI may use the web. Throttled, because every
+   * paste of an address asks it. A write by class (issue #420): it reaches an
+   * address outside the deployment that the caller chose, so a read-only
+   * token or run may not make it; the browser's session is a write anyway.
    */
   @Post('link-title')
-  @ReadsOnly()
+  @CountsAsWrite(
+    'Fetches an address outside this deployment that the caller chose, to read its title.',
+  )
   @Throttle({ default: { limit: 60, ttl: 60_000 } })
   @ApiOkResponse({ schema: openApiResponseSchema(linkTitleResponseSchema) })
   async linkTitle(

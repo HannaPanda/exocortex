@@ -55,6 +55,16 @@ test.describe('read', () => {
       'mint a token',
     );
   });
+
+  test('cannot reach outside the deployment for a link title (issue #420)', async () => {
+    const { alpha } = fixtures().workspaces;
+    expectRefused(
+      await labRequest(token('read'), 'POST', `/api/workspaces/${alpha}/research/link-title`, {
+        body: { url: 'https://example.org/' },
+      }),
+      'link title',
+    );
+  });
 });
 
 test.describe('propose (ADR-070)', () => {

@@ -48,7 +48,7 @@ carries both marks or marks a `GET`.
 
 - Read by declaration: the row query, the saved-query preview, the parent
   suggestion, the trash's deletion preview, a workflow graph check, minting a
-  download ticket and a link's title.
+  download ticket and, until issue #420 (see the addendum), a link's title.
 - `exo_search_answer` stays refused to a `read` or `propose` token. It is on
   the MCP surface only, so no run of the built-in AI is offered it.
 - `exo_page_icon_suggest` and the web tools stay refused to a read-only or
@@ -66,7 +66,7 @@ this class, and of the line only `write` and `admin` satisfy it (ADR-135,
 addendum). A run held to `read_only` or `propose` is refused it, as it was
 refused `exo_push_send` before.
 
-## Addendum (2026-12-19, issue #420): the route that answers
+## Addendum (2026-12-19, issue #420): the route that answers, and a link's title
 
 A request is classified by the route that answers it: the matched route's
 pattern with the values the router extracted put back in
@@ -78,3 +78,10 @@ front of `/docs`, the MCP endpoint's CORS and body parser) ask the same
 function. Independently, `ApiTokensService.create` never mints a token wider
 than the credential asking: a token only scopes it holds itself, a run of
 the built-in AI none at all.
+
+A link's title (`POST .../research/link-title`) is no longer read by
+declaration. It fetches an address outside the deployment that the caller
+chose, which is what `@CountsAsWrite()` is for, as for a web fetch: a
+`read` or `propose` token and a run held to `read_only` or `propose` are
+refused it, and a scoped run may ask it like the other research routes. The
+browser's session is a write anyway, so pasting a link is unchanged.

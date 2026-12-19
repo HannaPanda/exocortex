@@ -300,18 +300,18 @@ describe('request classes (issue #141)', () => {
   });
 
   it('keeps download tickets, link titles and web research where they were', () => {
-    // Minting a ticket (issue #204) and a link's title (issue #322) declare
-    // themselves reads on their routes; the path alone no longer makes one.
+    // Minting a ticket (issue #204) declares itself a read on its route; the
+    // path alone no longer makes one. A link's title reaches an address
+    // outside the deployment and is a write like a fetch (issue #420).
     expect(requestClassFor('POST', '/api/attachments/a1/download-tickets')).toBe('write');
     expect(
       requestClassFor('POST', '/api/attachments/a1/download-tickets', { readsOnly: true }),
     ).toBe('read');
     expect(requestClassFor('POST', '/api/attachments/a1/text/reextract')).toBe('write');
     expect(requestClassFor('POST', '/api/workspaces/w1/attachments/upload-tickets')).toBe('write');
-    expect(
-      requestClassFor('POST', '/api/workspaces/w1/research/link-title', { readsOnly: true }),
-    ).toBe('read');
+    expect(requestClassFor('POST', '/api/workspaces/w1/research/link-title')).toBe('write');
     expect(requestClassFor('POST', '/api/workspaces/w1/research/fetch')).toBe('write');
+    expect(isAutonomousResearchRoute('POST', '/api/workspaces/w1/research/link-title')).toBe(true);
   });
 
   it('lets a propose token report on work and propose, and nothing else', () => {

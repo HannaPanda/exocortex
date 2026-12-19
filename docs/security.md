@@ -344,7 +344,8 @@ Three cumulative scopes, stored in `ApiToken.scopes`:
   `POST` that writes nothing a person would call content and is a write all
   the same says `@CountsAsWrite(reason)`: a paid model call on the workspace's
   key (`search/answer`, the icon suggestion), a search or a browser render
-  outside (ADR-033), a password handed to a calendar server.
+  outside (ADR-033), a link's title fetched from an address the caller chose
+  (issue #420), a password handed to a calendar server.
   `scripts/check-mcp-catalog.mjs` holds the marks honest: every `POST` a
   reading tool calls carries one of the two, and no writing tool calls a
   route marked as a read.

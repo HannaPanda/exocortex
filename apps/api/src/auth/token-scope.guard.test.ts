@@ -2,6 +2,8 @@ import { type ExecutionContext } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { describe, expect, it } from 'vitest';
 
+import { ResearchController } from '../research/research.controller';
+
 import { CountsAsWrite, ReadsOnly } from './request-class.decorator';
 import { type AuthenticatedRequest } from './session.guard';
 import { TokenScopeGuard } from './token-scope.guard';
@@ -144,5 +146,38 @@ describe('TokenScopeGuard and a token that may only notify (issue #211)', () => 
         guard.canActivate(contextFor('plain', 'GET', '/api/me/notify/n1?x=1', credential)),
       ).resolves.toBe(true);
     }
+  });
+});
+
+describe('TokenScopeGuard and a link title (issue #420)', () => {
+  function linkTitleContext(credential: Credential): ExecutionContext {
+    const request = {
+      headers: {},
+      method: 'POST',
+      url: '/api/workspaces/w1/research/link-title',
+      ...credential,
+    };
+    return {
+      getHandler: () => ResearchController.prototype.linkTitle,
+      getClass: () => ResearchController,
+      getType: () => 'http',
+      switchToHttp: () => ({ getRequest: () => request }),
+    } as unknown as ExecutionContext;
+  }
+
+  it('keeps a read-only token and a read-only run from reaching outside', async () => {
+    for (const credential of [readToken, proposeToken, runIn('read_only'), runIn('propose')]) {
+      await expect(guard.canActivate(linkTitleContext(credential))).rejects.toMatchObject({
+        code: 'api_token_insufficient_scope',
+      });
+    }
+  });
+
+  it('lets a writing token ask', async () => {
+    await expect(
+      guard.canActivate(
+        linkTitleContext({ exocortexCredential: 'api_token', exocortexTokenScopes: ['write'] }),
+      ),
+    ).resolves.toBe(true);
   });
 });
