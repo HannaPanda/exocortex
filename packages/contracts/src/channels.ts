@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { isApprovalAttention } from './attention';
 import { idSchema, isoDateTimeSchema } from './primitives';
 
 /**
@@ -63,6 +64,11 @@ export const telegramChannelLinkSchema = z.object({
   effectiveWorkspaceName: z.string().nullable(),
   /** The conversation the next message continues, null when it starts a new one. */
   conversationId: idSchema.nullable(),
+  /**
+   * Whether a notice about an approval carries buttons to answer it in the
+   * chat (ADR-137). Off until the person switches it on at the browser.
+   */
+  approvalButtons: z.boolean(),
 });
 export type TelegramChannelLink = z.infer<typeof telegramChannelLinkSchema>;
 
@@ -94,6 +100,18 @@ export const updateTelegramChannelRequestSchema = z.object({
   workspaceId: idSchema.nullable(),
 });
 export type UpdateTelegramChannelRequest = z.infer<typeof updateTelegramChannelRequestSchema>;
+
+/**
+ * Switching the approval buttons on or off (ADR-137). Only a person signed in
+ * at the browser does it: every token, a run's and an agent's alike, is
+ * refused with `channel_approval_buttons_browser_only`.
+ */
+export const setTelegramApprovalButtonsRequestSchema = z.object({
+  enabled: z.boolean(),
+});
+export type SetTelegramApprovalButtonsRequest = z.infer<
+  typeof setTelegramApprovalButtonsRequestSchema
+>;
 
 export const unlinkTelegramChannelResponseSchema = z.object({
   /** False when there was no link to remove. */
@@ -147,10 +165,30 @@ export const telegramMessageSchema = z
   .passthrough();
 export type TelegramMessage = z.infer<typeof telegramMessageSchema>;
 
+/**
+ * A press on a button under one of the bot's messages (ADR-137). `data` is
+ * what the bot put on the button, at most 64 bytes; `message` is the bot's
+ * message the button is under, absent for a message sent in inline mode,
+ * which this bot never sends.
+ */
+export const telegramCallbackQuerySchema = z
+  .object({
+    id: z.string().min(1).max(128),
+    from: telegramUserSchema,
+    message: z
+      .object({ message_id: z.number().int(), chat: telegramChatSchema })
+      .passthrough()
+      .optional(),
+    data: z.string().max(256).optional(),
+  })
+  .passthrough();
+export type TelegramCallbackQuery = z.infer<typeof telegramCallbackQuerySchema>;
+
 export const telegramUpdateSchema = z
   .object({
     update_id: z.number().int().nonnegative(),
     message: telegramMessageSchema.optional(),
+    callback_query: telegramCallbackQuerySchema.optional(),
   })
   .passthrough();
 export type TelegramUpdate = z.infer<typeof telegramUpdateSchema>;
@@ -283,3 +321,75 @@ export function readTelegramVoice(value: unknown): ChannelFileReference | null {
 
 /** How many messages one chat may send in a minute before the rest are dropped unread. */
 export const CHANNEL_INBOUND_PER_MINUTE = 20;
+
+// ---------------------------------------------------------------------------
+// Approving by button (issue #211, phase C, ADR-137)
+// ---------------------------------------------------------------------------
+
+/**
+ * How long a button under a notice answers. A day: long enough for a notice
+ * that arrived in the night, short enough that an old chat history holds no
+ * live buttons. After that the link in the notice still leads to the browser.
+ */
+export const CHANNEL_APPROVAL_BUTTON_TTL_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * What a button carries: a version prefix and 32 random bytes in base64url,
+ * 45 characters of the 64 bytes Telegram allows. No id, no option and no
+ * right is in it; the server finds all of that by the value's hash.
+ */
+export const CHANNEL_APPROVAL_CALLBACK_PREFIX = 'a1:';
+const APPROVAL_CALLBACK = /^a1:[A-Za-z0-9_-]{43}$/;
+
+/** Whether `data` has the shape of an approval button's value. Says nothing about whether it is valid. */
+export function isChannelApprovalCallbackData(data: string): boolean {
+  return APPROVAL_CALLBACK.test(data);
+}
+
+/**
+ * The options of an item that a notice offers as buttons (ADR-137), or none.
+ *
+ * Only an approval (`isApprovalAttention`) that is still open, offers one to
+ * six options and can be answered without words: a button cannot carry a
+ * note, so an item that needs one keeps its link. An approval of a changeset
+ * never gets buttons (ADR-119): deciding it is deciding the proposal, which
+ * takes its preview, and that is the browser's.
+ */
+export function channelApprovalButtonOptions(item: {
+  status: string;
+  kind: string;
+  action: string | null;
+  /** What the item is bound to: pages, a changeset, or nothing. */
+  subjectKind: 'pages' | 'changeset' | null;
+  workflow: boolean;
+  options: readonly { id: string; label: string | null }[];
+  noteMode: string;
+}): { id: string; label: string | null }[] {
+  if (item.status.toLowerCase() !== 'open') return [];
+  if (item.subjectKind === 'changeset') return [];
+  const approval = isApprovalAttention({
+    kind: item.kind,
+    action: item.action,
+    bound: item.subjectKind !== null,
+    workflow: item.workflow,
+  });
+  if (!approval) return [];
+  if (item.noteMode.toLowerCase() === 'required') return [];
+  if (item.options.length === 0 || item.options.length > 6) return [];
+  return item.options.map((option) => ({ id: option.id, label: option.label }));
+}
+
+/**
+ * What became of a press, as the API answers the worker (ADR-137). `invalid`
+ * is every refusal alike (unknown, used, expired, another sender, a link that
+ * is gone or switched off, a locked account, an item that is settled or not
+ * the person's to answer): the chat is told "no longer valid" and nothing
+ * else. `stale` is an approval bound to pages that moved since it was asked
+ * (ADR-068): it is settled as obsolete and approves nothing.
+ */
+export const channelApprovalAnswerResponseSchema = z.object({
+  outcome: z.enum(['answered', 'stale', 'invalid']),
+  attentionItemId: idSchema.nullable(),
+  optionId: z.string().nullable(),
+});
+export type ChannelApprovalAnswerResponse = z.infer<typeof channelApprovalAnswerResponseSchema>;

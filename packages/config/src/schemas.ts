@@ -245,6 +245,15 @@ export const telegramBotSchema = z.object({
       .transform((value) => value.replace(/\/+$/, ''))
       .default('https://api.telegram.org'),
   ),
+  /**
+   * How long a button under a notice about an approval answers (ADR-137), in
+   * seconds: a day unless set, never longer. Only the security lab shortens
+   * it, so that it can show an expired button being refused.
+   */
+  TELEGRAM_APPROVAL_BUTTON_TTL_SECONDS: z.preprocess(
+    (value) => (typeof value === 'string' && value.trim().length === 0 ? undefined : value),
+    z.coerce.number().int().min(30).max(86_400).default(86_400),
+  ),
 });
 
 export const sandboxSchema = z.object({

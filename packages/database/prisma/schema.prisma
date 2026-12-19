@@ -5244,8 +5244,10 @@ model AttentionItem {
   /// `{ optionId?, note?, workItemStatus?, runId?, reason? }`: what settled it.
   resolution    Json?
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  createdAt              DateTime                @default(now())
+  updatedAt              DateTime                @updatedAt
+  /// Buttons a linked messenger chat carries for this item (ADR-137).
+  channelApprovalButtons ChannelApprovalButton[]
 
   @@index([workspaceId, status, createdAt])
   @@index([recipientId, status])
@@ -6472,6 +6474,12 @@ model ChannelBinding {
   typingRunId String?
   typingAt    DateTime?
 
+  /// Whether a notice about an approval carries buttons to answer it in the
+  /// chat (ADR-137). Off by default, switched only by the person signed in at
+  /// the browser, and gone with the link: a new link starts without it.
+  approvalButtons    Boolean                 @default(false)
+  approvalButtonRows ChannelApprovalButton[]
+
   @@unique([userId, channel])
   @@unique([channel, externalUserId])
   @@map("channel_binding")
@@ -6547,6 +6555,11 @@ model ChannelInboundUpdate {
   userId            String?
   conversationId    String?
   runId             String?
+  /// A pressed button (`kind` `callback`, ADR-137): Telegram's id for the
+  /// press, answered once, and the SHA-256 of the button's data. The data
+  /// itself is a one-time secret and is never stored.
+  callbackQueryId   String?
+  callbackDataHash  String?
   receivedAt        DateTime            @default(now())
   processedAt       DateTime?
 
@@ -6555,6 +6568,33 @@ model ChannelInboundUpdate {
   @@index([status, receivedAt])
   @@index([runId])
   @@map("channel_inbound_update")
+}
+
+/// One button under a notice about an approval (issue #211, ADR-137). The
+/// button's data is a random one-time value; only its SHA-256 is stored, bound
+/// to the item, the option, the person, their link and an expiry. Redeeming it
+/// deletes the row, so a button answers once; a press is then checked again
+/// against the link, the account, the switch and the item, and answered through
+/// the same service as a click in the browser. No right is in the button.
+model ChannelApprovalButton {
+  id              String         @id @default(cuid(2))
+  tokenHash       String         @unique
+  bindingId       String
+  binding         ChannelBinding @relation(fields: [bindingId], references: [id], onDelete: Cascade)
+  userId          String
+  attentionItemId String
+  attentionItem   AttentionItem  @relation(fields: [attentionItemId], references: [id], onDelete: Cascade)
+  optionId        String
+  /// The notice the button was sent with; a retried send replaces its buttons.
+  deliveryId      String?
+  expiresAt       DateTime
+  createdAt       DateTime       @default(now())
+
+  @@index([attentionItemId])
+  @@index([bindingId])
+  @@index([deliveryId])
+  @@index([expiresAt])
+  @@map("channel_approval_button")
 }
 
 /// Where a delivery stands. `DROPPED` is a message that was not sent on
@@ -6613,7 +6653,9 @@ model ChannelDelivery {
 model ChannelEvent {
   id             String      @id @default(cuid(2))
   channel        ChannelKind
-  /// `code_issued`, `linked`, `unlinked`, `sender_refused`, `code_refused`.
+  /// `code_issued`, `linked`, `unlinked`, `sender_refused`, `code_refused`,
+  /// and for the approval buttons (ADR-137) `approval_answered`,
+  /// `approval_refused` and `approval_buttons`.
   kind           String
   userId         String?
   user           User?       @relation("ChannelEventAccount", fields: [userId], references: [id], onDelete: SetNull)

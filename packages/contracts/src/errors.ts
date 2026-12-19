@@ -481,6 +481,11 @@ export const API_ERROR_CODES = [
   /** The chosen workspace cannot take a channel's conversations (a memory workspace). */
   'channel_workspace_invalid',
   /**
+   * The approval buttons in a messenger chat were switched with a token. Only
+   * the person does that, signed in at the browser (issue #211, ADR-137).
+   */
+  'channel_approval_buttons_browser_only',
+  /**
    * A run of the built-in AI asked to transcribe a voice message (issue #211,
    * ADR-136). Voice is a person's input; a run has text.
    */
@@ -801,6 +806,7 @@ export const API_ERROR_STATUS: Record<ApiErrorCode, number> = {
   channel_not_linked: 404,
   channel_code_limit: 429,
   channel_workspace_invalid: 422,
+  channel_approval_buttons_browser_only: 403,
   transcription_from_run: 403,
   transcription_consent_browser_only: 403,
   transcription_terms_changed: 409,

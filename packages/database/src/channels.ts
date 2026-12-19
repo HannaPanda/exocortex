@@ -16,6 +16,14 @@ export function hashChannelPairingCode(normalizedCode: string): string {
   return createHash('sha256').update(`exocortex-channel-pairing:${normalizedCode}`).digest('hex');
 }
 
+/**
+ * The stored form of an approval button's value (ADR-137): a SHA-256 under a
+ * prefix of its own, so it can never be mistaken for a pairing code's.
+ */
+export function hashChannelApprovalToken(value: string): string {
+  return createHash('sha256').update(`exocortex-channel-approval:${value}`).digest('hex');
+}
+
 type ChannelClient = Pick<PrismaClient, 'workspaceMember' | 'channelEvent'>;
 
 /**
@@ -59,7 +67,18 @@ export async function recordChannelEvent(
   prisma: ChannelClient,
   input: {
     channel: ChannelKind;
-    kind: 'code_issued' | 'linked' | 'unlinked' | 'sender_refused' | 'code_refused';
+    kind:
+      | 'code_issued'
+      | 'linked'
+      | 'unlinked'
+      | 'sender_refused'
+      | 'code_refused'
+      /** A button press that answered an approval (ADR-137); `detail` is the outcome. */
+      | 'approval_answered'
+      /** A button press that answered nothing; `detail` is why, never shown to the sender. */
+      | 'approval_refused'
+      /** The person switched the approval buttons `on` or `off` (`detail`). */
+      | 'approval_buttons';
     userId?: string | null;
     externalUserId?: string | null;
     detail?: string | null;
@@ -68,7 +87,9 @@ export async function recordChannelEvent(
 ): Promise<void> {
   const now = input.now ?? new Date();
   if (
-    (input.kind === 'sender_refused' || input.kind === 'code_refused') &&
+    (input.kind === 'sender_refused' ||
+      input.kind === 'code_refused' ||
+      input.kind === 'approval_refused') &&
     input.externalUserId != null
   ) {
     const recent = await prisma.channelEvent.findFirst({

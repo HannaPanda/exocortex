@@ -25,9 +25,18 @@ import { SERVICE_TOKEN_PREFIX } from './api-token';
  * `mcp-tools` with `SERVICE_TOKEN_SECRET` (API -> API, for a remote MCP
  * client that authenticated with OAuth and therefore holds no `exo_` token
  * the tool catalogue could pass through),
- * `collaboration-write` with `COLLABORATION_TICKET_SECRET` (API -> Hocuspocus).
+ * `collaboration-write` with `COLLABORATION_TICKET_SECRET` (API -> Hocuspocus),
+ * `channel-approval` with `SERVICE_TOKEN_SECRET` (worker -> API, for one
+ * route only: a button pressed under a Telegram notice, ADR-137). `SessionGuard`
+ * never accepts it, so it is no session anywhere, and the run's `ai-tools`
+ * token never reaches that route.
  */
-export const SERVICE_TOKEN_PURPOSES = ['ai-tools', 'mcp-tools', 'collaboration-write'] as const;
+export const SERVICE_TOKEN_PURPOSES = [
+  'ai-tools',
+  'mcp-tools',
+  'collaboration-write',
+  'channel-approval',
+] as const;
 export type ServiceTokenPurpose = (typeof SERVICE_TOKEN_PURPOSES)[number];
 
 export interface ServiceTokenClaims {
