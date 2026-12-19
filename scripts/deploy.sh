@@ -5,7 +5,8 @@
 #   bash scripts/deploy.sh                 the whole way
 #   bash scripts/deploy.sh --skip-checks   passed to build.sh (hard gates still run)
 #   bash scripts/deploy.sh --full-tests    passed to build.sh (integration tests, styleguide gate)
-#   bash scripts/deploy.sh --dry-run       everything up to the first change, then stop
+#   bash scripts/deploy.sh --dry-run       everything up to the first change
+#                                          (the build and the review), then stop
 #
 # `build.sh` answers "is this commit healthy" and starts nothing. This script
 # calls it and then does the parts that touch the running system: migrations,
@@ -18,8 +19,9 @@
 # is nothing to fetch: the script rolls out the local HEAD and only checks that
 # it is not something origin has never seen.
 #
-# What it refuses to do: deploy a dirty tree, deploy past a red gate, or write
-# the deploy marker after a rollout that did not come back healthy.
+# What it refuses to do: deploy a dirty tree, deploy past a red gate, deploy a
+# change no separate reviewer approved (step 2b), or write the deploy marker
+# after a rollout that did not come back healthy.
 #
 # What it checks and what only the CI checks: by default the build here skips
 # the integration tests and the styleguide gate, which the CI runs on every
@@ -38,7 +40,7 @@ for arg in "$@"; do
     --skip-checks|--full-tests) BUILD_ARGS+=("$arg") ;;
     --dry-run) DRY_RUN=1 ;;
     -h|--help)
-      sed -n '2,28p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+      sed -n '2,29p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
       exit 0
       ;;
     *)
@@ -130,6 +132,15 @@ refuse_while_ai_runs_active() {
 
 printf '%beXocortex deploy%b — started %s\n' "$BOLD" "$NC" "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 
+# One deploy at a time (issue #422). Two at once would build into the same
+# directories, and the second's review gate could take the first's for
+# leftovers. The lock lives outside the repository and goes with the process.
+DEPLOY_LOCK_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/exocortex"
+mkdir -p "$DEPLOY_LOCK_DIR"
+exec 9>"$DEPLOY_LOCK_DIR/deploy.lock"
+flock -n 9 || fail "Another deploy is running on this host" \
+  "Wait for it to finish, then start this one again. If none is running, fuser -v $DEPLOY_LOCK_DIR/deploy.lock names what holds the lock."
+
 step "Step 0 — active AI runs"
 refuse_while_ai_runs_active "nothing was built and nothing was touched"
 warn_on_example_database_password
@@ -176,9 +187,11 @@ case $CI_STATUS in
   *) warn "CI result unknown: $(head -n 1 <<< "$CI_REPORT")" ;;
 esac
 
+# The marker counts only as a full commit name this repository has (the same
+# check scripts/review.mjs makes): it decides which review gate runs.
 if [ -f "$MARKER" ]; then
   PREVIOUS="$(tr -d '[:space:]' < "$MARKER")"
-  if git cat-file -e "${PREVIOUS}^{commit}" 2>/dev/null; then
+  if [[ "$PREVIOUS" =~ ^[0-9a-f]{40}$ ]] && git cat-file -e "${PREVIOUS}^{commit}" 2>/dev/null; then
     if [ "$PREVIOUS" = "$HEAD_SHA" ]; then
       info "Already the deployed commit. Continuing anyway -- a re-run is how a half-finished deploy is finished."
     else
@@ -186,7 +199,7 @@ if [ -f "$MARKER" ]; then
     fi
   else
     PREVIOUS=""
-    warn "The deploy marker names a commit this repository does not have. Treating everything as changed."
+    warn "The deploy marker is not a full commit name this repository has. Treating everything as changed."
   fi
 else
   PREVIOUS=""
@@ -208,6 +221,115 @@ EXOCORTEX_SECURITY_LAB=0 bash scripts/build.sh ${BUILD_ARGS[@]+"${BUILD_ARGS[@]}
   "The output above says which step. No service has been restarted and no migration has run."
 ok "Commit validated and built."
 
+# --- 2b. Review --------------------------------------------------------------
+# Issue #422. Nothing goes live that a separate Claude process, without the
+# author's context, has not read and approved: `git diff <live commit> HEAD`.
+# After the build, so no reviewer reads code that does not build; before
+# anything on the live system changes. The verdict is bound to the live
+# commit, HEAD's tree and the commit messages and kept outside the repository,
+# so a re-run of the same change (a deploy that failed further down) asks
+# nobody again. `scripts/review.mjs` says what it decided and why; the
+# emergency switch is EXOCORTEX_REVIEW_BYPASS="<reason>", recorded and
+# reported.
+#
+# Which gate judges is decided here, from the marker alone: when the live
+# commit (PREVIOUS, step 1) has `scripts/review.mjs`, its `scripts/` and
+# `deploy/` are taken out of it into a directory of their own and the gate
+# runs from there, template included. The gate's code and instructions are
+# then the live ones; a change to the gate takes effect one deploy later.
+# This commit's gate runs whenever the live commit offers none: while it
+# has no gate (the first deploy with this step), and also when the marker is
+# missing or names no commit here. The gate then refuses for want of a base
+# unless one is named by hand, but that refusal is this commit's own code.
+#
+# What this cannot hold on its own: the gate trusts files and environment
+# variables the deploying user can write, and code of the commit being rolled
+# out runs as that user before it (this script, and the build). S2 and S3 of
+# issue #422 close that for agents; the live template tells the reviewer that
+# any change here or to the gate is security-critical.
+#
+# The gate is told which commit this deploy is rolling out (HEAD_SHA from
+# step 1) and gives no verdict for another one. And because what was reviewed
+# and what goes live must stay the same thing, every step that changes the
+# live system from here on first asks again that HEAD is still that commit
+# and the tree still clean (`refuse_if_moved`).
+step "Step 2b — review"
+# >>> review gate launcher (scripts/review.test.ts runs this part on its own)
+REVIEW_COPY=""
+# Removes the directory run_review_gate made with mktemp, and nothing else:
+# a path that is not under the temporary directory with the gate's prefix, or
+# that is a link, is left alone.
+remove_review_copy() {
+  local copy="$REVIEW_COPY" temporary="${TMPDIR:-/tmp}"
+  REVIEW_COPY=""
+  [ -n "$copy" ] || return 0
+  case "$copy" in
+    "${temporary%/}"/exocortex-review-gate-?*) ;;
+    *) warn "Left $copy alone: not the review gate's copy."; return 0 ;;
+  esac
+  if [ -d "$copy" ] && [ ! -L "$copy" ]; then
+    rm -r -- "$copy"
+  fi
+}
+# Runs the review gate, as the live commit has it when it has one, and leaves
+# its exit status in REVIEW_STATUS.
+run_review_gate() {
+  local gate="scripts/review.mjs" made parts temporary
+  REVIEW_STATUS=0
+  if [ -n "$PREVIOUS" ] && git cat-file -e "$PREVIOUS:scripts/review.mjs" 2>/dev/null; then
+    temporary="${TMPDIR:-/tmp}"
+    if ! made="$(mktemp -d "${temporary%/}/exocortex-review-gate-XXXXXXXX")"; then
+      warn "Could not make a directory for the live commit's review gate."
+      REVIEW_STATUS=2
+      return 0
+    fi
+    REVIEW_COPY="$made"
+    trap remove_review_copy EXIT
+    parts=(scripts)
+    if git cat-file -e "$PREVIOUS:deploy" 2>/dev/null; then parts+=(deploy); fi
+    if ! git -c core.hooksPath=/dev/null archive --format=tar "$PREVIOUS" "${parts[@]}" \
+        | tar -x -C "$REVIEW_COPY"; then
+      warn "Could not take the review gate out of the live commit ${PREVIOUS:0:8}."
+      remove_review_copy
+      trap - EXIT
+      REVIEW_STATUS=2
+      return 0
+    fi
+    gate="$REVIEW_COPY/scripts/review.mjs"
+    info "The review gate runs as the live commit ${PREVIOUS:0:8} has it."
+  else
+    info "The live commit has no review gate yet: it runs as this commit has it."
+  fi
+  EXOCORTEX_REVIEW_HEAD="$HEAD_SHA" node "$gate" || REVIEW_STATUS=$?
+  remove_review_copy
+  trap - EXIT
+}
+# <<< review gate launcher
+run_review_gate
+case $REVIEW_STATUS in
+  0) ;;
+  1) fail "The reviewer asked for changes — nothing was touched" \
+       "The findings are above. No migration has run and no service has been restarted." ;;
+  *) fail "No review verdict — nothing was touched" \
+       "The reason is above. Without an approval nothing goes live; no migration has run and no service has been restarted." ;;
+esac
+
+# What was built and reviewed is HEAD_SHA with a clean tree. Anything else is
+# a different deploy. Ignored files are not covered: build output in `dist/`,
+# `.next` and `packages/sandbox/dist` is not in `git status`, so this cannot
+# see it rewritten. The deploy lock at the top keeps a second deploy from doing
+# that; a build started by hand beside a deploy still could.
+refuse_if_moved() {
+  local now dirty
+  now="$(git rev-parse HEAD)"
+  [ "$now" = "$HEAD_SHA" ] || fail "HEAD moved to ${now:0:8} after ${HEAD_SHA:0:8} was built and reviewed — $1" \
+    "Something committed or checked out while the deploy ran. Start it again."
+  dirty="$(git status --porcelain)"
+  [ -z "$dirty" ] || fail "The working tree changed after it was built and reviewed — $1" \
+    "Files on disk are no longer the reviewed commit. Put them back or commit them, then start again."
+}
+refuse_if_moved "nothing was touched"
+
 if [ "$DRY_RUN" -eq 1 ]; then
   step "Dry run"
   ok "Stopping here. Everything from this point changes the running system."
@@ -220,6 +342,7 @@ fi
 # it sees drift, and the drift it sees here is the search index it cannot model.
 step "Step 3 — database migrations"
 refuse_while_ai_runs_active "the build is done, but nothing on the live system was touched"
+refuse_if_moved "the build is done, but nothing on the live system was touched"
 if ! pnpm --filter @exocortex/database exec prisma migrate status; then
   info 'migrate status exits non-zero whenever migrations are pending, which is the normal case here.'
 fi
@@ -231,6 +354,7 @@ ok "Database migrated."
 # Idempotent (upsert by slug, re-wires the vision companions), but it is a write
 # against the live database, so it only runs when its own seed changed.
 step "Step 4 — model registry"
+refuse_if_moved "the steps above ran; this one and everything after it did not"
 if changed_since_deploy 'packages/database/prisma/seed-ai-models.ts'; then
   pnpm --filter @exocortex/database db:seed:ai-models \
     || fail "Seeding the model registry failed"
@@ -241,6 +365,7 @@ fi
 
 # --- 5. nginx ----------------------------------------------------------------
 step "Step 5 — nginx"
+refuse_if_moved "the steps above ran; this one and everything after it did not"
 NGINX_SRC="deploy/nginx/exocortex.app.conf"
 NGINX_DST="/etc/nginx/sites-available/exocortex"
 if changed_since_deploy "$NGINX_SRC" || ! sudo diff -q "$NGINX_SRC" "$NGINX_DST" >/dev/null 2>&1; then
@@ -297,6 +422,7 @@ ok "Every provider of every module resolves."
 # `cache/` stays behind: it is the build's incremental cache, three quarters of
 # a gigabyte that `next start` does not read.
 step "Step 5c — web release"
+refuse_if_moved "the steps above ran; this one and everything after it did not"
 WEB_DIR="$ROOT_DIR/apps/web"
 RELEASES_DIR="$WEB_DIR/.next-releases"
 LIVE_LINK="$WEB_DIR/.next-live"
@@ -358,6 +484,7 @@ switch_web_release() {
 # directory the next build writes into. `daemon-reload` restarts nothing; the
 # restart below is what takes the new definition into use.
 step "Step 5d — systemd units"
+refuse_if_moved "the steps above ran; this one and everything after it did not"
 UNITS_CHANGED=0
 for unit in "${UNITS[@]}"; do
   if ! sudo diff -q "deploy/systemd/$unit.service" "/etc/systemd/system/$unit.service" >/dev/null 2>&1; then
@@ -383,6 +510,7 @@ fi
 # Runs before step 6 on purpose: the worker that restarts there can no longer
 # reach Docker, so its broker has to be listening already.
 step "Step 5e — container broker"
+refuse_if_moved "the steps above ran; this one and everything after it did not"
 SANDBOX_USER=exocortex-sandbox
 SANDBOX_DIR=/usr/local/lib/exocortex-sandbox
 if ! getent passwd "$SANDBOX_USER" >/dev/null; then
@@ -432,6 +560,7 @@ fi
 # Never `pkill -f`: a pattern like "node dist/main.js" matches the live services.
 step "Step 6 — restart the four units"
 refuse_while_ai_runs_active "migrations have run, but no unit was restarted and the old code is still serving"
+refuse_if_moved "migrations have run, but no unit was restarted and the old code is still serving"
 for unit in "${UNITS[@]}"; do
   info "$unit"
   [ "$unit" = "exocortex-web" ] && switch_web_release "$RELEASE"
