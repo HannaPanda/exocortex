@@ -71,6 +71,9 @@ const NOT_CONFIGURATION = new Set([
   // from the shell only: nothing loads a `.env` before the tests start, so a
   // line there would change nothing.
   'EXOCORTEX_TEST_CPUS',
+  // Where a program keeps its state (the XDG base directories); the review
+  // gate keeps its verdicts there, outside the repository (issue #422).
+  'XDG_STATE_HOME',
 ]);
 
 /**
@@ -86,8 +89,13 @@ const NOT_CONFIGURATION = new Set([
  * #166), which starts its services with a complete environment of its own and
  * deliberately reads no `.env`: its ports live in `ports.sh`, and the test
  * account's credentials are exported by `run.sh` for the length of one run.
+ *
+ * `EXOCORTEX_REVIEW_*` are the review gate's knobs (`scripts/review.mjs`,
+ * issue #422): set in the shell of whoever deploys, for one deploy. `deploy.sh`
+ * loads no `.env`, so a line there would change nothing, and the emergency
+ * switch among them must never sit in a file.
  */
-const NOT_CONFIGURATION_PREFIXES = ['CLAUDE_PLUGIN_OPTION_', 'HARNESS_'];
+const NOT_CONFIGURATION_PREFIXES = ['CLAUDE_PLUGIN_OPTION_', 'HARNESS_', 'EXOCORTEX_REVIEW_'];
 
 const SKIP_DIRS = new Set([
   'node_modules',
