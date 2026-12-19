@@ -5,9 +5,11 @@ import { type NotionImportEntryKind, type NotionImportErrorCode } from '@exocort
  * (issue #390, ADR-115).
  *
  * Notion writes every page as `Title <32 hex>.md`; a page with sub-pages,
- * files or databases gets a directory of the same name beside it. A database
- * is `Title <32 hex>.csv` (the current view) plus `Title <32 hex>_all.csv`
- * (every row), and its rows are pages in the directory of the same name. A
+ * files or databases gets a directory beside it. A database is
+ * `Title <32 hex>.csv` (the current view), often with `Title <32 hex>_all.csv`
+ * (every row), and its rows are pages in a directory beside it. That
+ * directory is named `Title <32 hex>` in older exports and only `Title` in
+ * newer ones (issue #423); `childDirectories` says which belongs to whom. A
  * large export is a ZIP of ZIPs. Some exports wrap everything in one
  * `Export-<uuid>` directory, which is unwrapped. The parts of a split export
  * and the archives inside it are merged into one file list before this
@@ -129,9 +131,53 @@ export function buildExportTree(files: readonly ExportFile[]): ExportNode[] {
   return nodesOf(top, prefix);
 }
 
+/**
+ * Which directory holds the sub-pages or rows of each page and database in
+ * `directory`, keyed by the base name of its file (`Title <id>` for both
+ * `Title <id>.md` and `Title <id>.csv`).
+ *
+ * A directory of exactly that name is its own. Newer exports name the
+ * directory by the title alone (issue #423): such a directory belongs to the
+ * one page or database of that title, and only while it is the only one. Two
+ * claimants (two pages, or a page and a database, of the same title) leave
+ * it a folder of its own: which one Notion meant is not guessed. It is
+ * decided before any node is built, so the order of the files cannot change
+ * the answer.
+ */
+function childDirectories(directory: Directory): Map<string, string> {
+  const claimants = new Map<string, Set<string>>();
+  const byTitle = new Map<string, string[]>();
+  for (const filename of directory.files.keys()) {
+    const extension = extensionOf(filename);
+    if (extension !== 'md' && extension !== 'csv') continue;
+    let base = stripExtension(filename);
+    // `X_all.csv` is the same database as `X.csv`: one claimant, not two.
+    if (extension === 'csv' && base.endsWith('_all')) base = base.slice(0, -4);
+    const kinds = claimants.get(base) ?? new Set<string>();
+    if (kinds.has(extension)) continue;
+    kinds.add(extension);
+    claimants.set(base, kinds);
+    const { title } = splitNotionName(base);
+    byTitle.set(title, [...(byTitle.get(title) ?? []), base]);
+  }
+
+  const owned = new Map<string, string>();
+  for (const [base, kinds] of claimants) {
+    // A page and a database of one base name would both take it: neither does.
+    if (kinds.size === 1 && directory.directories.has(base)) owned.set(base, base);
+  }
+  for (const [title, bases] of byTitle) {
+    const [base] = bases;
+    if (bases.length !== 1 || base === undefined || owned.has(base)) continue;
+    if (directory.directories.has(title)) owned.set(base, title);
+  }
+  return owned;
+}
+
 function nodesOf(directory: Directory, prefix: string): ExportNode[] {
   const nodes: ExportNode[] = [];
   const claimed = new Set<string>();
+  const owned = childDirectories(directory);
 
   for (const [filename, size] of directory.files) {
     const extension = extensionOf(filename);
@@ -140,7 +186,7 @@ function nodesOf(directory: Directory, prefix: string): ExportNode[] {
 
     if (extension === 'md') {
       const { title, notionId } = splitNotionName(base);
-      const children = childrenOf(directory, prefix, base, claimed);
+      const children = childrenOf(directory, prefix, owned.get(base), claimed);
       nodes.push({ kind: 'PAGE', path, title, notionId, byteSize: size, children });
       continue;
     }
@@ -151,7 +197,7 @@ function nodesOf(directory: Directory, prefix: string): ExportNode[] {
       const databaseBase = base.endsWith('_all') ? base.slice(0, -4) : base;
       const allSize = directory.files.get(`${databaseBase}_all.csv`) ?? 0;
       const { title, notionId } = splitNotionName(databaseBase);
-      const children = childrenOf(directory, prefix, databaseBase, claimed);
+      const children = childrenOf(directory, prefix, owned.get(databaseBase), claimed);
       nodes.push({
         kind: 'DATABASE',
         path,
@@ -193,13 +239,13 @@ function nodesOf(directory: Directory, prefix: string): ExportNode[] {
 function childrenOf(
   directory: Directory,
   prefix: string,
-  base: string,
+  name: string | undefined,
   claimed: Set<string>,
 ): ExportNode[] {
-  const own = directory.directories.get(base);
-  if (own === undefined) return [];
-  claimed.add(base);
-  return nodesOf(own, join(prefix, base));
+  const own = name === undefined ? undefined : directory.directories.get(name);
+  if (name === undefined || own === undefined) return [];
+  claimed.add(name);
+  return nodesOf(own, join(prefix, name));
 }
 
 export interface SubtreeTotals {

@@ -114,6 +114,74 @@ describe('buildExportTree', () => {
     expect(projects.children[1]?.children.map((node) => node.title)).toEqual(['Zeile eins']);
     expect(subtreeTotals(projects)).toEqual({ bytes: 2_530, pages: 3, databases: 1, files: 2 });
   });
+
+  // Issue #423: newer exports name the folder beside a page or database by
+  // its title alone, without the Notion id its file carries.
+  it('takes a folder named by the title alone as the rows of the database beside it', () => {
+    const files = [
+      { name: `Aufgaben ${ID_C}.csv`, size: 30 },
+      { name: `Aufgaben/Zeile eins ${ID_A}.md`, size: 10 },
+      { name: `Aufgaben/Zeile zwei ${ID_B}.md`, size: 20 },
+      { name: 'Aufgaben/Zeile zwei/Anhang.pdf', size: 5 },
+      { name: `Projekte ${ID_A}.md`, size: 100 },
+      { name: `Projekte/Alpha ${ID_B}.md`, size: 50 },
+    ];
+    for (const order of [files, [...files].reverse()]) {
+      const tree = buildExportTree(order);
+      expect(tree.map((node) => [node.kind, node.title, node.children.length])).toEqual([
+        ['DATABASE', 'Aufgaben', 2],
+        ['PAGE', 'Projekte', 1],
+      ]);
+      const rows = tree[0]?.children ?? [];
+      expect(rows.map((node) => [node.kind, node.title, node.path])).toEqual([
+        ['PAGE', 'Zeile eins', `Aufgaben/Zeile eins ${ID_A}.md`],
+        ['PAGE', 'Zeile zwei', `Aufgaben/Zeile zwei ${ID_B}.md`],
+      ]);
+      // A row's own folder without an id is found by the same rule, one level down.
+      expect(rows[1]?.children.map((node) => [node.kind, node.path])).toEqual([
+        ['FILE', 'Aufgaben/Zeile zwei/Anhang.pdf'],
+      ]);
+      expect(tree[1]?.children.map((node) => node.path)).toEqual([`Projekte/Alpha ${ID_B}.md`]);
+    }
+  });
+
+  it('leaves a folder without an id alone when two files claim its title', () => {
+    const files = [
+      { name: `Liste ${ID_A}.md`, size: 10 },
+      { name: `Liste ${ID_B}.csv`, size: 20 },
+      { name: `Liste/Eintrag ${ID_C}.md`, size: 5 },
+      { name: `Notiz ${ID_A}.md`, size: 10 },
+      { name: `Notiz ${ID_B}.md`, size: 10 },
+      { name: `Notiz/Kind ${ID_C}.md`, size: 5 },
+    ];
+    for (const order of [files, [...files].reverse()]) {
+      const tree = buildExportTree(order);
+      expect(tree.map((node) => [node.kind, node.title, node.children.length])).toEqual([
+        ['FOLDER', 'Liste', 1],
+        ['PAGE', 'Liste', 0],
+        ['DATABASE', 'Liste', 0],
+        ['FOLDER', 'Notiz', 1],
+        ['PAGE', 'Notiz', 0],
+        ['PAGE', 'Notiz', 0],
+      ]);
+    }
+  });
+
+  it('prefers the folder carrying the id, and a database with its `_all.csv` is one claimant', () => {
+    const tree = buildExportTree([
+      { name: `Alpha ${ID_A}.md`, size: 10 },
+      { name: `Alpha ${ID_A}/Kind ${ID_B}.md`, size: 5 },
+      { name: 'Alpha/lose.txt', size: 1 },
+      { name: `Tabelle ${ID_C}.csv`, size: 10 },
+      { name: `Tabelle ${ID_C}_all.csv`, size: 20 },
+      { name: `Tabelle/Zeile ${ID_A}.md`, size: 5 },
+    ]);
+    expect(tree.map((node) => [node.kind, node.title, node.children.map((c) => c.path)])).toEqual([
+      ['FOLDER', 'Alpha', ['Alpha/lose.txt']],
+      ['PAGE', 'Alpha', [`Alpha ${ID_A}/Kind ${ID_B}.md`]],
+      ['DATABASE', 'Tabelle', [`Tabelle/Zeile ${ID_A}.md`]],
+    ]);
+  });
 });
 
 describe('Notion names and Markdown', () => {
