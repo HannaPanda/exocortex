@@ -11,7 +11,7 @@ import { expect, test } from '@playwright/test';
 
 import { expectRefused, expectSameAsMissing } from '../src/assertions';
 import { fixtures } from '../src/fixtures';
-import { labRequest, type Principal } from '../src/lab-http';
+import { emailOf, labRequest, type Principal } from '../src/lab-http';
 
 const as = (key: 'ownerA' | 'memberA' | 'guest' | 'ownerB' | 'admin'): Principal => ({
   kind: 'cookie',
@@ -259,5 +259,52 @@ test.describe('a page grant reaches its branch and nothing else (ADR-044)', () =
     const tree = await labRequest(as('guest'), 'GET', `/api/workspaces/${alpha}/documents/tree`);
     expect(tree.text).not.toContain(alphaPrivate);
     expect(tree.text).not.toContain('Alpha Private');
+  });
+});
+
+test.describe('a WRITE grant changes pages, never where they live (issue #420)', () => {
+  test('a recipient cannot carry a shared page into a workspace of their own', async () => {
+    const { alpha, beta } = fixtures().workspaces;
+    const { alphaRoot } = fixtures().pages;
+    const page = await labRequest<{ id: string }>(
+      as('ownerA'),
+      'POST',
+      `/api/workspaces/${alpha}/documents`,
+      { body: { title: 'Lab grant move', parentId: alphaRoot, type: 'PAGE' } },
+    );
+    expect(page.status, page.text).toBe(201);
+    const id = page.json?.id ?? '';
+    const share = await labRequest(as('ownerA'), 'POST', `/api/documents/${id}/shares`, {
+      body: { kind: 'USER', email: emailOf('ownerB'), permission: 'WRITE', scope: 'PAGE_ONLY' },
+    });
+    expect(share.status, share.text).toBe(201);
+
+    expectRefused(
+      await labRequest(as('ownerB'), 'POST', `/api/documents/${id}/move`, {
+        body: { parentId: null, workspaceId: beta },
+      }),
+      'move into their own workspace',
+    );
+    expectRefused(
+      await labRequest(as('ownerB'), 'POST', `/api/documents/${id}/move`, {
+        body: { parentId: alphaRoot },
+      }),
+      'move within the workspace',
+    );
+    const after = await labRequest<{ workspaceId?: string; parentId?: string }>(
+      as('ownerA'),
+      'GET',
+      `/api/documents/${id}`,
+    );
+    expect(after.json?.workspaceId).toBe(alpha);
+    expect(after.json?.parentId).toBe(alphaRoot);
+
+    const inherited = await labRequest(
+      as('ownerB'),
+      'GET',
+      `/api/documents/${id}/inherited-shares`,
+    );
+    expect(inherited.status, inherited.text).toBe(200);
+    expect(inherited.json).toEqual({ shares: [], inherited: [] });
   });
 });

@@ -213,6 +213,16 @@ Two things to keep in mind when changing this feature:
 
 ## Things that are deliberate
 
+- **A grant changes pages, never where they live** (issue #420, ADR-044
+  addendum). `DocumentMoveService` refuses a move into another workspace to
+  anybody who is here through a share, asks the target of a move inside the
+  workspace the way creating a page there would (`requireRoleAnchoredAt`),
+  and refuses a `PAGE_ONLY` grant any move, because the page would carry
+  pages below it that were never shared. A target the mover cannot see is
+  `not_found`. The move dialog's `inherited-shares` answers a recipient
+  nothing and a confined credential only about pages it reaches, like the
+  share list.
+
 - **What was shared with you stands in the navigation** (issue #232). Every
   workspace's navigation ends, above the trash, with "Mit mir geteilt": the
   incoming grants, each with its title and its origin (who shared it, out of

@@ -977,3 +977,244 @@ describe('a changed grant leaves an event behind', () => {
     await prisma.document.delete({ where: { id: moved.id } });
   });
 });
+
+/**
+ * Moving a page stays inside what the mover may reach (issue #420).
+ *
+ * A grant stands in for a role on its pages, so the move policy alone cannot
+ * tell a member from a recipient; these are the cases where the difference
+ * is the whole point. The worst a WRITE grant may do is what a member of the
+ * workspace can undo (ADR-044): a page leaving the workspace is not that, and
+ * neither is a page landing somewhere its mover could not have created one.
+ */
+describe('a move stays inside what the mover may reach', () => {
+  let ownWorkspaceId: string;
+  let branchA: string;
+  let branchB: string;
+
+  beforeAll(async () => {
+    const suffix = Date.now().toString(36);
+    const own = await prisma.workspace.create({
+      data: {
+        name: `Shares own ${suffix}`,
+        slug: `shares-own-${suffix}`,
+        members: { create: { userId: outsiderId, role: 'OWNER' } },
+      },
+    });
+    ownWorkspaceId = own.id;
+    branchA = await createPage('Ast A', childPageId);
+    branchB = await createPage('Ast B', childPageId);
+  });
+
+  afterAll(async () => {
+    await prisma.workspace.deleteMany({ where: { id: ownWorkspaceId } });
+  });
+
+  async function grant(permission: 'READ' | 'WRITE', scope: 'PAGE_ONLY' | 'SUBTREE') {
+    const outsider = await prisma.user.findUniqueOrThrow({ where: { id: outsiderId } });
+    await shareWith(sharedPageId, outsider.email, permission, scope);
+  }
+
+  async function workspaceOf(documentId: string): Promise<string> {
+    const row = await prisma.document.findUniqueOrThrow({ where: { id: documentId } });
+    return row.workspaceId;
+  }
+
+  it('keeps a recipient from carrying a shared page into a workspace of their own', async () => {
+    for (const scope of ['PAGE_ONLY', 'SUBTREE'] as const) {
+      await prisma.documentShare.deleteMany({ where: { workspaceId } });
+      await grant('WRITE', scope);
+      await expect(
+        documents.move({
+          documentId: sharedPageId,
+          userId: outsiderId,
+          request: { parentId: null, workspaceId: ownWorkspaceId },
+          correlationId,
+        }),
+      ).rejects.toBeInstanceOf(AuthorizationError);
+      expect(await workspaceOf(sharedPageId)).toBe(workspaceId);
+      expect(await workspaceOf(childPageId)).toBe(workspaceId);
+    }
+  });
+
+  it('lets a member carry a page into another workspace of theirs', async () => {
+    const target = await prisma.workspace.create({
+      data: {
+        name: `Shares target ${Date.now().toString(36)}`,
+        slug: `shares-target-${Date.now().toString(36)}`,
+        members: { create: { userId: ownerId, role: 'OWNER' } },
+      },
+    });
+    const wanderer = await createPage('Wandert aus', secretPageId);
+    try {
+      await documents.move({
+        documentId: wanderer,
+        userId: ownerId,
+        request: { parentId: null, workspaceId: target.id },
+        correlationId,
+      });
+      expect(await workspaceOf(wanderer)).toBe(target.id);
+    } finally {
+      await prisma.document.deleteMany({ where: { id: wanderer } });
+      await prisma.workspace.deleteMany({ where: { id: target.id } });
+    }
+  });
+
+  it('lets a SUBTREE recipient rearrange their branch, and nothing beyond it', async () => {
+    await grant('WRITE', 'SUBTREE');
+    const moved = await documents.move({
+      documentId: branchB,
+      userId: outsiderId,
+      request: { parentId: branchA },
+      correlationId,
+    });
+    expect(moved.parentId).toBe(branchA);
+
+    // Out of the branch, under a page the recipient cannot see: the same
+    // answer as for a page that does not exist.
+    await expect(
+      documents.move({
+        documentId: branchB,
+        userId: outsiderId,
+        request: { parentId: secretPageId },
+        correlationId,
+      }),
+    ).rejects.toMatchObject({ code: 'not_found' });
+    await expect(
+      documents.move({
+        documentId: branchB,
+        userId: outsiderId,
+        request: { parentId: 'does-not-exist' },
+        correlationId,
+      }),
+    ).rejects.toMatchObject({ code: 'not_found' });
+    // The top of the workspace is the workspace's.
+    await expect(
+      documents.move({
+        documentId: branchB,
+        userId: outsiderId,
+        request: { parentId: null },
+        correlationId,
+      }),
+    ).rejects.toBeInstanceOf(AuthorizationError);
+    expect((await prisma.document.findUniqueOrThrow({ where: { id: branchB } })).parentId).toBe(
+      branchA,
+    );
+
+    await documents.move({
+      documentId: branchB,
+      userId: ownerId,
+      request: { parentId: childPageId },
+      correlationId,
+    });
+  });
+
+  it('keeps a recipient from moving a page under one they may only read', async () => {
+    const outsider = await prisma.user.findUniqueOrThrow({ where: { id: outsiderId } });
+    await shareWith(branchA, outsider.email, 'WRITE', 'SUBTREE');
+    await shareWith(secretPageId, outsider.email, 'READ', 'SUBTREE');
+    await expect(
+      documents.move({
+        documentId: branchA,
+        userId: outsiderId,
+        request: { parentId: secretPageId },
+        correlationId,
+      }),
+    ).rejects.toBeInstanceOf(AuthorizationError);
+    expect((await prisma.document.findUniqueOrThrow({ where: { id: branchA } })).parentId).toBe(
+      childPageId,
+    );
+  });
+
+  it('keeps a PAGE_ONLY recipient from moving the page with the pages below it', async () => {
+    const outsider = await prisma.user.findUniqueOrThrow({ where: { id: outsiderId } });
+    await shareWith(childPageId, outsider.email, 'WRITE', 'PAGE_ONLY');
+    await shareWith(secretPageId, outsider.email, 'WRITE', 'SUBTREE');
+    await expect(
+      documents.move({
+        documentId: childPageId,
+        userId: outsiderId,
+        request: { parentId: secretPageId },
+        correlationId,
+      }),
+    ).rejects.toBeInstanceOf(AuthorizationError);
+    expect(await access.findDocumentContext(branchA, outsiderId)).toBeNull();
+  });
+
+  it('keeps a confined credential inside its branch', async () => {
+    restriction = {
+      tokenId: 'test-token',
+      declared: true,
+      scopes: [{ documentId: sharedPageId, scope: 'SUBTREE' }],
+    };
+    await expect(
+      documents.move({
+        documentId: branchB,
+        userId: ownerId,
+        request: { parentId: secretPageId },
+        correlationId,
+      }),
+    ).rejects.toMatchObject({ code: 'not_found' });
+    await expect(
+      documents.move({
+        documentId: branchB,
+        userId: ownerId,
+        request: { parentId: null },
+        correlationId,
+      }),
+    ).rejects.toMatchObject({ code: 'token_scope_exceeded' });
+    const inside = await documents.move({
+      documentId: branchB,
+      userId: ownerId,
+      request: { parentId: branchA },
+      correlationId,
+    });
+    expect(inside.parentId).toBe(branchA);
+    restriction = null;
+    await documents.move({
+      documentId: branchB,
+      userId: ownerId,
+      request: { parentId: childPageId },
+      correlationId,
+    });
+  });
+});
+
+/**
+ * What a page would inherit is the workspace's business (issue #420), the
+ * same as who holds the page itself: a recipient hears nothing, and a
+ * confined credential hears only about the pages it reaches.
+ */
+describe('the grants a move target would hand on', () => {
+  it('tells a recipient nothing about the grants around their page', async () => {
+    const outsider = await prisma.user.findUniqueOrThrow({ where: { id: outsiderId } });
+    const stranger = await prisma.user.findUniqueOrThrow({ where: { id: strangerId } });
+    await shareWith(sectionId, stranger.email, 'READ', 'SUBTREE');
+    await shareWith(sharedPageId, outsider.email, 'WRITE', 'SUBTREE');
+
+    const asRecipient = await shares.inheritedAt(childPageId, outsiderId);
+    expect(asRecipient).toEqual({ shares: [], inherited: [] });
+
+    const asOwner = await shares.inheritedAt(childPageId, ownerId);
+    expect(asOwner.inherited.map((entry) => entry.documentId).sort()).toEqual(
+      [sectionId, sharedPageId].sort(),
+    );
+  });
+
+  it('names only the grants inside the branch a confined credential reaches', async () => {
+    const outsider = await prisma.user.findUniqueOrThrow({ where: { id: outsiderId } });
+    const stranger = await prisma.user.findUniqueOrThrow({ where: { id: strangerId } });
+    await shareWith(sectionId, stranger.email, 'READ', 'SUBTREE');
+    await shareWith(sharedPageId, outsider.email, 'WRITE', 'SUBTREE');
+    restriction = {
+      tokenId: 'test-token',
+      declared: true,
+      scopes: [{ documentId: sharedPageId, scope: 'SUBTREE' }],
+    };
+
+    const inherited = await shares.inheritedAt(childPageId, ownerId);
+    expect(inherited.inherited.map((entry) => entry.documentId)).toEqual([sharedPageId]);
+    const listed = await shares.list(childPageId, ownerId);
+    expect(listed.inherited.map((entry) => entry.documentId)).toEqual([sharedPageId]);
+  });
+});

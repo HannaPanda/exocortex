@@ -529,7 +529,9 @@ scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
   `visibleDocumentIds`.
   The tree and link resolution also answer a non-member through
   `requireScopedReach`: exactly the pages their grants reach, cut at the
-  grant, never above it or beside it (issue #327).
+  grant, never above it or beside it (issue #327). A grant never moves a
+  page into another workspace, a move's target is asked like creating a page
+  there, and a `PAGE_ONLY` grant moves nothing (issue #420).
 - ADR-045: a transclusion stores a reference and no content, so the same
   paragraph is indexed once however many pages show it. A heading addresses its
   whole section; the fragment is read at read time through one route that runs

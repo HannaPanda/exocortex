@@ -451,16 +451,24 @@ export function canMoveDocument(
  * has to check both sides: editing rights in the source workspace (the
  * document leaves it) and at least member rights in the target workspace (the
  * document, and everything hanging off it, becomes visible there).
+ *
+ * `source.through` says where the source role came from (issue #420). A
+ * share stands in for a role on its pages, but taking pages out of the
+ * workspace is not something a member could undo, which is the most a grant
+ * may ever do (ADR-044): only a membership moves a page across.
  */
 export function canMoveDocumentAcrossWorkspaces(
-  sourceRole: WorkspaceRole | null,
+  source: { role: WorkspaceRole | null; through: 'membership' | 'share' },
   document: DocumentPolicySubject,
   targetRole: WorkspaceRole | null,
   targetParent: DocumentPolicySubject | null,
   targetWorkspaceId: string,
 ): PolicyDecision {
-  const edit = canEditDocument(sourceRole, document);
+  const edit = canEditDocument(source.role, document);
   if (!edit.allowed) return edit;
+  if (source.through !== 'membership') {
+    return deny('forbidden', 'A page reached through a share cannot be moved out of its workspace');
+  }
   if (targetRole === null) {
     return deny(
       'workspace_access_denied',

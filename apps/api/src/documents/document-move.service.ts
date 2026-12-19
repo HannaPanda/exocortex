@@ -2,6 +2,8 @@ import { Inject, Injectable } from '@nestjs/common';
 
 import {
   assertPolicy,
+  AuthorizationError,
+  canCreateDocument,
   canMoveDocument,
   canMoveDocumentAcrossWorkspaces,
   type DocumentAccessContext,
@@ -73,10 +75,7 @@ export class DocumentMoveService {
       });
     }
 
-    const targetParent =
-      input.request.parentId === null
-        ? null
-        : await this.loadDocumentOrThrow(input.request.parentId);
+    const targetParent = await this.reachableTarget(context, input.request.parentId, input.userId);
 
     assertPolicy(canMoveDocument(context.role, context.document, targetParent));
 
@@ -242,11 +241,11 @@ export class DocumentMoveService {
     const targetParent =
       input.request.parentId === null
         ? null
-        : await this.loadDocumentOrThrow(input.request.parentId);
+        : await this.loadVisibleOrThrow(input.request.parentId, input.userId);
 
     assertPolicy(
       canMoveDocumentAcrossWorkspaces(
-        context.role,
+        { role: context.role, through: context.grant.source },
         context.document,
         targetRole,
         targetParent,
@@ -371,7 +370,53 @@ export class DocumentMoveService {
     });
     return summary;
   }
-  private async loadDocumentOrThrow(documentId: string): Promise<DocumentRow> {
+  /**
+   * Where a page may be moved to inside its workspace (issue #420): a place the
+   * mover could have created a page in, asked the way creating one asks
+   * (`requireRoleAnchoredAt`). A confined credential stays inside its branch
+   * and away from the top of the workspace; the holder of a grant stays
+   * inside the branches it covers, and the top of the workspace is the
+   * workspace's. A target the mover cannot reach answers like one that does
+   * not exist.
+   *
+   * The page itself travels with everything below it, so a grant has to cover
+   * that whole branch: a `PAGE_ONLY` grant would otherwise carry pages it
+   * never named into a branch the person can read.
+   */
+  private async reachableTarget(
+    context: DocumentAccessContext,
+    parentId: string | null,
+    userId: string,
+  ): Promise<DocumentRow | null> {
+    if (context.grant.source === 'share' && context.grant.scope !== 'SUBTREE') {
+      throw new AuthorizationError(
+        'forbidden',
+        'A page shared on its own cannot be moved, because the pages below it were not shared',
+      );
+    }
+    if (parentId === null) {
+      const role = await this.access.requireRoleAnchoredAt(context.workspaceId, userId, null);
+      if (role === null) {
+        throw new AuthorizationError(
+          'forbidden',
+          'Only a member may move a page to the top of the workspace',
+        );
+      }
+      return null;
+    }
+    const target = await this.loadVisibleOrThrow(parentId, userId);
+    if (target.workspaceId !== context.workspaceId) return target;
+    const role = await this.access.requireRoleAnchoredAt(context.workspaceId, userId, parentId);
+    if (role === null) throw AppError.notFound('Document');
+    assertPolicy(canCreateDocument(role));
+    return target;
+  }
+
+  /** A page the caller can see; anything else is the same `not_found`. */
+  private async loadVisibleOrThrow(documentId: string, userId: string): Promise<DocumentRow> {
+    if ((await this.access.findDocumentContext(documentId, userId)) === null) {
+      throw AppError.notFound('Document');
+    }
     const document = await this.prisma.document.findUnique({
       where: { id: documentId },
       select: DOCUMENT_SELECT,

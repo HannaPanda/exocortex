@@ -212,3 +212,30 @@ may read, so a grant on one page is no way to hang the file of another page
 on it. Reading, deleting and correcting a file are still decided by the page
 it hangs on, and ADR-096 is unchanged: an upload is its uploader's own
 material and foreign for every other reader.
+
+## Addendum 2026-12-19: a grant changes pages, never where they live
+
+Issue #420. A share stands in for a role on its pages, and the move policy
+took that role at its word; but the sentence this ADR rests on, that the
+worst a `WRITE` grant can do is what a member could undo, also bounds where
+a page may go. Three rules follow, all decided in
+`apps/api/src/documents/document-move.service.ts`:
+
+- **Only a membership moves a page into another workspace.**
+  `canMoveDocumentAcrossWorkspaces` is told where the source role came from
+  (`grant.source`) and refuses a share.
+- **Inside the workspace, a page goes only where the mover could have
+  created one.** The target is asked the way creating a page asks,
+  `requireRoleAnchoredAt`: a confined credential stays inside its branch and
+  away from the top of the workspace, the holder of a grant stays inside the
+  `SUBTREE` grants it holds, and the top of the workspace is the
+  workspace's. A target the mover cannot see answers `not_found`, like one
+  that does not exist.
+- **A page travels with its branch, so a grant has to cover the branch.** A
+  `PAGE_ONLY` grant moves nothing: the pages below it were never shared, and
+  a move would carry them into a branch the person can read.
+
+`GET /documents/:id/inherited-shares` answers like the share list: empty for
+somebody who is here through a share, and cut to the pages a confined
+credential reaches, for the target as for the page itself
+(`SharesService.reachableChain`).

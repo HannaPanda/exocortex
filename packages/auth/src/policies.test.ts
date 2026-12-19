@@ -137,9 +137,21 @@ describe('document policies', () => {
 describe('cross-workspace move policy', () => {
   const otherWorkspaceId = 'workspace_2';
 
+  it('never moves a page out of its workspace for somebody who holds only a share', () => {
+    const decision = canMoveDocumentAcrossWorkspaces(
+      { role: 'MEMBER', through: 'share' },
+      activeDocument,
+      'OWNER',
+      null,
+      otherWorkspaceId,
+    );
+    expect(decision.allowed).toBe(false);
+    expect(decision.allowed === false && decision.code).toBe('forbidden');
+  });
+
   it('requires edit rights in the source workspace first', () => {
     const decision = canMoveDocumentAcrossWorkspaces(
-      'GUEST',
+      { role: 'GUEST', through: 'membership' },
       activeDocument,
       'MEMBER',
       null,
@@ -151,7 +163,7 @@ describe('cross-workspace move policy', () => {
 
   it('denies a mover who is not a member of the target workspace', () => {
     const decision = canMoveDocumentAcrossWorkspaces(
-      'OWNER',
+      { role: 'OWNER', through: 'membership' },
       activeDocument,
       null,
       null,
@@ -163,7 +175,7 @@ describe('cross-workspace move policy', () => {
 
   it('requires at least MEMBER in the target workspace', () => {
     const decision = canMoveDocumentAcrossWorkspaces(
-      'OWNER',
+      { role: 'OWNER', through: 'membership' },
       activeDocument,
       'GUEST',
       null,
@@ -175,7 +187,7 @@ describe('cross-workspace move policy', () => {
 
   it('rejects a target parent that does not belong to the target workspace', () => {
     const decision = canMoveDocumentAcrossWorkspaces(
-      'OWNER',
+      { role: 'OWNER', through: 'membership' },
       activeDocument,
       'MEMBER',
       activeDocument,
@@ -188,7 +200,7 @@ describe('cross-workspace move policy', () => {
   it('rejects an archived target parent that does belong to the target workspace', () => {
     const targetParent = { ...archivedDocument, workspaceId: otherWorkspaceId };
     const decision = canMoveDocumentAcrossWorkspaces(
-      'OWNER',
+      { role: 'OWNER', through: 'membership' },
       activeDocument,
       'MEMBER',
       targetParent,
@@ -200,7 +212,7 @@ describe('cross-workspace move policy', () => {
 
   it('allows the move to the target workspace root', () => {
     const decision = canMoveDocumentAcrossWorkspaces(
-      'MEMBER',
+      { role: 'MEMBER', through: 'membership' },
       activeDocument,
       'MEMBER',
       null,

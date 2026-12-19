@@ -426,7 +426,18 @@ withdrawn one.
 
 **A share cannot be passed on.** Somebody who reached a page through a grant
 gets `canShare: false`, sees no share list, and is refused if they call the
-route anyway.
+route anyway. The same goes for the grants a move target would hand on
+(`inherited-shares`): empty for a recipient, and cut to the pages a confined
+credential reaches (issue #420).
+
+**A grant changes pages, never where they live** (issue #420, ADR-044
+addendum). Only a membership moves a page into another workspace. Inside the
+workspace a page goes only where the mover could have created one
+(`requireRoleAnchoredAt` on the target): a confined credential stays in its
+branch, a recipient inside the `SUBTREE` grants they hold, and the top of the
+workspace is the workspace's; a target the mover cannot see answers
+`not_found`. A `PAGE_ONLY` grant moves nothing, because the pages below the
+page were never shared.
 
 **A page-scoped token is confined by the credential, not by the request.**
 `ApiTokenPageScope` rows are read by `SessionGuard` into the request context and

@@ -27,12 +27,7 @@ import {
   type UpdateShareRequest,
   type WorkspaceRole,
 } from '@exocortex/contracts';
-import {
-  loadAncestorChain,
-  type Prisma,
-  type PrismaClient,
-  type PrismaTransactionClient,
-} from '@exocortex/database';
+import { type Prisma, type PrismaClient, type PrismaTransactionClient } from '@exocortex/database';
 import { type Logger } from '@exocortex/logger';
 
 import { AppError } from '../common/app-error';
@@ -42,6 +37,8 @@ import { OutboxService } from '../common/outbox.service';
 import { toSummary } from '../documents/document-shape';
 import { PRISMA } from '../platform/platform.module';
 import { RealtimeService } from '../realtime/realtime.service';
+
+import { reachableChain } from './share-reach';
 
 const MILLISECONDS_PER_DAY = 24 * 60 * 60 * 1000;
 
@@ -254,7 +251,8 @@ export class SharesService {
     // refusal, because the badge that asks this runs on every page view.
     if (context.grant.source !== 'membership') return { shares: [], inherited: [] };
 
-    const chain = await loadAncestorChain(this.prisma, documentId);
+    // Cut to what a confined credential reaches (issue #420).
+    const chain = await reachableChain(this.prisma, this.access, context, documentId);
     const ancestors = chain.slice(1);
     const now = new Date();
     const [rows, inheritedRows] = await Promise.all([
@@ -759,8 +757,12 @@ export class SharesService {
   async inheritedAt(parentId: string, userId: string): Promise<ShareListResponse> {
     const context = await this.access.requireDocumentContext(parentId, userId);
     assertPolicy(canReadShares(context.role));
+    // The same rule as `list` (issue #420): who holds what is the workspace's
+    // business, so somebody here through a share is told nothing, and a
+    // confined credential only about the pages it reaches.
+    if (context.grant.source !== 'membership') return { shares: [], inherited: [] };
 
-    const chain = await loadAncestorChain(this.prisma, parentId);
+    const chain = await reachableChain(this.prisma, this.access, context, parentId);
 
     const now = new Date();
     const rows = await this.prisma.documentShare.findMany({
