@@ -129,11 +129,29 @@ export const AGENT_CLIENT_HEADER = 'x-exocortex-agent-client';
 
 const DEFAULT_TIMEOUT_MS = 30_000;
 
+/**
+ * A dot segment or a backslash in a path (issue #420), raw or escaped. `new
+ * URL` resolves either into another route, so a path built from a value that
+ * held one would leave the route its tool names; it is refused instead.
+ */
+const MOVING_SEGMENT = /^(?:\.|%2e){1,2}$/iu;
+
+function assertPathStays(path: string): void {
+  const [route = ''] = path.split('?');
+  if (route.includes('\\') || /%5c/iu.test(route)) {
+    throw new Error(`Refusing a request path with a backslash: ${route}`);
+  }
+  if (route.split('/').some((segment) => MOVING_SEGMENT.test(segment))) {
+    throw new Error(`Refusing a request path with a dot segment: ${route}`);
+  }
+}
+
 function buildUrl(
   baseUrl: string,
   path: string,
   query?: Readonly<Record<string, string | number | boolean | undefined>>,
 ): string {
+  assertPathStays(path);
   const url = new URL(path, baseUrl);
   if (query !== undefined) {
     for (const [key, value] of Object.entries(query)) {

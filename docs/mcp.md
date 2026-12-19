@@ -1082,7 +1082,12 @@ with the latest call the count still knows. `node scripts/tool-offer-report.mjs
 2. **Add the definition** to the right `packages/mcp-tools/src/tools/*.ts` file
    with `defineTool({...})`, a German `description`, and an `inputSchema` reused
    from `@exocortex/contracts` wherever it fits (`z.object({...}).extend(x.shape)`
-   to add a path parameter to a request schema).
+   to add a path parameter to a request schema). A value that goes into the
+   path is an `idSchema` (one path segment: no separator, no query or fragment,
+   no escape, issue #420) or is put in with `encodeURIComponent`; the client
+   refuses a path with a dot segment or a backslash, so a tool always reaches
+   the route it names, which is what its `mutating` flag and its domain are
+   about.
 3. **Put the answer in `text`.** `data` is mirrored into `structuredContent`,
    which many clients never look at; `text` is what reaches the model. A result
    whose text is a summary of a payload only the structured half carries is a
