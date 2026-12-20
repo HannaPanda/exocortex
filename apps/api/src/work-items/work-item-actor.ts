@@ -1,6 +1,7 @@
 import { type VerifiedSession } from '@exocortex/auth';
 import { type WorkItemParticipantKind } from '@exocortex/contracts';
 
+import { type ExocortexCredential } from '../auth/session.guard';
 import { currentAgentSession, currentAiRunId } from '../common/correlation';
 
 /**
@@ -44,4 +45,30 @@ export function workItemActorOf(session: VerifiedSession): WorkItemActor {
     return { kind: 'agent', userId: session.userId, agentLabel: agent.clientLabel ?? null };
   }
   return { kind: 'human', userId: session.userId, agentLabel: null };
+}
+
+/**
+ * How a decision reached the API (issue #425), for the two decisions that
+ * are a person's in front of eXocortex itself: answering an approval
+ * (ADR-068) and deciding a proposal (ADR-070, ADR-119). The kind above says
+ * who the request claims to be; this says what the claim rests on.
+ *
+ * - `browser`: a cookie session, which only our own pages can make a write
+ *   with (`request-origin.ts`).
+ * - `approval_button`: a one-time button in the person's private messenger
+ *   chat, claimed before anything else is asked (ADR-137). Named by the one
+ *   caller that presses it, never derived from a request.
+ * - `credential`: any bearer token. A person's own token without an agent
+ *   session looks exactly like an agent holding that token and announcing
+ *   none, so it decides neither.
+ * - `settlement`: eXocortex ending an eval attempt (ADR-074), which rejects
+ *   what the attempt proposed and never applies anything.
+ */
+export type AnswerPath = 'browser' | 'approval_button' | 'credential' | 'settlement';
+
+/** The path of a request that arrived over HTTP: the browser or a token. */
+export function answerPathOf(
+  credential: ExocortexCredential | undefined,
+): Extract<AnswerPath, 'browser' | 'credential'> {
+  return credential === 'session' ? 'browser' : 'credential';
 }

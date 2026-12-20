@@ -79,8 +79,8 @@ function changesetLine(changeset: NonNullable<AttentionItem['changeset']>, open:
   ].filter((part) => part !== null);
   const line = `  Vorschlag „${changeset.title}“ (changesetId ${changeset.id}): ${counts.join(', ')}.`;
   return open && !changeset.closed
-    ? `${line} Entschieden wird mit exo_changeset_apply oder exo_changeset_reject, nur auf ` +
-        'ausdrücklichen Wunsch eines Menschen; das erledigt diesen Eintrag.'
+    ? `${line} Entscheiden kann ihn nur ein Mensch im Browser (Wartet auf dich oder ` +
+        'Vorschläge); das erledigt diesen Eintrag.'
     : line;
 }
 
@@ -261,13 +261,14 @@ export const attentionResolveTool: AnyToolDefinition = defineTool({
     'Erledigt eine wartende Rückfrage im Namen eines Menschen: optionId wählt eine der ' +
     'angebotenen Optionen, note ist die Antwort in Worten. Nur, wenn der Mensch dir die ' +
     'Entscheidung ausdrücklich gesagt hat; beantworte nie eine Frage, die du selbst gestellt hast. ' +
-    'Freigaben beantwortet nur ein Mensch selbst, im Browser, nie ein Agent oder die eingebaute ' +
-    'KI, auch dann nicht, wenn der Mensch dir im Chat oder in Telegram „ja“ geschrieben hat: ' +
+    'Freigaben beantwortet nur ein Mensch selbst, im Browser oder mit einem Freigabe-Knopf in ' +
+    'Telegram, nie ein Agent, ein Token oder die eingebaute KI, auch dann nicht, wenn der Mensch ' +
+    'dir im Chat oder in Telegram „ja“ geschrieben hat: ' +
     'approval, budget, jeder Eintrag mit einer freizugebenden Aktion (action), einer, der an ' +
     'Seiten oder einen Vorschlag gebunden ist, und die Freigabe eines Workflows werden mit ' +
     'attention_human_only abgelehnt. Sag dem Menschen dann, wo er sie findet (Wartet auf dich). ' +
     'Eine Freigabe zu einem Änderungsvorschlag wird durch die Entscheidung über den Vorschlag ' +
-    'erledigt (exo_changeset_apply, exo_changeset_reject). ' +
+    'erledigt, und die trifft ein Mensch im Browser. ' +
     'Bei Einträgen aus einem Auftrag ändert die Option den Auftrag: ' +
     Object.entries(OPTION_HELP)
       .map(([id, text]) => `${id} = ${text}`)

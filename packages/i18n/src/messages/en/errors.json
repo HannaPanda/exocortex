@@ -161,7 +161,7 @@
     "attention_note_required": "A written reply is needed here. Briefly describe what you mean.",
     "attention_target_invalid": "The person or task doesn’t belong to this workspace.",
     "attention_subject_changed": "One of the pages involved in this share has changed since it was read. Read it again and ask with the current version.",
-    "attention_human_only": "Approval can only be given by a human directly, not by an agent or the assistant, not even after a “yes” in the chat.",
+    "attention_human_only": "An approval can only be granted by a human: in the browser or via an approval button in Telegram. An agent, a token, or the assistant cannot do this, not even after a “yes” in the chat.",
     "attention_changeset_undecided": "This approval is for a suggested change. Accept or reject it to resolve it.",
     "changeset_not_draft": "This suggested change has already been submitted. Changes can only be made to a draft, and decisions are only made after submission.",
     "changeset_closed": "All changes in this suggestion have already been decided.",
@@ -203,7 +203,8 @@
     "transcription_from_run": "Voice messages are only sent by a person, never by the built-in AI.",
     "transcription_consent_browser_only": "You can only consent to voice messages yourself, signed in via browser, never with a token or through an agent.",
     "transcription_terms_changed": "Where the audio goes has changed in the meantime. Please read it again and then give your consent.",
-    "run_person_only": "A human decides this: in the browser or with their own token via MCP. The built-in AI does not share pages, invite anyone, change automations, limits, or accounts, nor delete jobs."
+    "run_person_only": "A human decides this: in the browser or with their own token via MCP. The built-in AI does not share pages, invite anyone, change automations, limits, or accounts, nor delete jobs.",
+    "changeset_human_only": "A suggestion can only be accepted or rejected by a human, logged in via the browser. An agent, a token, or the built-in AI cannot decide on it."
   },
   "boundary": {
     "pageTitle": "This page could not be loaded",

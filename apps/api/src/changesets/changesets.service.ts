@@ -23,7 +23,7 @@ import { othersPrivateRun, privateRunOwner } from '../ai/run-access';
 import { AppError } from '../common/app-error';
 import { PRISMA } from '../platform/platform.module';
 import { RealtimeService } from '../realtime/realtime.service';
-import { type WorkItemActor } from '../work-items/work-item-actor';
+import { type AnswerPath, type WorkItemActor } from '../work-items/work-item-actor';
 import { PARTICIPANT_TO_PRISMA } from '../work-items/work-item-mapper';
 
 import { ChangesetApplyService } from './changeset-apply.service';
@@ -229,9 +229,12 @@ export class ChangesetsService {
   async apply(input: {
     changesetId: string;
     actor: WorkItemActor;
+    /** How the decision arrived (issue #425): a person at the browser only. */
+    via: AnswerPath;
     request: DecideChangesetRequest;
     correlationId: string;
   }): Promise<ChangesetDecisionResponse> {
+    assertPersonDecides(input.actor, input.via, 'apply');
     const { row, selected, outcomes } = await this.decidable(input);
     if (await this.fromEval(row.id)) {
       throw new AppError(
@@ -257,9 +260,15 @@ export class ChangesetsService {
   async reject(input: {
     changesetId: string;
     actor: WorkItemActor;
+    /**
+     * How the decision arrived (issue #425): a person at the browser, or
+     * eXocortex closing an eval attempt's proposals (`settlement`).
+     */
+    via: AnswerPath;
     request: DecideChangesetRequest;
     correlationId: string;
   }): Promise<ChangesetDecisionResponse> {
+    assertPersonDecides(input.actor, input.via, 'reject');
     const { row, selected, outcomes } = await this.decidable(input);
     const role = await this.access.requireRole(row.workspaceId, input.actor.userId);
     assertPolicy(canManageWorkItems(role));
@@ -497,4 +506,28 @@ export function changesetHash(row: {
     change.request,
   ]);
   return createHash('sha256').update(JSON.stringify(canonical)).digest('hex');
+}
+
+/**
+ * Deciding a proposal is a person's (ADR-070), and since issue #425 a
+ * person's own presence: a cookie session at the browser. Applying settles
+ * the approval a proposal raised (ADR-119), so the line is the one an
+ * approval keeps (ADR-068 addendum), minus the messenger button, which is
+ * never made for a proposal (ADR-137). A run of the built-in AI, an agent
+ * session and a bearer token without one are refused before anything is
+ * read, because an agent holding the person's token would simply announce
+ * no session. The one internal decision is eXocortex rejecting what an
+ * ended eval attempt proposed.
+ */
+function assertPersonDecides(
+  actor: WorkItemActor,
+  via: AnswerPath,
+  decision: 'apply' | 'reject',
+): void {
+  if (via === 'settlement' && decision === 'reject') return;
+  if (actor.kind === 'human' && via === 'browser') return;
+  throw new AppError(
+    'changeset_human_only',
+    'Only a person decides a proposal, signed in at the browser',
+  );
 }

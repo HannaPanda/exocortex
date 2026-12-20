@@ -161,7 +161,7 @@
     "attention_note_required": "Qui è necessaria una risposta a parole. Scrivi brevemente cosa intendi.",
     "attention_target_invalid": "La persona o l’attività non appartiene a questa area di lavoro.",
     "attention_subject_changed": "Una delle pagine di cui si richiede la condivisione è cambiata dopo la lettura. Rileggila e riprova con la versione attuale.",
-    "attention_human_only": "Solo una persona può concedere un’approvazione in prima persona, non un agente o l’assistente, neppure dopo un «sì» nella chat.",
+    "attention_human_only": "Solo una persona in carne e ossa può concedere un’approvazione: nel browser o con un pulsante di approvazione in Telegram. Un agente, un token o l’assistente non possono farlo, nemmeno dopo un «sì» in chat.",
     "attention_changeset_undecided": "Questa approvazione riguarda una proposta di modifica. Accettala o rifiutala per completarla.",
     "changeset_not_draft": "Questa proposta di modifica è già stata inviata. Le modifiche possono essere apportate solo a una bozza e le decisioni vengono prese solo dopo l’invio.",
     "changeset_closed": "Tutte le modifiche di questa proposta sono già state decise.",
@@ -203,7 +203,8 @@
     "transcription_from_run": "I messaggi vocali possono essere inviati solo da una persona, mai dall’IA integrata.",
     "transcription_consent_browser_only": "Il consenso per i messaggi vocali può essere dato solo da te, dopo aver effettuato l’accesso nel browser, mai con un token o tramite un agente.",
     "transcription_terms_changed": "Nel frattempo la destinazione dell’audio è cambiata. Per favore rileggi le informazioni e poi fornisci il consenso.",
-    "run_person_only": "Questa decisione spetta a una persona: nel browser o con il proprio token tramite MCP. L’IA integrata non condivide pagine, non invita nessuno, non modifica automazioni, limiti o account e non elimina incarichi."
+    "run_person_only": "Questa decisione spetta a una persona: nel browser o con il proprio token tramite MCP. L’IA integrata non condivide pagine, non invita nessuno, non modifica automazioni, limiti o account e non elimina incarichi.",
+    "changeset_human_only": "Solo una persona in carne e ossa può accettare o rifiutare una proposta, dopo aver effettuato l’accesso nel browser. Un agente, un token o l’IA integrata non possono decidere."
   },
   "boundary": {
     "pageTitle": "Impossibile caricare questa pagina",

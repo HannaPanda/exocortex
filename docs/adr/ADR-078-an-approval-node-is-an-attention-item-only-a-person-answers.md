@@ -47,7 +47,9 @@ request that arrived as an agent or as the built-in AI
 (`attention_human_only`), read from how the request arrived
 (`WorkItemActor.kind`), not from the account: Johanna's token behind an
 external agent is her account, and a gate the workflow's own agents could
-open would be a formality.
+open would be a formality. Since issue #425 a bearer token without an agent
+session is refused too (ADR-068 addendum of that date): an approval takes a
+cookie session or a messenger approval button.
 
 **The node resumes from the row, never from the wake.** After the answer is
 committed, the attention service tells its listeners; the workflow wake

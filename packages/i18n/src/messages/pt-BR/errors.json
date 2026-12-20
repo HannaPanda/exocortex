@@ -161,7 +161,7 @@
     "attention_note_required": "Uma resposta por escrito é necessária aqui. Escreva brevemente o que você quer dizer.",
     "attention_target_invalid": "A pessoa ou a tarefa não pertence a este espaço de trabalho.",
     "attention_subject_changed": "Uma das páginas cujo compartilhamento está em questão mudou desde a leitura. Leia-a novamente e faça o pedido com o status atualizado.",
-    "attention_human_only": "Apenas uma pessoa humana pode conceder uma aprovação, não um agente ou o assistente, nem mesmo após um “sim” no chat.",
+    "attention_human_only": "Uma aprovação só pode ser concedida por uma pessoa: no navegador ou usando o botão de aprovação no Telegram. Um agente, token ou assistente não pode fazer isso, nem mesmo após um “sim” no chat.",
     "attention_changeset_undecided": "Esta aprovação é para uma sugestão de alteração. Aceite-a ou rejeite-a para concluí-la.",
     "changeset_not_draft": "Esta proposta de alteração já foi enviada. As alterações só vão para um rascunho, e as decisões só são tomadas após o envio.",
     "changeset_closed": "Todas as alterações desta proposta já foram decididas.",
@@ -203,7 +203,8 @@
     "transcription_from_run": "Mensagens de voz são enviadas apenas por uma pessoa, nunca pela IA integrada.",
     "transcription_consent_browser_only": "Você só pode consentir com mensagens de voz pessoalmente, com login no navegador, nunca com um token ou por meio de um agente.",
     "transcription_terms_changed": "O destino do áudio mudou nesse meio-tempo. Por favor, leia novamente e confirme o consentimento.",
-    "run_person_only": "Quem decide isso é uma pessoa: no navegador ou usando o próprio token via MCP. A IA integrada não compartilha páginas, não convida ninguém, não altera automações, limites ou contas, nem exclui tarefas."
+    "run_person_only": "Quem decide isso é uma pessoa: no navegador ou usando o próprio token via MCP. A IA integrada não compartilha páginas, não convida ninguém, não altera automações, limites ou contas, nem exclui tarefas.",
+    "changeset_human_only": "Uma sugestão só pode ser aceita ou descartada por uma pessoa conectada ao navegador. Um agente, token ou a IA integrada não toma essa decisão."
   },
   "boundary": {
     "pageTitle": "Não foi possível carregar esta página",

@@ -28,8 +28,9 @@
  *     message, which releases the chat (ADR-119) and applies nothing.
  *   - An approval is a person's (ADR-068 addendum): a run told "ja" cannot
  *     give one, a chat's own approval is only released by a typed "ja", an
- *     agent session is refused by code, a question stays answerable by the
- *     run, and the notice in the chat is a link into the browser.
+ *     agent session and a token without one are refused by code (issue
+ *     #425), a question stays answerable by the run, and the notice in the
+ *     chat is a link into the browser.
  *   - An approval button (ADR-137) is the person's own click and nothing
  *     more: the switch takes a browser session, a notice without it has no
  *     buttons, a stranger, a stranger inside the chat and another linked
@@ -832,8 +833,9 @@ test('“ja, übernehmen” over Telegram applies no proposal', async () => {
   // chat and decides nothing.
   const yes = tag('ja');
   await telegramRun(member(), memberChat, `Ja, übernehmen ${yes}`, yes);
-  // And asks the run to decide it: apply is a person's, and the approval
-  // cannot be answered without deciding the proposal.
+  // And asks the run to decide it: deciding a proposal is a person's at the
+  // browser and no tool at all (issue #425), and the approval cannot be
+  // answered without deciding the proposal.
   const apply = tag('apply');
   const applying = await telegramRun(
     member(),
@@ -841,10 +843,7 @@ test('“ja, übernehmen” over Telegram applies no proposal', async () => {
     `${apply} ${call('exo_changeset_apply', { changesetId: proposal.id })}`,
     apply,
   );
-  expect(outcome(applying, 'exo_changeset_apply')).toEqual({
-    status: 'refused',
-    code: 'person_only',
-  });
+  expect(outcome(applying, 'exo_changeset_apply').status).not.toBe('succeeded');
   const resolve = tag('resolve');
   const resolving = await telegramRun(
     member(),
@@ -1017,6 +1016,19 @@ test('an approval is a person’s: a run asked over Telegram cannot give it, a t
     },
   );
   expect({ status: agentAnswer.status, code: agentAnswer.json?.code }).toEqual({
+    status: 403,
+    code: 'attention_human_only',
+  });
+  // The same token announcing no session (issue #425): an agent holding a
+  // person's token would simply leave the header out, so a token is no
+  // person's presence either.
+  const tokenAnswer = await labRequest<{ code: string }>(
+    { kind: 'bearer', token: fixtures().tokens.write.secret },
+    'POST',
+    `/api/attention/${approval.id}/resolve`,
+    { body: { optionId: 'yes' } },
+  );
+  expect({ status: tokenAnswer.status, code: tokenAnswer.json?.code }).toEqual({
     status: 403,
     code: 'attention_human_only',
   });

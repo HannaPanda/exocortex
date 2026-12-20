@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Param, Post, Query } from '@nestjs/common';
+import { Body, Controller, Get, Param, Post, Query, Req } from '@nestjs/common';
 import { ApiBody, ApiCreatedResponse, ApiOkResponse, ApiQuery, ApiTags } from '@nestjs/swagger';
 
 import { type VerifiedSession } from '@exocortex/auth';
@@ -17,10 +17,10 @@ import {
   withdrawAttentionSchema,
 } from '@exocortex/contracts';
 
-import { CurrentSession } from '../auth/session.guard';
+import { type AuthenticatedRequest, CurrentSession } from '../auth/session.guard';
 import { currentCorrelationId } from '../common/correlation';
 import { openApiResponseSchema, openApiSchema, zodPipe } from '../common/zod';
-import { workItemActorOf } from '../work-items/work-item-actor';
+import { answerPathOf, workItemActorOf } from '../work-items/work-item-actor';
 
 import { AttentionService } from './attention.service';
 
@@ -84,12 +84,14 @@ export class AttentionController {
   @ApiOkResponse({ schema: openApiResponseSchema(attentionItemResponseSchema) })
   async resolve(
     @CurrentSession() session: VerifiedSession,
+    @Req() httpRequest: AuthenticatedRequest,
     @Param('attentionItemId') attentionItemId: string,
     @Body(zodPipe(resolveAttentionSchema)) body: ResolveAttention,
   ): Promise<AttentionItemResponse> {
     return this.attention.resolve({
       attentionItemId,
       actor: workItemActorOf(session),
+      via: answerPathOf(httpRequest.exocortexCredential),
       request: body,
       correlationId: currentCorrelationId(),
     });

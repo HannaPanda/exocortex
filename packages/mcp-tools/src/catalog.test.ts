@@ -111,8 +111,6 @@ describe('EXOCORTEX_TOOLS', () => {
       'exo_automation_delete',
       // The stored password goes with it (issue #379).
       'exo_calendar_account_disconnect',
-      // Applying a proposal writes pages; each apply is snapshotted first.
-      'exo_changeset_apply',
       // Throwing away one's own draft: nothing a person wrote goes with it.
       'exo_changeset_discard',
       'exo_comment_delete',

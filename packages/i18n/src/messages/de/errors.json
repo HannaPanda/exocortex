@@ -161,7 +161,7 @@
     "attention_note_required": "Hier ist eine Antwort in Worten nötig. Schreib kurz, was du meinst.",
     "attention_target_invalid": "Die Person oder der Auftrag gehört nicht zu diesem Arbeitsbereich.",
     "attention_subject_changed": "Eine der Seiten, um deren Freigabe es geht, hat sich seit dem Lesen geändert. Lies sie neu und frag mit dem aktuellen Stand.",
-    "attention_human_only": "Eine Freigabe erteilt nur ein Mensch selbst, nicht ein Agent oder der Assistent, auch nicht nach einem „ja“ im Chat.",
+    "attention_human_only": "Eine Freigabe erteilt nur ein Mensch selbst: im Browser oder mit einem Freigabe-Knopf in Telegram. Ein Agent, ein Token oder der Assistent kann das nicht, auch nicht nach einem „ja“ im Chat.",
     "attention_changeset_undecided": "Diese Freigabe gilt einem Änderungsvorschlag. Übernimm ihn oder lehne ihn ab, dann ist sie erledigt.",
     "changeset_not_draft": "Dieser Änderungsvorschlag ist schon eingereicht. Änderungen kommen nur in einen Entwurf, und entschieden wird erst nach dem Einreichen.",
     "changeset_closed": "Über alle Änderungen dieses Vorschlags ist schon entschieden.",
@@ -203,7 +203,8 @@
     "transcription_from_run": "Sprachnachrichten schickt nur eine Person, nie die eingebaute KI.",
     "transcription_consent_browser_only": "In Sprachnachrichten willigst du nur selbst ein, angemeldet im Browser, nie mit einem Token oder über einen Agenten.",
     "transcription_terms_changed": "Inzwischen hat sich geändert, wohin der Ton geht. Lies es bitte noch einmal und willige dann ein.",
-    "run_person_only": "Das entscheidet ein Mensch: im Browser oder mit dem eigenen Token über MCP. Die eingebaute KI teilt keine Seiten, lädt niemanden ein, ändert keine Automationen, Grenzen oder Konten und löscht keine Aufträge."
+    "run_person_only": "Das entscheidet ein Mensch: im Browser oder mit dem eigenen Token über MCP. Die eingebaute KI teilt keine Seiten, lädt niemanden ein, ändert keine Automationen, Grenzen oder Konten und löscht keine Aufträge.",
+    "changeset_human_only": "Einen Vorschlag übernimmt oder verwirft nur ein Mensch selbst, angemeldet im Browser. Ein Agent, ein Token oder die eingebaute KI entscheidet ihn nicht."
   },
   "boundary": {
     "pageTitle": "Diese Seite konnte nicht geladen werden",

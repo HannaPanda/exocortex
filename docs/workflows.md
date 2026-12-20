@@ -264,8 +264,10 @@ everybody who may manage work otherwise. The attempt waits on
 `{kind: 'attention_item'}` and holds no worker.
 
 - **Answering** is `POST /api/attention/:id/resolve` (`exo_attention_resolve`),
-  and only a person may: a request that arrived as an agent or the built-in
-  AI is refused with `attention_human_only`. An item cannot be withdrawn.
+  and only a person may, at the browser or with a messenger approval button:
+  a request that arrived as an agent, with a bearer token (issue #425) or as
+  the built-in AI is refused with `attention_human_only`. An item cannot be
+  withdrawn.
 - **Waking**: `AttentionService.onWorkflowAnswer` tells `WorkflowWakeService`
   after the answer is committed, which queues the `resume`. The sweep looks
   at items settled in the last day whose attempt still waits.

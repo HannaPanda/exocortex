@@ -402,6 +402,16 @@ const EXEMPT = [
     reason:
       "Switches a published workflow on or off (issue #160, ADR-075). An enabled workflow starts agents by itself on a schedule or on changes, so whether it may is the owner's decision at the browser and never a tool call; the API refuses it to an agent session and a service token (issue #165, ADR-080), and the state is readable through `exo_workflow_get`.",
   },
+  {
+    route: 'POST /api/changesets/:x/apply',
+    reason:
+      "Applies a proposal (issue #141, ADR-070), which also settles the approval it raised and carries a waiting run on (ADR-119). Like answering any approval (ADR-068 addendum, issue #425) it is a person's at the browser: the API refuses it to a service token, an agent session and a bearer token without one (`changeset_human_only`), because an agent holding the person's token would simply announce no session. Proposing, handing in, reading and withdrawing are tools; a client asked to decide tells the person where to.",
+  },
+  {
+    route: 'POST /api/changesets/:x/reject',
+    reason:
+      'Rejects a proposal (issue #141, ADR-070). The same decision as applying it, so the same line: a person at the browser, refused to a service token, an agent session and a bearer token (`changeset_human_only`, issue #425).',
+  },
 ];
 
 // ---------------------------------------------------------------------------

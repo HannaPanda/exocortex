@@ -157,3 +157,24 @@ changing the status by hand. Ordinary questions are resolved as before, and
 the approval a person answers on its own card (`resolving`) stays
 `resolved`, because that answer is the person's decision. Cancelling is
 unchanged: everything ends `obsolete` with `work_item_cancelled`.
+
+## Addendum (2026-12-20, issue #425): an approval takes the person's presence
+
+The addendum of issue #211 counted a person's own token without an agent
+session as the person, because a script the person wrote looks like that.
+An agent holding the same token looks like that too, and announcing a
+session is its own choice, so the line held only for agents that chose to
+be seen. It now rests on what the request proves instead of what it says:
+`AttentionService.resolve` takes how the answer arrived (`AnswerPath` in
+`apps/api/src/work-items/work-item-actor.ts`), and an approval
+(`isApprovalAttention`) is answered only with a `human` actor and the path
+`browser` (a cookie session, which only our own pages can make a write with)
+or `approval_button` (a one-time messenger button, ADR-137). The controller
+derives `browser` or `credential` from the credential; only
+`ChannelApprovalsService` names `approval_button`, after its own checks.
+Everything else gets `attention_human_only` before anything is written.
+
+Questions are unchanged: a run, an agent and a token answer them as before.
+Deciding a proposal follows the same line (ADR-070 addendum), and so do a
+workflow's approvals (ADR-078). A person's script that used to answer
+approvals asks the person at the browser instead.

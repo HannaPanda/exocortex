@@ -384,6 +384,7 @@ export class EvalSettlementService implements OnModuleInit, OnModuleDestroy {
         await this.changesets.reject({
           changesetId: changeset.id,
           actor,
+          via: 'settlement',
           request: {
             note: 'Eval-Versuch beendet: ein Vorschlag aus einem Eval wird nie übernommen.',
           },

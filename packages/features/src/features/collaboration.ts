@@ -205,8 +205,6 @@ export const COLLABORATION_FEATURES: readonly RegisteredFeature[] = [
       'exo_changeset_discard',
       'exo_changeset_get',
       'exo_changeset_list',
-      'exo_changeset_apply',
-      'exo_changeset_reject',
     ],
     claims: {
       screens: ['/arbeitsbereich/:x/vorschlaege', '/arbeitsbereich/:x/vorschlaege/:x'],

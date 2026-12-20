@@ -215,16 +215,6 @@ const SURFACE_EXEMPT = [
       "Cancelling ends a run and everything in flight in it (issue #161, ADR-076). It belongs with starting: a person's or an admin token's, refused from a run's service token, so the built-in AI can neither start nor stop workflow runs.",
   },
   {
-    tool: 'exo_changeset_apply',
-    reason:
-      "Applies a proposed changeset (issue #141, ADR-070). Deciding a proposal is a person's; the built-in AI would be approving what it or another run proposed, which is the review the proposal mode exists for.",
-  },
-  {
-    tool: 'exo_changeset_reject',
-    reason:
-      'Rejects a proposed changeset. Same reason: a decision on a proposal, and the built-in AI is never the one who decides.',
-  },
-  {
     tool: 'exo_agent_profile_create',
     reason:
       'Creates an agent profile (issue #143, ADR-071). A profile is what holds a run of the built-in AI; a run that could write the rules it runs under would not be held by them, so the API refuses it too.',

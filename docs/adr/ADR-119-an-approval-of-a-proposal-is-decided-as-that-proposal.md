@@ -85,7 +85,8 @@ stale.
   with `runId`, also on `exo_attention_list`), with the same card.
 - `exo_attention_get` and `exo_attention_list` name the proposal, its counts
   and that `exo_changeset_apply` or `exo_changeset_reject` is the way to
-  settle it.
+  settle it. Since issue #425 they say instead that a person decides it at
+  the browser: both tools are gone (ADR-070 addendum).
 - The settled card shows the progress line instead of the account written for
   the run, which is in German and names tool ids.
 - An item that a person could formerly dismiss without deciding now needs a

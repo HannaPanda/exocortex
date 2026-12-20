@@ -161,7 +161,7 @@
     "attention_note_required": "Hier is een antwoord in woorden nodig. Schrijf kort wat je bedoelt.",
     "attention_target_invalid": "De persoon of de taak hoort niet bij deze werkruimte.",
     "attention_subject_changed": "Een van de pagina’s die gedeeld moeten worden, is gewijzigd sinds het lezen. Lees deze opnieuw en probeer het nogmaals met de huidige versie.",
-    "attention_human_only": "Alleen een mens zelf kan goedkeuring geven, niet een agent of de assistent, zelfs niet na een „ja” in de chat.",
+    "attention_human_only": "Een goedkeuring kan alleen door een mens zelf worden gegeven: in de browser of met een goedkeuringsknop in Telegram. Een agent, een token of de assistent kan dat niet, ook niet na een „ja” in de chat.",
     "attention_changeset_undecided": "Deze goedkeuring geldt voor een wijzigingsvoorstel. Accepteer of wijs het af, dan is het afgehandeld.",
     "changeset_not_draft": "Dit wijzigingsvoorstel is al ingediend. Wijzigingen kunnen alleen aan een concept worden toegevoegd, en beslissingen worden pas na het indienen genomen.",
     "changeset_closed": "Over alle wijzigingen in dit voorstel is al beslist.",
@@ -203,7 +203,8 @@
     "transcription_from_run": "Spraakberichten worden alleen door een persoon verzonden, nooit door de ingebouwde AI.",
     "transcription_consent_browser_only": "Toestemming voor spraakberichten geef je alleen zelf, ingelogd in de browser, nooit met een token of via een agent.",
     "transcription_terms_changed": "Inmiddels is veranderd waar de audio naartoe gaat. Lees het alsjeblieft nog eens door en geef dan toestemming.",
-    "run_person_only": "Dit beslist een mens: in de browser of met je eigen token via MCP. De ingebouwde AI deelt geen pagina’s, nodigt niemand uit, wijzigt geen automatiseringen, limieten of accounts en verwijdert geen opdrachten."
+    "run_person_only": "Dit beslist een mens: in de browser of met je eigen token via MCP. De ingebouwde AI deelt geen pagina’s, nodigt niemand uit, wijzigt geen automatiseringen, limieten of accounts en verwijdert geen opdrachten.",
+    "changeset_human_only": "Een voorstel accepteren of verwerpen kan alleen een mens zelf, ingelogd in de browser. Een agent, een token of de ingebouwde AI beslist daar niet over."
   },
   "boundary": {
     "pageTitle": "Deze pagina kon niet worden geladen",

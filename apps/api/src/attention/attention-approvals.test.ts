@@ -4,7 +4,7 @@ import { type WorkspaceAccessService } from '@exocortex/auth';
 import { type PrismaClient, type PrismaTransactionClient } from '@exocortex/database';
 
 import { type RealtimeService } from '../realtime/realtime.service';
-import { type WorkItemActor } from '../work-items/work-item-actor';
+import { type AnswerPath, type WorkItemActor } from '../work-items/work-item-actor';
 import { type WorkItemQuestionsService } from '../work-items/work-item-questions.service';
 import { type WorkItemsService } from '../work-items/work-items.service';
 
@@ -17,8 +17,10 @@ import { isApprovalRow, supersedeChatQuestions } from './attention-sync';
  * the counter-test in `security-lab/suite/telegram.spec.ts`. A run of the
  * built-in AI and an agent with a session are refused with
  * `attention_human_only` after the one read that finds the item, before any
- * write; a question stays answerable by them, and a person (in the browser or
- * with their own token and no agent session) answers both. A typed message in
+ * write, and so is a person's own token since issue #425, because an agent
+ * can hold one and announce no session; a question stays answerable by all
+ * of them, and a person at the browser or pressing a messenger approval
+ * button answers both. A typed message in
  * the chat lets go of an approval instead of settling it.
  */
 
@@ -120,10 +122,11 @@ function service(row: Row): AttentionService {
   );
 }
 
-function answer(row: Row, actor: WorkItemActor) {
+function answer(row: Row, actor: WorkItemActor, via: AnswerPath = 'browser') {
   return service(row).resolve({
     attentionItemId: 'attention_000000000001',
     actor,
+    via,
     request: { optionId: 'yes' },
     correlationId: 'c',
   });
@@ -140,10 +143,19 @@ describe('who may answer an approval (issue #211)', () => {
       }
     });
 
-    it(`lets a person answer ${name}`, async () => {
+    it(`lets a person answer ${name} at the browser or with a messenger button`, async () => {
       // Settled, so the answer stops at the next check, which is past the gate.
-      await expect(answer({ ...row, status: 'RESOLVED' }, person)).rejects.toMatchObject({
-        code: 'attention_item_settled',
+      for (const via of ['browser', 'approval_button'] as const) {
+        await expect(answer({ ...row, status: 'RESOLVED' }, person, via)).rejects.toMatchObject({
+          code: 'attention_item_settled',
+        });
+      }
+    });
+
+    it(`refuses ${name} to a person's own token, which an agent can hold too (issue #425)`, async () => {
+      await expect(answer(row, person, 'credential')).rejects.toMatchObject({
+        code: 'attention_human_only',
+        status: 403,
       });
     });
   }
@@ -156,9 +168,9 @@ describe('who may answer an approval (issue #211)', () => {
 
   it('leaves a question to whoever may answer it, a run included', async () => {
     for (const actor of [run, agent, person]) {
-      await expect(answer({ ...question, status: 'RESOLVED' }, actor)).rejects.toMatchObject({
-        code: 'attention_item_settled',
-      });
+      await expect(
+        answer({ ...question, status: 'RESOLVED' }, actor, 'credential'),
+      ).rejects.toMatchObject({ code: 'attention_item_settled' });
     }
   });
 

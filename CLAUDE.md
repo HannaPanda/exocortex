@@ -778,9 +778,10 @@ describes each of them.
   approval is bound to page revisions (`yjsUpdatedAt`) and an answer after a
   page moved approves nothing. An approval (`isApprovalAttention`: kinds
   `approval` and `budget`, an `action`, a subject, a workflow's) is answered
-  by a person only: a run or an agent session gets `attention_human_only`
-  before anything changes, and a typed chat message only releases it
-  (issue #211).
+  by a person only: a run, an agent session and since issue #425 any bearer
+  token get `attention_human_only` before anything changes; only a cookie
+  session or a messenger approval button (`AnswerPath`) gives one, and a
+  typed chat message only releases it (issue #211).
 - ADR-069: a working state is recorded, not reconstructed from a transcript.
   `WorkItemCheckpoint` rows are never edited and a record carries the previous
   one forward (`recordWorkCheckpoint`, one writer for the API and the worker);
@@ -798,8 +799,9 @@ describes each of them.
   write mode (`direct`, `propose`, `read_only`) is the stricter of
   `ai.writeMode` and the work item's own, signed into the run's service token
   and enforced by route class (`requestClassFor`); an external agent gets it
-  as the `propose` token scope. Deciding is a person's: apply and reject are
-  never on the built-in AI's surface.
+  as the `propose` token scope. Deciding is a person's at the browser:
+  apply and reject are no tools, and the API refuses them to a run, an
+  agent session and a bearer token (`changeset_human_only`, issue #425).
 - ADR-071: an agent profile only ever narrows. It is a row per workspace that
   only an admin writes and a run of the built-in AI never; every limit on it
   is combined with the workspace's and the work item's by taking the
@@ -875,8 +877,8 @@ describes each of them.
   lock; the item's subtree spend replaces it when the node settles.
 - ADR-078: an approval node is an ordinary attention item, raised by the
   worker with `workflowExecutionId` (unique, so a redelivery asks nothing
-  twice) and answered through the ordinary route by a person only: an agent
-  or the built-in AI is refused (`attention_human_only`). The node resumes
+  twice) and answered through the ordinary route by a person only: an agent,
+  a bearer token or the built-in AI is refused (`attention_human_only`). The node resumes
   from the item's row, never from the wake, so a replayed answer moves
   nothing; the API's answer hook and the sweep both wake it. An end node
   ends the run at once and cancels what is still in flight; an ending run

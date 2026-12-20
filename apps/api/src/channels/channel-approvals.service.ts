@@ -120,6 +120,9 @@ export class ChannelApprovalsService {
         // A person, the one whose link this is: the press was theirs, in
         // their own private chat, on a button made for them alone.
         actor: { kind: 'human', userId: button.userId, agentLabel: null },
+        // Said as what it is (issue #425): an approval takes the person's own
+        // presence, and this press is one, checked above. Never a token.
+        via: 'approval_button',
         request: { optionId: button.optionId },
         correlationId: input.correlationId,
       });

@@ -161,7 +161,7 @@
     "attention_note_required": "Une réponse textuelle est requise ici. Écris brièvement ce que tu veux dire.",
     "attention_target_invalid": "La personne ou la tâche n’appartient pas à cet espace de travail.",
     "attention_subject_changed": "L’une des pages concernées par le partage a changé depuis sa lecture. Recharge-la et réessaie avec la version actuelle.",
-    "attention_human_only": "Seul un humain peut donner son approbation lui-même, pas un agent ni l’assistant, même après un « oui » dans le chat.",
+    "attention_human_only": "Seule une personne humaine peut donner une approbation : dans le navigateur ou avec un bouton d’approbation dans Telegram. Un agent, un jeton ou l’assistant ne peut pas le faire, même après un « oui » dans le chat.",
     "attention_changeset_undecided": "Cette approbation concerne une proposition de modification. Accepte-la ou refuse-la pour la traiter.",
     "changeset_not_draft": "Cette proposition de modification a déjà été soumise. Les modifications ne peuvent être apportées qu’à un brouillon, et les décisions ne sont prises qu’après la soumission.",
     "changeset_closed": "Toutes les modifications de cette proposition ont déjà fait l’objet d’une décision.",
@@ -203,7 +203,8 @@
     "transcription_from_run": "Les messages vocaux ne peuvent être envoyés que par une personne, jamais par l’IA intégrée.",
     "transcription_consent_browser_only": "Tu ne peux consentir aux messages vocaux que toi-même, connecté dans le navigateur, jamais avec un jeton ou via un agent.",
     "transcription_terms_changed": "La destination du flux audio a changé entre-temps. Merci de relire les conditions puis de donner ton consentement.",
-    "run_person_only": "C’est un être humain qui décide : dans le navigateur ou avec son propre jeton via MCP. L’IA intégrée ne partage aucune page, n’invite personne, ne modifie ni les automatisations, ni les limites, ni les comptes, et ne supprime aucune tâche."
+    "run_person_only": "C’est un être humain qui décide : dans le navigateur ou avec son propre jeton via MCP. L’IA intégrée ne partage aucune page, n’invite personne, ne modifie ni les automatisations, ni les limites, ni les comptes, et ne supprime aucune tâche.",
+    "changeset_human_only": "Seule une personne humaine peut accepter ou rejeter une suggestion, connectée dans le navigateur. Un agent, un jeton ou l’IA intégrée ne peut pas en décider."
   },
   "boundary": {
     "pageTitle": "Impossible de charger cette page",

@@ -130,3 +130,23 @@ now names the proposal as the way out.
   change whose blocks were untouched; it would be a new decision.
 - Agent profiles (#143) will carry a default mode; they set the same column
   and the same claim, nothing new.
+
+## Addendum (2026-12-20, issue #425): deciding happens at the browser
+
+Applying a proposal settles the approval it raised and carries a waiting run
+on (ADR-119), so it is the same decision as answering an approval, and it
+now has the same line (ADR-068 addendum of this date). `ChangesetsService`
+takes how the decision arrived (`AnswerPath`) and refuses `apply` and
+`reject` with `changeset_human_only` unless a person sends it with a cookie
+session; a run's service token, an agent session and a bearer token without
+one are refused before anything is read. `TokenScopeGuard` refuses the two
+routes to every service token besides (`run_person_only`). The one internal
+decision is eXocortex rejecting what an ended eval attempt proposed
+(`settlement`, ADR-074).
+
+`exo_changeset_apply` and `exo_changeset_reject` are gone from the
+catalogue: every MCP connection announces an agent session, so they could
+never succeed, and a tool that cannot is a promise the catalogue does not
+make. Both routes are in `EXEMPT` of `check-mcp-catalog.mjs` with this
+reason. An agent proposes, hands in, reads and withdraws as before, and
+tells the person where to decide.

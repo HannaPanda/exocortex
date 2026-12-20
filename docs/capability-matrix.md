@@ -20,7 +20,7 @@ counts for nothing here, and the gate goes red until it is rendered or
 deleted. It used to count, which is how a project build history and two
 reorder routes shipped with no way to them in the browser.
 
-395 routes are reachable from at least one client; 219 from all three.
+393 routes are reachable from at least one client; 219 from all three.
 
 | Route | UI | AI | MCP | Tools |
 | --- | :-: | :-: | :-: | --- |
@@ -293,9 +293,7 @@ reorder routes shipped with no way to them in the browser.
 | `POST /api/attention/:x/withdraw` | · | ✓ | ✓ | `exo_attention_withdraw` |
 | `POST /api/auth/oauth2/consent` | ✓ | · | · | — |
 | `POST /api/automations/:x/trigger` | ✓ | · | ✓ | `exo_automation_trigger` |
-| `POST /api/changesets/:x/apply` | · | · | ✓ | `exo_changeset_apply` |
 | `POST /api/changesets/:x/changes` | · | ✓ | ✓ | `exo_changeset_propose` |
-| `POST /api/changesets/:x/reject` | · | · | ✓ | `exo_changeset_reject` |
 | `POST /api/changesets/:x/submit` | · | ✓ | ✓ | `exo_changeset_submit` |
 | `POST /api/comments/:x/resolve` | ✓ | ✓ | ✓ | `exo_comment_resolve` |
 | `POST /api/documents/:x/ai-fills` | ✓ | ✓ | ✓ | `exo_database_ai_fill_start` |
@@ -562,8 +560,6 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 - `exo_calendar_account_connect` — mcp: A calendar password (issue #379, ADR-109) may be handed in by a token, but never through a model: typed into a chat it would sit in the conversation, the run's context and the provider's logs. The tool takes one, so it stays off the built-in AI's surface; listing, syncing and disconnecting are on both.
 - `exo_calendar_account_test` — mcp: A calendar password (issue #379, ADR-109) may be handed in by a token, but never through a model: typed into a chat it would sit in the conversation, the run's context and the provider's logs. The tool takes one, so it stays off the built-in AI's surface; listing, syncing and disconnecting are on both.
 - `exo_calendar_account_update` — mcp: A calendar password (issue #379, ADR-109) may be handed in by a token, but never through a model: typed into a chat it would sit in the conversation, the run's context and the provider's logs. The tool takes one, so it stays off the built-in AI's surface; listing, syncing and disconnecting are on both.
-- `exo_changeset_apply` — mcp: Applies a proposed changeset (issue #141, ADR-070). Deciding a proposal is a person's; the built-in AI would be approving what it or another run proposed, which is the review the proposal mode exists for.
-- `exo_changeset_reject` — mcp: Rejects a proposed changeset. Same reason: a decision on a proposal, and the built-in AI is never the one who decides.
 - `exo_chat_ask` — ai: The compact form of `exo_attention_request` for the chat a run of the built-in AI belongs to (issue #275, ADR-103): same route, same row, but always offered, because a run decides by itself that it has to ask. An external session has no chat of ours to show the choice in or to pause, and asks the same thing through `exo_attention_request`, which lands in the person's inbox.
 - `exo_chat_checklist` — ai: A run of the built-in AI shows its plan in its own chat and ticks it off (issue #275, ADR-104). The call is the record: it reaches no route, and the conversation's read hands each run's newest list back. An external session is no run of ours and has no answer in our chat to put a plan above; it keeps its own plan, and reads a run's checklist through `exo_chat_read`.
 - `exo_chat_compact` — mcp: Summarises a conversation's history on request (issue #287). The built-in AI only ever acts from inside a run of its own conversation, and a conversation with an open run refuses a requested compaction (`ai_conversation_locked`), so the tool could never succeed there. Inside a run the automatic compaction is the one that applies (ADR-032), and it already compacts whenever a smaller prompt would change who can serve the next turn.
@@ -604,4 +600,4 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 
 ---
 
-Counted against 68 documented route exemptions.
+Counted against 70 documented route exemptions.

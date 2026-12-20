@@ -526,6 +526,11 @@ export const API_ERROR_CODES = [
    * deleting a work item or deciding a proposal (issue #425).
    */
   'run_person_only',
+  /**
+   * A proposal was applied or rejected by anything but a person signed in at
+   * the browser: a run, an agent, or a bearer token (issue #425, ADR-070).
+   */
+  'changeset_human_only',
 ] as const;
 
 export const apiErrorCodeSchema = z.enum(API_ERROR_CODES);
@@ -845,4 +850,5 @@ export const API_ERROR_STATUS: Record<ApiErrorCode, number> = {
   transcription_consent_browser_only: 403,
   transcription_terms_changed: 409,
   run_person_only: 403,
+  changeset_human_only: 403,
 };

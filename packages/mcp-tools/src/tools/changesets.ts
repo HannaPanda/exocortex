@@ -4,12 +4,10 @@ import {
   addChangesetChangeResponseSchema,
   attentionItemResponseSchema,
   type ChangesetChange,
-  changesetDecisionResponseSchema,
   type ChangesetDetail,
   changesetListResponseSchema,
   changesetResponseSchema,
   type ChangesetSummary,
-  decideChangesetRequestSchema,
   idSchema,
   listChangesetsQuerySchema,
   proposeChangeSchema,
@@ -26,7 +24,8 @@ import { type AnyToolDefinition, defineTool } from '../tool.js';
  * person as a diff against the page as it was when proposed, and only what
  * that person applies reaches the page. A page that moves in between makes the
  * change stale; it is never applied to a state nobody reviewed. Deciding is a
- * person's, which is why apply and reject are not on the built-in AI's surface.
+ * person's at the browser, which is why apply and reject are no tools at all
+ * (issue #425).
  */
 
 const CHANGE_HELP =
@@ -285,66 +284,10 @@ export const changesetListTool: AnyToolDefinition = defineTool({
   },
 });
 
-function formatDecision(result: z.infer<typeof changesetDecisionResponseSchema>): string {
-  const outcomes = result.outcomes.map(
-    (outcome) =>
-      `- ${outcome.changeId}: ${outcome.outcome}` +
-      (outcome.errorCode === null ? '' : ` (${outcome.errorCode})`),
-  );
-  return `${formatDetail(result.changeset)}\n\nErgebnis:\n${outcomes.join('\n')}`;
-}
-
-// Deciding is a person's (ADR-070). The built-in AI never decides on a
-// proposal, its own included; an external client holds a person's token.
-export const changesetApplyTool: AnyToolDefinition = defineTool({
-  name: 'exo_changeset_apply',
-  description:
-    'Übernimmt Änderungen eines eingereichten Vorschlags in die Seiten, als die Person hinter ' +
-    'diesem Zugang. Ohne changeIds alle offenen. Jede wird mit der Revision geschrieben, auf der ' +
-    'sie vorgeschlagen wurde; hat sich eine Seite seither geändert, wird die Änderung nicht ' +
-    'geschrieben, sondern als veraltet markiert. Vor jeder Übernahme entsteht ein Snapshot. Ist ' +
-    'danach alles entschieden, ist die Freigabe dazu erledigt, und ein Lauf, der darauf wartet, ' +
-    'geht weiter. Nur auf ausdrücklichen Wunsch eines Menschen aufrufen.',
-  inputSchema: z.object({ changesetId: idSchema }).extend(decideChangesetRequestSchema.shape),
-  surfaces: ['mcp'],
-  domain: 'changesets',
-  mutating: true,
-  destructive: true,
-  target: (input) => `changeset:${input.changesetId}`,
-  async execute(client, input) {
-    const { changesetId, ...body } = input;
-    const result = await client.request({
-      method: 'POST',
-      path: `/api/changesets/${changesetId}/apply`,
-      body,
-      responseSchema: changesetDecisionResponseSchema,
-    });
-    return { text: formatDecision(result), data: result };
-  },
-});
-
-export const changesetRejectTool: AnyToolDefinition = defineTool({
-  name: 'exo_changeset_reject',
-  description:
-    'Lehnt Änderungen eines eingereichten Vorschlags ab, ohne changeIds alle offenen; note sagt ' +
-    'warum und geht an den Vorschlagenden zurück. Ist danach alles entschieden, ist die Freigabe ' +
-    'dazu erledigt, und ein Lauf, der darauf wartet, geht weiter.',
-  inputSchema: z.object({ changesetId: idSchema }).extend(decideChangesetRequestSchema.shape),
-  surfaces: ['mcp'],
-  domain: 'changesets',
-  mutating: true,
-  target: (input) => `changeset:${input.changesetId}`,
-  async execute(client, input) {
-    const { changesetId, ...body } = input;
-    const result = await client.request({
-      method: 'POST',
-      path: `/api/changesets/${changesetId}/reject`,
-      body,
-      responseSchema: changesetDecisionResponseSchema,
-    });
-    return { text: formatDecision(result), data: result };
-  },
-});
+// Deciding a proposal is not a tool (issue #425): it is a person's at the
+// browser (ADR-070, ADR-119), refused to a run, an agent session and a bearer
+// token alike (`changeset_human_only`). The tools here propose, hand in, read
+// and withdraw; a client asking for a decision tells the person where to make it.
 
 export const CHANGESET_TOOLS: readonly AnyToolDefinition[] = [
   changesetProposeTool,
@@ -353,6 +296,4 @@ export const CHANGESET_TOOLS: readonly AnyToolDefinition[] = [
   changesetDiscardTool,
   changesetGetTool,
   changesetListTool,
-  changesetApplyTool,
-  changesetRejectTool,
 ];

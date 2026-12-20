@@ -30,7 +30,7 @@ the built-in AI, or an external agent's token, to proposing.
 | `DELETE /api/changesets/:id/changes/:changeId` | propose | take a change out of one's own draft                                            |
 | `POST /api/changesets/:id/submit`              | propose | hand in; `review` (default true on a work item), `context`                      |
 | `DELETE /api/changesets/:id`                   | propose | discard one's own draft                                                         |
-| `POST /api/changesets/:id/apply`               | write   | `changeIds` (default all pending), `note`                                       |
+| `POST /api/changesets/:id/apply`               | write   | `changeIds` (default all pending), `note`; a person at the browser only         |
 | `POST /api/changesets/:id/reject`              | write   | the same, as a rejection                                                        |
 
 A change is one of `block`, `section`, `patch` (the narrow write requests of
@@ -93,8 +93,16 @@ ADR-055 without their revision), `page` (`replace` or `append`) or `create`
   and is not touched by any of this.
 - **Only a person or a writing token loosens a work item's mode**
   (`assertWriteModeChange`, fed by the controller from the credential).
-- **Deciding is not on the built-in AI's surface**, and the parity gate
-  carries that reason. Do not add `ai` to the apply and reject tools.
+- **Deciding is a person's at the browser** (issue #425, ADR-070 addendum).
+  `ChangesetsService.apply` and `reject` take how the decision arrived
+  (`AnswerPath`) and refuse anything but a `human` actor with a cookie
+  session (`changeset_human_only`): a run, an agent session and a bearer
+  token without one alike, because an agent holding the person's token
+  would simply announce no session. `TokenScopeGuard` refuses the routes to
+  every service token as well (`run_person_only`). There are no apply and
+  reject tools; the routes carry that reason in `EXEMPT` of
+  `check-mcp-catalog.mjs`. The one internal decision is the eval
+  settlement rejecting an ended attempt's proposals (`settlement`).
 
 ## Adding a kind of change
 

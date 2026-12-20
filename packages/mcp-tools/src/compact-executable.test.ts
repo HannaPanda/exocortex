@@ -255,8 +255,6 @@ describe('the compact endpoint allowlist', () => {
 
   it('withholds the decisions a person keeps', () => {
     for (const name of [
-      'exo_changeset_apply',
-      'exo_changeset_reject',
       'exo_workflow_run_start',
       'exo_workflow_run_cancel',
       'exo_agent_profile_create',

@@ -65,7 +65,10 @@ and the webhook is a public address anybody can post to. A button that said
    session, an `exo_` token, an agent nor a run's `ai-tools` token reaches it.
    The request names a stored press and nothing else. A run that wants to give
    the approval has `exo_attention_resolve` and gets `attention_human_only`,
-   as before.
+   as before. Since issue #425 an approval takes the person's own presence,
+   and `ChannelApprovalsService` says which: it calls `resolve` with the path
+   `approval_button`, the only caller that may, after the checks above. A
+   bearer token, the person's own included, is refused.
 
 5. **Every refusal sounds the same.** The chat hears "Dieser Knopf ist nicht
    mehr gültig." for an unknown, used, expired or foreign button, a link that

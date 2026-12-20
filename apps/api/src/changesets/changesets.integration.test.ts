@@ -436,6 +436,7 @@ describe('deciding', () => {
     const decided = await service.apply({
       changesetId: id,
       actor: human(ownerId),
+      via: 'browser',
       request: { changeIds: [firstId] },
       correlationId,
     });
@@ -455,6 +456,7 @@ describe('deciding', () => {
     const rest = await service.apply({
       changesetId: id,
       actor: human(ownerId),
+      via: 'browser',
       request: {},
       correlationId,
     });
@@ -467,7 +469,13 @@ describe('deciding', () => {
     });
     expect(item.status).toBe('RESOLVED');
     await expect(
-      service.apply({ changesetId: id, actor: human(ownerId), request: {}, correlationId }),
+      service.apply({
+        changesetId: id,
+        actor: human(ownerId),
+        via: 'browser',
+        request: {},
+        correlationId,
+      }),
     ).rejects.toMatchObject({ code: 'changeset_closed' });
   });
 
@@ -510,6 +518,7 @@ describe('deciding', () => {
     const decided = await service.apply({
       changesetId: created.changeset.id,
       actor: human(ownerId),
+      via: 'browser',
       request: {},
       correlationId,
     });
@@ -533,6 +542,7 @@ describe('deciding', () => {
       service.reject({
         changesetId: created.changeset.id,
         actor: human(ownerId),
+        via: 'browser',
         request: {},
         correlationId,
       }),
@@ -546,12 +556,61 @@ describe('deciding', () => {
     const rejected = await service.reject({
       changesetId: created.changeset.id,
       actor: human(ownerId),
+      via: 'browser',
       request: { note: 'Passt nicht hierher' },
       correlationId,
     });
     expect(rejected.changeset.status).toBe('rejected');
     expect(rejected.changeset.changes[0]?.decisionNote).toBe('Passt nicht hierher');
     expect(await prisma.document.count({ where: { workspaceId, title: 'Idee' } })).toBe(0);
+  });
+
+  it('is decided by a person at the browser only, never a run, an agent or a token (issue #425)', async () => {
+    const created = await service.create({
+      workspaceId,
+      actor: human(memberId),
+      request: {
+        title: 'Neue Seite',
+        change: { kind: 'create', title: 'Entscheid', markdown: 'x' },
+      },
+      correlationId,
+    });
+    await service.submit({
+      changesetId: created.changeset.id,
+      actor: human(memberId),
+      request: {},
+      correlationId,
+    });
+    const run: WorkItemActor = {
+      kind: 'assistant',
+      userId: ownerId,
+      agentLabel: null,
+      runId: 'run_0000000000000001',
+    };
+    const agent: WorkItemActor = { kind: 'agent', userId: ownerId, agentLabel: 'claude-code' };
+    for (const [actor, via] of [
+      [run, 'credential'],
+      [agent, 'credential'],
+      [human(ownerId), 'credential'],
+      [run, 'browser'],
+      [agent, 'browser'],
+    ] as const) {
+      for (const decide of [service.apply.bind(service), service.reject.bind(service)]) {
+        await expect(
+          decide({ changesetId: created.changeset.id, actor, via, request: {}, correlationId }),
+        ).rejects.toMatchObject({ code: 'changeset_human_only', status: 403 });
+      }
+    }
+    const pending = await service.get({ changesetId: created.changeset.id, userId: ownerId });
+    expect(pending.changeset.status).toBe('ready');
+    const rejected = await service.reject({
+      changesetId: created.changeset.id,
+      actor: human(ownerId),
+      via: 'browser',
+      request: {},
+      correlationId,
+    });
+    expect(rejected.changeset.status).toBe('rejected');
   });
 
   it('never applies an eval attempt’s proposal and raises nothing for it (issue #146)', async () => {
@@ -587,6 +646,7 @@ describe('deciding', () => {
       service.apply({
         changesetId: created.changeset.id,
         actor: human(ownerId),
+        via: 'browser',
         request: {},
         correlationId,
       }),
@@ -613,6 +673,7 @@ describe('deciding', () => {
     const decided = await service.apply({
       changesetId: created.changeset.id,
       actor: human(ownerId),
+      via: 'browser',
       request: {},
       correlationId,
     });
@@ -669,6 +730,7 @@ describe('review on a work item', () => {
     await service.reject({
       changesetId: created.changeset.id,
       actor: human(ownerId),
+      via: 'browser',
       request: { note: 'Noch nicht' },
       correlationId,
     });
@@ -756,6 +818,7 @@ describe('deciding from the approval card (issue #398)', () => {
       attention.resolve({
         attentionItemId,
         actor: human(ownerId),
+        via: 'browser',
         request: { note: 'Passt' },
         correlationId,
       }),
@@ -765,6 +828,7 @@ describe('deciding from the approval card (issue #398)', () => {
     await service.apply({
       changesetId: changeset.id,
       actor: human(ownerId),
+      via: 'browser',
       request: { changeIds: [firstId] },
       correlationId,
     });
@@ -781,6 +845,7 @@ describe('deciding from the approval card (issue #398)', () => {
     const rest = await service.reject({
       changesetId: changeset.id,
       actor: human(ownerId),
+      via: 'browser',
       request: { note: 'Der zweite nicht' },
       correlationId,
     });
@@ -806,7 +871,13 @@ describe('deciding from the approval card (issue #398)', () => {
     ).rejects.toMatchObject({ code: 'not_found' });
     for (const decide of [service.apply.bind(service), service.reject.bind(service)]) {
       await expect(
-        decide({ changesetId: changeset.id, actor: human(memberId), request: {}, correlationId }),
+        decide({
+          changesetId: changeset.id,
+          actor: human(memberId),
+          via: 'browser',
+          request: {},
+          correlationId,
+        }),
       ).rejects.toMatchObject({ code: 'not_found' });
     }
     const theirs = await service.list({
@@ -843,6 +914,7 @@ describe('deciding from the approval card (issue #398)', () => {
     await service.apply({
       changesetId: changeset.id,
       actor: human(ownerId),
+      via: 'browser',
       request: {},
       correlationId,
     });
@@ -866,6 +938,7 @@ describe('deciding from the approval card (issue #398)', () => {
     await service.apply({
       changesetId: changeset.id,
       actor: human(ownerId),
+      via: 'browser',
       request: { changeIds: [changeset.changes[0]!.id] },
       correlationId,
     });
@@ -875,6 +948,7 @@ describe('deciding from the approval card (issue #398)', () => {
     await service.reject({
       changesetId: changeset.id,
       actor: human(ownerId),
+      via: 'browser',
       request: { note: 'Der zweite bleibt, wie er ist.' },
       correlationId,
     });
@@ -898,6 +972,7 @@ describe('deciding from the approval card (issue #398)', () => {
     await service.apply({
       changesetId: first.changeset.id,
       actor: human(ownerId),
+      via: 'browser',
       request: {},
       correlationId,
     });
@@ -906,6 +981,7 @@ describe('deciding from the approval card (issue #398)', () => {
     await service.reject({
       changesetId: second.changeset.id,
       actor: human(ownerId),
+      via: 'browser',
       request: {},
       correlationId,
     });
@@ -929,6 +1005,7 @@ describe('deciding from the approval card (issue #398)', () => {
     await service.apply({
       changesetId: changeset.id,
       actor: human(ownerId),
+      via: 'browser',
       request: {},
       correlationId,
     });
@@ -950,6 +1027,7 @@ describe('deciding from the approval card (issue #398)', () => {
     await service.apply({
       changesetId: changeset.id,
       actor: human(ownerId),
+      via: 'browser',
       request: {},
       correlationId,
     });

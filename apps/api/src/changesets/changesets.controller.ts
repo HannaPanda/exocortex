@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Param, Post, Query } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Post, Query, Req } from '@nestjs/common';
 import { ApiBody, ApiCreatedResponse, ApiOkResponse, ApiQuery, ApiTags } from '@nestjs/swagger';
 
 import { type VerifiedSession } from '@exocortex/auth';
@@ -23,10 +23,10 @@ import {
   submitChangesetRequestSchema,
 } from '@exocortex/contracts';
 
-import { CurrentSession } from '../auth/session.guard';
+import { type AuthenticatedRequest, CurrentSession } from '../auth/session.guard';
 import { currentCorrelationId } from '../common/correlation';
 import { openApiResponseSchema, openApiSchema, zodPipe } from '../common/zod';
-import { workItemActorOf } from '../work-items/work-item-actor';
+import { answerPathOf, workItemActorOf } from '../work-items/work-item-actor';
 
 import { ChangesetsService } from './changesets.service';
 
@@ -146,12 +146,14 @@ export class ChangesetsController {
   @ApiOkResponse({ schema: openApiResponseSchema(changesetDecisionResponseSchema) })
   async apply(
     @CurrentSession() session: VerifiedSession,
+    @Req() httpRequest: AuthenticatedRequest,
     @Param('changesetId') changesetId: string,
     @Body(zodPipe(decideChangesetRequestSchema)) body: DecideChangesetRequest,
   ): Promise<ChangesetDecisionResponse> {
     return this.changesets.apply({
       changesetId,
       actor: workItemActorOf(session),
+      via: answerPathOf(httpRequest.exocortexCredential),
       request: body,
       correlationId: currentCorrelationId(),
     });
@@ -162,12 +164,14 @@ export class ChangesetsController {
   @ApiOkResponse({ schema: openApiResponseSchema(changesetDecisionResponseSchema) })
   async reject(
     @CurrentSession() session: VerifiedSession,
+    @Req() httpRequest: AuthenticatedRequest,
     @Param('changesetId') changesetId: string,
     @Body(zodPipe(decideChangesetRequestSchema)) body: DecideChangesetRequest,
   ): Promise<ChangesetDecisionResponse> {
     return this.changesets.reject({
       changesetId,
       actor: workItemActorOf(session),
+      via: answerPathOf(httpRequest.exocortexCredential),
       request: body,
       correlationId: currentCorrelationId(),
     });

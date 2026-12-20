@@ -230,6 +230,7 @@ describe('AttentionService', () => {
     const resolved = await attention.resolve({
       attentionItemId: open[0]!.id,
       actor: human(ownerId),
+      via: 'browser',
       request: { optionId: 'accept' },
       correlationId,
     });
@@ -253,6 +254,7 @@ describe('AttentionService', () => {
     await attention.resolve({
       attentionItemId: review!.id,
       actor: human(ownerId),
+      via: 'browser',
       request: { optionId: 'return', note: 'Quellen fehlen' },
       correlationId,
     });
@@ -332,6 +334,7 @@ describe('AttentionService', () => {
       attention.resolve({
         attentionItemId: asked.attentionItem.id,
         actor: human(ownerId),
+        via: 'browser',
         request: { optionId: 'elsewhere' },
         correlationId,
       }),
@@ -340,6 +343,7 @@ describe('AttentionService', () => {
     await attention.resolve({
       attentionItemId: asked.attentionItem.id,
       actor: human(ownerId),
+      via: 'browser',
       request: { optionId: 'workspace', note: 'Nur für diesen Bereich' },
       correlationId,
     });
@@ -355,6 +359,7 @@ describe('AttentionService', () => {
       attention.resolve({
         attentionItemId: asked.attentionItem.id,
         actor: human(ownerId),
+        via: 'browser',
         request: { optionId: 'global' },
         correlationId,
       }),
@@ -371,6 +376,7 @@ describe('AttentionService', () => {
       attention.resolve({
         attentionItemId: asked!.id,
         actor: human(ownerId),
+        via: 'browser',
         request: { optionId: 'answer' },
         correlationId,
       }),
@@ -379,6 +385,7 @@ describe('AttentionService', () => {
     await attention.resolve({
       attentionItemId: asked!.id,
       actor: human(ownerId),
+      via: 'browser',
       request: { optionId: 'answer', note: 'Das letzte Quartal' },
       correlationId,
     });
@@ -447,6 +454,7 @@ describe('AttentionService', () => {
     const resolved = await attention.resolve({
       attentionItemId: raisedId!,
       actor: human(ownerId),
+      via: 'browser',
       request: { optionId: 'retry' },
       correlationId,
     });
@@ -586,6 +594,7 @@ describe('AttentionService workflow approvals', () => {
         attention.resolve({
           attentionItemId: item.id,
           actor,
+          via: 'browser',
           request: { optionId: 'approve' },
           correlationId,
         }),
@@ -595,6 +604,7 @@ describe('AttentionService workflow approvals', () => {
       attention.resolve({
         attentionItemId: item.id,
         actor: human(guestId),
+        via: 'browser',
         request: { optionId: 'approve' },
         correlationId,
       }),
@@ -612,6 +622,7 @@ describe('AttentionService workflow approvals', () => {
     const resolved = await attention.resolve({
       attentionItemId: item.id,
       actor: human(ownerId),
+      via: 'browser',
       request: { optionId: 'reject', note: 'Noch nicht' },
       correlationId,
     });
@@ -626,6 +637,7 @@ describe('AttentionService workflow approvals', () => {
       attention.resolve({
         attentionItemId: item.id,
         actor: human(ownerId),
+        via: 'browser',
         request: { optionId: 'approve' },
         correlationId,
       }),
@@ -638,6 +650,7 @@ describe('AttentionService workflow approvals', () => {
     const resolved = await attention.resolve({
       attentionItemId: item.id,
       actor: human(guestId),
+      via: 'browser',
       request: { optionId: 'approve' },
       correlationId,
     });
@@ -710,6 +723,7 @@ describe('AttentionService checkpoints', () => {
     await attention.resolve({
       attentionItemId: blocking.attentionItem.id,
       actor: human(ownerId),
+      via: 'browser',
       request: { note: 'In den Eingang' },
       correlationId,
     });
@@ -771,6 +785,7 @@ describe('AttentionService checkpoints', () => {
     const answered = await attention.resolve({
       attentionItemId: asked.attentionItem.id,
       actor: human(ownerId),
+      via: 'browser',
       request: { optionId: 'yes' },
       correlationId,
     });
@@ -906,6 +921,7 @@ describe('AttentionService resume', () => {
     const answered = await attention.resolve({
       attentionItemId: asked.attentionItem.id,
       actor: human(ownerId),
+      via: 'browser',
       request: { optionId: 'long', note: 'Mit Beispielen' },
       correlationId,
     });
@@ -944,6 +960,7 @@ describe('AttentionService resume', () => {
     await attention.resolve({
       attentionItemId: first.attentionItem.id,
       actor: human(ownerId),
+      via: 'browser',
       request: { note: 'Einsteiger' },
       correlationId,
     });
@@ -952,6 +969,7 @@ describe('AttentionService resume', () => {
     await attention.resolve({
       attentionItemId: second.attentionItem.id,
       actor: human(ownerId),
+      via: 'browser',
       request: { note: 'Freundlich' },
       correlationId,
     });
@@ -995,6 +1013,7 @@ describe('AttentionService resume', () => {
     await attention.resolve({
       attentionItemId: asked.attentionItem.id,
       actor: human(ownerId),
+      via: 'browser',
       request: { optionId: 'yes' },
       correlationId,
     });
@@ -1023,6 +1042,7 @@ describe('AttentionService resume', () => {
     const answered = await attention.resolve({
       attentionItemId: asked.attentionItem.id,
       actor: human(ownerId),
+      via: 'browser',
       request: { note: 'Ja' },
       correlationId,
     });
@@ -1046,6 +1066,7 @@ describe('AttentionService resume', () => {
     await attention.resolve({
       attentionItemId: asked.attentionItem.id,
       actor: human(ownerId),
+      via: 'browser',
       request: { optionId: 'return', note: 'Fazit fehlt' },
       correlationId,
     });
@@ -1072,6 +1093,7 @@ describe('AttentionService resume', () => {
     await attention.resolve({
       attentionItemId: asked.attentionItem.id,
       actor: human(ownerId),
+      via: 'browser',
       request: { note: 'Antwort' },
       correlationId,
     });
@@ -1148,6 +1170,7 @@ describe('AttentionService chat questions (issue #275)', () => {
     const answered = await attention.resolve({
       attentionItemId: asked.attentionItem.id,
       actor: human(ownerId),
+      via: 'browser',
       request: { optionId: '2', note: 'Mit Beispielen' },
       correlationId,
     });
@@ -1164,6 +1187,7 @@ describe('AttentionService chat questions (issue #275)', () => {
     await attention.resolve({
       attentionItemId: asked.attentionItem.id,
       actor: human(ownerId),
+      via: 'browser',
       request: { note: 'Mittel, bitte' },
       correlationId,
     });
@@ -1178,6 +1202,7 @@ describe('AttentionService chat questions (issue #275)', () => {
       attention.resolve({
         attentionItemId: review!.id,
         actor: human(ownerId),
+        via: 'browser',
         request: { note: 'Nur Worte' },
         correlationId,
       }),
@@ -1191,6 +1216,7 @@ describe('AttentionService chat questions (issue #275)', () => {
     await attention.resolve({
       attentionItemId: first.attentionItem.id,
       actor: human(ownerId),
+      via: 'browser',
       request: { optionId: '1' },
       correlationId,
     });
@@ -1198,6 +1224,7 @@ describe('AttentionService chat questions (issue #275)', () => {
     await attention.resolve({
       attentionItemId: second.attentionItem.id,
       actor: human(ownerId),
+      via: 'browser',
       request: { optionId: '2' },
       correlationId,
     });
@@ -1240,6 +1267,7 @@ describe('AttentionService chat questions (issue #275)', () => {
         attention.resolve({
           attentionItemId: asked.attentionItem.id,
           actor,
+          via: 'browser',
           request: { optionId: 'yes' },
           correlationId,
         }),
@@ -1251,6 +1279,7 @@ describe('AttentionService chat questions (issue #275)', () => {
     const given = await attention.resolve({
       attentionItemId: asked.attentionItem.id,
       actor: human(ownerId),
+      via: 'browser',
       request: { optionId: 'yes' },
       correlationId,
     });
@@ -1265,6 +1294,7 @@ describe('AttentionService chat questions (issue #275)', () => {
     const answered = await attention.resolve({
       attentionItemId: asked.attentionItem.id,
       actor: assistant(chat.runId),
+      via: 'browser',
       request: { optionId: '1' },
       correlationId,
     });
@@ -1350,6 +1380,7 @@ describe('AttentionService keeps a chat’s questions with the person chatting',
         attention.resolve({
           attentionItemId: id,
           actor: human(userId),
+          via: 'browser',
           request: { optionId: '1' },
           correlationId,
         }),
@@ -1404,6 +1435,7 @@ describe('AttentionService keeps a chat’s questions with the person chatting',
     await attention.resolve({
       attentionItemId: asked.attentionItem.id,
       actor: human(colleagueId),
+      via: 'browser',
       request: { optionId: '2' },
       correlationId,
     });
@@ -1432,6 +1464,7 @@ describe('AttentionService keeps a chat’s questions with the person chatting',
         attention.resolve({
           attentionItemId: legacy.id,
           actor: human(userId),
+          via: 'browser',
           request: { optionId: '1' },
           correlationId,
         }),
@@ -1450,6 +1483,7 @@ describe('AttentionService keeps a chat’s questions with the person chatting',
     await attention.resolve({
       attentionItemId: legacy.id,
       actor: human(colleagueId),
+      via: 'browser',
       request: { optionId: '1' },
       correlationId,
     });
@@ -1584,6 +1618,7 @@ describe('AttentionService questions a run may ask', () => {
       attention.resolve({
         attentionItemId: asked.attentionItem.id,
         actor: runActor,
+        via: 'browser',
         request: { optionId: 'short' },
         correlationId,
       }),

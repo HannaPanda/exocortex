@@ -106,6 +106,9 @@ describe('ChannelApprovalsService', () => {
     expect(w.resolve).toHaveBeenCalledWith({
       attentionItemId: 'att_1',
       actor: { kind: 'human', userId: 'user_1', agentLabel: null },
+      // Named as the button it is (issue #425): an approval takes the browser
+      // or this one-time press, never a token.
+      via: 'approval_button',
       request: { optionId: 'yes' },
       correlationId: 'c',
     });

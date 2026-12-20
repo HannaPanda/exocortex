@@ -25,7 +25,7 @@ import { AppError } from '../common/app-error';
 import { confinedMembershipWhere } from '../common/correlation';
 import { PRISMA } from '../platform/platform.module';
 import { RealtimeService } from '../realtime/realtime.service';
-import { type WorkItemActor } from '../work-items/work-item-actor';
+import { type AnswerPath, type WorkItemActor } from '../work-items/work-item-actor';
 import { PARTICIPANT_TO_PRISMA, PRIORITY_TO_PRISMA } from '../work-items/work-item-mapper';
 import { WorkItemQuestionsService } from '../work-items/work-item-questions.service';
 import { assertRunMayAsk, assertRunMaySettle } from '../work-items/work-item-run-scope';
@@ -296,12 +296,14 @@ export class AttentionService {
   async resolve(input: {
     attentionItemId: string;
     actor: WorkItemActor;
+    /** How the answer arrived (issue #425); an approval takes a person's own presence. */
+    via: AnswerPath;
     request: ResolveAttention;
     correlationId: string;
   }): Promise<AttentionItemResponse> {
     const { actor, request } = input;
     const row = await this.loadReadable(input.attentionItemId, actor.userId);
-    await this.assertMayAnswer(row, actor);
+    await this.assertMayAnswer(row, actor, input.via);
     if (row.status !== 'OPEN') {
       throw new AppError('attention_item_settled', 'The item is already settled');
     }
@@ -661,15 +663,27 @@ export class AttentionService {
     return row;
   }
 
-  private async assertMayAnswer(row: AttentionRow, actor: WorkItemActor): Promise<void> {
+  private async assertMayAnswer(
+    row: AttentionRow,
+    actor: WorkItemActor,
+    via: AnswerPath,
+  ): Promise<void> {
     // An approval is a person's decision (issue #163 for a workflow's, issue
     // #211 for every other): an agent or a run of the built-in AI answering
     // it would make the gate a formality, whoever's account it acts for and
     // whatever the person typed in a chat. The account is the same; how the
-    // request arrived is not. Refused before anything is read further or
+    // request arrived is not. Since issue #425 that means the person's own
+    // presence: a cookie session at the browser, or a messenger approval
+    // button made for them alone (ADR-137). A bearer token is refused even
+    // without an agent session, because an agent holding the person's token
+    // would simply announce none. Refused before anything is read further or
     // changed, settled items and stale subjects included.
-    if (actor.kind !== 'human' && isApprovalRow(row)) {
-      throw new AppError('attention_human_only', 'Only a person can answer an approval');
+    const present = via === 'browser' || via === 'approval_button';
+    if (isApprovalRow(row) && (actor.kind !== 'human' || !present)) {
+      throw new AppError(
+        'attention_human_only',
+        'Only a person answers an approval, at the browser or with a messenger approval button',
+      );
     }
     // A chat's item is its recipient's to answer, and nobody stands in for
     // them, whatever their role (issue #420). Whoever gets this far may read
