@@ -1094,10 +1094,9 @@ command a skill injects (`PreSkillShellCommand`). It refuses:
   `/usr`, the home directory, the repository, `scripts/`) or another
   protected path, because the container could then write it. The same
   directories read-only stay allowed, as `sudo ls /etc` does, since reading
-  the repository into a container is ordinary work. The check reads the
-  words of the call that starts the container and the sources of its
-  mounts. Unlike the script a sudo command takes on stdin, what then runs
-  inside the container is not read;
+  the repository into a container is ordinary work. For a container the
+  check covers the words of the call that starts it and the sources of its
+  mounts;
 - the habits of #419: `pkill`, `killall`, `kill` with a PID found by pattern,
   `… | xargs kill`, `fuser -k`, `kill` to 0, 1 or a process group; a
   `while`/`until` loop with `sleep` that does not run under `timeout`;

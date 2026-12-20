@@ -12,8 +12,7 @@
  * Podman get a check of their own: the main session may start one, a
  * subagent may not, and no session may start a container whose command line
  * names the gate. What is checked is the words of the `run`, `create` or
- * `compose run` call and the sources of its mounts; what the container then
- * runs inside is not read, unlike the script a sudo command takes on stdin.
+ * `compose run` call and the sources of its mounts.
  * A mount names the gate when its source is a gate path; a writable mount
  * also when its source lies above one (`/`, `/etc`, `/usr`, the home
  * directory, the repository) or touches another protected path, because the
