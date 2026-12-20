@@ -1084,17 +1084,20 @@ command a skill injects (`PreSkillShellCommand`). It refuses:
   calls sudo itself. A subagent gets no root at all: Claude Code puts an
   `agent_id` on the hook's input inside a subagent and never in the main
   session, and the refusal tells the subagent to hand root work back.
-  Docker and Podman follow the same rule, because a container with host
+  Docker and Podman get a check of their own, because a container with host
   rights is root by another door: the main session may start one
   (`--privileged`, `--cap-add`, `--device`, `--pid`/`--userns`/`--ipc=host`,
   `--security-opt …unconfined`, the Docker socket mounted), a subagent may
   not. No session may start a container (`run`, `create`, `compose run`)
   where an argument or a mount names one of those gate paths, read-only
-  included, as for sudo, or that mounts writable a directory above one
-  (`/`, `/etc`, `/usr`, the home directory, the repository, `scripts/`) or
-  another protected path, because the container could then write it. The
-  same directories read-only stay allowed, as `sudo ls /etc` does, since
-  reading the repository into a container is ordinary work;
+  included, or that mounts writable a directory above one (`/`, `/etc`,
+  `/usr`, the home directory, the repository, `scripts/`) or another
+  protected path, because the container could then write it. The same
+  directories read-only stay allowed, as `sudo ls /etc` does, since reading
+  the repository into a container is ordinary work. The check reads the
+  words of the call that starts the container and the sources of its
+  mounts. Unlike the script a sudo command takes on stdin, what then runs
+  inside the container is not read;
 - the habits of #419: `pkill`, `killall`, `kill` with a PID found by pattern,
   `… | xargs kill`, `fuser -k`, `kill` to 0, 1 or a process group; a
   `while`/`until` loop with `sleep` that does not run under `timeout`;

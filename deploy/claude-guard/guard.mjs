@@ -15,7 +15,8 @@
  *   * Root where it touches the gate: the main session may use `sudo` and
  *     its relatives for server work, except for a command that names the
  *     gate or this guard; a subagent gets no root at all. Containers with
- *     host rights follow the same rule.
+ *     host rights get a check of their own: of the words and mount sources
+ *     of the call that starts them, not of what runs inside.
  *   * The habits of #419: ending processes by pattern, waiting without a time
  *     limit, recursive deletion of a path held in a variable or of a
  *     top-level directory.

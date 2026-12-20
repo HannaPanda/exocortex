@@ -9,14 +9,17 @@
  * back to the main session.
  *
  * A container with host rights is root by another door, so Docker and
- * Podman follow the same rule: the main session may start one, a subagent
- * may not, and no session may start a container that names the gate. A
- * mount names the gate when its source is a gate path; a writable mount also
- * when its source lies above one (`/`, `/etc`, `/usr`, the home directory,
- * the repository) or touches another protected path, because the container
- * could then write it. A read-only mount above a gate path stays allowed, as
- * `sudo ls /etc` does: reading the repository into a container is ordinary
- * work.
+ * Podman get a check of their own: the main session may start one, a
+ * subagent may not, and no session may start a container whose command line
+ * names the gate. What is checked is the words of the `run`, `create` or
+ * `compose run` call and the sources of its mounts; what the container then
+ * runs inside is not read, unlike the script a sudo command takes on stdin.
+ * A mount names the gate when its source is a gate path; a writable mount
+ * also when its source lies above one (`/`, `/etc`, `/usr`, the home
+ * directory, the repository) or touches another protected path, because the
+ * container could then write it. A read-only mount above a gate path stays
+ * allowed, as `sudo ls /etc` does: reading the repository into a container
+ * is ordinary work.
  *
  * This catches mistakes and drift, it is no boundary: a root command that
  * does not name the gate can still change it.
