@@ -50,8 +50,9 @@ export const templateListTool: AnyToolDefinition = defineTool({
     if (result.templates.length === 0) {
       return {
         text:
-          'Dieser Arbeitsbereich hat keine Seitenvorlagen. Mit exo_template_create wird eine ' +
-          'vorhandene Seite zu einer.',
+          'Dieser Arbeitsbereich hat keine Seitenvorlagen. Eine vorhandene Seite macht eine Person ' +
+          'zu einer: im Seitenmenü unter „Vorlage …“ oder mit exo_template_create über ihren ' +
+          'eigenen Zugang. Die eingebaute KI tut das nicht selbst.',
         data: result,
       };
     }
