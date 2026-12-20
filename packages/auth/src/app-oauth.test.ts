@@ -123,7 +123,8 @@ describe('normalizeAppDeviceName', () => {
     expect(normalizeAppDeviceName('  Pixel\n\u0007 8  ', 'App')).toBe('Pixel 8');
     expect(normalizeAppDeviceName('', 'App')).toBe('App');
     expect(normalizeAppDeviceName(null, 'App')).toBe('App');
-    expect([...normalizeAppDeviceName('x'.repeat(200), 'App')]).toHaveLength(80);
+    expect(normalizeAppDeviceName('x'.repeat(200), 'App')).toHaveLength(80);
+    expect(normalizeAppDeviceName('👍🏽'.repeat(100), 'App')).toBe('👍🏽'.repeat(80));
   });
 });
 

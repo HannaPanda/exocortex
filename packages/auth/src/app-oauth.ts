@@ -141,14 +141,17 @@ export function pkceVerifierMatches(verifier: string, challenge: string): boolea
  */
 export function normalizeAppDeviceName(raw: string | null | undefined, fallback: string): string {
   if (typeof raw !== 'string') return fallback;
-  const cleaned = [...raw]
-    .map((char) => (isControlCharacter(char) ? ' ' : char))
+  const cleaned = Array.from(raw, (char) => (isControlCharacter(char) ? ' ' : char))
     .join('')
     .replace(/\s+/g, ' ')
     .trim();
   if (cleaned.length === 0) return fallback;
-  return [...cleaned].slice(0, APP_DEVICE_NAME_MAX_LENGTH).join('');
+  // Cut by what a reader sees as one character, so an emoji is never halved.
+  const graphemes = Array.from(GRAPHEMES.segment(cleaned), (part) => part.segment);
+  return graphemes.slice(0, APP_DEVICE_NAME_MAX_LENGTH).join('').trim();
 }
+
+const GRAPHEMES = new Intl.Segmenter('en', { granularity: 'grapheme' });
 
 /** C0 and C1 control characters, which have no business in a name on a screen. */
 function isControlCharacter(char: string): boolean {

@@ -4,7 +4,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
 
-import { type AppAuthorizeRequest } from '@exocortex/contracts';
+import { type AppAuthorizationPreview, type AppAuthorizeRequest } from '@exocortex/contracts';
 import { Alert, AlertDescription, Button, buttonVariants, Card, CardContent } from '@exocortex/ui';
 
 import {
@@ -26,7 +26,7 @@ const REQUEST_KEYS = [
 ] as const satisfies readonly (keyof AppAuthorizeRequest)[];
 
 /** Where the sign-in form sends a person back to once they are signed in. */
-export const APP_CONSENT_PATH = '/app-verbinden';
+const APP_CONSENT_PATH = '/app-verbinden';
 
 function requestOf(params: URLSearchParams): AppAuthorizeRequest {
   const request: AppAuthorizeRequest = {};
@@ -45,6 +45,71 @@ function requestOf(params: URLSearchParams): AppAuthorizeRequest {
  */
 export function AppConsentForm() {
   const t = useTranslations('auth.appConsent');
+  const consent = useAppConsent();
+  const { data, leaving } = consent;
+
+  return (
+    <Card>
+      <CardContent className="flex flex-col gap-4 pt-6">
+        <div className="flex flex-col gap-1.5">
+          <h1 className="exocortex-page-title">{t('title')}</h1>
+          <p className="text-sm text-muted-foreground">
+            {consent.checking
+              ? t('checking')
+              : consent.clientName === null
+                ? null
+                : t('request', { client: consent.clientName })}
+          </p>
+        </div>
+
+        {consent.problemKey !== null ? (
+          <Alert variant="destructive" data-testid="app-consent-error">
+            <AlertDescription>{t(consent.problemKey)}</AlertDescription>
+          </Alert>
+        ) : null}
+
+        {consent.appAddress !== null ? (
+          <>
+            <Alert data-testid="app-consent-done">
+              <AlertDescription>{t('done')}</AlertDescription>
+            </Alert>
+            <a
+              href={consent.appAddress}
+              className={buttonVariants()}
+              data-testid="app-consent-open"
+            >
+              {t('openApp')}
+            </a>
+          </>
+        ) : null}
+
+        {consent.ready && leaving === null ? (
+          <ConsentDetails deviceName={data?.deviceName ?? null} />
+        ) : null}
+
+        {leaving === 'accept' ? null : <ConsentActions consent={consent} />}
+      </CardContent>
+    </Card>
+  );
+}
+
+interface AppConsent {
+  data: AppAuthorizationPreview | undefined;
+  checking: boolean;
+  clientName: string | null;
+  ready: boolean;
+  problemKey: ProblemKey | null;
+  leaving: 'accept' | 'deny' | null;
+  pending: boolean;
+  canDeny: boolean;
+  /** The app's address with the code, kept for the link: see `accept`. */
+  appAddress: string | null;
+  accept: () => void;
+  deny: () => void;
+}
+
+/** The request in the address, what the API says about it, and the two answers. */
+function useAppConsent(): AppConsent {
   const router = useRouter();
   const searchParams = useSearchParams();
   const request = React.useMemo(
@@ -58,8 +123,6 @@ export function AppConsentForm() {
   const preview = useAppAuthorizationPreview(query);
   const approve = useApproveAppAuthorization();
   const [leaving, setLeaving] = React.useState<'accept' | 'deny' | null>(null);
-  // Kept for the link below: a phone's browser may only hand an address to
-  // another app on a tap, and the answer of a request is not one.
   const [appAddress, setAppAddress] = React.useState<string | null>(null);
 
   const signedOut = preview.error instanceof ApiError && preview.error.status === 401;
@@ -69,120 +132,107 @@ export function AppConsentForm() {
   }, [signedOut, query, router]);
 
   const data = preview.data;
-  const problem =
-    data?.problem === 'unknown_client'
-      ? t('unknownClient')
-      : data?.problem === 'invalid_redirect_uri'
-        ? t('invalidRedirect')
-        : data !== undefined && data.problem !== null
-          ? t('invalidRequest')
-          : preview.isError && !signedOut
-            ? t('failed')
-            : approve.isError
-              ? t('failed')
-              : null;
+  const denyRedirect = data?.denyRedirect ?? null;
   const ready = data !== undefined && data.problem === null;
 
-  const accept = (): void => {
-    approve.mutate(request, {
-      onSuccess: (result) => {
-        setLeaving('accept');
-        setAppAddress(result.redirectTo);
-        // The target is the app's own address, not a page of this site.
-        window.location.assign(result.redirectTo);
-      },
-    });
+  return {
+    data,
+    checking: preview.isPending || signedOut,
+    clientName: data?.clientName ?? null,
+    ready,
+    problemKey: problemKeyOf(
+      data?.problem ?? null,
+      (preview.isError && !signedOut) || approve.isError,
+    ),
+    leaving,
+    pending: approve.isPending,
+    canDeny: denyRedirect !== null,
+    appAddress,
+    accept: () => {
+      approve.mutate(request, {
+        onSuccess: (result) => {
+          setLeaving('accept');
+          // A phone's browser may hand an address to another app only on a
+          // tap, and the answer to a request is none; the link is that tap.
+          setAppAddress(result.redirectTo);
+          // The target is the app's own address, not a page of this site.
+          window.location.assign(result.redirectTo);
+        },
+      });
+    },
+    deny: () => {
+      if (denyRedirect === null) return;
+      setLeaving('deny');
+      window.location.assign(denyRedirect);
+    },
   };
+}
 
-  const deny = (): void => {
-    const target = data?.denyRedirect ?? null;
-    if (target === null) return;
-    setLeaving('deny');
-    window.location.assign(target);
-  };
-
+function ConsentActions({ consent }: { consent: AppConsent }) {
+  const t = useTranslations('auth.appConsent');
+  const busy = consent.leaving !== null || consent.pending;
   return (
-    <Card>
-      <CardContent className="flex flex-col gap-4 pt-6">
-        <div className="flex flex-col gap-1.5">
-          <h1 className="exocortex-page-title">{t('title')}</h1>
-          <p className="text-sm text-muted-foreground">
-            {preview.isPending || signedOut
-              ? t('checking')
-              : data?.clientName !== null && data?.clientName !== undefined
-                ? t('request', { client: data.clientName })
-                : null}
-          </p>
-        </div>
+    <div className="flex gap-2">
+      <Button
+        type="button"
+        variant="outline"
+        className="flex-1"
+        disabled={busy || !consent.canDeny}
+        onClick={consent.deny}
+        data-testid="app-consent-deny"
+      >
+        {consent.leaving === 'deny' ? t('denying') : t('deny')}
+      </Button>
+      <Button
+        type="button"
+        className="flex-1"
+        disabled={busy || !consent.ready}
+        onClick={consent.accept}
+        data-testid="app-consent-accept"
+      >
+        {consent.pending ? t('accepting') : t('accept')}
+      </Button>
+    </div>
+  );
+}
 
-        {problem !== null ? (
-          <Alert variant="destructive" data-testid="app-consent-error">
-            <AlertDescription>{problem}</AlertDescription>
-          </Alert>
-        ) : null}
+type ProblemKey = 'unknownClient' | 'invalidRedirect' | 'invalidRequest' | 'failed';
 
-        {leaving === 'accept' ? (
-          <Alert data-testid="app-consent-done">
-            <AlertDescription>{t('done')}</AlertDescription>
-          </Alert>
-        ) : null}
+/** Which sentence explains why the request cannot go on, if anything does. */
+function problemKeyOf(
+  problem: AppAuthorizationPreview['problem'],
+  failed: boolean,
+): ProblemKey | null {
+  if (problem === 'unknown_client') return 'unknownClient';
+  if (problem === 'invalid_redirect_uri') return 'invalidRedirect';
+  if (problem !== null) return 'invalidRequest';
+  return failed ? 'failed' : null;
+}
 
-        {appAddress !== null ? (
-          <a href={appAddress} className={buttonVariants()} data-testid="app-consent-open">
-            {t('openApp')}
-          </a>
-        ) : null}
-
-        {ready && leaving === null ? (
-          <>
-            {data.deviceName !== null ? (
-              <dl className="flex gap-2 text-sm">
-                <dt className="shrink-0 text-muted-foreground">{t('deviceLabel')}</dt>
-                <dd className="font-medium break-all">{data.deviceName}</dd>
-              </dl>
-            ) : null}
-            <div className="flex flex-col gap-1 text-sm">
-              <p>{t('mayIntro')}</p>
-              <ul className="flex flex-col gap-1 text-muted-foreground">
-                <li>• {t('mayChat')}</li>
-                <li>• {t('mayFiles')}</li>
-                <li>• {t('mayRead')}</li>
-              </ul>
-              <p className="text-muted-foreground">{t('mayNot')}</p>
-            </div>
-            <Alert>
-              <AlertDescription>{t('warning')}</AlertDescription>
-            </Alert>
-            <p className="text-xs text-muted-foreground">{t('revokeHint')}</p>
-          </>
-        ) : null}
-
-        {leaving === 'accept' ? null : (
-          <div className="flex gap-2">
-            <Button
-              type="button"
-              variant="outline"
-              className="flex-1"
-              disabled={
-                leaving !== null || approve.isPending || (data?.denyRedirect ?? null) === null
-              }
-              onClick={deny}
-              data-testid="app-consent-deny"
-            >
-              {leaving === 'deny' ? t('denying') : t('deny')}
-            </Button>
-            <Button
-              type="button"
-              className="flex-1"
-              disabled={!ready || leaving !== null || approve.isPending}
-              onClick={accept}
-              data-testid="app-consent-accept"
-            >
-              {approve.isPending ? t('accepting') : t('accept')}
-            </Button>
-          </div>
-        )}
-      </CardContent>
-    </Card>
+/** The device, what the app may and may not do, and how to take it back. */
+function ConsentDetails({ deviceName }: { deviceName: string | null }) {
+  const t = useTranslations('auth.appConsent');
+  return (
+    <>
+      {deviceName !== null ? (
+        <dl className="flex gap-2 text-sm">
+          <dt className="shrink-0 text-muted-foreground">{t('deviceLabel')}</dt>
+          <dd className="font-medium break-all">{deviceName}</dd>
+        </dl>
+      ) : null}
+      <div className="flex flex-col gap-1 text-sm">
+        <p>{t('mayIntro')}</p>
+        <ul className="flex flex-col gap-1 text-muted-foreground">
+          <li>• {t('mayChat')}</li>
+          <li>• {t('mayFiles')}</li>
+          <li>• {t('mayRead')}</li>
+        </ul>
+        <p className="text-muted-foreground">{t('mayNot')}</p>
+      </div>
+      <Alert>
+        <AlertDescription>{t('warning')}</AlertDescription>
+      </Alert>
+      <p className="text-xs text-muted-foreground">{t('revokeHint')}</p>
+    </>
   );
 }

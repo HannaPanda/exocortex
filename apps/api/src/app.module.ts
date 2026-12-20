@@ -5,10 +5,10 @@ import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { type ApiEnv } from '@exocortex/config';
 
 import { AdminModule } from './admin/admin.module';
-import { AppAuthModule } from './app-auth/app-auth.module';
 import { AgentProfilesModule } from './agent-profiles/agent-profiles.module';
 import { AgentSessionsModule } from './agent-sessions/agent-sessions.module';
 import { AiModule } from './ai/ai.module';
+import { AppAuthModule } from './app-auth/app-auth.module';
 import { AttachmentsModule } from './attachments/attachments.module';
 import { AttentionModule } from './attention/attention.module';
 import { AdminGuard } from './auth/admin.guard';
