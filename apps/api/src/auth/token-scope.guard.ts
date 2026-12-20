@@ -20,7 +20,12 @@ import {
   writeModeAllows,
 } from '@exocortex/auth';
 import { MAX_AUTONOMOUS_NEW_PAGES_PER_RUN } from '@exocortex/contracts';
-import { loadAncestorChain, pageGuidesRuns, type PrismaClient } from '@exocortex/database';
+import {
+  loadAncestorChain,
+  pageGuidesRuns,
+  type PrismaClient,
+  subtreeGuidesRuns,
+} from '@exocortex/database';
 
 import { AppError } from '../common/app-error';
 import { isHttpContext } from '../common/http-context';
@@ -155,7 +160,9 @@ export class TokenScopeGuard implements CanActivate {
    * Refuses a direct run's write that would change a page acting on later
    * runs (issue #431, ADR-121 addendum): its text, title, place, standing or
    * row values, or a restore from one of its snapshots, whatever page the
-   * path names. Asked of the database at the request, like a grant; without
+   * path names; archiving, restoring or moving a page into another workspace
+   * also for every page under it. Asked of the database at the request, like
+   * a grant; without
    * one nothing that could be such a write is let through.
    */
   private async assertNoGuidedPage(request: AuthenticatedRequest): Promise<void> {
@@ -173,6 +180,9 @@ export class TokenScopeGuard implements CanActivate {
     }
     for (const page of new Set(pages)) {
       if (await pageGuidesRuns(prisma, page)) throw guidesRunsRefusal();
+    }
+    for (const root of new Set(write.subtreeRootIds)) {
+      if (await subtreeGuidesRuns(prisma, root)) throw guidesRunsRefusal();
     }
   }
 

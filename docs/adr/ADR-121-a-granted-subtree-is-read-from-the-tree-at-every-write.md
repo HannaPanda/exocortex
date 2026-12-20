@@ -213,6 +213,14 @@ In the direct mode the gate asks `pageGuidesRuns` of each named page and
 refuse such a write with their own words as before. That is how the proposing
 mode already routes a write: refused, with the proposal as the way.
 
+What happens to a page's standing happens to every page under it: archiving
+or restoring a page, trashing rows, and moving a page into another workspace
+take its subtree along. For those calls the question is
+`subtreeGuidesRuns` (`packages/database`), asked of the page and everything
+below it, in the loop and in the guard (`subtreeRootIds` of
+`guidedPageWrite`). A move within the workspace asks the page alone, because
+it changes no run's instructions.
+
 The API is the backstop. For the worker's `ai-tools` token of a run in the
 direct mode, `TokenScopeGuard` reads the pages a write names
 (`guidedPageWrite` in `packages/auth`: the same routes, a title in a `PATCH`,

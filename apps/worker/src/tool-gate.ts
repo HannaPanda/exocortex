@@ -141,6 +141,11 @@ export interface ToolGateInput {
    * `GUIDED_PAGE_TOOLS` names.
    */
   guidesRuns?: GuidesRuns;
+  /**
+   * Whether a page or any page under it acts on later runs (issue #431),
+   * asked of a call that takes a subtree along. Absent: the page alone.
+   */
+  subtreeGuidesRuns?: GuidesRuns;
   webFetchesPerRun: number;
   /**
    * The second reviewer of a granted write after foreign text (issue #397);
@@ -180,7 +185,12 @@ export function createToolGate(input: ToolGateInput): ToolGate {
       // anyway, and a grant asks through the scope above.
       const targetGuidesRuns =
         input.writeMode === 'direct'
-          ? await guidedTargetOf({ tool, argumentsJson, guidesRuns: input.guidesRuns })
+          ? await guidedTargetOf({
+              tool,
+              argumentsJson,
+              guidesRuns: input.guidesRuns,
+              subtreeGuidesRuns: input.subtreeGuidesRuns,
+            })
           : undefined;
       const decision = decideMutation({
         mutatingToolsEnabled: input.includeMutating,

@@ -238,6 +238,12 @@ export interface CreateToolRunnerInput {
    */
   guidesRuns?: GuidesRuns;
   /**
+   * Whether a page or any page under it acts on later runs (issue #431),
+   * asked of a call that archives, restores or moves a page into another
+   * workspace. Absent: only the page itself is asked.
+   */
+  subtreeGuidesRuns?: GuidesRuns;
+  /**
    * `ai.webResearchMaxFetchesPerRun`: requests to addresses of its choosing
    * this run may make (issues #26 and #425), zero while web research is off.
    * Every tool in `WEB_REACH_TOOLS` spends it: reading a page, reading a
@@ -336,6 +342,7 @@ export type ToolRunnerFactoryInput = Pick<
   | 'autonomousSubtreeIds'
   | 'ancestorChain'
   | 'guidesRuns'
+  | 'subtreeGuidesRuns'
   | 'webFetchesPerRun'
   | 'taskText'
   | 'requiredDomains'

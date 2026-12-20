@@ -1,5 +1,5 @@
 import {
-  guidedPageIdsOf,
+  guidedPagesOf,
   isAutonomousCreateTool,
   isAutonomousWriteTool,
   isAutonomyEligibleTool,
@@ -79,20 +79,27 @@ export async function mutationScopeFor(input: {
 
 /**
  * Whether a call of a run without a grant changes a page that acts on later
- * runs (issue #431): any of the pages one of `GUIDED_PAGE_TOOLS` names, as
- * the database says at the call. `undefined` when the tool names none or
- * nobody can ask; the API asks again either way.
+ * runs (issue #431): any of the pages one of `GUIDED_PAGE_TOOLS` names, and
+ * for a call that takes a subtree along (archiving, restoring, a move into
+ * another workspace) any page under it, as the database says at the call.
+ * `undefined` when the tool names none or nobody can ask; the API asks again
+ * either way. Without a subtree question the page alone is asked.
  */
 export async function guidedTargetOf(input: {
   tool: AnyToolDefinition;
   argumentsJson: string;
   guidesRuns: GuidesRuns | undefined;
+  subtreeGuidesRuns?: GuidesRuns | undefined;
 }): Promise<boolean | undefined> {
   if (!input.tool.mutating || input.guidesRuns === undefined) return undefined;
-  const ids = [...new Set(guidedPageIdsOf(input.tool.name, input.argumentsJson))];
-  if (ids.length === 0) return undefined;
-  const guides = input.guidesRuns;
-  const answers = await Promise.all(ids.map((id) => guides(id)));
+  const { pageIds, subtreeRootIds } = guidedPagesOf(input.tool.name, input.argumentsJson);
+  if (pageIds.length === 0) return undefined;
+  const page = input.guidesRuns;
+  const subtree = input.subtreeGuidesRuns ?? page;
+  const answers = await Promise.all([
+    ...[...new Set(pageIds)].map((id) => page(id)),
+    ...[...new Set(subtreeRootIds)].map((id) => subtree(id)),
+  ]);
   return answers.some(Boolean);
 }
 

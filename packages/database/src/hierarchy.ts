@@ -99,3 +99,31 @@ export async function pageGuidesRuns(prisma: PrismaClient, documentId: string): 
   });
   return profile !== null;
 }
+
+/**
+ * Whether a page or any page under it acts on later runs (issue #431): what
+ * happens to a page's standing happens to its subtree, so archiving or
+ * restoring it, or moving it into another workspace, takes every rule page,
+ * template and profile's rule page below along. Asked like `pageGuidesRuns`,
+ * at the write; a profile anywhere naming one of the pages counts.
+ */
+export async function subtreeGuidesRuns(
+  prisma: PrismaClient,
+  documentId: string,
+): Promise<boolean> {
+  const ids = [...(await loadSubtreeIds(prisma, [documentId]))];
+  if (ids.length === 0) return false;
+  const guiding = await prisma.document.findFirst({
+    where: {
+      id: { in: ids },
+      OR: [{ aiRuleMode: { not: 'OFF' } }, { template: { isNot: null } }],
+    },
+    select: { id: true },
+  });
+  if (guiding !== null) return true;
+  const profile = await prisma.agentProfile.findFirst({
+    where: { ruleDocumentIds: { hasSome: ids } },
+    select: { id: true },
+  });
+  return profile !== null;
+}

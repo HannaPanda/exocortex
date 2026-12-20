@@ -101,22 +101,46 @@ export const GUIDED_PAGE_TOOLS: Readonly<Record<string, 'documentId' | 'rowId' |
   exo_database_rows_trash: 'rowIds',
 };
 
-/** The pages a call of one of `GUIDED_PAGE_TOOLS` names, read from its raw arguments. */
-export function guidedPageIdsOf(toolName: string, argumentsJson: string): string[] {
+/**
+ * The tools of `GUIDED_PAGE_TOOLS` whose call takes every page under the
+ * named one along: archiving or restoring it, trashing rows (issue #431).
+ * A move does when it names a workspace to go to.
+ */
+const GUIDED_SUBTREE_TOOLS: readonly string[] = [
+  'exo_page_archive',
+  'exo_page_restore',
+  'exo_database_rows_trash',
+];
+
+/**
+ * The pages a call of one of `GUIDED_PAGE_TOOLS` names, read from its raw
+ * arguments, and those of them whose whole subtree goes with the call.
+ */
+export function guidedPagesOf(
+  toolName: string,
+  argumentsJson: string,
+): { pageIds: string[]; subtreeRootIds: string[] } {
+  const none = { pageIds: [], subtreeRootIds: [] };
   const field = Object.hasOwn(GUIDED_PAGE_TOOLS, toolName)
     ? GUIDED_PAGE_TOOLS[toolName]
     : undefined;
-  if (field === undefined) return [];
+  if (field === undefined) return none;
   let parsed: unknown;
   try {
     parsed = JSON.parse(argumentsJson);
   } catch {
-    return [];
+    return none;
   }
-  if (typeof parsed !== 'object' || parsed === null) return [];
-  const named = (parsed as Record<string, unknown>)[field];
-  const ids = Array.isArray(named) ? named : [named];
-  return ids.filter((id): id is string => typeof id === 'string' && id.length > 0);
+  if (typeof parsed !== 'object' || parsed === null) return none;
+  const args = parsed as Record<string, unknown>;
+  const named = args[field];
+  const pageIds = (Array.isArray(named) ? named : [named]).filter(
+    (id): id is string => typeof id === 'string' && id.length > 0,
+  );
+  const subtree =
+    GUIDED_SUBTREE_TOOLS.includes(toolName) ||
+    (toolName === 'exo_page_move' && typeof args.workspaceId === 'string');
+  return { pageIds, subtreeRootIds: subtree ? pageIds : [] };
 }
 
 export function isAutonomousWriteTool(name: string): boolean {

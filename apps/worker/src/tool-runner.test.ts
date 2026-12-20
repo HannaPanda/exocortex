@@ -562,6 +562,30 @@ describe('pages that act on later runs, in every write mode (issue #431)', () =>
     expect(created.refused).toBe(false);
   });
 
+  it('refuses taking a rule out of force, or into another workspace, through its parent', async () => {
+    // A parent with a rule page under it (review of the first slice): what
+    // happens to the parent's standing happens to every page below.
+    const PARENT = 'doc_parent_001';
+    const runner = () =>
+      guided({ subtreeGuidesRuns: (id) => Promise.resolve(id === PARENT || id === RULE) });
+    for (const [name, args] of [
+      ['exo_page_archive', { documentId: PARENT }],
+      ['exo_page_restore', { documentId: PARENT }],
+      ['exo_page_move', { documentId: PARENT, workspaceId: 'ws_2' }],
+      ['exo_database_rows_trash', { documentId: 'doc_db_000001', rowIds: [PARENT] }],
+    ] as const) {
+      const result = await runner().run(call(name, args));
+      expect(result, name).toMatchObject({ refused: true, failureCode: 'guides_runs' });
+    }
+    // Within its workspace a parent moves as before, and its text is its own.
+    for (const [name, args] of [
+      ['exo_page_move', { documentId: PARENT, parentId: PLAIN }],
+      ['exo_page_write', { documentId: PARENT, markdown: 'x' }],
+    ] as const) {
+      expect((await runner().run(call(name, args))).refused, name).toBe(false);
+    }
+  });
+
   it('leaves making a page a rule or a template, or taking that away, to a person', async () => {
     for (const [name, args] of [
       ['exo_page_set_ai_rule', { documentId: PLAIN, aiRuleMode: 'always' }],

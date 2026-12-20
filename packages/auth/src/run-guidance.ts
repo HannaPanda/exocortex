@@ -4,8 +4,9 @@
  * its role. A run changes such a page only as a proposal (ADR-070), in every
  * write mode, and making a page one of them, or taking that away, is a
  * person's act. Whether a page is one is the database's question
- * (`pageGuidesRuns` in `@exocortex/database`), asked by `TokenScopeGuard` of
- * the pages this module names.
+ * (`pageGuidesRuns` in `@exocortex/database`, `subtreeGuidesRuns` for a
+ * page with everything under it), asked by `TokenScopeGuard` of the pages
+ * this module names.
  */
 
 /** The fields of `PATCH /api/documents/:id` that make a page an AI rule, or change or end that. */
@@ -28,39 +29,49 @@ export function setsRunGuidance(method: string, path: string, body: unknown): bo
 export interface GuidedPageWrite {
   /** The pages whose text, title, place, standing or row values change. */
   documentIds: string[];
+  /**
+   * Pages whose whole subtree goes with the write: archiving or restoring
+   * takes every page under it out of force or back, and a move into another
+   * workspace carries every page under it there. Asked of every page below.
+   */
+  subtreeRootIds: string[];
   /** A snapshot whose content a restore writes, asked for the page it belongs to. */
   snapshotId: string | null;
 }
 
-/** Routes that change the page in their path, with that page as the first group. */
-const PAGE_ROUTES: readonly [string, RegExp][] = [
-  // The page's text: the four writes and taking a section out of it.
-  ['POST', /^\/api\/documents\/([^/]+)\/content(?:\/(?:block|patch|section|extract-section))?$/u],
-  // Where it stands and whether it is in force: a rule page in the trash is
-  // none, and a page moved to another workspace guides that one's runs.
-  ['POST', /^\/api\/documents\/([^/]+)\/(?:move|archive|restore)$/u],
-  // A database row's values: a template row hands them to every row made from it.
-  ['PATCH', /^\/api\/documents\/([^/]+)\/values$/u],
-];
+/** The page's text: the four writes and taking a section out of it. */
+const CONTENT_ROUTE =
+  /^\/api\/documents\/([^/]+)\/content(?:\/(?:block|patch|section|extract-section))?$/u;
+
+/** A database row's values: a template row hands them to every row made from it. */
+const VALUES_ROUTE = /^\/api\/documents\/([^/]+)\/values$/u;
+
+/**
+ * Whether a page is in force, with everything under it: a rule page in the
+ * trash is none, and restoring its parent brings it back.
+ */
+const STANDING_ROUTE = /^\/api\/documents\/([^/]+)\/(?:archive|restore)$/u;
+
+/** A move: the page itself, and its subtree when it names a workspace to go to. */
+const MOVE_ROUTE = /^\/api\/documents\/([^/]+)\/move$/u;
 
 /** A restore writes a snapshot's content; the snapshot names its own page. */
 const SNAPSHOT_RESTORE =
   /^\/api\/documents\/([^/]+)\/snapshots\/([^/]+)\/(?:restore|restore-blocks)$/u;
 
 /** Batch writes on a database's rows, which name the rows in the body. */
-const ROW_BATCH_ROUTES: readonly [string, RegExp][] = [
-  ['PATCH', /^\/api\/documents\/[^/]+\/rows\/values$/u],
-  ['POST', /^\/api\/documents\/[^/]+\/rows\/trash$/u],
-];
+const ROW_VALUES_ROUTE = /^\/api\/documents\/[^/]+\/rows\/values$/u;
+const ROW_TRASH_ROUTE = /^\/api\/documents\/[^/]+\/rows\/trash$/u;
 
 /**
- * The pages a write would change in a way that reaches later runs when the
- * page acts on them: its text, its title, its place, whether it is in force,
- * or a row's values. `null` for every other request, a new page under such a
- * page included, because that is an ordinary page. Whether a named page acts
- * on later runs is the caller's question, asked of the database at the
- * request. Rows of a batch are read from the body before validation; anything
- * that is not plainly a string names nothing and the route refuses it.
+ * The pages a write would change in a way that reaches later runs when a page
+ * acts on them: its text, its title, its place, whether it is in force (its
+ * own and that of every page under it), or a row's values. `null` for every
+ * other request, a new page under such a page included, because that is an
+ * ordinary page. Whether a named page acts on later runs is the caller's
+ * question, asked of the database at the request. The body is read before
+ * validation; anything that is not plainly a string names nothing and the
+ * route refuses it.
  */
 export function guidedPageWrite(
   method: string,
@@ -68,28 +79,41 @@ export function guidedPageWrite(
   body: unknown,
 ): GuidedPageWrite | null {
   const verb = method.toUpperCase();
-  for (const [routeVerb, pattern] of PAGE_ROUTES) {
-    const id = routeVerb === verb ? pattern.exec(path)?.[1] : undefined;
-    if (id !== undefined) return { documentIds: [decoded(id)], snapshotId: null };
+  if (verb === 'POST') return postedGuidedWrite(path, body);
+  if (verb !== 'PATCH') return null;
+  const row = VALUES_ROUTE.exec(path)?.[1];
+  if (row !== undefined) return pages([decoded(row)]);
+  if (ROW_VALUES_ROUTE.test(path)) return pages(stringsOf(fieldOf(body, 'rowIds')));
+  const page = DOCUMENT_ROUTE.exec(path)?.[1];
+  if (page === undefined || fieldOf(body, 'title') === undefined) return null;
+  return pages([decoded(page)]);
+}
+
+function postedGuidedWrite(path: string, body: unknown): GuidedPageWrite | null {
+  const content = CONTENT_ROUTE.exec(path)?.[1];
+  if (content !== undefined) return pages([decoded(content)]);
+  const standing = STANDING_ROUTE.exec(path)?.[1];
+  if (standing !== undefined) return pages([decoded(standing)], true);
+  const moved = MOVE_ROUTE.exec(path)?.[1];
+  if (moved !== undefined) {
+    return pages([decoded(moved)], typeof fieldOf(body, 'workspaceId') === 'string');
   }
-  const restore = verb === 'POST' ? SNAPSHOT_RESTORE.exec(path) : null;
+  const restore = SNAPSHOT_RESTORE.exec(path);
   if (restore?.[1] !== undefined && restore[2] !== undefined) {
-    return { documentIds: [decoded(restore[1])], snapshotId: decoded(restore[2]) };
+    return { ...pages([decoded(restore[1])]), snapshotId: decoded(restore[2]) };
   }
-  const page = verb === 'PATCH' ? DOCUMENT_ROUTE.exec(path)?.[1] : undefined;
-  if (page !== undefined) {
-    return fieldOf(body, 'title') === undefined
-      ? null
-      : { documentIds: [decoded(page)], snapshotId: null };
-  }
-  if (ROW_BATCH_ROUTES.some(([routeVerb, pattern]) => routeVerb === verb && pattern.test(path))) {
-    const rows = fieldOf(body, 'rowIds');
-    const documentIds = Array.isArray(rows)
-      ? rows.filter((row): row is string => typeof row === 'string')
-      : [];
-    return { documentIds, snapshotId: null };
-  }
+  if (ROW_TRASH_ROUTE.test(path)) return pages(stringsOf(fieldOf(body, 'rowIds')), true);
   return null;
+}
+
+function pages(documentIds: string[], withSubtrees = false): GuidedPageWrite {
+  return { documentIds, subtreeRootIds: withSubtrees ? documentIds : [], snapshotId: null };
+}
+
+function stringsOf(value: unknown): string[] {
+  return Array.isArray(value)
+    ? value.filter((item): item is string => typeof item === 'string')
+    : [];
 }
 
 function fieldOf(body: unknown, field: string): unknown {

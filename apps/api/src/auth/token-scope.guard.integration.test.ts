@@ -737,6 +737,34 @@ describe('pages that act on later runs, in every write mode (issue #431)', () =>
         callWith(direct, 'POST', `/api/templates/${template.id}/pages`, {}),
       ).resolves.toBe(true);
 
+      // A parent with a rule page under it (review of the first slice):
+      // archiving or restoring it takes the rule along, and moving it into
+      // another workspace carries the rule there. Moving it within its
+      // workspace and writing its text stay open.
+      const parent = await page('parent');
+      const nested = await page('nested', { parentId: parent.id, aiRuleMode: 'ALWAYS' });
+      for (const [method, path, body] of [
+        ['POST', `/api/documents/${parent.id}/archive`, {}],
+        ['POST', `/api/documents/${parent.id}/restore`, {}],
+        ['POST', `/api/documents/${parent.id}/move`, { workspaceId: 'ws-elsewhere' }],
+        ['POST', `/api/documents/db1/rows/trash`, { rowIds: [parent.id] }],
+      ] as const) {
+        await expect(
+          callWith(direct, method, path, body),
+          `${method} ${path}`,
+        ).rejects.toMatchObject(guidedRefusal);
+      }
+      for (const [method, path, body] of [
+        ['POST', `/api/documents/${parent.id}/move`, { parentId: plain.id }],
+        ['POST', `/api/documents/${parent.id}/content`, {}],
+      ] as const) {
+        await expect(callWith(direct, method, path, body), `${method} ${path}`).resolves.toBe(true);
+      }
+      await prisma.document.update({ where: { id: nested.id }, data: { aiRuleMode: 'OFF' } });
+      await expect(
+        callWith(direct, 'POST', `/api/documents/${parent.id}/archive`, {}),
+      ).resolves.toBe(true);
+
       // Switched off, the page is an ordinary one again.
       await prisma.document.update({ where: { id: onDemand.id }, data: { aiRuleMode: 'OFF' } });
       await expect(
