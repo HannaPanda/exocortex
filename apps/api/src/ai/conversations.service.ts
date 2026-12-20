@@ -628,7 +628,7 @@ export class ConversationsService {
         workItemId: input.workItemId ?? null,
         evalAttemptId: input.evalAttemptId ?? null,
         connectionId,
-        ...(input.fromApp === true ? { writeMode: 'PROPOSE' as const } : {}),
+        ...appRunCeiling(input.fromApp),
       },
     });
 
@@ -801,4 +801,13 @@ export class ConversationsService {
   private async loadOwned(conversationId: string, userId: string): Promise<ConversationRow> {
     return loadOwnedConversation(this.prisma, this.access, conversationId, userId);
   }
+}
+
+/**
+ * The write mode a run starts under when a signed-in app sent its message
+ * (issue #434, ADR-138): proposing, because the app may not change pages.
+ * The worker keeps the column as a ceiling. Nothing for any other sender.
+ */
+function appRunCeiling(fromApp: boolean | undefined): { writeMode?: 'PROPOSE' } {
+  return fromApp === true ? { writeMode: 'PROPOSE' } : {};
 }
