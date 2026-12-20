@@ -1,6 +1,7 @@
 export * from './access';
 export * from './ai-connections';
 export * from './api-token';
+export * from './app-oauth';
 export * from './auth';
 export * from './auth-mailer';
 export * from './collaboration-ticket';

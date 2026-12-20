@@ -1,6 +1,7 @@
 export * from './account-deletion';
 export * from './account-export';
 export * from './admin';
+export * from './app-auth';
 export * from './agent-profiles';
 export * from './agent-sessions';
 export * from './ai';

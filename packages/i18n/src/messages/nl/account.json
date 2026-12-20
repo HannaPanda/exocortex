@@ -21,6 +21,24 @@
     "disconnectDescription": "‘{name}’ verliest direct de toegang. Lopende aanmeldingen eindigen en de toepassing kan zichzelf niet meer vernieuwen. Om opnieuw te verbinden, moet je deze in het eigen programma opnieuw toevoegen en opnieuw je toestemming geven.",
     "cancel": "Annuleren"
   },
+  "appDevices": {
+    "title": "Aangemelde apps",
+    "intro": "Apps waarin je je via de browser hebt aangemeld, bijvoorbeeld eXocortex op je Android-telefoon. Elke aanmelding is een afzonderlijk apparaat. Als je een apparaat afmeldt, kan de app daar direct niets meer doen.",
+    "loading": "Apparaten laden …",
+    "loadError": "Apparaten konden niet worden geladen",
+    "emptyTitle": "Geen app aangemeld",
+    "emptyDescription": "Meld je aan in de eXocortex-app. Die opent hiervoor een pagina van eXocortex in de browser, waarna het apparaat hier verschijnt.",
+    "caption": "Lijst van aangemelde apps",
+    "columnDevice": "Apparaat",
+    "columnSignedIn": "Aangemeld sinds",
+    "columnLastUsed": "Laatst gebruikt",
+    "columnActions": "Acties",
+    "never": "nooit",
+    "signOut": "Afmelden",
+    "signOutTitle": "Apparaat afmelden?",
+    "signOutDescription": "„{name}” kan daarna direct niets meer in je account doen. Om de app daar weer te gebruiken, meld je je er opnieuw in aan.",
+    "cancel": "Annuleren"
+  },
   "tokens": {
     "title": "Tokens",
     "intro": "Met API-tokens kunnen externe programma’s zoals de MCP-server namens jou toegang krijgen tot eXocortex. Geef elk token alleen de rechten die het echt nodig heeft: als het kwijtraakt, kan iemand er precies dat mee doen.",

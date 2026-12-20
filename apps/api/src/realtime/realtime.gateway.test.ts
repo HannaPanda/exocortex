@@ -76,6 +76,46 @@ function revocation(overrides: Partial<AuthorizationRevocation>): AuthorizationR
 }
 
 describe('RealtimeGateway', () => {
+  /**
+   * Issue #434: signing one app out names its credential. The person's
+   * browser tabs were not opened with it and stay connected; a connection
+   * that was opened with it ends.
+   */
+  it('ends only the connection opened with a revoked app credential', async () => {
+    const gateway = createGateway(async () => ({ userId: 'user-1' }));
+    const browser = createSocket('browser');
+    const app = createSocket('app');
+    await gateway.handleConnection(browser);
+    await gateway.handleConnection(app);
+    (app.data as { credentialId?: string }).credentialId = 'app:device-1';
+
+    revoke(
+      gateway,
+      revocation({
+        workspaceId: null,
+        reason: 'app_device_revoked',
+        credentialId: 'app:device-1',
+      }),
+    );
+
+    expect(browser.disconnect).not.toHaveBeenCalled();
+    expect(app.disconnect).toHaveBeenCalledWith(true);
+  });
+
+  it('leaves every browser socket alone when another app is revoked', async () => {
+    const gateway = createGateway(async () => ({ userId: 'user-1' }));
+    const browser = createSocket('browser');
+    await gateway.handleConnection(browser);
+
+    revoke(
+      gateway,
+      revocation({ workspaceId: null, reason: 'app_device_revoked', credentialId: 'app:x' }),
+    );
+
+    expect(browser.disconnect).not.toHaveBeenCalled();
+    expect(browser.emit).not.toHaveBeenCalled();
+  });
+
   it('lets a subscription that overtook the handshake wait for it', async () => {
     const session = deferred<{ userId: string } | null>();
     const gateway = createGateway(() => session.promise);

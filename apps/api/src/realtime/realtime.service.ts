@@ -70,12 +70,15 @@ export class RealtimeService {
     workspaceId: string | null;
     reason: AuthorizationRevocationReason;
     correlationId: string;
+    /** One credential rather than the account (issue #434); see the contract. */
+    credentialId?: string;
   }): Promise<void> {
     try {
       await this.gateway.publishRevocation({
         userId: input.userId,
         workspaceId: input.workspaceId,
         reason: input.reason,
+        ...(input.credentialId === undefined ? {} : { credentialId: input.credentialId }),
         emittedAt: new Date().toISOString(),
         correlationId: input.correlationId,
       });

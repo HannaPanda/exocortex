@@ -117,6 +117,10 @@ export function createAuthorizationRevocations(
   };
 
   const apply = (revocation: AuthorizationRevocation): void => {
+    // One credential lost its access (issue #434). A collaboration ticket is
+    // only ever minted for a browser session, which no such revocation
+    // names, so there is nothing here it could end.
+    if (revocation.credentialId !== undefined) return;
     for (const entry of openConnections(options.hocuspocus)) {
       if (entry.context.userId !== revocation.userId) continue;
       // A null workspace means the account itself: every connection it holds.

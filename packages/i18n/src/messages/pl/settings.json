@@ -44,7 +44,7 @@
       },
       "connections": {
         "label": "Połączenia",
-        "intro": "Tutaj twoi agenci łączą się z eXocortex: aplikacje logujące się w twoim imieniu, tokeny do wszystkiego innego oraz gotowe polecenia konfiguracyjne. To, kiedy eXocortex kontaktuje się z tobą z własnej inicjatywy, znajdziesz w sekcji <link>Powiadomienia</link>."
+        "intro": "Tutaj twoi agenci i aplikacje łączą się z eXocortex: aplikacje na twoich urządzeniach, programy logujące się w twoim imieniu, tokeny do wszystkiego innego oraz gotowe polecenia konfiguracyjne. To, kiedy eXocortex kontaktuje się z tobą z własnej inicjatywy, znajdziesz w sekcji <link>Powiadomienia</link>."
       },
       "data": {
         "label": "Moje dane",

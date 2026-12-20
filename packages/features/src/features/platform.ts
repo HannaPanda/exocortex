@@ -57,6 +57,14 @@ export const PLATFORM_FEATURES: readonly RegisteredFeature[] = [
     claims: { screens: ['/einstellungen/tokens'] },
   }),
   defineFeature({
+    id: 'app-anmeldung',
+    area: 'agenten',
+    since: '2026-12-20',
+    references: ['#434', 'ADR-138'],
+    ui: { path: '/arbeitsbereich?einstellungen=connections' },
+    claims: { screens: ['/app-verbinden'] },
+  }),
+  defineFeature({
     id: 'token-seitenbereiche',
     area: 'agenten',
     since: '2026-09-19',

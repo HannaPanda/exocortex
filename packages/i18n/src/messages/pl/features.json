@@ -2213,5 +2213,15 @@
       "p4": "Administratorzy mogą dodatkowo otrzymywać na Telegramie komunikaty operacyjne, które w przeciwnym razie przychodzą jako push. Agenci odczytują i ustawiają te przełączniki za pomocą exo_notification_preferences oraz exo_notification_preference_set; przełącznik dotyczący Telegrama może zmienić wyłącznie sam użytkownik, nigdy automatyczny proces wbudowanej AI."
     },
     "where": "Ustawienia, Powiadomienia, sekcja „Przez Telegram”. Powiązanie konfiguruje się w Ustawienia, Telegram."
+  },
+  "app-anmeldung": {
+    "title": "Logowanie w aplikacji na Androida",
+    "summary": "Aplikacja eXocortex na twoim telefonie loguje się przez przeglądarkę, a nie za pomocą hasła wpisywanego w aplikacji. Każdy telefon pojawia się potem jako urządzenie w ustawieniach i można go w każdej chwili wylogować.",
+    "details": {
+      "p1": "Aby się zalogować, aplikacja otwiera stronę eXocortex w przeglądarce twojego telefonu. Logujesz się tam standardowo i potwierdzasz, że aplikacja może mieć dostęp do twojego konta. Hasło podajesz wyłącznie na tej stronie, nigdy w aplikacji.",
+      "p2": "Aplikacja może następnie prowadzić czaty, załączać pliki do czatów i czytać twoje strony. Nie może natomiast edytować stron, zarządzać udostępnieniami, zmieniać ustawień, kluczy i tokenów, usuwać konta ani eksportować danych.",
+      "p3": "Każde logowanie widnieje jako urządzenie w sekcji Ustawienia, Połączenia, wraz z nazwą, datą i czasem ostatniego użycia. Jeśli wylogujesz tam urządzenie, zadziała to natychmiast."
+    },
+    "where": "W aplikacji oraz w sekcji Ustawienia, Połączenia."
   }
 }

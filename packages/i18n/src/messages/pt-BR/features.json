@@ -2213,5 +2213,15 @@
       "p4": "Admins também podem receber no Telegram os alertas operacionais que, de outro modo, chegariam como push. Os agentes leem e definem as opções com exo_notification_preferences e exo_notification_preference_set; alterar uma opção do Telegram só pode ser feito pela própria pessoa, nunca por uma execução da IA integrada."
     },
     "where": "Configurações, Notificações, seção „Pelo Telegram“. A vinculação é feita em Configurações, Telegram."
+  },
+  "app-anmeldung": {
+    "title": "Login no aplicativo Android",
+    "summary": "O aplicativo do eXocortex no seu telefone faz login pelo navegador, e não com sua senha no próprio app. Cada telefone aparece depois como um dispositivo nas configurações e pode ser desconectado individualmente.",
+    "details": {
+      "p1": "Para fazer login, o aplicativo abre uma página do eXocortex no navegador do seu telefone. Lá você faz login normalmente e confirma que o app pode acessar sua conta. Você só digita sua senha nessa página, nunca no aplicativo.",
+      "p2": "Depois disso, o app pode conversar no chat, anexar arquivos a conversas e ler suas páginas. Ele não tem permissão para criar ou editar páginas, gerenciar compartilhamentos, configurações, chaves, tokens, excluir a conta nem exportar dados.",
+      "p3": "Cada login aparece como um dispositivo em Configurações, Conexões, com nome, data e último uso. Se você desconectar um dispositivo por lá, o efeito é imediato."
+    },
+    "where": "No aplicativo e em Configurações, Conexões."
   }
 }

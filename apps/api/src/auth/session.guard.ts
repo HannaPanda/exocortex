@@ -11,7 +11,10 @@ import { type FastifyRequest } from 'fastify';
 
 import {
   API_TOKEN_PREFIX,
+  APP_ACCESS_TOKEN_PREFIX,
   hashApiToken,
+  hashAppSecret,
+  looksLikeAppSecret,
   type PageScopeRestriction,
   readBearerToken,
   SERVICE_TOKEN_PREFIX,
@@ -50,7 +53,7 @@ export const IS_PUBLIC_ROUTE = 'exocortex:isPublicRoute';
 export const Public = (): MethodDecorator & ClassDecorator => SetMetadata(IS_PUBLIC_ROUTE, true);
 
 /** Which credential kind authenticated the current request. */
-export type ExocortexCredential = 'session' | 'api_token' | 'service_token';
+export type ExocortexCredential = 'session' | 'api_token' | 'service_token' | 'app_token';
 
 export interface AuthenticatedRequest extends FastifyRequest {
   exocortexSession?: VerifiedSession;
@@ -85,7 +88,19 @@ export interface AuthenticatedRequest extends FastifyRequest {
    * ask about the run without depending on the context (issue #208).
    */
   exocortexAiRunId?: string;
+  /**
+   * The signed-in app behind an `exoa_` access token (issue #434, ADR-138),
+   * when one is. `TokenScopeGuard` holds such a request to what an app may do.
+   */
+  exocortexAppDeviceId?: string;
 }
+
+/**
+ * How often a signed-in app's `lastUsedAt` is written at most. The settings
+ * show it to the minute; writing it on every request would turn every read
+ * into a write.
+ */
+const APP_LAST_USED_RESOLUTION_MS = 60_000;
 
 /** A far-future expiry for tokens that never expire (`ApiToken.expiresAt === null`). */
 const NEVER_EXPIRES = new Date('2999-01-01T00:00:00.000Z');
@@ -108,6 +123,8 @@ interface VerifiedBearer {
   writeMode?: 'read_only' | 'propose';
   /** Only set for a service token of a run confined to one workspace (issue #143). */
   confinedWorkspaceId?: string;
+  /** Only set for `app_token`; see `AuthenticatedRequest.exocortexAppDeviceId`. */
+  appDeviceId?: string;
 }
 
 /**
@@ -119,6 +136,7 @@ interface VerifiedBearer {
  *  1. a Better Auth session cookie (humans, the web app)
  *  2. an `exos_`-prefixed HMAC service token (the worker's tool loop, D3)
  *  3. an `exo_`-prefixed persistent API token (external clients, MCP, D1)
+ *  4. an `exoa_`-prefixed access token of a signed-in app (issue #434, ADR-138)
  */
 @Injectable()
 export class SessionGuard implements CanActivate {
@@ -196,7 +214,9 @@ export class SessionGuard implements CanActivate {
       aiRunId,
       writeMode,
       confinedWorkspaceId,
+      appDeviceId,
     } = await this.verifyBearerToken(bearer);
+    request.exocortexAppDeviceId = appDeviceId;
     request.exocortexWriteMode = writeMode;
     request.exocortexAiRunId = aiRunId;
     request.exocortexSession = session;
@@ -229,6 +249,9 @@ export class SessionGuard implements CanActivate {
     }
     if (token.startsWith(API_TOKEN_PREFIX)) {
       return this.verifyApiBearerToken(token);
+    }
+    if (token.startsWith(APP_ACCESS_TOKEN_PREFIX)) {
+      return this.verifyAppBearerToken(token);
     }
     throw new AppError('api_token_invalid', 'Unrecognized bearer token format');
   }
@@ -331,6 +354,82 @@ export class SessionGuard implements CanActivate {
       apiTokenId: apiToken.id,
       scopes: apiToken.scopes,
       pageScopes: pageScopesOf(apiToken),
+    };
+  }
+
+  /**
+   * An access token of a signed-in app (issue #434, ADR-138). One indexed
+   * read with its device and account, so a revoked device, a locked account
+   * and an expired token are all refused on the request after it happened.
+   * The token's own row is gone once its device is revoked; the device check
+   * is the belt under that.
+   */
+  private async verifyAppBearerToken(token: string): Promise<VerifiedBearer> {
+    if (!looksLikeAppSecret(token, APP_ACCESS_TOKEN_PREFIX)) {
+      throw new AppError('api_token_invalid', 'Unknown app token');
+    }
+    const row = await this.prisma.appAccessToken.findUnique({
+      where: { tokenHash: hashAppSecret(token) },
+      select: {
+        expiresAt: true,
+        device: {
+          select: {
+            id: true,
+            revokedAt: true,
+            lastUsedAt: true,
+            user: {
+              select: { id: true, email: true, name: true, emailVerified: true, disabledAt: true },
+            },
+          },
+        },
+      },
+    });
+    if (row === null || row.device.revokedAt !== null) {
+      throw new AppError('api_token_invalid', 'Unknown app token');
+    }
+    if (row.device.user.disabledAt !== null) {
+      throw new AppError('user_disabled', 'This account is disabled');
+    }
+    if (row.expiresAt.getTime() <= Date.now()) {
+      throw new AppError('api_token_expired', 'The app token has expired');
+    }
+
+    const device = row.device;
+    const now = Date.now();
+    if (
+      device.lastUsedAt === null ||
+      now - device.lastUsedAt.getTime() >= APP_LAST_USED_RESOLUTION_MS
+    ) {
+      void this.prisma.appDevice
+        .updateMany({
+          where: {
+            id: device.id,
+            OR: [
+              { lastUsedAt: null },
+              { lastUsedAt: { lt: new Date(now - APP_LAST_USED_RESOLUTION_MS) } },
+            ],
+          },
+          data: { lastUsedAt: new Date(now) },
+        })
+        .catch((error: unknown) => {
+          this.logger.warn('Failed to update app device lastUsedAt', {
+            appDeviceId: device.id,
+            reason: error instanceof Error ? error.message : String(error),
+          });
+        });
+    }
+
+    return {
+      session: {
+        userId: device.user.id,
+        sessionId: `app:${device.id}`,
+        email: device.user.email,
+        name: device.user.name,
+        emailVerified: device.user.emailVerified,
+        expiresAt: row.expiresAt,
+      },
+      credential: 'app_token',
+      appDeviceId: device.id,
     };
   }
 }

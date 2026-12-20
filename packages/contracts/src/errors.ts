@@ -509,6 +509,12 @@ export const API_ERROR_CODES = [
    */
   'channel_approval_buttons_browser_only',
   /**
+   * A native app's sign-in was approved with something other than a browser
+   * session (issue #434, ADR-138). Only the person, signed in at the browser,
+   * lets an app in.
+   */
+  'app_authorization_browser_only',
+  /**
    * A run of the built-in AI asked to transcribe a voice message (issue #211,
    * ADR-136). Voice is a person's input; a run has text.
    */
@@ -857,6 +863,7 @@ export const API_ERROR_STATUS: Record<ApiErrorCode, number> = {
   channel_code_limit: 429,
   channel_workspace_invalid: 422,
   channel_approval_buttons_browser_only: 403,
+  app_authorization_browser_only: 403,
   transcription_from_run: 403,
   transcription_consent_browser_only: 403,
   transcription_terms_changed: 409,

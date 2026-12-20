@@ -38,6 +38,13 @@ import { splitRunEvent } from './run-event-privacy';
 interface SocketData {
   userId?: string;
   /**
+   * The credential this socket was opened with, when it is one that can be
+   * revoked on its own (issue #434): `app:<deviceId>` for a signed-in app.
+   * Unset for a browser's cookie session, the only kind the handshake takes
+   * today, so a revocation naming a credential reaches none of those.
+   */
+  credentialId?: string;
+  /**
    * Resolves once `handleConnection` has finished deciding who this socket is.
    *
    * Socket.IO does not wait for an asynchronous connection handler before it
@@ -451,6 +458,14 @@ export class RealtimeGateway
     if (sockets === undefined) return;
 
     for (const socket of [...sockets]) {
+      // One credential lost its access (issue #434): only the sockets opened
+      // with it are its business, never the person's browser tabs.
+      if (
+        revocation.credentialId !== undefined &&
+        socketData(socket).credentialId !== revocation.credentialId
+      ) {
+        continue;
+      }
       if (revocation.workspaceId === null) {
         this.logger.info('Disconnecting a realtime socket after an account change', {
           socketId: socket.id,

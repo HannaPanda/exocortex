@@ -44,7 +44,7 @@
       },
       "connections": {
         "label": "Verbindungen",
-        "intro": "Hier hängen deine Agenten an eXocortex: Anwendungen, die sich in deinem Namen anmelden, Token für alles andere, und die fertigen Befehle zum Einrichten. Wann eXocortex dich von sich aus erreicht, steht unter <link>Benachrichtigungen</link>."
+        "intro": "Hier hängen deine Agenten und Apps an eXocortex: Apps auf deinen Geräten, Anwendungen, die sich in deinem Namen anmelden, Token für alles andere, und die fertigen Befehle zum Einrichten. Wann eXocortex dich von sich aus erreicht, steht unter <link>Benachrichtigungen</link>."
       },
       "data": {
         "label": "Meine Daten",

@@ -492,10 +492,15 @@ architecture decision behind it, so the details are one search away.
 - API tokens with read/propose/write/admin scopes and a `notify`-only scope
   for scripts that message their owner, OAuth for remote MCP clients
   (ADR-018), and an agent journal that records what an agent changed (ADR-022)
+- sign-in for the native Android app: OAuth with PKCE in the phone's browser,
+  a short-lived access token and a rotating refresh token per device, held to
+  chat, conversations, their files and reading; each device is listed in the
+  settings and signed out there at once (ADR-138, `docs/app-sign-in.md`)
 - all three halves of MCP on both transports: tools, resources and prompts a
   person attaches, and subscriptions that notify a client when an attached page
   changes, authorized per message rather than per connection (ADR-035)
-- a connections page that lists what has access, revokes it, and prints the
+- a connections page that lists what has access (signed-in apps, connected
+  OAuth clients, tokens), revokes it, and prints the
   finished setup line per client, plus a Claude Code plugin installed in two
   lines (`tools/claude-code-plugin`)
 - audit log and transactional outbox for destructive and reliable operations
@@ -711,6 +716,7 @@ tools/                the Claude Code plugin: MCP server, memory hooks, setup sk
 | [`docs/templates.md`](docs/templates.md)                               | page templates: the sidecar, the copy, the title pattern                               |
 | [`docs/saved-queries.md`](docs/saved-queries.md)                       | saved searches, smart views, query blocks, the query model                             |
 | [`docs/sharing.md`](docs/sharing.md)                                   | page shares, public links, page-scoped tokens                                          |
+| [`docs/app-sign-in.md`](docs/app-sign-in.md)                           | sign-in for the native apps: client, endpoints, tokens, what an app may reach          |
 | [`docs/work-items.md`](docs/work-items.md)                             | delegated work: the item, its history, runs, who may change what                       |
 | [`docs/attention.md`](docs/attention.md)                               | what waits on a person: raising, settling, answering, who sees what                    |
 | [`docs/changesets.md`](docs/changesets.md)                             | proposed changes: proposing, applying, stale changes, the write mode                   |
@@ -735,8 +741,9 @@ lists the ones a change must not silently reverse.
 Deliberately absent, while the architecture leaves room for each:
 
 - public sharing of a whole workspace (a page and its subtree can be shared,
-  ADR-044), billing, subscriptions, native mobile
-  apps
+  ADR-044), billing, subscriptions. The native Android app is its own
+  repository; this one has its sign-in (ADR-138), and its live run stream is
+  still to come (issue #435)
 - real Claude Code / Codex execution. `packages/ai/src/agent-runners.ts`
   defines the contract and `createUnimplementedRunner()` throws rather than
   pretending; when they are built they run from `apps/worker` in a container

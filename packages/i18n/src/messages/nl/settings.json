@@ -44,7 +44,7 @@
       },
       "connections": {
         "label": "Verbindingen",
-        "intro": "Hier zijn je agenten aan eXocortex gekoppeld: toepassingen die namens jou inloggen, tokens voor al het overige en kant-en-klare opdrachten voor de configuratie. Wanneer eXocortex uit zichzelf contact met je opneemt, vind je onder <link>Meldingen</link>."
+        "intro": "Hier zijn je agents en apps gekoppeld aan eXocortex: apps op je apparaten, toepassingen die namens jou inloggen, tokens voor al het overige, en kant-en-klare opdrachten voor de configuratie. Wanneer eXocortex zelf contact met je opneemt, lees je onder <link>Meldingen</link>."
       },
       "data": {
         "label": "Mijn gegevens",

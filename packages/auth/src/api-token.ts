@@ -153,10 +153,14 @@ export function requestClassFor(
   // `/api/me/connections` belongs here for the mirror image of that reason: it
   // can cut off *other* clients, and an agent that can disconnect the connector
   // watching it is an agent that can work unobserved.
+  // The signed-in apps (issue #434) are the same kind of list as the
+  // connections: a device that could see or end the others could sign the
+  // person out everywhere but on itself.
   if (
     path.startsWith('/api/admin') ||
     path.startsWith('/api/me/api-tokens') ||
-    path.startsWith('/api/me/connections')
+    path.startsWith('/api/me/connections') ||
+    path.startsWith('/api/me/app-devices')
   ) {
     return 'admin';
   }
@@ -354,6 +358,62 @@ export function tokenMayRequest(
     NOTIFY_STATUS_ROUTE.test(path) &&
     granted.includes('notify' satisfies ApiTokenScope)
   );
+}
+
+/**
+ * What a signed-in app may never reach, read or write (issue #434,
+ * ADR-138): the account's credentials and keys (one's own provider keys,
+ * calendar logins, the messenger link, the workspace's provider key), the
+ * account's deletion and data export, the transcription consent, push
+ * devices and messages to oneself, every route that mints a further
+ * credential (upload and download tickets, a storage address signed for
+ * minutes), and page shares, whose answer can carry a public link. The admin
+ * class (the admin API, the API tokens, the connections, the apps
+ * themselves) is refused before this list is asked.
+ */
+const APP_TOKEN_DENIED: readonly RegExp[] = [
+  /^\/api\/me\/(?:account-deletion|ai-connections|calendars|channels|data-exports|transcription|push|notify)(?:\/|$)/u,
+  /^\/api\/workspaces\/[^/]+\/credentials(?:\/|$)/u,
+  /^\/api\/workspaces\/[^/]+\/attachments\/upload-tickets(?:\/|$)/u,
+  /^\/api\/attachments\/[^/]+\/(?:download-url|download-tickets)$/u,
+  /\/shares(?:\/|$)/u,
+];
+
+/**
+ * The writes a signed-in app may make (issue #434, ADR-138), and nothing
+ * else: start and rename or archive a conversation of its own, put a file
+ * into one, send a message, stop a run. Each route still asks the services
+ * whether the conversation or the run belongs to the caller.
+ */
+const APP_TOKEN_WRITES: readonly [string, RegExp][] = [
+  ['POST', /^\/api\/ai\/conversations$/u],
+  ['PATCH', /^\/api\/ai\/conversations\/[^/]+$/u],
+  ['DELETE', /^\/api\/ai\/conversations\/[^/]+$/u],
+  ['POST', /^\/api\/ai\/conversations\/[^/]+\/attachments$/u],
+  ['POST', /^\/api\/ai\/conversations\/[^/]+\/messages$/u],
+  ['POST', /^\/api\/ai\/runs\/[^/]+\/cancel$/u],
+];
+
+/**
+ * Whether the access token of a signed-in app may make this request (issue
+ * #434, ADR-138). The class comes from `requestClassFor`, so a route keeps
+ * the class it has for every other credential: the admin class is refused,
+ * a read (a `@ReadsOnly()` POST included) is allowed outside
+ * `APP_TOKEN_DENIED`, and of the writes only `APP_TOKEN_WRITES`. A route
+ * added tomorrow is a write nobody listed, so it is refused until somebody
+ * decides the app needs it.
+ */
+export function appTokenMayRequest(
+  method: string,
+  path: string,
+  declared: DeclaredRequestClass = {},
+): boolean {
+  const verb = method.toUpperCase();
+  const requestClass = requestClassFor(verb, path, declared);
+  if (requestClass === 'admin') return false;
+  if (APP_TOKEN_DENIED.some((pattern) => pattern.test(path))) return false;
+  if (requestClass === 'read') return true;
+  return matches(APP_TOKEN_WRITES, verb, path);
 }
 
 /**

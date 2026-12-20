@@ -44,7 +44,7 @@
       },
       "connections": {
         "label": "Connexions",
-        "intro": "Ici sont reliés tes agents à eXocortex : les applications qui se connectent en ton nom, les jetons pour tout le reste et les commandes prêtes à l’emploi pour la configuration. Pour savoir quand eXocortex te contacte de lui-même, consulte les <link>Notifications</link>."
+        "intro": "C’est ici que tes agents et tes applications sont connectés à eXocortex : les apps sur tes appareils, les applications qui se connectent en ton nom, les jetons pour tout le reste, ainsi que les commandes prêtes à l’emploi pour la configuration. Pour savoir quand eXocortex te contacte de sa propre initiative, consulte <link>Notifications</link>."
       },
       "data": {
         "label": "Mes données",

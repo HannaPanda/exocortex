@@ -1191,6 +1191,13 @@ would be a tool no correctly scoped agent can call, and an incorrectly scoped
 one could use it to cut off the connectors watching it. The same reasoning
 already keeps `/api/me/api-tokens` out of the catalogue.
 
+The native apps' sign-in (issue #434, ADR-138, `docs/app-sign-in.md`) is a
+separate OAuth server with its own tokens (`exoa_`, `exor_`). They are no MCP
+credential: `POST /api/mcp` refuses them, and an MCP access token is refused
+by the app's token endpoint and by the REST API. The signed-in apps
+(`/api/me/app-devices`) stay out of the catalogue for the same reason as the
+connections.
+
 `POST /api/mcp` does **not** accept a cookie session, only a bearer token. A
 cookie travels with any request a page can provoke, so accepting one would put
 every mutating tool one cross-site request away.

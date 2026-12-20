@@ -137,6 +137,16 @@ const EXEMPT = [
       "The settings page's test button, which asks whether a push reaches the devices (issue #30). An agent saying something on purpose uses `exo_push_send` over `POST /api/me/notify` (issue #211), which reaches the same devices and the linked Telegram chat, so nothing an agent can mean is missing.",
   },
   {
+    route: '* /api/me/app-devices*',
+    reason:
+      'The native apps signed in to the account, and signing one out (issue #434, ADR-138). Same reason as the connections: a client must not be able to see or end the authorization of the others, so these routes are of the admin class and stay in the browser.',
+  },
+  {
+    route: '* /api/app-auth*',
+    reason:
+      "A native app's sign-in (issue #434, ADR-138): the consent a person gives at the browser, and the OAuth token and revocation endpoints the app calls before it has a credential. Letting an app in is a person's act; a tool that could do it would mint a credential.",
+  },
+  {
     route: '* /api/me/connections*',
     reason:
       'The list of OAuth clients a person has connected, and revoking one. Same reason: a client must not be able to manage its own authorization.',

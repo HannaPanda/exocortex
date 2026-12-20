@@ -21,6 +21,24 @@
     "disconnectDescription": "“{name}” will lose access immediately. Existing sessions will end, and the application will no longer be able to refresh itself. To reconnect it, you must add it again in its own program and grant your consent again.",
     "cancel": "Cancel"
   },
+  "appDevices": {
+    "title": "Signed-in apps",
+    "intro": "Apps you have signed in to via your browser, for example eXocortex on your Android phone. Each sign-in is a separate device. If you sign out a device, the app can immediately no longer do anything there.",
+    "loading": "Loading devices …",
+    "loadError": "Devices could not be loaded",
+    "emptyTitle": "No apps signed in",
+    "emptyDescription": "Sign in to the eXocortex app. It will open an eXocortex page in your browser, and the device will then appear here.",
+    "caption": "List of signed-in apps",
+    "columnDevice": "Device",
+    "columnSignedIn": "Signed in since",
+    "columnLastUsed": "Last used",
+    "columnActions": "Actions",
+    "never": "never",
+    "signOut": "Sign out",
+    "signOutTitle": "Sign out device?",
+    "signOutDescription": "“{name}” will immediately no longer be able to do anything in your account. To use the app there again, sign in to it anew.",
+    "cancel": "Cancel"
+  },
   "tokens": {
     "title": "Tokens",
     "intro": "API tokens allow external programs like the MCP server to access eXocortex on your behalf. Only give each token the permissions it really needs: if it gets lost, someone can do exactly that with it.",

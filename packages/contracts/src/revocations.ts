@@ -38,6 +38,13 @@ export const AUTHORIZATION_REVOCATION_REASONS = [
    * new right arrives through a fresh handshake or not at all.
    */
   'document_share_changed',
+  /**
+   * One signed-in app was revoked (issue #434, ADR-138): by the person, by
+   * its own sign-out, or because one of its refresh tokens was used twice.
+   * Carries `credentialId`, and reaches only connections opened with that
+   * credential; the person's other connections are none of its business.
+   */
+  'app_device_revoked',
 ] as const;
 
 export const authorizationRevocationReasonSchema = z.enum(AUTHORIZATION_REVOCATION_REASONS);
@@ -48,6 +55,12 @@ export const authorizationRevocationSchema = z.object({
   /** `null` means every workspace: the account itself lost its access. */
   workspaceId: idSchema.nullable(),
   reason: authorizationRevocationReasonSchema,
+  /**
+   * Set when one credential lost its access rather than the account or a
+   * membership (issue #434): `app:<deviceId>` for a signed-in app. A process
+   * ends only the connections it opened with exactly this credential.
+   */
+  credentialId: z.string().min(1).max(200).optional(),
   emittedAt: isoDateTimeSchema,
   correlationId: z.string(),
 });

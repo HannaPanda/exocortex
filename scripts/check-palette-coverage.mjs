@@ -83,6 +83,11 @@ const SCREEN_EXEMPT = [
     screen: '/verbinden',
     reason: 'The OAuth consent screen a connecting client sends the browser to.',
   },
+  {
+    screen: '/app-verbinden',
+    reason:
+      'The consent screen a native app opens in the browser to sign in (issue #434); it needs the request the app built.',
+  },
   { screen: '/freigabe/:x', reason: 'A public link, anonymous and outside the shell.' },
   ...[
     '/einstellungen/sprache',

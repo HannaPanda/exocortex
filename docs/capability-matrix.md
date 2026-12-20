@@ -20,7 +20,7 @@ counts for nothing here, and the gate goes red until it is rendered or
 deleted. It used to count, which is how a project build history and two
 reorder routes shipped with no way to them in the browser.
 
-393 routes are reachable from at least one client; 215 from all three.
+397 routes are reachable from at least one client; 215 from all three.
 
 | Route | UI | AI | MCP | Tools |
 | --- | :-: | :-: | :-: | --- |
@@ -47,6 +47,7 @@ reorder routes shipped with no way to them in the browser.
 | `DELETE /api/large-uploads/:x` | ✓ | ✓ | ✓ | `exo_attachment_large_upload_abort` |
 | `DELETE /api/me/ai-connections/:x` | ✓ | ✓ | ✓ | `exo_ai_connection_delete` |
 | `DELETE /api/me/api-tokens/:x` | ✓ | · | · | — |
+| `DELETE /api/me/app-devices/:x` | ✓ | · | · | — |
 | `DELETE /api/me/calendars/:x` | ✓ | ✓ | ✓ | `exo_calendar_account_disconnect` |
 | `DELETE /api/me/channels/telegram` | · | · | ✓ | `exo_telegram_unlink` |
 | `DELETE /api/me/connections/:x` | ✓ | · | · | — |
@@ -94,6 +95,7 @@ reorder routes shipped with no way to them in the browser.
 | `GET /api/ai/runs/:x/changes` | ✓ | ✓ | ✓ | `exo_ai_run_changes` |
 | `GET /api/ai/runs/:x/inspection` | ✓ | · | ✓ | `exo_ai_run_inspect` |
 | `GET /api/ai/transcriptions/:x` | · | ✓ | ✓ | `exo_transcription_get` |
+| `GET /api/app-auth/authorization` | ✓ | · | · | — |
 | `GET /api/attachments/:x/download-url` | · | · | ✓ | `exo_attachment_download_url` |
 | `GET /api/attachments/:x/image` | · | ✓ | ✓ | `exo_attachment_read_image` |
 | `GET /api/attachments/:x/text` | ✓ | ✓ | ✓ | `exo_attachment_read_text` |
@@ -137,6 +139,7 @@ reorder routes shipped with no way to them in the browser.
 | `GET /api/me/ai-privacy` | ✓ | ✓ | ✓ | `exo_ai_privacy` |
 | `GET /api/me/ai-usage` | ✓ | ✓ | ✓ | `exo_ai_usage_mine` |
 | `GET /api/me/api-tokens` | ✓ | · | · | — |
+| `GET /api/me/app-devices` | ✓ | · | · | — |
 | `GET /api/me/calendars` | ✓ | ✓ | ✓ | `exo_calendar_accounts` |
 | `GET /api/me/channels/telegram` | · | ✓ | ✓ | `exo_telegram_status` |
 | `GET /api/me/connections` | ✓ | · | · | — |
@@ -285,6 +288,7 @@ reorder routes shipped with no way to them in the browser.
 | `POST /api/ai/runs/:x/eval-case` | ✓ | · | ✓ | `exo_eval_case_from_run` |
 | `POST /api/ai/runs/:x/revert` | ✓ | · | · | — |
 | `POST /api/ai/transcriptions` | ✓ | · | · | — |
+| `POST /api/app-auth/authorization` | ✓ | · | · | — |
 | `POST /api/attachments/:x/copy` | ✓ | ✓ | ✓ | `exo_attachment_copy` |
 | `POST /api/attachments/:x/download-tickets` | · | · | ✓ | `exo_attachment_download_ticket` |
 | `POST /api/attachments/:x/edit` | ✓ | ✓ | ✓ | `exo_attachment_edit_image` |
@@ -420,7 +424,7 @@ reorder routes shipped with no way to them in the browser.
 
 ## Routes the browser reaches and agents do not
 
-112 of them. Each is covered by a documented exemption; the reasons
+116 of them. Each is covered by a documented exemption; the reasons
 are in `scripts/check-mcp-catalog.mjs`, next to the route.
 
 - `DELETE /api/admin/ai-models/:x`
@@ -433,6 +437,7 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 - `DELETE /api/eval-cases/:x` (reachable from MCP)
 - `DELETE /api/eval-runs/:x` (reachable from MCP)
 - `DELETE /api/me/api-tokens/:x`
+- `DELETE /api/me/app-devices/:x`
 - `DELETE /api/me/connections/:x`
 - `DELETE /api/shares/:x` (reachable from MCP)
 - `DELETE /api/templates/:x` (reachable from MCP)
@@ -449,8 +454,10 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 - `GET /api/admin/settings`
 - `GET /api/ai/runs/:x` (reachable from MCP)
 - `GET /api/ai/runs/:x/inspection` (reachable from MCP)
+- `GET /api/app-auth/authorization`
 - `GET /api/mcp/clients/:x`
 - `GET /api/me/api-tokens`
+- `GET /api/me/app-devices`
 - `GET /api/me/connections`
 - `GET /api/session`
 - `GET /api/workspaces/:x`
@@ -495,6 +502,7 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 - `POST /api/ai/runs/:x/eval-case` (reachable from MCP)
 - `POST /api/ai/runs/:x/revert`
 - `POST /api/ai/transcriptions`
+- `POST /api/app-auth/authorization`
 - `POST /api/auth/oauth2/consent`
 - `POST /api/automations/:x/trigger` (reachable from MCP)
 - `POST /api/documents/:x/collaboration-ticket`
@@ -610,4 +618,4 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 
 ---
 
-Counted against 70 documented route exemptions.
+Counted against 72 documented route exemptions.

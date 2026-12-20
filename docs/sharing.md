@@ -221,6 +221,12 @@ Two things to keep in mind when changing this feature:
   the routes to a run's service token (`run_person_only`). The same holds for
   invitations.
 
+- **A signed-in app touches no share** (issue #434, ADR-138). Its token
+  (`app_token`) is refused every route with `/shares` in its path, reads
+  included, because a share list can carry a public link's address, and it
+  is no page-confined credential: it reaches what its account reaches, held
+  to chat, files and reading by `appTokenMayRequest`.
+
 - **A grant changes pages, never where they live** (issue #420, ADR-044
   addendum). `DocumentMoveService` refuses a move into another workspace to
   anybody who is here through a share, asks the target of a move inside the

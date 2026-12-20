@@ -44,7 +44,7 @@
       },
       "connections": {
         "label": "Conexiones",
-        "intro": "Aquí es donde se conectan tus agentes a eXocortex: aplicaciones que inician sesión en tu nombre, tokens para todo lo demás y los comandos listos para la configuración. Cuándo contacta eXocortex contigo por iniciativa propia se configura en <link>Notificaciones</link>."
+        "intro": "Aquí es donde tus agentes y aplicaciones se conectan a eXocortex: apps en tus dispositivos, aplicaciones que inician sesión en tu nombre, tokens para todo lo demás y los comandos listos para la configuración. Cuándo se comunica eXocortex contigo por iniciativa propia se especifica en <link>Notificaciones</link>."
       },
       "data": {
         "label": "Mis datos",

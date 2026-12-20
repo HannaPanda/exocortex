@@ -26,6 +26,8 @@ export function selfNoticeCredential(request: AuthenticatedRequest, userId: stri
   switch (request.exocortexCredential) {
     case 'api_token':
       return `token:${request.exocortexApiTokenId ?? 'unknown'}`;
+    case 'app_token':
+      return `app:${request.exocortexAppDeviceId ?? 'unknown'}`;
     case 'service_token':
       return request.exocortexAiRunId === undefined
         ? `service:${userId}`

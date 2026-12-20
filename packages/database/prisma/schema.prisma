@@ -175,7 +175,9 @@ model User {
   auditEntries                AuditLog[]
   aiRuns                      AiRun[]
   apiTokens                   ApiToken[]
-  updatedSettings             Setting[]                  @relation("SettingUpdatedBy")
+  appDevices                  AppDevice[]
+  appAuthorizationCodes       AppAuthorizationCode[]
+  updatedSettings           Setting[]                  @relation("SettingUpdatedBy")
   updatedWorkspaceSettings    WorkspaceSetting[]         @relation("WorkspaceSettingUpdatedBy")
   ownedAiConnections          AiProviderConnection[]     @relation("AiProviderConnectionOwner")
   aiConnectionRoutes          AiConnectionRoute[]
@@ -655,6 +657,92 @@ model ApiToken {
 
   @@index([userId])
   @@map("api_token")
+}
+
+/// A native app signed in to this account (issue #434, ADR-138): one row per
+/// sign-in, which is what the person sees as a device in their settings and
+/// what every token of that sign-in belongs to. Revoking the row ends all of
+/// them at once; a refresh token presented a second time does the same.
+model AppDevice {
+  id            String            @id @default(cuid(2))
+  userId        String
+  user          User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// The registered client (`APP_OAUTH_CLIENTS` in `@exocortex/auth`).
+  clientId      String
+  /// What the app called the device at sign-in, shown in the settings.
+  name          String
+  /// The OAuth scopes granted; today only `app`.
+  scopes        String[]
+  createdAt     DateTime          @default(now())
+  /// Updated at most once a minute by the API, never on the hot path.
+  lastUsedAt    DateTime?
+  revokedAt     DateTime?
+  /// `person`, `sign_out`, `refresh_reuse`, `code_reuse`, `expired` or `account_locked`.
+  revokedReason String?
+  accessTokens  AppAccessToken[]
+  refreshTokens AppRefreshToken[]
+
+  @@index([userId])
+  @@map("app_device")
+}
+
+/// The one-time code between the consent in the browser and the app's
+/// token request (issue #434). Kept after its exchange, marked, so a second
+/// exchange is recognised and ends the device it made (RFC 6749 §4.1.2).
+model AppAuthorizationCode {
+  id            String    @id @default(cuid(2))
+  /// Hash of the code (`hashAppSecret`); the code itself is never stored.
+  codeHash      String    @unique
+  userId        String
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  clientId      String
+  /// Compared whole at the exchange, as at the authorization.
+  redirectUri   String
+  /// The S256 PKCE challenge the exchange has to answer.
+  codeChallenge String
+  deviceName    String
+  scopes        String[]
+  expiresAt     DateTime
+  consumedAt    DateTime?
+  /// The device the exchange created, so a replay can end it.
+  deviceId      String?
+  createdAt     DateTime  @default(now())
+
+  @@index([userId])
+  @@map("app_authorization_code")
+}
+
+/// A refresh token of a signed-in app (issue #434). Each use replaces it with
+/// a new one and marks it `rotatedAt`; a marked token presented again is a
+/// copy in somebody else's hands, and the whole device is revoked.
+model AppRefreshToken {
+  id        String    @id @default(cuid(2))
+  deviceId  String
+  device    AppDevice @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  /// Hash of the token (`hashAppSecret`); the token itself is never stored.
+  tokenHash String    @unique
+  expiresAt DateTime
+  rotatedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([deviceId])
+  @@map("app_refresh_token")
+}
+
+/// A short-lived access token of a signed-in app (issue #434): the bearer the
+/// app sends to the REST API. Deleted with its device, and swept when its
+/// device refreshes.
+model AppAccessToken {
+  id        String    @id @default(cuid(2))
+  deviceId  String
+  device    AppDevice @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  /// Hash of the token (`hashAppSecret`); the token itself is never stored.
+  tokenHash String    @unique
+  expiresAt DateTime
+  createdAt DateTime  @default(now())
+
+  @@index([deviceId])
+  @@map("app_access_token")
 }
 
 /// One page or subtree an API token may reach (issue #83, ADR-044).

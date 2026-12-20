@@ -2213,5 +2213,15 @@
       "p4": "Gli amministratori possono inoltre ricevere su Telegram le notifiche operative che altrimenti arrivano come push. Gli agenti leggono e impostano queste opzioni con exo_notification_preferences ed exo_notification_preference_set; attivare o disattivare un’opzione di Telegram può farlo solo la persona stessa, mai un’esecuzione dell’IA integrata."
     },
     "where": "Impostazioni, Notifiche, sezione «Su Telegram». Il collegamento si effettua in Impostazioni, Telegram."
+  },
+  "app-anmeldung": {
+    "title": "Accesso nell’app Android",
+    "summary": "L’app eXocortex sul tuo telefono accede tramite il browser, non inserendo la password nell’app. Ogni telefono compare poi come dispositivo nelle impostazioni e può essere disconnesso singolarmente.",
+    "details": {
+      "p1": "Per accedere, l’app apre una pagina di eXocortex nel browser del tuo telefono. Lì effettui l’accesso come al solito e confermi che l’app può accedere al tuo account. La password la inserisci solo su questa pagina, mai nell’app.",
+      "p2": "In seguito, l’app può chattare, allegare file alle chat e leggere le tue pagine. Non può invece scrivere pagine, gestire condivisioni, impostazioni, chiavi, token, cancellazione dell’account ed esportazione dei dati.",
+      "p3": "Ogni accesso compare come dispositivo sotto Impostazioni, Connessioni, con nome, data e ultimo utilizzo. Se disconnetti un dispositivo da lì, la modifica ha effetto immediato."
+    },
+    "where": "Nell’app e sotto Impostazioni, Connessioni."
   }
 }

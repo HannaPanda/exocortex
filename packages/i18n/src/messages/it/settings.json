@@ -44,7 +44,7 @@
       },
       "connections": {
         "label": "Connessioni",
-        "intro": "Qui i tuoi agenti si collegano a eXocortex: applicazioni che accedono a tuo nome, token per tutto il resto e i comandi pronti per la configurazione. Per scegliere quando eXocortex può contattarti di sua iniziativa, vedi <link>Notifiche</link>."
+        "intro": "Qui si collegano i tuoi agenti e le tue app a eXocortex: app sui tuoi dispositivi, applicazioni che accedono a tuo nome, token per tutto il resto e i comandi pronti all’uso per la configurazione. Per scoprire quando eXocortex può contattarti di sua iniziativa, vedi <link>Notifiche</link>."
       },
       "data": {
         "label": "I miei dati",

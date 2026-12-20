@@ -16,6 +16,7 @@ import {
 import {
   type Prisma,
   type PrismaClient,
+  revokeAppDevices,
   type UserRole as UserRolePrisma,
 } from '@exocortex/database';
 import { type Logger } from '@exocortex/logger';
@@ -439,6 +440,12 @@ export class AdminService {
         // hour.
         await tx.oauthAccessToken.deleteMany({ where: { userId: input.userId } });
         await tx.oauthRefreshToken.deleteMany({ where: { userId: input.userId } });
+        // A signed-in app (issue #434) renews itself the same way.
+        await revokeAppDevices(tx, {
+          userId: input.userId,
+          reason: 'account_locked',
+          now: new Date(),
+        });
       }
 
       return user;

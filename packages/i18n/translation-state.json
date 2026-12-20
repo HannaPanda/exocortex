@@ -332,6 +332,70 @@
       "source": "86c52bddf71a2d14",
       "output": "0fef52cdce4e19f3"
     },
+    "account.appDevices.cancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "19766ed6ccb2f4a3"
+    },
+    "account.appDevices.caption": {
+      "source": "37260f0f7352ed18",
+      "output": "26bf291a65444a5b"
+    },
+    "account.appDevices.columnActions": {
+      "source": "5656f92db78df688",
+      "output": "ff8059dc6752afdd"
+    },
+    "account.appDevices.columnDevice": {
+      "source": "b32db78620d9fa3b",
+      "output": "6ba0bdeccb426d7b"
+    },
+    "account.appDevices.columnLastUsed": {
+      "source": "8857ffaca36c5d25",
+      "output": "830ec7f812f9d862"
+    },
+    "account.appDevices.columnSignedIn": {
+      "source": "d7e2bd0f6c744215",
+      "output": "d645425a8731e2ab"
+    },
+    "account.appDevices.emptyDescription": {
+      "source": "5fdbe4b91872408e",
+      "output": "f0aa42e6cf8e1fba"
+    },
+    "account.appDevices.emptyTitle": {
+      "source": "98b47473b133acaa",
+      "output": "c294114ceaa686c8"
+    },
+    "account.appDevices.intro": {
+      "source": "0eb0cf2af71277ad",
+      "output": "65a5048b2d7bf94d"
+    },
+    "account.appDevices.loadError": {
+      "source": "df1abaf87ba4bfef",
+      "output": "f3623f5543cbf23f"
+    },
+    "account.appDevices.loading": {
+      "source": "91c8c9cee965d663",
+      "output": "ce658ae84cf50bf5"
+    },
+    "account.appDevices.never": {
+      "source": "cd5b158f21b7588b",
+      "output": "6497e4b3d7bed169"
+    },
+    "account.appDevices.signOut": {
+      "source": "545f8be33bf06a1c",
+      "output": "48f0d3d397d49f13"
+    },
+    "account.appDevices.signOutDescription": {
+      "source": "863a3849ca749965",
+      "output": "e175dd6d27d30cb2"
+    },
+    "account.appDevices.signOutTitle": {
+      "source": "cc4fc457ba8ed842",
+      "output": "9fd3b91158831db1"
+    },
+    "account.appDevices.title": {
+      "source": "6f610f9acdb2ecfd",
+      "output": "f1e06911b193380c"
+    },
     "account.calendars.addressLabel": {
       "source": "9d4527daf86676f0",
       "output": "4d59825ecfb188cf"
@@ -5999,6 +6063,94 @@
     "attention.workItem.title": {
       "source": "21cfb3bee2704a04",
       "output": "9f760ab207394414"
+    },
+    "auth.appConsent.accept": {
+      "source": "987c0928ab3b0f19",
+      "output": "e213c161d5cefa52"
+    },
+    "auth.appConsent.accepting": {
+      "source": "5f1db995be3e9102",
+      "output": "407eb3f7b35601d9"
+    },
+    "auth.appConsent.checking": {
+      "source": "7b9b522862624b99",
+      "output": "a37177c96f2017a6"
+    },
+    "auth.appConsent.deny": {
+      "source": "f7ff1178af202f6f",
+      "output": "19766ed6ccb2f4a3"
+    },
+    "auth.appConsent.denying": {
+      "source": "8e02e56f9fd8cc2b",
+      "output": "5eab30c833f20e62"
+    },
+    "auth.appConsent.deviceLabel": {
+      "source": "a45e41d692e98e27",
+      "output": "9f8d3539c6f3b734"
+    },
+    "auth.appConsent.done": {
+      "source": "7141ee57ab58d78d",
+      "output": "03bbdf64d6457064"
+    },
+    "auth.appConsent.failed": {
+      "source": "c6e4733de2305ca7",
+      "output": "f0ae13e055bfd26b"
+    },
+    "auth.appConsent.invalidRedirect": {
+      "source": "e29def5ac24e7602",
+      "output": "9bc62258435416f3"
+    },
+    "auth.appConsent.invalidRequest": {
+      "source": "42bec14bafd461a2",
+      "output": "6b55efde96bb0917"
+    },
+    "auth.appConsent.mayChat": {
+      "source": "a92eff937a3f80c1",
+      "output": "2de6cca0674be02c"
+    },
+    "auth.appConsent.mayFiles": {
+      "source": "02f06aab10da3d72",
+      "output": "d99551ba0d201a53"
+    },
+    "auth.appConsent.mayIntro": {
+      "source": "a21f1569366c4ff0",
+      "output": "73d6379a292c45eb"
+    },
+    "auth.appConsent.mayNot": {
+      "source": "4e1d6f6fbb6e69a2",
+      "output": "e5475eb26d473cd1"
+    },
+    "auth.appConsent.mayRead": {
+      "source": "8357c6b5c04481ea",
+      "output": "139bf9fc83b117c6"
+    },
+    "auth.appConsent.metaTitle": {
+      "source": "38683b5ea9d8ebdc",
+      "output": "3e5271d15e8fbddd"
+    },
+    "auth.appConsent.openApp": {
+      "source": "4b82527f6085f879",
+      "output": "631d6faa83ccd8bf"
+    },
+    "auth.appConsent.request": {
+      "source": "bd2f6ba3d051026e",
+      "output": "c84881009412c2e0"
+    },
+    "auth.appConsent.revokeHint": {
+      "source": "c1be68372be0f7f9",
+      "output": "4d2a0eac44e224ad"
+    },
+    "auth.appConsent.title": {
+      "source": "38d64881e813a547",
+      "output": "278c5ce355dc0e45"
+    },
+    "auth.appConsent.unknownClient": {
+      "source": "66e8e79878dc1a7d",
+      "output": "aeefdda021334841"
+    },
+    "auth.appConsent.warning": {
+      "source": "93bff7a1f90bd063",
+      "output": "d5971ea59bb8f9e4"
     },
     "auth.consent.accept": {
       "source": "987c0928ab3b0f19",
@@ -14616,6 +14768,10 @@
       "source": "10c68dab72061522",
       "output": "3d652f97537e3a3e"
     },
+    "errors.codes.app_authorization_browser_only": {
+      "source": "e58744612effd16d",
+      "output": "7570d4a4f947d73b"
+    },
     "errors.codes.attachment_access_denied": {
       "source": "a6567b84d0564254",
       "output": "44d38a0e8b63acb4"
@@ -16931,6 +17087,30 @@
     "features.api-tokens.where": {
       "source": "0cebf07ed2e840ad",
       "output": "8d09ca14c9fe8a02"
+    },
+    "features.app-anmeldung.details.p1": {
+      "source": "1a08f82f118d5b3e",
+      "output": "330fe28d2dad8e80"
+    },
+    "features.app-anmeldung.details.p2": {
+      "source": "19ff373ad6c7e885",
+      "output": "b60bd4c0c715c02f"
+    },
+    "features.app-anmeldung.details.p3": {
+      "source": "f1d54e864434c651",
+      "output": "7249ff3c6de0f494"
+    },
+    "features.app-anmeldung.summary": {
+      "source": "7ef3c3e33532da00",
+      "output": "bcf17d487bb7ede8"
+    },
+    "features.app-anmeldung.title": {
+      "source": "63fceeabe2023055",
+      "output": "2a80ce9e85315dc9"
+    },
+    "features.app-anmeldung.where": {
+      "source": "33d11f39ed2368d9",
+      "output": "63696c3e9d9e6f24"
     },
     "features.arbeitsbereiche-sortieren.details.p1": {
       "source": "00c0786fbf695767",
@@ -25909,8 +26089,8 @@
       "output": "5a3fb0f77198d732"
     },
     "settings.dialog.sections.connections.intro": {
-      "source": "6c874a3e7bc8dc3d",
-      "output": "a1334f49ebf99788"
+      "source": "23cdbbf3f982a8de",
+      "output": "9bf05dc15e3c6728"
     },
     "settings.dialog.sections.connections.label": {
       "source": "3b9577b6907e666f",
@@ -31101,8 +31281,8 @@
       "output": "329af0537869e4c4"
     },
     "shell.paletteCommands.settingsSections.connections.keywords": {
-      "source": "4ba11218ed4bce76",
-      "output": "5e55bcff6f2638b6"
+      "source": "0b1b06099f32f4c1",
+      "output": "b82bd09593c41f5a"
     },
     "shell.paletteCommands.settingsSections.connections.label": {
       "source": "ded66915cd8e5720",
@@ -34989,6 +35169,70 @@
     "account.aiProviders.usage.private": {
       "source": "86c52bddf71a2d14",
       "output": "421cad65098ab821"
+    },
+    "account.appDevices.cancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "bb9dbb406dcbd524"
+    },
+    "account.appDevices.caption": {
+      "source": "37260f0f7352ed18",
+      "output": "06a366326f4a0dce"
+    },
+    "account.appDevices.columnActions": {
+      "source": "5656f92db78df688",
+      "output": "fb89a30ba7f64d18"
+    },
+    "account.appDevices.columnDevice": {
+      "source": "b32db78620d9fa3b",
+      "output": "1c555eb7f1c05e1e"
+    },
+    "account.appDevices.columnLastUsed": {
+      "source": "8857ffaca36c5d25",
+      "output": "0d1faa403cdd7c2f"
+    },
+    "account.appDevices.columnSignedIn": {
+      "source": "d7e2bd0f6c744215",
+      "output": "31c2df7ce89bb90b"
+    },
+    "account.appDevices.emptyDescription": {
+      "source": "5fdbe4b91872408e",
+      "output": "f90296f298b60e0b"
+    },
+    "account.appDevices.emptyTitle": {
+      "source": "98b47473b133acaa",
+      "output": "e5c6742a73502563"
+    },
+    "account.appDevices.intro": {
+      "source": "0eb0cf2af71277ad",
+      "output": "6605d76934da52fa"
+    },
+    "account.appDevices.loadError": {
+      "source": "df1abaf87ba4bfef",
+      "output": "f2e96c0c1fd508b1"
+    },
+    "account.appDevices.loading": {
+      "source": "91c8c9cee965d663",
+      "output": "ff22367c34324277"
+    },
+    "account.appDevices.never": {
+      "source": "cd5b158f21b7588b",
+      "output": "f2ca158b12264b2e"
+    },
+    "account.appDevices.signOut": {
+      "source": "545f8be33bf06a1c",
+      "output": "c6e6960395f49b48"
+    },
+    "account.appDevices.signOutDescription": {
+      "source": "863a3849ca749965",
+      "output": "707a02bf8c8227b7"
+    },
+    "account.appDevices.signOutTitle": {
+      "source": "cc4fc457ba8ed842",
+      "output": "4d002c76f9605d07"
+    },
+    "account.appDevices.title": {
+      "source": "6f610f9acdb2ecfd",
+      "output": "4ed04cbdb474ab96"
     },
     "account.calendars.addressLabel": {
       "source": "9d4527daf86676f0",
@@ -40657,6 +40901,94 @@
     "attention.workItem.title": {
       "source": "21cfb3bee2704a04",
       "output": "8061fb5285755ca4"
+    },
+    "auth.appConsent.accept": {
+      "source": "987c0928ab3b0f19",
+      "output": "4bf4e9a66ed74ab7"
+    },
+    "auth.appConsent.accepting": {
+      "source": "5f1db995be3e9102",
+      "output": "70653679d6703899"
+    },
+    "auth.appConsent.checking": {
+      "source": "7b9b522862624b99",
+      "output": "d621d816de48b71d"
+    },
+    "auth.appConsent.deny": {
+      "source": "f7ff1178af202f6f",
+      "output": "bb9dbb406dcbd524"
+    },
+    "auth.appConsent.denying": {
+      "source": "8e02e56f9fd8cc2b",
+      "output": "c5b0af9a5e5c8958"
+    },
+    "auth.appConsent.deviceLabel": {
+      "source": "a45e41d692e98e27",
+      "output": "dbfc7a5ece6cccaa"
+    },
+    "auth.appConsent.done": {
+      "source": "7141ee57ab58d78d",
+      "output": "ca57ee224d8d77dd"
+    },
+    "auth.appConsent.failed": {
+      "source": "c6e4733de2305ca7",
+      "output": "18f2db6c50809ca4"
+    },
+    "auth.appConsent.invalidRedirect": {
+      "source": "e29def5ac24e7602",
+      "output": "ce4143c10e1b370a"
+    },
+    "auth.appConsent.invalidRequest": {
+      "source": "42bec14bafd461a2",
+      "output": "7ce8ce2cc7cc5f55"
+    },
+    "auth.appConsent.mayChat": {
+      "source": "a92eff937a3f80c1",
+      "output": "6f9256c92b23ff4d"
+    },
+    "auth.appConsent.mayFiles": {
+      "source": "02f06aab10da3d72",
+      "output": "0e795872457865fc"
+    },
+    "auth.appConsent.mayIntro": {
+      "source": "a21f1569366c4ff0",
+      "output": "7c87ac0e5cc175b5"
+    },
+    "auth.appConsent.mayNot": {
+      "source": "4e1d6f6fbb6e69a2",
+      "output": "1bcc4c5ec5e2eff3"
+    },
+    "auth.appConsent.mayRead": {
+      "source": "8357c6b5c04481ea",
+      "output": "e03fa58e33cf5fdd"
+    },
+    "auth.appConsent.metaTitle": {
+      "source": "38683b5ea9d8ebdc",
+      "output": "c09b7b1d8e336f75"
+    },
+    "auth.appConsent.openApp": {
+      "source": "4b82527f6085f879",
+      "output": "cb8d3dd87f7fbf5a"
+    },
+    "auth.appConsent.request": {
+      "source": "bd2f6ba3d051026e",
+      "output": "7eb39c34339a7e3e"
+    },
+    "auth.appConsent.revokeHint": {
+      "source": "c1be68372be0f7f9",
+      "output": "620acd548342cde3"
+    },
+    "auth.appConsent.title": {
+      "source": "38d64881e813a547",
+      "output": "999cb5f9908620b4"
+    },
+    "auth.appConsent.unknownClient": {
+      "source": "66e8e79878dc1a7d",
+      "output": "b41caeb4b8e7fbd4"
+    },
+    "auth.appConsent.warning": {
+      "source": "93bff7a1f90bd063",
+      "output": "37fee0d725908f72"
     },
     "auth.consent.accept": {
       "source": "987c0928ab3b0f19",
@@ -49274,6 +49606,10 @@
       "source": "10c68dab72061522",
       "output": "d8cac1f1bd8ddfc3"
     },
+    "errors.codes.app_authorization_browser_only": {
+      "source": "e58744612effd16d",
+      "output": "6200dbdfa7cad853"
+    },
     "errors.codes.attachment_access_denied": {
       "source": "a6567b84d0564254",
       "output": "db0eb914a9b874da"
@@ -51589,6 +51925,30 @@
     "features.api-tokens.where": {
       "source": "0cebf07ed2e840ad",
       "output": "4cea21ddd9a38893"
+    },
+    "features.app-anmeldung.details.p1": {
+      "source": "1a08f82f118d5b3e",
+      "output": "c6abdc48766f73e4"
+    },
+    "features.app-anmeldung.details.p2": {
+      "source": "19ff373ad6c7e885",
+      "output": "20bab416f9c07a8c"
+    },
+    "features.app-anmeldung.details.p3": {
+      "source": "f1d54e864434c651",
+      "output": "19560a04f12e4258"
+    },
+    "features.app-anmeldung.summary": {
+      "source": "7ef3c3e33532da00",
+      "output": "9942c2f0000c9ac1"
+    },
+    "features.app-anmeldung.title": {
+      "source": "63fceeabe2023055",
+      "output": "52c4da063cb9deb9"
+    },
+    "features.app-anmeldung.where": {
+      "source": "33d11f39ed2368d9",
+      "output": "092f8945582024b0"
     },
     "features.arbeitsbereiche-sortieren.details.p1": {
       "source": "00c0786fbf695767",
@@ -60567,8 +60927,8 @@
       "output": "5062e3f24cd8bc3a"
     },
     "settings.dialog.sections.connections.intro": {
-      "source": "6c874a3e7bc8dc3d",
-      "output": "820a090597a3a17a"
+      "source": "23cdbbf3f982a8de",
+      "output": "ae16f347db6aa4dc"
     },
     "settings.dialog.sections.connections.label": {
       "source": "3b9577b6907e666f",
@@ -65759,8 +66119,8 @@
       "output": "2e853ca697625e18"
     },
     "shell.paletteCommands.settingsSections.connections.keywords": {
-      "source": "4ba11218ed4bce76",
-      "output": "0e1a28ff9c403090"
+      "source": "0b1b06099f32f4c1",
+      "output": "e98d3a2920277dd0"
     },
     "shell.paletteCommands.settingsSections.connections.label": {
       "source": "ded66915cd8e5720",
@@ -69647,6 +70007,70 @@
     "account.aiProviders.usage.private": {
       "source": "86c52bddf71a2d14",
       "output": "98bdc9c1b96448d2"
+    },
+    "account.appDevices.cancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "46ad3916f6a09798"
+    },
+    "account.appDevices.caption": {
+      "source": "37260f0f7352ed18",
+      "output": "6764ce2d26fefacb"
+    },
+    "account.appDevices.columnActions": {
+      "source": "5656f92db78df688",
+      "output": "ff8059dc6752afdd"
+    },
+    "account.appDevices.columnDevice": {
+      "source": "b32db78620d9fa3b",
+      "output": "0944613acb4231e9"
+    },
+    "account.appDevices.columnLastUsed": {
+      "source": "8857ffaca36c5d25",
+      "output": "ee40152118c16b6b"
+    },
+    "account.appDevices.columnSignedIn": {
+      "source": "d7e2bd0f6c744215",
+      "output": "2d185c9796773e34"
+    },
+    "account.appDevices.emptyDescription": {
+      "source": "5fdbe4b91872408e",
+      "output": "1d332edd673ec951"
+    },
+    "account.appDevices.emptyTitle": {
+      "source": "98b47473b133acaa",
+      "output": "243ea015ea07d338"
+    },
+    "account.appDevices.intro": {
+      "source": "0eb0cf2af71277ad",
+      "output": "7d8dac648c666e02"
+    },
+    "account.appDevices.loadError": {
+      "source": "df1abaf87ba4bfef",
+      "output": "96a17f0f42aa3589"
+    },
+    "account.appDevices.loading": {
+      "source": "91c8c9cee965d663",
+      "output": "cd68b56f9a94a42d"
+    },
+    "account.appDevices.never": {
+      "source": "cd5b158f21b7588b",
+      "output": "5f76448660df3590"
+    },
+    "account.appDevices.signOut": {
+      "source": "545f8be33bf06a1c",
+      "output": "d6e3ceee3b83e801"
+    },
+    "account.appDevices.signOutDescription": {
+      "source": "863a3849ca749965",
+      "output": "bbdb1662662f9de1"
+    },
+    "account.appDevices.signOutTitle": {
+      "source": "cc4fc457ba8ed842",
+      "output": "bc1b3c476e194fdc"
+    },
+    "account.appDevices.title": {
+      "source": "6f610f9acdb2ecfd",
+      "output": "32ce5aaa1d70bd38"
     },
     "account.calendars.addressLabel": {
       "source": "9d4527daf86676f0",
@@ -75315,6 +75739,94 @@
     "attention.workItem.title": {
       "source": "21cfb3bee2704a04",
       "output": "aafffa3f70df675c"
+    },
+    "auth.appConsent.accept": {
+      "source": "987c0928ab3b0f19",
+      "output": "5fa07aecdbea2da8"
+    },
+    "auth.appConsent.accepting": {
+      "source": "5f1db995be3e9102",
+      "output": "fb40f14890e55290"
+    },
+    "auth.appConsent.checking": {
+      "source": "7b9b522862624b99",
+      "output": "13cd1577f21646c0"
+    },
+    "auth.appConsent.deny": {
+      "source": "f7ff1178af202f6f",
+      "output": "46ad3916f6a09798"
+    },
+    "auth.appConsent.denying": {
+      "source": "8e02e56f9fd8cc2b",
+      "output": "3e26ddafdcd38dca"
+    },
+    "auth.appConsent.deviceLabel": {
+      "source": "a45e41d692e98e27",
+      "output": "7774f644d415d24e"
+    },
+    "auth.appConsent.done": {
+      "source": "7141ee57ab58d78d",
+      "output": "9aca651fd2fbd096"
+    },
+    "auth.appConsent.failed": {
+      "source": "c6e4733de2305ca7",
+      "output": "64328e64885e8f8e"
+    },
+    "auth.appConsent.invalidRedirect": {
+      "source": "e29def5ac24e7602",
+      "output": "ffc892f424d7ef30"
+    },
+    "auth.appConsent.invalidRequest": {
+      "source": "42bec14bafd461a2",
+      "output": "f2638896ebe9bc5a"
+    },
+    "auth.appConsent.mayChat": {
+      "source": "a92eff937a3f80c1",
+      "output": "626b4e9bdabefc38"
+    },
+    "auth.appConsent.mayFiles": {
+      "source": "02f06aab10da3d72",
+      "output": "112e88d08ebeb170"
+    },
+    "auth.appConsent.mayIntro": {
+      "source": "a21f1569366c4ff0",
+      "output": "2502d0455a843a3e"
+    },
+    "auth.appConsent.mayNot": {
+      "source": "4e1d6f6fbb6e69a2",
+      "output": "aa016ca48b1a7f0b"
+    },
+    "auth.appConsent.mayRead": {
+      "source": "8357c6b5c04481ea",
+      "output": "26746377e90ee52a"
+    },
+    "auth.appConsent.metaTitle": {
+      "source": "38683b5ea9d8ebdc",
+      "output": "90f06a8e1435263f"
+    },
+    "auth.appConsent.openApp": {
+      "source": "4b82527f6085f879",
+      "output": "8d64ee0f20437319"
+    },
+    "auth.appConsent.request": {
+      "source": "bd2f6ba3d051026e",
+      "output": "bbb030ed91489549"
+    },
+    "auth.appConsent.revokeHint": {
+      "source": "c1be68372be0f7f9",
+      "output": "182a0f56c51c3471"
+    },
+    "auth.appConsent.title": {
+      "source": "38d64881e813a547",
+      "output": "f6a5bc7fb1760356"
+    },
+    "auth.appConsent.unknownClient": {
+      "source": "66e8e79878dc1a7d",
+      "output": "fbdc8c66fa916595"
+    },
+    "auth.appConsent.warning": {
+      "source": "93bff7a1f90bd063",
+      "output": "9c32dda1c53418bc"
     },
     "auth.consent.accept": {
       "source": "987c0928ab3b0f19",
@@ -83932,6 +84444,10 @@
       "source": "10c68dab72061522",
       "output": "f1c73244e4d0da0c"
     },
+    "errors.codes.app_authorization_browser_only": {
+      "source": "e58744612effd16d",
+      "output": "38435b48d3a72445"
+    },
     "errors.codes.attachment_access_denied": {
       "source": "a6567b84d0564254",
       "output": "4cb657693efb01bc"
@@ -86247,6 +86763,30 @@
     "features.api-tokens.where": {
       "source": "0cebf07ed2e840ad",
       "output": "b41d5e3e1ba850dc"
+    },
+    "features.app-anmeldung.details.p1": {
+      "source": "1a08f82f118d5b3e",
+      "output": "69e171152555dbc3"
+    },
+    "features.app-anmeldung.details.p2": {
+      "source": "19ff373ad6c7e885",
+      "output": "5d98e29bb43ed8c9"
+    },
+    "features.app-anmeldung.details.p3": {
+      "source": "f1d54e864434c651",
+      "output": "de751ec7612ec765"
+    },
+    "features.app-anmeldung.summary": {
+      "source": "7ef3c3e33532da00",
+      "output": "faacf35143028f41"
+    },
+    "features.app-anmeldung.title": {
+      "source": "63fceeabe2023055",
+      "output": "2221f91f5bb41e57"
+    },
+    "features.app-anmeldung.where": {
+      "source": "33d11f39ed2368d9",
+      "output": "102ba11b26fa69a6"
     },
     "features.arbeitsbereiche-sortieren.details.p1": {
       "source": "00c0786fbf695767",
@@ -95225,8 +95765,8 @@
       "output": "8f23316a7119c5d2"
     },
     "settings.dialog.sections.connections.intro": {
-      "source": "6c874a3e7bc8dc3d",
-      "output": "4db64e31b0705a69"
+      "source": "23cdbbf3f982a8de",
+      "output": "eff954744029bea5"
     },
     "settings.dialog.sections.connections.label": {
       "source": "3b9577b6907e666f",
@@ -100417,8 +100957,8 @@
       "output": "f895b2b81ce423fc"
     },
     "shell.paletteCommands.settingsSections.connections.keywords": {
-      "source": "4ba11218ed4bce76",
-      "output": "3e9dd60e38968feb"
+      "source": "0b1b06099f32f4c1",
+      "output": "661f80541128c09d"
     },
     "shell.paletteCommands.settingsSections.connections.label": {
       "source": "ded66915cd8e5720",
@@ -104305,6 +104845,70 @@
     "account.aiProviders.usage.private": {
       "source": "86c52bddf71a2d14",
       "output": "0620101c47337d0e"
+    },
+    "account.appDevices.cancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "18c9d912a21072dd"
+    },
+    "account.appDevices.caption": {
+      "source": "37260f0f7352ed18",
+      "output": "4460e781b0ae07de"
+    },
+    "account.appDevices.columnActions": {
+      "source": "5656f92db78df688",
+      "output": "1c3e6183f58fe753"
+    },
+    "account.appDevices.columnDevice": {
+      "source": "b32db78620d9fa3b",
+      "output": "1c555eb7f1c05e1e"
+    },
+    "account.appDevices.columnLastUsed": {
+      "source": "8857ffaca36c5d25",
+      "output": "4592854b8196c157"
+    },
+    "account.appDevices.columnSignedIn": {
+      "source": "d7e2bd0f6c744215",
+      "output": "ac11c099e61d7663"
+    },
+    "account.appDevices.emptyDescription": {
+      "source": "5fdbe4b91872408e",
+      "output": "32333bd252ab89c7"
+    },
+    "account.appDevices.emptyTitle": {
+      "source": "98b47473b133acaa",
+      "output": "d66e7d0ceb33d833"
+    },
+    "account.appDevices.intro": {
+      "source": "0eb0cf2af71277ad",
+      "output": "725a86c173df5fc9"
+    },
+    "account.appDevices.loadError": {
+      "source": "df1abaf87ba4bfef",
+      "output": "cc56883a1c28d8b5"
+    },
+    "account.appDevices.loading": {
+      "source": "91c8c9cee965d663",
+      "output": "ed2056220ad5baf3"
+    },
+    "account.appDevices.never": {
+      "source": "cd5b158f21b7588b",
+      "output": "7d980bbde514db41"
+    },
+    "account.appDevices.signOut": {
+      "source": "545f8be33bf06a1c",
+      "output": "160c65c2c6603786"
+    },
+    "account.appDevices.signOutDescription": {
+      "source": "863a3849ca749965",
+      "output": "9a024347968b64b5"
+    },
+    "account.appDevices.signOutTitle": {
+      "source": "cc4fc457ba8ed842",
+      "output": "ff0a7757bad5cf9d"
+    },
+    "account.appDevices.title": {
+      "source": "6f610f9acdb2ecfd",
+      "output": "f6ee0bbbfa37920d"
     },
     "account.calendars.addressLabel": {
       "source": "9d4527daf86676f0",
@@ -109973,6 +110577,94 @@
     "attention.workItem.title": {
       "source": "21cfb3bee2704a04",
       "output": "2d14c47ad69b63c1"
+    },
+    "auth.appConsent.accept": {
+      "source": "987c0928ab3b0f19",
+      "output": "a7e6b0129639e638"
+    },
+    "auth.appConsent.accepting": {
+      "source": "5f1db995be3e9102",
+      "output": "eeca0c41e6eacf36"
+    },
+    "auth.appConsent.checking": {
+      "source": "7b9b522862624b99",
+      "output": "8e1d9aa0c78b3e69"
+    },
+    "auth.appConsent.deny": {
+      "source": "f7ff1178af202f6f",
+      "output": "18c9d912a21072dd"
+    },
+    "auth.appConsent.denying": {
+      "source": "8e02e56f9fd8cc2b",
+      "output": "866f1a2440d23dfe"
+    },
+    "auth.appConsent.deviceLabel": {
+      "source": "a45e41d692e98e27",
+      "output": "dbfc7a5ece6cccaa"
+    },
+    "auth.appConsent.done": {
+      "source": "7141ee57ab58d78d",
+      "output": "91b00f671c148706"
+    },
+    "auth.appConsent.failed": {
+      "source": "c6e4733de2305ca7",
+      "output": "49f3bc8e6688d2a9"
+    },
+    "auth.appConsent.invalidRedirect": {
+      "source": "e29def5ac24e7602",
+      "output": "66b582640d258871"
+    },
+    "auth.appConsent.invalidRequest": {
+      "source": "42bec14bafd461a2",
+      "output": "313b478b35b52e88"
+    },
+    "auth.appConsent.mayChat": {
+      "source": "a92eff937a3f80c1",
+      "output": "857dbf49a02a7c42"
+    },
+    "auth.appConsent.mayFiles": {
+      "source": "02f06aab10da3d72",
+      "output": "e771641ef09f19a9"
+    },
+    "auth.appConsent.mayIntro": {
+      "source": "a21f1569366c4ff0",
+      "output": "59310a70319595f7"
+    },
+    "auth.appConsent.mayNot": {
+      "source": "4e1d6f6fbb6e69a2",
+      "output": "5ba2b04b8f7dfdd8"
+    },
+    "auth.appConsent.mayRead": {
+      "source": "8357c6b5c04481ea",
+      "output": "542546e729bf20a1"
+    },
+    "auth.appConsent.metaTitle": {
+      "source": "38683b5ea9d8ebdc",
+      "output": "f14de9b620561978"
+    },
+    "auth.appConsent.openApp": {
+      "source": "4b82527f6085f879",
+      "output": "27f085d41d3cfa6d"
+    },
+    "auth.appConsent.request": {
+      "source": "bd2f6ba3d051026e",
+      "output": "56cec5d75cebac50"
+    },
+    "auth.appConsent.revokeHint": {
+      "source": "c1be68372be0f7f9",
+      "output": "6c578478bfac5206"
+    },
+    "auth.appConsent.title": {
+      "source": "38d64881e813a547",
+      "output": "6007cc9459b39709"
+    },
+    "auth.appConsent.unknownClient": {
+      "source": "66e8e79878dc1a7d",
+      "output": "e314ce141a57c7e1"
+    },
+    "auth.appConsent.warning": {
+      "source": "93bff7a1f90bd063",
+      "output": "436a753bfd15b253"
     },
     "auth.consent.accept": {
       "source": "987c0928ab3b0f19",
@@ -118590,6 +119282,10 @@
       "source": "10c68dab72061522",
       "output": "41d498a36bb8e762"
     },
+    "errors.codes.app_authorization_browser_only": {
+      "source": "e58744612effd16d",
+      "output": "287045f6763508ea"
+    },
     "errors.codes.attachment_access_denied": {
       "source": "a6567b84d0564254",
       "output": "d767a57247bf49b2"
@@ -120905,6 +121601,30 @@
     "features.api-tokens.where": {
       "source": "0cebf07ed2e840ad",
       "output": "d79401a5fcf068ae"
+    },
+    "features.app-anmeldung.details.p1": {
+      "source": "1a08f82f118d5b3e",
+      "output": "fdcce2bc09349d32"
+    },
+    "features.app-anmeldung.details.p2": {
+      "source": "19ff373ad6c7e885",
+      "output": "6aad9a696d934018"
+    },
+    "features.app-anmeldung.details.p3": {
+      "source": "f1d54e864434c651",
+      "output": "61eea2a1ff795904"
+    },
+    "features.app-anmeldung.summary": {
+      "source": "7ef3c3e33532da00",
+      "output": "adf850aee1da91c5"
+    },
+    "features.app-anmeldung.title": {
+      "source": "63fceeabe2023055",
+      "output": "56d2890df030b643"
+    },
+    "features.app-anmeldung.where": {
+      "source": "33d11f39ed2368d9",
+      "output": "4284c72a7488f311"
     },
     "features.arbeitsbereiche-sortieren.details.p1": {
       "source": "00c0786fbf695767",
@@ -129883,8 +130603,8 @@
       "output": "8f23316a7119c5d2"
     },
     "settings.dialog.sections.connections.intro": {
-      "source": "6c874a3e7bc8dc3d",
-      "output": "e3a70c223591553e"
+      "source": "23cdbbf3f982a8de",
+      "output": "77b909f7b2da16a9"
     },
     "settings.dialog.sections.connections.label": {
       "source": "3b9577b6907e666f",
@@ -135075,8 +135795,8 @@
       "output": "0260c721399bf35a"
     },
     "shell.paletteCommands.settingsSections.connections.keywords": {
-      "source": "4ba11218ed4bce76",
-      "output": "27f7d5b4d4d7d753"
+      "source": "0b1b06099f32f4c1",
+      "output": "26cc21bbc5791791"
     },
     "shell.paletteCommands.settingsSections.connections.label": {
       "source": "ded66915cd8e5720",
@@ -138963,6 +139683,70 @@
     "account.aiProviders.usage.private": {
       "source": "86c52bddf71a2d14",
       "output": "6e8ac2a8ef23c890"
+    },
+    "account.appDevices.cancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "c6a8d25fe37a7cc5"
+    },
+    "account.appDevices.caption": {
+      "source": "37260f0f7352ed18",
+      "output": "c112bba27791b5ea"
+    },
+    "account.appDevices.columnActions": {
+      "source": "5656f92db78df688",
+      "output": "de4bc8356417db0e"
+    },
+    "account.appDevices.columnDevice": {
+      "source": "b32db78620d9fa3b",
+      "output": "0e0a54c681e24e08"
+    },
+    "account.appDevices.columnLastUsed": {
+      "source": "8857ffaca36c5d25",
+      "output": "e41176e61418038b"
+    },
+    "account.appDevices.columnSignedIn": {
+      "source": "d7e2bd0f6c744215",
+      "output": "7ae1363214e5018e"
+    },
+    "account.appDevices.emptyDescription": {
+      "source": "5fdbe4b91872408e",
+      "output": "0a3e0372a64182dc"
+    },
+    "account.appDevices.emptyTitle": {
+      "source": "98b47473b133acaa",
+      "output": "6c37bd5a9ba4389f"
+    },
+    "account.appDevices.intro": {
+      "source": "0eb0cf2af71277ad",
+      "output": "d4522b55fa7d8eb4"
+    },
+    "account.appDevices.loadError": {
+      "source": "df1abaf87ba4bfef",
+      "output": "7d9b125625c5c44c"
+    },
+    "account.appDevices.loading": {
+      "source": "91c8c9cee965d663",
+      "output": "2fece8e836669ca2"
+    },
+    "account.appDevices.never": {
+      "source": "cd5b158f21b7588b",
+      "output": "cb5daa7b353f30fe"
+    },
+    "account.appDevices.signOut": {
+      "source": "545f8be33bf06a1c",
+      "output": "f5692c496b7d628e"
+    },
+    "account.appDevices.signOutDescription": {
+      "source": "863a3849ca749965",
+      "output": "9b070386c6d740c7"
+    },
+    "account.appDevices.signOutTitle": {
+      "source": "cc4fc457ba8ed842",
+      "output": "65251d3d2a807114"
+    },
+    "account.appDevices.title": {
+      "source": "6f610f9acdb2ecfd",
+      "output": "778cdac41f583fa7"
     },
     "account.calendars.addressLabel": {
       "source": "9d4527daf86676f0",
@@ -144631,6 +145415,94 @@
     "attention.workItem.title": {
       "source": "21cfb3bee2704a04",
       "output": "dad689f7631440fd"
+    },
+    "auth.appConsent.accept": {
+      "source": "987c0928ab3b0f19",
+      "output": "aefe3a724d068fc6"
+    },
+    "auth.appConsent.accepting": {
+      "source": "5f1db995be3e9102",
+      "output": "eff27cbba6eee957"
+    },
+    "auth.appConsent.checking": {
+      "source": "7b9b522862624b99",
+      "output": "0aa61a0b4bf839c6"
+    },
+    "auth.appConsent.deny": {
+      "source": "f7ff1178af202f6f",
+      "output": "c6a8d25fe37a7cc5"
+    },
+    "auth.appConsent.denying": {
+      "source": "8e02e56f9fd8cc2b",
+      "output": "afd2554cbe1f9e76"
+    },
+    "auth.appConsent.deviceLabel": {
+      "source": "a45e41d692e98e27",
+      "output": "9689b73312da9d07"
+    },
+    "auth.appConsent.done": {
+      "source": "7141ee57ab58d78d",
+      "output": "b6f39e754b4b47dd"
+    },
+    "auth.appConsent.failed": {
+      "source": "c6e4733de2305ca7",
+      "output": "63fde27a6776f81e"
+    },
+    "auth.appConsent.invalidRedirect": {
+      "source": "e29def5ac24e7602",
+      "output": "04ec267ddb4d1193"
+    },
+    "auth.appConsent.invalidRequest": {
+      "source": "42bec14bafd461a2",
+      "output": "e0f20a7d6794fee6"
+    },
+    "auth.appConsent.mayChat": {
+      "source": "a92eff937a3f80c1",
+      "output": "39bd7880a4e81424"
+    },
+    "auth.appConsent.mayFiles": {
+      "source": "02f06aab10da3d72",
+      "output": "ef23aed6470c2b2f"
+    },
+    "auth.appConsent.mayIntro": {
+      "source": "a21f1569366c4ff0",
+      "output": "dd3ab71791dc83c2"
+    },
+    "auth.appConsent.mayNot": {
+      "source": "4e1d6f6fbb6e69a2",
+      "output": "4c0458fe8f9d7b76"
+    },
+    "auth.appConsent.mayRead": {
+      "source": "8357c6b5c04481ea",
+      "output": "1d8f72743c4ca463"
+    },
+    "auth.appConsent.metaTitle": {
+      "source": "38683b5ea9d8ebdc",
+      "output": "23f04447bde73456"
+    },
+    "auth.appConsent.openApp": {
+      "source": "4b82527f6085f879",
+      "output": "34293630fba7cd81"
+    },
+    "auth.appConsent.request": {
+      "source": "bd2f6ba3d051026e",
+      "output": "2ec5c38a8bb776e0"
+    },
+    "auth.appConsent.revokeHint": {
+      "source": "c1be68372be0f7f9",
+      "output": "63151801332cd0c5"
+    },
+    "auth.appConsent.title": {
+      "source": "38d64881e813a547",
+      "output": "b2e664f8fc0d3eb8"
+    },
+    "auth.appConsent.unknownClient": {
+      "source": "66e8e79878dc1a7d",
+      "output": "9ef732a6c591d096"
+    },
+    "auth.appConsent.warning": {
+      "source": "93bff7a1f90bd063",
+      "output": "211543e5b9f84c63"
     },
     "auth.consent.accept": {
       "source": "987c0928ab3b0f19",
@@ -153248,6 +154120,10 @@
       "source": "10c68dab72061522",
       "output": "caa599194a6a7b80"
     },
+    "errors.codes.app_authorization_browser_only": {
+      "source": "e58744612effd16d",
+      "output": "e3f056d77a6686b0"
+    },
     "errors.codes.attachment_access_denied": {
       "source": "a6567b84d0564254",
       "output": "ed8a1b692148b63e"
@@ -155563,6 +156439,30 @@
     "features.api-tokens.where": {
       "source": "0cebf07ed2e840ad",
       "output": "98fd76df65a9fd94"
+    },
+    "features.app-anmeldung.details.p1": {
+      "source": "1a08f82f118d5b3e",
+      "output": "65313fb27451bdc8"
+    },
+    "features.app-anmeldung.details.p2": {
+      "source": "19ff373ad6c7e885",
+      "output": "19c011093c6888ae"
+    },
+    "features.app-anmeldung.details.p3": {
+      "source": "f1d54e864434c651",
+      "output": "0ec3ce665eafff70"
+    },
+    "features.app-anmeldung.summary": {
+      "source": "7ef3c3e33532da00",
+      "output": "88998ff6614e28fe"
+    },
+    "features.app-anmeldung.title": {
+      "source": "63fceeabe2023055",
+      "output": "4d033a7dbd693e26"
+    },
+    "features.app-anmeldung.where": {
+      "source": "33d11f39ed2368d9",
+      "output": "0c9650a40de6b0e4"
     },
     "features.arbeitsbereiche-sortieren.details.p1": {
       "source": "00c0786fbf695767",
@@ -164541,8 +165441,8 @@
       "output": "4af888d54043d1d1"
     },
     "settings.dialog.sections.connections.intro": {
-      "source": "6c874a3e7bc8dc3d",
-      "output": "4686f36aa3fe6fa4"
+      "source": "23cdbbf3f982a8de",
+      "output": "7d24b237147a6871"
     },
     "settings.dialog.sections.connections.label": {
       "source": "3b9577b6907e666f",
@@ -169733,8 +170633,8 @@
       "output": "d2749e31a734ed5b"
     },
     "shell.paletteCommands.settingsSections.connections.keywords": {
-      "source": "4ba11218ed4bce76",
-      "output": "9096213e62953b54"
+      "source": "0b1b06099f32f4c1",
+      "output": "26b76526f88b3e88"
     },
     "shell.paletteCommands.settingsSections.connections.label": {
       "source": "ded66915cd8e5720",
@@ -173621,6 +174521,70 @@
     "account.aiProviders.usage.private": {
       "source": "86c52bddf71a2d14",
       "output": "65dca52b55d7b625"
+    },
+    "account.appDevices.cancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "49285f0029725b67"
+    },
+    "account.appDevices.caption": {
+      "source": "37260f0f7352ed18",
+      "output": "f770545189745fc5"
+    },
+    "account.appDevices.columnActions": {
+      "source": "5656f92db78df688",
+      "output": "7ae30805570ad29e"
+    },
+    "account.appDevices.columnDevice": {
+      "source": "b32db78620d9fa3b",
+      "output": "5c72d15d094f4d48"
+    },
+    "account.appDevices.columnLastUsed": {
+      "source": "8857ffaca36c5d25",
+      "output": "5104164c387835e6"
+    },
+    "account.appDevices.columnSignedIn": {
+      "source": "d7e2bd0f6c744215",
+      "output": "abd04d7cc1429a10"
+    },
+    "account.appDevices.emptyDescription": {
+      "source": "5fdbe4b91872408e",
+      "output": "e9cc8b6ae63eb459"
+    },
+    "account.appDevices.emptyTitle": {
+      "source": "98b47473b133acaa",
+      "output": "df6f1f8bcf9e45db"
+    },
+    "account.appDevices.intro": {
+      "source": "0eb0cf2af71277ad",
+      "output": "15dc62b4ce54a777"
+    },
+    "account.appDevices.loadError": {
+      "source": "df1abaf87ba4bfef",
+      "output": "dfe524a365daaa91"
+    },
+    "account.appDevices.loading": {
+      "source": "91c8c9cee965d663",
+      "output": "573641a727eb131a"
+    },
+    "account.appDevices.never": {
+      "source": "cd5b158f21b7588b",
+      "output": "087491b4917b7ad3"
+    },
+    "account.appDevices.signOut": {
+      "source": "545f8be33bf06a1c",
+      "output": "609eda9cf5c0ab05"
+    },
+    "account.appDevices.signOutDescription": {
+      "source": "863a3849ca749965",
+      "output": "ad285a534fccc197"
+    },
+    "account.appDevices.signOutTitle": {
+      "source": "cc4fc457ba8ed842",
+      "output": "308cd52264d8a1fb"
+    },
+    "account.appDevices.title": {
+      "source": "6f610f9acdb2ecfd",
+      "output": "8c02a1bad63c1a70"
     },
     "account.calendars.addressLabel": {
       "source": "9d4527daf86676f0",
@@ -179289,6 +180253,94 @@
     "attention.workItem.title": {
       "source": "21cfb3bee2704a04",
       "output": "1b531f27fe1974eb"
+    },
+    "auth.appConsent.accept": {
+      "source": "987c0928ab3b0f19",
+      "output": "eca935d8029fd06c"
+    },
+    "auth.appConsent.accepting": {
+      "source": "5f1db995be3e9102",
+      "output": "07741878a7d833f1"
+    },
+    "auth.appConsent.checking": {
+      "source": "7b9b522862624b99",
+      "output": "322e1a6d672f6648"
+    },
+    "auth.appConsent.deny": {
+      "source": "f7ff1178af202f6f",
+      "output": "49285f0029725b67"
+    },
+    "auth.appConsent.denying": {
+      "source": "8e02e56f9fd8cc2b",
+      "output": "ca696ddc21c4b3bc"
+    },
+    "auth.appConsent.deviceLabel": {
+      "source": "a45e41d692e98e27",
+      "output": "28db85fe1d4beb3e"
+    },
+    "auth.appConsent.done": {
+      "source": "7141ee57ab58d78d",
+      "output": "a0791ecf2c7d61a1"
+    },
+    "auth.appConsent.failed": {
+      "source": "c6e4733de2305ca7",
+      "output": "d0af8ec0f79fe8d8"
+    },
+    "auth.appConsent.invalidRedirect": {
+      "source": "e29def5ac24e7602",
+      "output": "52d8706cf9c2407f"
+    },
+    "auth.appConsent.invalidRequest": {
+      "source": "42bec14bafd461a2",
+      "output": "cf0b471fde6e0bda"
+    },
+    "auth.appConsent.mayChat": {
+      "source": "a92eff937a3f80c1",
+      "output": "ce2639fd4c74b8aa"
+    },
+    "auth.appConsent.mayFiles": {
+      "source": "02f06aab10da3d72",
+      "output": "214c1f778498f0fd"
+    },
+    "auth.appConsent.mayIntro": {
+      "source": "a21f1569366c4ff0",
+      "output": "34f30621b4613545"
+    },
+    "auth.appConsent.mayNot": {
+      "source": "4e1d6f6fbb6e69a2",
+      "output": "0a1f16b39fc0a35a"
+    },
+    "auth.appConsent.mayRead": {
+      "source": "8357c6b5c04481ea",
+      "output": "401dc67709c643e7"
+    },
+    "auth.appConsent.metaTitle": {
+      "source": "38683b5ea9d8ebdc",
+      "output": "1924090a49b4687c"
+    },
+    "auth.appConsent.openApp": {
+      "source": "4b82527f6085f879",
+      "output": "08d9f3b86153afa1"
+    },
+    "auth.appConsent.request": {
+      "source": "bd2f6ba3d051026e",
+      "output": "b1d022aaa458ac07"
+    },
+    "auth.appConsent.revokeHint": {
+      "source": "c1be68372be0f7f9",
+      "output": "f061d53e111931c5"
+    },
+    "auth.appConsent.title": {
+      "source": "38d64881e813a547",
+      "output": "8d7c84431bc022a1"
+    },
+    "auth.appConsent.unknownClient": {
+      "source": "66e8e79878dc1a7d",
+      "output": "979ee5a92a3b9b8f"
+    },
+    "auth.appConsent.warning": {
+      "source": "93bff7a1f90bd063",
+      "output": "18945963d6e85470"
     },
     "auth.consent.accept": {
       "source": "987c0928ab3b0f19",
@@ -187906,6 +188958,10 @@
       "source": "10c68dab72061522",
       "output": "26deaa79e25ce77f"
     },
+    "errors.codes.app_authorization_browser_only": {
+      "source": "e58744612effd16d",
+      "output": "d6e94597140117f9"
+    },
     "errors.codes.attachment_access_denied": {
       "source": "a6567b84d0564254",
       "output": "44e13b2d5070348c"
@@ -190221,6 +191277,30 @@
     "features.api-tokens.where": {
       "source": "0cebf07ed2e840ad",
       "output": "98ce0b8851d5edfe"
+    },
+    "features.app-anmeldung.details.p1": {
+      "source": "1a08f82f118d5b3e",
+      "output": "ee166fef9e8a6234"
+    },
+    "features.app-anmeldung.details.p2": {
+      "source": "19ff373ad6c7e885",
+      "output": "482bd01c7fda3969"
+    },
+    "features.app-anmeldung.details.p3": {
+      "source": "f1d54e864434c651",
+      "output": "4443bb9e92a824ee"
+    },
+    "features.app-anmeldung.summary": {
+      "source": "7ef3c3e33532da00",
+      "output": "dbee55af7bcc27ec"
+    },
+    "features.app-anmeldung.title": {
+      "source": "63fceeabe2023055",
+      "output": "4367b2d05b5c0c85"
+    },
+    "features.app-anmeldung.where": {
+      "source": "33d11f39ed2368d9",
+      "output": "0758b16aa0758abe"
     },
     "features.arbeitsbereiche-sortieren.details.p1": {
       "source": "00c0786fbf695767",
@@ -199199,8 +200279,8 @@
       "output": "7c4d2620ae470ab8"
     },
     "settings.dialog.sections.connections.intro": {
-      "source": "6c874a3e7bc8dc3d",
-      "output": "ffd6b1138096dd06"
+      "source": "23cdbbf3f982a8de",
+      "output": "433ce765760d14ff"
     },
     "settings.dialog.sections.connections.label": {
       "source": "3b9577b6907e666f",
@@ -204391,8 +205471,8 @@
       "output": "06f94e5182ae90fa"
     },
     "shell.paletteCommands.settingsSections.connections.keywords": {
-      "source": "4ba11218ed4bce76",
-      "output": "e1e5c9b22dda2566"
+      "source": "0b1b06099f32f4c1",
+      "output": "84bd67b547b4e8f1"
     },
     "shell.paletteCommands.settingsSections.connections.label": {
       "source": "ded66915cd8e5720",
@@ -208279,6 +209359,70 @@
     "account.aiProviders.usage.private": {
       "source": "86c52bddf71a2d14",
       "output": "9b4da57014930db8"
+    },
+    "account.appDevices.cancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "bb9dbb406dcbd524"
+    },
+    "account.appDevices.caption": {
+      "source": "37260f0f7352ed18",
+      "output": "68753c54fab6ca2d"
+    },
+    "account.appDevices.columnActions": {
+      "source": "5656f92db78df688",
+      "output": "7d3e4d6dc900b59b"
+    },
+    "account.appDevices.columnDevice": {
+      "source": "b32db78620d9fa3b",
+      "output": "1c555eb7f1c05e1e"
+    },
+    "account.appDevices.columnLastUsed": {
+      "source": "8857ffaca36c5d25",
+      "output": "0d1faa403cdd7c2f"
+    },
+    "account.appDevices.columnSignedIn": {
+      "source": "d7e2bd0f6c744215",
+      "output": "31c2df7ce89bb90b"
+    },
+    "account.appDevices.emptyDescription": {
+      "source": "5fdbe4b91872408e",
+      "output": "5724eb55c9cb2d9b"
+    },
+    "account.appDevices.emptyTitle": {
+      "source": "98b47473b133acaa",
+      "output": "297b52ce15d4837a"
+    },
+    "account.appDevices.intro": {
+      "source": "0eb0cf2af71277ad",
+      "output": "633102e9d2e02ba1"
+    },
+    "account.appDevices.loadError": {
+      "source": "df1abaf87ba4bfef",
+      "output": "776d56241ec30277"
+    },
+    "account.appDevices.loading": {
+      "source": "91c8c9cee965d663",
+      "output": "3d654510c8075939"
+    },
+    "account.appDevices.never": {
+      "source": "cd5b158f21b7588b",
+      "output": "f2ca158b12264b2e"
+    },
+    "account.appDevices.signOut": {
+      "source": "545f8be33bf06a1c",
+      "output": "89130f77b7fa436b"
+    },
+    "account.appDevices.signOutDescription": {
+      "source": "863a3849ca749965",
+      "output": "38985ceb3c73481e"
+    },
+    "account.appDevices.signOutTitle": {
+      "source": "cc4fc457ba8ed842",
+      "output": "e80a2c324f748e02"
+    },
+    "account.appDevices.title": {
+      "source": "6f610f9acdb2ecfd",
+      "output": "4ed04cbdb474ab96"
     },
     "account.calendars.addressLabel": {
       "source": "9d4527daf86676f0",
@@ -213947,6 +215091,94 @@
     "attention.workItem.title": {
       "source": "21cfb3bee2704a04",
       "output": "31dc334f62c2f9be"
+    },
+    "auth.appConsent.accept": {
+      "source": "987c0928ab3b0f19",
+      "output": "4bf4e9a66ed74ab7"
+    },
+    "auth.appConsent.accepting": {
+      "source": "5f1db995be3e9102",
+      "output": "d8f1a98bd42678f3"
+    },
+    "auth.appConsent.checking": {
+      "source": "7b9b522862624b99",
+      "output": "598b5f3cab962a5e"
+    },
+    "auth.appConsent.deny": {
+      "source": "f7ff1178af202f6f",
+      "output": "bb9dbb406dcbd524"
+    },
+    "auth.appConsent.denying": {
+      "source": "8e02e56f9fd8cc2b",
+      "output": "c5b0af9a5e5c8958"
+    },
+    "auth.appConsent.deviceLabel": {
+      "source": "a45e41d692e98e27",
+      "output": "dbfc7a5ece6cccaa"
+    },
+    "auth.appConsent.done": {
+      "source": "7141ee57ab58d78d",
+      "output": "671bedd52136f43f"
+    },
+    "auth.appConsent.failed": {
+      "source": "c6e4733de2305ca7",
+      "output": "1064c76f629c3203"
+    },
+    "auth.appConsent.invalidRedirect": {
+      "source": "e29def5ac24e7602",
+      "output": "b69929663bbf1d71"
+    },
+    "auth.appConsent.invalidRequest": {
+      "source": "42bec14bafd461a2",
+      "output": "dd784b32edb03072"
+    },
+    "auth.appConsent.mayChat": {
+      "source": "a92eff937a3f80c1",
+      "output": "0a1e7e4c2d44fe26"
+    },
+    "auth.appConsent.mayFiles": {
+      "source": "02f06aab10da3d72",
+      "output": "95b2a2c6fdfeb9a9"
+    },
+    "auth.appConsent.mayIntro": {
+      "source": "a21f1569366c4ff0",
+      "output": "78f09c763c2264d5"
+    },
+    "auth.appConsent.mayNot": {
+      "source": "4e1d6f6fbb6e69a2",
+      "output": "5a80a05e28eb19ed"
+    },
+    "auth.appConsent.mayRead": {
+      "source": "8357c6b5c04481ea",
+      "output": "ee2d1edd81a2f358"
+    },
+    "auth.appConsent.metaTitle": {
+      "source": "38683b5ea9d8ebdc",
+      "output": "3edbbb122e13a5a5"
+    },
+    "auth.appConsent.openApp": {
+      "source": "4b82527f6085f879",
+      "output": "93504b925f8aaaa8"
+    },
+    "auth.appConsent.request": {
+      "source": "bd2f6ba3d051026e",
+      "output": "1557567e1c611b65"
+    },
+    "auth.appConsent.revokeHint": {
+      "source": "c1be68372be0f7f9",
+      "output": "ca42e65498471f0c"
+    },
+    "auth.appConsent.title": {
+      "source": "38d64881e813a547",
+      "output": "283af70b8a438bd6"
+    },
+    "auth.appConsent.unknownClient": {
+      "source": "66e8e79878dc1a7d",
+      "output": "e45edb99457ce8a6"
+    },
+    "auth.appConsent.warning": {
+      "source": "93bff7a1f90bd063",
+      "output": "7d7c2f7163647563"
     },
     "auth.consent.accept": {
       "source": "987c0928ab3b0f19",
@@ -222564,6 +223796,10 @@
       "source": "10c68dab72061522",
       "output": "45cafe523e64ebb2"
     },
+    "errors.codes.app_authorization_browser_only": {
+      "source": "e58744612effd16d",
+      "output": "0aeae8568bb6e67d"
+    },
     "errors.codes.attachment_access_denied": {
       "source": "a6567b84d0564254",
       "output": "4e49055c0605543b"
@@ -224879,6 +226115,30 @@
     "features.api-tokens.where": {
       "source": "0cebf07ed2e840ad",
       "output": "41da57aa0c5902bb"
+    },
+    "features.app-anmeldung.details.p1": {
+      "source": "1a08f82f118d5b3e",
+      "output": "802cd35fcc5ac1fa"
+    },
+    "features.app-anmeldung.details.p2": {
+      "source": "19ff373ad6c7e885",
+      "output": "9907d19fc68a65f8"
+    },
+    "features.app-anmeldung.details.p3": {
+      "source": "f1d54e864434c651",
+      "output": "39f04525846fc2ac"
+    },
+    "features.app-anmeldung.summary": {
+      "source": "7ef3c3e33532da00",
+      "output": "6188a07e2042d3c9"
+    },
+    "features.app-anmeldung.title": {
+      "source": "63fceeabe2023055",
+      "output": "0dc77f6fa1a2dfdd"
+    },
+    "features.app-anmeldung.where": {
+      "source": "33d11f39ed2368d9",
+      "output": "7e3e58751d101154"
     },
     "features.arbeitsbereiche-sortieren.details.p1": {
       "source": "00c0786fbf695767",
@@ -233857,8 +235117,8 @@
       "output": "3e903346806b420a"
     },
     "settings.dialog.sections.connections.intro": {
-      "source": "6c874a3e7bc8dc3d",
-      "output": "34c186bfbaa15927"
+      "source": "23cdbbf3f982a8de",
+      "output": "4a25ca513d9bcfd5"
     },
     "settings.dialog.sections.connections.label": {
       "source": "3b9577b6907e666f",
@@ -239049,8 +240309,8 @@
       "output": "f9e1bae532eb5368"
     },
     "shell.paletteCommands.settingsSections.connections.keywords": {
-      "source": "4ba11218ed4bce76",
-      "output": "51e74dffcbd10b97"
+      "source": "0b1b06099f32f4c1",
+      "output": "50e1c750f0e94f9b"
     },
     "shell.paletteCommands.settingsSections.connections.label": {
       "source": "ded66915cd8e5720",

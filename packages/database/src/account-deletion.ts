@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 
+import { revokeAppDevices } from './app-devices';
 import { recordChannelEvent } from './channels';
 import { type PrismaClient, type PrismaTransactionClient } from './client';
 
@@ -34,6 +35,8 @@ export async function lockAccountCredentials(
   await tx.apiToken.updateMany({ where: { userId, revokedAt: null }, data: { revokedAt: now } });
   await tx.oauthAccessToken.deleteMany({ where: { userId } });
   await tx.oauthRefreshToken.deleteMany({ where: { userId } });
+  // A signed-in app (issue #434) renews itself like a connector does.
+  await revokeAppDevices(tx, { userId, reason: 'account_locked', now });
   // A messenger link is a way in, like a token: a locked account takes no
   // more messages and is sent nothing (issue #211, ADR-134). Linking again
   // after a re-enable takes a new code.

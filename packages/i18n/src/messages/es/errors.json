@@ -200,6 +200,7 @@
     "channel_code_limit": "Has generado demasiados códigos en la última hora. Inténtalo de nuevo más tarde.",
     "channel_workspace_invalid": "Las conversaciones de Telegram no se pueden enviar a este espacio de trabajo.",
     "channel_approval_buttons_browser_only": "Las aprobaciones mediante botones en Telegram solo puedes activarlas o desactivarlas tú, con la sesión iniciada en el navegador, nunca con un token o a través de un agente.",
+    "app_authorization_browser_only": "A una app solo le das acceso tú en persona, con la sesión iniciada en el navegador; nunca con un token ni mediante un agente.",
     "transcription_from_run": "Los mensajes de voz solo los envía una persona, nunca la IA integrada.",
     "transcription_consent_browser_only": "Solo puedes dar tu consentimiento para los mensajes de voz en persona, con la sesión iniciada en el navegador, nunca mediante un token o a través de un agente.",
     "transcription_terms_changed": "El destino del audio ha cambiado mientras tanto. Léelo de nuevo y da tu consentimiento.",

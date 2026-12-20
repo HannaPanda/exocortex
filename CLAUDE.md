@@ -1556,6 +1556,21 @@ describes each of them.
   `human`, so revisions (ADR-068) and every other check hold. Its route takes
   only a `channel-approval` service token, which `SessionGuard` never
   accepts; every refusal is "nicht mehr gültig".
+- ADR-138: a native app signs in as a device, with a narrow token. A server
+  of its own beside the MCP one (ADR-018, unchanged): authorization code with
+  PKCE `S256` for the first-party clients in `APP_OAUTH_CLIENTS` (no secret,
+  no dynamic registration, redirects compared whole), consent on
+  `/app-verbinden` by a cookie session only (`app_authorization_browser_only`).
+  A sign-in is an `app_device` row and the token family: opaque `exoa_`
+  access tokens (15 min) looked up per request, `exor_` refresh tokens (30
+  days) that work once; a reused refresh token or code revokes the device.
+  Hashes only (`hashAppSecret`). `SessionGuard` names it `app_token` and
+  `TokenScopeGuard` holds it to `appTokenMayRequest` (from `requestClassFor`):
+  never admin, reads outside the credential and account routes, writes only
+  on `APP_TOKEN_WRITES`. Devices are listed and revoked at
+  `/api/me/app-devices` (admin class); a revocation is published with
+  `credentialId` `app:<id>` (ADR-029) and ends only that credential's
+  connections. The run stream for apps is #435.
   Full list: `docs/adr/`.
 
 ## How to extend the system

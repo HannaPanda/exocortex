@@ -21,6 +21,24 @@
     "disconnectDescription": "« {name} » perd immédiatement l’accès. Les sessions existantes prennent fin et l’application ne peut plus se renouveler d’elle-même. Pour la reconnecter, tu devras l’ajouter de nouveau dans son propre programme et donner à nouveau ton accord.",
     "cancel": "Annuler"
   },
+  "appDevices": {
+    "title": "Applications connectées",
+    "intro": "Les applications dans lesquelles tu t’es connecté via le navigateur, par exemple eXocortex sur ton téléphone Android. Chaque connexion correspond à un appareil distinct. Si tu déconnectes un appareil, l’application ne pourra plus rien faire dessus immédiatement.",
+    "loading": "Chargement des appareils…",
+    "loadError": "Impossible de charger les appareils",
+    "emptyTitle": "Aucune application connectée",
+    "emptyDescription": "Connecte-toi dans l’application eXocortex. Elle ouvrira pour cela une page eXocortex dans le navigateur, et l’appareil apparaîtra ensuite ici.",
+    "caption": "Liste des applications connectées",
+    "columnDevice": "Appareil",
+    "columnSignedIn": "Connecté depuis le",
+    "columnLastUsed": "Dernière utilisation",
+    "columnActions": "Actions",
+    "never": "jamais",
+    "signOut": "Déconnecter",
+    "signOutTitle": "Déconnecter l’appareil ?",
+    "signOutDescription": "« {name} » ne pourra immédiatement plus rien faire sur ton compte. Pour réutiliser l’application dessus, il te suffira de t’y reconnecter.",
+    "cancel": "Annuler"
+  },
   "tokens": {
     "title": "Jetons",
     "intro": "Les jetons d’API permettent à des programmes externes comme le serveur MCP d’accéder à eXocortex en ton nom. N’accorde à chaque jeton que les droits dont il a réellement besoin : en cas de perte, quelqu’un pourrait faire exactement cela avec.",

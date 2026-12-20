@@ -8,6 +8,7 @@ import {
 import { Reflector } from '@nestjs/core';
 
 import {
+  appTokenMayRequest,
   autonomousCreateParent,
   autonomousWriteTarget,
   type DeclaredRequestClass,
@@ -57,7 +58,8 @@ import { type AuthenticatedRequest } from './session.guard';
  * acts on later runs by itself (issue #431, `guidedPageWrite`), and a run
  * held to a write mode (issue #141) is held to it here. The `mcp-tools`
  * loopback token of an OAuth connector is the person's own MCP client and is
- * held by none of these.
+ * held by none of these. A signed-in app's access token (issue #434) is held
+ * to `appTokenMayRequest`.
  */
 /** The session `SessionGuard` gives the worker's `ai-tools` service token. */
 const WORKER_SESSION = 'service:ai-tools';
@@ -129,6 +131,15 @@ export class TokenScopeGuard implements CanActivate {
       throw new AppError(
         'api_token_insufficient_scope',
         `This run may not make a '${requestClass}' request in the '${request.exocortexWriteMode}' mode`,
+      );
+    }
+    // A signed-in app (issue #434, ADR-138): chat, conversations, their
+    // files and reading, decided from the same request class as every token.
+    if (request.exocortexCredential === 'app_token') {
+      if (appTokenMayRequest(request.method, routedPathOf(request), declared)) return true;
+      throw new AppError(
+        'api_token_insufficient_scope',
+        'A signed-in app may not make this request',
       );
     }
     if (request.exocortexCredential !== 'api_token') return true;

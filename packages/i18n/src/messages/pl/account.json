@@ -21,6 +21,24 @@
     "disconnectDescription": "„{name}” natychmiast traci dostęp. Istniejące logowania dobiegają końca, a aplikacja nie może się już sama odnowić. Aby połączyć ją ponownie, musisz dodać ją znowu w jej własnym programie i ponownie udzielić zgody.",
     "cancel": "Anuluj"
   },
+  "appDevices": {
+    "title": "Zalogowane aplikacje",
+    "intro": "Aplikacje, w których logujesz się przez przeglądarkę, na przykład eXocortex na telefonie z Androidem. Każde logowanie to osobne urządzenie. Po wylogowaniu urządzenia aplikacja na nim natychmiast traci dostęp.",
+    "loading": "Ładowanie urządzeń…",
+    "loadError": "Nie udało się załadować urządzeń",
+    "emptyTitle": "Brak zalogowanych aplikacji",
+    "emptyDescription": "Zaloguj się w aplikacji eXocortex. Otworzy ona stronę eXocortex w przeglądarce, a urządzenie pojawi się tutaj.",
+    "caption": "Lista zalogowanych aplikacji",
+    "columnDevice": "Urządzenie",
+    "columnSignedIn": "Zalogowano od",
+    "columnLastUsed": "Ostatnio używane",
+    "columnActions": "Działania",
+    "never": "nigdy",
+    "signOut": "Wyloguj",
+    "signOutTitle": "Wylogować urządzenie?",
+    "signOutDescription": "Aplikacja „{name}” natychmiast straci dostęp do twojego konta. Aby korzystać z niej ponownie na tym urządzeniu, zaloguj się w niej jeszcze raz.",
+    "cancel": "Anuluj"
+  },
   "tokens": {
     "title": "Tokeny",
     "intro": "Tokeny API pozwalają zewnętrznym programom, takim jak serwer MCP, uzyskiwać dostęp do eXocortex w twoim imieniu. Przyznawaj każdemu tokenowi tylko te uprawnienia, których naprawdę potrzebuje: jeśli wpadnie w niepowołane ręce, ktoś będzie mógł zrobić z nim dokładnie to samo.",

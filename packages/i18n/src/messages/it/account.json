@@ -21,6 +21,24 @@
     "disconnectDescription": "“{name}” perderà immediatamente l’accesso. Le sessioni esistenti termineranno e l’applicazione non potrà più rinnovarsi da sola. Per ricollegarla, dovrai aggiungerla nuovamente dal programma stesso e autorizzarla di nuovo.",
     "cancel": "Annulla"
   },
+  "appDevices": {
+    "title": "App connesse",
+    "intro": "App in cui hai effettuato l’accesso tramite browser, ad esempio eXocortex sul tuo telefono Android. Ogni accesso corrisponde a un dispositivo distinto. Se disconnetti un dispositivo, l’app non potrà più eseguire alcuna operazione lì.",
+    "loading": "Caricamento dispositivi…",
+    "loadError": "Impossibile caricare i dispositivi",
+    "emptyTitle": "Nessuna app connessa",
+    "emptyDescription": "Accedi nell’app eXocortex. Per farlo, l’app aprirà una pagina di eXocortex nel browser e il dispositivo comparirà qui.",
+    "caption": "Elenco delle app connesse",
+    "columnDevice": "Dispositivo",
+    "columnSignedIn": "Connesso da",
+    "columnLastUsed": "Ultimo utilizzo",
+    "columnActions": "Azioni",
+    "never": "mai",
+    "signOut": "Disconnetti",
+    "signOutTitle": "Disconnettere il dispositivo?",
+    "signOutDescription": "Da quel momento, „{name}“ non potrà più eseguire alcuna operazione nel tuo account. Per usare di nuovo l’app lì, dovrai accedere nuovamente.",
+    "cancel": "Annulla"
+  },
   "tokens": {
     "title": "Token",
     "intro": "I token API consentono ad applicazioni esterne come il server MCP di accedere a eXocortex a tuo nome. Assegna a ciascun token solo i permessi strettamente necessari: se dovesse trapelare, chiunque potrà compiere esattamente quelle azioni.",

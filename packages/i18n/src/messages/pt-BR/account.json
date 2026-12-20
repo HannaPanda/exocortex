@@ -21,6 +21,24 @@
     "disconnectDescription": "“{name}” perderá o acesso imediatamente. Sessões ativas serão encerradas e o aplicativo não poderá mais se renovar sozinho. Para reconectá-lo, você precisará adicioná-lo de novo no próprio programa e conceder seu consentimento mais uma vez.",
     "cancel": "Cancelar"
   },
+  "appDevices": {
+    "title": "Apps conectadas",
+    "intro": "Apps nos quais você iniciou sessão pelo navegador, como o eXocortex no seu celular Android. Cada início de sessão é um dispositivo separado. Se desconectar um dispositivo, o app perderá o acesso imediatamente.",
+    "loading": "Carregando dispositivos…",
+    "loadError": "Não foi possível carregar os dispositivos",
+    "emptyTitle": "Nenhum app conectado",
+    "emptyDescription": "Inicie sessão no app do eXocortex. Ele abrirá uma página do eXocortex no navegador e, depois disso, o dispositivo aparecerá aqui.",
+    "caption": "Lista de apps conectados",
+    "columnDevice": "Dispositivo",
+    "columnSignedIn": "Conectado desde",
+    "columnLastUsed": "Último uso",
+    "columnActions": "Ações",
+    "never": "nunca",
+    "signOut": "Desconectar",
+    "signOutTitle": "Desconectar dispositivo?",
+    "signOutDescription": "“{name}” perderá imediatamente o acesso à sua conta. Para usar o app lá novamente, basta iniciar sessão de novo.",
+    "cancel": "Cancelar"
+  },
   "tokens": {
     "title": "Tokens",
     "intro": "Tokens de API permitem que programas externos, como o servidor MCP, acessem o eXocortex em seu nome. Conceda a cada token apenas as permissões de que ele realmente precisa: se ele for perdido, qualquer pessoa poderá fazer exatamente isso com ele.",

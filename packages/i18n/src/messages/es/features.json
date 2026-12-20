@@ -2213,5 +2213,15 @@
       "p4": "Quienes administren el sistema pueden recibir además en Telegram los avisos de funcionamiento que de otro modo llegarían como notificaciones push. Los agentes leen y modifican los ajustes con exo_notification_preferences y exo_notification_preference_set; cambiar un interruptor de Telegram solo puede hacerlo la propia persona, nunca una ejecución de la IA integrada."
     },
     "where": "Ajustes, Notificaciones, sección «Por Telegram». La vinculación se realiza en Ajustes, Telegram."
+  },
+  "app-anmeldung": {
+    "title": "Inicio de sesión en la app de Android",
+    "summary": "La app de eXocortex de tu teléfono inicia sesión a través del navegador, no introduciendo tu contraseña en la app. Después, cada teléfono aparece como dispositivo en los ajustes y se puede desconectar de forma individual.",
+    "details": {
+      "p1": "Para iniciar sesión, la app abre una página de eXocortex en el navegador de tu teléfono. Allí inicias sesión de la forma habitual y confirmas que la app puede acceder a tu cuenta. La contraseña solo se introduce en esa página, nunca en la app.",
+      "p2": "A partir de ahí, la app tiene permiso para chatear, adjuntar archivos a los chats y leer tus páginas. No tiene permiso para escribir páginas, gestionar el uso compartido, cambiar ajustes, ver claves ni tokens, eliminar la cuenta ni exportar datos.",
+      "p3": "Cada inicio de sesión aparece como dispositivo en Ajustes, Conexiones, con nombre, fecha y último uso. Si desconectas un dispositivo desde allí, el efecto es inmediato."
+    },
+    "where": "En la app y en Ajustes, Conexiones."
   }
 }

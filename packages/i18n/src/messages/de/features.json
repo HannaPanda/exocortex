@@ -2213,5 +2213,15 @@
       "p4": "Admins können zusätzlich die Betriebsmeldungen in Telegram bekommen, die sonst als Push kommen. Agenten lesen und setzen die Schalter mit exo_notification_preferences und exo_notification_preference_set; einen Telegram-Schalter umlegen kann nur die Person selbst, nie ein Lauf der eingebauten KI."
     },
     "where": "Einstellungen, Benachrichtigungen, Abschnitt „Über Telegram“. Verknüpft wird unter Einstellungen, Telegram."
+  },
+  "app-anmeldung": {
+    "title": "Anmeldung in der Android-App",
+    "summary": "Die eXocortex-App auf deinem Telefon meldet sich über den Browser an, nicht mit deinem Passwort in der App. Jedes Telefon steht danach als Gerät in den Einstellungen und lässt sich einzeln abmelden.",
+    "details": {
+      "p1": "Die App öffnet zum Anmelden eine Seite von eXocortex im Browser deines Telefons. Dort meldest du dich an, wie du es kennst, und bestätigst, dass die App auf dein Konto zugreifen darf. Dein Passwort gibst du nur auf dieser Seite ein, nie in der App.",
+      "p2": "Die App darf danach chatten, Dateien an Chats anhängen und deine Seiten lesen. Seiten schreiben, Freigaben, Einstellungen, Schlüssel, Token, Kontolöschung und Datenexport darf sie nicht.",
+      "p3": "Jede Anmeldung steht als Gerät unter Einstellungen, Verbindungen, mit Name, Datum und letzter Nutzung. Meldest du ein Gerät dort ab, wirkt das sofort."
+    },
+    "where": "In der App, und unter Einstellungen, Verbindungen."
   }
 }
