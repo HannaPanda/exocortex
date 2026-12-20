@@ -216,9 +216,11 @@ pnpm test:gates       # the root suite, scripts/**/*.test.ts: the gates against
                       # the repository, the host's alert scripts
                       # (scripts/notify-lib.test.ts) against a stand-in API,
                       # deploy.sh's review gate (scripts/review.test.ts)
-                      # against a stand-in for claude, and the Claude Code
+                      # against a stand-in for claude, the Claude Code
                       # guard with scripts/wait-for.sh
-                      # (scripts/claude-guard.test.ts)
+                      # (scripts/claude-guard.test.ts), and the push hook
+                      # against a throwaway remote
+                      # (scripts/pre-push-hook.test.ts)
 pnpm test:e2e         # Playwright against a running deployment
 pnpm test:styleguide  # screenshots, axe and keyboard checks on /design-system
                       # (needs the web build and Docker; see below)

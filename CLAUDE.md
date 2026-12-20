@@ -233,7 +233,8 @@ bash scripts/build.sh  # working tree, hard gates, sequential build, lint,
 bash scripts/deploy.sh # build.sh, then a review of the change by a separate
                        # read-only Claude (no approval, no rollout), then
                        # migrations, nginx, the four units, readiness, and the
-                       # deploy marker last.
+                       # deploy marker last. Push after it, never before
+                       # ("Deploy gates" below).
 ```
 
 `build.sh` is the one to reach for: it runs the seventeen hard gates that have no
@@ -328,6 +329,34 @@ gate enforces it: `*.integration.test.ts` may open a database, Redis or storage
 connection, and nothing else may. Adding a test that needs infrastructure means
 naming it that way; adding a workspace with tests means giving it the two
 scripts, or `turbo run test:unit` walks past it and its tests run nowhere.
+
+## Deploy gates
+
+Every change goes the same way, in this order (issue #422):
+
+1. Implement and commit.
+2. `bash scripts/build.sh` until it is green.
+3. `bash scripts/deploy.sh`. After the build, a separate, read-only Claude
+   process reviews the diff since the live commit and decides; nothing on the
+   live system changes before it approves. "The reviewer asked for changes":
+   fix the findings in a new commit and deploy again, three rounds at most,
+   then stop and report. "No review verdict" (no answer, no sign-in, an
+   error of the gate): stop and report. Never go round the review.
+4. Push only after the deploy reported `<sha> is live`. Commits that would
+   say in public what rule 17 keeps private are rebuilt into clean ones
+   before the first push.
+5. Wait for the CI run of that commit, by its full SHA.
+
+Three things enforce the order instead of this text. The review gate in
+`deploy.sh` rolls out nothing it has not approved. The push hook
+(`deploy/git-hooks/pre-push`, installed by `deploy.sh` as root and named in
+`core.hooksPath`) refuses a push to master whose commit is not live, and a
+deletion of master; other branches pass. The Claude Code guard
+(`deploy/claude-guard/`, in the managed settings of every session on this
+host) refuses the ways round both, and the habits of #419. When one of them
+refuses, its message names the allowed way; a refusal of ordinary work is a
+fault to report on #422, never something to work round. `deploy/README.md`
+describes each of them.
 
 ## Architectural decisions you must not silently reverse
 

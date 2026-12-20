@@ -7,8 +7,9 @@ import { defineConfig } from 'vitest/config';
  * scripts against a stand-in API (`scripts/notify-lib.test.ts`), the
  * forwarded address in every location of the nginx configurations
  * (`scripts/nginx-proxy-headers.test.ts`), the review gate of `deploy.sh`
- * against a stand-in for `claude` (`scripts/review.test.ts`), and the Claude
- * Code guard of this host with its wait helper (`scripts/claude-guard.test.ts`).
+ * against a stand-in for `claude` (`scripts/review.test.ts`), the Claude
+ * Code guard of this host with its wait helper (`scripts/claude-guard.test.ts`),
+ * and the push hook against a throwaway remote (`scripts/pre-push-hook.test.ts`).
  *
  * It is separate from the per-package suites because it is not about any one
  * package -- it is about the repository as a whole -- and because it is slow in

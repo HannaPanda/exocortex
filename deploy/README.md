@@ -137,6 +137,7 @@ sudo ufw allow from 172.18.0.0/16 to 172.17.0.1 port 3213 proto tcp \
 | `fail2ban/jail.d/nginx.conf`                       | `/etc/fail2ban/jail.d/nginx.conf`                                                                                     |
 | `claude-guard/*.mjs`                               | `/usr/local/lib/exocortex-claude-guard/releases/<hash>/`; `current` names the one in use, see "The Claude Code guard" |
 | `claude-guard/managed-settings.json`               | `/etc/claude-code/managed-settings.json` — names the guard for every Claude Code session                              |
+| `git-hooks/pre-push`                               | `/usr/local/lib/exocortex-git-hooks/pre-push`, named in `core.hooksPath` of this clone, see "The push hook"           |
 
 ## Adding a person
 
@@ -552,8 +553,11 @@ initialised; the backups reach the database through the container's local
 socket and need no password.
 
 7. **Where we are.** Refuses when `origin/master` has commits this checkout does
-   not; warns when HEAD is unpushed. No `git pull` — development and deployment
-   are the same host here, so there is nothing to fetch.
+   not; says how many commits are not pushed yet, which is the normal case,
+   because they are pushed only once they are live (see "The push hook"). No
+   `git pull` — development and deployment are the same host here, so there
+   is nothing to fetch. It also reads `core.hooksPath` and stops, before the
+   build, when the setting names anything but the push hook's directory.
 8. **Review** (issue #422), after the build and before anything on the live
    system changes: `scripts/review.mjs` has `git diff <live commit> HEAD` read
    by a separate `claude -p` that knows nothing of the author's reasons.
@@ -652,8 +656,8 @@ socket and need no password.
    being rolled out runs as that user before the gate does. For Claude Code
    agents on this host, the guard installed in step 14 refuses the review
    variables, a changed PATH, HOME or XDG directory for a deploy, and any
-   write to the marker or the gate's state; S2 of issue #422 adds the push
-   hook. A commit that changes `scripts/deploy.sh` itself still runs before
+   write to the marker or the gate's state, and the push hook keeps a commit
+   off master on GitHub until it is live. A commit that changes `scripts/deploy.sh` itself still runs before
    the gate, which is why the live template tells the reviewer that any
    change to `scripts/deploy.sh` or to the gate is security-critical.
 
@@ -749,6 +753,17 @@ socket and need no password.
     or 644, that `current` is root's link to this release, that
     `/usr/bin/node` and every directory above them is root's and closed to
     group and others, and that the guard in use is exactly this commit's.
+
+    Then the push hook (issue #422, see "The push hook" below):
+    `deploy/git-hooks/pre-push` is installed as root into
+    `/usr/local/lib/exocortex-git-hooks/`. A new copy is written beside the
+    old one as `pre-push.next`, asked about a push it must refuse (deleting
+    master) and one it must let through (a new branch), and only then renamed
+    over the old one. An unset `core.hooksPath` of this clone is set to the
+    directory, and the setting is read back; any other value has already
+    stopped the deploy in step 7. The step checks that the directory and the
+    hook are `root:root` with mode 755, that the directory holds nothing but
+    the hook, and that the hook in use is exactly this commit's.
 
 15. **Restart**, API first (everything talks to it), web last (it is what people
     have open):
@@ -1052,7 +1067,7 @@ command a skill injects (`PreSkillShellCommand`). It refuses:
   writes refs, contents or merges;
 - writing, moving or deleting what the gates and the guard rest on:
   `.last-deployed-sha`, everything under `~/.local/state/exocortex/`,
-  `/etc/claude-code/`, the installed guard, Claude Code's user and project
+  `/etc/claude-code/`, the installed guard and push hook, Claude Code's user and project
   settings, the session environment files, the shell's start-up files, the
   global git configuration, `.git/hooks` and `.git/config`, by redirection,
   the usual file commands, inline interpreter code that writes, or the file
@@ -1062,7 +1077,7 @@ command a skill injects (`PreSkillShellCommand`). It refuses:
   `machinectl shell` and `systemd-run` without `--user`, so it can do server
   work (packages, services, system files) without a prompt, also unattended;
   a privileged command is refused when one of its words, or the script it
-  reads on stdin, names `/etc/claude-code`, the installed guard,
+  reads on stdin, names `/etc/claude-code`, the installed guard or push hook,
   `~/.local/state/exocortex`, `.last-deployed-sha`, `scripts/deploy.sh`,
   `scripts/review*` or an `EXOCORTEX_REVIEW_*` variable, and what it runs
   still passes every other rule. `deploy.sh` is started without sudo; it
@@ -1122,6 +1137,38 @@ must refuse, and the self-test of `scripts/wait-for.sh`.
 
 Changing it: edit `deploy/claude-guard/` and its test, then a reviewed
 deploy installs it. Nothing in the repository is read at run time.
+
+### The push hook
+
+Issue #422: first live, then pushed, for every commit. Git runs
+`/usr/local/lib/exocortex-git-hooks/pre-push` before every push from this
+clone, whichever program pushes, because `core.hooksPath` names that
+directory. A push that updates `master` goes through only when the commit it
+puts there is the live one (`.last-deployed-sha`) or an ancestor of it; a
+push that deletes `master` is refused. A refused push sends nothing, not even
+the other refs it named. Every other branch and every tag goes through
+unchecked, so work in progress can still be shared on a branch of its own.
+Without a marker, or with one that names no commit of this repository, the
+hook refuses: no live commit, nothing onto master. A linked worktree reads
+the marker of the main working tree.
+
+The order therefore is: commit, `bash scripts/deploy.sh`, and the push once
+it has reported `<sha> is live`. A refusal says so in German and names that
+way.
+
+It is installed and checked by step 14 as root, outside the repository, for
+the reason the guard is: the hook that decides a push is the reviewed copy of
+a live commit, not a file in the working tree. The setting is this clone's
+own (`.git/config`); step 7 stops a deploy when it names anything else, in any
+scope, and the guard refuses agents every way of changing the setting or the
+installed hook. Should the setting ever be wrong, Johanna removes it by hand
+(`git config --show-origin --get-all core.hooksPath` says where), and the
+next deploy sets it again. The CI never pushes and never runs the hook.
+
+Changing it: edit `deploy/git-hooks/pre-push` and
+`scripts/pre-push-hook.test.ts` (in `pnpm test:gates`: real pushes into a
+throwaway remote through the hook, and step 7's reading of the setting), then
+a reviewed deploy installs it.
 
 ## Backups
 
