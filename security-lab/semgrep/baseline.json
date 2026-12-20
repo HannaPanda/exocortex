@@ -227,6 +227,20 @@
       "reviewed": "2026-12-17"
     },
     {
+      "rule": "exo-public-route",
+      "path": "apps/api/src/app-auth/app-auth.controller.ts",
+      "line": "async token(@Body() body: unknown, @Res() reply: FastifyReply): Promise<void> {",
+      "reason": "Public on purpose: the token endpoint of the native apps (ADR-138). An app has no session before it has a token; the authorization code with its PKCE verifier, or a refresh token that works once, is the credential, both looked up by hash, and the route is rate-limited.",
+      "reviewed": "2026-12-20"
+    },
+    {
+      "rule": "exo-public-route",
+      "path": "apps/api/src/app-auth/app-auth.controller.ts",
+      "line": "async revoke(@Body() body: unknown, @Res() reply: FastifyReply): Promise<void> {",
+      "reason": "Public on purpose: the revocation endpoint of the native apps (ADR-138, RFC 7009). The token presented is the credential, looked up by hash; it can only end the device it belongs to, and the answer is the same for any token.",
+      "reviewed": "2026-12-20"
+    },
+    {
       "rule": "react-href-var",
       "path": "apps/web/src/components/ai/chat-markdown.tsx",
       "reason": "The href comes out of the chat Markdown importer, which drops javascript:, data: and vbscript: links (sanitizeLinkHref, packages/editor/src/markdown/chat-render.ts, tested there).",
