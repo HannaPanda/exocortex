@@ -99,7 +99,7 @@ ADR-055 without their revision), `page` (`replace` or `append`) or `create`
   session (`changeset_human_only`): a run, an agent session and a bearer
   token without one alike, because an agent holding the person's token
   would simply announce no session. `TokenScopeGuard` refuses the routes to
-  every service token as well (`run_person_only`). There are no apply and
+  a run's service token as well (`run_person_only`). There are no apply and
   reject tools; the routes carry that reason in `EXEMPT` of
   `check-mcp-catalog.mjs`. The one internal decision is the eval
   settlement rejecting an ended attempt's proposals (`settlement`).

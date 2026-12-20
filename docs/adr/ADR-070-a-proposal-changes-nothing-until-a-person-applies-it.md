@@ -140,7 +140,7 @@ takes how the decision arrived (`AnswerPath`) and refuses `apply` and
 `reject` with `changeset_human_only` unless a person sends it with a cookie
 session; a run's service token, an agent session and a bearer token without
 one are refused before anything is read. `TokenScopeGuard` refuses the two
-routes to every service token besides (`run_person_only`). The one internal
+routes to a run's service token besides (`run_person_only`). The one internal
 decision is eXocortex rejecting what an ended eval attempt proposed
 (`settlement`, ADR-074).
 

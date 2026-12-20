@@ -109,5 +109,5 @@ The tools an owner or admin holds over access, accounts, limits, standing
 automations and deleting work items left the `ai` surface (ADR-025
 addendum), so a run that names one gets `person_only` from the same check,
 before anything is sent. The API refuses the routes behind them to every
-service token as well (`run_person_only`), so neither half rests on the
+service token of a run as well (`run_person_only`), so neither half rests on the
 other.

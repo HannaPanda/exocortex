@@ -61,8 +61,8 @@ const MATRIX_PATH = join(repoRoot, 'docs/capability-matrix.md');
  * text another member, a share editor or an external agent wrote is not
  * fenced; a run started by an owner would otherwise hold the owner's rights
  * over access, accounts, limits and standing automations one paragraph away
- * from using them. The API refuses the same routes to every service token
- * (`serviceTokenMayRequest` in `packages/auth`), and the worker refuses the
+ * from using them. The API refuses the same routes to a run's service token
+ * (`runTokenMayRequest` in `packages/auth`), and the worker refuses the
  * tools as `person_only` when a run names one (ADR-060 addendum). Reading
  * all of it stays on both surfaces.
  */
@@ -73,7 +73,7 @@ const OWNER_TOOL_ACCOUNTS = `${OWNER_TOOL} over accounts: disabling one ends eve
 const OWNER_TOOL_LIMITS = `${OWNER_TOOL} over the deployment's limits: the storage limit and the switch that decides who chooses a run's tools are an admin's settings, and a run that could set them would set its own conditions. Reading both stays on both surfaces.`;
 const OWNER_TOOL_AUTOMATIONS = `${OWNER_TOOL} over standing automations (ADR-024): a rule keeps acting, mailing and spending long after the run that wrote it, and triggering one acts as its owner. Listing rules and their run log stays on both surfaces.`;
 const WORK_ITEM_DELETE_REASON =
-  "Deleting a work item takes its history with it and cuts its children loose from its budget and its subtree (ADR-066, ADR-072), the record of delegated work that ADR-080 keeps out of a run's reach for workflows. A run of the built-in AI cancels work through `exo_work_item_update`, which keeps the record; deleting is a person's or their own token's, and the API refuses it to every service token (issue #425).";
+  "Deleting a work item takes its history with it and cuts its children loose from its budget and its subtree (ADR-066, ADR-072), the record of delegated work that ADR-080 keeps out of a run's reach for workflows. A run of the built-in AI cancels work through `exo_work_item_update`, which keeps the record; deleting is a person's or their own token's, and the API refuses it to a run's service token (issue #425).";
 
 /**
  * Tools offered to one kind of agent and not the other, each with the reason.

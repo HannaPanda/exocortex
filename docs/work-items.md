@@ -74,7 +74,7 @@ outlives the runs that attempt it.
 - **A run never deletes work** (issue #425, ADR-025 addendum). Deleting
   takes the history with it and detaches the children from the parent's
   budget and subtree, so `exo_work_item_delete` is off the built-in AI's
-  surface and `TokenScopeGuard` refuses the route to every service token
+  surface and `TokenScopeGuard` refuses the route to a run's service token
   (`run_person_only`). A run that wants work gone sets `cancelled` on its own
   item or a part below it, which keeps the record.
 - **An answer can carry a paused run on** (issue #140, ADR-068). The one

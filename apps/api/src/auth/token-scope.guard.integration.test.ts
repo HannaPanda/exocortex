@@ -266,6 +266,22 @@ describe("a person's requests (issue #425)", () => {
     // A person's own writing token still reaches them; its scope decides.
     const writing = await tokenWithScopes(['write']);
     await expect(callWith(writing, 'POST', '/api/documents/d1/shares')).resolves.toBe(true);
+    // So does an OAuth connector's loopback token: the person's own MCP
+    // client, which keeps the MCP surface (ADR-025).
+    const loopback = issueServiceToken({
+      secret: env.SERVICE_TOKEN_SECRET!,
+      userId,
+      purpose: 'mcp-tools',
+      ttlSeconds: 60,
+    }).token;
+    for (const [method, path] of [
+      ['POST', '/api/documents/d1/shares'],
+      ['PATCH', '/api/admin/users/u1/status'],
+      ['POST', '/api/workspaces/ws1/automations'],
+      ['DELETE', '/api/work-items/w1'],
+    ] as const) {
+      await expect(callWith(loopback, method, path), `${method} ${path}`).resolves.toBe(true);
+    }
   });
 });
 

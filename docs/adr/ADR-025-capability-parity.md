@@ -154,12 +154,14 @@ access, what a rule does or where a limit stands, and tell the person what
 to do. An owner does it at the browser or with their own token over MCP.
 
 The worker refuses such a tool when a run names it (`person_only`, ADR-060
-addendum), and the API holds the same line for every service token in
-`TokenScopeGuard`: `serviceTokenMayRequest` in `packages/auth` refuses a
+addendum), and the API holds the same line for a run's service token in
+`TokenScopeGuard`: `runTokenMayRequest` in `packages/auth` refuses a
 write of the admin class and the person's routes beside it (shares,
 invitations, accepting one, deleting a work item, deciding a proposal) with
 `run_person_only`, in every write mode. A person's own token is held by its
-scope as before.
+scope as before, and so is the loopback token an OAuth connector's calls
+carry (`mcp-tools`): that is the person's own MCP client, and the MCP
+surface keeps these tools.
 
 Kept on both surfaces on purpose, because they change no access and no
 deployment setting: renaming and ordering workspaces, a person's own

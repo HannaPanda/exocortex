@@ -14,7 +14,7 @@ import {
   isAutonomousResearchRoute,
   requestClassFor,
   requiredScopeForRequest,
-  serviceTokenMayRequest,
+  runTokenMayRequest,
   tokenMayRequest,
   writeModeAllows,
 } from '@exocortex/auth';
@@ -46,9 +46,14 @@ import { type AuthenticatedRequest } from './session.guard';
  * Cookie sessions pass through untouched: a human at a browser already is
  * the account. A service token is minted per AI run or job from a session
  * that was itself authorized, so it is held only where that is not enough:
- * it never makes a person's request (issue #425, `serviceTokenMayRequest`),
- * and a run held to a write mode (issue #141) is held to it here.
+ * the worker's `ai-tools` token never makes a person's request (issue #425,
+ * `runTokenMayRequest`), and a run held to a write mode (issue #141) is held
+ * to it here. The `mcp-tools` loopback token of an OAuth connector is the
+ * person's own MCP client and is held by neither.
  */
+/** The session `SessionGuard` gives the worker's `ai-tools` service token. */
+const WORKER_SESSION = 'service:ai-tools';
+
 @Injectable()
 export class TokenScopeGuard implements CanActivate {
   /**
@@ -68,14 +73,17 @@ export class TokenScopeGuard implements CanActivate {
     const declared = this.declaredOf(context);
     // A person's requests (issue #425): the admin class and the writes that
     // change who may reach what or decide for a person are never made with
-    // a service token, in any write mode.
+    // the worker's token, in any write mode. An OAuth connector's loopback
+    // token (`mcp-tools`) is the person's own MCP client and keeps the MCP
+    // surface (ADR-025).
     if (
       request.exocortexCredential === 'service_token' &&
-      !serviceTokenMayRequest(request.method, routedPathOf(request), declared)
+      request.exocortexSession?.sessionId === WORKER_SESSION &&
+      !runTokenMayRequest(request.method, routedPathOf(request), declared)
     ) {
       throw new AppError(
         'run_person_only',
-        'A run of the built-in AI or a job may not make this request; a person does',
+        'A run of the built-in AI may not make this request; a person does',
       );
     }
     // A run of the built-in AI held to a write mode (issue #141): the mode is

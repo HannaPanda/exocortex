@@ -10,7 +10,7 @@ import {
   readBearerToken,
   requestClassFor,
   requiredScopeForRequest,
-  serviceTokenMayRequest,
+  runTokenMayRequest,
   tokenHasScope,
   tokenMayRequest,
   writeModeAllows,
@@ -356,7 +356,7 @@ describe('request classes (issue #141)', () => {
   });
 });
 
-describe('serviceTokenMayRequest (issue #425)', () => {
+describe('runTokenMayRequest (issue #425)', () => {
   it('refuses a service token every write of the admin class', () => {
     for (const [method, path] of [
       ['PATCH', '/api/admin/users/u1/status'],
@@ -373,7 +373,7 @@ describe('serviceTokenMayRequest (issue #425)', () => {
       ['PATCH', '/api/agent-profiles/p1'],
       ['POST', '/api/me/api-tokens'],
     ] as const) {
-      expect(serviceTokenMayRequest(method, path), `${method} ${path}`).toBe(false);
+      expect(runTokenMayRequest(method, path), `${method} ${path}`).toBe(false);
     }
   });
 
@@ -390,7 +390,7 @@ describe('serviceTokenMayRequest (issue #425)', () => {
       ['POST', '/api/changesets/c1/apply'],
       ['POST', '/api/changesets/c1/reject'],
     ] as const) {
-      expect(serviceTokenMayRequest(method, path), `${method} ${path}`).toBe(false);
+      expect(runTokenMayRequest(method, path), `${method} ${path}`).toBe(false);
     }
   });
 
@@ -408,7 +408,7 @@ describe('serviceTokenMayRequest (issue #425)', () => {
       ['POST', '/api/workspaces/ws1/work-items'],
       ['POST', '/api/me/notify'],
     ] as const) {
-      expect(serviceTokenMayRequest(method, path), `${method} ${path}`).toBe(true);
+      expect(runTokenMayRequest(method, path), `${method} ${path}`).toBe(true);
     }
   });
 });

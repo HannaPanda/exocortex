@@ -521,7 +521,7 @@ export const API_ERROR_CODES = [
   /** The consent named other terms than the ones in force: read them again and consent to those. */
   'transcription_terms_changed',
   /**
-   * A service token (a run of the built-in AI or a job) asked for a
+   * The worker's service token (a run of the built-in AI) asked for a
    * person's request: a write of the admin class, a share, an invitation,
    * deleting a work item or deciding a proposal (issue #425).
    */
