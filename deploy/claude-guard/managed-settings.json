@@ -8,7 +8,7 @@
           {
             "type": "command",
             "command": "/usr/bin/node",
-            "args": ["/usr/local/lib/exocortex-claude-guard/guard.mjs"],
+            "args": ["/usr/local/lib/exocortex-claude-guard/current/guard.mjs"],
             "timeout": 30,
             "onFailure": "block"
           }
@@ -22,7 +22,7 @@
           {
             "type": "command",
             "command": "/usr/bin/node",
-            "args": ["/usr/local/lib/exocortex-claude-guard/guard.mjs"],
+            "args": ["/usr/local/lib/exocortex-claude-guard/current/guard.mjs"],
             "timeout": 30,
             "onFailure": "block"
           }

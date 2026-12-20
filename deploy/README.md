@@ -116,27 +116,27 @@ sudo ufw allow from 172.18.0.0/16 to 172.17.0.1 port 3213 proto tcp \
 
 ## Files
 
-| File                                               | Installed as                                                                                       |
-| -------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| `nginx/exocortex.app.conf`                         | `/etc/nginx/sites-available/exocortex` (symlinked into `sites-enabled`)                            |
-| `systemd/exocortex-web.service`                    | `/etc/systemd/system/exocortex-web.service`                                                        |
-| `systemd/exocortex-api.service`                    | `/etc/systemd/system/exocortex-api.service`                                                        |
-| `systemd/exocortex-collaboration.service`          | `/etc/systemd/system/exocortex-collaboration.service`                                              |
-| `systemd/exocortex-worker.service`                 | `/etc/systemd/system/exocortex-worker.service`                                                     |
-| `systemd/exocortex-sandbox.{socket,service}`       | `/etc/systemd/system/` — the container broker, see Topology                                        |
-| `systemd/exocortex-backup.{service,timer}`         | `/etc/systemd/system/` — encrypted snapshots to MEGA every 6 h                                     |
-| `systemd/exocortex-backup-verify.{service,timer}`  | `/etc/systemd/system/` — the weekly restore test                                                   |
-| `systemd/exocortex-backup-alert@.service`          | `/etc/systemd/system/` — `OnFailure` for the three above                                           |
-| `systemd/exocortex-infisical-sync.{service,timer}` | `/etc/systemd/system/` — pulls secrets into `.env`                                                 |
-| `systemd/exocortex-ci-watch.{service,timer}`       | `/etc/systemd/system/` — a message when the CI on master turns red (eXocortex, Hermes as fallback) |
-| `systemd/automation-stack-backup.{service,timer}`  | `/etc/systemd/system/` — the rest of the host, see Backups                                         |
-| `render-image/Dockerfile`                          | built by hand into the image `render.image` names                                                  |
-| `stealth-fetch/Dockerfile`                         | built by `docker compose build stealth-fetch`, see Topology                                        |
-| `playwright-image/Dockerfile`                      | built by `scripts/playwright-image.sh` for the styleguide gate and lab                             |
-| `fail2ban/filter.d/exocortex-auth.conf`            | `/etc/fail2ban/filter.d/exocortex-auth.conf`                                                       |
-| `fail2ban/jail.d/nginx.conf`                       | `/etc/fail2ban/jail.d/nginx.conf`                                                                  |
-| `claude-guard/*.mjs`                               | `/usr/local/lib/exocortex-claude-guard/` — the Claude Code guard, see "The Claude Code guard"      |
-| `claude-guard/managed-settings.json`               | `/etc/claude-code/managed-settings.json` — names the guard for every Claude Code session           |
+| File                                               | Installed as                                                                                                          |
+| -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `nginx/exocortex.app.conf`                         | `/etc/nginx/sites-available/exocortex` (symlinked into `sites-enabled`)                                               |
+| `systemd/exocortex-web.service`                    | `/etc/systemd/system/exocortex-web.service`                                                                           |
+| `systemd/exocortex-api.service`                    | `/etc/systemd/system/exocortex-api.service`                                                                           |
+| `systemd/exocortex-collaboration.service`          | `/etc/systemd/system/exocortex-collaboration.service`                                                                 |
+| `systemd/exocortex-worker.service`                 | `/etc/systemd/system/exocortex-worker.service`                                                                        |
+| `systemd/exocortex-sandbox.{socket,service}`       | `/etc/systemd/system/` — the container broker, see Topology                                                           |
+| `systemd/exocortex-backup.{service,timer}`         | `/etc/systemd/system/` — encrypted snapshots to MEGA every 6 h                                                        |
+| `systemd/exocortex-backup-verify.{service,timer}`  | `/etc/systemd/system/` — the weekly restore test                                                                      |
+| `systemd/exocortex-backup-alert@.service`          | `/etc/systemd/system/` — `OnFailure` for the three above                                                              |
+| `systemd/exocortex-infisical-sync.{service,timer}` | `/etc/systemd/system/` — pulls secrets into `.env`                                                                    |
+| `systemd/exocortex-ci-watch.{service,timer}`       | `/etc/systemd/system/` — a message when the CI on master turns red (eXocortex, Hermes as fallback)                    |
+| `systemd/automation-stack-backup.{service,timer}`  | `/etc/systemd/system/` — the rest of the host, see Backups                                                            |
+| `render-image/Dockerfile`                          | built by hand into the image `render.image` names                                                                     |
+| `stealth-fetch/Dockerfile`                         | built by `docker compose build stealth-fetch`, see Topology                                                           |
+| `playwright-image/Dockerfile`                      | built by `scripts/playwright-image.sh` for the styleguide gate and lab                                                |
+| `fail2ban/filter.d/exocortex-auth.conf`            | `/etc/fail2ban/filter.d/exocortex-auth.conf`                                                                          |
+| `fail2ban/jail.d/nginx.conf`                       | `/etc/fail2ban/jail.d/nginx.conf`                                                                                     |
+| `claude-guard/*.mjs`                               | `/usr/local/lib/exocortex-claude-guard/releases/<hash>/`; `current` names the one in use, see "The Claude Code guard" |
+| `claude-guard/managed-settings.json`               | `/etc/claude-code/managed-settings.json` — names the guard for every Claude Code session                              |
 
 ## Adding a person
 
@@ -734,15 +734,20 @@ socket and need no password.
     listening already.
 
     Then the Claude Code guard (issues #422, #419, see "The Claude Code
-    guard" below): `deploy/claude-guard/*.mjs` is installed as root into
-    `/usr/local/lib/exocortex-claude-guard` (modules this commit no longer
-    has are removed), the installed copy is asked about one command it must
-    refuse and one it must let through, and only then is
-    `deploy/claude-guard/managed-settings.json` installed as
-    `/etc/claude-code/managed-settings.json`. The step checks that both
-    directories and every file are `root:root` with mode 755 or 644, that
+    guard" below). Each version is a directory of its own as root,
+    `/usr/local/lib/exocortex-claude-guard/releases/<hash of its files>`,
+    written as `.partial` and renamed when complete. That copy is asked about
+    one command it must refuse and one it must let through; only then does
+    `current` point at it, switched with one rename like the web release, so
+    no session ever runs a half-copied or untested guard, and a guard that
+    fails the test leaves the previous one in use. Then
+    `deploy/claude-guard/managed-settings.json` is installed as
+    `/etc/claude-code/managed-settings.json`, naming `current/guard.mjs`. The
+    previous release stays for a switch back by hand; older ones go. The step
+    checks that the directories and every file are `root:root` with mode 755
+    or 644, that `current` is root's link to this release, that
     `/usr/bin/node` and every directory above them is root's and closed to
-    group and others, and that the installed copy is exactly this commit's.
+    group and others, and that the guard in use is exactly this commit's.
 
 15. **Restart**, API first (everything talks to it), web last (it is what people
     have open):

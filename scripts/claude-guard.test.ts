@@ -580,7 +580,7 @@ describe('the guard as Claude Code runs it', () => {
       const [hook] = entry.hooks;
       expect(hook.type).toBe('command');
       expect(hook.command).toBe('/usr/bin/node');
-      expect(hook.args).toEqual(['/usr/local/lib/exocortex-claude-guard/guard.mjs']);
+      expect(hook.args).toEqual(['/usr/local/lib/exocortex-claude-guard/current/guard.mjs']);
       expect(hook.onFailure).toBe('block');
       expect(entry.matcher).toContain('Bash');
     }

@@ -577,35 +577,64 @@ NODE_BIN=/usr/bin/node
 "$NODE_BIN" -e 'JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"))' "$MANAGED_SOURCE" \
   || fail "$MANAGED_SOURCE is not valid JSON" "Claude Code refuses to start on a managed settings file it cannot parse. Nothing about the guard was changed."
 GUARD_CHANGED=0
-sudo install -d -o root -g root -m 0755 "$GUARD_DIR"
-for file in "$GUARD_SOURCE_DIR"/*.mjs; do
-  if ! sudo cmp -s "$file" "$GUARD_DIR/$(basename "$file")"; then
-    sudo install -o root -g root -m 0644 "$file" "$GUARD_DIR/$(basename "$file")"
-    GUARD_CHANGED=1
-  fi
-done
-# A module this commit no longer has goes, so the copy is exactly the source.
-for file in "$GUARD_DIR"/*.mjs; do
-  [ -e "$file" ] && [ ! -e "$GUARD_SOURCE_DIR/$(basename "$file")" ] || continue
-  sudo rm -f -- "$file"
-  GUARD_CHANGED=1
-done
+# Each version of the guard is a directory of its own under releases/, named
+# by the hash of its files, and `current` points at the one in use. A new
+# one is written and tried in its own directory first; only then does
+# `current` move, with one rename(2), so no session ever runs a half-copied
+# or untested guard. The previous release stays, so a switch back is one
+# link; older ones go.
+GUARD_RELEASES="$GUARD_DIR/releases"
+GUARD_CURRENT="$GUARD_DIR/current"
+GUARD_ID="$(cat "$GUARD_SOURCE_DIR"/*.mjs | sha256sum | cut -c1-16)"
+GUARD_RELEASE="$GUARD_RELEASES/$GUARD_ID"
+sudo install -d -o root -g root -m 0755 "$GUARD_DIR" "$GUARD_RELEASES"
+PREVIOUS_GUARD="$(readlink "$GUARD_CURRENT" 2>/dev/null || true)"
+PREVIOUS_GUARD="${PREVIOUS_GUARD#releases/}"
+if [ ! -d "$GUARD_RELEASE" ]; then
+  sudo rm -rf -- "${GUARD_RELEASE:?}.partial"
+  sudo install -d -o root -g root -m 0755 "$GUARD_RELEASE.partial"
+  for file in "$GUARD_SOURCE_DIR"/*.mjs; do
+    sudo install -o root -g root -m 0644 "$file" "$GUARD_RELEASE.partial/$(basename "$file")"
+  done
+  sudo mv -T "$GUARD_RELEASE.partial" "$GUARD_RELEASE"
+fi
+diff -rq -x managed-settings.json "$GUARD_SOURCE_DIR" "$GUARD_RELEASE" >/dev/null \
+  || fail "The guard release $GUARD_ID differs from this commit's files" "Check: diff -r $GUARD_SOURCE_DIR $GUARD_RELEASE"
 guard_answer() {
-  printf '{"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"%s"},"cwd":"%s"}' "$1" "$ROOT_DIR" \
-    | "$NODE_BIN" "$GUARD_DIR/guard.mjs"
+  printf '{"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"%s"},"cwd":"%s"}' "$2" "$ROOT_DIR" \
+    | "$NODE_BIN" "$1/guard.mjs"
 }
-DENIED="$(guard_answer 'pkill -f exocortex-guard-self-test')" || DENIED=""
-PASSED="$(guard_answer 'git status')" || PASSED="failed"
-[[ "$DENIED" == *'"permissionDecision":"deny"'* ]] && [ -z "$PASSED" ] || fail "The installed guard does not answer as it should" \
-  "Refused command answered: ${DENIED:-<nothing>}; allowed command answered: ${PASSED:-<nothing>}. The managed settings were not changed."
+DENIED="$(guard_answer "$GUARD_RELEASE" 'pkill -f exocortex-guard-self-test')" || DENIED=""
+PASSED="$(guard_answer "$GUARD_RELEASE" 'git status')" || PASSED="failed"
+[[ "$DENIED" == *'"permissionDecision":"deny"'* ]] && [ -z "$PASSED" ] || fail "The new guard does not answer as it should" \
+  "Refused command answered: ${DENIED:-<nothing>}; allowed command answered: ${PASSED:-<nothing>}. Sessions still run the previous guard."
+if [ "$(readlink "$GUARD_CURRENT" 2>/dev/null)" != "releases/$GUARD_ID" ]; then
+  sudo ln -sfn "releases/$GUARD_ID" "$GUARD_CURRENT.next"
+  sudo mv -T "$GUARD_CURRENT.next" "$GUARD_CURRENT"
+  GUARD_CHANGED=1
+fi
+SETTINGS_NAMED_CURRENT=0
+grep -q "$GUARD_CURRENT/guard.mjs" "$MANAGED_FILE" 2>/dev/null && SETTINGS_NAMED_CURRENT=1
 sudo install -d -o root -g root -m 0755 "$MANAGED_DIR"
 if ! sudo cmp -s "$MANAGED_SOURCE" "$MANAGED_FILE"; then
   sudo install -o root -g root -m 0644 "$MANAGED_SOURCE" "$MANAGED_FILE"
   GUARD_CHANGED=1
 fi
+# The modules the first version installed straight into the directory go
+# one deploy after the managed settings first named `current`, so a session
+# that has not reloaded them yet still finds its guard. Releases older than
+# the previous one go now.
+for file in "$GUARD_DIR"/*.mjs; do
+  [ -e "$file" ] && [ "$SETTINGS_NAMED_CURRENT" -eq 1 ] || continue
+  sudo rm -f -- "$file"
+done
+for old in $(ls -1 "$GUARD_RELEASES"); do
+  [ "$old" = "$GUARD_ID" ] || [ "$old" = "$PREVIOUS_GUARD" ] && continue
+  sudo rm -rf -- "${GUARD_RELEASES:?}/$old"
+done
 # Proven, not assumed: whoever can write the guard, the settings or a
 # directory above them can switch the guard off.
-for path in "$MANAGED_FILE:644" "$GUARD_DIR:755" "$MANAGED_DIR:755" "$GUARD_DIR"/*.mjs; do
+for path in "$MANAGED_FILE:644" "$GUARD_DIR:755" "$GUARD_RELEASES:755" "$GUARD_RELEASE:755" "$MANAGED_DIR:755" "$GUARD_RELEASE"/*.mjs; do
   file="${path%:*}"
   mode="644"
   [ "$file" = "$path" ] || mode="${path##*:}"
@@ -613,14 +642,16 @@ for path in "$MANAGED_FILE:644" "$GUARD_DIR:755" "$MANAGED_DIR:755" "$GUARD_DIR"
   [ "$actual" = "root:root:$mode" ] || fail "$file is $actual, expected root:root:$mode" \
     "An agent that can write it can switch the guard off. Restore it with this step."
 done
+[ "$(stat -c '%U:%G' "$GUARD_CURRENT")" = "root:root" ] && [ "$(readlink "$GUARD_CURRENT")" = "releases/$GUARD_ID" ] \
+  || fail "$GUARD_CURRENT does not point at releases/$GUARD_ID as root's link" "Restore it with this step."
 for dir in /usr/local/lib /usr/local /usr /etc /; do
   [ "$(stat -c '%U' "$dir")" = "root" ] && [ $(( 0$(stat -c '%a' "$dir") & 022 )) -eq 0 ] \
     || fail "$dir is not root-owned and closed to group and others" "Whoever can write it can replace the guard."
 done
-cmp -s "$MANAGED_SOURCE" "$MANAGED_FILE" && diff -rq -x managed-settings.json "$GUARD_SOURCE_DIR" "$GUARD_DIR" >/dev/null \
-  || fail "The installed guard differs from this commit's" "Check: diff -r $GUARD_SOURCE_DIR $GUARD_DIR"
+cmp -s "$MANAGED_SOURCE" "$MANAGED_FILE" && diff -rq -x managed-settings.json "$GUARD_SOURCE_DIR" "$GUARD_CURRENT/" >/dev/null \
+  || fail "The guard in use differs from this commit's" "Check: diff -r $GUARD_SOURCE_DIR $GUARD_CURRENT/"
 if [ "$GUARD_CHANGED" -eq 1 ]; then
-  ok "Guard installed; sessions pick the managed settings up when they change."
+  ok "Guard release $GUARD_ID in use; sessions pick the managed settings up when they change."
 else
   info "Guard unchanged — skipped."
 fi
