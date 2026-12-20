@@ -171,7 +171,7 @@ describe('compactOnRequest', () => {
       prisma,
       { conversationId },
       { noteUntrustedContent: (origin) => noted.push(origin) },
-      false,
+      { uploads: false, promptSections: [] },
     );
     expect(carried).toEqual(['web']);
     expect(noted).toEqual(['web']);

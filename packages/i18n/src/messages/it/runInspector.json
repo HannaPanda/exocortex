@@ -103,7 +103,8 @@
     "attachment": "Dai file caricati",
     "web": "Dal web",
     "mail": "Dalle e-mail",
-    "external-mcp": "Da server MCP esterni"
+    "external-mcp": "Da server MCP esterni",
+    "calendar": "Da calendari collegati"
   },
   "timeline": {
     "heading": "Cronologia",
@@ -260,7 +261,8 @@
       "attachment": "File caricato",
       "web": "Web",
       "mail": "E-mail",
-      "external-mcp": "Server MCP esterno"
+      "external-mcp": "Server MCP esterno",
+      "calendar": "Calendario collegato"
     }
   }
 }

@@ -103,7 +103,8 @@
     "attachment": "Z przesłanych plików",
     "web": "Z sieci",
     "mail": "Z wiadomości e-mail",
-    "external-mcp": "Z zewnętrznych serwerów MCP"
+    "external-mcp": "Z zewnętrznych serwerów MCP",
+    "calendar": "Z połączonych kalendarzy"
   },
   "timeline": {
     "heading": "Oś czasu",
@@ -260,7 +261,8 @@
       "attachment": "Przesłany plik",
       "web": "Sieć",
       "mail": "E-mail",
-      "external-mcp": "Zewnętrzny serwer MCP"
+      "external-mcp": "Zewnętrzny serwer MCP",
+      "calendar": "Połączony kalendarz"
     }
   }
 }

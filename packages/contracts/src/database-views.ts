@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { foreignTextSchema } from './ai-trust';
 import { databasePropertyAiSchema } from './database-ai-fill';
 import { databaseNameOrIdSchema } from './database-value-resolution';
 import { documentSummarySchema } from './documents';
@@ -828,6 +829,12 @@ export const documentRowResponseSchema = z.object({
    * name, type and options cannot be read at all.
    */
   properties: z.array(databasePropertySchema).default([]),
+  /**
+   * Whether the row's values hold text from outside this deployment (issue
+   * #425): a calendar mirror's appointment, a value an AI fill wrote from a
+   * file. See `foreignTextSchema`; `null` for a row of our own.
+   */
+  foreignText: foreignTextSchema.default(null),
 });
 export type DocumentRowResponse = z.infer<typeof documentRowResponseSchema>;
 
@@ -850,6 +857,8 @@ export type QueryDatabaseRowsRequest = z.infer<typeof queryDatabaseRowsRequestSc
 export const queryDatabaseRowsResponseSchema = z.object({
   rows: z.array(databaseRowSchema),
   nextCursor: z.string().nullable(),
+  /** The same as `documentRowResponseSchema.foreignText`, for the rows returned. */
+  foreignText: foreignTextSchema.default(null),
 });
 export type QueryDatabaseRowsResponse = z.infer<typeof queryDatabaseRowsResponseSchema>;
 

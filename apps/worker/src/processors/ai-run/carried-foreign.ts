@@ -26,16 +26,27 @@ export async function carriedForeignOrigins(
  * Everything foreign in the prompt before the first turn marks the run
  * before the model sees it: the page's and the chat's uploaded files (issue
  * #56, #223; foreign unless the requester's own upload, screened clean,
- * ADR-096, ADR-102), and what earlier runs of the conversation carried in.
- * Returns the carried origins, which the context record names.
+ * ADR-096, ADR-102), the foreign text the system prompt carries (issue #425:
+ * an open or pinned calendar mirror, a pinned search's snippet out of a
+ * file), and what earlier runs of the conversation carried in. Returns the
+ * carried origins, which the context record names; the prompt's own are on
+ * its sections.
  */
 export async function noteForeignBeforeFirstTurn(
   prisma: PrismaClient,
   run: { conversationId: string | null },
   runner: { noteUntrustedContent(origin: UntrustedOrigin): void } | null,
-  uploadsForeign: boolean,
+  prompt: {
+    /** Whether the page's or the chat's pictures and files are foreign for the requester. */
+    uploads: boolean;
+    /** The system prompt's parts; a foreign one names its origins (`PromptSection`). */
+    promptSections: readonly { foreignOrigins?: readonly UntrustedOrigin[] }[];
+  },
 ): Promise<UntrustedOrigin[]> {
-  if (uploadsForeign) runner?.noteUntrustedContent('attachment');
+  if (prompt.uploads) runner?.noteUntrustedContent('attachment');
+  for (const section of prompt.promptSections) {
+    for (const origin of section.foreignOrigins ?? []) runner?.noteUntrustedContent(origin);
+  }
   const carried = await carriedForeignOrigins(prisma, run.conversationId);
   for (const origin of carried) runner?.noteUntrustedContent(origin);
   return carried;

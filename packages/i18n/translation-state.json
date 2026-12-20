@@ -24248,6 +24248,10 @@
       "source": "1238a68b7dd48fb3",
       "output": "06428a569baa75cb"
     },
+    "runInspector.origins.calendar": {
+      "source": "555a21bee4f75be8",
+      "output": "b03eb7991f2f31d8"
+    },
     "runInspector.origins.external-mcp": {
       "source": "9ba27ff6c239fd1b",
       "output": "b16c3c2e531318ba"
@@ -24371,6 +24375,10 @@
     "runInspector.provenance.origin.attachment": {
       "source": "ab4e39b57fb5f8d9",
       "output": "cbe0e856bcc1cbcd"
+    },
+    "runInspector.provenance.origin.calendar": {
+      "source": "21866125204ffded",
+      "output": "13542d3001cd65c0"
     },
     "runInspector.provenance.origin.external-mcp": {
       "source": "f2141c417b6e35ce",
@@ -58806,6 +58814,10 @@
       "source": "1238a68b7dd48fb3",
       "output": "4aac02f2867ed243"
     },
+    "runInspector.origins.calendar": {
+      "source": "555a21bee4f75be8",
+      "output": "77ceebd278f279d0"
+    },
     "runInspector.origins.external-mcp": {
       "source": "9ba27ff6c239fd1b",
       "output": "d0ada342a401decf"
@@ -58929,6 +58941,10 @@
     "runInspector.provenance.origin.attachment": {
       "source": "ab4e39b57fb5f8d9",
       "output": "c99ff1050d3fcd92"
+    },
+    "runInspector.provenance.origin.calendar": {
+      "source": "21866125204ffded",
+      "output": "b7c2803ce8a1fe73"
     },
     "runInspector.provenance.origin.external-mcp": {
       "source": "f2141c417b6e35ce",
@@ -93364,6 +93380,10 @@
       "source": "1238a68b7dd48fb3",
       "output": "218eafa145629f38"
     },
+    "runInspector.origins.calendar": {
+      "source": "555a21bee4f75be8",
+      "output": "23a0b96f0fbd8cd1"
+    },
     "runInspector.origins.external-mcp": {
       "source": "9ba27ff6c239fd1b",
       "output": "5040ac2befe0ca87"
@@ -93487,6 +93507,10 @@
     "runInspector.provenance.origin.attachment": {
       "source": "ab4e39b57fb5f8d9",
       "output": "6c240857164a0e06"
+    },
+    "runInspector.provenance.origin.calendar": {
+      "source": "21866125204ffded",
+      "output": "f3ef6bcf9718ee33"
     },
     "runInspector.provenance.origin.external-mcp": {
       "source": "f2141c417b6e35ce",
@@ -127922,6 +127946,10 @@
       "source": "1238a68b7dd48fb3",
       "output": "e01406dace7d124a"
     },
+    "runInspector.origins.calendar": {
+      "source": "555a21bee4f75be8",
+      "output": "f05abfff551adb98"
+    },
     "runInspector.origins.external-mcp": {
       "source": "9ba27ff6c239fd1b",
       "output": "675582bac2ebcd60"
@@ -128045,6 +128073,10 @@
     "runInspector.provenance.origin.attachment": {
       "source": "ab4e39b57fb5f8d9",
       "output": "ff70ca13d72108f1"
+    },
+    "runInspector.provenance.origin.calendar": {
+      "source": "21866125204ffded",
+      "output": "984aa53bd46dfa9c"
     },
     "runInspector.provenance.origin.external-mcp": {
       "source": "f2141c417b6e35ce",
@@ -162480,6 +162512,10 @@
       "source": "1238a68b7dd48fb3",
       "output": "ff0492f70ffa0428"
     },
+    "runInspector.origins.calendar": {
+      "source": "555a21bee4f75be8",
+      "output": "10f52e9d7d4e270e"
+    },
     "runInspector.origins.external-mcp": {
       "source": "9ba27ff6c239fd1b",
       "output": "98dfc6a42edd1a81"
@@ -162603,6 +162639,10 @@
     "runInspector.provenance.origin.attachment": {
       "source": "ab4e39b57fb5f8d9",
       "output": "7ce27cb325d7a71c"
+    },
+    "runInspector.provenance.origin.calendar": {
+      "source": "21866125204ffded",
+      "output": "852cfc2e5f4892df"
     },
     "runInspector.provenance.origin.external-mcp": {
       "source": "f2141c417b6e35ce",
@@ -197038,6 +197078,10 @@
       "source": "1238a68b7dd48fb3",
       "output": "15e8fbccf612d4dd"
     },
+    "runInspector.origins.calendar": {
+      "source": "555a21bee4f75be8",
+      "output": "acd4ad165a8c79f7"
+    },
     "runInspector.origins.external-mcp": {
       "source": "9ba27ff6c239fd1b",
       "output": "5fd39286cdb005c6"
@@ -197161,6 +197205,10 @@
     "runInspector.provenance.origin.attachment": {
       "source": "ab4e39b57fb5f8d9",
       "output": "408e113681347833"
+    },
+    "runInspector.provenance.origin.calendar": {
+      "source": "21866125204ffded",
+      "output": "c892b5c724d1cc5e"
     },
     "runInspector.provenance.origin.external-mcp": {
       "source": "f2141c417b6e35ce",
@@ -231596,6 +231644,10 @@
       "source": "1238a68b7dd48fb3",
       "output": "3530b9c776b9c44e"
     },
+    "runInspector.origins.calendar": {
+      "source": "555a21bee4f75be8",
+      "output": "ed66765c5353478a"
+    },
     "runInspector.origins.external-mcp": {
       "source": "9ba27ff6c239fd1b",
       "output": "d0ada342a401decf"
@@ -231719,6 +231771,10 @@
     "runInspector.provenance.origin.attachment": {
       "source": "ab4e39b57fb5f8d9",
       "output": "ca9069c98b286c87"
+    },
+    "runInspector.provenance.origin.calendar": {
+      "source": "21866125204ffded",
+      "output": "14cb2c689d4d9c7f"
     },
     "runInspector.provenance.origin.external-mcp": {
       "source": "f2141c417b6e35ce",

@@ -5,6 +5,7 @@ import {
   attachmentTrustFor,
   attachmentTrustNote,
   combineAttachmentTrust,
+  combineForeignText,
   decideMutation,
   fenceUntrustedContent,
   firstForeignOrigin,
@@ -218,5 +219,46 @@ describe('combineAttachmentTrust (issue #356)', () => {
       trusted: false,
       reason: 'flagged',
     });
+  });
+});
+
+describe('combineForeignText (issue #425)', () => {
+  it('is null when nothing in the answer came from outside', () => {
+    expect(combineForeignText([null, null])).toBeNull();
+    expect(combineForeignText([])).toBeNull();
+  });
+
+  it('names the first piece that is not trusted, ahead of any trusted one', () => {
+    expect(
+      combineForeignText([
+        { origin: 'attachment', trusted: true },
+        null,
+        { origin: 'calendar', trusted: false },
+      ]),
+    ).toEqual({ origin: 'calendar', trusted: false });
+  });
+
+  it('is trusted only when every foreign piece is', () => {
+    expect(combineForeignText([null, { origin: 'attachment', trusted: true }])).toEqual({
+      origin: 'attachment',
+      trusted: true,
+    });
+  });
+});
+
+describe('the calendar origin (issue #425)', () => {
+  it('is foreign, parses from a header and closes writing like any other', () => {
+    expect(isUntrustedOrigin('calendar')).toBe(true);
+    expect(parseForeignOrigins('calendar,web')).toEqual(['calendar', 'web']);
+    const decision = decideMutation({
+      mutatingToolsEnabled: true,
+      policy: 'guarded',
+      mutating: true,
+      untrustedOrigins: ['calendar'],
+    });
+    expect(decision.allowed).toBe(false);
+    expect(fenceUntrustedContent({ origin: 'calendar', text: 'x' })).toContain(
+      'aus einem verbundenen Kalender',
+    );
   });
 });

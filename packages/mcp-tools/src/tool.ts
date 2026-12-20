@@ -4,6 +4,7 @@ import {
   type AttachmentTrust,
   combineAttachmentTrust,
   type ExcerptAttachmentTrust,
+  type ForeignText,
   type ToolDomain,
   type ToolSourceFacts,
   type ToolWriteClass,
@@ -218,6 +219,22 @@ export function excerptForeignness(
   return combineAttachmentTrust(foreign).trusted
     ? { untrustedOrigin: 'attachment', ownScreenedSource: true }
     : { untrustedOrigin: 'attachment' };
+}
+
+/**
+ * What an answer's stored text says about where it came from (issue #425): a
+ * calendar mirror's rows, a value an AI fill wrote from a file. Nothing for
+ * this deployment's own text; otherwise the origin, and the person's own
+ * screened upload keeps writing open (ADR-096). Read from the API's
+ * `foreignText`, never from the text, like `excerptForeignness`.
+ */
+export function foreignTextResult(
+  foreignText: ForeignText | undefined,
+): Pick<ToolResult, 'untrustedOrigin' | 'ownScreenedSource'> {
+  if (foreignText === null || foreignText === undefined) return {};
+  return foreignText.trusted
+    ? { untrustedOrigin: foreignText.origin, ownScreenedSource: true }
+    : { untrustedOrigin: foreignText.origin };
 }
 
 /**

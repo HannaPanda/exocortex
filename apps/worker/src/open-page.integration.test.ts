@@ -356,3 +356,65 @@ describe('loadLinkedPages', () => {
     expect(linked.map((entry) => entry.status)).toEqual(['other_workspace']);
   });
 });
+
+/**
+ * An open database whose rows come from outside (issue #425): a calendar
+ * mirror's description is fenced in the prompt and marks the run before its
+ * first turn, whether or not `ai.pageContextEnabled` is on (ADR-030).
+ */
+describe('an open calendar mirror', () => {
+  async function database(title: string, foreignOrigin: string | null): Promise<string> {
+    const collection = await prisma.document.create({
+      data: {
+        workspaceId: sharerWorkspaceId,
+        type: 'COLLECTION',
+        title,
+        foreignOrigin,
+        orderKey: generateOrderKey(null, null),
+        createdById: sharerId,
+        updatedById: sharerId,
+        databaseProperties: { create: { name: 'Beschreibung', type: 'TEXT', orderKey: 'a0' } },
+      },
+    });
+    return collection.id;
+  }
+
+  async function built(documentId: string, includePageContent: boolean) {
+    return buildSystemPrompt({
+      prisma,
+      workspaceId: sharerWorkspaceId,
+      basePrompt: '',
+      maxRuleChars: 10_000,
+      documentId,
+      userId: sharerId,
+      databaseViewId: null,
+      conversationId: null,
+      pinnedContextMaxChars: 0,
+      appUrl: null,
+      search: { hybrid: search, keyword: search },
+      toolsAvailable: true,
+      includePageContent,
+      pageContentMaxChars: 10_000,
+      logger,
+    });
+  }
+
+  it('fences its description and names its origin, with page content on or off', async () => {
+    const mirrorId = await database('Kalender', 'calendar');
+    for (const includePageContent of [false, true]) {
+      const result = await built(mirrorId, includePageContent);
+      expect(result.prompt).toContain('<<<FREMDINHALT aus einem verbundenen Kalender: Kalender>>>');
+      expect(result.foreignOrigins).toEqual(['calendar']);
+      const openPage = result.sections.find((section) => section.key === 'open_page');
+      expect(openPage?.sources[0]?.origin).toBe('calendar');
+    }
+  });
+
+  it('leaves a database of our own as it was', async () => {
+    const plainId = await database('Aufgaben', null);
+    const result = await built(plainId, false);
+    expect(result.prompt).toContain('Beschreibung');
+    expect(result.prompt).not.toContain('FREMDINHALT aus');
+    expect(result.foreignOrigins).toEqual([]);
+  });
+});

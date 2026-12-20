@@ -82,3 +82,13 @@ notes written beside the appointments.
 chose": the same reminder also goes to the owner's linked Telegram chat when
 they switched `CALENDAR`/`TELEGRAM` on (off by default), through the
 notification catalogue and `remind-via.ts`, never to a fixed target.
+
+## Addendum 2026-12-20: a mirror's rows are foreign text (issue #425)
+
+An appointment's title, description and place are written by whoever created
+it, and an invitation's organizer can be anybody. Every mirror database is
+therefore marked `Document.foreignOrigin = 'calendar'` (ADR-030): by the
+migration for the mirrors that existed, and by the sync on every pass before
+it writes a row. Reading the rows, through a tool, a rollup or a description
+in a prompt, marks a run of the built-in AI as having read foreign text. The
+mark stays when the calendar is disconnected, because the rows stay.

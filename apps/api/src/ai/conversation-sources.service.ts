@@ -68,7 +68,7 @@ export class ConversationSourcesService {
       conversationId,
       userId,
     );
-    return this.render(conversation.id, conversation.workspaceId);
+    return this.render(conversation.id, conversation.workspaceId, conversation.createdById);
   }
 
   async add(input: {
@@ -137,7 +137,7 @@ export class ConversationSourcesService {
       update: { mode: input.request.mode },
     });
 
-    return this.render(conversation.id, conversation.workspaceId);
+    return this.render(conversation.id, conversation.workspaceId, conversation.createdById);
   }
 
   async update(input: {
@@ -158,7 +158,7 @@ export class ConversationSourcesService {
     });
     if (updated.count === 0) throw AppError.notFound('Pinned context source');
 
-    return this.render(conversation.id, conversation.workspaceId);
+    return this.render(conversation.id, conversation.workspaceId, conversation.createdById);
   }
 
   async remove(input: {
@@ -177,7 +177,7 @@ export class ConversationSourcesService {
     });
     if (deleted.count === 0) throw AppError.notFound('Pinned context source');
 
-    return this.render(conversation.id, conversation.workspaceId);
+    return this.render(conversation.id, conversation.workspaceId, conversation.createdById);
   }
 
   /**
@@ -265,6 +265,7 @@ export class ConversationSourcesService {
   private async render(
     conversationId: string,
     workspaceId: string,
+    readerId: string,
   ): Promise<AiConversationSourcesResponse> {
     const settings = await this.settings.getForWorkspace(workspaceId);
     const rows = await this.prisma.aiConversationSource.findMany({
@@ -285,6 +286,7 @@ export class ConversationSourcesService {
     const rendered = await renderConversationSources({
       prisma: this.prisma,
       workspaceId,
+      readerId,
       sources: refs,
       maxChars: settings['ai.pinnedContextMaxChars'],
       search: { hybrid: this.hybrid, keyword: this.keyword },

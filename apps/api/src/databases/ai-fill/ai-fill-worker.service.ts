@@ -16,6 +16,7 @@ import {
   type AiFillMaterial,
   attachmentTrustFor,
   coerceAiFillAnswer,
+  combineForeignText,
   type DatabaseRow,
   type DatabaseRowPropertyValue,
   isAiFillableType,
@@ -23,7 +24,7 @@ import {
   parseDatePropertyConfig,
   screeningFromColumn,
 } from '@exocortex/contracts';
-import { type PrismaClient } from '@exocortex/database';
+import { type PrismaClient, rowsForeignText } from '@exocortex/database';
 
 import { AppError } from '../../common/app-error';
 import { currentAiRunId, currentCorrelationId } from '../../common/correlation';
@@ -112,11 +113,7 @@ export class AiFillWorkerService {
       run.useAttachments ? this.attachmentsOf(cell.rowId, userId) : Promise.resolve([]),
       property.type === 'PERSON' ? this.membersOf(context.workspaceId) : Promise.resolve([]),
     ]);
-    const trusted = attachments.every((file) => file.trusted);
-    await this.prisma.databaseAiFillCell.update({
-      where: { id: cell.id },
-      data: { materialTrusted: trusted },
-    });
+    await this.recordMaterialOrigin(cell, userId, attachments);
 
     return {
       status: 'ready',
@@ -146,6 +143,39 @@ export class AiFillWorkerService {
       },
       attachments,
     };
+  }
+
+  /**
+   * What the answer is made from, recorded on the cell (issue #425): a value
+   * written from foreign material is read with that origin for as long as it
+   * keeps the batch's mark, and a new option needs material the requester may
+   * trust (ADR-030, ADR-096). The row's own values count when the model reads
+   * them: a calendar mirror's are foreign (ADR-109).
+   */
+  private async recordMaterialOrigin(
+    cell: CellRow,
+    userId: string,
+    attachments: readonly { trusted: boolean }[],
+  ): Promise<void> {
+    const foreign = combineForeignText([
+      cell.run.useProperties
+        ? await rowsForeignText(this.prisma, {
+            collectionId: cell.run.databaseId,
+            rowIds: [cell.rowId],
+            readerId: userId,
+          })
+        : null,
+      attachments.length === 0
+        ? null
+        : { origin: 'attachment', trusted: attachments.every((file) => file.trusted) },
+    ]);
+    await this.prisma.databaseAiFillCell.update({
+      where: { id: cell.id },
+      data: {
+        materialTrusted: foreign === null || foreign.trusted,
+        materialOrigin: foreign?.origin ?? null,
+      },
+    });
   }
 
   /**

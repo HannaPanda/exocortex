@@ -99,3 +99,18 @@ is deliberately not a trigger: a batch's own writes would wake it again.
   everything a person does with a fill is (`exo_database_property_ai_set`,
   `_remove`, `exo_database_ai_fill_start`, `exo_database_ai_fills`,
   `_status`, `_cancel`, `_retry`).
+
+## Addendum 2026-12-20: a value keeps the origin of its material (issue #425)
+
+When the worker asks for a cell's material, the API records on the cell what
+the model will read from outside: `materialOrigin` is `attachment` when files
+are part of it, or the origin of the row itself (a calendar mirror's,
+ADR-109), and `materialTrusted` is true only when all of it is the
+requester's own screened upload (ADR-096). The value the cell writes is read
+as foreign text of that origin for as long as it keeps the batch's mark
+(`rowsForeignText`, ADR-030); for the requester it is trusted exactly when the
+material was. A new option still needs trusted material, which a calendar row
+never is. Refusing to fill from foreign material was the alternative and was
+not taken: a summary of a letter somebody else uploaded is the ordinary case,
+and the model has no tools, so the mark on the value is what a later run
+needs.

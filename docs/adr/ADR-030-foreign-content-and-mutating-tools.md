@@ -116,3 +116,31 @@ A run's right to change anything depends on what it has read.
   in principle, but the tool list is sent with every turn, and a transcript that
   already contains a call to a tool no longer in the list is a shape some
   providers reject. The refusal reaches the model just as clearly.
+
+## Addendum 2026-12-20: stored foreign text keeps its origin (issue #425)
+
+Origin was declared per tool, and per answer since ADR-107. That covers text
+a tool fetches. It does not cover text from outside that is stored first and
+read later through a path that otherwise returns this deployment's own text.
+So the origin is now kept where such text is stored, and every reading path
+reports it:
+
+- `calendar` is a new `ContentOrigin`: what a connected calendar writes into
+  its mirror database (ADR-109). The database carries
+  `Document.foreignOrigin`, and every value read out of its rows, through a
+  tool, a rollup over it or a database description in a prompt, is foreign.
+- A value an AI fill wrote is foreign while it keeps the batch's mark when the
+  model read foreign text for it (`DatabaseAiFillCell.materialOrigin`,
+  ADR-099); trusted only by the requester, for their own screened file
+  (ADR-096).
+- A chat message keeps the `untrustedOrigin` it was stored with on every read,
+  so reading an earlier transcript marks the reader like the run that wrote
+  it; a chat picture's description counts unless its screening was clean.
+- A part of the system prompt that carries such text (the open database, a
+  pinned database view, a pinned saved search showing a file's text) is
+  fenced and marks the run before the first turn.
+
+The answer carries the facts (`foreignText`, `untrustedOrigin`), computed by
+the API for the reader; the tool reports them as `ToolResult.untrustedOrigin`,
+and `decideMutation` is unchanged. A title is a name, like a file's name, and
+is not judged.

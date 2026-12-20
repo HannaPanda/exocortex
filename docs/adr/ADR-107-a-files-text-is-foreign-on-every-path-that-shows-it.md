@@ -66,3 +66,14 @@ every write from the origins the run has read.
   the first highlighted word only, is missing for pages not mapped yet, and
   says nothing about a semantic passage; comparing with the page's text
   answers all three.
+
+## Addendum 2026-12-20: a pinned saved search (issue #425)
+
+A saved search pinned to a conversation (ADR-043) renders the same snippets
+into the system prompt that `exo_saved_query_run` answers. The renderer in
+`packages/database/src/conversation-source.ts` now asks the same test for the
+conversation's person, fences the block when a snippet is a file's text and
+names its origin, so the run is marked before its first turn unless every
+such file is the person's own screened upload. `excerptAttachmentTrust` moved
+to `packages/database/src/excerpt-trust.ts` for that; the API's
+`apps/api/src/search/excerpt-trust.ts` re-exports it.

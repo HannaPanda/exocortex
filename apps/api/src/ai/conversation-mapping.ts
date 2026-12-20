@@ -8,6 +8,7 @@ import {
   type AiConversationMessage,
   type AiConversationRole,
   contextUsagePercentOf,
+  firstForeignOrigin,
 } from '@exocortex/contracts';
 import {
   type AiConversationRole as AiConversationRolePrisma,
@@ -87,6 +88,8 @@ export interface ConversationMessageRow {
   isSummary: boolean;
   supersededAt: Date | null;
   runId: string | null;
+  /** The origin of the foreign text the message carries; null for our own (issue #397). */
+  untrustedOrigin: string | null;
   createdAt: Date;
 }
 
@@ -203,6 +206,12 @@ export function conversationMessageToContract(
     superseded: message.supersededAt !== null,
     runId: message.runId,
     attachments,
+    // A reader of the transcript reads a fenced tool answer as foreign too
+    // (issue #425): a later run that reads it through `exo_chat_read` is
+    // marked like the run that first read it.
+    untrustedOrigin: firstForeignOrigin(
+      message.untrustedOrigin === null ? [] : [message.untrustedOrigin],
+    ),
     createdAt: message.createdAt.toISOString(),
   };
 }

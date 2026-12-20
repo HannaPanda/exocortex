@@ -24,6 +24,7 @@ import {
   addCalendarView,
   createMirrorDatabase,
   ensureMirrorProperties,
+  markMirrorForeign,
 } from '../calendar/provision';
 import { pullLink } from '../calendar/pull';
 import { pushLink } from '../calendar/push';
@@ -334,6 +335,7 @@ async function discoverAndProvision(input: {
         },
       }));
 
+    await markMirrorForeign(prisma, link.documentId);
     if (existing === null) {
       logger.info('Calendar mirror created', {
         accountId: account.id,
@@ -407,6 +409,8 @@ async function pullAllLinks(input: {
 
   for (const link of links) {
     try {
+      // Before the first row is written, so no row is ever readable unmarked.
+      await markMirrorForeign(prisma, link.documentId);
       const result = await pullLink({
         prisma,
         client: input.client,

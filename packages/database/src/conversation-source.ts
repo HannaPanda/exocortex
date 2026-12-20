@@ -1,9 +1,15 @@
-import { savedQueryDefinitionSchema } from '@exocortex/contracts';
+import {
+  combineForeignText,
+  fenceUntrustedContent,
+  type ForeignText,
+  savedQueryDefinitionSchema,
+} from '@exocortex/contracts';
 import { type Logger } from '@exocortex/logger';
 
 import { type PrismaClient } from './client';
-import { describeCollection } from './collection-description';
+import { describeCollectionFor } from './collection-description';
 import { loadDatabaseScope } from './database-derived';
+import { excerptAttachmentTrust } from './excerpt-trust';
 import { runSavedQuery, type SavedQueryRunDeps } from './saved-query';
 import { type SearchAdapter } from './search';
 
@@ -72,6 +78,15 @@ export interface RenderedConversationSource {
    * says so rather than showing a zero nobody can explain.
    */
   empty: boolean;
+  /**
+   * Whether `text` holds text from outside this deployment for the reader
+   * (issue #425): a calendar mirror's rows, a saved search's snippet out of an
+   * attached file (ADR-107). Such a text is fenced here already, so the chip
+   * counts the characters the prompt carries; the worker marks the run before
+   * its first turn unless `trusted` (ADR-096). `null` for our own text and
+   * for a source that embeds nothing.
+   */
+  foreignText: ForeignText;
 }
 
 export interface ConversationSourceBudget {
@@ -91,6 +106,12 @@ export interface RenderConversationSourcesResult {
 export interface RenderConversationSourcesInput {
   prisma: PrismaClient;
   workspaceId: string;
+  /**
+   * Whose prompt the sources go into: the conversation's person. Foreign text
+   * is judged for them, because a file is trusted only by its uploader
+   * (ADR-096).
+   */
+  readerId: string;
   sources: readonly ConversationSourceRef[];
   /** `ai.pinnedContextMaxChars`. Zero degrades every source to a pointer. */
   maxChars: number;
@@ -133,13 +154,21 @@ function cut(text: string, share: number): { text: string; truncated: boolean } 
     : { text, truncated: false };
 }
 
+/** An embedded text as the prompt carries it: fenced when it is foreign (ADR-030). */
+function fenced(text: string, foreignText: ForeignText, label: string): string {
+  if (foreignText === null || text.length === 0) return text;
+  return fenceUntrustedContent({ origin: foreignText.origin, label, text });
+}
+
+type SourceBody = Omit<RenderedConversationSource, 'id' | 'kind' | 'mode'>;
+
 async function renderPage(input: {
   prisma: PrismaClient;
   workspaceId: string;
   documentId: string;
   embed: boolean;
   share: number;
-}): Promise<Omit<RenderedConversationSource, 'id' | 'kind' | 'mode'> | null> {
+}): Promise<SourceBody | null> {
   const { prisma, workspaceId, documentId, embed, share } = input;
   const document = await prisma.document.findFirst({
     where: { id: documentId, workspaceId },
@@ -171,19 +200,23 @@ async function renderPage(input: {
     fullChars: trimmed.length,
     truncated: rendered.truncated,
     empty: trimmed.length === 0,
+    // A page's own text. A row's appointment lives in its values, which a
+    // pinned page does not carry.
+    foreignText: null,
   };
 }
 
 async function renderDatabaseView(input: {
   prisma: PrismaClient;
   workspaceId: string;
+  readerId: string;
   documentId: string;
   databaseViewId: string | null;
   embed: boolean;
   share: number;
   logger: Logger;
-}): Promise<Omit<RenderedConversationSource, 'id' | 'kind' | 'mode'> | null> {
-  const { prisma, workspaceId, documentId, databaseViewId, embed, share, logger } = input;
+}): Promise<SourceBody | null> {
+  const { prisma, workspaceId, readerId, documentId, databaseViewId, embed, share, logger } = input;
   const document = await prisma.document.findFirst({
     where: { id: documentId, workspaceId, type: 'COLLECTION' },
     select: { title: true },
@@ -200,11 +233,12 @@ async function renderDatabaseView(input: {
 
   // Best-effort, exactly as the open page's own description is: a malformed
   // filter blob or a failing row query costs this block, never the run.
-  const description = await describeCollection({
+  const description = await describeCollectionFor({
     prisma,
     workspaceId,
     documentId,
     viewId: databaseViewId,
+    readerId,
     logger,
   }).catch((error: unknown) => {
     logger.info('Skipping the description of a pinned database view', {
@@ -215,30 +249,34 @@ async function renderDatabaseView(input: {
     return null;
   });
 
-  const full = (description ?? '').trim();
+  const full = (description?.text ?? '').trim();
   const rendered = embed ? cut(full, share) : { text: '', truncated: false };
+  const title = displayTitle(document.title, 'Unbenannte Datenbank');
+  const foreignText = rendered.text.length === 0 ? null : (description?.foreignText ?? null);
 
   return {
-    title: displayTitle(document.title, 'Unbenannte Datenbank'),
+    title,
     subtitle: view === null ? null : `Ansicht ${view.name}`,
     pointer: `Weitere Zeilen holst du mit \`exo_database_query\` und documentId ${documentId}.`,
-    text: rendered.text,
+    text: fenced(rendered.text, foreignText, title),
     fullChars: full.length,
     truncated: rendered.truncated,
     empty: full.length === 0,
+    foreignText,
   };
 }
 
 async function renderSavedQuery(input: {
   prisma: PrismaClient;
   workspaceId: string;
+  readerId: string;
   savedQueryId: string;
   embed: boolean;
   share: number;
   search: { hybrid: SearchAdapter; keyword: SearchAdapter } | undefined;
   logger: Logger;
-}): Promise<Omit<RenderedConversationSource, 'id' | 'kind' | 'mode'> | null> {
-  const { prisma, workspaceId, savedQueryId, embed, share, search, logger } = input;
+}): Promise<SourceBody | null> {
+  const { prisma, workspaceId, readerId, savedQueryId, embed, share, search, logger } = input;
   const row = await prisma.savedQuery.findFirst({
     where: { id: savedQueryId, workspaceId },
     select: { name: true, description: true, definition: true },
@@ -260,7 +298,14 @@ async function renderSavedQuery(input: {
         workspaceId,
       });
     }
-    return { ...head, text: '', fullChars: 0, truncated: false, empty: !parsed.success };
+    return {
+      ...head,
+      text: '',
+      fullChars: 0,
+      truncated: false,
+      empty: !parsed.success,
+      foreignText: null,
+    };
   }
 
   const definition = parsed.data;
@@ -289,9 +334,17 @@ async function renderSavedQuery(input: {
   });
 
   if (result === null || result.rows.length === 0) {
-    return { ...head, text: '', fullChars: 0, truncated: false, empty: true };
+    return { ...head, text: '', fullChars: 0, truncated: false, empty: true, foreignText: null };
   }
 
+  // A snippet can be a stretch of an attached file, the same as in the
+  // search's own answer (ADR-107): judged for the reader, and fenced.
+  const trust = await excerptAttachmentTrust(prisma, readerId, result.rows);
+  const foreignText = combineForeignText(
+    trust.map((entry) =>
+      entry === null ? null : { origin: 'attachment' as const, trusted: entry.trusted },
+    ),
+  );
   const lines = result.rows.map((hit) => {
     const snippet = hit.snippet.replace(/\s+/g, ' ').trim();
     const suffix = snippet.length === 0 ? '' : ` — ${snippet}`;
@@ -305,10 +358,11 @@ async function renderSavedQuery(input: {
   const rendered = cut(full, share);
   return {
     ...head,
-    text: rendered.text,
+    text: fenced(rendered.text, foreignText, head.title),
     fullChars: full.length,
     truncated: rendered.truncated || result.truncated,
     empty: false,
+    foreignText,
   };
 }
 
@@ -323,7 +377,7 @@ async function renderSavedQuery(input: {
 export async function renderConversationSources(
   input: RenderConversationSourcesInput,
 ): Promise<RenderConversationSourcesResult> {
-  const { prisma, workspaceId, sources, maxChars, search, logger } = input;
+  const { prisma, workspaceId, readerId, sources, maxChars, search, logger } = input;
 
   const embeddedCount = sources.filter((source) => source.mode === 'EMBED').length;
   const share = perSourceShare(maxChars, embeddedCount);
@@ -354,6 +408,7 @@ export async function renderConversationSources(
             : await renderDatabaseView({
                 prisma,
                 workspaceId,
+                readerId,
                 documentId: source.documentId,
                 databaseViewId: source.databaseViewId,
                 embed,
@@ -368,6 +423,7 @@ export async function renderConversationSources(
             : await renderSavedQuery({
                 prisma,
                 workspaceId,
+                readerId,
                 savedQueryId: source.savedQueryId,
                 embed,
                 share,

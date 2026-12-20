@@ -11,11 +11,13 @@ import {
   type AiConversationMessage,
   aiConversationSearchResponseSchema,
   aiConversationSourcesResponseSchema,
+  combineForeignText,
+  type ForeignText,
   idSchema,
 } from '@exocortex/contracts';
 
 import { renderMarkdownTable } from '../format.js';
-import { type AnyToolDefinition, defineTool } from '../tool.js';
+import { type AnyToolDefinition, defineTool, foreignTextResult } from '../tool.js';
 
 /**
  * Finding one's own chat history again (issue #69).
@@ -163,7 +165,17 @@ export const chatSearchTool: AnyToolDefinition = defineTool({
         hit.conversation.lastMessageAt,
       ]),
     );
-    return { text: table, data: result };
+    // A snippet out of a fenced tool answer is that answer's text (issue
+    // #425): the built-in AI reads it as foreign, as the run that first read
+    // it did.
+    const foreign = combineForeignText(
+      result.hits.map((hit) =>
+        hit.messageUntrustedOrigin === null
+          ? null
+          : { origin: hit.messageUntrustedOrigin, trusted: false },
+      ),
+    );
+    return { text: table, data: result, ...foreignTextResult(foreign) };
   },
 });
 
@@ -191,8 +203,8 @@ export const chatReadTool: AnyToolDefinition = defineTool({
       `**${result.conversation.title ?? UNTITLED}** · ${String(result.conversation.messageCount)} Nachrichten · ` +
       `zuletzt ${result.conversation.lastMessageAt} · ${contextLine(result.conversation)}` +
       compactionLine(result.conversation);
-    const body = result.messages
-      .slice(0, MAX_TRANSCRIPT_MESSAGES)
+    const shown = result.messages.slice(0, MAX_TRANSCRIPT_MESSAGES);
+    const body = shown
       .map((message) => {
         const retired = message.superseded ? ' (nicht mehr im Kontext)' : '';
         const tool = message.toolName === null ? '' : ` ${message.toolName}`;
@@ -206,9 +218,33 @@ export const chatReadTool: AnyToolDefinition = defineTool({
     return {
       text: `${header}\n\n${body}${cut}${checklistLines(result)}${pictureLines(result)}${lastRunLine(result.lastRun)}`,
       data: result,
+      ...foreignTextResult(transcriptForeignText(shown)),
     };
   },
 });
+
+/**
+ * What a transcript shows from outside this deployment (issue #425): the
+ * tool answers and summaries a run read as foreign, retired ones included,
+ * and the descriptions of the pictures sent with a message. A chat and its
+ * files are the reader's own (ADR-095), so a picture whose screening came
+ * back clean is the reader's own screened upload (ADR-096): fenced, but not
+ * closing writing. Read from the API's fields, never from the text.
+ */
+export function transcriptForeignText(messages: readonly AiConversationMessage[]): ForeignText {
+  return combineForeignText(
+    messages.flatMap((message): ForeignText[] => [
+      message.untrustedOrigin === null || message.untrustedOrigin === undefined
+        ? null
+        : { origin: message.untrustedOrigin, trusted: false },
+      ...message.attachments.map((file): ForeignText =>
+        file.description === null
+          ? null
+          : { origin: 'attachment', trusted: file.screening === 'clean' },
+      ),
+    ]),
+  );
+}
 
 const CHECKLIST_MARK = { open: '[ ]', doing: '[>]', done: '[x]' } as const;
 

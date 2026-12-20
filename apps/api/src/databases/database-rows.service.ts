@@ -32,6 +32,7 @@ import {
   type PrismaClient,
   queryDatabaseRows,
   queryDerivedValues,
+  rowsForeignText,
 } from '@exocortex/database';
 
 import { AppError } from '../common/app-error';
@@ -138,9 +139,17 @@ export class DatabaseRowsService {
     }
 
     const propertyList = [...scope.properties.values()];
-    const [files, aiCells] = await Promise.all([
+    const [files, aiCells, foreignText] = await Promise.all([
       filesNamedBy(this.prisma, values, scope),
       aiCellsOfRows(this.prisma, rowIds, values),
+      // Values written from outside (issue #425): a calendar's appointments,
+      // an AI fill's answer from a file. Judged for this reader, so the
+      // built-in AI fences the answer and closes writing (ADR-030).
+      rowsForeignText(this.prisma, {
+        collectionId: input.collectionDocumentId,
+        rowIds,
+        readerId: input.userId,
+      }),
     ]);
     const valuesOfRows = rows.map((row) =>
       propertyList.map((property) =>
@@ -172,6 +181,7 @@ export class DatabaseRowsService {
     return {
       rows: result,
       nextCursor: rows.length === limit ? encodeCursor(offset + limit) : null,
+      foreignText,
     };
   }
 
@@ -314,19 +324,25 @@ export class DatabaseRowsService {
     assertPolicy(canReadDocument(context.role, context.document, context.workspaceId));
 
     const collectionDocumentId = context.document.parentId;
-    if (collectionDocumentId === null) return { row: null, properties: [] };
+    const none = { row: null, properties: [], foreignText: null };
+    if (collectionDocumentId === null) return none;
 
     const parent = await this.prisma.document.findUnique({
       where: { id: collectionDocumentId },
       select: { type: true },
     });
-    if (parent === null || parent.type !== 'COLLECTION') return { row: null, properties: [] };
+    if (parent === null || parent.type !== 'COLLECTION') return none;
 
-    const [row, properties] = await Promise.all([
+    const [row, properties, foreignText] = await Promise.all([
       this.toRowResponse(collectionDocumentId, documentId),
       listDatabaseProperties(this.prisma, collectionDocumentId),
+      rowsForeignText(this.prisma, {
+        collectionId: collectionDocumentId,
+        rowIds: [documentId],
+        readerId: userId,
+      }),
     ]);
-    return { row, properties };
+    return { row, properties, foreignText };
   }
 
   async updateValues(input: {

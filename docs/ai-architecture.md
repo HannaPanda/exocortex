@@ -1223,6 +1223,36 @@ bypasses the tool loop: it describes images out of an uploaded file before the
 first turn, so `ai-run.ts` notes the origin on the runner directly and
 `page-pictures.ts` fences the description.
 
+**Foreign text that is stored keeps its origin (issue #425).** Some text from
+outside does not arrive through a tool that fetches it but is stored first and
+read later like our own. It carries its origin where it is stored, and every
+path that reads it reports that origin:
+
+- A calendar mirror (ADR-109) is a database marked with
+  `Document.foreignOrigin = 'calendar'` (set by the sync before it writes a
+  row, and kept when the calendar is disconnected). `rowsForeignText` in
+  `packages/database/src/foreign-text.ts` answers for the rows of such a
+  database, for a database whose rollup reads one, and for a value an AI fill
+  wrote from foreign material (`DatabaseAiFillCell.materialOrigin`, trusted
+  only for the requester's own screened file, ADR-096). The API returns it as
+  `foreignText` on `GET /api/documents/:id/row` and on the row query, and
+  `exo_database_row_get` and `exo_database_query` report it per answer.
+- A conversation message keeps the `untrustedOrigin` it was stored with, and
+  the API returns it on every message and as `messageUntrustedOrigin` on a
+  chat search hit. `exo_chat_read` and `exo_chat_search` report it, together
+  with the description of a chat picture that was not screened clean, so a run
+  reading an earlier transcript is marked like the run that wrote it.
+- The system prompt can carry foreign text before the first turn: the open
+  database's description (`describeCollectionFor`, whatever
+  `ai.pageContextEnabled` says) and pinned sources (a database view, and a
+  saved search whose snippet is a file's text, judged by
+  `excerptAttachmentTrust` as in ADR-107). Such a part is fenced, its context
+  source names the origin, and `noteForeignBeforeFirstTurn` marks the run with
+  `SystemPromptResult.foreignOrigins` before the model sees anything.
+
+A row's title is a name, like a file's name or a clipped page's title, and is
+not judged; a row's own page text is what a person wrote on it.
+
 **A person's own file, screened clean, is the exception (ADR-096).**
 `attachmentTrustFor` trusts a file for one reader only: they uploaded it,
 nobody else corrected it, the server did not fetch it from the web, and its

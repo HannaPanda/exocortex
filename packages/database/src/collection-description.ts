@@ -6,6 +6,7 @@ import {
   type DatabaseSort,
   databaseSortSchema,
   databaseViewConfigSchema,
+  type ForeignText,
   formatUniqueId,
   parseDatePropertyConfig,
   parseUniqueIdPropertyConfig,
@@ -19,6 +20,7 @@ import {
   queryDerivedValues,
   UnknownDatabasePropertyError,
 } from './database-query';
+import { rowsForeignText } from './foreign-text';
 
 /**
  * How many rows of the open view are shown. Enough to recognise the shape of
@@ -168,14 +170,44 @@ function describeSorts(
  * deleted or a failing row query degrades the description rather than the run:
  * the model still learns the columns, and it still has `exo_database_query`.
  */
-export async function describeCollection(input: {
+export async function describeCollection(input: DescribeCollectionInput): Promise<string | null> {
+  return (await describeWithRows(input)).text;
+}
+
+export interface DescribeCollectionInput {
   prisma: PrismaClient;
   workspaceId: string;
   documentId: string;
   /** The view the user has open; `null` falls back to the first one, as the UI does. */
   viewId: string | null;
   logger: Logger;
-}): Promise<string | null> {
+}
+
+/**
+ * The description and whether it holds text from outside this deployment
+ * for `readerId` (issue #425): a calendar mirror's appointments, a value an
+ * AI fill wrote from a file (`rowsForeignText`). A prompt fences such a
+ * description and marks the run, exactly as a tool answer with the same rows
+ * would be (ADR-030).
+ */
+export async function describeCollectionFor(
+  input: DescribeCollectionInput & { readerId: string },
+): Promise<{ text: string | null; foreignText: ForeignText }> {
+  const described = await describeWithRows(input);
+  if (described.text === null) return { text: null, foreignText: null };
+  return {
+    text: described.text,
+    foreignText: await rowsForeignText(input.prisma, {
+      collectionId: input.documentId,
+      rowIds: described.rowIds,
+      readerId: input.readerId,
+    }),
+  };
+}
+
+async function describeWithRows(
+  input: DescribeCollectionInput,
+): Promise<{ text: string | null; rowIds: string[] }> {
   const { prisma, workspaceId, documentId, viewId, logger } = input;
 
   const [propertyRows, viewRows] = await Promise.all([
@@ -205,7 +237,7 @@ export async function describeCollection(input: {
     }),
   ]);
 
-  if (propertyRows.length === 0 && viewRows.length === 0) return null;
+  if (propertyRows.length === 0 && viewRows.length === 0) return { text: null, rowIds: [] };
 
   const properties: PropertyRow[] = propertyRows.map((row) => ({
     id: row.id,
@@ -235,7 +267,9 @@ export async function describeCollection(input: {
   // user cannot see.
   const view =
     (viewId === null ? undefined : viewRows.find((row) => row.id === viewId)) ?? viewRows[0];
-  if (view === undefined) return sections.length === 0 ? null : sections.join('\n\n');
+  if (view === undefined) {
+    return { text: sections.length === 0 ? null : sections.join('\n\n'), rowIds: [] };
+  }
 
   const filters = databaseFilterGroupSchema.safeParse(view.filters);
   const sorts = databaseSortSchema.array().safeParse(view.sorts);
@@ -287,9 +321,9 @@ export async function describeCollection(input: {
     sorts: sortList,
     logger,
   });
-  if (rowSection !== null) sections.push(rowSection);
+  if (rowSection.text !== null) sections.push(rowSection.text);
 
-  return sections.join('\n\n');
+  return { text: sections.join('\n\n'), rowIds: rowSection.rowIds };
 }
 
 async function describeRows(input: {
@@ -300,7 +334,7 @@ async function describeRows(input: {
   filters: DatabaseFilterGroup;
   sorts: readonly DatabaseSort[];
   logger: Logger;
-}): Promise<string | null> {
+}): Promise<{ text: string | null; rowIds: string[] }> {
   const { prisma, workspaceId, documentId, columns, filters, sorts, logger } = input;
 
   // The same scope the API builds, so a rollup or a formula reads the same
@@ -331,10 +365,11 @@ async function describeRows(input: {
       reason:
         error instanceof UnknownDatabasePropertyError ? 'unknown property in view' : 'query failed',
     });
-    return null;
+    return { text: null, rowIds: [] };
   }
 
-  if (rows.length === 0) return '### Zeilen\nDiese Ansicht enthält keine Zeilen.';
+  if (rows.length === 0)
+    return { text: '### Zeilen\nDiese Ansicht enthält keine Zeilen.', rowIds: [] };
 
   const hasMore = rows.length > MAX_ROWS;
   const shown = rows.slice(0, MAX_ROWS);
@@ -405,7 +440,10 @@ async function describeRows(input: {
   const footer = hasMore
     ? '\nFür den Rest oder für Auswertungen nutze `exo_database_query` statt zu schätzen.'
     : '';
-  return `${heading}\n${lines.join('\n')}${footer}`;
+  return {
+    text: `${heading}\n${lines.join('\n')}${footer}`,
+    rowIds: shown.map((row) => row.id),
+  };
 }
 
 interface ComputedSource {

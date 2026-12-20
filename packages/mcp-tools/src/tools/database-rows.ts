@@ -15,7 +15,7 @@ import {
 
 import { renderMarkdownTable } from '../format.js';
 import { databasePropertyListResponseSchema } from '../local-schemas.js';
-import { type AnyToolDefinition, defineTool } from '../tool.js';
+import { type AnyToolDefinition, defineTool, foreignTextResult } from '../tool.js';
 
 import {
   cellColumnsOf,
@@ -108,7 +108,9 @@ export const databaseQueryTool: AnyToolDefinition = defineTool({
           (result.rows.length > MAX_QUERY_ROWS
             ? `\n\n… ${result.rows.length - MAX_QUERY_ROWS} weitere Zeile(n) nicht angezeigt (gekürzt).`
             : '');
-    return { text, data: result };
+    // A calendar's appointments, an AI fill's answer from a file (issue
+    // #425): the built-in AI reads the table as foreign text.
+    return { text, data: result, ...foreignTextResult(result.foreignText) };
   },
 });
 
@@ -146,6 +148,7 @@ export const databaseRowGetTool: AnyToolDefinition = defineTool({
     return {
       text: `${result.row.document.title} (id: ${result.row.document.id})\n${lines.join('\n')}`,
       data: result,
+      ...foreignTextResult(result.foreignText),
     };
   },
 });

@@ -1236,6 +1236,14 @@ model Document {
   /// up here or in the migration gate's diff.
   isInbox Boolean @default(false)
 
+  /// Set on a database whose rows are written from outside this deployment
+  /// (issue #425): a calendar mirror (ADR-109) carries `calendar`, one of
+  /// `CONTENT_ORIGINS` in `@exocortex/contracts`. Every value read out of its
+  /// rows, and its own description with them, is foreign text of this origin
+  /// for the built-in AI (ADR-030). Kept when the calendar is disconnected,
+  /// because the rows keep what the calendar wrote. Null for everything else.
+  foreignOrigin String?
+
   /// Present when this page is a template other pages are copied from (issue
   /// #79, ADR-039). The sidecar carries only what a copy needs and a page
   /// cannot hold; the page itself stays an ordinary page.
@@ -2049,6 +2057,13 @@ model DatabaseAiFillCell {
   /// Whether everything the model read for this cell was trusted (ADR-096):
   /// only then may an answer add an option. Null until the material was read.
   materialTrusted Boolean?
+  /// The origin of the foreign text the model read for this cell, if it read
+  /// any (issue #425): `attachment` for a file, or the origin of a row that
+  /// came from outside. A value the cell wrote carries it for as long as the
+  /// value keeps the batch's mark, so a later run reads it as foreign too;
+  /// trusted only by the requester, when `materialTrusted` (ADR-096). Null
+  /// when the material was this deployment's own.
+  materialOrigin  String?
   createdAt       DateTime                 @default(now())
   startedAt       DateTime?
   finishedAt      DateTime?

@@ -2,11 +2,11 @@ import {
   type AiRunContextSectionKey,
   type AiRunContextSource,
   UNTRUSTED_CONTENT_SECTION,
+  type UntrustedOrigin,
 } from '@exocortex/contracts';
 import {
   conversationSourceKindLabel,
   type ConversationSourceRef,
-  describeCollection,
   type DocumentType,
   type PrismaClient,
   renderConversationSources,
@@ -17,6 +17,7 @@ import { type Logger } from '@exocortex/logger';
 
 import { CHAT_FORMATTING_SECTION } from './answer-rules';
 import { formatLinkedPagesSection, loadLinkedPages } from './linked-pages';
+import { closingOrigins, describeOpenCollection } from './open-collection';
 import { loadOpenPage, type OpenPage, resolveOpenPageReach, sharedPageLines } from './open-page';
 
 export type { OpenPage } from './open-page';
@@ -74,6 +75,13 @@ export interface SystemPromptResult {
    * text is here only so the caller can measure it; it is never stored.
    */
   sections: PromptSection[];
+  /**
+   * The origins of the foreign text the prompt carries that close writing
+   * (issue #425): an open or pinned calendar mirror, a pinned search's
+   * snippet out of somebody else's file. The run is marked with them before
+   * its first turn, as if it had read them through a tool (ADR-030).
+   */
+  foreignOrigins: UntrustedOrigin[];
 }
 
 /** One part of the system prompt and what it was built from. */
@@ -83,6 +91,8 @@ export interface PromptSection {
   items: number | null;
   truncated: boolean;
   sources: AiRunContextSource[];
+  /** See `SystemPromptResult.foreignOrigins`; absent for a part of our own text. */
+  foreignOrigins?: UntrustedOrigin[];
 }
 
 /** A recorded source with the fields a given kind does not use left empty. */
@@ -326,6 +336,8 @@ async function loadPageContent(input: {
 async function loadPinnedSourcesSection(input: {
   prisma: PrismaClient;
   workspaceId: string;
+  /** The run's person, for whom foreign text is judged (ADR-096). */
+  userId: string;
   conversationId: string;
   maxChars: number;
   search: { hybrid: SearchAdapter; keyword: SearchAdapter };
@@ -336,6 +348,7 @@ async function loadPinnedSourcesSection(input: {
   count: number;
   chars: number;
   sources: AiRunContextSource[];
+  foreignOrigins: UntrustedOrigin[];
 } | null> {
   const rows = await input.prisma.aiConversationSource.findMany({
     where: { conversationId: input.conversationId },
@@ -362,6 +375,7 @@ async function loadPinnedSourcesSection(input: {
   const rendered = await renderConversationSources({
     prisma: input.prisma,
     workspaceId: input.workspaceId,
+    readerId: input.userId,
     sources: refs,
     maxChars: input.maxChars,
     search: input.search,
@@ -384,9 +398,17 @@ async function loadPinnedSourcesSection(input: {
       chars: source.text.length,
       fullChars: source.mode === 'EMBED' ? source.fullChars : null,
       truncated: source.truncated,
+      origin: source.foreignText?.origin ?? 'internal',
     });
   });
-  return { section, count: rendered.sources.length, chars: rendered.budget.usedChars, sources };
+  return {
+    section,
+    count: rendered.sources.length,
+    chars: rendered.budget.usedChars,
+    sources,
+    // The renderer fenced the foreign ones already; the run is marked here.
+    foreignOrigins: closingOrigins(rendered.sources.map((source) => source.foreignText)),
+  };
 }
 
 /** A part of the prompt built from nothing but its own text. */
@@ -516,26 +538,19 @@ async function buildOpenPageSection(input: {
   // alone does not cover them (ADR-044): its description, which shows rows,
   // needs the grant to reach the branch.
   const mayDescribeRows = reach.share === null || reach.share.scope === 'SUBTREE';
-  const collectionDescription =
-    openPage.type === 'COLLECTION' && mayDescribeRows
-      ? await describeCollection({
-          prisma,
-          workspaceId,
-          documentId: openPage.id,
-          viewId: databaseViewId,
-          logger,
-        }).catch((error: unknown) => {
-          logger.info('Skipping the collection description for this run', {
-            documentId: openPage.id,
-            workspaceId,
-            reason: error instanceof Error ? error.message : String(error),
-          });
-          return null;
-        })
-      : null;
+  const collectionPart = await describeOpenCollection({
+    describe: openPage.type === 'COLLECTION' && mayDescribeRows,
+    prisma,
+    workspaceId,
+    documentId: openPage.id,
+    viewId: databaseViewId,
+    readerId: input.userId,
+    label: displayTitle(openPage.title),
+    logger,
+  });
   const text = formatOpenPageSection(openPage, {
     toolsAvailable: input.toolsAvailable,
-    collectionDescription,
+    collectionDescription: collectionPart.text,
     content,
   });
   const collection = openPage.type === 'COLLECTION';
@@ -553,8 +568,10 @@ async function buildOpenPageSection(input: {
         chars: text.length,
         fullChars: content?.fullChars ?? null,
         truncated: content?.truncated ?? false,
+        origin: collectionPart.origin,
       }),
     ],
+    foreignOrigins: collectionPart.closing,
   };
 }
 
@@ -712,6 +729,7 @@ export async function buildSystemPrompt(
       : await loadPinnedSourcesSection({
           prisma,
           workspaceId,
+          userId,
           conversationId,
           maxChars: pinnedContextMaxChars,
           search,
@@ -725,6 +743,7 @@ export async function buildSystemPrompt(
       items: pinned.count,
       truncated: pinned.sources.some((source) => source.truncated),
       sources: pinned.sources,
+      foreignOrigins: pinned.foreignOrigins,
     });
   }
   // The pages the person's messages point at (issue #276, ADR-105): named,
@@ -758,5 +777,6 @@ export async function buildSystemPrompt(
     openPageIncluded,
     pinnedSourceCount,
     pinnedSourceChars,
+    foreignOrigins: [...new Set(sections.flatMap((section) => section.foreignOrigins ?? []))],
   };
 }

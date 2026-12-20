@@ -4,7 +4,7 @@ import { aiRunSchema } from './ai';
 import { aiReasoningLevelSchema } from './ai-models';
 import { aiRunWrittenPagesSchema } from './ai-run-changes';
 import { aiRunChecklistSchema } from './ai-run-checklist';
-import { attachmentScreeningSchema } from './ai-trust';
+import { attachmentScreeningSchema, untrustedOriginSchema } from './ai-trust';
 import {
   ATTACHMENT_IMAGE_SOURCE_MIME_TYPES,
   isAttachmentImageSource,
@@ -272,6 +272,14 @@ export const aiConversationMessageSchema = z.object({
   runId: idSchema.nullable(),
   /** The files sent with this message (issue #223); empty for every other. */
   attachments: z.array(aiChatAttachmentSchema).default([]),
+  /**
+   * The origin of the foreign text this message carries (issue #397, #425): a
+   * tool answer a run fenced, a summary of such answers, a work item's report
+   * written after foreign text. `null` for this deployment's own. A reader of
+   * the transcript reads it as foreign too (ADR-030). Absent counts as null
+   * where a message is built without it (an optimistic one in the browser).
+   */
+  untrustedOrigin: untrustedOriginSchema.nullable().optional(),
   createdAt: isoDateTimeSchema,
 });
 export type AiConversationMessage = z.infer<typeof aiConversationMessageSchema>;
@@ -670,6 +678,8 @@ export const aiConversationSearchHitSchema = z.object({
   messageCreatedAt: isoDateTimeSchema,
   /** True when the matching line has dropped out of the context. It stays findable. */
   messageSuperseded: z.boolean(),
+  /** See `aiConversationMessageSchema.untrustedOrigin`: the matching message's. */
+  messageUntrustedOrigin: untrustedOriginSchema.nullable().default(null),
   matchCount: z.number().int().positive(),
 });
 export type AiConversationSearchHit = z.infer<typeof aiConversationSearchHitSchema>;

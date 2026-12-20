@@ -103,7 +103,8 @@
     "attachment": "Uit geüploade bestanden",
     "web": "Van het web",
     "mail": "Uit e-mails",
-    "external-mcp": "Van externe MCP-servers"
+    "external-mcp": "Van externe MCP-servers",
+    "calendar": "Uit gekoppelde agenda’s"
   },
   "timeline": {
     "heading": "Tijdlijn",
@@ -260,7 +261,8 @@
       "attachment": "Geüpload bestand",
       "web": "Web",
       "mail": "E-mail",
-      "external-mcp": "Externe MCP-server"
+      "external-mcp": "Externe MCP-server",
+      "calendar": "Gekoppelde agenda"
     }
   }
 }

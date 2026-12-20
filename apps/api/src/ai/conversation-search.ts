@@ -4,6 +4,7 @@ import {
   AI_CONVERSATION_SEARCH_LIMIT,
   type AiConversationRole,
   type AiConversationSearchHit,
+  firstForeignOrigin,
 } from '@exocortex/contracts';
 import {
   type AiConversationRole as AiConversationRolePrisma,
@@ -39,6 +40,7 @@ interface SearchRow {
   snippet: string;
   createdAt: Date;
   supersededAt: Date | null;
+  untrustedOrigin: string | null;
   matchCount: bigint;
   rank: number;
 }
@@ -94,6 +96,7 @@ export class ConversationSearchService {
           message."role"                                            AS "role",
           message."createdAt"                                       AS "createdAt",
           message."supersededAt"                                    AS "supersededAt",
+          message."untrustedOrigin"                                 AS "untrustedOrigin",
           ts_headline(
             'simple',
             message."content",
@@ -128,6 +131,11 @@ export class ConversationSearchService {
         messageRole: ROLE_TO_CONTRACT[row.role],
         messageCreatedAt: row.createdAt.toISOString(),
         messageSuperseded: row.supersededAt !== null,
+        // The snippet is a stretch of this message: foreign when it is
+        // (issue #425), so the built-in AI fences the hit.
+        messageUntrustedOrigin: firstForeignOrigin(
+          row.untrustedOrigin === null ? [] : [row.untrustedOrigin],
+        ),
         matchCount: Number(row.matchCount),
       },
     }));

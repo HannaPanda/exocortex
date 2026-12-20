@@ -175,6 +175,7 @@ function source(overrides: Partial<RenderedConversationSource> = {}): RenderedCo
     fullChars: 27,
     truncated: false,
     empty: false,
+    foreignText: null,
     ...overrides,
   };
 }

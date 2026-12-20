@@ -9,7 +9,9 @@ import {
   databaseViewSchema,
   documentSummarySchema,
   parseCalendarLinkPropertyMap,
+  type UntrustedOrigin,
 } from '@exocortex/contracts';
+import { type PrismaClient } from '@exocortex/database';
 import { type Logger } from '@exocortex/logger';
 import { type ExocortexApiClient } from '@exocortex/mcp-tools';
 
@@ -142,6 +144,24 @@ export async function createMirrorDatabase(input: {
     responseSchema: documentSummarySchema,
   });
   return created.id;
+}
+
+/**
+ * Marks a mirror as a database whose rows come from outside (issue #425).
+ *
+ * An appointment's title, description and place are whatever its organizer
+ * wrote, and an invitation's organizer can be anybody. The mark is what makes
+ * every reader of the rows read them as foreign text (ADR-030): the API's row
+ * and query answers, a database's description in a prompt. Asked on every
+ * pass, before any row is written, so a mirror is never readable unmarked;
+ * the condition makes it one cheap no-op once set. Never cleared here: a
+ * disconnected calendar leaves its rows behind (ADR-109).
+ */
+export async function markMirrorForeign(prisma: PrismaClient, documentId: string): Promise<void> {
+  await prisma.document.updateMany({
+    where: { id: documentId, foreignOrigin: null },
+    data: { foreignOrigin: 'calendar' satisfies UntrustedOrigin },
+  });
 }
 
 /**

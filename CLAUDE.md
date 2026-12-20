@@ -1155,7 +1155,12 @@ describes each of them.
   own text, otherwise the reader's trust of the page's files, combined. A
   tool reports it per answer as `ToolResult.untrustedOrigin`, read from that
   field and never from the text, and the tool runner fences and marks it like
-  `untrustedOutput`, an own screened file excepted (ADR-096).
+  `untrustedOutput`, an own screened file excepted (ADR-096). Stored
+  foreign text keeps its origin too (issue #425, addendum to ADR-030): a
+  calendar mirror's rows (`Document.foreignOrigin`, origin `calendar`), an
+  AI fill's value from foreign material (`materialOrigin`), a chat message's
+  stored `untrustedOrigin`, all read as `foreignText` by `rowsForeignText`
+  or the API, and a prompt part carrying them is fenced and marks the run.
 - ADR-108: a chat's run belongs to the person who asked. `aiRunIsRequesterOnly`
   is true unless the run carries a work item or an eval attempt or fills a
   column; such a run answers everybody else `not_found` through
@@ -1173,7 +1178,8 @@ describes each of them.
   answer carries it, and a new address or login takes it again. A person's
   server is reached through the guarded fetch, a redirect is followed only
   within the origin; its reminders go to its owner's push devices only,
-  past the workspace switch. Test, connect and update are MCP only, because
+  past the workspace switch. A mirror is marked `foreignOrigin = 'calendar'`
+  and its rows are foreign text for the built-in AI (issue #425). Test, connect and update are MCP only, because
   a model never handles a password.
 - ADR-110: a PDF waits for its engine, and nobody pays in silence. The
   hosted fallback (`ai.pdfExtractorFallbackEnabled`) is off by default; on,

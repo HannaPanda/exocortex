@@ -342,6 +342,53 @@ describe('AI fill', () => {
     expect(edited.aiCells).toBeUndefined();
   });
 
+  it('records what the model read, so a value from a calendar reads as foreign (issue #425)', async () => {
+    for (const foreignOrigin of [null, 'calendar']) {
+      const { databaseId, summaryId, rowIds } = await setup();
+      await prisma.document.update({ where: { id: databaseId }, data: { foreignOrigin } });
+      await config.set({
+        collectionDocumentId: databaseId,
+        propertyId: summaryId,
+        userId: ownerId,
+        request: { preset: 'summary', useProperties: true, useAttachments: true },
+        correlationId,
+      });
+      const started = await fills.start({
+        collectionDocumentId: databaseId,
+        userId: ownerId,
+        request: { propertyId: summaryId, rowIds: [rowIds[0] ?? ''] },
+        correlationId,
+      });
+      const runId = started.run?.id ?? '';
+      await prisma.aiRun.update({ where: { id: runId }, data: { status: 'RUNNING' } });
+      const [cell] = await cellsOf(runId);
+      await asWorker(runId, () => worker.material(runId, cell?.id ?? '', ownerId));
+      await asWorker(runId, () =>
+        worker.result(runId, cell?.id ?? '', ownerId, { outcome: 'answer', value: 'Kurz.' }),
+      );
+
+      const [read] = await cellsOf(runId);
+      const described = await rows.describeDocumentRow(rowIds[0] ?? '', ownerId);
+      const queried = await rows.query({
+        collectionDocumentId: databaseId,
+        userId: ownerId,
+        request: { limit: 50 },
+      });
+      if (foreignOrigin === null) {
+        // Our own rows and no file: the answer is our own text.
+        expect(read).toMatchObject({ materialOrigin: null, materialTrusted: true });
+        expect(described.foreignText).toBeNull();
+        expect(queried.foreignText).toBeNull();
+      } else {
+        // An appointment's values went into the answer: no new option may
+        // come of it, and every reader reads the rows as foreign.
+        expect(read).toMatchObject({ materialOrigin: 'calendar', materialTrusted: false });
+        expect(described.foreignText).toEqual({ origin: 'calendar', trusted: false });
+        expect(queried.foreignText).toEqual({ origin: 'calendar', trusted: false });
+      }
+    }
+  });
+
   it('records a failure on the cell, retries it, and cancels what is still waiting', async () => {
     const { databaseId, kindId, rowIds } = await setup();
     await config.set({

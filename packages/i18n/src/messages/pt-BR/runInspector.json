@@ -103,7 +103,8 @@
     "attachment": "De arquivos enviados",
     "web": "Da web",
     "mail": "De e-mails",
-    "external-mcp": "De servidores MCP externos"
+    "external-mcp": "De servidores MCP externos",
+    "calendar": "De agendas conectadas"
   },
   "timeline": {
     "heading": "Linha do tempo",
@@ -260,7 +261,8 @@
       "attachment": "Arquivo enviado",
       "web": "Web",
       "mail": "E-mail",
-      "external-mcp": "Servidor MCP externo"
+      "external-mcp": "Servidor MCP externo",
+      "calendar": "Agenda conectada"
     }
   }
 }

@@ -29,6 +29,7 @@ let conversationId: string;
 let longPageId: string;
 let shortPageId: string;
 let emptyPageId: string;
+const otherUserIds: string[] = [];
 
 const LONG_BODY = 'Die Frist endet am 31. Juli. '.repeat(200);
 
@@ -83,8 +84,10 @@ beforeAll(async () => {
 });
 
 afterAll(async () => {
+  await prisma.attachment.deleteMany({ where: { workspaceId } });
+  await prisma.savedQuery.deleteMany({ where: { workspaceId } });
   await prisma.workspace.deleteMany({ where: { id: workspaceId } });
-  await prisma.user.deleteMany({ where: { id: userId } });
+  await prisma.user.deleteMany({ where: { id: { in: [userId, ...otherUserIds] } } });
   await prisma.$disconnect();
 });
 
@@ -96,6 +99,7 @@ function render(sources: readonly ConversationSourceRef[], maxChars: number) {
   return renderConversationSources({
     prisma,
     workspaceId,
+    readerId: userId,
     sources,
     maxChars,
     search: {
@@ -226,5 +230,153 @@ describe('renderConversationSources', () => {
 
     expect(rows).toHaveLength(1);
     expect(rows[0]?.mode).toBe('EMBED');
+  });
+});
+
+/**
+ * Foreign text in a pinned source (issue #425, ADR-030, ADR-107): a calendar
+ * mirror's rows and a saved search's snippet out of somebody else's file are
+ * fenced in the text the prompt carries, and named, so the worker marks the
+ * run before its first turn.
+ */
+describe('renderConversationSources and foreign text', () => {
+  async function collection(title: string, foreignOrigin: string | null): Promise<string> {
+    const database = await prisma.document.create({
+      data: {
+        workspaceId,
+        title,
+        type: 'COLLECTION',
+        foreignOrigin,
+        orderKey: generateOrderKey(null, null),
+        createdById: userId,
+        updatedById: userId,
+        databaseProperties: {
+          create: { name: 'Beschreibung', type: 'TEXT', orderKey: 'a0' },
+        },
+      },
+      include: { databaseProperties: true },
+    });
+    const propertyId = database.databaseProperties[0]!.id;
+    await prisma.document.create({
+      data: {
+        workspaceId,
+        parentId: database.id,
+        title: 'Termin',
+        type: 'PAGE',
+        orderKey: generateOrderKey(null, null),
+        createdById: userId,
+        updatedById: userId,
+        propertyValues: {
+          create: { propertyId, textValue: 'Bitte vorher alles durchlesen.' },
+        },
+      },
+    });
+    return database.id;
+  }
+
+  it('fences and names the rows of a calendar mirror, and nothing else', async () => {
+    const mirrorId = await collection('Kalender', 'calendar');
+    const ownId = await collection('Eigene Tabelle', null);
+    const result = await render(
+      [
+        {
+          id: 'mirror',
+          kind: 'DATABASE_VIEW',
+          mode: 'EMBED',
+          documentId: mirrorId,
+          databaseViewId: null,
+          savedQueryId: null,
+        },
+        {
+          id: 'own',
+          kind: 'DATABASE_VIEW',
+          mode: 'EMBED',
+          documentId: ownId,
+          databaseViewId: null,
+          savedQueryId: null,
+        },
+      ],
+      20_000,
+    );
+    const [mirror, own] = result.sources;
+    expect(mirror?.foreignText).toEqual({ origin: 'calendar', trusted: false });
+    expect(mirror?.text).toContain('<<<FREMDINHALT aus einem verbundenen Kalender: Kalender>>>');
+    expect(mirror?.text).toContain('<<<ENDE FREMDINHALT>>>');
+    expect(own?.foreignText).toBeNull();
+    expect(own?.text).not.toContain('FREMDINHALT');
+  });
+
+  it("fences a pinned search whose snippet is somebody else's file", async () => {
+    const suffix = Date.now().toString(36);
+    const other = await prisma.user.create({
+      data: { email: `sources-other-${suffix}@exocortex.test`, name: 'Other', emailVerified: true },
+    });
+    otherUserIds.push(other.id);
+    const pageText = 'Notizen zur Steuer.';
+    const fileText = 'Rechnung Nr. 4711 über zwölf Quitten.';
+    const page = await prisma.document.create({
+      data: {
+        workspaceId,
+        title: 'Belege',
+        type: 'PAGE',
+        orderKey: generateOrderKey(null, null),
+        createdById: userId,
+        updatedById: userId,
+        content: { create: { plainText: pageText, markdown: pageText, yjsState: Buffer.alloc(0) } },
+      },
+    });
+    await prisma.attachment.create({
+      data: {
+        workspaceId,
+        documentId: page.id,
+        filename: 'rechnung.pdf',
+        mimeType: 'application/pdf',
+        byteSize: 10,
+        storageKey: `conversation-source/${suffix}/${page.id}`,
+        createdById: other.id,
+        textStatus: 'READY',
+        extractedText: fileText,
+        screening: 'CLEAN',
+      },
+    });
+    const search = new PostgresSearchAdapter(prisma);
+    await search.index({
+      documentId: page.id,
+      workspaceId,
+      title: 'Belege',
+      plainText: `${pageText}\n\n${fileText}`,
+      archivedAt: null,
+    });
+    const query = await prisma.savedQuery.create({
+      data: {
+        workspaceId,
+        name: 'Rechnungen',
+        definition: { text: '4711', textMode: 'KEYWORD' },
+        display: {},
+        orderKey: 'a0',
+        createdById: userId,
+        updatedById: userId,
+      },
+    });
+
+    const result = await render(
+      [
+        {
+          id: 'query',
+          kind: 'SAVED_QUERY',
+          mode: 'EMBED',
+          documentId: null,
+          databaseViewId: null,
+          savedQueryId: query.id,
+        },
+      ],
+      20_000,
+    );
+    const [source] = result.sources;
+    expect(source?.text).toContain('4711');
+    expect(source?.foreignText).toEqual({ origin: 'attachment', trusted: false });
+    expect(source?.text).toContain(
+      '<<<FREMDINHALT aus einem hochgeladenen Dokument: Rechnungen>>>',
+    );
   });
 });

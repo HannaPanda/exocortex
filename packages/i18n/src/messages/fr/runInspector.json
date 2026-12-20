@@ -103,7 +103,8 @@
     "attachment": "Depuis les fichiers téléversés",
     "web": "Depuis le Web",
     "mail": "Depuis les e-mails",
-    "external-mcp": "Depuis des serveurs MCP externes"
+    "external-mcp": "Depuis des serveurs MCP externes",
+    "calendar": "Depuis les agendas connectés"
   },
   "timeline": {
     "heading": "Chronologie",
@@ -260,7 +261,8 @@
       "attachment": "Fichier importé",
       "web": "Web",
       "mail": "E-mail",
-      "external-mcp": "Serveur MCP externe"
+      "external-mcp": "Serveur MCP externe",
+      "calendar": "Agenda connecté"
     }
   }
 }
