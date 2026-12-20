@@ -42,7 +42,7 @@ import {
   usableExternalTools,
 } from './external-offer';
 import { EXTERNAL_DOMAIN, externalToolDefinition, runExternalToolCall } from './external-tool-call';
-import { createToolGate, type GatePass, offeredWithoutWebBudget } from './tool-gate';
+import { createToolGate, offeredWithoutWebBudget, withinFetchBudget } from './tool-gate';
 import { describeToolImages, type ToolImageDescriber } from './tool-images';
 import { appendedHint, repeatHint, ToolCallLedger, type ToolCallTally } from './tool-ledger';
 import { schemaByDomain, type ToolSchemaPart } from './tool-schema-parts';
@@ -941,16 +941,4 @@ export function createToolRunner(input: CreateToolRunnerInput): ToolRunner {
       );
     },
   };
-}
-
-/**
- * The last fetch of a run's budget renders one page (issue #407): `auto`,
- * which could ask a second browser after a bot check, becomes `standard`.
- * An explicit `stealth` stays, because that is still one render.
- */
-function withinFetchBudget(pass: GatePass, args: unknown): unknown {
-  if (pass.webFetchSingleAttempt !== true) return args;
-  if (typeof args !== 'object' || args === null || Array.isArray(args)) return args;
-  const mode = 'mode' in args ? args.mode : undefined;
-  return mode === undefined || mode === 'auto' ? { ...args, mode: 'standard' } : args;
 }

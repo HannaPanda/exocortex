@@ -16,7 +16,8 @@ import {
   type WorkItemStatus as PrismaStatus,
 } from '@exocortex/database';
 
-import { type WorkItemActor } from '../work-items/work-item-actor';
+import { AppError } from '../common/app-error';
+import { type AnswerPath, type WorkItemActor } from '../work-items/work-item-actor';
 import { PARTICIPANT_TO_PRISMA, STATUS_FROM_PRISMA } from '../work-items/work-item-mapper';
 
 import { KIND_TO_PRISMA } from './attention-mapper';
@@ -413,6 +414,31 @@ export async function supersedeChatQuestions(
           { status: 'OBSOLETE', actor, resolution: { reason: 'chat_moved_on' } },
         );
   return { settled, released };
+}
+
+/**
+ * An approval is a person's decision (issue #163 for a workflow's, issue
+ * #211 for every other): an agent or a run of the built-in AI answering it
+ * would make the gate a formality, whoever's account it acts for and
+ * whatever the person typed in a chat. The account is the same; how the
+ * request arrived is not. Since issue #425 that means the person's own
+ * presence: a cookie session at the browser, or a messenger approval button
+ * made for them alone (ADR-137). A bearer token is refused even without an
+ * agent session, because an agent holding the person's token would simply
+ * announce none. Asked before anything is read further or changed, settled
+ * items and stale subjects included; a question passes.
+ */
+export function assertApprovalAnswerable(
+  row: Parameters<typeof isApprovalRow>[0],
+  actor: WorkItemActor,
+  via: AnswerPath,
+): void {
+  const present = via === 'browser' || via === 'approval_button';
+  if (!isApprovalRow(row) || (actor.kind === 'human' && present)) return;
+  throw new AppError(
+    'attention_human_only',
+    'Only a person answers an approval, at the browser or with a messenger approval button',
+  );
 }
 
 /**

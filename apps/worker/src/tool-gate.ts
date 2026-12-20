@@ -287,3 +287,15 @@ function argumentsOf(argumentsJson: string): Record<string, unknown> {
     return {};
   }
 }
+
+/**
+ * The last fetch of a run's budget renders one page (issue #407): `auto`,
+ * which could ask a second browser after a bot check, becomes `standard`.
+ * An explicit `stealth` stays, because that is still one render.
+ */
+export function withinFetchBudget(pass: GatePass, args: unknown): unknown {
+  if (pass.webFetchSingleAttempt !== true) return args;
+  if (typeof args !== 'object' || args === null || Array.isArray(args)) return args;
+  const mode = 'mode' in args ? args.mode : undefined;
+  return mode === undefined || mode === 'auto' ? { ...args, mode: 'standard' } : args;
+}

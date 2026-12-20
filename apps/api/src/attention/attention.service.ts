@@ -55,7 +55,7 @@ import {
   subjectForRequest,
   subjectPagesFor,
 } from './attention-subject';
-import { isApprovalRow, settleOne, workItemRecipient } from './attention-sync';
+import { assertApprovalAnswerable, settleOne, workItemRecipient } from './attention-sync';
 
 /**
  * What needs a person (issue #139, ADR-067).
@@ -668,23 +668,7 @@ export class AttentionService {
     actor: WorkItemActor,
     via: AnswerPath,
   ): Promise<void> {
-    // An approval is a person's decision (issue #163 for a workflow's, issue
-    // #211 for every other): an agent or a run of the built-in AI answering
-    // it would make the gate a formality, whoever's account it acts for and
-    // whatever the person typed in a chat. The account is the same; how the
-    // request arrived is not. Since issue #425 that means the person's own
-    // presence: a cookie session at the browser, or a messenger approval
-    // button made for them alone (ADR-137). A bearer token is refused even
-    // without an agent session, because an agent holding the person's token
-    // would simply announce none. Refused before anything is read further or
-    // changed, settled items and stale subjects included.
-    const present = via === 'browser' || via === 'approval_button';
-    if (isApprovalRow(row) && (actor.kind !== 'human' || !present)) {
-      throw new AppError(
-        'attention_human_only',
-        'Only a person answers an approval, at the browser or with a messenger approval button',
-      );
-    }
+    assertApprovalAnswerable(row, actor, via);
     // A chat's item is its recipient's to answer, and nobody stands in for
     // them, whatever their role (issue #420). Whoever gets this far may read
     // it (`loadReadable`), so a refusal here says no rather than "gone".
