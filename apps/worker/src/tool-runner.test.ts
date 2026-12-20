@@ -162,6 +162,7 @@ describe('the tool runner as a trust boundary', () => {
     });
     expect(result.isError).toBe(true);
     expect(result.refused).toBe(false);
+    expect(result.failureCode).toBe('tool_unknown');
   });
 });
 

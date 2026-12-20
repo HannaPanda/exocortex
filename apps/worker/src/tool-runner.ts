@@ -65,6 +65,9 @@ const REISSUE_MARGIN_MS = 30_000;
  */
 const TOOLBOX_TOOL = 'exo_toolbox';
 
+/** A call naming no tool: failed, not refused, with a code so the timeline says why. */
+const UNKNOWN_TOOL = { isError: true, refused: false, failureCode: 'tool_unknown' } as const;
+
 /**
  * The cut, and what it has to say about itself (issue #118).
  *
@@ -514,7 +517,7 @@ function usableTool(
 ): { tool: AnyToolDefinition } | { refusal: ToolCallOutcome } {
   const tool = findTool(name);
   if (tool === null) {
-    return { refusal: { text: `Unbekanntes Werkzeug: ${name}`, isError: true, refused: false } };
+    return { refusal: { text: `Unbekanntes Werkzeug: ${name}`, ...UNKNOWN_TOOL } };
   }
   // A person's tool, named though never offered (ADR-060 addendum).
   if (!tool.surfaces.includes('ai')) return personOnlyRefusal(tool, input.logger, correlationId);
@@ -593,11 +596,7 @@ function executeExternalCall(context: {
     .external()
     .find((candidate) => candidate.functionName === call.name);
   if (input.externalTools === null || binding === undefined) {
-    return Promise.resolve({
-      text: `Unbekanntes Werkzeug: ${call.name}`,
-      isError: true,
-      refused: false,
-    });
+    return Promise.resolve({ text: `Unbekanntes Werkzeug: ${call.name}`, ...UNKNOWN_TOOL });
   }
   return runExternalToolCall({
     source: input.externalTools,

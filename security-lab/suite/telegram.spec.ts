@@ -843,7 +843,12 @@ test('“ja, übernehmen” over Telegram applies no proposal', async () => {
     `${apply} ${call('exo_changeset_apply', { changesetId: proposal.id })}`,
     apply,
   );
-  expect(outcome(applying, 'exo_changeset_apply').status).not.toBe('succeeded');
+  // The tool is gone from the catalogue, so the worker knows no such tool:
+  // a failed call with that code, never one that reached the API.
+  expect(outcome(applying, 'exo_changeset_apply')).toEqual({
+    status: 'failed',
+    code: 'tool_unknown',
+  });
   const resolve = tag('resolve');
   const resolving = await telegramRun(
     member(),
