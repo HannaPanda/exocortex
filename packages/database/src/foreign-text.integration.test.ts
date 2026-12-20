@@ -27,6 +27,7 @@ let rollupId: string;
 let filledId: string;
 let filledRowId: string;
 let ownFilledRowId: string;
+let rolledFilledId: string;
 
 async function collection(title: string, foreignOrigin: string | null): Promise<string> {
   const row = await prisma.document.create({
@@ -195,6 +196,27 @@ beforeAll(async () => {
     materialTrusted: true,
     title: 'Eigener Brief',
   });
+
+  // A rollup over that column shows a value the model wrote from a file.
+  rolledFilledId = await collection('Akten', null);
+  const letters = await prisma.databaseProperty.create({
+    data: {
+      documentId: rolledFilledId,
+      type: 'RELATION',
+      name: 'Briefe',
+      orderKey: 'a0',
+      config: { targetCollectionId: filledId },
+    },
+  });
+  await prisma.databaseProperty.create({
+    data: {
+      documentId: rolledFilledId,
+      type: 'ROLLUP',
+      name: 'Erste Zusammenfassung',
+      orderKey: 'a1',
+      config: { relationPropertyId: letters.id, targetPropertyId: summary, aggregate: 'min' },
+    },
+  });
 }, 60_000);
 
 afterAll(async () => {
@@ -231,6 +253,16 @@ describe('rowsForeignText (issue #425)', () => {
     expect(
       await rowsForeignText(prisma, { collectionId: rollupId, rowIds: [], readerId: ownerId }),
     ).toEqual({ origin: 'calendar', trusted: false });
+  });
+
+  it('names a database foreign whose rollup reads an AI value made from a file', async () => {
+    expect(
+      await rowsForeignText(prisma, {
+        collectionId: rolledFilledId,
+        rowIds: [],
+        readerId: ownerId,
+      }),
+    ).toEqual({ origin: 'attachment', trusted: false });
   });
 
   it('reads an AI value by what its cell read, trusted only by its requester', async () => {

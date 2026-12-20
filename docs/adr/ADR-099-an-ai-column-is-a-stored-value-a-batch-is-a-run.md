@@ -110,7 +110,11 @@ requester's own screened upload (ADR-096). The value the cell writes is read
 as foreign text of that origin for as long as it keeps the batch's mark
 (`rowsForeignText`, ADR-030); for the requester it is trusted exactly when the
 material was. A new option still needs trusted material, which a calendar row
-never is. Refusing to fill from foreign material was the alternative and was
-not taken: a summary of a letter somebody else uploaded is the ordinary case,
+never is. A rollup over such a column shows the value elsewhere and counts
+as foreign too. Cells answered before the column existed are marked where
+the material was not trusted or the batch read files at all, whether or not
+the row had one: nothing recorded it, and a deleted file leaves no trace to
+tell, so the mistake is made in the direction of a refused write. Refusing
+to fill from foreign material was the alternative and was not taken: a summary of a letter somebody else uploaded is the ordinary case,
 and the model has no tools, so the mark on the value is what a later run
 needs.

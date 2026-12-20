@@ -1232,7 +1232,8 @@ path that reads it reports that origin:
   `Document.foreignOrigin = 'calendar'` (set by the sync before it writes a
   row, and kept when the calendar is disconnected). `rowsForeignText` in
   `packages/database/src/foreign-text.ts` answers for the rows of such a
-  database, for a database whose rollup reads one, and for a value an AI fill
+  database, for a database whose rollup reads one (or reads such a value),
+  and for a value an AI fill
   wrote from foreign material (`DatabaseAiFillCell.materialOrigin`, trusted
   only for the requester's own screened file, ADR-096). The API returns it as
   `foreignText` on `GET /api/documents/:id/row` and on the row query, and

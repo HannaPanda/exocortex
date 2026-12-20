@@ -7,7 +7,7 @@ import {
   type UntrustedOrigin,
 } from '@exocortex/contracts';
 
-import { type PrismaClient } from './client';
+import { Prisma, type PrismaClient } from './client';
 
 /**
  * Whether the values of a database's rows hold text that reached this
@@ -57,9 +57,12 @@ export function collectionOrigin(foreignOrigin: string | null): UntrustedOrigin 
 }
 
 /**
- * The mark of a database a rollup of this one reads values out of, or null.
- * One hop is all there is: a rollup never aggregates another derived column
- * (ADR-041), and a relation stays inside its workspace.
+ * The origin of what a rollup of this database reads out of another, or
+ * null (issue #425): a marked database (a calendar mirror), or a column there
+ * whose values an AI fill wrote from foreign material. One hop is all there
+ * is: a rollup never aggregates another derived column (ADR-041), and a
+ * relation stays inside its workspace. A rolled-up AI value counts as foreign
+ * whoever reads it, because a rollup does not say whose file it came from.
  */
 async function rolledUpOrigin(
   prisma: PrismaClient,
@@ -79,23 +82,53 @@ async function rolledUpOrigin(
       ]),
   );
   const targets = new Set<string>();
+  const targetColumns = new Set<string>();
   for (const property of properties) {
     if (property.type !== 'ROLLUP') continue;
     const rollup = parseRollupConfig(property.config as Record<string, unknown> | null);
     if (rollup === null || rollup.targetPropertyId === null) continue;
     const target = relations.get(rollup.relationPropertyId) ?? null;
-    if (target !== null && target !== collectionId) targets.add(target);
+    if (target === null) continue;
+    if (target !== collectionId) targets.add(target);
+    targetColumns.add(rollup.targetPropertyId);
   }
-  if (targets.size === 0) return null;
-  const marked = await prisma.document.findMany({
-    where: { id: { in: [...targets] }, foreignOrigin: { not: null } },
-    select: { foreignOrigin: true },
-  });
-  for (const row of marked) {
-    const origin = collectionOrigin(row.foreignOrigin);
-    if (origin !== null) return origin;
+  if (targets.size > 0) {
+    const marked = await prisma.document.findMany({
+      where: { id: { in: [...targets] }, foreignOrigin: { not: null } },
+      select: { foreignOrigin: true },
+    });
+    for (const row of marked) {
+      const origin = collectionOrigin(row.foreignOrigin);
+      if (origin !== null) return origin;
+    }
   }
-  return null;
+  return targetColumns.size === 0 ? null : foreignAiValueOrigin(prisma, [...targetColumns]);
+}
+
+/**
+ * The origin of the first value in these columns that an AI fill wrote from
+ * foreign material and that still carries the batch's mark; a mark whose cell
+ * is gone counts as a file, as in `aiFilledValueForeignText`.
+ */
+async function foreignAiValueOrigin(
+  prisma: PrismaClient,
+  propertyIds: readonly string[],
+): Promise<UntrustedOrigin | null> {
+  const rows = await prisma.$queryRaw<{ origin: string | null }[]>(Prisma.sql`
+    SELECT cell."materialOrigin" AS "origin"
+    FROM "document_property_value" AS value
+    LEFT JOIN "database_ai_fill_cell" AS cell
+      ON cell."aiRunId" = value."aiRunId"
+     AND cell."rowId" = value."documentId"
+     AND cell."propertyId" = value."propertyId"
+    WHERE value."propertyId" = ANY(${[...propertyIds]}::text[])
+      AND value."aiRunId" IS NOT NULL
+      AND (cell."id" IS NULL OR cell."materialOrigin" IS NOT NULL)
+    LIMIT 1
+  `);
+  const [row] = rows;
+  if (row === undefined) return null;
+  return row.origin === null ? 'attachment' : (parseForeignOrigins(row.origin)[0] ?? 'attachment');
 }
 
 /** What a cell an AI fill answered read, as far as one value is concerned. */
