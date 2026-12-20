@@ -347,6 +347,15 @@ describe('a run changing a work item', () => {
         fromRun: followUp,
       }),
     ).rejects.toMatchObject({ code: 'work_item_outside_run' });
+    // It creates work as the person would, not as a part of the item.
+    const created = await workItems.create({
+      workspaceId,
+      actor: assistant(followUp),
+      request: { title: 'Aus dem Gespräch', goal: 'Etwas.' },
+      correlationId,
+      fromRun: followUp,
+    });
+    expect(created.workItem.parentId).toBeNull();
   });
 
   it('leaves a person and an agent with its own token as they were', async () => {

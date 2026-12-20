@@ -114,8 +114,9 @@ it may reach is read from its `ai_run` row, never from a request:
   the item the run was started on and its descendants, read from the tree at
   every request (`work_item_outside_run`). A run starts runs only on the parts
   below its item, never a second attempt at the item itself. A turn a person
-  started by typing into a work item's conversation belongs to that item, the
-  one the conversation was started for. A plain chat turn has no item of its
+  started by typing into a work item's conversation reports on, asks about
+  and settles for the item that conversation was started for, and creates
+  and starts work like a chat turn. A plain chat turn has no item of its
   own, so it reports on none: a person marks work done at the browser or with
   their own token. It still creates and starts work the way the person it
   chats for would, because it holds no profile and no budget that a new item

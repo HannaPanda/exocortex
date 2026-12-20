@@ -41,11 +41,16 @@ import { parseCriteria } from './work-item-mapper';
 export interface WorkItemRunCaller {
   runId: string;
   workspaceId: string;
-  /**
-   * The work item the run was started on, or the one its conversation was
-   * started for; null for a plain chat turn or an eval replay.
-   */
+  /** The work item the run was started on; null for a chat turn or an eval replay. */
   workItemId: string | null;
+  /**
+   * The work it reports on: its own, or for a turn a person started by
+   * typing into a work item's conversation, the one the conversation was
+   * started for. Only reporting, asking and settling use it; creating and
+   * starting work stay with `workItemId`, so such a turn creates and starts
+   * work as the person would.
+   */
+  reportsOn: string | null;
   evalAttemptId: string | null;
   /** The profile the run started under; null when it runs under none. */
   profile: AgentProfileSnapshot | null;
@@ -76,7 +81,8 @@ export async function loadRunCaller(
   return {
     runId,
     workspaceId: run.workspaceId,
-    workItemId: run.workItemId ?? (await conversationWork(prisma, run)),
+    workItemId: run.workItemId,
+    reportsOn: run.workItemId ?? (await conversationWork(prisma, run)),
     evalAttemptId: run.evalAttemptId,
     profile: snapshot.success ? snapshot.data : null,
   };
@@ -113,9 +119,9 @@ export function assertNotEvalReplay(caller: WorkItemRunCaller): void {
 }
 
 /**
- * Whether the target is the run's own work item or below it. `below` leaves
- * the own item out: a run starts runs on the parts it handed on, never a
- * second attempt at itself. An item of another workspace reads as missing,
+ * Whether the target is the work the run reports on or below it. `below`
+ * asks about the item the run was started on and leaves that item out: a run
+ * starts runs on the parts it handed on, never a second attempt at itself. An item of another workspace reads as missing,
  * as it would to anybody who cannot see it.
  */
 export async function assertWithinRunWork(
@@ -125,7 +131,7 @@ export async function assertWithinRunWork(
   reach: 'own_or_below' | 'below',
 ): Promise<void> {
   if (target.workspaceId !== caller.workspaceId) throw AppError.notFound('Work item');
-  const own = caller.workItemId;
+  const own = reach === 'below' ? caller.workItemId : caller.reportsOn;
   const position = own === null ? -1 : (await workItemChain(prisma, target.id)).indexOf(own);
   if (position < 0 || (reach === 'below' && position === 0)) {
     throw new AppError(
