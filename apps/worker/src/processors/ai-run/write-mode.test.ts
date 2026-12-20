@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { writeModeMessage } from './write-mode';
+import { type PrismaClient } from '@exocortex/database';
+
+import { resolveRunWriteMode, writeModeMessage } from './write-mode';
 
 describe('writeModeMessage', () => {
   it('names the reporting tools in every restricted mode on a work item (issue #144)', () => {
@@ -18,5 +20,37 @@ describe('writeModeMessage', () => {
       expect(content).not.toContain('exo_work_item_update');
       expect(content.length).toBeGreaterThan(0);
     }
+  });
+});
+
+describe('resolveRunWriteMode', () => {
+  const prisma = {} as PrismaClient;
+  const settings = { 'ai.writeMode': 'direct' } as const;
+
+  it('holds a run to the ceiling the API wrote onto it (issue #434)', async () => {
+    const mode = await resolveRunWriteMode({
+      prisma,
+      run: { workItemId: null, writeMode: 'PROPOSE' },
+      settings,
+    });
+    expect(mode).toBe('propose');
+  });
+
+  it('never loosens a stricter setting with that ceiling', async () => {
+    const mode = await resolveRunWriteMode({
+      prisma,
+      run: { workItemId: null, writeMode: 'PROPOSE' },
+      settings: { 'ai.writeMode': 'read_only' },
+    });
+    expect(mode).toBe('read_only');
+  });
+
+  it('leaves a chat run without a ceiling to the setting', async () => {
+    const mode = await resolveRunWriteMode({
+      prisma,
+      run: { workItemId: null, writeMode: null },
+      settings,
+    });
+    expect(mode).toBe('direct');
   });
 });

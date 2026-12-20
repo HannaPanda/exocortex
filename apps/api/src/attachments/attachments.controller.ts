@@ -46,7 +46,8 @@ import {
   uploadAttachmentResponseSchema,
 } from '@exocortex/contracts';
 
-import { CurrentSession } from '../auth/session.guard';
+import { type AuthenticatedRequest, CurrentSession } from '../auth/session.guard';
+import { AppError } from '../common/app-error';
 import { currentCorrelationId } from '../common/correlation';
 import { API_ENV } from '../common/logger.provider';
 import { readUploadedFile } from '../common/multipart';
@@ -144,6 +145,18 @@ export class AttachmentsController {
     @Res() reply: FastifyReply,
   ): Promise<void> {
     const which = query.variant === 'preview' ? 'preview' : 'original';
+    // A signed storage address is a credential of its own for five minutes,
+    // and a signed-in app mints none (issue #434, ADR-138): it reads the
+    // file through this checked route instead.
+    if (
+      query.direct === '1' &&
+      (request as AuthenticatedRequest).exocortexCredential === 'app_token'
+    ) {
+      throw new AppError(
+        'api_token_insufficient_scope',
+        'A signed-in app reads a file through this route, not a signed address',
+      );
+    }
     if (query.direct === '1') {
       const signed = await this.directDownloads.create({
         attachmentId,

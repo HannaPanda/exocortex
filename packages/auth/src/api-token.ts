@@ -367,7 +367,8 @@ export function tokenMayRequest(
  * account's deletion and data export, the transcription consent, push
  * devices and messages to oneself, every route that mints a further
  * credential (upload and download tickets, a storage address signed for
- * minutes), and page shares, whose answer can carry a public link. The admin
+ * minutes; the download route's `?direct=1` refuses an app token itself),
+ * and page shares, whose answer can carry a public link. The admin
  * class (the admin API, the API tokens, the connections, the apps
  * themselves) is refused before this list is asked.
  */

@@ -461,6 +461,13 @@ export class ConversationsService {
      * part's result. The run that reads it starts as having read foreign text.
      */
     untrustedOrigin?: UntrustedOrigin | null;
+    /**
+     * Internal, like `workItemId`: the message came from a signed-in app
+     * (issue #434, ADR-138), whose credential may not change pages. The run
+     * it starts is held to proposing, written onto the run in the statement
+     * that creates it; the worker takes it as the run's ceiling.
+     */
+    fromApp?: boolean;
   }): Promise<PostConversationMessageResponse> {
     const conversation = await this.loadOwned(input.conversationId, input.userId);
 
@@ -621,6 +628,7 @@ export class ConversationsService {
         workItemId: input.workItemId ?? null,
         evalAttemptId: input.evalAttemptId ?? null,
         connectionId,
+        ...(input.fromApp === true ? { writeMode: 'PROPOSE' as const } : {}),
       },
     });
 

@@ -503,6 +503,50 @@ describe('what an app may reach', () => {
     expect(read.status).toBe(200);
   });
 
+  it('starts a run that only proposes, and may stop it', async () => {
+    const created = await call('POST', '/api/ai/conversations', {
+      bearer: access,
+      json: { workspaceId, documentId: null },
+    });
+    const conversationId = (created.body.conversation as { id: string }).id;
+    const posted = await call('POST', `/api/ai/conversations/${conversationId}/messages`, {
+      bearer: access,
+      json: { content: 'Hallo aus der App' },
+    });
+    expect(posted.status).toBe(201);
+    const runId = (posted.body.run as { id: string }).id;
+    const run = await prisma.aiRun.findUniqueOrThrow({ where: { id: runId } });
+    // The app may not change pages, so neither may the run it starts.
+    expect(run.writeMode).toBe('PROPOSE');
+    const stopped = await call('POST', `/api/ai/runs/${runId}/cancel`, { bearer: access });
+    expect(stopped.status).toBe(201);
+  });
+
+  it('starts a run with no ceiling when the person writes in the browser', async () => {
+    const created = await call('POST', '/api/ai/conversations', {
+      cookie,
+      json: { workspaceId, documentId: null },
+    });
+    const conversationId = (created.body.conversation as { id: string }).id;
+    const posted = await call('POST', `/api/ai/conversations/${conversationId}/messages`, {
+      cookie,
+      json: { content: 'Hallo aus dem Browser' },
+    });
+    expect(posted.status).toBe(201);
+    const runId = (posted.body.run as { id: string }).id;
+    const run = await prisma.aiRun.findUniqueOrThrow({ where: { id: runId } });
+    expect(run.writeMode).toBeNull();
+    await call('POST', `/api/ai/runs/${runId}/cancel`, { cookie });
+  });
+
+  it('reads a file through the checked route, never a signed address', async () => {
+    const answer = await call('GET', '/api/attachments/none/download?direct=1', {
+      bearer: access,
+    });
+    expect(answer.status).toBe(403);
+    expect(answer.body.code).toBe('api_token_insufficient_scope');
+  });
+
   it('is refused the admin API, every token route and the account itself', async () => {
     for (const [method, url] of [
       ['GET', '/api/admin/users'],

@@ -2219,7 +2219,7 @@
     "summary": "L’application eXocortex sur ton téléphone se connecte via le navigateur, et non avec ton mot de passe dans l’application. Chaque téléphone apparaît ensuite comme un appareil dans les paramètres et peut être déconnecté individuellement.",
     "details": {
       "p1": "Pour te connecter, l’application ouvre une page d’eXocortex dans le navigateur de ton téléphone. Tu t’y connectes comme d’habitude et tu confirmes que l’application peut accéder à ton compte. Tu ne saisis ton mot de passe que sur cette page, jamais dans l’application.",
-      "p2": "L’application peut ensuite discuter, joindre des fichiers aux discussions et lire tes pages. Elle ne peut pas écrire de pages, gérer les partages, modifier les paramètres, les clés, les jetons, ni supprimer le compte ou exporter des données.",
+      "p2": "L’application peut ensuite discuter, joindre des fichiers aux discussions et lire tes pages. Elle ne modifie pas les pages : ce que l’assistant souhaite modifier sur les pages depuis une discussion dans l’application t’est présenté sous forme de suggestion, et tu l’appliques dans le navigateur. Elle n’a pas accès aux partages, aux paramètres, aux clés, aux jetons, à la suppression du compte ni à l’exportation des données.",
       "p3": "Chaque connexion apparaît comme un appareil sous Paramètres, Connexions, avec son nom, sa date et sa dernière utilisation. Si tu y déconnectes un appareil, l’effet est immédiat."
     },
     "where": "Dans l’application, et sous Paramètres, Connexions."

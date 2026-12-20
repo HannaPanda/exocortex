@@ -2219,7 +2219,7 @@
     "summary": "L’app eXocortex sul tuo telefono accede tramite il browser, non inserendo la password nell’app. Ogni telefono compare poi come dispositivo nelle impostazioni e può essere disconnesso singolarmente.",
     "details": {
       "p1": "Per accedere, l’app apre una pagina di eXocortex nel browser del tuo telefono. Lì effettui l’accesso come al solito e confermi che l’app può accedere al tuo account. La password la inserisci solo su questa pagina, mai nell’app.",
-      "p2": "In seguito, l’app può chattare, allegare file alle chat e leggere le tue pagine. Non può invece scrivere pagine, gestire condivisioni, impostazioni, chiavi, token, cancellazione dell’account ed esportazione dei dati.",
+      "p2": "L’app può quindi chattare, allegare file alle chat e leggere le tue pagine. Non modifica le pagine: le modifiche che l’assistente desidera apportare alle pagine a partire da una chat nell’app ti vengono presentate come proposta, che puoi applicare nel browser. L’app non ha accesso a condivisioni, impostazioni, chiavi, token, eliminazione dell’account ed esportazione dei dati.",
       "p3": "Ogni accesso compare come dispositivo sotto Impostazioni, Connessioni, con nome, data e ultimo utilizzo. Se disconnetti un dispositivo da lì, la modifica ha effetto immediato."
     },
     "where": "Nell’app e sotto Impostazioni, Connessioni."

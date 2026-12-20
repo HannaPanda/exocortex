@@ -438,8 +438,13 @@ the MCP one and sharing nothing with it (ADR-138, `docs/app-sign-in.md`).
   `app_token` to `appTokenMayRequest`: the request class comes from
   `requestClassFor`, the admin class is refused, reads are allowed outside the
   credential and account routes, writes only on `APP_TOKEN_WRITES`. No route
-  mints a further credential for it, and approvals stay a person's at the
-  browser, refused to it as to every bearer.
+  mints a further credential for it (a file download's `?direct=1` refuses
+  it), and approvals stay a person's at the browser, refused to it as to
+  every bearer.
+- **Its runs only propose.** A chat message sent with an app token starts a
+  run written as `PROPOSE`, which the worker takes as a ceiling, so the
+  built-in AI cannot change a page on the app's behalf either; what it would
+  change is a proposal the person applies at the browser.
 - **Revocation is immediate.** Each request reads the token with its device
   and account. Signing a device out (settings, the app's own sign-out, a
   replay, locking or switching off the account) deletes its tokens and

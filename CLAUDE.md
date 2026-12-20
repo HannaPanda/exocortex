@@ -1567,7 +1567,8 @@ describes each of them.
   Hashes only (`hashAppSecret`). `SessionGuard` names it `app_token` and
   `TokenScopeGuard` holds it to `appTokenMayRequest` (from `requestClassFor`):
   never admin, reads outside the credential and account routes, writes only
-  on `APP_TOKEN_WRITES`. Devices are listed and revoked at
+  on `APP_TOKEN_WRITES`; a message it sends starts a run written as
+  `PROPOSE`, a ceiling the worker keeps. Devices are listed and revoked at
   `/api/me/app-devices` (admin class); a revocation is published with
   `credentialId` `app:<id>` (ADR-029) and ends only that credential's
   connections. The run stream for apps is #435.

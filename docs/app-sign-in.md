@@ -152,7 +152,17 @@ from the same request class every other token is judged by
   `/api/me/channels`, a workspace's `credentials`), account deletion, data
   export, the transcription consent, push devices and messages to oneself,
   every route that mints a further credential (upload and download tickets,
-  a signed storage address, a collaboration ticket), and page shares.
+  a signed storage address, `?direct=1` on a file download, a collaboration
+  ticket), and page shares.
+
+**A message from the app starts a run that only proposes.** The app may not
+change pages, so the run of the built-in AI its message starts may not
+either: `POST /api/ai/conversations/:id/messages` with an app token writes
+`writeMode: PROPOSE` onto the new run, and the worker takes that as the run's
+ceiling beside `ai.writeMode`, the work item and the profile
+(`resolveRunWriteMode`). What the assistant would change on a page becomes a
+proposal the person applies in the browser (ADR-070). Research on the web and
+every other write of the run are held to the proposing mode the same way.
 
 Each allowed route still asks its service as usual: a conversation, a run or
 a file of another person is not found. An approval stays a person's at the

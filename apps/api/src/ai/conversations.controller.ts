@@ -64,7 +64,7 @@ import {
   uploadChatAttachmentResponseSchema,
 } from '@exocortex/contracts';
 
-import { CurrentSession } from '../auth/session.guard';
+import { type AuthenticatedRequest, CurrentSession } from '../auth/session.guard';
 import { currentCorrelationId } from '../common/correlation';
 import { API_ENV } from '../common/logger.provider';
 import { readUploadedFile } from '../common/multipart';
@@ -379,6 +379,8 @@ export class ConversationsController {
       request: body,
       correlationId: currentCorrelationId(),
       headers: request.headers,
+      // A signed-in app's message starts a run that proposes (issue #434).
+      fromApp: (request as AuthenticatedRequest).exocortexCredential === 'app_token',
     });
   }
 }

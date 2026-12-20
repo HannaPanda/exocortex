@@ -65,9 +65,18 @@ must not touch.
    never, a read outside a short list of credential and account routes, and
    of the writes only starting, renaming and archiving a conversation, a file
    for it, a message, and stopping a run. A write nobody listed is refused.
-   No route mints a further credential for an app token, the signed-in apps
-   themselves are of the admin class, and an approval stays the person's at
-   the browser, refused to every bearer as before.
+   No route mints a further credential for an app token (the download
+   route's `?direct=1` refuses it), the signed-in apps themselves are of the
+   admin class, and an approval stays the person's at the browser, refused
+   to every bearer as before.
+
+   A message is the one write that starts more work: a run of the built-in
+   AI as the person, which in the default `direct` mode could change pages.
+   So a message sent with an app token creates its run with `writeMode`
+   `PROPOSE`, and the worker takes that column as a ceiling beside the
+   setting, the work item and the profile. The app cannot change a page by
+   itself or through the assistant; what the assistant would change is a
+   proposal the person applies at the browser (ADR-070).
 
 5. **Revocation is immediate and announced.** The person signs a device out
    in the settings (`/api/me/app-devices`, admin class, so no app sees or

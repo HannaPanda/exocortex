@@ -18,7 +18,11 @@ import { type PrismaClient } from '@exocortex/database';
  */
 export async function resolveRunWriteMode(input: {
   prisma: PrismaClient;
-  run: { workItemId: string | null };
+  /**
+   * `writeMode` is what the API wrote onto the run when it created it, a
+   * ceiling: a run started from a signed-in app proposes (issue #434).
+   */
+  run: { workItemId: string | null; writeMode?: string | null };
   settings: Pick<Settings, 'ai.writeMode'>;
   profileWriteMode?: AiWriteMode | null;
   /** An eval attempt's replay mode (issue #146). */
@@ -32,9 +36,12 @@ export async function resolveRunWriteMode(input: {
           select: { writeMode: true },
         });
   const own = work?.writeMode == null ? null : (work.writeMode.toLowerCase() as AiWriteMode);
+  const ceiling =
+    input.run.writeMode == null ? null : (input.run.writeMode.toLowerCase() as AiWriteMode);
   return strictestWriteMode(
     input.settings['ai.writeMode'],
     own,
+    ceiling,
     input.profileWriteMode,
     input.evalWriteMode,
   );

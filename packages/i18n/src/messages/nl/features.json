@@ -2219,7 +2219,7 @@
     "summary": "De eXocortex-app op je telefoon logt in via de browser, niet met je wachtwoord in de app. Elke telefoon staat daarna als apparaat in de instellingen en kan afzonderlijk worden afgemeld.",
     "details": {
       "p1": "Om in te loggen opent de app een pagina van eXocortex in de browser van je telefoon. Daar log je in zoals je gewend bent en bevestig je dat de app toegang mag krijgen tot je account. Je wachtwoord voer je alleen op die pagina in, nooit in de app.",
-      "p2": "De app mag daarna chatten, bestanden aan chats toevoegen en je pagina’s lezen. Pagina’s schrijven, delen, instellingen, sleutels, tokens, accountverwijdering en gegevensexport mag hij niet.",
+      "p2": "De app mag daarna chatten, bestanden aan chats toevoegen en je pagina’s lezen. Pagina’s wijzigen doet hij niet: wat de assistent vanuit een chat in de app aan pagina’s wil aanpassen, legt hij als voorstel aan je voor, en jij accepteert het in de browser. Delingen, instellingen, sleutels, tokens, accountverwijdering en gegevensexport mag hij niet.",
       "p3": "Elke aanmelding staat als apparaat onder Instellingen, Verbindingen, met naam, datum en recentste gebruik. Als je een apparaat daar afmeldt, is dat direct van kracht."
     },
     "where": "In de app, en onder Instellingen, Verbindingen."
