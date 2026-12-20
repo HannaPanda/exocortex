@@ -559,6 +559,9 @@ describe('what an app may reach', () => {
       ['POST', '/api/me/data-exports'],
       ['POST', '/api/me/account-deletion'],
       ['GET', '/api/me/ai-connections'],
+      ['GET', '/api/me/outgoing-shares'],
+      ['GET', '/api/me/shares'],
+      ['GET', `/api/workspaces/${workspaceId}/shares`],
       ['POST', `/api/workspaces/${workspaceId}/documents`],
     ] as const) {
       const answer = await call(method, url, { bearer: access, json: {} });

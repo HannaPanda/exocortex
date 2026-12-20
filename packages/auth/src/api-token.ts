@@ -368,16 +368,18 @@ export function tokenMayRequest(
  * devices and messages to oneself, every route that mints a further
  * credential (upload and download tickets, a storage address signed for
  * minutes; the download route's `?direct=1` refuses an app token itself),
- * and page shares, whose answer can carry a public link. The admin
- * class (the admin API, the API tokens, the connections, the apps
- * themselves) is refused before this list is asked.
+ * and every share route, read or write, whose answer can carry a public
+ * link. The admin class (the admin API, the API tokens, the connections,
+ * the apps themselves) is refused before this list is asked.
  */
 const APP_TOKEN_DENIED: readonly RegExp[] = [
   /^\/api\/me\/(?:account-deletion|ai-connections|calendars|channels|data-exports|transcription|push|notify)(?:\/|$)/u,
   /^\/api\/workspaces\/[^/]+\/credentials(?:\/|$)/u,
   /^\/api\/workspaces\/[^/]+\/attachments\/upload-tickets(?:\/|$)/u,
   /^\/api\/attachments\/[^/]+\/(?:download-url|download-tickets)$/u,
-  /\/shares(?:\/|$)/u,
+  // Every route with a path segment naming shares, however it is spelt
+  // (`shares`, `outgoing-shares`, `inherited-shares`, a public link's `share`).
+  /\/[^/]*share[^/]*(?:\/|$)/u,
 ];
 
 /**

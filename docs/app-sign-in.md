@@ -153,7 +153,9 @@ from the same request class every other token is judged by
   export, the transcription consent, push devices and messages to oneself,
   every route that mints a further credential (upload and download tickets,
   a signed storage address, `?direct=1` on a file download, a collaboration
-  ticket), and page shares.
+  ticket), and every share route, reads included (`/shares`,
+  `/outgoing-shares`, `/inherited-shares`): a share list can carry a public
+  link's address.
 
 **A message from the app starts a run that only proposes.** The app may not
 change pages, so the run of the built-in AI its message starts may not

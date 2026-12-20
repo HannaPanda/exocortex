@@ -193,6 +193,11 @@ describe('appTokenMayRequest', () => {
       ['POST', '/api/me/notify'],
       ['GET', '/api/documents/d/shares'],
       ['GET', '/api/me/shares'],
+      ['GET', '/api/me/outgoing-shares'],
+      ['GET', '/api/documents/d/inherited-shares'],
+      ['GET', '/api/workspaces/w/shares'],
+      ['PATCH', '/api/shares/s'],
+      ['POST', '/api/documents/d/shares'],
     ] as const) {
       expect(appTokenMayRequest(method, path), `${method} ${path}`).toBe(false);
     }
