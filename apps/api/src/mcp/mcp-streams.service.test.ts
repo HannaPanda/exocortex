@@ -265,6 +265,48 @@ describe('McpStreamsService', () => {
     expect(streams.subscriptionsFor('user_1', 'session_1').list()).toEqual([]);
   });
 
+  it('ends only the stream opened with a revoked credential (issue #435)', async () => {
+    access.members.add('user_1');
+    streams.subscriptionsFor('user_1', 'session_1').subscribe(PAGE_URI);
+    streams.subscriptionsFor('user_1', 'session_2').subscribe(PAGE_URI);
+    const withToken = fakeReply();
+    const withOther = fakeReply();
+    await streams.openSessionStream({
+      userId: 'user_1',
+      credentialId: 'token:tok_1',
+      sessionId: 'session_1',
+      reply: withToken.reply,
+      toolListFingerprint: CURRENT_TOOLS,
+    });
+    await streams.openSessionStream({
+      userId: 'user_1',
+      credentialId: 'token:tok_2',
+      sessionId: 'session_2',
+      reply: withOther.reply,
+      toolListFingerprint: CURRENT_TOOLS,
+    });
+
+    for (const [reason, credentialId] of [
+      ['session_ended', 'session:s1'],
+      ['app_device_revoked', 'app:d1'],
+      ['api_token_revoked', 'token:tok_1'],
+    ] as const) {
+      streams.applyRevocation({
+        userId: 'user_1',
+        workspaceId: null,
+        reason,
+        credentialId,
+        emittedAt: '2026-12-20T10:00:00.000Z',
+        correlationId: 'test',
+      });
+    }
+
+    expect(withToken.ended).toBe(true);
+    expect(streams.subscriptionsFor('user_1', 'session_1').list()).toEqual([]);
+    expect(withOther.ended).toBe(false);
+    expect(streams.subscriptionsFor('user_1', 'session_2').list()).toEqual([PAGE_URI]);
+  });
+
   it('replaces a second stream on the same session rather than writing to both', async () => {
     access.members.add('user_1');
     streams.subscriptionsFor('user_1', 'session_1').subscribe(PAGE_URI);

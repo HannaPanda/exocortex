@@ -89,6 +89,12 @@ const SESSION_STREAM_RETRY_MS = 10_000;
 interface Sink {
   readonly userId: string;
   /**
+   * The credential the stream was opened with, as the revocation channel
+   * names it (`token:<id>` for an `exo_` token), or `undefined` for one the
+   * channel never names alone (an OAuth client's).
+   */
+  readonly credentialId: string | undefined;
+  /**
    * The MCP connection behind a session stream, or `null` for a change feed,
    * which does its own filtering in the subprocess.
    */
@@ -220,6 +226,7 @@ export class McpStreamsService implements OnModuleInit, OnModuleDestroy {
    */
   async openSessionStream(input: {
     userId: string;
+    credentialId?: string;
     sessionId: string;
     reply: FastifyReply;
     toolListFingerprint: string;
@@ -237,6 +244,7 @@ export class McpStreamsService implements OnModuleInit, OnModuleDestroy {
 
     const sink = this.attach({
       userId: input.userId,
+      credentialId: input.credentialId,
       reply: input.reply,
       subscriptions: session.subscriptions,
       headers: { 'mcp-session-id': input.sessionId },
@@ -273,11 +281,12 @@ export class McpStreamsService implements OnModuleInit, OnModuleDestroy {
    * resource URI it may see, which is more than it asked for and never more
    * than it may read.
    */
-  openChangeFeed(input: { userId: string; reply: FastifyReply }): boolean {
+  openChangeFeed(input: { userId: string; credentialId?: string; reply: FastifyReply }): boolean {
     if (this.countFor(input.userId) >= MAX_STREAMS_PER_USER) return false;
 
     this.attach({
       userId: input.userId,
+      credentialId: input.credentialId,
       reply: input.reply,
       subscriptions: null,
       headers: {},
@@ -291,6 +300,7 @@ export class McpStreamsService implements OnModuleInit, OnModuleDestroy {
   /** Turns a Fastify reply into an SSE sink and registers it. */
   private attach(input: {
     userId: string;
+    credentialId: string | undefined;
     reply: FastifyReply;
     subscriptions: ResourceSubscriptions | null;
     headers: Record<string, string>;
@@ -318,6 +328,7 @@ export class McpStreamsService implements OnModuleInit, OnModuleDestroy {
     let open = true;
     const sink: Sink = {
       userId: input.userId,
+      credentialId: input.credentialId,
       subscriptions: input.subscriptions,
       write: (payload: unknown): void => {
         if (!open) return;
@@ -413,6 +424,23 @@ export class McpStreamsService implements OnModuleInit, OnModuleDestroy {
    * what it subscribes to then is authorized from scratch.
    */
   applyRevocation(revocation: AuthorizationRevocation): void {
+    // One credential's revocation (an app, an `exo_` token, a browser
+    // session; issues #434, #435) is the business of the streams opened with
+    // it alone. Those lose their subscriptions with them; every other stream
+    // of the account stays as it was.
+    if (revocation.credentialId !== undefined) {
+      for (const sink of [...this.sinks]) {
+        if (sink.userId !== revocation.userId) continue;
+        if (sink.credentialId !== revocation.credentialId) continue;
+        this.logger.info('Closing an MCP stream after its credential was revoked', {
+          userId: revocation.userId,
+          reason: revocation.reason,
+        });
+        sink.close();
+        if (sink.subscriptions !== null) sink.subscriptions.clear();
+      }
+      return;
+    }
     for (const sink of [...this.sinks]) {
       if (sink.userId !== revocation.userId) continue;
       this.logger.info('Closing an MCP stream after an authorization change', {

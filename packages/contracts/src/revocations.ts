@@ -45,6 +45,19 @@ export const AUTHORIZATION_REVOCATION_REASONS = [
    * credential; the person's other connections are none of its business.
    */
   'app_device_revoked',
+  /**
+   * One `exo_` API token was revoked (issue #435). Carries `credentialId`
+   * (`token:<tokenId>`) and, like `app_device_revoked`, reaches only the
+   * connections opened with that token.
+   */
+  'api_token_revoked',
+  /**
+   * One browser session ended: signed out, revoked or expired (issue #435).
+   * Carries `credentialId` (`session:<sessionId>`) and reaches only the
+   * connections opened with that session. The browser's own socket carries
+   * no credential id, so it is not one of them.
+   */
+  'session_ended',
 ] as const;
 
 export const authorizationRevocationReasonSchema = z.enum(AUTHORIZATION_REVOCATION_REASONS);
@@ -57,8 +70,10 @@ export const authorizationRevocationSchema = z.object({
   reason: authorizationRevocationReasonSchema,
   /**
    * Set when one credential lost its access rather than the account or a
-   * membership (issue #434): `app:<deviceId>` for a signed-in app. A process
-   * ends only the connections it opened with exactly this credential.
+   * membership (issue #434): `app:<deviceId>` for a signed-in app,
+   * `token:<tokenId>` for an `exo_` token, `session:<sessionId>` for a
+   * browser session (issue #435). A process ends only the connections it
+   * opened with exactly this credential.
    */
   credentialId: z.string().min(1).max(200).optional(),
   emittedAt: isoDateTimeSchema,

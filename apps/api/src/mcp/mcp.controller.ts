@@ -182,7 +182,11 @@ export class McpController {
       return;
     }
 
-    const opened = this.streams.openChangeFeed({ userId: caller.session.userId, reply });
+    const opened = this.streams.openChangeFeed({
+      userId: caller.session.userId,
+      credentialId: revocableCredentialId(caller),
+      reply,
+    });
     if (!opened) this.tooManyStreams(reply);
   }
 
@@ -284,6 +288,7 @@ export class McpController {
     const handler = await this.mcp.createHandler(caller, surface, sessionId, narrowing);
     const opened = await this.streams.openSessionStream({
       userId: caller.session.userId,
+      credentialId: revocableCredentialId(caller),
       sessionId,
       reply,
       toolListFingerprint: handler.toolListFingerprint,
@@ -461,6 +466,15 @@ function agentSessionId(header: string | string[] | undefined): string {
   const value = Array.isArray(header) ? header[0] : header;
   const parsed = agentSessionExternalIdSchema.safeParse(value);
   return parsed.success ? parsed.data : `http-${randomUUID()}`;
+}
+
+/**
+ * The credential as the revocation channel names it (issue #435): an `exo_`
+ * token is `token:<id>`. An OAuth client's tokens are never revoked alone on
+ * that channel, so its stream names none.
+ */
+function revocableCredentialId(caller: McpCaller): string | undefined {
+  return caller.kind === 'api_token' ? `token:${caller.credentialId}` : undefined;
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {

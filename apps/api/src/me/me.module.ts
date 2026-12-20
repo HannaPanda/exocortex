@@ -2,6 +2,8 @@ import { Module } from '@nestjs/common';
 
 import { checkProviderKey, createGuardedFetch } from '@exocortex/ai';
 
+import { RealtimeModule } from '../realtime/realtime.module';
+
 import { AccountExportController } from './account-export.controller';
 import { AccountExportService } from './account-export.service';
 import { AiConnectionsController } from './ai-connections.controller';
@@ -28,6 +30,8 @@ import { SelfNoticeController } from './self-notice.controller';
 import { SelfNoticeService } from './self-notice.service';
 
 @Module({
+  // `RealtimeModule` so revoking a token ends the streams opened with it (issue #435).
+  imports: [RealtimeModule],
   controllers: [
     AccountExportController,
     AiConnectionsController,

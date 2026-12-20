@@ -1,4 +1,4 @@
-import { Inject, Injectable } from '@nestjs/common';
+import { Inject, Injectable, Optional } from '@nestjs/common';
 
 import { generateApiToken, tokenHasScope, WorkspaceAccessService } from '@exocortex/auth';
 import {
@@ -15,8 +15,9 @@ import { type PrismaClient } from '@exocortex/database';
 
 import { type ExocortexCredential } from '../auth/session.guard';
 import { AppError } from '../common/app-error';
-import { currentPageScopeRestriction } from '../common/correlation';
+import { currentCorrelationId, currentPageScopeRestriction } from '../common/correlation';
 import { PRISMA } from '../platform/platform-tokens';
+import { RealtimeService } from '../realtime/realtime.service';
 
 /** Every user manages their own tokens; a 21st active one is refused rather than silently allowed to grow unbounded. */
 const MAX_ACTIVE_TOKENS_PER_USER = 20;
@@ -126,6 +127,9 @@ export class ApiTokensService {
   constructor(
     @Inject(PRISMA) private readonly prisma: PrismaClient,
     private readonly access: WorkspaceAccessService,
+    // Optional so the unit tests can build the service without Redis; in the
+    // application it is always there.
+    @Optional() private readonly realtime?: RealtimeService,
   ) {}
 
   async list(userId: string): Promise<ApiTokenListResponse> {
@@ -276,6 +280,16 @@ export class ApiTokensService {
       await this.prisma.apiToken.update({
         where: { id: tokenId },
         data: { revokedAt: new Date() },
+      });
+      // A request with the token is refused from now on; a stream opened
+      // with it ends now too (issue #435, ADR-029), and nothing else of the
+      // person's does.
+      await this.realtime?.revoke({
+        userId,
+        workspaceId: null,
+        reason: 'api_token_revoked',
+        credentialId: `token:${tokenId}`,
+        correlationId: currentCorrelationId(),
       });
     }
     return { revoked: true };

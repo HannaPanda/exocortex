@@ -1,4 +1,4 @@
-import { Inject, Injectable } from '@nestjs/common';
+import { Inject, Injectable, type OnModuleDestroy } from '@nestjs/common';
 import { type FastifyRequest } from 'fastify';
 
 import {
@@ -15,7 +15,9 @@ import { type ApiEnv } from '@exocortex/config';
 import { type PrismaClient } from '@exocortex/database';
 import { type Logger } from '@exocortex/logger';
 import { type Mailer } from '@exocortex/mail';
+import { RedisRevocationBus } from '@exocortex/queue';
 
+import { currentCorrelationId } from '../common/correlation';
 import { API_ENV, LOGGER } from '../common/logger.provider';
 import { readerLocale } from '../common/reader-locale';
 import { MAILER, PRISMA } from '../platform/platform.module';
@@ -106,8 +108,15 @@ export function forceConsentPromptInBody(url: URL, body: unknown): unknown {
  * two transports can never diverge.
  */
 @Injectable()
-export class AuthService {
+export class AuthService implements OnModuleDestroy {
   public readonly auth: ExocortexAuth;
+
+  /**
+   * Where an ended session is announced (issue #435). Its own connection,
+   * opened on the first sign-out: `RealtimeService` cannot be asked, because
+   * the realtime gateway is built on this service.
+   */
+  private revocations: RedisRevocationBus | null = null;
 
   constructor(
     @Inject(PRISMA) prisma: PrismaClient,
@@ -130,7 +139,44 @@ export class AuthService {
       logger,
       secureCookies: env.APP_URL.startsWith('https://'),
       trustedOrigins: [env.BETTER_AUTH_URL, env.PUBLIC_API_URL],
+      onSessionEnded: (session) => {
+        void this.announceSessionEnded(session);
+      },
     });
+  }
+
+  async onModuleDestroy(): Promise<void> {
+    await this.revocations?.close();
+    this.revocations = null;
+  }
+
+  /**
+   * A browser session ended, so a stream opened with it ends too (ADR-029).
+   * Only the connections opened with exactly this session hear it; the
+   * browser's own socket carries no credential id and is left alone. A
+   * failure is logged: the session is gone either way, and the periodic
+   * checks of every stream are the net.
+   */
+  private async announceSessionEnded(session: { id: string; userId: string }): Promise<void> {
+    try {
+      this.revocations ??= new RedisRevocationBus({
+        redisUrl: this.env.REDIS_URL,
+        logger: this.logger,
+      });
+      await this.revocations.publish({
+        userId: session.userId,
+        workspaceId: null,
+        reason: 'session_ended',
+        credentialId: `session:${session.id}`,
+        emittedAt: new Date().toISOString(),
+        correlationId: currentCorrelationId(),
+      });
+    } catch (error) {
+      this.logger.warn('Failed to announce an ended session', {
+        userId: session.userId,
+        reason: error instanceof Error ? error.message : String(error),
+      });
+    }
   }
 
   get basePath(): string {

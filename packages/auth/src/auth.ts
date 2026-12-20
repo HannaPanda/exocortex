@@ -79,6 +79,13 @@ export interface CreateAuthOptions {
   /** Additional origins allowed to send credentialed requests. */
   trustedOrigins?: string[];
   secureCookies: boolean;
+  /**
+   * Told about every session that ends: a sign-out, a revocation, an expired
+   * row cleared away (issue #435). The API publishes it on the revocation
+   * channel, so a stream opened with that session ends with it. Called after
+   * the row is gone; a failure in it never fails the sign-out.
+   */
+  onSessionEnded?: (session: { id: string; userId: string }) => void;
 }
 
 /**
@@ -309,6 +316,17 @@ export function createAuth(options: CreateAuthOptions) {
               return false;
             }
             return true;
+          },
+        },
+        delete: {
+          after: async (session): Promise<void> => {
+            try {
+              options.onSessionEnded?.({ id: session.id, userId: session.userId });
+            } catch (error) {
+              logger.warn('Announcing an ended session failed', {
+                reason: error instanceof Error ? error.message : String(error),
+              });
+            }
           },
         },
       },
