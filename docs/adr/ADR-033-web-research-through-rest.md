@@ -92,7 +92,8 @@ off.** `ai.webResearchEnabled` is `false` because outgoing traffic to addresses
 a model chooses is not something an update may quietly start doing on somebody's
 server. `ai.webResearchMaxFetchesPerRun` is counted in `tool-runner.ts` and
 nowhere else, because only the loop knows what a run is; at zero the fetch tool
-leaves the catalogue rather than refusing every call. The count is spent on the
+leaves the catalogue rather than refusing every call (since issue #425 every
+tool that reaches an address the run chose, see the addendum below). The count is spent on the
 attempt, not on the page, so a run cannot retry a broken address for ever.
 
 ## Consequences
@@ -133,3 +134,41 @@ itself refuses it. The address check stays in front as the refusal with a
 reason; the firewall is the binding one, the same split as `publicOnlyLookup`
 in the addendum above. Where the rules live is in `deploy/README.md` (issue
 #185).
+
+## Addendum 2026-12-20: every request to an address a run chose is web research (issue #425)
+
+Section 5 named one budgeted tool, the fetch, and said the table of budgeted
+tools would be built when a second one needed it. Several had been on the
+built-in AI's surface for a while by then without being counted: the title of
+a pasted link (`exo_link_title`, issue #322), importing a file, pictures or a
+cover from an address (`exo_attachment_upload_url`,
+`exo_attachment_embed_urls`, `exo_page_cover_from_url`, issues #117, #212 and
+#335), and a clip that reads its article (`exo_clip` with `fetchPage`). For a
+run each of them is the same thing seen from outside: this host requests an
+address the run named. So for a run they are web research, all of them:
+
+- **The worker counts them.** `WEB_REACH_TOOLS` (`apps/worker/src/tool-gate.ts`)
+  says how many requests one call makes (one per address, the clip only when
+  it fetches) and spends `ai.webResearchMaxFetchesPerRun` on each, before the
+  call is sent. A call that does not fit is refused as a whole with
+  `budget_exhausted`. At zero, which is what a run gets while
+  `ai.webResearchEnabled` is off, the tools that always reach out leave the
+  catalogue; the clip stays, because writing a link down reaches nothing. A
+  test holds the table against every tool on the `ai` surface fenced as web
+  content, so a new one cannot arrive without saying what it costs.
+- **The API refuses them while the switch is off.** The worker is the half
+  that knows the run, the API the half the loop cannot skip:
+  `assertRunMayReachTheWeb` (`apps/api/src/research/web-reach.ts`) answers
+  `web_research_unavailable`, the refusal the fetch and the search get, to a
+  request carrying a run (the signed `runId` claim of the worker's service
+  token) in a workspace with the switch off. The clip's fetch goes through the
+  research service and had that answer already.
+- **People and external agents keep their behaviour.** A person pasting a
+  link, importing a picture or setting a cover is not asking the AI anything
+  (issues #322 and #212), and an external MCP client acts with its own
+  credential, whose per-run count does not exist; neither is asked about the
+  switch. Searching keeps its own rule: it asks this host's search instance,
+  not an address.
+
+What a run read stays fenced as before (ADR-030): this changes whether a run
+may make the request, not what its answer is worth.

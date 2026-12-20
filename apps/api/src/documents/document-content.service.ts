@@ -138,7 +138,9 @@ const MEDIA_TYPE_LABELS: Readonly<Record<string, string>> = {
  * upload ticket is not: the built-in AI holds no files and no shell
  * (`SURFACE_EXEMPT`), so its runs are told about the import that embeds in
  * the same call alone, because the import is web content (ADR-030) and under
- * `guarded` no second write would follow it. An external agent can hold a file on its own disk,
+ * `guarded` no second write would follow it. For a run the import is web
+ * research too (issue #425): offered only while `ai.webResearchEnabled` is
+ * on, which the sentence says. An external agent can hold a file on its own disk,
  * and for that the ticket is the way, or the Base64 upload where a client
  * offers no ticket (a chat connector reaches it through `exo_tool_write`).
  */
@@ -147,7 +149,9 @@ function foreignMediaWayIn(builtInAi: boolean): string {
     return (
       'Übernimm öffentlich erreichbare Bilder mit exo_attachment_embed_urls: es holt sie als ' +
       'Anhänge dieser Seite und bettet sie im selben Aufruf ein, etwa anstelle des Blocks mit ' +
-      'der fremden Adresse (blockId, mode "replace"). Ein zweiter Schreibschritt ist nicht nötig.'
+      'der fremden Adresse (blockId, mode "replace"). Ein zweiter Schreibschritt ist nicht nötig. ' +
+      'Das Holen ist ein Abruf im Netz: ohne eingeschaltete Web-Recherche hast du das Werkzeug ' +
+      'nicht, dann lass die Adresse stehen und sag es.'
     );
   }
   return (

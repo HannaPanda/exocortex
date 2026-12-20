@@ -471,7 +471,11 @@ describes each of them.
   `packages/ai/src/public-address.ts` judges the _resolved_ address before
   the browser sees it and again after a redirect, because the browser fetches
   from inside this host's Docker network; the per-run fetch budget is counted in
-  the worker, since only the loop knows what a run is.
+  the worker, since only the loop knows what a run is. For a run every tool
+  that requests an address it chose is web research (`WEB_REACH_TOOLS`, #425):
+  it spends that budget, leaves the offer at zero, and the API refuses a run's
+  request while `ai.webResearchEnabled` is off; people and external agents
+  are not asked.
 - ADR-034: a page above 2400 characters is also embedded as passages of about
   2000 characters, stored under `blockId = 'chunk:NNNN'` with the passage text
   beside the vector. They are added _beside_ the whole-document row, never

@@ -5,7 +5,9 @@ import { type AddressInfo } from 'node:net';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { createLogger, type Logger } from '@exocortex/logger';
+import { TOOL_DOMAINS, toolsFor } from '@exocortex/mcp-tools';
 
+import { WEB_REACH_TOOLS } from './tool-gate';
 import { createToolRunner, type CreateToolRunnerInput, type ToolRunner } from './tool-runner';
 
 /**
@@ -464,6 +466,140 @@ describe('the tool runner as a web-research budget', () => {
     const second = await runner.run(A_FETCH);
     expect(second.refused).toBe(true);
     expect(second.text).toContain('Kontingent');
+  });
+});
+
+/**
+ * Every tool that makes this deployment request an address the run chose is
+ * web research for the built-in AI (issue #425): offered only while the run
+ * has budget, refused without one, and counted like a fetch.
+ */
+describe('the tool runner budgeting every tool that reaches the web', () => {
+  const EVERY_DOMAIN = TOOL_DOMAINS.filter((domain) => domain !== 'external');
+  const call = (name: string, args: Record<string, unknown>) => ({
+    name,
+    argumentsJson: JSON.stringify(args),
+    correlationId: 'corr-1',
+  });
+  const LINK_TITLE = call('exo_link_title', {
+    workspaceId: 'ws12345678',
+    url: 'https://example.com/a',
+  });
+  const ALWAYS_REACHING = [
+    'exo_web_fetch',
+    'exo_link_title',
+    'exo_attachment_upload_url',
+    'exo_attachment_embed_urls',
+    'exo_page_cover_from_url',
+  ];
+
+  it('offers none of them when the run may not reach the web', () => {
+    const names = runnerWith({
+      webFetchesPerRun: 0,
+      offeredDomains: EVERY_DOMAIN,
+    }).definitions.map((definition) => definition.name);
+    for (const name of ALWAYS_REACHING) expect(names, name).not.toContain(name);
+    // A clip that only writes the link down reaches nothing and stays.
+    expect(names).toContain('exo_clip');
+  });
+
+  it('offers them while the run has budget', () => {
+    const names = runnerWith({ offeredDomains: EVERY_DOMAIN }).definitions.map(
+      (definition) => definition.name,
+    );
+    for (const name of ALWAYS_REACHING) expect(names, name).toContain(name);
+  });
+
+  it('refuses a link title named though never offered, before anything is sent', async () => {
+    const result = await runnerWith({ webFetchesPerRun: 0 }).run(LINK_TITLE);
+    expect(result).toMatchObject({ refused: true, failureCode: 'budget_exhausted' });
+  });
+
+  it('counts a link title against the same budget as a fetch', async () => {
+    const runner = runnerWith({ webFetchesPerRun: 1 });
+    const first = await runner.run(
+      call('exo_web_fetch', { workspaceId: 'ws12345678', url: 'https://example.com' }),
+    );
+    expect(first.refused).toBe(false);
+    const second = await runner.run(LINK_TITLE);
+    expect(second).toMatchObject({ refused: true, failureCode: 'budget_exhausted' });
+    expect(second.text).toContain('Kontingent');
+  });
+
+  it('counts every address of an image import, and refuses one that does not fit', async () => {
+    const images = (count: number) =>
+      Array.from({ length: count }, (_, index) => ({
+        url: `https://example.com/${String(index)}.png`,
+      }));
+    const runner = runnerWith({ webFetchesPerRun: 3 });
+    const tooMany = await runner.run(
+      call('exo_attachment_embed_urls', {
+        workspaceId: 'ws12345678',
+        documentId: 'doc12345678',
+        images: images(4),
+      }),
+    );
+    expect(tooMany).toMatchObject({ refused: true, failureCode: 'budget_exhausted' });
+    const fits = await runner.run(
+      call('exo_attachment_embed_urls', {
+        workspaceId: 'ws12345678',
+        documentId: 'doc12345678',
+        images: images(3),
+      }),
+    );
+    expect(fits.refused).toBe(false);
+    const after = await runner.run(LINK_TITLE);
+    expect(after).toMatchObject({ refused: true, failureCode: 'budget_exhausted' });
+  });
+
+  it('refuses the file and cover imports without budget', async () => {
+    const runner = runnerWith({ webFetchesPerRun: 0 });
+    for (const attempt of [
+      call('exo_attachment_upload_url', {
+        workspaceId: 'ws12345678',
+        url: 'https://example.com/a.pdf',
+        documentId: 'doc12345678',
+        filename: null,
+        propertyId: null,
+      }),
+      call('exo_page_cover_from_url', {
+        documentId: 'doc12345678',
+        url: 'https://example.com/a.png',
+      }),
+    ]) {
+      const result = await runner.run(attempt);
+      expect(result, attempt.name).toMatchObject({
+        refused: true,
+        failureCode: 'budget_exhausted',
+      });
+    }
+  });
+
+  it('lets a clip write a link down without budget, and refuses fetching the article', async () => {
+    const runner = runnerWith({ webFetchesPerRun: 0 });
+    const plain = await runner.run(
+      call('exo_clip', { workspaceId: 'ws12345678', url: 'https://example.com/a' }),
+    );
+    expect(plain.refused).toBe(false);
+    const fetching = await runner.run(
+      call('exo_clip', {
+        workspaceId: 'ws12345678',
+        url: 'https://example.com/a',
+        fetchPage: true,
+      }),
+    );
+    expect(fetching).toMatchObject({ refused: true, failureCode: 'budget_exhausted' });
+  });
+
+  it('knows every tool on its surface whose answer comes from the web', () => {
+    // A new tool fenced as web content is a new way out of this deployment;
+    // it has to say how many requests a call makes, or this goes red.
+    // Searching asks this host's own search instance, not an address.
+    const fenced = toolsFor('ai')
+      .filter((tool) => tool.untrustedOutput === 'web' && tool.name !== 'exo_web_search')
+      .map((tool) => tool.name)
+      .sort();
+    expect(Object.keys(WEB_REACH_TOOLS).sort()).toEqual(fenced);
   });
 });
 

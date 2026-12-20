@@ -1587,7 +1587,9 @@ extension would, then asks `POST /api/workspaces/:x/research/link-title` for
 the page's title. The browser never talks to the pasted host: the API reads
 it with `readLinkTitle` (`packages/ai/src/link-title.ts`), one GET through
 `createGuardedFetch` with `allowHttp`, every redirect through the guard again,
-only the head, five seconds for everything, no AI switch.
+only the head, five seconds for everything, no AI switch for a person (a run
+of the built-in AI asking the same route follows `ai.webResearchEnabled` and
+its fetch budget, issue #425).
 
 When the title arrives the link's words are replaced, but only while the
 stretch is still the address, linked to itself (`stillAsPasted`); typing into

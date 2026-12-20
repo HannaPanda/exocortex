@@ -42,7 +42,7 @@ import {
   usableExternalTools,
 } from './external-offer';
 import { EXTERNAL_DOMAIN, externalToolDefinition, runExternalToolCall } from './external-tool-call';
-import { createToolGate, type GatePass, WEB_FETCH_TOOL } from './tool-gate';
+import { createToolGate, type GatePass, offeredWithoutWebBudget } from './tool-gate';
 import { describeToolImages, type ToolImageDescriber } from './tool-images';
 import { appendedHint, repeatHint, ToolCallLedger, type ToolCallTally } from './tool-ledger';
 import { schemaByDomain, type ToolSchemaPart } from './tool-schema-parts';
@@ -58,9 +58,10 @@ const REISSUE_MARGIN_MS = 30_000;
 /**
  * The tool that opens a domain of the catalogue (issue #121).
  *
- * Named here for the same reason `WEB_FETCH_TOOL` is: what it does belongs to
- * the loop, not to the catalogue. The catalogue can describe the domains and
- * list one; only the loop can decide what the next turn is offered.
+ * Named here for the same reason `WEB_REACH_TOOLS` (`tool-gate.ts`) is: what
+ * it does belongs to the loop, not to the catalogue. The catalogue can
+ * describe the domains and list one; only the loop can decide what the next
+ * turn is offered.
  */
 const TOOLBOX_TOOL = 'exo_toolbox';
 
@@ -227,13 +228,17 @@ export interface CreateToolRunnerInput {
    */
   ancestorChain?: AncestorChain;
   /**
-   * `ai.webResearchMaxFetchesPerRun`: web pages this run may read (issue #26).
+   * `ai.webResearchMaxFetchesPerRun`: requests to addresses of its choosing
+   * this run may make (issues #26 and #425), zero while web research is off.
+   * Every tool in `WEB_REACH_TOOLS` spends it: reading a page, reading a
+   * link's title, importing a file, a picture or a cover.
    *
    * Counted here rather than in the API because only the loop knows what a run
    * is; the API sees one request at a time and could not tell the fifth fetch
-   * of one run from the first of five. Zero takes the tool out of the
-   * catalogue entirely, the same move `deny` makes for the mutating ones:
-   * a tool that will refuse every call is a tool worth not offering.
+   * of one run from the first of five. Zero takes the tools that always reach
+   * out of the catalogue entirely, the same move `deny` makes for the
+   * mutating ones: a tool that will refuse every call is a tool worth not
+   * offering.
    */
   webFetchesPerRun: number;
   /**
@@ -426,7 +431,7 @@ function createToolOffer(input: CreateToolRunnerInput): ToolOffer {
     tools: () =>
       toolsFor('ai', { includeMutating, domains: [...domains] }).filter(
         (tool) =>
-          (tool.name !== WEB_FETCH_TOOL || input.webFetchesPerRun > 0) && offeredInMode(tool),
+          (input.webFetchesPerRun > 0 || offeredWithoutWebBudget(tool.name)) && offeredInMode(tool),
       ),
     // A companion opens with its domain (issue #401): building a database
     // needs the schema read that lives with its entries.

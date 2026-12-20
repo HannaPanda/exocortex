@@ -50,6 +50,7 @@ import { API_ENV, LOGGER } from '../common/logger.provider';
 import { OutboxService } from '../common/outbox.service';
 import { OBJECT_STORAGE, PRISMA, QUEUES } from '../platform/platform.module';
 import { SettingsService } from '../platform/settings.service';
+import { assertRunMayReachTheWeb } from '../research/web-reach';
 
 import { type StoredAttachmentRow, toAttachmentContract } from './attachment-contract';
 import { reindexPageOfAttachment } from './attachment-search-reindex';
@@ -376,6 +377,9 @@ export class AttachmentsService {
       documentId: input.request.documentId,
       propertyId: input.request.propertyId,
     });
+    // For a run of the built-in AI the import is web research (issue #425):
+    // it follows the switch, asked before anything is fetched.
+    await assertRunMayReachTheWeb(this.settings, input.workspaceId);
     // A wrong cell is refused before anything is fetched, too (issue #245).
     if (input.request.propertyId !== null) {
       await this.cellFiles.resolveTarget({

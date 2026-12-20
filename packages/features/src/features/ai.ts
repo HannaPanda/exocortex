@@ -237,7 +237,7 @@ export const AI_FEATURES: readonly RegisteredFeature[] = [
     id: 'web-recherche',
     area: 'ki',
     since: '2026-09-18',
-    references: ['#26', 'ADR-033'],
+    references: ['#26', '#425', 'ADR-033'],
     ui: {},
     settings: [
       'ai.webResearchEnabled',

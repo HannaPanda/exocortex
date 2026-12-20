@@ -7,6 +7,7 @@ import { createPrismaClient, type PrismaClient } from '@exocortex/database';
 import { createLogger, type Logger } from '@exocortex/logger';
 import { QueueRegistry, testQueuePrefix } from '@exocortex/queue';
 
+import { runWithRequestContext } from '../common/correlation';
 import { OutboxService } from '../common/outbox.service';
 
 import { AttachmentsService } from './attachments.service';
@@ -396,6 +397,54 @@ describe('importing a file from an address', () => {
     } finally {
       await prisma.user.delete({ where: { id: stranger.id } });
     }
+  });
+
+  /**
+   * A run of the built-in AI (issue #425): the import is a request to an
+   * address the run chose, so it follows the web research switch. Refused
+   * with the switch's code rather than the address check's, which proves the
+   * switch is asked before anything is fetched.
+   */
+  function serviceWithResearch(enabled: boolean): AttachmentsService {
+    return new AttachmentsService(
+      prisma,
+      {} as unknown as ConstructorParameters<typeof AttachmentsService>[1],
+      {} as unknown as ConstructorParameters<typeof AttachmentsService>[2],
+      logger,
+      queues,
+      new WorkspaceAccessService(prisma),
+      new OutboxService(prisma, logger),
+      {
+        getForWorkspace: () =>
+          Promise.resolve({ 'ai.enabled': true, 'ai.webResearchEnabled': enabled }),
+      } as unknown as ConstructorParameters<typeof AttachmentsService>[7],
+      {} as unknown as ConstructorParameters<typeof AttachmentsService>[8],
+    );
+  }
+  const asRun = <T>(operation: () => Promise<T>) =>
+    runWithRequestContext({ correlationId: 'test', aiRunId: 'run-test' }, operation);
+
+  it('refuses a run of the built-in AI while web research is off', async () => {
+    const switchedOff = serviceWithResearch(false);
+    await expect(
+      asRun(() =>
+        switchedOff.uploadFromUrl({
+          workspaceId,
+          userId: memberId,
+          request,
+          correlationId: 'test',
+        }),
+      ),
+    ).rejects.toMatchObject({ code: 'web_research_unavailable' });
+  });
+
+  it('lets a run of the built-in AI reach the address check while web research is on', async () => {
+    const switchedOn = serviceWithResearch(true);
+    await expect(
+      asRun(() =>
+        switchedOn.uploadFromUrl({ workspaceId, userId: memberId, request, correlationId: 'test' }),
+      ),
+    ).rejects.toMatchObject({ code: 'web_address_refused' });
   });
 
   it('lets a member ask, and then refuses the private address itself', async () => {

@@ -29,6 +29,7 @@ import { LOGGER } from '../common/logger.provider';
 import { SettingsService } from '../platform/settings.service';
 
 import { STEALTH_WEB_FETCHER, WEB_FETCHER, WEB_SEARCHER } from './research-tokens';
+import { assertRunMayReachTheWeb } from './web-reach';
 
 /**
  * How long the stealth browser may take for one page. Longer than Steel's 45 s,
@@ -259,8 +260,11 @@ export class ResearchService {
   /**
    * The title of a web page, for a link pasted into a page (issue #322).
    *
-   * Membership only, no AI switch: a person pasting an address is not asking
-   * the AI anything. The read itself is `readLinkTitle`, which goes through
+   * Membership, and for a person no AI switch: a person pasting an address
+   * is not asking the AI anything. A run of the built-in AI is (issue #425):
+   * for it the title is a request to an address it chose, so it follows the
+   * web research switch (`assertRunMayReachTheWeb`) and the run's budget in
+   * the worker. The read itself is `readLinkTitle`, which goes through
    * the guarded fetch (public addresses only, judged at the socket) and never
    * through Steel. The log names the host and the outcome, not the path, which
    * can carry somebody's query.
@@ -272,6 +276,7 @@ export class ResearchService {
   }): Promise<LinkTitleResponse> {
     const role = await this.access.findRole(input.workspaceId, input.userId);
     assertPolicy(canReadWorkspace(role));
+    await assertRunMayReachTheWeb(this.settings, input.workspaceId);
     const startedAt = Date.now();
     const result = await readLinkTitle(input.request.url);
     this.logger.info('Read a link title', {

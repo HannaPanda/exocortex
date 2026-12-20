@@ -1898,6 +1898,19 @@ than pretending. `ai.webResearchMaxFetchesPerRun` is counted in
 `tool-runner.ts`, because only the loop knows what a run is; at zero the fetch
 tool leaves the catalogue instead of refusing every call, and the count is spent
 on the attempt, so a broken address cannot be retried for ever.
+
+The fetch is not the only way a run reaches the web (issue #425, ADR-033
+addendum). Every tool that makes this host request an address the run chose
+is listed in `WEB_REACH_TOOLS` (`apps/worker/src/tool-gate.ts`) with how many
+requests one call makes: `exo_link_title`, `exo_attachment_upload_url`,
+`exo_page_cover_from_url`, one per address for `exo_attachment_embed_urls`,
+and `exo_clip` only with `fetchPage`. They share the one budget, leave the
+catalogue at zero (the clip stays, it can still write a link down), and a call
+that does not fit is refused whole. The API holds the other half:
+`assertRunMayReachTheWeb` (`apps/api/src/research/web-reach.ts`) refuses a
+request carrying a run with `web_research_unavailable` while
+`ai.webResearchEnabled` is off, so a tool named though never offered is still
+refused. A person and an external agent are not asked about the switch.
 `ai.webSearchMaxResults` caps a result list.
 
 A search answer carries `unresponsiveEngines`. SearXNG scrapes the engines

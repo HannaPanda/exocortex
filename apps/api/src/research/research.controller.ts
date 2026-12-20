@@ -63,9 +63,10 @@ export class ResearchController {
   }
 
   /**
-   * The title of a web page, for a pasted link (issue #322). Not web research:
-   * it answers whether or not the AI may use the web. Throttled, because every
-   * paste of an address asks it. A write by class (issue #420): it reaches an
+   * The title of a web page, for a pasted link (issue #322). Not web research
+   * for a person: it answers whether or not the AI may use the web. For a run
+   * of the built-in AI it is, and follows the switch (issue #425). Throttled,
+   * because every paste of an address asks it. A write by class (issue #420): it reaches an
    * address outside the deployment that the caller chose, so a read-only
    * token or run may not make it; the browser's session is a write anyway.
    */

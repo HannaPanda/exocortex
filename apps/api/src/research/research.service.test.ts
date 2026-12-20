@@ -11,6 +11,7 @@ import { type WorkspaceAccessService } from '@exocortex/auth';
 import { type WebFetchRequest } from '@exocortex/contracts';
 import { type Logger } from '@exocortex/logger';
 
+import { runWithRequestContext } from '../common/correlation';
 import { type SettingsService } from '../platform/settings.service';
 
 import { ResearchService } from './research.service';
@@ -50,6 +51,7 @@ function serviceWith(input: {
   steel?: WebPage | Error;
   stealth?: StealthWebPage | Error | null;
   stealthEnabled?: boolean;
+  researchEnabled?: boolean;
 }) {
   const steel = {
     fetch: vi.fn(() =>
@@ -73,7 +75,7 @@ function serviceWith(input: {
     getForWorkspace: () =>
       Promise.resolve({
         'ai.enabled': true,
-        'ai.webResearchEnabled': true,
+        'ai.webResearchEnabled': input.researchEnabled ?? true,
         'ai.webResearchMaxChars': 20_000,
         'ai.webSearchMaxResults': 8,
         'ai.webStealthFetchEnabled': input.stealthEnabled ?? true,
@@ -174,5 +176,39 @@ describe('ResearchService.fetch with a stealth browser (issue #407)', () => {
     await expect(service.fetch(fetchOf({}))).rejects.toMatchObject({
       code: 'web_address_refused',
     });
+  });
+});
+
+/**
+ * The title of a pasted link (issue #322) asked by a run of the built-in AI
+ * (issue #425): for the run it is a request to an address it chose, so it
+ * follows the web research switch; a person pasting a link does not.
+ */
+describe('ResearchService.linkTitle and the web research switch', () => {
+  // Not an http(s) address: refused before any socket opens, so reaching the
+  // answer proves the switch let the call through without the network.
+  const request = { url: 'ftp://example.com/datei' };
+  const asRun = <T>(operation: () => Promise<T>) =>
+    runWithRequestContext({ correlationId: 'corr', aiRunId: 'run-1' }, operation);
+
+  it('refuses a run while web research is off', async () => {
+    const { service } = serviceWith({ researchEnabled: false });
+    await expect(
+      asRun(() => service.linkTitle({ workspaceId: 'ws', userId: 'user', request })),
+    ).rejects.toMatchObject({ code: 'web_research_unavailable' });
+  });
+
+  it('answers a run while web research is on', async () => {
+    const { service } = serviceWith({});
+    await expect(
+      asRun(() => service.linkTitle({ workspaceId: 'ws', userId: 'user', request })),
+    ).resolves.toMatchObject({ outcome: 'refused' });
+  });
+
+  it('answers a person whatever the switch says', async () => {
+    const { service } = serviceWith({ researchEnabled: false });
+    await expect(
+      service.linkTitle({ workspaceId: 'ws', userId: 'user', request }),
+    ).resolves.toMatchObject({ outcome: 'refused' });
   });
 });

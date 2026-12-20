@@ -15,13 +15,56 @@ import { type AutonomyReviewer, type ReviewDiversion } from './autonomy-review';
 import { type AncestorChain, mutationScopeFor, type RunGrant } from './tool-scope';
 
 /**
- * The one tool with a per-run budget (issue #26).
- *
- * Named here rather than made into a general "budgeted tools" table, because a
- * table with one row is a design decision pretending to be a mechanism. When a
- * second tool needs a budget, that is the moment to build the table.
+ * The fetch tool, which alone renders a page in a browser and may ask a
+ * second one (issue #407): its last unit of budget renders one page only.
  */
 export const WEB_FETCH_TOOL = 'exo_web_fetch';
+
+/**
+ * How one call of a tool reaches out of this deployment, to an address the
+ * run chose.
+ */
+export interface WebReach {
+  /** Requests one call makes, read from its arguments before they are parsed. */
+  requests: (args: Record<string, unknown>) => number;
+  /**
+   * Whether every call reaches out. Such a tool is not offered to a run
+   * without budget; one that reaches out only when asked (a clip that fetches
+   * its article) stays and is refused when it asks.
+   */
+  everyCall: boolean;
+}
+
+/**
+ * Every tool of the built-in AI that makes this deployment request an address
+ * the run chose, and what one call costs of the run's web budget (issues #26
+ * and #425, ADR-033).
+ *
+ * One budget for all of them, `ai.webResearchMaxFetchesPerRun`, and zero
+ * while `ai.webResearchEnabled` is off: reading a title, importing a picture
+ * or reading a page is the same thing from the outside, a request this host
+ * makes to a place the run named. `tool-runner.test.ts` holds this table
+ * against every tool on the surface whose answer is fenced as web content, so
+ * a new one cannot be added without saying what it costs.
+ */
+export const WEB_REACH_TOOLS: Readonly<Record<string, WebReach>> = {
+  [WEB_FETCH_TOOL]: { requests: () => 1, everyCall: true },
+  exo_link_title: { requests: () => 1, everyCall: true },
+  exo_attachment_upload_url: { requests: () => 1, everyCall: true },
+  exo_page_cover_from_url: { requests: () => 1, everyCall: true },
+  // One request per address, side by side (issue #212).
+  exo_attachment_embed_urls: {
+    requests: (args) => (Array.isArray(args.images) ? Math.max(1, args.images.length) : 1),
+    everyCall: true,
+  },
+  // A clip reads its article only when asked to (ADR-037).
+  exo_clip: { requests: (args) => (args.fetchPage === true ? 1 : 0), everyCall: false },
+};
+
+/** Whether a run without web budget is offered this tool at all. */
+export function offeredWithoutWebBudget(toolName: string): boolean {
+  return WEB_REACH_TOOLS[toolName]?.everyCall !== true;
+}
 
 /**
  * Browser renders a web fetch reported (issue #407): `auto` asks the stealth
@@ -142,22 +185,24 @@ export function createToolGate(input: ToolGateInput): ToolGate {
       // The budget is spent on the call, not on the page: a fetch that failed
       // still cost a round trip and a browser render, and a run allowed to keep
       // retrying a broken address until one succeeds has no budget at all.
-      if (tool.name === WEB_FETCH_TOOL) {
-        if (webFetches >= input.webFetchesPerRun) {
-          input.logger.info('Refused a web fetch over the run budget', {
+      const reach = WEB_REACH_TOOLS[tool.name];
+      const requests = reach === undefined ? 0 : reach.requests(argumentsOf(argumentsJson));
+      if (requests > 0) {
+        if (webFetches + requests > input.webFetchesPerRun) {
+          input.logger.info('Refused a call to the web over the run budget', {
+            tool: tool.name,
             correlationId,
             limit: input.webFetchesPerRun,
+            requests,
           });
           return {
-            text:
-              `Dieser Lauf hat sein Kontingent von ${input.webFetchesPerRun} Webseiten aufgebraucht. ` +
-              'Arbeite mit dem, was du schon gelesen hast, und sage, was du sonst noch nachschlagen würdest.',
+            text: overBudgetText(input.webFetchesPerRun, webFetches, requests),
             isError: true,
             refused: true,
             failureCode: 'budget_exhausted',
           };
         }
-        webFetches += 1;
+        webFetches += requests;
       }
       const single: Pick<GatePass, 'webFetchSingleAttempt'> =
         tool.name === WEB_FETCH_TOOL && webFetches >= input.webFetchesPerRun
@@ -200,6 +245,32 @@ export function needsReview(
     scope.toolEligible &&
     grantsAnything(scope) &&
     untrustedOrigins.length > 0
+  );
+}
+
+/**
+ * Why a call to the web was refused, in the words the model reads. A run
+ * without any budget is one whose workspace has web research switched off
+ * (or its count set to zero); that is said, so the model does not wait for
+ * a budget that never comes.
+ */
+function overBudgetText(limit: number, spent: number, requests: number): string {
+  if (limit === 0) {
+    return (
+      'Dieser Lauf hat kein Kontingent für Abrufe im Netz: die Web-Recherche ist in diesem ' +
+      'Arbeitsbereich ausgeschaltet oder ihr Kontingent steht auf null. Arbeite ohne die ' +
+      'Adresse weiter und sage, was du nachschlagen oder holen würdest.'
+    );
+  }
+  if (spent >= limit) {
+    return (
+      `Dieser Lauf hat sein Kontingent von ${String(limit)} Abrufen im Netz aufgebraucht. ` +
+      'Arbeite mit dem, was du schon gelesen hast, und sage, was du sonst noch nachschlagen würdest.'
+    );
+  }
+  return (
+    `Dieser Aufruf bräuchte ${String(requests)} Abrufe im Netz, vom Kontingent des Laufs ` +
+    `(${String(limit)}) sind noch ${String(limit - spent)} übrig. Nimm weniger Adressen auf einmal.`
   );
 }
 
