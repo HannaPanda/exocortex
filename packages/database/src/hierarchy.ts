@@ -105,7 +105,10 @@ export async function pageGuidesRuns(prisma: PrismaClient, documentId: string): 
  * happens to a page's standing happens to its subtree, so archiving or
  * restoring it, or moving it into another workspace, takes every rule page,
  * template and profile's rule page below along. Asked like `pageGuidesRuns`,
- * at the write; a profile anywhere naming one of the pages counts.
+ * at the write. Unlike it, a profile of any workspace naming one of the pages
+ * counts, on purpose: a move into another workspace changes which workspace
+ * the pages belong to, so the narrower question could answer for the wrong
+ * one, and refusing too much here only means a proposal instead.
  */
 export async function subtreeGuidesRuns(
   prisma: PrismaClient,

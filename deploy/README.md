@@ -1096,7 +1096,8 @@ command a skill injects (`PreSkillShellCommand`). It refuses:
   directories read-only stay allowed, as `sudo ls /etc` does, since reading
   the repository into a container is ordinary work. For a container the
   check covers the words of the call that starts it and the sources of its
-  mounts;
+  mounts: it is a check of the command line, and like the rest of the guard
+  it catches mistakes rather than drawing a boundary;
 - the habits of #419: `pkill`, `killall`, `kill` with a PID found by pattern,
   `… | xargs kill`, `fuser -k`, `kill` to 0, 1 or a process group; a
   `while`/`until` loop with `sleep` that does not run under `timeout`;
