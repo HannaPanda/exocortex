@@ -29,6 +29,7 @@ let remote: string;
 /** A git with nothing of this machine's own configuration. */
 function environment(): NodeJS.ProcessEnv {
   return {
+    NODE_ENV: 'test',
     PATH: process.env.PATH ?? '/usr/bin:/bin',
     HOME: root,
     XDG_CONFIG_HOME: join(root, 'config'),
