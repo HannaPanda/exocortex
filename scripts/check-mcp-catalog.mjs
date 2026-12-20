@@ -61,6 +61,11 @@ const EXEMPT = [
       'The MCP transport (ADR-018). A tool cannot be its own transport, and a tool that called it would be a loop.',
   },
   {
+    route: 'GET /api/ai/runs/:x/events',
+    reason:
+      "A run's live events as a server-sent event stream for a client holding a token (issue #435, ADR-139): the same envelopes the browser's socket carries, a transport and not a capability. A tool call answers once, so it cannot hold a stream open; what the stream says is reachable through `exo_ai_run_get` (status, the answer so far, the diagnosis) and `exo_chat_read`.",
+  },
+  {
     route: '* /api/auth*',
     reason:
       'Better Auth, proxied verbatim. Sign-in, sessions and OAuth are browser flows; an MCP client already arrives authenticated with a bearer token.',

@@ -82,6 +82,7 @@ export * from './push';
 export * from './render';
 export * from './research';
 export * from './revocations';
+export * from './run-event-stream';
 export * from './saved-queries';
 export * from './search';
 export * from './search-answer';

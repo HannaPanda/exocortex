@@ -15,7 +15,7 @@ authorization mechanism.
 | Document access is checked server-side                                                    | `WorkspaceAccessService.requireDocumentContext`, `canReadDocument`                                                                                                                                                                                                                                                                                                                                                                     | "a document from another workspace is not readable"                                                                                                                                                                                                                          |
 | WebSocket subscriptions are checked server-side                                           | `RealtimeGateway.subscribeWorkspace` + `canSubscribeToWorkspaceRoom`                                                                                                                                                                                                                                                                                                                                                                   | `policies.test.ts` → "realtime subscriptions"; unauthenticated sockets are disconnected in `handleConnection`                                                                                                                                                                |
 | Hocuspocus access is checked server-side                                                  | `apps/collaboration/src/server.ts` `onAuthenticate`                                                                                                                                                                                                                                                                                                                                                                                    | `collaboration.integration.test.ts` (4 tests)                                                                                                                                                                                                                                |
-| Withdrawn access reaches connections that are already open                                | the revocation channel plus the re-authorization sweeps (ADR-029)                                                                                                                                                                                                                                                                                                                                                                      | `collaboration.integration.test.ts` → "withdrawing access from an open connection" (3 tests); `realtime.gateway.test.ts`                                                                                                                                                     |
+| Withdrawn access reaches connections that are already open                                | the revocation channel plus the re-authorization sweeps (ADR-029)                                                                                                                                                                                                                                                                                                                                                                      | `collaboration.integration.test.ts` → "withdrawing access from an open connection" (3 tests); `realtime.gateway.test.ts`; `run-event-streams.integration.test.ts` (a run's stream, ADR-139)                                                                                  |
 | Foreign text cannot make the built-in AI write                                            | `decideMutation` in `packages/contracts/src/ai-trust.ts`, applied in `apps/worker/src/tool-runner.ts` (ADR-030)                                                                                                                                                                                                                                                                                                                        | `ai-trust.test.ts` (10 tests); `tool-runner.test.ts` → "the tool runner as a trust boundary" (8 tests); the whole path in `security-lab/suite/injection.spec.ts`                                                                                                             |
 | A granted page is the only write after foreign text                                       | `decideMutation` with `scope` (loop) and `TokenScopeGuard.grantsPage` (API) over `autonomousWriteTarget`; the grant is written by a person only (ADR-118)                                                                                                                                                                                                                                                                              | `ai-autonomy.test.ts`; `tool-runner.test.ts` → "scoped autonomy"; `token-scope.guard.integration.test.ts` → "scoped autonomy"                                                                                                                                                |
 | A granted subtree is read from the tree at every write                                    | `loadAncestorChain` in the loop (`mutationScopeFor`) and in `TokenScopeGuard.grantsPage`; new pages via `autonomousCreateParent`, counted per run; never a page that acts on later runs (`pageGuidesRuns`, issue #425) (ADR-121)                                                                                                                                                                                                       | `ai-autonomy.test.ts` → "granted subtree"; `tool-runner.test.ts` → "granted subtrees"; `token-scope.guard.integration.test.ts` → "granted subtrees"                                                                                                                          |
@@ -290,6 +290,19 @@ narrowed or moved away from under the page therefore stops the next event on
 a socket that stays open; `realtime.gateway.test.ts` → "page subscriptions"
 holds the cases that must deliver nothing.
 
+A run's event stream for token clients (`GET /api/ai/runs/:runId/events`,
+issue #435, ADR-139) is the third kind of open connection in the API. It is
+authorized when it opens by `requireRunReader`, like every run route, and
+asked again in the request's own context, so a confined token stays confined:
+at once for a revocation about its account, and every 30 seconds. A
+revocation carrying a `credentialId` ends only the connections opened with
+that credential: `app:<deviceId>` (`app_device_revoked`), `token:<tokenId>`
+when an `exo_` token is revoked (`api_token_revoked`) and `session:<id>` when a
+browser session ends (`session_ended`, from Better Auth's session delete hook).
+The browser's socket carries no credential id and is not affected; the MCP
+streams close only a stream opened with that token. A stream never outlives
+its credential: it ends when the token expires.
+
 Nothing is ever _granted_ into a live connection: a promotion publishes a
 revocation exactly like a demotion does, and the wider rights arrive through the
 new handshake. A server that quietly upgraded an open connection would be an
@@ -450,7 +463,12 @@ the MCP one and sharing nothing with it (ADR-138, `docs/app-sign-in.md`).
   replay, locking or switching off the account) deletes its tokens and
   publishes `app_device_revoked` with `credentialId` `app:<deviceId>` on the
   revocation channel (ADR-029); only connections opened with that credential
-  end.
+  end, a run's event stream among them (ADR-139).
+- **Its live answers come on a stream of their own.** The app follows a run
+  on `GET /api/ai/runs/:runId/events` (ADR-139), a read behind the same
+  guards, refused for a run another person's chat started, ended with the
+  access token's expiry and at once on revocation. The deltas it may resume
+  from live only in the API's memory while the run writes.
 
 ## Page shares and page-scoped tokens
 

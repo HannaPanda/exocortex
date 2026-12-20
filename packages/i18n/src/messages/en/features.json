@@ -2219,7 +2219,7 @@
     "summary": "The eXocortex app on your phone signs in via your browser, not with your password in the app. Each phone then appears as a device in settings and can be signed out individually.",
     "details": {
       "p1": "To sign in, the app opens an eXocortex page in your phone’s browser. You sign in there as usual and confirm that the app may access your account. You enter your password only on this page, never in the app.",
-      "p2": "After that, the app is allowed to chat, attach files to chats, and read your pages. It does not modify pages: anything the assistant wants to change on pages from a chat in the app is presented to you as a suggestion, and you apply it in the browser. It cannot manage shares, settings, keys, tokens, account deletion, or data export.",
+      "p2": "After that, the app can chat, attach files to chats, and read your pages. The assistant’s reply appears in the app word for word, just like in the browser. It does not modify pages: anything the assistant wants to change on pages from a chat in the app is presented to you as a suggestion, and you accept it in the browser. It is not allowed to manage shares, approvals, settings, keys, tokens, account deletion, or data export.",
       "p3": "Each sign-in is listed as a device under Settings, Connections, showing its name, date, and last activity. If you sign out a device there, it takes effect immediately."
     },
     "where": "In the app, and under Settings, Connections."

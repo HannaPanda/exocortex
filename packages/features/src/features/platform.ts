@@ -60,7 +60,7 @@ export const PLATFORM_FEATURES: readonly RegisteredFeature[] = [
     id: 'app-anmeldung',
     area: 'agenten',
     since: '2026-12-20',
-    references: ['#434', 'ADR-138'],
+    references: ['#434', 'ADR-138', '#435', 'ADR-139'],
     ui: { path: '/arbeitsbereich?einstellungen=connections' },
     claims: { screens: ['/app-verbinden'] },
   }),

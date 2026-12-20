@@ -495,7 +495,9 @@ architecture decision behind it, so the details are one search away.
 - sign-in for the native Android app: OAuth with PKCE in the phone's browser,
   a short-lived access token and a rotating refresh token per device, held to
   chat, conversations, their files and reading; each device is listed in the
-  settings and signed out there at once (ADR-138, `docs/app-sign-in.md`)
+  settings and signed out there at once (ADR-138, `docs/app-sign-in.md`). The
+  app follows the assistant's answer word for word on a run's event stream,
+  resumed after a dropped connection (ADR-139)
 - all three halves of MCP on both transports: tools, resources and prompts a
   person attaches, and subscriptions that notify a client when an attached page
   changes, authorized per message rather than per connection (ADR-035)
@@ -742,8 +744,7 @@ Deliberately absent, while the architecture leaves room for each:
 
 - public sharing of a whole workspace (a page and its subtree can be shared,
   ADR-044), billing, subscriptions. The native Android app is its own
-  repository; this one has its sign-in (ADR-138), and its live run stream is
-  still to come (issue #435)
+  repository; this one has its sign-in (ADR-138) and its run stream (ADR-139)
 - real Claude Code / Codex execution. `packages/ai/src/agent-runners.ts`
   defines the contract and `createUnimplementedRunner()` throws rather than
   pretending; when they are built they run from `apps/worker` in a container

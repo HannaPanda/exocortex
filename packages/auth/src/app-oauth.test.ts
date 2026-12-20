@@ -152,6 +152,9 @@ describe('appTokenMayRequest', () => {
   it('lets it read, a POST that declares itself a read included', () => {
     expect(appTokenMayRequest('GET', '/api/workspaces')).toBe(true);
     expect(appTokenMayRequest('GET', '/api/ai/runs/r1')).toBe(true);
+    // The run's event stream (issue #435) is a read like the run itself.
+    expect(requestClassFor('GET', '/api/ai/runs/r1/events')).toBe('read');
+    expect(appTokenMayRequest('GET', '/api/ai/runs/r1/events')).toBe(true);
     expect(appTokenMayRequest('GET', '/api/attachments/a1/download')).toBe(true);
     expect(appTokenMayRequest('POST', '/api/workspaces/w/search/query', { readsOnly: true })).toBe(
       true,

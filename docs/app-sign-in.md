@@ -192,12 +192,82 @@ person's browser tabs are untouched.
 Only hashes are stored: `hashAppSecret` in `packages/auth/src/app-oauth.ts`,
 SHA-256 over a domain-separated value that includes the prefix.
 
-## Realtime
+## Realtime: a run's event stream
 
 The app token is accepted wherever the REST API's guard runs. The browser's
-socket (`/realtime`) still takes a session cookie only; the event stream for
-token clients follows with issue #435, behind the same guard and the same
-revocation channel. Until then the app reads `GET /api/ai/runs/:id`.
+socket (`/realtime`) still takes a session cookie only. A token client follows
+one run at a time on a server-sent event stream (issue #435, ADR-139):
+
+```
+GET /api/ai/runs/<runId>/events
+Authorization: Bearer exoa_…
+Accept: text/event-stream
+Last-Event-ID: <last id the app received>     (only when reconnecting)
+```
+
+The `runId` is the one `POST /api/ai/conversations/:id/messages` answers with.
+Open the stream right after that answer; deltas written before the stream
+connected are delivered first.
+
+**Messages.** Every message has `event:` and one line of JSON in `data:`. The
+JSON is the same envelope the browser's socket carries:
+`{ "type", "workspaceId", "correlationId", "emittedAt", "payload" }`.
+
+| `event`                | `payload`                                                                                                                  |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `ai.run.progress`      | `runId`, `status`, `delta` (append it), `sequence`, `recipientUserId`; the message's `id:` is the `sequence`               |
+| `ai.run.phase`         | `runId`, `phase` (`generating`, `reasoning`, `compacting`, `retrying`): what the run is busy with while no text arrives    |
+| `ai.run.tool_call`     | `runId`, `iteration`, `toolName`, `status`, `target`, `subject`: a tool call; the next delta starts a new turn             |
+| `ai.run.reasoning`     | `runId`, `turn`, `delta`, `sequence`: what the model thinks, only for the person who asked                                 |
+| `ai.run.completed`     | `runId`, `status`, `text` (the final answer, whole), `usage`; the last message                                             |
+| `ai.run.failed`        | `runId`, `status` (`failed`, `cancelled`, `timed_out`), `errorCode`, `detail`, `detailKey`, `detailArgs`; the last message |
+| `ai.run.gap`           | `runId`, `afterSequence`, `nextSequence`: deltas in between are missing, see below                                         |
+| `ai.run.stream_closed` | `runId`, `reason`: the stream ends while the run goes on, see below                                                        |
+
+Lines starting with `:` are heartbeats (every 25 seconds) and carry nothing.
+After `ai.run.completed` or `ai.run.failed` the server ends the response; the
+app closes the stream and does not reconnect. A run that already ended answers
+with that one message and ends.
+
+**Reconnecting.** After a dropped connection, open the stream again with
+`Last-Event-ID` set to the `id` of the last `ai.run.progress` received (the
+server also sends `retry: 3000`). The stream goes on after that sequence:
+every delta exactly once, in order. The API keeps the deltas of a run in
+memory while it writes, so a short drop loses nothing. When it no longer has
+them (the API restarted, or the app was away long), `ai.run.gap` comes right
+before the next delta: the text from `afterSequence + 1` to
+`nextSequence - 1` is missing. Then take the answer so far from
+`GET /api/ai/runs/<runId>` (`resultText`, the turn being written, as of the
+worker's last heartbeat) and append the deltas that follow. `ai.run.completed`
+carries the final answer whole either way. `ai.run.phase`, `ai.run.tool_call`
+and `ai.run.reasoning` are live only and not delivered again; after the run,
+`GET /api/ai/conversations/:id` has every turn as it was stored.
+
+**`ai.run.stream_closed` reasons.**
+
+| `reason`             | What the app does                                                                              |
+| -------------------- | ---------------------------------------------------------------------------------------------- |
+| `reconnect`          | connect again with `Last-Event-ID` (restart, the stream's hour is up, the app read too slowly) |
+| `credential_expired` | refresh the access token, then connect again                                                   |
+| `credential_revoked` | the device was signed out: delete the tokens, sign in again                                    |
+| `access_revoked`     | the account no longer reaches this run; stop                                                   |
+
+The access token lives 15 minutes, and a stream ends with it
+(`credential_expired`). A refresh shortly before it expires and a reconnect
+with `Last-Event-ID` lose nothing.
+
+**Refusals,** in the API's envelope, before any message: `401` without a valid
+token (as everywhere), `404 not_found` for a run that does not exist, that the
+account cannot read, or that belongs to another person's chat, `429
+rate_limited` beyond ten open streams per account, `403 forbidden` for a
+service token.
+
+**Revocation** ends a stream at once: signing the device out publishes
+`app_device_revoked` with its `credentialId`, and every stream opened with it
+ends with `credential_revoked`. The same holds for an `exo_` token and for a
+browser session that opened a stream. Every 30 seconds each stream also asks
+again whether its credential holds and whether the account still reaches the
+run.
 
 ## Tests
 
@@ -209,3 +279,10 @@ revocation channel. Until then the app reads `GET /api/ai/runs/:id`.
   it was.
 - `apps/api/src/realtime/realtime.gateway.test.ts`: a credential's revocation
   ends only connections opened with it.
+- `apps/api/src/ai/run-stream/run-event-streams.integration.test.ts`: the
+  run's stream on a real socket: what an app receives, a finished run, an
+  unannounced end, resuming after `Last-Event-ID`, a gap, refusals, a
+  withdrawn membership, and revoking an app, an `exo_` token and a session.
+- `apps/api/src/ai/run-stream/run-delta-log.test.ts` and
+  `run-stream-frames.test.ts`: the delta log's limits, the message format,
+  the privacy filter and the end built from a run's row.

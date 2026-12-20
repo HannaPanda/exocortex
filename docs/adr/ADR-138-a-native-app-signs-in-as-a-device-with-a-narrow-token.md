@@ -88,10 +88,11 @@ must not touch.
    person's browser tabs, and the collaboration server, which never sees an
    app credential, ignores it.
 
-6. **Realtime comes with #435.** The app token is accepted wherever the REST
-   guard runs. The browser's socket keeps taking a cookie only; the event
-   stream for token clients is a route behind the same guard, listening to
-   the same revocation channel.
+6. **Realtime is a stream per run (#435, ADR-139).** The app token is
+   accepted wherever the REST guard runs. The browser's socket keeps taking a
+   cookie only; a token client follows a run on
+   `GET /api/ai/runs/:runId/events`, a route behind the same guard, listening
+   to the same revocation channel.
 
 ## Consequences
 

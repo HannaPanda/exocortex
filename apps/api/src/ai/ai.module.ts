@@ -22,6 +22,7 @@ import { PageIconSuggestionController } from './page-icon-suggestion.controller'
 import { PageIconSuggestionService } from './page-icon-suggestion.service';
 import { RunChangesService } from './run-changes.service';
 import { RunInspectionService } from './run-inspection.service';
+import { RunEventStreamsService } from './run-stream/run-event-streams.service';
 import { SearchAnswerController } from './search-answer.controller';
 import { SearchAnswerService } from './search-answer.service';
 import { OwnTranscriptionController, TranscriptionController } from './transcription.controller';
@@ -56,6 +57,7 @@ import { TranscriptionService } from './transcription.service';
     ConversationSourcesService,
     RunInspectionService,
     RunChangesService,
+    RunEventStreamsService,
     PageIconSuggestionService,
     ImageGenerationService,
     SearchAnswerService,

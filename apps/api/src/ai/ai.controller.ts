@@ -1,5 +1,6 @@
-import { Body, Controller, Get, Headers, Param, Post } from '@nestjs/common';
-import { ApiBody, ApiCreatedResponse, ApiOkResponse, ApiTags } from '@nestjs/swagger';
+import { Body, Controller, Get, Headers, Param, Post, Req, Res } from '@nestjs/common';
+import { ApiBody, ApiCreatedResponse, ApiOkResponse, ApiProduces, ApiTags } from '@nestjs/swagger';
+import { type FastifyReply } from 'fastify';
 
 import { type VerifiedSession } from '@exocortex/auth';
 import {
@@ -17,7 +18,7 @@ import {
   createAiRunResponseSchema,
 } from '@exocortex/contracts';
 
-import { CurrentSession } from '../auth/session.guard';
+import { type AuthenticatedRequest, CurrentSession } from '../auth/session.guard';
 import { currentCorrelationId } from '../common/correlation';
 import { type ReaderLocaleHeaders } from '../common/reader-locale';
 import { openApiResponseSchema, openApiSchema, zodPipe } from '../common/zod';
@@ -25,6 +26,8 @@ import { openApiResponseSchema, openApiSchema, zodPipe } from '../common/zod';
 import { AiService } from './ai.service';
 import { RunChangesService } from './run-changes.service';
 import { RunInspectionService } from './run-inspection.service';
+import { RunEventStreamsService, streamCredentialOf } from './run-stream/run-event-streams.service';
+import { parseLastEventId } from './run-stream/run-stream-frames';
 
 @ApiTags('ai')
 @Controller('api/ai/runs')
@@ -33,6 +36,7 @@ export class AiController {
     private readonly ai: AiService,
     private readonly inspection: RunInspectionService,
     private readonly runChanges: RunChangesService,
+    private readonly runStreams: RunEventStreamsService,
   ) {}
 
   @Post()
@@ -59,6 +63,35 @@ export class AiController {
     @Headers() headers: ReaderLocaleHeaders,
   ): Promise<AiRun> {
     return this.ai.getRun(runId, session.userId, headers);
+  }
+
+  /**
+   * The run's events as a server-sent event stream, for a client that holds
+   * a token rather than the browser's socket (issue #435, ADR-139): the
+   * same envelopes `/realtime` delivers, for this run only, resumed after
+   * `Last-Event-ID`, and ended with the run, with the credential or with
+   * the access behind it. The format is `docs/app-sign-in.md`.
+   */
+  @Get(':runId/events')
+  @ApiProduces('text/event-stream')
+  async events(
+    @CurrentSession() session: VerifiedSession,
+    @Param('runId') runId: string,
+    @Req() request: AuthenticatedRequest,
+    @Res() reply: FastifyReply,
+  ): Promise<void> {
+    await this.runStreams.open({
+      runId,
+      userId: session.userId,
+      credential: streamCredentialOf({
+        credential: request.exocortexCredential,
+        session,
+        apiTokenId: request.exocortexApiTokenId,
+        appDeviceId: request.exocortexAppDeviceId,
+      }),
+      lastEventId: parseLastEventId(request.headers['last-event-id']),
+      reply,
+    });
   }
 
   /**

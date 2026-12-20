@@ -2219,7 +2219,7 @@
     "summary": "Aplikacja eXocortex na twoim telefonie loguje się przez przeglądarkę, a nie za pomocą hasła wpisywanego w aplikacji. Każdy telefon pojawia się potem jako urządzenie w ustawieniach i można go w każdej chwili wylogować.",
     "details": {
       "p1": "Aby się zalogować, aplikacja otwiera stronę eXocortex w przeglądarce twojego telefonu. Logujesz się tam standardowo i potwierdzasz, że aplikacja może mieć dostęp do twojego konta. Hasło podajesz wyłącznie na tej stronie, nigdy w aplikacji.",
-      "p2": "Aplikacja może odtąd czatować, załączać pliki do czatów i czytać twoje strony. Nie modyfikuje stron: to, co asystent z poziomu czatu w aplikacji chce zmienić na stronach, przedstawia ci jako propozycję, a ty zatwierdzasz ją w przeglądarce. Udostępnienia, ustawienia, klucze, tokeny, usuwanie konta oraz eksport danych są dla niej niedozwolone.",
+      "p2": "Aplikacja może od tej pory prowadzić czaty, załączać pliki do czatów i czytać twoje strony. Odpowiedź asystenta pojawia się w aplikacji słowo po słowie, tak samo jak w przeglądarce. Stron ona nie zmienia: to, co asystent z poziomu czatu w aplikacji chce zmienić na stronach, przedstawia ci jako propozycję, a ty zatwierdzasz ją w przeglądarce. Udostępnienia, ustawienia, klucze, tokeny, usuwanie konta ani eksport danych nie są dla niej dozwolone.",
       "p3": "Każde logowanie widnieje jako urządzenie w sekcji Ustawienia, Połączenia, wraz z nazwą, datą i czasem ostatniego użycia. Jeśli wylogujesz tam urządzenie, zadziała to natychmiast."
     },
     "where": "W aplikacji oraz w sekcji Ustawienia, Połączenia."

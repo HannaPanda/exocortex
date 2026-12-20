@@ -1196,7 +1196,10 @@ separate OAuth server with its own tokens (`exoa_`, `exor_`). They are no MCP
 credential: `POST /api/mcp` refuses them, and an MCP access token is refused
 by the app's token endpoint and by the REST API. The signed-in apps
 (`/api/me/app-devices`) stay out of the catalogue for the same reason as the
-connections.
+connections. A run's event stream for token clients
+(`GET /api/ai/runs/:runId/events`, ADR-139) is a transport and no tool either:
+a tool call answers once, and what the stream says is what `exo_ai_run_get`
+and `exo_chat_read` answer.
 
 `POST /api/mcp` does **not** accept a cookie session, only a bearer token. A
 cookie travels with any request a page can provoke, so accepting one would put

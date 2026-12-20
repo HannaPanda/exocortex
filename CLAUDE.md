@@ -1571,7 +1571,21 @@ describes each of them.
   `PROPOSE`, a ceiling the worker keeps. Devices are listed and revoked at
   `/api/me/app-devices` (admin class); a revocation is published with
   `credentialId` `app:<id>` (ADR-029) and ends only that credential's
-  connections. The run stream for apps is #435.
+  connections. The run stream for apps is ADR-139.
+- ADR-139: a token client follows a run on a stream of its own.
+  `GET /api/ai/runs/:runId/events` is server-sent events behind the ordinary
+  guards (a read; cookie, `exo_` and app tokens, never a service token), gated
+  by `requireRunReader` (ADR-108). It carries the socket's envelopes for that
+  run (`progress` with `id: <sequence>`, `phase`, `tool_call`, the asker's own
+  `reasoning`, `completed`, `failed`) and ends with the run; an ended run
+  answers its end from the row. `Last-Event-ID` resumes from `RunDeltaLog`,
+  the deltas of runs in flight in each API process's memory only (bounded,
+  dropped at the end), and an `ai.run.gap` names what it no longer holds.
+  `/realtime` is unchanged. A revocation with `credentialId` (`app:`,
+  `token:` on `api_token_revoked`, `session:` on `session_ended`) ends only
+  the streams, MCP streams included, opened with it; access is asked again in
+  the request's own context on every other revocation of the account and
+  every 30 s, an unannounced end every 5 s, and a stream dies with its token.
   Full list: `docs/adr/`.
 
 ## How to extend the system

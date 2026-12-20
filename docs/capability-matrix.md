@@ -618,4 +618,4 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 
 ---
 
-Counted against 72 documented route exemptions.
+Counted against 73 documented route exemptions.

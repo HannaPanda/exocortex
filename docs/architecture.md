@@ -75,6 +75,13 @@ loop in the worker calls (ADR-014, ADR-025). See `docs/mcp.md`.
 Awareness is never persisted. Domain events never travel over the Yjs protocol
 (ADR-008).
 
+A client holding a token rather than a cookie (the native app, ADR-138) does
+not open `/realtime`. It follows one run at a time on a server-sent event
+stream, `GET /api/ai/runs/:runId/events` (ADR-139): the same envelopes for that
+run, read from the same event bus by `RunEventStreamsService`, resumed after
+`Last-Event-ID` from a bounded in-memory log of the run's deltas, and ended
+with the run. The format is in `docs/app-sign-in.md`.
+
 One kind of message rides the collaboration socket that is not a Yjs update:
 the edit notice (ADR-065). After a write that did not come from the editor
 (`POST /internal/documents/:id/content`, ADR-016), the collaboration server
@@ -85,7 +92,8 @@ domain event: it is about this document's content only, it reaches exactly the
 connections that read the document, it arrives behind the update it describes,
 and it is never stored.
 
-Both are authorized once, when they open, and then live as long as the tab does.
+Both are authorized once, when they open, and then live as long as the tab does
+(a run's event stream likewise, until its run ends).
 A third Redis channel exists for exactly that reason: `exocortex:revocations`
 carries `{ userId, workspaceId | null, reason }` to every process holding such a
 connection, so a removed member leaves the workspace room and a demoted editing
