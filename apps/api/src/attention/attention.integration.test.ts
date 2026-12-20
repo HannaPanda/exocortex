@@ -1469,3 +1469,91 @@ describe('AttentionService keeps a chat’s questions with the person chatting',
     ).rejects.toMatchObject({ code: 'token_scope_exceeded' });
   });
 });
+
+/**
+ * What a run may ask (issue #425): about its own work only, and an eval
+ * attempt's run nobody in particular and about no work item.
+ */
+describe('AttentionService questions a run may ask', () => {
+  const evalRunIds: string[] = [];
+
+  afterAll(async () => {
+    await prisma.attentionItem.deleteMany({ where: { workspaceId } });
+    await prisma.aiRun.deleteMany({ where: { workspaceId } });
+    await prisma.evalAttempt.deleteMany({ where: { evalRunId: { in: evalRunIds } } });
+    await prisma.evalRun.deleteMany({ where: { id: { in: evalRunIds } } });
+  });
+
+  async function run(workItemId: string | null, evaluated = false): Promise<string> {
+    let evalAttemptId: string | null = null;
+    if (evaluated) {
+      const evalRun = await prisma.evalRun.create({
+        data: { workspaceId, variants: [], repetitions: 1 },
+      });
+      evalRunIds.push(evalRun.id);
+      const attempt = await prisma.evalAttempt.create({
+        data: {
+          evalRunId: evalRun.id,
+          workspaceId,
+          caseRevision: 1,
+          caseSnapshot: {},
+          variant: {},
+          variantLabel: 'Standard',
+          repetition: 1,
+          position: 0,
+          status: 'RUNNING',
+        },
+      });
+      evalAttemptId = attempt.id;
+    }
+    const created = await prisma.aiRun.create({
+      data: {
+        workspaceId,
+        createdById: ownerId,
+        provider: 'mock',
+        model: 'mock/model',
+        messages: [],
+        workItemId,
+        evalAttemptId,
+        status: 'RUNNING',
+      },
+    });
+    return created.id;
+  }
+
+  function ask(runId: string, extra: { workItemId?: string; recipientId?: string }) {
+    return attention.request({
+      workspaceId,
+      actor: { kind: 'assistant', userId: ownerId, agentLabel: null, runId },
+      request: { kind: 'information', title: 'Welche Quelle gilt?', blocking: false, ...extra },
+      correlationId,
+    });
+  }
+
+  it('keeps an eval attempt from asking a person or about a work item', async () => {
+    const item = await createItem('Echte Arbeit');
+    const runId = await run(null, true);
+    await expect(ask(runId, { workItemId: item.id })).rejects.toMatchObject({
+      code: 'eval_replay_refused',
+    });
+    await expect(ask(runId, { recipientId: ownerId })).rejects.toMatchObject({
+      code: 'eval_replay_refused',
+    });
+    expect(await openFor(item.id)).toHaveLength(0);
+  });
+
+  it('lets a run ask about its own work, and about no other work item', async () => {
+    const own = await createItem('Eigene Frage');
+    const other = await createItem('Fremde Frage');
+    const runId = await run(own.id);
+    const asked = await ask(runId, { workItemId: own.id });
+    expect(asked.attentionItem.workItem?.id).toBe(own.id);
+    await expect(ask(runId, { workItemId: other.id })).rejects.toMatchObject({
+      code: 'work_item_outside_run',
+    });
+    await expect(ask(await run(null), { workItemId: other.id })).rejects.toMatchObject({
+      code: 'work_item_outside_run',
+    });
+    expect(await openFor(other.id)).toHaveLength(0);
+  });
+});

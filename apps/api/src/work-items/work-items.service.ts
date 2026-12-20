@@ -50,6 +50,7 @@ import { budgetStanding } from './work-item-budget';
 import {
   assigneeColumns,
   assigneeSnapshot,
+  isProgressOnly,
   planWorkItemUpdate,
   type WorkItemEventDraft,
   writeModeToPrisma,
@@ -77,6 +78,7 @@ import { profileForNewItem, profilePreferences } from './work-item-profile';
 import { buildWorkItemPrompt } from './work-item-prompt';
 import { replaceRefs, validateParent, validateRefs } from './work-item-refs';
 import { assertStructuredResult } from './work-item-result';
+import { assertRunMayReport, assertRunMayStart, placeForRun } from './work-item-run-scope';
 import { assertChildrenClosed, assertSiblingsAllowRun } from './work-item-siblings';
 import { WorkItemTransitions } from './work-item-transitions';
 import {
@@ -98,16 +100,6 @@ import {
  * reason, criteria, result -- because being asked to do something has to
  * include being able to say it is done.
  */
-
-/** The fields the assignee may change without being a MEMBER. */
-const ASSIGNEE_FIELDS = new Set<keyof UpdateWorkItemRequest>([
-  'status',
-  'statusReason',
-  'acceptanceCriteria',
-  'result',
-  'resultDocumentIds',
-  'structuredResult',
-]);
 
 type Action = 'created' | 'updated' | 'deleted';
 
@@ -175,13 +167,17 @@ export class WorkItemsService extends WorkItemTransitions {
     mayChooseProfile?: boolean;
     /** Set by a delegation (issue #144): the parent's history names the child. */
     delegated?: boolean;
+    /** The run the request comes from (issue #425); named by the controller only. */
+    fromRun?: string;
   }): Promise<WorkItemResponse> {
-    const { request, actor } = input;
+    const { actor } = input;
     const role = await this.access.requireRole(input.workspaceId, actor.userId);
     assertPolicy(canManageWorkItems(role));
     const workflowNode = await verifiedWorkflowNode(this.prisma, input.workspaceId, actor.userId);
     const made = await itemMadeBy(this.prisma, workflowNode);
     if (made !== null) return this.get({ workItemId: made, userId: actor.userId });
+    const placed = await placeForRun(this.prisma, input.fromRun, input);
+    const { request } = placed;
     const agentProfileId = await profileForNewItem(
       { prisma: this.prisma, profiles: this.profiles },
       {
@@ -192,6 +188,7 @@ export class WorkItemsService extends WorkItemTransitions {
         workflowNode,
       },
     );
+    await placed.assertProfile(agentProfileId);
     const { resultFields, writeMode } = nodeTerms(workflowNode, request);
 
     const assignee = request.assignee ?? null;
@@ -236,7 +233,7 @@ export class WorkItemsService extends WorkItemTransitions {
         });
       }
       await writeEvents(tx, created.id, actor, events, input.correlationId);
-      if (input.delegated === true && request.parentId != null) {
+      if (placed.delegated && request.parentId != null) {
         await writeDelegatedEvent(tx, {
           parentId: request.parentId,
           childId: created.id,
@@ -261,9 +258,12 @@ export class WorkItemsService extends WorkItemTransitions {
     resolving?: AttentionResolving;
     /** Whether the credential may loosen the write mode (issue #141); see the controller. */
     mayLoosenWriteMode?: boolean;
+    /** The run the request comes from (issue #425); named by the controller only. */
+    fromRun?: string;
   }): Promise<WorkItemResponse> {
     const { request, actor } = input;
     const existing = await this.loadRow(input.workItemId);
+    await assertRunMayReport(this.prisma, input.fromRun, existing, request);
     assertWriteModeChange(existing.writeMode, request.writeMode, input.mayLoosenWriteMode ?? false);
     if (request.agentProfileId !== undefined) {
       assertMayChooseProfile(input.mayLoosenWriteMode ?? false);
@@ -276,10 +276,7 @@ export class WorkItemsService extends WorkItemTransitions {
       await assertChildrenClosed(this.prisma, existing.id);
     }
     assertStructuredResult(parseResultFields(existing.resultFields), existing, request);
-    const progressOnly = Object.keys(request).every((key) =>
-      ASSIGNEE_FIELDS.has(key as keyof UpdateWorkItemRequest),
-    );
-    await this.assertMayUpdate(existing, actor.userId, progressOnly);
+    await this.assertMayUpdate(existing, actor.userId, isProgressOnly(request));
 
     const assigneeName =
       request.assignee === undefined
@@ -333,8 +330,11 @@ export class WorkItemsService extends WorkItemTransitions {
     actor: WorkItemActor;
     request: AddWorkItemNoteRequest;
     correlationId: string;
+    /** The run the request comes from (issue #425); named by the controller only. */
+    fromRun?: string;
   }): Promise<WorkItemResponse> {
     const existing = await this.loadRow(input.workItemId);
+    await assertRunMayReport(this.prisma, input.fromRun, existing);
     await this.assertMayUpdate(existing, input.actor.userId, true);
 
     await this.prisma.$transaction(async (tx) => {
@@ -413,10 +413,13 @@ export class WorkItemsService extends WorkItemTransitions {
     correlationId: string;
     /** A retry chosen in the inbox, settled by this run (issue #139). */
     resolving?: AttentionResolving;
+    /** The run the request comes from (issue #425); named by the controller only. */
+    fromRun?: string;
   }): Promise<StartWorkItemRunResponse> {
     const row = await this.loadReadable(input.workItemId, input.actor.userId);
     const role = await this.access.requireRole(row.workspaceId, input.actor.userId);
     assertPolicy(canManageWorkItems(role));
+    await assertRunMayStart(this.prisma, input.fromRun, row);
     const item = await this.detailOf(row);
 
     if (row.closedAt !== null) {
@@ -611,6 +614,7 @@ export class WorkItemsService extends WorkItemTransitions {
         closedAt: true,
         resultFields: true,
         structuredResult: true,
+        acceptanceCriteria: true,
       },
     });
     if (row === null) throw AppError.notFound('Work item');

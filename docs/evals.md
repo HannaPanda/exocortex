@@ -79,6 +79,13 @@ an attempt, which is one ordinary run of the built-in AI.
   the pattern's size, and a stored pattern that no longer compiles fails its
   check. The Semgrep rule `exo-regexp-not-linear` reports a pattern built at
   run time anywhere else.
+- **A replay reaches no work item and asks nobody by name** (issue #425,
+  ADR-074 addendum). `assertNotEvalReplay` in
+  `apps/api/src/work-items/work-item-run-scope.ts` refuses a run carrying an
+  attempt every work item write, delegation, created item and started run,
+  and `assertRunMayAsk` a question about a work item or to a named person
+  (`eval_replay_refused`). A new route a run reaches that leaves something
+  behind for people asks the same.
 - **The outcome is the checks', the verdict the person's.** A review never
   overwrites `outcome`; only its answers to `manual` checks recompute it.
 

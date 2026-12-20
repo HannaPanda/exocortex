@@ -37,6 +37,7 @@ import {
 } from './work-item-delegation-rules';
 import { writeEvents } from './work-item-events';
 import { PARTICIPANT_FROM_PRISMA, runCost, STATUS_FROM_PRISMA } from './work-item-mapper';
+import { assertRunMayReport } from './work-item-run-scope';
 import { WorkItemsService } from './work-items.service';
 
 /**
@@ -119,9 +120,14 @@ export class WorkItemDelegationService implements OnModuleInit {
     mayLoosen: boolean;
     /** What the caller may itself write: the mode its own credential is held to. */
     callerWriteCeiling: AiWriteMode;
+    /** The run the request comes from (issue #425); named by the controller only. */
+    fromRun?: string;
   }): Promise<DelegateWorkResponse> {
     const { request, actor } = input;
     const parent = await this.loadDelegatingParent(input.parentId, actor.userId);
+    // A run hands on parts of its own work only, under a profile no looser
+    // than its own; `create` asks the second with the same run.
+    await assertRunMayReport(this.prisma, input.fromRun, parent);
     const assignee = request.assignee ?? { kind: 'assistant' as const };
     const start = request.start ?? assignee.kind === 'assistant';
     if (start && assignee.kind !== 'assistant') {
@@ -147,6 +153,7 @@ export class WorkItemDelegationService implements OnModuleInit {
       correlationId: input.correlationId,
       mayChooseProfile,
       delegated: true,
+      ...(input.fromRun === undefined ? {} : { fromRun: input.fromRun }),
       request: childCreateRequest({
         request,
         assignee,
@@ -244,8 +251,11 @@ export class WorkItemDelegationService implements OnModuleInit {
     actor: WorkItemActor;
     request: AwaitChildrenRequest;
     correlationId: string;
+    /** The run the request comes from (issue #425); named by the controller only. */
+    fromRun?: string;
   }): Promise<AwaitChildrenResponse> {
     const parent = await this.workItems.loadRow(input.workItemId);
+    await assertRunMayReport(this.prisma, input.fromRun, parent);
     await this.workItems.assertMayUpdate(parent, input.actor.userId, true);
     if (parent.closedAt !== null) {
       throw new AppError('work_item_closed', 'The work item is closed');

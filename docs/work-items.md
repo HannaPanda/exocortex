@@ -51,8 +51,21 @@ outlives the runs that attempt it.
 - **The run prompt is German and names the tools.** It is what makes the
   keyword selection (ADR-060) offer the `workItems` domain; renaming the
   tools means changing `work-item-prompt.ts` and the domain keywords together.
-- **The assignee's rights** are the set `ASSIGNEE_FIELDS` in the service. A
-  field added there is one a GUEST who was assigned the item can change.
+- **The assignee's rights** are the set `PROGRESS_FIELDS` in
+  `work-item-changes.ts`. A field added there is one a GUEST who was assigned
+  the item can change, and one a run of the built-in AI can change too.
+- **A run reports on its own work only** (issue #425, ADR-072 addendum).
+  Every write route names the run it comes from (`fromRun`, the signed run id,
+  set by the controllers only), and `work-item-run-scope.ts` holds such a
+  run: progress fields only, criteria ticked but never rewritten
+  (`work_item_terms_human_only`); its own item and the parts below it only
+  (`work_item_outside_run`, a chat turn has no item); runs started only on
+  the parts below it; a new item without a parent becomes a child of its own
+  item; and no work under a profile looser than the run's snapshot
+  (`work_item_profile_looser_than_run`). An eval attempt's run reaches none
+  of it (`eval_replay_refused`). A new write route on work items passes
+  `fromRun` from its controller and asks the module; an internal call never
+  passes it, so follow-up work is not held to a run it runs inside.
 - **An answer can carry a paused run on** (issue #140, ADR-068). The one
   other place the status moves by itself is `WorkItemResumeService`, which
   makes exactly the move `startRun` makes (`queued` to `working`) when it
@@ -180,8 +193,10 @@ by itself.
   parent's own and the caller's ceiling (`callerWriteCeiling` in the
   controller). A profile may be chosen by anybody when `profileNoLooser`
   holds against the parent's effective profile, and only by a person or a
-  writing token otherwise. Both routes are `report` requests, so a proposing
-  run may delegate and its children stay proposing.
+  writing token otherwise; for a run it has to hold against the run's own
+  snapshot as well. Both routes are `report` requests, so a proposing run may
+  delegate and its children stay proposing; a run delegates only from its
+  own work (issue #425).
 - **The budget holds for the subtree.** `budgetStanding` in
   `work-item-budget.ts` sums the runs below an item with a recursive query
   and takes the smallest remainder over the item and every ancestor. The

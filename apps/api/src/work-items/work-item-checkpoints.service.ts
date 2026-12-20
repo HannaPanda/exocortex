@@ -27,6 +27,7 @@ import {
 import { buildCheckpointSection } from './work-item-checkpoint-prompt';
 import { markForeignReport } from './work-item-events';
 import { PARTICIPANT_TO_PRISMA } from './work-item-mapper';
+import { assertRunMayReport } from './work-item-run-scope';
 
 /**
  * Working states of delegated work (issue #142, ADR-069).
@@ -83,9 +84,12 @@ export class WorkItemCheckpointsService {
     actor: WorkItemActor;
     request: RecordWorkCheckpointRequest;
     correlationId: string;
+    /** The run the request comes from (issue #425); named by the controller only. */
+    fromRun?: string;
   }): Promise<WorkCheckpointResponse> {
     const { request, actor } = input;
     const item = await this.loadItem(input.workItemId);
+    await assertRunMayReport(this.prisma, input.fromRun, item);
     await assertMayProgress(this.access, item, actor.userId, true);
     if (item.closedAt !== null) throw new AppError('work_item_closed', 'The work item is closed');
     if (request.summary === undefined && item._count.checkpoints === 0) {

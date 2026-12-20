@@ -110,3 +110,16 @@ grade itself would not be measured by them.
 - A check that reads pages exists only for the fixture mode, and one that
   counts proposals only for the propose mode; `assertionsProblem` refuses the
   rest when the case is written, not when an attempt is decided.
+
+## Addendum (2026-12-20, issue #425): a replay reaches no work item and asks nobody
+
+A work item, a delegation, a run of its own and a question to a person would
+all outlive the attempt, and none of them is part of its sandbox. So a run
+that carries an eval attempt is refused, in every replay mode, when it
+changes a work item, adds a note or a checkpoint, hands work on, waits for
+children, creates a work item or starts a run, and when it asks a question
+about a work item or of a named person (`eval_replay_refused`). A question
+put to nobody in particular stays possible and is settled with the attempt.
+In the fixture mode the page confinement refused all of this already; it
+still does, and which of the two refusals answers depends on which is asked
+first.

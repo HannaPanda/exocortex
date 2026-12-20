@@ -93,3 +93,16 @@ run's own snapshot through the signed run id, never from the request.
   on its work. A profile's resource scope is its workspace.
 - Context compiler defaults per profile are not built; `exo_context_compile`
   takes its parameters from the call as before.
+
+## Addendum (2026-12-20, issue #425): new work stays inside the run's profile
+
+A run of the built-in AI may hand work on, create it and start runs on the
+parts below its own item (ADR-072). Each of these puts work under a profile,
+and that profile is compared with the one the run started under, its
+`agentProfileSnapshot`, as well as with the parent's: the stricter of both
+holds. The profile compared is the one the work will run under, so an item
+that names none is compared through the workspace's default, as
+`resolveAgentProfile` decides for the worker. Every limit a profile sets is
+compared (`profileNoLooser`): tool domains, write mode, approval policy, the
+budgets, turns, run time and confinement. A run under no profile, a chat
+turn, holds nothing back.

@@ -74,6 +74,12 @@ that is no longer enabled is skipped.
   same owner (`ruleNamesProfile`).
 - **The snapshot is the record.** Read what a run was held to from
   `ai_run.agentProfileSnapshot`, never from the profile as it is now.
+- **New work stays inside the run's profile** (issue #425, ADR-071
+  addendum). What a run hands on, creates or starts runs on is compared with
+  the run's snapshot through `assertProfileWithinRun` in
+  `apps/api/src/work-items/work-item-run-scope.ts`, with the profile it will
+  run under (its own or the workspace's default). A new limit added to
+  `profileNoLooser` is compared there too.
 - **Confinement is in the access service.** A new cross-workspace listing that
   reads `workspaceMember` directly has to spread `confinedMembershipWhere()`
   into its filter, or a confined run sees another workspace's names there.

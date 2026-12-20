@@ -28,6 +28,7 @@ import { RealtimeService } from '../realtime/realtime.service';
 import { type WorkItemActor } from '../work-items/work-item-actor';
 import { PARTICIPANT_TO_PRISMA, PRIORITY_TO_PRISMA } from '../work-items/work-item-mapper';
 import { WorkItemQuestionsService } from '../work-items/work-item-questions.service';
+import { assertRunMayAsk } from '../work-items/work-item-run-scope';
 import { WorkItemsService } from '../work-items/work-items.service';
 
 import { AttentionCarryOnService } from './attention-carry-on.service';
@@ -271,6 +272,7 @@ export class AttentionService {
     const role = await this.access.requireRole(input.workspaceId, actor.userId);
     const asking =
       actor.runId === undefined ? null : await this.askingRun(actor.runId, input.workspaceId);
+    await assertRunMayAsk(this.prisma, actor.runId, input.workspaceId, request);
     const target = await this.requestTarget(input.workspaceId, role, request, asking);
     const subject =
       request.subjectPages === undefined

@@ -56,6 +56,10 @@ export function mayLoosenWriteMode(request: AuthenticatedRequest): boolean {
 /**
  * Delegated work (issue #138, ADR-066).
  *
+ * Every write names the run it comes from (`fromRun`, the signed run id of a
+ * service token, issue #425), so the services can hold a run of the built-in
+ * AI to its own work; a person and an agent's own token name none.
+ *
  * The list and creation hang under the workspace; everything else addresses
  * one item by its id. A note and a run are sub-resources rather than fields of
  * the PATCH, because both are events with a life of their own -- a note is
@@ -94,13 +98,15 @@ export class WorkItemsController {
     @Param('workspaceId') workspaceId: string,
     @Body(zodPipe(createWorkItemRequestSchema)) body: CreateWorkItemRequest,
   ): Promise<WorkItemResponse> {
+    const actor = workItemActorOf(session);
     return this.workItems.create({
       workspaceId,
-      actor: workItemActorOf(session),
+      actor,
       request: body,
       correlationId: currentCorrelationId(),
       // The same credentials that may loosen a write mode (issue #143).
       mayChooseProfile: mayLoosenWriteMode(request),
+      fromRun: actor.runId,
     });
   }
 
@@ -122,12 +128,14 @@ export class WorkItemsController {
     @Body(zodPipe(updateWorkItemRequestSchema)) body: UpdateWorkItemRequest,
     @Req() request: AuthenticatedRequest,
   ): Promise<WorkItemResponse> {
+    const actor = workItemActorOf(session);
     return this.workItems.update({
       workItemId,
-      actor: workItemActorOf(session),
+      actor,
       request: body,
       correlationId: currentCorrelationId(),
       mayLoosenWriteMode: mayLoosenWriteMode(request),
+      fromRun: actor.runId,
     });
   }
 
@@ -153,11 +161,13 @@ export class WorkItemsController {
     @Param('workItemId') workItemId: string,
     @Body(zodPipe(addWorkItemNoteRequestSchema)) body: AddWorkItemNoteRequest,
   ): Promise<WorkItemResponse> {
+    const actor = workItemActorOf(session);
     return this.workItems.addNote({
       workItemId,
-      actor: workItemActorOf(session),
+      actor,
       request: body,
       correlationId: currentCorrelationId(),
+      fromRun: actor.runId,
     });
   }
 
@@ -169,11 +179,13 @@ export class WorkItemsController {
     @Param('workItemId') workItemId: string,
     @Body(zodPipe(startWorkItemRunRequestSchema)) body: StartWorkItemRunRequest,
   ): Promise<StartWorkItemRunResponse> {
+    const actor = workItemActorOf(session);
     return this.workItems.startRun({
       workItemId,
-      actor: workItemActorOf(session),
+      actor,
       request: body,
       correlationId: currentCorrelationId(),
+      fromRun: actor.runId,
     });
   }
 
@@ -197,11 +209,13 @@ export class WorkItemsController {
     @Param('workItemId') workItemId: string,
     @Body(zodPipe(recordWorkCheckpointRequestSchema)) body: RecordWorkCheckpointRequest,
   ): Promise<WorkCheckpointResponse> {
+    const actor = workItemActorOf(session);
     return this.checkpoints.record({
       workItemId,
-      actor: workItemActorOf(session),
+      actor,
       request: body,
       correlationId: currentCorrelationId(),
+      fromRun: actor.runId,
     });
   }
 }

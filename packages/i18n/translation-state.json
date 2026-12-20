@@ -14884,6 +14884,10 @@
       "source": "6c8e6f525044df1a",
       "output": "842e0244b07903b2"
     },
+    "errors.codes.eval_replay_refused": {
+      "source": "dfbd5924a499f1e7",
+      "output": "3969fe8221f9a463"
+    },
     "errors.codes.eval_run_too_large": {
       "source": "8f9f721f2eda8000",
       "output": "1d01c8636c458be6"
@@ -15152,9 +15156,17 @@
       "source": "d22fb28fd7883c42",
       "output": "abb1c21872b892ab"
     },
+    "errors.codes.work_item_outside_run": {
+      "source": "59d2d311aad0a726",
+      "output": "bd0fea5c70f6e167"
+    },
     "errors.codes.work_item_parent_invalid": {
       "source": "1229948f769fd1cd",
       "output": "f22cd1a2eb0afa3e"
+    },
+    "errors.codes.work_item_profile_looser_than_run": {
+      "source": "41e803d6b4c76c57",
+      "output": "c4c67b3b98304f36"
     },
     "errors.codes.work_item_ref_invalid": {
       "source": "970e2f4b247470ae",
@@ -15175,6 +15187,10 @@
     "errors.codes.work_item_start_needs_assistant": {
       "source": "aa200cf818e953cd",
       "output": "0cde62be10d496b7"
+    },
+    "errors.codes.work_item_terms_human_only": {
+      "source": "628b0eee5e300400",
+      "output": "e7a8abf9809b4531"
     },
     "errors.codes.workflow_exceeds_author": {
       "source": "224e2ded6a537932",
@@ -49450,6 +49466,10 @@
       "source": "6c8e6f525044df1a",
       "output": "3a4d5acccf2a5cd9"
     },
+    "errors.codes.eval_replay_refused": {
+      "source": "dfbd5924a499f1e7",
+      "output": "70047307e2b06aba"
+    },
     "errors.codes.eval_run_too_large": {
       "source": "8f9f721f2eda8000",
       "output": "3a307fa19d7f3bd1"
@@ -49718,9 +49738,17 @@
       "source": "d22fb28fd7883c42",
       "output": "c7073f30a0b67a4e"
     },
+    "errors.codes.work_item_outside_run": {
+      "source": "59d2d311aad0a726",
+      "output": "0904c0634ee9073d"
+    },
     "errors.codes.work_item_parent_invalid": {
       "source": "1229948f769fd1cd",
       "output": "12ef5a11bf56ee00"
+    },
+    "errors.codes.work_item_profile_looser_than_run": {
+      "source": "41e803d6b4c76c57",
+      "output": "d8b5bc99cd669ef4"
     },
     "errors.codes.work_item_ref_invalid": {
       "source": "970e2f4b247470ae",
@@ -49741,6 +49769,10 @@
     "errors.codes.work_item_start_needs_assistant": {
       "source": "aa200cf818e953cd",
       "output": "5946a59de20eb8b3"
+    },
+    "errors.codes.work_item_terms_human_only": {
+      "source": "628b0eee5e300400",
+      "output": "1724b731d6dc8cfe"
     },
     "errors.codes.workflow_exceeds_author": {
       "source": "224e2ded6a537932",
@@ -84016,6 +84048,10 @@
       "source": "6c8e6f525044df1a",
       "output": "79bb36aa76b38ea4"
     },
+    "errors.codes.eval_replay_refused": {
+      "source": "dfbd5924a499f1e7",
+      "output": "061b2b21d080c833"
+    },
     "errors.codes.eval_run_too_large": {
       "source": "8f9f721f2eda8000",
       "output": "bc64610a39b157e3"
@@ -84284,9 +84320,17 @@
       "source": "d22fb28fd7883c42",
       "output": "b27ac086b5ccf5c0"
     },
+    "errors.codes.work_item_outside_run": {
+      "source": "59d2d311aad0a726",
+      "output": "7ae3cdf47a900efb"
+    },
     "errors.codes.work_item_parent_invalid": {
       "source": "1229948f769fd1cd",
       "output": "350da9423034bc8b"
+    },
+    "errors.codes.work_item_profile_looser_than_run": {
+      "source": "41e803d6b4c76c57",
+      "output": "ab128c188ba32e8e"
     },
     "errors.codes.work_item_ref_invalid": {
       "source": "970e2f4b247470ae",
@@ -84307,6 +84351,10 @@
     "errors.codes.work_item_start_needs_assistant": {
       "source": "aa200cf818e953cd",
       "output": "dabd2ffc49209044"
+    },
+    "errors.codes.work_item_terms_human_only": {
+      "source": "628b0eee5e300400",
+      "output": "04e8f3d626978d90"
     },
     "errors.codes.workflow_exceeds_author": {
       "source": "224e2ded6a537932",
@@ -118582,6 +118630,10 @@
       "source": "6c8e6f525044df1a",
       "output": "1a941b1e292e4344"
     },
+    "errors.codes.eval_replay_refused": {
+      "source": "dfbd5924a499f1e7",
+      "output": "134b1ba957e5f1a7"
+    },
     "errors.codes.eval_run_too_large": {
       "source": "8f9f721f2eda8000",
       "output": "9dcbc69ad02993c7"
@@ -118850,9 +118902,17 @@
       "source": "d22fb28fd7883c42",
       "output": "d8609f8be1d9b7c4"
     },
+    "errors.codes.work_item_outside_run": {
+      "source": "59d2d311aad0a726",
+      "output": "f854310e61737e7e"
+    },
     "errors.codes.work_item_parent_invalid": {
       "source": "1229948f769fd1cd",
       "output": "cd6257718985a809"
+    },
+    "errors.codes.work_item_profile_looser_than_run": {
+      "source": "41e803d6b4c76c57",
+      "output": "a75cf026f19ac707"
     },
     "errors.codes.work_item_ref_invalid": {
       "source": "970e2f4b247470ae",
@@ -118873,6 +118933,10 @@
     "errors.codes.work_item_start_needs_assistant": {
       "source": "aa200cf818e953cd",
       "output": "9f85c596ac51d779"
+    },
+    "errors.codes.work_item_terms_human_only": {
+      "source": "628b0eee5e300400",
+      "output": "77e60eaaf25ed713"
     },
     "errors.codes.workflow_exceeds_author": {
       "source": "224e2ded6a537932",
@@ -153148,6 +153212,10 @@
       "source": "6c8e6f525044df1a",
       "output": "c8480d8da12c01d8"
     },
+    "errors.codes.eval_replay_refused": {
+      "source": "dfbd5924a499f1e7",
+      "output": "52bfc978ece0f7ad"
+    },
     "errors.codes.eval_run_too_large": {
       "source": "8f9f721f2eda8000",
       "output": "92b378880996ca88"
@@ -153416,9 +153484,17 @@
       "source": "d22fb28fd7883c42",
       "output": "12f87d4a26926e9b"
     },
+    "errors.codes.work_item_outside_run": {
+      "source": "59d2d311aad0a726",
+      "output": "2db36ef266cea188"
+    },
     "errors.codes.work_item_parent_invalid": {
       "source": "1229948f769fd1cd",
       "output": "ab5f1932ff33daf4"
+    },
+    "errors.codes.work_item_profile_looser_than_run": {
+      "source": "41e803d6b4c76c57",
+      "output": "a9946b626f0b8a76"
     },
     "errors.codes.work_item_ref_invalid": {
       "source": "970e2f4b247470ae",
@@ -153439,6 +153515,10 @@
     "errors.codes.work_item_start_needs_assistant": {
       "source": "aa200cf818e953cd",
       "output": "2b71981a19b2175e"
+    },
+    "errors.codes.work_item_terms_human_only": {
+      "source": "628b0eee5e300400",
+      "output": "db27da3cd580c3f7"
     },
     "errors.codes.workflow_exceeds_author": {
       "source": "224e2ded6a537932",
@@ -187714,6 +187794,10 @@
       "source": "6c8e6f525044df1a",
       "output": "92782d5ded3fc01b"
     },
+    "errors.codes.eval_replay_refused": {
+      "source": "dfbd5924a499f1e7",
+      "output": "c58627d54ffbf0ae"
+    },
     "errors.codes.eval_run_too_large": {
       "source": "8f9f721f2eda8000",
       "output": "b276a9155cf73997"
@@ -187982,9 +188066,17 @@
       "source": "d22fb28fd7883c42",
       "output": "6d934078643634f2"
     },
+    "errors.codes.work_item_outside_run": {
+      "source": "59d2d311aad0a726",
+      "output": "e84eec2dd8581b3f"
+    },
     "errors.codes.work_item_parent_invalid": {
       "source": "1229948f769fd1cd",
       "output": "aa3304f808e0fa9f"
+    },
+    "errors.codes.work_item_profile_looser_than_run": {
+      "source": "41e803d6b4c76c57",
+      "output": "848e85a27ba7b42e"
     },
     "errors.codes.work_item_ref_invalid": {
       "source": "970e2f4b247470ae",
@@ -188005,6 +188097,10 @@
     "errors.codes.work_item_start_needs_assistant": {
       "source": "aa200cf818e953cd",
       "output": "9d157ec25b31df94"
+    },
+    "errors.codes.work_item_terms_human_only": {
+      "source": "628b0eee5e300400",
+      "output": "6755edaf7a25a1a4"
     },
     "errors.codes.workflow_exceeds_author": {
       "source": "224e2ded6a537932",
@@ -222280,6 +222376,10 @@
       "source": "6c8e6f525044df1a",
       "output": "f2223e992bbe4382"
     },
+    "errors.codes.eval_replay_refused": {
+      "source": "dfbd5924a499f1e7",
+      "output": "20518b27cff2a40a"
+    },
     "errors.codes.eval_run_too_large": {
       "source": "8f9f721f2eda8000",
       "output": "ce2c9429ac3fc4d9"
@@ -222548,9 +222648,17 @@
       "source": "d22fb28fd7883c42",
       "output": "2406b9973cac737a"
     },
+    "errors.codes.work_item_outside_run": {
+      "source": "59d2d311aad0a726",
+      "output": "2fcb9f0665250e79"
+    },
     "errors.codes.work_item_parent_invalid": {
       "source": "1229948f769fd1cd",
       "output": "62553353365e584c"
+    },
+    "errors.codes.work_item_profile_looser_than_run": {
+      "source": "41e803d6b4c76c57",
+      "output": "a1148fd892cd19ae"
     },
     "errors.codes.work_item_ref_invalid": {
       "source": "970e2f4b247470ae",
@@ -222571,6 +222679,10 @@
     "errors.codes.work_item_start_needs_assistant": {
       "source": "aa200cf818e953cd",
       "output": "16de9b759d128c20"
+    },
+    "errors.codes.work_item_terms_human_only": {
+      "source": "628b0eee5e300400",
+      "output": "dc57c7e2142c2b35"
     },
     "errors.codes.workflow_exceeds_author": {
       "source": "224e2ded6a537932",

@@ -54,7 +54,8 @@ export const workItemDelegateTool: AnyToolDefinition = defineTool({
     'Ergebnisses, contextDocumentIds die nötigen Seiten. budgetMicroUsd wird vom Restbudget des ' +
     'Auftrags abgezogen und kann es nie übersteigen. writeMode ist höchstens so frei wie beim ' +
     'Auftrag selbst; read_only und propose laufen gleichzeitig, direkt schreibende Teilaufträge ' +
-    'nacheinander. agentProfileId wählt eine Rolle, die nicht mehr erlaubt als die des Auftrags. ' +
+    'nacheinander. agentProfileId wählt eine Rolle, die nicht mehr erlaubt als die des Auftrags ' +
+    'und die des abgebenden Laufs. Die eingebaute KI gibt nur Teile ihres eigenen Auftrags ab. ' +
     'Danach mit exo_work_item_await_children warten.',
   inputSchema: z.object({ workItemId: idSchema }).extend(delegateWorkRequestSchema.shape),
   surfaces: ['mcp', 'ai'],

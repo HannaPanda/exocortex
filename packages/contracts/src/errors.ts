@@ -275,6 +275,23 @@ export const API_ERROR_CODES = [
    * names each one.
    */
   'work_item_result_invalid',
+  /**
+   * A run of the built-in AI reports on its work and sets none of its terms
+   * (issue #425): budget, parent, assignee, priority, title, goal, the
+   * criteria themselves, write mode and profile are a person's or a writing
+   * credential's. `details.fields` names what was refused.
+   */
+  'work_item_terms_human_only',
+  /**
+   * A run of the built-in AI reaches only its own work item and the parts
+   * handed on below it (issue #425); a chat turn has no work item of its own.
+   */
+  'work_item_outside_run',
+  /**
+   * The work would run under a looser agent profile than the run handing it
+   * on (issue #425): fewer limits, more tools, or a laxer approval.
+   */
+  'work_item_profile_looser_than_run',
   /** Another agent profile in this workspace already has that name. */
   'agent_profile_name_taken',
   /**
@@ -303,6 +320,12 @@ export const API_ERROR_CODES = [
   'eval_attempt_not_finished',
   /** An eval attempt could not be started: no run came of it. Says nothing about the model. */
   'eval_launch_failed',
+  /**
+   * An eval attempt's run reaches for something people use (issue #425,
+   * ADR-074): a work item, a delegation, a run of its own, or a question to
+   * a person or about a work item.
+   */
+  'eval_replay_refused',
   /** Another workflow in this workspace already has that name (issue #160). */
   'workflow_name_taken',
   /** The draft cannot be published as it is; `details.problems` says why, element by element. */
@@ -714,6 +737,10 @@ export const API_ERROR_STATUS: Record<ApiErrorCode, number> = {
   work_item_start_needs_assistant: 422,
   work_item_children_open: 409,
   work_item_result_invalid: 422,
+  // 403: no retry and no other id makes them allowed; a person decides.
+  work_item_terms_human_only: 403,
+  work_item_outside_run: 403,
+  work_item_profile_looser_than_run: 403,
   agent_profile_name_taken: 409,
   agent_profile_invalid: 400,
   eval_case_name_taken: 409,
@@ -723,6 +750,7 @@ export const API_ERROR_STATUS: Record<ApiErrorCode, number> = {
   eval_changeset_not_appliable: 409,
   eval_attempt_not_finished: 409,
   eval_launch_failed: 500,
+  eval_replay_refused: 403,
   workflow_name_taken: 409,
   workflow_invalid: 422,
   workflow_revision_conflict: 409,

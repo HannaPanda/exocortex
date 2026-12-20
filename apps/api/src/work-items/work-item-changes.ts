@@ -3,6 +3,7 @@ import {
   isClosedWorkItemStatus,
   type UpdateWorkItemRequest,
   type WorkItemAssigneeInput,
+  type WorkItemCriterion,
   type WorkItemEventData,
   type WorkItemParticipant,
 } from '@exocortex/contracts';
@@ -62,6 +63,57 @@ const PLAIN_FIELDS = [
   'dueAt',
   'parentId',
 ] as const satisfies readonly (keyof UpdateWorkItemRequest)[];
+
+/**
+ * The fields that move the work along rather than set its terms: how far it
+ * got, why it waits, what came of it, which criteria are met. The account an
+ * item is assigned to may change these without being a MEMBER (issue #138),
+ * and a run of the built-in AI may change nothing else (issue #425).
+ */
+export const PROGRESS_FIELDS: ReadonlySet<keyof UpdateWorkItemRequest> = new Set<
+  keyof UpdateWorkItemRequest
+>([
+  'status',
+  'statusReason',
+  'acceptanceCriteria',
+  'result',
+  'resultDocumentIds',
+  'structuredResult',
+]);
+
+/** Whether a change only moves the work along. */
+export function isProgressOnly(request: UpdateWorkItemRequest): boolean {
+  return Object.keys(request).every((key) =>
+    PROGRESS_FIELDS.has(key as keyof UpdateWorkItemRequest),
+  );
+}
+
+/**
+ * The fields of a change a run of the built-in AI may not make (issue #425):
+ * everything outside the progress fields, and the criteria themselves rather
+ * than whether they are met. A run reports on its work; what the work is, what
+ * it may spend, where it hangs, who holds it and how urgent it is are the
+ * terms a person or a writing credential set, and a run that could rewrite
+ * them could rewrite the yardstick it is measured by. Empty when the change
+ * is a report.
+ */
+export function termsARunMayNotChange(
+  request: UpdateWorkItemRequest,
+  currentCriteria: readonly WorkItemCriterion[],
+): string[] {
+  const refused = Object.keys(request).filter(
+    (key) => !PROGRESS_FIELDS.has(key as keyof UpdateWorkItemRequest),
+  );
+  const criteria = request.acceptanceCriteria;
+  if (
+    criteria !== undefined &&
+    (criteria.length !== currentCriteria.length ||
+      criteria.some((criterion, index) => criterion.text !== currentCriteria[index]?.text))
+  ) {
+    refused.push('acceptanceCriteria');
+  }
+  return refused;
+}
 
 export function assigneeColumns(assignee: WorkItemAssigneeInput | null): {
   assigneeKind: PrismaParticipantKind | null;

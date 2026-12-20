@@ -61,9 +61,11 @@ export class WorkItemDelegationController {
     @Param('workItemId') workItemId: string,
     @Body(zodPipe(delegateWorkRequestSchema)) body: DelegateWorkRequest,
   ): Promise<DelegateWorkResponse> {
+    const actor = workItemActorOf(session);
     return this.delegation.delegate({
       parentId: workItemId,
-      actor: workItemActorOf(session),
+      actor,
+      fromRun: actor.runId,
       request: body,
       correlationId: currentCorrelationId(),
       mayLoosen: mayLoosenWriteMode(request),
@@ -91,11 +93,13 @@ export class WorkItemDelegationController {
     @Param('workItemId') workItemId: string,
     @Body(zodPipe(awaitChildrenRequestSchema)) body: AwaitChildrenRequest,
   ): Promise<AwaitChildrenResponse> {
+    const actor = workItemActorOf(session);
     return this.delegation.awaitChildren({
       workItemId,
-      actor: workItemActorOf(session),
+      actor,
       request: body,
       correlationId: currentCorrelationId(),
+      fromRun: actor.runId,
     });
   }
 }

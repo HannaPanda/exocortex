@@ -22,8 +22,8 @@ export interface BudgetStanding {
   budgetLimitedBy: { id: string; title: string } | null;
 }
 
-/** The item and its ancestors, nearest first. */
-async function chainOf(prisma: PrismaClient, itemId: string): Promise<string[]> {
+/** The item and its ancestors, nearest first; also how a run's reach is asked (issue #425). */
+export async function workItemChain(prisma: PrismaClient, itemId: string): Promise<string[]> {
   const rows = await prisma.$queryRaw<{ id: string; depth: number }[]>(Prisma.sql`
     WITH RECURSIVE chain AS (
       SELECT id, "parentId", 0 AS depth FROM work_item WHERE id = ${itemId}
@@ -49,7 +49,7 @@ export async function budgetStanding(
   prisma: PrismaClient,
   itemId: string,
 ): Promise<BudgetStanding> {
-  const chain = await chainOf(prisma, itemId);
+  const chain = await workItemChain(prisma, itemId);
   const rows = await prisma.workItem.findMany({
     where: { id: { in: chain } },
     select: {

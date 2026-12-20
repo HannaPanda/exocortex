@@ -317,6 +317,8 @@ export const workItemCreateTool: AnyToolDefinition = defineTool({
     'das seines Elternauftrags). resultFields legt fest, welche Felder das Ergebnis strukturiert ' +
     'liefern muss ([{name, type: string|number|boolean|enum, values, required, description}]); ' +
     'abgeben lässt sich der Auftrag dann erst mit allen Pflichtfeldern. ' +
+    'Legt die eingebaute KI in einem Auftragslauf einen Auftrag an, wird er ohne parentId ein ' +
+    'Teilauftrag ihres eigenen Auftrags und läuft höchstens unter ihrem eigenen Profil. ' +
     `Du selbst wirst als Auftraggeber eingetragen. ${ASSIGNEE_HELP}`,
   inputSchema: z.object({ workspaceId: idSchema }).extend(createWorkItemRequestSchema.shape),
   surfaces: ['mcp', 'ai'],
@@ -349,6 +351,9 @@ export const workItemUpdateTool: AnyToolDefinition = defineTool({
     'abgelehnt). Außerdem title, goal, priority, ' +
     'assignee, contextDocumentIds, budgetMicroUsd, dueAt, parentId, agentProfileId (null nimmt ' +
     'das Standardprofil). Ein Profil wählen darf nur ein Mensch oder ein schreibender Token. ' +
+    'Die eingebaute KI trägt nur Fortschritt ein (status, statusReason, result, ' +
+    'resultDocumentIds, structuredResult, met der Kriterien) und nur an ihrem eigenen Auftrag ' +
+    'und dessen Teilaufträgen. ' +
     `${STATUS_HELP} ${ASSIGNEE_HELP}`,
   inputSchema: z.object({ workItemId: idSchema }).extend(updateWorkItemRequestSchema.shape),
   surfaces: ['mcp', 'ai'],
@@ -402,7 +407,8 @@ export const workItemStartRunTool: AnyToolDefinition = defineTool({
     'wenn der Auftrag abgeschlossen oder sein Budget verbraucht ist. Gibt es einen festgehaltenen ' +
     'Arbeitsstand, setzt der Lauf dort an (fromCheckpoint: "latest" ist Standard, "none" beginnt ' +
     'beim Ziel, eine Checkpoint-id nimmt einen älteren); modelSlug wählt ein anderes Modell. Den ' +
-    'Stand des Laufs liest exo_ai_run_get mit der zurückgegebenen id.',
+    'Stand des Laufs liest exo_ai_run_get mit der zurückgegebenen id. Die eingebaute KI startet ' +
+    'Läufe nur an Teilaufträgen, die sie selbst abgegeben hat.',
   inputSchema: z.object({ workItemId: idSchema }).extend(startWorkItemRunRequestSchema.shape),
   surfaces: ['mcp', 'ai'],
   domain: 'workItems',

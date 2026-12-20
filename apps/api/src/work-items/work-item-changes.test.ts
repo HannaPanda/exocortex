@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { closedAtFor, type ExistingWorkItem, planWorkItemUpdate } from './work-item-changes';
+import {
+  closedAtFor,
+  type ExistingWorkItem,
+  planWorkItemUpdate,
+  termsARunMayNotChange,
+} from './work-item-changes';
 import { buildWorkItemPrompt } from './work-item-prompt';
 
 const now = new Date('2026-09-26T10:00:00Z');
@@ -107,5 +112,84 @@ describe('buildWorkItemPrompt', () => {
     expect(prompt).toContain('Notizen (id: page-1234567)');
     expect(prompt).toContain('exo_work_item_update');
     expect(prompt).not.toContain('Bisheriges Ergebnis');
+  });
+});
+
+describe('termsARunMayNotChange (issue #425)', () => {
+  const criteria = [
+    { text: 'Quellen genannt', met: false },
+    { text: 'Unter 500 Wörtern', met: false },
+  ];
+
+  it('lets a run report: status, reason, result, pages, structured result', () => {
+    expect(
+      termsARunMayNotChange(
+        {
+          status: 'review',
+          statusReason: 'Entwurf steht',
+          result: 'Fertig',
+          resultDocumentIds: [],
+          structuredResult: null,
+        },
+        criteria,
+      ),
+    ).toEqual([]);
+  });
+
+  it('lets a run tick criteria, but not rewrite, add or drop them', () => {
+    expect(
+      termsARunMayNotChange(
+        {
+          acceptanceCriteria: [
+            { text: 'Quellen genannt', met: true },
+            { text: 'Unter 500 Wörtern', met: false },
+          ],
+        },
+        criteria,
+      ),
+    ).toEqual([]);
+    expect(
+      termsARunMayNotChange(
+        { acceptanceCriteria: [{ text: 'Irgendwas', met: true }, criteria[1]!] },
+        criteria,
+      ),
+    ).toEqual(['acceptanceCriteria']);
+    expect(termsARunMayNotChange({ acceptanceCriteria: [] }, criteria)).toEqual([
+      'acceptanceCriteria',
+    ]);
+  });
+
+  it('names every term a run tried to set', () => {
+    expect(
+      termsARunMayNotChange(
+        {
+          status: 'working',
+          budgetMicroUsd: null,
+          parentId: null,
+          assignee: { kind: 'assistant' },
+          priority: 'urgent',
+          goal: 'Etwas anderes',
+          title: 'Neu',
+          writeMode: 'direct',
+          agentProfileId: null,
+          dueAt: null,
+          contextDocumentIds: [],
+        },
+        criteria,
+      ).sort(),
+    ).toEqual(
+      [
+        'agentProfileId',
+        'assignee',
+        'budgetMicroUsd',
+        'contextDocumentIds',
+        'dueAt',
+        'goal',
+        'parentId',
+        'priority',
+        'title',
+        'writeMode',
+      ].sort(),
+    );
   });
 });
