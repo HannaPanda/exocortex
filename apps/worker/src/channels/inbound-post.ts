@@ -27,7 +27,8 @@ import { startTyping } from './typing';
  * has written nothing in it for the link's `newConversationAfterMinutes`
  * (two hours unless they chose otherwise, `0` never), the next message
  * starts a new one, and the answer says so in one line. A conversation the
- * person carried on in the browser has had no pause.
+ * person carried on in the browser, or whose run ended only a moment ago,
+ * has had no pause.
  */
 
 /** The longest message a conversation takes (`postConversationMessageRequestSchema`). */
@@ -62,29 +63,58 @@ async function usableConversation(
   context: InboundContext,
   binding: ChannelBinding,
   workspaceId: string,
-): Promise<{ id: string; lastMessageAt: Date } | null> {
+): Promise<{ id: string; lastActivityAt: Date } | null> {
   if (binding.conversationId === null) return null;
-  return context.prisma.aiConversation.findFirst({
+  const conversation = await context.prisma.aiConversation.findFirst({
     where: {
       id: binding.conversationId,
       createdById: binding.userId,
       workspaceId,
       archivedAt: null,
     },
-    select: { id: true, lastMessageAt: true },
+    select: {
+      id: true,
+      lastMessageAt: true,
+      runs: {
+        orderBy: { createdAt: 'desc' },
+        take: 1,
+        select: { finishedAt: true, cancelledAt: true },
+      },
+    },
   });
+  if (conversation === null) return null;
+  return { id: conversation.id, lastActivityAt: lastActivityOf(conversation) };
+}
+
+/**
+ * When a conversation last moved (issue #426): its newest message, or the end
+ * of its newest run when that came later. Only a completed run moves
+ * `lastMessageAt`; a run that failed, timed out or was cancelled ends without
+ * a message, and a person who kept writing while it worked has had no pause.
+ */
+export function lastActivityOf(conversation: {
+  lastMessageAt: Date;
+  runs?: readonly { finishedAt: Date | null; cancelledAt: Date | null }[];
+}): Date {
+  let latest = conversation.lastMessageAt;
+  for (const run of conversation.runs ?? []) {
+    for (const at of [run.finishedAt, run.cancelledAt]) {
+      if (at !== null && at > latest) latest = at;
+    }
+  }
+  return latest;
 }
 
 /**
  * Whether the messages to post come after the link's pause (issue #426),
- * measured from the conversation's newest message to when the earliest of
+ * measured from the conversation's last activity to when the earliest of
  * them was received, so a worker that was busy or down does not make a pause
  * out of its own delay. Returns the pause in minutes, or null when there was
  * none.
  */
 export function pauseBefore(
   binding: Pick<ChannelBinding, 'newConversationAfterMinutes'>,
-  conversation: { lastMessageAt: Date },
+  conversation: { lastActivityAt: Date },
   rows: readonly Pick<UpdateRow, 'receivedAt'>[],
 ): number | null {
   const first = rows.reduce<Date | null>(
@@ -94,7 +124,7 @@ export function pauseBefore(
   if (first === null) return null;
   const past = isPastChannelPause({
     afterMinutes: binding.newConversationAfterMinutes,
-    lastMessageAt: conversation.lastMessageAt,
+    lastMessageAt: conversation.lastActivityAt,
     receivedAt: first,
   });
   return past ? binding.newConversationAfterMinutes : null;
@@ -219,7 +249,11 @@ async function hand(
       userId: binding.userId,
       processedAt: context.now(),
       // What the run's answer reads to say that a new conversation began.
-      startedAfterPauseMinutes: input.afterPauseMinutes,
+      // Written only when it began here: a message that went back to
+      // waiting after a refused post keeps the mark of its first try.
+      ...(input.afterPauseMinutes === null
+        ? {}
+        : { startedAfterPauseMinutes: input.afterPauseMinutes }),
     },
   });
   try {

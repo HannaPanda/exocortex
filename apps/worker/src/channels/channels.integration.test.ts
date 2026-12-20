@@ -190,6 +190,34 @@ describe('telegram channel in the database', () => {
       },
     );
 
+    // A run that failed a moment ago is activity, though it left no message.
+    await prisma.aiConversation.update({
+      where: { id: previous.id },
+      data: { lastMessageAt: new Date(Date.now() - 3 * HOUR) },
+    });
+    await prisma.aiRun.create({
+      data: {
+        workspaceId,
+        createdById: userId,
+        conversationId: previous.id,
+        status: 'FAILED',
+        provider: 'mock',
+        model: 'mock',
+        messages: [],
+        finishedAt: new Date(),
+      },
+    });
+    await prisma.channelBinding.update({
+      where: { id: binding.id },
+      data: { conversationId: previous.id },
+    });
+    const retry = await inbound(13, 'Versuch es noch einmal');
+    await process({ payload: { correlationId: 'c', kind: 'update', updateRowId: retry.id } });
+    expect(posts.at(-1)).toBe(`/api/ai/conversations/${previous.id}/messages`);
+    expect(await prisma.channelInboundUpdate.findUnique({ where: { id: retry.id } })).toMatchObject(
+      { status: 'DONE', startedAfterPauseMinutes: null },
+    );
+
     // 0 never starts one by itself; the table refuses anything past a week.
     await prisma.channelBinding.update({
       where: { id: binding.id },

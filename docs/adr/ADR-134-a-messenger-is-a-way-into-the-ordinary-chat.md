@@ -79,8 +79,10 @@ public address anybody can post to.
    Addendum (issue #426): a conversation also ends by itself after a pause
    the person chooses on their link (`channel_binding.newConversationAfterMinutes`,
    two hours by default, `0` never, at most a week by a check constraint).
-   The pause is measured from the conversation's `lastMessageAt`, so a
-   conversation carried on in the browser has had none, to when the earliest
+   The pause is measured from the conversation's `lastMessageAt`, or the
+   end of its newest run when that came later (a run that fails or is
+   cancelled leaves no message), so a conversation carried on in the browser
+   or a retry after a failed run has had none, to when the earliest
    message to post was received, so a worker that was down does not make a
    pause out of its own delay; reaching the limit exactly counts as past it.
    A run that is still open holds the message as before instead. The

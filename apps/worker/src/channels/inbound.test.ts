@@ -109,6 +109,8 @@ function world(
   let clock = new Date();
   /** When the conversation the link continues last saw a message (issue #426). */
   let conversationLastMessageAt = clock;
+  /** When the conversation's newest run ended without a message, if it did. */
+  let lastRunFinishedAt: Date | null = null;
   const uploads: Upload[] = [];
   const downloads: string[] = [];
   const updates: Row[] = [];
@@ -319,7 +321,14 @@ function world(
     aiConversation: {
       findFirst: vi.fn(async ({ where }: { where: { id: string } }) =>
         options.conversationExists === true
-          ? { id: where.id, lastMessageAt: conversationLastMessageAt }
+          ? {
+              id: where.id,
+              lastMessageAt: conversationLastMessageAt,
+              runs:
+                lastRunFinishedAt === null
+                  ? []
+                  : [{ finishedAt: lastRunFinishedAt, cancelledAt: null }],
+            }
           : null,
       ),
     },
@@ -483,10 +492,14 @@ function world(
     lastMessageAgo(ms: number) {
       conversationLastMessageAt = new Date(clock.getTime() - ms);
     },
+    /** The conversation's newest run ended this long before the clock, with no message. */
+    lastRunEndedAgo(ms: number) {
+      lastRunFinishedAt = new Date(clock.getTime() - ms);
+    },
     setOpenRun(value: boolean) {
       openRun = value;
     },
-    failPostWith(error: ExocortexApiError) {
+    failPostWith(error: ExocortexApiError | null) {
       failPost = error;
     },
   };
@@ -827,6 +840,38 @@ describe('channel inbound: a new conversation after a pause (issue #426)', () =>
     await w.handle(row);
     expect(created(w)).toHaveLength(1);
     expect(row.startedAfterPauseMinutes).toBeNull();
+  });
+
+  it('counts a run that ended without a message as activity, so a retry stays in its conversation', async () => {
+    const { w } = continuing(30);
+    // The person asked an hour ago; the run worked until a minute ago and failed.
+    w.lastMessageAgo(HOUR);
+    w.lastRunEndedAgo(60 * 1000);
+    const row = w.receive({ text: 'Versuch es noch einmal' });
+    await w.handle(row);
+    expect(created(w)).toEqual([]);
+    expect(posted(w)[0]?.path).toBe('/api/ai/conversations/conv_previous/messages');
+    expect(row.startedAfterPauseMinutes).toBeNull();
+  });
+
+  it('keeps the mark of a first try when the post was refused and the message waits again', async () => {
+    const { w, binding } = continuing();
+    w.lastMessageAgo(3 * HOUR);
+    w.failPostWith(new ExocortexApiError('ai_conversation_locked', 'locked', 409, null));
+    const row = w.receive({ text: 'Neues Thema' });
+    await w.handle(row);
+    expect(row).toMatchObject({ status: 'WAITING', startedAfterPauseMinutes: 120 });
+    expect(binding.conversationId).toBe('conv_00000001');
+
+    // The browser's run in the new conversation is over; the drain posts it.
+    w.failPostWith(null);
+    w.lastMessageAgo(60 * 1000);
+    await w.drain(binding.id);
+    expect(row).toMatchObject({
+      status: 'DONE',
+      conversationId: 'conv_00000001',
+      startedAfterPauseMinutes: 120,
+    });
   });
 
   it('holds a message behind an open run however long the pause, and starts nothing new', async () => {
