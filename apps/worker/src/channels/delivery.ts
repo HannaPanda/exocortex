@@ -19,6 +19,7 @@ import {
 } from './telegram-api';
 import {
   escapeTelegramHtml,
+  italicTelegramHtml,
   markdownToTelegramHtml,
   telegramHtmlToPlainText,
 } from './telegram-html';
@@ -114,7 +115,7 @@ async function runAnswer(
   const overflow = escapeTelegramHtml(t('telegram.overflow', { url }));
   const blocks: string[] = [];
   const pause = await pauseLine(prisma, delivery.runId, t);
-  if (pause !== null) blocks.push(`<i>${escapeTelegramHtml(pause)}</i>`);
+  if (pause !== null) blocks.push(italicTelegramHtml(pause));
   if (delivery.kind === 'run_failed' || run.status === 'FAILED' || run.status === 'TIMED_OUT') {
     blocks.push(
       escapeTelegramHtml(

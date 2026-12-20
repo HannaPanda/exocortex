@@ -21,6 +21,11 @@ export function escapeTelegramHtml(text: string): string {
   return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
+/** The bot's own sentence as one italic line, escaped: a remark beside an answer, not part of it. */
+export function italicTelegramHtml(text: string): string {
+  return `<i>${escapeTelegramHtml(text)}</i>`;
+}
+
 function escapeAttribute(text: string): string {
   return escapeTelegramHtml(text).replace(/"/g, '&quot;');
 }

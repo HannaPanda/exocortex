@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   escapeTelegramHtml,
+  italicTelegramHtml,
   markdownToTelegramHtml,
   splitTelegramHtml,
   telegramHtmlToPlainText,
@@ -201,5 +202,12 @@ describe('telegramHtmlToPlainText', () => {
     expect(
       telegramHtmlToPlainText('<b>a &amp; b</b> <a href="https://x.org/?a=1&amp;b=2">hier</a>'),
     ).toBe('a & b hier (https://x.org/?a=1&b=2)');
+  });
+});
+
+describe('italicTelegramHtml', () => {
+  it('wraps the bot’s own line in one italic tag and escapes what is inside', () => {
+    expect(italicTelegramHtml('Neu <b>& alt</b>')).toBe('<i>Neu &lt;b&gt;&amp; alt&lt;/b&gt;</i>');
+    expect(wellFormed(italicTelegramHtml('a < b & c'))).toBe(true);
   });
 });
