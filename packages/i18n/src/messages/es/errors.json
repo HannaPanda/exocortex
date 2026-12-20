@@ -202,7 +202,8 @@
     "channel_approval_buttons_browser_only": "Las aprobaciones mediante botones en Telegram solo puedes activarlas o desactivarlas tú, con la sesión iniciada en el navegador, nunca con un token o a través de un agente.",
     "transcription_from_run": "Los mensajes de voz solo los envía una persona, nunca la IA integrada.",
     "transcription_consent_browser_only": "Solo puedes dar tu consentimiento para los mensajes de voz en persona, con la sesión iniciada en el navegador, nunca mediante un token o a través de un agente.",
-    "transcription_terms_changed": "El destino del audio ha cambiado mientras tanto. Léelo de nuevo y da tu consentimiento."
+    "transcription_terms_changed": "El destino del audio ha cambiado mientras tanto. Léelo de nuevo y da tu consentimiento.",
+    "run_person_only": "Esto lo decide una persona: en el navegador o con tu propio token a través de MCP. La IA integrada no comparte páginas, no invita a nadie, no modifica automatizaciones, límites ni cuentas, y no elimina tareas."
   },
   "boundary": {
     "pageTitle": "No se ha podido cargar esta página",

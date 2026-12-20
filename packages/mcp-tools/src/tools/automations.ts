@@ -252,7 +252,7 @@ export const automationCreateTool: AnyToolDefinition = defineTool({
     'OWNER-Rolle im Arbeitsbereich und einen Token mit admin-Rechten. Das Signiergeheimnis eines ' +
     'Webhooks steht genau einmal in dieser Antwort und lässt sich später nicht mehr auslesen.',
   inputSchema: ruleBodySchema.extend({ workspaceId: idSchema }),
-  surfaces: ['mcp', 'ai'],
+  surfaces: ['mcp'],
   domain: 'automations',
   mutating: true,
   target: (input) => `workspace:${input.workspaceId}`,
@@ -281,7 +281,7 @@ export const automationUpdateTool: AnyToolDefinition = defineTool({
     'keine Webhook-Regel machen: dafür eine neue Regel anlegen, damit das Signiergeheimnis einmal ' +
     'übergeben werden kann.',
   inputSchema: ruleBodySchema.partial().extend({ ruleId: idSchema }),
-  surfaces: ['mcp', 'ai'],
+  surfaces: ['mcp'],
   domain: 'automations',
   mutating: true,
   target: (input) => `automation:${input.ruleId}`,
@@ -303,7 +303,7 @@ export const automationDeleteTool: AnyToolDefinition = defineTool({
     'Löscht eine Automationsregel samt ihrem Lauf-Protokoll. Zum vorübergehenden Abschalten ist ' +
     'exo_automation_update mit enabled: false der richtige Weg.',
   inputSchema: z.object({ ruleId: idSchema }),
-  surfaces: ['mcp', 'ai'],
+  surfaces: ['mcp'],
   domain: 'automations',
   mutating: true,
   destructive: true,
@@ -377,7 +377,7 @@ export const automationTriggerTool: AnyToolDefinition = defineTool({
       ),
     trigger: automationTriggerSchema.default('DOCUMENT_UPDATED'),
   }),
-  surfaces: ['mcp', 'ai'],
+  surfaces: ['mcp'],
   domain: 'automations',
   mutating: true,
   // It really does act: a webhook fires, or a model is paid and a comment is

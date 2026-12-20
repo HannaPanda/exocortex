@@ -4,9 +4,11 @@ import { type AnyToolDefinition } from '@exocortex/mcp-tools';
 /**
  * A tool kept off the built-in AI's surface is a person's (ADR-070, ADR-088,
  * ADR-093, ADR-109, ADR-134, ADR-060 addendum): deciding a proposal,
- * deleting for good, handing in a password, changing a messenger link.
- * Leaving it out of the offer is an efficiency (ADR-060); this is the
- * authorization, because a model can name a tool it was never offered.
+ * deleting for good, handing in a password, changing a messenger link,
+ * and since issue #425 an owner's or admin's say over access, accounts,
+ * limits, standing automations and deleting delegated work. Leaving it out
+ * of the offer is an efficiency (ADR-060); this is the authorization,
+ * because a model can name a tool it was never offered.
  * The refusal for such a tool, logged; the caller asks the surface first.
  */
 export function personOnlyRefusal(

@@ -126,3 +126,43 @@ A feature is not finished when its screen works. It is finished when:
   surfaces. Those are tiny catalogues shaped for one foreign client each — a
   deep-research connector wants exactly `search` and `fetch` and works badly
   when handed eighty tools — so a tool living only there is the point.
+
+## Addendum (2026-12-20, issue #425): an owner's say stays with the owner
+
+Parity is about capabilities, and a run of the built-in AI is not the person
+who started it. ADR-030 fences text from outside the deployment; text written
+inside it, by another member, a share editor or an external agent, is read as
+it stands. So an owner's or admin's say over access, accounts, limits and
+standing automations is not a run's to use, whoever started the run. The
+tools that carry it are off the `ai` surface, each with its reason in
+`SURFACE_EXEMPT`:
+
+- who may reach what: `exo_share_create`, `exo_share_update`,
+  `exo_share_revoke`, `exo_invitation_create`, `exo_invitation_resend`,
+  `exo_invitation_revoke`;
+- accounts: `exo_user_set_disabled`, `exo_account_deletion_cancel` (taking a
+  deletion back unlocks the account);
+- the deployment's limits: `exo_storage_limit_set`, `exo_tool_routing_set`;
+- standing automations (ADR-024): `exo_automation_create`,
+  `exo_automation_update`, `exo_automation_delete`, `exo_automation_trigger`;
+- deleting delegated work with its record (ADR-066, ADR-072):
+  `exo_work_item_delete`. A run cancels work through `exo_work_item_update`
+  instead, which keeps the history.
+
+Reading all of it stays on both surfaces, so a run can still say who has
+access, what a rule does or where a limit stands, and tell the person what
+to do. An owner does it at the browser or with their own token over MCP.
+
+The worker refuses such a tool when a run names it (`person_only`, ADR-060
+addendum), and the API holds the same line for every service token in
+`TokenScopeGuard`: `serviceTokenMayRequest` in `packages/auth` refuses a
+write of the admin class and the person's routes beside it (shares,
+invitations, accepting one, deleting a work item, deciding a proposal) with
+`run_person_only`, in every write mode. A person's own token is held by its
+scope as before.
+
+Kept on both surfaces on purpose, because they change no access and no
+deployment setting: renaming and ordering workspaces, a person's own
+connections, devices and notification choices, a page's rule flag (an
+ordinary page write any editor makes; a granted run is held by ADR-121's
+addendum), templates and AI columns.

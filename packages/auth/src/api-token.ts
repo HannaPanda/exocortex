@@ -240,6 +240,48 @@ const STANDING_DECISIONS: readonly RegExp[] = [
 /** Safe methods in the HTTP sense: they do not change server state. */
 const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
 
+/**
+ * Writes that are not of the admin class and still a person's (issue #425):
+ * who may reach a page or a workspace (a share, an invitation, accepting
+ * one), deleting delegated work with the record of it (ADR-066), and
+ * deciding a proposal (ADR-070). A service token never makes them; a
+ * person's own token is held by its scope as before.
+ */
+const PERSON_ONLY_ROUTES: readonly [string, RegExp][] = [
+  ['POST', /^\/api\/documents\/[^/]+\/shares$/u],
+  ['PATCH', /^\/api\/shares\/[^/]+$/u],
+  ['DELETE', /^\/api\/shares\/[^/]+$/u],
+  ['POST', /^\/api\/workspaces\/[^/]+\/invitations$/u],
+  ['POST', /^\/api\/workspaces\/[^/]+\/invitations\/[^/]+\/resend$/u],
+  ['DELETE', /^\/api\/workspaces\/[^/]+\/invitations\/[^/]+$/u],
+  ['POST', /^\/api\/invitations\/accept$/u],
+  ['DELETE', /^\/api\/work-items\/[^/]+$/u],
+  ['POST', /^\/api\/changesets\/[^/]+\/(?:apply|reject)$/u],
+];
+
+/**
+ * Whether the worker's service token may make this request at all (issue
+ * #425), whatever its write mode. A service token acts inside the
+ * deployment for a run of the built-in AI or a job, and such a run reads
+ * text other members wrote, which ADR-030 does not fence. So it never makes
+ * a write of the admin class (the deployment, the credentials, the standing
+ * decisions) and never one of `PERSON_ONLY_ROUTES`: an owner's run would
+ * otherwise hold an owner's rights over access and limits, one paragraph
+ * away from using them. Reading stays open, the admin reports included.
+ * The tools behind these routes are off the built-in AI's surface too; this
+ * is the server's half of the same decision.
+ */
+export function serviceTokenMayRequest(
+  method: string,
+  path: string,
+  declared: DeclaredRequestClass = {},
+): boolean {
+  const verb = method.toUpperCase();
+  if (SAFE_METHODS.has(verb)) return true;
+  if (requestClassFor(verb, path, declared) === 'admin') return false;
+  return !matches(PERSON_ONLY_ROUTES, verb, path);
+}
+
 /** The scopes that stand in a line, each implying every one below it. */
 type RankedScope = Exclude<ApiTokenScope, 'notify'>;
 

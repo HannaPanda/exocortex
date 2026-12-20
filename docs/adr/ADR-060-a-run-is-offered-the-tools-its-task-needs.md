@@ -102,3 +102,12 @@ not: the worker's tool runner refuses a catalogue tool whose `surfaces` lack
 `ai` before anything is sent, with `person_only`, the word the compact MCP
 surface already uses for the same tools. The offer stays an efficiency; the
 surface is an authorization, beside the service token and `decideMutation`.
+
+## Addendum (2026-12-20, issue #425): an owner's tools are a person's too
+
+The tools an owner or admin holds over access, accounts, limits, standing
+automations and deleting work items left the `ai` surface (ADR-025
+addendum), so a run that names one gets `person_only` from the same check,
+before anything is sent. The API refuses the routes behind them to every
+service token as well (`run_person_only`), so neither half rests on the
+other.

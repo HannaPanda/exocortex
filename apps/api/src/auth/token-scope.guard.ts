@@ -14,6 +14,7 @@ import {
   isAutonomousResearchRoute,
   requestClassFor,
   requiredScopeForRequest,
+  serviceTokenMayRequest,
   tokenMayRequest,
   writeModeAllows,
 } from '@exocortex/auth';
@@ -42,10 +43,11 @@ import { type AuthenticatedRequest } from './session.guard';
  * admin API, and a token scoped to `admin` grants nothing to a user who is not
  * one.
  *
- * Cookie sessions and the worker's service tokens pass through untouched. A
- * human at a browser already is the account, and a service token is minted per
- * AI run from a session that was itself authorized -- except when that run is
- * held to a write mode (issue #141), which its token carries and this enforces.
+ * Cookie sessions pass through untouched: a human at a browser already is
+ * the account. A service token is minted per AI run or job from a session
+ * that was itself authorized, so it is held only where that is not enough:
+ * it never makes a person's request (issue #425, `serviceTokenMayRequest`),
+ * and a run held to a write mode (issue #141) is held to it here.
  */
 @Injectable()
 export class TokenScopeGuard implements CanActivate {
@@ -64,6 +66,18 @@ export class TokenScopeGuard implements CanActivate {
 
     const request = context.switchToHttp().getRequest<AuthenticatedRequest>();
     const declared = this.declaredOf(context);
+    // A person's requests (issue #425): the admin class and the writes that
+    // change who may reach what or decide for a person are never made with
+    // a service token, in any write mode.
+    if (
+      request.exocortexCredential === 'service_token' &&
+      !serviceTokenMayRequest(request.method, routedPathOf(request), declared)
+    ) {
+      throw new AppError(
+        'run_person_only',
+        'A run of the built-in AI or a job may not make this request; a person does',
+      );
+    }
     // A run of the built-in AI held to a write mode (issue #141): the mode is
     // signed into its service token, so the refusal happens here, on the
     // server, whatever the tool loop decided.

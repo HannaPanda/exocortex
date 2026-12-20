@@ -235,6 +235,40 @@ describe('the proposal mode (issue #141, ADR-070)', () => {
   });
 });
 
+describe("a person's requests (issue #425)", () => {
+  it('refuses them to a service token in every write mode, and leaves the rest alone', async () => {
+    const mint = (writeMode?: 'read_only' | 'propose') =>
+      issueServiceToken({
+        secret: env.SERVICE_TOKEN_SECRET!,
+        userId,
+        purpose: 'ai-tools',
+        ttlSeconds: 60,
+        runId: 'run-1',
+        ...(writeMode === undefined ? {} : { writeMode }),
+      }).token;
+    const refused = { code: 'run_person_only' };
+    for (const token of [mint(), mint('propose'), mint('read_only')]) {
+      for (const [method, path] of [
+        ['POST', '/api/documents/d1/shares'],
+        ['PATCH', '/api/admin/users/u1/status'],
+        ['POST', '/api/workspaces/ws1/automations'],
+        ['DELETE', '/api/work-items/w1'],
+        ['POST', '/api/changesets/c1/apply'],
+      ] as const) {
+        await expect(callWith(token, method, path), `${method} ${path}`).rejects.toMatchObject(
+          refused,
+        );
+      }
+    }
+    // Reading stays with the write mode: a direct run reads the admin reports.
+    await expect(callWith(mint(), 'GET', '/api/admin/users')).resolves.toBe(true);
+    await expect(callWith(mint(), 'POST', '/api/documents/d1/content')).resolves.toBe(true);
+    // A person's own writing token still reaches them; its scope decides.
+    const writing = await tokenWithScopes(['write']);
+    await expect(callWith(writing, 'POST', '/api/documents/d1/shares')).resolves.toBe(true);
+  });
+});
+
 describe('scoped autonomy (issue #208, ADR-118)', () => {
   it('lets a proposing run write the text of a granted page, and nothing else', async () => {
     const suffix = Date.now().toString(36);
@@ -288,11 +322,14 @@ describe('scoped autonomy (issue #208, ADR-118)', () => {
         ['PATCH', `/api/documents/${granted}`],
         ['DELETE', `/api/documents/${granted}`],
         ['POST', `/api/documents/${granted}/content/extract-section`],
-        ['PUT', `/api/work-items/${work.id}/autonomy`],
         ['PATCH', `/api/workspaces/${workspace.id}/settings`],
       ] as const) {
         await expect(callWith(token(run.id), method, path)).rejects.toMatchObject(refused);
       }
+      // Granting autonomy is a standing decision, which no service token makes.
+      await expect(
+        callWith(token(run.id), 'PUT', `/api/work-items/${work.id}/autonomy`),
+      ).rejects.toMatchObject({ code: 'run_person_only' });
       // Research is open to the scoped run, as it is to a direct one.
       await expect(
         callWith(token(run.id), 'POST', `/api/workspaces/${workspace.id}/research/fetch`),

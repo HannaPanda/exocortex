@@ -28,7 +28,7 @@ outlives the runs that attempt it.
 | `POST /api/work-items/:id/notes`           | a note in the history                                                                                                                                           |
 | `PUT /api/work-items/:id/autonomy`         | grant pages the runs may write by themselves (`pageIds`, empty is Strict); a person at the browser only (issue #208, ADR-118)                                   |
 | `POST /api/work-items/:id/runs`            | an attempt by the built-in AI in a conversation of its own                                                                                                      |
-| `DELETE /api/work-items/:id`               | for good; requester or workspace admin                                                                                                                          |
+| `DELETE /api/work-items/:id`               | for good; requester or workspace admin; never a run of the built-in AI (`run_person_only`, issue #425), which cancels instead                                   |
 | `GET /api/work-items/:id/checkpoints`      | the recorded working states, newest first (`limit`, default 20)                                                                                                 |
 | `POST /api/work-items/:id/checkpoints`     | record where the work stands; fields left out carry the previous state forward                                                                                  |
 | `POST /api/work-items/:id/delegate`        | hand a part on as a child; starts it when the built-in AI holds it (issue #144)                                                                                 |
@@ -71,6 +71,12 @@ outlives the runs that attempt it.
   of it (`eval_replay_refused`). A new write route on work items passes
   `fromRun` from its controller and asks the module; an internal call never
   passes it, so follow-up work is not held to a run it runs inside.
+- **A run never deletes work** (issue #425, ADR-025 addendum). Deleting
+  takes the history with it and detaches the children from the parent's
+  budget and subtree, so `exo_work_item_delete` is off the built-in AI's
+  surface and `TokenScopeGuard` refuses the route to every service token
+  (`run_person_only`). A run that wants work gone sets `cancelled` on its own
+  item or a part below it, which keeps the record.
 - **An answer can carry a paused run on** (issue #140, ADR-068). The one
   other place the status moves by itself is `WorkItemResumeService`, which
   makes exactly the move `startRun` makes (`queued` to `working`) when it

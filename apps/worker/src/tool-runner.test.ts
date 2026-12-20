@@ -124,6 +124,23 @@ describe('the tool runner as a trust boundary', () => {
       'exo_chat_compact',
       'exo_attachment_download_url',
       'search',
+      // An owner's or admin's tools (issue #425): who may reach what, the
+      // deployment's limits and the standing automations are a person's.
+      'exo_share_create',
+      'exo_share_update',
+      'exo_share_revoke',
+      'exo_invitation_create',
+      'exo_invitation_resend',
+      'exo_invitation_revoke',
+      'exo_user_set_disabled',
+      'exo_account_deletion_cancel',
+      'exo_storage_limit_set',
+      'exo_automation_create',
+      'exo_automation_update',
+      'exo_automation_delete',
+      'exo_automation_trigger',
+      'exo_tool_routing_set',
+      'exo_work_item_delete',
     ]) {
       expect(runner.definitions.map((definition) => definition.name)).not.toContain(name);
       const result = await runner.run({

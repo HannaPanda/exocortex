@@ -60,7 +60,7 @@ const toolRoutingSetTool = defineTool({
   inputSchema: z.object({
     enabled: z.boolean().describe('true: Jev wählt; false: nur Schlüsselwörter'),
   }),
-  surfaces: ['mcp', 'ai'],
+  surfaces: ['mcp'],
   domain: 'admin',
   mutating: true,
   target: () => 'setting:ai.semanticToolRouting',

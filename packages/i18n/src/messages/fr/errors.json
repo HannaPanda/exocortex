@@ -202,7 +202,8 @@
     "channel_approval_buttons_browser_only": "Tu ne peux activer ou désactiver les approbations par bouton dans Telegram que toi-même, connecté dans le navigateur, jamais avec un jeton ou via un agent.",
     "transcription_from_run": "Les messages vocaux ne peuvent être envoyés que par une personne, jamais par l’IA intégrée.",
     "transcription_consent_browser_only": "Tu ne peux consentir aux messages vocaux que toi-même, connecté dans le navigateur, jamais avec un jeton ou via un agent.",
-    "transcription_terms_changed": "La destination du flux audio a changé entre-temps. Merci de relire les conditions puis de donner ton consentement."
+    "transcription_terms_changed": "La destination du flux audio a changé entre-temps. Merci de relire les conditions puis de donner ton consentement.",
+    "run_person_only": "C’est un être humain qui décide : dans le navigateur ou avec son propre jeton via MCP. L’IA intégrée ne partage aucune page, n’invite personne, ne modifie ni les automatisations, ni les limites, ni les comptes, et ne supprime aucune tâche."
   },
   "boundary": {
     "pageTitle": "Impossible de charger cette page",

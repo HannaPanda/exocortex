@@ -143,7 +143,7 @@ export const accountDeletionCancelTool: AnyToolDefinition = defineTool({
     'fehlgeschlagen vor dem ersten Löschschritt). Das Konto wird wieder angeschaltet, ' +
     'Sitzungen und Tokens bleiben aber beendet. Braucht globale Administratorrechte.',
   inputSchema: z.object({ deletionId: idSchema }),
-  surfaces: ['mcp', 'ai'],
+  surfaces: ['mcp'],
   domain: 'admin',
   mutating: true,
   target: (input) => `account-deletion:${input.deletionId}`,

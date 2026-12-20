@@ -113,7 +113,7 @@ const storageLimitSetTool = defineTool({
       .nullable()
       .describe('Grenze in GiB (1 GiB = 1024³ Byte, Bruchteile erlaubt); null: keine Grenze'),
   }),
-  surfaces: ['mcp', 'ai'],
+  surfaces: ['mcp'],
   domain: 'admin',
   mutating: true,
   target: (input) =>

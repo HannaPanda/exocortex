@@ -26,7 +26,9 @@ signing secret is stored the same way a workspace's provider key is (ADR-023).
 ## Writing a rule
 
 `/arbeitsbereich/<workspaceId>/automationen`, or the catalogue's
-`exo_automation_create`. Three decisions:
+`exo_automation_create` over MCP. A run of the built-in AI reads rules and
+their run log but writes, deletes and triggers none (issue #425, ADR-025
+addendum). Three decisions:
 
 1. **Scope.** The whole workspace, one page and everything under it
    (`SUBTREE`, the root page included), or one database and its rows

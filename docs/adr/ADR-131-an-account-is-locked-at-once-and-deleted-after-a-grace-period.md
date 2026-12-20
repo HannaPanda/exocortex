@@ -91,8 +91,10 @@ stolen session could do in one click.
    deleted. `audit_log` itself needs a workspace, which is why the receipt is
    a row of its own rather than an audit entry.
 8. **Three clients, with two exceptions.** `exo_account_deletion_preview`
-   (own account or, for an admin, any), `exo_account_deletion_list` and
-   `exo_account_deletion_cancel` are on both agent surfaces.
+   (own account or, for an admin, any) and `exo_account_deletion_list` are
+   on both agent surfaces; `exo_account_deletion_cancel` was too until issue
+   #425 took it to MCP only, because taking a deletion back unlocks the
+   account (ADR-025 addendum).
    `exo_user_delete` now asks for a deletion and is MCP only
    (`SURFACE_EXEMPT`): an admin's own client may, a run may not. The person's
    own request is in `EXEMPT` of the catalogue gate: it is the browser's.

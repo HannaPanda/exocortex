@@ -202,7 +202,8 @@
     "channel_approval_buttons_browser_only": "Goedkeuringen via een knop in Telegram schakel je alleen zelf in of uit, ingelogd in de browser, nooit met een token of via een agent.",
     "transcription_from_run": "Spraakberichten worden alleen door een persoon verzonden, nooit door de ingebouwde AI.",
     "transcription_consent_browser_only": "Toestemming voor spraakberichten geef je alleen zelf, ingelogd in de browser, nooit met een token of via een agent.",
-    "transcription_terms_changed": "Inmiddels is veranderd waar de audio naartoe gaat. Lees het alsjeblieft nog eens door en geef dan toestemming."
+    "transcription_terms_changed": "Inmiddels is veranderd waar de audio naartoe gaat. Lees het alsjeblieft nog eens door en geef dan toestemming.",
+    "run_person_only": "Dit beslist een mens: in de browser of met je eigen token via MCP. De ingebouwde AI deelt geen pagina’s, nodigt niemand uit, wijzigt geen automatiseringen, limieten of accounts en verwijdert geen opdrachten."
   },
   "boundary": {
     "pageTitle": "Deze pagina kon niet worden geladen",

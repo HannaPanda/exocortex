@@ -221,7 +221,7 @@ export const shareCreateTool: AnyToolDefinition = defineTool({
     'Seite, SUBTREE alles darunter. Die Adresse steht in der Antwort und ist danach für ' +
     'ADMIN und OWNER über exo_share_list wieder abrufbar.',
   inputSchema: createShareRequestSchema.and(z.object({ documentId: idSchema })),
-  surfaces: ['mcp', 'ai'],
+  surfaces: ['mcp'],
   domain: 'shares',
   mutating: true,
   // Not destructive: nothing that was there is taken away, and the share is
@@ -259,7 +259,7 @@ export const shareUpdateTool: AnyToolDefinition = defineTool({
     'nur READ), scope (PAGE_ONLY oder SUBTREE) und expiresInDays (null hebt die Befristung auf). ' +
     'Wer gerade auf der Seite sitzt, wird neu geprüft.',
   inputSchema: updateShareRequestSchema.extend({ shareId: idSchema }),
-  surfaces: ['mcp', 'ai'],
+  surfaces: ['mcp'],
   domain: 'shares',
   mutating: true,
   target: (input) => `Freigabe ${input.shareId}`,
@@ -281,7 +281,7 @@ export const shareRevokeTool: AnyToolDefinition = defineTool({
     'Widerruft eine Freigabe. Wirkt sofort, auch für offene Verbindungen; ein öffentlicher Link ' +
     'führt danach ins Leere. Was schon gelesen wurde, holt das nicht zurück.',
   inputSchema: z.object({ shareId: idSchema }),
-  surfaces: ['mcp', 'ai'],
+  surfaces: ['mcp'],
   domain: 'shares',
   mutating: true,
   target: (input) => `Freigabe ${input.shareId}`,

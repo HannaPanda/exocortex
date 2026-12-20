@@ -56,6 +56,26 @@ import { fail, info, ok, step } from './lib/gate-log.mjs';
 const MATRIX_PATH = join(repoRoot, 'docs/capability-matrix.md');
 
 /**
+ * The owner's and admin's tools a run of the built-in AI no longer holds
+ * (issue #425). Trust in ADR-030 means "written inside this deployment", so
+ * text another member, a share editor or an external agent wrote is not
+ * fenced; a run started by an owner would otherwise hold the owner's rights
+ * over access, accounts, limits and standing automations one paragraph away
+ * from using them. The API refuses the same routes to every service token
+ * (`serviceTokenMayRequest` in `packages/auth`), and the worker refuses the
+ * tools as `person_only` when a run names one (ADR-060 addendum). Reading
+ * all of it stays on both surfaces.
+ */
+const OWNER_TOOL =
+  "An owner or admin decides this at the browser or with their own token over MCP (issue #425, ADR-025 addendum). A run of the built-in AI reads text other members wrote, which ADR-030 does not fence, so a run started by an owner must not hold the owner's rights";
+const OWNER_TOOL_ACCESS = `${OWNER_TOOL} over who may reach a page or a workspace: a share, a public link or an invitation would hand the workspace to whoever the text named, and withdrawing one would lock somebody out. Listing shares and invitations stays on both surfaces.`;
+const OWNER_TOOL_ACCOUNTS = `${OWNER_TOOL} over accounts: disabling one ends every session of a person, and taking a deletion back gives a locked account its access again. Listing accounts and deletions stays on both surfaces.`;
+const OWNER_TOOL_LIMITS = `${OWNER_TOOL} over the deployment's limits: the storage limit and the switch that decides who chooses a run's tools are an admin's settings, and a run that could set them would set its own conditions. Reading both stays on both surfaces.`;
+const OWNER_TOOL_AUTOMATIONS = `${OWNER_TOOL} over standing automations (ADR-024): a rule keeps acting, mailing and spending long after the run that wrote it, and triggering one acts as its owner. Listing rules and their run log stays on both surfaces.`;
+const WORK_ITEM_DELETE_REASON =
+  "Deleting a work item takes its history with it and cuts its children loose from its budget and its subtree (ADR-066, ADR-072), the record of delegated work that ADR-080 keeps out of a run's reach for workflows. A run of the built-in AI cancels work through `exo_work_item_update`, which keeps the record; deleting is a person's or their own token's, and the API refuses it to every service token (issue #425).";
+
+/**
  * Tools offered to one kind of agent and not the other, each with the reason.
  *
  * Every entry here is the same shape of argument: the built-in AI is not a
@@ -67,7 +87,7 @@ const SURFACE_EXEMPT = [
   {
     tool: 'exo_user_delete',
     reason:
-      "Asks for another account's deletion (issue #150, ADR-131). No run of the built-in AI deletes an account: the API refuses a run's service token on this route, and a model that read one injected sentence must not be one confirmation away from erasing a person's workspaces. An admin's own MCP client may; previewing, listing and taking a deletion back are on both surfaces.",
+      "Asks for another account's deletion (issue #150, ADR-131). No run of the built-in AI deletes an account: the API refuses a run's service token on this route, and a model that read one injected sentence must not be one confirmation away from erasing a person's workspaces. An admin's own MCP client may; previewing and listing are on both surfaces, and taking a deletion back, which gives the account its access again, is a person's like the rest of the owner's tools (issue #425).",
   },
   {
     tool: 'exo_calendar_account_test',
@@ -314,6 +334,21 @@ const SURFACE_EXEMPT = [
     reason:
       "The one operation no snapshot brings back. The built-in AI's loop has no confirmation gate -- it is governed by `ai.mutatingToolsEnabled`, one decision for every write there is -- so this stays with the surfaces that ask twice (`packages/mcp-tools/src/confirm.ts`).",
   },
+  { tool: 'exo_share_create', reason: OWNER_TOOL_ACCESS },
+  { tool: 'exo_share_update', reason: OWNER_TOOL_ACCESS },
+  { tool: 'exo_share_revoke', reason: OWNER_TOOL_ACCESS },
+  { tool: 'exo_invitation_create', reason: OWNER_TOOL_ACCESS },
+  { tool: 'exo_invitation_resend', reason: OWNER_TOOL_ACCESS },
+  { tool: 'exo_invitation_revoke', reason: OWNER_TOOL_ACCESS },
+  { tool: 'exo_user_set_disabled', reason: OWNER_TOOL_ACCOUNTS },
+  { tool: 'exo_account_deletion_cancel', reason: OWNER_TOOL_ACCOUNTS },
+  { tool: 'exo_storage_limit_set', reason: OWNER_TOOL_LIMITS },
+  { tool: 'exo_tool_routing_set', reason: OWNER_TOOL_LIMITS },
+  { tool: 'exo_automation_create', reason: OWNER_TOOL_AUTOMATIONS },
+  { tool: 'exo_automation_update', reason: OWNER_TOOL_AUTOMATIONS },
+  { tool: 'exo_automation_delete', reason: OWNER_TOOL_AUTOMATIONS },
+  { tool: 'exo_automation_trigger', reason: OWNER_TOOL_AUTOMATIONS },
+  { tool: 'exo_work_item_delete', reason: WORK_ITEM_DELETE_REASON },
 ];
 
 /** The surfaces parity is measured across. See the note at the top about the other two. */

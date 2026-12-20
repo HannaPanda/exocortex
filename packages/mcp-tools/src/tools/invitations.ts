@@ -125,7 +125,7 @@ export const invitationCreateTool: AnyToolDefinition = defineTool({
           'Arbeitsbereichs (dort OWNER oder ADMIN). workspace braucht workspaceId.',
       ),
   }),
-  surfaces: ['mcp', 'ai'],
+  surfaces: ['mcp'],
   domain: 'admin',
   mutating: true,
   target: (input) => `invitation:${input.email}`,
@@ -178,7 +178,7 @@ export const invitationResendTool: AnyToolDefinition = defineTool({
       .optional()
       .describe('Über die Arbeitsbereichs-Route gehen statt über die der Installation.'),
   }),
-  surfaces: ['mcp', 'ai'],
+  surfaces: ['mcp'],
   domain: 'admin',
   mutating: true,
   // The previous link stops working, so something a person may already be
@@ -212,7 +212,7 @@ export const invitationRevokeTool: AnyToolDefinition = defineTool({
       .optional()
       .describe('Über die Arbeitsbereichs-Route gehen statt über die der Installation.'),
   }),
-  surfaces: ['mcp', 'ai'],
+  surfaces: ['mcp'],
   domain: 'admin',
   mutating: true,
   destructive: true,
@@ -293,7 +293,7 @@ export const userSetDisabledTool: AnyToolDefinition = defineTool({
     userId: idSchema,
     disabled: z.boolean().describe('true schaltet ab, false wieder an'),
   }),
-  surfaces: ['mcp', 'ai'],
+  surfaces: ['mcp'],
   domain: 'admin',
   mutating: true,
   // Switching somebody off takes access away from a person; that is exactly the

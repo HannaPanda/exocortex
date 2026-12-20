@@ -202,7 +202,8 @@
     "channel_approval_buttons_browser_only": "Puoi attivare o disattivare le approvazioni tramite pulsante in Telegram solo tu, dopo aver effettuato l’accesso nel browser, mai con un token o tramite un agente.",
     "transcription_from_run": "I messaggi vocali possono essere inviati solo da una persona, mai dall’IA integrata.",
     "transcription_consent_browser_only": "Il consenso per i messaggi vocali può essere dato solo da te, dopo aver effettuato l’accesso nel browser, mai con un token o tramite un agente.",
-    "transcription_terms_changed": "Nel frattempo la destinazione dell’audio è cambiata. Per favore rileggi le informazioni e poi fornisci il consenso."
+    "transcription_terms_changed": "Nel frattempo la destinazione dell’audio è cambiata. Per favore rileggi le informazioni e poi fornisci il consenso.",
+    "run_person_only": "Questa decisione spetta a una persona: nel browser o con il proprio token tramite MCP. L’IA integrata non condivide pagine, non invita nessuno, non modifica automazioni, limiti o account e non elimina incarichi."
   },
   "boundary": {
     "pageTitle": "Impossibile caricare questa pagina",

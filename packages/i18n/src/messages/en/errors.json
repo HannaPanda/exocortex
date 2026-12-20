@@ -202,7 +202,8 @@
     "channel_approval_buttons_browser_only": "You can only turn button approvals in Telegram on or off yourself while logged in via the browser, never using a token or through an agent.",
     "transcription_from_run": "Voice messages are only sent by a person, never by the built-in AI.",
     "transcription_consent_browser_only": "You can only consent to voice messages yourself, signed in via browser, never with a token or through an agent.",
-    "transcription_terms_changed": "Where the audio goes has changed in the meantime. Please read it again and then give your consent."
+    "transcription_terms_changed": "Where the audio goes has changed in the meantime. Please read it again and then give your consent.",
+    "run_person_only": "A human decides this: in the browser or with their own token via MCP. The built-in AI does not share pages, invite anyone, change automations, limits, or accounts, nor delete jobs."
   },
   "boundary": {
     "pageTitle": "This page could not be loaded",

@@ -10,6 +10,7 @@ import {
   readBearerToken,
   requestClassFor,
   requiredScopeForRequest,
+  serviceTokenMayRequest,
   tokenHasScope,
   tokenMayRequest,
   writeModeAllows,
@@ -352,6 +353,63 @@ describe('request classes (issue #141)', () => {
     expect(writeModeAllows('propose', 'propose')).toBe(true);
     expect(writeModeAllows('propose', 'write')).toBe(false);
     expect(writeModeAllows('propose', 'admin')).toBe(false);
+  });
+});
+
+describe('serviceTokenMayRequest (issue #425)', () => {
+  it('refuses a service token every write of the admin class', () => {
+    for (const [method, path] of [
+      ['PATCH', '/api/admin/users/u1/status'],
+      ['PATCH', '/api/admin/storage/limit'],
+      ['PATCH', '/api/admin/tool-routing'],
+      ['POST', '/api/admin/invitations'],
+      ['POST', '/api/admin/invitations/i1/resend'],
+      ['DELETE', '/api/admin/invitations/i1'],
+      ['POST', '/api/admin/account-deletions/d1/cancel'],
+      ['POST', '/api/workspaces/ws1/automations'],
+      ['PATCH', '/api/automations/r1'],
+      ['DELETE', '/api/automations/r1'],
+      ['POST', '/api/automations/r1/trigger'],
+      ['PATCH', '/api/agent-profiles/p1'],
+      ['POST', '/api/me/api-tokens'],
+    ] as const) {
+      expect(serviceTokenMayRequest(method, path), `${method} ${path}`).toBe(false);
+    }
+  });
+
+  it('refuses the writes that change who may reach what, or decide for a person', () => {
+    for (const [method, path] of [
+      ['POST', '/api/documents/d1/shares'],
+      ['PATCH', '/api/shares/s1'],
+      ['DELETE', '/api/shares/s1'],
+      ['POST', '/api/workspaces/ws1/invitations'],
+      ['POST', '/api/workspaces/ws1/invitations/i1/resend'],
+      ['DELETE', '/api/workspaces/ws1/invitations/i1'],
+      ['POST', '/api/invitations/accept'],
+      ['DELETE', '/api/work-items/w1'],
+      ['POST', '/api/changesets/c1/apply'],
+      ['POST', '/api/changesets/c1/reject'],
+    ] as const) {
+      expect(serviceTokenMayRequest(method, path), `${method} ${path}`).toBe(false);
+    }
+  });
+
+  it('leaves reading, the admin reports included, and every ordinary write alone', () => {
+    for (const [method, path] of [
+      ['GET', '/api/admin/users'],
+      ['GET', '/api/admin/tool-routing'],
+      ['GET', '/api/documents/d1/shares'],
+      ['GET', '/api/workspaces/ws1/automations'],
+      ['POST', '/api/documents/d1/content'],
+      ['PATCH', '/api/work-items/w1'],
+      ['POST', '/api/work-items/w1/notes'],
+      ['POST', '/api/changesets/c1/submit'],
+      ['DELETE', '/api/changesets/c1'],
+      ['POST', '/api/workspaces/ws1/work-items'],
+      ['POST', '/api/me/notify'],
+    ] as const) {
+      expect(serviceTokenMayRequest(method, path), `${method} ${path}`).toBe(true);
+    }
   });
 });
 

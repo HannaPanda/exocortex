@@ -213,6 +213,14 @@ Two things to keep in mind when changing this feature:
 
 ## Things that are deliberate
 
+- **A grant is a person's to give** (issue #425, ADR-025 addendum). Creating,
+  changing and withdrawing a share is the browser's and a person's own
+  token's (`exo_share_create`, `exo_share_update`, `exo_share_revoke` over
+  MCP). A run of the built-in AI reads every share list but writes none: the
+  tools are off its surface (`person_only`), and `TokenScopeGuard` refuses
+  the routes to every service token (`run_person_only`). The same holds for
+  invitations.
+
 - **A grant changes pages, never where they live** (issue #420, ADR-044
   addendum). `DocumentMoveService` refuses a move into another workspace to
   anybody who is here through a share, asks the target of a move inside the

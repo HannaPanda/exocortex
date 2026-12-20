@@ -20,18 +20,18 @@ counts for nothing here, and the gate goes red until it is rendered or
 deleted. It used to count, which is how a project build history and two
 reorder routes shipped with no way to them in the browser.
 
-395 routes are reachable from at least one client; 230 from all three.
+395 routes are reachable from at least one client; 219 from all three.
 
 | Route | UI | AI | MCP | Tools |
 | --- | :-: | :-: | :-: | --- |
 | `DELETE /api/admin/ai-models/:x` | ✓ | · | · | — |
-| `DELETE /api/admin/invitations/:x` | · | ✓ | ✓ | `exo_invitation_revoke` |
+| `DELETE /api/admin/invitations/:x` | · | · | ✓ | `exo_invitation_revoke` |
 | `DELETE /api/agent-profiles/:x` | ✓ | · | ✓ | `exo_agent_profile_delete` |
 | `DELETE /api/ai/conversations/:x` | ✓ | · | · | — |
 | `DELETE /api/ai/conversations/:x/permanent` | ✓ | · | · | — |
 | `DELETE /api/ai/conversations/:x/sources/:x` | ✓ | · | · | — |
 | `DELETE /api/attachments/:x` | ✓ | · | · | — |
-| `DELETE /api/automations/:x` | ✓ | ✓ | ✓ | `exo_automation_delete` |
+| `DELETE /api/automations/:x` | ✓ | · | ✓ | `exo_automation_delete` |
 | `DELETE /api/changesets/:x` | · | ✓ | ✓ | `exo_changeset_discard` |
 | `DELETE /api/changesets/:x/changes/:x` | · | ✓ | ✓ | `exo_changeset_remove_change` |
 | `DELETE /api/comments/:x` | ✓ | ✓ | ✓ | `exo_comment_delete` |
@@ -58,12 +58,12 @@ reorder routes shipped with no way to them in the browser.
 | `DELETE /api/render/jobs/:x` | ✓ | ✓ | ✓ | `exo_render_delete` |
 | `DELETE /api/render/templates/:x` | ✓ | ✓ | ✓ | `exo_render_template_delete` |
 | `DELETE /api/saved-queries/:x` | ✓ | ✓ | ✓ | `exo_saved_query_delete` |
-| `DELETE /api/shares/:x` | ✓ | ✓ | ✓ | `exo_share_revoke` |
+| `DELETE /api/shares/:x` | ✓ | · | ✓ | `exo_share_revoke` |
 | `DELETE /api/templates/:x` | ✓ | ✓ | ✓ | `exo_template_delete` |
-| `DELETE /api/work-items/:x` | ✓ | ✓ | ✓ | `exo_work_item_delete` |
+| `DELETE /api/work-items/:x` | ✓ | · | ✓ | `exo_work_item_delete` |
 | `DELETE /api/workflows/:x` | ✓ | · | ✓ | `exo_workflow_delete` |
 | `DELETE /api/workspaces/:x/credentials/:x` | ✓ | · | · | — |
-| `DELETE /api/workspaces/:x/invitations/:x` | · | ✓ | ✓ | `exo_invitation_revoke` |
+| `DELETE /api/workspaces/:x/invitations/:x` | · | · | ✓ | `exo_invitation_revoke` |
 | `DELETE /api/workspaces/:x/mcp-servers/:x` | ✓ | · | · | — |
 | `DELETE /api/workspaces/:x/members/:x` | ✓ | · | · | — |
 | `GET /api/admin/account-deletions` | ✓ | ✓ | ✓ | `exo_account_deletion_list` |
@@ -218,15 +218,15 @@ reorder routes shipped with no way to them in the browser.
 | `GET /api/workspaces/:x/workflows` | ✓ | ✓ | ✓ | `exo_workflow_list` |
 | `PATCH /api/admin/ai-models/:x` | ✓ | · | · | — |
 | `PATCH /api/admin/settings` | ✓ | · | · | — |
-| `PATCH /api/admin/storage/limit` | ✓ | ✓ | ✓ | `exo_storage_limit_set` |
-| `PATCH /api/admin/tool-routing` | · | ✓ | ✓ | `exo_tool_routing_set` |
+| `PATCH /api/admin/storage/limit` | ✓ | · | ✓ | `exo_storage_limit_set` |
+| `PATCH /api/admin/tool-routing` | · | · | ✓ | `exo_tool_routing_set` |
 | `PATCH /api/admin/users/:x` | ✓ | · | · | — |
-| `PATCH /api/admin/users/:x/status` | ✓ | ✓ | ✓ | `exo_user_set_disabled` |
+| `PATCH /api/admin/users/:x/status` | ✓ | · | ✓ | `exo_user_set_disabled` |
 | `PATCH /api/agent-profiles/:x` | ✓ | · | ✓ | `exo_agent_profile_update` |
 | `PATCH /api/ai/conversations/:x` | ✓ | · | · | — |
 | `PATCH /api/ai/conversations/:x/sources/:x` | ✓ | · | · | — |
 | `PATCH /api/attachments/:x/text` | ✓ | ✓ | ✓ | `exo_attachment_correct_text` |
-| `PATCH /api/automations/:x` | ✓ | ✓ | ✓ | `exo_automation_update` |
+| `PATCH /api/automations/:x` | ✓ | · | ✓ | `exo_automation_update` |
 | `PATCH /api/comments/:x` | ✓ | ✓ | ✓ | `exo_comment_update` |
 | `PATCH /api/documents/:x` | ✓ | ✓ | ✓ | `exo_database_description_set`, `exo_page_rename`, `exo_page_set_ai_rule`, `exo_page_set_cover`, `exo_page_set_layout`, `exo_page_set_overview` |
 | `PATCH /api/documents/:x/properties/:x` | ✓ | ✓ | ✓ | `exo_database_property_update` |
@@ -251,7 +251,7 @@ reorder routes shipped with no way to them in the browser.
 | `PATCH /api/projects/:x` | ✓ | ✓ | ✓ | `exo_project_update` |
 | `PATCH /api/render/templates/:x` | ✓ | ✓ | ✓ | `exo_render_template_update` |
 | `PATCH /api/saved-queries/:x` | ✓ | ✓ | ✓ | `exo_saved_query_update` |
-| `PATCH /api/shares/:x` | ✓ | ✓ | ✓ | `exo_share_update` |
+| `PATCH /api/shares/:x` | ✓ | · | ✓ | `exo_share_update` |
 | `PATCH /api/templates/:x` | ✓ | ✓ | ✓ | `exo_template_update` |
 | `PATCH /api/work-items/:x` | ✓ | ✓ | ✓ | `exo_work_item_update` |
 | `PATCH /api/workflows/:x` | ✓ | ✓ | ✓ | `exo_workflow_update` |
@@ -262,12 +262,12 @@ reorder routes shipped with no way to them in the browser.
 | `PATCH /api/workspaces/:x/members/:x` | ✓ | · | · | — |
 | `PATCH /api/workspaces/:x/settings` | ✓ | · | · | — |
 | `PATCH /api/workspaces/order` | ✓ | ✓ | ✓ | `exo_workspace_reorder` |
-| `POST /api/admin/account-deletions/:x/cancel` | ✓ | ✓ | ✓ | `exo_account_deletion_cancel` |
+| `POST /api/admin/account-deletions/:x/cancel` | ✓ | · | ✓ | `exo_account_deletion_cancel` |
 | `POST /api/admin/ai-models` | ✓ | · | · | — |
 | `POST /api/admin/ai-models/catalog` | ✓ | · | · | — |
 | `POST /api/admin/ai-models/sync` | ✓ | · | · | — |
-| `POST /api/admin/invitations` | · | ✓ | ✓ | `exo_invitation_create` |
-| `POST /api/admin/invitations/:x/resend` | · | ✓ | ✓ | `exo_invitation_resend` |
+| `POST /api/admin/invitations` | · | · | ✓ | `exo_invitation_create` |
+| `POST /api/admin/invitations/:x/resend` | · | · | ✓ | `exo_invitation_resend` |
 | `POST /api/admin/users/:x/deletion` | ✓ | · | ✓ | `exo_user_delete` |
 | `POST /api/agent-profiles/:x/duplicate` | ✓ | · | ✓ | `exo_agent_profile_duplicate` |
 | `POST /api/agent-sessions/:x/revert` | ✓ | · | · | — |
@@ -292,7 +292,7 @@ reorder routes shipped with no way to them in the browser.
 | `POST /api/attention/:x/resolve` | ✓ | ✓ | ✓ | `exo_attention_resolve` |
 | `POST /api/attention/:x/withdraw` | · | ✓ | ✓ | `exo_attention_withdraw` |
 | `POST /api/auth/oauth2/consent` | ✓ | · | · | — |
-| `POST /api/automations/:x/trigger` | ✓ | ✓ | ✓ | `exo_automation_trigger` |
+| `POST /api/automations/:x/trigger` | ✓ | · | ✓ | `exo_automation_trigger` |
 | `POST /api/changesets/:x/apply` | · | · | ✓ | `exo_changeset_apply` |
 | `POST /api/changesets/:x/changes` | · | ✓ | ✓ | `exo_changeset_propose` |
 | `POST /api/changesets/:x/reject` | · | · | ✓ | `exo_changeset_reject` |
@@ -322,7 +322,7 @@ reorder routes shipped with no way to them in the browser.
 | `POST /api/documents/:x/rows/duplicate` | ✓ | ✓ | ✓ | `exo_database_rows_duplicate` |
 | `POST /api/documents/:x/rows/query` | ✓ | ✓ | ✓ | `exo_database_query` |
 | `POST /api/documents/:x/rows/trash` | ✓ | ✓ | ✓ | `exo_database_rows_trash` |
-| `POST /api/documents/:x/shares` | ✓ | ✓ | ✓ | `exo_share_create` |
+| `POST /api/documents/:x/shares` | ✓ | · | ✓ | `exo_share_create` |
 | `POST /api/documents/:x/snapshots/:x/restore` | ✓ | ✓ | ✓ | `exo_page_restore_snapshot` |
 | `POST /api/documents/:x/snapshots/:x/restore-blocks` | ✓ | ✓ | ✓ | `exo_page_restore_blocks` |
 | `POST /api/documents/:x/views` | ✓ | ✓ | ✓ | `exo_database_view_create` |
@@ -388,7 +388,7 @@ reorder routes shipped with no way to them in the browser.
 | `POST /api/workspaces/:x/attachments/from-url` | ✓ | ✓ | ✓ | `exo_attachment_embed_urls`, `exo_attachment_upload_url` |
 | `POST /api/workspaces/:x/attachments/upload-tickets` | · | · | ✓ | `exo_attachment_upload_ticket` |
 | `POST /api/workspaces/:x/attention` | · | ✓ | ✓ | `exo_attention_request`, `exo_chat_ask` |
-| `POST /api/workspaces/:x/automations` | ✓ | ✓ | ✓ | `exo_automation_create` |
+| `POST /api/workspaces/:x/automations` | ✓ | · | ✓ | `exo_automation_create` |
 | `POST /api/workspaces/:x/capture` | ✓ | ✓ | ✓ | `exo_capture` |
 | `POST /api/workspaces/:x/changesets` | · | ✓ | ✓ | `exo_changeset_propose` |
 | `POST /api/workspaces/:x/clip` | ✓ | ✓ | ✓ | `exo_clip` |
@@ -398,8 +398,8 @@ reorder routes shipped with no way to them in the browser.
 | `POST /api/workspaces/:x/eval-runs` | ✓ | · | ✓ | `exo_eval_run_start` |
 | `POST /api/workspaces/:x/eval-suites/import` | · | · | ✓ | `exo_eval_suite_import` |
 | `POST /api/workspaces/:x/import/markdown` | ✓ | ✓ | ✓ | `exo_page_create` |
-| `POST /api/workspaces/:x/invitations` | · | ✓ | ✓ | `exo_invitation_create` |
-| `POST /api/workspaces/:x/invitations/:x/resend` | · | ✓ | ✓ | `exo_invitation_resend` |
+| `POST /api/workspaces/:x/invitations` | · | · | ✓ | `exo_invitation_create` |
+| `POST /api/workspaces/:x/invitations/:x/resend` | · | · | ✓ | `exo_invitation_resend` |
 | `POST /api/workspaces/:x/large-uploads` | ✓ | · | ✓ | `exo_attachment_large_upload_start` |
 | `POST /api/workspaces/:x/mcp-servers` | ✓ | · | · | — |
 | `POST /api/workspaces/:x/mcp-servers/:x/check` | ✓ | · | · | — |
@@ -422,7 +422,7 @@ reorder routes shipped with no way to them in the browser.
 
 ## Routes the browser reaches and agents do not
 
-97 of them. Each is covered by a documented exemption; the reasons
+108 of them. Each is covered by a documented exemption; the reasons
 are in `scripts/check-mcp-catalog.mjs`, next to the route.
 
 - `DELETE /api/admin/ai-models/:x`
@@ -431,10 +431,13 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 - `DELETE /api/ai/conversations/:x/permanent`
 - `DELETE /api/ai/conversations/:x/sources/:x`
 - `DELETE /api/attachments/:x`
+- `DELETE /api/automations/:x` (reachable from MCP)
 - `DELETE /api/eval-cases/:x` (reachable from MCP)
 - `DELETE /api/eval-runs/:x` (reachable from MCP)
 - `DELETE /api/me/api-tokens/:x`
 - `DELETE /api/me/connections/:x`
+- `DELETE /api/shares/:x` (reachable from MCP)
+- `DELETE /api/work-items/:x` (reachable from MCP)
 - `DELETE /api/workflows/:x` (reachable from MCP)
 - `DELETE /api/workspaces/:x/credentials/:x`
 - `DELETE /api/workspaces/:x/mcp-servers/:x`
@@ -457,20 +460,25 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 - `GET /api/workspaces/:x/settings`
 - `PATCH /api/admin/ai-models/:x`
 - `PATCH /api/admin/settings`
+- `PATCH /api/admin/storage/limit` (reachable from MCP)
 - `PATCH /api/admin/users/:x`
+- `PATCH /api/admin/users/:x/status` (reachable from MCP)
 - `PATCH /api/agent-profiles/:x` (reachable from MCP)
 - `PATCH /api/ai/conversations/:x`
 - `PATCH /api/ai/conversations/:x/sources/:x`
+- `PATCH /api/automations/:x` (reachable from MCP)
 - `PATCH /api/eval-attempts/:x/review` (reachable from MCP)
 - `PATCH /api/eval-cases/:x` (reachable from MCP)
 - `PATCH /api/me/ai-connections/:x` (reachable from MCP)
 - `PATCH /api/me/ai-privacy` (reachable from MCP)
 - `PATCH /api/me/calendars/:x` (reachable from MCP)
+- `PATCH /api/shares/:x` (reachable from MCP)
 - `PATCH /api/workspaces/:x/mcp-servers/:x`
 - `PATCH /api/workspaces/:x/mcp-servers/:x/tools`
 - `PATCH /api/workspaces/:x/mcp-servers/:x/tools/:x`
 - `PATCH /api/workspaces/:x/members/:x`
 - `PATCH /api/workspaces/:x/settings`
+- `POST /api/admin/account-deletions/:x/cancel` (reachable from MCP)
 - `POST /api/admin/ai-models`
 - `POST /api/admin/ai-models/catalog`
 - `POST /api/admin/ai-models/sync`
@@ -488,8 +496,10 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 - `POST /api/ai/runs/:x/revert`
 - `POST /api/ai/transcriptions`
 - `POST /api/auth/oauth2/consent`
+- `POST /api/automations/:x/trigger` (reachable from MCP)
 - `POST /api/documents/:x/collaboration-ticket`
 - `POST /api/documents/:x/cover`
+- `POST /api/documents/:x/shares` (reachable from MCP)
 - `POST /api/entities/database`
 - `POST /api/eval-runs/:x/cancel` (reachable from MCP)
 - `POST /api/features/seen`
@@ -512,6 +522,7 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 - `POST /api/workflows/:x/runs` (reachable from MCP)
 - `POST /api/workspaces`
 - `POST /api/workspaces/:x/agent-profiles` (reachable from MCP)
+- `POST /api/workspaces/:x/automations` (reachable from MCP)
 - `POST /api/workspaces/:x/eval-cases` (reachable from MCP)
 - `POST /api/workspaces/:x/eval-runs` (reachable from MCP)
 - `POST /api/workspaces/:x/large-uploads` (reachable from MCP)
@@ -525,6 +536,7 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 
 ## Tools offered to one kind of agent only
 
+- `exo_account_deletion_cancel` — mcp: An owner or admin decides this at the browser or with their own token over MCP (issue #425, ADR-025 addendum). A run of the built-in AI reads text other members wrote, which ADR-030 does not fence, so a run started by an owner must not hold the owner's rights over accounts: disabling one ends every session of a person, and taking a deletion back gives a locked account its access again. Listing accounts and deletions stays on both surfaces.
 - `exo_agent_profile_create` — mcp: Creates an agent profile (issue #143, ADR-071). A profile is what holds a run of the built-in AI; a run that could write the rules it runs under would not be held by them, so the API refuses it too.
 - `exo_agent_profile_delete` — mcp: Deletes an agent profile (issue #143, ADR-071). A profile is what holds a run of the built-in AI; a run that could write the rules it runs under would not be held by them, so the API refuses it too.
 - `exo_agent_profile_duplicate` — mcp: Copies an agent profile (issue #143, ADR-071). A profile is what holds a run of the built-in AI; a run that could write the rules it runs under would not be held by them, so the API refuses it too.
@@ -543,6 +555,10 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 - `exo_attachment_large_upload_start` — mcp: Starts a large upload whose parts a script PUTs to signed addresses (issue #272). Same reason as the upload ticket: the built-in AI has no file of its own and no shell, so the part addresses could not be used by anything on that surface. Reading, listing and cancelling an upload are on both surfaces.
 - `exo_attachment_upload_ticket` — mcp: Hands out an address a script POSTs a local file to (ADR-064). The built-in AI runs in the worker with no files of its own and no shell to run a script in, so on that surface the address could not be used by anything. What it would upload, it can already write with `exo_attachment_upload`.
 - `exo_attachment_upload_ticket_get` — mcp: Reads the state of a ticket from `exo_attachment_upload_ticket`, and only the caller's own. Same reason: the built-in AI can never hold one.
+- `exo_automation_create` — mcp: An owner or admin decides this at the browser or with their own token over MCP (issue #425, ADR-025 addendum). A run of the built-in AI reads text other members wrote, which ADR-030 does not fence, so a run started by an owner must not hold the owner's rights over standing automations (ADR-024): a rule keeps acting, mailing and spending long after the run that wrote it, and triggering one acts as its owner. Listing rules and their run log stays on both surfaces.
+- `exo_automation_delete` — mcp: An owner or admin decides this at the browser or with their own token over MCP (issue #425, ADR-025 addendum). A run of the built-in AI reads text other members wrote, which ADR-030 does not fence, so a run started by an owner must not hold the owner's rights over standing automations (ADR-024): a rule keeps acting, mailing and spending long after the run that wrote it, and triggering one acts as its owner. Listing rules and their run log stays on both surfaces.
+- `exo_automation_trigger` — mcp: An owner or admin decides this at the browser or with their own token over MCP (issue #425, ADR-025 addendum). A run of the built-in AI reads text other members wrote, which ADR-030 does not fence, so a run started by an owner must not hold the owner's rights over standing automations (ADR-024): a rule keeps acting, mailing and spending long after the run that wrote it, and triggering one acts as its owner. Listing rules and their run log stays on both surfaces.
+- `exo_automation_update` — mcp: An owner or admin decides this at the browser or with their own token over MCP (issue #425, ADR-025 addendum). A run of the built-in AI reads text other members wrote, which ADR-030 does not fence, so a run started by an owner must not hold the owner's rights over standing automations (ADR-024): a rule keeps acting, mailing and spending long after the run that wrote it, and triggering one acts as its owner. Listing rules and their run log stays on both surfaces.
 - `exo_calendar_account_connect` — mcp: A calendar password (issue #379, ADR-109) may be handed in by a token, but never through a model: typed into a chat it would sit in the conversation, the run's context and the provider's logs. The tool takes one, so it stays off the built-in AI's surface; listing, syncing and disconnecting are on both.
 - `exo_calendar_account_test` — mcp: A calendar password (issue #379, ADR-109) may be handed in by a token, but never through a model: typed into a chat it would sit in the conversation, the run's context and the provider's logs. The tool takes one, so it stays off the built-in AI's surface; listing, syncing and disconnecting are on both.
 - `exo_calendar_account_update` — mcp: A calendar password (issue #379, ADR-109) may be handed in by a token, but never through a model: typed into a chat it would sit in the conversation, the run's context and the provider's logs. The tool takes one, so it stays off the built-in AI's surface; listing, syncing and disconnecting are on both.
@@ -560,18 +576,28 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 - `exo_eval_run_delete` — mcp: An eval measures the built-in AI (issue #146, ADR-074). A run that could delete the measurement of itself would be grading or funding itself; the API refuses every eval write from a run's service token for the same reason.
 - `exo_eval_run_start` — mcp: An eval measures the built-in AI (issue #146, ADR-074). A run that could start paid runs of itself would be grading or funding itself; the API refuses every eval write from a run's service token for the same reason.
 - `exo_eval_suite_import` — mcp: An eval measures the built-in AI (issue #146, ADR-074). A run that could replace the cases it is measured by would be grading or funding itself; the API refuses every eval write from a run's service token for the same reason.
+- `exo_invitation_create` — mcp: An owner or admin decides this at the browser or with their own token over MCP (issue #425, ADR-025 addendum). A run of the built-in AI reads text other members wrote, which ADR-030 does not fence, so a run started by an owner must not hold the owner's rights over who may reach a page or a workspace: a share, a public link or an invitation would hand the workspace to whoever the text named, and withdrawing one would lock somebody out. Listing shares and invitations stays on both surfaces.
+- `exo_invitation_resend` — mcp: An owner or admin decides this at the browser or with their own token over MCP (issue #425, ADR-025 addendum). A run of the built-in AI reads text other members wrote, which ADR-030 does not fence, so a run started by an owner must not hold the owner's rights over who may reach a page or a workspace: a share, a public link or an invitation would hand the workspace to whoever the text named, and withdrawing one would lock somebody out. Listing shares and invitations stays on both surfaces.
+- `exo_invitation_revoke` — mcp: An owner or admin decides this at the browser or with their own token over MCP (issue #425, ADR-025 addendum). A run of the built-in AI reads text other members wrote, which ADR-030 does not fence, so a run started by an owner must not hold the owner's rights over who may reach a page or a workspace: a share, a public link or an invitation would hand the workspace to whoever the text named, and withdrawing one would lock somebody out. Listing shares and invitations stays on both surfaces.
 - `exo_member_message_send` — mcp: A message to another member (issue #394, ADR-117) lands on somebody else's phone and cannot be taken back. The built-in AI reads pages other people wrote, and ADR-030 locks its writes only after it read fenced foreign text, not after a shared page somebody else wrote; one sentence on such a page could make it write to a third person without the person chatting ever seeing the words. A person sends from the browser, an agent with the person's own token over MCP; the built-in AI can list who may be written to and draft the words.
 - `exo_page_delete` — mcp: The one operation no snapshot brings back. The built-in AI's loop has no confirmation gate -- it is governed by `ai.mutatingToolsEnabled`, one decision for every write there is -- so this stays with the surfaces that ask twice (`packages/mcp-tools/src/confirm.ts`).
 - `exo_search_answer` — mcp: The search area's short AI answer (issue #298) asks a model to read passages and answer. A run of the built-in AI is that model already: it reads the same passages through exo_context_compile, and a second model call would pay twice for the same reading.
+- `exo_share_create` — mcp: An owner or admin decides this at the browser or with their own token over MCP (issue #425, ADR-025 addendum). A run of the built-in AI reads text other members wrote, which ADR-030 does not fence, so a run started by an owner must not hold the owner's rights over who may reach a page or a workspace: a share, a public link or an invitation would hand the workspace to whoever the text named, and withdrawing one would lock somebody out. Listing shares and invitations stays on both surfaces.
+- `exo_share_revoke` — mcp: An owner or admin decides this at the browser or with their own token over MCP (issue #425, ADR-025 addendum). A run of the built-in AI reads text other members wrote, which ADR-030 does not fence, so a run started by an owner must not hold the owner's rights over who may reach a page or a workspace: a share, a public link or an invitation would hand the workspace to whoever the text named, and withdrawing one would lock somebody out. Listing shares and invitations stays on both surfaces.
+- `exo_share_update` — mcp: An owner or admin decides this at the browser or with their own token over MCP (issue #425, ADR-025 addendum). A run of the built-in AI reads text other members wrote, which ADR-030 does not fence, so a run started by an owner must not hold the owner's rights over who may reach a page or a workspace: a share, a public link or an invitation would hand the workspace to whoever the text named, and withdrawing one would lock somebody out. Listing shares and invitations stays on both surfaces.
+- `exo_storage_limit_set` — mcp: An owner or admin decides this at the browser or with their own token over MCP (issue #425, ADR-025 addendum). A run of the built-in AI reads text other members wrote, which ADR-030 does not fence, so a run started by an owner must not hold the owner's rights over the deployment's limits: the storage limit and the switch that decides who chooses a run's tools are an admin's settings, and a run that could set them would set its own conditions. Reading both stays on both surfaces.
 - `exo_telegram_pairing_code` — mcp: A messenger link (issue #211, ADR-134) decides which outside chat may start runs as the person and receive their answers. A run of the built-in AI reads text other people wrote, and one sentence on such a page must not be able to make a code, move the person's Telegram conversations to another workspace or cut the link behind their back; the API refuses these routes from a run's service token as well (`channel_from_run`). A person does it in the browser or with their own token over MCP; reading the link (`exo_telegram_status`) is on both surfaces.
 - `exo_telegram_unlink` — mcp: A messenger link (issue #211, ADR-134) decides which outside chat may start runs as the person and receive their answers. A run of the built-in AI reads text other people wrote, and one sentence on such a page must not be able to make a code, move the person's Telegram conversations to another workspace or cut the link behind their back; the API refuses these routes from a run's service token as well (`channel_from_run`). A person does it in the browser or with their own token over MCP; reading the link (`exo_telegram_status`) is on both surfaces.
 - `exo_telegram_workspace_set` — mcp: A messenger link (issue #211, ADR-134) decides which outside chat may start runs as the person and receive their answers. A run of the built-in AI reads text other people wrote, and one sentence on such a page must not be able to make a code, move the person's Telegram conversations to another workspace or cut the link behind their back; the API refuses these routes from a run's service token as well (`channel_from_run`). A person does it in the browser or with their own token over MCP; reading the link (`exo_telegram_status`) is on both surfaces.
 - `exo_tool_execute` — mcp: The spike's single dispatcher (issue #256), kept callable but unlisted for ChatGPT connectors that cached their tool list before issue #265; it is `exo_tool_write` under its old name, with the same checks. Same reason as the pair: nothing to reach indirectly on any other surface.
 - `exo_tool_read` — mcp: Runs a reading tool `exo_tool_search` found, through the connection's own dispatcher, and only what passes the criteria of `packages/mcp-tools/src/compact-executable.ts` (issue #265). Same reason as the search: a surface that lists everything has nothing to reach indirectly, and the built-in loop calls an opened tool directly. It reaches no route of its own; every call is the target tool's.
+- `exo_tool_routing_set` — mcp: An owner or admin decides this at the browser or with their own token over MCP (issue #425, ADR-025 addendum). A run of the built-in AI reads text other members wrote, which ADR-030 does not fence, so a run started by an owner must not hold the owner's rights over the deployment's limits: the storage limit and the switch that decides who chooses a run's tools are an admin's settings, and a run that could set them would set its own conditions. Reading both stays on both surfaces.
 - `exo_tool_search` — mcp: Finds tools the connection was not listed (issue #256). Only `/api/mcp/compact` is listed less than its surface, because ChatGPT refuses the whole catalogue; the full MCP endpoint and stdio list everything and have nothing to find, and the built-in loop opens a missing domain with `exo_toolbox`. It reaches no route and is built per connection, never put in the catalogue.
 - `exo_tool_write` — mcp: Runs a writing tool `exo_tool_search` found, through the connection's own dispatcher, and only what passes the criteria of `packages/mcp-tools/src/compact-executable.ts` (issue #265). Same reason as the search and `exo_tool_read`; split from it so a client can tell a read from a write by `readOnlyHint`. It reaches no route of its own; every call is the target tool's.
 - `exo_toolbox` — ai: Names the tool domains of the catalogue and opens one (issue #121). It exists because the built-in loop is offered a subset of the catalogue rather than all of it; an MCP client is handed everything at the handshake and has nothing to open, so on that surface the tool's only honest answer would be that it does not apply. It reaches no route and is not a capability: it is how the loop is told what it was not told about.
-- `exo_user_delete` — mcp: Asks for another account's deletion (issue #150, ADR-131). No run of the built-in AI deletes an account: the API refuses a run's service token on this route, and a model that read one injected sentence must not be one confirmation away from erasing a person's workspaces. An admin's own MCP client may; previewing, listing and taking a deletion back are on both surfaces.
+- `exo_user_delete` — mcp: Asks for another account's deletion (issue #150, ADR-131). No run of the built-in AI deletes an account: the API refuses a run's service token on this route, and a model that read one injected sentence must not be one confirmation away from erasing a person's workspaces. An admin's own MCP client may; previewing and listing are on both surfaces, and taking a deletion back, which gives the account its access again, is a person's like the rest of the owner's tools (issue #425).
+- `exo_user_set_disabled` — mcp: An owner or admin decides this at the browser or with their own token over MCP (issue #425, ADR-025 addendum). A run of the built-in AI reads text other members wrote, which ADR-030 does not fence, so a run started by an owner must not hold the owner's rights over accounts: disabling one ends every session of a person, and taking a deletion back gives a locked account its access again. Listing accounts and deletions stays on both surfaces.
+- `exo_work_item_delete` — mcp: Deleting a work item takes its history with it and cuts its children loose from its budget and its subtree (ADR-066, ADR-072), the record of delegated work that ADR-080 keeps out of a run's reach for workflows. A run of the built-in AI cancels work through `exo_work_item_update`, which keeps the record; deleting is a person's or their own token's, and the API refuses it to every service token (issue #425).
 - `exo_workflow_delete` — mcp: Deleting takes a workflow's versions and finished runs with it (issue #160, ADR-075), which is the record of what was reviewed and what ran. The built-in AI may draft, revise and copy workflows (issue #165, ADR-080), but removing the record of them is a person's or an admin token's, and the API refuses it from a run's service token.
 - `exo_workflow_run_cancel` — mcp: Cancelling ends a run and everything in flight in it (issue #161, ADR-076). It belongs with starting: a person's or an admin token's, refused from a run's service token, so the built-in AI can neither start nor stop workflow runs.
 - `exo_workflow_run_start` — mcp: A workflow run starts agents and spends a budget by itself once it is under way (issue #161, ADR-076). Starting one by hand is a person's at the editor or an admin token's; the API refuses it from a run's service token, so the built-in AI cannot start more agent work than its own run. What it may do is draft a workflow (issue #165), which starts nothing until a person publishes and switches it on.

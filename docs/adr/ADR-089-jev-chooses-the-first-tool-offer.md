@@ -69,7 +69,8 @@ recipient it was not before; the setting's help text names OpenRouter as the rec
 decide what agents may do. `GET` and `PATCH /api/admin/tool-routing` with the
 tools `exo_tool_routing` and `exo_tool_routing_set` expose this one key, for a
 deployment administrator, together with what the last 24 hours of runs were
-routed by. That is defensible because of the next point.
+routed by. Setting it is an external agent's and a person's, never a run's
+(issue #425, ADR-025 addendum). That is defensible because of the next point.
 
 **It is still not a permission.** Everything ADR-060 says about the offer holds:
 `core`, `pages` and `exo_toolbox` are always offered, an unoffered tool stays

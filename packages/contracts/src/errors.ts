@@ -520,6 +520,12 @@ export const API_ERROR_CODES = [
   'transcription_consent_browser_only',
   /** The consent named other terms than the ones in force: read them again and consent to those. */
   'transcription_terms_changed',
+  /**
+   * A service token (a run of the built-in AI or a job) asked for a
+   * person's request: a write of the admin class, a share, an invitation,
+   * deleting a work item or deciding a proposal (issue #425).
+   */
+  'run_person_only',
 ] as const;
 
 export const apiErrorCodeSchema = z.enum(API_ERROR_CODES);
@@ -838,4 +844,5 @@ export const API_ERROR_STATUS: Record<ApiErrorCode, number> = {
   transcription_from_run: 403,
   transcription_consent_browser_only: 403,
   transcription_terms_changed: 409,
+  run_person_only: 403,
 };

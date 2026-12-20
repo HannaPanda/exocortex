@@ -202,7 +202,8 @@
     "channel_approval_buttons_browser_only": "Freigaben per Knopf in Telegram schaltest du nur selbst ein oder aus, angemeldet im Browser, nie mit einem Token oder über einen Agenten.",
     "transcription_from_run": "Sprachnachrichten schickt nur eine Person, nie die eingebaute KI.",
     "transcription_consent_browser_only": "In Sprachnachrichten willigst du nur selbst ein, angemeldet im Browser, nie mit einem Token oder über einen Agenten.",
-    "transcription_terms_changed": "Inzwischen hat sich geändert, wohin der Ton geht. Lies es bitte noch einmal und willige dann ein."
+    "transcription_terms_changed": "Inzwischen hat sich geändert, wohin der Ton geht. Lies es bitte noch einmal und willige dann ein.",
+    "run_person_only": "Das entscheidet ein Mensch: im Browser oder mit dem eigenen Token über MCP. Die eingebaute KI teilt keine Seiten, lädt niemanden ein, ändert keine Automationen, Grenzen oder Konten und löscht keine Aufträge."
   },
   "boundary": {
     "pageTitle": "Diese Seite konnte nicht geladen werden",

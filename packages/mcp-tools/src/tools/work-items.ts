@@ -439,7 +439,7 @@ export const workItemDeleteTool: AnyToolDefinition = defineTool({
     'Teilaufträge bleiben und stehen danach für sich, verknüpfte Läufe bleiben im Verbrauch. ' +
     'Der gewöhnliche Weg, einen Auftrag zu beenden, ist status cancelled mit exo_work_item_update.',
   inputSchema: z.object({ workItemId: idSchema }),
-  surfaces: ['mcp', 'ai'],
+  surfaces: ['mcp'],
   domain: 'workItems',
   mutating: true,
   destructive: true,

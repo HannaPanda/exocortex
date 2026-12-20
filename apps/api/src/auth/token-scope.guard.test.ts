@@ -91,7 +91,7 @@ describe('TokenScopeGuard and the route that says it only reads (issue #399)', (
       guard.canActivate(
         contextFor('query', 'POST', '/api/workspaces/w1/automations', runIn('read_only')),
       ),
-    ).rejects.toMatchObject({ code: 'api_token_insufficient_scope' });
+    ).rejects.toMatchObject({ code: 'run_person_only' });
   });
 });
 
