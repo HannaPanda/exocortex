@@ -33,6 +33,9 @@ import { MAILER } from '../platform/platform.module';
  * Synthetic accounts in the throwaway database of
  * `scripts/test-integration.sh`; nothing here reaches a network.
  */
+// Set before the environment is read: an OAuth MCP client is answered with a
+// service token of its own, which needs the secret. The CI has no `.env`.
+process.env.SERVICE_TOKEN_SECRET ??= randomBytes(32).toString('hex');
 loadDotEnv();
 
 const APP_URL = process.env.APP_URL ?? 'http://localhost:3210';
