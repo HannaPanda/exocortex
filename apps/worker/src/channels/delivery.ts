@@ -11,7 +11,7 @@ import { type ObjectStorage } from '@exocortex/storage';
 
 import { issueApprovalButtons } from './approval-buttons';
 import { noticeHtml } from './notices';
-import { channelTranslator, conversationUrl, localeOf } from './replies';
+import { type ChannelTranslator, channelTranslator, conversationUrl, localeOf } from './replies';
 import {
   type TelegramClient,
   type TelegramInlineKeyboard,
@@ -113,6 +113,8 @@ async function runAnswer(
   const url = conversationUrl(appUrl, run.conversationId);
   const overflow = escapeTelegramHtml(t('telegram.overflow', { url }));
   const blocks: string[] = [];
+  const pause = await pauseLine(prisma, delivery.runId, t);
+  if (pause !== null) blocks.push(`<i>${escapeTelegramHtml(pause)}</i>`);
   if (delivery.kind === 'run_failed' || run.status === 'FAILED' || run.status === 'TIMED_OUT') {
     blocks.push(
       escapeTelegramHtml(
@@ -149,6 +151,28 @@ async function runAnswer(
       ...pictures.map((picture) => ({ picture })),
     ],
   };
+}
+
+/**
+ * One line above the answer when the message that started the run began a
+ * new conversation because the link's pause had passed (issue #426), so the
+ * person is not surprised that the assistant no longer knows what came
+ * before. Null for every other run.
+ */
+async function pauseLine(
+  prisma: PrismaClient,
+  runId: string,
+  t: ChannelTranslator,
+): Promise<string | null> {
+  const origin = await prisma.channelInboundUpdate.findFirst({
+    where: { runId, startedAfterPauseMinutes: { not: null } },
+    select: { startedAfterPauseMinutes: true },
+  });
+  const minutes = origin?.startedAfterPauseMinutes ?? null;
+  if (minutes === null || minutes <= 0) return null;
+  return minutes % 60 === 0
+    ? t('telegram.newConversationAfterPauseHours', { hours: minutes / 60 })
+    : t('telegram.newConversationAfterPauseMinutes', { minutes });
 }
 
 /**

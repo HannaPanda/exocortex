@@ -2172,6 +2172,16 @@
     },
     "where": "Ustawienia, Telegram. Tam wygenerujesz kod, wybierzesz obszar roboczy i usuniesz połączenie."
   },
+  "telegram-neue-unterhaltung": {
+    "title": "Telegram rozpoczyna nową rozmowę po przerwie",
+    "summary": "Jeśli przez jakiś czas nic nie napiszesz do bota, twoja kolejna wiadomość automatycznie rozpocznie nową rozmowę – domyślnie po dwóch godzinach. Dzięki temu poranny temat nie miesza się z wieczorną historią, a odpowiedź informuje w krótkim wierszu o rozpoczęciu nowej rozmowy.",
+    "details": {
+      "p1": "Długość przerwy możesz ustawić w Ustawienia, Telegram: od 30 minut do jednego dnia lub „Nigdy”. Przy opcji „Nigdy” wszystko pozostaje w jednej rozmowie, dopóki nie wyślesz /new. Komenda /new, tak jak dotychczas, w każdej chwili natychmiast rozpoczyna nową rozmowę.",
+      "p2": "Czas liczony jest od ostatniej wiadomości w rozmowie – twojej lub odpowiedzi. Jeśli kontynuujesz tę samą rozmowę w przeglądarce, nie jest to traktowane jako przerwa. Poprzednia rozmowa zostaje zachowana i jest dostępna w przeglądarce w sekcji Czaty.",
+      "p3": "Nowa rozmowa jest krótsza, a przez to tańsza, a to, co AI przeczytała wcześniej z obcego tekstu, nie blokuje już nowego tematu. Agenci ustawiają pauzę przez MCP za pomocą exo_telegram_pause_set i odczytują ją za pomocą exo_telegram_status; wbudowana AI nie może jej zmienić."
+    },
+    "where": "Ustawienia, Telegram, pod wyborem obszaru roboczego."
+  },
   "telegram-freigaben": {
     "title": "Zatwierdzenia przyciskiem w Telegramie",
     "summary": "Gdy czeka na ciebie zatwierdzenie, powiadomienie w Telegramie może zawierać przyciski z odpowiedziami, na przykład „Zatwierdź” i „Odrzuć”. Jedno naciśnięcie odpowiada na zatwierdzenie dokładnie tak samo, jak kliknięcie w przeglądarce, i nic więcej. Domyślnie wyłączone; włączasz to samodzielnie w przeglądarce.",

@@ -41,6 +41,7 @@ interface Row {
   attachmentId: string | null;
   callbackQueryId: string | null;
   callbackDataHash: string | null;
+  startedAfterPauseMinutes: number | null;
   receivedAt: Date;
   processedAt: Date | null;
 }
@@ -55,6 +56,7 @@ interface Binding {
   conversationId: string | null;
   createdAt: Date;
   lastInboundAt: Date | null;
+  newConversationAfterMinutes: number;
 }
 
 const logger = {
@@ -105,6 +107,8 @@ function world(
   } = {},
 ) {
   let clock = new Date();
+  /** When the conversation the link continues last saw a message (issue #426). */
+  let conversationLastMessageAt = clock;
   const uploads: Upload[] = [];
   const downloads: string[] = [];
   const updates: Row[] = [];
@@ -285,6 +289,7 @@ function world(
           conversationId: null,
           createdAt: new Date(),
           lastInboundAt: null,
+          newConversationAfterMinutes: 120,
           ...data,
         };
         bindings.push(binding);
@@ -312,8 +317,10 @@ function world(
       findFirst: vi.fn(async () => (openRun ? { id: 'run_open', createdAt: new Date() } : null)),
     },
     aiConversation: {
-      findFirst: vi.fn(async () =>
-        options.conversationExists === true ? { id: 'conv_00000001' } : null,
+      findFirst: vi.fn(async ({ where }: { where: { id: string } }) =>
+        options.conversationExists === true
+          ? { id: where.id, lastMessageAt: conversationLastMessageAt }
+          : null,
       ),
     },
     workspaceMember: {
@@ -421,6 +428,7 @@ function world(
       attachmentId: null,
       callbackQueryId: null,
       callbackDataHash: null,
+      startedAfterPauseMinutes: null,
       receivedAt: clock,
       processedAt: null,
       ...input,
@@ -466,9 +474,14 @@ function world(
         conversationId: null,
         createdAt: new Date(),
         lastInboundAt: null,
+        newConversationAfterMinutes: 120,
       };
       bindings.push(binding);
       return binding;
+    },
+    /** The conversation's newest message was this long before the clock (issue #426). */
+    lastMessageAgo(ms: number) {
+      conversationLastMessageAt = new Date(clock.getTime() - ms);
     },
     setOpenRun(value: boolean) {
       openRun = value;
@@ -730,6 +743,100 @@ describe('channel inbound', () => {
       true,
     );
     expect(waiting).toMatchObject({ status: 'IGNORED', outcome: 'cancelled', text: null });
+  });
+});
+
+describe('channel inbound: a new conversation after a pause (issue #426)', () => {
+  const HOUR = 60 * 60 * 1000;
+  const created = (w: ReturnType<typeof world>) =>
+    w.requests.filter((request) => request.path === '/api/ai/conversations');
+  const posted = (w: ReturnType<typeof world>) =>
+    w.requests.filter((request) => request.path.endsWith('/messages'));
+
+  function continuing(pauseMinutes = 120) {
+    const w = world({ conversationExists: true });
+    const binding = w.link();
+    binding.conversationId = 'conv_previous';
+    binding.newConversationAfterMinutes = pauseMinutes;
+    return { w, binding };
+  }
+
+  it('continues the conversation just before the pause is over', async () => {
+    const { w, binding } = continuing();
+    w.lastMessageAgo(2 * HOUR - 1);
+    const row = w.receive({ text: 'Und noch etwas dazu' });
+    await w.handle(row);
+    expect(created(w)).toEqual([]);
+    expect(posted(w)[0]?.path).toBe('/api/ai/conversations/conv_previous/messages');
+    expect(row).toMatchObject({ status: 'DONE', startedAfterPauseMinutes: null });
+    expect(binding.conversationId).toBe('conv_previous');
+  });
+
+  it('starts a new conversation once the pause is over, and marks the message for the answer', async () => {
+    const { w, binding } = continuing();
+    w.lastMessageAgo(2 * HOUR);
+    const row = w.receive({ text: 'Ganz anderes Thema' });
+    await w.handle(row);
+    expect(created(w)).toHaveLength(1);
+    expect(posted(w)[0]?.path).toBe('/api/ai/conversations/conv_00000001/messages');
+    expect(row).toMatchObject({
+      status: 'DONE',
+      conversationId: 'conv_00000001',
+      startedAfterPauseMinutes: 120,
+    });
+    expect(binding.conversationId).toBe('conv_00000001');
+  });
+
+  it('follows the pause the person chose', async () => {
+    const { w } = continuing(30);
+    w.lastMessageAgo(31 * 60 * 1000);
+    const row = w.receive({ text: 'Neu' });
+    await w.handle(row);
+    expect(created(w)).toHaveLength(1);
+    expect(row.startedAfterPauseMinutes).toBe(30);
+  });
+
+  it('never starts one by itself when the pause is 0', async () => {
+    const { w } = continuing(0);
+    w.lastMessageAgo(30 * 24 * HOUR);
+    const row = w.receive({ text: 'Einen Monat später' });
+    await w.handle(row);
+    expect(created(w)).toEqual([]);
+    expect(posted(w)[0]?.path).toBe('/api/ai/conversations/conv_previous/messages');
+    expect(row.startedAfterPauseMinutes).toBeNull();
+  });
+
+  it('measures to when the message arrived, not to when the worker got to it', async () => {
+    const { w } = continuing();
+    w.lastMessageAgo(HOUR);
+    const row = w.receive({ text: 'Kam rechtzeitig an' });
+    // The worker was down for three hours before it read the message.
+    w.advance(3 * HOUR);
+    await w.handle(row);
+    expect(created(w)).toEqual([]);
+    expect(row.startedAfterPauseMinutes).toBeNull();
+  });
+
+  it('keeps /new as it was: the next message starts a new conversation, without the pause line', async () => {
+    const { w, binding } = continuing();
+    w.lastMessageAgo(5 * 60 * 1000);
+    await w.handle(w.receive({ kind: 'command', text: '/new' }));
+    expect(binding.conversationId).toBeNull();
+    expect(w.deliveries.at(-1)?.text).toContain('neue Unterhaltung');
+    const row = w.receive({ text: 'Frisch' });
+    await w.handle(row);
+    expect(created(w)).toHaveLength(1);
+    expect(row.startedAfterPauseMinutes).toBeNull();
+  });
+
+  it('holds a message behind an open run however long the pause, and starts nothing new', async () => {
+    const { w } = continuing();
+    w.setOpenRun(true);
+    w.lastMessageAgo(5 * HOUR);
+    const row = w.receive({ text: 'Warte' });
+    await w.handle(row);
+    expect(row).toMatchObject({ status: 'WAITING', conversationId: 'conv_previous' });
+    expect(created(w)).toEqual([]);
   });
 });
 

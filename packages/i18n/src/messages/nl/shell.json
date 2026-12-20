@@ -527,7 +527,7 @@
       },
       "telegram": {
         "label": "Telegram koppelen",
-        "keywords": "telegram bot messenger chat mobiel onderweg bericht koppelen verbinden pairen pairing code start ontkoppelen hermes kanaal goedkeuring delen goedkeuren knop button toestaan"
+        "keywords": "telegram bot messenger chat mobiel onderweg bericht koppelen verbinden pairing code start ontkoppelen hermes kanaal goedkeuring goedkeuren knop button pauze nieuw gesprek automatisch na uren"
       },
       "connections": {
         "label": "Verbindingen openen",

@@ -139,6 +139,11 @@ const SURFACE_EXEMPT = [
       "A messenger link (issue #211, ADR-134) decides which outside chat may start runs as the person and receive their answers. A run of the built-in AI reads text other people wrote, and one sentence on such a page must not be able to make a code, move the person's Telegram conversations to another workspace or cut the link behind their back; the API refuses these routes from a run's service token as well (`channel_from_run`). A person does it in the browser or with their own token over MCP; reading the link (`exo_telegram_status`) is on both surfaces.",
   },
   {
+    tool: 'exo_telegram_pause_set',
+    reason:
+      "How long a pause ends a Telegram conversation (issue #426) is a setting of the person's messenger link, like its workspace, and every change of that link stays the person's (ADR-134). A run of the built-in AI reads text other people wrote, and one sentence on such a page must not be able to keep a conversation, with whatever foreign text it read, open for a week behind the person's back, or end every one at once; the API refuses the route from a run's service token as well (`channel_from_run`). A person does it in the browser or with their own token over MCP; reading it (`exo_telegram_status`, `link.newConversationAfterMinutes`) is on both surfaces.",
+  },
+  {
     tool: 'exo_telegram_unlink',
     reason:
       "A messenger link (issue #211, ADR-134) decides which outside chat may start runs as the person and receive their answers. A run of the built-in AI reads text other people wrote, and one sentence on such a page must not be able to make a code, move the person's Telegram conversations to another workspace or cut the link behind their back; the API refuses these routes from a run's service token as well (`channel_from_run`). A person does it in the browser or with their own token over MCP; reading the link (`exo_telegram_status`) is on both surfaces.",

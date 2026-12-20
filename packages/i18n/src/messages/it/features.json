@@ -2172,6 +2172,16 @@
     },
     "where": "Impostazioni, Telegram. Lì puoi generare il codice, scegliere l’area di lavoro e interrompere il collegamento."
   },
+  "telegram-neue-unterhaltung": {
+    "title": "Telegram avvia una nuova conversazione dopo una pausa",
+    "summary": "Se non scrivi al bot per un po’, il tuo prossimo messaggio avvierà automaticamente una nuova conversazione, di base dopo due ore. In questo modo l’argomento del mattino non finisce nella cronologia della sera, e la risposta ti avvisa con una breve riga che è iniziata una nuova conversazione.",
+    "details": {
+      "p1": "Puoi impostare l’intervallo di pausa in Impostazioni, Telegram: da 30 minuti fino a un giorno, oppure «Mai». Con «Mai» tutto rimane in un’unica conversazione finché non invii /new. Come sempre, /new ne avvia subito una nuova in qualsiasi momento.",
+      "p2": "Il conteggio parte dall’ultimo messaggio della conversazione, che sia il tuo o la risposta. Se continui a scrivere nella stessa conversazione dal browser, non viene considerata una pausa. La conversazione precedente viene conservata e rimane visibile nel browser sotto Chat.",
+      "p3": "Una nuova conversazione è più breve e quindi più economica, e ciò che l’IA ha letto in precedenza come testo esterno non blocca più un nuovo argomento. Gli agenti impostano la pausa tramite MCP con exo_telegram_pause_set e la leggono con exo_telegram_status; l’IA integrata non può modificarla."
+    },
+    "where": "Impostazioni, Telegram, sotto la selezione dell’area di lavoro."
+  },
   "telegram-freigaben": {
     "title": "Approvazioni tramite pulsanti in Telegram",
     "summary": "Se c’è un’approvazione in attesa per te, il messaggio in Telegram può includere dei pulsanti con le risposte, come «Approva» e «Rifiuta». Premendone uno rispondi all’approvazione esattamente come faresti con un clic nel browser, niente di più. Disattivato per impostazione predefinita; puoi attivarlo tu nel browser.",

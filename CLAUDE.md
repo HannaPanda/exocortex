@@ -1493,7 +1493,10 @@ describes each of them.
   nothing else. The webhook checks its own secret (not derived from the
   token, which only the worker holds) in constant time, caps the body,
   stores the update under a unique id and answers 200; the worker matches,
-  holds a message behind an open run and posts what waited when it ends. A
+  holds a message behind an open run and posts what waited when it ends,
+  and starts a new conversation once the conversation's `lastMessageAt` is
+  older than the link's `newConversationAfterMinutes` (2 h, 0 never, #426),
+  saying so in one line above the answer. A
   delivery names a person and reads their chat and the run's answer when it
   is sent, numbered parts, `retry_after` honoured. Forwards and
   media are refused, questions and approvals stay in the browser, no tool

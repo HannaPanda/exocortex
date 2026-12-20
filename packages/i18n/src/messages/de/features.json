@@ -2172,6 +2172,16 @@
     },
     "where": "Einstellungen, Telegram. Dort erzeugst du den Code, wählst den Arbeitsbereich und trennst die Verknüpfung."
   },
+  "telegram-neue-unterhaltung": {
+    "title": "Telegram beginnt nach einer Pause eine neue Unterhaltung",
+    "summary": "Schreibst du dem Bot eine Weile nichts, beginnt deine nächste Nachricht von selbst eine neue Unterhaltung, ab Werk nach zwei Stunden. So landet das Thema vom Morgen nicht im Verlauf vom Abend, und die Antwort sagt dir in einer kurzen Zeile, dass eine neue Unterhaltung begonnen hat.",
+    "details": {
+      "p1": "Die Pause stellst du unter Einstellungen, Telegram ein: von 30 Minuten bis zu einem Tag, oder „Nie“. Mit „Nie“ bleibt alles in einer Unterhaltung, bis du /new schickst. /new beginnt wie bisher jederzeit sofort eine neue.",
+      "p2": "Gezählt wird ab der letzten Nachricht der Unterhaltung, deiner oder der Antwort. Schreibst du in derselben Unterhaltung im Browser weiter, ist das keine Pause. Die vorige Unterhaltung bleibt erhalten und steht im Browser unter Chats.",
+      "p3": "Eine neue Unterhaltung ist kürzer und damit günstiger, und was die KI früher an fremdem Text gelesen hat, sperrt ein neues Thema nicht mehr. Agenten stellen die Pause über MCP mit exo_telegram_pause_set ein und lesen sie mit exo_telegram_status; die eingebaute KI kann sie nicht ändern."
+    },
+    "where": "Einstellungen, Telegram, unter der Wahl des Arbeitsbereichs."
+  },
   "telegram-freigaben": {
     "title": "Freigaben per Knopf in Telegram",
     "summary": "Wartet eine Freigabe auf dich, kann die Mitteilung in Telegram Knöpfe mit den Antworten tragen, etwa „Freigeben“ und „Ablehnen“. Ein Druck beantwortet die Freigabe genau so, wie es derselbe Klick im Browser täte, und nicht mehr. Ab Werk aus; du schaltest es selbst im Browser ein.",

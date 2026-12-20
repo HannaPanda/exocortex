@@ -1,5 +1,6 @@
 import {
   createAiConversationResponseSchema,
+  isPastChannelPause,
   postConversationMessageResponseSchema,
   QUEUE_NAMES,
 } from '@exocortex/contracts';
@@ -21,6 +22,12 @@ import { startTyping } from './typing';
  * that waited is posted as one message once the run is over. The photos of
  * an album wait for each other the same way, for a moment, so an album is
  * one message and one run (phase C).
+ *
+ * A conversation ends by itself after a pause (issue #426): once the person
+ * has written nothing in it for the link's `newConversationAfterMinutes`
+ * (two hours unless they chose otherwise, `0` never), the next message
+ * starts a new one, and the answer says so in one line. A conversation the
+ * person carried on in the browser has had no pause.
  */
 
 /** The longest message a conversation takes (`postConversationMessageRequestSchema`). */
@@ -55,18 +62,42 @@ async function usableConversation(
   context: InboundContext,
   binding: ChannelBinding,
   workspaceId: string,
-): Promise<string | null> {
+): Promise<{ id: string; lastMessageAt: Date } | null> {
   if (binding.conversationId === null) return null;
-  const conversation = await context.prisma.aiConversation.findFirst({
+  return context.prisma.aiConversation.findFirst({
     where: {
       id: binding.conversationId,
       createdById: binding.userId,
       workspaceId,
       archivedAt: null,
     },
-    select: { id: true },
+    select: { id: true, lastMessageAt: true },
   });
-  return conversation?.id ?? null;
+}
+
+/**
+ * Whether the messages to post come after the link's pause (issue #426),
+ * measured from the conversation's newest message to when the earliest of
+ * them was received, so a worker that was busy or down does not make a pause
+ * out of its own delay. Returns the pause in minutes, or null when there was
+ * none.
+ */
+export function pauseBefore(
+  binding: Pick<ChannelBinding, 'newConversationAfterMinutes'>,
+  conversation: { lastMessageAt: Date },
+  rows: readonly Pick<UpdateRow, 'receivedAt'>[],
+): number | null {
+  const first = rows.reduce<Date | null>(
+    (earliest, row) => (earliest === null || row.receivedAt < earliest ? row.receivedAt : earliest),
+    null,
+  );
+  if (first === null) return null;
+  const past = isPastChannelPause({
+    afterMinutes: binding.newConversationAfterMinutes,
+    lastMessageAt: conversation.lastMessageAt,
+    receivedAt: first,
+  });
+  return past ? binding.newConversationAfterMinutes : null;
 }
 
 /** A new conversation in the workspace, created as the person, and remembered on the link. */
@@ -142,7 +173,14 @@ async function hand(
   context: InboundContext,
   api: ExocortexApiClient,
   binding: ChannelBinding,
-  input: { rows: UpdateRow[]; conversationId: string; replyRow: UpdateRow; t: ChannelTranslator },
+  input: {
+    rows: UpdateRow[];
+    conversationId: string;
+    replyRow: UpdateRow;
+    t: ChannelTranslator;
+    /** The pause that made this a new conversation (issue #426), or null. */
+    afterPauseMinutes: number | null;
+  },
 ): Promise<void> {
   const { rows, conversationId } = input;
   const rowIds = rows.map((row) => row.id);
@@ -180,6 +218,8 @@ async function hand(
       conversationId,
       userId: binding.userId,
       processedAt: context.now(),
+      // What the run's answer reads to say that a new conversation began.
+      startedAfterPauseMinutes: input.afterPauseMinutes,
     },
   });
   try {
@@ -288,10 +328,21 @@ export async function postToConversation(
   }
 
   const existing = await usableConversation(context, binding, workspace.id);
-  if (existing !== null && (await openRunOf(context, existing)) !== null) {
-    await holdBehindRun(context, binding, lead, { conversationId: existing, waited, t });
+  if (existing !== null && (await openRunOf(context, existing.id)) !== null) {
+    await holdBehindRun(context, binding, lead, { conversationId: existing.id, waited, t });
     return;
   }
-  const conversationId = existing ?? (await newConversation(context, api, binding, workspace.id));
-  await hand(context, api, binding, { rows, conversationId, replyRow, t });
+  const afterPauseMinutes = existing === null ? null : pauseBefore(binding, existing, rows);
+  const conversationId =
+    existing !== null && afterPauseMinutes === null
+      ? existing.id
+      : await newConversation(context, api, binding, workspace.id);
+  if (afterPauseMinutes !== null) {
+    context.dependencies.logger.info('Channel pause passed, new conversation started', {
+      previousConversationId: existing?.id ?? null,
+      conversationId,
+      afterMinutes: afterPauseMinutes,
+    });
+  }
+  await hand(context, api, binding, { rows, conversationId, replyRow, t, afterPauseMinutes });
 }

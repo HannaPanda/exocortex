@@ -51,6 +51,9 @@ describe('ChannelLinksService refusals', () => {
     await expect(links.update(run, { workspaceId: null })).rejects.toMatchObject({
       code: 'channel_from_run',
     });
+    await expect(links.update(run, { newConversationAfterMinutes: 0 })).rejects.toMatchObject({
+      code: 'channel_from_run',
+    });
     await expect(links.unlink(run)).rejects.toMatchObject({ code: 'channel_from_run' });
   });
 

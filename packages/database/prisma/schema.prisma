@@ -6495,6 +6495,11 @@ model ChannelBinding {
   approvalButtons    Boolean                 @default(false)
   approvalButtonRows ChannelApprovalButton[]
 
+  /// After how many minutes without a message in the conversation the next
+  /// message starts a new one by itself (issue #426). Two hours unless the
+  /// person chooses otherwise; 0 never. A check constraint bounds it to a week.
+  newConversationAfterMinutes Int @default(120)
+
   @@unique([userId, channel])
   @@unique([channel, externalUserId])
   @@map("channel_binding")
@@ -6535,48 +6540,52 @@ enum ChannelUpdateStatus {
 /// The text is kept only until it is in a conversation (or refused); after
 /// that the conversation is where it lives, and the row is ids and codes.
 model ChannelInboundUpdate {
-  id                String              @id @default(cuid(2))
-  channel           ChannelKind
+  id                       String              @id @default(cuid(2))
+  channel                  ChannelKind
   /// Telegram's `update_id`, increasing per bot.
-  updateId          BigInt
-  externalChatId    String
-  externalUserId    String
-  externalMessageId String?
+  updateId                 BigInt
+  externalChatId           String
+  externalUserId           String
+  externalMessageId        String?
   /// `private`, `group`, `supergroup`, `channel`: only `private` is ever answered.
-  chatType          String
+  chatType                 String
   /// `text`, `command`, `forward`, `photo`, `document`, `voice` or `media`;
   /// what the message carried, never its foreign content.
-  kind              String
+  kind                     String
   /// The person's own words: the text, or a photo's or document's caption.
-  text              String?
+  text                     String?
   /// Telegram's handle for a photo or document (phase C), fetched by the
   /// worker with `getFile`. Not a secret: only this bot's token opens it.
-  fileId            String?
+  fileId                   String?
   /// The size Telegram named for the file, checked again while streaming.
-  fileSize          Int?
+  fileSize                 Int?
   /// A document's own name, dropped with `text` once the message is settled.
-  fileName          String?
+  fileName                 String?
   /// The album a photo belongs to: its photos become one message.
-  mediaGroupId      String?
+  mediaGroupId             String?
   /// The chat attachment the file became, so a repeated post reuses it.
-  attachmentId      String?
+  attachmentId             String?
   /// How long a voice message lasts, as Telegram declared it (ADR-136):
   /// checked against the limit before anything is fetched.
-  fileDuration      Int?
-  status            ChannelUpdateStatus @default(PENDING)
+  fileDuration             Int?
+  status                   ChannelUpdateStatus @default(PENDING)
   /// Why it ended the way it did, as a code (`unknown_sender`, `posted`, ...).
-  outcome           String?
+  outcome                  String?
   /// The account the message was resolved to, once it was.
-  userId            String?
-  conversationId    String?
-  runId             String?
+  userId                   String?
+  conversationId           String?
+  runId                    String?
   /// A pressed button (`kind` `callback`, ADR-137): Telegram's id for the
   /// press, answered once, and the SHA-256 of the button's data. The data
   /// itself is a one-time secret and is never stored.
-  callbackQueryId   String?
-  callbackDataHash  String?
-  receivedAt        DateTime            @default(now())
-  processedAt       DateTime?
+  callbackQueryId          String?
+  callbackDataHash         String?
+  /// Set on the messages that started a new conversation because the link's
+  /// pause had passed (issue #426): the pause in minutes as it stood then.
+  /// The run's answer reads it to say in one line that a new one began.
+  startedAfterPauseMinutes Int?
+  receivedAt               DateTime            @default(now())
+  processedAt              DateTime?
 
   @@unique([channel, updateId])
   @@index([channel, externalChatId, receivedAt])
@@ -6669,8 +6678,9 @@ model ChannelEvent {
   id             String      @id @default(cuid(2))
   channel        ChannelKind
   /// `code_issued`, `linked`, `unlinked`, `sender_refused`, `code_refused`,
-  /// and for the approval buttons (ADR-137) `approval_answered`,
-  /// `approval_refused` and `approval_buttons`.
+  /// for the approval buttons (ADR-137) `approval_answered`,
+  /// `approval_refused` and `approval_buttons`, and `new_conversation_after`
+  /// when the person chose another pause (issue #426).
   kind           String
   userId         String?
   user           User?       @relation("ChannelEventAccount", fields: [userId], references: [id], onDelete: SetNull)

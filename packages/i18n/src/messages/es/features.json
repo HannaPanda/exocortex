@@ -2172,6 +2172,16 @@
     },
     "where": "Ajustes, Telegram. Allí generas el código, eliges el espacio de trabajo y eliminas la vinculación."
   },
+  "telegram-neue-unterhaltung": {
+    "title": "Telegram inicia una nueva conversación tras una pausa",
+    "summary": "Si pasas un tiempo sin escribir al bot, tu siguiente mensaje iniciará automáticamente una nueva conversación; por defecto, tras dos horas. Así, el tema de la mañana no se mezcla con el historial de la noche, y la respuesta te indica en una breve línea que ha comenzado una nueva conversación.",
+    "details": {
+      "p1": "Puedes configurar la pausa en Ajustes, Telegram: desde 30 minutos hasta un día, o «Nunca». Con «Nunca», todo se mantiene en una sola conversación hasta que envíes /new. Como siempre, /new inicia una nueva de inmediato en cualquier momento.",
+      "p2": "El tiempo se cuenta desde el último mensaje de la conversación, ya sea el tuyo o la respuesta. Si continúas escribiendo en la misma conversación desde el navegador, no cuenta como pausa. La conversación anterior se conserva y permanece accesible en el navegador, en Chats.",
+      "p3": "Una nueva conversación es más corta y, por tanto, más económica, y lo que la IA haya leído antes de otros textos ya no bloqueará un tema nuevo. Los agentes configuran la pausa mediante MCP con exo_telegram_pause_set y la consultan con exo_telegram_status; la IA integrada no puede modificarla."
+    },
+    "where": "Ajustes, Telegram, debajo de la selección del espacio de trabajo."
+  },
   "telegram-freigaben": {
     "title": "Aprobaciones mediante botones en Telegram",
     "summary": "Si tienes una aprobación pendiente, la notificación en Telegram puede incluir botones con las respuestas, como «Aprobar» y «Rechazar». Pulsar un botón responde a la aprobación exactamente igual que si hicieras clic en el navegador, y nada más. Viene desactivado de fábrica; puedes activarlo tú en el navegador.",

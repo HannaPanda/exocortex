@@ -2172,6 +2172,16 @@
     },
     "where": "Paramètres, Telegram. C’est là que tu génères le code, choisis l’espace de travail et dissocies le compte."
   },
+  "telegram-neue-unterhaltung": {
+    "title": "Telegram démarre une nouvelle conversation après une pause",
+    "summary": "Si tu n’écris rien au bot pendant un moment, ton prochain message démarre automatiquement une nouvelle conversation, par défaut au bout de deux heures. Ainsi, le sujet du matin ne se retrouve pas dans l’historique du soir, et la réponse t’indique sur une brève ligne qu’une nouvelle conversation a commencé.",
+    "details": {
+      "p1": "Tu peux configurer cette pause dans Paramètres, Telegram : de 30 minutes jusqu’à un jour, ou « Jamais ». Avec « Jamais », tout reste dans la même conversation jusqu’à ce que tu envoies /new. Comme auparavant, /new en démarre immédiatement une nouvelle à tout moment.",
+      "p2": "Le décompte commence à partir du dernier message de la conversation, qu’il s’agisse du tien ou de la réponse. Si tu poursuis dans la même conversation sur le navigateur, cela n’est pas considéré comme une pause. La conversation précédente est conservée et reste accessible dans le navigateur sous Discussions.",
+      "p3": "Une nouvelle conversation est plus courte et donc moins coûteuse, et ce que l’IA a lu auparavant comme texte externe ne bloque plus un nouveau sujet. Les agents définissent la pause via MCP avec exo_telegram_pause_set et la lisent avec exo_telegram_status ; l’IA intégrée ne peut pas la modifier."
+    },
+    "where": "Paramètres, Telegram, sous la sélection de l’espace de travail."
+  },
   "telegram-freigaben": {
     "title": "Approbations par bouton dans Telegram",
     "summary": "Si une approbation t’attend, la notification dans Telegram peut comporter des boutons avec les réponses, comme « Approuver » et « Rejeter ». Un appui répond à l’approbation exactement comme le ferait le même clic dans le navigateur, et rien de plus. Désactivé par défaut ; tu l’actives toi-même dans le navigateur.",

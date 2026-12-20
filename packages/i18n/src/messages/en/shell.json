@@ -527,7 +527,7 @@
       },
       "telegram": {
         "label": "Link Telegram",
-        "keywords": "telegram bot messenger chat mobile phone on the go message link connect pair pairing code start disconnect hermes channel share approval button approve"
+        "keywords": "telegram bot messenger chat phone on the go mobile message link connect pair pairing code start disconnect hermes channel share approval approve button pause new conversation automatically after hours"
       },
       "connections": {
         "label": "Open connections",

@@ -78,7 +78,9 @@ export async function recordChannelEvent(
       /** A button press that answered nothing; `detail` is why, never shown to the sender. */
       | 'approval_refused'
       /** The person switched the approval buttons `on` or `off` (`detail`). */
-      | 'approval_buttons';
+      | 'approval_buttons'
+      /** The person chose a new pause before a new conversation, in minutes (`detail`, issue #426). */
+      | 'new_conversation_after';
     userId?: string | null;
     externalUserId?: string | null;
     detail?: string | null;

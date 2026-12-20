@@ -94,6 +94,8 @@ function setup(input: {
     approvalButtons?: boolean;
   } | null;
   run?: { createdById: string; status: string; resultText: string | null } | null;
+  /** The pause that made the run's message start a new conversation (issue #426). */
+  startedAfterPauseMinutes?: number | null;
   openAttention?: number;
   attention?: Record<string, unknown> | null;
   member?: boolean;
@@ -155,6 +157,13 @@ function setup(input: {
               conversationId: 'conv_0000001',
               conversation: { title: 'Wochenplan', document: null },
             },
+      ),
+    },
+    channelInboundUpdate: {
+      findFirst: vi.fn(async () =>
+        input.startedAfterPauseMinutes === undefined || input.startedAfterPauseMinutes === null
+          ? null
+          : { startedAfterPauseMinutes: input.startedAfterPauseMinutes },
       ),
     },
     attentionItem: {
@@ -318,6 +327,39 @@ describe('channel delivery', () => {
     expect(test.sent).toEqual([
       { chatId: '777', text: '<b>Ja</b> &amp; &lt;nein&gt;', html: true },
     ]);
+  });
+
+  it('says in one line above the answer that a pause started a new conversation (issue #426)', async () => {
+    const hours = setup({
+      row: delivery({ kind: 'run_answer', runId: 'run_0000001', text: null }),
+      binding: { externalChatId: '777' },
+      run: { createdById: 'user_0000001', status: 'COMPLETED', resultText: 'Die Antwort' },
+      startedAfterPauseMinutes: 120,
+      answers: [],
+    });
+    await hours.run();
+    expect(hours.sent[0]?.text).toBe(
+      '<i>Neue Unterhaltung, weil du 2 Stunden lang nichts geschrieben hast. Die vorige findest du im Browser unter Chats.</i>\n\nDie Antwort',
+    );
+
+    const minutes = setup({
+      row: delivery({ kind: 'run_failed', runId: 'run_0000001', text: null }),
+      binding: { externalChatId: '777' },
+      run: { createdById: 'user_0000001', status: 'FAILED', resultText: null },
+      startedAfterPauseMinutes: 90,
+      answers: [],
+    });
+    await minutes.run();
+    expect(minutes.sent[0]?.text).toMatch(/^<i>Neue Unterhaltung, weil du 90 Minuten lang/);
+
+    const continued = setup({
+      row: delivery({ kind: 'run_answer', runId: 'run_0000001', text: null }),
+      binding: { externalChatId: '777' },
+      run: { createdById: 'user_0000001', status: 'COMPLETED', resultText: 'Weiter' },
+      answers: [],
+    });
+    await continued.run();
+    expect(continued.sent[0]?.text).toBe('Weiter');
   });
 
   it('resends a part Telegram cannot read once, as plain text', async () => {

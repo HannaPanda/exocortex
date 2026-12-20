@@ -460,6 +460,8 @@ architecture decision behind it, so the details are one search away.
   messages become ordinary conversations with the built-in AI, visible and
   continued in the browser; answers come back formatted, a message sent
   while a run works waits for it, `/status`, `/cancel` and `/new` steer it,
+  a pause the person chooses (two hours unless they say otherwise, or never)
+  starts a new conversation by itself and the answer says so in one line,
   and questions link to the browser. Photos, albums and documents up to
   20 MB arrive as the chat's own attachments, exactly as in the browser, a
   picture the run draws comes back as a photo, and a voice note is heard once

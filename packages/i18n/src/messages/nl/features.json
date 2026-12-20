@@ -2172,6 +2172,16 @@
     },
     "where": "Instellingen, Telegram. Daar genereer je de code, kies je de werkruimte en verbreek je de koppeling."
   },
+  "telegram-neue-unterhaltung": {
+    "title": "Telegram begint na een pauze een nieuw gesprek",
+    "summary": "Als je de bot een tijdje niets stuurt, begint je volgende bericht automatisch een nieuw gesprek, standaard na twee uur. Zo belandt het onderwerp van de ochtend niet in de geschiedenis van de avond, en het antwoord laat je in een korte regel weten dat er een nieuw gesprek is begonnen.",
+    "details": {
+      "p1": "De pauze stel je in onder Instellingen, Telegram: van 30 minuten tot een dag, of „Nooit”. Met „Nooit” blijft alles in één gesprek totdat je /new stuurt. /new begint zoals altijd direct een nieuw gesprek.",
+      "p2": "Er wordt geteld vanaf het laatste bericht in het gesprek, van jou of het antwoord. Ga je in hetzelfde gesprek verder in de browser, dan telt dat niet als pauze. Het vorige gesprek blijft bewaard en staat in de browser onder Chats.",
+      "p3": "Een nieuw gesprek is korter en daardoor voordeliger, en wat de AI eerder aan andermans tekst heeft gelezen, blokkeert een nieuw onderwerp niet meer. Agents stellen de pauze via MCP in met exo_telegram_pause_set en lezen deze uit met exo_telegram_status; de ingebouwde AI kan deze niet wijzigen."
+    },
+    "where": "Instellingen, Telegram, onder de keuze van de werkruimte."
+  },
   "telegram-freigaben": {
     "title": "Goedkeuringen via knoppen in Telegram",
     "summary": "Wacht er een goedkeuring op je, dan kan het bericht in Telegram knoppen bevatten met de antwoorden, zoals „Goedkeuren” en „Afwijzen”. Eén druk beantwoordt de goedkeuring precies zoals dezelfde klik in de browser zou doen, en niet meer. Standaard uitgeschakeld; je zet het zelf aan in de browser.",

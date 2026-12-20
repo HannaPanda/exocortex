@@ -2172,6 +2172,16 @@
     },
     "where": "Settings, Telegram. That is where you generate the code, choose the workspace, and disconnect the link."
   },
+  "telegram-neue-unterhaltung": {
+    "title": "Telegram starts a new conversation after an idle pause",
+    "summary": "If you don’t write to the bot for a while, your next message automatically starts a new conversation—by default after two hours. That way, the morning’s topic doesn’t clutter the evening’s history, and the reply includes a short note letting you know a new conversation has begun.",
+    "details": {
+      "p1": "You can configure the idle pause under Settings, Telegram: from 30 minutes up to a day, or “Never”. With “Never”, everything stays in one conversation until you send /new. As before, /new immediately starts a new one at any time.",
+      "p2": "Time is counted from the conversation’s last message, whether it was yours or the reply. If you continue the same conversation in the browser, that doesn’t count as an idle pause. The previous conversation is preserved and listed under Chats in the browser.",
+      "p3": "A new conversation is shorter and therefore cheaper, and what the AI previously read from third-party text no longer blocks a new topic. Agents configure the pause via MCP using exo_telegram_pause_set and read it with exo_telegram_status; the built-in AI cannot change it."
+    },
+    "where": "Settings, Telegram, below the workspace selection."
+  },
   "telegram-freigaben": {
     "title": "Approvals via button in Telegram",
     "summary": "If an approval is waiting for you, the notification in Telegram can include buttons with the answers, such as “Approve” and “Reject”. A tap answers the approval exactly as the same click would in the browser, and nothing more. Off by default; you turn it on yourself in the browser.",

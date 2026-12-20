@@ -46,6 +46,7 @@ describe('the messenger and the tool catalogue', () => {
     for (const name of [
       'exo_telegram_pairing_code',
       'exo_telegram_workspace_set',
+      'exo_telegram_pause_set',
       'exo_telegram_unlink',
     ]) {
       expect(findTool(name)?.surfaces, name).toEqual(['mcp']);
@@ -54,6 +55,45 @@ describe('the messenger and the tool catalogue', () => {
     expect(offered.filter((name) => name.startsWith('exo_telegram_'))).toEqual([
       'exo_telegram_status',
     ]);
+  });
+
+  it('sets the pause before a new conversation on the link and nothing else (issue #426)', async () => {
+    const sent: { method: string; path: string; body: unknown }[] = [];
+    const client: ExocortexApiClient = {
+      async request(input) {
+        sent.push({ method: input.method, path: input.path, body: input.body });
+        return input.responseSchema.parse({
+          available: true,
+          botUsername: 'exo_bot',
+          link: {
+            linkedAt: '2026-12-20T08:00:00.000Z',
+            lastMessageAt: null,
+            workspaceId: null,
+            effectiveWorkspaceId: 'workspace_00000001',
+            effectiveWorkspaceName: 'Privat',
+            conversationId: null,
+            approvalButtons: false,
+            newConversationAfterMinutes: 90,
+          },
+          pendingCodeExpiresAt: null,
+        });
+      },
+      async upload(input) {
+        return input.responseSchema.parse({});
+      },
+    };
+    const tool = findTool('exo_telegram_pause_set')!;
+    const result = await tool.run(client, { minutes: 90 });
+    expect(sent).toEqual([
+      {
+        method: 'PATCH',
+        path: '/api/me/channels/telegram',
+        body: { newConversationAfterMinutes: 90 },
+      },
+    ]);
+    expect(result.text).toContain('Nach 90 Minuten ohne Nachricht');
+    await expect(tool.run(client, { minutes: 10_081 })).rejects.toThrow();
+    await expect(tool.run(client, { minutes: -1 })).rejects.toThrow();
   });
 
   it('sends a message to oneself to the one route, without any address it was handed', async () => {

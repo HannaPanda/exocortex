@@ -1280,6 +1280,26 @@
       "source": "44bf0e9471c51f11",
       "output": "d5619a1fb5c3e4e4"
     },
+    "account.telegram.pauseHint": {
+      "source": "5b219c621cc254dd",
+      "output": "43d5858e89f39444"
+    },
+    "account.telegram.pauseHours": {
+      "source": "8d4fe110c038d68e",
+      "output": "e9eb067714ea13a9"
+    },
+    "account.telegram.pauseLabel": {
+      "source": "feb94712a630d20f",
+      "output": "a644e2120d2cf502"
+    },
+    "account.telegram.pauseMinutes": {
+      "source": "54bbe23ab689d860",
+      "output": "e5ac35f99cb57a77"
+    },
+    "account.telegram.pauseNever": {
+      "source": "d5e22fedc1eb34a2",
+      "output": "34f13d9a6d096468"
+    },
     "account.telegram.pendingHint": {
       "source": "c4bb7c1e47f6c472",
       "output": "a8e817f91c7d04be"
@@ -7285,8 +7305,8 @@
       "output": "174e098b1ec38b82"
     },
     "channels.telegram.help": {
-      "source": "eced17f4dc682e8c",
-      "output": "4b9cd2c40454cfa8"
+      "source": "665d4e8d883fe87d",
+      "output": "79567ffe6c0a6f56"
     },
     "channels.telegram.linked": {
       "source": "35feb9e3b042bf97",
@@ -7299,6 +7319,14 @@
     "channels.telegram.newConversation": {
       "source": "c913412b45ffc5a5",
       "output": "50deb428015183ac"
+    },
+    "channels.telegram.newConversationAfterPauseHours": {
+      "source": "54bb03552d52eba9",
+      "output": "66839fae4f153b7b"
+    },
+    "channels.telegram.newConversationAfterPauseMinutes": {
+      "source": "bdfc879b378c5c23",
+      "output": "c687b8a5608c6a7e"
     },
     "channels.telegram.noWorkspace": {
       "source": "993a3db9cf458367",
@@ -20888,6 +20916,30 @@
       "source": "b5a09bd6cd7fabdc",
       "output": "eeffdca93398f97e"
     },
+    "features.telegram-neue-unterhaltung.details.p1": {
+      "source": "8418842961baaae1",
+      "output": "f46feb4b77691baf"
+    },
+    "features.telegram-neue-unterhaltung.details.p2": {
+      "source": "d51db6fbe1881377",
+      "output": "f0578f71f2765c7e"
+    },
+    "features.telegram-neue-unterhaltung.details.p3": {
+      "source": "323b0fe501798596",
+      "output": "209efe93874a3c88"
+    },
+    "features.telegram-neue-unterhaltung.summary": {
+      "source": "051fb2d493810f14",
+      "output": "2048ed356d0a7e62"
+    },
+    "features.telegram-neue-unterhaltung.title": {
+      "source": "60afe6e22860d721",
+      "output": "3fba6ea4cea7ff1e"
+    },
+    "features.telegram-neue-unterhaltung.where": {
+      "source": "b5a09bd6cd7fabdc",
+      "output": "cfa4a8df866dc10c"
+    },
     "features.texterkennung.details.p1": {
       "source": "ff38a10c8b426de8",
       "output": "db57eec174c69931"
@@ -31121,8 +31173,8 @@
       "output": "94c3807661e3f887"
     },
     "shell.paletteCommands.settingsSections.telegram.keywords": {
-      "source": "6eb15b2eb519238f",
-      "output": "9ad09ee46058e054"
+      "source": "7769e3069a555e80",
+      "output": "6f0c2a89151812e6"
     },
     "shell.paletteCommands.settingsSections.telegram.label": {
       "source": "0e5fead5721b8ada",
@@ -35885,6 +35937,26 @@
     "account.telegram.pairStepsNoBot": {
       "source": "44bf0e9471c51f11",
       "output": "94e117e4acd4b9b2"
+    },
+    "account.telegram.pauseHint": {
+      "source": "5b219c621cc254dd",
+      "output": "a0e727c8a22c50ad"
+    },
+    "account.telegram.pauseHours": {
+      "source": "8d4fe110c038d68e",
+      "output": "123c8575bc20237e"
+    },
+    "account.telegram.pauseLabel": {
+      "source": "feb94712a630d20f",
+      "output": "994b561c654dc5d0"
+    },
+    "account.telegram.pauseMinutes": {
+      "source": "54bbe23ab689d860",
+      "output": "0aee62b921ee4ac9"
+    },
+    "account.telegram.pauseNever": {
+      "source": "d5e22fedc1eb34a2",
+      "output": "6ecee235a02908ff"
     },
     "account.telegram.pendingHint": {
       "source": "c4bb7c1e47f6c472",
@@ -41891,8 +41963,8 @@
       "output": "8a954fc552dc9fba"
     },
     "channels.telegram.help": {
-      "source": "eced17f4dc682e8c",
-      "output": "ada8dbc8c9a3a47e"
+      "source": "665d4e8d883fe87d",
+      "output": "8c7243b3c4a70284"
     },
     "channels.telegram.linked": {
       "source": "35feb9e3b042bf97",
@@ -41905,6 +41977,14 @@
     "channels.telegram.newConversation": {
       "source": "c913412b45ffc5a5",
       "output": "66fb5b5a7b1ade38"
+    },
+    "channels.telegram.newConversationAfterPauseHours": {
+      "source": "54bb03552d52eba9",
+      "output": "7640cd6009a4d3a4"
+    },
+    "channels.telegram.newConversationAfterPauseMinutes": {
+      "source": "bdfc879b378c5c23",
+      "output": "77540021937019ad"
     },
     "channels.telegram.noWorkspace": {
       "source": "993a3db9cf458367",
@@ -55494,6 +55574,30 @@
       "source": "b5a09bd6cd7fabdc",
       "output": "97d7d2899e801a98"
     },
+    "features.telegram-neue-unterhaltung.details.p1": {
+      "source": "8418842961baaae1",
+      "output": "4079b0201a568b8a"
+    },
+    "features.telegram-neue-unterhaltung.details.p2": {
+      "source": "d51db6fbe1881377",
+      "output": "c899c3d0cb6006b1"
+    },
+    "features.telegram-neue-unterhaltung.details.p3": {
+      "source": "323b0fe501798596",
+      "output": "f98b4fc81326dba5"
+    },
+    "features.telegram-neue-unterhaltung.summary": {
+      "source": "051fb2d493810f14",
+      "output": "c181a5a05ffac580"
+    },
+    "features.telegram-neue-unterhaltung.title": {
+      "source": "60afe6e22860d721",
+      "output": "0f66b26682c237c6"
+    },
+    "features.telegram-neue-unterhaltung.where": {
+      "source": "b5a09bd6cd7fabdc",
+      "output": "97d7d2899e801a98"
+    },
     "features.texterkennung.details.p1": {
       "source": "ff38a10c8b426de8",
       "output": "430f29ee49a3ef4c"
@@ -65727,8 +65831,8 @@
       "output": "b2a1ff46096c31ab"
     },
     "shell.paletteCommands.settingsSections.telegram.keywords": {
-      "source": "6eb15b2eb519238f",
-      "output": "8be39073714f017c"
+      "source": "7769e3069a555e80",
+      "output": "64d174467bd52da8"
     },
     "shell.paletteCommands.settingsSections.telegram.label": {
       "source": "0e5fead5721b8ada",
@@ -70491,6 +70595,26 @@
     "account.telegram.pairStepsNoBot": {
       "source": "44bf0e9471c51f11",
       "output": "f99322a8152fc068"
+    },
+    "account.telegram.pauseHint": {
+      "source": "5b219c621cc254dd",
+      "output": "8f225c5aa64d85e7"
+    },
+    "account.telegram.pauseHours": {
+      "source": "8d4fe110c038d68e",
+      "output": "adb7703abfe94dcc"
+    },
+    "account.telegram.pauseLabel": {
+      "source": "feb94712a630d20f",
+      "output": "f83daac1d026e9dd"
+    },
+    "account.telegram.pauseMinutes": {
+      "source": "54bbe23ab689d860",
+      "output": "45ae8918f988911a"
+    },
+    "account.telegram.pauseNever": {
+      "source": "d5e22fedc1eb34a2",
+      "output": "a63798d1ed9ea44f"
     },
     "account.telegram.pendingHint": {
       "source": "c4bb7c1e47f6c472",
@@ -76497,8 +76621,8 @@
       "output": "e3effdc8805cc581"
     },
     "channels.telegram.help": {
-      "source": "eced17f4dc682e8c",
-      "output": "c2e0b7d51282acb9"
+      "source": "665d4e8d883fe87d",
+      "output": "634e71474afb8356"
     },
     "channels.telegram.linked": {
       "source": "35feb9e3b042bf97",
@@ -76511,6 +76635,14 @@
     "channels.telegram.newConversation": {
       "source": "c913412b45ffc5a5",
       "output": "693f43c42d669e90"
+    },
+    "channels.telegram.newConversationAfterPauseHours": {
+      "source": "54bb03552d52eba9",
+      "output": "7b6774af838410ad"
+    },
+    "channels.telegram.newConversationAfterPauseMinutes": {
+      "source": "bdfc879b378c5c23",
+      "output": "5d119fd7d3568ae0"
     },
     "channels.telegram.noWorkspace": {
       "source": "993a3db9cf458367",
@@ -90100,6 +90232,30 @@
       "source": "b5a09bd6cd7fabdc",
       "output": "4f7189da5165863c"
     },
+    "features.telegram-neue-unterhaltung.details.p1": {
+      "source": "8418842961baaae1",
+      "output": "2e5fd786adece70d"
+    },
+    "features.telegram-neue-unterhaltung.details.p2": {
+      "source": "d51db6fbe1881377",
+      "output": "53e0b09a71ee641d"
+    },
+    "features.telegram-neue-unterhaltung.details.p3": {
+      "source": "323b0fe501798596",
+      "output": "c8eed8a5cb395adc"
+    },
+    "features.telegram-neue-unterhaltung.summary": {
+      "source": "051fb2d493810f14",
+      "output": "99133c2c27bce474"
+    },
+    "features.telegram-neue-unterhaltung.title": {
+      "source": "60afe6e22860d721",
+      "output": "0f180587927fd099"
+    },
+    "features.telegram-neue-unterhaltung.where": {
+      "source": "b5a09bd6cd7fabdc",
+      "output": "4f7189da5165863c"
+    },
     "features.texterkennung.details.p1": {
       "source": "ff38a10c8b426de8",
       "output": "d6bf0bea8277838d"
@@ -100333,8 +100489,8 @@
       "output": "1069db2e9c8254e0"
     },
     "shell.paletteCommands.settingsSections.telegram.keywords": {
-      "source": "6eb15b2eb519238f",
-      "output": "91546a87409c2f66"
+      "source": "7769e3069a555e80",
+      "output": "f7415186d803a353"
     },
     "shell.paletteCommands.settingsSections.telegram.label": {
       "source": "0e5fead5721b8ada",
@@ -105097,6 +105253,26 @@
     "account.telegram.pairStepsNoBot": {
       "source": "44bf0e9471c51f11",
       "output": "90d47285b27d9dd5"
+    },
+    "account.telegram.pauseHint": {
+      "source": "5b219c621cc254dd",
+      "output": "2ca2e1679011526a"
+    },
+    "account.telegram.pauseHours": {
+      "source": "8d4fe110c038d68e",
+      "output": "e2bed4e32ae5310e"
+    },
+    "account.telegram.pauseLabel": {
+      "source": "feb94712a630d20f",
+      "output": "89ca677b2ca67b4d"
+    },
+    "account.telegram.pauseMinutes": {
+      "source": "54bbe23ab689d860",
+      "output": "78b5531f2cb5e758"
+    },
+    "account.telegram.pauseNever": {
+      "source": "d5e22fedc1eb34a2",
+      "output": "8c6a96512a5ed873"
     },
     "account.telegram.pendingHint": {
       "source": "c4bb7c1e47f6c472",
@@ -111103,8 +111279,8 @@
       "output": "97d1d7fc1f1b1425"
     },
     "channels.telegram.help": {
-      "source": "eced17f4dc682e8c",
-      "output": "d9db763c0f4551f6"
+      "source": "665d4e8d883fe87d",
+      "output": "9c65d0324313c7a6"
     },
     "channels.telegram.linked": {
       "source": "35feb9e3b042bf97",
@@ -111117,6 +111293,14 @@
     "channels.telegram.newConversation": {
       "source": "c913412b45ffc5a5",
       "output": "a744c62830f382b9"
+    },
+    "channels.telegram.newConversationAfterPauseHours": {
+      "source": "54bb03552d52eba9",
+      "output": "03562ea31f56fa0c"
+    },
+    "channels.telegram.newConversationAfterPauseMinutes": {
+      "source": "bdfc879b378c5c23",
+      "output": "8daf6eda149a10bd"
     },
     "channels.telegram.noWorkspace": {
       "source": "993a3db9cf458367",
@@ -124706,6 +124890,30 @@
       "source": "b5a09bd6cd7fabdc",
       "output": "09dbefeb0fd7051b"
     },
+    "features.telegram-neue-unterhaltung.details.p1": {
+      "source": "8418842961baaae1",
+      "output": "87ab0c9bd3173ff7"
+    },
+    "features.telegram-neue-unterhaltung.details.p2": {
+      "source": "d51db6fbe1881377",
+      "output": "244914382d9fe530"
+    },
+    "features.telegram-neue-unterhaltung.details.p3": {
+      "source": "323b0fe501798596",
+      "output": "9dd0e0709d2cef9c"
+    },
+    "features.telegram-neue-unterhaltung.summary": {
+      "source": "051fb2d493810f14",
+      "output": "266f13bc84025e99"
+    },
+    "features.telegram-neue-unterhaltung.title": {
+      "source": "60afe6e22860d721",
+      "output": "71aeed78dfc69171"
+    },
+    "features.telegram-neue-unterhaltung.where": {
+      "source": "b5a09bd6cd7fabdc",
+      "output": "09dbefeb0fd7051b"
+    },
     "features.texterkennung.details.p1": {
       "source": "ff38a10c8b426de8",
       "output": "222b124b9eb0198f"
@@ -134939,8 +135147,8 @@
       "output": "e9d67a9272404a06"
     },
     "shell.paletteCommands.settingsSections.telegram.keywords": {
-      "source": "6eb15b2eb519238f",
-      "output": "6268633480a2390d"
+      "source": "7769e3069a555e80",
+      "output": "00b11fdb10ed086d"
     },
     "shell.paletteCommands.settingsSections.telegram.label": {
       "source": "0e5fead5721b8ada",
@@ -139703,6 +139911,26 @@
     "account.telegram.pairStepsNoBot": {
       "source": "44bf0e9471c51f11",
       "output": "6f713ef0f1cd9b27"
+    },
+    "account.telegram.pauseHint": {
+      "source": "5b219c621cc254dd",
+      "output": "14e89f8a110f6a06"
+    },
+    "account.telegram.pauseHours": {
+      "source": "8d4fe110c038d68e",
+      "output": "98a527f64233bebc"
+    },
+    "account.telegram.pauseLabel": {
+      "source": "feb94712a630d20f",
+      "output": "7a8527a37080d955"
+    },
+    "account.telegram.pauseMinutes": {
+      "source": "54bbe23ab689d860",
+      "output": "20b207740abcf759"
+    },
+    "account.telegram.pauseNever": {
+      "source": "d5e22fedc1eb34a2",
+      "output": "b70bc80f4af74a62"
     },
     "account.telegram.pendingHint": {
       "source": "c4bb7c1e47f6c472",
@@ -145709,8 +145937,8 @@
       "output": "0557505bd9db4dae"
     },
     "channels.telegram.help": {
-      "source": "eced17f4dc682e8c",
-      "output": "321ef9c8a1ae7810"
+      "source": "665d4e8d883fe87d",
+      "output": "fc821561264b0eb5"
     },
     "channels.telegram.linked": {
       "source": "35feb9e3b042bf97",
@@ -145723,6 +145951,14 @@
     "channels.telegram.newConversation": {
       "source": "c913412b45ffc5a5",
       "output": "4808ee9bc17b0747"
+    },
+    "channels.telegram.newConversationAfterPauseHours": {
+      "source": "54bb03552d52eba9",
+      "output": "c7cfee6b6445e9ee"
+    },
+    "channels.telegram.newConversationAfterPauseMinutes": {
+      "source": "bdfc879b378c5c23",
+      "output": "32e484a3c18d386a"
     },
     "channels.telegram.noWorkspace": {
       "source": "993a3db9cf458367",
@@ -159312,6 +159548,30 @@
       "source": "b5a09bd6cd7fabdc",
       "output": "00fd4fa9ecea8a6e"
     },
+    "features.telegram-neue-unterhaltung.details.p1": {
+      "source": "8418842961baaae1",
+      "output": "c7653f3a0dd3a40a"
+    },
+    "features.telegram-neue-unterhaltung.details.p2": {
+      "source": "d51db6fbe1881377",
+      "output": "3a8c69aaa8d6a8b9"
+    },
+    "features.telegram-neue-unterhaltung.details.p3": {
+      "source": "323b0fe501798596",
+      "output": "d2bc903481436e81"
+    },
+    "features.telegram-neue-unterhaltung.summary": {
+      "source": "051fb2d493810f14",
+      "output": "08279c555c618868"
+    },
+    "features.telegram-neue-unterhaltung.title": {
+      "source": "60afe6e22860d721",
+      "output": "933fa6db54e12bb2"
+    },
+    "features.telegram-neue-unterhaltung.where": {
+      "source": "b5a09bd6cd7fabdc",
+      "output": "00fd4fa9ecea8a6e"
+    },
     "features.texterkennung.details.p1": {
       "source": "ff38a10c8b426de8",
       "output": "16f1c07b00a5ae34"
@@ -169545,8 +169805,8 @@
       "output": "3ee667232ddabe2d"
     },
     "shell.paletteCommands.settingsSections.telegram.keywords": {
-      "source": "6eb15b2eb519238f",
-      "output": "ab72d85c1699b450"
+      "source": "7769e3069a555e80",
+      "output": "fea9ba577ee98a86"
     },
     "shell.paletteCommands.settingsSections.telegram.label": {
       "source": "0e5fead5721b8ada",
@@ -174309,6 +174569,26 @@
     "account.telegram.pairStepsNoBot": {
       "source": "44bf0e9471c51f11",
       "output": "62fd588ecd8a76cb"
+    },
+    "account.telegram.pauseHint": {
+      "source": "5b219c621cc254dd",
+      "output": "25f75ffb1c072d6b"
+    },
+    "account.telegram.pauseHours": {
+      "source": "8d4fe110c038d68e",
+      "output": "e95d272aaa04e5d0"
+    },
+    "account.telegram.pauseLabel": {
+      "source": "feb94712a630d20f",
+      "output": "f05b74fe489a7bb0"
+    },
+    "account.telegram.pauseMinutes": {
+      "source": "54bbe23ab689d860",
+      "output": "b9f16862a56aea29"
+    },
+    "account.telegram.pauseNever": {
+      "source": "d5e22fedc1eb34a2",
+      "output": "258b910dd7ec60ed"
     },
     "account.telegram.pendingHint": {
       "source": "c4bb7c1e47f6c472",
@@ -180315,8 +180595,8 @@
       "output": "9e02da20ac474ad4"
     },
     "channels.telegram.help": {
-      "source": "eced17f4dc682e8c",
-      "output": "2e1ca3cc4be4412f"
+      "source": "665d4e8d883fe87d",
+      "output": "8e63d30e0542e777"
     },
     "channels.telegram.linked": {
       "source": "35feb9e3b042bf97",
@@ -180329,6 +180609,14 @@
     "channels.telegram.newConversation": {
       "source": "c913412b45ffc5a5",
       "output": "be26cca813cc821f"
+    },
+    "channels.telegram.newConversationAfterPauseHours": {
+      "source": "54bb03552d52eba9",
+      "output": "65a870a4a186fd92"
+    },
+    "channels.telegram.newConversationAfterPauseMinutes": {
+      "source": "bdfc879b378c5c23",
+      "output": "419885c1b510b3d0"
     },
     "channels.telegram.noWorkspace": {
       "source": "993a3db9cf458367",
@@ -193918,6 +194206,30 @@
       "source": "b5a09bd6cd7fabdc",
       "output": "658d06b30179ef98"
     },
+    "features.telegram-neue-unterhaltung.details.p1": {
+      "source": "8418842961baaae1",
+      "output": "6bcc8b0e1ece2e6c"
+    },
+    "features.telegram-neue-unterhaltung.details.p2": {
+      "source": "d51db6fbe1881377",
+      "output": "cb57e87b5d1d7003"
+    },
+    "features.telegram-neue-unterhaltung.details.p3": {
+      "source": "323b0fe501798596",
+      "output": "d3938b1484ea8b2b"
+    },
+    "features.telegram-neue-unterhaltung.summary": {
+      "source": "051fb2d493810f14",
+      "output": "5d5e8a0161b4da0b"
+    },
+    "features.telegram-neue-unterhaltung.title": {
+      "source": "60afe6e22860d721",
+      "output": "d226e0cc4860c563"
+    },
+    "features.telegram-neue-unterhaltung.where": {
+      "source": "b5a09bd6cd7fabdc",
+      "output": "658d06b30179ef98"
+    },
     "features.texterkennung.details.p1": {
       "source": "ff38a10c8b426de8",
       "output": "b8b59c51eb79bc92"
@@ -204151,8 +204463,8 @@
       "output": "c27e70ae5ae01562"
     },
     "shell.paletteCommands.settingsSections.telegram.keywords": {
-      "source": "6eb15b2eb519238f",
-      "output": "193219a5616f99ec"
+      "source": "7769e3069a555e80",
+      "output": "096b727b6985c506"
     },
     "shell.paletteCommands.settingsSections.telegram.label": {
       "source": "0e5fead5721b8ada",
@@ -208915,6 +209227,26 @@
     "account.telegram.pairStepsNoBot": {
       "source": "44bf0e9471c51f11",
       "output": "4fc2785d0f65bb3b"
+    },
+    "account.telegram.pauseHint": {
+      "source": "5b219c621cc254dd",
+      "output": "9d5d8958b8aa7ebd"
+    },
+    "account.telegram.pauseHours": {
+      "source": "8d4fe110c038d68e",
+      "output": "f038ce9f882087a2"
+    },
+    "account.telegram.pauseLabel": {
+      "source": "feb94712a630d20f",
+      "output": "391c967d3ed31aa2"
+    },
+    "account.telegram.pauseMinutes": {
+      "source": "54bbe23ab689d860",
+      "output": "0ed461ccfd730ea6"
+    },
+    "account.telegram.pauseNever": {
+      "source": "d5e22fedc1eb34a2",
+      "output": "3ad4c45877b97ae0"
     },
     "account.telegram.pendingHint": {
       "source": "c4bb7c1e47f6c472",
@@ -214921,8 +215253,8 @@
       "output": "6965b193d05e7504"
     },
     "channels.telegram.help": {
-      "source": "eced17f4dc682e8c",
-      "output": "71ae98375d472da4"
+      "source": "665d4e8d883fe87d",
+      "output": "a58b054aa4324f7c"
     },
     "channels.telegram.linked": {
       "source": "35feb9e3b042bf97",
@@ -214935,6 +215267,14 @@
     "channels.telegram.newConversation": {
       "source": "c913412b45ffc5a5",
       "output": "b271f89069cc5982"
+    },
+    "channels.telegram.newConversationAfterPauseHours": {
+      "source": "54bb03552d52eba9",
+      "output": "e1612b82f3916e2f"
+    },
+    "channels.telegram.newConversationAfterPauseMinutes": {
+      "source": "bdfc879b378c5c23",
+      "output": "fd4a576048a9b636"
     },
     "channels.telegram.noWorkspace": {
       "source": "993a3db9cf458367",
@@ -228524,6 +228864,30 @@
       "source": "b5a09bd6cd7fabdc",
       "output": "bc79879c29fa776f"
     },
+    "features.telegram-neue-unterhaltung.details.p1": {
+      "source": "8418842961baaae1",
+      "output": "9e8d5059e1406bab"
+    },
+    "features.telegram-neue-unterhaltung.details.p2": {
+      "source": "d51db6fbe1881377",
+      "output": "74dae329b98a6d61"
+    },
+    "features.telegram-neue-unterhaltung.details.p3": {
+      "source": "323b0fe501798596",
+      "output": "e2057baa7c119f27"
+    },
+    "features.telegram-neue-unterhaltung.summary": {
+      "source": "051fb2d493810f14",
+      "output": "74c89e7454b5d3eb"
+    },
+    "features.telegram-neue-unterhaltung.title": {
+      "source": "60afe6e22860d721",
+      "output": "e189971b59a5baf4"
+    },
+    "features.telegram-neue-unterhaltung.where": {
+      "source": "b5a09bd6cd7fabdc",
+      "output": "bc79879c29fa776f"
+    },
     "features.texterkennung.details.p1": {
       "source": "ff38a10c8b426de8",
       "output": "a55571fb18514c84"
@@ -238757,8 +239121,8 @@
       "output": "a1ae6eca1b4d2383"
     },
     "shell.paletteCommands.settingsSections.telegram.keywords": {
-      "source": "6eb15b2eb519238f",
-      "output": "20c26dbd3b63a83b"
+      "source": "7769e3069a555e80",
+      "output": "11b8f1e63edc92e4"
     },
     "shell.paletteCommands.settingsSections.telegram.label": {
       "source": "0e5fead5721b8ada",

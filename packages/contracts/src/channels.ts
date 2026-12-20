@@ -53,6 +53,35 @@ export function normalizeChannelPairingCode(input: string): string | null {
   return cleaned;
 }
 
+/**
+ * After how long a pause the next message from a linked chat starts a new
+ * conversation by itself (issue #426), in minutes. Two hours unless the person
+ * chooses otherwise; `0` never starts one, and `/new` still does it at once.
+ * At most a week: past that a pause is not a pause any more.
+ */
+export const CHANNEL_NEW_CONVERSATION_AFTER_DEFAULT_MINUTES = 120;
+export const CHANNEL_NEW_CONVERSATION_AFTER_MAX_MINUTES = 7 * 24 * 60;
+export const channelNewConversationAfterMinutesSchema = z
+  .number()
+  .int()
+  .min(0)
+  .max(CHANNEL_NEW_CONVERSATION_AFTER_MAX_MINUTES);
+
+/**
+ * Whether a message received at `receivedAt` comes after the link's pause
+ * (issue #426): the conversation it would continue last saw a message at
+ * `lastMessageAt`, and at least `afterMinutes` have passed since. Reaching the
+ * limit exactly counts as past it; `0` never does.
+ */
+export function isPastChannelPause(input: {
+  afterMinutes: number;
+  lastMessageAt: Date;
+  receivedAt: Date;
+}): boolean {
+  if (input.afterMinutes <= 0) return false;
+  return input.receivedAt.getTime() - input.lastMessageAt.getTime() >= input.afterMinutes * 60_000;
+}
+
 /** One person's link to Telegram, as the settings show it. No external id leaves the server. */
 export const telegramChannelLinkSchema = z.object({
   linkedAt: isoDateTimeSchema,
@@ -69,6 +98,11 @@ export const telegramChannelLinkSchema = z.object({
    * chat (ADR-137). Off until the person switches it on at the browser.
    */
   approvalButtons: z.boolean(),
+  /**
+   * After how many minutes without a message the next one starts a new
+   * conversation by itself (issue #426); `0` never.
+   */
+  newConversationAfterMinutes: channelNewConversationAfterMinutesSchema,
 });
 export type TelegramChannelLink = z.infer<typeof telegramChannelLinkSchema>;
 
@@ -95,10 +129,22 @@ export const telegramPairingCodeResponseSchema = z.object({
 });
 export type TelegramPairingCodeResponse = z.infer<typeof telegramPairingCodeResponseSchema>;
 
-export const updateTelegramChannelRequestSchema = z.object({
-  /** Where new conversations from Telegram start; null for the first workspace in one's list. */
-  workspaceId: idSchema.nullable(),
-});
+/**
+ * Changes one's own link. Each field is optional and only a field that is
+ * named changes; a request naming none is refused.
+ */
+export const updateTelegramChannelRequestSchema = z
+  .object({
+    /** Where new conversations from Telegram start; null for the first workspace in one's list. */
+    workspaceId: idSchema.nullable().optional(),
+    /** The pause after which the next message starts a new conversation (issue #426); 0 never. */
+    newConversationAfterMinutes: channelNewConversationAfterMinutesSchema.optional(),
+  })
+  .refine(
+    (request) =>
+      request.workspaceId !== undefined || request.newConversationAfterMinutes !== undefined,
+    { message: 'Name at least one of workspaceId and newConversationAfterMinutes' },
+  );
 export type UpdateTelegramChannelRequest = z.infer<typeof updateTelegramChannelRequestSchema>;
 
 /**

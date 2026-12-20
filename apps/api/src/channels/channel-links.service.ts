@@ -43,7 +43,8 @@ export function generatePairingCode(): string {
 
 /**
  * A person's own messenger links (issue #211, ADR-134): reading the link,
- * making a pairing code, choosing the workspace, unlinking.
+ * making a pairing code, choosing the workspace and the pause after which a
+ * new conversation begins (issue #426), unlinking.
  *
  * Every change answers about the caller alone, and none of them can be made
  * by a run of the built-in AI: one sentence on a page somebody else wrote
@@ -95,6 +96,7 @@ export class ChannelLinksService {
         effectiveWorkspaceName: effective?.name ?? null,
         conversationId: binding.conversationId,
         approvalButtons: binding.approvalButtons,
+        newConversationAfterMinutes: binding.newConversationAfterMinutes,
       };
     }
     return {
@@ -167,33 +169,67 @@ export class ChannelLinksService {
     this.refuseRun(actor);
     const binding = await this.prisma.channelBinding.findUnique({
       where: { userId_channel: { userId: actor.userId, channel: 'TELEGRAM' } },
-      select: { id: true, workspaceId: true },
+      select: {
+        id: true,
+        externalUserId: true,
+        workspaceId: true,
+        newConversationAfterMinutes: true,
+      },
     });
     if (binding === null) {
       throw new AppError('channel_not_linked', 'No Telegram chat is linked to this account');
     }
-    if (request.workspaceId !== null) {
-      const role = await this.access.findRole(request.workspaceId, actor.userId);
-      assertPolicy(canReadWorkspace(role));
-      const workspace = await this.prisma.workspace.findUnique({
-        where: { id: request.workspaceId },
-        select: { isMemory: true },
-      });
-      if (workspace === null || workspace.isMemory) {
-        throw new AppError(
-          'channel_workspace_invalid',
-          'A memory workspace cannot take conversations from a channel',
-        );
-      }
+    if (request.workspaceId !== undefined && request.workspaceId !== null) {
+      await this.assertConversationWorkspace(request.workspaceId, actor.userId);
     }
-    if (binding.workspaceId !== request.workspaceId) {
+    if (request.workspaceId !== undefined && binding.workspaceId !== request.workspaceId) {
       // Another workspace is another conversation: the next message starts one there.
       await this.prisma.channelBinding.update({
         where: { id: binding.id },
         data: { workspaceId: request.workspaceId, conversationId: null },
       });
     }
+    const pause = request.newConversationAfterMinutes;
+    if (pause !== undefined && pause !== binding.newConversationAfterMinutes) {
+      // Read when the next message arrives: the conversation it would
+      // continue stays as it is, only the pause that ends it changes.
+      const now = new Date();
+      await this.prisma.$transaction(async (tx) => {
+        await tx.channelBinding.update({
+          where: { id: binding.id },
+          data: { newConversationAfterMinutes: pause },
+        });
+        await recordChannelEvent(tx, {
+          channel: 'TELEGRAM',
+          kind: 'new_conversation_after',
+          userId: actor.userId,
+          externalUserId: binding.externalUserId,
+          detail: String(pause),
+          now,
+        });
+      });
+      this.logger.info('Telegram pause before a new conversation changed', {
+        userId: actor.userId,
+        minutes: pause,
+      });
+    }
     return this.status(actor.userId);
+  }
+
+  /** A workspace the person may read and that is no memory workspace, or a refusal. */
+  private async assertConversationWorkspace(workspaceId: string, userId: string): Promise<void> {
+    const role = await this.access.findRole(workspaceId, userId);
+    assertPolicy(canReadWorkspace(role));
+    const workspace = await this.prisma.workspace.findUnique({
+      where: { id: workspaceId },
+      select: { isMemory: true },
+    });
+    if (workspace === null || workspace.isMemory) {
+      throw new AppError(
+        'channel_workspace_invalid',
+        'A memory workspace cannot take conversations from a channel',
+      );
+    }
   }
 
   /**

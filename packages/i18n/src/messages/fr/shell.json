@@ -527,7 +527,7 @@
       },
       "telegram": {
         "label": "Associer Telegram",
-        "keywords": "telegram bot messagerie chat mobile déplacement message lier connecter associer appairage code démarrer dissocier hermes canal approbation approuver bouton valider autoriser"
+        "keywords": "telegram bot messagerie chat mobile déplacement message associer connecter lier appairage code démarrer dissocier hermes canal approbation approuver bouton valider pause nouvelle conversation automatique après heures"
       },
       "connections": {
         "label": "Ouvrir les connexions",

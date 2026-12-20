@@ -76,6 +76,22 @@ public address anybody can post to.
    conversation (a run started after it means it arrived) instead of posting
    it twice. Both queues run at concurrency one.
 
+   Addendum (issue #426): a conversation also ends by itself after a pause
+   the person chooses on their link (`channel_binding.newConversationAfterMinutes`,
+   two hours by default, `0` never, at most a week by a check constraint).
+   The pause is measured from the conversation's `lastMessageAt`, so a
+   conversation carried on in the browser has had none, to when the earliest
+   message to post was received, so a worker that was down does not make a
+   pause out of its own delay; reaching the limit exactly counts as past it.
+   A run that is still open holds the message as before instead. The
+   messages that start a conversation this way carry the pause
+   (`channel_inbound_update.startedAfterPauseMinutes`), and the run's answer
+   reads it when it is sent and says so in one line above the answer. The
+   setting is changed like the workspace: `PATCH /api/me/channels/telegram`
+   with only the fields named, in the browser or with the person's own token
+   (`exo_telegram_pause_set`, MCP only), refused from a
+   run's token (`channel_from_run`), recorded as `new_conversation_after`.
+
 6. **The workspace is the person's, never the message's.** New
    conversations go to the workspace chosen in the settings while the person
    is still a member of it, otherwise to the first of their own list, never

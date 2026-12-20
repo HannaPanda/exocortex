@@ -38,6 +38,13 @@ import { useFormatter } from '@/lib/formatter';
 /** The value the workspace select uses for "the first of my list". */
 const FIRST_WORKSPACE = 'first';
 
+/**
+ * The pauses offered before a new conversation begins by itself (issue
+ * #426), in minutes; 0 is never. A value set over MCP that is not among them
+ * is shown as well, so the select never hides what is stored.
+ */
+const PAUSE_CHOICES = [0, 30, 60, 120, 240, 480, 720, 1440] as const;
+
 const DATE_TIME = {
   day: 'numeric',
   month: 'numeric',
@@ -54,7 +61,8 @@ function errorText(error: unknown): string | null {
 /**
  * "Telegram" in the settings dialog (issue #211, ADR-134): link a private
  * Telegram chat to the account with a one-time code, choose where its
- * conversations go, switch the approval buttons (ADR-137), unlink it. The code is shown once, right here, and the
+ * conversations go and after how long a pause a new one begins (issue #426),
+ * switch the approval buttons (ADR-137), unlink it. The code is shown once, right here, and the
  * page watches for the pairing while it waits, because it happens in the
  * messenger and nothing else would tell this page.
  */
@@ -315,6 +323,12 @@ function LinkedPanel({
         <p className="text-xs text-muted-foreground">{t('workspaceHint')}</p>
       </div>
 
+      <PauseSelect
+        value={link.newConversationAfterMinutes}
+        disabled={update.isPending}
+        onChange={(minutes) => update.mutate({ newConversationAfterMinutes: minutes })}
+      />
+
       <div className="flex items-start gap-3">
         <Switch
           id="telegram-approval-buttons"
@@ -341,6 +355,62 @@ function LinkedPanel({
           <AlertDescription>{failure}</AlertDescription>
         </Alert>
       )}
+    </div>
+  );
+}
+
+/** After how long a pause the next message from Telegram starts a new conversation (issue #426). */
+function PauseSelect({
+  value,
+  disabled,
+  onChange,
+}: {
+  value: number;
+  disabled: boolean;
+  onChange: (minutes: number) => void;
+}) {
+  const t = useTranslations('account.telegram');
+  const choices: number[] = PAUSE_CHOICES.some((choice) => choice === value)
+    ? [...PAUSE_CHOICES]
+    : [...PAUSE_CHOICES, value].sort((left, right) => left - right);
+  const label = (minutes: number): string => {
+    if (minutes === 0) return t('pauseNever');
+    return minutes % 60 === 0
+      ? t('pauseHours', { hours: minutes / 60 })
+      : t('pauseMinutes', { minutes });
+  };
+
+  return (
+    <div className="flex max-w-md flex-col gap-1.5">
+      <Label htmlFor="telegram-pause">{t('pauseLabel')}</Label>
+      <Select
+        value={String(value)}
+        onValueChange={(next) => {
+          if (next === null) return;
+          const minutes = Number(next);
+          if (Number.isInteger(minutes) && minutes !== value) onChange(minutes);
+        }}
+        disabled={disabled}
+      >
+        <SelectTrigger
+          id="telegram-pause"
+          className="w-full"
+          aria-describedby="telegram-pause-hint"
+          data-testid="telegram-pause"
+        >
+          <SelectValue>{() => label(value)}</SelectValue>
+        </SelectTrigger>
+        <SelectContent>
+          {choices.map((minutes) => (
+            <SelectItem key={minutes} value={String(minutes)}>
+              {label(minutes)}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+      <p id="telegram-pause-hint" className="text-xs text-muted-foreground">
+        {t('pauseHint')}
+      </p>
     </div>
   );
 }

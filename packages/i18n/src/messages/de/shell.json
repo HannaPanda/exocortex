@@ -527,7 +527,7 @@
       },
       "telegram": {
         "label": "Telegram verknüpfen",
-        "keywords": "telegram bot messenger chat handy unterwegs nachricht verknüpfen verbinden koppeln pairing code start trennen hermes kanal freigabe freigeben knopf button genehmigen"
+        "keywords": "telegram bot messenger chat handy unterwegs nachricht verknüpfen verbinden koppeln pairing code start trennen hermes kanal freigabe freigeben knopf button genehmigen pause neue unterhaltung automatisch nach stunden"
       },
       "connections": {
         "label": "Verbindungen öffnen",

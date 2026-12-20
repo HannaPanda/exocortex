@@ -527,7 +527,7 @@
       },
       "telegram": {
         "label": "Połącz z Telegramem",
-        "keywords": "telegram bot komunikator czat telefon w drodze komórka wiadomość powiąż połącz sparuj kod parowania start rozłącz hermes kanał udostępnienie udostępnij przycisk button zatwierdź"
+        "keywords": "telegram bot komunikator chat telefon w drodze wiadomość połącz połączone sparuj kod parowania start rozłącz hermes kanał zatwierdzenie zatwierdź przycisk button zaakceptuj pauza nowa rozmowa automatycznie po godzinach"
       },
       "connections": {
         "label": "Otwórz połączenia",
