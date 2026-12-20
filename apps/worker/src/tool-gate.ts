@@ -12,7 +12,7 @@ import { type Logger } from '@exocortex/logger';
 import { type AnyToolDefinition, type ExocortexApiClient } from '@exocortex/mcp-tools';
 
 import { type AutonomyReviewer, type ReviewDiversion } from './autonomy-review';
-import { type AncestorChain, mutationScopeFor, type RunGrant } from './tool-scope';
+import { type AncestorChain, type GuidesRuns, mutationScopeFor, type RunGrant } from './tool-scope';
 
 /**
  * The fetch tool, which alone renders a page in a browser and may ask a
@@ -129,6 +129,8 @@ export interface ToolGateInput {
   autonomousPageIds?: readonly string[];
   autonomousSubtreeIds?: readonly string[];
   ancestorChain?: AncestorChain;
+  /** Whether a page acts on later runs (issue #425); asked of a granted write's target. */
+  guidesRuns?: GuidesRuns;
   webFetchesPerRun: number;
   /**
    * The second reviewer of a granted write after foreign text (issue #397);
@@ -162,6 +164,7 @@ export function createToolGate(input: ToolGateInput): ToolGate {
         argumentsJson,
         newPagesLeft: MAX_AUTONOMOUS_NEW_PAGES_PER_RUN - pagesCreated,
         ancestorChain: input.ancestorChain,
+        guidesRuns: input.guidesRuns,
       });
       const decision = decideMutation({
         mutatingToolsEnabled: input.includeMutating,

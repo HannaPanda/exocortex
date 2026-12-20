@@ -531,6 +531,11 @@ export const API_ERROR_CODES = [
    * the browser: a run, an agent, or a bearer token (issue #425, ADR-070).
    */
   'changeset_human_only',
+  /**
+   * A granted run wrote a page that acts on later runs: an AI rule page, a
+   * template or a profile's rule page (issue #425, ADR-121 addendum).
+   */
+  'autonomy_guides_runs',
 ] as const;
 
 export const apiErrorCodeSchema = z.enum(API_ERROR_CODES);
@@ -851,4 +856,5 @@ export const API_ERROR_STATUS: Record<ApiErrorCode, number> = {
   transcription_terms_changed: 409,
   run_person_only: 403,
   changeset_human_only: 403,
+  autonomy_guides_runs: 403,
 };

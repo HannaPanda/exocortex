@@ -204,7 +204,8 @@
     "transcription_consent_browser_only": "Tu ne peux consentir aux messages vocaux que toi-même, connecté dans le navigateur, jamais avec un jeton ou via un agent.",
     "transcription_terms_changed": "La destination du flux audio a changé entre-temps. Merci de relire les conditions puis de donner ton consentement.",
     "run_person_only": "C’est un être humain qui décide : dans le navigateur ou avec son propre jeton via MCP. L’IA intégrée ne partage aucune page, n’invite personne, ne modifie ni les automatisations, ni les limites, ni les comptes, et ne supprime aucune tâche.",
-    "changeset_human_only": "Seule une personne humaine peut accepter ou rejeter une suggestion, connectée dans le navigateur. Un agent, un jeton ou l’IA intégrée ne peut pas en décider."
+    "changeset_human_only": "Seule une personne humaine peut accepter ou rejeter une suggestion, connectée dans le navigateur. Un agent, un jeton ou l’IA intégrée ne peut pas en décider.",
+    "autonomy_guides_runs": "Cette page a un impact sur les exécutions ultérieures de l’IA : une règle d’IA, un modèle ou une page de règles d’un profil d’agent. Même dans un espace partagé, l’IA ne la modifie pas directement, mais propose la modification."
   },
   "boundary": {
     "pageTitle": "Impossible de charger cette page",

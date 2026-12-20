@@ -204,7 +204,8 @@
     "transcription_consent_browser_only": "You can only consent to voice messages yourself, signed in via browser, never with a token or through an agent.",
     "transcription_terms_changed": "Where the audio goes has changed in the meantime. Please read it again and then give your consent.",
     "run_person_only": "A human decides this: in the browser or with their own token via MCP. The built-in AI does not share pages, invite anyone, change automations, limits, or accounts, nor delete jobs.",
-    "changeset_human_only": "A suggestion can only be accepted or rejected by a human, logged in via the browser. An agent, a token, or the built-in AI cannot decide on it."
+    "changeset_human_only": "A suggestion can only be accepted or rejected by a human, logged in via the browser. An agent, a token, or the built-in AI cannot decide on it.",
+    "autonomy_guides_runs": "This page affects future AI runs: an AI rule, a template, or a rule page of an agent profile. Even in a shared area, the AI does not change it on its own, but suggests the change instead."
   },
   "boundary": {
     "pageTitle": "This page could not be loaded",

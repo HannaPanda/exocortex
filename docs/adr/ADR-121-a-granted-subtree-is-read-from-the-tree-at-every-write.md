@@ -171,3 +171,26 @@ never loosen it, and like every other trust setting no tool writes it. The
 verdict, its reported cost and the proposal's id are facts on the call's
 `tool_call` event (`review`); the reviewer's question and the planned text are
 not kept.
+
+## Addendum (2026-12-20, issue #425): a grant writes ordinary pages only
+
+Some pages act on every later run: an AI rule page (`ALWAYS` puts its text
+into every system prompt of the workspace, `ON_DEMAND` its trigger), a
+template (every page made from it starts as its copy, ADR-039), and a page an
+agent profile adds to its role (ADR-071). A write there outlasts the run and
+speaks to all that follow, so it is a decision for a person to review, not a
+grant's to make.
+
+Such pages are outside every grant. `pageGuidesRuns` in
+`packages/database` answers from the page as it is at the write (its
+`aiRuleMode`, its `DocumentTemplate` row, any `AgentProfile.ruleDocumentIds`
+of its workspace), like `loadAncestorChain` and never from a stored list.
+The loop asks it for the page a content write names (`targetGuidesRuns` on
+the `MutationScope`) and refuses with `guides_runs`, naming
+`exo_changeset_propose` as the way; `TokenScopeGuard.grantsPage` asks it
+again and refuses with `autonomy_guides_runs`. This holds for a page granted
+on its own and for one under a granted root, before foreign text and after.
+A new page created under such a page is an ordinary page and is written as
+before. Making a page a rule or a template, or taking that away, was never a
+granted write (a `PATCH` of the page, the template routes) and stays a
+proposal or a refusal; profiles are a person's anyway (ADR-071).

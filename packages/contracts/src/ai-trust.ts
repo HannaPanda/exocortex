@@ -330,6 +330,8 @@ export type ToolWriteClass = 'content' | 'report' | 'proposal';
  * - `new_page_limit`: a scoped run has created as many pages in its granted
  *   subtrees as one run may (issue #397).
  * - `untrusted_context`: the run has read foreign text (ADR-030).
+ * - `guides_runs`: a granted run aimed a write at a page that acts on later
+ *   runs, an AI rule page, a template or a profile's rule page (issue #425).
  */
 export type MutationRefusalCode =
   | 'mutating_tools_off'
@@ -337,7 +339,8 @@ export type MutationRefusalCode =
   | 'untrusted_context'
   | 'write_mode'
   | 'outside_scope'
-  | 'new_page_limit';
+  | 'new_page_limit'
+  | 'guides_runs';
 
 /**
  * The pages a person granted the run (issue #208, ADR-118) and the page this
@@ -374,6 +377,13 @@ export interface MutationScope {
   targetChain?: readonly string[];
   /** Whether the call creates a page under `target` rather than changing it. */
   creates?: boolean;
+  /**
+   * Whether the page a content write changes acts on later runs (issue #425,
+   * ADR-121 addendum): an AI rule page, a template or a page an agent profile
+   * adds to its role. Read at the call; absent when nobody looked, and the
+   * API asks again either way.
+   */
+  targetGuidesRuns?: boolean;
   /** Pages this run may still create in its subtrees; absent counts as none. */
   newPagesLeft?: number;
 }
@@ -522,8 +532,21 @@ function decideScoped(
   }
   const granted =
     (scope.target !== null && scope.pageIds.includes(scope.target)) || inGrantedSubtree(scope);
-  return granted ? ALLOWED : outsideScopeRefusal(true);
+  if (!granted) return outsideScopeRefusal(true);
+  // A page that steers every later run is never a grant's to change (issue
+  // #425): one write there would outlast the run and speak to all that follow.
+  return scope.targetGuidesRuns === true ? GUIDES_RUNS : ALLOWED;
 }
+
+const GUIDES_RUNS: MutationDecision = {
+  allowed: false,
+  code: 'guides_runs',
+  message:
+    'Dieser Aufruf wurde abgelehnt: Diese Seite wirkt auf spätere KI-Läufe (eine KI-Regel, eine ' +
+    'Vorlage oder eine Regelseite eines Agentenprofils). Auch in einem freigegebenen Bereich ' +
+    'schreibt ein Lauf sie nicht selbst. Schlage die Änderung mit exo_changeset_propose vor und ' +
+    'reiche sie mit exo_changeset_submit ein; ein Mensch prüft sie dann.',
+};
 
 function outsideScopeRefusal(toolEligible: boolean): MutationDecision {
   return {

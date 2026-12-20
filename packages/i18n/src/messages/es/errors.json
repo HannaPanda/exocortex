@@ -204,7 +204,8 @@
     "transcription_consent_browser_only": "Solo puedes dar tu consentimiento para los mensajes de voz en persona, con la sesión iniciada en el navegador, nunca mediante un token o a través de un agente.",
     "transcription_terms_changed": "El destino del audio ha cambiado mientras tanto. Léelo de nuevo y da tu consentimiento.",
     "run_person_only": "Esto lo decide una persona: en el navegador o con tu propio token a través de MCP. La IA integrada no comparte páginas, no invita a nadie, no modifica automatizaciones, límites ni cuentas, y no elimina tareas.",
-    "changeset_human_only": "Solo una persona puede aceptar o descartar una propuesta en persona, habiendo iniciado sesión en el navegador. Un agente, un token o la IA integrada no pueden tomar esa decisión."
+    "changeset_human_only": "Solo una persona puede aceptar o descartar una propuesta en persona, habiendo iniciado sesión en el navegador. Un agente, un token o la IA integrada no pueden tomar esa decisión.",
+    "autonomy_guides_runs": "Esta página influye en futuras ejecuciones de IA: es una regla de IA, una plantilla o una página de reglas de un perfil de agente. Incluso en un espacio compartido, la IA no la modifica por sí misma, sino que sugiere el cambio."
   },
   "boundary": {
     "pageTitle": "No se ha podido cargar esta página",

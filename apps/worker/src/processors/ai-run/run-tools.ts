@@ -1,6 +1,6 @@
 import { type AiRunTimeouts, type AiWriteMode, type Settings } from '@exocortex/contracts';
 import { type AiMessage } from '@exocortex/contracts';
-import { type AiRun, loadAncestorChain } from '@exocortex/database';
+import { type AiRun, loadAncestorChain, pageGuidesRuns } from '@exocortex/database';
 import { type Logger } from '@exocortex/logger';
 import { toolOfferNote } from '@exocortex/mcp-tools';
 
@@ -135,6 +135,7 @@ function createRunToolRunner(
     // Where a page stands in the tree, asked at each call (issue #397): a
     // subtree grant is never a stored list of the pages under it.
     ancestorChain: (documentId) => loadAncestorChain(input.dependencies.prisma, documentId),
+    guidesRuns: (documentId) => pageGuidesRuns(input.dependencies.prisma, documentId),
     // Zero when web research is off, which is also how the fetch tool
     // disappears from the catalogue instead of refusing every call.
     webFetchesPerRun: settings['ai.webResearchEnabled']

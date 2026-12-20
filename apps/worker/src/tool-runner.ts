@@ -46,7 +46,7 @@ import { createToolGate, type GatePass, offeredWithoutWebBudget } from './tool-g
 import { describeToolImages, type ToolImageDescriber } from './tool-images';
 import { appendedHint, repeatHint, ToolCallLedger, type ToolCallTally } from './tool-ledger';
 import { schemaByDomain, type ToolSchemaPart } from './tool-schema-parts';
-import { type AncestorChain } from './tool-scope';
+import { type AncestorChain, type GuidesRuns } from './tool-scope';
 import { personOnlyRefusal } from './tool-surface';
 
 /** Every tool result is capped here so a single call can never eat the run's whole context. */
@@ -228,6 +228,12 @@ export interface CreateToolRunnerInput {
    */
   ancestorChain?: AncestorChain;
   /**
+   * Whether a page acts on later runs (issue #425, ADR-121 addendum), asked
+   * of the page a granted content write names. Absent: the loop does not
+   * know, and the API decides alone.
+   */
+  guidesRuns?: GuidesRuns;
+  /**
    * `ai.webResearchMaxFetchesPerRun`: requests to addresses of its choosing
    * this run may make (issues #26 and #425), zero while web research is off.
    * Every tool in `WEB_REACH_TOOLS` spends it: reading a page, reading a
@@ -325,6 +331,7 @@ export type ToolRunnerFactoryInput = Pick<
   | 'autonomousPageIds'
   | 'autonomousSubtreeIds'
   | 'ancestorChain'
+  | 'guidesRuns'
   | 'webFetchesPerRun'
   | 'taskText'
   | 'requiredDomains'

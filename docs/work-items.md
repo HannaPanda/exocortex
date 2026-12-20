@@ -164,7 +164,14 @@ reserved on `ai_run.autonomousPagesCreated` by the API before each creation
 (`autonomy_new_page_limit`, in the loop `new_page_limit`). Whether a page is
 under a root is `loadAncestorChain` at each call, in the loop and the guard,
 never a stored list. Moving, renaming and deleting stay proposals; a page
-granted on its own gets no new pages beside it. The detail answers
+granted on its own gets no new pages beside it. A page that acts on later
+runs is never a grant's to write, whether granted on its own or under a root
+(issue #425, ADR-121 addendum): an AI rule page of either mode, a template,
+or a page an agent profile of the workspace adds to its role.
+`pageGuidesRuns` in `packages/database` asks at each write, in the loop
+(`guides_runs`) and the guard (`autonomy_guides_runs`), and the run proposes
+the change instead. Making a page one of these, or taking that away, was
+never a granted write: it is a `PATCH` of the page or a template route. The detail answers
 `autonomy.subtrees` and `autonomy.newPagesPerRun`, beside `autonomy.blockedBy`
 (what keeps the grant from holding right now: `read_only`, `policy_deny`,
 `mutations_disabled`, `tools_off`) and `autonomy.review`, the workspace's

@@ -19,7 +19,7 @@ import {
   writeModeAllows,
 } from '@exocortex/auth';
 import { MAX_AUTONOMOUS_NEW_PAGES_PER_RUN } from '@exocortex/contracts';
-import { loadAncestorChain, type PrismaClient } from '@exocortex/database';
+import { loadAncestorChain, pageGuidesRuns, type PrismaClient } from '@exocortex/database';
 
 import { AppError } from '../common/app-error';
 import { isHttpContext } from '../common/http-context';
@@ -133,7 +133,8 @@ export class TokenScopeGuard implements CanActivate {
    * running, belong to the token's account and hold a grant whose pages are
    * in its own snapshot and still in its work item's grant. A content write
    * must name one of those pages, or a page under one of the granted
-   * subtrees as the hierarchy stands now (issue #397); a new page must be an
+   * subtrees as the hierarchy stands now (issue #397), and never one that
+   * acts on later runs (issue #425); a new page must be an
    * ordinary page under such a subtree, and the run must still have one of
    * its new pages left. Searching and fetching the web are open to a scoped
    * run as they are to a direct one (ADR-033), since a grant exists for
@@ -154,12 +155,13 @@ export class TokenScopeGuard implements CanActivate {
     if (target === null && parent === null) {
       return grant.pages.length + grant.subtrees.length > 0;
     }
-    if (target !== null && grant.pages.includes(target)) return true;
+    if (target !== null && grant.pages.includes(target)) return assertOrdinaryPage(prisma, target);
     const page = target ?? parent ?? '';
     if (grant.subtrees.length === 0) return false;
     const chain = await loadAncestorChain(prisma, page);
     if (!chain.some((id) => grant.subtrees.includes(id))) return false;
-    return parent === null || reserveNewPage(prisma, runId);
+    if (target !== null) return assertOrdinaryPage(prisma, target);
+    return reserveNewPage(prisma, runId);
   }
 }
 
@@ -189,6 +191,21 @@ async function heldGrant(
     pages: held(run.autonomousPageIds, run.workItem.autonomousPageIds),
     subtrees: held(run.autonomousSubtreeIds, run.workItem.autonomousSubtreeIds),
   };
+}
+
+/**
+ * A granted write reaches an ordinary page only (issue #425, ADR-121
+ * addendum). A rule page, a template or a profile's rule page acts on every
+ * later run, so a grant is never the way to change one: the run proposes
+ * the change instead, and a person applies it. Asked of the page as it is
+ * at this request, like the tree.
+ */
+async function assertOrdinaryPage(prisma: PrismaClient, documentId: string): Promise<boolean> {
+  if (!(await pageGuidesRuns(prisma, documentId))) return true;
+  throw new AppError(
+    'autonomy_guides_runs',
+    'This page acts on later runs; a granted run proposes a change to it instead',
+  );
 }
 
 /**

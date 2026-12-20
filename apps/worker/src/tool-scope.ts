@@ -16,6 +16,12 @@ export interface RunGrant {
 export type AncestorChain = (documentId: string) => Promise<readonly string[]>;
 
 /**
+ * Whether a page acts on later runs (issue #425): an AI rule page, a
+ * template or a profile's rule page, as the database says at the call.
+ */
+export type GuidesRuns = (documentId: string) => Promise<boolean>;
+
+/**
  * The grant as `decideMutation` reads it (issue #208, ADR-118), or
  * `undefined` for a run without one. The target is the document the call
  * names: every one of `AUTONOMOUS_WRITE_TOOLS` takes the page it writes as
@@ -26,7 +32,9 @@ export type AncestorChain = (documentId: string) => Promise<readonly string[]>;
  *
  * With a subtree in the grant the target's place in the tree is read here,
  * at the call, never from a list kept since the run started: a page moved
- * out of a granted subtree is outside it from the next call on.
+ * out of a granted subtree is outside it from the next call on. Whether the
+ * page a content write changes acts on later runs is read the same way
+ * (issue #425).
  */
 export async function mutationScopeFor(input: {
   grant: RunGrant | undefined;
@@ -35,6 +43,7 @@ export async function mutationScopeFor(input: {
   /** Pages this run may still create in its subtrees. */
   newPagesLeft: number;
   ancestorChain: AncestorChain | undefined;
+  guidesRuns?: GuidesRuns | undefined;
 }): Promise<MutationScope | undefined> {
   const pageIds = input.grant?.pageIds ?? [];
   const subtreeIds = input.grant?.subtreeIds ?? [];
@@ -50,6 +59,11 @@ export async function mutationScopeFor(input: {
     target === null || subtreeIds.length === 0 || input.ancestorChain === undefined
       ? []
       : await input.ancestorChain(target);
+  // A content write only: a new page under such a page is an ordinary page.
+  const guidesRuns =
+    target !== null && !creates && input.guidesRuns !== undefined
+      ? { targetGuidesRuns: await input.guidesRuns(target) }
+      : {};
   return {
     pageIds,
     subtreeIds,
@@ -58,6 +72,7 @@ export async function mutationScopeFor(input: {
     targetChain,
     creates,
     newPagesLeft: input.newPagesLeft,
+    ...guidesRuns,
   };
 }
 

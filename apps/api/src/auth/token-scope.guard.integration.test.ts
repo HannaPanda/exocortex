@@ -490,6 +490,113 @@ describe('granted subtrees (issue #397, ADR-121)', () => {
   });
 });
 
+describe('pages that act on later runs (issue #425, ADR-121 addendum)', () => {
+  it('keeps a granted run off rule pages, templates and profile rules, inside its grant', async () => {
+    const suffix = Date.now().toString(36);
+    const workspace = await prisma.workspace.create({
+      data: { name: `Guides ${suffix}`, slug: `guides-${suffix}` },
+    });
+    try {
+      const page = (title: string, parentId: string | null, extra: object = {}) =>
+        prisma.document.create({
+          data: {
+            workspaceId: workspace.id,
+            title,
+            parentId,
+            orderKey: `a${title}`,
+            createdById: userId,
+            updatedById: userId,
+            ...extra,
+          },
+        });
+      const root = await page('root', null);
+      const plain = await page('plain', root.id);
+      const always = await page('always', root.id, { aiRuleMode: 'ALWAYS' });
+      const onDemand = await page('onDemand', root.id, {
+        aiRuleMode: 'ON_DEMAND',
+        aiRuleTrigger: 'Wenn es um X geht',
+      });
+      const template = await page('template', root.id);
+      await prisma.documentTemplate.create({ data: { documentId: template.id } });
+      const profileRule = await page('profileRule', root.id);
+      await prisma.agentProfile.create({
+        data: { workspaceId: workspace.id, name: 'Rolle', ruleDocumentIds: [profileRule.id] },
+      });
+      const singleRule = await page('singleRule', null, { aiRuleMode: 'ALWAYS' });
+      const work = await prisma.workItem.create({
+        data: {
+          workspaceId: workspace.id,
+          title: 'Guides',
+          goal: 'Guides',
+          requesterKind: 'HUMAN',
+          requesterId: userId,
+          autonomousSubtreeIds: [root.id],
+          autonomousPageIds: [singleRule.id],
+        },
+      });
+      const run = await prisma.aiRun.create({
+        data: {
+          workspaceId: workspace.id,
+          createdById: userId,
+          provider: 'mock',
+          model: 'mock',
+          messages: [],
+          status: 'RUNNING',
+          workItemId: work.id,
+          autonomousSubtreeIds: [root.id],
+          autonomousPageIds: [singleRule.id],
+        },
+      });
+      const token = issueServiceToken({
+        secret: env.SERVICE_TOKEN_SECRET!,
+        userId,
+        purpose: 'ai-tools',
+        ttlSeconds: 60,
+        runId: run.id,
+        writeMode: 'propose',
+      }).token;
+
+      await expect(
+        callWith(token, 'POST', `/api/documents/${plain.id}/content/patch`),
+      ).resolves.toBe(true);
+      for (const guided of [always, onDemand, template, profileRule, singleRule]) {
+        for (const suffixPath of ['', '/block', '/patch', '/section']) {
+          await expect(
+            callWith(token, 'POST', `/api/documents/${guided.id}/content${suffixPath}`),
+            guided.title,
+          ).rejects.toMatchObject({ code: 'autonomy_guides_runs' });
+        }
+      }
+      // Making a page one, or taking that away, is no grant's either.
+      for (const [method, path, body] of [
+        ['PATCH', `/api/documents/${plain.id}`, { aiRuleMode: 'always' }],
+        ['PATCH', `/api/documents/${always.id}`, { aiRuleMode: 'off' }],
+        ['POST', `/api/workspaces/${workspace.id}/templates`, { documentId: plain.id }],
+        ['PATCH', `/api/templates/${template.id}`, { description: 'x' }],
+        ['DELETE', `/api/templates/${template.id}`, undefined],
+      ] as const) {
+        await expect(
+          callWith(token, method, path, body),
+          `${method} ${path}`,
+        ).rejects.toMatchObject({ code: 'api_token_insufficient_scope' });
+      }
+      // A new page under a rule page is an ordinary page.
+      await expect(
+        callWith(token, 'POST', `/api/workspaces/${workspace.id}/documents`, {
+          parentId: always.id,
+        }),
+      ).resolves.toBe(true);
+      // Switched off, the page is an ordinary one again.
+      await prisma.document.update({ where: { id: always.id }, data: { aiRuleMode: 'OFF' } });
+      await expect(callWith(token, 'POST', `/api/documents/${always.id}/content`)).resolves.toBe(
+        true,
+      );
+    } finally {
+      await prisma.workspace.delete({ where: { id: workspace.id } });
+    }
+  });
+});
+
 describe('an eval sandbox (issue #146)', () => {
   it('confines a service token with a page root to that branch, and nothing else', async () => {
     const mint = (pageRootId?: string) =>

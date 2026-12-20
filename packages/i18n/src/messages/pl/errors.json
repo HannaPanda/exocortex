@@ -204,7 +204,8 @@
     "transcription_consent_browser_only": "Zgodę na wiadomości głosowe wyrażasz tylko osobiście po zalogowaniu w przeglądarce, nigdy za pomocą tokena ani przez agenta.",
     "transcription_terms_changed": "W międzyczasie zmieniło się miejsce, do którego trafia dźwięk. Przeczytaj informacje jeszcze raz i wyraź zgodę.",
     "run_person_only": "O tym decyduje człowiek: w przeglądarce lub za pomocą własnego tokena przez MCP. Wbudowana sztuczna inteligencja nie udostępnia stron, nikogo nie zaprasza, nie zmienia automatyzacji, limitów ani kont oraz nie usuwa zadań.",
-    "changeset_human_only": "Propozycję może przyjąć lub odrzucić tylko sam człowiek, zalogowany w przeglądarce. Agent, token ani wbudowana SI o tym nie decydują."
+    "changeset_human_only": "Propozycję może przyjąć lub odrzucić tylko sam człowiek, zalogowany w przeglądarce. Agent, token ani wbudowana SI o tym nie decydują.",
+    "autonomy_guides_runs": "Ta strona wpływa na późniejsze uruchomienia AI: jest to reguła AI, szablon lub strona z regułami profilu agenta. Nawet w udostępnionym obszarze AI nie modyfikuje jej samodzielnie, lecz proponuje zmianę."
   },
   "boundary": {
     "pageTitle": "Nie udało się załadować tej strony",

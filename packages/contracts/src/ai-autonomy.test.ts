@@ -288,6 +288,24 @@ describe('decideMutation with a granted subtree (issue #397)', () => {
     });
   });
 
+  it('never writes a page that acts on later runs, granted or not (issue #425)', () => {
+    for (const scope of [
+      subtree({ target: ROOT, targetChain: [ROOT], targetGuidesRuns: true }),
+      subtree({ target: 'child', targetChain: ['child', ROOT], targetGuidesRuns: true }),
+      subtree({ subtreeIds: [], pageIds: ['rule'], target: 'rule', targetGuidesRuns: true }),
+    ]) {
+      expect(decide(scope)).toMatchObject({ allowed: false, code: 'guides_runs' });
+      expect(decide(scope)).toMatchObject({
+        message: expect.stringContaining('exo_changeset_propose'),
+      });
+    }
+    // An ordinary page beside it is written as before.
+    expect(
+      decide(subtree({ target: 'child', targetChain: ['child', ROOT], targetGuidesRuns: false }))
+        .allowed,
+    ).toBe(true);
+  });
+
   it('keeps a run with subtrees but no pages scoped, and Strict without either', () => {
     expect(
       resolveRunAutonomy({

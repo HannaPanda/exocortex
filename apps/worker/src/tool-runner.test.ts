@@ -432,6 +432,36 @@ describe('granted subtrees (issue #397, ADR-121)', () => {
     }
   });
 
+  it('never writes a page inside the grant that acts on later runs (issue #425)', async () => {
+    const RULE = 'doc_rule_00001';
+    const runner = runnerWith({
+      writeMode: 'propose',
+      autonomousSubtreeIds: [ROOT],
+      ancestorChain: (id) => Promise.resolve(id === RULE ? [RULE, ROOT] : (tree[id] ?? [])),
+      guidesRuns: (id) => Promise.resolve(id === RULE),
+    });
+    runner.noteUntrustedContent('web');
+    for (const name of ['exo_page_write', 'exo_page_patch', 'exo_page_section_write']) {
+      const result = await runner.run(call(name, { documentId: RULE, markdown: 'x' }));
+      expect(result, name).toMatchObject({ refused: true, failureCode: 'guides_runs' });
+    }
+    // Making a page one, or a template, is no grant's either.
+    for (const [name, args] of [
+      ['exo_page_set_ai_rule', { documentId: CHILD, mode: 'always' }],
+      ['exo_template_create', { workspaceId: 'ws_1', documentId: CHILD }],
+    ] as const) {
+      const result = await runner.run(call(name, args));
+      expect(result, name).toMatchObject({ refused: true, failureCode: 'outside_scope' });
+    }
+    // A page under it is an ordinary page, and so is a new one.
+    const beside = await runner.run(call('exo_page_patch', { documentId: CHILD, markdown: 'x' }));
+    expect(beside.refused).toBe(false);
+    const created = await runner.run(
+      call('exo_page_create', { workspaceId: 'ws_1', parentId: RULE, title: 'Neu' }),
+    );
+    expect(created.refused).toBe(false);
+  });
+
   it('does not create pages next to a page granted on its own', async () => {
     const runner = runnerWith({
       writeMode: 'propose',

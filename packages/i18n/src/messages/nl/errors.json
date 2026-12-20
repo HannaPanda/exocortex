@@ -204,7 +204,8 @@
     "transcription_consent_browser_only": "Toestemming voor spraakberichten geef je alleen zelf, ingelogd in de browser, nooit met een token of via een agent.",
     "transcription_terms_changed": "Inmiddels is veranderd waar de audio naartoe gaat. Lees het alsjeblieft nog eens door en geef dan toestemming.",
     "run_person_only": "Dit beslist een mens: in de browser of met je eigen token via MCP. De ingebouwde AI deelt geen pagina’s, nodigt niemand uit, wijzigt geen automatiseringen, limieten of accounts en verwijdert geen opdrachten.",
-    "changeset_human_only": "Een voorstel accepteren of verwerpen kan alleen een mens zelf, ingelogd in de browser. Een agent, een token of de ingebouwde AI beslist daar niet over."
+    "changeset_human_only": "Een voorstel accepteren of verwerpen kan alleen een mens zelf, ingelogd in de browser. Een agent, een token of de ingebouwde AI beslist daar niet over.",
+    "autonomy_guides_runs": "Deze pagina heeft invloed op latere AI-uitvoeringen: een AI-regel, een sjabloon of een regelpagina van een agentprofiel. Zelfs in een gedeelde ruimte past de AI deze niet zelf aan, maar stelt de wijziging voor."
   },
   "boundary": {
     "pageTitle": "Deze pagina kon niet worden geladen",

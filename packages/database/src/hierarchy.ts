@@ -76,3 +76,26 @@ export async function loadSubtreeIds(
   `);
   return new Set(rows.map((row) => row.id));
 }
+
+/**
+ * Whether a page acts on later runs of the built-in AI (issue #425, ADR-121
+ * addendum): an AI rule page of either mode (its text or its trigger goes into
+ * every run's system prompt), a template (every page made from it starts as
+ * its copy, ADR-039), or a page an agent profile of its workspace adds to its
+ * role (`ruleDocumentIds`, ADR-071). Asked at the write, never remembered, so
+ * a page that stops being one is an ordinary page again at the next call. A
+ * page that does not exist answers false; nothing can be written to it.
+ */
+export async function pageGuidesRuns(prisma: PrismaClient, documentId: string): Promise<boolean> {
+  const page = await prisma.document.findUnique({
+    where: { id: documentId },
+    select: { workspaceId: true, aiRuleMode: true, template: { select: { documentId: true } } },
+  });
+  if (page === null) return false;
+  if (page.aiRuleMode !== 'OFF' || page.template !== null) return true;
+  const profile = await prisma.agentProfile.findFirst({
+    where: { workspaceId: page.workspaceId, ruleDocumentIds: { has: documentId } },
+    select: { id: true },
+  });
+  return profile !== null;
+}
