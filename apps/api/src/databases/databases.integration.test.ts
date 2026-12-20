@@ -629,6 +629,7 @@ describe('database rows', () => {
       expect(await rows.describeDocumentRow(plain.id, ownerId)).toEqual({
         row: null,
         properties: [],
+        foreignText: null,
       });
     });
 
