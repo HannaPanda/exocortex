@@ -305,6 +305,50 @@ describe('a run changing a work item', () => {
     ).rejects.toMatchObject({ code: 'work_item_outside_run' });
   });
 
+  it('lets a turn in a work item conversation report on that work, and no other', async () => {
+    const own = await item('Mit Gespräch');
+    const other = await item('Ohne Gespräch');
+    const conversation = await prisma.aiConversation.create({
+      data: { workspaceId, createdById: ownerId, title: 'Auftragslauf' },
+    });
+    const turn = async (workItemId: string | null) =>
+      (
+        await prisma.aiRun.create({
+          data: {
+            workspaceId,
+            createdById: ownerId,
+            provider: 'mock',
+            model: 'mock/model',
+            messages: [],
+            conversationId: conversation.id,
+            workItemId,
+            status: 'COMPLETED',
+          },
+        })
+      ).id;
+    await turn(own.id);
+    // The person typed into the work item's conversation: no work item of its own.
+    const followUp = await turn(null);
+
+    const noted = await workItems.addNote({
+      workItemId: own.id,
+      actor: assistant(followUp),
+      request: { note: 'Nachgefragt' },
+      correlationId,
+      fromRun: followUp,
+    });
+    expect(noted.workItem.id).toBe(own.id);
+    await expect(
+      workItems.addNote({
+        workItemId: other.id,
+        actor: assistant(followUp),
+        request: { note: 'Daneben' },
+        correlationId,
+        fromRun: followUp,
+      }),
+    ).rejects.toMatchObject({ code: 'work_item_outside_run' });
+  });
+
   it('leaves a person and an agent with its own token as they were', async () => {
     const own = await item('Menschensache', { budgetMicroUsd: 100 });
     const updated = await workItems.update({

@@ -28,7 +28,7 @@ import { RealtimeService } from '../realtime/realtime.service';
 import { type WorkItemActor } from '../work-items/work-item-actor';
 import { PARTICIPANT_TO_PRISMA, PRIORITY_TO_PRISMA } from '../work-items/work-item-mapper';
 import { WorkItemQuestionsService } from '../work-items/work-item-questions.service';
-import { assertRunMayAsk } from '../work-items/work-item-run-scope';
+import { assertRunMayAsk, assertRunMaySettle } from '../work-items/work-item-run-scope';
 import { WorkItemsService } from '../work-items/work-items.service';
 
 import { AttentionCarryOnService } from './attention-carry-on.service';
@@ -315,6 +315,9 @@ export class AttentionService {
       note: request.note,
     };
     const workItemId = row.workItem?.id ?? null;
+    // A run answers only about its own work (issue #425); what the answer
+    // does to the item is held by the same rules as the run's own call.
+    await assertRunMaySettle(this.prisma, actor.runId, row);
 
     if (row.system && workItemId !== null && request.optionId !== undefined) {
       const effect = isSystemOption(request.optionId) ? SYSTEM_EFFECTS[request.optionId] : null;
@@ -325,6 +328,7 @@ export class AttentionService {
           request: {},
           correlationId: input.correlationId,
           resolving,
+          fromRun: actor.runId,
         });
       } else if (effect !== null) {
         await this.workItems.update({
@@ -336,6 +340,7 @@ export class AttentionService {
           },
           correlationId: input.correlationId,
           resolving,
+          fromRun: actor.runId,
         });
       }
     } else if (workItemId !== null) {
@@ -442,6 +447,7 @@ export class AttentionService {
   }): Promise<AttentionItemResponse> {
     const { actor } = input;
     const row = await this.loadReadable(input.attentionItemId, actor.userId);
+    await assertRunMaySettle(this.prisma, actor.runId, row);
     if (row.system) {
       throw AppError.forbidden(
         'A system item ends when what raised it moves on: its work item, or its workflow run',

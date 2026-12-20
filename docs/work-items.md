@@ -59,7 +59,11 @@ outlives the runs that attempt it.
   set by the controllers only), and `work-item-run-scope.ts` holds such a
   run: progress fields only, criteria ticked but never rewritten
   (`work_item_terms_human_only`); its own item and the parts below it only
-  (`work_item_outside_run`, a chat turn has no item); runs started only on
+  (`work_item_outside_run`; a turn in a work item's conversation belongs to
+  that item, a plain chat turn has none and reports on no work item, so a
+  person asking the chat to close an item does it at the browser instead);
+  the same for answering and withdrawing a question about a work item; runs
+  started only on
   the parts below it; a new item without a parent becomes a child of its own
   item; and no work under a profile looser than the run's snapshot
   (`work_item_profile_looser_than_run`). An eval attempt's run reaches none

@@ -1556,4 +1556,46 @@ describe('AttentionService questions a run may ask', () => {
     });
     expect(await openFor(other.id)).toHaveLength(0);
   });
+
+  it('lets a run settle nothing about another work item', async () => {
+    const own = await createItem('Eigene Arbeit zum Antworten');
+    const other = await createItem('Fremde Arbeit mit Frage');
+    const asked = await attention.request({
+      workspaceId,
+      actor: human(ownerId),
+      request: {
+        kind: 'decision',
+        title: 'Kurz oder lang?',
+        options: [
+          { id: 'short', label: 'Kurz' },
+          { id: 'long', label: 'Lang' },
+        ],
+        workItemId: other.id,
+      },
+      correlationId,
+    });
+    const runActor = {
+      kind: 'assistant' as const,
+      userId: ownerId,
+      agentLabel: null,
+      runId: await run(own.id),
+    };
+    await expect(
+      attention.resolve({
+        attentionItemId: asked.attentionItem.id,
+        actor: runActor,
+        request: { optionId: 'short' },
+        correlationId,
+      }),
+    ).rejects.toMatchObject({ code: 'work_item_outside_run' });
+    await expect(
+      attention.withdraw({
+        attentionItemId: asked.attentionItem.id,
+        actor: runActor,
+        request: {},
+        correlationId,
+      }),
+    ).rejects.toMatchObject({ code: 'work_item_outside_run' });
+    expect(await openFor(other.id)).toHaveLength(1);
+  });
 });

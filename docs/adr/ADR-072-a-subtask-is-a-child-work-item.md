@@ -109,14 +109,17 @@ it may reach is read from its `ai_run` row, never from a request:
   criteria themselves, context pages, due date, write mode and profile are a
   person's or a writing token's (`termsARunMayNotChange`,
   `work_item_terms_human_only`).
-- **Its own item and the parts below it.** A report, a delegation, a wait and
-  a question about a work item reach only the item the run was started on
-  and its descendants, read from the tree at every request
-  (`work_item_outside_run`). A run starts runs only on the parts below its
-  item, never a second attempt at the item itself. A chat turn has no item
-  of its own, so it reports on none; it still creates and starts work the way
-  the person it chats for would, because it holds no profile and no budget
-  that a new item could step out of.
+- **Its own item and the parts below it.** A report, a delegation, a wait,
+  a question about a work item, and answering or withdrawing one reach only
+  the item the run was started on and its descendants, read from the tree at
+  every request (`work_item_outside_run`). A run starts runs only on the parts
+  below its item, never a second attempt at the item itself. A turn a person
+  started by typing into a work item's conversation belongs to that item, the
+  one the conversation was started for. A plain chat turn has no item of its
+  own, so it reports on none: a person marks work done at the browser or with
+  their own token. It still creates and starts work the way the person it
+  chats for would, because it holds no profile and no budget that a new item
+  could step out of.
 - **A new item from a run is a part of its work.** A run on a work item that
   creates an item without a parent creates a child of its own item, with the
   `delegated` line in the parent's history; the budgets above it then hold

@@ -78,8 +78,8 @@ const NOTIFY_STATUS_ROUTE = /^\/api\/me\/notify\/[A-Za-z0-9_-]{1,64}$/;
  * or proposing run reaches it. Some of them could also change what the work
  * is (the PATCH carries the terms beside the progress) or which work is meant
  * (any item id), so the class alone is not the whole answer for a run of the
- * built-in AI: the work item services hold such a run to progress on its own
- * work (`apps/api/src/work-items/work-item-run-scope.ts`, issue #425). An
+ * built-in AI: the work item and attention services hold such a run to
+ * progress on its own work (`apps/api/src/work-items/work-item-run-scope.ts`, issue #425). An
  * agent's own token is held by its scope as before.
  */
 const REPORT_ROUTES: readonly [string, RegExp][] = [

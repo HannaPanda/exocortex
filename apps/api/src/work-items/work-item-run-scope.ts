@@ -41,7 +41,10 @@ import { parseCriteria } from './work-item-mapper';
 export interface WorkItemRunCaller {
   runId: string;
   workspaceId: string;
-  /** The work item the run was started on; null for a chat turn or an eval replay. */
+  /**
+   * The work item the run was started on, or the one its conversation was
+   * started for; null for a plain chat turn or an eval replay.
+   */
   workItemId: string | null;
   evalAttemptId: string | null;
   /** The profile the run started under; null when it runs under none. */
@@ -61,6 +64,7 @@ export async function loadRunCaller(
       workItemId: true,
       evalAttemptId: true,
       agentProfileSnapshot: true,
+      conversationId: true,
     },
   });
   // The claim is signed, so a missing row is a run deleted under its own
@@ -72,10 +76,30 @@ export async function loadRunCaller(
   return {
     runId,
     workspaceId: run.workspaceId,
-    workItemId: run.workItemId,
+    workItemId: run.workItemId ?? (await conversationWork(prisma, run)),
     evalAttemptId: run.evalAttemptId,
     profile: snapshot.success ? snapshot.data : null,
   };
+}
+
+/**
+ * The work a turn without a work item of its own still belongs to: the one
+ * its conversation was started for. A person who types into a work item's
+ * conversation is talking about that work, and the turn that answers may
+ * report on it as the work's own runs do. A plain chat has none, and an eval
+ * replay never inherits one.
+ */
+async function conversationWork(
+  prisma: PrismaClient,
+  run: { conversationId: string | null; evalAttemptId: string | null },
+): Promise<string | null> {
+  if (run.conversationId === null || run.evalAttemptId !== null) return null;
+  const first = await prisma.aiRun.findFirst({
+    where: { conversationId: run.conversationId, workItemId: { not: null } },
+    orderBy: { createdAt: 'asc' },
+    select: { workItemId: true },
+  });
+  return first?.workItemId ?? null;
 }
 
 /** An eval attempt's run writes nothing people use (ADR-074). */
@@ -252,4 +276,18 @@ export async function assertRunMayAsk(
     throw new AppError('attention_target_invalid', 'The work item is not in this workspace');
   }
   await assertWithinRunWork(prisma, caller, item, 'own_or_below');
+}
+
+/**
+ * A run answers or withdraws only what is about its own work: settling a
+ * question moves its work item's status (ADR-068). Nothing about no work
+ * item is held here.
+ */
+export async function assertRunMaySettle(
+  prisma: PrismaClient,
+  runId: string | undefined,
+  row: { workspaceId: string; workItem: { id: string } | null },
+): Promise<void> {
+  if (row.workItem === null) return;
+  await assertRunMayReport(prisma, runId, { id: row.workItem.id, workspaceId: row.workspaceId });
 }
