@@ -20,7 +20,7 @@ counts for nothing here, and the gate goes red until it is rendered or
 deleted. It used to count, which is how a project build history and two
 reorder routes shipped with no way to them in the browser.
 
-393 routes are reachable from at least one client; 219 from all three.
+393 routes are reachable from at least one client; 215 from all three.
 
 | Route | UI | AI | MCP | Tools |
 | --- | :-: | :-: | :-: | --- |
@@ -59,7 +59,7 @@ reorder routes shipped with no way to them in the browser.
 | `DELETE /api/render/templates/:x` | ✓ | ✓ | ✓ | `exo_render_template_delete` |
 | `DELETE /api/saved-queries/:x` | ✓ | ✓ | ✓ | `exo_saved_query_delete` |
 | `DELETE /api/shares/:x` | ✓ | · | ✓ | `exo_share_revoke` |
-| `DELETE /api/templates/:x` | ✓ | ✓ | ✓ | `exo_template_delete` |
+| `DELETE /api/templates/:x` | ✓ | · | ✓ | `exo_template_delete` |
 | `DELETE /api/work-items/:x` | ✓ | · | ✓ | `exo_work_item_delete` |
 | `DELETE /api/workflows/:x` | ✓ | · | ✓ | `exo_workflow_delete` |
 | `DELETE /api/workspaces/:x/credentials/:x` | ✓ | · | · | — |
@@ -252,7 +252,7 @@ reorder routes shipped with no way to them in the browser.
 | `PATCH /api/render/templates/:x` | ✓ | ✓ | ✓ | `exo_render_template_update` |
 | `PATCH /api/saved-queries/:x` | ✓ | ✓ | ✓ | `exo_saved_query_update` |
 | `PATCH /api/shares/:x` | ✓ | · | ✓ | `exo_share_update` |
-| `PATCH /api/templates/:x` | ✓ | ✓ | ✓ | `exo_template_update` |
+| `PATCH /api/templates/:x` | ✓ | · | ✓ | `exo_template_update` |
 | `PATCH /api/work-items/:x` | ✓ | ✓ | ✓ | `exo_work_item_update` |
 | `PATCH /api/workflows/:x` | ✓ | ✓ | ✓ | `exo_workflow_update` |
 | `PATCH /api/workspaces/:x` | ✓ | ✓ | ✓ | `exo_workspace_rename` |
@@ -351,7 +351,7 @@ reorder routes shipped with no way to them in the browser.
 | `POST /api/me/notify` | · | ✓ | ✓ | `exo_push_send` |
 | `POST /api/me/push/devices` | ✓ | · | · | — |
 | `POST /api/me/push/send` | ✓ | · | · | — |
-| `POST /api/memory/facts/:x/promote` | ✓ | ✓ | ✓ | `exo_memory_fact_promote` |
+| `POST /api/memory/facts/:x/promote` | ✓ | · | ✓ | `exo_memory_fact_promote` |
 | `POST /api/memory/messages` | · | ✓ | ✓ | `exo_agent_message_send` |
 | `POST /api/memory/messages/read` | · | ✓ | ✓ | `exo_agent_message_read` |
 | `POST /api/memory/remember` | · | · | · | `remember` |
@@ -410,7 +410,7 @@ reorder routes shipped with no way to them in the browser.
 | `POST /api/workspaces/:x/saved-queries` | ✓ | ✓ | ✓ | `exo_saved_query_create` |
 | `POST /api/workspaces/:x/saved-queries/preview` | ✓ | ✓ | ✓ | `exo_saved_query_preview` |
 | `POST /api/workspaces/:x/search/answer` | ✓ | · | ✓ | `exo_search_answer` |
-| `POST /api/workspaces/:x/templates` | ✓ | ✓ | ✓ | `exo_template_create` |
+| `POST /api/workspaces/:x/templates` | ✓ | · | ✓ | `exo_template_create` |
 | `POST /api/workspaces/:x/trash/delete` | ✓ | · | · | — |
 | `POST /api/workspaces/:x/trash/deletion-preview` | ✓ | · | · | — |
 | `POST /api/workspaces/:x/work-items` | ✓ | ✓ | ✓ | `exo_work_item_create` |
@@ -420,7 +420,7 @@ reorder routes shipped with no way to them in the browser.
 
 ## Routes the browser reaches and agents do not
 
-108 of them. Each is covered by a documented exemption; the reasons
+112 of them. Each is covered by a documented exemption; the reasons
 are in `scripts/check-mcp-catalog.mjs`, next to the route.
 
 - `DELETE /api/admin/ai-models/:x`
@@ -435,6 +435,7 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 - `DELETE /api/me/api-tokens/:x`
 - `DELETE /api/me/connections/:x`
 - `DELETE /api/shares/:x` (reachable from MCP)
+- `DELETE /api/templates/:x` (reachable from MCP)
 - `DELETE /api/work-items/:x` (reachable from MCP)
 - `DELETE /api/workflows/:x` (reachable from MCP)
 - `DELETE /api/workspaces/:x/credentials/:x`
@@ -471,6 +472,7 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 - `PATCH /api/me/ai-privacy` (reachable from MCP)
 - `PATCH /api/me/calendars/:x` (reachable from MCP)
 - `PATCH /api/shares/:x` (reachable from MCP)
+- `PATCH /api/templates/:x` (reachable from MCP)
 - `PATCH /api/workspaces/:x/mcp-servers/:x`
 - `PATCH /api/workspaces/:x/mcp-servers/:x/tools`
 - `PATCH /api/workspaces/:x/mcp-servers/:x/tools/:x`
@@ -514,6 +516,7 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 - `POST /api/me/messages` (reachable from MCP)
 - `POST /api/me/push/devices`
 - `POST /api/me/push/send`
+- `POST /api/memory/facts/:x/promote` (reachable from MCP)
 - `POST /api/workflow-runs/:x/cancel` (reachable from MCP)
 - `POST /api/workflows/:x/activation`
 - `POST /api/workflows/:x/publish`
@@ -527,6 +530,7 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 - `POST /api/workspaces/:x/mcp-servers`
 - `POST /api/workspaces/:x/mcp-servers/:x/check`
 - `POST /api/workspaces/:x/search/answer` (reachable from MCP)
+- `POST /api/workspaces/:x/templates` (reachable from MCP)
 - `POST /api/workspaces/:x/trash/delete`
 - `POST /api/workspaces/:x/trash/deletion-preview`
 - `PUT /api/work-items/:x/autonomy`
@@ -576,7 +580,9 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 - `exo_invitation_resend` — mcp: An owner or admin decides this at the browser or with their own token over MCP (issue #425, ADR-025 addendum). A run of the built-in AI reads text other members wrote, which ADR-030 does not fence, so a run started by an owner must not hold the owner's rights over who may reach a page or a workspace: a share, a public link or an invitation would hand the workspace to whoever the text named, and withdrawing one would lock somebody out. Listing shares and invitations stays on both surfaces.
 - `exo_invitation_revoke` — mcp: An owner or admin decides this at the browser or with their own token over MCP (issue #425, ADR-025 addendum). A run of the built-in AI reads text other members wrote, which ADR-030 does not fence, so a run started by an owner must not hold the owner's rights over who may reach a page or a workspace: a share, a public link or an invitation would hand the workspace to whoever the text named, and withdrawing one would lock somebody out. Listing shares and invitations stays on both surfaces.
 - `exo_member_message_send` — mcp: A message to another member (issue #394, ADR-117) lands on somebody else's phone and cannot be taken back. The built-in AI reads pages other people wrote, and ADR-030 locks its writes only after it read fenced foreign text, not after a shared page somebody else wrote; one sentence on such a page could make it write to a third person without the person chatting ever seeing the words. A person sends from the browser, an agent with the person's own token over MCP; the built-in AI can list who may be written to and draft the words.
+- `exo_memory_fact_promote` — mcp: Copies a fact from the agents' memory into a curated workspace. Promotion stays a human act (ADR-021): the memory may be swept, a curated workspace may not, and crossing that line is a person's decision, at the browser or with their own client over MCP. The API refuses a run's service token on the route (`run_person_only`, issue #431). Reading the facts stays on both surfaces.
 - `exo_page_delete` — mcp: The one operation no snapshot brings back. The built-in AI's loop has no confirmation gate -- it is governed by `ai.mutatingToolsEnabled`, one decision for every write there is -- so this stays with the surfaces that ask twice (`packages/mcp-tools/src/confirm.ts`).
+- `exo_page_set_ai_rule` — mcp: Makes a page act on every later run of the built-in AI, changes what it hands on, or ends that: an AI rule's mode, trigger or priority, or a template's mark (issue #431, ADR-121 addendum). A run reads text other members wrote, which ADR-030 does not fence, and a run that could set these would write instructions for every run after it; it proposes a change to such a page's text instead (ADR-070). A person decides at the browser or with their own client over MCP, and the API refuses a run's service token on these writes (`run_person_only`). Listing rules and templates and using a template stay on both surfaces.
 - `exo_search_answer` — mcp: The search area's short AI answer (issue #298) asks a model to read passages and answer. A run of the built-in AI is that model already: it reads the same passages through exo_context_compile, and a second model call would pay twice for the same reading.
 - `exo_share_create` — mcp: An owner or admin decides this at the browser or with their own token over MCP (issue #425, ADR-025 addendum). A run of the built-in AI reads text other members wrote, which ADR-030 does not fence, so a run started by an owner must not hold the owner's rights over who may reach a page or a workspace: a share, a public link or an invitation would hand the workspace to whoever the text named, and withdrawing one would lock somebody out. Listing shares and invitations stays on both surfaces.
 - `exo_share_revoke` — mcp: An owner or admin decides this at the browser or with their own token over MCP (issue #425, ADR-025 addendum). A run of the built-in AI reads text other members wrote, which ADR-030 does not fence, so a run started by an owner must not hold the owner's rights over who may reach a page or a workspace: a share, a public link or an invitation would hand the workspace to whoever the text named, and withdrawing one would lock somebody out. Listing shares and invitations stays on both surfaces.
@@ -585,6 +591,9 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 - `exo_telegram_pairing_code` — mcp: A messenger link (issue #211, ADR-134) decides which outside chat may start runs as the person and receive their answers. A run of the built-in AI reads text other people wrote, and one sentence on such a page must not be able to make a code, move the person's Telegram conversations to another workspace or cut the link behind their back; the API refuses these routes from a run's service token as well (`channel_from_run`). A person does it in the browser or with their own token over MCP; reading the link (`exo_telegram_status`) is on both surfaces.
 - `exo_telegram_unlink` — mcp: A messenger link (issue #211, ADR-134) decides which outside chat may start runs as the person and receive their answers. A run of the built-in AI reads text other people wrote, and one sentence on such a page must not be able to make a code, move the person's Telegram conversations to another workspace or cut the link behind their back; the API refuses these routes from a run's service token as well (`channel_from_run`). A person does it in the browser or with their own token over MCP; reading the link (`exo_telegram_status`) is on both surfaces.
 - `exo_telegram_workspace_set` — mcp: A messenger link (issue #211, ADR-134) decides which outside chat may start runs as the person and receive their answers. A run of the built-in AI reads text other people wrote, and one sentence on such a page must not be able to make a code, move the person's Telegram conversations to another workspace or cut the link behind their back; the API refuses these routes from a run's service token as well (`channel_from_run`). A person does it in the browser or with their own token over MCP; reading the link (`exo_telegram_status`) is on both surfaces.
+- `exo_template_create` — mcp: Makes a page act on every later run of the built-in AI, changes what it hands on, or ends that: an AI rule's mode, trigger or priority, or a template's mark (issue #431, ADR-121 addendum). A run reads text other members wrote, which ADR-030 does not fence, and a run that could set these would write instructions for every run after it; it proposes a change to such a page's text instead (ADR-070). A person decides at the browser or with their own client over MCP, and the API refuses a run's service token on these writes (`run_person_only`). Listing rules and templates and using a template stay on both surfaces.
+- `exo_template_delete` — mcp: Makes a page act on every later run of the built-in AI, changes what it hands on, or ends that: an AI rule's mode, trigger or priority, or a template's mark (issue #431, ADR-121 addendum). A run reads text other members wrote, which ADR-030 does not fence, and a run that could set these would write instructions for every run after it; it proposes a change to such a page's text instead (ADR-070). A person decides at the browser or with their own client over MCP, and the API refuses a run's service token on these writes (`run_person_only`). Listing rules and templates and using a template stay on both surfaces.
+- `exo_template_update` — mcp: Makes a page act on every later run of the built-in AI, changes what it hands on, or ends that: an AI rule's mode, trigger or priority, or a template's mark (issue #431, ADR-121 addendum). A run reads text other members wrote, which ADR-030 does not fence, and a run that could set these would write instructions for every run after it; it proposes a change to such a page's text instead (ADR-070). A person decides at the browser or with their own client over MCP, and the API refuses a run's service token on these writes (`run_person_only`). Listing rules and templates and using a template stay on both surfaces.
 - `exo_tool_execute` — mcp: The spike's single dispatcher (issue #256), kept callable but unlisted for ChatGPT connectors that cached their tool list before issue #265; it is `exo_tool_write` under its old name, with the same checks. Same reason as the pair: nothing to reach indirectly on any other surface.
 - `exo_tool_read` — mcp: Runs a reading tool `exo_tool_search` found, through the connection's own dispatcher, and only what passes the criteria of `packages/mcp-tools/src/compact-executable.ts` (issue #265). Same reason as the search: a surface that lists everything has nothing to reach indirectly, and the built-in loop calls an opened tool directly. It reaches no route of its own; every call is the target tool's.
 - `exo_tool_routing_set` — mcp: An owner or admin decides this at the browser or with their own token over MCP (issue #425, ADR-025 addendum). A run of the built-in AI reads text other members wrote, which ADR-030 does not fence, so a run started by an owner must not hold the owner's rights over the deployment's limits: the storage limit and the switch that decides who chooses a run's tools are an admin's settings, and a run that could set them would set its own conditions. Reading both stays on both surfaces.

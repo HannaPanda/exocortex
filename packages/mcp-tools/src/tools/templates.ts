@@ -80,7 +80,10 @@ export const templateCreateTool: AnyToolDefinition = defineTool({
     'kopiert. Zuerst also die Seite mit exo_page_create und exo_page_write bauen, dann hier ' +
     `markieren. Im Titelmuster erlaubt: ${PLACEHOLDER_HELP}.`,
   inputSchema: z.object({ workspaceId: idSchema }).extend(createTemplateRequestSchema.shape),
-  surfaces: ['mcp', 'ai'],
+  // `mcp` only (issue #431): a page that acts on later runs is a person's to
+  // make or unmake, at the browser or with their own client; the API refuses
+  // a run's token too.
+  surfaces: ['mcp'],
   domain: 'templates',
   mutating: true,
   target: (input) => `document:${input.documentId}`,
@@ -108,7 +111,10 @@ export const templateUpdateTool: AnyToolDefinition = defineTool({
     'werden geändert; null löscht eines. Der Inhalt der Vorlage wird wie bei jeder Seite mit ' +
     'exo_page_write bearbeitet.',
   inputSchema: z.object({ documentId: idSchema }).extend(updateTemplateRequestSchema.shape),
-  surfaces: ['mcp', 'ai'],
+  // `mcp` only (issue #431): a page that acts on later runs is a person's to
+  // make or unmake, at the browser or with their own client; the API refuses
+  // a run's token too.
+  surfaces: ['mcp'],
   domain: 'templates',
   mutating: true,
   target: (input) => `document:${input.documentId}`,
@@ -130,7 +136,10 @@ export const templateDeleteTool: AnyToolDefinition = defineTool({
     'Hebt die Markierung als Vorlage wieder auf. Die Seite selbst bleibt unverändert bestehen; ' +
     'soll auch sie weg, danach exo_page_trash.',
   inputSchema: z.object({ documentId: idSchema }),
-  surfaces: ['mcp', 'ai'],
+  // `mcp` only (issue #431): a page that acts on later runs is a person's to
+  // make or unmake, at the browser or with their own client; the API refuses
+  // a run's token too.
+  surfaces: ['mcp'],
   domain: 'templates',
   mutating: true,
   target: (input) => `document:${input.documentId}`,

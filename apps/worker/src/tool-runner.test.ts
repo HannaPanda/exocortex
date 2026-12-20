@@ -4,6 +4,7 @@ import { type AddressInfo } from 'node:net';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
+import { GUIDED_PAGE_TOOLS } from '@exocortex/contracts';
 import { createLogger, type Logger } from '@exocortex/logger';
 import { TOOL_DOMAINS, toolsFor } from '@exocortex/mcp-tools';
 
@@ -139,6 +140,9 @@ describe('the tool runner as a trust boundary', () => {
       'exo_automation_trigger',
       'exo_tool_routing_set',
       'exo_work_item_delete',
+      // Promotion into a curated workspace stays a human act (issue #431,
+      // ADR-021).
+      'exo_memory_fact_promote',
     ]) {
       expect(runner.definitions.map((definition) => definition.name)).not.toContain(name);
       const result = await runner.run({
@@ -446,13 +450,14 @@ describe('granted subtrees (issue #397, ADR-121)', () => {
       const result = await runner.run(call(name, { documentId: RULE, markdown: 'x' }));
       expect(result, name).toMatchObject({ refused: true, failureCode: 'guides_runs' });
     }
-    // Making a page one, or a template, is no grant's either.
+    // Making a page one, or a template, is no grant's either: since issue
+    // #431 no run's at all.
     for (const [name, args] of [
       ['exo_page_set_ai_rule', { documentId: CHILD, mode: 'always' }],
       ['exo_template_create', { workspaceId: 'ws_1', documentId: CHILD }],
     ] as const) {
       const result = await runner.run(call(name, args));
-      expect(result, name).toMatchObject({ refused: true, failureCode: 'outside_scope' });
+      expect(result, name).toMatchObject({ refused: true, failureCode: 'person_only' });
     }
     // A page under it is an ordinary page, and so is a new one.
     const beside = await runner.run(call('exo_page_patch', { documentId: CHILD, markdown: 'x' }));
@@ -473,6 +478,106 @@ describe('granted subtrees (issue #397, ADR-121)', () => {
       call('exo_page_create', { workspaceId: 'ws_1', parentId: ROOT, title: 'Neu' }),
     );
     expect(result).toMatchObject({ refused: true, failureCode: 'outside_scope' });
+  });
+});
+
+describe('pages that act on later runs, in every write mode (issue #431)', () => {
+  const RULE = 'doc_rule_00001';
+  const PLAIN = 'doc_plain_0001';
+  const guided = (overrides: Partial<CreateToolRunnerInput> = {}) =>
+    runnerWith({
+      writeMode: 'direct',
+      mutationPolicy: 'allow',
+      guidesRuns: (id) => Promise.resolve(id === RULE),
+      ...overrides,
+    });
+  const call = (name: string, args: Record<string, unknown>) => ({
+    name,
+    argumentsJson: JSON.stringify(args),
+    correlationId: 'corr-guided',
+  });
+  // Every way a run changes a page's text, title, place or whether it is in
+  // force, with the argument that names the page.
+  const writes: [string, Record<string, unknown>, Record<string, unknown>][] = [
+    ['exo_page_write', { documentId: RULE, markdown: 'x' }, { documentId: PLAIN, markdown: 'x' }],
+    ['exo_page_patch', { documentId: RULE }, { documentId: PLAIN }],
+    ['exo_page_section_write', { documentId: RULE }, { documentId: PLAIN }],
+    ['exo_page_block_update', { documentId: RULE }, { documentId: PLAIN }],
+    ['exo_page_extract_section', { documentId: RULE }, { documentId: PLAIN }],
+    ['exo_page_rename', { documentId: RULE, title: 'x' }, { documentId: PLAIN, title: 'x' }],
+    ['exo_page_move', { documentId: RULE }, { documentId: PLAIN }],
+    ['exo_page_archive', { documentId: RULE }, { documentId: PLAIN }],
+    ['exo_page_restore', { documentId: RULE }, { documentId: PLAIN }],
+    ['exo_page_restore_snapshot', { documentId: RULE }, { documentId: PLAIN }],
+    ['exo_page_restore_blocks', { documentId: RULE }, { documentId: PLAIN }],
+    ['exo_attachment_embed_urls', { documentId: RULE }, { documentId: PLAIN }],
+    ['exo_database_row_update', { rowId: RULE }, { rowId: PLAIN }],
+    [
+      'exo_database_rows_update',
+      { documentId: 'doc_db_000001', rowIds: [PLAIN, RULE] },
+      { documentId: 'doc_db_000001', rowIds: [PLAIN] },
+    ],
+    [
+      'exo_database_rows_trash',
+      { documentId: 'doc_db_000001', rowIds: [RULE] },
+      { documentId: 'doc_db_000001', rowIds: [PLAIN] },
+    ],
+  ];
+
+  it('names only writing tools of the built-in AI, by an argument they take', () => {
+    const tools = new Map(toolsFor('ai').map((tool) => [tool.name, tool]));
+    for (const [name, field] of Object.entries(GUIDED_PAGE_TOOLS)) {
+      const tool = tools.get(name);
+      expect(tool?.mutating, name).toBe(true);
+      const schema = tool?.jsonSchema as { properties?: object } | undefined;
+      expect(Object.keys(schema?.properties ?? {}), name).toContain(field);
+    }
+    // The test table above covers every one of them.
+    expect(writes.map(([name]) => name).sort()).toEqual(Object.keys(GUIDED_PAGE_TOOLS).sort());
+  });
+
+  it('refuses a direct run every change of such a page and names the proposal', async () => {
+    for (const [name, onRule] of writes) {
+      const result = await guided().run(call(name, onRule));
+      expect(result, name).toMatchObject({ refused: true, failureCode: 'guides_runs' });
+      expect(result.text, name).toContain('exo_changeset_propose');
+    }
+  });
+
+  it('writes an ordinary page as before, and proposes a change to a rule page', async () => {
+    for (const [name, , onPlain] of writes) {
+      expect((await guided().run(call(name, onPlain))).refused, name).toBe(false);
+    }
+    const proposal = await guided().run(
+      call('exo_changeset_propose', {
+        workspaceId: 'ws_1',
+        change: { kind: 'page', documentId: RULE, mode: 'append', markdown: 'x' },
+      }),
+    );
+    expect(proposal.refused).toBe(false);
+    // A new page under a rule page is an ordinary page.
+    const created = await guided().run(
+      call('exo_page_create', { workspaceId: 'ws_1', parentId: RULE, title: 'Neu' }),
+    );
+    expect(created.refused).toBe(false);
+  });
+
+  it('leaves making a page a rule or a template, or taking that away, to a person', async () => {
+    for (const [name, args] of [
+      ['exo_page_set_ai_rule', { documentId: PLAIN, aiRuleMode: 'always' }],
+      ['exo_page_set_ai_rule', { documentId: RULE, aiRuleMode: 'off' }],
+      ['exo_template_create', { workspaceId: 'ws_1', documentId: PLAIN }],
+      ['exo_template_update', { documentId: RULE, description: 'x' }],
+      ['exo_template_delete', { documentId: RULE }],
+    ] as const) {
+      const runner = guided();
+      expect(runner.definitions.map((definition) => definition.name)).not.toContain(name);
+      const result = await runner.run(call(name, args));
+      expect(result, name).toMatchObject({ refused: true, failureCode: 'person_only' });
+    }
+    // Using a template stays open: the new page is an ordinary one.
+    const used = await guided().run(call('exo_template_use', { documentId: RULE }));
+    expect(used.refused).toBe(false);
   });
 });
 

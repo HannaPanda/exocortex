@@ -194,3 +194,40 @@ A new page created under such a page is an ordinary page and is written as
 before. Making a page a rule or a template, or taking that away, was never a
 granted write (a `PATCH` of the page, the template routes) and stays a
 proposal or a refusal; profiles are a person's anyway (ADR-071).
+
+## Addendum (2026-12-20, issue #431): in every write mode
+
+The addendum above held a granted run. A run in the direct mode could still
+change such a page by itself, so the same rule now holds in every mode: a run
+of the built-in AI changes a page that acts on later runs only as a proposal
+(ADR-070), before foreign text and after.
+
+The loop decides before the call. `GUIDED_PAGE_TOOLS` in
+`packages/contracts` names every tool that changes a page a run names, with
+the argument naming it: the four text writes, taking a section out, renaming,
+moving, archiving, restoring from the trash or a snapshot, embedding pictures,
+and a row's values (single and batch, because a template row hands them on).
+In the direct mode the gate asks `pageGuidesRuns` of each named page and
+`decideMutation` refuses a content write with `guides_runs`, naming
+`exo_changeset_propose`; a report and a proposal pass, and the other modes
+refuse such a write with their own words as before. That is how the proposing
+mode already routes a write: refused, with the proposal as the way.
+
+The API is the backstop. For the worker's `ai-tools` token of a run in the
+direct mode, `TokenScopeGuard` reads the pages a write names
+(`guidedPageWrite` in `packages/auth`: the same routes, a title in a `PATCH`,
+the rows of a batch from the body, and for a snapshot restore the page the
+snapshot belongs to, whatever the path says) and refuses with
+`run_guides_runs` when any of them acts on later runs. Proposing reaches no
+such route, and a person applies the proposal at the browser. A new page under
+such a page is ordinary, and so is a page's look (cover, layout, icon).
+
+Making a page a rule or a template, changing a rule's trigger or priority or a
+template's settings, or taking that away is a person's act for every run: the
+tools left the `ai` surface (`person_only`) and the API refuses a run's token
+with `run_person_only` (ADR-025 addendum).
+
+People are not affected, and neither are external agents with their own
+credentials: a person's token, an OAuth connector's loopback token and a job
+of the worker that carries no run (an automation writes as the person who set
+it up) are held as before.

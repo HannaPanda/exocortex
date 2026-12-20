@@ -111,3 +111,16 @@ addendum), so a run that names one gets `person_only` from the same check,
 before anything is sent. The API refuses the routes behind them to every
 service token of a run as well (`run_person_only`), so neither half rests on the
 other.
+
+## Addendum (2026-12-20, issue #431): rules, templates and promotion
+
+Making a page an AI rule or a template, changing what it hands on or ending
+that, and promoting a memory fact into a curated workspace left the `ai`
+surface (ADR-025 and ADR-021 addenda). A run that names
+`exo_page_set_ai_rule`, `exo_template_create`, `exo_template_update`,
+`exo_template_delete` or `exo_memory_fact_promote` gets `person_only` from
+the same check, before anything is sent, and the API refuses the routes to a
+run's token with `run_person_only`. The domains keep their other tools, and
+the routing questions are unchanged: a task about templates still opens
+`templates`, where a run lists and uses them and tells the person what to
+mark.

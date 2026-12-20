@@ -171,7 +171,11 @@ or a page an agent profile of the workspace adds to its role.
 `pageGuidesRuns` in `packages/database` asks at each write, in the loop
 (`guides_runs`) and the guard (`autonomy_guides_runs`), and the run proposes
 the change instead. Making a page one of these, or taking that away, was
-never a granted write: it is a `PATCH` of the page or a template route. The detail answers
+never a granted write: it is a `PATCH` of the page or a template route, and
+since issue #431 no run's at all (`run_person_only`). The same rule holds a
+run in the direct mode, without a grant: it proposes a change to such a page
+(`guides_runs` in the loop, `run_guides_runs` in the guard, ADR-121 addendum
+of issue #431). The detail answers
 `autonomy.subtrees` and `autonomy.newPagesPerRun`, beside `autonomy.blockedBy`
 (what keeps the grant from holding right now: `read_only`, `policy_deny`,
 `mutations_disabled`, `tools_off`) and `autonomy.review`, the workspace's

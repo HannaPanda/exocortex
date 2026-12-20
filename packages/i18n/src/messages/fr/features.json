@@ -430,7 +430,8 @@
     "details": {
       "p1": "Un modèle n’est pas un type d’objet distinct, mais une page tout à fait normale dotée d’un marqueur. Tu l’écris donc comme n’importe quelle autre page, avec éditeur, recherche, liens et droits d’accès, puis tu la déclares comme modèle. Les cas classiques sont le compte rendu de réunion, la rétrospective hebdomadaire et le dossier de projet avec toujours les cinq mêmes titres.",
       "p2": "À la création d’une page, tu choisis le modèle, et le contenu, l’icône ainsi que l’image de couverture sont copiés. Le titre suit un schéma dans lequel des indications de date sont insérées, par exemple « Rétrospective hebdo S38 » ou « Compte rendu 2026-09-19 », ce qui t’évite de retaper chaque fois la même chose.",
-      "p3": "La copie est ensuite totalement autonome. Il n’y a aucun lien de retour : modifier un modèle ne change donc rien à ce que tu as déjà créé, et tes modifications dans la copie ne reviennent jamais dans le modèle. Les propriétés de base de données ne sont reprises que si le modèle et la copie se trouvent dans la même base de données, car une colonne n’a aucun sens ailleurs."
+      "p3": "La copie est ensuite totalement autonome. Il n’y a aucun lien de retour : modifier un modèle ne change donc rien à ce que tu as déjà créé, et tes modifications dans la copie ne reviennent jamais dans le modèle. Les propriétés de base de données ne sont reprises que si le modèle et la copie se trouvent dans la même base de données, car une colonne n’a aucun sens ailleurs.",
+      "p4": "L’IA intégrée ne modifie pas elle-même un modèle, mais te soumet une proposition de modification. Transformer une page en modèle, modifier le motif du titre ou retirer le marquage relève uniquement de toi, dans le navigateur ou avec ton propre accès via MCP. Créer une nouvelle page à partir d’un modèle reste à la portée de l’IA."
     },
     "where": "Gérer les modèles dans l’espace de travail, les utiliser lors de la création d’une page."
   },
@@ -1122,7 +1123,8 @@
     "details": {
       "p1": "Depuis le menu de la page, tu peux déclarer une page comme règle d’IA. Il en existe deux types : une règle toujours active figure dans le prompt système de chaque exécution, et une règle à la demande indique seulement ce dont elle s’occupe pour être chargée quand c’est pertinent. Le second type est plus économe si tu as beaucoup de cas particuliers.",
       "p2": "L’avantage réside dans l’endroit où se trouve la consigne : dans une page que tu lis, modifies, commentes dans l’éditeur et dont tu peux restaurer l’historique. Pas de fichier de configuration, pas de champ dans l’administration, pas de prompt collé quelque part dans un client.",
-      "p3": "Les agents externes voient les mêmes règles : la négociation MCP indique les pages de règles toujours actives, et exo_rules_list ainsi que exo_rules_load récupèrent le reste. Une règle interne telle que « ne jamais créer de nouvelles pages directement sous la racine » s’applique donc aussi bien à Claude Code qu’au chat dans le navigateur."
+      "p3": "Les agents externes voient les mêmes règles : la négociation MCP indique les pages de règles toujours actives, et exo_rules_list ainsi que exo_rules_load récupèrent le reste. Une règle interne telle que « ne jamais créer de nouvelles pages directement sous la racine » s’applique donc aussi bien à Claude Code qu’au chat dans le navigateur.",
+      "p4": "L’IA intégrée ne modifie jamais une page de règle d’elle-même, dans aucun mode d’écriture : elle te soumet une proposition de modification, et tu décides. Déclarer une page comme règle, modifier la phrase de déclenchement ou révoquer la règle relève uniquement de toi, dans le menu de la page ou avec ton propre accès via MCP."
     },
     "where": "Dans le menu de la page, sous « Gérer comme règle d’IA »."
   },
@@ -1564,7 +1566,7 @@
     "details": {
       "p1": "Cinquante notes de session ne forment pas une mémoire, mais une pile. Un traitement nocturne les lit et en extrait des affirmations précises : « l’identifiant MCP est… », « l’authentification passe par… ». Ces faits se placent au-dessus des notes et arrivent en premier à chaque consultation, car ils sont courts et vérifiés.",
       "p2": "Chaque fait indique combien de fois et quand il a été confirmé pour la dernière fois. Si personne ne le confirme pendant un certain temps, son poids diminue lentement, plutôt qu’une note ne disparaisse à une date d’expiration. Si deux affirmations se contredisent, cela est signalé sans trancher à la majorité, car la plus récente n’est pas automatiquement la bonne.",
-      "p3": "Sur la page « Mémoire », tu vois les faits avec leur origine et tu peux vérifier de quelles notes ils proviennent. Porter un fait dans le savoir curé reste une démarche délibérée de ta part ; aucun traitement automatique n’en décide."
+      "p3": "Sur la page « Mémoire », tu vois les faits accompagnés de leur provenance et peux vérifier de quelles notes chacun est issu. Promouvoir un fait vers le savoir sélectionné reste une démarche délibérée de ta part : sur la page « Mémoire » ou avec ton propre accès via MCP. L’IA intégrée ne peut pas le faire, et aucune exécution n’en décide."
     },
     "where": "La page « Mémoire » dans la navigation."
   },

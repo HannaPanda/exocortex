@@ -12,7 +12,13 @@ import { type Logger } from '@exocortex/logger';
 import { type AnyToolDefinition, type ExocortexApiClient } from '@exocortex/mcp-tools';
 
 import { type AutonomyReviewer, type ReviewDiversion } from './autonomy-review';
-import { type AncestorChain, type GuidesRuns, mutationScopeFor, type RunGrant } from './tool-scope';
+import {
+  type AncestorChain,
+  guidedTargetOf,
+  type GuidesRuns,
+  mutationScopeFor,
+  type RunGrant,
+} from './tool-scope';
 
 /**
  * The fetch tool, which alone renders a page in a browser and may ask a
@@ -129,7 +135,11 @@ export interface ToolGateInput {
   autonomousPageIds?: readonly string[];
   autonomousSubtreeIds?: readonly string[];
   ancestorChain?: AncestorChain;
-  /** Whether a page acts on later runs (issue #425); asked of a granted write's target. */
+  /**
+   * Whether a page acts on later runs (issues #425 and #431): asked of a
+   * granted write's target, and in the direct mode of every page a call of
+   * `GUIDED_PAGE_TOOLS` names.
+   */
   guidesRuns?: GuidesRuns;
   webFetchesPerRun: number;
   /**
@@ -166,6 +176,12 @@ export function createToolGate(input: ToolGateInput): ToolGate {
         ancestorChain: input.ancestorChain,
         guidesRuns: input.guidesRuns,
       });
+      // The direct mode (issue #431); the other modes refuse a content write
+      // anyway, and a grant asks through the scope above.
+      const targetGuidesRuns =
+        input.writeMode === 'direct'
+          ? await guidedTargetOf({ tool, argumentsJson, guidesRuns: input.guidesRuns })
+          : undefined;
       const decision = decideMutation({
         mutatingToolsEnabled: input.includeMutating,
         policy: input.mutationPolicy,
@@ -174,6 +190,7 @@ export function createToolGate(input: ToolGateInput): ToolGate {
         writeMode: input.writeMode,
         writeClass: tool.writeClass,
         scope,
+        targetGuidesRuns,
       });
       if (!decision.allowed) {
         input.logger.warn('Refused a mutating tool call', {

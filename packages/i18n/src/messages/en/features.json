@@ -430,7 +430,8 @@
     "details": {
       "p1": "A template is not a separate kind of object, but an ordinary page with a marker on it. You write it just like any other page—with the editor, search, links, and permissions—and then designate it as a template. Typical use cases are meeting notes, weekly reviews, and project files with the same five headings every time.",
       "p2": "When creating a page, you select the template, and its content, icon, and cover image are copied. The title follows a pattern that inserts dates, such as “Weekly review W38” or “Notes 2026-09-19”, so you do not have to type the same thing each time.",
-      "p3": "The copy is then completely on its own. There is no back-link, so modifying a template never alters anything you already created, and your changes in the copy never find their way back into the template. Database properties are only carried over if the template and the copy live in the same database, because a column elsewhere simply has no meaning."
+      "p3": "The copy is then completely on its own. There is no back-link, so modifying a template never alters anything you already created, and your changes in the copy never find their way back into the template. Database properties are only carried over if the template and the copy live in the same database, because a column elsewhere simply has no meaning.",
+      "p4": "The built-in AI does not modify a template itself, but presents you with a suggested change instead. Turning a page into a template, changing the title pattern, or removing the designation is done only by you, in the browser or using your own access via MCP. The AI can still create a new page from a template."
     },
     "where": "Manage templates in the workspace, use them when creating a page."
   },
@@ -1122,7 +1123,8 @@
     "details": {
       "p1": "Via the page menu, you declare a page as an AI rule. There are two kinds: a rule that always applies sits in the system prompt on every run, and an on-demand rule only names what it is responsible for and gets loaded when fitting. The second kind is the more economical one if you have many special cases.",
       "p2": "The benefit is where the guideline lives: on a page that you read, edit, comment on, and roll back in history in the editor. No configuration file, no field in administration, no prompt stuck somewhere in a client.",
-      "p3": "External agents see the same rules: the MCP handshake names the rule pages that always apply, and exo_rules_list and exo_rules_load fetch the rest. A house rule like “never attach new pages directly under the top-level section” therefore applies to Claude Code just as it does to the browser chat."
+      "p3": "External agents see the same rules: the MCP handshake names the rule pages that always apply, and exo_rules_list and exo_rules_load fetch the rest. A house rule like “never attach new pages directly under the top-level section” therefore applies to Claude Code just as it does to the browser chat.",
+      "p4": "The built-in AI never modifies a rule page itself, in any write mode: it presents you with a suggested change, and you decide. Turning a page into a rule, changing the trigger phrase, or removing the rule is done only by you, in the page menu or using your own access via MCP."
     },
     "where": "In the page menu under “Maintain as AI rule”."
   },
@@ -1564,7 +1566,7 @@
     "details": {
       "p1": "Fifty session notes are not a memory, but a stack. A nightly run reads them and extracts individual statements: “the MCP identifier is …”, “sign-in runs via …”. These facts sit above the notes and come first on every retrieval because they are short and verified.",
       "p2": "Each fact carries how often and when it was last confirmed. If no one confirms it for a while, its weight slowly decreases, rather than a note disappearing after an expiry date. If two statements contradict each other, that is flagged and not decided by majority, because the newer one is not automatically the right one.",
-      "p3": "On the “Memory” page, you see the facts with their provenance and can look up which notes each originated from. Promoting a fact into curated knowledge remains a deliberate step for you; no run decides that."
+      "p3": "On the “Memory” page, you see the facts along with their provenance and can look up which notes one originated from. Promoting a fact to curated knowledge remains a deliberate step for you to take: on the “Memory” page or using your own access via MCP. The built-in AI cannot do this, and no run decides it."
     },
     "where": "The “Memory” page in the navigation."
   },

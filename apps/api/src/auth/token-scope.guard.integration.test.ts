@@ -254,6 +254,7 @@ describe("a person's requests (issue #425)", () => {
         ['POST', '/api/workspaces/ws1/automations'],
         ['DELETE', '/api/work-items/w1'],
         ['POST', '/api/changesets/c1/apply'],
+        ['POST', '/api/memory/facts/f1/promote'],
       ] as const) {
         await expect(callWith(token, method, path), `${method} ${path}`).rejects.toMatchObject(
           refused,
@@ -266,6 +267,7 @@ describe("a person's requests (issue #425)", () => {
     // A person's own writing token still reaches them; its scope decides.
     const writing = await tokenWithScopes(['write']);
     await expect(callWith(writing, 'POST', '/api/documents/d1/shares')).resolves.toBe(true);
+    await expect(callWith(writing, 'POST', '/api/memory/facts/f1/promote')).resolves.toBe(true);
     // So does an OAuth connector's loopback token: the person's own MCP
     // client, which keeps the MCP surface (ADR-025).
     const loopback = issueServiceToken({
@@ -279,6 +281,7 @@ describe("a person's requests (issue #425)", () => {
       ['PATCH', '/api/admin/users/u1/status'],
       ['POST', '/api/workspaces/ws1/automations'],
       ['DELETE', '/api/work-items/w1'],
+      ['POST', '/api/memory/facts/f1/promote'],
     ] as const) {
       await expect(callWith(loopback, method, path), `${method} ${path}`).resolves.toBe(true);
     }
@@ -583,7 +586,8 @@ describe('pages that act on later runs (issue #425, ADR-121 addendum)', () => {
           ).rejects.toMatchObject({ code: 'autonomy_guides_runs' });
         }
       }
-      // Making a page one, or taking that away, is no grant's either.
+      // Making a page one, or taking that away, is no grant's either: since
+      // issue #431 it is a person's act for every run.
       for (const [method, path, body] of [
         ['PATCH', `/api/documents/${plain.id}`, { aiRuleMode: 'always' }],
         ['PATCH', `/api/documents/${always.id}`, { aiRuleMode: 'off' }],
@@ -594,7 +598,7 @@ describe('pages that act on later runs (issue #425, ADR-121 addendum)', () => {
         await expect(
           callWith(token, method, path, body),
           `${method} ${path}`,
-        ).rejects.toMatchObject({ code: 'api_token_insufficient_scope' });
+        ).rejects.toMatchObject({ code: 'run_person_only' });
       }
       // A new page under a rule page is an ordinary page.
       await expect(
@@ -607,6 +611,168 @@ describe('pages that act on later runs (issue #425, ADR-121 addendum)', () => {
       await expect(callWith(token, 'POST', `/api/documents/${always.id}/content`)).resolves.toBe(
         true,
       );
+    } finally {
+      await prisma.workspace.delete({ where: { id: workspace.id } });
+    }
+  });
+});
+
+describe('pages that act on later runs, in every write mode (issue #431)', () => {
+  it('keeps a direct run off rule pages, templates and profile rules, and off the flags', async () => {
+    const suffix = Date.now().toString(36);
+    const workspace = await prisma.workspace.create({
+      data: { name: `Guided ${suffix}`, slug: `guided-${suffix}` },
+    });
+    try {
+      const page = (title: string, extra: object = {}) =>
+        prisma.document.create({
+          data: {
+            workspaceId: workspace.id,
+            title,
+            orderKey: `a${title}`,
+            createdById: userId,
+            updatedById: userId,
+            ...extra,
+          },
+        });
+      const plain = await page('plain');
+      const always = await page('always', { aiRuleMode: 'ALWAYS' });
+      const onDemand = await page('onDemand', {
+        aiRuleMode: 'ON_DEMAND',
+        aiRuleTrigger: 'Wenn es um X geht',
+      });
+      const template = await page('template');
+      await prisma.documentTemplate.create({ data: { documentId: template.id } });
+      const profileRule = await page('profileRule');
+      await prisma.agentProfile.create({
+        data: { workspaceId: workspace.id, name: 'Rolle', ruleDocumentIds: [profileRule.id] },
+      });
+      const ruleSnapshot = await prisma.documentSnapshot.create({
+        data: { documentId: always.id, yjsState: Buffer.from([0, 0]), reason: 'MANUAL' },
+      });
+      const run = (writeMode?: 'propose' | 'read_only') =>
+        issueServiceToken({
+          secret: env.SERVICE_TOKEN_SECRET!,
+          userId,
+          purpose: 'ai-tools',
+          ttlSeconds: 60,
+          runId: `run-guided-${suffix}`,
+          ...(writeMode === undefined ? {} : { writeMode }),
+        }).token;
+      const direct = run();
+      const guidedRefusal = { code: 'run_guides_runs' };
+
+      // Every change of a page's text, title, place or standing.
+      const changes = (id: string): [string, string, unknown][] => [
+        ['POST', `/api/documents/${id}/content`, {}],
+        ['POST', `/api/documents/${id}/content/block`, {}],
+        ['POST', `/api/documents/${id}/content/patch`, {}],
+        ['POST', `/api/documents/${id}/content/section`, {}],
+        ['POST', `/api/documents/${id}/content/extract-section`, {}],
+        ['POST', `/api/documents/${id}/move`, {}],
+        ['POST', `/api/documents/${id}/archive`, {}],
+        ['POST', `/api/documents/${id}/restore`, {}],
+        ['PATCH', `/api/documents/${id}`, { title: 'x' }],
+        ['PATCH', `/api/documents/${id}/values`, {}],
+        ['PATCH', `/api/documents/db1/rows/values`, { rowIds: [plain.id, id] }],
+        ['POST', `/api/documents/db1/rows/trash`, { rowIds: [id] }],
+      ];
+      for (const guided of [always, onDemand, template, profileRule]) {
+        for (const [method, path, body] of changes(guided.id)) {
+          await expect(
+            callWith(direct, method, path, body),
+            `${guided.title} ${method} ${path}`,
+          ).rejects.toMatchObject(guidedRefusal);
+        }
+      }
+      // A rule page's snapshot, named under another page's path.
+      for (const restore of ['restore', 'restore-blocks']) {
+        await expect(
+          callWith(
+            direct,
+            'POST',
+            `/api/documents/${plain.id}/snapshots/${ruleSnapshot.id}/${restore}`,
+          ),
+          restore,
+        ).rejects.toMatchObject(guidedRefusal);
+      }
+      // An ordinary page is written as before, and a rule page's look too.
+      for (const [method, path, body] of changes(plain.id)) {
+        await expect(callWith(direct, method, path, body), `${method} ${path}`).resolves.toBe(true);
+      }
+      await expect(
+        callWith(direct, 'PATCH', `/api/documents/${always.id}`, { layout: 'wide' }),
+      ).resolves.toBe(true);
+      // Proposing the change is the way, and a new page under a rule is ordinary.
+      await expect(
+        callWith(direct, 'POST', `/api/workspaces/${workspace.id}/changesets`, {}),
+      ).resolves.toBe(true);
+      await expect(
+        callWith(direct, 'POST', `/api/workspaces/${workspace.id}/documents`, {
+          parentId: always.id,
+        }),
+      ).resolves.toBe(true);
+
+      // Making a page a rule or a template, changing or taking that away, is
+      // a person's act in every write mode.
+      const flags: [string, string, unknown][] = [
+        ['PATCH', `/api/documents/${plain.id}`, { aiRuleMode: 'always' }],
+        ['PATCH', `/api/documents/${always.id}`, { aiRuleMode: 'off' }],
+        ['PATCH', `/api/documents/${onDemand.id}`, { aiRuleTrigger: 'Immer' }],
+        ['PATCH', `/api/documents/${always.id}`, { aiRulePriority: 1 }],
+        ['POST', `/api/workspaces/${workspace.id}/templates`, { documentId: plain.id }],
+        ['PATCH', `/api/templates/${template.id}`, { description: 'x' }],
+        ['DELETE', `/api/templates/${template.id}`, undefined],
+      ];
+      for (const token of [direct, run('propose'), run('read_only')]) {
+        for (const [method, path, body] of flags) {
+          await expect(
+            callWith(token, method, path, body),
+            `${method} ${path}`,
+          ).rejects.toMatchObject({ code: 'run_person_only' });
+        }
+      }
+      // Using a template stays open.
+      await expect(
+        callWith(direct, 'POST', `/api/templates/${template.id}/pages`, {}),
+      ).resolves.toBe(true);
+
+      // Switched off, the page is an ordinary one again.
+      await prisma.document.update({ where: { id: onDemand.id }, data: { aiRuleMode: 'OFF' } });
+      await expect(
+        callWith(direct, 'POST', `/api/documents/${onDemand.id}/content`, {}),
+      ).resolves.toBe(true);
+
+      // People and their own clients keep what they had: a writing token, an
+      // OAuth connector's loopback token, and the worker's own jobs, which
+      // carry no run (an automation acts as the person who wrote it).
+      const writing = await tokenWithScopes(['write']);
+      const loopback = issueServiceToken({
+        secret: env.SERVICE_TOKEN_SECRET!,
+        userId,
+        purpose: 'mcp-tools',
+        ttlSeconds: 60,
+      }).token;
+      const job = issueServiceToken({
+        secret: env.SERVICE_TOKEN_SECRET!,
+        userId,
+        purpose: 'ai-tools',
+        ttlSeconds: 60,
+      }).token;
+      for (const token of [writing, loopback, job]) {
+        for (const [method, path, body] of changes(always.id)) {
+          await expect(callWith(token, method, path, body), `${method} ${path}`).resolves.toBe(
+            true,
+          );
+        }
+      }
+      for (const token of [writing, loopback]) {
+        for (const [method, path, body] of flags) {
+          await expect(callWith(token, method, path, body), `${method} ${path}`).resolves.toBe(
+            true,
+          );
+        }
+      }
     } finally {
       await prisma.workspace.delete({ where: { id: workspace.id } });
     }

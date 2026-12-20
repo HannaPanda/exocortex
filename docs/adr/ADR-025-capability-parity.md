@@ -168,3 +168,26 @@ deployment setting: renaming and ordering workspaces, a person's own
 connections, devices and notification choices, a page's rule flag (an
 ordinary page write any editor makes; a granted run is held by ADR-121's
 addendum), templates and AI columns.
+
+## Addendum (2026-12-20, issue #431): later runs' instructions and promotion
+
+The addendum above kept a page's rule flag and templates on both surfaces as
+ordinary page writes. That no longer holds: a rule page, a template and an
+agent profile's rule page act on every later run, so a run that could make
+or unmake one would write the instructions of the runs after it, and a run
+reads text other members wrote. `exo_page_set_ai_rule`, `exo_template_create`,
+`exo_template_update` and `exo_template_delete` left the `ai` surface with
+their reason in `SURFACE_EXEMPT`, and so did `exo_memory_fact_promote`:
+promotion into a curated workspace was always a person's act (ADR-021
+addendum). Listing rules and templates, loading a rule, using a template and
+reading the memory's facts stay on both surfaces.
+
+The API holds the same line for a run's token: the template routes and the
+promotion route are in `PERSON_ONLY_ROUTES`, and a `PATCH` of a page naming
+`aiRuleMode`, `aiRuleTrigger` or `aiRulePriority` is refused too
+(`setsRunGuidance`), all with `run_person_only`. A person's own token and an
+OAuth connector's loopback token keep them, and so do the compact endpoint's
+dispatchers: the four rule and template writes are named in
+`COMPACT_RELEASED_OFF_AI`, because what moved them off `ai` is the run, not
+the act. Changing the text of such a page is no tool's exemption: it stays on
+both surfaces, and a run proposes it (ADR-121 addendum of issue #431).

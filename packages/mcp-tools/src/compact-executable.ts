@@ -26,6 +26,9 @@ import { type AnyToolDefinition, type ToolDomain } from './tool.js';
  *    starting or cancelling a workflow run, writing an agent profile or an
  *    eval, cancelling an AI run. A chat model acting for a person through a
  *    connector is an agent like the built-in AI, and gets no more than it.
+ *    The few tools kept from a run of the built-in AI for a reason that is
+ *    about the run rather than the decision are named in
+ *    `COMPACT_RELEASED_OFF_AI` below, each with its sentence.
  * 2. **Nothing is lost** (`destructive` and `irreversible` are false). No
  *    deletion, no overwrite, no trash, nothing a snapshot cannot bring back.
  * 3. **Not about people, access, credentials or the deployment** (`domain`
@@ -69,9 +72,6 @@ export const COMPACT_WITHHELD: Readonly<Record<string, string>> = {
     'Answers a question or approval addressed to a person (ADR-067, ADR-068); every ' +
     'approval refuses every agent outright (`attention_human_only`, ADR-078, issue #211). A ' +
     'connector is an agent, and the answer is the person’s to give in the browser.',
-  exo_memory_fact_promote:
-    'Moves a fact from the agent memory into a curated workspace; promotion stays a human act ' +
-    '(ADR-021).',
   exo_push_send:
     'A notification on somebody’s phone or in their Telegram chat cannot be taken back, which ' +
     'is what irreversible means even though no data is lost.',
@@ -94,13 +94,36 @@ export const COMPACT_WITHHELD: Readonly<Record<string, string>> = {
     'to subscribe again by hand, so removing one is irreversible in effect.',
 };
 
+/**
+ * Tools off the built-in AI's surface that the dispatchers still run, each
+ * with its reason (issue #431). Before that issue they passed every criterion,
+ * and the connector is the person's own MCP client, which keeps the MCP
+ * surface (ADR-025, issue #425 addendum): what moved them off `ai` is that a
+ * run of the built-in AI changes a page acting on later runs only as a
+ * proposal, not that the act became a person's decision for every client.
+ */
+export const COMPACT_RELEASED_OFF_AI: Readonly<Record<string, string>> = {
+  exo_page_set_ai_rule:
+    'Marks a page as an AI rule or ends that. Off the built-in AI because a run must not ' +
+    'make its own later instructions (issue #431); a connector writes as the person and ' +
+    'kept it before.',
+  exo_template_create:
+    'Marks a page as a template. Same reason as exo_page_set_ai_rule (issue #431).',
+  exo_template_update:
+    'Changes what a template hands on. Same reason as exo_page_set_ai_rule (issue #431).',
+  exo_template_delete:
+    'Unmarks a template; the page stays. Same reason as exo_page_set_ai_rule (issue #431).',
+};
+
 /** Why a tool is not released, or `null` when it is. */
 export type CompactWithholding =
   'person_only' | 'irreversible' | 'access' | 'standing_instruction' | 'open_web' | 'withheld';
 
 export function compactWithholding(tool: AnyToolDefinition): CompactWithholding | null {
   if (tool.destructive || tool.irreversible) return 'irreversible';
-  if (!tool.surfaces.includes('ai')) return 'person_only';
+  if (!tool.surfaces.includes('ai') && !Object.hasOwn(COMPACT_RELEASED_OFF_AI, tool.name)) {
+    return 'person_only';
+  }
   if (WITHHELD_DOMAINS.includes(tool.domain)) return 'access';
   if (tool.mutating && STANDING_INSTRUCTION_DOMAINS.includes(tool.domain)) {
     return 'standing_instruction';

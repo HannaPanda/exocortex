@@ -389,6 +389,12 @@ describe('runTokenMayRequest (issue #425)', () => {
       ['DELETE', '/api/work-items/w1'],
       ['POST', '/api/changesets/c1/apply'],
       ['POST', '/api/changesets/c1/reject'],
+      // Promotion into a curated workspace (issue #431, ADR-021).
+      ['POST', '/api/memory/facts/f1/promote'],
+      // Making a page a template, changing or taking that away (issue #431).
+      ['POST', '/api/workspaces/ws1/templates'],
+      ['PATCH', '/api/templates/d1'],
+      ['DELETE', '/api/templates/d1'],
     ] as const) {
       expect(runTokenMayRequest(method, path), `${method} ${path}`).toBe(false);
     }
@@ -407,9 +413,32 @@ describe('runTokenMayRequest (issue #425)', () => {
       ['DELETE', '/api/changesets/c1'],
       ['POST', '/api/workspaces/ws1/work-items'],
       ['POST', '/api/me/notify'],
+      ['POST', '/api/templates/d1/pages'],
+      ['POST', '/api/memory/facts'],
     ] as const) {
       expect(runTokenMayRequest(method, path), `${method} ${path}`).toBe(true);
     }
+  });
+
+  it('refuses making a page an AI rule, or changing or taking that away (issue #431)', () => {
+    for (const body of [
+      { aiRuleMode: 'always' },
+      { aiRuleMode: 'off' },
+      { aiRuleTrigger: 'Wenn es um X geht' },
+      { aiRulePriority: 3 },
+      { title: 'x', aiRuleMode: 'on_demand' },
+    ]) {
+      expect(runTokenMayRequest('PATCH', '/api/documents/d1', {}, body), JSON.stringify(body)).toBe(
+        false,
+      );
+    }
+    for (const body of [{ title: 'x' }, { layout: 'wide' }, undefined, null, 'aiRuleMode']) {
+      expect(runTokenMayRequest('PATCH', '/api/documents/d1', {}, body), String(body)).toBe(true);
+    }
+    // Only the page itself carries the flag.
+    expect(
+      runTokenMayRequest('PATCH', '/api/documents/d1/values', {}, { aiRuleMode: 'always' }),
+    ).toBe(true);
   });
 });
 

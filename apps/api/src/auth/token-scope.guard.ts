@@ -11,6 +11,7 @@ import {
   autonomousCreateParent,
   autonomousWriteTarget,
   type DeclaredRequestClass,
+  guidedPageWrite,
   isAutonomousResearchRoute,
   requestClassFor,
   requiredScopeForRequest,
@@ -47,9 +48,11 @@ import { type AuthenticatedRequest } from './session.guard';
  * the account. A service token is minted per AI run or job from a session
  * that was itself authorized, so it is held only where that is not enough:
  * the worker's `ai-tools` token never makes a person's request (issue #425,
- * `runTokenMayRequest`), and a run held to a write mode (issue #141) is held
- * to it here. The `mcp-tools` loopback token of an OAuth connector is the
- * person's own MCP client and is held by neither.
+ * `runTokenMayRequest`), a run in the direct mode never changes a page that
+ * acts on later runs by itself (issue #431, `guidedPageWrite`), and a run
+ * held to a write mode (issue #141) is held to it here. The `mcp-tools`
+ * loopback token of an OAuth connector is the person's own MCP client and is
+ * held by none of these.
  */
 /** The session `SessionGuard` gives the worker's `ai-tools` service token. */
 const WORKER_SESSION = 'service:ai-tools';
@@ -76,15 +79,28 @@ export class TokenScopeGuard implements CanActivate {
     // the worker's token, in any write mode. An OAuth connector's loopback
     // token (`mcp-tools`) is the person's own MCP client and keeps the MCP
     // surface (ADR-025).
-    if (
+    const workerToken =
       request.exocortexCredential === 'service_token' &&
-      request.exocortexSession?.sessionId === WORKER_SESSION &&
-      !runTokenMayRequest(request.method, routedPathOf(request), declared)
+      request.exocortexSession?.sessionId === WORKER_SESSION;
+    if (
+      workerToken &&
+      !runTokenMayRequest(request.method, routedPathOf(request), declared, request.body)
     ) {
       throw new AppError(
         'run_person_only',
         'A run of the built-in AI may not make this request; a person does',
       );
+    }
+    // Pages that act on later runs (issue #431): a run of the built-in AI in
+    // the direct mode proposes a change to one instead of making it. The
+    // other modes refuse every such write below already; a job of the worker
+    // carries no run and writes as the person who set it up.
+    if (
+      workerToken &&
+      request.exocortexAiRunId !== undefined &&
+      request.exocortexWriteMode === undefined
+    ) {
+      await this.assertNoGuidedPage(request);
     }
     // A run of the built-in AI held to a write mode (issue #141): the mode is
     // signed into its service token, so the refusal happens here, on the
@@ -133,6 +149,31 @@ export class TokenScopeGuard implements CanActivate {
    */
   private declaredOf(context: ExecutionContext): DeclaredRequestClass {
     return { readsOnly: this.reflector.get<boolean>(READS_ONLY_ROUTE, context.getHandler()) };
+  }
+
+  /**
+   * Refuses a direct run's write that would change a page acting on later
+   * runs (issue #431, ADR-121 addendum): its text, title, place, standing or
+   * row values, or a restore from one of its snapshots, whatever page the
+   * path names. Asked of the database at the request, like a grant; without
+   * one nothing that could be such a write is let through.
+   */
+  private async assertNoGuidedPage(request: AuthenticatedRequest): Promise<void> {
+    const write = guidedPageWrite(request.method, routedPathOf(request), request.body);
+    if (write === null) return;
+    const prisma = this.prisma;
+    if (prisma === undefined) throw guidesRunsRefusal();
+    const pages = [...write.documentIds];
+    if (write.snapshotId !== null) {
+      const snapshot = await prisma.documentSnapshot.findUnique({
+        where: { id: write.snapshotId },
+        select: { documentId: true },
+      });
+      if (snapshot !== null) pages.push(snapshot.documentId);
+    }
+    for (const page of new Set(pages)) {
+      if (await pageGuidesRuns(prisma, page)) throw guidesRunsRefusal();
+    }
   }
 
   /**
@@ -199,6 +240,14 @@ async function heldGrant(
     pages: held(run.autonomousPageIds, run.workItem.autonomousPageIds),
     subtrees: held(run.autonomousSubtreeIds, run.workItem.autonomousSubtreeIds),
   };
+}
+
+/** A direct run's write to a page that acts on later runs (issue #431). */
+function guidesRunsRefusal(): AppError {
+  return new AppError(
+    'run_guides_runs',
+    'This page acts on later runs; a run of the built-in AI proposes a change to it instead',
+  );
 }
 
 /**

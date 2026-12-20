@@ -430,7 +430,8 @@
     "details": {
       "p1": "Szablon nie jest osobnym rodzajem obiektu, lecz zupełnie zwyczajną stroną z odpowiednim oznaczeniem. Tworzysz go więc jak każdą inną stronę – z edytorem, wyszukiwaniem, odnośnikami i uprawnieniami – a potem oznaczasz jako szablon. Typowe przypadki to protokół ze spotkania, podsumowanie tygodnia i teczka projektu z zawsze tymi samymi pięcioma nagłówkami.",
       "p2": "Podczas tworzenia strony wybierasz szablon, po czym kopiowane są zawartość, ikona i okładka. Tytuł jest tworzony według wzorca uzupełnianego o daty, na przykład „Podsumowanie tygodnia tydz. 38” lub „Protokół 2026-09-19”, dzięki czemu nie musisz wpisywać za każdym razem tego samego.",
-      "p3": "Kopia funkcjonuje odtąd zupełnie niezależnie. Nie ma powiązania zwrotnego, więc zmiana szablonu nie wpływa na to, co zostało już utworzone, a twoje zmiany w kopii nigdy nie wracają do szablonu. Właściwości bazy danych są przenoszone tylko wtedy, gdy szablon i kopia znajdują się w tej samej bazie danych, ponieważ w innym miejscu dana kolumna po prostu nic nie znaczy."
+      "p3": "Kopia funkcjonuje odtąd zupełnie niezależnie. Nie ma powiązania zwrotnego, więc zmiana szablonu nie wpływa na to, co zostało już utworzone, a twoje zmiany w kopii nigdy nie wracają do szablonu. Właściwości bazy danych są przenoszone tylko wtedy, gdy szablon i kopia znajdują się w tej samej bazie danych, ponieważ w innym miejscu dana kolumna po prostu nic nie znaczy.",
+      "p4": "Wbudowana AI nie modyfikuje szablonu samodzielnie, lecz przedstawia propozycję zmian. Oznaczenie strony jako szablonu, zmiana wzorca tytułu lub usunięcie tego oznaczenia zależą wyłącznie od ciebie – w przeglądarce lub za pośrednictwem własnego dostępu przez MCP. AI może nadal tworzyć nowe strony na podstawie szablonu."
     },
     "where": "Zarządzanie szablonami w obszarze roboczym, użycie podczas tworzenia strony."
   },
@@ -1122,7 +1123,8 @@
     "details": {
       "p1": "Za pomocą menu strony możesz zadeklarować stronę jako regułę AI. Istnieją dwa rodzaje: reguła obowiązująca zawsze znajduje się w prompcie systemowym w każdym przebiegu, a reguła na żądanie podaje tylko zakres swojej odpowiedzialności i jest ładowana, gdy pasuje do kontekstu. Ten drugi rodzaj jest bardziej oszczędny, gdy masz wiele przypadków szczególnych.",
       "p2": "Zaletą jest miejsce przechowywania wytycznych: na stronie, którą czytasz, zmieniasz, komentujesz w edytorze i przywracasz w historii. Bez pliku konfiguracyjnego, bez pola w administracji, bez promptu zaszytego gdzieś w kliencie.",
-      "p3": "Zewnętrzni agenci widzą te same reguły: uzgadnianie MCP podaje strony reguł obowiązujących zawsze, a exo_rules_list i exo_rules_load pobierają resztę. Wewnętrzna reguła, taka jak „nigdy nie twórz nowych stron bezpośrednio pod obszarem nadrzędnym”, obowiązuje więc Claude Code tak samo, jak czat w przeglądarce."
+      "p3": "Zewnętrzni agenci widzą te same reguły: uzgadnianie MCP podaje strony reguł obowiązujących zawsze, a exo_rules_list i exo_rules_load pobierają resztę. Wewnętrzna reguła, taka jak „nigdy nie twórz nowych stron bezpośrednio pod obszarem nadrzędnym”, obowiązuje więc Claude Code tak samo, jak czat w przeglądarce.",
+      "p4": "Wbudowana AI nigdy nie modyfikuje strony reguł samodzielnie, w żadnym trybie zapisu: przedstawia propozycję zmian, a decyzja należy do ciebie. Oznaczenie strony jako reguły, zmiana zdania wyzwalającego lub usunięcie reguły zależą wyłącznie od ciebie – w menu strony lub za pośrednictwem własnego dostępu przez MCP."
     },
     "where": "W menu strony pod „Prowadź jako regułę AI”."
   },
@@ -1564,7 +1566,7 @@
     "details": {
       "p1": "Pięćdziesiąt notatek z sesji to nie pamięć, lecz stos. Nocne zadanie odczytuje je i wyciąga pojedyncze stwierdzenia: „identyfikator MCP brzmi…”, „logowanie odbywa się przez…”. Te fakty stoją ponad notatkami i trafiają na początek przy każdym pobraniu, ponieważ są zwięzłe i zweryfikowane.",
       "p2": "Każdy fakt zawiera informację, jak często i kiedy ostatnio został potwierdzony. Jeśli przez dłuższy czas nikt go nie potwierdza, jego waga powoli spada, zamiast powodować znikanie notatki po upływie daty. Jeśli dwa stwierdzenia są sprzeczne, zostaje to oznaczone i nie rozstrzyga się tego większością głosów, ponieważ nowsze nie musi być automatycznie poprawne.",
-      "p3": "Na stronie „Pamięć” widzisz fakty wraz z ich pochodzeniem i możesz sprawdzić, z których notatek pochodzą. Wyniesienie faktu do wiedzy uporządkowanej pozostaje twoim świadomym krokiem; żaden proces nie decyduje o tym sam."
+      "p3": "Na stronie „Pamięć” zobaczysz fakty wraz z ich pochodzeniem i możesz sprawdzić, z których notatek dany fakt się wywodzi. Przeniesienie faktu do uporządkowanej wiedzy pozostaje twoim świadomym krokiem: na stronie „Pamięć” lub za pośrednictwem własnego dostępu przez MCP. Wbudowana AI tego nie potrafi i żaden proces nie podejmie tej decyzji automatycznie."
     },
     "where": "Strona „Pamięć” w nawigacji."
   },

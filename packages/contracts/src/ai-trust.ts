@@ -330,8 +330,9 @@ export type ToolWriteClass = 'content' | 'report' | 'proposal';
  * - `new_page_limit`: a scoped run has created as many pages in its granted
  *   subtrees as one run may (issue #397).
  * - `untrusted_context`: the run has read foreign text (ADR-030).
- * - `guides_runs`: a granted run aimed a write at a page that acts on later
- *   runs, an AI rule page, a template or a profile's rule page (issue #425).
+ * - `guides_runs`: a run aimed a write at a page that acts on later runs, an
+ *   AI rule page, a template or a profile's rule page: under a grant (issue
+ *   #425) and in the direct mode (issue #431).
  */
 export type MutationRefusalCode =
   | 'mutating_tools_off'
@@ -453,6 +454,12 @@ export function decideMutation(input: {
   writeClass?: ToolWriteClass;
   /** Scoped autonomy (issue #208); absent for every run without a grant. */
   scope?: MutationScope | undefined;
+  /**
+   * Whether a page this call changes acts on later runs (issue #431): read at
+   * the call for a run without a grant; absent when nobody looked, and the
+   * API asks again either way.
+   */
+  targetGuidesRuns?: boolean | undefined;
 }): MutationDecision {
   if (!input.mutating) return ALLOWED;
   if (!input.mutatingToolsEnabled) return MUTATING_TOOLS_OFF;
@@ -464,7 +471,6 @@ export function decideMutation(input: {
     const allowed = writeClass === 'report' || (mode === 'propose' && writeClass === 'proposal');
     if (!allowed) return writeModeRefusal(mode);
   }
-  if (input.policy === 'allow') return ALLOWED;
   if (input.policy === 'deny') {
     return {
       allowed: false,
@@ -475,6 +481,11 @@ export function decideMutation(input: {
         'was die Nutzerin selbst tun kann.',
     };
   }
+  // A page that steers every later run is changed by a proposal only (issue
+  // #431), in the direct mode too and before foreign text as well as after:
+  // one write there outlasts the run and speaks to all that follow.
+  if (input.targetGuidesRuns === true && writeClass === 'content') return GUIDES_RUNS;
+  if (input.policy === 'allow') return ALLOWED;
   if (input.untrustedOrigins.length === 0) return ALLOWED;
   // A proposal changes nothing until a person has read it and applied it,
   // which is exactly the review foreign text needs (issue #141).
@@ -543,9 +554,11 @@ const GUIDES_RUNS: MutationDecision = {
   code: 'guides_runs',
   message:
     'Dieser Aufruf wurde abgelehnt: Diese Seite wirkt auf spätere KI-Läufe (eine KI-Regel, eine ' +
-    'Vorlage oder eine Regelseite eines Agentenprofils). Auch in einem freigegebenen Bereich ' +
-    'schreibt ein Lauf sie nicht selbst. Schlage die Änderung mit exo_changeset_propose vor und ' +
-    'reiche sie mit exo_changeset_submit ein; ein Mensch prüft sie dann.',
+    'Vorlage oder eine Regelseite eines Agentenprofils). Ein Lauf ändert sie nie selbst, in ' +
+    'keinem Schreibmodus und auch nicht in einem freigegebenen Bereich. Schlage eine Änderung ' +
+    'des Texts mit exo_changeset_propose vor und reiche sie mit exo_changeset_submit ein; ein ' +
+    'Mensch prüft sie dann. Umbenennen, Verschieben, Archivieren oder Wiederherstellen einer ' +
+    'solchen Seite macht die Person selbst; sage ihr, was zu tun wäre.',
 };
 
 function outsideScopeRefusal(toolEligible: boolean): MutationDecision {

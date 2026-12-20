@@ -1306,7 +1306,11 @@ describes each of them.
   only). A granted write after foreign text goes past a second reviewer, one
   Jev call without tools; anything short of a clear yes is a submitted
   proposal, never a direct write (`ai.autonomyReview`: `propose`, `review`,
-  `off`, a workspace only tightens).
+  `off`, a workspace only tightens). A page that acts on later runs (an AI
+  rule, a template, a profile's rule page, `pageGuidesRuns`) is changed by
+  any run only as a proposal, in every write mode (`guides_runs`,
+  `run_guides_runs`), and marking or unmarking one is a person's
+  (`run_person_only`, issues #425 and #431).
 - ADR-122: a changed tool catalogue is announced on the stream a client
   reopens. `toolListFingerprint` hashes exactly what `tools/list` answers and
   rides in `serverInfo.version`; every HTTP `tools/list` records it in Redis

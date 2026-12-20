@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { toolsFor } from './catalog.js';
 import {
   COMPACT_ENDPOINT_EXECUTABLE,
+  COMPACT_RELEASED_OFF_AI,
   COMPACT_WITHHELD,
   compactEndpointListed,
   compactWithholding,
@@ -236,8 +237,20 @@ describe('the compact endpoint allowlist', () => {
     }
   });
 
-  it('reaches only what the built-in AI may use as well', () => {
-    for (const tool of executable) expect(tool.surfaces, tool.name).toContain('ai');
+  it('reaches only what the built-in AI may use as well, or a named exception', () => {
+    for (const tool of executable) {
+      if (Object.hasOwn(COMPACT_RELEASED_OFF_AI, tool.name)) continue;
+      expect(tool.surfaces, tool.name).toContain('ai');
+    }
+  });
+
+  it('keeps every exception off the built-in AI pointed at an mcp tool it still runs', () => {
+    for (const name of Object.keys(COMPACT_RELEASED_OFF_AI)) {
+      const tool = byName.get(name);
+      expect(tool, name).toBeDefined();
+      expect(tool?.surfaces, name).toEqual(['mcp']);
+      expect(COMPACT_ENDPOINT_EXECUTABLE, name).toContain(name);
+    }
   });
 
   it('never reaches accounts, invitations, shares or deployment settings', () => {

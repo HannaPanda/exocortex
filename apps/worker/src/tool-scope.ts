@@ -1,4 +1,5 @@
 import {
+  guidedPageIdsOf,
   isAutonomousCreateTool,
   isAutonomousWriteTool,
   isAutonomyEligibleTool,
@@ -74,6 +75,25 @@ export async function mutationScopeFor(input: {
     newPagesLeft: input.newPagesLeft,
     ...guidesRuns,
   };
+}
+
+/**
+ * Whether a call of a run without a grant changes a page that acts on later
+ * runs (issue #431): any of the pages one of `GUIDED_PAGE_TOOLS` names, as
+ * the database says at the call. `undefined` when the tool names none or
+ * nobody can ask; the API asks again either way.
+ */
+export async function guidedTargetOf(input: {
+  tool: AnyToolDefinition;
+  argumentsJson: string;
+  guidesRuns: GuidesRuns | undefined;
+}): Promise<boolean | undefined> {
+  if (!input.tool.mutating || input.guidesRuns === undefined) return undefined;
+  const ids = [...new Set(guidedPageIdsOf(input.tool.name, input.argumentsJson))];
+  if (ids.length === 0) return undefined;
+  const guides = input.guidesRuns;
+  const answers = await Promise.all(ids.map((id) => guides(id)));
+  return answers.some(Boolean);
 }
 
 function stringField(argumentsJson: string, field: 'documentId' | 'parentId'): string | null {

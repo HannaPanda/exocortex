@@ -430,7 +430,8 @@
     "details": {
       "p1": "Una plantilla no es un tipo de objeto aparte, sino una página totalmente normal con una marca. Por tanto, la escribes como cualquier otra página, con editor, búsqueda, referencias y permisos, y después la declaras como plantilla. Casos típicos son el acta de una reunión, el resumen semanal y el expediente de proyecto con siempre los mismos cinco encabezados.",
       "p2": "Al crear una página eliges la plantilla, y se copian el contenido, el icono y la imagen de portada. El título sigue un patrón en el que se insertan datos de fecha, por ejemplo \"Resumen semanal sem. 38\" o \"Acta 2026-09-19\", para que no escribas lo mismo cada vez.",
-      "p3": "Después, la copia es completamente independiente. No hay vínculo de retorno, por lo que una plantilla modificada no cambia nada de lo que ya hayas creado, y tus cambios en la copia nunca vuelven a la plantilla. Las propiedades de la base de datos solo se transfieren si la plantilla y la copia están en la misma base de datos, ya que una columna en otro sitio simplemente no significa nada."
+      "p3": "Después, la copia es completamente independiente. No hay vínculo de retorno, por lo que una plantilla modificada no cambia nada de lo que ya hayas creado, y tus cambios en la copia nunca vuelven a la plantilla. Las propiedades de la base de datos solo se transfieren si la plantilla y la copia están en la misma base de datos, ya que una columna en otro sitio simplemente no significa nada.",
+      "p4": "La IA integrada no modifica una plantilla por sí misma, sino que te presenta una propuesta de cambio. Convertir una página en plantilla, modificar el patrón de título o quitar la marca solo lo haces tú, en el navegador o con tu propio acceso mediante MCP. La IA sigue pudiendo crear una nueva página a partir de una plantilla."
     },
     "where": "Gestionar plantillas en el espacio de trabajo, utilizar al crear una página."
   },
@@ -1122,7 +1123,8 @@
     "details": {
       "p1": "A través del menú de la página puedes declarar una página como regla de IA. Hay dos tipos: una regla que se aplica siempre y figura en el prompt de sistema de cada ejecución, y una regla bajo demanda que solo indica de qué se encarga y se carga cuando resulta relevante. El segundo tipo es el más económico si tienes muchos casos especiales.",
       "p2": "La gran ventaja reside en dónde está la directriz: en una página que lees, modificas, comentas y reviertes en el historial dentro del editor. Sin archivos de configuración, sin campos en la administración y sin prompts pegados en algún cliente.",
-      "p3": "Los agentes externos ven las mismas reglas: la negociación MCP indica las páginas de reglas permanentes, y exo_rules_list y exo_rules_load cargan el resto. Una regla interna como «no colgar nunca páginas nuevas directamente de la raíz» se aplica tanto a Claude Code como al chat en el navegador."
+      "p3": "Los agentes externos ven las mismas reglas: la negociación MCP indica las páginas de reglas permanentes, y exo_rules_list y exo_rules_load cargan el resto. Una regla interna como «no colgar nunca páginas nuevas directamente de la raíz» se aplica tanto a Claude Code como al chat en el navegador.",
+      "p4": "La IA integrada nunca modifica una página de regla por sí misma, en ningún modo de escritura: te presenta una propuesta de cambio y tú decides. Declarar una página como regla, cambiar la frase desencadenante o revocar la regla solo lo haces tú, en el menú de la página o con tu propio acceso mediante MCP."
     },
     "where": "En el menú de la página, bajo «Usar como regla de IA»."
   },
@@ -1564,7 +1566,7 @@
     "details": {
       "p1": "Cincuenta notas de sesión no constituyen una memoria, sino un montón desordenado. Una ejecución nocturna las lee y extrae afirmaciones individuales: «el identificador MCP es…», «el inicio de sesión se realiza mediante…». Estos hechos se sitúan sobre las notas y se devuelven primero en cada consulta porque son breves y están verificados.",
       "p2": "Cada hecho registra cuántas veces y cuándo fue confirmado por última vez. Si nadie lo confirma durante un tiempo, su peso disminuye poco a poco, en lugar de desaparecer tras una fecha límite. Si dos afirmaciones se contradicen, se marcan en vez de decidir por mayoría, ya que la más reciente no es automáticamente la correcta.",
-      "p3": "En la página «Memoria» ves los hechos con su procedencia y puedes comprobar de qué notas proviene cada uno. Elevar un hecho al conocimiento seleccionado sigue siendo una decisión consciente tuya; ninguna ejecución lo decide por ti."
+      "p3": "En la página \"Memoria\" ves los datos con su origen y puedes comprobar de qué notas procede cada uno. Elevar un dato al conocimiento seleccionado sigue siendo un paso consciente por tu parte: en la página \"Memoria\" o con tu propio acceso mediante MCP. La IA integrada no puede hacerlo y ninguna ejecución lo decide."
     },
     "where": "La página «Memoria» en la navegación."
   },

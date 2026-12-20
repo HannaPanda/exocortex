@@ -306,6 +306,51 @@ describe('decideMutation with a granted subtree (issue #397)', () => {
     ).toBe(true);
   });
 
+  it('never writes a page that acts on later runs in the direct mode either (issue #431)', () => {
+    const direct = (input: {
+      targetGuidesRuns?: boolean;
+      writeClass?: 'content' | 'report' | 'proposal';
+      writeMode?: 'direct' | 'propose' | 'read_only';
+      policy?: 'allow' | 'guarded' | 'deny';
+      untrustedOrigins?: UntrustedOrigin[];
+    }) =>
+      decideMutation({
+        mutatingToolsEnabled: true,
+        policy: input.policy ?? 'allow',
+        mutating: true,
+        untrustedOrigins: input.untrustedOrigins ?? [],
+        writeMode: input.writeMode ?? 'direct',
+        writeClass: input.writeClass ?? 'content',
+        targetGuidesRuns: input.targetGuidesRuns,
+      });
+    // Before foreign text and after, whatever the policy lets through.
+    for (const policy of ['allow', 'guarded'] as const) {
+      for (const untrustedOrigins of [[], WEB]) {
+        expect(direct({ targetGuidesRuns: true, policy, untrustedOrigins })).toMatchObject({
+          allowed: false,
+          code: 'guides_runs',
+          message: expect.stringContaining('exo_changeset_propose'),
+        });
+      }
+    }
+    // The way out stays open: proposing it, and reporting on the work.
+    expect(direct({ targetGuidesRuns: true, writeClass: 'proposal' }).allowed).toBe(true);
+    expect(direct({ targetGuidesRuns: true, writeClass: 'report' }).allowed).toBe(true);
+    // An ordinary page is written as before; nobody looked is no refusal.
+    expect(direct({ targetGuidesRuns: false }).allowed).toBe(true);
+    expect(direct({}).allowed).toBe(true);
+    // The stricter answers keep their own words.
+    expect(direct({ targetGuidesRuns: true, writeMode: 'read_only' })).toMatchObject({
+      code: 'write_mode',
+    });
+    expect(direct({ targetGuidesRuns: true, writeMode: 'propose' })).toMatchObject({
+      code: 'write_mode',
+    });
+    expect(direct({ targetGuidesRuns: true, policy: 'deny' })).toMatchObject({
+      code: 'mutations_disabled',
+    });
+  });
+
   it('keeps a run with subtrees but no pages scoped, and Strict without either', () => {
     expect(
       resolveRunAutonomy({

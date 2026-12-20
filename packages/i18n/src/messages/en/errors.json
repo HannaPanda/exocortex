@@ -205,7 +205,8 @@
     "transcription_terms_changed": "Where the audio goes has changed in the meantime. Please read it again and then give your consent.",
     "run_person_only": "A human decides this: in the browser or with their own token via MCP. The built-in AI does not share pages, invite anyone, change automations, limits, or accounts, nor delete jobs.",
     "changeset_human_only": "A suggestion can only be accepted or rejected by a human, logged in via the browser. An agent, a token, or the built-in AI cannot decide on it.",
-    "autonomy_guides_runs": "This page affects future AI runs: an AI rule, a template, or a rule page of an agent profile. Even in a shared area, the AI does not change it on its own, but suggests the change instead."
+    "autonomy_guides_runs": "This page affects future AI runs: an AI rule, a template, or a rule page of an agent profile. Even in a shared area, the AI does not change it on its own, but suggests the change instead.",
+    "run_guides_runs": "This page affects subsequent AI runs: an AI rule, a template, or a rule page of an agent profile. The built-in AI does not change it itself, but suggests the change. You can accept the suggestion, or you can edit the page yourself in the browser."
   },
   "boundary": {
     "pageTitle": "This page could not be loaded",

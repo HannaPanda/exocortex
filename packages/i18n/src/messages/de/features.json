@@ -430,7 +430,8 @@
     "details": {
       "p1": "Eine Vorlage ist keine eigene Sorte Objekt, sondern eine ganz normale Seite mit einer Markierung daran. Du schreibst sie also wie jede andere Seite, mit Editor, Suche, Verweisen und Rechten, und erklärst sie danach zur Vorlage. Typische Fälle sind das Besprechungsprotokoll, der Wochenrückblick und die Projektakte mit immer denselben fünf Überschriften.",
       "p2": "Beim Anlegen einer Seite wählst du die Vorlage aus, und kopiert werden Inhalt, Symbol und Titelbild. Der Titel folgt einem Muster, in das Datumsangaben eingesetzt werden, zum Beispiel \"Wochenrückblick KW 38\" oder \"Protokoll 2026-09-19\", sodass du nicht jedes Mal dasselbe tippst.",
-      "p3": "Die Kopie ist danach vollständig auf sich gestellt. Es gibt keine Rückverbindung, also verändert eine geänderte Vorlage nichts an dem, was du schon angelegt hast, und deine Änderungen in der Kopie wandern nie in die Vorlage zurück. Datenbankeigenschaften werden nur übernommen, wenn Vorlage und Kopie in derselben Datenbank liegen, weil eine Spalte woanders schlicht nichts bedeutet."
+      "p3": "Die Kopie ist danach vollständig auf sich gestellt. Es gibt keine Rückverbindung, also verändert eine geänderte Vorlage nichts an dem, was du schon angelegt hast, und deine Änderungen in der Kopie wandern nie in die Vorlage zurück. Datenbankeigenschaften werden nur übernommen, wenn Vorlage und Kopie in derselben Datenbank liegen, weil eine Spalte woanders schlicht nichts bedeutet.",
+      "p4": "Die eingebaute KI ändert eine Vorlage nicht selbst, sondern legt dir einen Änderungsvorschlag vor. Eine Seite zur Vorlage machen, das Titelmuster ändern oder die Markierung aufheben machst nur du, im Browser oder mit deinem eigenen Zugang über MCP. Eine neue Seite aus einer Vorlage anlegen kann die KI weiterhin."
     },
     "where": "Vorlagen verwalten im Arbeitsbereich, benutzen beim Anlegen einer Seite."
   },
@@ -1122,7 +1123,8 @@
     "details": {
       "p1": "Über das Seitenmenü erklärst du eine Seite zur KI-Regel. Zwei Sorten gibt es: eine Regel, die immer gilt, steht in jedem Lauf im Systemprompt, und eine Regel auf Abruf nennt nur, wofür sie zuständig ist, und wird geladen, wenn es passt. Die zweite Sorte ist die sparsamere, wenn du viele Spezialfälle hast.",
       "p2": "Der Gewinn ist, wo die Vorgabe steht: in einer Seite, die du im Editor liest, änderst, kommentierst und im Verlauf zurückrollst. Keine Konfigurationsdatei, kein Feld in der Verwaltung, kein Prompt, der irgendwo in einem Client klebt.",
-      "p3": "Externe Agenten sehen dieselben Regeln: der MCP-Handshake nennt die immer geltenden Regelseiten, und exo_rules_list und exo_rules_load holen den Rest. Eine Hausregel wie \"neue Seiten nie direkt unter den Oberbereich hängen\" gilt damit für Claude Code genauso wie für den Chat im Browser."
+      "p3": "Externe Agenten sehen dieselben Regeln: der MCP-Handshake nennt die immer geltenden Regelseiten, und exo_rules_list und exo_rules_load holen den Rest. Eine Hausregel wie \"neue Seiten nie direkt unter den Oberbereich hängen\" gilt damit für Claude Code genauso wie für den Chat im Browser.",
+      "p4": "Die eingebaute KI ändert eine Regelseite nie selbst, in keinem Schreibmodus: Sie legt dir einen Änderungsvorschlag vor, und du entscheidest. Eine Seite zur Regel erklären, den Auslösersatz ändern oder die Regel aufheben machst nur du, im Seitenmenü oder mit deinem eigenen Zugang über MCP."
     },
     "where": "Im Seitenmenü unter \"Als KI-Regel führen\"."
   },
@@ -1564,7 +1566,7 @@
     "details": {
       "p1": "Fünfzig Sitzungsnotizen sind kein Gedächtnis, sondern ein Stapel. Ein nächtlicher Lauf liest sie und zieht einzelne Aussagen heraus: \"der MCP-Bezeichner lautet …\", \"die Anmeldung läuft über …\". Diese Fakten stehen über den Notizen und kommen bei jedem Abruf zuerst, weil sie kurz und geprüft sind.",
       "p2": "Jeder Faktum trägt, wie oft und wann er zuletzt bestätigt wurde. Bestätigt ihn eine Weile niemand mehr, sinkt sein Gewicht langsam, statt dass eine Notiz nach Ablauf eines Datums verschwindet. Widersprechen sich zwei Aussagen, wird das markiert und nicht nach Mehrheit entschieden, denn die neuere ist nicht automatisch die richtige.",
-      "p3": "Auf der Seite \"Gedächtnis\" siehst du die Fakten mit ihrer Herkunft und kannst nachlesen, aus welchen Notizen einer stammt. Ein Faktum ins kuratierte Wissen zu heben, bleibt ein bewusster Schritt von dir; das entscheidet kein Lauf."
+      "p3": "Auf der Seite \"Gedächtnis\" siehst du die Fakten mit ihrer Herkunft und kannst nachlesen, aus welchen Notizen einer stammt. Ein Faktum ins kuratierte Wissen zu heben, bleibt ein bewusster Schritt von dir: auf der Seite \"Gedächtnis\" oder mit deinem eigenen Zugang über MCP. Die eingebaute KI kann das nicht, und kein Lauf entscheidet es."
     },
     "where": "Die Seite \"Gedächtnis\" in der Navigation."
   },

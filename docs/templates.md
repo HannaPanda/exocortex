@@ -61,6 +61,16 @@ database is now shown twice. Only the files of FILES cells are copies.
 Nothing else changes: the browser's preview, the settings dialog's hint line
 and `exo_template_create`'s description are all generated from the same map.
 
+## Who may mark a template
+
+A person, at the browser or with their own client over MCP. Marking a page,
+changing its settings and unmarking it are off the built-in AI's surface, and
+the API refuses the template routes to a run's token (`run_person_only`,
+issue #431): every page made from a template starts as its copy, so a run
+that could mark one would write what later pages begin with. A run changes a
+template's content only as a proposal (ADR-121 addendum) and may still use a
+template (`exo_template_use`).
+
 ## Where it is in the UI
 
 - **Sidebar, `+` menu → "Seite aus Vorlage"** opens

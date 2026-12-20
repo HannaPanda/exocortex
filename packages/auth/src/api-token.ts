@@ -2,6 +2,8 @@ import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 
 import { type ApiTokenScope } from '@exocortex/contracts';
 
+import { setsRunGuidance } from './run-guidance';
+
 /** Prefix of a persistent user token. */
 export const API_TOKEN_PREFIX = 'exo_';
 /** Prefix of a short-lived, HMAC-signed service token (see service-token.ts). */
@@ -243,9 +245,12 @@ const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
 /**
  * Writes that are not of the admin class and still a person's (issue #425):
  * who may reach a page or a workspace (a share, an invitation, accepting
- * one), deleting delegated work with the record of it (ADR-066), and
- * deciding a proposal (ADR-070). A run's service token never makes them; a
- * person's own token is held by its scope as before.
+ * one), deleting delegated work with the record of it (ADR-066), deciding
+ * a proposal (ADR-070), and since issue #431 promoting a memory fact into a
+ * curated workspace (ADR-021) and the template routes. A run's service
+ * token never makes them; a person's own token is held by its scope as
+ * before. Making a page an AI rule is the same decision, read from the body
+ * (`setsRunGuidance`).
  */
 const PERSON_ONLY_ROUTES: readonly [string, RegExp][] = [
   ['POST', /^\/api\/documents\/[^/]+\/shares$/u],
@@ -257,6 +262,14 @@ const PERSON_ONLY_ROUTES: readonly [string, RegExp][] = [
   ['POST', /^\/api\/invitations\/accept$/u],
   ['DELETE', /^\/api\/work-items\/[^/]+$/u],
   ['POST', /^\/api\/changesets\/[^/]+\/(?:apply|reject)$/u],
+  // Promotion into a curated workspace stays a human act (issue #431,
+  // ADR-021): the memory may be swept, the brain may not.
+  ['POST', /^\/api\/memory\/facts\/[^/]+\/promote$/u],
+  // Making a page a template, changing what it hands on, or taking that
+  // away (issue #431): every page made from it later starts as its copy.
+  ['POST', /^\/api\/workspaces\/[^/]+\/templates$/u],
+  ['PATCH', /^\/api\/templates\/[^/]+$/u],
+  ['DELETE', /^\/api\/templates\/[^/]+$/u],
 ];
 
 /**
@@ -278,10 +291,12 @@ export function runTokenMayRequest(
   method: string,
   path: string,
   declared: DeclaredRequestClass = {},
+  body?: unknown,
 ): boolean {
   const verb = method.toUpperCase();
   if (SAFE_METHODS.has(verb)) return true;
   if (requestClassFor(verb, path, declared) === 'admin') return false;
+  if (setsRunGuidance(verb, path, body)) return false;
   return !matches(PERSON_ONLY_ROUTES, verb, path);
 }
 

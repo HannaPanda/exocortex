@@ -536,6 +536,12 @@ export const API_ERROR_CODES = [
    * template or a profile's rule page (issue #425, ADR-121 addendum).
    */
   'autonomy_guides_runs',
+  /**
+   * A run of the built-in AI changed a page that acts on later runs by
+   * itself: its text, title, place, standing or row values. It proposes the
+   * change instead (issue #431, ADR-121 addendum).
+   */
+  'run_guides_runs',
 ] as const;
 
 export const apiErrorCodeSchema = z.enum(API_ERROR_CODES);
@@ -857,4 +863,5 @@ export const API_ERROR_STATUS: Record<ApiErrorCode, number> = {
   run_person_only: 403,
   changeset_human_only: 403,
   autonomy_guides_runs: 403,
+  run_guides_runs: 403,
 };

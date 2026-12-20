@@ -72,6 +72,10 @@ const OWNER_TOOL_ACCESS = `${OWNER_TOOL} over who may reach a page or a workspac
 const OWNER_TOOL_ACCOUNTS = `${OWNER_TOOL} over accounts: disabling one ends every session of a person, and taking a deletion back gives a locked account its access again. Listing accounts and deletions stays on both surfaces.`;
 const OWNER_TOOL_LIMITS = `${OWNER_TOOL} over the deployment's limits: the storage limit and the switch that decides who chooses a run's tools are an admin's settings, and a run that could set them would set its own conditions. Reading both stays on both surfaces.`;
 const OWNER_TOOL_AUTOMATIONS = `${OWNER_TOOL} over standing automations (ADR-024): a rule keeps acting, mailing and spending long after the run that wrote it, and triggering one acts as its owner. Listing rules and their run log stays on both surfaces.`;
+const RUN_GUIDANCE_REASON =
+  "Makes a page act on every later run of the built-in AI, changes what it hands on, or ends that: an AI rule's mode, trigger or priority, or a template's mark (issue #431, ADR-121 addendum). A run reads text other members wrote, which ADR-030 does not fence, and a run that could set these would write instructions for every run after it; it proposes a change to such a page's text instead (ADR-070). A person decides at the browser or with their own client over MCP, and the API refuses a run's service token on these writes (`run_person_only`). Listing rules and templates and using a template stay on both surfaces.";
+const MEMORY_PROMOTE_REASON =
+  "Copies a fact from the agents' memory into a curated workspace. Promotion stays a human act (ADR-021): the memory may be swept, a curated workspace may not, and crossing that line is a person's decision, at the browser or with their own client over MCP. The API refuses a run's service token on the route (`run_person_only`, issue #431). Reading the facts stays on both surfaces.";
 const WORK_ITEM_DELETE_REASON =
   "Deleting a work item takes its history with it and cuts its children loose from its budget and its subtree (ADR-066, ADR-072), the record of delegated work that ADR-080 keeps out of a run's reach for workflows. A run of the built-in AI cancels work through `exo_work_item_update`, which keeps the record; deleting is a person's or their own token's, and the API refuses it to a run's service token (issue #425).";
 
@@ -339,6 +343,11 @@ const SURFACE_EXEMPT = [
   { tool: 'exo_automation_delete', reason: OWNER_TOOL_AUTOMATIONS },
   { tool: 'exo_automation_trigger', reason: OWNER_TOOL_AUTOMATIONS },
   { tool: 'exo_work_item_delete', reason: WORK_ITEM_DELETE_REASON },
+  { tool: 'exo_memory_fact_promote', reason: MEMORY_PROMOTE_REASON },
+  { tool: 'exo_page_set_ai_rule', reason: RUN_GUIDANCE_REASON },
+  { tool: 'exo_template_create', reason: RUN_GUIDANCE_REASON },
+  { tool: 'exo_template_update', reason: RUN_GUIDANCE_REASON },
+  { tool: 'exo_template_delete', reason: RUN_GUIDANCE_REASON },
 ];
 
 /** The surfaces parity is measured across. See the note at the top about the other two. */

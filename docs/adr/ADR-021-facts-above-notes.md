@@ -97,3 +97,15 @@ The obvious next step is per-block evidence: a fact currently points at the
 notes it came from, but a note is up to two thousand characters and the sentence
 that actually said it is one of them. Issue #36 (chunking) is what would make
 the citation a passage.
+
+## Addendum (2026-12-20, issue #431): no run promotes
+
+"Promotion stays a human act" held for the nightly job, but
+`exo_memory_fact_promote` was still offered to the built-in AI, whose run reads
+text other members wrote. The tool is on the `mcp` surface only now, with its
+reason in `SURFACE_EXEMPT`; the worker refuses it by name (`person_only`), and
+the API refuses a run's service token on
+`POST /api/memory/facts/:id/promote` (`run_person_only`). A person promotes
+with the "Übernehmen" button on `/gedaechtnis` or with their own client over
+MCP; an OAuth connector's loopback token and a person's own token keep the
+route. Reading the facts stays on both surfaces.

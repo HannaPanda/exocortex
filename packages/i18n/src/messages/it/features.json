@@ -430,7 +430,8 @@
     "details": {
       "p1": "Un modello non è un tipo speciale di oggetto, ma una pagina del tutto normale con un contrassegno. La scrivi quindi come qualsiasi altra pagina, con editor, ricerca, collegamenti e autorizzazioni, e poi la dichiari come modello. Casi tipici sono il verbale di riunione, il riepilogo settimanale e la scheda di progetto con sempre le stesse cinque intestazioni.",
       "p2": "Durante la creazione di una pagina selezioni il modello, e vengono copiati contenuto, icona e immagine di copertina. Il titolo segue uno schema in cui vengono inserite indicazioni di data, ad esempio \"Riepilogo settimanale sett. 38\" o \"Verbale 2026-09-19\", così non devi digitare ogni volta la stessa cosa.",
-      "p3": "La copia è poi del tutto autonoma. Non c’è alcun collegamento a ritroso, quindi un modello modificato non cambia nulla di ciò che hai già creato, e le tue modifiche nella copia non tornano mai indietro nel modello. Le proprietà del database vengono ereditate solo se il modello e la copia si trovano nello stesso database, perché altrove una colonna semplicemente non ha significato."
+      "p3": "La copia è poi del tutto autonoma. Non c’è alcun collegamento a ritroso, quindi un modello modificato non cambia nulla di ciò che hai già creato, e le tue modifiche nella copia non tornano mai indietro nel modello. Le proprietà del database vengono ereditate solo se il modello e la copia si trovano nello stesso database, perché altrove una colonna semplicemente non ha significato.",
+      "p4": "L’IA integrata non modifica un modello da sola, ma ti presenta una proposta di modifica. Trasformare una pagina in un modello, cambiare il pattern del titolo o rimuovere il contrassegno puoi farlo solo tu, nel browser o con il tuo accesso personale tramite MCP. L’IA può comunque creare una nuova pagina da un modello."
     },
     "where": "Gestisci i modelli nell’area di lavoro, usali durante la creazione di una pagina."
   },
@@ -1122,7 +1123,8 @@
     "details": {
       "p1": "Dal menu della pagina puoi definire una pagina come regola IA. Ne esistono di due tipi: una regola sempre attiva compare nel prompt di sistema a ogni esecuzione, mentre una regola su richiesta indica solo di cosa si occupa e viene caricata quando serve. La seconda tipologia è la più parsimoniosa se hai molti casi particolari.",
       "p2": "Il vero vantaggio sta nel luogo in cui risiede la direttiva: in una pagina che leggi nell’editor, modifichi, commenti e ripristini tramite la cronologia. Nessun file di configurazione, nessun campo nell’amministrazione, nessun prompt incollato da qualche parte in un client.",
-      "p3": "Gli agenti esterni vedono le stesse regole: l’handshake MCP elenca le pagine di regole sempre attive, mentre exo_rules_list ed exo_rules_load recuperano il resto. Una regola interna come \"non inserire mai nuove pagine direttamente sotto la sezione principale\" vale quindi sia per Claude Code che per la chat nel browser."
+      "p3": "Gli agenti esterni vedono le stesse regole: l’handshake MCP elenca le pagine di regole sempre attive, mentre exo_rules_list ed exo_rules_load recuperano il resto. Una regola interna come \"non inserire mai nuove pagine direttamente sotto la sezione principale\" vale quindi sia per Claude Code che per la chat nel browser.",
+      "p4": "L’IA integrata non modifica mai una pagina di regole da sola, in nessuna modalità di scrittura: ti presenta una proposta di modifica e tu decidi. Dichiarare una pagina come regola, modificare la frase di attivazione o revocare la regola puoi farlo solo tu, nel menu della pagina o con il tuo accesso personale tramite MCP."
     },
     "where": "Nel menu della pagina sotto \"Gestisci come regola IA\"."
   },
@@ -1564,7 +1566,7 @@
     "details": {
       "p1": "Cinquanta note di sessione non sono una memoria, ma una pila disordinata. Un processo notturno le legge ed estrae singole affermazioni: «l’identificatore MCP è …», «l’accesso avviene tramite …». Questi fatti si trovano sopra le note e arrivano per primi a ogni recupero, perché sono brevi e verificati.",
       "p2": "Ogni fatto memorizza quante volte e quando è stato confermato l’ultima volta. Se per un po’ nessuno lo conferma più, il suo peso diminuisce gradualmente, invece di veder sparire una nota dopo una certa data di scadenza. Se due affermazioni sono in contraddizione, la cosa viene segnalata e non decisa a maggioranza, perché la più recente non è automaticamente quella corretta.",
-      "p3": "Nella pagina «Memoria» vedi i fatti con la loro provenienza e puoi verificare da quali note hanno origine. Promuovere un fatto a conoscenza curata rimane un tuo passaggio consapevole; non lo decide alcun processo automatico."
+      "p3": "Sulla pagina \"Memoria\" vedi i fatti con la loro origine e puoi verificare da quali note provengono. Promuovere un fatto a conoscenza curata rimane un’azione consapevole da parte tua: sulla pagina \"Memoria\" o con il tuo accesso personale tramite MCP. L’IA integrata non può farlo e nessuna esecuzione lo decide."
     },
     "where": "La pagina «Memoria» nella barra di navigazione."
   },

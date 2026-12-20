@@ -538,7 +538,10 @@ export const pageSetAiRuleTool: AnyToolDefinition = defineTool({
   description:
     'Markiert eine Seite als KI-Regelseite (immer aktiv oder auf Anfrage geladen) oder hebt diese Markierung auf.',
   inputSchema: pageSetAiRuleInputSchema,
-  surfaces: ['mcp', 'ai'],
+  // `mcp` only (issue #431): a page that acts on later runs is a person's to
+  // make or unmake, at the browser or with their own client; the API refuses
+  // a run's token too.
+  surfaces: ['mcp'],
   domain: 'appearance',
   mutating: true,
   target: (input) => `document:${input.documentId}`,

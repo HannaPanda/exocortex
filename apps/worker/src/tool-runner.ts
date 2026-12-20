@@ -231,9 +231,10 @@ export interface CreateToolRunnerInput {
    */
   ancestorChain?: AncestorChain;
   /**
-   * Whether a page acts on later runs (issue #425, ADR-121 addendum), asked
-   * of the page a granted content write names. Absent: the loop does not
-   * know, and the API decides alone.
+   * Whether a page acts on later runs (issues #425 and #431, ADR-121
+   * addendum), asked of the page a granted content write names and, in the
+   * direct mode, of every page a call of `GUIDED_PAGE_TOOLS` names. Absent:
+   * the loop does not know, and the API decides alone.
    */
   guidesRuns?: GuidesRuns;
   /**

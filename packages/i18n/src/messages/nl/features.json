@@ -430,7 +430,8 @@
     "details": {
       "p1": "Een sjabloon is geen apart type object, maar een heel gewone pagina met een markering erop. Je schrijft hem dus net zoals elke andere pagina, met editor, zoekfunctie, verwijzingen en rechten, en bestempelt hem daarna als sjabloon. Typische voorbeelden zijn vergadervasleggingen, weekoverzichten en een projectdossier met telkens dezelfde vijf tussenkoppen.",
       "p2": "Bij het aanmaken van een pagina kies je het sjabloon, waarna inhoud, icoon en omslagafbeelding worden gekopieerd. De titel volgt een patroon waarin datums worden ingevuld, zoals \"Weekoverzicht week 38\" of \"Notulen 2026-09-19\", zodat je niet telkens hetzelfde hoeft te typen.",
-      "p3": "De kopie staat daarna volledig op zichzelf. Er is geen terugkoppeling, dus een aangepast sjabloon verandert niets aan wat je al hebt aangemaakt, en je wijzigingen in de kopie komen nooit in het sjabloon terecht. Database-eigenschappen worden alleen overgenomen als sjabloon en kopie in dezelfde database liggen, omdat een kolom ergens anders simpelweg geen betekenis heeft."
+      "p3": "De kopie staat daarna volledig op zichzelf. Er is geen terugkoppeling, dus een aangepast sjabloon verandert niets aan wat je al hebt aangemaakt, en je wijzigingen in de kopie komen nooit in het sjabloon terecht. Database-eigenschappen worden alleen overgenomen als sjabloon en kopie in dezelfde database liggen, omdat een kolom ergens anders simpelweg geen betekenis heeft.",
+      "p4": "De ingebouwde AI wijzigt een sjabloon niet zelf, maar legt een wijzigingsvoorstel aan je voor. Een pagina tot sjabloon maken, het titelpatroon aanpassen of de markering opheffen doe alleen jij, in de browser of met je eigen toegang via MCP. Een nieuwe pagina aanmaken op basis van een sjabloon kan de AI nog steeds."
     },
     "where": "Sjablonen beheren in de werkruimte, gebruiken bij het aanmaken van een pagina."
   },
@@ -1122,7 +1123,8 @@
     "details": {
       "p1": "Via het paginamenu verklaar je een pagina tot AI-regel. Er zijn twee soorten: een regel die altijd geldt, staat in elke run in de systeemprompt, en een regel op afroep noemt alleen waarvoor hij verantwoordelijk is en wordt geladen als het past. De tweede soort is zuiniger als je veel speciale gevallen hebt.",
       "p2": "De winst zit in de plek waar de richtlijn staat: op een pagina die je in de editor leest, wijzigt, becommentarieert en in de geschiedenis terugdraait. Geen configuratiebestand, geen veld in het beheer, geen prompt die ergens in een client blijft hangen.",
-      "p3": "Externe agents zien dezelfde regels: de MCP-handshake noemt de altijd geldende regelpagina’s, en exo_rules_list en exo_rules_load halen de rest op. Een huisregel zoals \"nieuwe pagina’s nooit direct onder het hoofdbereik hangen\" geldt daarmee voor Claude Code net zo goed als voor de chat in de browser."
+      "p3": "Externe agents zien dezelfde regels: de MCP-handshake noemt de altijd geldende regelpagina’s, en exo_rules_list en exo_rules_load halen de rest op. Een huisregel zoals \"nieuwe pagina’s nooit direct onder het hoofdbereik hangen\" geldt daarmee voor Claude Code net zo goed als voor de chat in de browser.",
+      "p4": "De ingebouwde AI wijzigt een regelpagina nooit zelf, in geen enkele schrijfmodus: hij legt een wijzigingsvoorstel aan je voor en jij beslist. Een pagina tot regel verklaren, de triggerzin wijzigen of de regel opheffen doe alleen jij, in het paginamenu of met je eigen toegang via MCP."
     },
     "where": "In het paginamenu onder \"Als AI-regel beheren\"."
   },
@@ -1564,7 +1566,7 @@
     "details": {
       "p1": "Vijftig sessienotities zijn geen geheugen, maar een stapel. Een nachtelijke run leest ze door en haalt afzonderlijke uitspraken eruit: \"de MCP-aanduiding luidt …\", \"het inloggen verloopt via …\". Deze feiten staan boven de notities en komen bij elke opvraag als eerste, omdat ze kort en gecontroleerd zijn.",
       "p2": "Elk feit vermeldt hoe vaak en wanneer het voor het laatst is bevestigd. Bevestigt een tijdlang niemand het meer, dan daalt het gewicht langzaam, in plaats van dat een notitie na het verstrijken van een datum verdwijnt. Spreken twee uitspraken elkaar tegen, dan wordt dat gemarkeerd en niet op basis van de meerderheid beslist, want de nieuwere is niet automatisch de juiste.",
-      "p3": "Op de pagina \"Geheugen\" zie je de feiten met hun herkomst en kun je nalezen uit welke notities een feit afkomstig is. Een feit promoveren naar gecureerde kennis blijft een bewuste stap van jou; dat beslist geen enkele run."
+      "p3": "Op de pagina \"Geheugen\" zie je de feiten met hun herkomst en kun je teruglezen uit welke notities ze afkomstig zijn. Een feit naar de gecureerde kennis verheffen blijft een bewuste stap van jou: op de pagina \"Geheugen\" of met je eigen toegang via MCP. De ingebouwde AI kan dit niet, en geen enkele run beslist dit."
     },
     "where": "De pagina \"Geheugen\" in de navigatie."
   },

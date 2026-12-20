@@ -99,7 +99,10 @@ export const memoryFactPromoteTool: AnyToolDefinition = defineTool({
       .optional()
       .describe('Seite, unter die der Fakt gehängt wird. Weglassen legt ihn oben ab.'),
   }),
-  surfaces: ['mcp', 'ai'],
+  // `mcp` only (issue #431): promotion into a curated workspace stays a
+  // human act (ADR-021), so the built-in AI is not offered it and the API
+  // refuses a run's token on the route.
+  surfaces: ['mcp'],
   domain: 'memory',
   mutating: true,
   target: (input) => `memory-fact:${input.factId}`,

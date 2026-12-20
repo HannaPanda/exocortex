@@ -104,6 +104,15 @@ ADR-055 without their revision), `page` (`replace` or `append`) or `create`
   `check-mcp-catalog.mjs`. The one internal decision is the eval
   settlement rejecting an ended attempt's proposals (`settlement`).
 
+- **A page that acts on later runs takes a proposal from every run**
+  (issue #431, ADR-121 addendum). An AI rule page, a template and an agent
+  profile's rule page are changed by a run of the built-in AI only through a
+  changeset, in the direct mode too: the loop refuses the write with
+  `guides_runs` and names `exo_changeset_propose`, and `TokenScopeGuard`
+  refuses a direct run's token with `run_guides_runs`. Applying stays a
+  person's at the browser, as above, and the write it replays is the
+  person's own.
+
 ## Adding a kind of change
 
 A member of `proposeChangeSchema` and `ChangesetChangeKind` (contract and

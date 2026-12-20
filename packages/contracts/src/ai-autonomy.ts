@@ -75,6 +75,50 @@ export const AUTONOMOUS_REPORT_TOOLS = [
  */
 export const AUTONOMOUS_CREATE_TOOLS = ['exo_page_create'] as const;
 
+/**
+ * The tools that change a page a run names, with the argument naming it
+ * (issue #431): its text, title, place, standing or a row's values, each
+ * through a route `guidedPageWrite` in `@exocortex/auth` names. A run asks
+ * whether such a page acts on later runs before the call, in every write
+ * mode, and proposes the change instead; the API asks again. Making a page a
+ * rule or a template is not here: those tools are a person's (ADR-025).
+ */
+export const GUIDED_PAGE_TOOLS: Readonly<Record<string, 'documentId' | 'rowId' | 'rowIds'>> = {
+  exo_page_write: 'documentId',
+  exo_page_patch: 'documentId',
+  exo_page_section_write: 'documentId',
+  exo_page_block_update: 'documentId',
+  exo_page_extract_section: 'documentId',
+  exo_page_rename: 'documentId',
+  exo_page_move: 'documentId',
+  exo_page_archive: 'documentId',
+  exo_page_restore: 'documentId',
+  exo_page_restore_snapshot: 'documentId',
+  exo_page_restore_blocks: 'documentId',
+  exo_attachment_embed_urls: 'documentId',
+  exo_database_row_update: 'rowId',
+  exo_database_rows_update: 'rowIds',
+  exo_database_rows_trash: 'rowIds',
+};
+
+/** The pages a call of one of `GUIDED_PAGE_TOOLS` names, read from its raw arguments. */
+export function guidedPageIdsOf(toolName: string, argumentsJson: string): string[] {
+  const field = Object.hasOwn(GUIDED_PAGE_TOOLS, toolName)
+    ? GUIDED_PAGE_TOOLS[toolName]
+    : undefined;
+  if (field === undefined) return [];
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(argumentsJson);
+  } catch {
+    return [];
+  }
+  if (typeof parsed !== 'object' || parsed === null) return [];
+  const named = (parsed as Record<string, unknown>)[field];
+  const ids = Array.isArray(named) ? named : [named];
+  return ids.filter((id): id is string => typeof id === 'string' && id.length > 0);
+}
+
 export function isAutonomousWriteTool(name: string): boolean {
   return (AUTONOMOUS_WRITE_TOOLS as readonly string[]).includes(name);
 }
