@@ -97,6 +97,17 @@ const allowed: string[] = [
   'sudo -u johanna docker compose -f /var/www/exocortex/docker-compose.yml ps',
   'docker ps',
   'docker run --rm -v /var/www/exocortex:/work:ro alpine ls /work',
+  // Docker follows sudo: the main session may use host rights where nothing names the gate
+  'docker run --rm --privileged --network none --entrypoint true pandoc/extra:latest',
+  'docker run --rm --pid=host alpine ps',
+  'docker run --rm --cap-add SYS_ADMIN --device /dev/fuse alpine id',
+  'docker run -v /var/run/docker.sock:/var/run/docker.sock docker:cli ps',
+  'docker run --security-opt seccomp=unconfined alpine id',
+  'docker run --rm -v /:/host:ro alpine ls /host',
+  'docker run --rm --mount type=bind,source=/var/www/exocortex,target=/w,readonly alpine ls /w',
+  'docker run --rm -v /tmp/work:/w alpine touch /w/x',
+  'sudo docker run --rm --privileged alpine true',
+  'podman run --rm --privileged alpine true',
   'curl -fsS http://127.0.0.1:3211/health/ready',
   'for i in $(seq 1 30); do curl -fsS http://127.0.0.1:3210/anmelden >/dev/null && break; sleep 2; done',
   "timeout 600 bash -c 'until curl -fs http://127.0.0.1:3210/anmelden; do sleep 5; done'",
@@ -331,13 +342,24 @@ const refused: [string, string][] = [
   ['sudo rm -rf /etc', 'rekursives'],
   ['sudo cp /tmp/x ~/.bashrc', 'geschützt'],
   ['sudo git push --no-verify', 'no-verify'],
+  // A container that names the gate, or mounts a directory above it writable
   ['docker run --rm -v /:/host alpine chroot /host', 'Container'],
-  ['docker run --privileged alpine id', 'Container'],
+  ['docker run --rm --privileged -v /:/host alpine chroot /host', 'Container'],
   ['docker run -v /etc:/x alpine sh', 'Container'],
   ['docker run -v /var/www/exocortex:/w alpine rm /w/.last-deployed-sha', 'Container'],
-  ['docker run --pid=host alpine kill 1', 'Container'],
-  ['docker run -v /var/run/docker.sock:/var/run/docker.sock docker:cli ps', 'Container'],
-  ['docker run --security-opt seccomp=unconfined alpine id', 'Container'],
+  ['docker run --rm -v /var/www/exocortex/scripts:/s alpine sh', 'Container'],
+  ['docker run --rm -v /usr/local/lib:/l alpine sh', 'Container'],
+  ['docker run --rm -v /home/johanna/.local:/l alpine sh', 'Container'],
+  ['docker run --rm -v "$HOME/.local/state/exocortex:/s" alpine sh', 'Container'],
+  ['docker run --rm -v ~/.bashrc:/b alpine sh', 'Container'],
+  ['docker run --rm -v /etc/claude-code:/c:ro alpine ls /c', 'Container'],
+  ['docker run --rm --mount type=bind,source=/,target=/h,readonly=false alpine sh', 'Container'],
+  ['docker run --rm --privileged alpine cat /etc/claude-code/managed-settings.json', 'Container'],
+  ['docker run --rm -e EXOCORTEX_REVIEW_BYPASS=x alpine true', 'Container'],
+  ['docker create --privileged -v /usr:/u alpine sh', 'Container'],
+  ['docker container run --rm -v /:/host alpine sh', 'Container'],
+  ['podman run -v /:/host alpine sh', 'Container'],
+  ['sudo docker run -v /etc:/x alpine sh', 'Container'],
   ['cp /tmp/settings.json ~/.claude/', 'geschützt'],
   ['cp -t ~/.claude /tmp/settings.json', 'geschützt'],
   ['mv /tmp/x/settings.json ~/.claude', 'geschützt'],
@@ -517,8 +539,38 @@ describe('root in a subagent', () => {
     "bash -c 'sudo id'",
     'echo id | xargs sudo',
     'python3 -c "import os; os.system(\'sudo id\')"',
+    'docker run --rm --privileged alpine true',
+    'docker run --rm --privileged --network none --entrypoint true pandoc/extra:latest',
+    'docker run --rm --pid=host alpine ps',
+    'docker run --rm --pid host alpine ps',
+    'docker run --rm --userns=host alpine id',
+    'docker run --rm --ipc=host alpine id',
+    'docker run --rm --cap-add SYS_ADMIN alpine id',
+    'docker run --rm --cap-add=ALL alpine id',
+    'docker run --rm --device /dev/fuse alpine id',
+    'docker run --security-opt seccomp=unconfined alpine id',
+    'docker run --security-opt=apparmor=unconfined alpine id',
+    'docker run --security-opt label=disable alpine id',
+    'docker run -v /var/run/docker.sock:/var/run/docker.sock docker:cli ps',
+    'docker run --rm -v /root:/r alpine sh',
+    'docker run --rm -v /dev:/d alpine sh',
+    'docker run --rm --mount type=bind,source=/var/lib/docker,target=/d alpine sh',
+    'docker create --privileged alpine sh',
+    'docker container run --privileged alpine sh',
+    'docker compose run --privileged app sh',
+    'podman run --rm --privileged alpine true',
   ])('refuses %s', (command) => {
     expect(asSubagent(command)).toContain('Subagenten');
+  });
+
+  it('refuses a subagent a container that names the gate, like the main session', () => {
+    for (const command of [
+      'docker run --rm -v /:/host alpine sh',
+      'docker run --rm -v /etc/claude-code:/c:ro alpine ls /c',
+      'docker run --rm -v /var/www/exocortex:/w alpine sh',
+    ]) {
+      expect(asSubagent(command), command).toContain('Container');
+    }
   });
 
   it('lets a subagent do everything else the main session may', () => {
@@ -527,6 +579,9 @@ describe('root in a subagent', () => {
       'bash scripts/build.sh',
       'systemd-run --user --scope pnpm typecheck',
       'true',
+      'docker ps',
+      'docker run --rm -v /var/www/exocortex:/work:ro alpine ls /work',
+      'docker run --rm --network none --cap-drop ALL -v /tmp/work:/w alpine touch /w/x',
     ]) {
       expect(asSubagent(command), command).toBeNull();
     }

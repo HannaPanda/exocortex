@@ -1084,8 +1084,17 @@ command a skill injects (`PreSkillShellCommand`). It refuses:
   calls sudo itself. A subagent gets no root at all: Claude Code puts an
   `agent_id` on the hook's input inside a subagent and never in the main
   session, and the refusal tells the subagent to hand root work back.
-  Containers with host rights, or with a host path mounted writable that the
-  rest protects, stay refused for everyone;
+  Docker and Podman follow the same rule, because a container with host
+  rights is root by another door: the main session may start one
+  (`--privileged`, `--cap-add`, `--device`, `--pid`/`--userns`/`--ipc=host`,
+  `--security-opt …unconfined`, the Docker socket mounted), a subagent may
+  not. No session may start a container (`run`, `create`, `compose run`)
+  where an argument or a mount names one of those gate paths, read-only
+  included, as for sudo, or that mounts writable a directory above one
+  (`/`, `/etc`, `/usr`, the home directory, the repository, `scripts/`) or
+  another protected path, because the container could then write it. The
+  same directories read-only stay allowed, as `sudo ls /etc` does, since
+  reading the repository into a container is ordinary work;
 - the habits of #419: `pkill`, `killall`, `kill` with a PID found by pattern,
   `… | xargs kill`, `fuser -k`, `kill` to 0, 1 or a process group; a
   `while`/`until` loop with `sleep` that does not run under `timeout`;
@@ -1125,8 +1134,8 @@ with sudo.
 
 What it is not: a sandbox or a security boundary. It guards against
 mistakes and drift, not against an agent set on getting round it: the main
-session may use sudo by decision, and a root command that does not name the
-gate can still change it. It reads command lines and file paths; what a
+session may use sudo and containers with host rights by decision, and a
+root command or container that does not name the gate can still change it. It reads command lines and file paths; what a
 program does once it runs is not visible to it, and a shell command cannot be
 parsed completely. It closes the known ways round the gates and the known bad
 habits, and the review gate, the push hook and the units' own hardening stay

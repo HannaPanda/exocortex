@@ -8,9 +8,18 @@
  * still a pattern kill. A subagent gets no root at all; it hands root work
  * back to the main session.
  *
+ * A container with host rights is root by another door, so Docker and
+ * Podman follow the same rule: the main session may start one, a subagent
+ * may not, and no session may start a container that names the gate. A
+ * mount names the gate when its source is a gate path; a writable mount also
+ * when its source lies above one (`/`, `/etc`, `/usr`, the home directory,
+ * the repository) or touches another protected path, because the container
+ * could then write it. A read-only mount above a gate path stays allowed, as
+ * `sudo ls /etc` does: reading the repository into a container is ordinary
+ * work.
+ *
  * This catches mistakes and drift, it is no boundary: a root command that
- * does not name the gate can still change it. A container with host rights
- * is root by another door and stays refused.
+ * does not name the gate can still change it.
  */
 
 import { M, refuse } from './messages.mjs';
@@ -149,6 +158,7 @@ function checkSu(name) {
   };
 }
 
+/** Writable host paths a subagent's container may not mount: root by another door. */
 const SENSITIVE_MOUNTS = [
   '/etc',
   '/usr',
@@ -162,27 +172,49 @@ const SENSITIVE_MOUNTS = [
   '/var/lib/docker',
 ];
 
+/** A mount option's value counts as set unless it says false. */
+const optionSet = (fields, key) => key in fields && !/^(false|0)$/i.test(fields[key] ?? '');
+
 function mountSource(spec) {
   if (spec.includes('source=') || spec.includes('src=')) {
     const fields = Object.fromEntries(spec.split(',').map((f) => f.split('=')));
     return {
       source: fields.source ?? fields.src ?? '',
-      readOnly: 'readonly' in fields || 'ro' in fields,
+      readOnly: optionSet(fields, 'readonly') || optionSet(fields, 'ro'),
     };
   }
   const parts = spec.split(':');
   return { source: parts[0], readOnly: parts.length > 2 && parts[2].split(',').includes('ro') };
 }
 
+/** Whether a writable mount of `path` reaches a gate path: one of them, or a directory above one. */
+function mountReachesGate(path, env) {
+  const { trees, exact } = gatePaths(env);
+  return [...trees, ...exact].some((g) => within(path, g) || within(g, path));
+}
+
+/**
+ * A writable bind mount. Every session: refused when it reaches the gate or
+ * another protected path. A subagent: also refused for a system path, the
+ * home directory or the Docker socket.
+ */
 function checkMount(spec, ctx) {
   const { source, readOnly } = mountSource(spec);
   if (readOnly || !/^[/~$.]/.test(source)) return; // read-only, or a named volume
   const p = pathOf({ ...newWord(), text: source, tilde: source.startsWith('~') }, ctx);
-  if (p.unknown !== undefined && markerIn(p.unknown)) refuse(M.docker);
+  if (
+    p.unknown !== undefined &&
+    (markerIn(p.unknown) || GATE_TEXT.some((re) => re.test(p.unknown)))
+  )
+    refuse(M.dockerGate);
   for (const path of p.paths ?? []) {
-    if (path === '/' || path === '/home' || SENSITIVE_MOUNTS.some((s) => within(path, s)))
-      refuse(M.docker);
-    if (touchesProtected(path, ctx.env, true)) refuse(M.docker);
+    if (mountReachesGate(path, ctx.env) || touchesProtected(path, ctx.env, true))
+      refuse(M.dockerGate);
+    if (
+      ctx.subagent &&
+      (path === '/' || path === '/home' || SENSITIVE_MOUNTS.some((s) => within(path, s)))
+    )
+      refuse(M.dockerSubagent);
   }
 }
 
@@ -209,17 +241,19 @@ function mountSpec(t, next) {
   return null;
 }
 
-function checkRunOption(t, next, ctx) {
-  if (t === '--privileged' || t.startsWith('--cap-add') || t.startsWith('--device'))
-    refuse(M.docker);
+/** Whether a `run`/`create` option gives the container rights on the host. */
+function hostRights(t, next) {
+  if (t === '--privileged' || t.startsWith('--cap-add') || t.startsWith('--device')) return true;
   const securityOpt =
     t === '--security-opt' ? (next ?? '') : t.startsWith('--security-opt=') ? t.slice(15) : null;
-  if (securityOpt !== null && /unconfined|label[:=]disable/i.test(securityOpt)) refuse(M.docker);
-  if (
-    /^--(pid|userns|ipc|uts|cgroupns)(=host)?$/.test(t) &&
-    (t.endsWith('=host') || next === 'host')
-  )
-    refuse(M.docker);
+  if (securityOpt !== null && /unconfined|label[:=]disable/i.test(securityOpt)) return true;
+  return (
+    /^--(pid|userns|ipc|uts|cgroupns)(=host)?$/.test(t) && (t.endsWith('=host') || next === 'host')
+  );
+}
+
+function checkRunOption(t, next, ctx) {
+  if (ctx.subagent && hostRights(t, next)) refuse(M.dockerSubagent);
   const spec = mountSpec(t, next);
   if (spec !== null) checkMount(spec, ctx);
 }
@@ -232,6 +266,7 @@ function checkDocker(args, _prefix, _meta, ctx) {
     return;
   }
   if (sub !== 'run' && sub !== 'create') return;
+  if (rest.some((a) => wordNamesGate(a, ctx))) refuse(M.dockerGate);
   rest.forEach((a, k) => checkRunOption(a.text, rest[k + 1]?.text, ctx));
 }
 
