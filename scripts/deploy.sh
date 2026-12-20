@@ -585,7 +585,8 @@ GUARD_CHANGED=0
 # link; older ones go.
 GUARD_RELEASES="$GUARD_DIR/releases"
 GUARD_CURRENT="$GUARD_DIR/current"
-GUARD_ID="$(cat "$GUARD_SOURCE_DIR"/*.mjs | sha256sum | cut -c1-16)"
+# Names and contents both, so a renamed module is a new release.
+GUARD_ID="$(cd "$GUARD_SOURCE_DIR" && sha256sum -- *.mjs | sha256sum | cut -c1-16)"
 GUARD_RELEASE="$GUARD_RELEASES/$GUARD_ID"
 sudo install -d -o root -g root -m 0755 "$GUARD_DIR" "$GUARD_RELEASES"
 PREVIOUS_GUARD="$(readlink "$GUARD_CURRENT" 2>/dev/null || true)"
@@ -623,15 +624,18 @@ fi
 # The modules the first version installed straight into the directory go
 # one deploy after the managed settings first named `current`, so a session
 # that has not reloaded them yet still finds its guard. Releases older than
-# the previous one go now.
+# the previous one go when `current` moves, and only then: on a deploy that
+# leaves the guard as it is, the release before it stays the previous one.
 for file in "$GUARD_DIR"/*.mjs; do
   [ -e "$file" ] && [ "$SETTINGS_NAMED_CURRENT" -eq 1 ] || continue
   sudo rm -f -- "$file"
 done
-for old in $(ls -1 "$GUARD_RELEASES"); do
-  [ "$old" = "$GUARD_ID" ] || [ "$old" = "$PREVIOUS_GUARD" ] && continue
-  sudo rm -rf -- "${GUARD_RELEASES:?}/$old"
-done
+if [ "$PREVIOUS_GUARD" != "$GUARD_ID" ]; then
+  for old in $(ls -1 "$GUARD_RELEASES"); do
+    [ "$old" = "$GUARD_ID" ] || [ "$old" = "$PREVIOUS_GUARD" ] && continue
+    sudo rm -rf -- "${GUARD_RELEASES:?}/$old"
+  done
+fi
 # Proven, not assumed: whoever can write the guard, the settings or a
 # directory above them can switch the guard off.
 for path in "$MANAGED_FILE:644" "$GUARD_DIR:755" "$GUARD_RELEASES:755" "$GUARD_RELEASE:755" "$MANAGED_DIR:755" "$GUARD_RELEASE"/*.mjs; do

@@ -735,7 +735,7 @@ socket and need no password.
 
     Then the Claude Code guard (issues #422, #419, see "The Claude Code
     guard" below). Each version is a directory of its own as root,
-    `/usr/local/lib/exocortex-claude-guard/releases/<hash of its files>`,
+    `/usr/local/lib/exocortex-claude-guard/releases/<hash of its names and contents>`,
     written as `.partial` and renamed when complete. That copy is asked about
     one command it must refuse and one it must let through; only then does
     `current` point at it, switched with one rename like the web release, so
@@ -743,7 +743,8 @@ socket and need no password.
     fails the test leaves the previous one in use. Then
     `deploy/claude-guard/managed-settings.json` is installed as
     `/etc/claude-code/managed-settings.json`, naming `current/guard.mjs`. The
-    previous release stays for a switch back by hand; older ones go. The step
+    previous release stays for a switch back by hand; older ones go when `current`
+    moves to a new release. The step
     checks that the directories and every file are `root:root` with mode 755
     or 644, that `current` is root's link to this release, that
     `/usr/bin/node` and every directory above them is root's and closed to
