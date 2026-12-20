@@ -22,6 +22,7 @@ const GATE_TEXT = [
   /\/etc\/claude-code/,
   /managed-settings/,
   /exocortex-claude-guard/,
+  /exocortex-git-hooks/,
   /\.local\/state\/exocortex/,
   /\.last-deployed-sha/,
   /(^|[/\s'"=;&|(])(deploy\.sh|review\.mjs|reviewer\.mjs)\b/,
@@ -35,6 +36,7 @@ function gatePaths(env) {
     trees: [
       '/etc/claude-code',
       '/usr/local/lib/exocortex-claude-guard',
+      '/usr/local/lib/exocortex-git-hooks',
       `${env.home}/.local/state/exocortex`,
       `${env.repo}/scripts/review`,
     ],

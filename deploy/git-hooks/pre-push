@@ -1,0 +1,78 @@
+#!/bin/sh
+#
+# pre-push: first live, then pushed (issue #422, slice S2).
+#
+# A push that updates refs/heads/master, on any remote, goes through only when
+# what it sends is live on this host: the commit it puts on master is the one
+# `.last-deployed-sha` names, or an ancestor of it. Deleting master is refused.
+# Every other branch and every tag goes through unchecked.
+#
+# This file is the source. scripts/deploy.sh installs it as root into
+# /usr/local/lib/exocortex-git-hooks/ and names that directory in
+# core.hooksPath of the deployment's clone, so what runs is the reviewed copy
+# of the live commit, never the working tree's.
+#
+# Git hands the hook the remote's name and address as arguments and one line
+# per ref on stdin: `<local ref> <local sha> <remote ref> <remote sha>`. The
+# marker is read from the main working tree of the repository the push runs
+# in, so a linked worktree reads the same one. Exit 0 lets the whole push go,
+# anything else stops all of it. Every doubt (no marker, a marker that names
+# no commit here, a git call that fails) is a refusal.
+
+set -u
+
+MASTER=refs/heads/master
+LIVE=""
+
+refuse() {
+  {
+    printf 'pre-push (#422): Push nach master abgelehnt. %s\n' "$1"
+    printf 'Erst live, dann push: mit bash scripts/deploy.sh ausrollen (das Review-Gate entscheidet), nach der Meldung "<sha> is live" denselben Push noch einmal.\n'
+    printf 'Andere Branches und Tags gehen ohne diese Prüfung. Den Hook zu umgehen ist nicht erlaubt; stimmt mit ihm etwas nicht: stoppen und berichten.\n'
+  } >&2
+  exit 1
+}
+
+# No pager, no colour: the hook's git calls print nothing a person reads.
+gitq() { git --no-pager -c color.ui=never "$@"; }
+
+short() { printf '%.8s' "$1"; }
+
+# The live commit, read once and only when a push touches master.
+read_live() {
+  [ -n "$LIVE" ] && return 0
+  common=$(gitq rev-parse --path-format=absolute --git-common-dir 2>/dev/null) ||
+    refuse "Git konnte das Repository dieses Pushs nicht bestimmen."
+  [ -n "$common" ] || refuse "Git konnte das Repository dieses Pushs nicht bestimmen."
+  marker="$(dirname "$common")/.last-deployed-sha"
+  [ -f "$marker" ] ||
+    refuse "Es gibt keinen ausgerollten Stand: $marker fehlt. Ohne ihn geht nichts nach master."
+  LIVE=$(tr -d '[:space:]' < "$marker") || refuse "$marker ist nicht lesbar."
+  case $LIVE in
+    '' | *[!0-9a-f]*) refuse "$marker nennt keinen vollständigen Commit-Namen." ;;
+  esac
+  [ ${#LIVE} -eq 40 ] || [ ${#LIVE} -eq 64 ] ||
+    refuse "$marker nennt keinen vollständigen Commit-Namen."
+  gitq cat-file -e "$LIVE^{commit}" 2>/dev/null ||
+    refuse "Der ausgerollte Stand $(short "$LIVE") ist in diesem Repository kein Commit."
+}
+
+while read -r local_ref local_sha remote_ref _remote_sha; do
+  [ "$remote_ref" = "$MASTER" ] || continue
+  case $local_sha in
+    *[!0]*) ;;
+    *) refuse "master zu löschen ist nicht erlaubt." ;;
+  esac
+  read_live
+  commit=$(gitq rev-parse --verify --quiet "$local_sha^{commit}" 2>/dev/null) ||
+    refuse "$local_ref ($(short "$local_sha")) ist kein Commit."
+  gitq merge-base --is-ancestor "$commit" "$LIVE" 2>/dev/null
+  status=$?
+  case $status in
+    0) ;;
+    1) refuse "$(short "$commit") ist nicht live. Live ist $(short "$LIVE"), und $(short "$commit") ist weder dieser Commit noch einer seiner Vorgänger." ;;
+    *) refuse "Git konnte nicht prüfen, ob $(short "$commit") live ist (merge-base endete mit $status)." ;;
+  esac
+done
+
+exit 0

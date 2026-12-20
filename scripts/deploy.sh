@@ -11,13 +11,13 @@
 # `build.sh` answers "is this commit healthy" and starts nothing. This script
 # calls it and then does the parts that touch the running system: migrations,
 # the model registry, nginx, the four units, the container broker, the Claude
-# Code guard, and the readiness check afterwards.
+# Code guard, the push hook, and the readiness check afterwards.
 # Everything below the build is here and nothing above it is, so the question
 # and the act stay separable.
 #
 # No `git pull`. Development and deployment happen on this same host, so there
-# is nothing to fetch: the script rolls out the local HEAD and only checks that
-# it is not something origin has never seen.
+# is nothing to fetch: the script rolls out the local HEAD, which is pushed only
+# once it is live (issue #422), and checks that origin has nothing it lacks.
 #
 # What it refuses to do: deploy a dirty tree, deploy past a red gate, deploy a
 # change no separate reviewer approved (step 2b), or write the deploy marker
@@ -62,6 +62,9 @@ fail() {
 }
 
 MARKER="$ROOT_DIR/.last-deployed-sha"
+# Where step 5g installs the push hook as root, and what core.hooksPath of
+# this clone names (issue #422, S2).
+PUSH_HOOKS_DIR=/usr/local/lib/exocortex-git-hooks
 UNITS=(exocortex-api exocortex-collaboration exocortex-worker exocortex-web)
 HEALTH_URL="http://127.0.0.1:3211/health/ready"
 
@@ -151,9 +154,9 @@ HEAD_SHA="$(git rev-parse HEAD)"
 SHORT="$(git rev-parse --short HEAD)"
 info "HEAD $SHORT — $(git log -1 --format=%s)"
 
-# Being ahead of origin is not fatal but is worth saying out loud: this
-# repository's rule is that a commit is pushed as soon as it is made, so an
-# unpushed commit going live means the only copy of it is on this disk.
+# Being ahead of origin is the normal case: this repository's order is "first
+# live, then pushed" (issue #422), and the push hook refuses master until this
+# deploy has reported the commit live. Being behind is not.
 if git remote get-url origin >/dev/null 2>&1; then
   if git fetch --quiet origin master 2>/dev/null; then
     AHEAD=$(git rev-list --count origin/master..HEAD)
@@ -162,8 +165,10 @@ if git remote get-url origin >/dev/null 2>&1; then
       fail "origin/master has $BEHIND commit(s) this checkout does not" \
            "Someone else pushed, or this checkout was reset. Reconcile before rolling out -- deploying now would take those commits back off the deployment."
     fi
-    [ "$AHEAD" -gt 0 ] && warn "$AHEAD commit(s) not pushed yet. They will go live from this disk only."
-    ok "In sync with origin/master."
+    if [ "$AHEAD" -gt 0 ]; then
+      info "$AHEAD commit(s) not pushed yet. Push them once this deploy reports them live."
+    fi
+    ok "Nothing on origin/master that this checkout lacks."
   else
     warn "Could not reach origin. Rolling out the local HEAD without checking it against the remote."
   fi
@@ -204,6 +209,40 @@ if [ -f "$MARKER" ]; then
 else
   PREVIOUS=""
   warn "No deploy marker yet. Treating everything as changed."
+fi
+
+# The push hook (issue #422, S2): core.hooksPath of this clone names the
+# directory step 5g installs it into, and nothing else does. Read here, before
+# the build, so a setting somebody changed stops the deploy before anything is
+# touched; written only in step 5g. Every scope counts (system, global, this
+# clone, includes): a second value anywhere is a change too.
+# >>> push hook setting (scripts/pre-push-hook.test.ts runs this part on its own)
+# Leaves `ours`, `unset` or `other` in PUSH_HOOK_SETTING, and in
+# PUSH_HOOK_VALUES what git reads.
+push_hook_setting() {
+  PUSH_HOOK_VALUES="$(git config --get-all core.hooksPath 2>/dev/null || true)"
+  if [ -z "$PUSH_HOOK_VALUES" ]; then
+    PUSH_HOOK_SETTING=unset
+  elif [ "$PUSH_HOOK_VALUES" = "$PUSH_HOOKS_DIR" ]; then
+    PUSH_HOOK_SETTING=ours
+  else
+    PUSH_HOOK_SETTING=other
+  fi
+}
+refuse_other_push_hook_setting() {
+  [ "$PUSH_HOOK_SETTING" != other ] && return 0
+  fail "core.hooksPath is not what this deploy sets — $1" \
+    "It reads '$(printf '%s' "$PUSH_HOOK_VALUES" | tr '\n' ' ')', expected only $PUSH_HOOKS_DIR. Somebody changed it, which switches the push hook off or swaps it. 'git config --show-origin --get-all core.hooksPath' says where; Johanna removes it there by hand, and the next deploy sets it again."
+}
+# <<< push hook setting
+push_hook_setting
+refuse_other_push_hook_setting "nothing was built and nothing was touched"
+if [ "$PUSH_HOOK_SETTING" = ours ]; then
+  ok "core.hooksPath names the push hook."
+elif [ -n "$PREVIOUS" ] && git cat-file -e "$PREVIOUS:deploy/git-hooks/pre-push" 2>/dev/null; then
+  warn "core.hooksPath is not set although the live commit installs the push hook. Step 5g sets it again."
+else
+  info "core.hooksPath is not set yet: step 5g sets it."
 fi
 
 # Did `path` change since the deployed commit? Unknown history answers yes: the
@@ -658,6 +697,76 @@ if [ "$GUARD_CHANGED" -eq 1 ]; then
   ok "Guard release $GUARD_ID in use; sessions pick the managed settings up when they change."
 else
   info "Guard unchanged — skipped."
+fi
+
+# --- 5g. The push hook -------------------------------------------------------
+# Issue #422, S2: first live, then pushed. `deploy/git-hooks/pre-push` refuses a
+# push to master whose commit is not the live one or an ancestor of it, and a
+# deletion of master; other branches and tags pass. It runs for every program
+# that pushes from this clone, not only for Claude Code, because git runs it.
+#
+# Installed as root outside the repository, for the reason the guard is: what
+# decides whether a push may go must not be a file the pusher can edit. So the
+# hook in use is always the reviewed one of a live commit. A new copy is
+# written beside the old one and asked about one push it must refuse and one
+# it must let through before it takes the old one's name with a rename.
+#
+# core.hooksPath of this clone names the directory. Step 1 has already stopped
+# a deploy whose setting names anything else; here an unset one is set, and
+# the result is read back. The Claude Code guard refuses agents every way of
+# changing either.
+step "Step 5g — push hook"
+refuse_if_moved "the steps above ran; this one and everything after it did not"
+PUSH_HOOK_SOURCE=deploy/git-hooks/pre-push
+PUSH_HOOK="$PUSH_HOOKS_DIR/pre-push"
+PUSH_HOOK_CHANGED=0
+# Asks a hook about two pushes: deleting master must be refused, a new branch
+# let through. Neither needs the marker, so the answer does not depend on
+# which commit is live.
+try_push_hook() {
+  local zero=0000000000000000000000000000000000000000
+  if printf '(delete) %s refs/heads/master %s\n' "$zero" "$HEAD_SHA" \
+      | "$1" origin "$ROOT_DIR" >/dev/null 2>&1; then
+    return 1
+  fi
+  printf 'refs/heads/deploy-hook-probe %s refs/heads/deploy-hook-probe %s\n' "$HEAD_SHA" "$zero" \
+    | "$1" origin "$ROOT_DIR" >/dev/null 2>&1
+}
+sudo install -d -o root -g root -m 0755 "$PUSH_HOOKS_DIR"
+sudo rm -f -- "$PUSH_HOOK.next" # what an interrupted deploy left
+if ! sudo cmp -s "$PUSH_HOOK_SOURCE" "$PUSH_HOOK"; then
+  sudo install -o root -g root -m 0755 "$PUSH_HOOK_SOURCE" "$PUSH_HOOK.next"
+  if ! try_push_hook "$PUSH_HOOK.next"; then
+    sudo rm -f -- "$PUSH_HOOK.next"
+    fail "The new push hook does not answer as it should" \
+      "It let a deletion of master through or refused a new branch. The previous hook, if any, is still in use."
+  fi
+  sudo mv -T "$PUSH_HOOK.next" "$PUSH_HOOK"
+  PUSH_HOOK_CHANGED=1
+fi
+push_hook_setting
+refuse_other_push_hook_setting "the steps above ran; the push hook is installed, but this step and everything after it did not run"
+if [ "$PUSH_HOOK_SETTING" = unset ]; then
+  git config --local core.hooksPath "$PUSH_HOOKS_DIR"
+  PUSH_HOOK_CHANGED=1
+  push_hook_setting
+fi
+[ "$PUSH_HOOK_SETTING" = ours ] || fail "core.hooksPath does not name $PUSH_HOOKS_DIR after setting it" \
+  "Check: git config --show-origin --get-all core.hooksPath"
+# Proven, not assumed: the directory holds the hook and nothing else, both
+# root's, and the hook is this commit's.
+[ "$(stat -c '%U:%G:%a' "$PUSH_HOOKS_DIR")" = "root:root:755" ] \
+  && [ "$(stat -c '%U:%G:%a' "$PUSH_HOOK")" = "root:root:755" ] \
+  || fail "$PUSH_HOOKS_DIR or its hook is not root:root with mode 755" \
+    "Whoever can write it can switch the push hook off. Restore it with this step."
+[ "$(ls -A "$PUSH_HOOKS_DIR")" = "pre-push" ] || fail "$PUSH_HOOKS_DIR holds more than the push hook" \
+  "Git would run every hook in it. Check: ls -la $PUSH_HOOKS_DIR"
+cmp -s "$PUSH_HOOK_SOURCE" "$PUSH_HOOK" || fail "The push hook in use differs from this commit's" \
+  "Check: diff $PUSH_HOOK_SOURCE $PUSH_HOOK"
+if [ "$PUSH_HOOK_CHANGED" -eq 1 ]; then
+  ok "Push hook installed and named in core.hooksPath."
+else
+  info "Push hook unchanged — skipped."
 fi
 
 # --- 6. Restart --------------------------------------------------------------

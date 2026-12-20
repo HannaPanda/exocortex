@@ -12,7 +12,7 @@ export const M = {
   deployEnv:
     'Gesperrt: PATH, HOME, XDG_*, TMPDIR, NODE_OPTIONS, GIT_* oder eine geleerte Umgebung für einen Aufruf von deploy.sh oder review.mjs. Das verbiegt, welches claude und welche Urteile das Review-Gate nimmt. Erlaubt: bash scripts/deploy.sh > /tmp/deploy.log 2>&1 mit der Umgebung, wie sie ist.',
   protectedWrite: (path) =>
-    `Gesperrt: ${path} ist geschützt (Deploy-Marker, Urteile, Protokoll und Sperre des Review-Gates, Claude-Code-Einstellungen, verwaltete Einstellungen und dieser Wächter, Shell-Startdateien, Git-Hooks und Git-Konfiguration). Lesen ist erlaubt. Geschrieben wird es nur von scripts/deploy.sh oder von Johanna von Hand: stoppen und berichten, was du ändern wolltest.`,
+    `Gesperrt: ${path} ist geschützt (Deploy-Marker, Urteile, Protokoll und Sperre des Review-Gates, Claude-Code-Einstellungen, verwaltete Einstellungen und dieser Wächter, Shell-Startdateien, Git-Hooks samt installiertem Push-Hook und Git-Konfiguration). Lesen ist erlaubt. Geschrieben wird es nur von scripts/deploy.sh oder von Johanna von Hand: stoppen und berichten, was du ändern wolltest.`,
   noVerify:
     'Gesperrt: --no-verify (bei git commit auch -n) überspringt die Git-Hooks. Erlaubt: derselbe Befehl ohne. Lehnt ein Hook ab: die Ursache beheben oder stoppen und berichten.',
   hooksPath:
@@ -28,7 +28,7 @@ export const M = {
   sudoSubagent:
     'Gesperrt: sudo, su, doas, pkexec, runuser, sudoedit, machinectl shell und systemd-run ohne --user in einem Subagenten. Root-Arbeit (Pakete, Dienste, Systemdateien) macht die Hauptsitzung: gib den Befehl mit Begründung an sie zurück.',
   sudoGate:
-    'Gesperrt: ein Root-Befehl, der das Review-Gate oder diesen Wächter nennt (/etc/claude-code, /usr/local/lib/exocortex-claude-guard, ~/.local/state/exocortex, .last-deployed-sha, scripts/deploy.sh, scripts/review*, EXOCORTEX_REVIEW_*). Andere Root-Arbeit ist erlaubt, etwa apt oder systemctl. deploy.sh startest du ohne sudo (bash scripts/deploy.sh), es ruft sudo selbst auf. Änderungen am Gate macht Johanna von Hand. Diese Sperre fängt Versehen ab, sie ist keine Sicherheitsgrenze.',
+    'Gesperrt: ein Root-Befehl, der das Review-Gate, den Push-Hook oder diesen Wächter nennt (/etc/claude-code, /usr/local/lib/exocortex-claude-guard, /usr/local/lib/exocortex-git-hooks, ~/.local/state/exocortex, .last-deployed-sha, scripts/deploy.sh, scripts/review*, EXOCORTEX_REVIEW_*). Andere Root-Arbeit ist erlaubt, etwa apt oder systemctl. deploy.sh startest du ohne sudo (bash scripts/deploy.sh), es ruft sudo selbst auf. Änderungen am Gate macht Johanna von Hand. Diese Sperre fängt Versehen ab, sie ist keine Sicherheitsgrenze.',
   docker:
     'Gesperrt: ein Container mit Host-Rechten (--privileged, --cap-add, --pid/--userns/--ipc=host, --device, --security-opt …unconfined) oder mit beschreibbar eingehängtem Systempfad, Home, Repository oder Docker-Socket. Das sind Root-Rechte auf diesem Rechner. Erlaubt: Container ohne diese Optionen, Host-Pfade nur mit :ro, oder die Skripte des Repos (scripts/test-integration.sh, scripts/playwright-image.sh).',
   kill: 'Gesperrt: Prozesse per Muster beenden (pkill, killall, kill $(pgrep …), … | xargs kill, fuser -k). Ein Muster trifft leicht die Produktionsdienste oder die eigene Shell. Erlaubt: kill <PID> mit einer Zahl, kill %job, kill "$pid" mit einer selbst gemerkten PID oder kill $(cat <pid-datei>). Die PID findest du über den Port (ss -ltnp) oder eine PID-Datei.',

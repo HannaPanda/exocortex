@@ -38,6 +38,7 @@ export function protections(env) {
     join(home, '.local/state/exocortex'),
     '/etc/claude-code',
     '/usr/local/lib/exocortex-claude-guard',
+    '/usr/local/lib/exocortex-git-hooks',
     ...[
       '.claude/session-env',
       '.claude/shell-snapshots',
@@ -63,6 +64,7 @@ const PROTECTED_MARKERS = [
   /\/etc\/claude-code/,
   /managed-settings/,
   /exocortex-claude-guard/,
+  /exocortex-git-hooks/,
   /\.claude\/(settings|session-env|shell-snapshots)/,
   /(^|[/~'"\s=])\.(bashrc|bash_profile|bash_login|profile|zshrc|zshenv|zprofile|gitconfig|pam_environment)\b/,
   /\.git\/(hooks|config)\b/,

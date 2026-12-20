@@ -910,6 +910,8 @@ describe('deploy.sh', () => {
       'step "Step 5c — web release"',
       'step "Step 5d — systemd units"',
       'step "Step 5e — container broker"',
+      'step "Step 5f — Claude Code guard"',
+      'step "Step 5g — push hook"',
       'step "Step 6 — restart the four units"',
     ]) {
       const start = at(step);
