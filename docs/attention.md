@@ -235,7 +235,9 @@ dich"), one list across every workspace.
   unposted, and the sweep brings it in once that run ended. While an approval
   is on its way or its outcome not yet posted, the same call is not laid
   before the person again (`callApprovalOnItsWay`, answer `on_its_way`), so
-  one approval never turns into two runs of the call. The sweep also queues
+  one approval never turns into two runs of the call; on a work item the
+  unposted outcome counts only while the assistant still holds the open work,
+  because otherwise nothing posts it. The sweep also queues
   `approval_notice` for a press whose call it gave up on (`callNotice` on the
   resolution, never shown to a reader).
 - **A work item's run lays its call before the requester** (issue #441).

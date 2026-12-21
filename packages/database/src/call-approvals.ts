@@ -127,10 +127,11 @@ export function callApprovalDraft(input: {
 
 /**
  * Whether the same call was approved and has not come back yet (issue #441):
- * it is still on its way, or it ended and its chat or work has not heard
- * of it. Laying it before the person again then could run it twice, so the
- * run is told to wait for the outcome instead. Read for the last day only,
- * the lifetime of an approval.
+ * it is still on its way, or it ended and its chat or work has not heard of
+ * it (a work item only while the assistant still holds it open, because
+ * otherwise nothing will post it). Laying it before the person again then
+ * could run it twice, so the run is told to wait for the outcome instead.
+ * Read for the last day only, the lifetime of an approval.
  */
 export async function callApprovalOnItsWay(
   client: PrismaClient | PrismaTransactionClient,
@@ -143,17 +144,25 @@ export async function callApprovalOnItsWay(
       status: 'RESOLVED',
       settledAt: { gt: new Date(now.getTime() - CALL_APPROVAL_LIFETIME_MS) },
     },
-    select: { blocking: true, workItemId: true, resolution: true },
+    select: {
+      blocking: true,
+      resolution: true,
+      workItem: { select: { closedAt: true, assigneeKind: true } },
+    },
   });
   return rows.some((row) => {
     const facts = attentionResolutionSchema.safeParse(row.resolution);
     if (!facts.success || facts.data.optionId !== 'execute') return false;
     if (!callApprovalEnded(facts.data.callOutcome)) return true;
-    // Ended and not yet in its chat. A work item's may never be posted (the
-    // work closed or changed hands meanwhile), so only a chat's counts here.
+    // Ended and not yet in its chat or work. A work item's is posted only
+    // while the assistant still holds the open work, so one that closed or
+    // changed hands meanwhile no longer counts.
+    const reachable =
+      row.workItem === null ||
+      (row.workItem.closedAt === null && row.workItem.assigneeKind === 'ASSISTANT');
     return (
       row.blocking &&
-      row.workItemId === null &&
+      reachable &&
       facts.data.resumedRunId === undefined &&
       facts.data.resumeError === undefined
     );

@@ -219,7 +219,8 @@ person started meanwhile holds (`ai_conversation_locked`) keeps the outcome
 unposted, and the sweep brings it in after that run. And while an approval
 of a call is on its way, or its outcome not yet posted, the same call is not
 laid before the person again (`on_its_way`), because a second approval could
-run it twice. A call the sweep gives up on still redraws its Telegram notice
+run it twice; on a work item an unposted outcome counts only while the
+assistant still holds the open work, because otherwise nothing posts it. A call the sweep gives up on still redraws its Telegram notice
 (`callNotice`, kept on the resolution and never shown to a reader).
 
 The consequences above change accordingly: a work item's run offers the
