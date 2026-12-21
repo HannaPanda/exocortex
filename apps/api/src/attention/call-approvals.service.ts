@@ -223,6 +223,33 @@ export class CallApprovalsService implements OnModuleInit, OnModuleDestroy {
   }
 
   /**
+   * Tells every open view and the Telegram notice that still says "läuft"
+   * what became of a call the sweep ended. Each on its own: the outcome is
+   * committed already, and one failure must not cost the next row its notice.
+   */
+  private async announceGivenUp(row: Ended): Promise<void> {
+    try {
+      await this.realtime.emit('attention.changed', row.workspaceId, 'call-sweep', {
+        attentionItemIds: [row.id],
+        action: 'call_ended',
+      });
+      if (row.notice !== null) {
+        await this.queues.enqueue(QUEUE_NAMES.channelInbound, {
+          correlationId: 'call-sweep',
+          kind: 'approval_notice',
+          updateRowId: row.notice,
+          attentionItemId: row.id,
+        });
+      }
+    } catch (error) {
+      this.logger.warn('Announcing a call the sweep ended failed', {
+        attentionItemId: row.id,
+        reason: error instanceof Error ? error.message : String(error),
+      });
+    }
+  }
+
+  /**
    * The net under the bus: calls nobody took within the wait are not started,
    * calls nobody brought back are lost, and ended calls nobody carried on are
    * carried on now. Only an item that holds its run (`blocking`) is carried
@@ -256,21 +283,7 @@ export class CallApprovalsService implements OnModuleInit, OnModuleDestroy {
            AND "settledAt" < ${lostSince}
            ${scope}
          RETURNING "id", "workspaceId", "resolution"->>'callNotice' AS "notice"`;
-      for (const row of [...given, ...lost]) {
-        await this.realtime.emit('attention.changed', row.workspaceId, 'call-sweep', {
-          attentionItemIds: [row.id],
-          action: 'call_ended',
-        });
-        // A Telegram notice that still says "läuft" says what became of it.
-        if (row.notice !== null) {
-          await this.queues.enqueue(QUEUE_NAMES.channelInbound, {
-            correlationId: 'call-sweep',
-            kind: 'approval_notice',
-            updateRowId: row.notice,
-            attentionItemId: row.id,
-          });
-        }
-      }
+      for (const row of [...given, ...lost]) await this.announceGivenUp(row);
       const ended = await this.prisma.$queryRaw<{ id: string }[]>`
         SELECT "id" FROM "attention_item"
          WHERE "status" = 'RESOLVED'

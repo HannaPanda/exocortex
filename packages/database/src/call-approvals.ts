@@ -143,14 +143,19 @@ export async function callApprovalOnItsWay(
       status: 'RESOLVED',
       settledAt: { gt: new Date(now.getTime() - CALL_APPROVAL_LIFETIME_MS) },
     },
-    select: { blocking: true, resolution: true },
+    select: { blocking: true, workItemId: true, resolution: true },
   });
   return rows.some((row) => {
     const facts = attentionResolutionSchema.safeParse(row.resolution);
     if (!facts.success || facts.data.optionId !== 'execute') return false;
     if (!callApprovalEnded(facts.data.callOutcome)) return true;
+    // Ended and not yet in its chat. A work item's may never be posted (the
+    // work closed or changed hands meanwhile), so only a chat's counts here.
     return (
-      row.blocking && facts.data.resumedRunId === undefined && facts.data.resumeError === undefined
+      row.blocking &&
+      row.workItemId === null &&
+      facts.data.resumedRunId === undefined &&
+      facts.data.resumeError === undefined
     );
   });
 }

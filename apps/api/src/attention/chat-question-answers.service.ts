@@ -184,7 +184,8 @@ export class ChatQuestionAnswersService {
       // A run the person started meanwhile holds the chat (issue #441): an
       // approved call's outcome waits for it and goes in afterwards, by the
       // sweep, rather than being lost to the card alone.
-      if (error.code === 'ai_conversation_locked' && answers.some((a) => a.kind === 'call')) {
+      const ranCall = answers.some((a) => a.kind === 'call' && a.outcome !== null);
+      if (error.code === 'ai_conversation_locked' && ranCall) {
         return;
       }
       facts = { resumeError: error.code };
