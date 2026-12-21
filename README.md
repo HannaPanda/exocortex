@@ -423,8 +423,9 @@ architecture decision behind it, so the details are one search away.
 - a refused write laid before the person: after the built-in AI read
   foreign content, a write no proposal can carry (an entry on an external
   MCP server, a row) can be put to the person in the chat with tool and
-  values; "Ausführen" in the browser, on a Telegram button or signed in the
-  app runs exactly that call once (`exo_chat_call_approval`, ADR-141)
+  values; "Ausführen" in the browser, or on a Telegram button under a notice
+  that shows every value, runs exactly that call once
+  (`exo_chat_call_approval`, ADR-141)
 - a checklist for big tasks: the built-in AI writes its plan as a short
   list above its answer and ticks the steps off live while it works; the
   list stays in the chat afterwards (`exo_chat_checklist`, ADR-104)

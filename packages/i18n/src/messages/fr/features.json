@@ -2242,7 +2242,7 @@
     "details": {
       "p1": "La carte apparaît dans le chat et sous « En attente de ta réponse ». Elle affiche l’outil, pour un outil externe aussi le serveur, et chaque valeur sous forme de texte. Tu peux déplier les valeurs longues. Une remarque rappelle que les valeurs ont été générées après la lecture de contenus externes.",
       "p2": "Après « Exécuter », cet appel précis s’exécute une fois, avec exactement ces valeurs et en ton nom. Toutes les autres vérifications restent applicables, seule la restriction liée aux contenus externes est levée par ta décision. Le résultat est envoyé dans le chat comme message suivant. « Ne pas exécuter » n’exécute rien et en informe l’IA.",
-      "p3": "Tu peux prendre ta décision dans le navigateur, à l’aide d’un bouton d’approbation dans Telegram si tu l’as activé, ou de manière signée dans l’application. Écrire « Oui » dans le chat n’exécute rien. Une approbation reste valable un jour. Les modifications de page continuent de passer par une proposition avec comparaison."
+      "p3": "Tu peux prendre ta décision dans le navigateur ou à l’aide d’un bouton d’approbation dans Telegram, si tu l’as activé. Le message Telegram affiche alors chaque valeur ; si les valeurs ne rentrent pas entièrement, tu décides dans le navigateur. Ce n’est pas encore possible dans l’application, car elle n’affiche pas les valeurs. Taper « Oui » dans le chat n’exécute rien. Une approbation reste valable un jour. Les modifications de page continuent d’arriver sous forme de proposition avec comparaison."
     },
     "where": "Dans le chat sous la réponse de l’IA et sous « En attente de ta réponse »."
   }

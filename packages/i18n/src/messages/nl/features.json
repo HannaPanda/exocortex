@@ -2242,7 +2242,7 @@
     "details": {
       "p1": "De kaart verschijnt in de chat en onder „Wacht op jou”. Ze toont de tool, bij een externe tool ook de server, en elke waarde als tekst. Lange waarden klap je uit. Een opmerking herinnert eraan dat de waarden zijn ontstaan na het lezen van externe inhoud.",
       "p2": "Na „Uitvoeren” draait precies deze aanroep één keer, met precies deze waarden en namens jou. Alle andere controles blijven daarbij van kracht; alleen de blokkade na externe inhoud wordt door jouw beslissing opgeheven. Het resultaat verschijnt als volgend bericht in de chat. „Niet uitvoeren” voert niets uit en meldt dit aan de AI.",
-      "p3": "Beslissen kun je in de browser, met een goedkeuringsknop in Telegram als je die hebt ingeschakeld, of ondertekend in de app. Een getypte „Ja” in de chat voert niets uit. Een goedkeuring blijft één dag geldig. Pagina-wijzigingen lopen nog steeds als voorstel met vergelijking."
+      "p3": "Beslissen kun je in de browser of met een goedkeuringsknop in Telegram, als je die hebt ingeschakeld. Het Telegram-bericht toont dan elke waarde; passen de waarden er niet helemaal in, dan beslis je in de browser. In de app kan het nog niet, omdat die de waarden niet toont. Een getypte „Ja” in de chat voert niets uit. Een goedkeuring is één dag geldig. Pagina-wijzigingen gaan verder als voorstel met vergelijking."
     },
     "where": "In de chat onder het antwoord van de AI en onder „Wacht op jou”."
   }

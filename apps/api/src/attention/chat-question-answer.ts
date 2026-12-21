@@ -72,7 +72,10 @@ function callWords(decision: ChatCallDecision): string {
       return 'nicht ausgeführt, er kam nicht rechtzeitig an die Reihe';
     case 'pending':
     case 'running':
-      return 'freigegeben, das Ergebnis steht noch aus';
+      return (
+        'freigegeben, lief aber noch, als der Chat weiterging; ob er etwas bewirkt hat, steht ' +
+        'danach nur auf der Freigabe-Karte. Lege ihn nicht noch einmal vor'
+      );
   }
 }
 

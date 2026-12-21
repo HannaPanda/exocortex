@@ -1619,8 +1619,10 @@ describes each of them.
   only that number and raises an approval addressed to the person chatting,
   its subject `call` with the SHA-256 of tool and arguments, a day's
   lifetime and an external tool's fingerprint; at most three open per run,
-  one per hash. Only a person answers it (browser, Telegram button, signed
-  app); typing releases it. "Ausführen" writes `callOutcome: pending` in the
+  one per hash. Only a person answers it, where the values are seen: the
+  browser, or a Telegram button under a notice that carries every value
+  whole (an exception to ADR-135); the app is refused
+  (`app_decision_call_in_browser`); typing releases it. "Ausführen" writes `callOutcome: pending` in the
   settling statement, the API waits on the `approved-call` queue, the worker
   claims it once, checks the hash and the external approval, and runs it
   through a fresh loop (`heldRunnerInput`) as the person under every check

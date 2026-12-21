@@ -35,7 +35,11 @@
       "approval": "Czeka na ciebie zatwierdzenie",
       "open": "W przeglądarce: {url}",
       "answerIn": "Odpowiedz w przeglądarce: {url}",
-      "approvalButtons": "Możesz odpowiedzieć poniższym przyciskiem. Szczegóły dotyczące zatwierdzenia znajdziesz w przeglądarce."
+      "approvalButtons": "Możesz odpowiedzieć poniższym przyciskiem. Szczegóły dotyczące zatwierdzenia znajdziesz w przeglądarce.",
+      "callTool": "Narzędzie: {tool}",
+      "callWarning": "Uwaga: te wartości powstały po tym, jak AI odczytała treści zewnętrzne. Uruchom wywołanie tylko wtedy, gdy na pewno chcesz użyć dokładnie tych wartości.",
+      "callButtons": "„Uruchom” wykonuje dokładnie to wywołanie z dokładnie tymi wartościami jeden raz.",
+      "callTooLong": "Wartości są zbyt długie dla Telegrama. Podejmij decyzję w przeglądarce – tam zobaczysz każdą z nich."
     },
     "approval": {
       "invalid": "Ten przycisk nie jest już aktywny.",

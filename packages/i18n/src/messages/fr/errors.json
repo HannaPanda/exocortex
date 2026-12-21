@@ -163,6 +163,7 @@
     "attention_subject_changed": "L’une des pages concernées par le partage a changé depuis sa lecture. Recharge-la et réessaie avec la version actuelle.",
     "attention_human_only": "Seule une personne humaine peut donner une approbation : dans le navigateur ou avec un bouton d’approbation dans Telegram. Un agent, un jeton ou l’assistant ne peut pas le faire, même après un « oui » dans le chat.",
     "attention_changeset_undecided": "Cette approbation concerne une proposition de modification. Accepte-la ou refuse-la pour la traiter.",
+    "app_decision_call_in_browser": "Cette approbation concerne un appel bloqué. Prends ta décision dans le navigateur, tu pourras y voir chaque valeur.",
     "changeset_not_draft": "Cette proposition de modification a déjà été soumise. Les modifications ne peuvent être apportées qu’à un brouillon, et les décisions ne sont prises qu’après la soumission.",
     "changeset_closed": "Toutes les modifications de cette proposition ont déjà fait l’objet d’une décision.",
     "changeset_empty": "Une proposition de modification sans modifications ne peut pas être soumise.",

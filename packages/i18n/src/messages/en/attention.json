@@ -96,7 +96,7 @@
       "refused": "The call was not executed: a check rejected it during execution ({code}).",
       "not_started": "The call was not executed: it did not get its turn in time.",
       "pending": "The call is waiting to be executed.",
-      "running": "The call is currently running, the result is still pending."
+      "running": "The call was still running when the chat continued. The result will appear here once it is finished."
     }
   },
   "option": {

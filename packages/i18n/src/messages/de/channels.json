@@ -35,7 +35,11 @@
       "approval": "Eine Freigabe wartet auf dich",
       "open": "Im Browser: {url}",
       "answerIn": "Beantworten im Browser: {url}",
-      "approvalButtons": "Du kannst unten per Knopf antworten. Was genau freigegeben wird, steht im Browser."
+      "approvalButtons": "Du kannst unten per Knopf antworten. Was genau freigegeben wird, steht im Browser.",
+      "callTool": "Werkzeug: {tool}",
+      "callWarning": "Achtung: Diese Werte sind entstanden, nachdem die KI fremde Inhalte gelesen hat. Führe den Aufruf nur aus, wenn du jeden Wert genau so willst.",
+      "callButtons": "„Ausführen“ führt genau diesen Aufruf mit genau diesen Werten einmal aus.",
+      "callTooLong": "Die Werte sind zu lang für Telegram. Entscheide im Browser, dort siehst du jeden Wert."
     },
     "approval": {
       "invalid": "Dieser Knopf ist nicht mehr gültig.",

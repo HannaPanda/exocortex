@@ -96,7 +96,7 @@
       "refused": "La llamada no se ejecutó: una comprobación la rechazó al ejecutarla ({code}).",
       "not_started": "La llamada no se ejecutó: no llegó su turno a tiempo.",
       "pending": "La llamada está esperando a ejecutarse.",
-      "running": "La llamada se está ejecutando, el resultado aún está pendiente."
+      "running": "La llamada aún se estaba ejecutando cuando el chat continuó. El resultado aparecerá aquí en cuanto termine."
     }
   },
   "option": {

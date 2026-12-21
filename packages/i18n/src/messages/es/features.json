@@ -2242,7 +2242,7 @@
     "details": {
       "p1": "La tarjeta aparece en el chat y en «Esperando por ti». Muestra la herramienta (en una herramienta externa, también el servidor) y cada valor en texto. Puedes desplegar los valores largos. Un aviso recuerda que los valores se generaron tras leer contenido externo.",
       "p2": "Tras «Ejecutar», se ejecuta exactamente esa llamada una vez, con exactamente esos valores y en tu nombre. Todas las demás comprobaciones siguen vigentes; tu decisión solo anula el bloqueo por contenido externo. El resultado pasa al chat como siguiente mensaje. «No ejecutar» no ejecuta nada y se lo comunica a la IA.",
-      "p3": "Puedes decidir en el navegador, con un botón de aprobación en Telegram si lo has activado, o de forma firmada en la app. Escribir «Sí» en el chat no ejecuta nada. Una aprobación es válida durante un día. Los cambios en las páginas siguen gestionándose como propuestas con comparación."
+      "p3": "Puedes decidir en el navegador o con un botón de aprobación en Telegram, si lo has activado. El mensaje de Telegram mostrará entonces cada valor; si los valores no caben del todo, decides en el navegador. En la app aún no es posible porque no muestra los valores. Escribir un «Sí» en el chat no ejecuta nada. Una aprobación es válida durante un día. Los cambios en páginas continúan como propuesta con comparación."
     },
     "where": "En el chat, debajo de la respuesta de la IA y en «Esperando por ti»."
   }

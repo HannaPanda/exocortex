@@ -48,9 +48,12 @@ the run, a document or anybody holding a token could use.
    person. Class `proposal`, because it changes nothing until a person runs
    it: so it stays open after foreign text, and `ai.mutatingToolsEnabled`
    off closes it with every write. A run lays at most three calls open
-   (`MAX_OPEN_CALL_APPROVALS_PER_RUN`); the same call (same hash) is open
-   once per person and workspace (`dedupeKey`). The run ends after the turn
-   (`pausesRun`), like a chat's question.
+   (`MAX_OPEN_CALL_APPROVALS_PER_RUN`, counted and raised under an advisory
+   lock per run); the same call (same hash) is open once per person and
+   workspace (`dedupeKey`), because two open approvals could run it twice.
+   The run ends after the turn (`pausesRun`), like a chat's question; when
+   the same call already waits in another chat, the run is told so, that
+   the decision arrives there, and goes on.
 
 3. **The item is an approval bound to the call.** Kind `approval`, addressed
    to the person chatting and private to them (ADR-108, issue #420),
@@ -69,13 +72,28 @@ the run, a document or anybody holding a token could use.
    (`attention-call.tsx`, inside the existing checkpoint section of the inbox
    card and the chat's card) shows a warning that the values arose after
    foreign text, and long values shortened with the whole value one click
-   away. Telegram keeps ADR-135's rule: the notice names the title, the
-   buttons decide, the values stand in the browser.
+   away.
+
+   **A decision is made where the values are seen.** That holds for every
+   way to decide. A Telegram notice (ADR-135) names only a title; a button
+   under it would decide values the person never saw, and those values are
+   exactly what the lock exists for. So, a narrow exception to ADR-135's
+   rule that a notice carries no content: while the person has approval
+   buttons switched on (ADR-137), the notice of an approval of a call carries
+   the tool and every value whole, escaped as text, under the same warning
+   (`apps/worker/src/channels/call-notice.ts`); a call whose values do not
+   fit whole (500 characters a value, 1,500 together) gets no buttons and is
+   decided in the browser. Without buttons the notice stays a title and a
+   link. The Android app shows an item's title and not the call, so it
+   decides none: `AppDecisionsService` refuses to issue a challenge for one
+   and `resolve` refuses the path `app_signature` for one, both with
+   `app_decision_call_in_browser`.
 
 5. **Only a person answers it, as for every approval.** `isApprovalAttention`
    counts it (kind and subject), so `AttentionService.resolve` takes it only
-   from a `human` actor on the path `browser`, `approval_button` (ADR-137,
-   when the person switched the buttons on) or `app_signature` (ADR-140). A
+   from a `human` actor on the path `browser` or `approval_button` (ADR-137,
+   when the person switched the buttons on and the notice shows the values);
+   `app_signature` is refused for it until the app shows the call. A
    run, an agent session and every bearer token get `attention_human_only`.
    A message the person types lets it go (`released`, ADR-068 addendum) and
    runs nothing. An answer after `expiresAt`, or once the chat is deleted
@@ -127,11 +145,11 @@ the run, a document or anybody holding a token could use.
 - A work item's run offers no such approval yet: it has no chat to wait in
   and its approvals go to the requester, who may not be the run's person.
   The run still names the other ways out. A later decision can extend this.
-- The Android app decides such an approval with its signed challenge
-  (ADR-140), which binds the item; the subject's hash binds the call to the
-  item. Showing the values in the app is the app's to build; until then it
-  shows the title.
+- The Android app does not decide such an approval yet. Once it shows the
+  call's values, its signed challenge (ADR-140) can bind them and the
+  refusal can go.
 - A call that ran into the API's wait (two minutes) is reported in the chat
-  as still running; its real outcome lands on the item and the card.
+  as still running, with the instruction not to lay it before the person
+  again; its real outcome lands on the item and the card only.
 - `docs/attention.md`, `docs/changesets.md` and the ADR-030 and ADR-068
   addenda point here.

@@ -2242,7 +2242,7 @@
     "details": {
       "p1": "Die Karte erscheint im Chat und unter „Wartet auf dich“. Sie zeigt das Werkzeug, bei einem externen Werkzeug auch den Server, und jeden Wert als Text. Lange Werte klappst du auf. Ein Hinweis erinnert daran, dass die Werte nach dem Lesen fremder Inhalte entstanden sind.",
       "p2": "Nach „Ausführen“ läuft genau dieser Aufruf einmal, mit genau diesen Werten und in deinem Namen. Alle anderen Prüfungen gelten dabei weiter, nur die Sperre nach Fremdinhalt hebt deine Entscheidung auf. Das Ergebnis geht als nächste Nachricht in den Chat. „Nicht ausführen“ führt nichts aus und sagt das der KI.",
-      "p3": "Entscheiden kannst du im Browser, mit einem Freigabe-Knopf in Telegram, wenn du ihn eingeschaltet hast, oder signiert in der App. Ein getipptes „Ja“ im Chat führt nichts aus. Eine Freigabe gilt einen Tag. Seiten-Änderungen laufen weiter als Vorschlag mit Vergleich."
+      "p3": "Entscheiden kannst du im Browser oder mit einem Freigabe-Knopf in Telegram, wenn du ihn eingeschaltet hast. Die Telegram-Nachricht zeigt dann jeden Wert; passen die Werte nicht ganz hinein, entscheidest du im Browser. In der App geht es noch nicht, weil sie die Werte nicht zeigt. Ein getipptes „Ja“ im Chat führt nichts aus. Eine Freigabe gilt einen Tag. Seiten-Änderungen laufen weiter als Vorschlag mit Vergleich."
     },
     "where": "Im Chat unter der Antwort der KI und unter „Wartet auf dich“."
   }

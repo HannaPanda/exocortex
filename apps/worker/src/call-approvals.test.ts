@@ -60,11 +60,18 @@ function fakeSource() {
 }
 
 /** Just enough of Prisma for raising and counting attention items. */
-function fakePrisma(openAlready = 0) {
+function fakePrisma(openAlready = 0, openInConversation = 'conv-1') {
   const raised: Record<string, unknown>[] = [];
   const keys = new Set<string>();
+  const locks: string[] = [];
   const prisma = {
+    $transaction: <T>(work: (tx: unknown) => Promise<T>) => work(prisma),
+    $queryRaw: (_strings: TemplateStringsArray, ...values: unknown[]) => {
+      locks.push(String(values[0]));
+      return Promise.resolve([]);
+    },
     attentionItem: {
+      findFirst: () => Promise.resolve({ aiRun: { conversationId: openInConversation } }),
       count: () => Promise.resolve(openAlready + raised.length),
       createManyAndReturn: (input: { data: Record<string, unknown>[] }) => {
         const created = input.data.filter((row) => {
@@ -78,17 +85,23 @@ function fakePrisma(openAlready = 0) {
       },
     },
     user: { findUnique: () => Promise.resolve({ locale: 'de' }) },
-  } as unknown as PrismaClient;
-  return { prisma, raised };
+  } as unknown as PrismaClient & { $transaction: unknown };
+  return { prisma: prisma as unknown as PrismaClient, raised, locks };
 }
 
-function runnerWith(overrides: Partial<CreateToolRunnerInput> & { openAlready?: number } = {}): {
+function runnerWith(
+  overrides: Partial<CreateToolRunnerInput> & {
+    openAlready?: number;
+    openInConversation?: string;
+  } = {},
+): {
   runner: ReturnType<typeof createToolRunner>;
   raised: Record<string, unknown>[];
   calls: { functionName: string; args: Record<string, unknown> }[];
+  locks: string[];
 } {
   const { source, calls } = fakeSource();
-  const { prisma, raised } = fakePrisma(overrides.openAlready);
+  const { prisma, raised, locks } = fakePrisma(overrides.openAlready, overrides.openInConversation);
   const runner = createToolRunner({
     apiUrl: 'http://127.0.0.1:1',
     serviceTokenSecret: randomBytes(32).toString('hex'),
@@ -111,7 +124,7 @@ function runnerWith(overrides: Partial<CreateToolRunnerInput> & { openAlready?: 
     callApprovals: createCallApprovals({
       prisma,
       bus: null,
-      run: { id: 'run-1', workspaceId: 'ws-1', createdById: 'user-1' },
+      run: { id: 'run-1', workspaceId: 'ws-1', createdById: 'user-1', conversationId: 'conv-1' },
       externalTools: source,
       logger,
       now: () => new Date('2026-12-21T10:00:00.000Z'),
@@ -119,7 +132,7 @@ function runnerWith(overrides: Partial<CreateToolRunnerInput> & { openAlready?: 
     logger,
     ...overrides,
   });
-  return { runner, raised, calls };
+  return { runner, raised, calls, locks };
 }
 
 function call(name: string, args: Record<string, unknown> = {}) {
@@ -249,7 +262,23 @@ describe('laying a refused call before the person', () => {
     await runner.run(call(CALL_APPROVAL_TOOL_NAME, { call: 1 }));
     const again = await runner.run(call(CALL_APPROVAL_TOOL_NAME, { call: 2 }));
     expect(again.text).toContain('schon zur Freigabe vor');
+    expect(again.pausesRun).toBe(true);
     expect(raised).toHaveLength(1);
+  });
+
+  it('says where the same call already waits when it waits in another chat', async () => {
+    const { runner, raised, locks } = runnerWith({ openInConversation: 'conv-2' });
+    runner.noteUntrustedContent('web');
+    await runner.run(call('mcp_health__log_meal', { kcal: 600 }));
+    await runner.run(call('mcp_health__log_meal', { kcal: 600 }));
+    await runner.run(call(CALL_APPROVAL_TOOL_NAME, { call: 1 }));
+    const again = await runner.run(call(CALL_APPROVAL_TOOL_NAME, { call: 2 }));
+    // No promise of an answer in this chat: it arrives in the other one.
+    expect(again.text).toContain('in einem anderen Chat');
+    expect(again.pausesRun).toBeUndefined();
+    expect(raised).toHaveLength(1);
+    // Counted and raised under the run's own lock.
+    expect(locks).toEqual(['call-approvals:run-1', 'call-approvals:run-1']);
   });
 });
 

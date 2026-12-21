@@ -301,3 +301,16 @@ export async function staleSubject(
   }
   return null;
 }
+
+/**
+ * A refused call is decided where its values are shown (issue #427,
+ * ADR-141): the browser's card, or a Telegram notice that carries them. The
+ * app shows an item's title, not the call, so its signature decides none.
+ */
+export function assertCallDecidableVia(row: { subject: Prisma.JsonValue | null }, via: string) {
+  if (via !== 'app_signature' || parseSubject(row.subject)?.kind !== 'call') return;
+  throw new AppError(
+    'app_decision_call_in_browser',
+    'An approval of a refused call is decided in the browser, where its values are shown',
+  );
+}

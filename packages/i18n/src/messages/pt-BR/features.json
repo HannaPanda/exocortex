@@ -2242,7 +2242,7 @@
     "details": {
       "p1": "O cartão aparece no chat e em „Aguardando você“. Ele mostra a ferramenta, no caso de uma ferramenta externa também o servidor, e cada valor como texto. Você pode expandir valores longos. Um aviso lembra que os valores foram gerados após a leitura de conteúdo de terceiros.",
       "p2": "Após „Executar“, exatamente essa chamada é executada uma vez, com exatamente esses valores e em seu nome. Todas as outras verificações continuam valendo; sua decisão apenas remove o bloqueio decorrente de conteúdo de terceiros. O resultado vai como a próxima mensagem no chat. „Não executar“ não executa nada e informa isso à IA.",
-      "p3": "Você pode decidir no navegador, com um botão de aprovação no Telegram, se o tiver ativado, ou de forma assinada no app. Digitar „Sim“ no chat não executa nada. Uma aprovação é válida por um dia. Alterações na página continuam funcionando como uma sugestão com comparação."
+      "p3": "Você pode decidir no navegador ou com um botão de aprovação no Telegram, caso o tenha ativado. A mensagem do Telegram mostra cada valor; se os valores não couberem por inteiro, você decide no navegador. No aplicativo ainda não é possível, pois ele não mostra os valores. Digitar „Sim“ no chat não executa nada. Uma aprovação é válida por um dia. Alterações na página continuam funcionando como sugestão com comparação."
     },
     "where": "No chat sob a resposta da IA e em „Aguardando você“."
   }

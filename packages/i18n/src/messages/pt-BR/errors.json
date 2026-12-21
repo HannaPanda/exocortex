@@ -163,6 +163,7 @@
     "attention_subject_changed": "Uma das páginas cujo compartilhamento está em questão mudou desde a leitura. Leia-a novamente e faça o pedido com o status atualizado.",
     "attention_human_only": "Uma aprovação só pode ser concedida por uma pessoa: no navegador ou usando o botão de aprovação no Telegram. Um agente, token ou assistente não pode fazer isso, nem mesmo após um “sim” no chat.",
     "attention_changeset_undecided": "Esta aprovação é para uma sugestão de alteração. Aceite-a ou rejeite-a para concluí-la.",
+    "app_decision_call_in_browser": "Esta aprovação se refere a uma chamada bloqueada. Tome a decisão no navegador, onde você pode ver cada valor.",
     "changeset_not_draft": "Esta proposta de alteração já foi enviada. As alterações só vão para um rascunho, e as decisões só são tomadas após o envio.",
     "changeset_closed": "Todas as alterações desta proposta já foram decididas.",
     "changeset_empty": "Não é possível enviar uma proposta de alteração sem alterações.",

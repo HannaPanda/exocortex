@@ -163,6 +163,7 @@
     "attention_subject_changed": "Eine der Seiten, um deren Freigabe es geht, hat sich seit dem Lesen geändert. Lies sie neu und frag mit dem aktuellen Stand.",
     "attention_human_only": "Eine Freigabe erteilt nur ein Mensch selbst: im Browser oder mit einem Freigabe-Knopf in Telegram. Ein Agent, ein Token oder der Assistent kann das nicht, auch nicht nach einem „ja“ im Chat.",
     "attention_changeset_undecided": "Diese Freigabe gilt einem Änderungsvorschlag. Übernimm ihn oder lehne ihn ab, dann ist sie erledigt.",
+    "app_decision_call_in_browser": "Diese Freigabe gilt einem gesperrten Aufruf. Entscheide sie im Browser, dort siehst du jeden Wert.",
     "changeset_not_draft": "Dieser Änderungsvorschlag ist schon eingereicht. Änderungen kommen nur in einen Entwurf, und entschieden wird erst nach dem Einreichen.",
     "changeset_closed": "Über alle Änderungen dieses Vorschlags ist schon entschieden.",
     "changeset_empty": "Ein Änderungsvorschlag ohne Änderungen kann nicht eingereicht werden.",

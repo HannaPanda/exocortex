@@ -122,7 +122,12 @@ function job(attentionItemId: string): JobContext<typeof QUEUE_NAMES.approvedCal
   } as unknown as JobContext<typeof QUEUE_NAMES.approvedCall>;
 }
 
-async function chatRun(): Promise<{ id: string; workspaceId: string; createdById: string }> {
+async function chatRun(): Promise<{
+  id: string;
+  workspaceId: string;
+  createdById: string;
+  conversationId: string | null;
+}> {
   const conversation = await prisma.aiConversation.create({
     data: { workspaceId, createdById: ownerId },
   });
@@ -136,7 +141,7 @@ async function chatRun(): Promise<{ id: string; workspaceId: string; createdById
       status: 'COMPLETED',
       conversationId: conversation.id,
     },
-    select: { id: true, workspaceId: true, createdById: true },
+    select: { id: true, workspaceId: true, createdById: true, conversationId: true },
   });
 }
 

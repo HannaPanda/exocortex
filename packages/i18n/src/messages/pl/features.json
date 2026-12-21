@@ -2242,7 +2242,7 @@
     "details": {
       "p1": "Karta pojawia się w czacie oraz w sekcji „Czeka na ciebie”. Pokazuje narzędzie (w przypadku narzędzia zewnętrznego także serwer) oraz każdą wartość jako tekst. Długie wartości możesz rozwinąć. Wskazówka przypomina o tym, że wartości te powstały po przeczytaniu obcych treści.",
       "p2": "Po kliknięciu „Wykonaj” dokładnie to wywołanie zostanie uruchomione jeden raz, z dokładnie tymi wartościami i w twoim imieniu. Wszystkie pozostałe kontrole nadal obowiązują – twoja decyzja znosi jedynie blokadę po obcej treści. Wynik trafia do czatu jako kolejna wiadomość. „Nie wykonuj” niczego nie uruchamia i informuje o tym AI.",
-      "p3": "Decyzję możesz podjąć w przeglądarce, przyciskiem zatwierdzenia w Telegramie (jeśli został włączony) albo w sposób podpisany w aplikacji. Wpisanie „Tak” w czacie niczego nie uruchamia. Zatwierdzenie jest ważne przez jeden dzień. Zmiany stron nadal działają jako propozycja z porównaniem."
+      "p3": "Możesz zdecydować w przeglądarce lub za pomocą przycisku zatwierdzenia w Telegramie, jeśli ta opcja jest włączona. Wiadomość w Telegramie pokazuje wtedy każdą wartość; jeśli wartości się nie mieszczą, decydujesz w przeglądarce. W aplikacji nie jest to jeszcze możliwe, ponieważ nie wyświetla ona wartości. Wpisane na czacie „Tak” niczego nie wykonuje. Zatwierdzenie jest ważne przez jeden dzień. Zmiany na stronie są nadal proponowane w formie porównania."
     },
     "where": "W czacie pod odpowiedzią AI oraz w sekcji „Czeka na ciebie”."
   }

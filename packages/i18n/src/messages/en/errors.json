@@ -163,6 +163,7 @@
     "attention_subject_changed": "One of the pages involved in this share has changed since it was read. Read it again and ask with the current version.",
     "attention_human_only": "An approval can only be granted by a human: in the browser or via an approval button in Telegram. An agent, a token, or the assistant cannot do this, not even after a “yes” in the chat.",
     "attention_changeset_undecided": "This approval is for a suggested change. Accept or reject it to resolve it.",
+    "app_decision_call_in_browser": "This approval applies to a locked call. Make your decision in the browser, where you can see every value.",
     "changeset_not_draft": "This suggested change has already been submitted. Changes can only be made to a draft, and decisions are only made after submission.",
     "changeset_closed": "All changes in this suggestion have already been decided.",
     "changeset_empty": "A suggested change with no changes cannot be submitted.",

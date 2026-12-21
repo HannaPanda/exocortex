@@ -193,7 +193,11 @@ dich"), one list across every workspace.
   on, and an external tool's server and fingerprint. The item answers
   `call` with every value as text; the card warns that the values arose
   after foreign text. Options `execute` and `skip`, no words, so Telegram
-  buttons apply (`channelApprovalButtonOptions` takes subject kind `call`).
+  buttons apply (`channelApprovalButtonOptions` takes subject kind `call`),
+  but only under a notice that carries every value whole
+  (`channels/call-notice.ts`); values that do not fit take no buttons. The
+  app shows no values and decides none (`app_decision_call_in_browser`, in
+  `AppDecisionsService` and in `assertMayAnswer`).
   `resolve` settles an expired one or one whose chat is gone as obsolete;
   "Ausführen" writes `callOutcome: pending` in the settling statement, and
   `CallApprovalsService.run` waits on the `approved-call` queue, which

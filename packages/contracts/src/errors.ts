@@ -388,6 +388,11 @@ export const API_ERROR_CODES = [
   'attention_human_only',
   /** An approval of a changeset is settled by deciding the changeset, never by an answer alone (issue #398). */
   'attention_changeset_undecided',
+  /**
+   * An approval of a refused call is decided where its values are shown: the
+   * browser, or a Telegram notice that carries them (issue #427, ADR-141).
+   */
+  'app_decision_call_in_browser',
   /** The changeset was already handed in; only a draft takes or loses changes (issue #141). */
   'changeset_not_draft',
   /** Every change of the changeset is decided; nothing is left to apply or reject. */
@@ -850,6 +855,7 @@ export const API_ERROR_STATUS: Record<ApiErrorCode, number> = {
   attention_subject_changed: 409,
   attention_human_only: 403,
   attention_changeset_undecided: 409,
+  app_decision_call_in_browser: 409,
   // The changeset is past the state this asks for: handed in, or decided.
   changeset_not_draft: 409,
   changeset_closed: 409,

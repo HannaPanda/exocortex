@@ -10,6 +10,7 @@ import { type QueueRegistry } from '@exocortex/queue';
 import { type ObjectStorage } from '@exocortex/storage';
 
 import { issueApprovalButtons } from './approval-buttons';
+import { type CallNotice, callNotice } from './call-notice';
 import { noticeHtml } from './notices';
 import { type ChannelTranslator, channelTranslator, conversationUrl, localeOf } from './replies';
 import {
@@ -278,6 +279,59 @@ interface RecipientLink {
   approvalButtons: boolean;
 }
 
+/**
+ * The buttons under a notice about an approval (ADR-137), and the call it is
+ * about when it is one (issue #427): an approval of a refused call shows its
+ * values with its buttons, and gets none when they do not fit whole.
+ */
+async function noticeButtons(
+  dependencies: ChannelDeliveryDependencies,
+  input: {
+    deliveryId: string;
+    attentionItemId: string;
+    item: {
+      status: string;
+      kind: string;
+      action: string | null;
+      subject: unknown;
+      workflowExecutionId: string | null;
+      options: unknown;
+      noteMode: string;
+    };
+    link: RecipientLink | null;
+    userId: string;
+    locale: Parameters<typeof channelTranslator>[0];
+    t: ChannelTranslator;
+    now: Date;
+  },
+): Promise<{ call: CallNotice | null; keyboard: TelegramInlineKeyboard | undefined }> {
+  const { item, link } = input;
+  if (link?.approvalButtons !== true) return { call: null, keyboard: undefined };
+  const call = callNotice(item.subject, input.t);
+  if (call?.complete === false) return { call, keyboard: undefined };
+  const offered = channelApprovalButtonOptions({
+    status: item.status,
+    kind: item.kind,
+    action: item.action,
+    subjectKind: subjectKindOf(item.subject),
+    workflow: item.workflowExecutionId !== null,
+    options: optionsOf(item.options),
+    noteMode: item.noteMode,
+  });
+  if (offered.length === 0) return { call, keyboard: undefined };
+  const keyboard = await issueApprovalButtons(dependencies.prisma, {
+    deliveryId: input.deliveryId,
+    bindingId: link.bindingId,
+    userId: input.userId,
+    attentionItemId: input.attentionItemId,
+    options: offered,
+    locale: input.locale,
+    now: input.now,
+    ttlMs: dependencies.approvalButtonTtlMs,
+  });
+  return { call, keyboard };
+}
+
 async function attentionNotice(
   dependencies: ChannelDeliveryDependencies,
   delivery: ChannelDelivery,
@@ -331,31 +385,16 @@ async function attentionNotice(
     bound: item.subject !== null,
     workflow: item.workflowExecutionId !== null,
   });
-  const offered =
-    link?.approvalButtons === true
-      ? channelApprovalButtonOptions({
-          status: item.status,
-          kind: item.kind,
-          action: item.action,
-          subjectKind: subjectKindOf(item.subject),
-          workflow: item.workflowExecutionId !== null,
-          options: optionsOf(item.options),
-          noteMode: item.noteMode,
-        })
-      : [];
-  const keyboard =
-    link !== null && offered.length > 0
-      ? await issueApprovalButtons(prisma, {
-          deliveryId: delivery.id,
-          bindingId: link.bindingId,
-          userId,
-          attentionItemId: delivery.subjectId,
-          options: offered,
-          locale,
-          now,
-          ttlMs: dependencies.approvalButtonTtlMs,
-        })
-      : undefined;
+  const { call, keyboard } = await noticeButtons(dependencies, {
+    deliveryId: delivery.id,
+    attentionItemId: delivery.subjectId,
+    item,
+    link,
+    userId,
+    locale,
+    t,
+    now,
+  });
   return {
     parts: [
       {
@@ -364,7 +403,8 @@ async function attentionNotice(
           title: approval ? t('telegram.notice.approval') : t('telegram.notice.question'),
           lines: [
             item.title.slice(0, 300),
-            keyboard === undefined ? null : t('telegram.notice.approvalButtons'),
+            ...(call?.lines ?? []),
+            keyboard === undefined || call !== null ? null : t('telegram.notice.approvalButtons'),
           ],
           open: t('telegram.notice.answerIn', { url }),
         }),

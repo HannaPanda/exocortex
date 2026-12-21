@@ -367,13 +367,22 @@ describe('an approval of a refused call', () => {
     expect(queued).toEqual([]);
   });
 
-  it('runs on a Telegram button and on a signed decision in the app', async () => {
-    for (const via of ['approval_button', 'app_signature'] as const) {
-      queued.length = 0;
-      const { id } = await presented({ args: `{"kg":${via === 'app_signature' ? 70 : 71}}` });
-      const { attentionItem } = await answer(id, 'execute', { via });
-      expect(attentionItem.resolution?.callOutcome).toBe('executed');
-      expect(queued).toEqual([id]);
-    }
+  it('runs on a Telegram button, and is no decision for the app, which shows no values', async () => {
+    const pressed = await presented({ args: '{"kg":71}' });
+    const { attentionItem } = await answer(pressed.id, 'execute', { via: 'approval_button' });
+    expect(attentionItem.resolution?.callOutcome).toBe('executed');
+    expect(queued).toEqual([pressed.id]);
+
+    queued.length = 0;
+    const signed = await presented({ args: '{"kg":70}' });
+    expect(await codeOf(answer(signed.id, 'execute', { via: 'app_signature' }))).toBe(
+      'app_decision_call_in_browser',
+    );
+    expect(queued).toEqual([]);
+    const { attentionItem: still } = await attention.get({
+      attentionItemId: signed.id,
+      userId: ownerId,
+    });
+    expect(still.status).toBe('open');
   });
 });

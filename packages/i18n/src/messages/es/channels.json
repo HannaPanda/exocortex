@@ -35,7 +35,11 @@
       "approval": "Tienes una aprobación pendiente",
       "open": "En el navegador: {url}",
       "answerIn": "Responder en el navegador: {url}",
-      "approvalButtons": "Puedes responder abajo con un botón. Los detalles de lo que se aprueba están en el navegador."
+      "approvalButtons": "Puedes responder abajo con un botón. Los detalles de lo que se aprueba están en el navegador.",
+      "callTool": "Herramienta: {tool}",
+      "callWarning": "Atención: Estos valores se generaron después de que la IA leyera contenido externo. Ejecuta la llamada solo si quieres que cada valor sea exactamente así.",
+      "callButtons": "«Ejecutar» realiza exactamente esta llamada con exactamente estos valores una sola vez.",
+      "callTooLong": "Los valores son demasiado largos para Telegram. Decide en el navegador, allí puedes ver cada valor."
     },
     "approval": {
       "invalid": "Este botón ya no es válido.",

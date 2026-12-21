@@ -163,6 +163,7 @@
     "attention_subject_changed": "Una delle pagine di cui si richiede la condivisione è cambiata dopo la lettura. Rileggila e riprova con la versione attuale.",
     "attention_human_only": "Solo una persona in carne e ossa può concedere un’approvazione: nel browser o con un pulsante di approvazione in Telegram. Un agente, un token o l’assistente non possono farlo, nemmeno dopo un «sì» in chat.",
     "attention_changeset_undecided": "Questa approvazione riguarda una proposta di modifica. Accettala o rifiutala per completarla.",
+    "app_decision_call_in_browser": "Questa approvazione riguarda una chiamata bloccata. Prendila nel browser, lì puoi vedere ogni valore.",
     "changeset_not_draft": "Questa proposta di modifica è già stata inviata. Le modifiche possono essere apportate solo a una bozza e le decisioni vengono prese solo dopo l’invio.",
     "changeset_closed": "Tutte le modifiche di questa proposta sono già state decise.",
     "changeset_empty": "Non è possibile inviare una proposta di modifica priva di modifiche.",

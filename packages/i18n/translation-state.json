@@ -5889,8 +5889,8 @@
       "output": "8c9291fe02e31fbb"
     },
     "attention.item.callOutcome.running": {
-      "source": "5dac67d1938a7bc4",
-      "output": "0d6d39edd65cf989"
+      "source": "737d1df05eaf2eb0",
+      "output": "a749711dbfe85651"
     },
     "attention.item.changesetAltered": {
       "source": "6b407f77c95268c9",
@@ -7687,6 +7687,22 @@
     "channels.telegram.notice.approvalButtons": {
       "source": "da39ab4e27d06804",
       "output": "758e9a92c71f7572"
+    },
+    "channels.telegram.notice.callButtons": {
+      "source": "de528e8cbd09a5f1",
+      "output": "a001ace17a53353a"
+    },
+    "channels.telegram.notice.callTooLong": {
+      "source": "82cbf5f3ca858279",
+      "output": "0a7835ce83c2f16a"
+    },
+    "channels.telegram.notice.callTool": {
+      "source": "fb6834539909b9d1",
+      "output": "9c49b4ea510f3e76"
+    },
+    "channels.telegram.notice.callWarning": {
+      "source": "29aa79c7924ff05a",
+      "output": "aa33025b91a99ed1"
     },
     "channels.telegram.notice.open": {
       "source": "429d3183cab7cb38",
@@ -15084,6 +15100,10 @@
       "source": "e58744612effd16d",
       "output": "7570d4a4f947d73b"
     },
+    "errors.codes.app_decision_call_in_browser": {
+      "source": "7b727e0d55c81603",
+      "output": "25c4f51f55c986a7"
+    },
     "errors.codes.app_decision_challenge_expired": {
       "source": "787c6152c17886f0",
       "output": "e225e7df86dd1a68"
@@ -19425,8 +19445,8 @@
       "output": "3596909ec29e57e5"
     },
     "features.gesperrten-aufruf-freigeben.details.p3": {
-      "source": "1ad2edc437209aa2",
-      "output": "08f480868e7cf6c2"
+      "source": "f5d00fc480016073",
+      "output": "5ace595edb0b6cc5"
     },
     "features.gesperrten-aufruf-freigeben.summary": {
       "source": "6f2391fa53e3065a",
@@ -41159,8 +41179,8 @@
       "output": "e037390dfce35734"
     },
     "attention.item.callOutcome.running": {
-      "source": "5dac67d1938a7bc4",
-      "output": "c4cf225debc8ecbc"
+      "source": "737d1df05eaf2eb0",
+      "output": "a99c348535ca3931"
     },
     "attention.item.changesetAltered": {
       "source": "6b407f77c95268c9",
@@ -42957,6 +42977,22 @@
     "channels.telegram.notice.approvalButtons": {
       "source": "da39ab4e27d06804",
       "output": "33317dc0bdf10d50"
+    },
+    "channels.telegram.notice.callButtons": {
+      "source": "de528e8cbd09a5f1",
+      "output": "3d377e1dda02781a"
+    },
+    "channels.telegram.notice.callTooLong": {
+      "source": "82cbf5f3ca858279",
+      "output": "175fefe7f4c8c0fe"
+    },
+    "channels.telegram.notice.callTool": {
+      "source": "fb6834539909b9d1",
+      "output": "d000eba268e5dbc9"
+    },
+    "channels.telegram.notice.callWarning": {
+      "source": "29aa79c7924ff05a",
+      "output": "fec581b41ee8f1f7"
     },
     "channels.telegram.notice.open": {
       "source": "429d3183cab7cb38",
@@ -50354,6 +50390,10 @@
       "source": "e58744612effd16d",
       "output": "6200dbdfa7cad853"
     },
+    "errors.codes.app_decision_call_in_browser": {
+      "source": "7b727e0d55c81603",
+      "output": "06cfbaddeca35d87"
+    },
     "errors.codes.app_decision_challenge_expired": {
       "source": "787c6152c17886f0",
       "output": "d4d8b6fd0eae537e"
@@ -54695,8 +54735,8 @@
       "output": "816caf99a96ce774"
     },
     "features.gesperrten-aufruf-freigeben.details.p3": {
-      "source": "1ad2edc437209aa2",
-      "output": "5b77499cc0b788b7"
+      "source": "f5d00fc480016073",
+      "output": "952a3d0ee057e0ec"
     },
     "features.gesperrten-aufruf-freigeben.summary": {
       "source": "6f2391fa53e3065a",
@@ -76429,8 +76469,8 @@
       "output": "9760618788dc853c"
     },
     "attention.item.callOutcome.running": {
-      "source": "5dac67d1938a7bc4",
-      "output": "7355938cf55caebe"
+      "source": "737d1df05eaf2eb0",
+      "output": "8990f8cb46acd1c7"
     },
     "attention.item.changesetAltered": {
       "source": "6b407f77c95268c9",
@@ -78227,6 +78267,22 @@
     "channels.telegram.notice.approvalButtons": {
       "source": "da39ab4e27d06804",
       "output": "38bbf81ba84fcfd4"
+    },
+    "channels.telegram.notice.callButtons": {
+      "source": "de528e8cbd09a5f1",
+      "output": "e81f85d4430a61b0"
+    },
+    "channels.telegram.notice.callTooLong": {
+      "source": "82cbf5f3ca858279",
+      "output": "c2683708de85ac2b"
+    },
+    "channels.telegram.notice.callTool": {
+      "source": "fb6834539909b9d1",
+      "output": "3e51d8cdf778f03e"
+    },
+    "channels.telegram.notice.callWarning": {
+      "source": "29aa79c7924ff05a",
+      "output": "c0fdbb4146728ec8"
     },
     "channels.telegram.notice.open": {
       "source": "429d3183cab7cb38",
@@ -85624,6 +85680,10 @@
       "source": "e58744612effd16d",
       "output": "38435b48d3a72445"
     },
+    "errors.codes.app_decision_call_in_browser": {
+      "source": "7b727e0d55c81603",
+      "output": "a55a32aadc3e4610"
+    },
     "errors.codes.app_decision_challenge_expired": {
       "source": "787c6152c17886f0",
       "output": "f1f1b70c4400de98"
@@ -89965,8 +90025,8 @@
       "output": "14b0c36f58707e19"
     },
     "features.gesperrten-aufruf-freigeben.details.p3": {
-      "source": "1ad2edc437209aa2",
-      "output": "84f3e1f9819e6eb9"
+      "source": "f5d00fc480016073",
+      "output": "10b6d55fd60dc8b3"
     },
     "features.gesperrten-aufruf-freigeben.summary": {
       "source": "6f2391fa53e3065a",
@@ -111699,8 +111759,8 @@
       "output": "ddf90f9faeac4508"
     },
     "attention.item.callOutcome.running": {
-      "source": "5dac67d1938a7bc4",
-      "output": "387f48dac29c6eaa"
+      "source": "737d1df05eaf2eb0",
+      "output": "ad0ea35e7b6be9d1"
     },
     "attention.item.changesetAltered": {
       "source": "6b407f77c95268c9",
@@ -113497,6 +113557,22 @@
     "channels.telegram.notice.approvalButtons": {
       "source": "da39ab4e27d06804",
       "output": "7116a3c28f1773c9"
+    },
+    "channels.telegram.notice.callButtons": {
+      "source": "de528e8cbd09a5f1",
+      "output": "9af79aeb8b03c1b2"
+    },
+    "channels.telegram.notice.callTooLong": {
+      "source": "82cbf5f3ca858279",
+      "output": "e1dba185d0aeb181"
+    },
+    "channels.telegram.notice.callTool": {
+      "source": "fb6834539909b9d1",
+      "output": "1174cbb9fd6de6ff"
+    },
+    "channels.telegram.notice.callWarning": {
+      "source": "29aa79c7924ff05a",
+      "output": "74db63c13a9eb5d2"
     },
     "channels.telegram.notice.open": {
       "source": "429d3183cab7cb38",
@@ -120894,6 +120970,10 @@
       "source": "e58744612effd16d",
       "output": "287045f6763508ea"
     },
+    "errors.codes.app_decision_call_in_browser": {
+      "source": "7b727e0d55c81603",
+      "output": "8808e6b810b135cb"
+    },
     "errors.codes.app_decision_challenge_expired": {
       "source": "787c6152c17886f0",
       "output": "c2d072ac63d5d4c0"
@@ -125235,8 +125315,8 @@
       "output": "957df97b1e330b07"
     },
     "features.gesperrten-aufruf-freigeben.details.p3": {
-      "source": "1ad2edc437209aa2",
-      "output": "243dd4dc032bf062"
+      "source": "f5d00fc480016073",
+      "output": "199c98a678d17172"
     },
     "features.gesperrten-aufruf-freigeben.summary": {
       "source": "6f2391fa53e3065a",
@@ -146969,8 +147049,8 @@
       "output": "2a75201c89208fa6"
     },
     "attention.item.callOutcome.running": {
-      "source": "5dac67d1938a7bc4",
-      "output": "5631e8fa7400eb34"
+      "source": "737d1df05eaf2eb0",
+      "output": "f111ffc132edba9e"
     },
     "attention.item.changesetAltered": {
       "source": "6b407f77c95268c9",
@@ -148767,6 +148847,22 @@
     "channels.telegram.notice.approvalButtons": {
       "source": "da39ab4e27d06804",
       "output": "eaa4a8d807ac695a"
+    },
+    "channels.telegram.notice.callButtons": {
+      "source": "de528e8cbd09a5f1",
+      "output": "fa5f6021606dcb31"
+    },
+    "channels.telegram.notice.callTooLong": {
+      "source": "82cbf5f3ca858279",
+      "output": "eed417c14c6ca929"
+    },
+    "channels.telegram.notice.callTool": {
+      "source": "fb6834539909b9d1",
+      "output": "9c49b4ea510f3e76"
+    },
+    "channels.telegram.notice.callWarning": {
+      "source": "29aa79c7924ff05a",
+      "output": "7512b071f5b0b246"
     },
     "channels.telegram.notice.open": {
       "source": "429d3183cab7cb38",
@@ -156164,6 +156260,10 @@
       "source": "e58744612effd16d",
       "output": "e3f056d77a6686b0"
     },
+    "errors.codes.app_decision_call_in_browser": {
+      "source": "7b727e0d55c81603",
+      "output": "8ae8267226be508c"
+    },
     "errors.codes.app_decision_challenge_expired": {
       "source": "787c6152c17886f0",
       "output": "af24df0a24142478"
@@ -160505,8 +160605,8 @@
       "output": "66898f115a066933"
     },
     "features.gesperrten-aufruf-freigeben.details.p3": {
-      "source": "1ad2edc437209aa2",
-      "output": "45d497a6abdc0951"
+      "source": "f5d00fc480016073",
+      "output": "7f79e39c118e7d28"
     },
     "features.gesperrten-aufruf-freigeben.summary": {
       "source": "6f2391fa53e3065a",
@@ -182239,8 +182339,8 @@
       "output": "36ff39ed2f891520"
     },
     "attention.item.callOutcome.running": {
-      "source": "5dac67d1938a7bc4",
-      "output": "faa6f991428dc9a2"
+      "source": "737d1df05eaf2eb0",
+      "output": "ad0c8bc53b9b40d9"
     },
     "attention.item.changesetAltered": {
       "source": "6b407f77c95268c9",
@@ -184037,6 +184137,22 @@
     "channels.telegram.notice.approvalButtons": {
       "source": "da39ab4e27d06804",
       "output": "023fc1c2d867b30a"
+    },
+    "channels.telegram.notice.callButtons": {
+      "source": "de528e8cbd09a5f1",
+      "output": "984be117bfa908bb"
+    },
+    "channels.telegram.notice.callTooLong": {
+      "source": "82cbf5f3ca858279",
+      "output": "ad4fa170efb659e1"
+    },
+    "channels.telegram.notice.callTool": {
+      "source": "fb6834539909b9d1",
+      "output": "2c49c6c3f3f475bb"
+    },
+    "channels.telegram.notice.callWarning": {
+      "source": "29aa79c7924ff05a",
+      "output": "204503f160cca1cc"
     },
     "channels.telegram.notice.open": {
       "source": "429d3183cab7cb38",
@@ -191434,6 +191550,10 @@
       "source": "e58744612effd16d",
       "output": "d6e94597140117f9"
     },
+    "errors.codes.app_decision_call_in_browser": {
+      "source": "7b727e0d55c81603",
+      "output": "377240ca492c315d"
+    },
     "errors.codes.app_decision_challenge_expired": {
       "source": "787c6152c17886f0",
       "output": "aa2608468e1c8050"
@@ -195775,8 +195895,8 @@
       "output": "d6756aa5f68b1f11"
     },
     "features.gesperrten-aufruf-freigeben.details.p3": {
-      "source": "1ad2edc437209aa2",
-      "output": "2e1fb5fe49420089"
+      "source": "f5d00fc480016073",
+      "output": "3729743b1a41b384"
     },
     "features.gesperrten-aufruf-freigeben.summary": {
       "source": "6f2391fa53e3065a",
@@ -217509,8 +217629,8 @@
       "output": "e0de6cc52f98aa7f"
     },
     "attention.item.callOutcome.running": {
-      "source": "5dac67d1938a7bc4",
-      "output": "b84b178591f807ca"
+      "source": "737d1df05eaf2eb0",
+      "output": "90bb46bf998cafc5"
     },
     "attention.item.changesetAltered": {
       "source": "6b407f77c95268c9",
@@ -219307,6 +219427,22 @@
     "channels.telegram.notice.approvalButtons": {
       "source": "da39ab4e27d06804",
       "output": "a00913b218f5e79d"
+    },
+    "channels.telegram.notice.callButtons": {
+      "source": "de528e8cbd09a5f1",
+      "output": "92f73301eb108582"
+    },
+    "channels.telegram.notice.callTooLong": {
+      "source": "82cbf5f3ca858279",
+      "output": "0f02fed4a1a48899"
+    },
+    "channels.telegram.notice.callTool": {
+      "source": "fb6834539909b9d1",
+      "output": "f6c02f8f2dc287e9"
+    },
+    "channels.telegram.notice.callWarning": {
+      "source": "29aa79c7924ff05a",
+      "output": "4d902652b63cb4b8"
     },
     "channels.telegram.notice.open": {
       "source": "429d3183cab7cb38",
@@ -226704,6 +226840,10 @@
       "source": "e58744612effd16d",
       "output": "0aeae8568bb6e67d"
     },
+    "errors.codes.app_decision_call_in_browser": {
+      "source": "7b727e0d55c81603",
+      "output": "3a78485e300aa2ea"
+    },
     "errors.codes.app_decision_challenge_expired": {
       "source": "787c6152c17886f0",
       "output": "7cdd651212d93600"
@@ -231045,8 +231185,8 @@
       "output": "f6d8014778e2d991"
     },
     "features.gesperrten-aufruf-freigeben.details.p3": {
-      "source": "1ad2edc437209aa2",
-      "output": "a59562629de71a60"
+      "source": "f5d00fc480016073",
+      "output": "b9ae3ccc28373851"
     },
     "features.gesperrten-aufruf-freigeben.summary": {
       "source": "6f2391fa53e3065a",

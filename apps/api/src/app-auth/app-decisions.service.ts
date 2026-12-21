@@ -307,6 +307,14 @@ export class AppDecisionsService {
         { changesetId: subject.changesetId },
       );
     }
+    // The app shows an item's title, not a refused call's values; the person
+    // decides those where they see them (issue #427, ADR-141).
+    if (subject?.kind === 'call') {
+      throw new AppError(
+        'app_decision_call_in_browser',
+        'An approval of a refused call is decided in the browser, where its values are shown',
+      );
+    }
     const pageIds = subject?.kind === 'pages' ? subject.pages.map((page) => page.documentId) : [];
     return {
       subject: { kind: 'attention' as const, id: request.attentionItemId },

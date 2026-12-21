@@ -96,7 +96,7 @@
       "refused": "Wywołanie nie zostało wykonane: weryfikacja odrzuciła je podczas wykonywania ({code}).",
       "not_started": "Wywołanie nie zostało wykonane: nie doczekało się swojej kolejki na czas.",
       "pending": "Wywołanie czeka na wykonanie.",
-      "running": "Wywołanie trwa, wynik nie jest jeszcze znany."
+      "running": "Wywołanie jeszcze trwało, gdy czat toczył się dalej. Wynik pojawi się tutaj, gdy tylko zostanie ukończone."
     }
   },
   "option": {

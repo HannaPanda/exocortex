@@ -35,7 +35,11 @@
       "approval": "An approval is waiting for you",
       "open": "In the browser: {url}",
       "answerIn": "Answer in the browser: {url}",
-      "approvalButtons": "You can reply using the buttons below. The details of what is being approved can be found in the browser."
+      "approvalButtons": "You can reply using the buttons below. The details of what is being approved can be found in the browser.",
+      "callTool": "Tool: {tool}",
+      "callWarning": "Warning: These values were generated after the AI read third-party content. Only run the call if you want every value exactly as shown.",
+      "callButtons": "“Run” executes this exact call once with these exact values.",
+      "callTooLong": "The values are too long for Telegram. Decide in the browser, where you can see every value."
     },
     "approval": {
       "invalid": "This button is no longer valid.",

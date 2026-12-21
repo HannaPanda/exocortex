@@ -35,7 +35,11 @@
       "approval": "Er wacht een goedkeuring op je",
       "open": "In de browser: {url}",
       "answerIn": "Beantwoorden in de browser: {url}",
-      "approvalButtons": "Je kunt hieronder met een knop antwoorden. Wat er precies wordt goedgekeurd, zie je in de browser."
+      "approvalButtons": "Je kunt hieronder met een knop antwoorden. Wat er precies wordt goedgekeurd, zie je in de browser.",
+      "callTool": "Tool: {tool}",
+      "callWarning": "Let op: deze waarden zijn ontstaan nadat de AI inhoud van derden heeft gelezen. Voer de aanroep alleen uit als je elke waarde precies zo wilt hebben.",
+      "callButtons": "„Uitvoeren” voert precies deze aanroep met precies deze waarden eenmalig uit.",
+      "callTooLong": "De waarden zijn te lang voor Telegram. Maak de keuze in de browser, daar zie je elke waarde."
     },
     "approval": {
       "invalid": "Deze knop is niet meer geldig.",

@@ -10,7 +10,12 @@ import {
   MAX_OPEN_CALL_APPROVALS_PER_RUN,
   parseExternalMcpFunctionName,
 } from '@exocortex/contracts';
-import { type Prisma, type PrismaClient, raiseAttentionItems } from '@exocortex/database';
+import {
+  type AttentionDraft,
+  type Prisma,
+  type PrismaClient,
+  raiseAttentionItems,
+} from '@exocortex/database';
 import { resolveLocale } from '@exocortex/i18n';
 import { serverTranslator } from '@exocortex/i18n/catalog';
 import { type Logger } from '@exocortex/logger';
@@ -85,6 +90,112 @@ export function openCallApprovalsWhere(runId: string): Prisma.AttentionItemWhere
   return { aiRunId: runId, status: 'OPEN', subject: { path: ['kind'], equals: 'call' } };
 }
 
+interface PresentingRun {
+  id: string;
+  workspaceId: string;
+  createdById: string;
+  conversationId: string | null;
+}
+
+/** The approval a frozen call becomes, in the language of the person chatting. */
+async function approvalDraft(
+  prisma: PrismaClient,
+  run: PresentingRun,
+  call: FrozenCall,
+  callNumber: number,
+  at: Date,
+): Promise<AttentionDraft> {
+  const person = await prisma.user.findUnique({
+    where: { id: run.createdById },
+    select: { locale: true },
+  });
+  const t = serverTranslator(resolveLocale({ preference: person?.locale ?? null }), 'attention');
+  const label =
+    call.external === null
+      ? call.tool
+      : `${call.external.serverName}: ${call.external.title ?? call.external.toolName}`;
+  const hash = callApprovalHash(call.tool, call.arguments);
+  const subject: CallApprovalSubject = {
+    kind: 'call',
+    tool: call.tool,
+    arguments: call.arguments,
+    hash,
+    call: callNumber,
+    expiresAt: new Date(at.getTime() + CALL_APPROVAL_LIFETIME_MS).toISOString(),
+    external:
+      call.external === null
+        ? null
+        : {
+            serverId: call.external.serverId,
+            serverName: call.external.serverName.slice(0, 200),
+            toolName: call.external.toolName.slice(0, 200),
+            toolTitle: call.external.title?.slice(0, 200) ?? null,
+            fingerprint: call.external.fingerprint,
+          },
+  };
+  return {
+    workspaceId: run.workspaceId,
+    kind: 'APPROVAL',
+    title: t('call.title', { tool: label }).slice(0, 300),
+    reason: t('call.reason'),
+    urgency: 'NORMAL',
+    // The person chatting, and only them (ADR-103, ADR-108).
+    recipientId: run.createdById,
+    raisedByKind: 'ASSISTANT',
+    raisedById: run.createdById,
+    agentLabel: null,
+    system: false,
+    workItemId: null,
+    aiRunId: run.id,
+    options: [
+      { id: 'execute', label: null },
+      { id: 'skip', label: null },
+    ],
+    // A click, never words: the decision is the button (ADR-137).
+    noteMode: 'NONE',
+    blocking: true,
+    action: t('call.action'),
+    subject: subject as unknown as Prisma.InputJsonValue,
+    // The same call is open once per person and workspace, whichever chat
+    // laid it before them: two open approvals could run it twice.
+    dedupeKey: `call:${run.workspaceId}:${run.createdById}:${hash}`,
+  };
+}
+
+/**
+ * The same call already waits. In this chat, the run ends and the decision
+ * comes as the next message; in another chat, it arrives there, so this run
+ * says so and goes on rather than promising an answer that never comes here.
+ */
+async function alreadyOpen(
+  prisma: PrismaClient,
+  run: PresentingRun,
+  dedupeKey: string,
+): Promise<PresentedCall> {
+  const open = await prisma.attentionItem.findFirst({
+    where: { dedupeKey, status: 'OPEN' },
+    select: { aiRun: { select: { conversationId: true } } },
+  });
+  if (open?.aiRun?.conversationId != null && open.aiRun.conversationId === run.conversationId) {
+    return {
+      text:
+        'Genau dieser Aufruf liegt der Person schon zur Freigabe vor. Beende diesen Lauf ' +
+        'ohne weitere Schritte; die Entscheidung kommt als nächste Nachricht.',
+      isError: false,
+      refused: false,
+      pausesRun: true,
+    };
+  }
+  return {
+    text:
+      'Genau dieser Aufruf liegt der Person schon in einem anderen Chat zur Freigabe vor. Sag ' +
+      'ihr das: entscheiden kann sie dort oder unter „Wartet auf dich“, und die Entscheidung ' +
+      'kommt in jenem Chat an, nicht in diesem. Lege ihn hier nicht noch einmal vor.',
+    isError: false,
+    refused: false,
+  };
+}
+
 function refusedToPresent(text: string, failureCode: string): PresentedCall {
   return { text, isError: true, refused: false, failureCode };
 }
@@ -92,7 +203,7 @@ function refusedToPresent(text: string, failureCode: string): PresentedCall {
 export function createCallApprovals(input: {
   prisma: PrismaClient;
   bus: { publish: (event: ApplicationEvent) => Promise<void> } | null;
-  run: { id: string; workspaceId: string; createdById: string };
+  run: PresentingRun;
   externalTools: ExternalToolSource | null;
   logger: Logger;
   now?: () => Date;
@@ -156,83 +267,23 @@ export function createCallApprovals(input: {
         );
       }
       const { run, prisma } = input;
-      const open = await prisma.attentionItem.count({ where: openCallApprovalsWhere(run.id) });
-      if (open >= MAX_OPEN_CALL_APPROVALS_PER_RUN) {
+      const draft = await approvalDraft(prisma, run, call, callNumber, now());
+      // Counted and raised under one lock per run, so calls of the same turn
+      // cannot pass the limit side by side.
+      const raised = await prisma.$transaction(async (tx) => {
+        await tx.$queryRaw`SELECT 1 AS locked FROM pg_advisory_xact_lock(hashtext(${`call-approvals:${run.id}`}))`;
+        const open = await tx.attentionItem.count({ where: openCallApprovalsWhere(run.id) });
+        if (open >= MAX_OPEN_CALL_APPROVALS_PER_RUN) return null;
+        return raiseAttentionItems(tx, [draft]);
+      });
+      if (raised === null) {
         return refusedToPresent(
-          `Dieser Lauf hat schon ${String(open)} offene Freigaben. Lege keinen weiteren Aufruf ` +
-            'vor; sage der Person, was noch offen ist.',
+          `Dieser Lauf hat schon ${String(MAX_OPEN_CALL_APPROVALS_PER_RUN)} offene Freigaben. ` +
+            'Lege keinen weiteren Aufruf vor; sage der Person, was noch offen ist.',
           'call_approval_limit',
         );
       }
-      const person = await prisma.user.findUnique({
-        where: { id: run.createdById },
-        select: { locale: true },
-      });
-      const t = serverTranslator(
-        resolveLocale({ preference: person?.locale ?? null }),
-        'attention',
-      );
-      const label =
-        call.external === null
-          ? call.tool
-          : `${call.external.serverName}: ${call.external.title ?? call.external.toolName}`;
-      const hash = callApprovalHash(call.tool, call.arguments);
-      const subject: CallApprovalSubject = {
-        kind: 'call',
-        tool: call.tool,
-        arguments: call.arguments,
-        hash,
-        call: callNumber,
-        expiresAt: new Date(now().getTime() + CALL_APPROVAL_LIFETIME_MS).toISOString(),
-        external:
-          call.external === null
-            ? null
-            : {
-                serverId: call.external.serverId,
-                serverName: call.external.serverName.slice(0, 200),
-                toolName: call.external.toolName.slice(0, 200),
-                toolTitle: call.external.title?.slice(0, 200) ?? null,
-                fingerprint: call.external.fingerprint,
-              },
-      };
-      const raised = await raiseAttentionItems(prisma, [
-        {
-          workspaceId: run.workspaceId,
-          kind: 'APPROVAL',
-          title: t('call.title', { tool: label }).slice(0, 300),
-          reason: t('call.reason'),
-          urgency: 'NORMAL',
-          // The person chatting, and only them (ADR-103, ADR-108).
-          recipientId: run.createdById,
-          raisedByKind: 'ASSISTANT',
-          raisedById: run.createdById,
-          agentLabel: null,
-          system: false,
-          workItemId: null,
-          aiRunId: run.id,
-          options: [
-            { id: 'execute', label: null },
-            { id: 'skip', label: null },
-          ],
-          // A click, never words: the decision is the button (ADR-137).
-          noteMode: 'NONE',
-          blocking: true,
-          action: t('call.action'),
-          subject: subject as unknown as Prisma.InputJsonValue,
-          // The same call, by anybody's run in this workspace, is open once.
-          dedupeKey: `call:${run.workspaceId}:${run.createdById}:${hash}`,
-        },
-      ]);
-      if (raised.length === 0) {
-        return {
-          text:
-            'Genau dieser Aufruf liegt der Person schon zur Freigabe vor. Beende diesen Lauf ' +
-            'ohne weitere Schritte; die Entscheidung kommt als nächste Nachricht.',
-          isError: false,
-          refused: false,
-          pausesRun: true,
-        };
-      }
+      if (raised.length === 0) return alreadyOpen(prisma, run, draft.dedupeKey ?? '');
       await announce(run.workspaceId, raised, correlationId);
       input.logger.info('Laid a refused call before the person', {
         runId: run.id,
