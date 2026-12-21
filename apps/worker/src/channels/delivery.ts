@@ -308,7 +308,12 @@ async function noticeButtons(
   const { item, link } = input;
   if (link?.approvalButtons !== true) return { call: null, keyboard: undefined };
   const call = callNotice(item.subject, input.t);
+  // A call whose values cannot be shown whole, or whose subject does not
+  // even parse, takes no button: nothing may be decided unseen.
   if (call?.complete === false) return { call, keyboard: undefined };
+  if (call === null && subjectKindOf(item.subject) === 'call') {
+    return { call: null, keyboard: undefined };
+  }
   const offered = channelApprovalButtonOptions({
     status: item.status,
     kind: item.kind,

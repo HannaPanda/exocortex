@@ -1,4 +1,5 @@
 import {
+  CALL_APPROVAL_WAIT_MS,
   type ChannelApprovalAnswerResponse,
   channelApprovalAnswerResponseSchema,
 } from '@exocortex/contracts';
@@ -94,6 +95,10 @@ async function redeem(
       path: `/api/channels/telegram/approvals/${encodeURIComponent(row.id)}`,
       body: {},
       responseSchema: channelApprovalAnswerResponseSchema,
+      // A press on "Ausführen" waits for the approved call it runs (issue
+      // #427), up to `CALL_APPROVAL_WAIT_MS`; giving up before the API does
+      // would tell the person it failed after it ran.
+      timeoutMs: CALL_APPROVAL_WAIT_MS + 20_000,
     });
   } catch (error) {
     context.dependencies.logger.warn('Redeeming a Telegram approval button failed', {

@@ -56,6 +56,11 @@ describe('callNotice', () => {
     expect(notice?.lines.join('\n')).toContain('im Browser');
   });
 
+  it('is nothing for a call that does not parse, which then takes no button', () => {
+    // `noticeButtons` gives a `call` kind that does not parse no button at all.
+    expect(callNotice({ kind: 'call', tool: 'x' }, t)).toBeNull();
+  });
+
   it('is nothing for an approval that is no call', () => {
     expect(callNotice({ kind: 'pages', pages: [] }, t)).toBeNull();
     expect(callNotice(null, t)).toBeNull();

@@ -174,9 +174,15 @@ async function alreadyOpen(
 ): Promise<PresentedCall> {
   const open = await prisma.attentionItem.findFirst({
     where: { dedupeKey, status: 'OPEN' },
-    select: { aiRun: { select: { conversationId: true } } },
+    select: { blocking: true, aiRun: { select: { conversationId: true } } },
   });
-  if (open?.aiRun?.conversationId != null && open.aiRun.conversationId === run.conversationId) {
+  // Only an item that still holds this chat brings its decision back here: a
+  // released one (the person typed on) is decided in "Wartet auf dich" alone.
+  const here =
+    open?.blocking === true &&
+    open.aiRun?.conversationId != null &&
+    open.aiRun.conversationId === run.conversationId;
+  if (here) {
     return {
       text:
         'Genau dieser Aufruf liegt der Person schon zur Freigabe vor. Beende diesen Lauf ' +
@@ -188,9 +194,9 @@ async function alreadyOpen(
   }
   return {
     text:
-      'Genau dieser Aufruf liegt der Person schon in einem anderen Chat zur Freigabe vor. Sag ' +
-      'ihr das: entscheiden kann sie dort oder unter „Wartet auf dich“, und die Entscheidung ' +
-      'kommt in jenem Chat an, nicht in diesem. Lege ihn hier nicht noch einmal vor.',
+      'Genau dieser Aufruf liegt der Person schon zur Freigabe vor, aber nicht als offene ' +
+      'Frage dieses Chats. Sag ihr das: entscheiden kann sie unter „Wartet auf dich“, und die ' +
+      'Entscheidung kommt nicht als Nachricht in diesen Chat. Lege ihn nicht noch einmal vor.',
     isError: false,
     refused: false,
   };

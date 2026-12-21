@@ -1,6 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 
 import {
+  CALL_APPROVAL_WAIT_MS,
   type CallApprovalRunResult,
   callApprovalRunResultSchema,
   QUEUE_NAMES,
@@ -11,14 +12,6 @@ import { QueueRegistry, QueueWaitTimeoutError } from '@exocortex/queue';
 
 import { LOGGER } from '../common/logger.provider';
 import { PRISMA, QUEUES } from '../platform/platform.module';
-
-/**
- * How long an answer waits for its approved call (issue #427). Above the
- * longest a tool call of the loop may take (`ai.toolCallTimeoutMs` and the
- * external server's own limit), so a call that answers at all answers
- * before this gives up.
- */
-export const CALL_APPROVAL_WAIT_MS = 120_000;
 
 /**
  * The API's half of an approved call (issue #427, ADR-141).

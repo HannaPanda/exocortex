@@ -204,7 +204,14 @@ dich"), one list across every workspace.
   claims it once and records `executed`, `failed`, `refused` (with
   `callCode`) or, if nobody took it in time, `not_started`. The chat is
   carried on by `ChatQuestionAnswersService` with the outcome and the tool's
-  fenced answer as a system message with its origin.
+  fenced answer as a system message with its origin. Like a released
+  proposal, an approval of a call the person typed past (`blocking` false)
+  stays open and runs on "Ausführen", but posts nothing into the chat: its
+  outcome is on the card only, and a run that lays the same call before the
+  person again is told so instead of being promised an answer. A press on a
+  Telegram button waits for the call (the worker's request allows
+  `CALL_APPROVAL_WAIT_MS` and more), so `channel-inbound` holds that long
+  at most behind it.
 - **A workflow's approval** (issue #163, ADR-078) is raised by the worker, not
   here, and carries `workflowExecutionId`. Only a person answers it, like
   every approval: an agent, a token or the built-in AI gets

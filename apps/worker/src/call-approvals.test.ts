@@ -60,7 +60,7 @@ function fakeSource() {
 }
 
 /** Just enough of Prisma for raising and counting attention items. */
-function fakePrisma(openAlready = 0, openInConversation = 'conv-1') {
+function fakePrisma(openAlready = 0, openInConversation = 'conv-1', openBlocking = true) {
   const raised: Record<string, unknown>[] = [];
   const keys = new Set<string>();
   const locks: string[] = [];
@@ -71,7 +71,8 @@ function fakePrisma(openAlready = 0, openInConversation = 'conv-1') {
       return Promise.resolve([]);
     },
     attentionItem: {
-      findFirst: () => Promise.resolve({ aiRun: { conversationId: openInConversation } }),
+      findFirst: () =>
+        Promise.resolve({ blocking: openBlocking, aiRun: { conversationId: openInConversation } }),
       count: () => Promise.resolve(openAlready + raised.length),
       createManyAndReturn: (input: { data: Record<string, unknown>[] }) => {
         const created = input.data.filter((row) => {
@@ -93,6 +94,7 @@ function runnerWith(
   overrides: Partial<CreateToolRunnerInput> & {
     openAlready?: number;
     openInConversation?: string;
+    openBlocking?: boolean;
   } = {},
 ): {
   runner: ReturnType<typeof createToolRunner>;
@@ -101,7 +103,11 @@ function runnerWith(
   locks: string[];
 } {
   const { source, calls } = fakeSource();
-  const { prisma, raised, locks } = fakePrisma(overrides.openAlready, overrides.openInConversation);
+  const { prisma, raised, locks } = fakePrisma(
+    overrides.openAlready,
+    overrides.openInConversation,
+    overrides.openBlocking,
+  );
   const runner = createToolRunner({
     apiUrl: 'http://127.0.0.1:1',
     serviceTokenSecret: randomBytes(32).toString('hex'),
@@ -266,6 +272,17 @@ describe('laying a refused call before the person', () => {
     expect(raised).toHaveLength(1);
   });
 
+  it('promises no answer for the same call the person typed past in this chat', async () => {
+    const { runner } = runnerWith({ openBlocking: false });
+    runner.noteUntrustedContent('web');
+    await runner.run(call('mcp_health__log_meal', { kcal: 600 }));
+    await runner.run(call('mcp_health__log_meal', { kcal: 600 }));
+    await runner.run(call(CALL_APPROVAL_TOOL_NAME, { call: 1 }));
+    const again = await runner.run(call(CALL_APPROVAL_TOOL_NAME, { call: 2 }));
+    expect(again.text).toContain('Wartet auf dich');
+    expect(again.pausesRun).toBeUndefined();
+  });
+
   it('says where the same call already waits when it waits in another chat', async () => {
     const { runner, raised, locks } = runnerWith({ openInConversation: 'conv-2' });
     runner.noteUntrustedContent('web');
@@ -274,7 +291,7 @@ describe('laying a refused call before the person', () => {
     await runner.run(call(CALL_APPROVAL_TOOL_NAME, { call: 1 }));
     const again = await runner.run(call(CALL_APPROVAL_TOOL_NAME, { call: 2 }));
     // No promise of an answer in this chat: it arrives in the other one.
-    expect(again.text).toContain('in einem anderen Chat');
+    expect(again.text).toContain('nicht als offene Frage dieses Chats');
     expect(again.pausesRun).toBeUndefined();
     expect(raised).toHaveLength(1);
     // Counted and raised under the run's own lock.

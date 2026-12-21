@@ -33,6 +33,15 @@ export const CALL_APPROVAL_TOOL_NAME = 'exo_chat_call_approval';
  */
 export const CALL_APPROVAL_LIFETIME_MS = 24 * 60 * 60 * 1_000;
 
+/**
+ * How long an answer waits for its approved call (issue #427). Above the
+ * longest a tool call of the loop may take (`AI_TOOL_CALL_TIMEOUT_MS`, and an
+ * external server's own `ai.externalMcpTimeoutSeconds`), so a call that
+ * answers at all answers before this gives up. Whoever waits for an answer
+ * that runs a call (the Telegram press) waits longer than this.
+ */
+export const CALL_APPROVAL_WAIT_MS = 120_000;
+
 /** Open approvals of calls one run may have at once; a run that wants more asks in words. */
 export const MAX_OPEN_CALL_APPROVALS_PER_RUN = 3;
 
