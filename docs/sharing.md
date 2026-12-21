@@ -222,11 +222,13 @@ Two things to keep in mind when changing this feature:
   invitations.
 
 - **A signed-in app touches no share** (issue #434, ADR-138). Its token
-  (`app_token`) is refused every route with a path segment naming shares
-  (`shares`, `outgoing-shares`, `inherited-shares`, `share`), reads
-  included, because a share list can carry a public link's address, and it
-  is no page-confined credential: it reaches what its account reaches, held
-  to chat, files and reading by `appTokenMayRequest`.
+  (`app_token`) is refused every share route, each named whole since issue
+  #437 (a page's `shares` and `inherited-shares`, `/api/shares/:id`, a
+  workspace's `shares`, `/api/me/shares`, `/api/me/outgoing-shares`, a
+  public link's `/api/share/…`), reads included, because a share list can
+  carry a public link's address; an id containing the word is no share
+  route. It is no page-confined credential: it reaches what its account
+  reaches, held to chat, files and reading by `appTokenMayRequest`.
 
 - **A grant changes pages, never where they live** (issue #420, ADR-044
   addendum). `DocumentMoveService` refuses a move into another workspace to

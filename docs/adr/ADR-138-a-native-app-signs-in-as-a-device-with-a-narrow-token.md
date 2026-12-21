@@ -103,9 +103,74 @@ must not touch.
   started by a hostile app is what the consent click and the device name are
   for. A verified App Link would close that, and is a client added to the
   list, not a new design.
-- A flaky network that loses a refresh answer costs a new sign-in, by design:
-  the server cannot tell a lost answer from a stolen token.
+- A flaky network that loses a refresh answer costs a new sign-in when the
+  retry comes later than the grace window of the addendum below; inside it,
+  the retry gets a second pair.
 - Spent refresh tokens are kept until their own expiry, so a replay is
-  recognised; a device's expired tokens are swept when it refreshes.
+  recognised; a device's expired tokens are swept when it refreshes, and the
+  rest by `prune-app-sign-ins` (addendum).
 - Widening what an app may do is an edit to `APP_TOKEN_WRITES`, with a test,
   and never a side effect of a new route.
+
+## Addendum (issue #437): hardening after the first review
+
+Five points from the review of #434. None blocked the app; the first met a
+real app in everyday use.
+
+1. **A grace answer for concurrent refreshes.** An app that refreshes twice
+   at the same moment (two calls notice the expired access token together),
+   or sends a refresh again after its answer was lost, used to revoke its own
+   device. The tokens are stored as hashes only, so "the same pair again" is
+   not possible without storing it, and storing secrets is what the design
+   rules out. Instead: within `APP_REFRESH_REUSE_GRACE_SECONDS` (30) of its
+   use, a refresh token presented once more gets a second, different pair,
+   once (`graceIssuedAt`), and only while the chain has not moved on (no
+   token issued from it has been used). The two pairs are siblings
+   (`parentId`); the first refresh token used of them retires the other with
+   its access token (`supersededAt`, `refreshTokenId` on the access token),
+   so the device stays one chain. A retired token presented later, a third
+   presentation in the window, and any reuse outside it revoke the device as
+   before.
+
+   Why this and not a longer window or no rotation: the window is also what
+   a copy of a just-used token gets, one sibling pair, and the sibling rule
+   keeps detection. Whichever side uses its refresh token second finds it
+   retired and revokes the device, so a copy is found out at the latest one
+   access token's lifetime (15 minutes) after it was used, and never forks
+   the device into two living chains. Thirty seconds covers both of the
+   app's cases (milliseconds for a race, a read timeout plus a retry for a
+   lost answer) and nothing beyond them. The app is still told to keep one
+   refresh in flight; the grace answer is a net, not a protocol.
+
+2. **The share routes are named whole.** The refusal for app tokens matched
+   a word anywhere in the path, so an id containing it was refused too. The
+   list now names each share route with anchored patterns, like the other
+   entries. A new share route is not caught by a pattern any more; the
+   integration test lists every route of the running application whose path
+   names shares and fails for one that is not refused, so adding one is a
+   decision in the same change.
+
+3. **A code exchanged twice at the same moment is caught.** The second
+   exchange used to read the code before the first had attached its device,
+   so it found nothing to end. Each exchange now holds the code's row
+   (`SELECT … FOR UPDATE`) for its whole transaction, and each refresh holds
+   its device's row; requests that arrive together are decided one after
+   the other in the database, never by a check before the write.
+
+4. **Clean-up is a maintenance task.** `prune-app-sign-ins`, daily: it ends a
+   live device whose refresh tokens have all run out (reason `expired`,
+   without a notice, since none of its access tokens can still be valid),
+   deletes expired access and refresh tokens, codes a day after they expired
+   (until then a replayed code still ends its device), and revoked devices 90
+   days after their revocation. Batches of 500, counts only in the log.
+
+5. **The App Link is prepared, not built.** A verified Android App Link needs
+   the SHA-256 fingerprint of the release signing certificate, and the app
+   repository has no release yet, so there is none. Nothing was built halfway
+   and no fingerprint was assumed: `docs/app-sign-in.md` ("App Link") names
+   what is missing and the steps once it exists: the fingerprint beside the
+   client in `APP_OAUTH_CLIENTS`, `/.well-known/assetlinks.json` built from
+   that list, a second redirect `https://<deployment>/…` derived from
+   `APP_URL` and compared whole, the app's verified intent filter, and the
+   custom scheme kept for the debug build. Until then the consequence above
+   about a claimed scheme holds unchanged.

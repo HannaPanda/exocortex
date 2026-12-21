@@ -440,10 +440,15 @@ the MCP one and sharing nothing with it (ADR-138, `docs/app-sign-in.md`).
 - **Fixed public clients, PKCE required.** `APP_OAUTH_CLIENTS` in code, no
   secret, no dynamic registration, `S256` only, redirect URIs compared whole.
 - **A device is the token family.** Access tokens live 15 minutes, refresh
-  tokens 30 days and work once. A spent refresh token presented again, two
-  refreshes racing with one token, or a code exchanged twice revokes every
-  token of that device. A code is spent by its first attempt, so a wrong
-  verifier gets no second guess.
+  tokens 30 days and work once. A spent refresh token presented again or a
+  code exchanged twice revokes every token of that device, also when the two
+  requests arrive at the same moment: each grant holds the code's or the
+  device's row while it decides (issue #437). One exception for the app's own
+  races and retries: within 30 seconds of its use a refresh token gets one
+  sibling pair, and the first sibling used retires the other, so a copy still
+  ends the device and never forks it. A code is spent by its first attempt,
+  so a wrong verifier gets no second guess. `prune-app-sign-ins` ends devices
+  that can no longer refresh and deletes what expired.
 - **Only hashes are stored** (`hashAppSecret`, domain-separated, prefix
   included). The token endpoint answers with `Cache-Control: no-store` and
   is rate-limited per address.

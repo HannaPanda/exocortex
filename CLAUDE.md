@@ -1564,6 +1564,11 @@ describes each of them.
   A sign-in is an `app_device` row and the token family: opaque `exoa_`
   access tokens (15 min) looked up per request, `exor_` refresh tokens (30
   days) that work once; a reused refresh token or code revokes the device.
+  Addendum (#437): within 30 s of its use a refresh token gets one sibling
+  pair, the first sibling used retires the other, so the device stays one
+  chain; a code's or device's row is locked while a grant decides, so
+  requests arriving together are decided in order; `prune-app-sign-ins`
+  cleans up; the App Link waits for the release certificate's fingerprint.
   Hashes only (`hashAppSecret`). `SessionGuard` names it `app_token` and
   `TokenScopeGuard` holds it to `appTokenMayRequest` (from `requestClassFor`):
   never admin, reads outside the credential and account routes, writes only

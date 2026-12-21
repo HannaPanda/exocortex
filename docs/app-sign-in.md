@@ -17,13 +17,13 @@ API and by the app's token endpoint.
 
 ## The client
 
-| Field         | Value                                                                                                                      |
-| ------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| `client_id`   | `exocortex-android`                                                                                                        |
-| client secret | none: a public client, PKCE with `S256` is required                                                                        |
-| redirect URIs | `io.github.hannapanda.exocortex:/oauth2redirect` (release), `io.github.hannapanda.exocortex.debug:/oauth2redirect` (debug) |
-| scope         | `app` (the only one; leaving `scope` out means `app`)                                                                      |
-| registration  | in code, `APP_OAUTH_CLIENTS` in `packages/auth/src/app-oauth.ts`; no dynamic registration                                  |
+| Field         | Value                                                                                                                                                                                   |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `client_id`   | `exocortex-android`                                                                                                                                                                     |
+| client secret | none: a public client, PKCE with `S256` is required                                                                                                                                     |
+| redirect URIs | `io.github.hannapanda.exocortex:/oauth2redirect` (release), `io.github.hannapanda.exocortex.debug:/oauth2redirect` (debug); a verified App Link is not set up yet, see "App Link" below |
+| scope         | `app` (the only one; leaving `scope` out means `app`)                                                                                                                                   |
+| registration  | in code, `APP_OAUTH_CLIENTS` in `packages/auth/src/app-oauth.ts`; no dynamic registration                                                                                               |
 
 A redirect URI is compared whole: no prefix, no added path, no query. A new
 client or a new redirect is a change to that list, reviewed like any other.
@@ -108,13 +108,27 @@ client or a new redirect is a change to that list, reviewed like any other.
 A device that is used at least once a month stays signed in. One that is not
 has to sign in again.
 
-**A refresh token works once.** Presented a second time, it is taken for a
-copy in somebody else's hands, and the whole device is revoked: every access
-and refresh token of that sign-in, including the newest. The same happens when
-two refreshes with the same token race each other, and when a code is
-exchanged a second time. So the app keeps exactly one refresh in flight and
-stores the new refresh token before it uses the new access token. After
-`invalid_grant` on a refresh, the only way on is a new sign-in.
+**A refresh token works once, with one grace answer.** Presented a second
+time, it is taken for a copy in somebody else's hands, and the whole device is
+revoked: every access and refresh token of that sign-in, including the
+newest. There is one exception (issue #437): within **30 seconds** of its use
+(`APP_REFRESH_REUSE_GRACE_SECONDS`), the same refresh token presented once
+more gets a second, different pair instead. That covers the app's own two
+cases: two requests that notice the expired access token together and both
+refresh, and a refresh whose answer was lost and is sent again.
+
+The two pairs stay one chain. Whichever of the two refresh tokens the app uses
+first retires the other, together with its access token: that access token is
+answered `401 api_token_invalid` from then on, and its refresh token presented
+later revokes the device. A third presentation inside the window, a
+presentation after the window, and one after the newer token was already used
+all revoke the device as before. A code exchanged a second time revokes the
+device too, also when both exchanges arrive at the same moment.
+
+So the app still keeps exactly one refresh in flight (the grace answer is a
+safety net, not a way of working), stores the pair of the answer it goes on
+with whole, refresh token first, and only then uses the new access token.
+After `invalid_grant` on a refresh, the only way on is a new sign-in.
 
 ## Errors
 
@@ -153,9 +167,12 @@ from the same request class every other token is judged by
   export, the transcription consent, push devices and messages to oneself,
   every route that mints a further credential (upload and download tickets,
   a signed storage address, `?direct=1` on a file download, a collaboration
-  ticket), and every share route, reads included (`/shares`,
-  `/outgoing-shares`, `/inherited-shares`): a share list can carry a public
-  link's address.
+  ticket), and every share route, reads included: a page's `shares` and
+  `inherited-shares`, `/api/shares/:id`, a workspace's `shares`,
+  `/api/me/shares`, `/api/me/outgoing-shares` and a public link's
+  `/api/share/…`. A share list can carry a public link's address. Each is
+  named whole (issue #437), so an id that contains the word "share" is no
+  share route.
 
 **A message from the app starts a run that only proposes.** The app may not
 change pages, so the run of the built-in AI its message starts may not
@@ -183,6 +200,9 @@ browser or an `admin` token; never an app).
 A revocation, from the settings, from the app's sign-out, from a replayed
 token, from an expired refresh token, or because the account was locked or
 switched off, marks the device and deletes all its tokens in one transaction.
+A device whose refresh tokens have all run out is ended the same way by the
+nightly `prune-app-sign-ins` (reason `expired`), so it leaves the list even
+if the app never comes back.
 The next request with any of them is refused. The revocation is also
 published on the revocation channel (ADR-029) with
 `credentialId: "app:<deviceId>"` and the reason `app_device_revoked`; a
@@ -191,6 +211,68 @@ person's browser tabs are untouched.
 
 Only hashes are stored: `hashAppSecret` in `packages/auth/src/app-oauth.ts`,
 SHA-256 over a domain-separated value that includes the prefix.
+
+**Clean-up** (issue #437): `prune-app-sign-ins` runs daily at 04:42. Besides
+ending devices that can no longer refresh, it deletes expired access and
+refresh tokens, codes one day after they expired (until then a second
+exchange still ends the device it made), and revoked devices 90 days after
+their revocation. It works in batches and logs counts only.
+
+## App Link (not set up yet)
+
+Today the browser returns to the app through a private-use URI scheme. Any app
+on the same phone can claim that scheme; PKCE makes a caught code worthless,
+and the consent click names the device, but a verified Android App Link binds
+the return to the real app. It is not set up, because one thing is missing:
+
+**Missing: the SHA-256 fingerprint of the release signing certificate.** The
+app repository (`HannaPanda/exocortex-android`) has no release yet. Its
+release workflow writes `signing-certificate.txt` onto every release page
+(`apksigner verify --print-certs`, line "certificate SHA-256 digest");
+`docs/release.md` there describes creating the release key once. No
+fingerprint may be guessed or taken from a debug build: the debug key differs
+per machine.
+
+Once the fingerprint exists, the set-up is:
+
+1. **The fingerprint into the code**, beside the client in
+   `APP_OAUTH_CLIENTS` (`packages/auth/src/app-oauth.ts`), as colon-separated
+   upper-case hex (`AB:CD:…`, 32 bytes). It is public, not a secret.
+2. **`/.well-known/assetlinks.json`** on the deployment's host, answered with
+   `200`, `Content-Type: application/json`, over HTTPS, without a redirect:
+
+   ```json
+   [
+     {
+       "relation": ["delegate_permission/common.handle_all_urls"],
+       "target": {
+         "namespace": "android_app",
+         "package_name": "io.github.hannapanda.exocortex",
+         "sha256_cert_fingerprints": ["AB:CD:…"]
+       }
+     }
+   ]
+   ```
+
+   Built from `APP_OAUTH_CLIENTS` by the API and reached through an nginx
+   location like the OAuth discovery documents (`deploy/nginx/`), so the file
+   and the client list cannot disagree.
+
+3. **A second redirect URI** for the release client, `https://<deployment>`
+   plus a fixed path (for example `/app-verbinden/zurueck`), derived from
+   `APP_URL` rather than written into the list, because every deployment has
+   its own host. It is compared whole like the others. The web answers that
+   path with a short page ("Zurück zur App"), for a phone where the link was
+   not verified; the page reads nothing from the query, and the code in it is
+   worthless without the app's verifier.
+4. **In the app:** an intent filter with `android:autoVerify="true"` for
+   `https`, the host and that path on the activity that takes the redirect,
+   and the HTTPS redirect in the authorization request when the link is
+   verified (`adb shell pm get-app-links io.github.hannapanda.exocortex`).
+5. **The custom scheme stays** for the debug build
+   (`io.github.hannapanda.exocortex.debug:/oauth2redirect`) and for a
+   deployment whose host the app does not list. The release scheme can be
+   removed once every release in use takes the App Link.
 
 ## Realtime: a run's event stream
 
@@ -276,7 +358,15 @@ run.
 - `apps/api/src/app-auth/app-auth.integration.test.ts`: sign-in, a wrong
   verifier, a wrong redirect, refresh, rotation, reuse, revocation with the
   published notice, the refused routes, and the MCP connectors' flow left as
-  it was.
+  it was. Since issue #437 also, sent truly in parallel: two refreshes of one
+  token (two pairs, one chain), three (the device ends), and codes exchanged
+  twice at once (the device ends); reuse after the window; and every route
+  of the running application whose path names shares, listed and refused,
+  while an id containing the word changes no route's answer.
+- `apps/worker/src/processors/maintenance-tasks/app-sign-ins.integration.test.ts`:
+  the clean-up ends a device that can no longer refresh, deletes what expired
+  and old revoked devices, keeps what a live device needs, and logs counts
+  only.
 - `apps/api/src/realtime/realtime.gateway.test.ts`: a credential's revocation
   ends only connections opened with it.
 - `apps/api/src/ai/run-stream/run-event-streams.integration.test.ts`: the
