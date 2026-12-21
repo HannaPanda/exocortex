@@ -567,5 +567,53 @@
     "cancel": "Anuluj",
     "submit": "Usuń konto",
     "submitting": "Blokowanie…"
+  },
+  "foreignContent": {
+    "title": "Treści oznaczone jako obce",
+    "explain": "Jeśli AI przeczytała w danym przebiegu tekst z zewnątrz, nie może już potem niczego zmieniać. Dzięki temu obcy dokument nie może wydawać jej poleceń. Tutaj widzisz, które zapisane treści są tak traktowane w twoim przypadku i dlaczego: pliki, terminy z połączonych kalendarzy oraz wartości wpisane przez AI do kolumny na podstawie takiego tekstu.",
+    "scope": "Oznaczenie „Bezpieczne” obowiązuje tylko dla ciebie, tylko w twoich własnych przyszłych przebiegach i tylko dla dokładnie tej treści. Jeśli ulegnie ona zmianie, znów będzie uznawana za obcą. Czat zawierający już obcą treść pozostaje zablokowany; w takim wypadku uruchom nowy czat. Strony internetowe i odpowiedzi zewnętrznych narzędzi nie są tu widoczne – ich nie da się oznaczyć jako bezpieczne.",
+    "listTitle": "Wpisy",
+    "searchLabel": "Szukaj",
+    "searchPlaceholder": "Nazwa, strona lub kolumna",
+    "kindFilter": "Rodzaj",
+    "stateFilter": "Oznaczenie",
+    "kinds": {
+      "all": "Wszystkie",
+      "file": "Pliki",
+      "appointment": "Terminy",
+      "ai_cell": "Wartości AI"
+    },
+    "states": {
+      "all": "Wszystkie",
+      "marked": "Oznaczone",
+      "unmarked": "Nieoznaczone"
+    },
+    "loading": "Ładowanie obcych treści…",
+    "emptyTitle": "Nic nie znaleziono",
+    "emptyDescription": "Dla tego wyboru nie ma treści, które byłyby uznawane u ciebie za obce.",
+    "more": "Wczytaj więcej",
+    "untitled": "Bez tytułu",
+    "where": "W {workspace}:",
+    "placeWithColumn": "{place}, kolumna {column}",
+    "reasons": {
+      "not_own": "Ktoś inny przesłał ten plik lub poprawił jego tekst.",
+      "fetched": "Plik został pobrany z sieci.",
+      "unscreened": "Plik nie został jeszcze sprawdzony pod kątem instrukcji dla AI.",
+      "flagged": "Plik wzbudził podejrzenia podczas sprawdzania: prawdopodobnie zawiera instrukcje dla AI.",
+      "screen_failed": "Sprawdzenie pod kątem instrukcji dla AI nie było możliwe.",
+      "calendar": "Termin pochodzi z połączonego kalendarza. Tytuł, miejsce i opis tworzy osoba, która go dodała.",
+      "ai_fill": "AI wpisała tę wartość na podstawie obcej treści."
+    },
+    "screening": {
+      "clean": "Sprawdzanie: bez uwag.",
+      "flagged": "Sprawdzanie: podejrzane.",
+      "failed": "Sprawdzanie: niemożliwe.",
+      "none": "Sprawdzanie: jeszcze się nie odbyło."
+    },
+    "markedSafe": "Bezpieczne",
+    "markedAt": "Oznaczono przez ciebie jako bezpieczne dnia {date}.",
+    "markLapsed": "Twoje oznaczenie już nie obowiązuje: treść zmieniła się od tego czasu.",
+    "markSafe": "Bezpieczne",
+    "revoke": "Cofnij"
   }
 }

@@ -229,7 +229,8 @@ export const chatReadTool: AnyToolDefinition = defineTool({
  * and the descriptions of the pictures sent with a message. A chat and its
  * files are the reader's own (ADR-095), so a picture whose screening came
  * back clean is the reader's own screened upload (ADR-096): fenced, but not
- * closing writing. Read from the API's fields, never from the text.
+ * closing writing; so is one the reader marked as safe (`markedSafe`, issue
+ * #430). Read from the API's fields, never from the text.
  */
 export function transcriptForeignText(messages: readonly AiConversationMessage[]): ForeignText {
   return combineForeignText(
@@ -240,7 +241,7 @@ export function transcriptForeignText(messages: readonly AiConversationMessage[]
       ...message.attachments.map((file): ForeignText =>
         file.description === null
           ? null
-          : { origin: 'attachment', trusted: file.screening === 'clean' },
+          : { origin: 'attachment', trusted: file.screening === 'clean' || file.markedSafe },
       ),
     ]),
   );

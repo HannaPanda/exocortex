@@ -567,5 +567,53 @@
     "cancel": "Cancelar",
     "submit": "Excluir conta",
     "submitting": "Bloqueando …"
+  },
+  "foreignContent": {
+    "title": "Conteúdo marcado como externo",
+    "explain": "Se a IA leu texto externo durante uma execução, ela não pode mais alterar nada depois disso. Assim, um documento externo não consegue dar instruções a ela. Aqui você vê quais conteúdos salvos contam como externos para você e por quê: arquivos, eventos de calendários conectados e valores que a IA escreveu em uma coluna a partir de textos assim.",
+    "scope": "“É seguro” vale apenas para você, apenas para suas próprias execuções futuras e apenas para exatamente este conteúdo. Se ele mudar, volta a contar como externo. Um chat que já contém conteúdo externo continua bloqueado; para isso, inicie um novo chat. Páginas da web e respostas de ferramentas externas não aparecem aqui; elas não podem ser marcadas como seguras.",
+    "listTitle": "Entradas",
+    "searchLabel": "Buscar",
+    "searchPlaceholder": "Nome, página ou coluna",
+    "kindFilter": "Tipo",
+    "stateFilter": "Marcação",
+    "kinds": {
+      "all": "Todos",
+      "file": "Arquivos",
+      "appointment": "Eventos",
+      "ai_cell": "Valores da IA"
+    },
+    "states": {
+      "all": "Todos",
+      "marked": "Marcados",
+      "unmarked": "Não marcados"
+    },
+    "loading": "Carregando conteúdos externos…",
+    "emptyTitle": "Nada encontrado",
+    "emptyDescription": "Para esta seleção, não há conteúdos que sejam considerados externos para você.",
+    "more": "Carregar mais",
+    "untitled": "Sem título",
+    "where": "Em {workspace}:",
+    "placeWithColumn": "{place}, coluna {column}",
+    "reasons": {
+      "not_own": "Outra pessoa enviou o arquivo ou corrigiu o texto dele.",
+      "fetched": "O arquivo foi obtido da web.",
+      "unscreened": "O arquivo ainda não foi verificado quanto a instruções para uma IA.",
+      "flagged": "O arquivo chamou atenção na verificação: parece conter instruções para uma IA.",
+      "screen_failed": "Não foi possível verificar se há instruções para uma IA.",
+      "calendar": "O evento vem de um calendário conectado. Título, local e descrição são definidos por quem o criou.",
+      "ai_fill": "A IA escreveu este valor a partir de conteúdo externo."
+    },
+    "screening": {
+      "clean": "Verificação: sem ocorrências.",
+      "flagged": "Verificação: suspeito.",
+      "failed": "Verificação: não foi possível realizar.",
+      "none": "Verificação: ainda não realizada."
+    },
+    "markedSafe": "É seguro",
+    "markedAt": "Marcado como seguro por você em {date}.",
+    "markLapsed": "Sua marcação não é mais válida: o conteúdo mudou desde então.",
+    "markSafe": "É seguro",
+    "revoke": "Revogar"
   }
 }

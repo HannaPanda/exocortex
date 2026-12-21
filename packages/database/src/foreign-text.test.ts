@@ -14,14 +14,19 @@ describe('aiFilledValueForeignText', () => {
   it('reads a value made from our own text as our own', () => {
     expect(
       aiFilledValueForeignText(
-        { materialOrigin: null, materialTrusted: true, requesterId: READER },
+        { materialOrigin: null, materialTrusted: true, requesterId: READER, markedSafe: false },
         READER,
       ),
     ).toBeNull();
   });
 
   it("trusts a value made from the requester's own screened file, for the requester only", () => {
-    const source = { materialOrigin: 'attachment', materialTrusted: true, requesterId: READER };
+    const source = {
+      materialOrigin: 'attachment',
+      materialTrusted: true,
+      requesterId: READER,
+      markedSafe: false,
+    };
     expect(aiFilledValueForeignText(source, READER)).toEqual({
       origin: 'attachment',
       trusted: true,
@@ -35,13 +40,23 @@ describe('aiFilledValueForeignText', () => {
   it('keeps a value made from foreign material foreign, whoever reads it', () => {
     expect(
       aiFilledValueForeignText(
-        { materialOrigin: 'attachment', materialTrusted: false, requesterId: READER },
+        {
+          materialOrigin: 'attachment',
+          materialTrusted: false,
+          requesterId: READER,
+          markedSafe: false,
+        },
         READER,
       ),
     ).toEqual({ origin: 'attachment', trusted: false });
     expect(
       aiFilledValueForeignText(
-        { materialOrigin: 'calendar', materialTrusted: true, requesterId: READER },
+        {
+          materialOrigin: 'calendar',
+          materialTrusted: true,
+          requesterId: READER,
+          markedSafe: false,
+        },
         READER,
       ),
     ).toEqual({ origin: 'calendar', trusted: false });
@@ -50,10 +65,36 @@ describe('aiFilledValueForeignText', () => {
   it('counts a mark whose cell is gone as a foreign file', () => {
     expect(
       aiFilledValueForeignText(
-        { materialOrigin: undefined, materialTrusted: null, requesterId: null },
+        { materialOrigin: undefined, materialTrusted: null, requesterId: null, markedSafe: false },
         READER,
       ),
     ).toEqual({ origin: 'attachment', trusted: false });
+  });
+
+  it('trusts a value its reader marked as safe, for that reader whatever the material (issue #430)', () => {
+    expect(
+      aiFilledValueForeignText(
+        {
+          materialOrigin: 'calendar',
+          materialTrusted: false,
+          requesterId: OTHER,
+          markedSafe: true,
+        },
+        READER,
+      ),
+    ).toEqual({ origin: 'calendar', trusted: true });
+    expect(
+      aiFilledValueForeignText(
+        { materialOrigin: undefined, materialTrusted: null, requesterId: null, markedSafe: true },
+        READER,
+      ),
+    ).toEqual({ origin: 'attachment', trusted: true });
+    expect(
+      aiFilledValueForeignText(
+        { materialOrigin: null, materialTrusted: true, requesterId: READER, markedSafe: true },
+        READER,
+      ),
+    ).toBeNull();
   });
 });
 

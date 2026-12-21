@@ -514,6 +514,10 @@
         "label": "KI-Chat-Einstellungen",
         "keywords": "ki chat assistent einstellungen scrollen mitlaufen antwortanfang modell modelle auswahlmenü sichtbar ausblenden benachrichtigung benachrichtigen fertig melden sprachnachrichten mikrofon einwilligung"
       },
+      "foreign": {
+        "label": "Fremdinhalte ansehen und als sicher markieren",
+        "keywords": "fremd fremdinhalt fremdinhalte als fremd markiert sicher ist sicher vertrauen vertraut sperre gesperrt schreiben gesperrt ki sperrt prüfung screening datei termin kalender zelle ki-spalte freigeben entsperren markierung zurücknehmen"
+      },
       "providers": {
         "label": "Eigene KI-Verbindung anlegen",
         "keywords": "ki anbieter provider schlüssel key api-key eigener schlüssel byok openrouter synthetic cline abo kontingent quota verbindung reihenfolge ausweichen fallback ersatz testen abschalten löschen datenschutz erlauben freigeben allowlist wer sieht meine daten verbrauch nutzung kosten"

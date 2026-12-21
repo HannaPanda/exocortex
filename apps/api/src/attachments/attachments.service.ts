@@ -31,6 +31,7 @@ import {
   attachmentTextJobOptions,
   DELETED_ATTACHMENT_TEXT,
   type PrismaClient,
+  validFileMarks,
 } from '@exocortex/database';
 import { type Logger } from '@exocortex/logger';
 import { QueueRegistry } from '@exocortex/queue';
@@ -801,6 +802,7 @@ export class AttachmentsService {
         correctedById: updated.correctedText === null ? null : updated.textCorrectedById,
         fetchedFromUrl: updated.fetchedFromUrl,
         screening: null,
+        markedSafe: false, // a correction is new content no mark covers
       }),
       text: updated.correctedText ?? updated.extractedText,
       correction:
@@ -843,7 +845,11 @@ export class AttachmentsService {
     );
 
     const { attachment } = context;
-    const projected = projectAttachmentText(attachmentId, attachment, userId);
+    // The reader's own mark, while the content is unchanged (issue #430).
+    const marked = await validFileMarks(this.prisma, userId, [attachmentId]);
+    const projected = projectAttachmentText(attachmentId, attachment, userId, {
+      markedSafe: marked.has(attachmentId),
+    });
     return { attachment, projected, pageStarts: effectivePageStarts(attachment) };
   }
 }

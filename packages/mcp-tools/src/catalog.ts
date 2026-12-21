@@ -27,6 +27,7 @@ import { ENTITY_TOOLS } from './tools/entities.js';
 import { EVAL_TOOLS } from './tools/evals.js';
 import { FAVORITE_TOOLS } from './tools/favorites.js';
 import { FEATURE_TOOLS } from './tools/features.js';
+import { FOREIGN_CONTENT_TOOLS } from './tools/foreign-content.js';
 import { IMAGE_GENERATION_TOOLS } from './tools/image-generation.js';
 import { INBOX_TOOLS } from './tools/inbox.js';
 import { INVITATION_TOOLS } from './tools/invitations.js';
@@ -137,6 +138,7 @@ const CATALOGUED_TOOLS: readonly AnyToolDefinition[] = [
   ...PREFERENCE_TOOLS,
   ...ACCOUNT_EXPORT_TOOLS,
   ...ACCOUNT_DELETION_TOOLS,
+  ...FOREIGN_CONTENT_TOOLS,
   ...RENDER_TOOLS,
   ...PROJECT_TOOLS,
   ...PROJECT_ARCHIVE_TOOLS,

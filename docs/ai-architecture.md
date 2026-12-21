@@ -1285,6 +1285,33 @@ person's own but stays foreign carries `attachmentTrustNote` outside the fence,
 so the model can say why it stopped. The open page's pictures, described afresh
 per run, have nothing screened and stay foreign.
 
+**A single piece of stored foreign text can be marked as safe by its reader
+(issue #430, ADR-096 addendum).** Settings, Fremdinhalte (`?einstellungen=foreign`)
+lists what is foreign for the person and readable by them now: files that
+are not their own screened upload (chat files included), appointments of
+calendar mirrors, and AI values written from foreign material that are not
+their own trusted material, each with its reason and screening, searchable
+and filtered by kind (`GET /api/me/foreign-content`, `exo_foreign_content`).
+"Ist sicher" (`POST /api/me/foreign-content/marks`) is the person's at the
+browser only; a run, an agent session and every bearer token get
+`foreign_mark_human_only`, and no tool sets one. The mark
+(`ForeignContentMark`) stores a fingerprint of exactly what a run reads
+(`packages/database/src/foreign-marks.ts`): a file's row, object, effective
+text and description; an appointment's title and values; an AI value's row,
+column, batch and value. It is checked where the trust is decided and
+nowhere else: `attachmentTrustFor` takes a required `markedSafe` (answered
+by `validFileMarks`), `rowsForeignText` trusts a mirror's rows only when
+every row shown carries a valid mark (`validAppointmentMarks`) and an AI
+value through `aiFilledValueForeignText`'s required `markedSafe`
+(`validAiCellMarks`). A changed content makes the mark stale without anybody
+deleting it. The marks read are always the run's requester's
+(`createdById`, the service token's user), never the request's. Rollups over
+a mirror, the database read without rows, web pages and external tool
+answers a run fetched, and messages already stored with `untrustedOrigin`
+stay foreign: a mark affects future reads only, so a conversation that
+carries foreign text stays marked (way out: a new conversation), and the
+fresh loop of ADR-141 has nothing a mark could lift.
+
 A refusal is published as `ai.run.tool_call` with status `refused` — its own
 status rather than `failed`, because the two mean opposite things to whoever is
 watching — and the model is handed a German sentence saying why and asking it to

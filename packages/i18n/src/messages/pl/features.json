@@ -2245,5 +2245,16 @@
       "p3": "Możesz zdecydować w przeglądarce lub za pomocą przycisku zatwierdzenia w Telegramie, jeśli ta opcja jest włączona. Wiadomość w Telegramie pokazuje wtedy każdą wartość; jeśli wartości się nie mieszczą, decydujesz w przeglądarce. W aplikacji nie jest to jeszcze możliwe, ponieważ nie wyświetla ona wartości. Wpisane na czacie „Tak” niczego nie wykonuje. Zatwierdzenie jest ważne przez jeden dzień. Zmiany na stronie są nadal proponowane w formie porównania."
     },
     "where": "W czacie pod odpowiedzią AI oraz w sekcji „Czeka na ciebie”."
+  },
+  "fremdinhalte-als-sicher-markieren": {
+    "title": "Znajdowanie i oznaczanie treści zewnętrznych jako bezpieczne",
+    "summary": "W menu Ustawienia, Treści zewnętrzne sprawdzisz, które pliki, wydarzenia z kalendarza i wartości AI są uznawane za zewnętrzne dla twoich uruchomień AI i z tego powodu blokują zapis – wraz z powodem. Znany ci wpis możesz oznaczyć jako „Jest bezpieczny”. Od tej chwili nie będzie już blokować twoich uruchomień.",
+    "details": {
+      "p1": "Lista zawiera tylko elementy, do których masz uprawnienia do odczytu: pliki przesłane przez kogoś innego, pobrane z sieci lub takie, których analiza pod kątem instrukcji dla AI wzbudziła wątpliwości, a także wydarzenia z połączonych kalendarzy i wartości zapisane w kolumnie przez AI na podstawie takiego tekstu. Możesz wyszukiwać po nazwie, stronie lub kolumnie oraz filtrować według typu.",
+      "p2": "Oznaczenie „Jest bezpieczny” dotyczy pojedynczego wpisu, wyłącznie dla ciebie i tylko dla dokładnie tej treści, którą widzisz. Gdy pojawi się nowa wersja (ponownie odczytany tekst, poprawka, zmieniony termin, nowa wartość), wpis znów będzie uznawany za zewnętrzny. Celowo nie można oznaczyć całego kalendarza ani folderu naraz, ponieważ zaproszenia mogą zawierać tekst od nieznanych osób.",
+      "p3": "Oznaczenia możesz dokonać wyłącznie samodzielnie w przeglądarce. Nie może tego zrobić uruchomienie AI, agent ani token. Oznaczenie możesz cofnąć w każdej chwili. Działa ono na przyszłe uruchomienia; czat, który już zawiera treść zewnętrzną, pozostaje zablokowany – w takiej sytuacji pomoże rozpoczęcie nowego czatu. Stron internetowych ani odpowiedzi z zewnętrznych narzędzi nie można oznaczać jako bezpieczne.",
+      "p4": "Agenci odczytują listę za pomocą exo_foreign_content i cofają oznaczenie za pomocą exo_foreign_mark_revoke."
+    },
+    "where": "Ustawienia, Treści zewnętrzne."
   }
 }

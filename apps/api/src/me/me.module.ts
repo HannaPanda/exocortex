@@ -18,6 +18,8 @@ import { ConnectionsController } from './connections.controller';
 import { ConnectionsService } from './connections.service';
 import { FavoritesController } from './favorites.controller';
 import { FavoritesService } from './favorites.service';
+import { ForeignContentController } from './foreign-content.controller';
+import { ForeignContentService } from './foreign-content.service';
 import { MemberMessagesController } from './member-messages.controller';
 import { MemberMessagesService } from './member-messages.service';
 import { NotificationPreferencesController } from './notification-preferences.controller';
@@ -40,6 +42,7 @@ import { SelfNoticeService } from './self-notice.service';
     CalendarAccountsController,
     ConnectionsController,
     FavoritesController,
+    ForeignContentController,
     MemberMessagesController,
     NotificationPreferencesController,
     PreferencesController,
@@ -62,6 +65,7 @@ import { SelfNoticeService } from './self-notice.service';
     },
     ConnectionsService,
     FavoritesService,
+    ForeignContentService,
     MemberMessagesService,
     NotificationPreferencesService,
     PreferencesService,

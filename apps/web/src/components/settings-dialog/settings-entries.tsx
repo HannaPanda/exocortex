@@ -15,6 +15,7 @@ import { ChatSettings } from '@/components/settings/chat-settings';
 import { ConnectionSettings } from '@/components/settings/connection-settings';
 import { DataExportSettings } from '@/components/settings/data-export-settings';
 import { EditorSettings } from '@/components/settings/editor-settings';
+import { ForeignContentSettings } from '@/components/settings/foreign-content-settings';
 import { LanguageSettings } from '@/components/settings/language-settings';
 import { NotificationSettings } from '@/components/settings/notification-settings';
 import { TelegramSettings } from '@/components/settings/telegram-settings';
@@ -60,6 +61,7 @@ const RENDER: Record<SettingsSectionId, (workspace: WorkspaceDetail | null) => R
   editor: () => <EditorSettings />,
   appearance: () => <AppearanceSettings />,
   chat: () => <ChatSettings />,
+  foreign: () => <ForeignContentSettings />,
   providers: () => <AiProviderSettings />,
   notifications: () => <NotificationSettings />,
   calendars: () => <CalendarSettings />,

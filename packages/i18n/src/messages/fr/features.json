@@ -2245,5 +2245,16 @@
       "p3": "Tu peux prendre ta décision dans le navigateur ou à l’aide d’un bouton d’approbation dans Telegram, si tu l’as activé. Le message Telegram affiche alors chaque valeur ; si les valeurs ne rentrent pas entièrement, tu décides dans le navigateur. Ce n’est pas encore possible dans l’application, car elle n’affiche pas les valeurs. Taper « Oui » dans le chat n’exécute rien. Une approbation reste valable un jour. Les modifications de page continuent d’arriver sous forme de proposition avec comparaison."
     },
     "where": "Dans le chat sous la réponse de l’IA et sous « En attente de ta réponse »."
+  },
+  "fremdinhalte-als-sicher-markieren": {
+    "title": "Trouver des contenus externes et les marquer comme sûrs",
+    "summary": "Sous Paramètres, Contenus externes, tu vois quels fichiers, événements de calendrier et valeurs d’IA sont considérés comme externes pour tes exécutions d’IA et bloquent donc l’écriture, avec à chaque fois la raison. Tu peux marquer une entrée que tu connais avec « Est sûr ». Ensuite, elle ne bloque plus tes propres exécutions.",
+    "details": {
+      "p1": "La liste n’affiche que ce que tu as le droit de lire : les fichiers téléversés par quelqu’un d’autre, récupérés sur le Web ou dont la vérification des instructions destinées à une IA n’était pas anodine, les événements de calendriers connectés et les valeurs que l’IA a écrites dans une colonne à partir d’un tel texte. Tu peux chercher par nom, page ou colonne et filtrer par type.",
+      "p2": "« Est sûr » s’applique à une seule entrée, uniquement pour toi et seulement pour le contenu exact que tu as vu. Si une nouvelle version arrive (texte relu, correction, événement modifié, nouvelle valeur), l’entrée est à nouveau considérée comme externe. Il n’est volontairement pas possible de marquer tout un calendrier ou dossier d’un coup, car les invitations contiennent du texte provenant de tiers.",
+      "p3": "Tu ne peux effectuer le marquage que toi-même dans le navigateur. Une exécution d’IA, un agent ou un jeton ne peut pas le faire. Tu peux le révoquer à tout moment. Le marquage s’applique aux futures exécutions ; un chat qui contient déjà du contenu externe reste bloqué, il faut alors démarrer un nouveau chat. Les pages web et les réponses d’outils externes ne peuvent pas être marquées.",
+      "p4": "Les agents lisent la liste avec exo_foreign_content et révoquent un marquage avec exo_foreign_mark_revoke."
+    },
+    "where": "Paramètres, Contenus externes."
   }
 }

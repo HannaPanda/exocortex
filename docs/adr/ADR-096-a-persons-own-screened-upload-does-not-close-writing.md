@@ -93,3 +93,80 @@ trusted own file records `ownScreenedSource` instead of an untrusted origin.
   prose is what an injected paragraph can steer. A probability is not.
 - **Trust per workspace instead of per uploader.** A member's upload is not
   the reader's intent, and ADR-023 lets a workspace only tighten.
+
+## Addendum 2026-12-21: a reader marks one piece of stored foreign text as safe (issue #430)
+
+The person could not see which of their stored content closes writing, nor
+say "I know this one". A harmless file somebody else uploaded, a screening
+that failed, an appointment from a calendar: each locked run after run, and
+nothing lifted it short of `allow` for the whole workspace.
+
+**What is listed, and what can be marked.** Three kinds of stored foreign
+text, the ones that have a stable identity and a content a person can look
+at before deciding:
+
+- a file (an attachment on a page or a chat message): its text as a run reads
+  it (`correctedText ?? extractedText`), its picture description, and its
+  stored object, so a model that sees gets the same bytes the mark covers;
+- an appointment, one row of a calendar mirror (ADR-109): its title and every
+  value;
+- an AI value (ADR-099) written from foreign material: its row, column, batch
+  and value.
+
+Never markable: a web page or an external MCP server's answer a run fetched
+(it is gone with the run and stored nowhere a person could inspect it first),
+a chat message stored with `untrustedOrigin` (it stays what it was stored as),
+a work item's `foreignOrigins`, a calendar or a database as a whole, and a
+rollup over a mirror (a rollup does not say which row it read). Invitations
+carry text from strangers, so there is no "trust this calendar".
+
+**Decision.**
+
+1. **The list is computed for the reader at read time.** `GET
+/api/me/foreign-content` (`exo_foreign_content` on both surfaces) lists
+   what is foreign for the person by the predicates of ADR-096 and issue
+   #425, in workspaces they are a member of now and their own chats, with the
+   reason, the screening, workspace and place, searchable, filtered by kind
+   and by mark, paged. A page only shared with them is not listed.
+2. **A mark is the person's, at the browser.** `POST
+/api/me/foreign-content/marks` accepts a cookie session of a human only;
+   a run, an agent session, an `exo_` token and an app token get
+   `foreign_mark_human_only`. No tool sets a mark; withdrawing one only
+   tightens and is a tool (`exo_foreign_mark_revoke`).
+3. **A mark is bound to the content.** `ForeignContentMark` stores a SHA-256
+   fingerprint of exactly what a run reads (`packages/database/src/foreign-marks.ts`),
+   computed by the server; the request names the fingerprint the list
+   showed, and a content that changed since is refused (`foreign_mark_stale`).
+   A new extraction, a correction, a new description, a new version of the
+   appointment or a new value makes the mark stop counting, without anybody
+   deleting it; the list then shows it as lapsed.
+4. **It is checked where the trust is decided, and only there.**
+   `attachmentTrustFor` takes a required `markedSafe` and answers
+   `marked_safe`; `aiFilledValueForeignText` takes a required `markedSafe`;
+   `rowsForeignText` trusts a mirror's rows only when every row the answer
+   shows carries a valid mark. Every caller asks `validFileMarks`,
+   `validAppointmentMarks` or `validAiCellMarks` for the reader: the API for
+   the caller (for a run, the service token's user, the run's
+   `createdById`), the worker for the run's requester. No second path
+   decides trust beside these.
+5. **For one reader.** A mark trusts the content for the person who set it,
+   in their own runs. Another member reads it as foreign as before.
+6. **The fence stays, the lock goes**, exactly as for an own screened file:
+   a marked file's text is still fenced as attachment content.
+
+**Consequences.**
+
+- A marked entry creates no foreign mark for that person's runs, so neither
+  the refusal of #428 nor the approval of a call (ADR-141) arises from it.
+- A mark acts on future reads only. A message already stored with
+  `untrustedOrigin`, including the system message with the result of an
+  approved call, stays as it is, and a conversation that carries foreign
+  text stays marked; the way out is a new conversation. The fresh loop of
+  ADR-141 has read nothing, so a mark has nothing to lift there.
+- A recurring appointment's row moves to its next occurrence with a new
+  date, which is a new version: its mark lapses then.
+- A rollup over a marked appointment, and the mirror read without rows, stay
+  foreign.
+- The screening still runs and is still shown; a mark overrides `flagged`
+  for its person deliberately, because the list shows the finding before
+  the button.

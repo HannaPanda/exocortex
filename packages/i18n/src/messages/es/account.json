@@ -567,5 +567,53 @@
     "cancel": "Cancelar",
     "submit": "Eliminar cuenta",
     "submitting": "Bloqueando…"
+  },
+  "foreignContent": {
+    "title": "Contenido marcado como externo",
+    "explain": "Si la IA ha leído texto del exterior durante una ejecución, ya no podrá modificar nada después. Así se evita que un documento externo le dé instrucciones. Aquí puedes ver qué contenidos guardados se consideran externos para ti y por qué: archivos, eventos de calendarios conectados y valores que la IA ha escrito en una columna a partir de dicho texto.",
+    "scope": "«Es seguro» solo se aplica a ti, solo a tus propias ejecuciones futuras y solo a este contenido exacto. Si cambia, volverá a considerarse externo. Un chat que ya contenga contenido externo permanecerá bloqueado; para eso, inicia un nuevo chat. Las páginas web y las respuestas de herramientas externas no aparecen aquí, ya que no se pueden marcar como seguras.",
+    "listTitle": "Entradas",
+    "searchLabel": "Buscar",
+    "searchPlaceholder": "Nombre, página o columna",
+    "kindFilter": "Tipo",
+    "stateFilter": "Marcado",
+    "kinds": {
+      "all": "Todo",
+      "file": "Archivos",
+      "appointment": "Eventos",
+      "ai_cell": "Valores de IA"
+    },
+    "states": {
+      "all": "Todo",
+      "marked": "Marcado",
+      "unmarked": "Sin marcar"
+    },
+    "loading": "Cargando contenido externo…",
+    "emptyTitle": "No se ha encontrado nada",
+    "emptyDescription": "No hay contenidos que se consideren externos para ti con esta selección.",
+    "more": "Cargar más",
+    "untitled": "Sin título",
+    "where": "En {workspace}:",
+    "placeWithColumn": "{place}, columna {column}",
+    "reasons": {
+      "not_own": "Otra persona ha subido el archivo o ha corregido su texto.",
+      "fetched": "El archivo se descargó de la web.",
+      "unscreened": "El archivo aún no se ha analizado en busca de instrucciones para una IA.",
+      "flagged": "El archivo llamó la atención durante el análisis: parece contener instrucciones para una IA.",
+      "screen_failed": "No ha sido posible realizar el análisis en busca de instrucciones para una IA.",
+      "calendar": "El evento proviene de un calendario conectado. El título, la ubicación y la descripción los escribe quien lo creó.",
+      "ai_fill": "La IA ha escrito este valor a partir de contenido externo."
+    },
+    "screening": {
+      "clean": "Análisis: sin anomalías.",
+      "flagged": "Análisis: con anomalías.",
+      "failed": "Análisis: no disponible.",
+      "none": "Análisis: aún no realizado."
+    },
+    "markedSafe": "Es seguro",
+    "markedAt": "Marcado por ti como seguro el {date}.",
+    "markLapsed": "Tu marca ya no es válida: el contenido ha cambiado desde entonces.",
+    "markSafe": "Es seguro",
+    "revoke": "Revocar"
   }
 }

@@ -2245,5 +2245,16 @@
       "p3": "Você pode decidir no navegador ou com um botão de aprovação no Telegram, caso o tenha ativado. A mensagem do Telegram mostra cada valor; se os valores não couberem por inteiro, você decide no navegador. No aplicativo ainda não é possível, pois ele não mostra os valores. Digitar „Sim“ no chat não executa nada. Uma aprovação é válida por um dia. Alterações na página continuam funcionando como sugestão com comparação."
     },
     "where": "No chat sob a resposta da IA e em „Aguardando você“."
+  },
+  "fremdinhalte-als-sicher-markieren": {
+    "title": "Encontrar conteúdo externo e marcar como seguro",
+    "summary": "Em Configurações, Conteúdo externo, você vê quais arquivos, eventos da agenda e valores de IA são considerados externos para suas execuções de IA e, portanto, bloqueiam a escrita, cada um com o motivo. Se você conhece uma entrada, marque-a como “É seguro”. Depois disso, ela não bloqueará mais suas próprias execuções.",
+    "details": {
+      "p1": "A lista mostra apenas o que você tem permissão para ler: arquivos enviados por outra pessoa, obtidos da web ou cuja verificação de instruções para IA não passou sem alertas, eventos de agendas conectadas e valores que a IA escreveu em uma coluna a partir desse tipo de texto. Você pode pesquisar por nome, página ou coluna e filtrar por tipo.",
+      "p2": "“É seguro” se aplica a uma única entrada, apenas para você e exatamente para o conteúdo que você viu. Se surgir uma nova versão (texto lido novamente, uma correção, um evento alterado, um novo valor), a entrada volta a ser considerada externa. Marcar uma agenda inteira ou pasta de uma só vez não é permitido de propósito, pois convites contêm texto de terceiros.",
+      "p3": "Apenas você pode fazer essa marcação no navegador. Uma execução de IA, um agente ou um token não podem fazer isso. Você pode revogar a qualquer momento. A marcação afeta execuções futuras; um chat que já contenha conteúdo externo continua bloqueado e, nesse caso, basta abrir um novo chat. Páginas da web e respostas de ferramentas externas não podem ser marcadas.",
+      "p4": "Os agentes leem a lista com exo_foreign_content e revogam uma marcação com exo_foreign_mark_revoke."
+    },
+    "where": "Configurações, Conteúdo externo."
   }
 }

@@ -26,6 +26,10 @@
         "label": "AI-chat",
         "intro": "Hoe de AI-chat zich voor jou gedraagt. Deze keuze geldt voor je account, dus op elk apparaat waarop je bent ingelogd."
       },
+      "foreign": {
+        "label": "Externe inhoud",
+        "intro": "Wat voor je AI-runs als extern geldt en daarom schrijftoegang blokkeert. Afzonderlijke items die je kent, markeer je hier als veilig. Dit geldt alleen voor jou."
+      },
       "providers": {
         "label": "AI-providers",
         "intro": "Je eigen AI-sleutels voor OpenRouter, Synthetic of Cline. Je chats met modellen van deze providers lopen dan via jouw sleutel en jouw tegoed, en niemand anders kan die gebruiken."

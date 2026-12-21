@@ -105,6 +105,11 @@ const EXEMPT = [
       "Switches the approval buttons in the person's linked Telegram chat on or off (issue #211, ADR-137). The service refuses every bearer token (`channel_approval_buttons_browser_only`), an agent's and a run's alike: a button that answers approvals in the person's name is a door no credential opens on their behalf, the reasoning of the voice consent (ADR-136). Reading the switch is `exo_telegram_status` on both surfaces (`link.approvalButtons`).",
   },
   {
+    route: 'POST /api/me/foreign-content/marks',
+    reason:
+      "Marks one stored foreign text (a file, an appointment, an AI value) as safe for the person's own runs (issue #430, ADR-096 addendum). The service refuses every bearer credential and every run (`foreign_mark_human_only`): the lock it lifts exists so that a document a run has read cannot make the run write, and a tool that lifted it could be asked by that very document, or by whoever holds a token. Reading the list is `exo_foreign_content` on both surfaces, and withdrawing a mark, which only tightens, is `exo_foreign_mark_revoke`.",
+  },
+  {
     route: 'POST /api/attachments/upload/*',
     reason:
       "Redeems an upload ticket (ADR-064). The agent's script calls it with the file, not the agent: the whole point is that the bytes never pass through a tool call. Minting and reading the ticket are tools (`exo_attachment_upload_ticket`, `exo_attachment_upload_ticket_get`), so the loop is complete on the agent's side.",

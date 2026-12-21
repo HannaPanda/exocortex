@@ -2245,5 +2245,16 @@
       "p3": "Puoi decidere nel browser o con un pulsante di approvazione in Telegram, se lo hai attivato. Il messaggio Telegram mostra quindi ogni valore; se i valori non rientrano del tutto, decidi nel browser. Nell’app non è ancora possibile, perché non mostra i valori. Un «Sì» digitato nella chat non esegue nulla. Un’approvazione è valida per un giorno. Le modifiche alla pagina continuano come proposta con confronto."
     },
     "where": "Nella chat sotto la risposta dell’IA e sotto „In attesa di te“."
+  },
+  "fremdinhalte-als-sicher-markieren": {
+    "title": "Trovare contenuti esterni e contrassegnarli come sicuri",
+    "summary": "In Impostazioni, Contenuti esterni vedi quali file, eventi del calendario e valori dell’IA sono considerati esterni per le tue esecuzioni dell’IA e quindi bloccano la scrittura, ciascuno con il relativo motivo. Se conosci una voce, puoi contrassegnarla con „È sicuro“. Dopodiché non bloccherà più le tue esecuzioni.",
+    "details": {
+      "p1": "L’elenco mostra solo ciò che hai il permesso di leggere: file caricati da altri, recuperati dal Web o il cui controllo per istruzioni all’IA non è risultato del tutto neutro, eventi da calendari collegati e valori che l’IA ha inserito in una colonna a partire da tali testi. Puoi cercare per nome, pagina o colonna e filtrare per tipologia.",
+      "p2": "„È sicuro“ vale per una singola voce, solo per te e solo per l’esatto contenuto che hai visualizzato. Se arriva una nuova versione (testo riletto, una correzione, un evento modificato, un nuovo valore), la voce torna a essere considerata esterna. Non è possibile approvare un intero calendario o un’intera cartella in blocco, poiché gli inviti contengono testi provenienti da terzi.",
+      "p3": "Solo tu puoi contrassegnare le voci direttamente nel browser. Un’esecuzione dell’IA, un agente o un token non possono farlo. Puoi revocare il contrassegno in qualsiasi momento. La modifica ha effetto sulle esecuzioni future; una chat che contiene già contenuti esterni resta bloccata: in tal caso basta aprirne una nuova. Le pagine web e le risposte di strumenti esterni non possono essere contrassegnate.",
+      "p4": "Gli agenti leggono l’elenco con exo_foreign_content e revocano un contrassegno con exo_foreign_mark_revoke."
+    },
+    "where": "Impostazioni, Contenuti esterni."
   }
 }

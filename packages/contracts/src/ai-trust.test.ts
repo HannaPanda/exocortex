@@ -184,6 +184,7 @@ describe('attachmentTrustFor (ADR-096)', () => {
     readerId: 'user-1',
     fetchedFromUrl: false,
     screening: 'clean' as const,
+    markedSafe: false,
   };
 
   it("trusts only the reader's own upload, screened clean", () => {
@@ -201,6 +202,18 @@ describe('attachmentTrustFor (ADR-096)', () => {
     expect(attachmentTrustFor({ ...own, screening: 'flagged' }).reason).toBe('flagged');
     expect(attachmentTrustFor({ ...own, screening: 'failed' }).reason).toBe('screen_failed');
     expect(attachmentTrustFor({ ...own, screening: null }).reason).toBe('unscreened');
+  });
+
+  it('trusts a file its reader marked as safe, whatever else is true of it (issue #430)', () => {
+    const marked = { ...own, markedSafe: true };
+    expect(attachmentTrustFor({ ...marked, readerId: 'user-2' })).toEqual({
+      trusted: true,
+      reason: 'marked_safe',
+    });
+    expect(attachmentTrustFor({ ...marked, screening: 'flagged' }).reason).toBe('marked_safe');
+    expect(attachmentTrustFor({ ...marked, fetchedFromUrl: true }).reason).toBe('marked_safe');
+    // An own file screened clean needs no mark and keeps saying why it is trusted.
+    expect(attachmentTrustFor(marked).reason).toBe('own_screened');
   });
 
   it('explains only the cases the reader could not guess', () => {

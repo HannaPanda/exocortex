@@ -567,5 +567,53 @@
     "cancel": "Cancel",
     "submit": "Delete account",
     "submitting": "Locking…"
+  },
+  "foreignContent": {
+    "title": "Content marked as untrusted",
+    "explain": "If the AI has read external text during a run, it is not allowed to change anything afterwards. This prevents external documents from giving it instructions. Here you can see which saved items count as untrusted for you and why: files, events from connected calendars, and values written into a column by the AI based on such text.",
+    "scope": "“Is safe” applies only to you, only to your own future runs, and only to this exact content. If it changes, it counts as untrusted again. A chat that already contains untrusted content remains locked; start a new chat for that. Websites and responses from external tools do not appear here; they cannot be marked as safe.",
+    "listTitle": "Entries",
+    "searchLabel": "Search",
+    "searchPlaceholder": "Name, page, or column",
+    "kindFilter": "Type",
+    "stateFilter": "Status",
+    "kinds": {
+      "all": "All",
+      "file": "Files",
+      "appointment": "Events",
+      "ai_cell": "AI values"
+    },
+    "states": {
+      "all": "All",
+      "marked": "Marked",
+      "unmarked": "Not marked"
+    },
+    "loading": "Loading untrusted content…",
+    "emptyTitle": "Nothing found",
+    "emptyDescription": "There is no content matching this selection that counts as untrusted for you.",
+    "more": "Load more",
+    "untitled": "Untitled",
+    "where": "In {workspace}:",
+    "placeWithColumn": "{place}, column {column}",
+    "reasons": {
+      "not_own": "Someone else uploaded the file or edited its text.",
+      "fetched": "The file was fetched from the web.",
+      "unscreened": "The file has not yet been checked for instructions to an AI.",
+      "flagged": "The file was flagged during screening: it appears to contain instructions to an AI.",
+      "screen_failed": "Screening for instructions to an AI was not possible.",
+      "calendar": "The event comes from a connected calendar. Its title, location, and description are written by whoever created it.",
+      "ai_fill": "The AI wrote this value from untrusted content."
+    },
+    "screening": {
+      "clean": "Screening: clean.",
+      "flagged": "Screening: flagged.",
+      "failed": "Screening: failed.",
+      "none": "Screening: not yet run."
+    },
+    "markedSafe": "Marked safe",
+    "markedAt": "Marked as safe by you on {date}.",
+    "markLapsed": "Your mark no longer applies: the content has changed since then.",
+    "markSafe": "Mark safe",
+    "revoke": "Revoke"
   }
 }

@@ -18,6 +18,8 @@ export * from './embedding-space-guard';
 export * from './entities';
 export * from './excerpt-trust';
 export * from './extraction-priority';
+export * from './foreign-content-list';
+export * from './foreign-marks';
 export * from './foreign-text';
 export * from './hierarchy';
 export * from './notification-preferences';

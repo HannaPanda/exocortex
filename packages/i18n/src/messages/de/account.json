@@ -567,5 +567,53 @@
     "cancel": "Abbrechen",
     "submit": "Konto löschen",
     "submitting": "Wird gesperrt …"
+  },
+  "foreignContent": {
+    "title": "Als fremd markierte Inhalte",
+    "explain": "Hat die KI in einem Lauf Text von außen gelesen, darf sie danach nichts mehr ändern. So kann ein fremdes Dokument ihr keine Anweisungen geben. Hier siehst du, welche gespeicherten Inhalte für dich so zählen und warum: Dateien, Termine aus verbundenen Kalendern und Werte, die die KI aus solchem Text in eine Spalte geschrieben hat.",
+    "scope": "„Ist sicher“ gilt nur für dich, nur für deine eigenen künftigen Läufe und nur für genau diesen Inhalt. Ändert er sich, zählt er wieder als fremd. Ein Chat, der schon Fremdinhalt enthält, bleibt gesperrt; dafür startest du einen neuen Chat. Webseiten und Antworten externer Werkzeuge stehen hier nicht, sie lassen sich nicht als sicher markieren.",
+    "listTitle": "Einträge",
+    "searchLabel": "Suchen",
+    "searchPlaceholder": "Name, Seite oder Spalte",
+    "kindFilter": "Art",
+    "stateFilter": "Markierung",
+    "kinds": {
+      "all": "Alle",
+      "file": "Dateien",
+      "appointment": "Termine",
+      "ai_cell": "KI-Werte"
+    },
+    "states": {
+      "all": "Alle",
+      "marked": "Markiert",
+      "unmarked": "Nicht markiert"
+    },
+    "loading": "Fremdinhalte werden geladen …",
+    "emptyTitle": "Nichts gefunden",
+    "emptyDescription": "Für diese Auswahl gibt es keine Inhalte, die für dich als fremd gelten.",
+    "more": "Weitere laden",
+    "untitled": "Ohne Titel",
+    "where": "In {workspace}:",
+    "placeWithColumn": "{place}, Spalte {column}",
+    "reasons": {
+      "not_own": "Jemand anderes hat die Datei hochgeladen oder ihren Text korrigiert.",
+      "fetched": "Die Datei wurde aus dem Web geholt.",
+      "unscreened": "Die Datei ist noch nicht auf Anweisungen an eine KI geprüft.",
+      "flagged": "Bei der Prüfung fiel die Datei auf: Sie scheint Anweisungen an eine KI zu enthalten.",
+      "screen_failed": "Die Prüfung auf Anweisungen an eine KI war nicht möglich.",
+      "calendar": "Der Termin kommt aus einem verbundenen Kalender. Titel, Ort und Beschreibung schreibt, wer ihn angelegt hat.",
+      "ai_fill": "Die KI hat diesen Wert aus Fremdinhalt geschrieben."
+    },
+    "screening": {
+      "clean": "Prüfung: unauffällig.",
+      "flagged": "Prüfung: auffällig.",
+      "failed": "Prüfung: nicht möglich.",
+      "none": "Prüfung: noch nicht gelaufen."
+    },
+    "markedSafe": "Ist sicher",
+    "markedAt": "Von dir als sicher markiert am {date}.",
+    "markLapsed": "Deine Markierung gilt nicht mehr: Der Inhalt hat sich seitdem geändert.",
+    "markSafe": "Ist sicher",
+    "revoke": "Zurücknehmen"
   }
 }

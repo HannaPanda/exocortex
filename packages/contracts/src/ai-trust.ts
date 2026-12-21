@@ -110,12 +110,15 @@ export function screeningFromColumn(column: string | null): AttachmentScreening 
 /**
  * Why a file is or is not trusted for one reader (ADR-096).
  *
- * `own_screened` is the one trusted reason: the reader uploaded it, nobody
- * else corrected its text, it was not fetched from the web, and the screening
- * found nothing. Every other reason keeps the ADR-030 behaviour.
+ * `own_screened` and `marked_safe` are the trusted reasons: the reader
+ * uploaded it, nobody else corrected its text, it was not fetched from the
+ * web, and the screening found nothing; or the reader marked exactly this
+ * content as safe at the browser (issue #430). Every other reason keeps the
+ * ADR-030 behaviour.
  */
 export const ATTACHMENT_TRUST_REASONS = [
   'own_screened',
+  'marked_safe',
   'not_own',
   'fetched',
   'unscreened',
@@ -186,12 +189,30 @@ export function combineAttachmentTrust(trusts: readonly AttachmentTrust[]): Atta
  * and the chat ask exactly the same question.
  *
  * The order of the checks is the order of the reasons a person would want to
- * hear: somebody else's file is foreign before it is unscreened.
+ * hear: somebody else's file is foreign before it is unscreened. A file the
+ * reader marked as safe (issue #430) is trusted whatever the other reasons
+ * say, and only for that reader; `markedSafe` is required so no caller can
+ * forget to ask, and it is true only while the mark's fingerprint matches the
+ * content as it is now (`validFileMarks` in `@exocortex/database`).
  */
 export function attachmentTrustFor(input: {
   createdById: string;
   readerId: string;
   /** Who corrected the text by hand, if anybody did. */
+  correctedById?: string | null;
+  fetchedFromUrl: boolean;
+  screening: AttachmentScreening | null;
+  /** Whether `readerId` holds a mark on this file that still matches its content. */
+  markedSafe: boolean;
+}): AttachmentTrust {
+  const own = ownFileTrust(input);
+  if (own.trusted || !input.markedSafe) return own;
+  return { trusted: true, reason: 'marked_safe' };
+}
+
+function ownFileTrust(input: {
+  createdById: string;
+  readerId: string;
   correctedById?: string | null;
   fetchedFromUrl: boolean;
   screening: AttachmentScreening | null;

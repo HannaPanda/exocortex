@@ -514,6 +514,10 @@
         "label": "Ustawienia czatu AI",
         "keywords": "ai chat asystent ustawienia przewijanie podążanie początek odpowiedzi model modele menu wyboru widoczny ukryj powiadomienie powiadom gotowe zgłoś wiadomości głosowe mikrofon zgoda"
       },
+      "foreign": {
+        "label": "Przeglądaj treści zewnętrzne i oznaczaj jako bezpieczne",
+        "keywords": "zewnętrzne treść zewnętrzna treści zewnętrzne oznaczone jako zewnętrzne bezpieczne zaufanie zaufane blokada zablokowane blokada pisania ai blokuje sprawdzanie weryfikacja plik wydarzenie kalendarz komórka kolumna ai odblokuj odblokowanie cofnij oznaczenie"
+      },
       "providers": {
         "label": "Dodaj własne połączenie AI",
         "keywords": "ai dostawcy dostawca klucz api-key własny klucz byok openrouter synthetic cline subskrypcja abonament limit pula połączenie kolejność przełączanie fallback alternatywa testuj wyłącz usuń prywatność zezwalaj udostępnij biała lista kto widzi moje dane zużycie wykorzystanie koszty"

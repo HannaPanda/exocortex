@@ -7,6 +7,7 @@ import {
 } from '@exocortex/contracts';
 
 import { Prisma, type PrismaClient } from './client';
+import { validFileMarks } from './foreign-marks';
 
 /**
  * Whether the excerpts shown beside pages hold text out of their attached
@@ -53,6 +54,7 @@ export function excerptStandsInText(snippet: string, pageText: string): boolean 
 }
 
 interface FileRow {
+  id: string;
   documentId: string;
   createdById: string;
   textCorrectedById: string | null;
@@ -84,7 +86,7 @@ export async function excerptAttachmentTrust(
   // been rebuilt yet, and counting one too many only costs a refused write.
   const files = await prisma.$queryRaw<FileRow[]>(Prisma.sql`
     SELECT
-      "documentId", "createdById", "textCorrectedById",
+      "id", "documentId", "createdById", "textCorrectedById",
       ("correctedText" IS NOT NULL) AS "corrected",
       "screening"::text AS "screening", "fetchedFromUrl"
     FROM "attachment"
@@ -93,6 +95,12 @@ export async function excerptAttachmentTrust(
   `);
   if (files.length === 0) return excerpts.map(() => null);
 
+  // A file the reader marked as safe counts as trusted for them (issue #430).
+  const marked = await validFileMarks(
+    prisma,
+    readerId,
+    files.map((file) => file.id),
+  );
   const trustByPage = new Map<string, AttachmentTrust[]>();
   for (const file of files) {
     const trust = attachmentTrustFor({
@@ -101,6 +109,7 @@ export async function excerptAttachmentTrust(
       correctedById: file.corrected ? file.textCorrectedById : null,
       fetchedFromUrl: file.fetchedFromUrl,
       screening: screeningFromColumn(file.screening),
+      markedSafe: marked.has(file.id),
     });
     trustByPage.set(file.documentId, [...(trustByPage.get(file.documentId) ?? []), trust]);
   }

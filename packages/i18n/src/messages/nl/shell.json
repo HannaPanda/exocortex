@@ -514,6 +514,10 @@
         "label": "AI-chatinstellingen",
         "keywords": "ai chat assistent instellingen scrollen meelopen begin van antwoord model modellen keuzemenu zichtbaar verbergen melding melden klaar spraakberichten microfoon toestemming"
       },
+      "foreign": {
+        "label": "Externe inhoud bekijken en als veilig markeren",
+        "keywords": "extern externe inhoud inhoud van buitenaf als extern gemarkeerd veilig is veilig vertrouwen vertrouwd blokkering geblokkeerd schrijven geblokkeerd ai blokkeert controle screening bestand afspraak kalender cel ai-kolom vrijgeven ontgrendelen deblokkeren markering intrekken"
+      },
       "providers": {
         "label": "Eigen AI-verbinding toevoegen",
         "keywords": "ai aanbieder provider sleutel key api-key eigen sleutel byok openrouter synthetic cline abonnement contingent quota verbinding volgorde uitwijken fallback vervanging testen uitschakelen verwijderen privacy toestaan delen allowlist wie ziet mijn gegevens verbruik gebruik kosten"

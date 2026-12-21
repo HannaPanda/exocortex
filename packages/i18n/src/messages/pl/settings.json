@@ -26,6 +26,10 @@
         "label": "Czat AI",
         "intro": "Jak zachowuje się czat AI. Wybór dotyczy twojego konta, więc każdego urządzenia, na którym się logujesz."
       },
+      "foreign": {
+        "label": "Treści zewnętrzne",
+        "intro": "To, co jest uznawane za obce dla twoich przebiegów AI i z tego powodu blokuje zapis. Pojedyncze wpisy, które znasz, możesz tutaj oznaczyć jako bezpieczne. Dotyczy to tylko ciebie."
+      },
       "providers": {
         "label": "Dostawcy AI",
         "intro": "Twoje własne klucze AI dla OpenRouter, Synthetic lub Cline. Twoje czaty z modelami tych dostawców będą wtedy korzystać z twojego klucza i twojego limitu, a nikt inny nie będzie mógł z niego korzystać."

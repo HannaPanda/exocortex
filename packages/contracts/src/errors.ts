@@ -470,6 +470,19 @@ export const API_ERROR_CODES = [
    */
   'account_export_confined',
   /**
+   * Marking stored foreign text as safe (issue #430) is the person's, at the
+   * browser: a run, an agent session and every bearer token are refused.
+   */
+  'foreign_mark_human_only',
+  /** The content changed since the person saw it; the list has the new fingerprint. */
+  'foreign_mark_stale',
+  /** The thing named is not foreign for the caller, or not one they may read. */
+  'foreign_mark_not_foreign',
+  /** No mark of the caller's with that id. */
+  'foreign_mark_not_found',
+  /** A credential confined to pages or one workspace asked for the whole account's list. */
+  'foreign_content_confined',
+  /**
    * An account deletion (issue #150, ADR-131) was asked for with a bearer
    * token or by a run. Only the person at the browser deletes their own
    * account, and no run of the built-in AI deletes any.
@@ -894,6 +907,11 @@ export const API_ERROR_STATUS: Record<ApiErrorCode, number> = {
   account_export_not_ready: 409,
   account_export_expired: 410,
   account_export_confined: 403,
+  foreign_mark_human_only: 403,
+  foreign_mark_stale: 409,
+  foreign_mark_not_foreign: 404,
+  foreign_mark_not_found: 404,
+  foreign_content_confined: 403,
   account_deletion_browser_only: 403,
   account_deletion_password_invalid: 403,
   account_deletion_reauth_required: 403,

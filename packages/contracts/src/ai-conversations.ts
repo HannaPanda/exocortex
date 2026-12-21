@@ -168,6 +168,12 @@ export const aiChatAttachmentSchema = z.object({
    * until somebody asked.
    */
   screening: attachmentScreeningSchema.nullable().default(null),
+  /**
+   * Whether the reader marked this file as safe at the browser, and its
+   * content is what they marked (issue #430): then it is trusted for them
+   * like a clean screening.
+   */
+  markedSafe: z.boolean().default(false),
   createdAt: isoDateTimeSchema,
 });
 export type AiChatAttachment = z.infer<typeof aiChatAttachmentSchema>;

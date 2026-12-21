@@ -38,6 +38,7 @@ import {
 import {
   applyModelRouteSnapshot,
   createPrismaClient,
+  currentFileFingerprints,
   generateOrderKey,
   HybridSearchAdapter,
   PostgresSearchAdapter,
@@ -6603,4 +6604,92 @@ describe('applyModelRouteSnapshot', () => {
       await prisma.aiModel.delete({ where: { id: modelId } });
     }
   });
+});
+
+/**
+ * Issue #430: a picture its reader marked as safe no longer closes writing
+ * for that reader's runs, and a changed description closes it again. The
+ * run is the real processor with the mock provider; the stub runner only
+ * records what the run was marked with before its first turn.
+ */
+describe('a picture marked as safe (issue #430)', () => {
+  function recordingRunner(noted: string[]): ToolRunner {
+    const runner = stubToolRunner([]);
+    return {
+      ...runner,
+      noteUntrustedContent: (origin) => {
+        noted.push(origin);
+      },
+    };
+  }
+
+  async function runOnce(conversationId: string): Promise<string[]> {
+    const noted: string[] = [];
+    const runId = await createConversationRun({ conversationId, content: 'Und das hier?' });
+    const processor = createAiRunProcessor({
+      search: { hybrid: search, keyword: keywordSearch },
+      prisma,
+      providerFor: providerFor(new MockAiProvider({ chunkDelayMs: 0 })),
+      bus,
+      storage: fakeStorage(ONE_PIXEL_PNG),
+      settings: stubSettings({ 'ai.maxToolIterations': 2 }),
+      toolRunnerFactory: () => recordingRunner(noted),
+      visionPreprocessorFor: () => null,
+      queues,
+      modelRegistry: async () => toolCapableModelRow('test-tool-model'),
+    });
+    await processor(
+      contextFor<'ai'>({ correlationId: `test-mark-${runId}`, runId, workspaceId, userId }).context,
+    );
+    const run = await prisma.aiRun.findUniqueOrThrow({ where: { id: runId } });
+    expect(run.status).toBe('COMPLETED');
+    return noted;
+  }
+
+  it("stops marking the marker's runs, for that content only", async () => {
+    const conversationId = await createConversation();
+    const message = await prisma.aiConversationMessage.create({
+      data: { conversationId, role: 'USER', content: 'Schau mal.', estimatedTokens: 5 },
+    });
+    // The person's own upload, but the screening found something: foreign.
+    const picture = await prisma.attachment.create({
+      data: {
+        workspaceId,
+        conversationId,
+        conversationMessageId: message.id,
+        filename: 'auffaellig.png',
+        mimeType: 'image/png',
+        byteSize: ONE_PIXEL_PNG.byteLength,
+        storageKey: `test/chat-marked-${Date.now().toString(36)}.png`,
+        createdById: userId,
+        imageDescription: 'Ein Zettel mit Text.',
+        screening: 'FLAGGED',
+      },
+    });
+
+    expect(await runOnce(conversationId)).toContain('attachment');
+
+    const fingerprint = (await currentFileFingerprints(prisma, [picture.id])).get(picture.id);
+    await prisma.foreignContentMark.create({
+      data: {
+        userId,
+        workspaceId,
+        kind: 'FILE',
+        subjectId: picture.id,
+        fingerprint: fingerprint ?? '',
+      },
+    });
+    expect(await runOnce(conversationId)).not.toContain('attachment');
+    // Another reader holds no mark: the same picture is foreign for them.
+    expect(await transcriptCarriesForeignChatFiles(prisma, conversationId, 'someone-else')).toBe(
+      true,
+    );
+
+    // A new description is new content, which the mark does not cover.
+    await prisma.attachment.update({
+      where: { id: picture.id },
+      data: { imageDescription: 'Ein Zettel mit anderem Text.' },
+    });
+    expect(await runOnce(conversationId)).toContain('attachment');
+  }, 60_000);
 });

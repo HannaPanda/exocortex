@@ -567,5 +567,53 @@
     "cancel": "Annuleren",
     "submit": "Account verwijderen",
     "submitting": "Wordt geblokkeerd …"
+  },
+  "foreignContent": {
+    "title": "Als extern gemarkeerde inhoud",
+    "explain": "Als de AI tijdens een sessie tekst van buitenaf heeft gelezen, mag ze daarna niets meer wijzigen. Zo kan een extern document haar geen instructies geven. Hier zie je welke opgeslagen inhoud voor jou zo telt en waarom: bestanden, afspraken uit gekoppelde agenda’s en waarden die de AI uit zulke tekst in een kolom heeft geschreven.",
+    "scope": "„Is veilig” geldt alleen voor jou, alleen voor je eigen toekomstige sessies en alleen voor exact deze inhoud. Als deze verandert, telt hij weer als extern. Een chat die al externe inhoud bevat, blijft vergrendeld; start daarvoor een nieuwe chat. Webpagina’s en reacties van externe tools staan hier niet; die kunnen niet als veilig worden gemarkeerd.",
+    "listTitle": "Items",
+    "searchLabel": "Zoeken",
+    "searchPlaceholder": "Naam, pagina of kolom",
+    "kindFilter": "Type",
+    "stateFilter": "Markering",
+    "kinds": {
+      "all": "Alle",
+      "file": "Bestanden",
+      "appointment": "Afspraken",
+      "ai_cell": "AI-waarden"
+    },
+    "states": {
+      "all": "Alle",
+      "marked": "Gemarkeerd",
+      "unmarked": "Niet gemarkeerd"
+    },
+    "loading": "Externe inhoud laden …",
+    "emptyTitle": "Niets gevonden",
+    "emptyDescription": "Voor deze selectie is er geen inhoud die voor jou als extern geldt.",
+    "more": "Meer laden",
+    "untitled": "Zonder titel",
+    "where": "In {workspace}:",
+    "placeWithColumn": "{place}, kolom {column}",
+    "reasons": {
+      "not_own": "Iemand anders heeft het bestand geüpload of de tekst ervan gecorrigeerd.",
+      "fetched": "Het bestand is van het web gehaald.",
+      "unscreened": "Het bestand is nog niet gecontroleerd op instructies voor een AI.",
+      "flagged": "Bij de controle viel het bestand op: het lijkt instructies voor een AI te bevatten.",
+      "screen_failed": "De controle op instructies voor een AI was niet mogelijk.",
+      "calendar": "De afspraak is afkomstig uit een gekoppelde agenda. De titel, locatie en beschrijving zijn geschreven door degene die de afspraak heeft aangemaakt.",
+      "ai_fill": "De AI heeft deze waarde op basis van externe inhoud geschreven."
+    },
+    "screening": {
+      "clean": "Controle: onopvallend.",
+      "flagged": "Controle: verdacht.",
+      "failed": "Controle: niet mogelijk.",
+      "none": "Controle: nog niet uitgevoerd."
+    },
+    "markedSafe": "Is veilig",
+    "markedAt": "Door jou als veilig gemarkeerd op {date}.",
+    "markLapsed": "Je markering geldt niet meer: de inhoud is sindsdien gewijzigd.",
+    "markSafe": "Is veilig",
+    "revoke": "Intrekken"
   }
 }

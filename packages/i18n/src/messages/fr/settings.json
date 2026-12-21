@@ -26,6 +26,10 @@
         "label": "Chat IA",
         "intro": "Le comportement du chat IA pour toi. Ce choix s’applique à ton compte, donc sur tous les appareils où tu es connecté."
       },
+      "foreign": {
+        "label": "Contenus externes",
+        "intro": "Ce qui est considéré comme externe pour tes exécutions d’IA et bloque donc l’écriture. Tu peux marquer ici comme sûres les entrées individuelles que tu connais. Cela ne s’applique qu’à toi."
+      },
       "providers": {
         "label": "Fournisseurs d’IA",
         "intro": "Tes propres clés d’IA pour OpenRouter, Synthetic ou Cline. Tes échanges avec les modèles de ces fournisseurs passeront alors par ta clé et ton quota, et personne d’autre ne pourra l’utiliser."

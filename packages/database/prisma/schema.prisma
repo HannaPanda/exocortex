@@ -248,6 +248,7 @@ model User {
   accountExports              AccountExport[]            @relation("AccountExportOwner")
   transcriptionConsent        TranscriptionConsent?      @relation("TranscriptionConsentOwner")
   transcriptions              Transcription[]            @relation("TranscriptionOwner")
+  foreignContentMarks         ForeignContentMark[]       @relation("ForeignContentMarkOwner")
 
   @@map("user")
 }
@@ -984,6 +985,7 @@ model Workspace {
   workflowRuns            WorkflowRun[]
   workflowTriggers        WorkflowTrigger[]
   transcriptions          Transcription[]
+  foreignContentMarks     ForeignContentMark[]
 
   @@index([isMemory])
   @@map("workspace")
@@ -6934,4 +6936,48 @@ model Transcription {
   @@index([userId, createdAt])
   @@index([createdAt])
   @@map("transcription")
+}
+
+/// One person's statement that a single piece of stored foreign text is safe
+/// for their own runs (issue #430, ADR-096 addendum): a file, an appointment
+/// of a calendar mirror, or a value an AI fill wrote from foreign material.
+///
+/// Bound to the content by `fingerprint`, a SHA-256 over exactly what a run
+/// reads of the subject (`packages/database/src/foreign-marks.ts`): a new
+/// extraction, a correction, a new description, a new version of the
+/// appointment or a new value makes it stop counting, without anybody
+/// deleting the row. Set only by the person at the browser; every bearer
+/// credential is refused (`foreign_mark_human_only`). Trusted for `userId`
+/// alone, never for another member.
+model ForeignContentMark {
+  id          String             @id @default(cuid(2))
+  userId      String
+  user        User               @relation("ForeignContentMarkOwner", fields: [userId], references: [id], onDelete: Cascade)
+  /// The workspace the subject belonged to when it was marked; deleting it
+  /// takes the marks with it.
+  workspaceId String
+  workspace   Workspace          @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  kind        ForeignContentKind
+  /// The attachment for `FILE`, the row document for `APPOINTMENT` and
+  /// `AI_CELL`. A plain id, not a relation: a mark whose subject is gone
+  /// matches nothing and is ignored.
+  subjectId   String
+  /// The column for `AI_CELL`; the empty string for the other kinds, so the
+  /// unique key below holds without a null in it.
+  propertyId  String             @default("")
+  /// SHA-256 (hex) of what a run reads of the subject when it was marked.
+  fingerprint String
+  createdAt   DateTime           @default(now())
+
+  @@unique([userId, kind, subjectId, propertyId])
+  @@index([subjectId])
+  @@index([workspaceId])
+  @@map("foreign_content_mark")
+}
+
+/// What a `ForeignContentMark` names (issue #430).
+enum ForeignContentKind {
+  FILE
+  APPOINTMENT
+  AI_CELL
 }

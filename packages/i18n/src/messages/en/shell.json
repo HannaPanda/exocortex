@@ -514,6 +514,10 @@
         "label": "AI chat settings",
         "keywords": "ai chat assistant settings scroll autoscroll follow response top model models dropdown menu visible hide notification notify done alert voice messages microphone consent"
       },
+      "foreign": {
+        "label": "View foreign content and mark as safe",
+        "keywords": "foreign foreign content foreign contents marked as foreign safe is safe trust trusted lock locked write locked ai blocks review screening file event calendar cell ai column release unlock unblock remove mark"
+      },
       "providers": {
         "label": "Add custom AI connection",
         "keywords": "ai provider key api-key own key byok openrouter synthetic cline subscription quota connection order fallback test disable delete privacy allow allowlist who sees my data consumption usage costs"

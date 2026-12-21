@@ -2245,5 +2245,16 @@
       "p3": "Puedes decidir en el navegador o con un botón de aprobación en Telegram, si lo has activado. El mensaje de Telegram mostrará entonces cada valor; si los valores no caben del todo, decides en el navegador. En la app aún no es posible porque no muestra los valores. Escribir un «Sí» en el chat no ejecuta nada. Una aprobación es válida durante un día. Los cambios en páginas continúan como propuesta con comparación."
     },
     "where": "En el chat, debajo de la respuesta de la IA y en «Esperando por ti»."
+  },
+  "fremdinhalte-als-sicher-markieren": {
+    "title": "Encontrar contenido externo y marcarlo como seguro",
+    "summary": "En Ajustes, Contenido externo puedes ver qué archivos, eventos del calendario y valores de IA se consideran externos para tus ejecuciones de IA y, por tanto, bloquean la escritura, junto con el motivo. Puedes marcar una entrada que conozcas como «Es seguro». A partir de ese momento, ya no bloqueará tus propias ejecuciones.",
+    "details": {
+      "p1": "La lista solo muestra lo que tienes permiso para leer: archivos subidos por otra persona, obtenidos de la web o cuya comprobación de instrucciones para una IA no resultó limpia; eventos de calendarios conectados y valores que la IA escribió en una columna a partir de dicho texto. Puedes buscar por nombre, página o columna y filtrar por tipo.",
+      "p2": "«Es seguro» se aplica a una entrada individual, solo para ti y únicamente para el contenido exacto que viste. Si llega una nueva versión (texto leído de nuevo, una corrección, un evento modificado, un nuevo valor), la entrada vuelve a considerarse externa. Se ha evitado deliberadamente marcar todo un calendario o carpeta a la vez, ya que las invitaciones contienen texto de personas desconocidas.",
+      "p3": "Solo tú puedes marcarlo directamente en el navegador. Una ejecución de IA, un agente o un token no pueden hacerlo. Puedes revocarlo en cualquier momento. La marca surte efecto en ejecuciones futuras; un chat que ya contenga contenido externo permanecerá bloqueado, en cuyo caso bastará con iniciar uno nuevo. Las páginas web y las respuestas de herramientas externas no se pueden marcar.",
+      "p4": "Los agentes leen la lista con exo_foreign_content y revocan una marca con exo_foreign_mark_revoke."
+    },
+    "where": "Ajustes, Contenido externo."
   }
 }

@@ -156,6 +156,14 @@ export const AI_FEATURES: readonly RegisteredFeature[] = [
     tools: ['exo_chat_call_approval'],
   }),
   defineFeature({
+    id: 'fremdinhalte-als-sicher-markieren',
+    area: 'ki',
+    since: '2026-12-21',
+    references: ['#430', 'ADR-096'],
+    ui: { path: '/arbeitsbereich?einstellungen=foreign' },
+    tools: ['exo_foreign_content', 'exo_foreign_mark_revoke'],
+  }),
+  defineFeature({
     id: 'ki-checkliste',
     area: 'ki',
     since: '2026-11-28',

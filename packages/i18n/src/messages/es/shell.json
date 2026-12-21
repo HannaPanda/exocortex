@@ -514,6 +514,10 @@
         "label": "Ajustes del chat de IA",
         "keywords": "ia chat asistente ajustes configuracion scroll desplazamiento seguir inicio de respuesta modelo modelos menu desplegable visible ocultar notificacion notificar avisar listo mensajes de voz microfono consentimiento"
       },
+      "foreign": {
+        "label": "Ver contenido externo y marcar como seguro",
+        "keywords": "externo contenido externo contenidos externos marcado como externo seguro de confianza confianza bloqueo bloqueado escritura bloqueada ia bloquea revisión screening archivo evento calendario celda columna de ia aprobar desbloquear desmarcar quitar marca"
+      },
       "providers": {
         "label": "Crear conexión de IA propia",
         "keywords": "ia proveedor proveedores clave api api-key propia clave byok openrouter synthetic cline suscripcion suscripción cuota limite límite conexion conexión orden alternativo fallback sustituto probar desactivar eliminar privacidad permitir autorizar allowlist lista blanca quien ve mis datos consumo uso costes gastos"

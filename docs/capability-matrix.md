@@ -20,7 +20,7 @@ counts for nothing here, and the gate goes red until it is rendered or
 deleted. It used to count, which is how a project build history and two
 reorder routes shipped with no way to them in the browser.
 
-398 routes are reachable from at least one client; 215 from all three.
+401 routes are reachable from at least one client; 217 from all three.
 
 | Route | UI | AI | MCP | Tools |
 | --- | :-: | :-: | :-: | --- |
@@ -52,6 +52,7 @@ reorder routes shipped with no way to them in the browser.
 | `DELETE /api/me/channels/telegram` | · | · | ✓ | `exo_telegram_unlink` |
 | `DELETE /api/me/connections/:x` | ✓ | · | · | — |
 | `DELETE /api/me/favorites/:x` | ✓ | ✓ | ✓ | `exo_favorite_remove` |
+| `DELETE /api/me/foreign-content/marks/:x` | ✓ | ✓ | ✓ | `exo_foreign_mark_revoke` |
 | `DELETE /api/me/knowledge-map-appearance` | · | ✓ | ✓ | `exo_knowledge_map_appearance_set` |
 | `DELETE /api/me/push/devices/:x` | ✓ | ✓ | ✓ | `exo_push_device_remove` |
 | `DELETE /api/project-builds/:x` | ✓ | ✓ | ✓ | `exo_project_build_delete` |
@@ -146,6 +147,7 @@ reorder routes shipped with no way to them in the browser.
 | `GET /api/me/data-exports` | ✓ | ✓ | ✓ | `exo_account_export_list` |
 | `GET /api/me/data-exports/:x` | · | ✓ | ✓ | `exo_account_export_get` |
 | `GET /api/me/favorites` | ✓ | ✓ | ✓ | `exo_favorites` |
+| `GET /api/me/foreign-content` | ✓ | ✓ | ✓ | `exo_foreign_content` |
 | `GET /api/me/knowledge-map-appearance` | ✓ | ✓ | ✓ | `exo_knowledge_map_appearance` |
 | `GET /api/me/messages/recipients` | ✓ | ✓ | ✓ | `exo_member_message_recipients` |
 | `GET /api/me/notification-preferences` | ✓ | ✓ | ✓ | `exo_notification_preferences` |
@@ -351,6 +353,7 @@ reorder routes shipped with no way to them in the browser.
 | `POST /api/me/data-exports` | ✓ | ✓ | ✓ | `exo_account_export_start` |
 | `POST /api/me/favorites/:x` | ✓ | ✓ | ✓ | `exo_favorite_add` |
 | `POST /api/me/favorites/:x/reorder` | ✓ | ✓ | ✓ | `exo_favorite_reorder` |
+| `POST /api/me/foreign-content/marks` | ✓ | · | · | — |
 | `POST /api/me/messages` | ✓ | · | ✓ | `exo_member_message_send` |
 | `POST /api/me/notify` | · | ✓ | ✓ | `exo_push_send` |
 | `POST /api/me/push/devices` | ✓ | · | · | — |
@@ -425,7 +428,7 @@ reorder routes shipped with no way to them in the browser.
 
 ## Routes the browser reaches and agents do not
 
-117 of them. Each is covered by a documented exemption; the reasons
+118 of them. Each is covered by a documented exemption; the reasons
 are in `scripts/check-mcp-catalog.mjs`, next to the route.
 
 - `DELETE /api/admin/ai-models/:x`
@@ -522,6 +525,7 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 - `POST /api/me/api-tokens`
 - `POST /api/me/calendars` (reachable from MCP)
 - `POST /api/me/calendars/test` (reachable from MCP)
+- `POST /api/me/foreign-content/marks`
 - `POST /api/me/messages` (reachable from MCP)
 - `POST /api/me/push/devices`
 - `POST /api/me/push/send`
@@ -621,4 +625,4 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 
 ---
 
-Counted against 75 documented route exemptions.
+Counted against 76 documented route exemptions.

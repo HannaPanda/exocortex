@@ -2245,5 +2245,16 @@
       "p3": "Beslissen kun je in de browser of met een goedkeuringsknop in Telegram, als je die hebt ingeschakeld. Het Telegram-bericht toont dan elke waarde; passen de waarden er niet helemaal in, dan beslis je in de browser. In de app kan het nog niet, omdat die de waarden niet toont. Een getypte „Ja” in de chat voert niets uit. Een goedkeuring is één dag geldig. Pagina-wijzigingen gaan verder als voorstel met vergelijking."
     },
     "where": "In de chat onder het antwoord van de AI en onder „Wacht op jou”."
+  },
+  "fremdinhalte-als-sicher-markieren": {
+    "title": "Externe inhoud vinden en als veilig markeren",
+    "summary": "Onder Instellingen, Externe inhoud zie je welke bestanden, agenda-afspraken en AI-waarden voor jouw AI-uitvoeringen als extern worden beschouwd en daarom schrijven blokkeren, telkens met reden. Een item dat je kent, markeer je met „Is veilig”. Daarna blokkeert het je eigen uitvoeringen niet meer.",
+    "details": {
+      "p1": "De lijst toont alleen wat jij mag lezen: bestanden die iemand anders heeft geüpload, die van het web zijn gehaald of waarvan de controle op instructies aan een AI niet onopvallend was, afspraken uit gekoppelde agenda’s en waarden die de AI uit zulke tekst in een kolom heeft geschreven. Je zoekt op naam, pagina of kolom en filtert op type.",
+      "p2": "„Is veilig” geldt voor één enkel item, alleen voor jou en alleen voor precies de inhoud die je hebt gezien. Komt er een nieuwe versie (opnieuw gelezen tekst, een correctie, een gewijzigde afspraak, een nieuwe waarde), dan geldt het item weer als extern. Een hele agenda of map in één keer kan bewust niet, omdat uitnodigingen tekst van onbekenden bevatten.",
+      "p3": "Markeren kun je alleen zelf in de browser. Een AI-uitvoering, een agent of een token kan dit niet. Je kunt de markering op elk moment intrekken. De markering geldt voor toekomstige uitvoeringen; een chat die al externe inhoud bevat, blijft geblokkeerd, dan helpt een nieuwe chat. Webpagina’s en antwoorden van externe tools kunnen niet worden gemarkeerd.",
+      "p4": "Agenten lezen de lijst met exo_foreign_content en trekken een markering in met exo_foreign_mark_revoke."
+    },
+    "where": "Instellingen, Externe inhoud."
   }
 }

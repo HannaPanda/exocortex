@@ -290,6 +290,7 @@ export class ConversationArchiveService {
     const attachments = await loadMessageAttachments(
       this.prisma,
       messages.map((message) => message.id),
+      input.userId,
     );
     // An untitled conversation becomes a page named in its reader's
     // language, never a stored German default (issue #360).

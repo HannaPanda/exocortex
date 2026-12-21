@@ -140,6 +140,8 @@ export class ChatAttachmentsService {
         description: null,
         textState: chatAttachmentTextStateOf(textStatus),
         screening: null,
+        // A file just uploaded carries no mark yet (issue #430).
+        markedSafe: false,
         createdAt: uploaded.attachment.createdAt,
       },
     };
@@ -242,7 +244,7 @@ export class ChatAttachmentsService {
       orderBy: { createdAt: 'asc' },
       select: CHAT_ATTACHMENT_SELECT,
     });
-    return rows.map(chatAttachmentToContract);
+    return rows.map((row) => chatAttachmentToContract(row));
   }
 
   /**

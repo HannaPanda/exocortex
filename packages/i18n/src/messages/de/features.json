@@ -2245,5 +2245,16 @@
       "p3": "Entscheiden kannst du im Browser oder mit einem Freigabe-Knopf in Telegram, wenn du ihn eingeschaltet hast. Die Telegram-Nachricht zeigt dann jeden Wert; passen die Werte nicht ganz hinein, entscheidest du im Browser. In der App geht es noch nicht, weil sie die Werte nicht zeigt. Ein getipptes „Ja“ im Chat führt nichts aus. Eine Freigabe gilt einen Tag. Seiten-Änderungen laufen weiter als Vorschlag mit Vergleich."
     },
     "where": "Im Chat unter der Antwort der KI und unter „Wartet auf dich“."
+  },
+  "fremdinhalte-als-sicher-markieren": {
+    "title": "Fremdinhalte finden und als sicher markieren",
+    "summary": "Unter Einstellungen, Fremdinhalte siehst du, welche Dateien, Kalendertermine und KI-Werte für deine KI-Läufe als fremd gelten und deshalb das Schreiben sperren, jeweils mit Grund. Einen Eintrag, den du kennst, markierst du mit „Ist sicher“. Danach sperrt er deine eigenen Läufe nicht mehr.",
+    "details": {
+      "p1": "Die Liste zeigt nur, was du lesen darfst: Dateien, die jemand anderes hochgeladen hat, die aus dem Web geholt wurden oder deren Prüfung auf Anweisungen an eine KI nicht unauffällig war, Termine aus verbundenen Kalendern und Werte, die die KI aus solchem Text in eine Spalte geschrieben hat. Du suchst nach Namen, Seite oder Spalte und filterst nach Art.",
+      "p2": "„Ist sicher“ gilt für einen einzelnen Eintrag, nur für dich und nur für genau den Inhalt, den du gesehen hast. Kommt eine neue Fassung (neu gelesener Text, eine Korrektur, ein geänderter Termin, ein neuer Wert), zählt der Eintrag wieder als fremd. Einen ganzen Kalender oder Ordner auf einmal gibt es bewusst nicht, weil Einladungen Text von Fremden enthalten.",
+      "p3": "Markieren kannst nur du selbst im Browser. Ein KI-Lauf, ein Agent oder ein Token kann es nicht. Zurücknehmen kannst du jederzeit. Die Markierung wirkt auf künftige Läufe; ein Chat, der schon Fremdinhalt enthält, bleibt gesperrt, dann hilft ein neuer Chat. Webseiten und Antworten externer Werkzeuge lassen sich nicht markieren.",
+      "p4": "Agenten lesen die Liste mit exo_foreign_content und nehmen eine Markierung mit exo_foreign_mark_revoke zurück."
+    },
+    "where": "Einstellungen, Fremdinhalte."
   }
 }

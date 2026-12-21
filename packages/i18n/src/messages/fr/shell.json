@@ -514,6 +514,10 @@
         "label": "Paramètres du chat IA",
         "keywords": "ia chat assistant paramètres défilement suivre début réponse modèle modèles menu sélection visible masquer notification notifier terminé signaler messages vocaux microphone consentement"
       },
+      "foreign": {
+        "label": "Afficher les contenus externes et les marquer comme sûrs",
+        "keywords": "externe contenu externe contenus externes marqué comme externe sûr est sûr confiance de confiance blocage bloqué écriture bloquée ia bloque examen screening fichier événement calendrier cellule colonne ia autoriser débloquer retirer le marquage"
+      },
       "providers": {
         "label": "Ajouter une connexion IA personnalisée",
         "keywords": "ia fournisseur prestataire cle clé api-key propre cle propre clé byok openrouter synthetic cline abonnement quota connexion ordre repli secours fallback tester desactiver désactiver supprimer confidentialite confidentialité autoriser valider liste blanche allowlist qui voit mes donnees données consommation utilisation couts coûts"

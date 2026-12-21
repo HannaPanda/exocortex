@@ -567,5 +567,53 @@
     "cancel": "Annuler",
     "submit": "Supprimer le compte",
     "submitting": "Verrouillage en cours …"
+  },
+  "foreignContent": {
+    "title": "Contenus marqués comme externes",
+    "explain": "Si l’IA a lu du texte venant de l’extérieur au cours d’une exécution, elle ne peut plus rien modifier par la suite. Ainsi, un document externe ne peut pas lui donner d’instructions. Tu vois ici quels contenus enregistrés sont considérés comme tels pour toi et pourquoi : fichiers, événements de calendriers connectés et valeurs que l’IA a écrites dans une colonne à partir d’un tel texte.",
+    "scope": "« Est sûr » ne s’applique qu’à toi, uniquement pour tes propres exécutions futures et seulement pour ce contenu précis. S’il change, il est à nouveau considéré comme externe. Une discussion qui contient déjà du contenu externe reste verrouillée ; pour cela, lance une nouvelle discussion. Les pages web et les réponses d’outils externes n’apparaissent pas ici ; elles ne peuvent pas être marquées comme sûres.",
+    "listTitle": "Entrées",
+    "searchLabel": "Rechercher",
+    "searchPlaceholder": "Nom, page ou colonne",
+    "kindFilter": "Type",
+    "stateFilter": "Marquage",
+    "kinds": {
+      "all": "Tous",
+      "file": "Fichiers",
+      "appointment": "Événements",
+      "ai_cell": "Valeurs de l’IA"
+    },
+    "states": {
+      "all": "Tous",
+      "marked": "Marqués",
+      "unmarked": "Non marqués"
+    },
+    "loading": "Chargement des contenus externes…",
+    "emptyTitle": "Rien trouvé",
+    "emptyDescription": "Il n’y a aucun contenu considéré comme externe pour toi selon cette sélection.",
+    "more": "En charger plus",
+    "untitled": "Sans titre",
+    "where": "Dans {workspace} :",
+    "placeWithColumn": "{place}, colonne {column}",
+    "reasons": {
+      "not_own": "Quelqu’un d’autre a téléversé le fichier ou corrigé son texte.",
+      "fetched": "Le fichier a été récupéré depuis le web.",
+      "unscreened": "Le fichier n’a pas encore été analysé pour détecter des instructions destinées à une IA.",
+      "flagged": "Lors de l’analyse, le fichier a attiré l’attention : il semble contenir des instructions destinées à une IA.",
+      "screen_failed": "L’analyse d’instructions destinées à une IA n’a pas été possible.",
+      "calendar": "L’événement provient d’un calendrier connecté. Le titre, le lieu et la description sont rédigés par la personne qui l’a créé.",
+      "ai_fill": "L’IA a écrit cette valeur à partir d’un contenu externe."
+    },
+    "screening": {
+      "clean": "Analyse : normale.",
+      "flagged": "Analyse : suspecte.",
+      "failed": "Analyse : impossible.",
+      "none": "Analyse : pas encore effectuée."
+    },
+    "markedSafe": "Est sûr",
+    "markedAt": "Marqué par toi comme sûr le {date}.",
+    "markLapsed": "Ton marquage n’est plus valable : le contenu a été modifié depuis.",
+    "markSafe": "Est sûr",
+    "revoke": "Révoquer"
   }
 }

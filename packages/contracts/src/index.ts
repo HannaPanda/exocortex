@@ -55,6 +55,7 @@ export * from './events';
 export * from './external-mcp';
 export * from './favorites';
 export * from './features';
+export * from './foreign-content';
 export * from './image-generation';
 export * from './inbox';
 export * from './inference-connections';

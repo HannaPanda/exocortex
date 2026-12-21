@@ -34,9 +34,12 @@ describe('where a cut text ends (issue #384)', () => {
   });
 
   it('says it on a truncated machine text and never on a whole one or a correction', () => {
-    expect(projectAttachmentText('a1', row, 'user-1').truncatedAfterPage).toBe(3);
     expect(
-      projectAttachmentText('a1', { ...row, textTruncated: false }, 'user-1').truncatedAfterPage,
+      projectAttachmentText('a1', row, 'user-1', { markedSafe: false }).truncatedAfterPage,
+    ).toBe(3);
+    expect(
+      projectAttachmentText('a1', { ...row, textTruncated: false }, 'user-1', { markedSafe: false })
+        .truncatedAfterPage,
     ).toBeNull();
     expect(
       projectAttachmentText(
@@ -48,6 +51,7 @@ describe('where a cut text ends (issue #384)', () => {
           textCorrectedAt: new Date(),
         },
         'user-1',
+        { markedSafe: false },
       ).truncatedAfterPage,
     ).toBeNull();
   });
@@ -58,6 +62,7 @@ describe('where a cut text ends (issue #384)', () => {
       'a1',
       { ...row, textStatus: 'PENDING', textWaitingSince: since },
       'user-1',
+      { markedSafe: false },
     );
     expect(projected.status).toBe('pending');
     expect(projected.waitingSince).toBe(since.toISOString());

@@ -11,7 +11,7 @@ import {
   isAttachmentImageSource,
   screeningFromColumn,
 } from '@exocortex/contracts';
-import { type PrismaClient } from '@exocortex/database';
+import { type PrismaClient, validFileMarks } from '@exocortex/database';
 import { type ObjectStorage, renderImageForAgent } from '@exocortex/storage';
 
 import { screenAttachment } from '../../attachment-screening';
@@ -224,9 +224,14 @@ export async function loadChatAttachmentsForPrompt(
     select: CHAT_FILE_SELECT,
   });
   const pictures = rows.filter((row) => isAttachmentImageSource(row.mimeType));
+  const marked = await validFileMarks(
+    prisma,
+    readerId,
+    rows.map((row) => row.id),
+  );
   for (const row of rows) {
     if (row.conversationMessageId === null) continue;
-    const trust = chatFileTrust(row, readerId);
+    const trust = chatFileTrust(row, readerId, marked);
     if (!isAttachmentImageSource(row.mimeType)) {
       push(documents, row.conversationMessageId, {
         id: row.id,
@@ -265,24 +270,35 @@ export async function loadCarriedFiles(
     orderBy: { createdAt: 'asc' },
     select: CHAT_FILE_SELECT,
   });
+  const marked = await validFileMarks(
+    prisma,
+    readerId,
+    rows.map((row) => row.id),
+  );
   return rows.map((row) => ({
     id: row.id,
     filename: row.filename,
     picture: isAttachmentImageSource(row.mimeType),
     description: row.imageDescription,
-    trust: chatFileTrust(row, readerId),
+    trust: chatFileTrust(row, readerId, marked),
   }));
 }
 
-/** ADR-096 for one chat file: the uploader's own, screened clean, or foreign. */
+/**
+ * ADR-096 for one chat file: the uploader's own, screened clean, marked as
+ * safe by the reader with its content unchanged since (issue #430), or
+ * foreign. `marked` comes from `validFileMarks` for the same reader.
+ */
 function chatFileTrust(
   row: {
+    id: string;
     createdById: string;
     fetchedFromUrl: boolean;
     screening: string | null;
     textCorrectedById?: string | null;
   },
   readerId: string,
+  marked: ReadonlySet<string>,
 ): AttachmentTrust {
   return attachmentTrustFor({
     createdById: row.createdById,
@@ -290,6 +306,7 @@ function chatFileTrust(
     correctedById: row.textCorrectedById ?? null,
     fetchedFromUrl: row.fetchedFromUrl,
     screening: screeningFromColumn(row.screening),
+    markedSafe: marked.has(row.id),
   });
 }
 
@@ -323,6 +340,7 @@ export async function transcriptCarriesForeignChatFiles(
 ): Promise<boolean> {
   const carried = await summarizedMessageIds(prisma, conversationId);
   const select = {
+    id: true,
     createdById: true,
     fetchedFromUrl: true,
     screening: true,
@@ -348,7 +366,12 @@ export async function transcriptCarriesForeignChatFiles(
     ...active.filter((row) => reachesPrompt(row, withPixels)),
     ...earlier.filter((row) => isAttachmentImageSource(row.mimeType) && reachesPrompt(row, false)),
   ];
-  return reaching.some((row) => !chatFileTrust(row, readerId).trusted);
+  const marked = await validFileMarks(
+    prisma,
+    readerId,
+    reaching.map((row) => row.id),
+  );
+  return reaching.some((row) => !chatFileTrust(row, readerId, marked).trusted);
 }
 
 /**

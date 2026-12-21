@@ -92,6 +92,7 @@ export async function collectAccountData(
     featuresSeen,
     sharedPages,
     voiceConsent,
+    foreignMarks,
   ] = await Promise.all([
     prisma.session.findMany({
       where: { userId },
@@ -186,6 +187,12 @@ export async function collectAccountData(
       where: { userId },
       select: { provider: true, model: true, noRetention: true, grantedAt: true },
     }),
+    // The person's own marks on foreign text (issue #430): which entry, never its content.
+    prisma.foreignContentMark.findMany({
+      where: { userId },
+      orderBy: { createdAt: 'asc' },
+      select: { kind: true, subjectId: true, propertyId: true, workspaceId: true, createdAt: true },
+    }),
   ]);
   const authoredShared = await sharedAuthoredPages(prisma, userId, sharedPages);
 
@@ -222,6 +229,13 @@ export async function collectAccountData(
       ),
       uploads: uploads.map(uploadRecord),
       'features-seen': { seenUpTo: featuresSeen?.seenUpTo.toISOString().slice(0, 10) ?? null },
+      'foreign-content-marks': foreignMarks.map((row) => ({
+        kind: row.kind.toLowerCase(),
+        subjectId: row.subjectId,
+        propertyId: row.propertyId === '' ? null : row.propertyId,
+        workspaceId: row.workspaceId,
+        markedAt: row.createdAt.toISOString(),
+      })),
       'voice-consent': {
         consent:
           voiceConsent === null

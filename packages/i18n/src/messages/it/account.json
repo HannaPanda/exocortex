@@ -567,5 +567,53 @@
     "cancel": "Annulla",
     "submit": "Elimina account",
     "submitting": "Blocco in corso…"
+  },
+  "foreignContent": {
+    "title": "Contenuti contrassegnati come esterni",
+    "explain": "Se durante un’esecuzione l’IA ha letto del testo proveniente dall’esterno, non può più modificare nulla in seguito. In questo modo un documento esterno non può impartirle istruzioni. Qui puoi vedere quali contenuti salvati sono considerati tali per te e perché: file, appuntamenti da calendari collegati e valori che l’IA ha scritto in una colonna a partire da quel testo.",
+    "scope": "«È sicuro» vale solo per te, solo per le tue future esecuzioni e solo esattamente per questo contenuto. Se cambia, viene di nuovo considerato esterno. Una chat che contiene già contenuti esterni rimane bloccata; per questo avvii una nuova chat. Pagine web e risposte di strumenti esterni non compaiono qui, non possono essere contrassegnate come sicure.",
+    "listTitle": "Voci",
+    "searchLabel": "Cerca",
+    "searchPlaceholder": "Nome, pagina o colonna",
+    "kindFilter": "Tipo",
+    "stateFilter": "Contrassegno",
+    "kinds": {
+      "all": "Tutti",
+      "file": "File",
+      "appointment": "Appuntamenti",
+      "ai_cell": "Valori IA"
+    },
+    "states": {
+      "all": "Tutti",
+      "marked": "Contrassegnati",
+      "unmarked": "Non contrassegnati"
+    },
+    "loading": "Caricamento dei contenuti esterni in corso…",
+    "emptyTitle": "Nessun risultato trovato",
+    "emptyDescription": "Per questa selezione non ci sono contenuti considerati esterni per te.",
+    "more": "Carica altri",
+    "untitled": "Senza titolo",
+    "where": "In {workspace}:",
+    "placeWithColumn": "{place}, colonna {column}",
+    "reasons": {
+      "not_own": "Qualcun altro ha caricato il file o ne ha corretto il testo.",
+      "fetched": "Il file è stato scaricato dal web.",
+      "unscreened": "Il file non è ancora stato controllato per verificare la presenza di istruzioni per un’IA.",
+      "flagged": "Durante il controllo il file ha destato sospetti: sembra contenere istruzioni per un’IA.",
+      "screen_failed": "Non è stato possibile verificare la presenza di istruzioni per un’IA.",
+      "calendar": "L’appuntamento proviene da un calendario collegato. Titolo, luogo e descrizione sono scritti da chi lo ha creato.",
+      "ai_fill": "L’IA ha scritto questo valore a partire da contenuti esterni."
+    },
+    "screening": {
+      "clean": "Controllo: regolare.",
+      "flagged": "Controllo: sospetto.",
+      "failed": "Controllo: non possibile.",
+      "none": "Controllo: non ancora eseguito."
+    },
+    "markedSafe": "È sicuro",
+    "markedAt": "Contrassegnato da te come sicuro il {date}.",
+    "markLapsed": "Il tuo contrassegno non è più valido: il contenuto è cambiato da allora.",
+    "markSafe": "È sicuro",
+    "revoke": "Revoca"
   }
 }

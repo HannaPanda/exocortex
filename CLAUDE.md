@@ -1059,7 +1059,15 @@ describes each of them.
   answer is `FAILED`, which is foreign. The text stays fenced; only the lock
   goes. The tool runner learns it from the API's `trust` answer
   (`ownScreenedSource`), never from arguments or text. Page pictures described
-  per run stay foreign.
+  per run stay foreign. Addendum (issue #430): a reader may mark one stored
+  foreign text as safe for their own runs (a file, a calendar appointment, an
+  AI value) at the browser only (`foreign_mark_human_only` for every run,
+  agent and token). `ForeignContentMark` holds a fingerprint of exactly what
+  a run reads, checked as a required `markedSafe` inside `attachmentTrustFor`,
+  `aiFilledValueForeignText` and `rowsForeignText` and nowhere else; a changed
+  content makes it lapse. Web pages, external tool answers and stored chat
+  messages are never markable, and a mark acts on future reads only. Listed
+  in Settings, Fremdinhalte, and by `exo_foreign_content`.
 - ADR-097: a model that sees gets the chat picture itself. `AiPromptMessage`
   adds request-only `images` to a user message, sent as `image_url` parts;
   `AiMessage` and everything stored stay text. Pixels go when

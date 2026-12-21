@@ -8,6 +8,7 @@ import {
 } from '@exocortex/contracts';
 
 import { Prisma, type PrismaClient } from './client';
+import { aiCellKey, validAiCellMarks, validAppointmentMarks } from './foreign-marks';
 
 /**
  * Whether the values of a database's rows hold text that reached this
@@ -29,6 +30,12 @@ import { Prisma, type PrismaClient } from './client';
  * Asked by the API for a row and a query, and by the worker for a database's
  * description in a prompt, so all three readers decide alike. A row's title is
  * a name, like a file's or a clipped page's, and is not judged here.
+ *
+ * A reader's mark on a single appointment or AI value (issue #430) makes that
+ * one trusted for them while its content is what they marked: fenced still,
+ * but no longer closing writing. A mirror's rows are trusted only when every
+ * row the answer shows carries such a mark, so the database alone (no rows)
+ * and a rollup over it stay foreign; there is no mark for a whole calendar.
  */
 export async function rowsForeignText(
   prisma: PrismaClient,
@@ -44,11 +51,20 @@ export async function rowsForeignText(
     select: { foreignOrigin: true },
   });
   const marked = collectionOrigin(collection?.foreignOrigin ?? null);
-  if (marked !== null) return { origin: marked, trusted: false };
+  let appointments: ForeignText = null;
+  if (marked !== null) {
+    if (input.rowIds.length === 0) return { origin: marked, trusted: false };
+    const safe = await validAppointmentMarks(prisma, input.readerId, input.rowIds);
+    if (input.rowIds.some((rowId) => !safe.has(rowId))) return { origin: marked, trusted: false };
+    appointments = { origin: marked, trusted: true };
+  }
   const rolledUp = await rolledUpOrigin(prisma, input.collectionId);
   if (rolledUp !== null) return { origin: rolledUp, trusted: false };
   if (input.rowIds.length === 0) return null;
-  return aiValuesForeignText(prisma, input.rowIds, input.readerId);
+  return combineForeignText([
+    appointments,
+    await aiValuesForeignText(prisma, input.rowIds, input.readerId),
+  ]);
 }
 
 /** The origin a database's mark names, or null for an unmarked or unknown one. */
@@ -137,21 +153,31 @@ export interface AiFilledValueSource {
   materialOrigin: string | null | undefined;
   materialTrusted: boolean | null;
   requesterId: string | null;
+  /**
+   * Whether the reader marked exactly this value as safe and it still holds
+   * what they marked (issue #430). Required, so no caller forgets to ask.
+   */
+  markedSafe: boolean;
 }
 
 /**
  * The foreign text of one value an AI fill wrote, for `readerId`. Pure, so
  * the rule is a table: a cell that read only our own text writes our own
  * text; anything else is foreign, trusted only by its requester when the
- * material was.
+ * material was their own screened file, or by a reader who marked the value
+ * itself as safe (issue #430).
  */
 export function aiFilledValueForeignText(
   source: AiFilledValueSource,
   readerId: string,
 ): ForeignText {
   if (source.materialOrigin === null) return null;
-  if (source.materialOrigin === undefined) return { origin: 'attachment', trusted: false };
-  const origin = parseForeignOrigins(source.materialOrigin)[0] ?? 'attachment';
+  const origin =
+    source.materialOrigin === undefined
+      ? 'attachment'
+      : (parseForeignOrigins(source.materialOrigin)[0] ?? 'attachment');
+  if (source.markedSafe) return { origin, trusted: true };
+  if (source.materialOrigin === undefined) return { origin, trusted: false };
   const trusted =
     origin === 'attachment' &&
     source.materialTrusted === true &&
@@ -188,6 +214,11 @@ async function aiValuesForeignText(
   const cellOf = new Map(
     cells.map((cell) => [`${cell.aiRunId}:${cell.rowId}:${cell.propertyId}`, cell] as const),
   );
+  const safe = await validAiCellMarks(
+    prisma,
+    readerId,
+    values.map((value) => ({ rowId: value.documentId, propertyId: value.propertyId })),
+  );
 
   return combineForeignText(
     values.map((value) => {
@@ -197,6 +228,7 @@ async function aiValuesForeignText(
           materialOrigin: cell === undefined ? undefined : cell.materialOrigin,
           materialTrusted: cell?.materialTrusted ?? null,
           requesterId: cell?.run.aiRun.createdById ?? null,
+          markedSafe: safe.has(aiCellKey(value.documentId, value.propertyId)),
         },
         readerId,
       );

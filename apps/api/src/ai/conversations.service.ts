@@ -244,6 +244,7 @@ export class ConversationsService {
       loadMessageAttachments(
         this.prisma,
         messages.filter((message) => message.role === 'USER').map((message) => message.id),
+        userId,
       ),
       loadRunPictures(this.prisma, conversation.id, runIds),
     ]);

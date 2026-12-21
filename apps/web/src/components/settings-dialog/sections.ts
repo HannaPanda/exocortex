@@ -44,6 +44,9 @@ export const SETTINGS_SECTIONS = [
   { id: 'editor', area: 'account', audience: 'everyone' },
   { id: 'appearance', area: 'account', audience: 'everyone' },
   { id: 'chat', area: 'account', audience: 'everyone' },
+  // What counts as foreign for one's own AI runs, and one's marks on it (issue #430):
+  // a mark is a person's and spans every workspace, so it is not a workspace's group.
+  { id: 'foreign', area: 'account', audience: 'everyone' },
   // One's own AI provider keys (issue #406): a key is a person's, not a workspace's.
   { id: 'providers', area: 'account', audience: 'everyone' },
   { id: 'notifications', area: 'account', audience: 'everyone' },

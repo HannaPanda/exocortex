@@ -147,12 +147,22 @@ describe("the open page's pictures (issue #207)", () => {
       screening: 'CLEAN',
       textCorrectedById: null,
     };
-    expect(pagePictureTrust(own, 'u1', true)).toEqual({ trusted: true, reason: 'own_screened' });
-    expect(pagePictureTrust(own, 'u2', true).trusted).toBe(false);
-    expect(pagePictureTrust(own, 'u1', false).trusted).toBe(false);
-    expect(pagePictureTrust({ ...own, screening: null }, 'u1', true)).toEqual({
+    expect(pagePictureTrust(own, 'u1', true, false)).toEqual({
+      trusted: true,
+      reason: 'own_screened',
+    });
+    expect(pagePictureTrust(own, 'u2', true, false).trusted).toBe(false);
+    expect(pagePictureTrust(own, 'u1', false, false).trusted).toBe(false);
+    expect(pagePictureTrust({ ...own, screening: null }, 'u1', true, false)).toEqual({
       trusted: false,
       reason: 'unscreened',
     });
+    // A mark makes somebody else's picture trusted for its reader (issue #430),
+    // never one on a page from another workspace.
+    expect(pagePictureTrust(own, 'u2', true, true)).toEqual({
+      trusted: true,
+      reason: 'marked_safe',
+    });
+    expect(pagePictureTrust(own, 'u1', false, true).trusted).toBe(false);
   });
 });

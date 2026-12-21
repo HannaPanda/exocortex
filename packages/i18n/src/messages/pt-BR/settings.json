@@ -26,6 +26,10 @@
         "label": "Chat com IA",
         "intro": "Como o chat com IA se comporta para você. A escolha vale para a sua conta, ou seja, em qualquer dispositivo em que você iniciar sessão."
       },
+      "foreign": {
+        "label": "Conteúdo externo",
+        "intro": "O que é considerado externo para as execuções da sua IA e, portanto, bloqueia a gravação. Você pode marcar aqui itens específicos que conhece como seguros. Isso se aplica apenas a você."
+      },
       "providers": {
         "label": "Provedores de IA",
         "intro": "Suas próprias chaves de IA para OpenRouter, Synthetic ou Cline. Suas conversas com modelos desses provedores usarão sua chave e sua cota, e ninguém mais poderá usá-la."

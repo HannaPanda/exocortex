@@ -24,7 +24,7 @@ import {
   parseDatePropertyConfig,
   screeningFromColumn,
 } from '@exocortex/contracts';
-import { type PrismaClient, rowsForeignText } from '@exocortex/database';
+import { type PrismaClient, rowsForeignText, validFileMarks } from '@exocortex/database';
 
 import { AppError } from '../../common/app-error';
 import { currentAiRunId, currentCorrelationId } from '../../common/correlation';
@@ -477,6 +477,7 @@ export class AiFillWorkerService {
       orderBy: { createdAt: 'asc' },
       take: ATTACHMENTS_MAX,
       select: {
+        id: true,
         filename: true,
         mimeType: true,
         createdById: true,
@@ -488,6 +489,12 @@ export class AiFillWorkerService {
         screening: true,
       },
     });
+    // The requester's own marks count (issue #430): a run reads them as its requester's.
+    const marked = await validFileMarks(
+      this.prisma,
+      userId,
+      files.map((file) => file.id),
+    );
     let budget = ATTACHMENTS_TOTAL_MAX_CHARS;
     return files.map((file) => {
       const full = (file.correctedText ?? file.extractedText ?? file.imageDescription ?? '').trim();
@@ -500,6 +507,7 @@ export class AiFillWorkerService {
         correctedById: file.correctedText === null ? null : file.textCorrectedById,
         fetchedFromUrl: file.fetchedFromUrl,
         screening: screeningFromColumn(file.screening),
+        markedSafe: marked.has(file.id),
       });
       return {
         filename: file.filename,

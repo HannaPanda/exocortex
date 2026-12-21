@@ -2245,5 +2245,16 @@
       "p3": "You can decide in the browser or using an approval button in Telegram if you have turned it on. The Telegram message then shows every value; if the values do not fully fit, you decide in the browser. It is not yet possible in the app because it does not show the values. A typed “Yes” in the chat does not execute anything. An approval is valid for one day. Page changes continue to run as a suggestion with diff."
     },
     "where": "In the chat beneath the AI’s answer and under “Waiting on you”."
+  },
+  "fremdinhalte-als-sicher-markieren": {
+    "title": "Find foreign content and mark as safe",
+    "summary": "Under Settings, Foreign content, you can see which files, calendar events, and AI values are considered foreign for your AI runs and therefore block writing, along with the reason for each. If you recognize an entry, mark it with “Is safe”. After that, it will no longer block your own runs.",
+    "details": {
+      "p1": "The list only shows what you are allowed to read: files uploaded by someone else, fetched from the web, or whose check for instructions to an AI was not clear; events from connected calendars; and values written into a column by the AI from such text. You can search by name, page, or column, and filter by type.",
+      "p2": "“Is safe” applies to an individual entry, only for you, and only for the exact content you saw. If a new version arrives (re-read text, a correction, a changed event, a new value), the entry is considered foreign again. Marking an entire calendar or folder at once is deliberately not supported, because invitations contain text from strangers.",
+      "p3": "Only you can mark items yourself in the browser. An AI run, an agent, or a token cannot do it. You can revoke it at any time. The marking takes effect for future runs; a chat that already contains foreign content remains blocked, in which case starting a new chat helps. Web pages and responses from external tools cannot be marked.",
+      "p4": "Agents read the list with exo_foreign_content and revoke a marking with exo_foreign_mark_revoke."
+    },
+    "where": "Settings, Foreign content."
   }
 }

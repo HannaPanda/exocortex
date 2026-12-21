@@ -9,7 +9,7 @@ import {
   isAttachmentImageSource,
   screeningFromColumn,
 } from '@exocortex/contracts';
-import { type PrismaClient } from '@exocortex/database';
+import { type PrismaClient, validFileMarks } from '@exocortex/database';
 import { type ProseMirrorNode } from '@exocortex/editor';
 import { type ObjectStorage, renderImageForAgent } from '@exocortex/storage';
 
@@ -137,6 +137,8 @@ export function pagePictureTrust(
   readerId: string,
   /** False for a page shared from another workspace, which stays foreign however clean (ADR-092). */
   ownWorkspace: boolean,
+  /** Whether the reader marked this picture as safe, unchanged since (issue #430). */
+  markedSafe: boolean,
 ): AttachmentTrust {
   if (!ownWorkspace) return { trusted: false, reason: 'not_own' };
   return attachmentTrustFor({
@@ -145,6 +147,7 @@ export function pagePictureTrust(
     correctedById: picture.textCorrectedById,
     fetchedFromUrl: picture.fetchedFromUrl,
     screening: screeningFromColumn(picture.screening),
+    markedSafe,
   });
 }
 
@@ -437,11 +440,18 @@ export async function preparePagePictures(input: {
       ? new Map<string, AiImageInput>()
       : await input.pixels.loadInOrder(pictures, room);
 
+  // Asked after the pictures were described: a description written now is
+  // new content, and a mark made before it does not cover it (issue #430).
+  const marked = await validFileMarks(
+    input.prisma,
+    input.readerId,
+    pictures.map((picture) => picture.id),
+  );
   const forPrompt = pictures.map((picture): PagePictureForPrompt => ({
     id: picture.id,
     filename: picture.filename,
     description: picture.description,
-    trust: pagePictureTrust(picture, input.readerId, input.ownWorkspace),
+    trust: pagePictureTrust(picture, input.readerId, input.ownWorkspace, marked.has(picture.id)),
   }));
   const note = pagePicturesContext(forPrompt, new Set(images.keys()), more, pageTitle);
   if (note === null) return null;

@@ -4,7 +4,7 @@ import {
   chatAttachmentTextStateOf,
   screeningFromColumn,
 } from '@exocortex/contracts';
-import { type PrismaClient } from '@exocortex/database';
+import { type PrismaClient, validFileMarks } from '@exocortex/database';
 
 /**
  * Files on chat messages (issue #223): how a row is read and how it becomes
@@ -35,7 +35,10 @@ export interface ChatAttachmentRow {
   conversationMessageId: string | null;
 }
 
-export function chatAttachmentToContract(row: ChatAttachmentRow): AiChatAttachment {
+export function chatAttachmentToContract(
+  row: ChatAttachmentRow,
+  markedSafe = false,
+): AiChatAttachment {
   return {
     id: row.id,
     filename: row.filename,
@@ -44,6 +47,7 @@ export function chatAttachmentToContract(row: ChatAttachmentRow): AiChatAttachme
     description: row.imageDescription,
     textState: chatAttachmentTextStateOf(row.textStatus),
     screening: screeningFromColumn(row.screening),
+    markedSafe,
     createdAt: row.createdAt.toISOString(),
   };
 }
@@ -57,6 +61,8 @@ export function chatAttachmentToContract(row: ChatAttachmentRow): AiChatAttachme
 export async function loadMessageAttachments(
   prisma: PrismaClient,
   messageIds: readonly string[],
+  /** Whose marks say whether a file is safe for them (issue #430). */
+  readerId: string,
 ): Promise<Map<string, AiChatAttachment[]>> {
   const byMessage = new Map<string, AiChatAttachment[]>();
   if (messageIds.length === 0) return byMessage;
@@ -65,10 +71,15 @@ export async function loadMessageAttachments(
     orderBy: { createdAt: 'asc' },
     select: CHAT_ATTACHMENT_SELECT,
   });
+  const marked = await validFileMarks(
+    prisma,
+    readerId,
+    rows.map((row) => row.id),
+  );
   for (const row of rows) {
     if (row.conversationMessageId === null) continue;
     const list = byMessage.get(row.conversationMessageId) ?? [];
-    list.push(chatAttachmentToContract(row));
+    list.push(chatAttachmentToContract(row, marked.has(row.id)));
     byMessage.set(row.conversationMessageId, list);
   }
   return byMessage;

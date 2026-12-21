@@ -45,6 +45,8 @@ export function projectAttachmentText(
   attachmentId: string,
   attachment: AttachmentTextRow,
   userId: string,
+  /** Whether the reader marked this file as safe and it is unchanged since (issue #430). */
+  marks: { markedSafe: boolean },
 ): AttachmentTextResponse {
   // Who reads decides whether the text is the reader's own (ADR-096): the
   // same file is trusted for its uploader and foreign for everybody else.
@@ -54,6 +56,7 @@ export function projectAttachmentText(
     correctedById: attachment.correctedText === null ? null : attachment.textCorrectedById,
     fetchedFromUrl: attachment.fetchedFromUrl,
     screening: screeningFromColumn(attachment.screening),
+    markedSafe: marks.markedSafe,
   });
   // A row written before `documentTextMetadataSchema` existed, or by a future engine
   // reporting an extra field, must not turn a read into a 500: an unparsable

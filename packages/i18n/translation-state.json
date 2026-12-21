@@ -992,6 +992,158 @@
       "source": "d80364ae5dc59445",
       "output": "d42302edcb1e4dc1"
     },
+    "account.foreignContent.emptyDescription": {
+      "source": "4cc748f336e1bab1",
+      "output": "7f37073bd5e44d3f"
+    },
+    "account.foreignContent.emptyTitle": {
+      "source": "49cf37307a96b6cd",
+      "output": "9f5cac3cf2edba63"
+    },
+    "account.foreignContent.explain": {
+      "source": "f7ac7bd762c88ed2",
+      "output": "10e501d8a62c8ee7"
+    },
+    "account.foreignContent.kindFilter": {
+      "source": "75df3579c73089e3",
+      "output": "baaddf70fb5d432b"
+    },
+    "account.foreignContent.kinds.ai_cell": {
+      "source": "0a9893ef0b3274c1",
+      "output": "f742d351308228bb"
+    },
+    "account.foreignContent.kinds.all": {
+      "source": "3801a35c51822839",
+      "output": "a52ace420f2175d0"
+    },
+    "account.foreignContent.kinds.appointment": {
+      "source": "b047659c7285e08d",
+      "output": "8d14f6e72de8f18a"
+    },
+    "account.foreignContent.kinds.file": {
+      "source": "09cce161bf4c3e55",
+      "output": "abc7e9892806b047"
+    },
+    "account.foreignContent.listTitle": {
+      "source": "b46a6b65c674c7f6",
+      "output": "7cb76b4af12abb80"
+    },
+    "account.foreignContent.loading": {
+      "source": "097308d2c5884122",
+      "output": "cf736fc0884df340"
+    },
+    "account.foreignContent.markLapsed": {
+      "source": "22a1a2b25bfb02f8",
+      "output": "6344dc8c6b9480b5"
+    },
+    "account.foreignContent.markSafe": {
+      "source": "ea61f9ebabee53d3",
+      "output": "5d90499a220f1616"
+    },
+    "account.foreignContent.markedAt": {
+      "source": "e6f251d5c67d52b7",
+      "output": "f0a0cdb0de3d381d"
+    },
+    "account.foreignContent.markedSafe": {
+      "source": "ea61f9ebabee53d3",
+      "output": "844b25dd7ada1ee9"
+    },
+    "account.foreignContent.more": {
+      "source": "f77bb35f973f480b",
+      "output": "ac8991ef01019cf5"
+    },
+    "account.foreignContent.placeWithColumn": {
+      "source": "1c51d98ae091405b",
+      "output": "b2c5bc4c6d242fb8"
+    },
+    "account.foreignContent.reasons.ai_fill": {
+      "source": "72c83bd6d9fc9751",
+      "output": "94d29ff7a1300d36"
+    },
+    "account.foreignContent.reasons.calendar": {
+      "source": "299d06f835e7fa16",
+      "output": "c549e5fa72ce3b8b"
+    },
+    "account.foreignContent.reasons.fetched": {
+      "source": "1633d51e92db6107",
+      "output": "a0fd66f061a4f5e9"
+    },
+    "account.foreignContent.reasons.flagged": {
+      "source": "7589eac7657f589d",
+      "output": "740a57414ce45f99"
+    },
+    "account.foreignContent.reasons.not_own": {
+      "source": "a3843c83cf458782",
+      "output": "12e108423962890c"
+    },
+    "account.foreignContent.reasons.screen_failed": {
+      "source": "2160ae7f975a6f59",
+      "output": "93d143bb5843459d"
+    },
+    "account.foreignContent.reasons.unscreened": {
+      "source": "946a5ca039482ccb",
+      "output": "e67cf81a564217e4"
+    },
+    "account.foreignContent.revoke": {
+      "source": "ddc0553250b1e4d0",
+      "output": "87e6d00bbf53ec5a"
+    },
+    "account.foreignContent.scope": {
+      "source": "f12bf98b96197c86",
+      "output": "bbf8359e145f976b"
+    },
+    "account.foreignContent.screening.clean": {
+      "source": "14de7b1aba5c834f",
+      "output": "e47b5e5dfc088485"
+    },
+    "account.foreignContent.screening.failed": {
+      "source": "72b198432433da06",
+      "output": "09790b32fe2c760c"
+    },
+    "account.foreignContent.screening.flagged": {
+      "source": "8c08bc209cc03e42",
+      "output": "05e5c57ff2727304"
+    },
+    "account.foreignContent.screening.none": {
+      "source": "a363a39532ac31fa",
+      "output": "aecc86f966ac8d76"
+    },
+    "account.foreignContent.searchLabel": {
+      "source": "dd097e77dd737a2a",
+      "output": "49c266baaaa70981"
+    },
+    "account.foreignContent.searchPlaceholder": {
+      "source": "7537a291659e6ac1",
+      "output": "6730b24e9a7ff215"
+    },
+    "account.foreignContent.stateFilter": {
+      "source": "117c5a26fd140de2",
+      "output": "920e413c7d411b61"
+    },
+    "account.foreignContent.states.all": {
+      "source": "3801a35c51822839",
+      "output": "a52ace420f2175d0"
+    },
+    "account.foreignContent.states.marked": {
+      "source": "b86067ce45963ee4",
+      "output": "9a2e1f2d2519b988"
+    },
+    "account.foreignContent.states.unmarked": {
+      "source": "7eb8df9776caea5a",
+      "output": "00403e782ffb829a"
+    },
+    "account.foreignContent.title": {
+      "source": "379201d7af2f74e7",
+      "output": "5005dafeda6f90dc"
+    },
+    "account.foreignContent.untitled": {
+      "source": "949deca14afa4fa6",
+      "output": "f59ab8d1331b7b16"
+    },
+    "account.foreignContent.where": {
+      "source": "f489adf4ba5787d4",
+      "output": "f489adf4ba5787d4"
+    },
     "account.notifications.failed": {
       "source": "d76e42d66303099c",
       "output": "7c507542b569f162"
@@ -15472,6 +15624,26 @@
       "source": "15d21a30f31e9053",
       "output": "e0aee77901f14800"
     },
+    "errors.codes.foreign_content_confined": {
+      "source": "043e5eeba780ee8b",
+      "output": "61f2d8672b3b3811"
+    },
+    "errors.codes.foreign_mark_human_only": {
+      "source": "ef239c5e10912f77",
+      "output": "bd50c88a859744ca"
+    },
+    "errors.codes.foreign_mark_not_foreign": {
+      "source": "435a23ebf59998b9",
+      "output": "3cf9aaf364237366"
+    },
+    "errors.codes.foreign_mark_not_found": {
+      "source": "4f6abdf0265f09b7",
+      "output": "9c216cd19f9b22ed"
+    },
+    "errors.codes.foreign_mark_stale": {
+      "source": "6f42d78940f0488b",
+      "output": "4f7fd17b86befc69"
+    },
     "errors.codes.internal_error": {
       "source": "af44baaa3dca49c2",
       "output": "e198269c2a19003d"
@@ -19231,6 +19403,34 @@
     "features.freigaben-uebersicht.where": {
       "source": "2f5b0d93f9e22dff",
       "output": "d528f2463f253751"
+    },
+    "features.fremdinhalte-als-sicher-markieren.details.p1": {
+      "source": "85e885cae8579b33",
+      "output": "9a0e1dd8d4e4afe2"
+    },
+    "features.fremdinhalte-als-sicher-markieren.details.p2": {
+      "source": "8d2fb2b9e5419804",
+      "output": "8b734bd74b100f3f"
+    },
+    "features.fremdinhalte-als-sicher-markieren.details.p3": {
+      "source": "13f18c39b6a03542",
+      "output": "21ad6340953e3c2e"
+    },
+    "features.fremdinhalte-als-sicher-markieren.details.p4": {
+      "source": "f4f4bc351ddce295",
+      "output": "7a94485525277e90"
+    },
+    "features.fremdinhalte-als-sicher-markieren.summary": {
+      "source": "5cbe221a42b8b590",
+      "output": "1e51bb55b19877c8"
+    },
+    "features.fremdinhalte-als-sicher-markieren.title": {
+      "source": "256cf702a987b8c1",
+      "output": "fc6a9f1f1cc10bac"
+    },
+    "features.fremdinhalte-als-sicher-markieren.where": {
+      "source": "efbf6ab16fe88fac",
+      "output": "e5ba7b587b3c177a"
     },
     "features.fremdinhalte-sperre.details.p1": {
       "source": "5fc61cc4c3bacc2e",
@@ -26548,6 +26748,14 @@
       "source": "936a161c39314b05",
       "output": "936a161c39314b05"
     },
+    "settings.dialog.sections.foreign.intro": {
+      "source": "6ddbed2de2095a96",
+      "output": "22e3de30a76dcd33"
+    },
+    "settings.dialog.sections.foreign.label": {
+      "source": "d94ff2fdc0fb8ac5",
+      "output": "c77e162100d1a93e"
+    },
     "settings.dialog.sections.language.intro": {
       "source": "d4245b76ee5835e2",
       "output": "a347b23e9b1cf553"
@@ -31756,6 +31964,14 @@
       "source": "df07a315a8a1f546",
       "output": "bea3f3865295923d"
     },
+    "shell.paletteCommands.settingsSections.foreign.keywords": {
+      "source": "7ade17a5975e9b71",
+      "output": "e2a155ab7766e19e"
+    },
+    "shell.paletteCommands.settingsSections.foreign.label": {
+      "source": "31ec383e2df9fa71",
+      "output": "0ff265e2d11c7ed0"
+    },
     "shell.paletteCommands.settingsSections.language.keywords": {
       "source": "4875eaae06a8b40b",
       "output": "8914ad3b28e37614"
@@ -36281,6 +36497,158 @@
     "account.emailPreferences.title": {
       "source": "d80364ae5dc59445",
       "output": "9f0acd5112aeb28e"
+    },
+    "account.foreignContent.emptyDescription": {
+      "source": "4cc748f336e1bab1",
+      "output": "c6f3ee8dd76d38cd"
+    },
+    "account.foreignContent.emptyTitle": {
+      "source": "49cf37307a96b6cd",
+      "output": "f46cf7b0b94965ae"
+    },
+    "account.foreignContent.explain": {
+      "source": "f7ac7bd762c88ed2",
+      "output": "cd7b7aa9044432cf"
+    },
+    "account.foreignContent.kindFilter": {
+      "source": "75df3579c73089e3",
+      "output": "3868d2843d5924c1"
+    },
+    "account.foreignContent.kinds.ai_cell": {
+      "source": "0a9893ef0b3274c1",
+      "output": "672f2c581e87ca91"
+    },
+    "account.foreignContent.kinds.all": {
+      "source": "3801a35c51822839",
+      "output": "4ff402d768211082"
+    },
+    "account.foreignContent.kinds.appointment": {
+      "source": "b047659c7285e08d",
+      "output": "aef5bda4f67e1171"
+    },
+    "account.foreignContent.kinds.file": {
+      "source": "09cce161bf4c3e55",
+      "output": "f7b3eac1cf97193d"
+    },
+    "account.foreignContent.listTitle": {
+      "source": "b46a6b65c674c7f6",
+      "output": "3e9083bad861340d"
+    },
+    "account.foreignContent.loading": {
+      "source": "097308d2c5884122",
+      "output": "ac894b5b9b62e928"
+    },
+    "account.foreignContent.markLapsed": {
+      "source": "22a1a2b25bfb02f8",
+      "output": "031497d6d4f357f7"
+    },
+    "account.foreignContent.markSafe": {
+      "source": "ea61f9ebabee53d3",
+      "output": "8893d2c52e80ba19"
+    },
+    "account.foreignContent.markedAt": {
+      "source": "e6f251d5c67d52b7",
+      "output": "ac0ddb8d4ab074fd"
+    },
+    "account.foreignContent.markedSafe": {
+      "source": "ea61f9ebabee53d3",
+      "output": "8893d2c52e80ba19"
+    },
+    "account.foreignContent.more": {
+      "source": "f77bb35f973f480b",
+      "output": "86cddfa2fa534835"
+    },
+    "account.foreignContent.placeWithColumn": {
+      "source": "1c51d98ae091405b",
+      "output": "ec4f7986f73a2dcf"
+    },
+    "account.foreignContent.reasons.ai_fill": {
+      "source": "72c83bd6d9fc9751",
+      "output": "27de31ef59da5bac"
+    },
+    "account.foreignContent.reasons.calendar": {
+      "source": "299d06f835e7fa16",
+      "output": "8f1f52d766647b37"
+    },
+    "account.foreignContent.reasons.fetched": {
+      "source": "1633d51e92db6107",
+      "output": "c8ec5353bc723631"
+    },
+    "account.foreignContent.reasons.flagged": {
+      "source": "7589eac7657f589d",
+      "output": "f7c8bc43a9ce1919"
+    },
+    "account.foreignContent.reasons.not_own": {
+      "source": "a3843c83cf458782",
+      "output": "1ee3ac0713b76d3f"
+    },
+    "account.foreignContent.reasons.screen_failed": {
+      "source": "2160ae7f975a6f59",
+      "output": "3d30355eabede271"
+    },
+    "account.foreignContent.reasons.unscreened": {
+      "source": "946a5ca039482ccb",
+      "output": "0bd2c37c63ae45e8"
+    },
+    "account.foreignContent.revoke": {
+      "source": "ddc0553250b1e4d0",
+      "output": "2634b553b39290c6"
+    },
+    "account.foreignContent.scope": {
+      "source": "f12bf98b96197c86",
+      "output": "c905d7a6567a3b99"
+    },
+    "account.foreignContent.screening.clean": {
+      "source": "14de7b1aba5c834f",
+      "output": "16eafd8d279add53"
+    },
+    "account.foreignContent.screening.failed": {
+      "source": "72b198432433da06",
+      "output": "45fdadbf3979eb8b"
+    },
+    "account.foreignContent.screening.flagged": {
+      "source": "8c08bc209cc03e42",
+      "output": "8d8cf777d14904c3"
+    },
+    "account.foreignContent.screening.none": {
+      "source": "a363a39532ac31fa",
+      "output": "1ec973f36bf8dbfe"
+    },
+    "account.foreignContent.searchLabel": {
+      "source": "dd097e77dd737a2a",
+      "output": "5f55edf900896012"
+    },
+    "account.foreignContent.searchPlaceholder": {
+      "source": "7537a291659e6ac1",
+      "output": "fa7799a66635a50c"
+    },
+    "account.foreignContent.stateFilter": {
+      "source": "117c5a26fd140de2",
+      "output": "f948e59ec0e9c3f8"
+    },
+    "account.foreignContent.states.all": {
+      "source": "3801a35c51822839",
+      "output": "4ff402d768211082"
+    },
+    "account.foreignContent.states.marked": {
+      "source": "b86067ce45963ee4",
+      "output": "f948e59ec0e9c3f8"
+    },
+    "account.foreignContent.states.unmarked": {
+      "source": "7eb8df9776caea5a",
+      "output": "877dcf2df2fc3b8f"
+    },
+    "account.foreignContent.title": {
+      "source": "379201d7af2f74e7",
+      "output": "947f0bfa3982e00d"
+    },
+    "account.foreignContent.untitled": {
+      "source": "949deca14afa4fa6",
+      "output": "30d1a8cd45b235e9"
+    },
+    "account.foreignContent.where": {
+      "source": "f489adf4ba5787d4",
+      "output": "ab9089e0359bdab7"
     },
     "account.notifications.failed": {
       "source": "d76e42d66303099c",
@@ -50762,6 +51130,26 @@
       "source": "15d21a30f31e9053",
       "output": "08e0093654dd0861"
     },
+    "errors.codes.foreign_content_confined": {
+      "source": "043e5eeba780ee8b",
+      "output": "29fba7d6385c41e4"
+    },
+    "errors.codes.foreign_mark_human_only": {
+      "source": "ef239c5e10912f77",
+      "output": "a4b2a2b597796945"
+    },
+    "errors.codes.foreign_mark_not_foreign": {
+      "source": "435a23ebf59998b9",
+      "output": "e67ab7a5ddfa1888"
+    },
+    "errors.codes.foreign_mark_not_found": {
+      "source": "4f6abdf0265f09b7",
+      "output": "d50c9b26890eceb4"
+    },
+    "errors.codes.foreign_mark_stale": {
+      "source": "6f42d78940f0488b",
+      "output": "fefad95d78ba7b0c"
+    },
     "errors.codes.internal_error": {
       "source": "af44baaa3dca49c2",
       "output": "664a9d7c3231e423"
@@ -54521,6 +54909,34 @@
     "features.freigaben-uebersicht.where": {
       "source": "2f5b0d93f9e22dff",
       "output": "00aa46b80b5d0d32"
+    },
+    "features.fremdinhalte-als-sicher-markieren.details.p1": {
+      "source": "85e885cae8579b33",
+      "output": "0e4fba662c91dca8"
+    },
+    "features.fremdinhalte-als-sicher-markieren.details.p2": {
+      "source": "8d2fb2b9e5419804",
+      "output": "c6ee1fa6f1ea6005"
+    },
+    "features.fremdinhalte-als-sicher-markieren.details.p3": {
+      "source": "13f18c39b6a03542",
+      "output": "eb0e3a4cffc86e51"
+    },
+    "features.fremdinhalte-als-sicher-markieren.details.p4": {
+      "source": "f4f4bc351ddce295",
+      "output": "d39d5487ba1b0517"
+    },
+    "features.fremdinhalte-als-sicher-markieren.summary": {
+      "source": "5cbe221a42b8b590",
+      "output": "89fc0dca2be138aa"
+    },
+    "features.fremdinhalte-als-sicher-markieren.title": {
+      "source": "256cf702a987b8c1",
+      "output": "fef6f1edfc0dd352"
+    },
+    "features.fremdinhalte-als-sicher-markieren.where": {
+      "source": "efbf6ab16fe88fac",
+      "output": "c84cc050ae666646"
     },
     "features.fremdinhalte-sperre.details.p1": {
       "source": "5fc61cc4c3bacc2e",
@@ -61838,6 +62254,14 @@
       "source": "936a161c39314b05",
       "output": "936a161c39314b05"
     },
+    "settings.dialog.sections.foreign.intro": {
+      "source": "6ddbed2de2095a96",
+      "output": "a022e55d84884d90"
+    },
+    "settings.dialog.sections.foreign.label": {
+      "source": "d94ff2fdc0fb8ac5",
+      "output": "74ac6d60b44cc406"
+    },
     "settings.dialog.sections.language.intro": {
       "source": "d4245b76ee5835e2",
       "output": "a6991d1d940234d8"
@@ -67046,6 +67470,14 @@
       "source": "df07a315a8a1f546",
       "output": "a323664c7b9eb23a"
     },
+    "shell.paletteCommands.settingsSections.foreign.keywords": {
+      "source": "7ade17a5975e9b71",
+      "output": "6e04d6bed7ced97b"
+    },
+    "shell.paletteCommands.settingsSections.foreign.label": {
+      "source": "31ec383e2df9fa71",
+      "output": "30496f2bed717c61"
+    },
     "shell.paletteCommands.settingsSections.language.keywords": {
       "source": "4875eaae06a8b40b",
       "output": "99c18aa1e83d69de"
@@ -71571,6 +72003,158 @@
     "account.emailPreferences.title": {
       "source": "d80364ae5dc59445",
       "output": "95001ef04290744a"
+    },
+    "account.foreignContent.emptyDescription": {
+      "source": "4cc748f336e1bab1",
+      "output": "0296aa0bf0237acd"
+    },
+    "account.foreignContent.emptyTitle": {
+      "source": "49cf37307a96b6cd",
+      "output": "b914a0de2e702dff"
+    },
+    "account.foreignContent.explain": {
+      "source": "f7ac7bd762c88ed2",
+      "output": "aa54eebf31c5bfe2"
+    },
+    "account.foreignContent.kindFilter": {
+      "source": "75df3579c73089e3",
+      "output": "baaddf70fb5d432b"
+    },
+    "account.foreignContent.kinds.ai_cell": {
+      "source": "0a9893ef0b3274c1",
+      "output": "e0fda1f8153526d1"
+    },
+    "account.foreignContent.kinds.all": {
+      "source": "3801a35c51822839",
+      "output": "2ff59981438804b8"
+    },
+    "account.foreignContent.kinds.appointment": {
+      "source": "b047659c7285e08d",
+      "output": "2c92e65f08fbed51"
+    },
+    "account.foreignContent.kinds.file": {
+      "source": "09cce161bf4c3e55",
+      "output": "c7c15a8a6469a3b8"
+    },
+    "account.foreignContent.listTitle": {
+      "source": "b46a6b65c674c7f6",
+      "output": "40b0faf0ec334f2d"
+    },
+    "account.foreignContent.loading": {
+      "source": "097308d2c5884122",
+      "output": "3c984475154185cf"
+    },
+    "account.foreignContent.markLapsed": {
+      "source": "22a1a2b25bfb02f8",
+      "output": "d503c17a211dd734"
+    },
+    "account.foreignContent.markSafe": {
+      "source": "ea61f9ebabee53d3",
+      "output": "84dbc3b38e3ef153"
+    },
+    "account.foreignContent.markedAt": {
+      "source": "e6f251d5c67d52b7",
+      "output": "149be90f893fedc9"
+    },
+    "account.foreignContent.markedSafe": {
+      "source": "ea61f9ebabee53d3",
+      "output": "84dbc3b38e3ef153"
+    },
+    "account.foreignContent.more": {
+      "source": "f77bb35f973f480b",
+      "output": "e513cecc47e0dbd8"
+    },
+    "account.foreignContent.placeWithColumn": {
+      "source": "1c51d98ae091405b",
+      "output": "3c305ad6f385d3c0"
+    },
+    "account.foreignContent.reasons.ai_fill": {
+      "source": "72c83bd6d9fc9751",
+      "output": "97d64413522b10e2"
+    },
+    "account.foreignContent.reasons.calendar": {
+      "source": "299d06f835e7fa16",
+      "output": "8c7395a7165c3eff"
+    },
+    "account.foreignContent.reasons.fetched": {
+      "source": "1633d51e92db6107",
+      "output": "77030c419e9e1c27"
+    },
+    "account.foreignContent.reasons.flagged": {
+      "source": "7589eac7657f589d",
+      "output": "410e9e1e4893cbf0"
+    },
+    "account.foreignContent.reasons.not_own": {
+      "source": "a3843c83cf458782",
+      "output": "c72959afaefbacdc"
+    },
+    "account.foreignContent.reasons.screen_failed": {
+      "source": "2160ae7f975a6f59",
+      "output": "f37c67170b1e2407"
+    },
+    "account.foreignContent.reasons.unscreened": {
+      "source": "946a5ca039482ccb",
+      "output": "ec2b8ee09f3937ab"
+    },
+    "account.foreignContent.revoke": {
+      "source": "ddc0553250b1e4d0",
+      "output": "81954c8fb7c257e9"
+    },
+    "account.foreignContent.scope": {
+      "source": "f12bf98b96197c86",
+      "output": "a860bb1e92fe90ec"
+    },
+    "account.foreignContent.screening.clean": {
+      "source": "14de7b1aba5c834f",
+      "output": "a83d2f93567e9655"
+    },
+    "account.foreignContent.screening.failed": {
+      "source": "72b198432433da06",
+      "output": "38c60d2cfc3703f6"
+    },
+    "account.foreignContent.screening.flagged": {
+      "source": "8c08bc209cc03e42",
+      "output": "9e24203a20cb0eec"
+    },
+    "account.foreignContent.screening.none": {
+      "source": "a363a39532ac31fa",
+      "output": "fa7e3b8fa2c485ac"
+    },
+    "account.foreignContent.searchLabel": {
+      "source": "dd097e77dd737a2a",
+      "output": "733d1c742675f537"
+    },
+    "account.foreignContent.searchPlaceholder": {
+      "source": "7537a291659e6ac1",
+      "output": "102c640471164c04"
+    },
+    "account.foreignContent.stateFilter": {
+      "source": "117c5a26fd140de2",
+      "output": "e3bc18bbd0a23acf"
+    },
+    "account.foreignContent.states.all": {
+      "source": "3801a35c51822839",
+      "output": "2ff59981438804b8"
+    },
+    "account.foreignContent.states.marked": {
+      "source": "b86067ce45963ee4",
+      "output": "ec047be69e1903ba"
+    },
+    "account.foreignContent.states.unmarked": {
+      "source": "7eb8df9776caea5a",
+      "output": "1ffb5fec175b78a6"
+    },
+    "account.foreignContent.title": {
+      "source": "379201d7af2f74e7",
+      "output": "a96ee034069a40df"
+    },
+    "account.foreignContent.untitled": {
+      "source": "949deca14afa4fa6",
+      "output": "2c847c1c25d59e21"
+    },
+    "account.foreignContent.where": {
+      "source": "f489adf4ba5787d4",
+      "output": "0a6f4cdb52ff59e5"
     },
     "account.notifications.failed": {
       "source": "d76e42d66303099c",
@@ -86052,6 +86636,26 @@
       "source": "15d21a30f31e9053",
       "output": "c7ea10fa79a1e183"
     },
+    "errors.codes.foreign_content_confined": {
+      "source": "043e5eeba780ee8b",
+      "output": "ea7171b09ef3bac4"
+    },
+    "errors.codes.foreign_mark_human_only": {
+      "source": "ef239c5e10912f77",
+      "output": "80178ba8cd7f3a59"
+    },
+    "errors.codes.foreign_mark_not_foreign": {
+      "source": "435a23ebf59998b9",
+      "output": "eb95fedbd1daad25"
+    },
+    "errors.codes.foreign_mark_not_found": {
+      "source": "4f6abdf0265f09b7",
+      "output": "2666b258d143951f"
+    },
+    "errors.codes.foreign_mark_stale": {
+      "source": "6f42d78940f0488b",
+      "output": "cc360e0f5e0a447f"
+    },
     "errors.codes.internal_error": {
       "source": "af44baaa3dca49c2",
       "output": "781de5eb3462cde3"
@@ -89811,6 +90415,34 @@
     "features.freigaben-uebersicht.where": {
       "source": "2f5b0d93f9e22dff",
       "output": "e32322ba0d4da212"
+    },
+    "features.fremdinhalte-als-sicher-markieren.details.p1": {
+      "source": "85e885cae8579b33",
+      "output": "425a535fd8b5929a"
+    },
+    "features.fremdinhalte-als-sicher-markieren.details.p2": {
+      "source": "8d2fb2b9e5419804",
+      "output": "6d508dc7b9fdf5b9"
+    },
+    "features.fremdinhalte-als-sicher-markieren.details.p3": {
+      "source": "13f18c39b6a03542",
+      "output": "b1b47e82cec2a719"
+    },
+    "features.fremdinhalte-als-sicher-markieren.details.p4": {
+      "source": "f4f4bc351ddce295",
+      "output": "7a28cdef48a139d6"
+    },
+    "features.fremdinhalte-als-sicher-markieren.summary": {
+      "source": "5cbe221a42b8b590",
+      "output": "dced253fcdaa19b6"
+    },
+    "features.fremdinhalte-als-sicher-markieren.title": {
+      "source": "256cf702a987b8c1",
+      "output": "92ae4a866a794af0"
+    },
+    "features.fremdinhalte-als-sicher-markieren.where": {
+      "source": "efbf6ab16fe88fac",
+      "output": "fd1172b63802e854"
     },
     "features.fremdinhalte-sperre.details.p1": {
       "source": "5fc61cc4c3bacc2e",
@@ -97128,6 +97760,14 @@
       "source": "936a161c39314b05",
       "output": "ca526042c41b28ac"
     },
+    "settings.dialog.sections.foreign.intro": {
+      "source": "6ddbed2de2095a96",
+      "output": "fca7b467404091b2"
+    },
+    "settings.dialog.sections.foreign.label": {
+      "source": "d94ff2fdc0fb8ac5",
+      "output": "222e2e3191a9c255"
+    },
     "settings.dialog.sections.language.intro": {
       "source": "d4245b76ee5835e2",
       "output": "55b040f140e22284"
@@ -102336,6 +102976,14 @@
       "source": "df07a315a8a1f546",
       "output": "9f347f71b9dc732c"
     },
+    "shell.paletteCommands.settingsSections.foreign.keywords": {
+      "source": "7ade17a5975e9b71",
+      "output": "6b02276b6c3745a6"
+    },
+    "shell.paletteCommands.settingsSections.foreign.label": {
+      "source": "31ec383e2df9fa71",
+      "output": "e5a8412e25b52486"
+    },
     "shell.paletteCommands.settingsSections.language.keywords": {
       "source": "4875eaae06a8b40b",
       "output": "dada335c8b945324"
@@ -106861,6 +107509,158 @@
     "account.emailPreferences.title": {
       "source": "d80364ae5dc59445",
       "output": "d858f5c91f6545b0"
+    },
+    "account.foreignContent.emptyDescription": {
+      "source": "4cc748f336e1bab1",
+      "output": "745ba9b7b1193eab"
+    },
+    "account.foreignContent.emptyTitle": {
+      "source": "49cf37307a96b6cd",
+      "output": "2239a206d3980cc1"
+    },
+    "account.foreignContent.explain": {
+      "source": "f7ac7bd762c88ed2",
+      "output": "f34cc28f23c6e1ec"
+    },
+    "account.foreignContent.kindFilter": {
+      "source": "75df3579c73089e3",
+      "output": "3868d2843d5924c1"
+    },
+    "account.foreignContent.kinds.ai_cell": {
+      "source": "0a9893ef0b3274c1",
+      "output": "6222a4e538b9e614"
+    },
+    "account.foreignContent.kinds.all": {
+      "source": "3801a35c51822839",
+      "output": "7f65ef4af637ae9b"
+    },
+    "account.foreignContent.kinds.appointment": {
+      "source": "b047659c7285e08d",
+      "output": "ee0e6a0ab44519c1"
+    },
+    "account.foreignContent.kinds.file": {
+      "source": "09cce161bf4c3e55",
+      "output": "50009ce1da4d15e1"
+    },
+    "account.foreignContent.listTitle": {
+      "source": "b46a6b65c674c7f6",
+      "output": "c9be521c51686106"
+    },
+    "account.foreignContent.loading": {
+      "source": "097308d2c5884122",
+      "output": "cd706ffa6035d63d"
+    },
+    "account.foreignContent.markLapsed": {
+      "source": "22a1a2b25bfb02f8",
+      "output": "a463e0d9b0a1f89f"
+    },
+    "account.foreignContent.markSafe": {
+      "source": "ea61f9ebabee53d3",
+      "output": "c69c58a8d0b1737f"
+    },
+    "account.foreignContent.markedAt": {
+      "source": "e6f251d5c67d52b7",
+      "output": "a5d95177dbf9345a"
+    },
+    "account.foreignContent.markedSafe": {
+      "source": "ea61f9ebabee53d3",
+      "output": "c69c58a8d0b1737f"
+    },
+    "account.foreignContent.more": {
+      "source": "f77bb35f973f480b",
+      "output": "52ccdf1acfba96d4"
+    },
+    "account.foreignContent.placeWithColumn": {
+      "source": "1c51d98ae091405b",
+      "output": "51b8d2202e549015"
+    },
+    "account.foreignContent.reasons.ai_fill": {
+      "source": "72c83bd6d9fc9751",
+      "output": "a075cf0b2b7c107e"
+    },
+    "account.foreignContent.reasons.calendar": {
+      "source": "299d06f835e7fa16",
+      "output": "37eeb3d49893a80e"
+    },
+    "account.foreignContent.reasons.fetched": {
+      "source": "1633d51e92db6107",
+      "output": "c6464268163c13b1"
+    },
+    "account.foreignContent.reasons.flagged": {
+      "source": "7589eac7657f589d",
+      "output": "3dd5159eabf5306b"
+    },
+    "account.foreignContent.reasons.not_own": {
+      "source": "a3843c83cf458782",
+      "output": "c081819fafb7ab75"
+    },
+    "account.foreignContent.reasons.screen_failed": {
+      "source": "2160ae7f975a6f59",
+      "output": "33d34d48c71dc2a2"
+    },
+    "account.foreignContent.reasons.unscreened": {
+      "source": "946a5ca039482ccb",
+      "output": "54f0cd959a8ec81a"
+    },
+    "account.foreignContent.revoke": {
+      "source": "ddc0553250b1e4d0",
+      "output": "78ce07c917195765"
+    },
+    "account.foreignContent.scope": {
+      "source": "f12bf98b96197c86",
+      "output": "33442090974b91e2"
+    },
+    "account.foreignContent.screening.clean": {
+      "source": "14de7b1aba5c834f",
+      "output": "985ab026cf2f8045"
+    },
+    "account.foreignContent.screening.failed": {
+      "source": "72b198432433da06",
+      "output": "015183f7ca255e65"
+    },
+    "account.foreignContent.screening.flagged": {
+      "source": "8c08bc209cc03e42",
+      "output": "47dfdc74e8743c85"
+    },
+    "account.foreignContent.screening.none": {
+      "source": "a363a39532ac31fa",
+      "output": "8fd32ac62cf0a52e"
+    },
+    "account.foreignContent.searchLabel": {
+      "source": "dd097e77dd737a2a",
+      "output": "15910e265a5d3cfc"
+    },
+    "account.foreignContent.searchPlaceholder": {
+      "source": "7537a291659e6ac1",
+      "output": "62accb0a91438382"
+    },
+    "account.foreignContent.stateFilter": {
+      "source": "117c5a26fd140de2",
+      "output": "92c5e6656072c98a"
+    },
+    "account.foreignContent.states.all": {
+      "source": "3801a35c51822839",
+      "output": "7f65ef4af637ae9b"
+    },
+    "account.foreignContent.states.marked": {
+      "source": "b86067ce45963ee4",
+      "output": "fa8325cd4d21b5ce"
+    },
+    "account.foreignContent.states.unmarked": {
+      "source": "7eb8df9776caea5a",
+      "output": "8eda1653c6f136be"
+    },
+    "account.foreignContent.title": {
+      "source": "379201d7af2f74e7",
+      "output": "d2336bd42c25c838"
+    },
+    "account.foreignContent.untitled": {
+      "source": "949deca14afa4fa6",
+      "output": "bc0274205537c131"
+    },
+    "account.foreignContent.where": {
+      "source": "f489adf4ba5787d4",
+      "output": "f489adf4ba5787d4"
     },
     "account.notifications.failed": {
       "source": "d76e42d66303099c",
@@ -121342,6 +122142,26 @@
       "source": "15d21a30f31e9053",
       "output": "422cc4a418f297e4"
     },
+    "errors.codes.foreign_content_confined": {
+      "source": "043e5eeba780ee8b",
+      "output": "6177635e9ad805d4"
+    },
+    "errors.codes.foreign_mark_human_only": {
+      "source": "ef239c5e10912f77",
+      "output": "2f27604bb11c7016"
+    },
+    "errors.codes.foreign_mark_not_foreign": {
+      "source": "435a23ebf59998b9",
+      "output": "915c2f06c55e381b"
+    },
+    "errors.codes.foreign_mark_not_found": {
+      "source": "4f6abdf0265f09b7",
+      "output": "7bdf966e7d7a7e1a"
+    },
+    "errors.codes.foreign_mark_stale": {
+      "source": "6f42d78940f0488b",
+      "output": "6e76c98d76d7993c"
+    },
     "errors.codes.internal_error": {
       "source": "af44baaa3dca49c2",
       "output": "3952d95e656e8cf5"
@@ -125101,6 +125921,34 @@
     "features.freigaben-uebersicht.where": {
       "source": "2f5b0d93f9e22dff",
       "output": "cf49f5a6da28cf6a"
+    },
+    "features.fremdinhalte-als-sicher-markieren.details.p1": {
+      "source": "85e885cae8579b33",
+      "output": "61ad8032a2eaf333"
+    },
+    "features.fremdinhalte-als-sicher-markieren.details.p2": {
+      "source": "8d2fb2b9e5419804",
+      "output": "34c0f10caf7acc14"
+    },
+    "features.fremdinhalte-als-sicher-markieren.details.p3": {
+      "source": "13f18c39b6a03542",
+      "output": "83c35c1761ac3da6"
+    },
+    "features.fremdinhalte-als-sicher-markieren.details.p4": {
+      "source": "f4f4bc351ddce295",
+      "output": "089b5591aae3ee51"
+    },
+    "features.fremdinhalte-als-sicher-markieren.summary": {
+      "source": "5cbe221a42b8b590",
+      "output": "e627e0aab2e31923"
+    },
+    "features.fremdinhalte-als-sicher-markieren.title": {
+      "source": "256cf702a987b8c1",
+      "output": "2de5bbc76af4c01a"
+    },
+    "features.fremdinhalte-als-sicher-markieren.where": {
+      "source": "efbf6ab16fe88fac",
+      "output": "2cccff13c12595be"
     },
     "features.fremdinhalte-sperre.details.p1": {
       "source": "5fc61cc4c3bacc2e",
@@ -132418,6 +133266,14 @@
       "source": "936a161c39314b05",
       "output": "936a161c39314b05"
     },
+    "settings.dialog.sections.foreign.intro": {
+      "source": "6ddbed2de2095a96",
+      "output": "07c2a9b44143546b"
+    },
+    "settings.dialog.sections.foreign.label": {
+      "source": "d94ff2fdc0fb8ac5",
+      "output": "a4d46a2f882614e2"
+    },
     "settings.dialog.sections.language.intro": {
       "source": "d4245b76ee5835e2",
       "output": "f49d8c0b8e53429c"
@@ -137626,6 +138482,14 @@
       "source": "df07a315a8a1f546",
       "output": "0bd25dad326cad7f"
     },
+    "shell.paletteCommands.settingsSections.foreign.keywords": {
+      "source": "7ade17a5975e9b71",
+      "output": "a904f307ac2d44ee"
+    },
+    "shell.paletteCommands.settingsSections.foreign.label": {
+      "source": "31ec383e2df9fa71",
+      "output": "248964a83eeab828"
+    },
     "shell.paletteCommands.settingsSections.language.keywords": {
       "source": "4875eaae06a8b40b",
       "output": "7984dc1632dfc500"
@@ -142151,6 +143015,158 @@
     "account.emailPreferences.title": {
       "source": "d80364ae5dc59445",
       "output": "f90962fa66890584"
+    },
+    "account.foreignContent.emptyDescription": {
+      "source": "4cc748f336e1bab1",
+      "output": "056a6e170285a9fc"
+    },
+    "account.foreignContent.emptyTitle": {
+      "source": "49cf37307a96b6cd",
+      "output": "7956de4fa0f35f6c"
+    },
+    "account.foreignContent.explain": {
+      "source": "f7ac7bd762c88ed2",
+      "output": "42d48830b16261c1"
+    },
+    "account.foreignContent.kindFilter": {
+      "source": "75df3579c73089e3",
+      "output": "baaddf70fb5d432b"
+    },
+    "account.foreignContent.kinds.ai_cell": {
+      "source": "0a9893ef0b3274c1",
+      "output": "69efd753ec6960f6"
+    },
+    "account.foreignContent.kinds.all": {
+      "source": "3801a35c51822839",
+      "output": "3801a35c51822839"
+    },
+    "account.foreignContent.kinds.appointment": {
+      "source": "b047659c7285e08d",
+      "output": "48e737dfbdeae5e5"
+    },
+    "account.foreignContent.kinds.file": {
+      "source": "09cce161bf4c3e55",
+      "output": "6067a9a877375a28"
+    },
+    "account.foreignContent.listTitle": {
+      "source": "b46a6b65c674c7f6",
+      "output": "fb8e7a1a3cb7b25d"
+    },
+    "account.foreignContent.loading": {
+      "source": "097308d2c5884122",
+      "output": "cb3bc772a7f2fca9"
+    },
+    "account.foreignContent.markLapsed": {
+      "source": "22a1a2b25bfb02f8",
+      "output": "1d3cad1afc7f67d7"
+    },
+    "account.foreignContent.markSafe": {
+      "source": "ea61f9ebabee53d3",
+      "output": "2b1a02e54385ed5b"
+    },
+    "account.foreignContent.markedAt": {
+      "source": "e6f251d5c67d52b7",
+      "output": "5a81984155054811"
+    },
+    "account.foreignContent.markedSafe": {
+      "source": "ea61f9ebabee53d3",
+      "output": "2b1a02e54385ed5b"
+    },
+    "account.foreignContent.more": {
+      "source": "f77bb35f973f480b",
+      "output": "e3459b3bdf709f1d"
+    },
+    "account.foreignContent.placeWithColumn": {
+      "source": "1c51d98ae091405b",
+      "output": "0ec952fc8f70c55d"
+    },
+    "account.foreignContent.reasons.ai_fill": {
+      "source": "72c83bd6d9fc9751",
+      "output": "dd5d2490ea9947b1"
+    },
+    "account.foreignContent.reasons.calendar": {
+      "source": "299d06f835e7fa16",
+      "output": "8310e1739bc42487"
+    },
+    "account.foreignContent.reasons.fetched": {
+      "source": "1633d51e92db6107",
+      "output": "bf9a966b0cb60012"
+    },
+    "account.foreignContent.reasons.flagged": {
+      "source": "7589eac7657f589d",
+      "output": "d36d021ba963e40b"
+    },
+    "account.foreignContent.reasons.not_own": {
+      "source": "a3843c83cf458782",
+      "output": "e6ad6d92b3d7d66f"
+    },
+    "account.foreignContent.reasons.screen_failed": {
+      "source": "2160ae7f975a6f59",
+      "output": "0d45bb2ba6d11f50"
+    },
+    "account.foreignContent.reasons.unscreened": {
+      "source": "946a5ca039482ccb",
+      "output": "a8381d12e77c5e96"
+    },
+    "account.foreignContent.revoke": {
+      "source": "ddc0553250b1e4d0",
+      "output": "9125329b68dbc308"
+    },
+    "account.foreignContent.scope": {
+      "source": "f12bf98b96197c86",
+      "output": "406a445db7e4cadd"
+    },
+    "account.foreignContent.screening.clean": {
+      "source": "14de7b1aba5c834f",
+      "output": "ea2bff74e4571bc9"
+    },
+    "account.foreignContent.screening.failed": {
+      "source": "72b198432433da06",
+      "output": "c4fe001d096621be"
+    },
+    "account.foreignContent.screening.flagged": {
+      "source": "8c08bc209cc03e42",
+      "output": "27142b583e838c0d"
+    },
+    "account.foreignContent.screening.none": {
+      "source": "a363a39532ac31fa",
+      "output": "e66afbf8d2d09fd2"
+    },
+    "account.foreignContent.searchLabel": {
+      "source": "dd097e77dd737a2a",
+      "output": "5d33a9ac30b91d99"
+    },
+    "account.foreignContent.searchPlaceholder": {
+      "source": "7537a291659e6ac1",
+      "output": "eaedd8056d0c15cf"
+    },
+    "account.foreignContent.stateFilter": {
+      "source": "117c5a26fd140de2",
+      "output": "61e83146408565fc"
+    },
+    "account.foreignContent.states.all": {
+      "source": "3801a35c51822839",
+      "output": "3801a35c51822839"
+    },
+    "account.foreignContent.states.marked": {
+      "source": "b86067ce45963ee4",
+      "output": "19e0a71170e6dac1"
+    },
+    "account.foreignContent.states.unmarked": {
+      "source": "7eb8df9776caea5a",
+      "output": "d68728858893ffa5"
+    },
+    "account.foreignContent.title": {
+      "source": "379201d7af2f74e7",
+      "output": "ccf07f3ebc0aee67"
+    },
+    "account.foreignContent.untitled": {
+      "source": "949deca14afa4fa6",
+      "output": "e4c05c374f48dca6"
+    },
+    "account.foreignContent.where": {
+      "source": "f489adf4ba5787d4",
+      "output": "f489adf4ba5787d4"
     },
     "account.notifications.failed": {
       "source": "d76e42d66303099c",
@@ -156632,6 +157648,26 @@
       "source": "15d21a30f31e9053",
       "output": "9c95caffb23b2f4a"
     },
+    "errors.codes.foreign_content_confined": {
+      "source": "043e5eeba780ee8b",
+      "output": "4c88c2edf787f924"
+    },
+    "errors.codes.foreign_mark_human_only": {
+      "source": "ef239c5e10912f77",
+      "output": "54d283acea836703"
+    },
+    "errors.codes.foreign_mark_not_foreign": {
+      "source": "435a23ebf59998b9",
+      "output": "6c6f9216594b956f"
+    },
+    "errors.codes.foreign_mark_not_found": {
+      "source": "4f6abdf0265f09b7",
+      "output": "46d68a96c3069b38"
+    },
+    "errors.codes.foreign_mark_stale": {
+      "source": "6f42d78940f0488b",
+      "output": "f403b53e1c25b43f"
+    },
     "errors.codes.internal_error": {
       "source": "af44baaa3dca49c2",
       "output": "b51daf82ee1c2270"
@@ -160391,6 +161427,34 @@
     "features.freigaben-uebersicht.where": {
       "source": "2f5b0d93f9e22dff",
       "output": "63bbd795d99f3ecc"
+    },
+    "features.fremdinhalte-als-sicher-markieren.details.p1": {
+      "source": "85e885cae8579b33",
+      "output": "47ee0750531e5589"
+    },
+    "features.fremdinhalte-als-sicher-markieren.details.p2": {
+      "source": "8d2fb2b9e5419804",
+      "output": "59bdea40e4541a57"
+    },
+    "features.fremdinhalte-als-sicher-markieren.details.p3": {
+      "source": "13f18c39b6a03542",
+      "output": "975a77624c3eb27e"
+    },
+    "features.fremdinhalte-als-sicher-markieren.details.p4": {
+      "source": "f4f4bc351ddce295",
+      "output": "5cfdfe6a72406de6"
+    },
+    "features.fremdinhalte-als-sicher-markieren.summary": {
+      "source": "5cbe221a42b8b590",
+      "output": "4f52d61b3fbb7a67"
+    },
+    "features.fremdinhalte-als-sicher-markieren.title": {
+      "source": "256cf702a987b8c1",
+      "output": "5abbe53a70919a0e"
+    },
+    "features.fremdinhalte-als-sicher-markieren.where": {
+      "source": "efbf6ab16fe88fac",
+      "output": "9a5d2e77ac12c1d0"
     },
     "features.fremdinhalte-sperre.details.p1": {
       "source": "5fc61cc4c3bacc2e",
@@ -167708,6 +168772,14 @@
       "source": "936a161c39314b05",
       "output": "936a161c39314b05"
     },
+    "settings.dialog.sections.foreign.intro": {
+      "source": "6ddbed2de2095a96",
+      "output": "82caff732791196a"
+    },
+    "settings.dialog.sections.foreign.label": {
+      "source": "d94ff2fdc0fb8ac5",
+      "output": "13dcb9d0681cad9d"
+    },
     "settings.dialog.sections.language.intro": {
       "source": "d4245b76ee5835e2",
       "output": "78769bfc62e214e0"
@@ -172916,6 +173988,14 @@
       "source": "df07a315a8a1f546",
       "output": "946fcc92b524e547"
     },
+    "shell.paletteCommands.settingsSections.foreign.keywords": {
+      "source": "7ade17a5975e9b71",
+      "output": "20611e2475508b38"
+    },
+    "shell.paletteCommands.settingsSections.foreign.label": {
+      "source": "31ec383e2df9fa71",
+      "output": "41b78c350cbaebf4"
+    },
     "shell.paletteCommands.settingsSections.language.keywords": {
       "source": "4875eaae06a8b40b",
       "output": "d0a8d4dc90e96a75"
@@ -177441,6 +178521,158 @@
     "account.emailPreferences.title": {
       "source": "d80364ae5dc59445",
       "output": "b5ac2db1b8994e04"
+    },
+    "account.foreignContent.emptyDescription": {
+      "source": "4cc748f336e1bab1",
+      "output": "b9fd327d22671a2e"
+    },
+    "account.foreignContent.emptyTitle": {
+      "source": "49cf37307a96b6cd",
+      "output": "d481ad1adaaf60a6"
+    },
+    "account.foreignContent.explain": {
+      "source": "f7ac7bd762c88ed2",
+      "output": "b7567b994e552ed4"
+    },
+    "account.foreignContent.kindFilter": {
+      "source": "75df3579c73089e3",
+      "output": "6c1dd2e531d4dd79"
+    },
+    "account.foreignContent.kinds.ai_cell": {
+      "source": "0a9893ef0b3274c1",
+      "output": "4629863b0718abb0"
+    },
+    "account.foreignContent.kinds.all": {
+      "source": "3801a35c51822839",
+      "output": "11366eeda2682659"
+    },
+    "account.foreignContent.kinds.appointment": {
+      "source": "b047659c7285e08d",
+      "output": "aec37cb77e208ca7"
+    },
+    "account.foreignContent.kinds.file": {
+      "source": "09cce161bf4c3e55",
+      "output": "98175ca9c90f16d1"
+    },
+    "account.foreignContent.listTitle": {
+      "source": "b46a6b65c674c7f6",
+      "output": "e96b329a31d73c0f"
+    },
+    "account.foreignContent.loading": {
+      "source": "097308d2c5884122",
+      "output": "80278a9250debe6b"
+    },
+    "account.foreignContent.markLapsed": {
+      "source": "22a1a2b25bfb02f8",
+      "output": "90a96811f6e574aa"
+    },
+    "account.foreignContent.markSafe": {
+      "source": "ea61f9ebabee53d3",
+      "output": "2c8458e1ccf1b5a6"
+    },
+    "account.foreignContent.markedAt": {
+      "source": "e6f251d5c67d52b7",
+      "output": "e07e2c30f2ac2414"
+    },
+    "account.foreignContent.markedSafe": {
+      "source": "ea61f9ebabee53d3",
+      "output": "2c8458e1ccf1b5a6"
+    },
+    "account.foreignContent.more": {
+      "source": "f77bb35f973f480b",
+      "output": "d888bc809beaf8de"
+    },
+    "account.foreignContent.placeWithColumn": {
+      "source": "1c51d98ae091405b",
+      "output": "dae1bc42dfdeb324"
+    },
+    "account.foreignContent.reasons.ai_fill": {
+      "source": "72c83bd6d9fc9751",
+      "output": "a2083fa73e50876b"
+    },
+    "account.foreignContent.reasons.calendar": {
+      "source": "299d06f835e7fa16",
+      "output": "23ce2e0d488bf955"
+    },
+    "account.foreignContent.reasons.fetched": {
+      "source": "1633d51e92db6107",
+      "output": "bec17583ea595587"
+    },
+    "account.foreignContent.reasons.flagged": {
+      "source": "7589eac7657f589d",
+      "output": "e6a99823014f312c"
+    },
+    "account.foreignContent.reasons.not_own": {
+      "source": "a3843c83cf458782",
+      "output": "ccc8ca45da3d282b"
+    },
+    "account.foreignContent.reasons.screen_failed": {
+      "source": "2160ae7f975a6f59",
+      "output": "e5c8487b594913a8"
+    },
+    "account.foreignContent.reasons.unscreened": {
+      "source": "946a5ca039482ccb",
+      "output": "181d118f312b06e9"
+    },
+    "account.foreignContent.revoke": {
+      "source": "ddc0553250b1e4d0",
+      "output": "9234a0683653a982"
+    },
+    "account.foreignContent.scope": {
+      "source": "f12bf98b96197c86",
+      "output": "3977140981c07beb"
+    },
+    "account.foreignContent.screening.clean": {
+      "source": "14de7b1aba5c834f",
+      "output": "64d3bd29b4543e41"
+    },
+    "account.foreignContent.screening.failed": {
+      "source": "72b198432433da06",
+      "output": "60f1cdb058fe8c42"
+    },
+    "account.foreignContent.screening.flagged": {
+      "source": "8c08bc209cc03e42",
+      "output": "34f6ddfbdc80079d"
+    },
+    "account.foreignContent.screening.none": {
+      "source": "a363a39532ac31fa",
+      "output": "ae35f3327c37a094"
+    },
+    "account.foreignContent.searchLabel": {
+      "source": "dd097e77dd737a2a",
+      "output": "dcef96697b8a7e9d"
+    },
+    "account.foreignContent.searchPlaceholder": {
+      "source": "7537a291659e6ac1",
+      "output": "a969864c9bf881af"
+    },
+    "account.foreignContent.stateFilter": {
+      "source": "117c5a26fd140de2",
+      "output": "75f606d45cb74fea"
+    },
+    "account.foreignContent.states.all": {
+      "source": "3801a35c51822839",
+      "output": "11366eeda2682659"
+    },
+    "account.foreignContent.states.marked": {
+      "source": "b86067ce45963ee4",
+      "output": "1f4c7206066076fe"
+    },
+    "account.foreignContent.states.unmarked": {
+      "source": "7eb8df9776caea5a",
+      "output": "4f57dc4b7caf474e"
+    },
+    "account.foreignContent.title": {
+      "source": "379201d7af2f74e7",
+      "output": "157a0d25c1692b7f"
+    },
+    "account.foreignContent.untitled": {
+      "source": "949deca14afa4fa6",
+      "output": "5604e5096a53eba8"
+    },
+    "account.foreignContent.where": {
+      "source": "f489adf4ba5787d4",
+      "output": "17a603accfc288de"
     },
     "account.notifications.failed": {
       "source": "d76e42d66303099c",
@@ -191922,6 +193154,26 @@
       "source": "15d21a30f31e9053",
       "output": "2221edbd0a1b4515"
     },
+    "errors.codes.foreign_content_confined": {
+      "source": "043e5eeba780ee8b",
+      "output": "e2f2f3be19d43001"
+    },
+    "errors.codes.foreign_mark_human_only": {
+      "source": "ef239c5e10912f77",
+      "output": "af405dd9e05f0c6c"
+    },
+    "errors.codes.foreign_mark_not_foreign": {
+      "source": "435a23ebf59998b9",
+      "output": "c756a90cbacad47a"
+    },
+    "errors.codes.foreign_mark_not_found": {
+      "source": "4f6abdf0265f09b7",
+      "output": "37bbe5f416c5b8c3"
+    },
+    "errors.codes.foreign_mark_stale": {
+      "source": "6f42d78940f0488b",
+      "output": "f1550ff305b7f607"
+    },
     "errors.codes.internal_error": {
       "source": "af44baaa3dca49c2",
       "output": "323d140ebffbe621"
@@ -195681,6 +196933,34 @@
     "features.freigaben-uebersicht.where": {
       "source": "2f5b0d93f9e22dff",
       "output": "bb7388acb4c2231c"
+    },
+    "features.fremdinhalte-als-sicher-markieren.details.p1": {
+      "source": "85e885cae8579b33",
+      "output": "33cb34314fb6f2a2"
+    },
+    "features.fremdinhalte-als-sicher-markieren.details.p2": {
+      "source": "8d2fb2b9e5419804",
+      "output": "a91cb502fd025005"
+    },
+    "features.fremdinhalte-als-sicher-markieren.details.p3": {
+      "source": "13f18c39b6a03542",
+      "output": "8ff63b8b0303e9c2"
+    },
+    "features.fremdinhalte-als-sicher-markieren.details.p4": {
+      "source": "f4f4bc351ddce295",
+      "output": "977ee0774aae6462"
+    },
+    "features.fremdinhalte-als-sicher-markieren.summary": {
+      "source": "5cbe221a42b8b590",
+      "output": "82af25327e9f7b1b"
+    },
+    "features.fremdinhalte-als-sicher-markieren.title": {
+      "source": "256cf702a987b8c1",
+      "output": "f0477672d1d6a313"
+    },
+    "features.fremdinhalte-als-sicher-markieren.where": {
+      "source": "efbf6ab16fe88fac",
+      "output": "d0a80e9880ede939"
     },
     "features.fremdinhalte-sperre.details.p1": {
       "source": "5fc61cc4c3bacc2e",
@@ -202998,6 +204278,14 @@
       "source": "936a161c39314b05",
       "output": "3a13dabbdfe6e380"
     },
+    "settings.dialog.sections.foreign.intro": {
+      "source": "6ddbed2de2095a96",
+      "output": "53956507a9e9a505"
+    },
+    "settings.dialog.sections.foreign.label": {
+      "source": "d94ff2fdc0fb8ac5",
+      "output": "5a21123655f67d43"
+    },
     "settings.dialog.sections.language.intro": {
       "source": "d4245b76ee5835e2",
       "output": "43d323c1a484f718"
@@ -208206,6 +209494,14 @@
       "source": "df07a315a8a1f546",
       "output": "db930e4fdb24de59"
     },
+    "shell.paletteCommands.settingsSections.foreign.keywords": {
+      "source": "7ade17a5975e9b71",
+      "output": "87ae06f2dc27cd4a"
+    },
+    "shell.paletteCommands.settingsSections.foreign.label": {
+      "source": "31ec383e2df9fa71",
+      "output": "8ce88d82328c62ce"
+    },
     "shell.paletteCommands.settingsSections.language.keywords": {
       "source": "4875eaae06a8b40b",
       "output": "f449eed773b61977"
@@ -212731,6 +214027,158 @@
     "account.emailPreferences.title": {
       "source": "d80364ae5dc59445",
       "output": "c7733136e2f03460"
+    },
+    "account.foreignContent.emptyDescription": {
+      "source": "4cc748f336e1bab1",
+      "output": "464effcac18fba56"
+    },
+    "account.foreignContent.emptyTitle": {
+      "source": "49cf37307a96b6cd",
+      "output": "ec58f70ee77063c6"
+    },
+    "account.foreignContent.explain": {
+      "source": "f7ac7bd762c88ed2",
+      "output": "bb2ae563bc558b34"
+    },
+    "account.foreignContent.kindFilter": {
+      "source": "75df3579c73089e3",
+      "output": "3868d2843d5924c1"
+    },
+    "account.foreignContent.kinds.ai_cell": {
+      "source": "0a9893ef0b3274c1",
+      "output": "0bd8f11dad9788db"
+    },
+    "account.foreignContent.kinds.all": {
+      "source": "3801a35c51822839",
+      "output": "bd02b9a7d71dac67"
+    },
+    "account.foreignContent.kinds.appointment": {
+      "source": "b047659c7285e08d",
+      "output": "aef5bda4f67e1171"
+    },
+    "account.foreignContent.kinds.file": {
+      "source": "09cce161bf4c3e55",
+      "output": "c11445cb4fe129bf"
+    },
+    "account.foreignContent.listTitle": {
+      "source": "b46a6b65c674c7f6",
+      "output": "3e9083bad861340d"
+    },
+    "account.foreignContent.loading": {
+      "source": "097308d2c5884122",
+      "output": "f9cfaf0abdf09fae"
+    },
+    "account.foreignContent.markLapsed": {
+      "source": "22a1a2b25bfb02f8",
+      "output": "053a30261d3879c1"
+    },
+    "account.foreignContent.markSafe": {
+      "source": "ea61f9ebabee53d3",
+      "output": "87aad4073912aad5"
+    },
+    "account.foreignContent.markedAt": {
+      "source": "e6f251d5c67d52b7",
+      "output": "e3e6532839b24399"
+    },
+    "account.foreignContent.markedSafe": {
+      "source": "ea61f9ebabee53d3",
+      "output": "87aad4073912aad5"
+    },
+    "account.foreignContent.more": {
+      "source": "f77bb35f973f480b",
+      "output": "368d58ebc90b7170"
+    },
+    "account.foreignContent.placeWithColumn": {
+      "source": "1c51d98ae091405b",
+      "output": "e9aaa044b95eb1ec"
+    },
+    "account.foreignContent.reasons.ai_fill": {
+      "source": "72c83bd6d9fc9751",
+      "output": "15dc3fc921967c6b"
+    },
+    "account.foreignContent.reasons.calendar": {
+      "source": "299d06f835e7fa16",
+      "output": "3b1ade1d8a730f2c"
+    },
+    "account.foreignContent.reasons.fetched": {
+      "source": "1633d51e92db6107",
+      "output": "41468a2aecfa5b31"
+    },
+    "account.foreignContent.reasons.flagged": {
+      "source": "7589eac7657f589d",
+      "output": "452a7336f9ebe53e"
+    },
+    "account.foreignContent.reasons.not_own": {
+      "source": "a3843c83cf458782",
+      "output": "15487dd8ab28e06d"
+    },
+    "account.foreignContent.reasons.screen_failed": {
+      "source": "2160ae7f975a6f59",
+      "output": "b2fc9336d5e4ef8f"
+    },
+    "account.foreignContent.reasons.unscreened": {
+      "source": "946a5ca039482ccb",
+      "output": "827a1c81f08d47fe"
+    },
+    "account.foreignContent.revoke": {
+      "source": "ddc0553250b1e4d0",
+      "output": "f3404a4d6d1f4b5c"
+    },
+    "account.foreignContent.scope": {
+      "source": "f12bf98b96197c86",
+      "output": "a09c13190235f650"
+    },
+    "account.foreignContent.screening.clean": {
+      "source": "14de7b1aba5c834f",
+      "output": "323034b1e710cadc"
+    },
+    "account.foreignContent.screening.failed": {
+      "source": "72b198432433da06",
+      "output": "37c915796fd42dca"
+    },
+    "account.foreignContent.screening.flagged": {
+      "source": "8c08bc209cc03e42",
+      "output": "c5cf54cbd8d62e08"
+    },
+    "account.foreignContent.screening.none": {
+      "source": "a363a39532ac31fa",
+      "output": "b587ee48d2c18f94"
+    },
+    "account.foreignContent.searchLabel": {
+      "source": "dd097e77dd737a2a",
+      "output": "5f55edf900896012"
+    },
+    "account.foreignContent.searchPlaceholder": {
+      "source": "7537a291659e6ac1",
+      "output": "3dac50360f330d2a"
+    },
+    "account.foreignContent.stateFilter": {
+      "source": "117c5a26fd140de2",
+      "output": "1e36ca9bf51d81a0"
+    },
+    "account.foreignContent.states.all": {
+      "source": "3801a35c51822839",
+      "output": "bd02b9a7d71dac67"
+    },
+    "account.foreignContent.states.marked": {
+      "source": "b86067ce45963ee4",
+      "output": "c8b80cb75ed14c78"
+    },
+    "account.foreignContent.states.unmarked": {
+      "source": "7eb8df9776caea5a",
+      "output": "2c7b4905eb98ed36"
+    },
+    "account.foreignContent.title": {
+      "source": "379201d7af2f74e7",
+      "output": "364764d988ad5c7e"
+    },
+    "account.foreignContent.untitled": {
+      "source": "949deca14afa4fa6",
+      "output": "9469c6553b7543ea"
+    },
+    "account.foreignContent.where": {
+      "source": "f489adf4ba5787d4",
+      "output": "94eb6d788f9aaf0f"
     },
     "account.notifications.failed": {
       "source": "d76e42d66303099c",
@@ -227212,6 +228660,26 @@
       "source": "15d21a30f31e9053",
       "output": "2809ccc2bc4478c5"
     },
+    "errors.codes.foreign_content_confined": {
+      "source": "043e5eeba780ee8b",
+      "output": "2669b432a103a7db"
+    },
+    "errors.codes.foreign_mark_human_only": {
+      "source": "ef239c5e10912f77",
+      "output": "00913e196db8fa72"
+    },
+    "errors.codes.foreign_mark_not_foreign": {
+      "source": "435a23ebf59998b9",
+      "output": "94b87873fd33f603"
+    },
+    "errors.codes.foreign_mark_not_found": {
+      "source": "4f6abdf0265f09b7",
+      "output": "af20a4b89122cf8d"
+    },
+    "errors.codes.foreign_mark_stale": {
+      "source": "6f42d78940f0488b",
+      "output": "05129719285bbc0a"
+    },
     "errors.codes.internal_error": {
       "source": "af44baaa3dca49c2",
       "output": "9b7f1bd103f43988"
@@ -230971,6 +232439,34 @@
     "features.freigaben-uebersicht.where": {
       "source": "2f5b0d93f9e22dff",
       "output": "1ead4140e0724aea"
+    },
+    "features.fremdinhalte-als-sicher-markieren.details.p1": {
+      "source": "85e885cae8579b33",
+      "output": "d8017dceedc6a332"
+    },
+    "features.fremdinhalte-als-sicher-markieren.details.p2": {
+      "source": "8d2fb2b9e5419804",
+      "output": "cf96258aa46b4384"
+    },
+    "features.fremdinhalte-als-sicher-markieren.details.p3": {
+      "source": "13f18c39b6a03542",
+      "output": "d12268c72f4555ae"
+    },
+    "features.fremdinhalte-als-sicher-markieren.details.p4": {
+      "source": "f4f4bc351ddce295",
+      "output": "441380c9bdb1c7c9"
+    },
+    "features.fremdinhalte-als-sicher-markieren.summary": {
+      "source": "5cbe221a42b8b590",
+      "output": "7677b0047dd49781"
+    },
+    "features.fremdinhalte-als-sicher-markieren.title": {
+      "source": "256cf702a987b8c1",
+      "output": "edb4617e09230c95"
+    },
+    "features.fremdinhalte-als-sicher-markieren.where": {
+      "source": "efbf6ab16fe88fac",
+      "output": "ab2fe974c9a8c1be"
     },
     "features.fremdinhalte-sperre.details.p1": {
       "source": "5fc61cc4c3bacc2e",
@@ -238288,6 +239784,14 @@
       "source": "936a161c39314b05",
       "output": "936a161c39314b05"
     },
+    "settings.dialog.sections.foreign.intro": {
+      "source": "6ddbed2de2095a96",
+      "output": "77c6107347cf9f87"
+    },
+    "settings.dialog.sections.foreign.label": {
+      "source": "d94ff2fdc0fb8ac5",
+      "output": "e030eff9e2a06bf5"
+    },
     "settings.dialog.sections.language.intro": {
       "source": "d4245b76ee5835e2",
       "output": "1508046857d48088"
@@ -243495,6 +244999,14 @@
     "shell.paletteCommands.settingsSections.editor.label": {
       "source": "df07a315a8a1f546",
       "output": "d2e4e699f637640c"
+    },
+    "shell.paletteCommands.settingsSections.foreign.keywords": {
+      "source": "7ade17a5975e9b71",
+      "output": "7fd96e1c67cfccb3"
+    },
+    "shell.paletteCommands.settingsSections.foreign.label": {
+      "source": "31ec383e2df9fa71",
+      "output": "ab58e587053cf515"
     },
     "shell.paletteCommands.settingsSections.language.keywords": {
       "source": "4875eaae06a8b40b",
