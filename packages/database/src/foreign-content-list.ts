@@ -1,5 +1,4 @@
 import { Prisma, type PrismaClient } from './client';
-import { FILE_DIGEST_COLUMNS } from './foreign-marks';
 
 /**
  * The stored foreign text one person may read, for the list "Als fremd
@@ -15,7 +14,10 @@ import { FILE_DIGEST_COLUMNS } from './foreign-marks';
  * The SQL mirrors the trust predicates (`attachmentTrustFor` with no mark,
  * `aiFilledValueForeignText`) so the list holds exactly what is foreign by
  * nature; the service decides each entry's reason with the predicates
- * themselves. Entries are ordered newest first and paged by offset.
+ * themselves. Entries are ordered newest first and paged by offset. No
+ * text is read or hashed here: the fingerprints are computed afterwards for
+ * the page that is returned only (`currentFileFingerprints` and its
+ * siblings), because a file's text can be five million characters.
  */
 
 export type ForeignContentListKind = 'file' | 'appointment' | 'ai_cell';
@@ -43,9 +45,6 @@ export interface ForeignContentListRow {
   correctedById: string | null;
   fetchedFromUrl: boolean | null;
   screening: string | null;
-  storageKey: string | null;
-  textDigest: string | null;
-  descriptionDigest: string | null;
   /** The appointment's database mark, or the AI value's material origin (`null` for a cell that is gone). */
   origin: string | null;
   /** AI values only: the batch that wrote the value. */
@@ -85,7 +84,6 @@ function fileBranch(readerId: string): Prisma.Sql {
       CASE WHEN a."correctedText" IS NULL THEN NULL ELSE a."textCorrectedById" END
         AS "correctedById",
       a."fetchedFromUrl" AS "fetchedFromUrl", a."screening"::text AS "screening",
-      a."storageKey" AS "storageKey", ${FILE_DIGEST_COLUMNS},
       'attachment' AS "origin", NULL::text AS "aiRunId",
       'FILE' AS "markKind"
     FROM "attachment" a
@@ -122,7 +120,6 @@ function appointmentBranch(): Prisma.Sql {
       ) AS "changedAt",
       NULL::text AS "createdById", NULL::text AS "correctedById",
       NULL::boolean AS "fetchedFromUrl", NULL::text AS "screening",
-      NULL::text AS "storageKey", NULL::text AS "textDigest", NULL::text AS "descriptionDigest",
       col."foreignOrigin" AS "origin", NULL::text AS "aiRunId",
       'APPOINTMENT' AS "markKind"
     FROM "document" r
@@ -143,7 +140,6 @@ function aiCellBranch(readerId: string): Prisma.Sql {
       v."updatedAt" AS "changedAt",
       NULL::text AS "createdById", NULL::text AS "correctedById",
       NULL::boolean AS "fetchedFromUrl", NULL::text AS "screening",
-      NULL::text AS "storageKey", NULL::text AS "textDigest", NULL::text AS "descriptionDigest",
       cell."materialOrigin" AS "origin", v."aiRunId" AS "aiRunId",
       'AI_CELL' AS "markKind"
     FROM "document_property_value" v
@@ -213,8 +209,8 @@ export async function listForeignContentRows(
       e."label", e."columnName", e."placeKind", e."placeDocumentId", e."placeConversationId",
       e."placeDatabaseId", e."placeTitle", e."changedAt",
       mark."id" AS "markId", mark."fingerprint" AS "markFingerprint", mark."createdAt" AS "markedAt",
-      e."createdById", e."correctedById", e."fetchedFromUrl", e."screening", e."storageKey",
-      e."textDigest", e."descriptionDigest", e."origin", e."aiRunId"
+      e."createdById", e."correctedById", e."fetchedFromUrl", e."screening",
+      e."origin", e."aiRunId"
     FROM (${Prisma.join(branches, ' UNION ALL ')}) e
     JOIN "workspace" w ON w."id" = e."workspaceId"
     LEFT JOIN "foreign_content_mark" mark

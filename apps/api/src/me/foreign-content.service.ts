@@ -17,7 +17,7 @@ import {
   aiCellKey,
   currentAiCellFingerprints,
   currentAppointmentFingerprints,
-  fileFingerprint,
+  currentFileFingerprints,
   type ForeignContentListRow,
   listForeignContentRows,
   type PrismaClient,
@@ -169,6 +169,12 @@ export class ForeignContentService {
     userId: string,
     rows: readonly ForeignContentListRow[],
   ): Promise<ForeignContentEntry[]> {
+    // Only the page's own subjects are fingerprinted: hashing a file's text
+    // is the expensive part, and the list query reads no text at all.
+    const files = await currentFileFingerprints(
+      this.prisma,
+      rows.filter((row) => row.kind === 'file').map((row) => row.subjectId),
+    );
     const appointments = await currentAppointmentFingerprints(
       this.prisma,
       rows.filter((row) => row.kind === 'appointment').map((row) => row.subjectId),
@@ -180,7 +186,7 @@ export class ForeignContentService {
         .map((row) => ({ rowId: row.subjectId, propertyId: row.propertyId })),
     );
     return rows.flatMap((row): ForeignContentEntry[] => {
-      const facts = this.factsOf(userId, row, appointments, cells);
+      const facts = this.factsOf(userId, row, { files, appointments, cells });
       if (facts === null) return [];
       return [
         {
@@ -222,12 +228,16 @@ export class ForeignContentService {
   private factsOf(
     userId: string,
     row: ForeignContentListRow,
-    appointments: ReadonlyMap<string, string>,
-    cells: ReadonlyMap<string, string>,
+    current: {
+      files: ReadonlyMap<string, string>;
+      appointments: ReadonlyMap<string, string>;
+      cells: ReadonlyMap<string, string>;
+    },
   ): { origin: UntrustedOrigin; reason: ForeignContentReason; fingerprint: string } | null {
     switch (row.kind) {
       case 'file': {
-        if (row.createdById === null || row.storageKey === null) return null;
+        const fingerprint = current.files.get(row.subjectId);
+        if (row.createdById === null || fingerprint === undefined) return null;
         const trust = attachmentTrustFor({
           createdById: row.createdById,
           readerId: userId,
@@ -237,24 +247,15 @@ export class ForeignContentService {
           markedSafe: false,
         });
         if (trust.trusted) return null;
-        return {
-          origin: 'attachment',
-          reason: trust.reason as ForeignContentReason,
-          fingerprint: fileFingerprint({
-            id: row.subjectId,
-            storageKey: row.storageKey,
-            textDigest: row.textDigest ?? '-',
-            descriptionDigest: row.descriptionDigest ?? '-',
-          }),
-        };
+        return { origin: 'attachment', reason: trust.reason as ForeignContentReason, fingerprint };
       }
       case 'appointment': {
-        const fingerprint = appointments.get(row.subjectId);
+        const fingerprint = current.appointments.get(row.subjectId);
         if (fingerprint === undefined) return null;
         return { origin: originOf(row.origin, 'calendar'), reason: 'calendar', fingerprint };
       }
       case 'ai_cell': {
-        const fingerprint = cells.get(aiCellKey(row.subjectId, row.propertyId));
+        const fingerprint = current.cells.get(aiCellKey(row.subjectId, row.propertyId));
         if (fingerprint === undefined) return null;
         return { origin: originOf(row.origin, 'attachment'), reason: 'ai_fill', fingerprint };
       }

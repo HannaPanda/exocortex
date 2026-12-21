@@ -233,6 +233,15 @@ describe('combineAttachmentTrust (issue #356)', () => {
       reason: 'flagged',
     });
   });
+
+  it("names a reader's mark when it is part of why the text is trusted (issue #430)", () => {
+    const own = { trusted: true, reason: 'own_screened' } as const;
+    const marked = { trusted: true, reason: 'marked_safe' } as const;
+    expect(combineAttachmentTrust([own, marked])).toEqual(marked);
+    expect(combineAttachmentTrust([marked, { trusted: false, reason: 'not_own' }]).trusted).toBe(
+      false,
+    );
+  });
 });
 
 describe('combineForeignText (issue #425)', () => {

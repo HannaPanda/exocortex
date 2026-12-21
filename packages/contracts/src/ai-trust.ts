@@ -178,9 +178,19 @@ export function combineForeignText(pieces: readonly ForeignText[]): ForeignText 
   return foreign.find((piece) => !piece.trusted) ?? foreign[0] ?? null;
 }
 
-/** The trust of several files read as one text: the first that is not trusted, else trusted. */
+/**
+ * The trust of several files read as one text: the first that is not
+ * trusted, else trusted, as `marked_safe` when a reader's mark is part of the
+ * reason (issue #430) so the inspector says why.
+ */
 export function combineAttachmentTrust(trusts: readonly AttachmentTrust[]): AttachmentTrust {
-  return trusts.find((trust) => !trust.trusted) ?? { trusted: true, reason: 'own_screened' };
+  return (
+    trusts.find((trust) => !trust.trusted) ??
+    trusts.find((trust) => trust.reason === 'marked_safe') ?? {
+      trusted: true,
+      reason: 'own_screened',
+    }
+  );
 }
 
 /**
