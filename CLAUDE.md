@@ -1336,10 +1336,16 @@ describes each of them.
   null; the usage report sums only over runs with one and says how many.
 - ADR-124 (on ADR-086): a large set of external tools is named first and
   opened on demand. Up to 8,000 characters of definitions they are in every
-  turn; above it the prompt names each server and its tools' titles, and
-  `exo_toolbox` with `domain: "external"`, answered by the loop, opens them.
-  A task naming the server or a conversation that used one starts open;
-  approval, access class and profile still decide every call.
+  turn; above it the prompt names each server and its tools by name and
+  title, and `exo_toolbox` with `domain: "external"` and `tools`, answered by
+  the loop, opens the named ones (without names only a small rest, a large
+  one is listed back). A conversation carries the external tools its last
+  runs called, never the whole server, and naming the server opens nothing
+  (issue #429); a tool not open yet is not called. Approval, access class
+  and profile still decide every call. The built-in AI is sent each schema
+  without `$schema` and without an identifier's bounds
+  (`modelToolParameters`); `offer-measurement.test.ts` holds the typical
+  runs' offer under ceilings.
 - ADR-125: a tool call is counted where it ran and kept as a number.
   `tool_usage_day` holds day, tool, surface (`ai`, `mcp-http`,
   `mcp-stdio`), outcome and dispatcher with a count, never an argument, an

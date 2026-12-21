@@ -12,6 +12,7 @@
  *   node scripts/tool-offer-report.mjs --usage         # plus 30 days of use
  *   node scripts/tool-offer-report.mjs --usage --days 7 --json > /tmp/after.json
  *   node scripts/tool-offer-report.mjs --usage --journal   # plus the API journal
+ *   node scripts/tool-offer-report.mjs --cases     # plus the typical runs (issue #429)
  *
  * The sizes are read from `packages/mcp-tools/dist`, so build that package
  * first (`pnpm --filter @exocortex/mcp-tools build`). The compact list is
@@ -28,6 +29,12 @@
  *   not hold: which domains `exo_toolbox` had to open because the first offer
  *   lacked them (`openedDomain`). That count is the number a stage of #401
  *   must not raise.
+ *
+ * `--cases` adds what the built-in AI's typical runs are sent per turn (issue
+ * #429): a chat, a database view and the Telegram meal entry in a workspace
+ * with a large external server, built with the worker's own offer from
+ * `apps/worker/dist` (`pnpm --filter @exocortex/worker build` first). The
+ * same cases hold the ceilings in `apps/worker/src/offer-measurement.test.ts`.
  *
  * `--journal` adds the API journal's "MCP request" lines with an OAuth
  * credential, which is ChatGPT, as far back as journald keeps them: the only
@@ -49,11 +56,20 @@ import {
 } from '../packages/mcp-tools/dist/index.js';
 
 function parseArgs(argv) {
-  const args = { usage: false, journal: false, days: 30, json: false, top: 10, help: false };
+  const args = {
+    usage: false,
+    journal: false,
+    cases: false,
+    days: 30,
+    json: false,
+    top: 10,
+    help: false,
+  };
   for (let index = 0; index < argv.length; index += 1) {
     const flag = argv[index];
     if (flag === '--usage') args.usage = true;
     else if (flag === '--journal') args.journal = true;
+    else if (flag === '--cases') args.cases = true;
     else if (flag === '--days') args.days = Number(argv[(index += 1)] ?? '30');
     else if (flag === '--json') args.json = true;
     else if (flag === '--top') args.top = Number(argv[(index += 1)] ?? '10');
@@ -243,6 +259,29 @@ function german(value) {
   return String(value).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 }
 
+/** The typical runs of issue #429, measured by the worker's own offer. */
+async function typicalCases() {
+  const { measureToolOfferCases } = await import('../apps/worker/dist/offer-measurement.js');
+  return measureToolOfferCases();
+}
+
+function printCases(cases) {
+  console.log('');
+  console.log(
+    'Typische Läufe der eingebauten KI, je Zug (Werkzeuge, Schemazeichen, Hinweis im Prompt)',
+  );
+  for (const entry of cases) {
+    console.log(`  ${entry.label}`);
+    entry.turns.forEach((turn, index) => {
+      const parts = turn.byDomain.map((part) => `${part.domain} ${german(part.chars)}`).join(', ');
+      console.log(
+        `    Zug ${String(index + 1)}: ${String(turn.tools)} Werkzeuge, ` +
+          `${german(turn.schemaChars)} Zeichen, Hinweis ${german(turn.noteChars)} (${parts})`,
+      );
+    });
+  }
+}
+
 function print(report) {
   const { compact, full, ai } = report.sizes;
   console.log('Kompakter Endpunkt (/api/mcp/compact), tools/list');
@@ -263,6 +302,7 @@ function print(report) {
       `  ${entry.domain.padEnd(18)} ${String(entry.tools).padStart(3)} Werkzeuge  ${german(entry.schemaChars).padStart(7)} Zeichen`,
     );
   }
+  if (report.cases !== undefined) printCases(report.cases);
   if (report.counted !== undefined) {
     const usage = report.counted;
     console.log('');
@@ -337,11 +377,12 @@ async function main() {
   const args = parseArgs(process.argv.slice(2));
   if (args.help) {
     console.log(
-      'node scripts/tool-offer-report.mjs [--usage] [--journal] [--days <n>] [--top <n>] [--json]',
+      'node scripts/tool-offer-report.mjs [--usage] [--journal] [--cases] [--days <n>] [--top <n>] [--json]',
     );
     return;
   }
   const report = { measuredAt: new Date().toISOString(), sizes: await sizes(args.top) };
+  if (args.cases) report.cases = await typicalCases();
   if (args.usage) {
     const prisma = createPrismaClient();
     try {

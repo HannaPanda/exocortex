@@ -927,7 +927,10 @@ So the loop is handed the domains its task needs:
    from their descriptions and schemas, read-only, with `exo_features` as
    context for people, never by trying a write, and a request phrased as a
    question stays a request. A large set of external tools is named in the
-   same note and opened with `exo_toolbox`, `domain: "external"` (ADR-124). The tool description alone did not do it: the default model opened
+   same note, each tool by name and title, and opened tool by tool with
+   `exo_toolbox`, `domain: "external"` and `tools` (ADR-124, issue #429); a
+   conversation carries the external tools its last runs called, not the
+   whole server. The tool description alone did not do it: the default model opened
    a missing domain in one of fifteen measured cases. The note is the
    `tool_offer` section in the run inspector, and it survives a compaction
    between turns like the write mode and the agent role.
@@ -950,6 +953,24 @@ characters where it used to get 164 and 148,119; a database task 39 and 45,751;
 a LaTeX task 45 and 42,639. What each run carried is on its `ai_run` row
 (`toolsOffered`, `toolSchemaChars`, `toolDomains`, `toolCalls`) and in the text
 of `exo_ai_run_get`.
+
+Issue #429 measured the offer again, on 2026-12-21 and against the real
+runs of the weeks before. In a chat the two always-offered domains are 30
+tools and 46,955 characters, three quarters of it descriptions; a Telegram
+meal entry carried 103 tools and 145,069, because the conversation had
+used the health app once and so brought all 64 of its tools into every
+later turn. Two things changed. The schema the built-in AI is sent
+(`modelToolParameters` in `catalog.ts`, used by `toOpenAiToolList` and the
+worker's offer) leaves out the `$schema` line and an identifier's length
+bounds and pattern, which told a model nothing and were 8 % of a chat's
+offer; the MCP surfaces keep the full schema, and the tool still parses its
+arguments with its own zod schema. And external tools are opened and
+carried tool by tool (ADR-124, addendum). The two sentences every page write
+repeats (where the revision comes from, how a section is linked) were cut
+to their facts. After: a chat 42,086 characters, a database view 54,961,
+the meal entry 43 tools and 67,731. The rest of the normal offer is the
+descriptions themselves; shortening those is a change to what the model is
+told and waits for an eval that shows it answers as well.
 
 Since issue #401 the database tools are three domains rather than one:
 `databases` holds the entries (query, schema, read, create, change, change
@@ -1010,7 +1031,12 @@ dispatcher ran, the catalogue tools nobody called), and the domains
 on the `tool_call` events). `--journal` adds the OAuth connector's (ChatGPT)
 calls from the API journal's "MCP request" lines, dispatched tools by their
 `targetTool`: the only record of HTTP calls from before the count began on
-2026-12-14. `--json` prints the same for a before/after comparison. Every stage of #401 was judged by it; a change that makes the
+2026-12-14. `--cases` adds the built-in AI's typical runs (issue #429): a
+chat, a database view and a Telegram meal entry in a workspace with a large
+external server, each turn's tools, schema characters by domain and the
+prompt note, built with the worker's own offer from `apps/worker/dist`. The
+same cases hold ceilings in `apps/worker/src/offer-measurement.test.ts`, so
+a description or a domain that grows the normal offer goes red. `--json` prints the same for a before/after comparison. Every stage of #401 was judged by it; a change that makes the
 toolbox or the tool search necessary more often than before is not rolled out.
 
 Before and after issue #401 (2026-12-14):
