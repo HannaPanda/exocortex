@@ -147,9 +147,14 @@ const EXEMPT = [
       "The native apps signed in to the account, and signing one out (issue #434, ADR-138). Same reason as the connections: a client must not be able to see or end the authorization of the others, so these routes are of the admin class and stay in the browser. Since issue #438 (ADR-140) also the switch for deciding approvals in the app, which the service refuses to every token (`app_approvals_browser_only`): a switch that lets a phone decide in the person's name is a door no credential opens on their behalf.",
   },
   {
-    route: '* /api/app-device*',
+    route: '* /api/app-device',
     reason:
       "The signed-in app's own device (issue #438, ADR-140): reading whether approvals are on, handing in its attested key, and deciding with a signature of that key over a one-time challenge. Every route answers the app's own access token and nothing else (`app_device_only`), and a decision needs the device key, which lives in the phone's hardware and signs only after the person unlocked it. A tool cannot hold such a key; an agent deciding here would be exactly what the signature rules out. Answering questions stays `exo_attention_resolve`, and approvals and proposals stay a person's.",
+  },
+  {
+    route: '* /api/app-device/*',
+    reason:
+      "The sub-routes of the app's own device (issue #438, ADR-140), for the reason above: a key handed in with its attestation, and a decision signed with it. Only the app's own token reaches them.",
   },
   {
     route: '* /api/app-auth*',

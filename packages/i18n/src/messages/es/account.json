@@ -57,7 +57,7 @@
       "renewTitle": "¿Volver a registrar la clave?",
       "renewDescription": "«{name}» tendrá diez minutos para registrar una nueva clave. La clave actual seguirá siendo válida hasta que se registre la nueva.",
       "passwordLabel": "Tu contraseña",
-      "passwordHint": "Para confirmar que eres tú.",
+      "passwordHint": "Para confirmar que eres tú. Si tu cuenta no tiene contraseña, deja el campo vacío; en ese caso, se considerará válido haber iniciado sesión en los últimos diez minutos.",
       "confirm": "Activar",
       "confirmRenew": "Habilitar plazo",
       "cancel": "Cancelar"

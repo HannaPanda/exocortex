@@ -318,7 +318,7 @@ export function AppDevicesPanel() {
               <Button type="button" variant="outline" onClick={closeApprovals}>
                 {tApprovals('cancel')}
               </Button>
-              <Button type="submit" disabled={approvals.isPending || password.length === 0}>
+              <Button type="submit" disabled={approvals.isPending}>
                 {approvalsTarget?.renew === true
                   ? tApprovals('confirmRenew')
                   : tApprovals('confirm')}

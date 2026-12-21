@@ -57,7 +57,7 @@
       "renewTitle": "Store new key?",
       "renewDescription": "“{name}” will have ten minutes to store a new key. The previous one remains valid until the new one is registered.",
       "passwordLabel": "Your password",
-      "passwordHint": "To confirm that it’s really you.",
+      "passwordHint": "To confirm that it’s you. If your account doesn’t have a password, leave the field blank; a sign-in within the last ten minutes will count instead.",
       "confirm": "Turn on",
       "confirmRenew": "Open window",
       "cancel": "Cancel"

@@ -57,7 +57,7 @@
       "renewTitle": "Recadastrar chave?",
       "renewDescription": "“{name}” terá dez minutos para cadastrar uma nova chave. A chave atual permanece válida até que a nova seja registrada.",
       "passwordLabel": "Sua senha",
-      "passwordHint": "Para confirmar que é você.",
+      "passwordHint": "Para confirmar que é você. Se a sua conta não tiver senha, deixe o campo em branco; nesse caso, um login nos últimos dez minutos será considerado.",
       "confirm": "Ativar",
       "confirmRenew": "Liberar tempo",
       "cancel": "Cancelar"

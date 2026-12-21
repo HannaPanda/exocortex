@@ -116,7 +116,8 @@ agreed just now.
    attestation, from any root, as an emulator gives it; never the release
    build. It is in `SETTING_BROWSER_ONLY`: the settings route refuses it to
    every token, an admin's included (`setting_browser_only`). Switching it
-   off deletes every key a debug build handed in.
+   off deletes every key a debug build handed in, and a debug key that was
+   being stored in that moment is refused and deleted at its next use.
 
 ## Consequences
 

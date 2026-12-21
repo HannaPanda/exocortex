@@ -637,6 +637,7 @@ describe('handing the key in', () => {
       securityLevel: 0,
       signatureDigests: [],
     };
+    let debugKey: Awaited<ReturnType<typeof prisma.appDeviceKey.findUniqueOrThrow>> | null = null;
     const device = await signInApp();
     await switchApprovals(device.deviceId, true);
     const refused = await handInKey(device, debug);
@@ -676,6 +677,9 @@ describe('handing the key in', () => {
       await switchApprovals(release.deviceId, true);
       const releaseSoftware = await handInKey(release, { securityLevel: 0 });
       expect(releaseSoftware.answer.body.details).toEqual({ reason: 'security_level' });
+      debugKey = await prisma.appDeviceKey.findUniqueOrThrow({
+        where: { deviceId: device.deviceId },
+      });
     } finally {
       const off = await call('PATCH', '/api/admin/settings', {
         cookie,
@@ -684,6 +688,19 @@ describe('handing the key in', () => {
       expect(off.status).toBe(200);
     }
     // Off again: the debug build's key is gone.
+    expect(await prisma.appDeviceKey.count({ where: { deviceId: device.deviceId } })).toBe(0);
+    // And one that was being stored in the moment the switch went off decides
+    // nothing either: it is refused and removed on its first use.
+    if (debugKey === null) throw new Error('no debug key was stored');
+    await prisma.appDeviceKey.create({ data: debugKey });
+    const itemId = await question();
+    const late = await challengeFor(device, {
+      kind: 'attention',
+      attentionItemId: itemId,
+      optionId: 'kurz',
+    });
+    expect(late.status).toBe(409);
+    expect(late.body.code).toBe('app_decision_no_key');
     expect(await prisma.appDeviceKey.count({ where: { deviceId: device.deviceId } })).toBe(0);
   });
 });

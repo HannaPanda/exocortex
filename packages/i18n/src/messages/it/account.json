@@ -57,7 +57,7 @@
       "renewTitle": "Registrare nuovamente la chiave?",
       "renewDescription": "„{name}“ ha dieci minuti per registrare una nuova chiave. Quella attuale rimane valida fino all’arrivo della nuova.",
       "passwordLabel": "La tua password",
-      "passwordHint": "Per confermare che sei proprio tu.",
+      "passwordHint": "Per confermare che sei proprio tu. Se il tuo account non ha una password, lascia il campo vuoto; in tal caso è valido un accesso effettuato negli ultimi dieci minuti.",
       "confirm": "Attiva",
       "confirmRenew": "Avvia intervallo",
       "cancel": "Annulla"

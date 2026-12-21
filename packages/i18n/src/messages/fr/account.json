@@ -57,7 +57,7 @@
       "renewTitle": "Enregistrer à nouveau la clé ?",
       "renewDescription": "« {name} » dispose de dix minutes pour enregistrer une nouvelle clé. L’ancienne reste valable jusqu’à l’arrivée de la nouvelle.",
       "passwordLabel": "Ton mot de passe",
-      "passwordHint": "Pour confirmer qu’il s’agit bien de toi.",
+      "passwordHint": "Pour confirmer qu’il s’agit bien de toi. Si ton compte n’a pas de mot de passe, laisse ce champ vide ; une connexion effectuée au cours des dix dernières minutes sera alors prise en compte.",
       "confirm": "Activer",
       "confirmRenew": "Ouvrir le délai",
       "cancel": "Annuler"

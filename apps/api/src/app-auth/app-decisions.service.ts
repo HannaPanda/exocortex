@@ -1,6 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 
 import {
+  APP_ATTESTATION_DEBUG_PACKAGE,
   APP_DECISION_CHALLENGE_TTL_SECONDS,
   decisionNonce,
   hashDecisionChallenge,
@@ -23,6 +24,7 @@ import { ChangesetsService } from '../changesets/changesets.service';
 import { AppError } from '../common/app-error';
 import { LOGGER } from '../common/logger.provider';
 import { PRISMA } from '../platform/platform-tokens';
+import { SettingsService } from '../platform/settings.service';
 import { type WorkItemActor } from '../work-items/work-item-actor';
 
 import { decodeBase64 } from './app-approvals.service';
@@ -63,6 +65,7 @@ export class AppDecisionsService {
     @Inject(LOGGER) private readonly logger: Logger,
     private readonly attention: AttentionService,
     private readonly changesets: ChangesetsService,
+    private readonly settings: SettingsService,
   ) {}
 
   async challenge(input: {
@@ -165,7 +168,7 @@ export class AppDecisionsService {
         revokedAt: true,
         approvalsEnabled: true,
         user: { select: { disabledAt: true } },
-        decisionKey: { select: { publicKey: true } },
+        decisionKey: { select: { publicKey: true, packageName: true } },
       },
     });
     if (device === null || device.revokedAt !== null || device.user.disabledAt !== null) {
@@ -173,6 +176,7 @@ export class AppDecisionsService {
     }
     if (!device.approvalsEnabled) throw approvalsOff();
     if (device.decisionKey === null) throw noKey();
+    await this.assertKeyStillAdmitted(input.deviceId, device.decisionKey.packageName);
     const valid = verifyDecisionSignature({
       publicKeySpki: device.decisionKey.publicKey,
       challenge: input.request.challenge,
@@ -243,17 +247,35 @@ export class AppDecisionsService {
     return response;
   }
 
+  /**
+   * A debug build's key decides only while the development switch is on.
+   * Switching it off deletes those keys, and this is the belt under that: a
+   * key that was being stored while the switch went off is refused here,
+   * and deleted, instead of deciding with the switch off.
+   */
+  private async assertKeyStillAdmitted(deviceId: string, packageName: string): Promise<void> {
+    if (packageName !== APP_ATTESTATION_DEBUG_PACKAGE) return;
+    if ((await this.settings.get())['apps.debugAttestationAllowed']) return;
+    await this.prisma.appDeviceKey.deleteMany({ where: { deviceId } });
+    throw noKey();
+  }
+
   /** Approvals switched on, a key handed in, the device signed in. */
   private async assertDeviceMayDecide(deviceId: string): Promise<void> {
     const device = await this.prisma.appDevice.findUnique({
       where: { id: deviceId },
-      select: { revokedAt: true, approvalsEnabled: true, decisionKey: { select: { id: true } } },
+      select: {
+        revokedAt: true,
+        approvalsEnabled: true,
+        decisionKey: { select: { packageName: true } },
+      },
     });
     if (device === null || device.revokedAt !== null) {
       throw new AppError('app_device_revoked', 'This device is signed out');
     }
     if (!device.approvalsEnabled) throw approvalsOff();
     if (device.decisionKey === null) throw noKey();
+    await this.assertKeyStillAdmitted(deviceId, device.decisionKey.packageName);
   }
 
   /**

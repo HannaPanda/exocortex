@@ -3,6 +3,7 @@ import { randomBytes } from 'node:crypto';
 import { Inject, Injectable } from '@nestjs/common';
 
 import {
+  APP_ATTESTATION_DEBUG_PACKAGE,
   APP_KEY_ENROLLMENT_CHALLENGE_BYTES,
   APP_KEY_ENROLLMENT_WINDOW_SECONDS,
   attestationExtensionOf,
@@ -356,6 +357,15 @@ export class AppApprovalsService {
     }
 
     const { key } = verdict;
+    // The development switch may have gone off while the chain was checked;
+    // a debug key is stored only while it is still on (read past the cache).
+    if (key.packageName === APP_ATTESTATION_DEBUG_PACKAGE) {
+      const stored = await this.prisma.setting.findUnique({
+        where: { key: 'apps.debugAttestationAllowed' },
+        select: { value: true },
+      });
+      if (stored?.value !== true) throw attestationInvalid('package');
+    }
     await this.prisma.$transaction(async (tx) => {
       // Only onto a device that is still switched on and signed in: a
       // switch-off or a revocation during the check wins.

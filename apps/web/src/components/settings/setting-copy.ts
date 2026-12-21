@@ -48,6 +48,7 @@ export const SETTING_GROUPS = [
   'agents',
   'attachments',
   'retention',
+  'apps',
 ] as const;
 
 export type SettingGroup = (typeof SETTING_GROUPS)[number];

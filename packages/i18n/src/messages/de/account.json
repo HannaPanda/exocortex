@@ -57,7 +57,7 @@
       "renewTitle": "Schlüssel neu hinterlegen?",
       "renewDescription": "„{name}“ bekommt zehn Minuten Zeit, einen neuen Schlüssel zu hinterlegen. Der bisherige gilt, bis der neue da ist.",
       "passwordLabel": "Dein Passwort",
-      "passwordHint": "Zur Bestätigung, dass du es selbst bist.",
+      "passwordHint": "Zur Bestätigung, dass du es selbst bist. Hat dein Konto kein Passwort, lässt du das Feld leer; dann zählt eine Anmeldung in den letzten zehn Minuten.",
       "confirm": "Einschalten",
       "confirmRenew": "Zeit öffnen",
       "cancel": "Abbrechen"

@@ -57,7 +57,7 @@
       "renewTitle": "Zapisać klucz ponownie?",
       "renewDescription": "Urządzenie „{name}” otrzyma dziesięć minut na zapisanie nowego klucza. Dotychczasowy obowiązuje, dopóki nie pojawi się nowy.",
       "passwordLabel": "Twoje hasło",
-      "passwordHint": "Dla potwierdzenia twojej tożsamości.",
+      "passwordHint": "Aby potwierdzić, że to ty. Jeśli twoje konto nie ma hasła, pozostaw to pole puste; w takim wypadku liczy się logowanie z ostatnich dziesięciu minut.",
       "confirm": "Włącz",
       "confirmRenew": "Rozpocznij odliczanie",
       "cancel": "Anuluj"
