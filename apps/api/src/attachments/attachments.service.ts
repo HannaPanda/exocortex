@@ -847,9 +847,8 @@ export class AttachmentsService {
     const { attachment } = context;
     // The reader's own mark, while the content is unchanged (issue #430).
     const marked = await validFileMarks(this.prisma, userId, [attachmentId]);
-    const projected = projectAttachmentText(attachmentId, attachment, userId, {
-      markedSafe: marked.has(attachmentId),
-    });
+    const markedSafe = marked.has(attachmentId);
+    const projected = projectAttachmentText(attachmentId, attachment, userId, { markedSafe });
     return { attachment, projected, pageStarts: effectivePageStarts(attachment) };
   }
 }

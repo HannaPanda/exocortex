@@ -52,7 +52,10 @@ export function ChatMessagePictures({ attachments }: { attachments: readonly AiC
                   ? t('attachmentNotDescribed', { name: attachment.filename })
                   : t('attachmentDescribed', { description: attachment.description })}
                 {attachment.description === null ? null : (
-                  <ScreeningNote screening={attachment.screening} />
+                  <ScreeningNote
+                    screening={attachment.screening}
+                    markedSafe={attachment.markedSafe}
+                  />
                 )}
               </TooltipContent>
             </Tooltip>
@@ -91,7 +94,13 @@ function ChatMessageDocument({ attachment }: { attachment: AiChatAttachment }) {
           : state === 'pending'
             ? t('documentPending', { name })
             : t('documentUnreadable', { name })}
-        {state === 'ready' ? <ScreeningNote screening={attachment.screening} document /> : null}
+        {state === 'ready' ? (
+          <ScreeningNote
+            screening={attachment.screening}
+            markedSafe={attachment.markedSafe}
+            document
+          />
+        ) : null}
       </TooltipContent>
     </Tooltip>
   );
@@ -100,17 +109,20 @@ function ChatMessageDocument({ attachment }: { attachment: AiChatAttachment }) {
 /**
  * Why reading this file stops the assistant from changing anything
  * (ADR-096): a finding, or a check that could not be made. A clean file
- * needs no sentence.
+ * needs no sentence, and neither does one the reader marked as safe
+ * (issue #430): it no longer stops anything for them.
  */
 function ScreeningNote({
   screening,
+  markedSafe,
   document = false,
 }: {
   screening: AiChatAttachment['screening'];
+  markedSafe: boolean;
   document?: boolean;
 }) {
   const t = useTranslations('ai.message');
-  if (screening === 'clean') return null;
+  if (screening === 'clean' || markedSafe) return null;
   const flagged = screening === 'flagged';
   return (
     <span className="mt-1 block" data-testid="ai-question-picture-screening">

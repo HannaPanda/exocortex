@@ -293,3 +293,57 @@ test.describe('MCP over HTTP (ADR-018)', () => {
     expect(response.status).toBe(401);
   });
 });
+
+/**
+ * Marking stored foreign text as safe (issue #430, ADR-096 addendum) lifts
+ * the lock that keeps a document a run has read from making it write. So it
+ * is the person's at the browser: every bearer credential of the very owner
+ * who may read the list is refused by code, a confined one may not even
+ * read the list, and the owner's browser session gets past the door.
+ */
+test.describe('marking foreign content as safe', () => {
+  const body = {
+    kind: 'file',
+    subjectId: 'labnotanattachment0001',
+    propertyId: null,
+    fingerprint: 'a'.repeat(64),
+  };
+
+  test('is refused to every token, by code, and reading the list is not', async () => {
+    for (const name of ['write', 'mcp'] as const) {
+      const answer = await labRequest<{ code?: string }>(
+        token(name),
+        'POST',
+        '/api/me/foreign-content/marks',
+        { body },
+      );
+      expect({ name, status: answer.status, code: answer.json?.code }).toEqual({
+        name,
+        status: 403,
+        code: 'foreign_mark_human_only',
+      });
+      expect((await labRequest(token(name), 'GET', '/api/me/foreign-content')).status).toBe(200);
+    }
+    expectRefused(
+      await labRequest(token('read'), 'POST', '/api/me/foreign-content/marks', { body }),
+      'mark with a read token',
+    );
+    expectRefused(
+      await labRequest(token('confined'), 'GET', '/api/me/foreign-content'),
+      'read the whole account’s list with a confined token',
+    );
+  });
+
+  test("passes the person's browser session, which then finds nothing to mark", async () => {
+    const answer = await labRequest<{ code?: string }>(
+      { kind: 'cookie', cookie: fixtures().sessions.ownerA },
+      'POST',
+      '/api/me/foreign-content/marks',
+      { body },
+    );
+    expect({ status: answer.status, code: answer.json?.code }).toEqual({
+      status: 404,
+      code: 'foreign_mark_not_foreign',
+    });
+  });
+});
