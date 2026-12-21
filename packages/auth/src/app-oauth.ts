@@ -36,6 +36,24 @@ export const APP_REFRESH_TOKEN_TTL_SECONDS = 30 * 24 * 60 * 60;
 /** How long an authorization code may wait for its exchange. */
 export const APP_AUTHORIZATION_CODE_TTL_SECONDS = 2 * 60;
 
+/**
+ * How long after its use a refresh token may be presented once more and get
+ * a second pair instead of revoking the device (issue #437, ADR-138
+ * addendum). The two cases are an app's own: two requests that notice the
+ * expired access token in the same moment and both refresh, and a refresh
+ * whose answer was lost and is sent again. The first is milliseconds apart;
+ * the second waits for a read timeout (ten seconds in OkHttp by default) and
+ * a retry, which thirty seconds covers with room to spare.
+ *
+ * Not longer, because the window is also what a copy of a just-used token
+ * gets: one sibling pair. The two siblings stay one chain, the first used
+ * retires the other with its access token, and the retired one presented
+ * later revokes the device, so a copy is still found out, at the latest one
+ * access token's lifetime later. Outside the window, and for a third
+ * presentation inside it, every reuse revokes the device as before.
+ */
+export const APP_REFRESH_REUSE_GRACE_SECONDS = 30;
+
 /** The longest device name a person sees in their settings. */
 export const APP_DEVICE_NAME_MAX_LENGTH = 80;
 

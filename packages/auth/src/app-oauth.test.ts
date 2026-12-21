@@ -200,10 +200,47 @@ describe('appTokenMayRequest', () => {
       ['GET', '/api/documents/d/inherited-shares'],
       ['GET', '/api/workspaces/w/shares'],
       ['PATCH', '/api/shares/s'],
+      ['DELETE', '/api/shares/s'],
       ['POST', '/api/documents/d/shares'],
+      ['GET', '/api/share/t'],
+      ['GET', '/api/share/t/pages/d'],
+      ['GET', '/api/share/t/attachments/a'],
     ] as const) {
       expect(appTokenMayRequest(method, path), `${method} ${path}`).toBe(false);
     }
+  });
+
+  it('refuses a share route even where it would declare itself a read', () => {
+    for (const path of [
+      '/api/documents/d/shares',
+      '/api/documents/d/inherited-shares',
+      '/api/shares/s',
+      '/api/workspaces/w/shares',
+      '/api/me/shares',
+      '/api/me/outgoing-shares',
+      '/api/share/t',
+      '/api/share/t/pages/d',
+      '/api/share/t/attachments/a',
+    ]) {
+      expect(appTokenMayRequest('POST', path, { readsOnly: true }), path).toBe(false);
+    }
+  });
+
+  it('names the share routes whole, so an id containing the word is no share route (#437)', () => {
+    for (const [method, path] of [
+      ['GET', '/api/documents/share-1'],
+      ['GET', '/api/documents/myshares/backlinks'],
+      ['GET', '/api/workspaces/shared-space/documents'],
+      ['GET', '/api/ai/conversations/shares'],
+      ['PATCH', '/api/ai/conversations/share'],
+      ['POST', '/api/ai/conversations/overshare/messages'],
+      ['POST', '/api/ai/runs/inherited-shares/cancel'],
+    ] as const) {
+      expect(appTokenMayRequest(method, path), `${method} ${path}`).toBe(true);
+    }
+    // The same id in a share route's place is still that share route.
+    expect(appTokenMayRequest('GET', '/api/documents/share-1/shares')).toBe(false);
+    expect(appTokenMayRequest('GET', '/api/workspaces/shared-space/shares')).toBe(false);
   });
 
   it('refuses every write nobody listed: pages, approvals, proposals, other chat routes', () => {

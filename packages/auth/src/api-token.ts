@@ -377,9 +377,17 @@ const APP_TOKEN_DENIED: readonly RegExp[] = [
   /^\/api\/workspaces\/[^/]+\/credentials(?:\/|$)/u,
   /^\/api\/workspaces\/[^/]+\/attachments\/upload-tickets(?:\/|$)/u,
   /^\/api\/attachments\/[^/]+\/(?:download-url|download-tickets)$/u,
-  // Every route with a path segment naming shares, however it is spelt
-  // (`shares`, `outgoing-shares`, `inherited-shares`, a public link's `share`).
-  /\/[^/]*share[^/]*(?:\/|$)/u,
+  // Every share route, each named whole (issue #437), so an id that happens
+  // to contain the word is no share route: a page's shares and the shares
+  // above it, one share, a workspace's shares, one's own both ways, and the
+  // anonymous routes of a public link. A new share route is a route nobody
+  // listed here; the integration test of the app sign-in lists every route
+  // whose path names shares and goes red for one that is not refused.
+  /^\/api\/documents\/[^/]+\/(?:shares|inherited-shares)$/u,
+  /^\/api\/shares\/[^/]+$/u,
+  /^\/api\/workspaces\/[^/]+\/shares$/u,
+  /^\/api\/me\/(?:shares|outgoing-shares)$/u,
+  /^\/api\/share\/[^/]+(?:\/(?:pages|attachments)\/[^/]+)?$/u,
 ];
 
 /**

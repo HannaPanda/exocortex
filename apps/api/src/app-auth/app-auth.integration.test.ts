@@ -5,6 +5,8 @@ import { Test } from '@nestjs/testing';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import {
+  APP_REFRESH_REUSE_GRACE_SECONDS,
+  appTokenMayRequest,
   authIssuer,
   hashAppSecret,
   mcpResourceIdentifier,
@@ -26,9 +28,11 @@ import { MAILER } from '../platform/platform.module';
  * Sign-in for the native apps (issue #434, ADR-138), through the whole
  * application: a person signs in at the browser and says yes, the app trades
  * the code for tokens with PKCE, refreshes, is refused where it may not go,
- * and ends when it is signed out, revoked or caught replaying a token. The
- * last block holds the OAuth flow of the MCP connectors (ADR-018) to what it
- * was, because the two servers share a host and must not share tokens.
+ * and ends when it is signed out, revoked or caught replaying a token. Since
+ * issue #437 the requests that race each other are sent truly in parallel:
+ * two refreshes of the app's own, a third one, and one code exchanged twice.
+ * The last block holds the OAuth flow of the MCP connectors (ADR-018) to what
+ * it was, because the two servers share a host and must not share tokens.
  *
  * Synthetic accounts in the throwaway database of
  * `scripts/test-integration.sh`; nothing here reaches a network.
@@ -68,6 +72,8 @@ let app: NestFastifyApplication;
 let prisma: PrismaClient;
 let bus: RedisRevocationBus;
 const revocations: AuthorizationRevocation[] = [];
+/** Every route the application registered, as the router names it (issue #437). */
+const routes: { method: string; url: string }[] = [];
 const userIds: string[] = [];
 const workspaceIds: string[] = [];
 
@@ -81,6 +87,18 @@ interface Answer {
   status: number;
   body: Record<string, unknown>;
   headers: Record<string, unknown>;
+}
+
+/**
+ * The token and revocation endpoints allow 30 requests a minute per address,
+ * and this suite makes more than that within a minute. Each of its requests
+ * there comes from an address of its own, so the limit is never what a test
+ * meets; no test here is about the limit.
+ */
+let clientAddresses = 0;
+function nextClientAddress(): string {
+  clientAddresses += 1;
+  return `10.43.${Math.floor(clientAddresses / 250) % 250}.${(clientAddresses % 250) + 1}`;
 }
 
 async function call(
@@ -104,6 +122,9 @@ async function call(
     url,
     headers,
     ...(payload === undefined ? {} : { payload }),
+    ...(url.startsWith('/api/app-auth/token') || url.startsWith('/api/app-auth/revoke')
+      ? { remoteAddress: nextClientAddress() }
+      : {}),
   });
   let body: Record<string, unknown> = {};
   try {
@@ -220,6 +241,16 @@ async function refresh(token: string): Promise<Answer> {
   });
 }
 
+function codeForm(code: string, verifier: string): Record<string, string> {
+  return {
+    grant_type: 'authorization_code',
+    code,
+    redirect_uri: REDIRECT,
+    client_id: CLIENT_ID,
+    code_verifier: verifier,
+  };
+}
+
 async function deviceIdOf(tokens: Tokens): Promise<string> {
   const row = await prisma.appAccessToken.findUniqueOrThrow({
     where: { tokenHash: hashAppSecret(tokens.access_token) },
@@ -248,6 +279,14 @@ beforeAll(async () => {
   app = moduleRef.createNestApplication<NestFastifyApplication>(createApiAdapter(), {
     logger: false,
   });
+  app
+    .getHttpAdapter()
+    .getInstance()
+    .addHook('onRoute', (route) => {
+      for (const method of ([] as string[]).concat(route.method)) {
+        routes.push({ method, url: route.url });
+      }
+    });
   await configureApiHttp(app);
   await app.init();
   await app.getHttpAdapter().getInstance().ready();
@@ -438,6 +477,42 @@ describe('the token endpoint', () => {
     );
   });
 
+  it('ends the device when one code is exchanged twice at the same moment (#437)', async () => {
+    // Several codes, each sent twice at once, all in parallel: the second
+    // exchange of each must find the device the first one made, however
+    // the two interleave.
+    const codes = await Promise.all(
+      Array.from({ length: 4 }, async (_, index) => {
+        const { verifier, challenge } = verifierPair();
+        return { code: await approve(challenge, { device_name: `Doppelt ${index}` }), verifier };
+      }),
+    );
+    const answers = await Promise.all(
+      codes.flatMap(({ code, verifier }) => [
+        call('POST', '/api/app-auth/token', { form: codeForm(code, verifier) }),
+        call('POST', '/api/app-auth/token', { form: codeForm(code, verifier) }),
+      ]),
+    );
+    for (const [index, { code }] of codes.entries()) {
+      const pair = answers.slice(index * 2, index * 2 + 2);
+      expect(pair.map((answer) => answer.status).sort((a, b) => a - b)).toEqual([200, 400]);
+      expect(pair.find((answer) => answer.status === 400)?.body.error).toBe('invalid_grant');
+      const issued = pair.find((answer) => answer.status === 200)?.body as unknown as Tokens;
+      const row = await prisma.appAuthorizationCode.findUniqueOrThrow({
+        where: { codeHash: hashAppSecret(code) },
+      });
+      expect(row.deviceId).not.toBeNull();
+      const device = await prisma.appDevice.findUniqueOrThrow({
+        where: { id: row.deviceId ?? '' },
+      });
+      expect(device.revokedReason).toBe('code_reuse');
+      expect((await call('GET', '/api/workspaces', { bearer: issued.access_token })).status).toBe(
+        401,
+      );
+      expect((await refresh(issued.refresh_token)).body.error).toBe('invalid_grant');
+    }
+  });
+
   it('rotates the refresh token on every use', async () => {
     const tokens = await signInApp();
     const next = await refresh(tokens.refresh_token);
@@ -456,19 +531,95 @@ describe('the token endpoint', () => {
     const tokens = await signInApp('Gestohlen');
     const deviceId = await deviceIdOf(tokens);
     const next = (await refresh(tokens.refresh_token)).body as unknown as Tokens;
+    // The chain moved on: the token after the spent one was used, so the
+    // spent one is a copy even inside the grace window (issue #437).
+    const newest = (await refresh(next.refresh_token)).body as unknown as Tokens;
 
     const replay = await refresh(tokens.refresh_token);
     expect(replay.status).toBe(400);
     expect(replay.body.error).toBe('invalid_grant');
 
     // The newest pair is gone with the old one: the device is over.
-    expect((await refresh(next.refresh_token)).body.error).toBe('invalid_grant');
-    const refused = await call('GET', '/api/workspaces', { bearer: next.access_token });
+    expect((await refresh(newest.refresh_token)).body.error).toBe('invalid_grant');
+    const refused = await call('GET', '/api/workspaces', { bearer: newest.access_token });
     expect(refused.status).toBe(401);
     expect(refused.body.code).toBe('api_token_invalid');
     const device = await prisma.appDevice.findUniqueOrThrow({ where: { id: deviceId } });
     expect(device.revokedReason).toBe('refresh_reuse');
     expect((await revocationFor(deviceId)).reason).toBe('app_device_revoked');
+  });
+
+  it('answers two refreshes at once with two pairs, and keeps them one chain (#437)', async () => {
+    const tokens = await signInApp('Gleichzeitig');
+    const deviceId = await deviceIdOf(tokens);
+    const answers = await Promise.all([
+      refresh(tokens.refresh_token),
+      refresh(tokens.refresh_token),
+    ]);
+    expect(answers.map((answer) => answer.status)).toEqual([200, 200]);
+    const [first, second] = answers.map((answer) => answer.body as unknown as Tokens);
+    if (first === undefined || second === undefined) throw new Error('two answers expected');
+    expect(first.refresh_token).not.toBe(second.refresh_token);
+    for (const pair of [first, second]) {
+      expect((await call('GET', '/api/workspaces', { bearer: pair.access_token })).status).toBe(
+        200,
+      );
+    }
+    expect((await prisma.appDevice.findUniqueOrThrow({ where: { id: deviceId } })).revokedAt).toBe(
+      null,
+    );
+
+    // The app goes on with one of them; the other pair is retired with it.
+    const next = await refresh(second.refresh_token);
+    expect(next.status).toBe(200);
+    const retired = await call('GET', '/api/workspaces', { bearer: first.access_token });
+    expect(retired.status).toBe(401);
+    const going = (next.body as unknown as Tokens).access_token;
+    expect((await call('GET', '/api/workspaces', { bearer: going })).status).toBe(200);
+
+    // A retired token presented later is a replay, not a second grace.
+    expect((await refresh(first.refresh_token)).body.error).toBe('invalid_grant');
+    const device = await prisma.appDevice.findUniqueOrThrow({ where: { id: deviceId } });
+    expect(device.revokedReason).toBe('refresh_reuse');
+    expect((await call('GET', '/api/workspaces', { bearer: going })).status).toBe(401);
+  });
+
+  it('ends the device when a spent refresh token comes back after the window (#437)', async () => {
+    const tokens = await signInApp('Nach dem Fenster');
+    const deviceId = await deviceIdOf(tokens);
+    const next = (await refresh(tokens.refresh_token)).body as unknown as Tokens;
+    await prisma.appRefreshToken.update({
+      where: { tokenHash: hashAppSecret(tokens.refresh_token) },
+      data: { rotatedAt: new Date(Date.now() - (APP_REFRESH_REUSE_GRACE_SECONDS + 1) * 1000) },
+    });
+
+    const replay = await refresh(tokens.refresh_token);
+    expect(replay.status).toBe(400);
+    expect(replay.body.error).toBe('invalid_grant');
+    expect((await refresh(next.refresh_token)).body.error).toBe('invalid_grant');
+    expect((await call('GET', '/api/workspaces', { bearer: next.access_token })).status).toBe(401);
+    const device = await prisma.appDevice.findUniqueOrThrow({ where: { id: deviceId } });
+    expect(device.revokedReason).toBe('refresh_reuse');
+  });
+
+  it('ends the device at a third presentation inside the window (#437)', async () => {
+    const tokens = await signInApp('Dreimal');
+    const deviceId = await deviceIdOf(tokens);
+    const answers = await Promise.all([
+      refresh(tokens.refresh_token),
+      refresh(tokens.refresh_token),
+      refresh(tokens.refresh_token),
+    ]);
+    expect(answers.map((answer) => answer.status).sort((a, b) => a - b)).toEqual([200, 200, 400]);
+    const device = await prisma.appDevice.findUniqueOrThrow({ where: { id: deviceId } });
+    expect(device.revokedReason).toBe('refresh_reuse');
+    for (const answer of answers.filter((entry) => entry.status === 200)) {
+      const pair = answer.body as unknown as Tokens;
+      expect((await call('GET', '/api/workspaces', { bearer: pair.access_token })).status).toBe(
+        401,
+      );
+      expect((await refresh(pair.refresh_token)).body.error).toBe('invalid_grant');
+    }
   });
 
   it('tells an expired access token apart from a revoked one', async () => {
@@ -571,6 +722,77 @@ describe('what an app may reach', () => {
       expect(answer.status, `${method} ${url}`).toBe(403);
       expect(answer.body.code, `${method} ${url}`).toBe('api_token_insufficient_scope');
     }
+  });
+
+  it('is refused exactly the routes that name shares, whatever an id says (#437)', () => {
+    const withIds = (url: string, id: string): string =>
+      url.replace(/:[A-Za-z0-9_]+/gu, id).replace(/\*$/u, id);
+    const literalSegments = (url: string): string[] =>
+      url.split('/').filter((segment) => segment.length > 0 && !segment.startsWith(':'));
+    const named = routes.filter(({ url }) =>
+      literalSegments(url).some((segment) => segment.includes('share')),
+    );
+    // Every route refused for its name before issue #437, listed: each stays
+    // refused, reads included, and a new one makes this list (and the test)
+    // change on purpose.
+    expect([...new Set(named.map(({ method, url }) => `${method} ${url}`))].sort()).toEqual(
+      [
+        'DELETE /api/shares/:shareId',
+        'GET /api/documents/:documentId/inherited-shares',
+        'GET /api/documents/:documentId/shares',
+        'GET /api/me/outgoing-shares',
+        'GET /api/me/shares',
+        'GET /api/share/:token',
+        'GET /api/share/:token/attachments/:attachmentId',
+        'GET /api/share/:token/pages/:documentId',
+        'GET /api/workspaces/:workspaceId/shares',
+        'HEAD /api/documents/:documentId/inherited-shares',
+        'HEAD /api/documents/:documentId/shares',
+        'HEAD /api/me/outgoing-shares',
+        'HEAD /api/me/shares',
+        'HEAD /api/share/:token',
+        'HEAD /api/share/:token/attachments/:attachmentId',
+        'HEAD /api/share/:token/pages/:documentId',
+        'HEAD /api/workspaces/:workspaceId/shares',
+        'PATCH /api/shares/:shareId',
+        'POST /api/documents/:documentId/shares',
+      ].sort(),
+    );
+    for (const { method, url } of named) {
+      for (const id of ['x1', 'share-x1']) {
+        const path = withIds(url, id);
+        expect(appTokenMayRequest(method, path), `${method} ${path}`).toBe(false);
+        expect(appTokenMayRequest(method, path, { readsOnly: true }), `${method} ${path}`).toBe(
+          false,
+        );
+      }
+    }
+    // An id that contains the word changes no other route's answer.
+    expect(routes.length).toBeGreaterThan(200);
+    for (const { method, url } of routes) {
+      for (const declared of [{}, { readsOnly: true }]) {
+        expect(
+          appTokenMayRequest(method, withIds(url, 'share-x1'), declared),
+          `${method} ${url}`,
+        ).toBe(appTokenMayRequest(method, withIds(url, 'x1'), declared));
+      }
+    }
+  });
+
+  it('reaches a conversation and a page whose id contains the word (#437)', async () => {
+    // Neither exists; what matters is that the route's own service answers,
+    // not the token's refusal.
+    for (const url of [
+      `/api/ai/conversations/share-${randomBytes(4).toString('hex')}`,
+      `/api/documents/myshares-${randomBytes(4).toString('hex')}`,
+    ]) {
+      const answer = await call('GET', url, { bearer: access });
+      expect(answer.body.code, url).not.toBe('api_token_insufficient_scope');
+      expect([403, 404], url).toContain(answer.status);
+    }
+    const refused = await call('GET', '/api/me/shares', { bearer: access });
+    expect(refused.status).toBe(403);
+    expect(refused.body.code).toBe('api_token_insufficient_scope');
   });
 
   it('is no credential at the MCP endpoint', async () => {

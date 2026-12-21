@@ -714,34 +714,50 @@ model AppAuthorizationCode {
 
 /// A refresh token of a signed-in app (issue #434). Each use replaces it with
 /// a new one and marks it `rotatedAt`; a marked token presented again is a
-/// copy in somebody else's hands, and the whole device is revoked.
+/// copy in somebody else's hands, and the whole device is revoked. Within
+/// `APP_REFRESH_REUSE_GRACE_SECONDS` of its use it may be presented once more
+/// and gets a second pair beside the first (issue #437, ADR-138 addendum).
 model AppRefreshToken {
-  id        String    @id @default(cuid(2))
-  deviceId  String
-  device    AppDevice @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  id            String    @id @default(cuid(2))
+  deviceId      String
+  device        AppDevice @relation(fields: [deviceId], references: [id], onDelete: Cascade)
   /// Hash of the token (`hashAppSecret`); the token itself is never stored.
-  tokenHash String    @unique
-  expiresAt DateTime
-  rotatedAt DateTime?
-  createdAt DateTime  @default(now())
+  tokenHash     String    @unique
+  expiresAt     DateTime
+  rotatedAt     DateTime?
+  /// The refresh token whose use issued this one; `null` for the first of a
+  /// device. Two tokens with one parent are siblings: the first used of them
+  /// retires the other. No foreign key: a parent is swept before its children.
+  parentId      String?
+  /// When the one second presentation within the grace window was answered.
+  graceIssuedAt DateTime?
+  /// When a sibling was used first and this token was retired unused. A
+  /// retired token presented later is a replay, never a grace.
+  supersededAt  DateTime?
+  createdAt     DateTime  @default(now())
 
   @@index([deviceId])
+  @@index([parentId])
   @@map("app_refresh_token")
 }
 
 /// A short-lived access token of a signed-in app (issue #434): the bearer the
-/// app sends to the REST API. Deleted with its device, and swept when its
-/// device refreshes.
+/// app sends to the REST API. Deleted with its device, swept when its device
+/// refreshes, and swept after expiry by `prune-app-sign-ins` (issue #437).
 model AppAccessToken {
-  id        String    @id @default(cuid(2))
-  deviceId  String
-  device    AppDevice @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  id             String    @id @default(cuid(2))
+  deviceId       String
+  device         AppDevice @relation(fields: [deviceId], references: [id], onDelete: Cascade)
   /// Hash of the token (`hashAppSecret`); the token itself is never stored.
-  tokenHash String    @unique
-  expiresAt DateTime
-  createdAt DateTime  @default(now())
+  tokenHash      String    @unique
+  expiresAt      DateTime
+  /// The refresh token issued in the same answer, so a retired sibling pair
+  /// goes whole (issue #437). No foreign key, like `parentId` beside it.
+  refreshTokenId String?
+  createdAt      DateTime  @default(now())
 
   @@index([deviceId])
+  @@index([refreshTokenId])
   @@map("app_access_token")
 }
 
