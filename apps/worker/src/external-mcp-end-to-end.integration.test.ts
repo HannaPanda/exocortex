@@ -271,7 +271,11 @@ describe('a run with external tools', () => {
 
     expect(result.refused).toBe(true);
     expect(result.failureCode).toBe('untrusted_context');
-    expect(result.text).toContain('nächsten Nachricht bestätigen');
+    // The read of this run is the source, and the person is the one way out:
+    // a confirmation in the next message would be refused again (issue #428).
+    expect(result.text).toContain('Aufruf 1 (mcp_health__get_weight)');
+    expect(result.text).not.toContain('nächsten Nachricht bestätigen');
+    expect(result.refusal?.args.ways).toEqual(['do_it_yourself']);
     expect(written).toEqual([]);
   });
 
