@@ -60,6 +60,8 @@ rate limits; what matters here is the shape of the routes:
 | `POST /api/admin/invitations/:id/resend`                          | global admin              | new token, old link dies                                  |
 | `DELETE /api/admin/invitations/:id`                               | global admin              | withdraw                                                  |
 | `GET`/`POST`/`DELETE` `/api/workspaces/:workspaceId/invitations…` | workspace `OWNER`/`ADMIN` | the same, bounded to that workspace, never a global role  |
+| `GET /api/me/invitations`                                         | the invited account       | open invitations to this account's address                |
+| `POST /api/me/invitations/:id/accept`, `…/decline`                | the invited account       | join or say no; browser session only                      |
 | `GET /api/admin/users`                                            | global admin              | searched, filtered, sorted and paged; see below           |
 | `PATCH /api/admin/users/:userId/status`                           | global admin              | `{"disabled":true}` switches the account off              |
 | `POST /api/admin/users/:userId/deletion`                          | global admin              | lock now, delete after 7 days; `immediate` skips the wait |
@@ -78,6 +80,26 @@ and `withWrites`, newest first; it no longer stops at a hundred sessions
 without saying so. Both screens keep these values in the address, through
 `apps/web/src/components/admin/list-controls.tsx`, which is where the next
 growing admin list gets its search, column sorting and pager from.
+
+An invitation into a workspace may go to an address that has an account (issue
+#442). The person then sees it after signing in, on top of "Wartet auf dich"
+(`/wartet`) and in its count, and on their devices (`INVITATION`). They are a
+member once they accept, with the invitation's role, and not before. What
+holds:
+
+- The answer to the inviter is the same with and without an account, and so is
+  the page behind the link: the inviter holds that link too. The one thing left
+  is redeeming the link with a name and a password, which creates the account
+  when there is none, in the open.
+- The invitation belongs to the address. Another account gets `not_found`, and
+  a token or a run is refused (`invitation_browser_only`).
+- `invitation_already_member` says that the person is in that workspace
+  already; whoever may invite sees the member list anyway.
+- One open invitation per address and workspace: a second one withdraws the
+  first, an invitation into another workspace stays.
+- A global role is never granted this way, and an invitation without a
+  workspace is refused for an address with an account (`invitation_email_taken`).
+  Both are a global admin's requests, who sees every account anyway.
 
 Three things about this that are easy to get wrong later:
 

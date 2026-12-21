@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { AuthorizationError, WorkspaceAccessService } from '@exocortex/auth';
 import { loadDotEnv } from '@exocortex/config';
@@ -7,11 +7,14 @@ import { type Locale, type MailMessage } from '@exocortex/contracts';
 import { createPrismaClient, type PrismaClient } from '@exocortex/database';
 import { createLogger, type Logger } from '@exocortex/logger';
 import { type Mailer } from '@exocortex/mail';
+import { type QueueRegistry } from '@exocortex/queue';
 
 import { type AuthService } from '../auth/auth.service';
 import { OutboxService } from '../common/outbox.service';
+import { type RealtimeService } from '../realtime/realtime.service';
 
 import { InvitationsService } from './invitations.service';
+import { ReceivedInvitationsService } from './received-invitations.service';
 
 /**
  * Invitation tests against the real database (issue #3).
@@ -33,6 +36,7 @@ const logger: Logger = createLogger({ name: 'api-test', level: 'silent' });
 
 let prisma: PrismaClient;
 let service: InvitationsService;
+let received: ReceivedInvitationsService;
 let adminId: string;
 let ownerId: string;
 let ownerEmail: string;
@@ -71,6 +75,21 @@ const mailer = {
 const env = { APP_URL: 'https://exocortex.test' } as unknown as ApiEnv;
 const correlationId = 'test-correlation';
 
+/** What the service told the open connections and the push queue. */
+const revoked: { userId: string; workspaceId: string | null }[] = [];
+const pushed: { userId: string; kind: string; notification: { body: string } }[] = [];
+const realtime = {
+  emit: async () => {},
+  revoke: async (input: { userId: string; workspaceId: string | null }) => {
+    revoked.push(input);
+  },
+} as unknown as RealtimeService;
+const queues = {
+  enqueue: async (_queue: string, job: (typeof pushed)[number]) => {
+    pushed.push(job);
+  },
+} as unknown as QueueRegistry;
+
 /** The address of the invitation the last `issue` produced, for readability. */
 function addressFor(suffix: string): string {
   return `invitee-${suffix}-${Math.random().toString(36).slice(2, 8)}@exocortex.test`;
@@ -85,7 +104,14 @@ beforeAll(async () => {
     new WorkspaceAccessService(prisma),
     authService,
     new OutboxService(prisma, logger),
+    queues,
     mailer,
+  );
+  received = new ReceivedInvitationsService(
+    prisma,
+    logger,
+    new OutboxService(prisma, logger),
+    realtime,
   );
 
   const suffix = Date.now().toString(36);
@@ -298,7 +324,8 @@ describe('redeeming an invitation', () => {
 
     const preview = await service.preview(token);
     expect(preview.email).toBe(email.toLowerCase());
-    expect(preview.accountExists).toBe(false);
+    // The inviter holds this link too, so it says nothing about accounts.
+    expect(preview).not.toHaveProperty('accountExists');
     expect(preview.workspaceName).toContain('Invitations');
 
     const accepted = await service.accept({
@@ -485,7 +512,9 @@ describe('resending and withdrawing', () => {
       code: 'invitation_invalid',
     });
     const newToken = decodeURIComponent(resent.url.split('/einladung/')[1] as string);
-    await expect(service.preview(newToken)).resolves.toMatchObject({ accountExists: false });
+    await expect(service.preview(newToken)).resolves.toMatchObject({
+      email: created.invitation.email,
+    });
   });
 
   it('kills the link immediately on revoke', async () => {
@@ -531,5 +560,189 @@ describe('resending and withdrawing', () => {
         workspaceId,
       }),
     ).rejects.toMatchObject({ code: 'not_found' });
+  });
+});
+
+describe('inviting an account that exists', () => {
+  let guestId = '';
+  let guestEmail = '';
+  let otherWorkspaceId = '';
+
+  beforeAll(async () => {
+    guestEmail = addressFor('guest');
+    const guest = await prisma.user.create({
+      data: { email: guestEmail, name: 'Gast', emailVerified: true, locale: 'fr' },
+    });
+    guestId = guest.id;
+    createdUserIds.push(guest.id);
+    const other = await prisma.workspace.create({
+      data: {
+        name: 'Zweiter Bereich',
+        slug: `invitations-other-${Date.now().toString(36)}`,
+        members: { create: { userId: ownerId, role: 'OWNER' } },
+      },
+    });
+    otherWorkspaceId = other.id;
+  });
+
+  beforeEach(async () => {
+    revoked.length = 0;
+    pushed.length = 0;
+    await prisma.workspaceMember.deleteMany({ where: { userId: guestId } });
+    await prisma.invitation.deleteMany({ where: { email: guestEmail } });
+  });
+
+  afterAll(async () => {
+    await prisma.workspace.deleteMany({ where: { id: otherWorkspaceId } });
+  });
+
+  const invite = (email = guestEmail, into = workspaceId, role: 'ADMIN' | 'GUEST' = 'GUEST') =>
+    service.createForWorkspace({
+      workspaceId: into,
+      request: { email, workspaceRole: role, role: 'user', expiresInDays: 7 },
+      actorUserId: ownerId,
+      correlationId,
+    });
+  const answer = { userId: '', credential: 'session' as const, correlationId };
+  const roleOf = async (userId: string) =>
+    (
+      await prisma.workspaceMember.findUnique({
+        where: { workspaceId_userId: { workspaceId, userId } },
+      })
+    )?.role ?? null;
+
+  it('answers the inviter the same way as for an address without one', async () => {
+    const strange = await invite(addressFor('nobody'));
+    const known = await invite();
+    const shape = (result: typeof known) => ({
+      ...result,
+      url: result.url.replace(/[^/]+$/, 'token').length,
+      invitation: {
+        ...result.invitation,
+        id: '',
+        email: '',
+        createdAt: '',
+        expiresAt: '',
+        lastSentAt: result.invitation.lastSentAt === null,
+      },
+    });
+    expect(shape(known)).toEqual(shape(strange));
+    const preview = async (url: string) =>
+      Object.keys(await service.preview(decodeURIComponent(url.split('/einladung/')[1]!)));
+    expect(await preview(known.url)).toEqual(await preview(strange.url));
+    // Nobody is a member of anything for having been invited.
+    expect(await roleOf(guestId)).toBeNull();
+    // The mail speaks the account's own language.
+    expect(sentMails.map((mail) => mail.locale)).toEqual(['de', 'fr']);
+  });
+
+  it('makes the person a member with the invited role once they accept', async () => {
+    const { invitation } = await invite(guestEmail, workspaceId, 'ADMIN');
+    expect(await received.list(guestId)).toMatchObject([
+      { id: invitation.id, workspaceRole: 'ADMIN', invitedByName: 'Owner' },
+    ]);
+    await expect(
+      received.accept({ ...answer, invitationId: invitation.id, userId: guestId }),
+    ).resolves.toEqual({ workspaceId });
+    expect(await roleOf(guestId)).toBe('ADMIN');
+    expect(revoked).toMatchObject([{ userId: guestId, workspaceId }]);
+    expect(await received.list(guestId)).toEqual([]);
+    expect(await service.listForWorkspace(workspaceId, ownerId)).toContainEqual(
+      expect.objectContaining({ id: invitation.id, status: 'accepted' }),
+    );
+    // Once: neither again nor by inviting a member.
+    await expect(
+      received.accept({ ...answer, invitationId: invitation.id, userId: guestId }),
+    ).rejects.toMatchObject({ code: 'not_found' });
+    await expect(invite()).rejects.toMatchObject({ code: 'invitation_already_member' });
+  });
+
+  it('lets one account accept invitations into two workspaces', async () => {
+    const first = await invite();
+    const second = await invite(guestEmail, otherWorkspaceId);
+    for (const { invitation } of [first, second]) {
+      await received.accept({ ...answer, invitationId: invitation.id, userId: guestId });
+    }
+    expect(await prisma.workspaceMember.count({ where: { userId: guestId } })).toBe(2);
+  });
+
+  it('makes nobody a member after a no, a withdrawal or the end of its time', async () => {
+    const declined = await invite();
+    await received.decline({
+      ...answer,
+      invitationId: declined.invitation.id,
+      userId: guestId,
+    });
+    const withdrawn = await invite();
+    await service.revoke({ invitationId: withdrawn.invitation.id, actorUserId: ownerId });
+    const late = await invite();
+    await prisma.invitation.update({
+      where: { id: late.invitation.id },
+      data: { expiresAt: new Date(Date.now() - 1000) },
+    });
+    expect(await received.list(guestId)).toEqual([]);
+    for (const { invitation } of [declined, withdrawn, late]) {
+      await expect(
+        received.accept({ ...answer, invitationId: invitation.id, userId: guestId }),
+      ).rejects.toMatchObject({ code: 'not_found' });
+    }
+    expect(await roleOf(guestId)).toBeNull();
+    expect(await service.listForWorkspace(workspaceId, ownerId)).toContainEqual(
+      expect.objectContaining({ id: declined.invitation.id, status: 'declined' }),
+    );
+  });
+
+  it('is nobody else’s to answer, and no token’s', async () => {
+    const { invitation } = await invite();
+    const input = { ...answer, invitationId: invitation.id };
+    await expect(received.accept({ ...input, userId: memberId })).rejects.toMatchObject({
+      code: 'not_found',
+    });
+    for (const credential of ['api_token', 'service_token', 'app_token', undefined] as const) {
+      const attempt = { ...input, userId: guestId, credential };
+      await expect(received.accept(attempt)).rejects.toMatchObject({
+        code: 'invitation_browser_only',
+      });
+      await expect(received.decline(attempt)).rejects.toMatchObject({
+        code: 'invitation_browser_only',
+      });
+    }
+    expect(await roleOf(guestId)).toBeNull();
+  });
+
+  it('keeps the role of somebody who became a member meanwhile', async () => {
+    const { invitation } = await invite(guestEmail, workspaceId, 'ADMIN');
+    await prisma.workspaceMember.create({
+      data: { workspaceId, userId: guestId, role: 'GUEST' },
+    });
+    await received.accept({ ...answer, invitationId: invitation.id, userId: guestId });
+    expect(await roleOf(guestId)).toBe('GUEST');
+  });
+
+  it('keeps one open invitation per workspace, not per address', async () => {
+    const first = await invite();
+    const elsewhere = await invite(guestEmail, otherWorkspaceId);
+    const second = await invite();
+    const open = (await received.list(guestId)).map((entry) => entry.id).sort();
+    expect(open).toEqual([elsewhere.invitation.id, second.invitation.id].sort());
+    expect(open).not.toContain(first.invitation.id);
+  });
+
+  it('reaches the devices that listen, in the account’s language', async () => {
+    await invite();
+    await prisma.pushSubscription.create({
+      data: {
+        userId: guestId,
+        endpoint: `https://push.example/${guestId}`,
+        p256dh: 'key',
+        auth: 'auth',
+        label: 'Test',
+        kinds: ['INVITATION'],
+      },
+    });
+    await invite();
+    await vi.waitFor(() => expect(pushed).toHaveLength(1));
+    expect(pushed[0]).toMatchObject({ userId: guestId, kind: 'INVITATION' });
+    expect(pushed[0]?.notification.body).toContain('Owner');
   });
 });

@@ -89,6 +89,8 @@
     "invitation_expired": "Esta invitación ha caducado. Pide que te envíen una nueva.",
     "invitation_already_used": "Esta invitación ya se ha canjeado. Solo tienes que iniciar sesión.",
     "invitation_email_taken": "Ya existe una cuenta para esta dirección de correo electrónico.",
+    "invitation_already_member": "Esta persona ya es miembro aquí.",
+    "invitation_browser_only": "Solo puedes aceptar una invitación por tu cuenta, con la sesión iniciada en el navegador.",
     "user_disabled": "Esta cuenta está desactivada.",
     "project_file_not_found": "Este archivo no existe en el proyecto.",
     "project_file_exists": "Ya hay un archivo en esta ubicación.",

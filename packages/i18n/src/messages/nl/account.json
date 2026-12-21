@@ -248,6 +248,10 @@
         "label": "Berichten van leden",
         "description": "Iemand met wie je samenwerkt stuurt je een kort bericht, of een agent namens hen. De naam staat er altijd bij."
       },
+      "INVITATION": {
+        "label": "Uitnodigingen voor werkruimtes",
+        "description": "Iemand nodigt je uit voor een werkruimte. Vermeldt de persoon en de werkruimte; accepteren of weigeren kan onder „Wacht op jou”."
+      },
       "ATTENTION": {
         "label": "Vragen en goedkeuringen",
         "description": "Er wacht een vraag of goedkeuring op je, bijvoorbeeld van een agent of uit een opdracht. Vermeldt de titel en de route ernaartoe; beantwoorden doe je in de browser."

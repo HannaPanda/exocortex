@@ -1854,13 +1854,14 @@
   },
   "einladungen": {
     "title": "Nur auf Einladung",
-    "summary": "Es gibt keine offene Registrierung: ein Konto entsteht aus einer Einladung mit Ablaufdatum, die sich erneut senden oder zurückziehen lässt. Damit ist die Installation im Netz erreichbar, ohne allen offen zu stehen.",
+    "summary": "Es gibt keine offene Registrierung: ein Konto entsteht aus einer Einladung mit Ablaufdatum, die sich erneut senden oder zurückziehen lässt. Wer schon ein Konto hat, lässt sich genauso in einen Arbeitsbereich einladen. Damit ist die Installation im Netz erreichbar, ohne allen offen zu stehen.",
     "details": {
       "p1": "Es gibt kein Registrierungsformular. Ein Konto entsteht nur aus einer Einladung: du trägst in der Nutzerverwaltung eine E-Mail-Adresse ein, die eingeladene Person bekommt einen Link und setzt sich damit ihr Passwort.",
       "p2": "Eine Einladung läuft ab, lässt sich erneut senden, wenn die Mail im Spam gelandet ist, und zurückziehen, wenn du es dir anders überlegst. Die offenen Einladungen stehen in einer Liste, damit keine unbemerkt herumliegt.",
-      "p3": "Das ist der Grund, warum diese Installation offen im Netz stehen kann, ohne allen offen zu stehen. Einladen geht auch über die Werkzeuge, also aus einem Agenten heraus."
+      "p3": "Hat die Adresse schon ein Konto, sieht die Person die Einladung nach dem Anmelden unter „Wartet auf dich“ und nimmt sie an oder lehnt ab. Erst mit dem Annehmen ist sie Mitglied. Ob es zu einer Adresse schon ein Konto gibt, erfährst du beim Einladen nicht.",
+      "p4": "Das ist der Grund, warum diese Installation offen im Netz stehen kann, ohne allen offen zu stehen. Einladen geht auch über die Werkzeuge, also aus einem Agenten heraus."
     },
-    "where": "Verwaltung, Nutzer, Schaltfläche \"Einladen\"."
+    "where": "Verwaltung, Nutzer, oder in den Einstellungen des Arbeitsbereichs, Schaltfläche \"Einladen\"."
   },
   "modell-registry": {
     "title": "Modelle einrichten und je Anbieter zulassen",

@@ -12,6 +12,7 @@ import {
   invitationListResponseSchema,
   invitationWithLinkSchema,
   localeSchema,
+  receivedInvitationListResponseSchema,
   revokeInvitationResponseSchema,
 } from '@exocortex/contracts';
 
@@ -50,16 +51,34 @@ export const invitationListTool: AnyToolDefinition = defineTool({
   description:
     'Listet Einladungen. Ohne workspaceId alle Einladungen der Installation (braucht globale ' +
     'Administratorrechte), mit workspaceId nur die dieses Arbeitsbereichs (braucht dort OWNER ' +
-    'oder ADMIN). Zeigt auch, ob die Einladungsmail rausging.',
+    'oder ADMIN). Zeigt auch, ob die Einladungsmail rausging. received: true zeigt stattdessen die ' +
+    'offenen Einladungen an dich selbst; annehmen oder ablehnen kann sie nur die Person, ' +
+    'angemeldet im Browser unter „Wartet auf dich“ (/wartet).',
   inputSchema: z.object({
     workspaceId: idSchema
       .optional()
       .describe('Nur Einladungen dieses Arbeitsbereichs. Weglassen listet die ganze Installation.'),
+    received: z
+      .boolean()
+      .optional()
+      .describe('true: die offenen Einladungen an das eigene Konto, ohne besondere Rechte.'),
   }),
   surfaces: ['mcp', 'ai'],
   domain: 'admin',
   mutating: false,
   async execute(client, input) {
+    if (input.received === true) {
+      const own = await client.request({
+        method: 'GET',
+        path: '/api/me/invitations',
+        responseSchema: receivedInvitationListResponseSchema,
+      });
+      const lines = own.invitations.map(
+        (invitation, index) =>
+          `${index + 1}. ${invitation.workspaceName} (${invitation.workspaceRole}), von ${invitation.invitedByName}, gültig bis ${invitation.expiresAt} (id: ${invitation.id})`,
+      );
+      return { text: lines.length === 0 ? 'Keine Einladungen.' : lines.join('\n'), data: own };
+    }
     const result = await client.request({
       method: 'GET',
       path:
@@ -84,7 +103,8 @@ export const invitationCreateTool: AnyToolDefinition = defineTool({
     'Lädt eine E-Mail-Adresse ein und verschickt die Einladungsmail. Registrieren ohne Einladung ' +
     'ist abgeschaltet, das hier ist der einzige Weg zu einem neuen Konto. Mit workspaceId wird die ' +
     'Person zugleich Mitglied dieses Arbeitsbereichs; ohne bekommt sie ein Konto, das noch nichts ' +
-    'sieht. Der zurückgegebene Link ist nur in dieser Antwort enthalten und wird nirgends ' +
+    'sieht. Hat die Adresse schon ein Konto, wird die Person Mitglied, sobald sie im Browser ' +
+    'annimmt; die Antwort verrät nicht, ob es ein Konto gibt. Der zurückgegebene Link ist nur in dieser Antwort enthalten und wird nirgends ' +
     'gespeichert: weitergeben, wenn emailSent false ist.',
   inputSchema: z.object({
     email: z.email().describe('Adresse, an die die Einladung geht'),

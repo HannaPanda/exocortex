@@ -7,6 +7,9 @@ import {
   type Invitation,
   type InvitationListResponse,
   type InvitationWithLink,
+  type JoinWorkspaceResponse,
+  type ReceivedInvitation,
+  type ReceivedInvitationListResponse,
   type RemoveWorkspaceMemberResponse,
   type RevokeInvitationResponse,
   type UpdateWorkspaceMemberRequest,
@@ -28,6 +31,7 @@ import { queryKeys } from './query-keys';
 export const invitationQueryKeys = {
   admin: ['admin', 'invitations'] as const,
   workspace: (workspaceId: string) => ['workspace', workspaceId, 'invitations'] as const,
+  received: ['me', 'invitations'] as const,
 };
 
 /** Where the call goes, and therefore which authority it needs. */
@@ -136,5 +140,40 @@ export function useRemoveWorkspaceMember(workspaceId: string) {
       void client.invalidateQueries({ queryKey: queryKeys.workspaceDetail(workspaceId) });
       void client.invalidateQueries({ queryKey: queryKeys.workspacePeople(workspaceId) });
     },
+  });
+}
+
+/** The open invitations addressed to the signed-in account (issue #442). */
+export function useReceivedInvitations(): UseQueryResult<ReceivedInvitation[]> {
+  return useQuery({
+    queryKey: invitationQueryKeys.received,
+    queryFn: async () =>
+      (await apiRequest<ReceivedInvitationListResponse>('/api/me/invitations')).invitations,
+    // Nothing announces one to an open tab: the workspace it comes from is
+    // not one this person has a socket in yet.
+    staleTime: 60_000,
+    refetchInterval: 5 * 60_000,
+  });
+}
+
+/** Joins the workspace, or says no. */
+export function useAnswerInvitation() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ id, accept }: { id: string; accept: boolean }) => {
+      if (!accept) {
+        await apiRequest(`/api/me/invitations/${id}/decline`, { method: 'POST' });
+        return null;
+      }
+      const joined = await apiRequest<JoinWorkspaceResponse>(`/api/me/invitations/${id}/accept`, {
+        method: 'POST',
+      });
+      return joined.workspaceId;
+    },
+    onSuccess: async () => {
+      await client.invalidateQueries({ queryKey: queryKeys.workspaces });
+    },
+    // Also after a refusal: an invitation withdrawn meanwhile leaves the list.
+    onSettled: () => client.invalidateQueries({ queryKey: invitationQueryKeys.received }),
   });
 }

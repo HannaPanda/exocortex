@@ -7,13 +7,14 @@
   "statuses": {
     "pending": "Openstaand",
     "accepted": "Geaccepteerd",
+    "declined": "Afgewezen",
     "revoked": "Ingetrokken",
     "expired": "Verlopen"
   },
   "dialog": {
     "title": "Uitnodigen",
     "descriptionAdmin": "De uitgenodigde persoon maakt via de link zelf een account aan. Registreren zonder uitnodiging is niet mogelijk.",
-    "descriptionWorkspace": "De uitgenodigde persoon maakt via de link een account aan en wordt lid van deze werkruimte.",
+    "descriptionWorkspace": "De uitgenodigde persoon maakt via de link een account aan en wordt lid van deze werkruimte. Als diegene al een account heeft, wordt de uitnodiging na het aanmelden geaccepteerd.",
     "sent": "Uitnodiging verstuurd naar {email}. De link is {days, plural, one {# dag} other {# dagen}} geldig en kan maar één keer worden gebruikt.",
     "mailFailed": "De uitnodiging is aangemaakt, maar de e-mail kon niet worden verzonden. Deel de link hieronder direct, of verstuur de uitnodiging later opnieuw.",
     "link": "Uitnodigingslink",
@@ -65,5 +66,14 @@
     "revokeDescription": "De link naar {email} werkt daarna niet meer. Als de persoon toch toegang moet krijgen, is er een nieuwe uitnodiging nodig.",
     "revoke": "Intrekken",
     "resend": "Opnieuw verzenden"
+  },
+  "received": {
+    "title": "Uitnodigingen",
+    "text": "{inviter} nodigt je uit voor de werkruimte „{workspace}”.",
+    "detail": "{email} · Rol: {role} · geldig tot {date}",
+    "accept": "Accepteren",
+    "decline": "Afwijzen",
+    "failed": "Dat is niet gelukt: {reason}",
+    "loadFailed": "Je uitnodigingen konden niet worden geladen."
   }
 }

@@ -7,13 +7,14 @@
   "statuses": {
     "pending": "In attesa",
     "accepted": "Accettato",
+    "declined": "Rifiutata",
     "revoked": "Revocato",
     "expired": "Scaduto"
   },
   "dialog": {
     "title": "Invita",
     "descriptionAdmin": "La persona invitata creerà autonomamente un account tramite il link. Non è possibile registrarsi senza invito.",
-    "descriptionWorkspace": "La persona invitata creerà un account tramite il link e diventerà membro di quest’area di lavoro.",
+    "descriptionWorkspace": "La persona invitata creerà un account tramite il link e diventerà membro di questa area di lavoro. Se ha già un account, accetterà l’invito dopo aver effettuato l’accesso.",
     "sent": "Invito inviato a {email}. Il link è valido per {days, plural, one {# giorno} many {# giorni} other {# giorni}} e può essere utilizzato una sola volta.",
     "mailFailed": "L’invito è stato creato, ma non è stato possibile inviare l’email. Inoltra direttamente il link qui sotto oppure invia di nuovo l’invito più tardi.",
     "link": "Link di invito",
@@ -65,5 +66,14 @@
     "revokeDescription": "Il link inviato a {email} non funzionerà più. Se la persona desidera comunque accedere, servirà un nuovo invito.",
     "revoke": "Revoca",
     "resend": "Invia di nuovo"
+  },
+  "received": {
+    "title": "Inviti",
+    "text": "{inviter} ti invita nell’area di lavoro «{workspace}».",
+    "detail": "{email} · Ruolo: {role} · valido fino al {date}",
+    "accept": "Accetta",
+    "decline": "Rifiuta",
+    "failed": "Qualcosa è andato storto: {reason}",
+    "loadFailed": "Impossibile caricare i tuoi inviti."
   }
 }

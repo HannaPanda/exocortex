@@ -1854,13 +1854,14 @@
   },
   "einladungen": {
     "title": "Tylko na zaproszenie",
-    "summary": "Nie ma otwartej rejestracji: konto powstaje z zaproszenia z datą ważności, które można wysłać ponownie lub wycofać. Dzięki temu instalacja jest dostępna w sieci, ale nie jest otwarta dla każdego.",
+    "summary": "Nie ma otwartej rejestracji: konto powstaje z zaproszenia z datą ważności, które można wysłać ponownie lub wycofać. Osoby, które mają już konto, zaprasza się do obszaru roboczego w ten sam sposób. Dzięki temu instalacja jest dostępna w sieci, ale nie jest otwarta dla wszystkich.",
     "details": {
       "p1": "Nie ma formularza rejestracji. Konto powstaje wyłącznie z zaproszenia: wpisujesz adres e-mail w zarządzaniu użytkownikami, a zaproszona osoba otrzymuje link i ustawia za jego pomocą swoje hasło.",
       "p2": "Zaproszenie wygasa, można je wysłać ponownie, jeśli wiadomość trafiła do spamu, oraz wycofać, jeśli zmienisz zdanie. Oczekujące zaproszenia znajdują się na liście, aby żadne nie umknęło uwadze.",
-      "p3": "Dlatego właśnie ta instalacja może być dostępna w sieci, nie będąc otwartą dla wszystkich. Zapraszać można też za pomocą narzędzi, czyli z poziomu agenta."
+      "p3": "Jeśli pod tym adresem istnieje już konto, dana osoba zobaczy zaproszenie po zalogowaniu w sekcji „Czeka na ciebie” i może je przyjąć lub odrzucić. Członkiem staje się dopiero po jego przyjęciu. Podczas wysyłania zaproszenia nie dowiesz się, czy dla danego adresu istnieje już konto.",
+      "p4": "Dlatego ta instalacja może być publicznie dostępna w sieci, nie będąc otwartą dla wszystkich. Zapraszać można również za pomocą narzędzi, czyli bezpośrednio z poziomu agenta."
     },
-    "where": "Administracja, Użytkownicy, przycisk „Zaproś”."
+    "where": "Administracja, Użytkownicy lub w ustawieniach obszaru roboczego, przycisk „Zaproś”."
   },
   "modell-registry": {
     "title": "Konfiguracja modeli i zezwalanie według dostawcy",

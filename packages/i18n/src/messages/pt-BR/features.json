@@ -1854,13 +1854,14 @@
   },
   "einladungen": {
     "title": "Apenas por convite",
-    "summary": "Não há cadastro público: uma conta é criada a partir de um convite com data de validade, que pode ser reenviado ou revogado. Assim, a instalação fica acessível na web sem estar aberta para qualquer pessoa.",
+    "summary": "Não há registro aberto: uma conta é criada a partir de um convite com data de expiração, que pode ser reenviado ou revogado. Quem já tem uma conta pode ser convidado para um espaço de trabalho da mesma forma. Assim, a instalação fica acessível na web sem estar aberta a qualquer pessoa.",
     "details": {
       "p1": "Não existe formulário de cadastro. Uma conta só surge a partir de um convite: você insere um endereço de e-mail na administração de usuários, a pessoa convidada recebe um link e define sua própria senha.",
       "p2": "O convite expira, pode ser reenviado caso a mensagem caia no spam e pode ser revogado se você mudar de ideia. Os convites pendentes ficam em uma lista para que nenhum passe despercebido.",
-      "p3": "É por isso que esta instalação pode estar disponível na rede sem estar aberta a qualquer um. Fazer convites também é possível por meio das ferramentas, ou seja, diretamente a partir de um agente."
+      "p3": "Se o endereço já tiver uma conta, a pessoa verá o convite após iniciar sessão em „Aguardando você“ e poderá aceitá-lo ou recusá-lo. Ela só se torna membro ao aceitar. Ao enviar o convite, você não fica sabendo se o endereço já possui uma conta.",
+      "p4": "Esse é o motivo pelo qual esta instalação pode estar acessível na web sem estar aberta a qualquer pessoa. Também é possível convidar através das ferramentas, ou seja, diretamente de um agente."
     },
-    "where": "Administração, Usuários, botão “Convidar”."
+    "where": "Administração, Usuários, ou nas configurações do espaço de trabalho, botão \"Convidar\"."
   },
   "modell-registry": {
     "title": "Configurar modelos e autorizar por provedor",

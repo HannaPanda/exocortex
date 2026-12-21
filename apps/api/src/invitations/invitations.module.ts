@@ -2,13 +2,16 @@ import { Module } from '@nestjs/common';
 
 import { AuthModule } from '../auth/auth.module';
 import { OutboxService } from '../common/outbox.service';
+import { RealtimeModule } from '../realtime/realtime.module';
 
 import {
   AdminInvitationsController,
   PublicInvitationsController,
+  ReceivedInvitationsController,
   WorkspaceInvitationsController,
 } from './invitations.controller';
 import { InvitationsService } from './invitations.service';
+import { ReceivedInvitationsService } from './received-invitations.service';
 
 /**
  * Invitations (issue #3).
@@ -19,13 +22,14 @@ import { InvitationsService } from './invitations.service';
  * `PlatformModule`'s `MAILER`, which is global (issue #102).
  */
 @Module({
-  imports: [AuthModule],
+  imports: [AuthModule, RealtimeModule],
   controllers: [
     AdminInvitationsController,
     WorkspaceInvitationsController,
     PublicInvitationsController,
+    ReceivedInvitationsController,
   ],
-  providers: [InvitationsService, OutboxService],
+  providers: [InvitationsService, ReceivedInvitationsService, OutboxService],
   exports: [InvitationsService],
 })
 export class InvitationsModule {}

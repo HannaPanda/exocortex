@@ -19,6 +19,8 @@ import {
   type InvitationStatus,
   isLocale,
   type Locale,
+  type PushNotificationKind,
+  QUEUE_NAMES,
 } from '@exocortex/contracts';
 import {
   type PrismaClient,
@@ -26,14 +28,16 @@ import {
   type WorkspaceRole as WorkspaceRolePrisma,
 } from '@exocortex/database';
 import { resolveLocale } from '@exocortex/i18n';
+import { serverTranslator } from '@exocortex/i18n/catalog';
 import { type Logger } from '@exocortex/logger';
 import { type Mailer } from '@exocortex/mail';
+import { type QueueRegistry } from '@exocortex/queue';
 
 import { AuthService } from '../auth/auth.service';
 import { AppError } from '../common/app-error';
 import { API_ENV, LOGGER } from '../common/logger.provider';
 import { OutboxService } from '../common/outbox.service';
-import { MAILER, PRISMA } from '../platform/platform-tokens';
+import { MAILER, PRISMA, QUEUES } from '../platform/platform-tokens';
 
 const MILLISECONDS_PER_DAY = 24 * 60 * 60 * 1000;
 
@@ -52,6 +56,7 @@ interface InvitationRow {
   expiresAt: Date;
   acceptedAt: Date | null;
   revokedAt: Date | null;
+  declinedAt: Date | null;
   sentCount: number;
   lastSentAt: Date | null;
   locale: string | null;
@@ -61,18 +66,20 @@ interface InvitationRow {
 }
 
 /**
- * The status is derived, never stored: three timestamps already say everything,
- * and a fourth column repeating them is a column that can be wrong. Order
+ * The status is derived, never stored: the timestamps already say everything,
+ * and a column repeating them is a column that can be wrong. Order
  * matters -- an invitation that was accepted stays "accepted" after its expiry
  * date passes, because that is what happened to it.
  */
 export function invitationStatus(row: {
   acceptedAt: Date | null;
   revokedAt: Date | null;
+  declinedAt: Date | null;
   expiresAt: Date;
 }): InvitationStatus {
   if (row.acceptedAt !== null) return 'accepted';
   if (row.revokedAt !== null) return 'revoked';
+  if (row.declinedAt !== null) return 'declined';
   if (row.expiresAt.getTime() <= Date.now()) return 'expired';
   return 'pending';
 }
@@ -91,6 +98,7 @@ function toContract(row: InvitationRow): Invitation {
     expiresAt: row.expiresAt.toISOString(),
     acceptedAt: row.acceptedAt?.toISOString() ?? null,
     revokedAt: row.revokedAt?.toISOString() ?? null,
+    declinedAt: row.declinedAt?.toISOString() ?? null,
     sentCount: row.sentCount,
     lastSentAt: row.lastSentAt?.toISOString() ?? null,
     locale: isLocale(row.locale) ? row.locale : null,
@@ -101,20 +109,29 @@ function toContract(row: InvitationRow): Invitation {
 /**
  * The language the invitation mail is written in (issue #98, ADR-062).
  *
- * The reader has no account yet, so there is no `User.locale` to ask: the
+ * The reader has no account yet, so there is no `User.locale` to ask (one who
+ * has is read by `existingLocale` first): the
  * inviter's choice for this invitation wins, then the inviter's own account
  * language, then German. A tag the deployment no longer speaks is skipped.
  */
-function invitationMailLocale(row: {
-  locale: string | null;
-  invitedBy: { locale: string | null };
-}): Locale {
+function invitationMailLocale(
+  row: { locale: string | null; invitedBy: { locale: string | null } },
+  existingLocale: string | null,
+): Locale {
+  if (isLocale(existingLocale)) return existingLocale;
   return isLocale(row.locale) ? row.locale : resolveLocale({ preference: row.invitedBy.locale });
 }
 
 /** Addresses are compared and stored lowercased, so one person cannot hold two invitations. */
-function normalizeEmail(email: string): string {
+export function normalizeEmail(email: string): string {
   return email.trim().toLowerCase();
+}
+
+/** The account an invited address already belongs to. */
+interface ExistingAccount {
+  id: string;
+  locale: string | null;
+  disabledAt: Date | null;
 }
 
 export interface CreatedInvitation {
@@ -146,6 +163,11 @@ export interface CreatedInvitation {
  * without waiting for the operator is a deployment where the operator is a
  * ticket queue. The authority is bounded -- one workspace, no global role, and
  * every invitation is visible with its sender in the admin list.
+ *
+ * An address that has an account is invited the same way and answered the same
+ * way, so the answer never says whether there is one (issue #442). Its owner
+ * accepts or declines, signed in at the browser; nobody becomes a member of a
+ * workspace without having said yes.
  */
 @Injectable()
 export class InvitationsService {
@@ -156,6 +178,7 @@ export class InvitationsService {
     private readonly access: WorkspaceAccessService,
     private readonly authService: AuthService,
     private readonly outbox: OutboxService,
+    @Inject(QUEUES) private readonly queues: QueueRegistry,
     // Synchronous on purpose (issue #102): the response carries `emailSent`,
     // and a queued job cannot answer that yet.
     @Inject(MAILER) private readonly mailer: Mailer,
@@ -296,11 +319,14 @@ export class InvitationsService {
         // Resending a revoked invitation revives it; that is what the button
         // means, and it saves an admin from having to re-enter the address.
         revokedAt: null,
+        declinedAt: null,
         sentCount: { increment: 1 },
       },
       include: INVITATION_INCLUDE,
     });
 
+    const account = await this.accountOf(updated.email);
+    this.notifyAccount(account, updated);
     const url = invitationUrl(this.env.APP_URL, token.secret);
     const sentAt = await this.sendInvitationMail({
       email: updated.email,
@@ -309,7 +335,7 @@ export class InvitationsService {
       url,
       expiresAt,
       invitationId: updated.id,
-      locale: invitationMailLocale(updated),
+      locale: invitationMailLocale(updated, account?.locale ?? null),
     });
 
     return {
@@ -367,14 +393,12 @@ export class InvitationsService {
    */
   async preview(token: string): Promise<InvitationPreview> {
     const row = await this.findRedeemable(token);
-    const accountExists = (await this.prisma.user.count({ where: { email: row.email } })) > 0;
 
     return {
       email: row.email,
       invitedByName: row.invitedBy.name,
       workspaceName: row.workspace?.name ?? null,
       expiresAt: row.expiresAt.toISOString(),
-      accountExists,
       locale: isLocale(row.locale) ? row.locale : null,
     };
   }
@@ -412,7 +436,7 @@ export class InvitationsService {
 
     const result = await this.prisma.$transaction(async (tx) => {
       const claimed = await tx.invitation.updateMany({
-        where: { id: row.id, acceptedAt: null, revokedAt: null },
+        where: { id: row.id, acceptedAt: null, revokedAt: null, declinedAt: null },
         data: { acceptedAt: new Date() },
       });
       if (claimed.count === 0) {
@@ -489,6 +513,47 @@ export class InvitationsService {
   // Internals
   // -------------------------------------------------------------------------
 
+  private async accountOf(email: string): Promise<ExistingAccount | null> {
+    return this.prisma.user.findUnique({
+      where: { email },
+      select: { id: true, locale: true, disabledAt: true },
+    });
+  }
+
+  /**
+   * Tells the invited account's devices (ADR-052). Not awaited, and a failure
+   * is only logged: neither the answer to the inviter nor its duration may
+   * depend on whether the address has an account.
+   */
+  private notifyAccount(
+    account: ExistingAccount | null,
+    invitation: Pick<InvitationRow, 'id' | 'invitedBy' | 'workspace'>,
+  ): void {
+    if (account === null || account.disabledAt !== null || invitation.workspace === null) return;
+    const { name: workspace } = invitation.workspace;
+    const notify = async (): Promise<void> => {
+      const devices = await this.prisma.pushSubscription.count({
+        where: { userId: account.id, kinds: { has: 'INVITATION' satisfies PushNotificationKind } },
+      });
+      if (devices === 0) return;
+      const t = serverTranslator(resolveLocale({ preference: account.locale }), 'push');
+      await this.queues.enqueue(QUEUE_NAMES.push, {
+        correlationId: crypto.randomUUID(),
+        userId: account.id,
+        kind: 'INVITATION',
+        notification: {
+          title: t('invitation.title'),
+          body: t('invitation.body', { name: invitation.invitedBy.name, workspace }),
+          url: `${this.env.APP_URL.replace(/\/$/, '')}/wartet`,
+          tag: `invitation:${invitation.id}`,
+        },
+      });
+    };
+    void notify().catch((error: unknown) => {
+      this.logger.error('Failed to announce an invitation', error, { invitationId: invitation.id });
+    });
+  }
+
   /**
    * Looks an invitation up by the token in the link and refuses everything that
    * is not a live, unspent one.
@@ -517,6 +582,8 @@ export class InvitationsService {
         // Deliberately the same error an unknown token gets: a withdrawn
         // invitation should not confirm that it ever existed.
         throw new AppError('invitation_invalid', 'This invitation was withdrawn');
+      case 'declined':
+        throw new AppError('invitation_already_used', 'This invitation was declined');
       case 'expired':
         throw new AppError('invitation_expired', 'This invitation has expired');
       case 'pending':
@@ -545,23 +612,42 @@ export class InvitationsService {
   }): Promise<CreatedInvitation> {
     const email = normalizeEmail(input.email);
 
-    const existingUser = await this.prisma.user.findUnique({
-      where: { email },
-      select: { id: true },
-    });
+    const existingUser = await this.accountOf(email);
     if (existingUser !== null) {
-      throw new AppError('invitation_email_taken', 'An account for this address already exists');
+      // Only a global admin reaches either case, and an admin sees every
+      // account anyway: without a workspace there is nothing to accept, and a
+      // global role is given to an account in the account list.
+      if (input.workspaceId === null || input.globalRole === 'ADMIN') {
+        throw new AppError('invitation_email_taken', 'An account for this address already exists');
+      }
+      // Whoever may invite sees the member list, so this says nothing new.
+      const member = await this.prisma.workspaceMember.findUnique({
+        where: {
+          workspaceId_userId: { workspaceId: input.workspaceId, userId: existingUser.id },
+        },
+        select: { id: true },
+      });
+      if (member !== null) {
+        throw new AppError('invitation_already_member', 'This person is a member already');
+      }
     }
 
     const token = generateInvitationToken();
     const expiresAt = new Date(Date.now() + input.expiresInDays * MILLISECONDS_PER_DAY);
 
     const created = await this.prisma.$transaction(async (tx) => {
-      // One live link per address. An earlier invitation is withdrawn rather
-      // than left alongside the new one, so nobody has to work out which of two
-      // mails is the real one.
+      // One live link per address and workspace. An earlier invitation is
+      // withdrawn rather than left alongside the new one, so nobody has to work
+      // out which of two mails is the real one. One into another workspace is
+      // somebody else's and stays (issue #442).
       await tx.invitation.updateMany({
-        where: { email, acceptedAt: null, revokedAt: null },
+        where: {
+          email,
+          workspaceId: input.workspaceId,
+          acceptedAt: null,
+          revokedAt: null,
+          declinedAt: null,
+        },
         data: { revokedAt: new Date() },
       });
 
@@ -595,6 +681,7 @@ export class InvitationsService {
       return invitation;
     });
 
+    this.notifyAccount(existingUser, created);
     const url = invitationUrl(this.env.APP_URL, token.secret);
     const sentAt = await this.sendInvitationMail({
       email,
@@ -603,7 +690,7 @@ export class InvitationsService {
       url,
       expiresAt,
       invitationId: created.id,
-      locale: invitationMailLocale(created),
+      locale: invitationMailLocale(created, existingUser?.locale ?? null),
     });
 
     this.logger.info('Invitation created', {

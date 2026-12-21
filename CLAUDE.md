@@ -1652,6 +1652,15 @@ describes each of them.
   person and no eval, through `POST /api/ai/runs/:runId/call-approvals` (token
   purpose `call-approval`), raised as the work's question; only the
   recipient answers it.
+- ADR-142: an invited account says yes before it is a member. A workspace
+  invitation to an address with an account is issued, mailed and answered like
+  any other, and the page behind the link names no account, because the inviter
+  holds that link too. The account accepts or declines on `/wartet`
+  (`/api/me/invitations`), with a browser session only
+  (`invitation_browser_only`); the conditional update is the decision, a
+  foreign or closed invitation is `not_found`, an existing role stays, and a
+  global role is never granted this way. One open invitation per address and
+  workspace.
   Full list: `docs/adr/`.
 
 ## How to extend the system

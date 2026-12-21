@@ -7,13 +7,14 @@
   "statuses": {
     "pending": "Pendiente",
     "accepted": "Aceptada",
+    "declined": "Rechazada",
     "revoked": "Revocada",
     "expired": "Caducada"
   },
   "dialog": {
     "title": "Invitar",
     "descriptionAdmin": "La persona invitada creará su propia cuenta mediante el enlace. No es posible registrarse sin invitación.",
-    "descriptionWorkspace": "La persona invitada creará una cuenta mediante el enlace y pasará a ser miembro de este espacio de trabajo.",
+    "descriptionWorkspace": "La persona invitada creará una cuenta mediante el enlace y pasará a ser miembro de este espacio de trabajo. Si ya tiene una cuenta, aceptará la invitación tras iniciar sesión.",
     "sent": "Invitación enviada a {email}. El enlace es válido durante {days, plural, one {# día} many {# días} other {# días}} y solo se puede utilizar una vez.",
     "mailFailed": "Se ha creado la invitación, pero no se ha podido enviar el correo electrónico. Comparte directamente el enlace de abajo o vuelve a enviar la invitación más tarde.",
     "link": "Enlace de invitación",
@@ -65,5 +66,14 @@
     "revokeDescription": "El enlace enviado a {email} dejará de funcionar. Si esa persona quiere unirse más adelante, necesitará una nueva invitación.",
     "revoke": "Retirar",
     "resend": "Reenviar"
+  },
+  "received": {
+    "title": "Invitaciones",
+    "text": "{inviter} te invita al espacio de trabajo «{workspace}».",
+    "detail": "{email} · Rol: {role} · válida hasta el {date}",
+    "accept": "Aceptar",
+    "decline": "Rechazar",
+    "failed": "No se ha podido completar: {reason}",
+    "loadFailed": "No se han podido cargar tus invitaciones."
   }
 }

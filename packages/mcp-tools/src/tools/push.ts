@@ -82,7 +82,8 @@ export const pushDeviceUpdateTool: AnyToolDefinition = defineTool({
     'Arten sind CALENDAR (kurz vor einem Termin), COMMENT (Kommentar an einer eigenen ' +
     'Seite oder Antwort im eigenen Gesprächsfaden), AGENT (was exo_push_send schickt), ' +
     'MEMBER_MESSAGE (eine kurze Nachricht von einer Person, mit der man zusammenarbeitet, über ' +
-    'exo_member_message_send; auf jedem Gerät zunächst an) und ' +
+    'exo_member_message_send; auf jedem Gerät zunächst an), INVITATION (jemand lädt dich in ' +
+    'einen Arbeitsbereich ein; zunächst an) und ' +
     'AI_RUN (eine eigene KI-Chat-Antwort ist nach mindestens 20 Sekunden fertig, ' +
     'fehlgeschlagen oder endet mit einer Rückfrage; nennt nur den Chat, nicht die Antwort, und ' +
     'bleibt still, solange eXocortex auf dem Gerät sichtbar offen ist) sowie, nur für Admins, ' +

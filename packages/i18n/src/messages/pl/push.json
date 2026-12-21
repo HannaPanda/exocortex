@@ -46,5 +46,9 @@
   },
   "memberMessage": {
     "title": "{name} pisze: {title}"
+  },
+  "invitation": {
+    "title": "Zaproszenie do obszaru roboczego",
+    "body": "{name} zaprasza cię do „{workspace}”."
   }
 }

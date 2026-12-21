@@ -168,6 +168,10 @@ Properties worth stating:
   a row, and a redemption costs a scrypt hash.
 - **Re-sending rotates the token.** The usual reason to re-send is that the first
   mail went astray, and a link that went astray should stop working.
+- **Inviting says nothing about accounts.** An address with an account is
+  invited and answered like any other, and the preview behind the link names no
+  account either (issue #442). The owner of that account becomes a member only by
+  accepting, signed in at the browser (`invitation_browser_only`).
 - **A failed mail does not roll the invitation back.** `emailSent: false` comes
   back with a working link to hand over directly. The alternative would leave an
   administrator with a broken relay and no way to invite anybody, which is the

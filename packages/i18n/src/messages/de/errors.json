@@ -89,6 +89,8 @@
     "invitation_expired": "Diese Einladung ist abgelaufen. Bitte lass dir eine neue schicken.",
     "invitation_already_used": "Diese Einladung wurde schon eingelöst. Melde dich einfach an.",
     "invitation_email_taken": "Für diese E-Mail-Adresse gibt es bereits ein Konto.",
+    "invitation_already_member": "Diese Person ist hier schon Mitglied.",
+    "invitation_browser_only": "Eine Einladung nimmst du nur selbst an, angemeldet im Browser.",
     "user_disabled": "Dieses Konto ist deaktiviert.",
     "project_file_not_found": "Diese Datei gibt es im Projekt nicht.",
     "project_file_exists": "An dieser Stelle liegt schon eine Datei.",

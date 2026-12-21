@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, HttpCode, Param, Post } from '@nestjs/common';
+import { Body, Controller, Delete, Get, HttpCode, Param, Post, Req } from '@nestjs/common';
 import { ApiBody, ApiOkResponse, ApiTags } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
 import { z } from 'zod';
@@ -11,22 +11,29 @@ import {
   acceptInvitationResponseSchema,
   type CreateInvitationRequest,
   createInvitationRequestSchema,
+  type DeclineInvitationResponse,
+  declineInvitationResponseSchema,
   type InvitationListResponse,
   invitationListResponseSchema,
   type InvitationPreview,
   invitationPreviewSchema,
   type InvitationWithLink,
   invitationWithLinkSchema,
+  type JoinWorkspaceResponse,
+  joinWorkspaceResponseSchema,
+  type ReceivedInvitationListResponse,
+  receivedInvitationListResponseSchema,
   type RevokeInvitationResponse,
   revokeInvitationResponseSchema,
 } from '@exocortex/contracts';
 
 import { AdminOnly } from '../auth/admin.guard';
-import { CurrentSession, Public } from '../auth/session.guard';
+import { type AuthenticatedRequest, CurrentSession, Public } from '../auth/session.guard';
 import { currentCorrelationId } from '../common/correlation';
 import { openApiResponseSchema, openApiSchema, zodPipe } from '../common/zod';
 
 import { InvitationsService } from './invitations.service';
+import { ReceivedInvitationsService } from './received-invitations.service';
 
 /**
  * The token is read from the body, never from the path.
@@ -144,6 +151,55 @@ export class WorkspaceInvitationsController {
   ): Promise<RevokeInvitationResponse> {
     await this.invitations.revoke({ invitationId, actorUserId: session.userId, workspaceId });
     return { revoked: true };
+  }
+}
+
+/**
+ * What an account that exists already does with an invitation (issue #442).
+ * Reading is open to every credential of the person; answering is refused to
+ * every one but their browser session, in the service.
+ */
+@ApiTags('invitations')
+@Controller('api/me/invitations')
+export class ReceivedInvitationsController {
+  constructor(private readonly invitations: ReceivedInvitationsService) {}
+
+  @Get()
+  @ApiOkResponse({ schema: openApiResponseSchema(receivedInvitationListResponseSchema) })
+  async list(@CurrentSession() session: VerifiedSession): Promise<ReceivedInvitationListResponse> {
+    return { invitations: await this.invitations.list(session.userId) };
+  }
+
+  @Post(':invitationId/accept')
+  @HttpCode(200)
+  @ApiOkResponse({ schema: openApiResponseSchema(joinWorkspaceResponseSchema) })
+  async accept(
+    @CurrentSession() session: VerifiedSession,
+    @Req() request: AuthenticatedRequest,
+    @Param('invitationId') invitationId: string,
+  ): Promise<JoinWorkspaceResponse> {
+    return this.invitations.accept({
+      invitationId,
+      userId: session.userId,
+      credential: request.exocortexCredential,
+      correlationId: currentCorrelationId(),
+    });
+  }
+
+  @Post(':invitationId/decline')
+  @HttpCode(200)
+  @ApiOkResponse({ schema: openApiResponseSchema(declineInvitationResponseSchema) })
+  async decline(
+    @CurrentSession() session: VerifiedSession,
+    @Req() request: AuthenticatedRequest,
+    @Param('invitationId') invitationId: string,
+  ): Promise<DeclineInvitationResponse> {
+    await this.invitations.decline({
+      invitationId,
+      userId: session.userId,
+      credential: request.exocortexCredential,
+    });
+    return { declined: true };
   }
 }
 

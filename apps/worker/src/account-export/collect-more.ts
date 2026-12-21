@@ -409,6 +409,7 @@ async function invitations({ prisma, userId }: FurtherSectionsInput, out: JsonAr
           expiresAt: true,
           acceptedAt: true,
           revokedAt: true,
+          declinedAt: true,
           createdAt: true,
         },
       }),

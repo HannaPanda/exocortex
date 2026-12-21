@@ -194,6 +194,11 @@ const EXEMPT = [
       'Consent to voice messages, given and withdrawn by the person signed in at the browser (issue #211, ADR-136). The service refuses every bearer token for it (`transcription_consent_browser_only`), an agent’s and a run’s alike, because a voice leaving the host for a provider is not a decision any credential makes on somebody’s behalf. Reading the consent and what it covers is `exo_transcription_status` on both surfaces.',
   },
   {
+    route: 'POST /api/me/invitations/*',
+    reason:
+      'Accepting or declining an invitation into a workspace is the invited person’s consent, given signed in at the browser (issue #442). The service refuses every bearer token for it (`invitation_browser_only`), an agent’s and a run’s alike: no credential makes somebody a member. Reading the open ones is `exo_invitation_list` with `received`.',
+  },
+  {
     route: 'POST /api/me/account-deletion',
     reason:
       "A person deletes their own account at the browser, confirmed with their password or a fresh sign-in (issue #150, ADR-131). The service refuses every bearer token for it, an agent's and a run's alike: no credential deletes the account it belongs to. `exo_account_deletion_preview` reads what it would do; an admin's agent asks for another account's deletion with `exo_user_delete`.",

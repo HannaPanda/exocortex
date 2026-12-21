@@ -89,6 +89,8 @@
     "invitation_expired": "To zaproszenie wygasło. Poproś o przesłanie nowego.",
     "invitation_already_used": "To zaproszenie zostało już wykorzystane. Po prostu się zaloguj.",
     "invitation_email_taken": "Dla tego adresu e-mail istnieje już konto.",
+    "invitation_already_member": "Ta osoba jest już tutaj członkiem.",
+    "invitation_browser_only": "Zaproszenie możesz przyjąć tylko osobiście, po zalogowaniu w przeglądarce.",
     "user_disabled": "To konto jest dezaktywowane.",
     "project_file_not_found": "Tego pliku nie ma w projekcie.",
     "project_file_exists": "W tym miejscu istnieje już plik.",

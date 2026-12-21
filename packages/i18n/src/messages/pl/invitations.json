@@ -7,13 +7,14 @@
   "statuses": {
     "pending": "Oczekujące",
     "accepted": "Zaakceptowane",
+    "declined": "Odrzucono",
     "revoked": "Wycofane",
     "expired": "Wygasłe"
   },
   "dialog": {
     "title": "Zaproś",
     "descriptionAdmin": "Zaproszona osoba utworzy konto samodzielnie za pomocą linku. Rejestracja bez zaproszenia nie jest możliwa.",
-    "descriptionWorkspace": "Zaproszona osoba utworzy konto za pomocą linku i zostanie członkiem tego obszaru roboczego.",
+    "descriptionWorkspace": "Zaproszona osoba utworzy konto za pomocą tego linku i dołączy do tego obszaru roboczego. Jeśli ma już konto, przyjmie zaproszenie po zalogowaniu się.",
     "sent": "Zaproszenie wysłane na adres {email}. Link jest ważny przez {days, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}} i można go użyć tylko raz.",
     "mailFailed": "Zaproszenie zostało utworzone, ale nie udało się wysłać wiadomości e-mail. Przekaż poniższy link bezpośrednio lub wyślij zaproszenie ponownie później.",
     "link": "Link z zaproszeniem",
@@ -65,5 +66,14 @@
     "revokeDescription": "Link wysłany na adres {email} przestanie działać. Jeśli ta osoba ma jednak dołączyć, będzie potrzebować nowego zaproszenia.",
     "revoke": "Wycofaj",
     "resend": "Wyślij ponownie"
+  },
+  "received": {
+    "title": "Zaproszenia",
+    "text": "{inviter} zaprasza cię do obszaru roboczego „{workspace}”.",
+    "detail": "{email} · rola: {role} · ważne do {date}",
+    "accept": "Przyjmij",
+    "decline": "Odrzuć",
+    "failed": "Coś poszło nie tak: {reason}",
+    "loadFailed": "Nie udało się załadować twoich zaproszeń."
   }
 }

@@ -1854,13 +1854,14 @@
   },
   "einladungen": {
     "title": "Solo su invito",
-    "summary": "Non esiste una registrazione aperta: un account nasce da un invito con data di scadenza, che può essere reinviato o revocato. In questo modo l’installazione è raggiungibile sul web senza essere aperta a chiunque.",
+    "summary": "Non esiste una registrazione aperta: un account nasce da un invito con data di scadenza, che può essere reinviato o revocato. Chi ha già un account può essere invitato allo stesso modo in un’area di lavoro. In questo modo l’installazione è accessibile sul web senza essere aperta a tutti.",
     "details": {
       "p1": "Non c’è alcun modulo di registrazione. Un account nasce solo da un invito: inserisci un indirizzo e-mail nella gestione utenti, la persona invitata riceve un link e imposta così la propria password.",
       "p2": "Un invito scade, può essere reinviato se l’e-mail è finita nello spam e può essere revocato se cambi idea. Gli inviti in sospeso compaiono in un elenco, così che nessuno resti dimenticato.",
-      "p3": "È questo il motivo per cui questa installazione può trovarsi sul web senza essere aperta a chiunque. L’invito è possibile anche tramite gli strumenti, quindi dall’interno di un agente."
+      "p3": "Se l’indirizzo ha già un account, la persona vede l’invito dopo l’accesso sotto «In attesa per te» e può accettarlo o rifiutarlo. Diventa membro solo dopo l’accettazione. Al momento dell’invito non puoi sapere se a un indirizzo corrisponde già un account.",
+      "p4": "Questo è il motivo per cui questa installazione può essere accessibile sul web senza essere aperta a tutti. È possibile inviare inviti anche tramite gli strumenti, quindi dall’interno di un agente."
     },
-    "where": "Amministrazione, Utenti, pulsante «Invita»."
+    "where": "Amministrazione, Utenti, o nelle impostazioni dell’area di lavoro, pulsante «Invita»."
   },
   "modell-registry": {
     "title": "Configurare i modelli e abilitarli per provider",

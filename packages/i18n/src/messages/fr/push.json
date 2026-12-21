@@ -46,5 +46,9 @@
   },
   "memberMessage": {
     "title": "{name} a écrit : {title}"
+  },
+  "invitation": {
+    "title": "Invitation à un espace de travail",
+    "body": "{name} t’invite dans « {workspace} »."
   }
 }

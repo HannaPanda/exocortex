@@ -248,6 +248,10 @@
         "label": "Messaggi dai membri",
         "description": "Una persona con cui collabori ti invia un breve messaggio, oppure lo fa un agente per suo conto. Il suo nome è sempre indicato."
       },
+      "INVITATION": {
+        "label": "Inviti alle aree di lavoro",
+        "description": "Qualcuno ti invita in un’area di lavoro. Indica la persona e l’area di lavoro; puoi accettare o rifiutare nella sezione „In attesa per te“."
+      },
       "ATTENTION": {
         "label": "Domande e approvazioni",
         "description": "Una domanda o un’approvazione è in attesa, ad esempio da un agente o da un incarico. Indica il titolo e come arrivarci; si risponde nel browser."

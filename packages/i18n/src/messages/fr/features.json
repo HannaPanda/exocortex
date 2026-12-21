@@ -1854,13 +1854,14 @@
   },
   "einladungen": {
     "title": "Sur invitation uniquement",
-    "summary": "Il n’y a pas d’inscription libre : un compte naît d’une invitation avec date d’expiration, que l’on peut renvoyer ou révoquer. Ainsi, l’installation est accessible en ligne sans être ouverte à tout le monde.",
+    "summary": "Il n’y a pas d’inscription ouverte : un compte se crée à partir d’une invitation avec date d’expiration, que tu peux renvoyer ou retirer. Les personnes qui ont déjà un compte peuvent être invitées de la même manière dans un espace de travail. L’installation est ainsi accessible sur le réseau sans être ouverte à tout le monde.",
     "details": {
       "p1": "Il n’y a aucun formulaire d’inscription. Un compte ne naît que d’une invitation : tu renseignes une adresse e-mail dans la gestion des utilisateurs, la personne invitée reçoit un lien et définit son mot de passe avec.",
       "p2": "Une invitation expire, peut être renvoyée si le message est arrivé dans les spams, et révoquée si tu changes d’avis. Les invitations en attente apparaissent dans une liste pour qu’aucune ne reste oubliée.",
-      "p3": "C’est la raison pour laquelle cette installation peut être en ligne sans être ouverte à n’importe qui. Inviter est aussi possible via les outils, donc directement depuis un agent."
+      "p3": "Si l’adresse est déjà associée à un compte, la personne voit l’invitation après sa connexion sous « En attente » et peut l’accepter ou la refuser. Elle ne devient membre qu’une fois l’invitation acceptée. Au moment de l’invitation, tu ne sais pas si un compte existe déjà pour cette adresse.",
+      "p4": "C’est la raison pour laquelle cette installation peut être accessible sur le réseau sans être ouverte à tout le monde. L’envoi d’invitations fonctionne aussi via les outils, c’est-à-dire directement depuis un agent."
     },
-    "where": "Administration, Utilisateurs, bouton « Inviter »."
+    "where": "Administration, Utilisateurs, ou dans les paramètres de l’espace de travail, bouton « Inviter »."
   },
   "modell-registry": {
     "title": "Configurer les modèles et les autoriser par fournisseur",

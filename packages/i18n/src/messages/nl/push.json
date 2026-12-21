@@ -46,5 +46,9 @@
   },
   "memberMessage": {
     "title": "{name} schrijft: {title}"
+  },
+  "invitation": {
+    "title": "Uitnodiging voor een werkruimte",
+    "body": "{name} nodigt je uit voor „{workspace}”."
   }
 }

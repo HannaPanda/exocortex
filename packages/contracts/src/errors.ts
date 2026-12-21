@@ -211,6 +211,13 @@ export const API_ERROR_CODES = [
   'invitation_expired',
   'invitation_already_used',
   'invitation_email_taken',
+  /** The invited address belongs to somebody who is in that workspace already (issue #442). */
+  'invitation_already_member',
+  /**
+   * An invitation is accepted or declined by the invited person, signed in at
+   * the browser (issue #442): no token and no run joins a workspace for them.
+   */
+  'invitation_browser_only',
   'user_disabled',
   'project_file_not_found',
   'project_file_exists',
@@ -757,6 +764,8 @@ export const API_ERROR_STATUS: Record<ApiErrorCode, number> = {
   // Somebody already has an account for this address, so an invitation would
   // create a second one. They sign in instead.
   invitation_email_taken: 409,
+  invitation_already_member: 409,
+  invitation_browser_only: 403,
   // The credential is genuine and the account exists; it has been switched off.
   // 403, not 401: signing in again will not help.
   user_disabled: 403,

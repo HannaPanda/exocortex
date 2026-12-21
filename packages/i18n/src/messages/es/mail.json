@@ -34,9 +34,9 @@
     "invited": "{inviter} te ha invitado a eXocortex.",
     "invitedWorkspace": "{inviter} te ha invitado al espacio de trabajo «{workspace}» en eXocortex.",
     "heading": "Tienes una invitación",
-    "action": "Crear cuenta",
+    "action": "Abrir invitación",
     "validity": "El enlace es válido hasta el {date} y solo puede utilizarse una vez.",
-    "footer": "Si no tienes nada que ver con esto, no necesitas hacer nada: sin este enlace no se creará ninguna cuenta."
+    "footer": "Si esto no va contigo, no tienes que hacer nada: sin ti no pasará nada."
   },
   "share": {
     "permission": {

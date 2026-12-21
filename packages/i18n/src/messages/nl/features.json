@@ -1854,13 +1854,14 @@
   },
   "einladungen": {
     "title": "Alleen op uitnodiging",
-    "summary": "Er is geen openbare registratie: een account ontstaat via een uitnodiging met vervaldatum, die opnieuw kan worden verzonden of ingetrokken. Daardoor is de installatie bereikbaar op internet, zonder voor iedereen open te staan.",
+    "summary": "Er is geen openbare registratie: een account ontstaat via een uitnodiging met een verloopdatum, die opnieuw kan worden verzonden of ingetrokken. Wie al een account heeft, kan op dezelfde manier voor een werkruimte worden uitgenodigd. Zo is de installatie online bereikbaar zonder voor iedereen open te staan.",
     "details": {
       "p1": "Er is geen registratieformulier. Een account ontstaat uitsluitend via een uitnodiging: je voert in het gebruikersbeheer een e-mailadres in, de genodigde ontvangt een link en stelt daarmee een wachtwoord in.",
       "p2": "Een uitnodiging verloopt, kan opnieuw worden verzonden als de e-mail in de spambox is beland, en worden ingetrokken als je van gedachten verandert. De openstaande uitnodigingen staan in een lijst, zodat er geen onopgemerkt blijft liggen.",
-      "p3": "Dat is de reden waarom deze installatie openbaar op internet kan staan, zonder voor iedereen open te staan. Uitnodigen kan ook via de tools, oftewel vanuit een agent."
+      "p3": "Heeft het adres al een account, dan ziet die persoon de uitnodiging na het inloggen onder „Wacht op jou” en accepteert of weigert deze. Pas na het accepteren is diegene lid. Of er bij een adres al een account bestaat, kom je tijdens het uitnodigen niet te weten.",
+      "p4": "Dat is de reden waarom deze installatie openbaar online kan staan zonder voor iedereen open te staan. Uitnodigen kan ook via de tools, dus vanuit een agent."
     },
-    "where": "Beheer, Gebruikers, knop \"Uitnodigen\"."
+    "where": "Beheer, Gebruikers, of in de instellingen van de werkruimte, knop „Uitnodigen”."
   },
   "modell-registry": {
     "title": "Modellen instellen en per provider toestaan",

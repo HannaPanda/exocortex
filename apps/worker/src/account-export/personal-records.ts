@@ -409,6 +409,7 @@ export interface InvitationRow {
   expiresAt: Date;
   acceptedAt: Date | null;
   revokedAt: Date | null;
+  declinedAt: Date | null;
   createdAt: Date;
 }
 
@@ -429,6 +430,7 @@ export function invitationRecord(row: InvitationRow, userId: string): JsonRecord
     expiresAt: row.expiresAt.toISOString(),
     acceptedAt: iso(row.acceptedAt),
     revokedAt: iso(row.revokedAt),
+    declinedAt: iso(row.declinedAt),
   };
 }
 

@@ -248,6 +248,10 @@
         "label": "Mensajes de miembros",
         "description": "Una persona con la que colaboras te envía un mensaje breve, o bien un agente en su nombre. Su nombre siempre aparece indicado."
       },
+      "INVITATION": {
+        "label": "Invitaciones a espacios de trabajo",
+        "description": "Alguien te invita a un espacio de trabajo. Indica la persona y el espacio de trabajo; puedes aceptar o rechazar en «Pendiente»."
+      },
       "ATTENTION": {
         "label": "Consultas y aprobaciones",
         "description": "Tienes una consulta o aprobación pendiente, por ejemplo de un agente o de una tarea. Indica el título y cómo llegar; se responde en el navegador."

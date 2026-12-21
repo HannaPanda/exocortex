@@ -89,6 +89,8 @@
     "invitation_expired": "Deze uitnodiging is verlopen. Vraag een nieuwe aan.",
     "invitation_already_used": "Deze uitnodiging is al gebruikt. Meld je gewoon aan.",
     "invitation_email_taken": "Er bestaat al een account voor dit e-mailadres.",
+    "invitation_already_member": "Deze persoon is hier al lid.",
+    "invitation_browser_only": "Een uitnodiging accepteer je alleen zelf, ingelogd in de browser.",
     "user_disabled": "Dit account is gedeactiveerd.",
     "project_file_not_found": "Dit bestand bestaat niet in het project.",
     "project_file_exists": "Op deze plek staat al een bestand.",

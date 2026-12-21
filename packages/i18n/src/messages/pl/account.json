@@ -248,6 +248,10 @@
         "label": "Wiadomości od członków",
         "description": "Osoba, z którą współpracujesz, przesyła ci krótką wiadomość lub robi to agent w jej imieniu. Zawsze widoczne jest jej imię i nazwisko."
       },
+      "INVITATION": {
+        "label": "Zaproszenia do obszarów roboczych",
+        "description": "Ktoś zaprasza cię do obszaru roboczego. Podaje osobę i obszar roboczy; przyjąć lub odrzucić możesz w sekcji „Czeka na ciebie”."
+      },
       "ATTENTION": {
         "label": "Pytania i zatwierdzenia",
         "description": "Pytanie lub zatwierdzenie czeka na ciebie, na przykład od agenta lub z zadania. Zawiera tytuł oraz ścieżkę do niego; odpowiedź następuje w przeglądarce."

@@ -7,7 +7,9 @@ import { idSchema, isoDateTimeSchema, workspaceRoleSchema } from './primitives';
  * Invitations (issue #3).
  *
  * Self-registration is off, so an invitation is the only way an account comes
- * into being besides the seed script. Two routes issue one -- the deployment-wide
+ * into being besides the seed script. An invitation into a workspace may also
+ * reach an address that has an account; its owner then accepts or declines it,
+ * signed in at the browser (issue #442). Two routes issue one -- the deployment-wide
  * admin area and a workspace's member list -- and they differ only in what they
  * are allowed to grant, never in shape.
  */
@@ -27,7 +29,13 @@ export type InvitationWorkspaceRole = z.infer<typeof invitationWorkspaceRoleSche
  * What an invitation is right now. Derived by the API from the timestamps rather
  * than stored, so it can never disagree with them.
  */
-export const invitationStatusSchema = z.enum(['pending', 'accepted', 'revoked', 'expired']);
+export const invitationStatusSchema = z.enum([
+  'pending',
+  'accepted',
+  'declined',
+  'revoked',
+  'expired',
+]);
 export type InvitationStatus = z.infer<typeof invitationStatusSchema>;
 
 export const invitationSchema = z.object({
@@ -45,6 +53,8 @@ export const invitationSchema = z.object({
   expiresAt: isoDateTimeSchema,
   acceptedAt: isoDateTimeSchema.nullable(),
   revokedAt: isoDateTimeSchema.nullable(),
+  /** When the invited person said no; only an account that exists can (issue #442). */
+  declinedAt: isoDateTimeSchema.nullable(),
   /** How often the mail went out, including the first attempt. */
   sentCount: z.number().int().nonnegative(),
   /** Null when every send attempt failed -- that is when the link has to be copied. */
@@ -113,15 +123,14 @@ export type InvitationWithLink = z.infer<typeof invitationWithLinkSchema>;
  * it, because a person needs to recognise what they are accepting, and it names
  * the workspace so the destination is not a surprise. It says nothing else: this
  * is an unauthenticated endpoint, and a valid-looking token must not become a
- * window into the deployment.
+ * window into the deployment. Whether the address has an account is left out:
+ * the inviter holds the link too, and would learn it from here (issue #442).
  */
 export const invitationPreviewSchema = z.object({
   email: z.string(),
   invitedByName: z.string(),
   workspaceName: z.string().nullable(),
   expiresAt: isoDateTimeSchema,
-  /** True when an account for this address already exists; then only sign-in is needed. */
-  accountExists: z.boolean(),
   /**
    * The language the inviter chose for this person, or null when they chose
    * none. Only the explicit choice: the inviter's own language is a guess the
@@ -153,6 +162,32 @@ export const acceptInvitationResponseSchema = z.object({
   workspaceId: idSchema.nullable(),
 });
 export type AcceptInvitationResponse = z.infer<typeof acceptInvitationResponseSchema>;
+
+/**
+ * An invitation as the invited account sees it (issue #442): enough to know who
+ * asks and into what, nothing about how it was sent.
+ */
+export const receivedInvitationSchema = z.object({
+  id: idSchema,
+  workspaceName: z.string(),
+  workspaceRole: workspaceRoleSchema,
+  invitedByName: z.string(),
+  invitedByEmail: z.string(),
+  expiresAt: isoDateTimeSchema,
+  createdAt: isoDateTimeSchema,
+});
+export type ReceivedInvitation = z.infer<typeof receivedInvitationSchema>;
+
+export const receivedInvitationListResponseSchema = z.object({
+  invitations: z.array(receivedInvitationSchema),
+});
+export type ReceivedInvitationListResponse = z.infer<typeof receivedInvitationListResponseSchema>;
+
+export const joinWorkspaceResponseSchema = z.object({ workspaceId: idSchema });
+export type JoinWorkspaceResponse = z.infer<typeof joinWorkspaceResponseSchema>;
+
+export const declineInvitationResponseSchema = z.object({ declined: z.literal(true) });
+export type DeclineInvitationResponse = z.infer<typeof declineInvitationResponseSchema>;
 
 export const revokeInvitationResponseSchema = z.object({ revoked: z.literal(true) });
 export type RevokeInvitationResponse = z.infer<typeof revokeInvitationResponseSchema>;

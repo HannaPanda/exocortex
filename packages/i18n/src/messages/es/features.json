@@ -1854,13 +1854,14 @@
   },
   "einladungen": {
     "title": "Solo por invitación",
-    "summary": "No hay registro abierto: una cuenta se crea a partir de una invitación con fecha de caducidad, que se puede reenviar o revocar. Así, la instalación está accesible en la red sin estar abierta a cualquiera.",
+    "summary": "No hay registro abierto: una cuenta se crea a partir de una invitación con fecha de caducidad, que se puede volver a enviar o retirar. Quien ya tenga una cuenta puede recibir una invitación a un espacio de trabajo del mismo modo. Así, la instalación está accesible en la red sin estar abierta a todo el mundo.",
     "details": {
       "p1": "No hay formulario de registro. Una cuenta solo se crea a partir de una invitación: introduces una dirección de correo electrónico en la administración de usuarios, la persona invitada recibe un enlace y establece su contraseña con él.",
       "p2": "Las invitaciones caducan, pueden reenviarse si el correo acabó en la carpeta de correo no deseado y pueden revocarse si cambias de opinión. Las invitaciones pendientes aparecen en una lista para que ninguna quede olvidada.",
-      "p3": "Este es el motivo por el que esta instalación puede estar disponible en la red sin estar abierta a todo el mundo. Las invitaciones también pueden gestionarse a través de las herramientas, es decir, desde un agente."
+      "p3": "Si la dirección ya tiene una cuenta, la persona verá la invitación tras iniciar sesión en «Te espera» y podrá aceptarla o rechazarla. Solo al aceptarla pasa a ser miembro. Al invitar, no sabrás si ya existe una cuenta asociada a esa dirección.",
+      "p4": "Este es el motivo por el que esta instalación puede estar disponible en la red sin estar abierta a cualquiera. También puedes invitar a través de las herramientas, es decir, desde un agente."
     },
-    "where": "Administración, Usuarios, botón «Invitar»."
+    "where": "Administración, Usuarios, o en los ajustes del espacio de trabajo, botón \"Invitar\"."
   },
   "modell-registry": {
     "title": "Configurar modelos y habilitarlos por proveedor",

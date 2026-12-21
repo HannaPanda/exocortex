@@ -1204,6 +1204,14 @@
       "source": "215c8fa74651a834",
       "output": "df403f780055792d"
     },
+    "account.notifications.kinds.INVITATION.description": {
+      "source": "dd6774c52bf5dfea",
+      "output": "ced790c05eff8caf"
+    },
+    "account.notifications.kinds.INVITATION.label": {
+      "source": "f7e4488984ec8211",
+      "output": "862fa01a2cdc2fe3"
+    },
     "account.notifications.kinds.MEMBER_MESSAGE.description": {
       "source": "245ef9c3dc5fdfc8",
       "output": "d8a37bb33e1c27a4"
@@ -6600,14 +6608,6 @@
       "source": "6c616ac63f2a49f6",
       "output": "e0edfeb3a71a1002"
     },
-    "auth.invitation.accountExistsHint": {
-      "source": "b0e803f5c8cf3719",
-      "output": "3124cf5074c088b6"
-    },
-    "auth.invitation.accountExistsTitle": {
-      "source": "1cc6d7a77222e730",
-      "output": "f259937cb4ae8111"
-    },
     "auth.invitation.checking": {
       "source": "147f1c7c0925a589",
       "output": "dc89e2c0ba46bea5"
@@ -6615,6 +6615,10 @@
     "auth.invitation.email": {
       "source": "c2f9765ad5cefe3a",
       "output": "f2488fd4ef4adbc6"
+    },
+    "auth.invitation.haveAccount": {
+      "source": "efd1a7f96649901d",
+      "output": "b25be8b2d53b3867"
     },
     "auth.invitation.invalidHint": {
       "source": "386e7f925b1b4993",
@@ -6640,6 +6644,10 @@
       "source": "dcd1d5223f73b3a9",
       "output": "dcd1d5223f73b3a9"
     },
+    "auth.invitation.otherAccount": {
+      "source": "f8ddf6a23daa3a79",
+      "output": "9d1075dcb65eb9c6"
+    },
     "auth.invitation.password": {
       "source": "a36c101570cc4410",
       "output": "e7cf3ef4f17c3999"
@@ -6651,6 +6659,10 @@
     "auth.invitation.passwordTooShort": {
       "source": "0fafa257f72bc890",
       "output": "c1119b9cd2c18b4d"
+    },
+    "auth.invitation.signInInstead": {
+      "source": "e1c436cc4e9276f6",
+      "output": "15187a04a9df6f05"
     },
     "auth.invitation.submit": {
       "source": "eecc241efae52af2",
@@ -15744,9 +15756,17 @@
       "source": "af44baaa3dca49c2",
       "output": "e198269c2a19003d"
     },
+    "errors.codes.invitation_already_member": {
+      "source": "187f72e2db2560e0",
+      "output": "83772866e5c9c8c2"
+    },
     "errors.codes.invitation_already_used": {
       "source": "f05208e78b696e16",
       "output": "ddb015e92f2bf7ea"
+    },
+    "errors.codes.invitation_browser_only": {
+      "source": "844e0ac90ddacea8",
+      "output": "07ce80d74c564fcf"
     },
     "errors.codes.invitation_email_taken": {
       "source": "1cc7f49b34763ae8",
@@ -19233,20 +19253,24 @@
       "output": "af9e258b11887fce"
     },
     "features.einladungen.details.p3": {
+      "source": "b1251e3c58ff5035",
+      "output": "8fbed95de5f41575"
+    },
+    "features.einladungen.details.p4": {
       "source": "4bae4dff2180a050",
-      "output": "fcf65d331d6d1746"
+      "output": "1dc6dca340227494"
     },
     "features.einladungen.summary": {
-      "source": "0c2201386c27ff8a",
-      "output": "a212f580387457cc"
+      "source": "f73a6c862ee1c770",
+      "output": "e7841c0a58fc7869"
     },
     "features.einladungen.title": {
       "source": "be74844a09936cff",
       "output": "68a84dc81d09a800"
     },
     "features.einladungen.where": {
-      "source": "3f0087bd19a5a773",
-      "output": "073dce0d1ef4f7bf"
+      "source": "c0b7a4405e958583",
+      "output": "ae95f674bafaea48"
     },
     "features.einstellungen-an-einem-ort.details.p1": {
       "source": "9ab5d5a2a0f45561",
@@ -23057,8 +23081,8 @@
       "output": "5c47fc8ae7f82cf8"
     },
     "invitations.dialog.descriptionWorkspace": {
-      "source": "b6c161ed1e9231e3",
-      "output": "c5b55baa0ca217cb"
+      "source": "cf31d8b6b1f77c93",
+      "output": "32b5036fd1193237"
     },
     "invitations.dialog.email": {
       "source": "c2f9765ad5cefe3a",
@@ -23124,6 +23148,34 @@
       "source": "6a85b5763fef3b14",
       "output": "87bb59ba2f92f2a5"
     },
+    "invitations.received.accept": {
+      "source": "3d9ac3f1c8e75b99",
+      "output": "89713b9c9c1b8f65"
+    },
+    "invitations.received.decline": {
+      "source": "7be75ced71620109",
+      "output": "a2d285b352873457"
+    },
+    "invitations.received.detail": {
+      "source": "21f4f532f579ba25",
+      "output": "e29429778c2f9356"
+    },
+    "invitations.received.failed": {
+      "source": "0f9ba1f82260d636",
+      "output": "a031d800f8696f9a"
+    },
+    "invitations.received.loadFailed": {
+      "source": "44742ebecd906c48",
+      "output": "56adb91231817172"
+    },
+    "invitations.received.text": {
+      "source": "196ef4ea3b98f1fd",
+      "output": "d5696c7168ab03f3"
+    },
+    "invitations.received.title": {
+      "source": "42b38312e43660fc",
+      "output": "14210e691c877f63"
+    },
     "invitations.roles.ADMIN": {
       "source": "e7d3e769f3f593da",
       "output": "e7d3e769f3f593da"
@@ -23139,6 +23191,10 @@
     "invitations.statuses.accepted": {
       "source": "5fb36cf9e74bd257",
       "output": "a00fb0c50741f81b"
+    },
+    "invitations.statuses.declined": {
+      "source": "a9148e8654e84835",
+      "output": "dce083a2c47ffdc4"
     },
     "invitations.statuses.expired": {
       "source": "8e93f2e8507d3d5c",
@@ -23877,12 +23933,12 @@
       "output": "037c426c05970681"
     },
     "mail.invitation.action": {
-      "source": "eecc241efae52af2",
-      "output": "798ca2ce18bf2038"
+      "source": "7308d37b44c95022",
+      "output": "5aa56ab42916ad7c"
     },
     "mail.invitation.footer": {
-      "source": "5d95a28c302f8b93",
-      "output": "2ecf96787fbfbe46"
+      "source": "d07bbd6e5fc9e14a",
+      "output": "5d8c904113824126"
     },
     "mail.invitation.heading": {
       "source": "7f237cc7c87f9f15",
@@ -24615,6 +24671,14 @@
     "push.extraction.recoveredTitle": {
       "source": "63e82ddfe25c5620",
       "output": "fc63410a20efe779"
+    },
+    "push.invitation.body": {
+      "source": "7e194f47b696d1be",
+      "output": "293ec232c76b908e"
+    },
+    "push.invitation.title": {
+      "source": "9ce8ac3018b3af25",
+      "output": "63627bcce76fa93a"
     },
     "push.memberMessage.title": {
       "source": "0004a2365a9dab6a",
@@ -37002,6 +37066,14 @@
       "source": "215c8fa74651a834",
       "output": "7179d879bfcd9fa0"
     },
+    "account.notifications.kinds.INVITATION.description": {
+      "source": "dd6774c52bf5dfea",
+      "output": "e6a5fc521c8e4b56"
+    },
+    "account.notifications.kinds.INVITATION.label": {
+      "source": "f7e4488984ec8211",
+      "output": "6dd6051158830b72"
+    },
     "account.notifications.kinds.MEMBER_MESSAGE.description": {
       "source": "245ef9c3dc5fdfc8",
       "output": "e609bf23df7b6852"
@@ -42398,14 +42470,6 @@
       "source": "6c616ac63f2a49f6",
       "output": "eb82890e469c8ea9"
     },
-    "auth.invitation.accountExistsHint": {
-      "source": "b0e803f5c8cf3719",
-      "output": "5940c696a3cb4dab"
-    },
-    "auth.invitation.accountExistsTitle": {
-      "source": "1cc6d7a77222e730",
-      "output": "19545fc544d4e063"
-    },
     "auth.invitation.checking": {
       "source": "147f1c7c0925a589",
       "output": "52c45c380084b573"
@@ -42413,6 +42477,10 @@
     "auth.invitation.email": {
       "source": "c2f9765ad5cefe3a",
       "output": "ec64dc30a483cdcf"
+    },
+    "auth.invitation.haveAccount": {
+      "source": "efd1a7f96649901d",
+      "output": "3dfe1db31d6055b7"
     },
     "auth.invitation.invalidHint": {
       "source": "386e7f925b1b4993",
@@ -42438,6 +42506,10 @@
       "source": "dcd1d5223f73b3a9",
       "output": "562bb15757a8b593"
     },
+    "auth.invitation.otherAccount": {
+      "source": "f8ddf6a23daa3a79",
+      "output": "63de4496ca9db44c"
+    },
     "auth.invitation.password": {
       "source": "a36c101570cc4410",
       "output": "a389a638dec32538"
@@ -42449,6 +42521,10 @@
     "auth.invitation.passwordTooShort": {
       "source": "0fafa257f72bc890",
       "output": "2b8653dee9a37d47"
+    },
+    "auth.invitation.signInInstead": {
+      "source": "e1c436cc4e9276f6",
+      "output": "b0f244828ae3176e"
     },
     "auth.invitation.submit": {
       "source": "eecc241efae52af2",
@@ -51542,9 +51618,17 @@
       "source": "af44baaa3dca49c2",
       "output": "664a9d7c3231e423"
     },
+    "errors.codes.invitation_already_member": {
+      "source": "187f72e2db2560e0",
+      "output": "9674e12f43a4db3f"
+    },
     "errors.codes.invitation_already_used": {
       "source": "f05208e78b696e16",
       "output": "1d594134d3511378"
+    },
+    "errors.codes.invitation_browser_only": {
+      "source": "844e0ac90ddacea8",
+      "output": "1ae873845598fa15"
     },
     "errors.codes.invitation_email_taken": {
       "source": "1cc7f49b34763ae8",
@@ -55031,20 +55115,24 @@
       "output": "a6751995c3db0c54"
     },
     "features.einladungen.details.p3": {
+      "source": "b1251e3c58ff5035",
+      "output": "6f0d958b9e95f8bc"
+    },
+    "features.einladungen.details.p4": {
       "source": "4bae4dff2180a050",
-      "output": "3cbc6b9f8c46cdc2"
+      "output": "d3551ce33732d02b"
     },
     "features.einladungen.summary": {
-      "source": "0c2201386c27ff8a",
-      "output": "d9f731c90a985d16"
+      "source": "f73a6c862ee1c770",
+      "output": "9cffeef147c83249"
     },
     "features.einladungen.title": {
       "source": "be74844a09936cff",
       "output": "8b9d26dc517c7140"
     },
     "features.einladungen.where": {
-      "source": "3f0087bd19a5a773",
-      "output": "36e0138750b5fe8b"
+      "source": "c0b7a4405e958583",
+      "output": "8749dbe4b64dd8a8"
     },
     "features.einstellungen-an-einem-ort.details.p1": {
       "source": "9ab5d5a2a0f45561",
@@ -58855,8 +58943,8 @@
       "output": "71d63a5a3ab84177"
     },
     "invitations.dialog.descriptionWorkspace": {
-      "source": "b6c161ed1e9231e3",
-      "output": "4cf467ba941a6035"
+      "source": "cf31d8b6b1f77c93",
+      "output": "2e2dc8242cd9286d"
     },
     "invitations.dialog.email": {
       "source": "c2f9765ad5cefe3a",
@@ -58922,6 +59010,34 @@
       "source": "6a85b5763fef3b14",
       "output": "b326fc96874e1a06"
     },
+    "invitations.received.accept": {
+      "source": "3d9ac3f1c8e75b99",
+      "output": "640d6761c178f2ad"
+    },
+    "invitations.received.decline": {
+      "source": "7be75ced71620109",
+      "output": "2a0515602d315876"
+    },
+    "invitations.received.detail": {
+      "source": "21f4f532f579ba25",
+      "output": "afda4449710a03ce"
+    },
+    "invitations.received.failed": {
+      "source": "0f9ba1f82260d636",
+      "output": "f8021cd7b599604d"
+    },
+    "invitations.received.loadFailed": {
+      "source": "44742ebecd906c48",
+      "output": "cb881a65e0b058e5"
+    },
+    "invitations.received.text": {
+      "source": "196ef4ea3b98f1fd",
+      "output": "caa58eae5fa93c18"
+    },
+    "invitations.received.title": {
+      "source": "42b38312e43660fc",
+      "output": "561d5148bbba66cb"
+    },
     "invitations.roles.ADMIN": {
       "source": "e7d3e769f3f593da",
       "output": "d4584547c7f6a01a"
@@ -58937,6 +59053,10 @@
     "invitations.statuses.accepted": {
       "source": "5fb36cf9e74bd257",
       "output": "ee16afe953dbed4c"
+    },
+    "invitations.statuses.declined": {
+      "source": "a9148e8654e84835",
+      "output": "ed91db3266d088f0"
     },
     "invitations.statuses.expired": {
       "source": "8e93f2e8507d3d5c",
@@ -59675,12 +59795,12 @@
       "output": "d5f064af5325adc9"
     },
     "mail.invitation.action": {
-      "source": "eecc241efae52af2",
-      "output": "f620f0331df880f1"
+      "source": "7308d37b44c95022",
+      "output": "b9695e2bc9a48daa"
     },
     "mail.invitation.footer": {
-      "source": "5d95a28c302f8b93",
-      "output": "6939edc65efa9649"
+      "source": "d07bbd6e5fc9e14a",
+      "output": "6976079980cccc4d"
     },
     "mail.invitation.heading": {
       "source": "7f237cc7c87f9f15",
@@ -60413,6 +60533,14 @@
     "push.extraction.recoveredTitle": {
       "source": "63e82ddfe25c5620",
       "output": "f0e8615c4df63a5a"
+    },
+    "push.invitation.body": {
+      "source": "7e194f47b696d1be",
+      "output": "0fb45b8d48a53143"
+    },
+    "push.invitation.title": {
+      "source": "9ce8ac3018b3af25",
+      "output": "c3790b596f6a7b79"
     },
     "push.memberMessage.title": {
       "source": "0004a2365a9dab6a",
@@ -72800,6 +72928,14 @@
       "source": "215c8fa74651a834",
       "output": "2d3deb6eebeaa651"
     },
+    "account.notifications.kinds.INVITATION.description": {
+      "source": "dd6774c52bf5dfea",
+      "output": "6a8055483cf5afad"
+    },
+    "account.notifications.kinds.INVITATION.label": {
+      "source": "f7e4488984ec8211",
+      "output": "95c5d44eb3771937"
+    },
     "account.notifications.kinds.MEMBER_MESSAGE.description": {
       "source": "245ef9c3dc5fdfc8",
       "output": "a1458363d4580c18"
@@ -78196,14 +78332,6 @@
       "source": "6c616ac63f2a49f6",
       "output": "2e99091b1e04cd0e"
     },
-    "auth.invitation.accountExistsHint": {
-      "source": "b0e803f5c8cf3719",
-      "output": "b1000e6e054fb0dc"
-    },
-    "auth.invitation.accountExistsTitle": {
-      "source": "1cc6d7a77222e730",
-      "output": "c44b3d45724505c5"
-    },
     "auth.invitation.checking": {
       "source": "147f1c7c0925a589",
       "output": "2ca4598ded934295"
@@ -78211,6 +78339,10 @@
     "auth.invitation.email": {
       "source": "c2f9765ad5cefe3a",
       "output": "8f9a920a57efeddf"
+    },
+    "auth.invitation.haveAccount": {
+      "source": "efd1a7f96649901d",
+      "output": "dba4b66d9749cf93"
     },
     "auth.invitation.invalidHint": {
       "source": "386e7f925b1b4993",
@@ -78236,6 +78368,10 @@
       "source": "dcd1d5223f73b3a9",
       "output": "b2c124536d218059"
     },
+    "auth.invitation.otherAccount": {
+      "source": "f8ddf6a23daa3a79",
+      "output": "c6eba2ca542d0695"
+    },
     "auth.invitation.password": {
       "source": "a36c101570cc4410",
       "output": "ff9c8b8c0677c3d0"
@@ -78247,6 +78383,10 @@
     "auth.invitation.passwordTooShort": {
       "source": "0fafa257f72bc890",
       "output": "0f75952049ae9efc"
+    },
+    "auth.invitation.signInInstead": {
+      "source": "e1c436cc4e9276f6",
+      "output": "b35016e47faf5be9"
     },
     "auth.invitation.submit": {
       "source": "eecc241efae52af2",
@@ -87340,9 +87480,17 @@
       "source": "af44baaa3dca49c2",
       "output": "781de5eb3462cde3"
     },
+    "errors.codes.invitation_already_member": {
+      "source": "187f72e2db2560e0",
+      "output": "7a1e68a5745f73c8"
+    },
     "errors.codes.invitation_already_used": {
       "source": "f05208e78b696e16",
       "output": "22946394c3fc316b"
+    },
+    "errors.codes.invitation_browser_only": {
+      "source": "844e0ac90ddacea8",
+      "output": "508e48226fe02d05"
     },
     "errors.codes.invitation_email_taken": {
       "source": "1cc7f49b34763ae8",
@@ -90829,20 +90977,24 @@
       "output": "31da3d0a0327569a"
     },
     "features.einladungen.details.p3": {
+      "source": "b1251e3c58ff5035",
+      "output": "0822816c355ae5b0"
+    },
+    "features.einladungen.details.p4": {
       "source": "4bae4dff2180a050",
-      "output": "7b5f37c150d93daf"
+      "output": "22595707ea8de708"
     },
     "features.einladungen.summary": {
-      "source": "0c2201386c27ff8a",
-      "output": "e8be92e41013ed12"
+      "source": "f73a6c862ee1c770",
+      "output": "6caf43f62726f1f9"
     },
     "features.einladungen.title": {
       "source": "be74844a09936cff",
       "output": "6ff52e397353ca74"
     },
     "features.einladungen.where": {
-      "source": "3f0087bd19a5a773",
-      "output": "7a5105574dd444cb"
+      "source": "c0b7a4405e958583",
+      "output": "3306bc6f9ded7e55"
     },
     "features.einstellungen-an-einem-ort.details.p1": {
       "source": "9ab5d5a2a0f45561",
@@ -94653,8 +94805,8 @@
       "output": "ce43442acc142339"
     },
     "invitations.dialog.descriptionWorkspace": {
-      "source": "b6c161ed1e9231e3",
-      "output": "8bf12ec2be36740e"
+      "source": "cf31d8b6b1f77c93",
+      "output": "e8d06add058294d7"
     },
     "invitations.dialog.email": {
       "source": "c2f9765ad5cefe3a",
@@ -94720,6 +94872,34 @@
       "source": "6a85b5763fef3b14",
       "output": "3f680c5fc8ca2079"
     },
+    "invitations.received.accept": {
+      "source": "3d9ac3f1c8e75b99",
+      "output": "8393b7bd1e85c13e"
+    },
+    "invitations.received.decline": {
+      "source": "7be75ced71620109",
+      "output": "283348d05e1cd82a"
+    },
+    "invitations.received.detail": {
+      "source": "21f4f532f579ba25",
+      "output": "622090b9d104a762"
+    },
+    "invitations.received.failed": {
+      "source": "0f9ba1f82260d636",
+      "output": "600b3d2d14966360"
+    },
+    "invitations.received.loadFailed": {
+      "source": "44742ebecd906c48",
+      "output": "46158001fd86454a"
+    },
+    "invitations.received.text": {
+      "source": "196ef4ea3b98f1fd",
+      "output": "0aaa2c37ef62a98c"
+    },
+    "invitations.received.title": {
+      "source": "42b38312e43660fc",
+      "output": "14210e691c877f63"
+    },
     "invitations.roles.ADMIN": {
       "source": "e7d3e769f3f593da",
       "output": "e77033f983beb112"
@@ -94735,6 +94915,10 @@
     "invitations.statuses.accepted": {
       "source": "5fb36cf9e74bd257",
       "output": "80041e4aca59748f"
+    },
+    "invitations.statuses.declined": {
+      "source": "a9148e8654e84835",
+      "output": "b3573f3374d6fb82"
     },
     "invitations.statuses.expired": {
       "source": "8e93f2e8507d3d5c",
@@ -95473,12 +95657,12 @@
       "output": "f4e81b7c1979874d"
     },
     "mail.invitation.action": {
-      "source": "eecc241efae52af2",
-      "output": "a628af9809b4b8c2"
+      "source": "7308d37b44c95022",
+      "output": "82c2c8766abed195"
     },
     "mail.invitation.footer": {
-      "source": "5d95a28c302f8b93",
-      "output": "804ef2e42e0afb92"
+      "source": "d07bbd6e5fc9e14a",
+      "output": "05532556b02bdf8a"
     },
     "mail.invitation.heading": {
       "source": "7f237cc7c87f9f15",
@@ -96211,6 +96395,14 @@
     "push.extraction.recoveredTitle": {
       "source": "63e82ddfe25c5620",
       "output": "18c60e8d74c96c11"
+    },
+    "push.invitation.body": {
+      "source": "7e194f47b696d1be",
+      "output": "c37fab7add04b2cf"
+    },
+    "push.invitation.title": {
+      "source": "9ce8ac3018b3af25",
+      "output": "9fa9d22f2a2b9e66"
     },
     "push.memberMessage.title": {
       "source": "0004a2365a9dab6a",
@@ -108598,6 +108790,14 @@
       "source": "215c8fa74651a834",
       "output": "80cbb41c3cfa814b"
     },
+    "account.notifications.kinds.INVITATION.description": {
+      "source": "dd6774c52bf5dfea",
+      "output": "97b29e34cb6f485f"
+    },
+    "account.notifications.kinds.INVITATION.label": {
+      "source": "f7e4488984ec8211",
+      "output": "27e74afbf8cd795a"
+    },
     "account.notifications.kinds.MEMBER_MESSAGE.description": {
       "source": "245ef9c3dc5fdfc8",
       "output": "687c367a33b49e35"
@@ -113994,14 +114194,6 @@
       "source": "6c616ac63f2a49f6",
       "output": "5d305c8736bf5106"
     },
-    "auth.invitation.accountExistsHint": {
-      "source": "b0e803f5c8cf3719",
-      "output": "dfeed2b2f7af5102"
-    },
-    "auth.invitation.accountExistsTitle": {
-      "source": "1cc6d7a77222e730",
-      "output": "bab8d0b3beb766a8"
-    },
     "auth.invitation.checking": {
       "source": "147f1c7c0925a589",
       "output": "7e8b6eb494276125"
@@ -114009,6 +114201,10 @@
     "auth.invitation.email": {
       "source": "c2f9765ad5cefe3a",
       "output": "5df4aa5fa0b18311"
+    },
+    "auth.invitation.haveAccount": {
+      "source": "efd1a7f96649901d",
+      "output": "825de12d21f53d6f"
     },
     "auth.invitation.invalidHint": {
       "source": "386e7f925b1b4993",
@@ -114034,6 +114230,10 @@
       "source": "dcd1d5223f73b3a9",
       "output": "5086900635fec3ef"
     },
+    "auth.invitation.otherAccount": {
+      "source": "f8ddf6a23daa3a79",
+      "output": "8ab46e4f454ec5a7"
+    },
     "auth.invitation.password": {
       "source": "a36c101570cc4410",
       "output": "e7cf3ef4f17c3999"
@@ -114045,6 +114245,10 @@
     "auth.invitation.passwordTooShort": {
       "source": "0fafa257f72bc890",
       "output": "05916bdb886647a8"
+    },
+    "auth.invitation.signInInstead": {
+      "source": "e1c436cc4e9276f6",
+      "output": "ce5228314be25458"
     },
     "auth.invitation.submit": {
       "source": "eecc241efae52af2",
@@ -123138,9 +123342,17 @@
       "source": "af44baaa3dca49c2",
       "output": "3952d95e656e8cf5"
     },
+    "errors.codes.invitation_already_member": {
+      "source": "187f72e2db2560e0",
+      "output": "c10765c375b9c8cc"
+    },
     "errors.codes.invitation_already_used": {
       "source": "f05208e78b696e16",
       "output": "3dab80ebe4326da2"
+    },
+    "errors.codes.invitation_browser_only": {
+      "source": "844e0ac90ddacea8",
+      "output": "5b293070338c4cf8"
     },
     "errors.codes.invitation_email_taken": {
       "source": "1cc7f49b34763ae8",
@@ -126627,20 +126839,24 @@
       "output": "06fa8c7d9fe48680"
     },
     "features.einladungen.details.p3": {
+      "source": "b1251e3c58ff5035",
+      "output": "e70f8a515994678a"
+    },
+    "features.einladungen.details.p4": {
       "source": "4bae4dff2180a050",
-      "output": "349931cb274de5f5"
+      "output": "517c3f1fb1c0a839"
     },
     "features.einladungen.summary": {
-      "source": "0c2201386c27ff8a",
-      "output": "d2ab32eceb386765"
+      "source": "f73a6c862ee1c770",
+      "output": "0f22f498061ce5ee"
     },
     "features.einladungen.title": {
       "source": "be74844a09936cff",
       "output": "36b0394e1bdb371a"
     },
     "features.einladungen.where": {
-      "source": "3f0087bd19a5a773",
-      "output": "f420ca04462796a3"
+      "source": "c0b7a4405e958583",
+      "output": "a21f443c5018d9f5"
     },
     "features.einstellungen-an-einem-ort.details.p1": {
       "source": "9ab5d5a2a0f45561",
@@ -130451,8 +130667,8 @@
       "output": "9c387ca1c44fab5f"
     },
     "invitations.dialog.descriptionWorkspace": {
-      "source": "b6c161ed1e9231e3",
-      "output": "a80b143cd146209e"
+      "source": "cf31d8b6b1f77c93",
+      "output": "581ce413a0c4b497"
     },
     "invitations.dialog.email": {
       "source": "c2f9765ad5cefe3a",
@@ -130518,6 +130734,34 @@
       "source": "6a85b5763fef3b14",
       "output": "026d43ca59eae536"
     },
+    "invitations.received.accept": {
+      "source": "3d9ac3f1c8e75b99",
+      "output": "2a833feead255bd7"
+    },
+    "invitations.received.decline": {
+      "source": "7be75ced71620109",
+      "output": "cc2a91346b9e25a0"
+    },
+    "invitations.received.detail": {
+      "source": "21f4f532f579ba25",
+      "output": "3df8bc95c229b32d"
+    },
+    "invitations.received.failed": {
+      "source": "0f9ba1f82260d636",
+      "output": "87a7b7f6a9434bd3"
+    },
+    "invitations.received.loadFailed": {
+      "source": "44742ebecd906c48",
+      "output": "1795269cd9d9cab3"
+    },
+    "invitations.received.text": {
+      "source": "196ef4ea3b98f1fd",
+      "output": "4f58cc1d993f8573"
+    },
+    "invitations.received.title": {
+      "source": "42b38312e43660fc",
+      "output": "fa9955a676a961a6"
+    },
     "invitations.roles.ADMIN": {
       "source": "e7d3e769f3f593da",
       "output": "ce75d6e0745c21d7"
@@ -130533,6 +130777,10 @@
     "invitations.statuses.accepted": {
       "source": "5fb36cf9e74bd257",
       "output": "df17b1fe5dd94cb5"
+    },
+    "invitations.statuses.declined": {
+      "source": "a9148e8654e84835",
+      "output": "3d72b59f79a6a020"
     },
     "invitations.statuses.expired": {
       "source": "8e93f2e8507d3d5c",
@@ -131271,12 +131519,12 @@
       "output": "d5fd599d30859ab6"
     },
     "mail.invitation.action": {
-      "source": "eecc241efae52af2",
-      "output": "ff4e55a61b75414b"
+      "source": "7308d37b44c95022",
+      "output": "cf8a8f7a0d8667ad"
     },
     "mail.invitation.footer": {
-      "source": "5d95a28c302f8b93",
-      "output": "9d6324e86724e90e"
+      "source": "d07bbd6e5fc9e14a",
+      "output": "99c3c86ab249c415"
     },
     "mail.invitation.heading": {
       "source": "7f237cc7c87f9f15",
@@ -132009,6 +132257,14 @@
     "push.extraction.recoveredTitle": {
       "source": "63e82ddfe25c5620",
       "output": "f8bad6a50ef98d4e"
+    },
+    "push.invitation.body": {
+      "source": "7e194f47b696d1be",
+      "output": "45071d5e5a1080eb"
+    },
+    "push.invitation.title": {
+      "source": "9ce8ac3018b3af25",
+      "output": "3aab23e86ad011ae"
     },
     "push.memberMessage.title": {
       "source": "0004a2365a9dab6a",
@@ -144396,6 +144652,14 @@
       "source": "215c8fa74651a834",
       "output": "02c61596c44565d0"
     },
+    "account.notifications.kinds.INVITATION.description": {
+      "source": "dd6774c52bf5dfea",
+      "output": "3a7793ca874a8d66"
+    },
+    "account.notifications.kinds.INVITATION.label": {
+      "source": "f7e4488984ec8211",
+      "output": "470d177f1a66717d"
+    },
     "account.notifications.kinds.MEMBER_MESSAGE.description": {
       "source": "245ef9c3dc5fdfc8",
       "output": "7116ac180ea09117"
@@ -149792,14 +150056,6 @@
       "source": "6c616ac63f2a49f6",
       "output": "1ca98557862b16d5"
     },
-    "auth.invitation.accountExistsHint": {
-      "source": "b0e803f5c8cf3719",
-      "output": "ee85af75f75b4c6b"
-    },
-    "auth.invitation.accountExistsTitle": {
-      "source": "1cc6d7a77222e730",
-      "output": "e713f2e371e48fff"
-    },
     "auth.invitation.checking": {
       "source": "147f1c7c0925a589",
       "output": "4699623ed62fed64"
@@ -149807,6 +150063,10 @@
     "auth.invitation.email": {
       "source": "c2f9765ad5cefe3a",
       "output": "ca351133d550c4ae"
+    },
+    "auth.invitation.haveAccount": {
+      "source": "efd1a7f96649901d",
+      "output": "a83d68f69e73eabe"
     },
     "auth.invitation.invalidHint": {
       "source": "386e7f925b1b4993",
@@ -149832,6 +150092,10 @@
       "source": "dcd1d5223f73b3a9",
       "output": "eca46fcab2ab68be"
     },
+    "auth.invitation.otherAccount": {
+      "source": "f8ddf6a23daa3a79",
+      "output": "8b8204c2c809d7b2"
+    },
     "auth.invitation.password": {
       "source": "a36c101570cc4410",
       "output": "9a2bca3b828e24f9"
@@ -149843,6 +150107,10 @@
     "auth.invitation.passwordTooShort": {
       "source": "0fafa257f72bc890",
       "output": "884787a13811214b"
+    },
+    "auth.invitation.signInInstead": {
+      "source": "e1c436cc4e9276f6",
+      "output": "4ed9a59149475d8b"
     },
     "auth.invitation.submit": {
       "source": "eecc241efae52af2",
@@ -158936,9 +159204,17 @@
       "source": "af44baaa3dca49c2",
       "output": "b51daf82ee1c2270"
     },
+    "errors.codes.invitation_already_member": {
+      "source": "187f72e2db2560e0",
+      "output": "cc5d48debd646cef"
+    },
     "errors.codes.invitation_already_used": {
       "source": "f05208e78b696e16",
       "output": "9e83cee5bc4807e9"
+    },
+    "errors.codes.invitation_browser_only": {
+      "source": "844e0ac90ddacea8",
+      "output": "f126caa2bb33fa29"
     },
     "errors.codes.invitation_email_taken": {
       "source": "1cc7f49b34763ae8",
@@ -162425,20 +162701,24 @@
       "output": "c4fe2328feb93add"
     },
     "features.einladungen.details.p3": {
+      "source": "b1251e3c58ff5035",
+      "output": "e06f2dd5b04c7e66"
+    },
+    "features.einladungen.details.p4": {
       "source": "4bae4dff2180a050",
-      "output": "02f8bacfef1e9367"
+      "output": "ad9bb13b8ee2ed58"
     },
     "features.einladungen.summary": {
-      "source": "0c2201386c27ff8a",
-      "output": "b8c2d173fe715ac5"
+      "source": "f73a6c862ee1c770",
+      "output": "ee61ed83a791227d"
     },
     "features.einladungen.title": {
       "source": "be74844a09936cff",
       "output": "b27b6ce31cc06b75"
     },
     "features.einladungen.where": {
-      "source": "3f0087bd19a5a773",
-      "output": "be8ba2ec2fbb13a2"
+      "source": "c0b7a4405e958583",
+      "output": "e1b495656c379d60"
     },
     "features.einstellungen-an-einem-ort.details.p1": {
       "source": "9ab5d5a2a0f45561",
@@ -166249,8 +166529,8 @@
       "output": "90d124c67473d6b5"
     },
     "invitations.dialog.descriptionWorkspace": {
-      "source": "b6c161ed1e9231e3",
-      "output": "b9032871da16e31f"
+      "source": "cf31d8b6b1f77c93",
+      "output": "cec526a64f21e708"
     },
     "invitations.dialog.email": {
       "source": "c2f9765ad5cefe3a",
@@ -166316,6 +166596,34 @@
       "source": "6a85b5763fef3b14",
       "output": "86545a62dcbb4a9e"
     },
+    "invitations.received.accept": {
+      "source": "3d9ac3f1c8e75b99",
+      "output": "dd521aadb9de46ee"
+    },
+    "invitations.received.decline": {
+      "source": "7be75ced71620109",
+      "output": "bd0c92cda1b699c2"
+    },
+    "invitations.received.detail": {
+      "source": "21f4f532f579ba25",
+      "output": "ca66be9b59e53a06"
+    },
+    "invitations.received.failed": {
+      "source": "0f9ba1f82260d636",
+      "output": "b9b66a9d5cb3b6bc"
+    },
+    "invitations.received.loadFailed": {
+      "source": "44742ebecd906c48",
+      "output": "e270bb80dbe3bee0"
+    },
+    "invitations.received.text": {
+      "source": "196ef4ea3b98f1fd",
+      "output": "f965460b696fd55d"
+    },
+    "invitations.received.title": {
+      "source": "42b38312e43660fc",
+      "output": "7c9cf22e34c0caca"
+    },
     "invitations.roles.ADMIN": {
       "source": "e7d3e769f3f593da",
       "output": "abc73e4045eb6f17"
@@ -166331,6 +166639,10 @@
     "invitations.statuses.accepted": {
       "source": "5fb36cf9e74bd257",
       "output": "934e91b2c09104ff"
+    },
+    "invitations.statuses.declined": {
+      "source": "a9148e8654e84835",
+      "output": "55033fa5a4ce41a0"
     },
     "invitations.statuses.expired": {
       "source": "8e93f2e8507d3d5c",
@@ -167069,12 +167381,12 @@
       "output": "af43c47ec9984f2f"
     },
     "mail.invitation.action": {
-      "source": "eecc241efae52af2",
-      "output": "cf0cc8f2b32e797c"
+      "source": "7308d37b44c95022",
+      "output": "7f4c7db2d68417ce"
     },
     "mail.invitation.footer": {
-      "source": "5d95a28c302f8b93",
-      "output": "4621890aa81d9a79"
+      "source": "d07bbd6e5fc9e14a",
+      "output": "19a8f8b7cf46ae75"
     },
     "mail.invitation.heading": {
       "source": "7f237cc7c87f9f15",
@@ -167807,6 +168119,14 @@
     "push.extraction.recoveredTitle": {
       "source": "63e82ddfe25c5620",
       "output": "4c60518d086635aa"
+    },
+    "push.invitation.body": {
+      "source": "7e194f47b696d1be",
+      "output": "04c77929081142f7"
+    },
+    "push.invitation.title": {
+      "source": "9ce8ac3018b3af25",
+      "output": "b19509e7e6ddcbe7"
     },
     "push.memberMessage.title": {
       "source": "0004a2365a9dab6a",
@@ -180194,6 +180514,14 @@
       "source": "215c8fa74651a834",
       "output": "0c274e90d018f061"
     },
+    "account.notifications.kinds.INVITATION.description": {
+      "source": "dd6774c52bf5dfea",
+      "output": "6f1641d7f07e5728"
+    },
+    "account.notifications.kinds.INVITATION.label": {
+      "source": "f7e4488984ec8211",
+      "output": "e71bbf607cff577b"
+    },
     "account.notifications.kinds.MEMBER_MESSAGE.description": {
       "source": "245ef9c3dc5fdfc8",
       "output": "955aae37e080a32c"
@@ -185590,14 +185918,6 @@
       "source": "6c616ac63f2a49f6",
       "output": "8a7e78ecf49b0759"
     },
-    "auth.invitation.accountExistsHint": {
-      "source": "b0e803f5c8cf3719",
-      "output": "7470c65222f1e272"
-    },
-    "auth.invitation.accountExistsTitle": {
-      "source": "1cc6d7a77222e730",
-      "output": "8908a05c88a84768"
-    },
     "auth.invitation.checking": {
       "source": "147f1c7c0925a589",
       "output": "b80ac70e18062a93"
@@ -185605,6 +185925,10 @@
     "auth.invitation.email": {
       "source": "c2f9765ad5cefe3a",
       "output": "61b796e91d6a4e85"
+    },
+    "auth.invitation.haveAccount": {
+      "source": "efd1a7f96649901d",
+      "output": "8b56ab20869688e8"
     },
     "auth.invitation.invalidHint": {
       "source": "386e7f925b1b4993",
@@ -185630,6 +185954,10 @@
       "source": "dcd1d5223f73b3a9",
       "output": "9bb326a158311a87"
     },
+    "auth.invitation.otherAccount": {
+      "source": "f8ddf6a23daa3a79",
+      "output": "56c4034875836293"
+    },
     "auth.invitation.password": {
       "source": "a36c101570cc4410",
       "output": "ddbfc1939ef52814"
@@ -185641,6 +185969,10 @@
     "auth.invitation.passwordTooShort": {
       "source": "0fafa257f72bc890",
       "output": "f946ab841c103191"
+    },
+    "auth.invitation.signInInstead": {
+      "source": "e1c436cc4e9276f6",
+      "output": "429bc9ed305a24af"
     },
     "auth.invitation.submit": {
       "source": "eecc241efae52af2",
@@ -194734,9 +195066,17 @@
       "source": "af44baaa3dca49c2",
       "output": "323d140ebffbe621"
     },
+    "errors.codes.invitation_already_member": {
+      "source": "187f72e2db2560e0",
+      "output": "ce5319ca16b65323"
+    },
     "errors.codes.invitation_already_used": {
       "source": "f05208e78b696e16",
       "output": "01797c60e8f42919"
+    },
+    "errors.codes.invitation_browser_only": {
+      "source": "844e0ac90ddacea8",
+      "output": "67a455789dea4a48"
     },
     "errors.codes.invitation_email_taken": {
       "source": "1cc7f49b34763ae8",
@@ -198223,20 +198563,24 @@
       "output": "2e3463fbcaee51d9"
     },
     "features.einladungen.details.p3": {
+      "source": "b1251e3c58ff5035",
+      "output": "1c7e64e66e0cd29a"
+    },
+    "features.einladungen.details.p4": {
       "source": "4bae4dff2180a050",
-      "output": "a86c674c7876f5dd"
+      "output": "e93febd56407a119"
     },
     "features.einladungen.summary": {
-      "source": "0c2201386c27ff8a",
-      "output": "221d4ed1736d8f9a"
+      "source": "f73a6c862ee1c770",
+      "output": "fe802f75d583f7d9"
     },
     "features.einladungen.title": {
       "source": "be74844a09936cff",
       "output": "7ee031ca3de04329"
     },
     "features.einladungen.where": {
-      "source": "3f0087bd19a5a773",
-      "output": "7b550a57971f6f01"
+      "source": "c0b7a4405e958583",
+      "output": "bf9a2b99943c2144"
     },
     "features.einstellungen-an-einem-ort.details.p1": {
       "source": "9ab5d5a2a0f45561",
@@ -202047,8 +202391,8 @@
       "output": "d7cb5e5994b58319"
     },
     "invitations.dialog.descriptionWorkspace": {
-      "source": "b6c161ed1e9231e3",
-      "output": "5cd601e3af81edff"
+      "source": "cf31d8b6b1f77c93",
+      "output": "7a933a9799fe14b1"
     },
     "invitations.dialog.email": {
       "source": "c2f9765ad5cefe3a",
@@ -202114,6 +202458,34 @@
       "source": "6a85b5763fef3b14",
       "output": "6b7b555739c94f2c"
     },
+    "invitations.received.accept": {
+      "source": "3d9ac3f1c8e75b99",
+      "output": "60c6c588f9da7416"
+    },
+    "invitations.received.decline": {
+      "source": "7be75ced71620109",
+      "output": "593aac22e40f4b95"
+    },
+    "invitations.received.detail": {
+      "source": "21f4f532f579ba25",
+      "output": "b231384b3e33e99c"
+    },
+    "invitations.received.failed": {
+      "source": "0f9ba1f82260d636",
+      "output": "90439db77597c6fa"
+    },
+    "invitations.received.loadFailed": {
+      "source": "44742ebecd906c48",
+      "output": "6ba4c9897271e4bc"
+    },
+    "invitations.received.text": {
+      "source": "196ef4ea3b98f1fd",
+      "output": "81af4cef54ea4740"
+    },
+    "invitations.received.title": {
+      "source": "42b38312e43660fc",
+      "output": "bb562c09ba0e1238"
+    },
     "invitations.roles.ADMIN": {
       "source": "e7d3e769f3f593da",
       "output": "e7d3e769f3f593da"
@@ -202129,6 +202501,10 @@
     "invitations.statuses.accepted": {
       "source": "5fb36cf9e74bd257",
       "output": "671bf12b4c4c0470"
+    },
+    "invitations.statuses.declined": {
+      "source": "a9148e8654e84835",
+      "output": "50dbbc1c4a06d27c"
     },
     "invitations.statuses.expired": {
       "source": "8e93f2e8507d3d5c",
@@ -202867,12 +203243,12 @@
       "output": "3d4fd87a2939ea60"
     },
     "mail.invitation.action": {
-      "source": "eecc241efae52af2",
-      "output": "978ccf026f373f13"
+      "source": "7308d37b44c95022",
+      "output": "e5e76c398de83a08"
     },
     "mail.invitation.footer": {
-      "source": "5d95a28c302f8b93",
-      "output": "20622ac3b35a2082"
+      "source": "d07bbd6e5fc9e14a",
+      "output": "5674a164ef806ca3"
     },
     "mail.invitation.heading": {
       "source": "7f237cc7c87f9f15",
@@ -203605,6 +203981,14 @@
     "push.extraction.recoveredTitle": {
       "source": "63e82ddfe25c5620",
       "output": "9a0520902b109de0"
+    },
+    "push.invitation.body": {
+      "source": "7e194f47b696d1be",
+      "output": "9143ea97561d1dd2"
+    },
+    "push.invitation.title": {
+      "source": "9ce8ac3018b3af25",
+      "output": "ec09324bbfc341c5"
     },
     "push.memberMessage.title": {
       "source": "0004a2365a9dab6a",
@@ -215992,6 +216376,14 @@
       "source": "215c8fa74651a834",
       "output": "21d31fb708f901dd"
     },
+    "account.notifications.kinds.INVITATION.description": {
+      "source": "dd6774c52bf5dfea",
+      "output": "e8ecf7112238eb6f"
+    },
+    "account.notifications.kinds.INVITATION.label": {
+      "source": "f7e4488984ec8211",
+      "output": "ceeeb5519293e5d5"
+    },
     "account.notifications.kinds.MEMBER_MESSAGE.description": {
       "source": "245ef9c3dc5fdfc8",
       "output": "4074849e6e023020"
@@ -221388,14 +221780,6 @@
       "source": "6c616ac63f2a49f6",
       "output": "97d527258efdac53"
     },
-    "auth.invitation.accountExistsHint": {
-      "source": "b0e803f5c8cf3719",
-      "output": "8d87b3539ab381f3"
-    },
-    "auth.invitation.accountExistsTitle": {
-      "source": "1cc6d7a77222e730",
-      "output": "3c26b928c2d7a296"
-    },
     "auth.invitation.checking": {
       "source": "147f1c7c0925a589",
       "output": "4ae0dc52fe31b7e5"
@@ -221403,6 +221787,10 @@
     "auth.invitation.email": {
       "source": "c2f9765ad5cefe3a",
       "output": "2550d962e536e7c0"
+    },
+    "auth.invitation.haveAccount": {
+      "source": "efd1a7f96649901d",
+      "output": "335b797448603b85"
     },
     "auth.invitation.invalidHint": {
       "source": "386e7f925b1b4993",
@@ -221428,6 +221816,10 @@
       "source": "dcd1d5223f73b3a9",
       "output": "5086900635fec3ef"
     },
+    "auth.invitation.otherAccount": {
+      "source": "f8ddf6a23daa3a79",
+      "output": "54f419b5c503afcb"
+    },
     "auth.invitation.password": {
       "source": "a36c101570cc4410",
       "output": "d482c10b3d4d2a19"
@@ -221439,6 +221831,10 @@
     "auth.invitation.passwordTooShort": {
       "source": "0fafa257f72bc890",
       "output": "b8e9408985af2ec4"
+    },
+    "auth.invitation.signInInstead": {
+      "source": "e1c436cc4e9276f6",
+      "output": "0248afbde12716b4"
     },
     "auth.invitation.submit": {
       "source": "eecc241efae52af2",
@@ -230532,9 +230928,17 @@
       "source": "af44baaa3dca49c2",
       "output": "9b7f1bd103f43988"
     },
+    "errors.codes.invitation_already_member": {
+      "source": "187f72e2db2560e0",
+      "output": "b349d4aede3f18b9"
+    },
     "errors.codes.invitation_already_used": {
       "source": "f05208e78b696e16",
       "output": "8196fc8f06d4e3ea"
+    },
+    "errors.codes.invitation_browser_only": {
+      "source": "844e0ac90ddacea8",
+      "output": "fe28ca63e45ec9cd"
     },
     "errors.codes.invitation_email_taken": {
       "source": "1cc7f49b34763ae8",
@@ -234021,20 +234425,24 @@
       "output": "b30be0de2698d054"
     },
     "features.einladungen.details.p3": {
+      "source": "b1251e3c58ff5035",
+      "output": "78eb8e9a36da9629"
+    },
+    "features.einladungen.details.p4": {
       "source": "4bae4dff2180a050",
-      "output": "0c26dafecd1ef40d"
+      "output": "0b88751222b9ccce"
     },
     "features.einladungen.summary": {
-      "source": "0c2201386c27ff8a",
-      "output": "959d68499f100ab4"
+      "source": "f73a6c862ee1c770",
+      "output": "67fb7aa128c7ae67"
     },
     "features.einladungen.title": {
       "source": "be74844a09936cff",
       "output": "917be1c4d1e3013e"
     },
     "features.einladungen.where": {
-      "source": "3f0087bd19a5a773",
-      "output": "7764369b34fcf33e"
+      "source": "c0b7a4405e958583",
+      "output": "7e0283c0a10a8486"
     },
     "features.einstellungen-an-einem-ort.details.p1": {
       "source": "9ab5d5a2a0f45561",
@@ -237845,8 +238253,8 @@
       "output": "f11b657e5852fab2"
     },
     "invitations.dialog.descriptionWorkspace": {
-      "source": "b6c161ed1e9231e3",
-      "output": "d00fa15c8dc41680"
+      "source": "cf31d8b6b1f77c93",
+      "output": "0eebdff492198b10"
     },
     "invitations.dialog.email": {
       "source": "c2f9765ad5cefe3a",
@@ -237912,6 +238320,34 @@
       "source": "6a85b5763fef3b14",
       "output": "eafcdf825d56b016"
     },
+    "invitations.received.accept": {
+      "source": "3d9ac3f1c8e75b99",
+      "output": "aea17ec1a6c80de6"
+    },
+    "invitations.received.decline": {
+      "source": "7be75ced71620109",
+      "output": "ce432849d60ed1ca"
+    },
+    "invitations.received.detail": {
+      "source": "21f4f532f579ba25",
+      "output": "38e4f3d1b142e77d"
+    },
+    "invitations.received.failed": {
+      "source": "0f9ba1f82260d636",
+      "output": "467ccebb6ce1b6b2"
+    },
+    "invitations.received.loadFailed": {
+      "source": "44742ebecd906c48",
+      "output": "44f3dde2d382e33e"
+    },
+    "invitations.received.text": {
+      "source": "196ef4ea3b98f1fd",
+      "output": "7052bf62bdcf2f8e"
+    },
+    "invitations.received.title": {
+      "source": "42b38312e43660fc",
+      "output": "aa3b1f4625d9c8bf"
+    },
     "invitations.roles.ADMIN": {
       "source": "e7d3e769f3f593da",
       "output": "d4584547c7f6a01a"
@@ -237927,6 +238363,10 @@
     "invitations.statuses.accepted": {
       "source": "5fb36cf9e74bd257",
       "output": "b5bde8f3bc6a4e1a"
+    },
+    "invitations.statuses.declined": {
+      "source": "a9148e8654e84835",
+      "output": "4de9ce4f658eb6d3"
     },
     "invitations.statuses.expired": {
       "source": "8e93f2e8507d3d5c",
@@ -238665,12 +239105,12 @@
       "output": "2ba6ee89dd169b4f"
     },
     "mail.invitation.action": {
-      "source": "eecc241efae52af2",
-      "output": "8cb3525e3b7e28c9"
+      "source": "7308d37b44c95022",
+      "output": "cfd8aac31983edcb"
     },
     "mail.invitation.footer": {
-      "source": "5d95a28c302f8b93",
-      "output": "2229b495b3392120"
+      "source": "d07bbd6e5fc9e14a",
+      "output": "118758ac7e8b18bf"
     },
     "mail.invitation.heading": {
       "source": "7f237cc7c87f9f15",
@@ -239403,6 +239843,14 @@
     "push.extraction.recoveredTitle": {
       "source": "63e82ddfe25c5620",
       "output": "e35814714922bb4f"
+    },
+    "push.invitation.body": {
+      "source": "7e194f47b696d1be",
+      "output": "14ec82041c45e351"
+    },
+    "push.invitation.title": {
+      "source": "9ce8ac3018b3af25",
+      "output": "77f1dfd9b17cae9a"
     },
     "push.memberMessage.title": {
       "source": "0004a2365a9dab6a",

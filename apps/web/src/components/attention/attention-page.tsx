@@ -6,6 +6,7 @@ import * as React from 'react';
 import { ATTENTION_KINDS } from '@exocortex/contracts';
 import { AppPage, EmptyState, ErrorState, LoadingState, Toggle, ToggleGroup } from '@exocortex/ui';
 
+import { ReceivedInvitations } from '@/components/invitations/received-invitations';
 import { useAttention } from '@/lib/api/attention-queries';
 
 import { AttentionCard } from './attention-card';
@@ -39,6 +40,8 @@ export function AttentionPage() {
     <AppPage maxWidth="max-w-3xl">
       <h1 className="exocortex-page-title">{t('title')}</h1>
       <p className="mt-1 max-w-measure text-sm text-muted-foreground">{t('intro')}</p>
+
+      <ReceivedInvitations />
 
       <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
         <ToggleGroup

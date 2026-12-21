@@ -248,6 +248,10 @@
         "label": "Messages des membres",
         "description": "Une personne avec qui tu collabores t’envoie un court message, ou un agent le fait en son nom. Son nom est toujours indiqué."
       },
+      "INVITATION": {
+        "label": "Invitations à des espaces de travail",
+        "description": "Quelqu’un t’invite dans un espace de travail. Indique la personne et l’espace de travail ; tu peux accepter ou refuser sous « En attente »."
+      },
       "ATTENTION": {
         "label": "Questions et approbations",
         "description": "Une question ou une approbation t’attend, par exemple venant d’un agent ou d’une tâche. Indique le titre et l’accès direct ; la réponse se fait dans le navigateur."

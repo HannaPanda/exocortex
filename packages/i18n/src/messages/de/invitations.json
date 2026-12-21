@@ -7,13 +7,14 @@
   "statuses": {
     "pending": "Offen",
     "accepted": "Angenommen",
+    "declined": "Abgelehnt",
     "revoked": "Zurückgezogen",
     "expired": "Abgelaufen"
   },
   "dialog": {
     "title": "Einladen",
     "descriptionAdmin": "Die eingeladene Person legt über den Link selbst ein Konto an. Registrieren ohne Einladung ist nicht möglich.",
-    "descriptionWorkspace": "Die eingeladene Person legt über den Link ein Konto an und wird Mitglied dieses Arbeitsbereichs.",
+    "descriptionWorkspace": "Die eingeladene Person legt über den Link ein Konto an und wird Mitglied dieses Arbeitsbereichs. Hat sie schon ein Konto, nimmt sie die Einladung nach dem Anmelden an.",
     "sent": "Einladung an {email} verschickt. Der Link gilt {days, plural, one {# Tag} other {# Tage}} und lässt sich nur einmal verwenden.",
     "mailFailed": "Die Einladung wurde angelegt, aber die E-Mail ließ sich nicht verschicken. Gib den Link unten direkt weiter, oder schick die Einladung später erneut.",
     "link": "Einladungslink",
@@ -65,5 +66,14 @@
     "revokeDescription": "Der Link an {email} funktioniert danach nicht mehr. Soll die Person doch kommen, braucht sie eine neue Einladung.",
     "revoke": "Zurückziehen",
     "resend": "Erneut senden"
+  },
+  "received": {
+    "title": "Einladungen",
+    "text": "{inviter} lädt dich in den Arbeitsbereich „{workspace}“ ein.",
+    "detail": "{email} · Rolle: {role} · gültig bis {date}",
+    "accept": "Annehmen",
+    "decline": "Ablehnen",
+    "failed": "Das hat nicht geklappt: {reason}",
+    "loadFailed": "Deine Einladungen ließen sich nicht laden."
   }
 }

@@ -51,8 +51,8 @@ function tokenFrom(url: string): string {
   return decodeURIComponent(url.split('/einladung/')[1] as string);
 }
 
-async function invite(email: string): Promise<InvitationWithLink> {
-  const response = await ownerApi.post(`${origin}/api/workspaces/${workspaceId}/invitations`, {
+async function invite(email: string, into = workspaceId): Promise<InvitationWithLink> {
+  const response = await ownerApi.post(`${origin}/api/workspaces/${into}/invitations`, {
     data: { email },
   });
   expect(response.status(), await response.text()).toBe(201);
@@ -139,6 +139,44 @@ test.describe('invitations', () => {
     const rows = ((await list.json()) as { invitations: { email: string; status: string }[] })
       .invitations;
     expect(rows.find((row) => row.email === email)?.status).toBe('accepted');
+  });
+
+  test('somebody with an account signs in, sees the invitation and joins', async ({ browser }) => {
+    // Issue #442. A throwaway account, not the second seeded one: a real
+    // person's devices listen for that.
+    const email = throwawayEmail('existing');
+    const password = 'ein-sehr-langes-passwort';
+    const first = await invite(email);
+    const registered = await anonymousApi.post(`${origin}/api/invitations/accept`, {
+      data: { token: tokenFrom(first.url), name: 'E2E Schon Da', password },
+    });
+    expect(registered.ok(), await registered.text()).toBe(true);
+
+    const name = `Zweite Einladung ${Date.now().toString(36)}`;
+    const created = await ownerApi.post(`${origin}/api/workspaces`, { data: { name } });
+    const secondId = ((await created.json()) as { id: string }).id;
+    recordWorkspace(secondId);
+    const { url, invitation } = await invite(email, secondId);
+
+    const context = await browser.newContext({ httpCredentials: BASIC_AUTH_CREDENTIALS });
+    const page = await context.newPage();
+    await page.goto(url);
+    // The link does not say that there is an account; it offers both ways.
+    await expect(page.getByTestId('invitation-name')).toBeVisible();
+    await page.getByTestId('invitation-sign-in').click();
+    await page.getByLabel('E-Mail-Adresse').fill(email);
+    await page.getByLabel('Passwort').fill(password);
+    await page.getByTestId('signin-submit').click();
+
+    await page.waitForURL(/\/wartet$/, { timeout: 30_000 });
+    await expect(page.getByTestId('received-invitations')).toContainText(name);
+    // Signed in, the link itself leads here too.
+    await page.goto(url);
+    await page.waitForURL(/\/wartet$/, { timeout: 30_000 });
+    await page.getByTestId(`accept-invitation-${invitation.id}`).click();
+    await page.waitForURL(new RegExp(`/arbeitsbereich/${secondId}`), { timeout: 30_000 });
+    await expect(page.getByTestId('workspace-switcher')).toContainText(name);
+    await context.close();
   });
 
   test('a token is worth nothing twice', async () => {

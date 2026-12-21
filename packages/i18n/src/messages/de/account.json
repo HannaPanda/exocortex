@@ -248,6 +248,10 @@
         "label": "Nachrichten von Mitgliedern",
         "description": "Eine Person, mit der du zusammenarbeitest, schickt dir eine kurze Nachricht, oder ein Agent in ihrem Auftrag. Ihr Name steht immer dabei."
       },
+      "INVITATION": {
+        "label": "Einladungen in Arbeitsbereiche",
+        "description": "Jemand lädt dich in einen Arbeitsbereich ein. Nennt die Person und den Arbeitsbereich; annehmen oder ablehnen kannst du unter „Wartet auf dich“."
+      },
       "ATTENTION": {
         "label": "Rückfragen und Freigaben",
         "description": "Eine Rückfrage oder Freigabe wartet auf dich, etwa von einem Agenten oder aus einem Auftrag. Nennt den Titel und den Weg dorthin; beantwortet wird im Browser."

@@ -17,7 +17,7 @@ notice that names its subject and is built when it is sent.
 
 An **occasion** is what happened: `SHARE`, `COMMENT`, `CALENDAR`, `AGENT`,
 `FAILURE`, `AI_RUN`, `EXTRACTION`, `SUBSCRIPTION_FALLBACK`, `MODEL_NOT_COVERED`,
-`MODEL_UNAVAILABLE`, `MEMORY_JOB`, `MEMBER_MESSAGE`, `ATTENTION`. A
+`MODEL_UNAVAILABLE`, `MEMORY_JOB`, `MEMBER_MESSAGE`, `INVITATION`, `ATTENTION`. A
 **channel** is how it travels: `PUSH`, `EMAIL` or `TELEGRAM`. They are separate on purpose.
 Before issue #105 they were not — push knew three kinds on a device, mail knew
 six template names, and the same event was called different things on each
@@ -49,6 +49,7 @@ requester's language (ADR-062).
 | `MODEL_UNAVAILABLE`                                                                                                 | `PUSH`     | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the device       |
 | `MEMORY_JOB`                                                                                                        | `PUSH`     | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the device       |
 | `MEMBER_MESSAGE`                                                                                                    | `PUSH`     | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the device       |
+| `INVITATION`                                                                                                        | `PUSH`     | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the device       |
 | `ATTENTION`                                                                                                         | `TELEGRAM` | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the account      |
 | `AGENT`                                                                                                             | `TELEGRAM` | `OFF`/`IMMEDIATE`                | `IMMEDIATE` | the account      |
 | `CALENDAR`, `AI_RUN`, `EXTRACTION`, `SUBSCRIPTION_FALLBACK`, `MODEL_NOT_COVERED`, `MODEL_UNAVAILABLE`, `MEMORY_JOB` | `TELEGRAM` | `OFF`/`IMMEDIATE`                | `OFF`       | the account      |
@@ -183,6 +184,12 @@ a rolling hour: 10 per pair, 30 per sender, 30 per recipient
 (`MEMBER_MESSAGE_LIMITS`), beyond which the answer is `rate_limited`. Sending
 is MCP and browser only, the built-in AI may list recipients but not send
 (`SURFACE_EXEMPT`).
+
+`INVITATION` says that somebody invited this account into a workspace (issue
+#442), with a link to `/wartet`. Every existing device gained it. The mail with
+the link is not an occasion of this table: it is the invitation itself and
+always goes, because an inviter told `emailSent: false` would learn that the
+address has an account. For the same reason the push is not awaited.
 
 `AGENT` is a message to oneself (issues #30 and #211, ADR-048, ADR-135
 addendum): `POST /api/me/notify` with a title (120 characters), a text (2,000;

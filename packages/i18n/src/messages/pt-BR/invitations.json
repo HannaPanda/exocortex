@@ -7,13 +7,14 @@
   "statuses": {
     "pending": "Pendente",
     "accepted": "Aceito",
+    "declined": "Recusado",
     "revoked": "Revogado",
     "expired": "Expirado"
   },
   "dialog": {
     "title": "Convidar",
     "descriptionAdmin": "A pessoa convidada cria uma conta própria pelo link. Não é possível se registrar sem convite.",
-    "descriptionWorkspace": "A pessoa convidada cria uma conta pelo link e se torna membro deste espaço de trabalho.",
+    "descriptionWorkspace": "A pessoa convidada criará uma conta pelo link e se tornará membro deste espaço de trabalho. Se ela já tiver uma conta, aceitará o convite após iniciar sessão.",
     "sent": "Convite enviado para {email}. O link é válido por {days, plural, one {# dia} many {# dias} other {# dias}} e só pode ser usado uma vez.",
     "mailFailed": "O convite foi criado, mas não foi possível enviar o e-mail. Compartilhe o link abaixo diretamente ou envie o convite novamente mais tarde.",
     "link": "Link de convite",
@@ -65,5 +66,14 @@
     "revokeDescription": "O link enviado para {email} deixará de funcionar. Se a pessoa ainda for participar, precisará de um novo convite.",
     "revoke": "Revogar",
     "resend": "Reenviar"
+  },
+  "received": {
+    "title": "Convites",
+    "text": "{inviter} convida você para o espaço de trabalho “{workspace}”.",
+    "detail": "{email} · Papel: {role} · válido até {date}",
+    "accept": "Aceitar",
+    "decline": "Recusar",
+    "failed": "Não deu certo: {reason}",
+    "loadFailed": "Não foi possível carregar os seus convites."
   }
 }

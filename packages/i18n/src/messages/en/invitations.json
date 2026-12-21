@@ -7,13 +7,14 @@
   "statuses": {
     "pending": "Pending",
     "accepted": "Accepted",
+    "declined": "Declined",
     "revoked": "Revoked",
     "expired": "Expired"
   },
   "dialog": {
     "title": "Invite",
     "descriptionAdmin": "The invited person creates an account themselves using the link. Registration without an invitation is not possible.",
-    "descriptionWorkspace": "The invited person creates an account using the link and becomes a member of this workspace.",
+    "descriptionWorkspace": "The invited person uses the link to create an account and join this workspace. If they already have an account, they accept the invitation after logging in.",
     "sent": "Invitation sent to {email}. The link is valid for {days, plural, one {# day} other {# days}} and can only be used once.",
     "mailFailed": "The invitation was created, but the email couldn’t be sent. Share the link below directly, or resend the invitation later.",
     "link": "Invitation link",
@@ -65,5 +66,14 @@
     "revokeDescription": "The link sent to {email} will no longer work. If the person is to join after all, they will need a new invitation.",
     "revoke": "Revoke",
     "resend": "Resend"
+  },
+  "received": {
+    "title": "Invitations",
+    "text": "{inviter} invites you to the “{workspace}” workspace.",
+    "detail": "{email} · Role: {role} · Valid until {date}",
+    "accept": "Accept",
+    "decline": "Decline",
+    "failed": "That didn’t work: {reason}",
+    "loadFailed": "Could not load your invitations."
   }
 }

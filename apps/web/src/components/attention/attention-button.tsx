@@ -7,6 +7,7 @@ import { useTranslations } from 'next-intl';
 import { Button, Tooltip, TooltipContent, TooltipTrigger } from '@exocortex/ui';
 
 import { useOpenAttentionCount } from '@/lib/api/attention-queries';
+import { useReceivedInvitations } from '@/lib/api/invitation-queries';
 
 /**
  * The way into "Wartet auf dich" from every screen (issue #139).
@@ -18,7 +19,8 @@ import { useOpenAttentionCount } from '@/lib/api/attention-queries';
  */
 export function AttentionButton() {
   const t = useTranslations('attention.topbar');
-  const count = useOpenAttentionCount();
+  const invitations = useReceivedInvitations().data?.length ?? 0;
+  const count = useOpenAttentionCount() + invitations;
   if (count === 0) return null;
 
   return (

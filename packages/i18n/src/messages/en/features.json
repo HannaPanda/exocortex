@@ -1854,13 +1854,14 @@
   },
   "einladungen": {
     "title": "By invitation only",
-    "summary": "There is no open registration: an account is created from an invitation with an expiration date, which can be resent or revoked. This keeps the installation accessible online without being open to everyone.",
+    "summary": "There is no open registration: an account is created from an invitation with an expiration date, which can be resent or revoked. Anyone who already has an account can be invited to a workspace in the same way. This keeps the installation accessible on the web without being open to everyone.",
     "details": {
       "p1": "There is no registration form. An account is only created from an invitation: you enter an email address in user administration, the invited person receives a link, and uses it to set their password.",
       "p2": "An invitation expires, can be resent if the email landed in spam, and can be revoked if you change your mind. Pending invitations are listed so none go unnoticed.",
-      "p3": "This is why this installation can sit openly on the web without being open to everyone. Inviting also works via the tools, meaning from within an agent."
+      "p3": "If the address already has an account, the person sees the invitation after signing in under “Waiting for you” and accepts or declines it. They only become a member once they accept. You do not find out when inviting whether an account already exists for an address.",
+      "p4": "This is why this installation can be publicly accessible on the web without being open to everyone. Inviting can also be done via the tools, meaning from within an agent."
     },
-    "where": "Administration, Users, \"Invite\" button."
+    "where": "Administration, Users, or in the workspace settings, “Invite” button."
   },
   "modell-registry": {
     "title": "Configure models and enable per provider",

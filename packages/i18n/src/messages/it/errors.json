@@ -89,6 +89,8 @@
     "invitation_expired": "Questo invito è scaduto. Richiedine uno nuovo.",
     "invitation_already_used": "Questo invito è già stato utilizzato. Effettua semplicemente l’accesso.",
     "invitation_email_taken": "Esiste già un account con questo indirizzo email.",
+    "invitation_already_member": "Questa persona fa già parte dei membri.",
+    "invitation_browser_only": "Puoi accettare un invito solo personalmente, dopo aver effettuato l’accesso nel browser.",
     "user_disabled": "Questo account è disattivato.",
     "project_file_not_found": "Questo file non esiste nel progetto.",
     "project_file_exists": "In questa posizione è già presente un file.",

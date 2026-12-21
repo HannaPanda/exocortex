@@ -248,6 +248,10 @@
         "label": "Messages from members",
         "description": "A person you collaborate with sends you a quick message, or an agent on their behalf. Their name is always included."
       },
+      "INVITATION": {
+        "label": "Invitations to workspaces",
+        "description": "Someone invites you to a workspace. Mentions the person and the workspace; you can accept or decline under “Waiting for you”."
+      },
       "ATTENTION": {
         "label": "Questions and approvals",
         "description": "A question or approval is waiting for you, such as from an agent or a task. Mentions the title and how to get there; answered in the browser."

@@ -34,9 +34,9 @@
     "invited": "{inviter} heeft je uitgenodigd voor eXocortex.",
     "invitedWorkspace": "{inviter} heeft je uitgenodigd voor de werkruimte „{workspace}” in eXocortex.",
     "heading": "Je bent uitgenodigd",
-    "action": "Account aanmaken",
+    "action": "Uitnodiging openen",
     "validity": "De link is geldig tot {date} en kan slechts één keer worden gebruikt.",
-    "footer": "Als je hier niets mee te maken hebt, hoef je niets te doen: zonder deze link wordt er geen account aangemaakt."
+    "footer": "Als je hier niets mee te maken hebt, hoef je niets te doen: zonder jou gebeurt er niets."
   },
   "share": {
     "permission": {

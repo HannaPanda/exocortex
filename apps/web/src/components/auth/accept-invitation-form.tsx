@@ -19,7 +19,7 @@ import {
 
 import { ApiError, apiRequest } from '@/lib/api/client';
 import { messageForCode } from '@/lib/api/error-messages';
-import { signIn } from '@/lib/auth/client';
+import { signIn, useSession } from '@/lib/auth/client';
 import { hasLocaleCookie, writeLocaleCookie } from '@/lib/locale-cookie';
 
 /** Better Auth's own minimum, repeated so the form can say so before submitting. */
@@ -34,6 +34,11 @@ const MIN_PASSWORD_LENGTH = 12;
  * invitation, and a person holding a valid token still cannot register a
  * different address.
  *
+ * The page does not know whether the address has an account, and must not say:
+ * the inviter holds this link too (issue #442). Somebody signed in to that
+ * account goes straight to where invitations are answered; everybody else gets
+ * the form and, above it, the way to sign in instead.
+ *
  * The token reaches the API in a request body rather than a URL, so it does not
  * end up in the access log a second time. It is already in the log once, as part
  * of the link that was clicked; that is unavoidable for any link, which is also
@@ -44,6 +49,8 @@ export function AcceptInvitationForm({ token }: { token: string }) {
   const router = useRouter();
   const locale = useLocale();
 
+  const session = useSession();
+  const signedInAs = session.data?.user.email.toLowerCase() ?? null;
   const [preview, setPreview] = React.useState<InvitationPreview | null>(null);
   const [lookupError, setLookupError] = React.useState<string | null>(null);
   const [name, setName] = React.useState('');
@@ -82,6 +89,11 @@ export function AcceptInvitationForm({ token }: { token: string }) {
     writeLocaleCookie(invitedLocale);
     router.refresh();
   }, [invitedLocale, locale, router]);
+
+  const isMine = preview !== null && preview.workspaceName !== null && signedInAs === preview.email;
+  React.useEffect(() => {
+    if (isMine) router.replace('/wartet');
+  }, [isMine, router]);
 
   const onSubmit = async (event: React.FormEvent<HTMLFormElement>): Promise<void> => {
     event.preventDefault();
@@ -125,22 +137,8 @@ export function AcceptInvitationForm({ token }: { token: string }) {
     );
   }
 
-  if (preview === null) {
+  if (preview === null || session.isPending || isMine) {
     return <LoadingState label={t('checking')} />;
-  }
-
-  if (preview.accountExists) {
-    return (
-      <Card>
-        <CardContent className="flex flex-col gap-4 pt-6">
-          <h1 className="exocortex-page-title">{t('accountExistsTitle')}</h1>
-          <p className="text-sm text-muted-foreground">
-            {t('accountExistsHint', { email: preview.email })}
-          </p>
-          <Button render={<Link href="/anmelden" />}>{t('toSignIn')}</Button>
-        </CardContent>
-      </Card>
-    );
   }
 
   const passwordTooShort = password.length > 0 && password.length < MIN_PASSWORD_LENGTH;
@@ -167,6 +165,25 @@ export function AcceptInvitationForm({ token }: { token: string }) {
                   })}
             </p>
           </div>
+
+          {signedInAs === null ? (
+            <p className="text-sm text-muted-foreground">
+              {t('haveAccount')}{' '}
+              <Link
+                href="/anmelden?weiter=/wartet"
+                className="text-foreground underline underline-offset-2"
+                data-testid="invitation-sign-in"
+              >
+                {t('signInInstead')}
+              </Link>
+            </p>
+          ) : (
+            <Alert>
+              <AlertDescription>
+                {t('otherAccount', { current: signedInAs, invited: preview.email })}
+              </AlertDescription>
+            </Alert>
+          )}
 
           {submitError !== null ? (
             <Alert variant="destructive" data-testid="accept-invitation-error">

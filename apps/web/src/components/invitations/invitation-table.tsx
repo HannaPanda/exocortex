@@ -35,12 +35,13 @@ import {
 import { useFormatter } from '@/lib/formatter';
 
 /**
- * Only "offen" gets a colour. The other three are history, and a list where
+ * Only "offen" gets a colour. The others are history, and a list where
  * everything is highlighted highlights nothing.
  */
 const STATUS_VARIANTS: Record<InvitationStatus, 'default' | 'secondary' | 'outline'> = {
   pending: 'default',
   accepted: 'secondary',
+  declined: 'outline',
   revoked: 'outline',
   expired: 'outline',
 };

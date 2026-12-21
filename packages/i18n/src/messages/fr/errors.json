@@ -89,6 +89,8 @@
     "invitation_expired": "Cette invitation a expiré. Demande à en recevoir une nouvelle.",
     "invitation_already_used": "Cette invitation a déjà été utilisée. Connecte-toi simplement.",
     "invitation_email_taken": "Un compte existe déjà pour cette adresse e-mail.",
+    "invitation_already_member": "Cette personne est déjà membre ici.",
+    "invitation_browser_only": "Tu ne peux accepter une invitation que par toi-même, en étant connecté dans le navigateur.",
     "user_disabled": "Ce compte est désactivé.",
     "project_file_not_found": "Ce fichier n’existe pas dans le projet.",
     "project_file_exists": "Un fichier existe déjà à cet emplacement.",

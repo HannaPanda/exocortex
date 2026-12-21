@@ -195,7 +195,7 @@ model User {
   oauthConsents               OauthConsent[]
   sentInvitations             Invitation[]               @relation("InvitationInvitedBy")
   featureSeen                 UserFeatureSeen?
-  acceptedInvitation          Invitation?                @relation("InvitationAcceptedBy")
+  acceptedInvitations         Invitation[]               @relation("InvitationAcceptedBy")
   agentSessions               AgentSession[]
   agentWrites                 AgentWriteJournal[]
   memoryCheckpoints           MemoryCheckpoint[]
@@ -895,11 +895,14 @@ model Invitation {
   expiresAt    DateTime
   /// Set once, when the invitation was redeemed. A second redemption is refused.
   acceptedAt   DateTime?
-  /// The account that came out of this invitation, so an admin can see what an
-  /// invitation turned into. Unique: one invitation, one account.
-  acceptedById String?   @unique
+  /// The account that came out of this invitation, or the existing account
+  /// that accepted it (issue #442). One account may accept several.
+  acceptedById String?
   acceptedBy   User?     @relation("InvitationAcceptedBy", fields: [acceptedById], references: [id], onDelete: SetNull)
   revokedAt    DateTime?
+  /// Set when the invited person, signed in to an account of this address,
+  /// said no (issue #442). Sending the invitation again clears it.
+  declinedAt   DateTime?
   /// How often the invitation mail was sent, including the first time. Visible
   /// in the admin list so "did it arrive?" has an answer.
   sentCount    Int       @default(1)
@@ -916,6 +919,7 @@ model Invitation {
   @@index([email])
   @@index([workspaceId])
   @@index([invitedById])
+  @@index([acceptedById])
   @@map("invitation")
 }
 
@@ -4744,6 +4748,9 @@ enum NotificationKind {
   /// Another person, or an agent acting for them, sent this person a short
   /// message on purpose (issue #394, ADR-117). Push only, on by default.
   MEMBER_MESSAGE
+  /// Somebody invited this account into a workspace (issue #442). Push only,
+  /// on by default; the mail that carries the link is the invitation itself.
+  INVITATION
   /// A question or an approval waits for this person (ADR-067, ADR-068).
   /// Telegram only, on by default (issue #211, ADR-135).
   ATTENTION

@@ -34,6 +34,7 @@ export const notificationKinds = [
   'MODEL_UNAVAILABLE',
   'MEMORY_JOB',
   'MEMBER_MESSAGE',
+  'INVITATION',
   'ATTENTION',
 ] as const;
 export const notificationKindSchema = z.enum(notificationKinds);
@@ -261,6 +262,17 @@ export const NOTIFICATION_CATALOG: Readonly<Record<NotificationKind, Notificatio
        * On by default, and every existing device gained it, because a message
        * from somebody one works with is exactly what a person registers a
        * device for; one switch per device turns it off again.
+       */
+      PUSH: { modes: SWITCH, defaultMode: 'IMMEDIATE', storedOn: 'device' },
+    },
+  },
+  INVITATION: {
+    channels: {
+      /**
+       * Somebody invited this account into a workspace (issue #442). Push
+       * only: the mail with the link is the invitation itself and always
+       * goes, because an inviter told that no mail was sent would learn that
+       * the address has an account.
        */
       PUSH: { modes: SWITCH, defaultMode: 'IMMEDIATE', storedOn: 'device' },
     },
