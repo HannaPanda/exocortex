@@ -1,5 +1,5 @@
 import { randomBytes, scryptSync } from 'node:crypto';
-import { type AddressInfo } from 'node:net';
+import { type AddressInfo, connect } from 'node:net';
 
 import { type NestFastifyApplication } from '@nestjs/platform-fastify';
 import { Test } from '@nestjs/testing';
@@ -338,6 +338,86 @@ afterAll(async () => {
   await prisma.workspace.deleteMany({ where: { id: { in: workspaceIds } } });
   await prisma.user.deleteMany({ where: { id: { in: userIds } } });
   await prisma.$disconnect();
+});
+
+/**
+ * One request on a socket of its own, read until the server closes it. `fetch`
+ * hides exactly what this is about: what the answer says about the connection,
+ * and whether the server then keeps its word.
+ */
+async function requestUntilClosed(
+  path: string,
+  token: string,
+  onHead: () => Promise<void>,
+): Promise<{ head: string; body: string; closed: boolean }> {
+  const { hostname, port } = new URL(baseUrl);
+  const socket = connect(Number(port), hostname);
+  let received = '';
+  let announced = false;
+  const closed = await new Promise<boolean>((resolve, reject) => {
+    // Well under the server's keep-alive timeout, which would close it too.
+    const patience = setTimeout(() => resolve(false), 5_000);
+    socket.on('data', (chunk: Buffer) => {
+      received += chunk.toString('utf8');
+      if (announced || !received.includes('\r\n\r\n')) return;
+      announced = true;
+      onHead().catch(reject);
+    });
+    socket.on('error', reject);
+    socket.on('end', () => {
+      clearTimeout(patience);
+      resolve(true);
+    });
+    socket.write(
+      [
+        `GET ${path} HTTP/1.1`,
+        `Host: ${hostname}`,
+        'Connection: close',
+        'Accept: text/event-stream',
+        `Authorization: Bearer ${token}`,
+        '',
+        '',
+      ].join('\r\n'),
+    );
+  }).finally(() => socket.destroy());
+  const boundary = received.indexOf('\r\n\r\n');
+  return {
+    head: received.slice(0, boundary).toLowerCase(),
+    body: received.slice(boundary),
+    closed,
+  };
+}
+
+// A proxy that asked for `Connection: close` and was answered `keep-alive`
+// keeps the connection for its next request, which Node then refuses with a
+// bare 400 ("Data after `Connection: close`"): nginx did, and the request after
+// a run's stream failed.
+describe('the connection after a stream', () => {
+  it('closes with the run’s stream when the request asked for it', async () => {
+    const runId = await createRun('COMPLETED');
+    const { token } = await signInApp(ownerId);
+    const answer = await requestUntilClosed(`/api/ai/runs/${runId}/events`, token, async () => {});
+    expect(answer.head).toContain('http/1.1 200');
+    expect(answer.body).toContain('ai.run.completed');
+    expect(answer.head).not.toContain('keep-alive');
+    expect(answer.closed).toBe(true);
+  }, 30_000);
+
+  it('closes with the MCP change feed when the request asked for it', async () => {
+    const { secret } = await createApiToken(ownerCookie);
+    const answer = await requestUntilClosed('/api/mcp/changes', secret, () =>
+      revocations.publish({
+        userId: ownerId,
+        workspaceId: null,
+        reason: 'account_disabled',
+        correlationId: 'run-stream-test',
+        emittedAt: new Date().toISOString(),
+      }),
+    );
+    expect(answer.head).toContain('http/1.1 200');
+    expect(answer.head).not.toContain('keep-alive');
+    expect(answer.closed).toBe(true);
+  }, 30_000);
 });
 
 describe('what a signed-in app receives', () => {

@@ -20,6 +20,10 @@ import { describe, expect, it } from 'vitest';
  * the way nginx does and names every location that would pass the caller's
  * header on. It holds the production file itself, so the lab, which routes
  * the same paths with a structure of its own, is not what this rests on.
+ *
+ * It also holds every location in front of an upstream with `keepalive` to a
+ * `Connection` header: without one nginx asks the application to close a
+ * connection it means to use again, and a request on it can fail with a 400.
  */
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -148,6 +152,8 @@ function ownHeaders(directives: readonly Directive[]): Map<string, string> | nul
 
 interface ProxiedLocation {
   where: string;
+  /** What `proxy_pass` names. */
+  target: string;
   headers: Map<string, string>;
 }
 
@@ -165,11 +171,13 @@ function proxiedLocations(
       directive.name === 'location'
         ? `${context} location ${directive.args.join(' ')} (line ${String(directive.line)})`
         : context;
-    if (
-      directive.name === 'location' &&
-      directive.block.some((inner) => inner.name === 'proxy_pass')
-    ) {
-      found.push({ where, headers: ownHeaders(directive.block) ?? here });
+    const pass = directive.block.find((inner) => inner.name === 'proxy_pass');
+    if (directive.name === 'location' && pass !== undefined) {
+      found.push({
+        where,
+        target: pass.args[0] ?? '',
+        headers: ownHeaders(directive.block) ?? here,
+      });
     }
     found.push(...proxiedLocations(directive.block, here, where));
   }
@@ -196,6 +204,19 @@ function unreadable(directives: readonly Directive[], parent: string): string[] 
   return found;
 }
 
+/** The `proxy_pass` addresses of the upstreams that keep connections open. */
+function keptUpstreams(directives: readonly Directive[]): Set<string> {
+  return new Set(
+    directives
+      .filter(
+        (directive) =>
+          directive.name === 'upstream' &&
+          directive.block?.some((inner) => inner.name === 'keepalive') === true,
+      )
+      .map((directive) => `http://${directive.args[0] ?? ''}`),
+  );
+}
+
 /** What is wrong with each proxied location of a configuration. */
 function problems(source: string): string[] {
   let directives: Directive[];
@@ -215,7 +236,14 @@ function problems(source: string): string[] {
   ) {
     found.push('$proxy_add_x_forwarded_for appends to the address the caller sent');
   }
+  const kept = keptUpstreams(directives);
   for (const location of proxiedLocations(directives, new Map(), 'server')) {
+    const connection = location.headers.get('connection');
+    if (kept.has(location.target) && connection !== '' && connection !== '$connection_upgrade') {
+      found.push(
+        `${location.where}: keeps connections to ${location.target} but sends Connection: ${connection ?? 'close'}`,
+      );
+    }
     for (const [header, value] of Object.entries(REQUIRED)) {
       const sent = location.headers.get(header);
       if (sent === undefined) {
@@ -276,6 +304,23 @@ describe('the reading of nginx inheritance this rests on', () => {
       'server location /docs (line 5): does not set host',
       'server location /docs (line 5): does not set x-real-ip',
       'server location /docs (line 5): does not set x-forwarded-for',
+    ]);
+  });
+
+  it('names a location that asks a kept connection to close', () => {
+    const headers = `proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $remote_addr;`;
+    const source = `upstream api { server 127.0.0.1:1; keepalive 32; }
+    server {
+      location /api/ { proxy_pass http://api; ${headers} }
+      location /docs { proxy_pass http://api; ${headers} proxy_set_header Connection ""; }
+      location /realtime { proxy_pass http://api; ${headers}
+        proxy_set_header Connection $connection_upgrade; }
+      location /other { proxy_pass http://127.0.0.1:2; ${headers} }
+    }`;
+    expect(problems(source)).toEqual([
+      'server location /api/ (line 3): keeps connections to http://api but sends Connection: close',
     ]);
   });
 

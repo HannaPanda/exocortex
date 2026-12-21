@@ -312,11 +312,13 @@ export class McpStreamsService implements OnModuleInit, OnModuleDestroy {
     const { raw } = input.reply;
     // Fastify must stop managing this response: what follows is written by
     // hand over minutes, not serialized and sent in one piece.
+    // No `connection` header: Node answers what the request asked for. Saying
+    // `keep-alive` to a `Connection: close` made nginx reuse a connection Node
+    // had finished with, and the next request on it failed with a bare 400.
     input.reply.hijack();
     raw.writeHead(200, {
       'content-type': 'text/event-stream',
       'cache-control': 'no-cache, no-transform',
-      connection: 'keep-alive',
       // Belt and braces next to nginx's `proxy_buffering off`: a proxy that
       // buffers an event stream turns every notification into a message that
       // arrives when the connection finally closes.
@@ -498,5 +500,5 @@ export class McpStreamsService implements OnModuleInit, OnModuleDestroy {
 }
 
 function sessionKey(userId: string, sessionId: string): string {
-  return `${userId} ${sessionId}`;
+  return `${userId}\u0000${sessionId}`;
 }

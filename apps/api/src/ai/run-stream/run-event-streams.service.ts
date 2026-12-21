@@ -239,10 +239,12 @@ export class RunEventStreamsService implements OnModuleInit, OnModuleDestroy {
 
     const { raw } = input.reply;
     input.reply.hijack();
+    // No `connection` header: Node answers what the request asked for. Saying
+    // `keep-alive` to a `Connection: close` made nginx reuse a connection Node
+    // had finished with, and the next request on it failed with a bare 400.
     raw.writeHead(200, {
       'content-type': 'text/event-stream; charset=utf-8',
       'cache-control': 'no-cache, no-store, no-transform',
-      connection: 'keep-alive',
       // nginx buffers nothing under /api/ already; this keeps any other
       // proxy from holding the deltas back until the stream ends.
       'x-accel-buffering': 'no',
