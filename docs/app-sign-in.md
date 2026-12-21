@@ -534,6 +534,13 @@ JSON is the same envelope the browser's socket carries:
 | `ai.run.gap`           | `runId`, `afterSequence`, `nextSequence`: deltas in between are missing, see below                                         |
 | `ai.run.stream_closed` | `runId`, `reason`: the stream ends while the run goes on, see below                                                        |
 
+A page link in an answer is a path without an origin
+(`[Titel](/arbeitsbereich/<ws>/seite/<id>)`), in the deltas and in the final
+text, because the browser opens it inside the application. A client outside the
+browser resolves a target starting with a single `/` against the server it is
+signed in to, and never one starting with `//`, which names another host.
+Telegram does the same with `APP_URL` (issue #443).
+
 Lines starting with `:` are heartbeats (every 25 seconds) and carry nothing.
 After `ai.run.completed` or `ai.run.failed` the server ends the response; the
 app closes the stream and does not reconnect. A run that already ended answers

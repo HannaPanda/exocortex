@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   escapeTelegramHtml,
   italicTelegramHtml,
-  markdownToTelegramHtml,
+  markdownToTelegramHtml as convert,
   splitTelegramHtml,
   telegramHtmlToPlainText,
 } from './telegram-html';
@@ -30,6 +30,9 @@ function wellFormed(html: string): boolean {
   }
   return stack.length === 0;
 }
+
+const APP_URL = 'https://exo.example';
+const markdownToTelegramHtml = (markdown: string): string => convert(markdown, APP_URL);
 
 describe('markdownToTelegramHtml', () => {
   it('turns the usual emphasis into Telegram tags', () => {
@@ -94,6 +97,24 @@ describe('markdownToTelegramHtml', () => {
     expect(markdownToTelegramHtml('[a "b"](https://x.org/"onmouseover=")')).not.toContain('<a ');
     expect(markdownToTelegramHtml('[**fett** im Link](https://x.org)')).toBe(
       '<a href="https://x.org"><b>fett</b> im Link</a>',
+    );
+  });
+
+  it('links a page of the application at the deployment’s address', () => {
+    expect(markdownToTelegramHtml('- siehe [Plan](/arbeitsbereich/ws1/seite/doc1#b2)')).toBe(
+      '• siehe <a href="https://exo.example/arbeitsbereich/ws1/seite/doc1#b2">Plan</a>',
+    );
+    expect(convert('[Plan](/geteilt/doc1)', 'https://exo.example/')).toBe(
+      '<a href="https://exo.example/geteilt/doc1">Plan</a>',
+    );
+  });
+
+  it('never takes another host for a page of the application', () => {
+    for (const target of ['//evil.example/x', '/\\\\evil.example/x', 'seite/doc1']) {
+      expect(markdownToTelegramHtml(`[Plan](${target})`), target).not.toContain('<a ');
+    }
+    expect(markdownToTelegramHtml('`[Plan](/geteilt/doc1)`')).toBe(
+      '<code>[Plan](/geteilt/doc1)</code>',
     );
   });
 

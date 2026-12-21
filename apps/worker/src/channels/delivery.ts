@@ -129,7 +129,7 @@ async function runAnswer(
     const answer = run.resultText?.trim() ?? '';
     blocks.push(
       answer.length > 0
-        ? markdownToTelegramHtml(answer)
+        ? markdownToTelegramHtml(answer, appUrl)
         : escapeTelegramHtml(t('telegram.emptyAnswer', { url })),
     );
   }

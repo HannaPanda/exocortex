@@ -46,6 +46,20 @@ function isWordCharacter(character: string | undefined): boolean {
 interface InlineOptions {
   /** Inside a link's label: Telegram allows no link in a link. */
   insideLink: boolean;
+  /** This deployment's address, which a path of the application is resolved against. */
+  appUrl: string;
+}
+
+/**
+ * A page link in an answer is a path without an origin, because the browser
+ * opens it inside the application (issue #310); a messenger needs the whole
+ * address (issue #443). `//host` and `/\host` name another host and stay as
+ * they are, which is not a safe link and therefore text.
+ */
+function resolveTarget(target: string, appUrl: string): string {
+  if (!/^\/(?![/\\])/.test(target) || !URL.canParse(target, appUrl)) return target;
+  const resolved = new URL(target, appUrl);
+  return resolved.origin === new URL(appUrl).origin ? resolved.href : target;
 }
 
 /** The index of the backtick run of exactly `length` that closes a code span, or -1. */
@@ -171,10 +185,11 @@ function readLinkStep(text: string, index: number, options: InlineOptions): Step
   if (text[index] !== '[' && !image) return null;
   const link = readLink(text, image ? index + 1 : index);
   if (link === null) return null;
-  const label = renderInline(link.label, { insideLink: true });
+  const label = renderInline(link.label, { ...options, insideLink: true });
+  const target = resolveTarget(link.target, options.appUrl);
   const shown = label.length > 0 ? label : escapeTelegramHtml(link.target);
-  if (!options.insideLink && SAFE_LINK.test(link.target)) {
-    return { html: `<a href="${escapeAttribute(link.target)}">${shown}</a>`, next: link.end };
+  if (!options.insideLink && SAFE_LINK.test(target)) {
+    return { html: `<a href="${escapeAttribute(target)}">${shown}</a>`, next: link.end };
   }
   if (options.insideLink || link.target.length === 0) return { html: shown, next: link.end };
   // An address Telegram would not open, or one that could pretend to be
@@ -230,8 +245,8 @@ function renderInline(text: string, options: InlineOptions): string {
 }
 
 /** One line of Markdown text, without its block marker, as Telegram HTML. */
-export function inlineMarkdownToTelegramHtml(text: string): string {
-  return renderInline(text, { insideLink: false });
+export function inlineMarkdownToTelegramHtml(text: string, appUrl: string): string {
+  return renderInline(text, { insideLink: false, appUrl });
 }
 
 const FENCE = /^ {0,3}(`{3,}|~{3,})\s*([^\s`]*)[^`]*$/;
@@ -261,12 +276,12 @@ function indentOf(spaces: string): string {
   return '  '.repeat(level);
 }
 
-function listItem(content: string): string {
+function listItem(content: string, appUrl: string): string {
   const task = /^\[([ xX])\]\s+(.*)$/.exec(content);
   if (task !== null) {
-    return `${task[1] === ' ' ? '☐' : '☑'} ${inlineMarkdownToTelegramHtml(task[2] ?? '')}`;
+    return `${task[1] === ' ' ? '☐' : '☑'} ${inlineMarkdownToTelegramHtml(task[2] ?? '', appUrl)}`;
   }
-  return inlineMarkdownToTelegramHtml(content);
+  return inlineMarkdownToTelegramHtml(content, appUrl);
 }
 
 /** A fenced code block from `index`, unclosed ones to the end. */
@@ -295,52 +310,56 @@ function readFence(lines: readonly string[], index: number): { html: string; nex
 }
 
 /** Consecutive quoted lines from `index`, as one block quote. */
-function readQuote(lines: readonly string[], index: number): { html: string; next: number } | null {
+function readQuote(
+  lines: readonly string[],
+  index: number,
+  appUrl: string,
+): { html: string; next: number } | null {
   if (!QUOTE.test(lines[index]!)) return null;
   const quoted: string[] = [];
   let next = index;
   while (next < lines.length) {
     const line = QUOTE.exec(lines[next]!);
     if (line === null) break;
-    quoted.push(inlineMarkdownToTelegramHtml(line[1] ?? ''));
+    quoted.push(inlineMarkdownToTelegramHtml(line[1] ?? '', appUrl));
     next += 1;
   }
   return { html: `<blockquote>${quoted.join('\n')}</blockquote>`, next };
 }
 
 /** One line that is not part of a block: a heading, a rule, a list item or text. Null drops it. */
-function renderLine(line: string): string | null {
+function renderLine(line: string, appUrl: string): string | null {
   const heading = HEADING.exec(line);
-  if (heading !== null) return `<b>${inlineMarkdownToTelegramHtml(heading[2] ?? '')}</b>`;
+  if (heading !== null) return `<b>${inlineMarkdownToTelegramHtml(heading[2] ?? '', appUrl)}</b>`;
   if (isRule(line)) return '———';
   const bullet = BULLET.exec(line);
-  if (bullet !== null) return `${indentOf(bullet[1] ?? '')}• ${listItem(bullet[2] ?? '')}`;
+  if (bullet !== null) return `${indentOf(bullet[1] ?? '')}• ${listItem(bullet[2] ?? '', appUrl)}`;
   const numbered = NUMBERED.exec(line);
   if (numbered !== null) {
-    return `${indentOf(numbered[1] ?? '')}${numbered[2]}. ${listItem(numbered[3] ?? '')}`;
+    return `${indentOf(numbered[1] ?? '')}${numbered[2]}. ${listItem(numbered[3] ?? '', appUrl)}`;
   }
   if (isTableRule(line)) return null;
-  return inlineMarkdownToTelegramHtml(line.trimEnd());
+  return inlineMarkdownToTelegramHtml(line.trimEnd(), appUrl);
 }
 
 /**
  * A whole answer as Telegram HTML. Never throws, and never returns markup
  * Telegram's parser would refuse: unclosed code fences run to the end, an
  * emphasis without its partner stays a character, unsafe link targets are
- * text.
+ * text. A path of the application is linked at `appUrl`.
  */
-export function markdownToTelegramHtml(markdown: string): string {
+export function markdownToTelegramHtml(markdown: string, appUrl: string): string {
   const lines = markdown.replace(/\r\n?/g, '\n').split('\n');
   const out: string[] = [];
   let index = 0;
   while (index < lines.length) {
-    const block = readFence(lines, index) ?? readQuote(lines, index);
+    const block = readFence(lines, index) ?? readQuote(lines, index, appUrl);
     if (block !== null) {
       out.push(block.html);
       index = block.next;
       continue;
     }
-    const rendered = renderLine(lines[index]!);
+    const rendered = renderLine(lines[index]!, appUrl);
     if (rendered !== null) out.push(rendered);
     index += 1;
   }

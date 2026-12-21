@@ -106,6 +106,8 @@ host-alert.mjs` runs as the script's own user, reads `DATABASE_URL` inside
 6. **An answer is Telegram HTML built from its Markdown.** `telegram-html.ts`
    writes bold, italic, strikethrough, inline code, code blocks with their
    language, safe links (`http`, `https`, `mailto`, `tg`) and block quotes;
+   a page link, which an answer holds as a path without an origin, is linked
+   at `APP_URL` (issue #443);
    headings become bold lines and list markers characters, and everything
    else is escaped text. A tag is only written together with its partner
    around a part rendered on its own, so the output is well nested by
