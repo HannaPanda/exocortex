@@ -2,11 +2,11 @@
   "$comment": "Dated exceptions for the dependency audit gate (scripts/check-dependency-audit.mjs, issue #219). One entry per advisory and package: why it cannot be fixed now, when it was added, and when somebody has to look again (at most 90 days later). The reason names what blocks the fix, never how the advisory could be reached here; that belongs in a private advisory (docs/security.md, \"Dependency advisories\").",
   "exceptions": [
     {
-      "advisory": "GHSA-7589-6fvf-x4pw",
-      "package": "effect",
-      "added": "2026-12-12",
-      "expires": "2027-02-12",
-      "reason": "@prisma/config pins effect 3.20.0 exactly, in the newest Prisma 7 release (7.10.1). No fixed version can be taken until Prisma releases one; an override would run the Prisma CLI on a version it was never tested with."
+      "advisory": "GHSA-f763-mv98-7rv9",
+      "package": "mysql2",
+      "added": "2026-12-21",
+      "expires": "2027-02-21",
+      "reason": "The Prisma CLI pins mysql2 3.24.4 exactly, in the newest Prisma 7 release (7.10.1). No fixed version can be taken until Prisma releases one; an override would run the Prisma CLI on a version it was never tested with."
     }
   ]
 }
