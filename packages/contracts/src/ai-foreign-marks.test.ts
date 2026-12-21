@@ -100,8 +100,11 @@ describe('mutationWaysOut', () => {
     for (const tool of ['exo_page_write', 'exo_page_patch', 'exo_page_create']) {
       expect(presentable(tool, [fromWebCall])).not.toContain('approve_call');
     }
-    // A work item's run has nobody chatting to ask.
-    expect(presentable('mcp_crm__add_contact', [fromWorkItem], false)).toEqual(['do_it_yourself']);
+    // A work item's run lays it before the requester when the loop froze it (issue #441).
+    expect(presentable('mcp_crm__add_contact', [fromWorkItem], false)).toEqual([
+      'approve_call',
+      'do_it_yourself',
+    ]);
   });
 });
 

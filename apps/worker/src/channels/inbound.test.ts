@@ -104,6 +104,8 @@ function world(
     voice?: ChannelVoice;
     /** What the API answers about a pressed approval button (ADR-137); an Error fails the call. */
     approval?: ChannelApprovalAnswerResponse | Error;
+    /** The answered item as the notice reads it, beyond its title and options (issue #441). */
+    attention?: { subject?: unknown; resolution?: unknown; settledById?: string | null };
   } = {},
 ) {
   let clock = new Date();
@@ -141,11 +143,11 @@ function world(
   }[] = [];
   let openRun = options.openRun ?? false;
   let locked = false;
-  const approvalCalls: { userId: string; path: string }[] = [];
+  const approvalCalls: { userId: string; path: string; timeoutMs?: number }[] = [];
   const approvalClientFor = (userId: string): ExocortexApiClient =>
     ({
-      request: vi.fn(async ({ path }: { path: string }) => {
-        approvalCalls.push({ userId, path });
+      request: vi.fn(async ({ path, timeoutMs }: { path: string; timeoutMs?: number }) => {
+        approvalCalls.push({ userId, path, ...(timeoutMs === undefined ? {} : { timeoutMs }) });
         if (options.approval instanceof Error) throw options.approval;
         return options.approval ?? { outcome: 'invalid', attentionItemId: null, optionId: null };
       }),
@@ -265,13 +267,24 @@ function world(
         async ({
           where,
         }: {
-          where: { id?: string; channel_externalUserId?: { externalUserId: string } };
-        }) =>
-          bindings.find((binding) =>
-            where.id !== undefined
-              ? binding.id === where.id
-              : binding.externalUserId === where.channel_externalUserId?.externalUserId,
-          ) ?? null,
+          where: {
+            id?: string;
+            channel_externalUserId?: { externalUserId: string };
+            userId_channel?: { userId: string };
+          };
+        }) => {
+          const found =
+            bindings.find((binding) =>
+              where.id !== undefined
+                ? binding.id === where.id
+                : where.userId_channel !== undefined
+                  ? binding.userId === where.userId_channel.userId
+                  : binding.externalUserId === where.channel_externalUserId?.externalUserId,
+            ) ?? null;
+          return found === null
+            ? null
+            : { ...found, user: { disabledAt: locked ? new Date() : null } };
+        },
       ),
       deleteMany: vi.fn(async ({ where }: { where: { userId: string } }) => {
         const before = bindings.length;
@@ -313,6 +326,10 @@ function world(
           { id: 'yes', label: 'Ja' },
           { id: 'no', label: 'Nein' },
         ],
+        subject: null,
+        resolution: null,
+        settledById: null,
+        ...options.attention,
       })),
     },
     aiRun: {
@@ -447,6 +464,15 @@ function world(
   }
   const handle = (row: Row) =>
     process({ payload: { correlationId: 'c', kind: 'update', updateRowId: row.id } });
+  const redraw = (row: Row, attentionItemId: string) =>
+    process({
+      payload: {
+        correlationId: 'c',
+        kind: 'approval_notice',
+        updateRowId: row.id,
+        attentionItemId,
+      },
+    });
 
   return {
     prisma,
@@ -467,6 +493,7 @@ function world(
     enqueue,
     receive,
     handle,
+    redraw,
     drain: (bindingId: string) =>
       process({ payload: { correlationId: 'c', kind: 'drain', bindingId } }),
     advance(ms: number) {
@@ -540,6 +567,64 @@ describe('a pressed approval button (ADR-137)', () => {
     expect(edit?.text).toContain('Deine Antwort: Ja');
     // Nothing is posted into the conversation: a press is not a message.
     expect(w.requests).toEqual([]);
+  });
+
+  it('answers "Ausführen" on a refused call at once and draws its outcome in later (issue #441)', async () => {
+    const attention = {
+      subject: { kind: 'call' },
+      resolution: { optionId: 'execute', callOutcome: 'pending' } as Record<string, unknown>,
+      settledById: 'user_0000001',
+    };
+    const w = world({
+      approval: { outcome: 'answered', attentionItemId: 'att_0000001', optionId: 'execute' },
+      attention,
+      conversationExists: true,
+    });
+    w.link();
+    const row = press(w);
+    await w.handle(row);
+    // The API is asked without waiting for the call: no long timeout any more.
+    expect(w.approvalCalls).toEqual([
+      { userId: 'user_0000001', path: `/api/channels/telegram/approvals/${row.id}` },
+    ]);
+    expect(w.telegram.answerCallbackQuery).toHaveBeenCalledWith({
+      callbackQueryId: 'cbq_1',
+      text: 'Freigegeben. Der Aufruf läuft, das Ergebnis erscheint gleich in dieser Nachricht.',
+    });
+    const first = vi.mocked(w.telegram.editMessageText).mock.calls[0]?.[0];
+    expect(first?.text).toContain('Der Aufruf wartet darauf, ausgeführt zu werden.');
+
+    // The next message of the same chat goes through while the call runs.
+    const next = w.receive({ text: 'Und sonst?' });
+    await w.handle(next);
+    expect(next.status).toBe('DONE');
+
+    // The call ends: the worker queues the notice again, and it says what happened.
+    attention.resolution = { optionId: 'execute', callOutcome: 'executed' };
+    await w.redraw(row, 'att_0000001');
+    const last = vi.mocked(w.telegram.editMessageText).mock.calls.at(-1)?.[0];
+    expect(last).toMatchObject({ chatId: '4242', messageId: '55', html: true });
+    expect(last?.text).toContain('Der Aufruf wurde ausgeführt.');
+    // Never the call's answer: a notice names, it carries no content.
+    expect(last?.text).not.toContain('eingetragen');
+  });
+
+  it('draws a notice again only for the person who answered it, in their own chat', async () => {
+    const attention = {
+      subject: { kind: 'call' },
+      resolution: { optionId: 'execute', callOutcome: 'executed' },
+      settledById: 'user_0000002',
+    };
+    const w = world({
+      approval: { outcome: 'answered', attentionItemId: 'att_0000001', optionId: 'execute' },
+      attention,
+    });
+    w.link();
+    const row = press(w);
+    await w.handle(row);
+    const before = vi.mocked(w.telegram.editMessageText).mock.calls.length;
+    await w.redraw(row, 'att_0000001');
+    expect(vi.mocked(w.telegram.editMessageText).mock.calls).toHaveLength(before);
   });
 
   it('says only "no longer valid" for every refusal, and takes the buttons away', async () => {

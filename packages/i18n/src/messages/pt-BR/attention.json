@@ -96,7 +96,8 @@
       "refused": "A chamada não foi executada: uma verificação a recusou durante a execução ({code}).",
       "not_started": "A chamada não foi executada: não chegou a vez dela a tempo.",
       "pending": "A chamada está aguardando para ser executada.",
-      "running": "A chamada ainda estava em execução quando o chat continuou. O resultado aparecerá aqui assim que for concluída."
+      "running": "A chamada está em andamento. Assim que for concluída, o resultado aparecerá aqui e irá para o chat ou para a tarefa.",
+      "lost": "A chamada não deu retorno. Não se sabe se ela teve algum efeito."
     }
   },
   "option": {

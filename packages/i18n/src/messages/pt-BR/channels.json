@@ -49,7 +49,17 @@
       "answeredTitle": "Respondido no Telegram",
       "answeredLine": "Sua resposta: {option}",
       "staleTitle": "Não aprovado",
-      "staleLine": "Uma página afetada mudou desde que a solicitação foi feita. Nada foi aprovado."
+      "staleLine": "Uma página afetada mudou desde que a solicitação foi feita. Nada foi aprovado.",
+      "callStarted": "Aprovado. A chamada está em execução, o resultado vai aparecer nesta mensagem em breve.",
+      "callOutcome": {
+        "pending": "A chamada está aguardando para ser executada.",
+        "running": "A chamada está em execução.",
+        "executed": "A chamada foi executada.",
+        "failed": "A chamada foi executada, a ferramenta informa um erro ({code}).",
+        "refused": "A chamada não foi executada: uma verificação a recusou ({code}).",
+        "not_started": "A chamada não foi executada: não chegou a sua vez a tempo.",
+        "lost": "A chamada não deu retorno. Não se sabe se teve algum efeito."
+      }
     },
     "file": {
       "skipped": "{count, plural, one {Não incluí um arquivo.} many {Não incluí # arquivos.} other {Não incluí # arquivos.}}",

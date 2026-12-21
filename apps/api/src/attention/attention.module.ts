@@ -7,6 +7,8 @@ import { WorkItemsModule } from '../work-items/work-items.module';
 import { AttentionController } from './attention.controller';
 import { AttentionService } from './attention.service';
 import { AttentionCarryOnService } from './attention-carry-on.service';
+import { CallApprovalRequestsController } from './call-approval-requests.controller';
+import { CallApprovalRequestsService } from './call-approval-requests.service';
 import { CallApprovalsService } from './call-approvals.service';
 import { ChatQuestionAnswersService } from './chat-question-answers.service';
 
@@ -19,10 +21,11 @@ import { ChatQuestionAnswersService } from './chat-question-answers.service';
  */
 @Module({
   imports: [AiModule, RealtimeModule, WorkItemsModule],
-  controllers: [AttentionController],
+  controllers: [AttentionController, CallApprovalRequestsController],
   providers: [
     AttentionService,
     AttentionCarryOnService,
+    CallApprovalRequestsService,
     CallApprovalsService,
     ChatQuestionAnswersService,
   ],

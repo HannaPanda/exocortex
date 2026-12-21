@@ -2238,13 +2238,14 @@
   },
   "gesperrten-aufruf-freigeben": {
     "title": "Zatwierdzanie zablokowanego wywołania AI",
-    "summary": "Jeśli AI przeczytała w czacie obce treści, blokuje potem narzędzia zapisujące. Może przedłożyć ci do zatwierdzenia takie zablokowane wywołanie, na przykład wpis na zewnętrznym serwerze MCP. Widzisz narzędzie oraz wartości i decydujesz, wybierając „Wykonaj” lub „Nie wykonuj”.",
+    "summary": "Jeśli AI przeczytała obce treści na czacie lub w zadaniu, blokuje potem narzędzia zapisujące. Takie zablokowane wywołanie, na przykład wpis na zewnętrznym serwerze MCP, może przedłożyć ci do zatwierdzenia. Widzisz narzędzie oraz wartości i decydujesz za pomocą „Wykonaj” lub „Nie wykonuj”.",
     "details": {
       "p1": "Karta pojawia się w czacie oraz w sekcji „Czeka na ciebie”. Pokazuje narzędzie (w przypadku narzędzia zewnętrznego także serwer) oraz każdą wartość jako tekst. Długie wartości możesz rozwinąć. Wskazówka przypomina o tym, że wartości te powstały po przeczytaniu obcych treści.",
-      "p2": "Po kliknięciu „Wykonaj” dokładnie to wywołanie zostanie uruchomione jeden raz, z dokładnie tymi wartościami i w twoim imieniu. Wszystkie pozostałe kontrole nadal obowiązują – twoja decyzja znosi jedynie blokadę po obcej treści. Wynik trafia do czatu jako kolejna wiadomość. „Nie wykonuj” niczego nie uruchamia i informuje o tym AI.",
-      "p3": "Możesz zdecydować w przeglądarce lub za pomocą przycisku zatwierdzenia w Telegramie, jeśli ta opcja jest włączona. Wiadomość w Telegramie pokazuje wtedy każdą wartość; jeśli wartości się nie mieszczą, decydujesz w przeglądarce. W aplikacji nie jest to jeszcze możliwe, ponieważ nie wyświetla ona wartości. Wpisane na czacie „Tak” niczego nie wykonuje. Zatwierdzenie jest ważne przez jeden dzień. Zmiany na stronie są nadal proponowane w formie porównania."
+      "p2": "Po kliknięciu „Wykonaj” dokładnie to wywołanie uruchamia się jeden raz, z dokładnie tymi wartościami i w twoim imieniu. Wszystkie inne kontrole nadal obowiązują – twoja decyzja znosi jedynie blokadę po obcej treści. Gdy tylko wywołanie się zakończy, wynik trafi na czat jako kolejna wiadomość. Jeśli potrwa to dłużej niż dwie minuty, wynik i tak dotrze, z informacją, że nadszedł z opóźnieniem. „Nie wykonuj” niczego nie uruchamia i informuje o tym AI.",
+      "p3": "Decyzję możesz podjąć w przeglądarce lub za pomocą przycisku zatwierdzenia w Telegramie, jeśli ta opcja jest włączona. Wiadomość w Telegramie pokazuje wtedy każdą wartość; jeśli wartości się nie mieszczą, decyzję podejmujesz w przeglądarce. Po naciśnięciu przycisku Telegram odpowiada natychmiast, a gdy wywołanie się zakończy, wynik pojawia się w tej samej wiadomości. Inne wiadomości do bota w tym czasie nie czekają. W aplikacji nie jest to jeszcze możliwe, ponieważ nie wyświetla ona wartości. Wpisanie „Tak” na czacie niczego nie uruchamia. Prośba o zatwierdzenie jest ważna przez jeden dzień. Zmiany na stronach nadal działają jako propozycja z porównaniem.",
+      "p4": "W przypadku zadania prośba o zatwierdzenie trafia do osoby, która je zleciła – i tylko wtedy, gdy AI pracuje również dla tej osoby. Zadanie czeka wtedy na ciebie. Po twojej decyzji i zakończeniu wywołania zadanie jest kontynuowane z otrzymanym wynikiem. Podczas przebiegów testowych (evals) AI niczego nie przedkłada."
     },
-    "where": "W czacie pod odpowiedzią AI oraz w sekcji „Czeka na ciebie”."
+    "where": "Na czacie pod odpowiedzią AI, przy zadaniu oraz w sekcji „Czeka na ciebie”."
   },
   "fremdinhalte-als-sicher-markieren": {
     "title": "Znajdowanie i oznaczanie treści zewnętrznych jako bezpieczne",

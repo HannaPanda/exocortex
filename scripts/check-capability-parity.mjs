@@ -326,7 +326,7 @@ const SURFACE_EXEMPT = [
   {
     tool: 'exo_chat_call_approval',
     reason:
-      "Lays a call the foreign-text lock refused in a run of the built-in AI before the person in its chat (issue #427, ADR-141), by the call's number: the loop froze the tool and the values at the refusal and answers the tool itself, reaching no route. An external session has no run of ours, no refused call to point at and no chat to wait in; it asks a person through `exo_attention_request`, and its own client asks before a write anyway.",
+      "Lays a call the foreign-text lock refused in a run of the built-in AI before the person in its chat (issue #427, ADR-141), or on a work item before its requester (issue #441), by the call's number: the loop froze the tool and the values at the refusal and answers the tool itself, reaching no route an agent could (a work item's goes to the worker-only `call-approval` route). An external session has no run of ours, no refused call to point at and no chat to wait in; it asks a person through `exo_attention_request`, and its own client asks before a write anyway.",
   },
   {
     tool: 'exo_chat_checklist',

@@ -125,6 +125,9 @@ export class ChannelApprovalsService {
         via: 'approval_button',
         request: { optionId: button.optionId },
         correlationId: input.correlationId,
+        // An approved call is not waited for (issue #441): the press is
+        // answered at once, and this notice is drawn again when it ends.
+        channelUpdateRowId: input.updateRowId,
       });
       status = answered.attentionItem.status;
       reason = answered.attentionItem.resolution?.reason;

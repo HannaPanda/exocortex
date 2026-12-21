@@ -52,12 +52,25 @@ export interface ChatCallDecision {
   /** Null when the person chose not to run it. */
   outcome: CallApprovalOutcome | null;
   code: string | null;
+  /** True when the call ended after the wait (issue #441); the line says so. */
+  late: boolean;
 }
 
 export type ChatCarryOn = ChatQuestionAnswer | ChatProposalDecision | ChatCallDecision;
 
-/** What became of a call, as the system line says it. German like every line the chat writes. */
-function callWords(decision: ChatCallDecision): string {
+/**
+ * What became of a call, as the system line says it. German like every line
+ * the chat writes; the resume message of a work item says it the same way
+ * (issue #441).
+ */
+export function callWords(decision: ChatCallDecision): string {
+  const words = outcomeWords(decision);
+  return decision.late
+    ? `${words}; das Ergebnis kam erst nach der Wartezeit von zwei Minuten`
+    : words;
+}
+
+function outcomeWords(decision: ChatCallDecision): string {
   const code = decision.code === null ? '' : ` (Code ${decision.code})`;
   switch (decision.outcome) {
     case null:
@@ -70,12 +83,15 @@ function callWords(decision: ChatCallDecision): string {
       return `nicht ausgeführt, eine Prüfung hat ihn beim Ausführen abgelehnt${code}`;
     case 'not_started':
       return 'nicht ausgeführt, er kam nicht rechtzeitig an die Reihe';
+    case 'lost':
+      return (
+        'freigegeben, hat sich aber nicht zurückgemeldet; ob er etwas bewirkt hat, ist nicht ' +
+        'bekannt. Lege ihn nicht noch einmal vor, ohne die Person zu fragen'
+      );
     case 'pending':
     case 'running':
-      return (
-        'freigegeben, lief aber noch, als der Chat weiterging; ob er etwas bewirkt hat, steht ' +
-        'danach nur auf der Freigabe-Karte. Lege ihn nicht noch einmal vor'
-      );
+      // Not posted while it runs (issue #441); said only if it ever is.
+      return 'freigegeben und läuft noch. Lege ihn nicht noch einmal vor';
   }
 }
 

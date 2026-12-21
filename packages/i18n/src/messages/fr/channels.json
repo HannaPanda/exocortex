@@ -49,7 +49,17 @@
       "answeredTitle": "Répondu dans Telegram",
       "answeredLine": "Ta réponse : {option}",
       "staleTitle": "Non approuvé",
-      "staleLine": "Une page concernée a été modifiée depuis la demande. Rien n’a été approuvé."
+      "staleLine": "Une page concernée a été modifiée depuis la demande. Rien n’a été approuvé.",
+      "callStarted": "Approuvé. L’appel est en cours, le résultat va s’afficher dans ce message.",
+      "callOutcome": {
+        "pending": "L’appel est en attente d’exécution.",
+        "running": "L’appel est en cours.",
+        "executed": "L’appel a été exécuté.",
+        "failed": "L’appel a été exécuté, l’outil signale une erreur ({code}).",
+        "refused": "L’appel n’a pas été exécuté : une vérification l’a refusé ({code}).",
+        "not_started": "L’appel n’a pas été exécuté : son tour n’est pas venu à temps.",
+        "lost": "L’appel n’a donné aucun retour. Impossible de savoir s’il a eu un effet."
+      }
     },
     "file": {
       "skipped": "{count, plural, one {Je n’ai pas pris en compte un fichier.} many {Je n’ai pas pris en compte # fichiers.} other {Je n’ai pas pris en compte # fichiers.}}",

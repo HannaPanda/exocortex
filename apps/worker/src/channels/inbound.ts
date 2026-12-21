@@ -1,7 +1,7 @@
 import { type ChannelInboundJob } from '@exocortex/contracts';
 import { type ChannelBinding, recordChannelEvent } from '@exocortex/database';
 
-import { handleApprovalPress, refusePress } from './inbound-approval';
+import { handleApprovalPress, redrawApprovalNotice, refusePress } from './inbound-approval';
 import {
   answerStranger,
   cancelRun,
@@ -208,6 +208,13 @@ export function createChannelInboundProcessor(dependencies: ChannelInboundDepend
     };
     if (payload.kind === 'update') {
       await handleUpdate(context, payload.updateRowId);
+      return;
+    }
+    if (payload.kind === 'approval_notice') {
+      await redrawApprovalNotice(context, {
+        updateRowId: payload.updateRowId,
+        attentionItemId: payload.attentionItemId,
+      });
       return;
     }
     if (payload.kind === 'typing') {

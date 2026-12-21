@@ -1,14 +1,25 @@
 import { Inject, Injectable } from '@nestjs/common';
 
-import { attentionResolutionSchema, firstForeignOrigin } from '@exocortex/contracts';
+import {
+  attentionResolutionSchema,
+  callApprovalEnded,
+  firstForeignOrigin,
+} from '@exocortex/contracts';
 import { type Prisma, type PrismaClient } from '@exocortex/database';
 
 import { ConversationsService } from '../ai/conversations.service';
+import { parseSubject } from '../attention/attention-subject';
+import { withCarryOnLock } from '../attention/carry-on-lock';
 import { AppError } from '../common/app-error';
 import { PRISMA } from '../platform/platform.module';
 
 import { type WorkItemActor } from './work-item-actor';
-import { ANSWERED_ITEM_SELECT, type AnsweredItem, toResumeAnswers } from './work-item-answers';
+import {
+  ANSWERED_ITEM_SELECT,
+  type AnsweredItem,
+  approvedCallResult,
+  toResumeAnswers,
+} from './work-item-answers';
 import { writeEvents } from './work-item-events';
 import { buildResumePrompt } from './work-item-resume-prompt';
 import { WorkItemsService } from './work-items.service';
@@ -30,6 +41,11 @@ import { WorkItemsService } from './work-items.service';
  * the queue for somebody to start; an answer is never lost to a failed resume.
  * A conversation that is gone no longer ends there: the answer starts a new
  * run from the newest working state instead (issue #142, ADR-069).
+ *
+ * An approved call the run laid before the requester (issue #441, ADR-141)
+ * holds the resume until it has ended: the end of the call carries the work
+ * on, with its outcome and answer, whoever notices it first. One resume at a
+ * time per work item, so the answer, the bus and the sweep never post twice.
  */
 
 /** Why no resume happened, as the code the history and the item carry. */
@@ -70,8 +86,21 @@ export class WorkItemResumeService {
     if (!answered.blocking && !answered.system) return;
     // A failed run's retry starts a run of its own, in a conversation of its own.
     if (answered.kind === 'RUN_FAILED') return;
+    const workItemId = answered.workItemId;
+    await withCarryOnLock(this.prisma, `work-item:${workItemId}`, () =>
+      this.resumeIfDone({ ...input, workItemId, run }),
+    );
+  }
 
-    const work = await this.workItems.loadRow(answered.workItemId);
+  private async resumeIfDone(input: {
+    attentionItemId: string;
+    workItemId: string;
+    run: { id: string; conversationId: string | null; createdById: string };
+    actor: WorkItemActor;
+    correlationId: string;
+  }): Promise<void> {
+    const { run } = input;
+    const work = await this.workItems.loadRow(input.workItemId);
     if (work.closedAt !== null || work.assigneeKind !== 'ASSISTANT') return;
     // Still waiting on another answer, or in review: the last answer resumes.
     if (work.status !== 'QUEUED' && work.status !== 'WORKING') return;
@@ -94,6 +123,8 @@ export class WorkItemResumeService {
       })
     ).filter((item) => (item.blocking || item.system) && !this.alreadyReported(item));
     if (paused.length === 0) return;
+    // An approved call still on its way: its end resumes the work (issue #441).
+    if (paused.some((item) => this.callOnItsWay(item))) return;
 
     let refusal: ResumeRefusal | null = null;
     let resumedRunId: string | null = null;
@@ -143,6 +174,13 @@ export class WorkItemResumeService {
     return parsed.success && parsed.data.resumedRunId !== undefined;
   }
 
+  private callOnItsWay(item: PausedItem): boolean {
+    if (item.status !== 'RESOLVED' || parseSubject(item.subject)?.kind !== 'call') return false;
+    const parsed = attentionResolutionSchema.safeParse(item.resolution);
+    if (!parsed.success || parsed.data.optionId !== 'execute') return false;
+    return !callApprovalEnded(parsed.data.callOutcome);
+  }
+
   /** Posts the answers into the paused conversation; returns the new run's id. */
   private async post(input: {
     work: Awaited<ReturnType<WorkItemsService['loadRow']>>;
@@ -176,8 +214,14 @@ export class WorkItemResumeService {
           workState,
         }),
       },
-      // The working state is the paused run's own words (issue #397).
-      untrustedOrigin: firstForeignOrigin(detail.workItem.foreignOrigins),
+      // The working state is the paused run's own words (issue #397), and an
+      // approved call's answer is as foreign as when the tool returned it (#441).
+      untrustedOrigin:
+        firstForeignOrigin(detail.workItem.foreignOrigins) ??
+        input.paused
+          .map((item) => approvedCallResult(item.resolution)?.untrustedOrigin ?? null)
+          .find((origin) => origin !== null) ??
+        null,
     });
     if (posted.run === null) throw AppError.internal('Resuming produced no run');
     return posted.run.id;

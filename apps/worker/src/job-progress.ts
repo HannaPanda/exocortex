@@ -84,7 +84,7 @@ export interface JobProgressEvent {
     // not in a browser here, and its outcome is on its row (issue #211).
     | typeof QUEUE_NAMES.channelInbound
     | typeof QUEUE_NAMES.channelDelivery
-    // Nor does an approved call: the answer that approved it waits for it (issue #427).
+    // Nor does an approved call: its end is announced on the bus as `call_ended` (issue #441).
     | typeof QUEUE_NAMES.approvedCall
   >;
   workspaceId: string;

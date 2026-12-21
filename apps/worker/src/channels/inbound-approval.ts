@@ -1,5 +1,7 @@
 import {
-  CALL_APPROVAL_WAIT_MS,
+  attentionResolutionSchema,
+  callApprovalEnded,
+  type CallApprovalOutcome,
   type ChannelApprovalAnswerResponse,
   channelApprovalAnswerResponseSchema,
 } from '@exocortex/contracts';
@@ -19,6 +21,13 @@ import { channelTranslator, localeOf } from './replies';
  * account, the switch and the expiry, and answers the item as the person
  * through the browser's own service. A press that answers nothing is told
  * "no longer valid", the same sentence for every reason, and its buttons go.
+ *
+ * "Ausführen" on a refused call (ADR-141) does not wait for the call (issue
+ * #441): the API answers as soon as the decision is recorded, the press is
+ * answered at once ("läuft"), and the notice is drawn again from the item when
+ * the call ends (`approval_notice` on this queue, queued by the worker that ran
+ * it). Each drawing reads the item as it is then, and this queue runs one job
+ * after another, so the last edit says the newest state.
  */
 
 /** What became of a press, for the chat. `failed`: the API could not be asked. */
@@ -95,10 +104,6 @@ async function redeem(
       path: `/api/channels/telegram/approvals/${encodeURIComponent(row.id)}`,
       body: {},
       responseSchema: channelApprovalAnswerResponseSchema,
-      // A press on "Ausführen" waits for the approved call it runs (issue
-      // #427), up to `CALL_APPROVAL_WAIT_MS`; giving up before the API does
-      // would tell the person it failed after it ran.
-      timeoutMs: CALL_APPROVAL_WAIT_MS + 20_000,
     });
   } catch (error) {
     context.dependencies.logger.warn('Redeeming a Telegram approval button failed', {
@@ -108,45 +113,132 @@ async function redeem(
   }
 }
 
-/** The notice as it reads once answered: what was chosen, and no buttons. */
-async function answeredNotice(
+/** As much of an answered item as its notice says, read now. */
+interface AnsweredItem {
+  title: string;
+  optionLabel: string | null;
+  /** What became of an approved call; null for every other item or answer. */
+  callOutcome: CallApprovalOutcome | null;
+  callCode: string | null;
+}
+
+async function answeredItem(
   context: InboundContext,
-  binding: ChannelBinding,
-  answer: ChannelApprovalAnswerResponse,
-): Promise<string | null> {
-  if (answer.attentionItemId === null) return null;
+  attentionItemId: string,
+  optionId: string | null,
+): Promise<AnsweredItem | null> {
   const item = await context.prisma.attentionItem.findUnique({
-    where: { id: answer.attentionItemId },
-    select: { title: true, options: true },
+    where: { id: attentionItemId },
+    select: { title: true, options: true, resolution: true, subject: true },
   });
   if (item === null) return null;
-  const locale = await localeOf(context.prisma, binding.userId);
-  const t = channelTranslator(locale);
   const stored = Array.isArray(item.options) ? (item.options as unknown[]) : [];
   const option = stored
     .map((entry) => entry as { id?: unknown; label?: unknown })
-    .find((entry) => entry.id === answer.optionId);
+    .find((entry) => entry.id === optionId);
+  const resolution = attentionResolutionSchema.safeParse(item.resolution);
+  const subjectKind =
+    item.subject !== null && typeof item.subject === 'object' && !Array.isArray(item.subject)
+      ? (item.subject as { kind?: unknown }).kind
+      : null;
+  const runsCall = subjectKind === 'call' && optionId === 'execute' && resolution.success;
+  return {
+    title: item.title,
+    optionLabel: typeof option?.label === 'string' ? option.label : null,
+    callOutcome: runsCall ? (resolution.data.callOutcome ?? null) : null,
+    callCode: runsCall ? (resolution.data.callCode ?? null) : null,
+  };
+}
+
+/**
+ * The notice as it reads once answered: what was chosen, for an approved
+ * call what became of it, and no buttons. Never the call's answer: a notice
+ * names, it does not carry content (ADR-135).
+ */
+async function answeredNotice(
+  context: InboundContext,
+  input: {
+    userId: string;
+    item: AnsweredItem;
+    optionId: string | null;
+    outcome: 'answered' | 'stale';
+  },
+): Promise<string> {
+  const locale = await localeOf(context.prisma, input.userId);
+  const t = channelTranslator(locale);
   const label = approvalButtonLabel(
-    {
-      id: answer.optionId ?? '',
-      label: typeof option?.label === 'string' ? option.label : null,
-    },
+    { id: input.optionId ?? '', label: input.item.optionLabel },
     locale,
   );
   const base = context.dependencies.appUrl.replace(/\/$/, '');
+  const call = input.item.callOutcome;
   return noticeHtml({
     title:
-      answer.outcome === 'stale'
+      input.outcome === 'stale'
         ? t('telegram.approval.staleTitle')
         : t('telegram.approval.answeredTitle'),
     lines: [
-      item.title.slice(0, 300),
-      answer.outcome === 'stale'
+      input.item.title.slice(0, 300),
+      input.outcome === 'stale'
         ? t('telegram.approval.staleLine')
         : t('telegram.approval.answeredLine', { option: label }),
+      ...(call === null
+        ? []
+        : [t(`telegram.approval.callOutcome.${call}`, { code: input.item.callCode ?? '' })]),
     ],
     open: t('telegram.notice.open', { url: `${base}/wartet` }),
   });
+}
+
+/** Edits the pressed notice; Telegram may refuse to edit an old message, and the buttons go either way. */
+async function drawNotice(context: InboundContext, row: UpdateRow, text: string): Promise<void> {
+  const telegram = context.dependencies.telegram ?? null;
+  if (telegram === null || row.externalMessageId === null) return;
+  const edited = await telegram.editMessageText({
+    chatId: row.externalChatId,
+    messageId: row.externalMessageId,
+    text,
+    html: true,
+  });
+  if (!edited.ok) await dropButtons(context, row);
+}
+
+/**
+ * Draws an answered notice again from the item as it is now (issue #441):
+ * queued when an approved call it was pressed under ends. Only the person's
+ * own pressed notice, in the chat of their link as it stands, about the item
+ * they answered: anything else is left as it is.
+ */
+export async function redrawApprovalNotice(
+  context: InboundContext,
+  input: { updateRowId: string; attentionItemId: string },
+): Promise<void> {
+  const row = await context.prisma.channelInboundUpdate.findUnique({
+    where: { id: input.updateRowId },
+  });
+  if (row?.kind !== 'callback' || row.outcome !== 'approval_answered' || row.userId === null) {
+    return;
+  }
+  const binding = await context.prisma.channelBinding.findUnique({
+    where: { userId_channel: { userId: row.userId, channel: 'TELEGRAM' } },
+    select: { externalChatId: true, user: { select: { disabledAt: true } } },
+  });
+  if (binding === null || binding.user.disabledAt !== null) return;
+  if (binding.externalChatId !== row.externalChatId) return;
+  const settled = await context.prisma.attentionItem.findUnique({
+    where: { id: input.attentionItemId },
+    select: { settledById: true, resolution: true },
+  });
+  if (settled === null || settled.settledById !== row.userId) return;
+  const resolution = attentionResolutionSchema.safeParse(settled.resolution);
+  const optionId = resolution.success ? (resolution.data.optionId ?? null) : null;
+  const item = await answeredItem(context, input.attentionItemId, optionId);
+  if (item === null) return;
+  await drawNotice(
+    context,
+    row,
+    await answeredNotice(context, { userId: row.userId, item, optionId, outcome: 'answered' }),
+  );
 }
 
 /** A press from a linked, unlocked account's own private chat. */
@@ -187,24 +279,34 @@ export async function handleApprovalPress(
     outcome: outcome === 'stale' ? 'approval_stale' : 'approval_answered',
     userId: binding.userId,
   });
+  const item =
+    answer.attentionItemId === null
+      ? null
+      : await answeredItem(context, answer.attentionItemId, answer.optionId);
+  // An approved call still on its way (issue #441): said at once, and the
+  // notice is drawn again with its outcome when it ends.
+  const callOnItsWay = item?.callOutcome != null && !callApprovalEnded(item.callOutcome);
   await answerPress(
     context,
     row,
-    outcome === 'stale' ? t('telegram.approval.stale') : t('telegram.approval.answered'),
+    outcome === 'stale'
+      ? t('telegram.approval.stale')
+      : callOnItsWay
+        ? t('telegram.approval.callStarted')
+        : t('telegram.approval.answered'),
   );
-  const telegram = context.dependencies.telegram ?? null;
-  const text = await answeredNotice(context, binding, answer);
-  if (telegram === null || row.externalMessageId === null) return;
-  if (text === null) {
+  if (item === null) {
     await dropButtons(context, row);
     return;
   }
-  const edited = await telegram.editMessageText({
-    chatId: row.externalChatId,
-    messageId: row.externalMessageId,
-    text,
-    html: true,
-  });
-  // Telegram may refuse to edit an old message; the buttons go either way.
-  if (!edited.ok) await dropButtons(context, row);
+  await drawNotice(
+    context,
+    row,
+    await answeredNotice(context, {
+      userId: binding.userId,
+      item,
+      optionId: answer.optionId,
+      outcome: outcome === 'stale' ? 'stale' : 'answered',
+    }),
+  );
 }

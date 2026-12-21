@@ -29,6 +29,12 @@ export interface ResumeAnswer {
   action: string | null;
   subject: AttentionSubject | null;
   subjectTitles: ReadonlyMap<string, string>;
+  /**
+   * An approved call's run (issue #441): the system line's words for what
+   * became of it, and its answer as the loop handed it over, fenced when
+   * foreign. Null for every other item and for "Nicht ausführen".
+   */
+  call?: { line: string; result: string | null } | null;
 }
 
 export interface ResumePromptInput {
@@ -44,10 +50,20 @@ const SYSTEM_OPTION_WORDS: Record<string, string> = {
   return: 'zurückgegeben',
   answer: 'beantwortet',
   unblock: 'Hindernis beseitigt',
+  // An approval of a refused call (issue #441), worded by the reader's catalogue on the card.
+  execute: 'Ausführen',
+  skip: 'Nicht ausführen',
 };
 
 export function answerLines(answer: ResumeAnswer): string[] {
   const lines = [`Rückfrage „${answer.title}“ (${answer.kind}, id: ${answer.attentionItemId})`];
+  if (answer.status === 'obsolete' && answer.obsoleteReason === 'expired') {
+    lines.push(
+      'Nicht freigegeben: die Freigabe ist abgelaufen, bevor jemand entschieden hat. Der Aufruf ' +
+        'lief nicht. Lege ihn neu vor, wenn er dann noch nötig ist.',
+    );
+    return lines;
+  }
   if (answer.status === 'obsolete' && answer.obsoleteReason === 'subject_changed') {
     lines.push(
       'Nicht freigegeben: eine der Seiten, an die die Freigabe gebunden war, hat sich seit ' +
@@ -62,6 +78,13 @@ export function answerLines(answer: ResumeAnswer): string[] {
   }
   if (answer.note !== null) lines.push(`Antwort: ${answer.note}`);
   if (answer.answeredBy !== null) lines.push(`Beantwortet von ${answer.answeredBy}.`);
+  if (answer.call != null) {
+    // The person decided on the frozen call itself (issue #441): it ran, or
+    // not, before this message was written. Nothing is left to do for it.
+    lines.push(answer.call.line);
+    if (answer.call.result !== null) lines.push(answer.call.result);
+    return lines;
+  }
   if (answer.kind === 'approval' && answer.action !== null) {
     lines.push(`Die Antwort gilt genau für diese Aktion: ${answer.action}`);
   }

@@ -4,6 +4,7 @@ export * from './ai-model-routes';
 export * from './app-devices';
 export * from './attachment-search-passages';
 export * from './attention';
+export * from './call-approvals';
 export * from './channels';
 export * from './choice-value-repair';
 export * from './chunking';

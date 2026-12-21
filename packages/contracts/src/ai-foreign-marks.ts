@@ -183,9 +183,10 @@ export function addForeignMark(
  * - `new_conversation`: every mark comes from the history of a person's own
  *   chat, so a new conversation starts without it.
  * - `approve_call`: the run may lay exactly this call before the person
- *   (issue #427, ADR-141): a person's own chat, a tool no proposal can
- *   carry, arguments the loop could freeze. Their "Ausführen" on the card
- *   runs it once, as frozen; a typed "yes" is still nothing.
+ *   (issue #427, ADR-141): a person's own chat, or a work item whose
+ *   requester the run acts for (issue #441), a tool no proposal can carry,
+ *   arguments the loop could freeze. Their "Ausführen" on the card runs it
+ *   once, as frozen; a typed "yes" is still nothing.
  * - `new_conversation`: every mark comes from the history of a person's own
  *   chat, so a new conversation starts without it.
  * - `do_it_yourself`: the person makes the change. Always there.
@@ -222,8 +223,9 @@ export function mutationWaysOut(input: {
   marks: readonly ForeignMark[];
   /**
    * Whether the loop froze this call so the run can lay it before the person
-   * (issue #427): a person's own chat, outside an eval replay, with arguments
-   * that parse. Absent counts as no.
+   * (issue #427): a person's own chat or a work item its requester's run
+   * works on (issue #441), outside an eval replay, with arguments that parse.
+   * Absent counts as no.
    */
   callPresentable?: boolean;
 }): MutationWayOut[] {
@@ -232,7 +234,7 @@ export function mutationWaysOut(input: {
   if (input.proposalsReachable && proposable) ways.push('propose');
   // A page write the proposing mode knows keeps the proposal, which shows the
   // diff; an approval of a call shows only its values.
-  if (input.chat && input.callPresentable === true && !proposable) ways.push('approve_call');
+  if (input.callPresentable === true && !proposable) ways.push('approve_call');
   const fromHistoryOnly =
     input.marks.length > 0 &&
     input.marks.every((mark) => foreignMarkScope(mark) === 'conversation');

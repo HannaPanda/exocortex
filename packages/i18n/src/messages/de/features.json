@@ -2238,13 +2238,14 @@
   },
   "gesperrten-aufruf-freigeben": {
     "title": "Gesperrten Aufruf der KI freigeben",
-    "summary": "Hat die KI in einem Chat fremde Inhalte gelesen, sperrt sie danach schreibende Werkzeuge. Einen solchen gesperrten Aufruf, etwa einen Eintrag auf einem externen MCP-Server, kann sie dir zur Freigabe vorlegen. Du siehst Werkzeug und Werte und entscheidest mit „Ausführen“ oder „Nicht ausführen“.",
+    "summary": "Hat die KI in einem Chat oder bei einem Auftrag fremde Inhalte gelesen, sperrt sie danach schreibende Werkzeuge. Einen solchen gesperrten Aufruf, etwa einen Eintrag auf einem externen MCP-Server, kann sie dir zur Freigabe vorlegen. Du siehst Werkzeug und Werte und entscheidest mit „Ausführen“ oder „Nicht ausführen“.",
     "details": {
       "p1": "Die Karte erscheint im Chat und unter „Wartet auf dich“. Sie zeigt das Werkzeug, bei einem externen Werkzeug auch den Server, und jeden Wert als Text. Lange Werte klappst du auf. Ein Hinweis erinnert daran, dass die Werte nach dem Lesen fremder Inhalte entstanden sind.",
-      "p2": "Nach „Ausführen“ läuft genau dieser Aufruf einmal, mit genau diesen Werten und in deinem Namen. Alle anderen Prüfungen gelten dabei weiter, nur die Sperre nach Fremdinhalt hebt deine Entscheidung auf. Das Ergebnis geht als nächste Nachricht in den Chat. „Nicht ausführen“ führt nichts aus und sagt das der KI.",
-      "p3": "Entscheiden kannst du im Browser oder mit einem Freigabe-Knopf in Telegram, wenn du ihn eingeschaltet hast. Die Telegram-Nachricht zeigt dann jeden Wert; passen die Werte nicht ganz hinein, entscheidest du im Browser. In der App geht es noch nicht, weil sie die Werte nicht zeigt. Ein getipptes „Ja“ im Chat führt nichts aus. Eine Freigabe gilt einen Tag. Seiten-Änderungen laufen weiter als Vorschlag mit Vergleich."
+      "p2": "Nach „Ausführen“ läuft genau dieser Aufruf einmal, mit genau diesen Werten und in deinem Namen. Alle anderen Prüfungen gelten dabei weiter, nur die Sperre nach Fremdinhalt hebt deine Entscheidung auf. Sobald der Aufruf fertig ist, geht das Ergebnis als nächste Nachricht in den Chat. Dauert er länger als zwei Minuten, kommt das Ergebnis trotzdem an, mit dem Hinweis, dass es spät kam. „Nicht ausführen“ führt nichts aus und sagt das der KI.",
+      "p3": "Entscheiden kannst du im Browser oder mit einem Freigabe-Knopf in Telegram, wenn du ihn eingeschaltet hast. Die Telegram-Nachricht zeigt dann jeden Wert; passen die Werte nicht ganz hinein, entscheidest du im Browser. Nach dem Knopfdruck antwortet Telegram sofort, und sobald der Aufruf fertig ist, steht das Ergebnis in derselben Nachricht. Andere Nachrichten an den Bot warten in der Zeit nicht. In der App geht es noch nicht, weil sie die Werte nicht zeigt. Ein getipptes „Ja“ im Chat führt nichts aus. Eine Freigabe gilt einen Tag. Seiten-Änderungen laufen weiter als Vorschlag mit Vergleich.",
+      "p4": "Bei einem Auftrag geht die Freigabe an die Person, die den Auftrag gestellt hat, und nur, wenn die KI auch für diese Person arbeitet. Der Auftrag wartet dann auf dich. Nach deiner Entscheidung und dem Ende des Aufrufs läuft der Auftrag mit dem Ergebnis weiter. Bei Testläufen (Evals) legt die KI nichts vor."
     },
-    "where": "Im Chat unter der Antwort der KI und unter „Wartet auf dich“."
+    "where": "Im Chat unter der Antwort der KI, beim Auftrag und unter „Wartet auf dich“."
   },
   "fremdinhalte-als-sicher-markieren": {
     "title": "Fremdinhalte finden und als sicher markieren",

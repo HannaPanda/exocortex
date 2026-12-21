@@ -313,6 +313,56 @@ describe('laying a refused call before the person', () => {
     // Counted and raised under the run's own lock.
     expect(locks).toEqual(['call-approvals:run-1', 'call-approvals:run-1']);
   });
+  it('lays a work item’s call before the requester through the API, as frozen (issue #441)', async () => {
+    const { source } = fakeSource();
+    const { prisma, raised } = fakePrisma();
+    const sent: { request: Record<string, unknown>; correlationId: string }[] = [];
+    let answer: 'raised' | 'open_elsewhere' | 'unavailable' = 'raised';
+    const { runner } = runnerWith({
+      chatRun: false,
+      callApprovals: createCallApprovals({
+        prisma,
+        bus: null,
+        run: { id: 'run-1', workspaceId: 'ws-1', createdById: 'user-1', conversationId: 'conv-1' },
+        externalTools: source,
+        logger,
+        workItemRaiser: (request, correlationId) => {
+          sent.push({ request: request as unknown as Record<string, unknown>, correlationId });
+          return Promise.resolve({ outcome: answer, attentionItemId: 'att-1' });
+        },
+      }),
+    });
+    await runner.run(call('mcp_health__get_weight'));
+    const refused = await runner.run(call('mcp_health__log_meal', { meal: 'Suppe', kcal: 600 }));
+    expect(refused.refusal?.args.ways).toContain('approve_call');
+    const presented = await runner.run(call(CALL_APPROVAL_TOOL_NAME, { call: 2 }));
+    expect(presented.pausesRun).toBe(true);
+    expect(presented.text).toContain('die den Auftrag gestellt hat');
+    // The worker raises nothing itself: the work's own questions do (ADR-067).
+    expect(raised).toEqual([]);
+    expect(sent).toEqual([
+      {
+        request: {
+          call: 2,
+          tool: 'mcp_health__log_meal',
+          arguments: '{"kcal":600,"meal":"Suppe"}',
+          external: expect.objectContaining({ serverName: 'Health-App', toolName: 'log_meal' }),
+        },
+        correlationId: 'corr-1',
+      },
+    ]);
+
+    answer = 'open_elsewhere';
+    await runner.run(call('mcp_health__log_meal', { meal: 'Brot', kcal: 300 }));
+    const elsewhere = await runner.run(call(CALL_APPROVAL_TOOL_NAME, { call: 4 }));
+    expect(elsewhere.pausesRun).toBeUndefined();
+    expect(elsewhere.isError).toBe(false);
+
+    answer = 'unavailable';
+    await runner.run(call('mcp_health__log_meal', { meal: 'Reis', kcal: 400 }));
+    const nobody = await runner.run(call(CALL_APPROVAL_TOOL_NAME, { call: 6 }));
+    expect(nobody.failureCode).toBe('call_approval_unavailable');
+  });
 });
 
 describe('canonical arguments', () => {

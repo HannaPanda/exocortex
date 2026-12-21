@@ -153,3 +153,66 @@ the run, a document or anybody holding a token could use.
   again; its real outcome lands on the item and the card only.
 - `docs/attention.md`, `docs/changesets.md` and the ADR-030 and ADR-068
   addenda point here.
+
+## Addendum: nobody waits for the call, and a work item lays one too (issue #441)
+
+Three points stayed open in #427 and are decided here.
+
+1. **A Telegram press does not wait for the call.** The press used to wait
+   inside the `channel-inbound` job until the call ended, up to about 140
+   seconds, and every other message of the messenger waited behind it. Now
+   `AttentionService.resolve` with the path `approval_button` hands the call
+   to the `approved-call` queue without waiting (`CallApprovalsService.start`,
+   the press's update id in the job as `channelUpdateRowId`), the press is
+   answered at once ("läuft"), and the worker that ran the call queues
+   `approval_notice` on `channel-inbound` when it ends. That job draws the
+   notice again from the item as it is then: what was chosen and what became
+   of the call, never its answer (ADR-135). The queue runs one job after the
+   other, so the last edit says the newest state. The browser's answer still
+   waits up to `CALL_APPROVAL_WAIT_MS`, so its card says what happened.
+
+2. **A run of a work item lays its call before the requester.** The approval
+   goes to the work item's requester, and only when the requester is the
+   person the run acts for: the call runs in that person's name, so nobody
+   decides about somebody else's. A work item an agent asked for, or whose
+   runs act for another person, gets no approval, and the run keeps naming
+   its other ways out. An eval replay still lays nothing before anybody
+   (ADR-074). The approval is the work item's question (ADR-067, ADR-068):
+   the worker cannot raise it, because the `waiting_for_human` state, its
+   checkpoint and its history line are written in the work item's
+   transaction. So the loop hands the frozen call to
+   `POST /api/ai/runs/:runId/call-approvals`, on a service token of the new
+   purpose `call-approval` with the run's id signed into it, which
+   `SessionGuard` never accepts and which reaches no other route. The API
+   checks the arguments are their own canonical form, builds the same draft
+   the worker builds in a chat (`callApprovalDraft` in `packages/database`),
+   counts the run's open approvals under the same lock and raises it through
+   `WorkItemQuestionsService.raiseRequest`. Only its recipient answers it,
+   whoever else manages the work. The worker runs the call under the run's
+   policy read again (profile, work item mode and grant: `resolveRunPolicy`),
+   and the run's conversation is no condition: the work goes on from its
+   working state without one (ADR-069). The resumed run is told the decision,
+   what became of the call and its fenced answer, and the message carries the
+   answer's origin. An approval whose day ran out stays open on the work
+   item, because settling it is the work item's change; answering it settles
+   it `obsolete` (`expired`) and tells the run.
+
+3. **The outcome arrives whenever the call ends.** The chat or the work no
+   longer goes on with "still running": `ChatQuestionAnswersService` and
+   `WorkItemResumeService` post nothing while one of the run's approved calls
+   is `pending` or `running`. When it ends, the worker records the outcome,
+   marks it `callLate` if the end came after `CALL_APPROVAL_WAIT_MS`, and
+   publishes `attention.changed` with the action `call_ended`. Three things
+   carry on, because each alone can miss: the answer that waited, the API's
+   subscriber to that event, and a sweep every minute
+   (`CallApprovalsService.sweep`). The sweep also settles a call nobody took
+   within the wait as `not_started` and a call `running` past
+   `CALL_APPROVAL_LOST_MS` (30 minutes) as the new outcome `lost`; the worker
+   claims no call older than the wait and records only over its own
+   `running`, so a lost call stays lost. Carrying on is serialized by one
+   advisory lock per run or work item (`withCarryOnLock`), so the three never
+   post twice. A late outcome is carried like a timely one, and its line says
+   it came after the wait.
+
+The consequences above change accordingly: a work item's run offers the
+approval, and no call is reported as still running.

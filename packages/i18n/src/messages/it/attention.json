@@ -96,7 +96,8 @@
       "refused": "La chiamata non è stata eseguita: un controllo l’ha rifiutata durante l’esecuzione ({code}).",
       "not_started": "La chiamata non è stata eseguita: non è arrivato il suo turno in tempo.",
       "pending": "La chiamata è in attesa di essere eseguita.",
-      "running": "La chiamata era ancora in corso mentre la chat proseguiva. Il risultato apparirà qui non appena sarà pronta."
+      "running": "La chiamata è in corso. Non appena sarà completata, il risultato apparirà qui e passerà alla chat o all’incarico.",
+      "lost": "La chiamata non ha risposto. Non si sa se abbia avuto effetto."
     }
   },
   "option": {

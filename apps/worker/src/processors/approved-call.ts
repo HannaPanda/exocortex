@@ -1,24 +1,26 @@
 import {
   type AiWriteMode,
+  type ApplicationEvent,
+  CALL_APPROVAL_WAIT_MS,
   type CallApprovalOutcome,
   type CallApprovalRunResult,
   type CallApprovalSubject,
   callApprovalSubjectSchema,
   canonicalJson,
   decideMutation,
-  deriveAiRunTimeouts,
-  type QUEUE_NAMES,
+  QUEUE_NAMES,
   type Settings,
 } from '@exocortex/contracts';
-import { type PrismaClient } from '@exocortex/database';
-import { type JobContext } from '@exocortex/queue';
+import { callApprovalHash, type PrismaClient } from '@exocortex/database';
+import { type Logger } from '@exocortex/logger';
+import { type JobContext, type QueueRegistry } from '@exocortex/queue';
 
-import { callApprovalHash } from '../call-approvals';
 import { type ExternalToolLoader, type ExternalToolSource } from '../external-mcp-tools';
 import { type ToolRunnerFactory } from '../tool-runner';
 
+import { resolveRunPolicy } from './ai-run';
+import { resolveRunProfile } from './ai-run/agent-profile';
 import { heldRunnerInput } from './ai-run/run-tools';
-import { resolveRunWriteMode } from './ai-run/write-mode';
 
 /**
  * Runs a call the person approved (issue #427, ADR-141).
@@ -41,6 +43,14 @@ import { resolveRunWriteMode } from './ai-run/write-mode';
  * Only facts are logged: the tool, the outcome, the code. The answer goes onto
  * the item's resolution, as the loop hands it to a model (fenced when it is
  * foreign), for the chat's next run to read.
+ *
+ * Nobody has to wait for it (issue #441): once the outcome is recorded, the
+ * end is announced on the bus (`attention.changed`, `call_ended`), and the
+ * API carries the chat or the work item on from there, whether the answer
+ * that started it still waits or not; a Telegram notice it was pressed under
+ * is drawn again with the outcome. A call nobody started within
+ * `CALL_APPROVAL_WAIT_MS` is not started any more, and one that ends after it
+ * is marked late, so the chat says so.
  */
 
 export interface ApprovedCallDependencies {
@@ -48,6 +58,11 @@ export interface ApprovedCallDependencies {
   settings: (workspaceId?: string) => Promise<Settings>;
   toolRunnerFactory: ToolRunnerFactory | null;
   externalTools?: ExternalToolLoader;
+  /** Announces the end (issue #441), so the API carries on; absent in tests that do not listen. */
+  bus?: { publish: (event: ApplicationEvent) => Promise<void> } | null;
+  /** Queues the Telegram notice to be drawn again (issue #441); absent in tests. */
+  queues?: Pick<QueueRegistry, 'enqueue'> | null;
+  now?: () => Date;
 }
 
 type ApprovedCallContext = JobContext<typeof QUEUE_NAMES.approvedCall>;
@@ -56,10 +71,21 @@ interface Claimed {
   subject: unknown;
   aiRunId: string | null;
   settledById: string | null;
+  settledAt: Date | null;
+  workspaceId: string;
 }
 
-/** `pending` to `running`, once: the one statement that decides whether this job runs the call. */
-async function claim(prisma: PrismaClient, attentionItemId: string): Promise<Claimed | null> {
+/**
+ * `pending` to `running`, once: the one statement that decides whether this
+ * job runs the call. Only within `CALL_APPROVAL_WAIT_MS` of the answer: a
+ * call that waited longer approves a moment that has passed.
+ */
+async function claim(
+  prisma: PrismaClient,
+  attentionItemId: string,
+  now: Date,
+): Promise<Claimed | null> {
+  const since = new Date(now.getTime() - CALL_APPROVAL_WAIT_MS);
   const rows = await prisma.$queryRaw<Claimed[]>`
     UPDATE "attention_item"
        SET "resolution" = "resolution" || '{"callOutcome":"running"}'::jsonb
@@ -67,49 +93,149 @@ async function claim(prisma: PrismaClient, attentionItemId: string): Promise<Cla
        AND "status" = 'RESOLVED'
        AND "resolution"->>'optionId' = 'execute'
        AND "resolution"->>'callOutcome' = 'pending'
-     RETURNING "subject", "aiRunId", "settledById"`;
+       AND "settledAt" > ${since}
+     RETURNING "subject", "aiRunId", "settledById", "settledAt", "workspaceId"`;
   return rows[0] ?? null;
 }
 
-/** Adds what happened to the resolution, keeping the answer. */
+/** A call that waited past `CALL_APPROVAL_WAIT_MS`: never to run. Null when it was not waiting. */
+async function giveUp(prisma: PrismaClient, attentionItemId: string): Promise<string | null> {
+  const rows = await prisma.$queryRaw<{ workspaceId: string }[]>`
+    UPDATE "attention_item"
+       SET "resolution" = "resolution" || '{"callOutcome":"not_started","callCode":"not_started"}'::jsonb
+     WHERE "id" = ${attentionItemId}
+       AND "resolution"->>'callOutcome' = 'pending'
+     RETURNING "workspaceId"`;
+  return rows[0]?.workspaceId ?? null;
+}
+
+/**
+ * Adds what happened to the resolution, keeping the answer. Only while the
+ * call is this job's (`running`): a call the API's sweep already gave up as
+ * `lost` keeps that, and what came back so late is only logged.
+ */
 async function record(
   prisma: PrismaClient,
   attentionItemId: string,
   facts: {
     callOutcome: CallApprovalOutcome;
     callCode: string | null;
+    callLate: boolean;
     callResult?: string;
     callResultOrigin?: string | null;
   },
-): Promise<void> {
+): Promise<boolean> {
   const json = JSON.stringify(
-    Object.fromEntries(Object.entries(facts).filter(([, value]) => value !== null)),
+    Object.fromEntries(
+      Object.entries(facts).filter(
+        ([key, value]) => value !== null && (key !== 'callLate' || value),
+      ),
+    ),
   );
-  await prisma.$executeRaw`
+  const updated = await prisma.$executeRaw`
     UPDATE "attention_item"
        SET "resolution" = "resolution" || ${json}::jsonb
-     WHERE "id" = ${attentionItemId}`;
+     WHERE "id" = ${attentionItemId}
+       AND "resolution"->>'callOutcome' = 'running'`;
+  return updated === 1;
+}
+
+/**
+ * Tells whoever carries on that the call ended (issue #441): the API, which
+ * posts the outcome into the chat or the work, and every open view of the
+ * card; and the Telegram notice the button was pressed under, drawn again.
+ * A failure here loses nothing: the API's sweep finds an ended call that was
+ * not carried on.
+ */
+async function announceEnd(
+  dependencies: ApprovedCallDependencies,
+  input: {
+    attentionItemId: string;
+    workspaceId: string;
+    channelUpdateRowId: string | undefined;
+    correlationId: string;
+    logger: Logger;
+  },
+): Promise<void> {
+  const { attentionItemId, correlationId } = input;
+  try {
+    await dependencies.bus?.publish({
+      type: 'attention.changed',
+      workspaceId: input.workspaceId,
+      correlationId,
+      emittedAt: new Date().toISOString(),
+      payload: { attentionItemIds: [attentionItemId], action: 'call_ended' },
+    });
+    if (input.channelUpdateRowId !== undefined) {
+      await dependencies.queues?.enqueue(QUEUE_NAMES.channelInbound, {
+        correlationId,
+        kind: 'approval_notice',
+        updateRowId: input.channelUpdateRowId,
+        attentionItemId,
+      });
+    }
+  } catch (error) {
+    input.logger.warn('Announcing the end of an approved call failed', {
+      attentionItemId,
+      reason: error instanceof Error ? error.message : String(error),
+    });
+  }
 }
 
 export function createApprovedCallProcessor(dependencies: ApprovedCallDependencies) {
   const { prisma } = dependencies;
+  const now = (): Date => dependencies.now?.() ?? new Date();
 
   return async ({ payload, logger }: ApprovedCallContext): Promise<CallApprovalRunResult> => {
     const { attentionItemId, correlationId } = payload;
-    const claimed = await claim(prisma, attentionItemId);
+    const announce = (workspaceId: string) =>
+      announceEnd(dependencies, {
+        attentionItemId,
+        workspaceId,
+        channelUpdateRowId: payload.channelUpdateRowId,
+        correlationId,
+        logger,
+      });
+    const claimed = await claim(prisma, attentionItemId, now());
     if (claimed === null) {
-      // Taken by another job, given up on, or never approved: not this job's.
-      return { outcome: 'not_started', code: 'not_claimed' };
+      // Waited too long: never to run, and the chat hears so.
+      const workspaceId = await giveUp(prisma, attentionItemId);
+      if (workspaceId !== null) {
+        logger.info('Approved call not started in time', { attentionItemId, correlationId });
+        await announce(workspaceId);
+      }
+      // Otherwise taken by another job, given up on, or never approved: not this job's.
+      return { outcome: 'not_started', code: workspaceId === null ? 'not_claimed' : 'not_started' };
     }
     const finish: Finish = async (outcome, code, result) => {
-      await record(prisma, attentionItemId, {
+      const late =
+        claimed.settledAt !== null &&
+        now().getTime() - claimed.settledAt.getTime() > CALL_APPROVAL_WAIT_MS;
+      const recorded = await record(prisma, attentionItemId, {
         callOutcome: outcome,
         callCode: code,
+        callLate: late,
         ...(result === undefined
           ? {}
           : { callResult: result.text, callResultOrigin: result.origin }),
       });
-      logger.info('Approved call settled', { attentionItemId, outcome, code, correlationId });
+      if (!recorded) {
+        logger.warn('Approved call came back after it was given up', {
+          attentionItemId,
+          outcome,
+          code,
+          correlationId,
+        });
+        return { outcome: 'lost', code: 'lost' };
+      }
+      logger.info('Approved call settled', {
+        attentionItemId,
+        outcome,
+        code,
+        late,
+        correlationId,
+      });
+      await announce(claimed.workspaceId);
       return { outcome, code };
     };
 
@@ -203,33 +329,35 @@ async function runClaimed(
     claimed.aiRunId === null
       ? null
       : await prisma.aiRun.findUnique({ where: { id: claimed.aiRunId } });
-  if (run?.conversationId == null) return finish('refused', 'conversation_gone');
-  // The person the run acts for decided, and nobody else (ADR-108).
+  if (run === null) return finish('refused', 'conversation_gone');
+  // A chat's call is that chat's; a work item's goes on without the
+  // conversation, from its working state (ADR-069, issue #441).
+  if (run.workItemId === null && run.conversationId === null) {
+    return finish('refused', 'conversation_gone');
+  }
+  // An eval replay never lays a call before anybody (ADR-074).
+  if (run.evalAttemptId !== null) return finish('refused', 'eval_run');
+  // The person the run acts for decided, and nobody else (ADR-108). On a
+  // work item that is its requester, which the approval was only raised for.
   if (claimed.settledById !== run.createdById) return finish('refused', 'not_the_person');
   if (dependencies.toolRunnerFactory === null) return finish('refused', 'tools_unavailable');
 
   const settings = await dependencies.settings(run.workspaceId);
-  const writeMode = await resolveRunWriteMode({ prisma, run, settings });
-  const external = await externalStillApproved(dependencies, { run, subject, settings, writeMode });
+  // Everything that holds the run, read again now: the settings, the work
+  // item's mode and grant, its agent profile's limits (issue #441).
+  const profile = await resolveRunProfile({ prisma, run });
+  const policy = await resolveRunPolicy({ prisma, run, settings, profile, evalHold: null });
+  const external = await externalStillApproved(dependencies, {
+    run,
+    subject,
+    settings,
+    writeMode: policy.writeMode,
+  });
   if ('refused' in external) return finish('refused', external.refused);
   const { externalTools } = external;
 
   const runner = dependencies.toolRunnerFactory({
-    ...heldRunnerInput({
-      prisma,
-      run,
-      settings,
-      policy: {
-        // A chat's run: no profile, no eval, no grant (ADR-118 is a work item's).
-        profile: null,
-        evalHold: null,
-        writeMode,
-        autonomousPageIds: [],
-        autonomousSubtreeIds: [],
-        timeouts: deriveAiRunTimeouts(settings),
-      },
-      externalTools,
-    }),
+    ...heldRunnerInput({ prisma, run, settings, policy, externalTools }),
     taskText: '',
     requiredDomains: [],
     // The external tools in the offer from the start, so the frozen name is found.

@@ -1080,7 +1080,11 @@ same `exo_*` tool catalogue the external MCP server serves
   its refusal names `approve_call` with the call's number.
   `exo_chat_call_approval` lays it before the person; their "Ausführen" runs
   it once in `processors/approved-call.ts`, through a fresh loop built by
-  `heldRunnerInput` and every check but the foreign-text lock.
+  `heldRunnerInput` and every check but the foreign-text lock. A run of a
+  work item lays it before the requester when that is the person the run
+  acts for (issue #441): the loop hands it to the API's
+  `POST /api/ai/runs/:runId/call-approvals`, which raises it as the work's
+  question, and the work goes on once the call has ended.
 - **A run never answers itself twice** (issue #118, ADR-059).
   `ToolCallLedger` in `apps/worker/src/tool-ledger.ts` hashes each finished
   tool result against what that same call (same tool, same arguments, key

@@ -12,10 +12,16 @@ const BATCH = 200;
  * and one whose chat is gone has nobody to tell what happened. The API asks
  * the same two questions when somebody answers, so this sweep only tidies
  * the inbox; it never decides alone whether a call runs.
+ *
+ * Only a chat's (issue #441): an approval on a work item is the state the
+ * work waits in, and settling it is the work item's change, made by the API
+ * when somebody answers it (an expired one then settles as `expired` and the
+ * work goes on knowing it was not given). Its chat is no condition either:
+ * the work goes on from its working state without one.
  */
 export const expireCallApprovals: MaintenanceTask = async ({ prisma, bus, payload, logger }) => {
   const open = await prisma.attentionItem.findMany({
-    where: { status: 'OPEN', subject: { path: ['kind'], equals: 'call' } },
+    where: { status: 'OPEN', workItemId: null, subject: { path: ['kind'], equals: 'call' } },
     select: {
       id: true,
       workspaceId: true,

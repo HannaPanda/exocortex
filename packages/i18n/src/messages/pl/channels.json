@@ -49,7 +49,17 @@
       "answeredTitle": "Odpowiedziano na Telegramie",
       "answeredLine": "Twoja odpowiedź: {option}",
       "staleTitle": "Nie zatwierdzono",
-      "staleLine": "Strona zmieniła się od momentu zadania pytania. Nic nie zostało zatwierdzone."
+      "staleLine": "Strona zmieniła się od momentu zadania pytania. Nic nie zostało zatwierdzone.",
+      "callStarted": "Zatwierdzono. Wywołanie trwa, wynik pojawi się za chwilę w tej wiadomości.",
+      "callOutcome": {
+        "pending": "Wywołanie czeka na wykonanie.",
+        "running": "Wywołanie trwa.",
+        "executed": "Wywołanie zostało wykonane.",
+        "failed": "Wywołanie zostało wykonane, narzędzie zgłasza błąd ({code}).",
+        "refused": "Wywołanie nie zostało wykonane: weryfikacja je odrzuciła ({code}).",
+        "not_started": "Wywołanie nie zostało wykonane: nie doczekało się swojej kolejki na czas.",
+        "lost": "Brak odpowiedzi od wywołania. Nie wiadomo, czy przyniosło jakikolwiek skutek."
+      }
     },
     "file": {
       "skipped": "{count, plural, one {Jeden plik został pominięty.} few {# pliki zostały pominięte.} many {# plików zostało pominiętych.} other {# pliku zostało pominiętych.}}",

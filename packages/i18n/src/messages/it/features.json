@@ -2238,13 +2238,14 @@
   },
   "gesperrten-aufruf-freigeben": {
     "title": "Approvare una chiamata bloccata dell’IA",
-    "summary": "Se l’IA ha letto contenuti esterni in una chat, blocca successivamente gli strumenti di scrittura. Può sottoporti una chiamata bloccata di questo tipo, ad esempio una voce su un server MCP esterno, per l’approvazione. Vedi lo strumento e i valori e decidi con „Esegui“ o „Non eseguire“.",
+    "summary": "Se l’IA ha letto contenuti esterni in una chat o durante un incarico, blocca successivamente gli strumenti di scrittura. Può quindi sottoporti una chiamata bloccata di questo tipo, ad esempio una voce su un server MCP esterno, per l’approvazione. Vedi lo strumento e i valori e decidi con „Esegui“ o „Non eseguire“.",
     "details": {
       "p1": "La scheda appare nella chat e sotto „In attesa di te“. Mostra lo strumento, per uno strumento esterno anche il server, e ciascun valore come testo. Puoi espandere i valori lunghi. Un avviso ricorda che i valori sono stati generati dopo la lettura di contenuti esterni.",
-      "p2": "Dopo „Esegui“, viene eseguita esattamente questa chiamata una volta sola, con esattamente questi valori e a tuo nome. Tutti gli altri controlli continuano ad applicarsi; la tua decisione revoca soltanto il blocco dovuto a contenuti esterni. Il risultato viene inviato nella chat come messaggio successivo. „Non eseguire“ non esegue nulla e lo comunica all’IA.",
-      "p3": "Puoi decidere nel browser o con un pulsante di approvazione in Telegram, se lo hai attivato. Il messaggio Telegram mostra quindi ogni valore; se i valori non rientrano del tutto, decidi nel browser. Nell’app non è ancora possibile, perché non mostra i valori. Un «Sì» digitato nella chat non esegue nulla. Un’approvazione è valida per un giorno. Le modifiche alla pagina continuano come proposta con confronto."
+      "p2": "Dopo „Esegui“, viene eseguita esattamente questa chiamata una sola volta, con esattamente questi valori e a tuo nome. Tutti gli altri controlli continuano ad applicarsi; la tua decisione revoca solo il blocco dovuto a contenuti esterni. Non appena la chiamata è completata, il risultato viene inviato nella chat come messaggio successivo. Se richiede più di due minuti, il risultato arriva comunque, con l’indicazione che è arrivato in ritardo. „Non eseguire“ non esegue nulla e lo comunica all’IA.",
+      "p3": "Puoi decidere nel browser o con un pulsante di approvazione in Telegram, se lo hai attivato. Il messaggio di Telegram mostra quindi ogni valore; se i valori non rientrano del tutto, decidi nel browser. Dopo aver premuto il pulsante, Telegram risponde immediatamente e, non appena la chiamata è completata, il risultato appare nello stesso messaggio. Gli altri messaggi al bot non restano in attesa nel frattempo. Nell’app non è ancora possibile, perché non mostra i valori. Un „Sì“ digitato nella chat non esegue nulla. Un’approvazione è valida per un giorno. Le modifiche alle pagine continuano a funzionare come proposta con confronto.",
+      "p4": "Per un incarico, l’approvazione va alla persona che lo ha commissionato, e solo se l’IA sta lavorando anche per tale persona. L’incarico rimane quindi in attesa di una tua risposta. Dopo la tua decisione e la fine della chiamata, l’incarico prosegue con il risultato. Nelle esecuzioni di test (Evals), l’IA non sottopone nulla."
     },
-    "where": "Nella chat sotto la risposta dell’IA e sotto „In attesa di te“."
+    "where": "Nella chat sotto la risposta dell’IA, nell’incarico e sotto „In attesa di una tua risposta“."
   },
   "fremdinhalte-als-sicher-markieren": {
     "title": "Trovare contenuti esterni e contrassegnarli come sicuri",

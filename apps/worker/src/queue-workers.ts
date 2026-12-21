@@ -14,6 +14,7 @@ import { type Logger } from '@exocortex/logger';
 import { createTypedWorker } from '@exocortex/queue';
 
 import { startAccountWorkers } from './account-workers';
+import { buildCallApprovalClientFactory } from './api-access';
 import { startApprovedCallWorker } from './approved-call-worker';
 import { remindVia } from './calendar/remind-via';
 import { startChannelWorkers } from './channel-workers';
@@ -193,6 +194,7 @@ function startCoreWorkers(env: WorkerEnv, runtime: WorkerRuntime, logger: Logger
       settings: readSettings,
       toolRunnerFactory,
       externalTools: createExternalToolLoader({ prisma, env, logger, settings: readSettings }),
+      callApprovalClientFor: buildCallApprovalClientFactory(env),
       visionPreprocessorFor,
       decisionsFor: decisionProviderFactory(env, logger),
       modelRegistry,

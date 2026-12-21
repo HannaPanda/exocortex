@@ -118,3 +118,27 @@ export function buildChannelApprovalClientFactory(
       }).token,
     });
 }
+
+/**
+ * An API client for one route only: a run of a work item laying a refused
+ * call before the requester (issue #441, ADR-141). Its token has the purpose
+ * `call-approval` with the run's id signed into it, which `SessionGuard`
+ * never accepts, and the route accepts no other token. Minted per call.
+ */
+export function buildCallApprovalClientFactory(
+  env: WorkerEnv,
+): ((userId: string, runId: string) => ExocortexApiClient) | null {
+  if (env.SERVICE_TOKEN_SECRET === undefined) return null;
+  const serviceTokenSecret = env.SERVICE_TOKEN_SECRET;
+  return (userId, runId) =>
+    createFetchApiClient({
+      baseUrl: env.API_URL,
+      token: issueServiceToken({
+        secret: serviceTokenSecret,
+        userId,
+        purpose: 'call-approval',
+        runId,
+        ttlSeconds: 60,
+      }).token,
+    });
+}

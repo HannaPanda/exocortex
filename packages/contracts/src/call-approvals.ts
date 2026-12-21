@@ -17,8 +17,9 @@ import { idSchema, isoDateTimeSchema } from './primitives';
  * Only for the foreign-text lock: every other refusal (switched off, a
  * person's tool, a page that guides runs, the profile, the write mode, the
  * web budget) stays final, and each of them is asked again when the call is
- * run. Only for a person's own chat: the approval is that chat's, like its
- * questions (ADR-103, ADR-108).
+ * run. In a person's own chat the approval is that chat's, like its
+ * questions (ADR-103, ADR-108); on a work item it is the requester's, and
+ * the work waits for it like for any question (ADR-068, issue #441).
  */
 
 /** The tool a run lays a refused call before the person with; `ai` only, domain `core`. */
@@ -34,13 +35,26 @@ export const CALL_APPROVAL_TOOL_NAME = 'exo_chat_call_approval';
 export const CALL_APPROVAL_LIFETIME_MS = 24 * 60 * 60 * 1_000;
 
 /**
- * How long an answer waits for its approved call (issue #427). Above the
- * longest a tool call of the loop may take (`AI_TOOL_CALL_TIMEOUT_MS`, and an
- * external server's own `ai.externalMcpTimeoutSeconds`), so a call that
- * answers at all answers before this gives up. Whoever waits for an answer
- * that runs a call (the Telegram press) waits longer than this.
+ * How long an approved call may wait to be started, and how long the
+ * browser's answer waits for it (issue #427). Above the longest a tool call
+ * of the loop may take (`AI_TOOL_CALL_TIMEOUT_MS`, and an external server's
+ * own `ai.externalMcpTimeoutSeconds`), so a call that answers at all answers
+ * before this gives up. A call nobody started within it is `not_started` and
+ * never runs: the worker does not claim it any more, and the API's sweep
+ * settles it when no worker came. A Telegram press waits for none of this
+ * (issue #441): it is answered at once, and its notice is edited with the
+ * outcome when the call ends.
  */
 export const CALL_APPROVAL_WAIT_MS = 120_000;
+
+/**
+ * How long a call may be `running` before it counts as lost (issue #441):
+ * the worker that claimed it went away without recording an outcome. Far
+ * above every tool call's own timeout; the API's sweep then settles it as
+ * `lost`, because whether it reached the tool is not known, and the chat or
+ * the work item goes on with that.
+ */
+export const CALL_APPROVAL_LOST_MS = 30 * 60 * 1_000;
 
 /** Open approvals of calls one run may have at once; a run that wants more asks in words. */
 export const MAX_OPEN_CALL_APPROVALS_PER_RUN = 3;
@@ -84,8 +98,10 @@ export type CallApprovalSubject = z.infer<typeof callApprovalSubjectSchema>;
  * `pending` (claimed with the answer, not yet taken by the worker),
  * `running`, `executed`, `failed` (the tool answered with an error, or the
  * arguments did not fit), `refused` (a check refused it when it was run;
- * `callCode` says which) and `not_started` (nobody took it before the answer
- * gave up waiting, and nobody ever will).
+ * `callCode` says which), `not_started` (nobody took it within
+ * `CALL_APPROVAL_WAIT_MS`, and nobody ever will) and `lost` (it was taken
+ * and never came back within `CALL_APPROVAL_LOST_MS`; whether it reached the
+ * tool is not known, issue #441).
  */
 export const CALL_APPROVAL_OUTCOMES = [
   'pending',
@@ -94,9 +110,28 @@ export const CALL_APPROVAL_OUTCOMES = [
   'failed',
   'refused',
   'not_started',
+  'lost',
 ] as const;
 export const callApprovalOutcomeSchema = z.enum(CALL_APPROVAL_OUTCOMES);
 export type CallApprovalOutcome = z.infer<typeof callApprovalOutcomeSchema>;
+
+/** The outcomes after which nothing more happens to the call: the run or the chat goes on with them. */
+export const CALL_APPROVAL_ENDED_OUTCOMES = [
+  'executed',
+  'failed',
+  'refused',
+  'not_started',
+  'lost',
+] as const satisfies readonly CallApprovalOutcome[];
+
+/** Whether a call has ended, so the chat or the work it was asked for can go on (issue #441). */
+export function callApprovalEnded(outcome: CallApprovalOutcome | null | undefined): boolean {
+  return (
+    outcome !== null &&
+    outcome !== undefined &&
+    (CALL_APPROVAL_ENDED_OUTCOMES as readonly string[]).includes(outcome)
+  );
+}
 
 /** What the worker answers the waiting request with. */
 export const callApprovalRunResultSchema = z.object({
@@ -104,6 +139,44 @@ export const callApprovalRunResultSchema = z.object({
   code: z.string().max(64).nullable(),
 });
 export type CallApprovalRunResult = z.infer<typeof callApprovalRunResultSchema>;
+
+/**
+ * A refused call a run of a work item lays before the person (issue #441),
+ * as the worker's loop hands it to the API: exactly the frozen call, never a
+ * later wording. The API builds the approval from it, addressed to the work
+ * item's requester, and moves the work to `waiting_for_human` like any
+ * question it waits on. Only the worker sends it, on a route no other
+ * credential reaches (`POST /api/ai/runs/:runId/call-approvals`).
+ */
+export const callApprovalRaiseRequestSchema = z.object({
+  call: z.number().int().positive(),
+  tool: callApprovalSubjectSchema.shape.tool,
+  arguments: callApprovalSubjectSchema.shape.arguments,
+  external: z
+    .object({
+      serverId: idSchema,
+      serverName: z.string().max(400),
+      toolName: z.string().max(400),
+      toolTitle: z.string().max(400).nullable(),
+      fingerprint: z.string().max(200),
+    })
+    .nullable(),
+});
+export type CallApprovalRaiseRequest = z.infer<typeof callApprovalRaiseRequestSchema>;
+
+/**
+ * What became of laying the call before the person: `raised`; `open_here`
+ * when the same call already waits on this work; `open_elsewhere` when it
+ * waits somewhere this work does not hear from; `limit` when the run has
+ * `MAX_OPEN_CALL_APPROVALS_PER_RUN` open already; `unavailable` when this run
+ * cannot lay a call before anybody (no person asked for the work, or another
+ * person acts in its runs).
+ */
+export const callApprovalRaiseResponseSchema = z.object({
+  outcome: z.enum(['raised', 'open_here', 'open_elsewhere', 'limit', 'unavailable']),
+  attentionItemId: idSchema.nullable(),
+});
+export type CallApprovalRaiseResponse = z.infer<typeof callApprovalRaiseResponseSchema>;
 
 /** One argument as the reader sees it: its name and its value as plain text. */
 export const callApprovalValueSchema = z.object({

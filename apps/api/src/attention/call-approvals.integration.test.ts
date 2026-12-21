@@ -8,22 +8,28 @@ import {
   type CallApprovalSubject,
   channelApprovalButtonOptions,
   type PostConversationMessageResponse,
+  type UntrustedOrigin,
 } from '@exocortex/contracts';
 import { createPrismaClient, type Prisma, type PrismaClient } from '@exocortex/database';
 import { createLogger } from '@exocortex/logger';
 import { type QueueRegistry, QueueWaitTimeoutError } from '@exocortex/queue';
 
+import { AgentProfilesService } from '../agent-profiles/agent-profiles.service';
 import { type ChatAnswerPrelude } from '../ai/conversation-prelude';
 import { type ConversationsService } from '../ai/conversations.service';
 import { AppError } from '../common/app-error';
+import { OutboxService } from '../common/outbox.service';
+import { SettingsService } from '../platform/settings.service';
 import { type RealtimeService } from '../realtime/realtime.service';
 import { type AnswerPath, type WorkItemActor } from '../work-items/work-item-actor';
-import { type WorkItemQuestionsService } from '../work-items/work-item-questions.service';
-import { type WorkItemResumeService } from '../work-items/work-item-resume.service';
-import { type WorkItemsService } from '../work-items/work-items.service';
+import { WorkItemCheckpointsService } from '../work-items/work-item-checkpoints.service';
+import { WorkItemQuestionsService } from '../work-items/work-item-questions.service';
+import { WorkItemResumeService } from '../work-items/work-item-resume.service';
+import { WorkItemsService } from '../work-items/work-items.service';
 
 import { AttentionService } from './attention.service';
 import { AttentionCarryOnService } from './attention-carry-on.service';
+import { CallApprovalRequestsService } from './call-approval-requests.service';
 import { CallApprovalsService } from './call-approvals.service';
 import { ChatQuestionAnswersService } from './chat-question-answers.service';
 
@@ -35,6 +41,11 @@ import { ChatQuestionAnswersService } from './chat-question-answers.service';
  * the chat goes on with what happened. The worker is a stand-in on the queue
  * that records what it was asked and settles the call the way
  * `createApprovedCallProcessor` does; its own suite runs the real thing.
+ *
+ * Issue #441: a Telegram press does not wait for the call, a call that ends
+ * after the wait still reaches the chat (once, however many notice its end),
+ * and a run of a work item lays its call before the requester, whose
+ * decision carries the work on with the outcome.
  */
 loadDotEnv();
 
@@ -42,12 +53,22 @@ const correlationId = 'corr-427';
 
 let prisma: PrismaClient;
 let attention: AttentionService;
+let calls: CallApprovalsService;
+let requests: CallApprovalRequestsService;
+let workItems: WorkItemsService;
 let workspaceId: string;
 let ownerId: string;
 let otherId: string;
-const posted: { content: string; answer: ChatAnswerPrelude | undefined }[] = [];
+const posted: {
+  content: string;
+  answer: ChatAnswerPrelude | undefined;
+  workItemId: string | undefined;
+  untrustedOrigin: UntrustedOrigin | null | undefined;
+}[] = [];
 const queued: string[] = [];
-let worker: 'executes' | 'times_out' = 'executes';
+/** Calls handed over without waiting, as a Telegram press hands them (issue #441). */
+const started: { attentionItemId: string; channelUpdateRowId?: string }[] = [];
+let worker: 'executes' | 'times_out' | 'still_running' = 'executes';
 
 const realtime = { emit: async () => undefined } as unknown as RealtimeService;
 
@@ -55,36 +76,85 @@ function person(userId: string): WorkItemActor {
   return { kind: 'human', userId, agentLabel: null };
 }
 
+const RESULT = '<<<FREMDINHALT external-mcp>>>eingetragen<<<ENDE FREMDINHALT>>>';
+
+/** Claims a pending call the way the worker does. */
+async function claim(attentionItemId: string): Promise<boolean> {
+  const claimed = await prisma.$executeRaw`
+    UPDATE "attention_item"
+       SET "resolution" = "resolution" || '{"callOutcome":"running"}'::jsonb
+     WHERE "id" = ${attentionItemId} AND "resolution"->>'callOutcome' = 'pending'`;
+  return claimed === 1;
+}
+
+/** Records a claimed call's end the way the worker does. */
+async function finishRunning(attentionItemId: string, late = false): Promise<void> {
+  await prisma.$executeRaw`
+    UPDATE "attention_item"
+       SET "resolution" = "resolution" || ${JSON.stringify({
+         callOutcome: 'executed',
+         callResult: RESULT,
+         callResultOrigin: 'external-mcp',
+         ...(late ? { callLate: true } : {}),
+       })}::jsonb
+     WHERE "id" = ${attentionItemId} AND "resolution"->>'callOutcome' = 'running'`;
+}
+
 /** Settles the call as the worker would: claims `pending`, runs, records. */
 const queues = {
   async enqueueAndWait(_queue: string, payload: { attentionItemId: string }) {
     queued.push(payload.attentionItemId);
     if (worker === 'times_out') throw new QueueWaitTimeoutError('approved-call', 1);
-    const claimed = await prisma.$executeRaw`
-      UPDATE "attention_item"
-         SET "resolution" = "resolution" || ${JSON.stringify({
-           callOutcome: 'executed',
-           callResult: '<<<FREMDINHALT external-mcp>>>eingetragen<<<ENDE FREMDINHALT>>>',
-           callResultOrigin: 'external-mcp',
-         })}::jsonb
-       WHERE "id" = ${payload.attentionItemId} AND "resolution"->>'callOutcome' = 'pending'`;
-    return claimed === 1
-      ? { outcome: 'executed', code: null }
-      : { outcome: 'not_started', code: 'not_claimed' };
+    if (!(await claim(payload.attentionItemId))) {
+      return { outcome: 'not_started', code: 'not_claimed' };
+    }
+    if (worker === 'still_running') throw new QueueWaitTimeoutError('approved-call', 1);
+    await finishRunning(payload.attentionItemId);
+    return { outcome: 'executed', code: null };
+  },
+  async enqueue(
+    _queue: string,
+    payload: { attentionItemId: string; channelUpdateRowId?: string },
+  ): Promise<string> {
+    started.push({
+      attentionItemId: payload.attentionItemId,
+      ...(payload.channelUpdateRowId === undefined
+        ? {}
+        : { channelUpdateRowId: payload.channelUpdateRowId }),
+    });
+    return 'job-1';
   },
 } as unknown as QueueRegistry;
 
 beforeAll(async () => {
   prisma = createPrismaClient({ databaseUrl: process.env.DATABASE_URL });
   const access = new WorkspaceAccessService(prisma);
+  const logger = createLogger({ name: 'test', level: 'silent' });
   const conversations = {
+    create: async (input: { userId: string; request: { workspaceId: string; title?: string } }) => {
+      const conversation = await prisma.aiConversation.create({
+        data: {
+          workspaceId: input.request.workspaceId,
+          createdById: input.userId,
+          title: input.request.title ?? null,
+        },
+      });
+      return { conversation: { id: conversation.id } };
+    },
     postMessage: async (input: {
       conversationId: string;
       userId: string;
+      workItemId?: string;
       request: { content: string };
       answer?: ChatAnswerPrelude;
+      untrustedOrigin?: UntrustedOrigin | null;
     }): Promise<Pick<PostConversationMessageResponse, 'run'>> => {
-      posted.push({ content: input.request.content, answer: input.answer });
+      posted.push({
+        content: input.request.content,
+        answer: input.answer,
+        workItemId: input.workItemId,
+        untrustedOrigin: input.untrustedOrigin,
+      });
       const run = await prisma.aiRun.create({
         data: {
           workspaceId,
@@ -93,6 +163,7 @@ beforeAll(async () => {
           model: 'mock/model',
           messages: [],
           conversationId: input.conversationId,
+          workItemId: input.workItemId ?? null,
           status: 'PENDING',
         },
       });
@@ -106,19 +177,33 @@ beforeAll(async () => {
       };
     },
   } as unknown as ConversationsService;
-  attention = new AttentionService(
+  workItems = new WorkItemsService(
     prisma,
     access,
     realtime,
-    {} as WorkItemsService,
-    {} as WorkItemQuestionsService,
-    new AttentionCarryOnService(
-      realtime,
-      {} as WorkItemResumeService,
-      new ChatQuestionAnswersService(prisma, conversations),
-    ),
-    new CallApprovalsService(prisma, queues, createLogger({ name: 'test', level: 'silent' })),
+    conversations,
+    new WorkItemCheckpointsService(prisma, access, realtime),
+    new AgentProfilesService(prisma, access, {} as OutboxService),
+    new SettingsService(prisma, logger, new OutboxService(prisma, logger)),
   );
+  const questions = new WorkItemQuestionsService(prisma, workItems);
+  const carrying = new AttentionCarryOnService(
+    realtime,
+    new WorkItemResumeService(prisma, workItems, conversations),
+    new ChatQuestionAnswersService(prisma, conversations),
+  );
+  // The bus is not listened to here (no `onModuleInit`): each test says
+  // itself when the end of a call is noticed, the way the bus would.
+  calls = new CallApprovalsService(
+    prisma,
+    queues,
+    logger,
+    { REDIS_URL: 'redis://127.0.0.1:1' },
+    carrying,
+    realtime,
+  );
+  attention = new AttentionService(prisma, access, realtime, workItems, questions, carrying, calls);
+  requests = new CallApprovalRequestsService(prisma, questions);
 
   const suffix = Date.now().toString(36);
   const [owner, other] = await Promise.all(
@@ -148,12 +233,14 @@ beforeAll(async () => {
 beforeEach(() => {
   posted.length = 0;
   queued.length = 0;
+  started.length = 0;
   worker = 'executes';
 });
 
 afterAll(async () => {
   await prisma.attentionItem.deleteMany({ where: { workspaceId } });
   await prisma.aiRun.deleteMany({ where: { workspaceId } });
+  await prisma.workItem.deleteMany({ where: { workspaceId } });
   await prisma.workspace.deleteMany({ where: { id: workspaceId } });
   await prisma.user.deleteMany({ where: { id: { in: [ownerId, otherId] } } });
   await prisma.$disconnect();
@@ -370,10 +457,12 @@ describe('an approval of a refused call', () => {
   it('runs on a Telegram button, and is no decision for the app, which shows no values', async () => {
     const pressed = await presented({ args: '{"kg":71}' });
     const { attentionItem } = await answer(pressed.id, 'execute', { via: 'approval_button' });
-    expect(attentionItem.resolution?.callOutcome).toBe('executed');
-    expect(queued).toEqual([pressed.id]);
+    // Handed over, not waited for (issue #441).
+    expect(attentionItem.resolution?.callOutcome).toBe('pending');
+    expect(started.map((entry) => entry.attentionItemId)).toEqual([pressed.id]);
+    expect(queued).toEqual([]);
 
-    queued.length = 0;
+    started.length = 0;
     const signed = await presented({ args: '{"kg":70}' });
     expect(await codeOf(answer(signed.id, 'execute', { via: 'app_signature' }))).toBe(
       'app_decision_call_in_browser',
@@ -384,5 +473,258 @@ describe('an approval of a refused call', () => {
       userId: ownerId,
     });
     expect(still.status).toBe('open');
+  });
+});
+
+describe('an approved call nobody waits for (issue #441)', () => {
+  it('answers a Telegram press at once and carries the chat on when the call ends', async () => {
+    const { id } = await presented({ args: '{"kg":69}' });
+    const startedAt = Date.now();
+    const { attentionItem } = await attention.resolve({
+      attentionItemId: id,
+      actor: person(ownerId),
+      via: 'approval_button',
+      request: { optionId: 'execute' },
+      correlationId,
+      channelUpdateRowId: 'update-row-1',
+    });
+    // Nothing waited: the answer came back with the call still pending.
+    expect(Date.now() - startedAt).toBeLessThan(5_000);
+    expect(attentionItem.resolution?.callOutcome).toBe('pending');
+    expect(started).toEqual([{ attentionItemId: id, channelUpdateRowId: 'update-row-1' }]);
+    // The chat waits for the call, not for the answer.
+    expect(posted).toEqual([]);
+
+    // The worker runs it and announces the end; the bus and the sweep both notice.
+    expect(await claim(id)).toBe(true);
+    await finishRunning(id);
+    await Promise.all([calls.afterCallEndedQuietly(id, 'bus'), calls.sweep({ workspaceId })]);
+    expect(posted).toHaveLength(1);
+    expect(posted[0]!.content).toBe('Ausführen.');
+    expect(posted[0]!.answer?.prelude).toContain('mcp_health__log_weight: ausgeführt');
+    expect(posted[0]!.answer?.results?.[0]?.untrustedOrigin).toBe('external-mcp');
+
+    // Noticed once more: nothing is posted twice.
+    await calls.afterCallEndedQuietly(id, 'again');
+    expect(posted).toHaveLength(1);
+  });
+
+  it('carries a result that came after the wait into the chat, saying so, once', async () => {
+    worker = 'still_running';
+    const { id } = await presented({ args: '{"kg":68}' });
+    const { attentionItem } = await answer(id, 'execute');
+    expect(attentionItem.resolution?.callOutcome).toBe('running');
+    // Not "still running" into the chat: the chat waits for the result.
+    expect(posted).toEqual([]);
+
+    await finishRunning(id, true);
+    await Promise.all([
+      calls.afterCallEndedQuietly(id, 'bus'),
+      calls.afterCallEndedQuietly(id, 'bus-again'),
+      calls.sweep({ workspaceId }),
+    ]);
+    expect(posted).toHaveLength(1);
+    expect(posted[0]!.answer?.prelude).toContain('ausgeführt');
+    expect(posted[0]!.answer?.prelude).toContain('kam erst nach der Wartezeit');
+    expect(posted[0]!.answer?.results?.[0]?.content).toContain('eingetragen');
+    const settled = await prisma.attentionItem.findUniqueOrThrow({ where: { id } });
+    expect(settled.resolution).toMatchObject({ callLate: true });
+    expect((settled.resolution as Record<string, unknown>).resumedRunId).toEqual(
+      expect.any(String),
+    );
+  });
+
+  it('gives up on a call nobody took in time, and on one that never came back', async () => {
+    const waiting = await presented({ args: '{"kg":67}' });
+    await answer(waiting.id, 'execute', { via: 'approval_button' });
+    const running = await presented({ args: '{"kg":66}' });
+    await answer(running.id, 'execute', { via: 'approval_button' });
+    expect(await claim(running.id)).toBe(true);
+    // The worker never came for the first and never came back from the second.
+    await prisma.attentionItem.update({
+      where: { id: waiting.id },
+      data: { settledAt: new Date(Date.now() - 3 * 60_000) },
+    });
+    await prisma.attentionItem.update({
+      where: { id: running.id },
+      data: { settledAt: new Date(Date.now() - 31 * 60_000) },
+    });
+    await calls.sweep({ workspaceId });
+    const [first, second] = await Promise.all(
+      [waiting.id, running.id].map((id) =>
+        prisma.attentionItem.findUniqueOrThrow({ where: { id } }),
+      ),
+    );
+    expect(first!.resolution).toMatchObject({ callOutcome: 'not_started' });
+    expect(second!.resolution).toMatchObject({ callOutcome: 'lost' });
+    const preludes = posted.map((entry) => entry.answer?.prelude ?? '');
+    expect(preludes).toHaveLength(2);
+    expect(preludes).toEqual(
+      expect.arrayContaining([
+        expect.stringContaining('nicht ausgeführt, er kam nicht rechtzeitig'),
+        expect.stringContaining('nicht zurückgemeldet'),
+      ]),
+    );
+  });
+});
+
+describe('a refused call on a work item (issue #441)', () => {
+  /** A work item the owner asked for, and a run of the assistant on it in its own conversation. */
+  async function workRun(options: { by?: string; evalAttempt?: boolean } = {}) {
+    const { workItem } = await workItems.create({
+      workspaceId,
+      actor: person(ownerId),
+      request: {
+        title: 'Gewicht eintragen',
+        goal: 'Trag das Gewicht ein.',
+        assignee: { kind: 'assistant' },
+      },
+      correlationId,
+    });
+    await prisma.workItem.update({ where: { id: workItem.id }, data: { status: 'WORKING' } });
+    const by = options.by ?? ownerId;
+    const conversation = await prisma.aiConversation.create({
+      data: { workspaceId, createdById: by },
+    });
+    // A plain id on the run, no relation (ADR-074): enough to make it a replay.
+    const evalAttemptId = options.evalAttempt === true ? 'eval-attempt-441' : null;
+    const run = await prisma.aiRun.create({
+      data: {
+        workspaceId,
+        createdById: by,
+        provider: 'mock',
+        model: 'mock/model',
+        messages: [],
+        conversationId: conversation.id,
+        workItemId: workItem.id,
+        evalAttemptId,
+        status: 'RUNNING',
+      },
+    });
+    return { workItemId: workItem.id, runId: run.id };
+  }
+
+  const frozen = {
+    call: 3,
+    tool: 'mcp_health__log_weight',
+    arguments: '{"kg":65}',
+    external: {
+      serverId: 'server-1',
+      serverName: 'Health-App',
+      toolName: 'log_weight',
+      toolTitle: null,
+      fingerprint: 'fp-log_weight',
+    },
+  };
+
+  it('goes to the requester, holds the work, and carries it on with the outcome', async () => {
+    const { workItemId, runId } = await workRun();
+    const raised = await requests.raise({ runId, userId: ownerId, request: frozen, correlationId });
+    expect(raised.outcome).toBe('raised');
+    const item = await prisma.attentionItem.findUniqueOrThrow({
+      where: { id: raised.attentionItemId! },
+    });
+    expect(item).toMatchObject({
+      workItemId,
+      aiRunId: runId,
+      recipientId: ownerId,
+      kind: 'APPROVAL',
+      blocking: true,
+    });
+    expect((item.subject as { kind: string }).kind).toBe('call');
+    const waiting = await prisma.workItem.findUniqueOrThrow({ where: { id: workItemId } });
+    expect(waiting.status).toBe('WAITING_FOR_HUMAN');
+
+    // The same call again: it waits already, on this work.
+    expect(
+      (await requests.raise({ runId, userId: ownerId, request: frozen, correlationId })).outcome,
+    ).toBe('open_here');
+
+    // Somebody else who manages the work cannot decide it.
+    expect(await codeOf(answer(item.id, 'execute', { actor: person(otherId) }))).toBe('forbidden');
+    expect(queued).toEqual([]);
+
+    const { attentionItem } = await answer(item.id, 'execute');
+    expect(attentionItem.resolution).toMatchObject({
+      optionId: 'execute',
+      callOutcome: 'executed',
+    });
+    expect(queued).toEqual([item.id]);
+    expect(posted).toHaveLength(1);
+    expect(posted[0]!.workItemId).toBe(workItemId);
+    expect(posted[0]!.content).toContain(
+      'Freigabe des gesperrten Aufrufs mcp_health__log_weight: ausgeführt',
+    );
+    expect(posted[0]!.content).toContain('eingetragen');
+    // The call's answer is as foreign as when the tool returned it.
+    expect(posted[0]!.untrustedOrigin).toBe('external-mcp');
+    const resumed = await prisma.workItem.findUniqueOrThrow({ where: { id: workItemId } });
+    expect(resumed.status).toBe('WORKING');
+  });
+
+  it('carries the work on from Telegram only once the call has ended', async () => {
+    const { workItemId, runId } = await workRun();
+    const raised = await requests.raise({
+      runId,
+      userId: ownerId,
+      request: { ...frozen, arguments: '{"kg":64}' },
+      correlationId,
+    });
+    const id = raised.attentionItemId!;
+    await answer(id, 'execute', { via: 'approval_button' });
+    expect(started.map((entry) => entry.attentionItemId)).toEqual([id]);
+    expect(posted).toEqual([]);
+
+    expect(await claim(id)).toBe(true);
+    await finishRunning(id);
+    await calls.afterCallEndedQuietly(id, 'bus');
+    expect(posted).toHaveLength(1);
+    expect(posted[0]!.workItemId).toBe(workItemId);
+    expect(posted[0]!.content).toContain('ausgeführt');
+  });
+
+  it('is laid before nobody when the run acts for another person, or is an eval', async () => {
+    const other = await workRun({ by: otherId });
+    expect(
+      (
+        await requests.raise({
+          runId: other.runId,
+          userId: otherId,
+          request: frozen,
+          correlationId,
+        })
+      ).outcome,
+    ).toBe('unavailable');
+    const replay = await workRun({ evalAttempt: true });
+    expect(
+      (
+        await requests.raise({
+          runId: replay.runId,
+          userId: ownerId,
+          request: frozen,
+          correlationId,
+        })
+      ).outcome,
+    ).toBe('unavailable');
+    // A token for one person never raises for another's run.
+    const mine = await workRun();
+    expect(
+      (await requests.raise({ runId: mine.runId, userId: otherId, request: frozen, correlationId }))
+        .outcome,
+    ).toBe('unavailable');
+  });
+
+  it('refuses arguments that are not the frozen canonical form', async () => {
+    const { runId } = await workRun();
+    expect(
+      await codeOf(
+        requests.raise({
+          runId,
+          userId: ownerId,
+          request: { ...frozen, arguments: '{ "kg": 65 }' },
+          correlationId,
+        }),
+      ),
+    ).toBe('validation_failed');
   });
 });

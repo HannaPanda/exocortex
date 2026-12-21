@@ -2,6 +2,7 @@ import { Inject, Injectable } from '@nestjs/common';
 
 import {
   attentionResolutionSchema,
+  callApprovalEnded,
   type UntrustedOrigin,
   untrustedOriginSchema,
 } from '@exocortex/contracts';
@@ -15,6 +16,7 @@ import { PRISMA } from '../platform/platform.module';
 
 import { parseOptions } from './attention-mapper';
 import { parseSubject } from './attention-subject';
+import { withCarryOnLock } from './carry-on-lock';
 import {
   chatAnswerContent,
   chatAnswerPrelude,
@@ -51,7 +53,12 @@ function callResultOf(
 function callCarryOn(
   row: { id: string; title: string; resolution: unknown },
   tool: string,
-  facts: { optionId?: string; callOutcome?: AttentionResolutionOutcome; callCode?: string },
+  facts: {
+    optionId?: string;
+    callOutcome?: AttentionResolutionOutcome;
+    callCode?: string;
+    callLate?: boolean;
+  },
   words: DecisionWords,
 ): PendingAnswer {
   const run = facts.optionId === 'execute';
@@ -65,6 +72,7 @@ function callCarryOn(
       decision: words(run ? 'callExecute' : 'callSkip'),
       outcome: run ? (facts.callOutcome ?? 'running') : null,
       code: facts.callCode ?? null,
+      late: facts.callLate === true,
     },
     result:
       result === null
@@ -96,6 +104,12 @@ type AttentionResolutionOutcome = NonNullable<
  * raised is open any more. Several proposals in one run go on with the last
  * decision.
  *
+ * An approved call goes on the same way once it has ended (issue #441): while
+ * one of the run's calls is still on its way, nothing is posted, and the end
+ * of the call carries the chat on, from the bus or the sweep, with a note when
+ * it came after the wait. Whoever gets there first posts, under one lock per
+ * run, so nothing is posted twice.
+ *
  * The answer is committed before this runs. A post that cannot happen (the
  * conversation is busy or gone) is recorded on the items as `resumeError`
  * rather than thrown, and the answer stays on record; a post that did happen
@@ -120,6 +134,16 @@ export class ChatQuestionAnswersService {
     const run = answered?.aiRun ?? null;
     if (answered == null || answered.workItemId !== null || !answered.blocking) return;
     if (run?.conversationId == null) return;
+    const conversationId = run.conversationId;
+    await withCarryOnLock(this.prisma, `run:${run.id}`, () =>
+      this.postAnswers({ ...run, conversationId }, input.correlationId),
+    );
+  }
+
+  private async postAnswers(
+    run: { id: string; conversationId: string; createdById: string },
+    correlationId: string,
+  ): Promise<void> {
     const ofRun = { aiRunId: run.id, workItemId: null, blocking: true };
 
     // A run that asked two things in one turn goes on once both are answered.
@@ -130,6 +154,18 @@ export class ChatQuestionAnswersService {
 
     const pending = await this.notYetPosted(run.id, run.createdById);
     if (pending.length === 0) return;
+    // An approved call still on its way holds them all (issue #441): its end
+    // carries the chat on, with everything else the run was answered.
+    if (
+      pending.some(
+        (entry) =>
+          entry.answer.kind === 'call' &&
+          entry.answer.outcome !== null &&
+          !callApprovalEnded(entry.answer.outcome),
+      )
+    ) {
+      return;
+    }
 
     const answers = pending.map((entry) => entry.answer);
     const results = pending.flatMap((entry) => (entry.result === null ? [] : [entry.result]));
@@ -138,7 +174,7 @@ export class ChatQuestionAnswersService {
       const posted = await this.conversations.postMessage({
         conversationId: run.conversationId,
         userId: run.createdById,
-        correlationId: input.correlationId,
+        correlationId,
         request: { content: chatAnswerContent(answers) },
         answer: { prelude: chatAnswerPrelude(answers), results },
       });

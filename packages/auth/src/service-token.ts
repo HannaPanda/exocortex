@@ -29,13 +29,16 @@ import { SERVICE_TOKEN_PREFIX } from './api-token';
  * `channel-approval` with `SERVICE_TOKEN_SECRET` (worker -> API, for one
  * route only: a button pressed under a Telegram notice, ADR-137). `SessionGuard`
  * never accepts it, so it is no session anywhere, and the run's `ai-tools`
- * token never reaches that route.
+ * token never reaches that route. `call-approval` likewise (worker -> API,
+ * one route only: a run of a work item laying a refused call before the
+ * requester, issue #441), always with the run's id signed into it.
  */
 export const SERVICE_TOKEN_PURPOSES = [
   'ai-tools',
   'mcp-tools',
   'collaboration-write',
   'channel-approval',
+  'call-approval',
 ] as const;
 export type ServiceTokenPurpose = (typeof SERVICE_TOKEN_PURPOSES)[number];
 

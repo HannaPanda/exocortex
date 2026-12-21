@@ -49,7 +49,17 @@
       "answeredTitle": "Answered in Telegram",
       "answeredLine": "Your answer: {option}",
       "staleTitle": "Not approved",
-      "staleLine": "An affected page has changed since the request was made. Nothing was approved."
+      "staleLine": "An affected page has changed since the request was made. Nothing was approved.",
+      "callStarted": "Approved. The call is running; the result will appear here shortly.",
+      "callOutcome": {
+        "pending": "The call is waiting to be executed.",
+        "running": "The call is running.",
+        "executed": "The call was executed.",
+        "failed": "The call was executed, but the tool reported an error ({code}).",
+        "refused": "The call was not executed: a check rejected it ({code}).",
+        "not_started": "The call was not executed: it was not reached in time.",
+        "lost": "The call did not report back. It is unknown whether it had any effect."
+      }
     },
     "file": {
       "skipped": "{count, plural, one {I skipped one file.} other {I skipped # files.}}",

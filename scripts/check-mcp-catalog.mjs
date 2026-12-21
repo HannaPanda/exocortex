@@ -95,6 +95,11 @@ const EXEMPT = [
       "Telegram's webhook (issue #211, ADR-134). Telegram calls it with the secret it was given, nobody else; a tool that called it would be an agent pretending to be a messenger. What a person does with the channel (reading the link, making a pairing code, choosing the workspace, unlinking) is a tool each.",
   },
   {
+    route: 'POST /api/ai/runs/:x/call-approvals',
+    reason:
+      "A run of a work item lays a call the foreign-text lock refused before the requester (issue #441, ADR-141 addendum). The worker's tool loop calls it with a service token of the purpose `call-approval`, with the run's id signed into it, which no session, no run's `ai-tools` token and no `exo_` token holds and which reaches no other route. The built-in AI reaches the capability as `exo_chat_call_approval`, answered in the loop by the call's number; an external agent has no foreign-text lock to be laid before anybody. Deciding is `exo_attention_resolve`'s ordinary route, which refuses every agent and run (`attention_human_only`).",
+  },
+  {
     route: 'POST /api/channels/telegram/approvals/:x',
     reason:
       "Redeems a button pressed under a Telegram notice about an approval (issue #211, ADR-137). The worker calls it with a service token of the purpose `channel-approval`, which no session, no run and no `exo_` token holds and which reaches no other route; it names a press the webhook stored, nothing more. A tool that called it would be an agent pretending to be a person's thumb in their messenger. Answering an approval is the ordinary route, `exo_attention_resolve`, which refuses an agent and a run (`attention_human_only`).",

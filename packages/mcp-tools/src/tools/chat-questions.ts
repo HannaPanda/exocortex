@@ -74,7 +74,9 @@ export const chatAskTool: AnyToolDefinition = defineTool({
 
 /**
  * A call the foreign-text lock refused, laid before the person in the chat
- * (issue #427, ADR-141).
+ * (issue #427, ADR-141), or on a work item before its requester, when that
+ * is the person the run acts for (issue #441): there the loop hands it to the
+ * API, which raises it as the work's question.
  *
  * The built-in loop answers it itself and reaches no route: it froze the
  * refused call, tool and values, at the refusal, and this tool names that
@@ -92,7 +94,8 @@ export const chatCallApprovalTool: AnyToolDefinition = defineTool({
     'Legt der Person einen Aufruf zur Freigabe vor, den die Sperre nach Fremdinhalt in diesem ' +
     'Lauf abgelehnt hat, aber nur, wenn die Ablehnung diesen Ausweg nennt. call ist die Nummer ' +
     'aus der Ablehnung; Werkzeug und Werte sind festgehalten, wie du sie geschickt hast. Die ' +
-    'Person sieht sie und entscheidet; nach „Ausführen“ läuft genau dieser Aufruf einmal. Dein ' +
+    'Person sieht sie und entscheidet (im Chat die Person, die chattet; bei einem Auftrag die ' +
+    'Person, die ihn gestellt hat); nach „Ausführen“ läuft genau dieser Aufruf einmal. Dein ' +
     'Lauf endet nach diesem Aufruf: schreib vorher, was du vorlegst und warum.',
   inputSchema: z.object({ call: z.number().int().positive().max(100_000) }),
   surfaces: ['ai'],

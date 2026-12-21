@@ -250,14 +250,19 @@ export async function subjectChangesetsFor(
 /** Why an approval can no longer be given (issues #140 and #427). */
 export type StaleReason = 'subject_changed' | 'expired' | 'conversation_deleted';
 
-/** Whether an approval of a call can still be given: within its day, its chat still there. */
+/**
+ * Whether an approval of a call can still be given: within its day, and in a
+ * chat, its chat still there. A work item's goes on without its run's
+ * conversation, from its working state (issue #441, ADR-069).
+ */
 export function callApprovalStale(
   subject: AttentionSubject | null,
   run: { conversationId: string | null } | null,
   now: Date = new Date(),
+  onWorkItem = false,
 ): Extract<StaleReason, 'expired' | 'conversation_deleted'> | null {
   if (subject?.kind !== 'call') return null;
-  if (run?.conversationId == null) return 'conversation_deleted';
+  if (!onWorkItem && run?.conversationId == null) return 'conversation_deleted';
   return Date.parse(subject.expiresAt) <= now.getTime() ? 'expired' : null;
 }
 
@@ -279,11 +284,12 @@ export async function staleSubject(
     workspaceId: string;
     subject: Prisma.JsonValue | null;
     aiRun: { conversationId: string | null } | null;
+    workItem?: { id: string } | null;
   },
 ): Promise<StaleReason | null> {
   const subject = parseSubject(row.subject);
   if (subject === null) return null;
-  const call = callApprovalStale(subject, row.aiRun);
+  const call = callApprovalStale(subject, row.aiRun, new Date(), (row.workItem ?? null) !== null);
   if (call !== null) return call;
   if (await subjectChanged(prisma, row.workspaceId, subject)) return 'subject_changed';
   if (subject.kind === 'changeset') {
@@ -306,11 +312,22 @@ export async function staleSubject(
  * A refused call is decided where its values are shown (issue #427,
  * ADR-141): the browser's card, or a Telegram notice that carries them. The
  * app shows an item's title, not the call, so its signature decides none.
+ * And only by its recipient (issue #441): the call runs in that person's
+ * name, so on a work item nobody who manages the work stands in for them.
  */
-export function assertCallDecidableVia(row: { subject: Prisma.JsonValue | null }, via: string) {
-  if (via !== 'app_signature' || parseSubject(row.subject)?.kind !== 'call') return;
-  throw new AppError(
-    'app_decision_call_in_browser',
-    'An approval of a refused call is decided in the browser, where its values are shown',
-  );
+export function assertCallDecidableVia(
+  row: { subject: Prisma.JsonValue | null; recipientId: string | null },
+  via: string,
+  userId: string,
+) {
+  if (parseSubject(row.subject)?.kind !== 'call') return;
+  if (via === 'app_signature') {
+    throw new AppError(
+      'app_decision_call_in_browser',
+      'An approval of a refused call is decided in the browser, where its values are shown',
+    );
+  }
+  if (row.recipientId !== userId) {
+    throw AppError.forbidden('Only the person this was put to answers it');
+  }
 }

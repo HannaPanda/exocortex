@@ -96,7 +96,8 @@
       "refused": "Der Aufruf wurde nicht ausgeführt: eine Prüfung hat ihn beim Ausführen abgelehnt ({code}).",
       "not_started": "Der Aufruf wurde nicht ausgeführt: er kam nicht rechtzeitig an die Reihe.",
       "pending": "Der Aufruf wartet darauf, ausgeführt zu werden.",
-      "running": "Der Aufruf lief noch, als der Chat weiterging. Das Ergebnis steht hier, sobald er fertig ist."
+      "running": "Der Aufruf läuft. Sobald er fertig ist, steht das Ergebnis hier und geht in den Chat oder den Auftrag.",
+      "lost": "Der Aufruf hat sich nicht zurückgemeldet. Ob er etwas bewirkt hat, ist nicht bekannt."
     }
   },
   "option": {

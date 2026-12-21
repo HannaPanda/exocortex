@@ -117,7 +117,8 @@ ADR-055 without their revision), `page` (`replace` or `append`) or `create`
   person's at the browser, as above, and the write it replays is the
   person's own.
 - **A write no proposal carries is approved as a call, not proposed**
-  (issue #427, ADR-141). After foreign text in a person's own chat, the five
+  (issue #427, ADR-141). After foreign text in a person's own chat, or on a
+  work item whose requester the run acts for (issue #441), the five
   page writes a changeset knows (`AUTONOMOUS_WRITE_TOOLS`,
   `AUTONOMOUS_CREATE_TOOLS`) keep the proposal, which shows the diff, and
   never get the other way. Every other writing tool (an external tool, a

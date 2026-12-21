@@ -1078,6 +1078,17 @@ export const channelInboundJobSchema = z.discriminatedUnion('kind', [
    * chain live, and the run's end or its age stops it.
    */
   jobBase.extend({ kind: z.literal('typing'), bindingId: idSchema, runId: idSchema }),
+  /**
+   * The notice a button was pressed under, drawn again from the item as it
+   * is now (issue #441): what was chosen and, for an approved call, what
+   * became of it. Queued by the press and again when the call ends; on this
+   * queue, one job after another, so the last edit says the newest state.
+   */
+  jobBase.extend({
+    kind: z.literal('approval_notice'),
+    updateRowId: idSchema,
+    attentionItemId: idSchema,
+  }),
 ]);
 export type ChannelInboundJob = z.infer<typeof channelInboundJobSchema>;
 
@@ -1096,12 +1107,14 @@ export type ChannelDeliveryJob = z.infer<typeof channelDeliveryJobSchema>;
  * An approved call to run (issue #427, ADR-141). The answer settled its
  * attention item and marked the call `pending` in one statement; the worker
  * claims it from there, asks every check again but the foreign-text lock,
- * runs exactly the frozen call and records what happened. Waited on like a
- * picture (`QueueRegistry.enqueueAndWait`): the answer carries the chat on
- * with the outcome. Answers a `CallApprovalRunResult`.
+ * runs exactly the frozen call and records what happened. The browser's
+ * answer waits for it (`QueueRegistry.enqueueAndWait`); a Telegram press
+ * does not (issue #441) and names the pressed update instead, so the notice
+ * is drawn again once the call ends. Answers a `CallApprovalRunResult`.
  */
 export const approvedCallJobSchema = jobBase.extend({
   attentionItemId: idSchema,
+  channelUpdateRowId: idSchema.optional(),
 });
 export type ApprovedCallJob = z.infer<typeof approvedCallJobSchema>;
 

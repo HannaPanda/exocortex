@@ -1636,6 +1636,16 @@ describes each of them.
   through a fresh loop (`heldRunnerInput`) as the person under every check
   but the foreign-text lock. The outcome and the fenced answer carry the
   chat on; `expire-call-approvals` settles the late and the orphaned.
+  Addendum (#441): the chat or work goes on when the call ends, never with
+  "still running": the worker announces `call_ended`, and the waiting
+  answer, the API's subscriber and its minute sweep carry on under one lock
+  per run (`withCarryOnLock`), a late end marked `callLate`; the sweep sets
+  `not_started` after the wait and `lost` after 30 minutes. A Telegram press
+  waits for none of it and its notice is redrawn (`approval_notice`). A work
+  item's run lays its call before the requester, only when that is the run's
+  person and no eval, through `POST /api/ai/runs/:runId/call-approvals` (token
+  purpose `call-approval`), raised as the work's question; only the
+  recipient answers it.
   Full list: `docs/adr/`.
 
 ## How to extend the system

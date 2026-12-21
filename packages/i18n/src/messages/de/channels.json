@@ -49,7 +49,17 @@
       "answeredTitle": "Beantwortet in Telegram",
       "answeredLine": "Deine Antwort: {option}",
       "staleTitle": "Nicht freigegeben",
-      "staleLine": "Eine betroffene Seite hat sich geändert, seit gefragt wurde. Nichts wurde freigegeben."
+      "staleLine": "Eine betroffene Seite hat sich geändert, seit gefragt wurde. Nichts wurde freigegeben.",
+      "callStarted": "Freigegeben. Der Aufruf läuft, das Ergebnis erscheint gleich in dieser Nachricht.",
+      "callOutcome": {
+        "pending": "Der Aufruf wartet darauf, ausgeführt zu werden.",
+        "running": "Der Aufruf läuft.",
+        "executed": "Der Aufruf wurde ausgeführt.",
+        "failed": "Der Aufruf wurde ausgeführt, das Werkzeug meldet einen Fehler ({code}).",
+        "refused": "Der Aufruf wurde nicht ausgeführt: eine Prüfung hat ihn abgelehnt ({code}).",
+        "not_started": "Der Aufruf wurde nicht ausgeführt: er kam nicht rechtzeitig an die Reihe.",
+        "lost": "Der Aufruf hat sich nicht zurückgemeldet. Ob er etwas bewirkt hat, ist nicht bekannt."
+      }
     },
     "file": {
       "skipped": "{count, plural, one {Eine Datei habe ich nicht übernommen.} other {# Dateien habe ich nicht übernommen.}}",

@@ -7,22 +7,22 @@ dich"), one list across every workspace.
 
 ## Where things are
 
-| Piece         | Location                                                                                                         |
-| ------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Table         | `attention_item` (`schema.prisma`), partial unique index over open `dedupeKey` in the migration                  |
-| Wire contract | `packages/contracts/src/attention.ts`                                                                            |
-| Raising       | `packages/database/src/attention.ts` (shared by API and worker: dedupe keys, `raiseAttentionItems`)              |
-| State sync    | `apps/api/src/attention/attention-sync.ts`, `apps/api/src/work-items/work-item-attention.ts`                     |
-| Checkpoints   | `attention-subject.ts` (approval binding), `work-item-resume.service.ts` and `work-item-resume-prompt.ts`        |
-| Carrying on   | `attention-carry-on.service.ts`: after any settlement, the resume (ADR-068) or the chat post (ADR-103)           |
-| Chat question | `chat-question-answers.service.ts`, `chat-question-answer.ts`, `supersedeChatQuestions` in `attention-sync`      |
-| Who may see   | `attention-privacy.ts`: a chat's item is the chat's (issue #420, ADR-108 addendum)                               |
-| Refused calls | worker `call-approvals.ts` (freeze, raise), `processors/approved-call.ts` (run); API `call-approvals.service.ts` |
-| REST          | `apps/api/src/attention/` (controller, service), questions in `work-item-questions.service.ts`                   |
-| Failed runs   | maintenance task `raise-run-failure-attention` (`apps/worker/src/processors/maintenance-tasks/attention.ts`)     |
-| Tools         | `packages/mcp-tools/src/tools/attention.ts`, domain `attention`; `exo_chat_ask` in `chat-questions.ts`           |
-| Browser       | `apps/web/src/components/attention/`, route `/wartet`, top bar button, work item detail, chat, run inspector     |
-| Words         | `packages/i18n/src/messages/de/attention.json`, feature entry `wartet-auf-dich`                                  |
+| Piece         | Location                                                                                                                                                                                                                                                                                          |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Table         | `attention_item` (`schema.prisma`), partial unique index over open `dedupeKey` in the migration                                                                                                                                                                                                   |
+| Wire contract | `packages/contracts/src/attention.ts`                                                                                                                                                                                                                                                             |
+| Raising       | `packages/database/src/attention.ts` (shared by API and worker: dedupe keys, `raiseAttentionItems`)                                                                                                                                                                                               |
+| State sync    | `apps/api/src/attention/attention-sync.ts`, `apps/api/src/work-items/work-item-attention.ts`                                                                                                                                                                                                      |
+| Checkpoints   | `attention-subject.ts` (approval binding), `work-item-resume.service.ts` and `work-item-resume-prompt.ts`                                                                                                                                                                                         |
+| Carrying on   | `attention-carry-on.service.ts`: after any settlement, the resume (ADR-068) or the chat post (ADR-103)                                                                                                                                                                                            |
+| Chat question | `chat-question-answers.service.ts`, `chat-question-answer.ts`, `supersedeChatQuestions` in `attention-sync`                                                                                                                                                                                       |
+| Who may see   | `attention-privacy.ts`: a chat's item is the chat's (issue #420, ADR-108 addendum)                                                                                                                                                                                                                |
+| Refused calls | worker `call-approvals.ts` (freeze, raise in a chat), `processors/approved-call.ts` (run, announce the end); API `call-approvals.service.ts` (hand over, carry on after the end, sweep), `call-approval-requests.service.ts` (raise on a work item); database `call-approvals.ts` (the one draft) |
+| REST          | `apps/api/src/attention/` (controller, service), questions in `work-item-questions.service.ts`                                                                                                                                                                                                    |
+| Failed runs   | maintenance task `raise-run-failure-attention` (`apps/worker/src/processors/maintenance-tasks/attention.ts`)                                                                                                                                                                                      |
+| Tools         | `packages/mcp-tools/src/tools/attention.ts`, domain `attention`; `exo_chat_ask` in `chat-questions.ts`                                                                                                                                                                                            |
+| Browser       | `apps/web/src/components/attention/`, route `/wartet`, top bar button, work item detail, chat, run inspector                                                                                                                                                                                      |
+| Words         | `packages/i18n/src/messages/de/attention.json`, feature entry `wartet-auf-dich`                                                                                                                                                                                                                   |
 
 ## Routes
 
@@ -36,35 +36,38 @@ dich"), one list across every workspace.
 
 ## Lifecycle
 
-| Trigger                                                   | Effect                                                                                                   |
-| --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| work item enters `review`, `blocked`, `waiting_for_human` | one system item (`review`, `blocked`, `information`), unless a question is open                          |
-| work item leaves that state                               | the item is `resolved` with the new status                                                               |
-| ... leaving `waiting_for_human` with an approval open     | the approval is `obsolete` (`approval_not_given`), questions `resolved`                                  |
-| work item becomes `done`, `failed`                        | everything open on it is `resolved`                                                                      |
-| work item becomes `cancelled` or is deleted               | everything open on it is `obsolete`                                                                      |
-| latest run behind open work fails                         | one `run_failed` item within a minute (the sweep)                                                        |
-| a new run starts                                          | open `run_failed` items are `resolved` with that run                                                     |
-| blocking question asked on a work item                    | the work moves to `waiting_for_human`, the asking run ends after its turn                                |
-| last blocking question answered or withdrawn              | the work moves to `queued`                                                                               |
-| ... and the assistant holds the work and a run asked      | the answers are posted into that run's conversation, the work moves to working                           |
-| review asked for on a work item                           | the work moves to `review`; the review item carries the context and the run                              |
-| approval answered after a subject page moved              | the item is `obsolete` (`subject_changed`), and the run is told so                                       |
-| changeset handed in (issue #141)                          | on a work item a review (the work moves to `review`), otherwise an approval                              |
-| last change of that changeset decided                     | the item is `resolved` with the decision; a review sends the work to `working`                           |
-| a chat run asks about no work item (issue #275, ADR-103)  | blocking, addressed to the person chatting; the run ends after its turn                                  |
-| ... its last question answered                            | the answers are posted into the chat as the person's message, the next run                               |
-| ... the person types in that chat instead                 | the open questions are `obsolete` (`chat_moved_on`), approvals only `released`                           |
-| a chat run hands a proposal in (issue #400)               | its approval is blocking, addressed to the person chatting; the run ends                                 |
-| ... its last change decided, nothing else of the run open | the decision is posted into the chat as the person's message, the next run                               |
-| ... the person types in that chat instead                 | the approval stays open, `blocking` false (`released`); deciding posts nothing                           |
-| a chat run lays a refused call before the person (#427)   | an approval bound to the call, blocking, addressed to the person chatting                                |
-| ... answered "Ausführen"                                  | `callOutcome: pending` in the same statement, the worker runs it once, the chat goes on with the outcome |
-| ... answered "Nicht ausführen"                            | nothing runs, the chat goes on with the decision                                                         |
-| ... unanswered after a day, or its chat deleted           | `obsolete` (`expired`, `conversation_deleted`), on answering or by the sweep                             |
-| workflow approval node runs (issue #163)                  | one system item, `approve`/`reject`, no work item, `workflowExecutionId` set                             |
-| ... answered by a person                                  | `resolved`; the workflow wake queues the node's `resume`                                                 |
-| ... its workflow run ends first                           | the item is `obsolete` (`workflow_ended`)                                                                |
+| Trigger                                                           | Effect                                                                                                     |
+| ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| work item enters `review`, `blocked`, `waiting_for_human`         | one system item (`review`, `blocked`, `information`), unless a question is open                            |
+| work item leaves that state                                       | the item is `resolved` with the new status                                                                 |
+| ... leaving `waiting_for_human` with an approval open             | the approval is `obsolete` (`approval_not_given`), questions `resolved`                                    |
+| work item becomes `done`, `failed`                                | everything open on it is `resolved`                                                                        |
+| work item becomes `cancelled` or is deleted                       | everything open on it is `obsolete`                                                                        |
+| latest run behind open work fails                                 | one `run_failed` item within a minute (the sweep)                                                          |
+| a new run starts                                                  | open `run_failed` items are `resolved` with that run                                                       |
+| blocking question asked on a work item                            | the work moves to `waiting_for_human`, the asking run ends after its turn                                  |
+| last blocking question answered or withdrawn                      | the work moves to `queued`                                                                                 |
+| ... and the assistant holds the work and a run asked              | the answers are posted into that run's conversation, the work moves to working                             |
+| review asked for on a work item                                   | the work moves to `review`; the review item carries the context and the run                                |
+| approval answered after a subject page moved                      | the item is `obsolete` (`subject_changed`), and the run is told so                                         |
+| changeset handed in (issue #141)                                  | on a work item a review (the work moves to `review`), otherwise an approval                                |
+| last change of that changeset decided                             | the item is `resolved` with the decision; a review sends the work to `working`                             |
+| a chat run asks about no work item (issue #275, ADR-103)          | blocking, addressed to the person chatting; the run ends after its turn                                    |
+| ... its last question answered                                    | the answers are posted into the chat as the person's message, the next run                                 |
+| ... the person types in that chat instead                         | the open questions are `obsolete` (`chat_moved_on`), approvals only `released`                             |
+| a chat run hands a proposal in (issue #400)                       | its approval is blocking, addressed to the person chatting; the run ends                                   |
+| ... its last change decided, nothing else of the run open         | the decision is posted into the chat as the person's message, the next run                                 |
+| ... the person types in that chat instead                         | the approval stays open, `blocking` false (`released`); deciding posts nothing                             |
+| a chat run lays a refused call before the person (#427)           | an approval bound to the call, blocking, addressed to the person chatting                                  |
+| ... answered "Ausführen"                                          | `callOutcome: pending` in the same statement, the worker runs it once, the chat goes on once it ended      |
+| ... answered "Nicht ausführen"                                    | nothing runs, the chat goes on with the decision                                                           |
+| ... unanswered after a day, or its chat deleted                   | `obsolete` (`expired`, `conversation_deleted`), on answering or by the sweep                               |
+| a work item's run lays a refused call before the requester (#441) | the same approval on the work item, addressed to the requester; the work moves to `waiting_for_human`      |
+| ... answered "Ausführen" or "Nicht ausführen"                     | the work moves to `queued`; once the call ended, the run's conversation gets the outcome, the work goes on |
+| ... unanswered after a day                                        | stays open; answering it settles it `obsolete` (`expired`) and the run is told                             |
+| workflow approval node runs (issue #163)                          | one system item, `approve`/`reject`, no work item, `workflowExecutionId` set                               |
+| ... answered by a person                                          | `resolved`; the workflow wake queues the node's `resume`                                                   |
+| ... its workflow run ends first                                   | the item is `obsolete` (`workflow_ended`)                                                                  |
 
 ## Rules worth knowing before changing anything
 
@@ -208,10 +211,42 @@ dich"), one list across every workspace.
   proposal, an approval of a call the person typed past (`blocking` false)
   stays open and runs on "Ausführen", but posts nothing into the chat: its
   outcome is on the card only, and a run that lays the same call before the
-  person again is told so instead of being promised an answer. A press on a
-  Telegram button waits for the call (the worker's request allows
-  `CALL_APPROVAL_WAIT_MS` and more), so `channel-inbound` holds that long
-  at most behind it.
+  person again is told so instead of being promised an answer.
+- **An approved call carries on when it ends, not when it is answered**
+  (issue #441, ADR-141 addendum). The browser's answer still waits up to
+  `CALL_APPROVAL_WAIT_MS` (`CallApprovalsService.run`), so its card says what
+  happened; a Telegram press does not wait (`CallApprovalsService.start`,
+  `resolve` with `via: approval_button` and the press's `channelUpdateRowId`):
+  the press is answered at once ("läuft"), and the worker queues
+  `approval_notice` on `channel-inbound` when the call ends, which draws the
+  notice again from the item, with the outcome and never the call's answer.
+  `ChatQuestionAnswersService` and `WorkItemResumeService` post nothing while
+  one of the run's approved calls is `pending` or `running`; the end carries
+  the chat or the work on, noticed by whoever comes first: the answer that
+  waited, the worker's `attention.changed` with action `call_ended` on the bus
+  (`CallApprovalsService` subscribes), or its sweep every minute. The sweep
+  also settles a call nobody took within the wait as `not_started` and one
+  `running` past `CALL_APPROVAL_LOST_MS` as `lost`; the worker claims nothing
+  older than the wait and records only over its own `running`, so a lost call
+  stays lost. Carrying on runs under `withCarryOnLock` (one advisory lock per
+  run or work item), so the three never post twice. An end after the wait is
+  marked `callLate`, and the chat's line says so.
+- **A work item's run lays its call before the requester** (issue #441).
+  Only when the requester (a person, or the person the assistant asked for)
+  is the person the run acts for, and never in an eval replay
+  (`callApprovalTarget` in the worker's `run-tools.ts`). The worker does not
+  raise it: it hands the frozen call to `POST /api/ai/runs/:runId/call-approvals`
+  with a `call-approval` service token (the run's id signed into it), and
+  `CallApprovalRequestsService` raises it through
+  `WorkItemQuestionsService.raiseRequest`, so the work waits in
+  `waiting_for_human` with a checkpoint and a history line like for any
+  question. Only its recipient answers it, whoever else manages the work
+  (`assertMayAnswer`). The worker runs the call under the run's policy read
+  again (`resolveRunPolicy`: profile, mode, grant), without needing the run's
+  conversation; the resumed run is told the outcome and the fenced answer
+  (`work-item-answers.ts`), with the answer's origin on the message. The
+  maintenance sweep leaves such an item open when its day runs out: settling
+  it is the work item's change, made when somebody answers it.
 - **A workflow's approval** (issue #163, ADR-078) is raised by the worker, not
   here, and carries `workflowExecutionId`. Only a person answers it, like
   every approval: an agent, a token or the built-in AI gets

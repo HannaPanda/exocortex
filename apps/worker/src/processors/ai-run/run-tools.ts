@@ -1,4 +1,9 @@
-import { type AiRunTimeouts, type AiWriteMode, type Settings } from '@exocortex/contracts';
+import {
+  type AiRunTimeouts,
+  type AiWriteMode,
+  callApprovalRaiseResponseSchema,
+  type Settings,
+} from '@exocortex/contracts';
 import { type AiMessage } from '@exocortex/contracts';
 import {
   type AiRun,
@@ -186,18 +191,41 @@ export function heldRunnerInput(input: {
   };
 }
 
+/**
+ * Who a refused call of this run is laid before (issue #427, #441), or null.
+ * In a person's own chat, the person chatting. On a work item, its requester,
+ * and only when that is the person the run acts for: the call runs in that
+ * person's name, so nobody decides about somebody else's. An eval replay has
+ * nobody to ask.
+ */
+async function callApprovalTarget(input: RunToolsInput): Promise<'chat' | 'work_item' | null> {
+  const { run, policy, dependencies } = input;
+  if (policy.evalHold !== null || run.evalAttemptId !== null) return null;
+  if (run.workItemId === null) return run.conversationId === null ? null : 'chat';
+  if (dependencies.callApprovalClientFor == null) return null;
+  const work = await dependencies.prisma.workItem.findUnique({
+    where: { id: run.workItemId },
+    select: { requesterKind: true, requesterId: true, closedAt: true },
+  });
+  const decides =
+    work !== null &&
+    work.closedAt === null &&
+    work.requesterKind !== 'AGENT' &&
+    work.requesterId === run.createdById;
+  return decides ? 'work_item' : null;
+}
+
 /** The tool loop of one run, told what it may offer and what it may call. */
 function createRunToolRunner(
   input: RunToolsInput & {
     externalTools: ExternalToolSource | null;
     describeImage: ToolImageDescriber | null;
     routing: ToolRoutingOutcome;
+    callTarget: 'chat' | 'work_item' | null;
   },
 ): ToolRunner {
-  const { run, policy } = input;
-  // A refused call is laid before the person chatting, and only there (issue
-  // #427): a work item has no chat to wait in, and an eval replay nobody to ask.
-  const ownChat = run.workItemId === null && run.conversationId !== null;
+  const { run } = input;
+  const raiseFor = input.dependencies.callApprovalClientFor;
   return input.dependencies.toolRunnerFactory!({
     ...heldRunnerInput({ ...input, prisma: input.dependencies.prisma }),
     // Which part of the catalogue this run hears about (issues #121 and
@@ -208,15 +236,25 @@ function createRunToolRunner(
     describeImage: input.describeImage,
     reviewer: runReviewer(input),
     callApprovals:
-      ownChat && policy.evalHold === null
-        ? createCallApprovals({
+      input.callTarget === null
+        ? null
+        : createCallApprovals({
             prisma: input.dependencies.prisma,
             bus: input.dependencies.bus,
             run,
             externalTools: input.externalTools,
             logger: input.logger,
-          })
-        : null,
+            workItemRaiser:
+              input.callTarget === 'work_item' && raiseFor != null
+                ? (request) =>
+                    raiseFor(run.createdById, run.id).request({
+                      method: 'POST',
+                      path: `/api/ai/runs/${encodeURIComponent(run.id)}/call-approvals`,
+                      body: request,
+                      responseSchema: callApprovalRaiseResponseSchema,
+                    })
+                : null,
+          }),
   });
 }
 
@@ -284,6 +322,7 @@ export async function prepareRunTools(
       input.logger,
     ),
     routing,
+    callTarget: await callApprovalTarget(input),
   });
   // What the run was not offered, by name: told in the prompt, because the
   // toolbox's own description did not make the default model look before it

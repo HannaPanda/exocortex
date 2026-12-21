@@ -430,6 +430,173 @@ describe('a refused call the person approves', () => {
     expect(written).toEqual([]);
   });
 
+  it('does not start a call that waited past the wait, and announces that (issue #441)', async () => {
+    const itemId = await refuseAndPresent({ kg: 72.1 });
+    await answer(itemId, 'execute');
+    await prisma.attentionItem.update({
+      where: { id: itemId },
+      data: { settledAt: new Date(Date.now() - 3 * 60_000) },
+    });
+    const published: { payload: { action: string } }[] = [];
+    const enqueued: unknown[] = [];
+    const outcome = await createApprovedCallProcessor({
+      prisma,
+      settings: () => Promise.resolve(settings),
+      toolRunnerFactory: factory,
+      bus: { publish: (event) => Promise.resolve(void published.push(event as never)) },
+      queues: { enqueue: (_name, payload) => Promise.resolve(String(enqueued.push(payload))) },
+    })({ ...job(itemId), payload: { ...job(itemId).payload, channelUpdateRowId: 'upd_9' } });
+    expect(outcome).toEqual({ outcome: 'not_started', code: 'not_started' });
+    expect(await resolutionOf(itemId)).toMatchObject({ callOutcome: 'not_started' });
+    expect(published.map((event) => event.payload.action)).toEqual(['call_ended']);
+    expect(enqueued).toEqual([
+      expect.objectContaining({
+        kind: 'approval_notice',
+        updateRowId: 'upd_9',
+        attentionItemId: itemId,
+      }),
+    ]);
+    expect(written).toEqual([]);
+  });
+
+  it('marks a call that ended after the wait as late and announces its end (issue #441)', async () => {
+    const itemId = await refuseAndPresent({ kg: 72.2 });
+    await answer(itemId, 'execute');
+    // The clock moves on while the call runs: claimed in time, back after the wait.
+    let calls = 0;
+    const now = () => new Date(Date.now() + (calls++ === 0 ? 0 : 3 * 60_000));
+    const published: { payload: { action: string; attentionItemIds: string[] } }[] = [];
+    const outcome = await createApprovedCallProcessor({
+      prisma,
+      settings: () => Promise.resolve(settings),
+      toolRunnerFactory: factory,
+      externalTools: createExternalToolLoader({
+        prisma,
+        env,
+        logger,
+        settings: () => Promise.resolve(settings),
+        insecureForTests,
+      }),
+      bus: { publish: (event) => Promise.resolve(void published.push(event as never)) },
+      now,
+    })(job(itemId));
+    expect(outcome).toEqual({ outcome: 'executed', code: null });
+    expect(await resolutionOf(itemId)).toMatchObject({ callOutcome: 'executed', callLate: true });
+    expect(published).toEqual([
+      expect.objectContaining({
+        type: 'attention.changed',
+        payload: { attentionItemIds: [itemId], action: 'call_ended' },
+      }),
+    ]);
+    expect(written).toEqual([{ kg: 72.2 }]);
+  });
+
+  it('keeps a call the API gave up as lost, whatever comes back afterwards (issue #441)', async () => {
+    const itemId = await refuseAndPresent({ kg: 72.3 });
+    await answer(itemId, 'execute');
+    const outcome = await createApprovedCallProcessor({
+      prisma,
+      settings: () => Promise.resolve(settings),
+      toolRunnerFactory: (input) => ({
+        ...factory(input),
+        run: async () => {
+          // The API's sweep decides it never came back, while it is still out.
+          await prisma.$executeRaw`
+            UPDATE "attention_item"
+               SET "resolution" = "resolution" || '{"callOutcome":"lost","callCode":"lost"}'::jsonb
+             WHERE "id" = ${itemId}`;
+          return { text: 'eingetragen', isError: false, refused: false };
+        },
+      }),
+      externalTools: createExternalToolLoader({
+        prisma,
+        env,
+        logger,
+        settings: () => Promise.resolve(settings),
+        insecureForTests,
+      }),
+    })(job(itemId));
+    expect(outcome).toEqual({ outcome: 'lost', code: 'lost' });
+    expect(await resolutionOf(itemId)).toMatchObject({ callOutcome: 'lost' });
+    expect(await resolutionOf(itemId)).not.toHaveProperty('callResult');
+  });
+
+  it('runs a work item’s call without its conversation, as the run’s person (issue #441)', async () => {
+    const work = await prisma.workItem.create({
+      data: {
+        workspaceId,
+        title: 'Gewicht eintragen',
+        goal: 'Trag das Gewicht ein.',
+        status: 'WAITING_FOR_HUMAN',
+        requesterKind: 'HUMAN',
+        requesterId: ownerId,
+        assigneeKind: 'ASSISTANT',
+      },
+    });
+    const run = await prisma.aiRun.create({
+      data: {
+        workspaceId,
+        createdById: ownerId,
+        provider: 'mock',
+        model: 'mock/model',
+        messages: [],
+        status: 'COMPLETED',
+        workItemId: work.id,
+        conversationId: null,
+      },
+    });
+    const args = '{"body":"Erledigt","documentId":"doc12345678"}';
+    const item = await prisma.attentionItem.create({
+      data: {
+        workspaceId,
+        kind: 'APPROVAL',
+        status: 'OPEN',
+        title: 'Gesperrten Aufruf freigeben: exo_comment_create',
+        urgency: 'NORMAL',
+        recipientId: ownerId,
+        raisedByKind: 'ASSISTANT',
+        raisedById: ownerId,
+        system: false,
+        aiRunId: run.id,
+        workItemId: work.id,
+        options: [
+          { id: 'execute', label: null },
+          { id: 'skip', label: null },
+        ],
+        noteMode: 'NONE',
+        blocking: true,
+        action: 'Genau diesen Aufruf einmal ausführen.',
+        subject: {
+          kind: 'call',
+          tool: 'exo_comment_create',
+          arguments: args,
+          hash: callApprovalHash('exo_comment_create', args),
+          call: 4,
+          expiresAt: new Date(Date.now() + 60_000).toISOString(),
+          external: null,
+        },
+      },
+    });
+    await answer(item.id, 'execute');
+    const handed: ToolRunnerFactoryInput[] = [];
+    const outcome = await createApprovedCallProcessor({
+      prisma,
+      settings: () => Promise.resolve(settings),
+      toolRunnerFactory: (input) => ({
+        ...factory(input),
+        run: () => {
+          handed.push(input);
+          return Promise.resolve({ text: 'Kommentar angelegt.', isError: false, refused: false });
+        },
+      }),
+    })(job(item.id));
+    expect(outcome).toEqual({ outcome: 'executed', code: null });
+    expect(handed[0]).toMatchObject({ userId: ownerId, runId: run.id, chatRun: false });
+    await prisma.attentionItem.delete({ where: { id: item.id } });
+    await prisma.aiRun.delete({ where: { id: run.id } });
+    await prisma.workItem.delete({ where: { id: work.id } });
+  });
+
   it('is settled by the sweep once its day is over or its chat is gone', async () => {
     const late = await refuseAndPresent({ kg: 50 });
     const orphan = await refuseAndPresent({ kg: 51 });

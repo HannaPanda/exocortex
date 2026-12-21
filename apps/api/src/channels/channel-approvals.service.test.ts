@@ -111,6 +111,8 @@ describe('ChannelApprovalsService', () => {
       via: 'approval_button',
       request: { optionId: 'yes' },
       correlationId: 'c',
+      // An approved call is not waited for; its notice is drawn again (issue #441).
+      channelUpdateRowId: 'upd_1',
     });
     expect(w.buttonLeft()).toBeNull();
     // The same press again (a replay with a new update id): nothing left to claim.

@@ -4,6 +4,7 @@ import {
   type AttentionDraft,
   type AttentionKind as PrismaAttentionKind,
   type PrismaClient,
+  type PrismaTransactionClient,
   raiseAttentionItems,
   recordWorkCheckpoint,
 } from '@exocortex/database';
@@ -53,6 +54,12 @@ export class WorkItemQuestionsService {
     actor: WorkItemActor;
     draft: AttentionDraft;
     correlationId: string;
+    /**
+     * Asked first, inside the transaction that raises: a refused call laid
+     * before the requester counts the run's open approvals under a lock here
+     * (issue #441). Throws to raise nothing.
+     */
+    guard?: (tx: PrismaTransactionClient) => Promise<void>;
   }): Promise<string> {
     const existing = await this.workItems.loadRow(input.workItemId);
     await this.workItems.assertMayUpdate(existing, input.actor.userId, true);
@@ -65,6 +72,7 @@ export class WorkItemQuestionsService {
 
     const { id, attention } = await this.prisma.$transaction(async (tx) => {
       const changes = emptyChanges();
+      await input.guard?.(tx);
       const [created] = await raiseAttentionItems(tx, [input.draft]);
       if (created === undefined) {
         // The same question is already open: answer with it, change nothing.
@@ -198,8 +206,17 @@ export class WorkItemQuestionsService {
     optionId: string | undefined;
     note: string | undefined;
     reason: string | undefined;
-    /** Why an obsolete item is obsolete; `withdrawn` unless an approval went stale (issue #140). */
-    obsoleteReason?: 'withdrawn' | 'subject_changed';
+    /**
+     * Why an obsolete item is obsolete; `withdrawn` unless an approval went
+     * stale (issue #140) or an approval of a call ran out of its day (#441).
+     */
+    obsoleteReason?: 'withdrawn' | 'subject_changed' | 'expired' | 'conversation_deleted';
+    /**
+     * Added to a resolved item's resolution in the statement that settles it:
+     * "Ausführen" on a refused call claims the call there (`callOutcome:
+     * pending`, issues #427 and #441), so of two answers one runs it.
+     */
+    claims?: { callOutcome: 'pending' };
     /** Whether the work waited on this one (issue #140). */
     blocking: boolean;
     correlationId: string;
@@ -220,6 +237,7 @@ export class WorkItemQuestionsService {
             : {
                 ...(input.optionId === undefined ? {} : { optionId: input.optionId }),
                 ...(input.note === undefined ? {} : { note: input.note }),
+                ...input.claims,
               },
       });
       if (!settled) throw new AppError('attention_item_settled', 'The item is already settled');

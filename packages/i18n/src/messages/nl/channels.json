@@ -49,7 +49,17 @@
       "answeredTitle": "Beantwoord in Telegram",
       "answeredLine": "Je antwoord: {option}",
       "staleTitle": "Niet goedgekeurd",
-      "staleLine": "Een betrokken pagina is gewijzigd sinds de vraag werd gesteld. Er is niets goedgekeurd."
+      "staleLine": "Een betrokken pagina is gewijzigd sinds de vraag werd gesteld. Er is niets goedgekeurd.",
+      "callStarted": "Goedgekeurd. De aanroep wordt uitgevoerd, het resultaat verschijnt zo meteen in dit bericht.",
+      "callOutcome": {
+        "pending": "De aanroep wacht op uitvoering.",
+        "running": "De aanroep wordt uitgevoerd.",
+        "executed": "De aanroep is uitgevoerd.",
+        "failed": "De aanroep is uitgevoerd, de tool meldt een fout ({code}).",
+        "refused": "De aanroep is niet uitgevoerd: geweigerd door een controle ({code}).",
+        "not_started": "De aanroep is niet uitgevoerd: hij was niet op tijd aan de beurt.",
+        "lost": "De aanroep heeft niets meer van zich laten horen. Het is niet bekend of hij iets heeft uitgericht."
+      }
     },
     "file": {
       "skipped": "{count, plural, one {Eén bestand heb ik overgeslagen.} other {# bestanden heb ik overgeslagen.}}",

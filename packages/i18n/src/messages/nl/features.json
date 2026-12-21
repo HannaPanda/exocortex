@@ -2238,13 +2238,14 @@
   },
   "gesperrten-aufruf-freigeben": {
     "title": "Geblokkeerde AI-aanroep goedkeuren",
-    "summary": "Als de AI in een chat externe inhoud heeft gelezen, blokkeert ze daarna schrijvende tools. Zo’n geblokkeerde aanroep, bijvoorbeeld een item op een externe MCP-server, kan ze aan jou ter goedkeuring voorleggen. Je ziet de tool en de waarden en beslist met „Uitvoeren” of „Niet uitvoeren”.",
+    "summary": "Heeft de AI in een chat of bij een taak externe inhoud gelezen, dan blokkeert ze daarna schrijvende tools. Zo’n geblokkeerde aanroep, bijvoorbeeld een item op een externe MCP-server, kan ze aan jou ter goedkeuring voorleggen. Je ziet de tool en de waarden en beslist met „Uitvoeren” of „Niet uitvoeren”.",
     "details": {
       "p1": "De kaart verschijnt in de chat en onder „Wacht op jou”. Ze toont de tool, bij een externe tool ook de server, en elke waarde als tekst. Lange waarden klap je uit. Een opmerking herinnert eraan dat de waarden zijn ontstaan na het lezen van externe inhoud.",
-      "p2": "Na „Uitvoeren” draait precies deze aanroep één keer, met precies deze waarden en namens jou. Alle andere controles blijven daarbij van kracht; alleen de blokkade na externe inhoud wordt door jouw beslissing opgeheven. Het resultaat verschijnt als volgend bericht in de chat. „Niet uitvoeren” voert niets uit en meldt dit aan de AI.",
-      "p3": "Beslissen kun je in de browser of met een goedkeuringsknop in Telegram, als je die hebt ingeschakeld. Het Telegram-bericht toont dan elke waarde; passen de waarden er niet helemaal in, dan beslis je in de browser. In de app kan het nog niet, omdat die de waarden niet toont. Een getypte „Ja” in de chat voert niets uit. Een goedkeuring is één dag geldig. Pagina-wijzigingen gaan verder als voorstel met vergelijking."
+      "p2": "Na „Uitvoeren” draait precies deze aanroep één keer, met exact deze waarden en uit jouw naam. Alle andere controles blijven gewoon gelden; je beslissing heft alleen de blokkering na externe inhoud op. Zodra de aanroep klaar is, verschijnt het resultaat als volgend bericht in de chat. Duurt het langer dan twee minuten, dan komt het resultaat alsnog binnen, met de opmerking dat het laat was. „Niet uitvoeren” voert niets uit en laat dat aan de AI weten.",
+      "p3": "Beslissen kun je in de browser of met een goedkeuringsknop in Telegram, als je die hebt ingeschakeld. Het Telegram-bericht toont dan elke waarde; passen de waarden er niet helemaal in, dan beslis je in de browser. Na het indrukken van de knop antwoordt Telegram direct, en zodra de aanroep klaar is, staat het resultaat in datzelfde bericht. Andere berichten aan de bot hoeven ondertussen niet te wachten. In de app kan het nog niet, omdat die de waarden niet toont. Een getypt „Ja” in de chat voert niets uit. Een goedkeuring blijft één dag geldig. Pagina-wijzigingen blijven lopen als voorstel met vergelijking.",
+      "p4": "Bij een taak gaat de goedkeuring naar de persoon die de taak heeft ingediend, en alleen als de AI ook voor die persoon werkt. De taak wacht dan op jou. Na jouw beslissing en het afronden van de aanroep gaat de taak verder met het resultaat. Bij testruns (evals) legt de AI niets voor."
     },
-    "where": "In de chat onder het antwoord van de AI en onder „Wacht op jou”."
+    "where": "In de chat onder het antwoord van de AI, bij de taak en onder „Wacht op jou”."
   },
   "fremdinhalte-als-sicher-markieren": {
     "title": "Externe inhoud vinden en als veilig markeren",

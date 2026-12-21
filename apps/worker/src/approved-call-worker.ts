@@ -10,16 +10,17 @@ import { type WorkerRuntime } from './runtime';
 
 /**
  * Approved calls (issue #427, ADR-141): one call a person approved after the
- * foreign-text lock refused it, run once and answered to the request that
- * waits for it. Concurrency 2, like a picture: a person waits behind every
- * job, and one slow external server should not hold the next decision up.
+ * foreign-text lock refused it, run once, answered to the browser's request
+ * if it still waits, and announced when it ends (issue #441). Concurrency 2,
+ * like a picture: a person waits behind every job, and one slow external
+ * server should not hold the next decision up.
  */
 export function startApprovedCallWorker(
   env: WorkerEnv,
   runtime: WorkerRuntime,
   logger: Logger,
 ): QueueWorker {
-  const { prisma, readSettings, toolRunnerFactory } = runtime;
+  const { prisma, readSettings, toolRunnerFactory, bus, queues } = runtime;
   return createTypedWorker({
     name: QUEUE_NAMES.approvedCall,
     redisUrl: env.REDIS_URL,
@@ -30,6 +31,8 @@ export function startApprovedCallWorker(
       settings: readSettings,
       toolRunnerFactory,
       externalTools: createExternalToolLoader({ prisma, env, logger, settings: readSettings }),
+      bus,
+      queues,
     }),
   });
 }

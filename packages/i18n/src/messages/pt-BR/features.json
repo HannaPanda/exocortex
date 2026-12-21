@@ -2238,13 +2238,14 @@
   },
   "gesperrten-aufruf-freigeben": {
     "title": "Aprovar chamada bloqueada da IA",
-    "summary": "Se a IA leu conteúdo de terceiros em um chat, ela bloqueia ferramentas de escrita em seguida. Ela pode enviar uma chamada bloqueada como essa, por exemplo, um registro em um servidor MCP externo, para sua aprovação. Você vê a ferramenta e os valores e decide com „Executar“ ou „Não executar“.",
+    "summary": "Se a IA tiver lido conteúdos externos em um chat ou tarefa, ela bloqueará ferramentas de escrita em seguida. Ela pode enviar uma chamada bloqueada desse tipo, como uma entrada em um servidor MCP externo, para sua aprovação. Você vê a ferramenta e os valores e decide com „Executar“ ou „Não executar“.",
     "details": {
       "p1": "O cartão aparece no chat e em „Aguardando você“. Ele mostra a ferramenta, no caso de uma ferramenta externa também o servidor, e cada valor como texto. Você pode expandir valores longos. Um aviso lembra que os valores foram gerados após a leitura de conteúdo de terceiros.",
-      "p2": "Após „Executar“, exatamente essa chamada é executada uma vez, com exatamente esses valores e em seu nome. Todas as outras verificações continuam valendo; sua decisão apenas remove o bloqueio decorrente de conteúdo de terceiros. O resultado vai como a próxima mensagem no chat. „Não executar“ não executa nada e informa isso à IA.",
-      "p3": "Você pode decidir no navegador ou com um botão de aprovação no Telegram, caso o tenha ativado. A mensagem do Telegram mostra cada valor; se os valores não couberem por inteiro, você decide no navegador. No aplicativo ainda não é possível, pois ele não mostra os valores. Digitar „Sim“ no chat não executa nada. Uma aprovação é válida por um dia. Alterações na página continuam funcionando como sugestão com comparação."
+      "p2": "Após „Executar“, exatamente essa chamada roda uma vez, com exatamente esses valores e em seu nome. Todas as outras verificações continuam valendo; sua decisão apenas remove o bloqueio por conteúdo externo. Assim que a chamada for concluída, o resultado entra como a próxima mensagem no chat. Se demorar mais de dois minutos, o resultado chega mesmo assim, com o aviso de que atrasou. „Não executar“ não executa nada e informa isso à IA.",
+      "p3": "Você pode decidir no navegador ou com um botão de aprovação no Telegram, se tiver ativado essa opção. A mensagem do Telegram mostra então cada valor; se os valores não couberem por inteiro, você decide no navegador. Após pressionar o botão, o Telegram responde imediatamente e, assim que a chamada terminar, o resultado aparece na mesma mensagem. Outras mensagens para o bot não ficam esperando durante esse tempo. No app ainda não é possível, pois ele não exibe os valores. Digitar „Sim“ no chat não executa nada. Uma aprovação é válida por um dia. Alterações em páginas continuam funcionando como sugestão com comparação.",
+      "p4": "Em uma tarefa, a aprovação vai para quem criou a tarefa, e apenas se a IA também estiver trabalhando para essa pessoa. A tarefa fica então esperando por você. Após a sua decisão e o término da chamada, a tarefa continua com o resultado. Em execuções de teste (evals), a IA não envia nada para aprovação."
     },
-    "where": "No chat sob a resposta da IA e em „Aguardando você“."
+    "where": "No chat abaixo da resposta da IA, na tarefa e em „Aguardando você“."
   },
   "fremdinhalte-als-sicher-markieren": {
     "title": "Encontrar conteúdo externo e marcar como seguro",

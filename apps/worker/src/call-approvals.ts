@@ -1,10 +1,8 @@
-import { createHash } from 'node:crypto';
-
 import {
   type ApplicationEvent,
-  CALL_APPROVAL_LIFETIME_MS,
   CALL_APPROVAL_MAX_ARGUMENT_CHARS,
-  type CallApprovalSubject,
+  type CallApprovalRaiseRequest,
+  type CallApprovalRaiseResponse,
   canonicalJson,
   isProposableWriteTool,
   MAX_OPEN_CALL_APPROVALS_PER_RUN,
@@ -12,7 +10,8 @@ import {
 } from '@exocortex/contracts';
 import {
   type AttentionDraft,
-  type Prisma,
+  callApprovalDraft,
+  openCallApprovalsWhere,
   type PrismaClient,
   raiseAttentionItems,
 } from '@exocortex/database';
@@ -22,6 +21,8 @@ import { type Logger } from '@exocortex/logger';
 import { findTool } from '@exocortex/mcp-tools';
 
 import { type ExternalToolBinding, type ExternalToolSource } from './external-mcp-tools';
+
+export { callApprovalHash, openCallApprovalsWhere } from '@exocortex/database';
 
 /**
  * A refused call laid before the person (issue #427, ADR-141), the loop's
@@ -37,8 +38,11 @@ import { type ExternalToolBinding, type ExternalToolSource } from './external-mc
  * attention item, with the SHA-256 over tool and canonical arguments, and the
  * worker that runs an approved call runs only what that hash covers.
  *
- * Only in a person's own chat (ADR-103, ADR-108): the item is addressed to the
+ * In a person's own chat (ADR-103, ADR-108) the item is addressed to the
  * person chatting, holds the chat like a question, and only they answer it.
+ * On a work item (issue #441) it is addressed to the requester, who must be
+ * the person the run acts for, and the API raises it through the work's own
+ * questions, so the work waits for it like for any question (ADR-068).
  */
 
 /** A call frozen at its refusal. */
@@ -67,11 +71,6 @@ export interface CallApprovals {
   present: (callNumber: number, correlationId: string) => Promise<PresentedCall>;
 }
 
-/** The SHA-256 an approval of a call is bound to: the tool, a line break, the canonical arguments. */
-export function callApprovalHash(tool: string, canonicalArguments: string): string {
-  return createHash('sha256').update(`${tool}\n${canonicalArguments}`, 'utf8').digest('hex');
-}
-
 /** The arguments as canonical JSON, or null when they are not one JSON object. */
 export function canonicalArguments(argumentsJson: string): string | null {
   let parsed: unknown;
@@ -83,11 +82,6 @@ export function canonicalArguments(argumentsJson: string): string | null {
   if (parsed === null || typeof parsed !== 'object' || Array.isArray(parsed)) return null;
   const canonical = canonicalJson(parsed);
   return canonical.length > CALL_APPROVAL_MAX_ARGUMENT_CHARS ? null : canonical;
-}
-
-/** The open approvals of calls one run has, counted by their subject's kind. */
-export function openCallApprovalsWhere(runId: string): Prisma.AttentionItemWhereInput {
-  return { aiRunId: runId, status: 'OPEN', subject: { path: ['kind'], equals: 'call' } };
 }
 
 interface PresentingRun {
@@ -110,56 +104,29 @@ async function approvalDraft(
     select: { locale: true },
   });
   const t = serverTranslator(resolveLocale({ preference: person?.locale ?? null }), 'attention');
-  const label =
-    call.external === null
-      ? call.tool
-      : `${call.external.serverName}: ${call.external.title ?? call.external.toolName}`;
-  const hash = callApprovalHash(call.tool, call.arguments);
-  const subject: CallApprovalSubject = {
-    kind: 'call',
-    tool: call.tool,
-    arguments: call.arguments,
-    hash,
-    call: callNumber,
-    expiresAt: new Date(at.getTime() + CALL_APPROVAL_LIFETIME_MS).toISOString(),
-    external:
-      call.external === null
-        ? null
-        : {
-            serverId: call.external.serverId,
-            serverName: call.external.serverName.slice(0, 200),
-            toolName: call.external.toolName.slice(0, 200),
-            toolTitle: call.external.title?.slice(0, 200) ?? null,
-            fingerprint: call.external.fingerprint,
-          },
-  };
-  return {
+  return callApprovalDraft({
     workspaceId: run.workspaceId,
-    kind: 'APPROVAL',
-    title: t('call.title', { tool: label }).slice(0, 300),
-    reason: t('call.reason'),
-    urgency: 'NORMAL',
+    runId: run.id,
+    personId: run.createdById,
     // The person chatting, and only them (ADR-103, ADR-108).
     recipientId: run.createdById,
-    raisedByKind: 'ASSISTANT',
-    raisedById: run.createdById,
-    agentLabel: null,
-    system: false,
     workItemId: null,
-    aiRunId: run.id,
-    options: [
-      { id: 'execute', label: null },
-      { id: 'skip', label: null },
-    ],
-    // A click, never words: the decision is the button (ADR-137).
-    noteMode: 'NONE',
-    blocking: true,
-    action: t('call.action'),
-    subject: subject as unknown as Prisma.InputJsonValue,
-    // The same call is open once per person and workspace, whichever chat
-    // laid it before them: two open approvals could run it twice.
-    dedupeKey: `call:${run.workspaceId}:${run.createdById}:${hash}`,
-  };
+    call: { ...call, callNumber, external: frozenExternal(call.external) },
+    at,
+    words: (key, values) => t(key, values),
+  });
+}
+
+function frozenExternal(binding: ExternalToolBinding | null) {
+  return binding === null
+    ? null
+    : {
+        serverId: binding.serverId,
+        serverName: binding.serverName,
+        toolName: binding.toolName,
+        title: binding.title ?? null,
+        fingerprint: binding.fingerprint,
+      };
 }
 
 /**
@@ -206,12 +173,76 @@ function refusedToPresent(text: string, failureCode: string): PresentedCall {
   return { text, isError: true, refused: false, failureCode };
 }
 
+/**
+ * Lays a frozen call before the requester of a work item (issue #441): the
+ * API addresses it, raises it through the work's own questions and lets the
+ * work wait for it. Built on a token for that one route, with the run's id
+ * signed into it.
+ */
+export type WorkItemCallRaiser = (
+  request: CallApprovalRaiseRequest,
+  correlationId: string,
+) => Promise<CallApprovalRaiseResponse>;
+
+const PAUSED_TEXT =
+  'Beende diesen Lauf ohne weitere Schritte; die Entscheidung und, wenn er ausgeführt wurde, ' +
+  'seine Antwort kommen als nächste Nachricht.';
+
+/** What the API answered for a work item's call, as the run hears it. */
+function presentedOnWorkItem(
+  response: CallApprovalRaiseResponse,
+  callNumber: number,
+  tool: string,
+): PresentedCall {
+  switch (response.outcome) {
+    case 'raised':
+      return {
+        text:
+          `Aufruf ${String(callNumber)} (${tool}) liegt der Person, die den Auftrag gestellt hat, ` +
+          `jetzt zur Freigabe vor, mit genau den Werten, die du geschickt hast. ${PAUSED_TEXT}`,
+        isError: false,
+        refused: false,
+        pausesRun: true,
+      };
+    case 'open_here':
+      return {
+        text: `Genau dieser Aufruf liegt der Person für diesen Auftrag schon zur Freigabe vor. ${PAUSED_TEXT}`,
+        isError: false,
+        refused: false,
+        pausesRun: true,
+      };
+    case 'open_elsewhere':
+      return {
+        text:
+          'Genau dieser Aufruf liegt der Person schon zur Freigabe vor, aber nicht für diesen ' +
+          'Auftrag. Die Entscheidung kommt nicht hierher. Lege ihn nicht noch einmal vor; ' +
+          'halte im Ergebnis fest, dass er unter „Wartet auf dich“ auf die Person wartet.',
+        isError: false,
+        refused: false,
+      };
+    case 'limit':
+      return refusedToPresent(
+        `Dieser Lauf hat schon ${String(MAX_OPEN_CALL_APPROVALS_PER_RUN)} offene Freigaben. ` +
+          'Lege keinen weiteren Aufruf vor.',
+        'call_approval_limit',
+      );
+    case 'unavailable':
+      return refusedToPresent(
+        'Dieser Aufruf lässt sich nicht vorlegen: über diesen Auftrag entscheidet keine Person, ' +
+          'für die dieser Lauf handelt. Nenne die anderen Auswege.',
+        'call_approval_unavailable',
+      );
+  }
+}
+
 export function createCallApprovals(input: {
   prisma: PrismaClient;
   bus: { publish: (event: ApplicationEvent) => Promise<void> } | null;
   run: PresentingRun;
   externalTools: ExternalToolSource | null;
   logger: Logger;
+  /** Set for a run of a work item (issue #441): the API raises its approvals. */
+  workItemRaiser?: WorkItemCallRaiser | null;
   now?: () => Date;
 }): CallApprovals {
   const frozen = new Map<number, FrozenCall>();
@@ -251,6 +282,53 @@ export function createCallApprovals(input: {
       });
   }
 
+  async function presentOnWorkItem(
+    raise: WorkItemCallRaiser,
+    call: FrozenCall,
+    callNumber: number,
+    correlationId: string,
+  ): Promise<PresentedCall> {
+    const external = frozenExternal(call.external);
+    let response: CallApprovalRaiseResponse;
+    try {
+      response = await raise(
+        {
+          call: callNumber,
+          tool: call.tool,
+          arguments: call.arguments,
+          external:
+            external === null
+              ? null
+              : {
+                  serverId: external.serverId,
+                  serverName: external.serverName,
+                  toolName: external.toolName,
+                  toolTitle: external.title,
+                  fingerprint: external.fingerprint,
+                },
+        },
+        correlationId,
+      );
+    } catch (error) {
+      input.logger.warn('Laying a refused call of a work item before the person failed', {
+        runId: input.run.id,
+        reason: error instanceof Error ? error.message : String(error),
+      });
+      return refusedToPresent(
+        'Der Aufruf ließ sich gerade nicht vorlegen. Nenne die anderen Auswege.',
+        'call_approval_failed',
+      );
+    }
+    input.logger.info('Laid a refused call of a work item before the person', {
+      runId: input.run.id,
+      call: callNumber,
+      tool: call.tool,
+      outcome: response.outcome,
+      correlationId,
+    });
+    return presentedOnWorkItem(response, callNumber, call.tool);
+  }
+
   return {
     presentable,
     freeze(callNumber, toolName, argumentsJson) {
@@ -273,6 +351,9 @@ export function createCallApprovals(input: {
         );
       }
       const { run, prisma } = input;
+      if (input.workItemRaiser != null) {
+        return presentOnWorkItem(input.workItemRaiser, call, callNumber, correlationId);
+      }
       const draft = await approvalDraft(prisma, run, call, callNumber, now());
       // Counted and raised under one lock per run, so calls of the same turn
       // cannot pass the limit side by side.
@@ -300,9 +381,7 @@ export function createCallApprovals(input: {
       return {
         text:
           `Aufruf ${String(callNumber)} (${call.tool}) liegt der Person jetzt zur Freigabe vor, ` +
-          'mit genau den Werten, die du geschickt hast. Beende diesen Lauf ohne weitere Schritte; ' +
-          'die Entscheidung und, wenn er ausgeführt wurde, seine Antwort kommen als nächste ' +
-          'Nachricht.',
+          `mit genau den Werten, die du geschickt hast. ${PAUSED_TEXT}`,
         isError: false,
         refused: false,
         pausesRun: true,

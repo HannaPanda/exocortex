@@ -2238,13 +2238,14 @@
   },
   "gesperrten-aufruf-freigeben": {
     "title": "Approve a blocked AI call",
-    "summary": "If the AI has read third-party content in a chat, it blocks writing tools afterwards. It can present such a blocked call, such as an entry on an external MCP server, to you for approval. You see the tool and values and decide with “Run” or “Do not run”.",
+    "summary": "If the AI has read external content in a chat or during a task, it subsequently blocks write tools. It can submit such a blocked call to you for approval, for example an entry on an external MCP server. You see the tool and values and decide with “Execute” or “Do not execute”.",
     "details": {
       "p1": "The card appears in the chat and under “Waiting on you”. It shows the tool, for an external tool also the server, and each value as text. You can expand long values. A notice reminds you that the values were created after reading third-party content.",
-      "p2": "After “Run”, precisely this call runs once, with these exact values and on your behalf. All other checks still apply; your decision only lifts the lock following third-party content. The result goes into the chat as the next message. “Do not run” executes nothing and informs the AI.",
-      "p3": "You can decide in the browser or using an approval button in Telegram if you have turned it on. The Telegram message then shows every value; if the values do not fully fit, you decide in the browser. It is not yet possible in the app because it does not show the values. A typed “Yes” in the chat does not execute anything. An approval is valid for one day. Page changes continue to run as a suggestion with diff."
+      "p2": "After “Execute”, exactly this call runs once, with exactly these values and on your behalf. All other checks still apply; your decision only lifts the lock caused by external content. As soon as the call finishes, the result goes into the chat as the next message. If it takes longer than two minutes, the result still arrives, noting that it came late. “Do not execute” executes nothing and informs the AI.",
+      "p3": "You can decide in your browser or using an approval button in Telegram if you have turned it on. The Telegram message then shows every value; if the values do not fit completely, you decide in the browser. After pressing the button, Telegram replies immediately, and as soon as the call finishes, the result appears in the same message. Other messages to the bot do not wait during that time. It does not work in the app yet because it does not show the values. A typed “Yes” in the chat executes nothing. An approval is valid for one day. Page changes continue to run as a suggestion with diff.",
+      "p4": "For a task, the approval request goes to the person who created the task, and only if the AI is also working for that person. The task then waits for you. Following your decision and the completion of the call, the task continues with the result. During test runs (evals), the AI submits nothing."
     },
-    "where": "In the chat beneath the AI’s answer and under “Waiting on you”."
+    "where": "In the chat below the AI’s answer, on the task, and under “Waiting for you”."
   },
   "fremdinhalte-als-sicher-markieren": {
     "title": "Find foreign content and mark as safe",

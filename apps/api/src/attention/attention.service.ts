@@ -304,6 +304,11 @@ export class AttentionService {
     via: AnswerPath;
     request: ResolveAttention;
     correlationId: string;
+    /**
+     * The Telegram press this answer came from (issue #441): an approved call
+     * it starts is not waited for, and the notice is drawn again when it ends.
+     */
+    channelUpdateRowId?: string;
   }): Promise<AttentionItemResponse> {
     const { actor, request } = input;
     const row = await this.loadReadable(input.attentionItemId, actor.userId);
@@ -316,15 +321,15 @@ export class AttentionService {
     const stale = await staleSubject(this.prisma, row);
     if (stale !== null) return this.settleStale(row, actor, input.correlationId, stale);
 
-    const resolving = {
-      attentionItemId: row.id,
-      optionId: request.optionId,
-      note: request.note,
-    };
+    const resolving = { attentionItemId: row.id, optionId: request.optionId, note: request.note };
     const workItemId = row.workItem?.id ?? null;
     // A run answers only about its own work (issue #425); what the answer
     // does to the item is held by the same rules as the run's own call.
     await assertRunMaySettle(this.prisma, actor.runId, row);
+    // "Ausführen" on an approval of a refused call claims the call in the
+    // statement that settles the item (issue #427), in a chat and on a work
+    // item alike (issue #441).
+    const runsCall = parseSubject(row.subject)?.kind === 'call' && request.optionId === 'execute';
 
     if (row.system && workItemId !== null && request.optionId !== undefined) {
       const effect = isSystemOption(request.optionId) ? SYSTEM_EFFECTS[request.optionId] : null;
@@ -362,10 +367,12 @@ export class AttentionService {
         reason: undefined,
         blocking: row.blocking,
         correlationId: input.correlationId,
+        ...(runsCall ? { claims: { callOutcome: 'pending' as const } } : {}),
       });
     } else {
-      await this.settleUnlinked(row, actor, request, input.correlationId);
+      await this.settleUnlinked(row, actor, request, runsCall, input.correlationId);
     }
+    if (runsCall) await this.calls.handOver(row.id, input);
     await this.carryOn(row, actor, input.correlationId);
     if (row.workflowExecutionId !== null) await this.tellListeners(row.id);
     return this.get({ attentionItemId: row.id, userId: actor.userId });
@@ -391,16 +398,15 @@ export class AttentionService {
   /**
    * An answer that changes no work item. "Ausführen" on an approval of a
    * refused call claims the call in the statement that settles the item
-   * (issue #427), and the call runs before the chat is carried on, so the
-   * chat goes on with what happened.
+   * (issue #427); the caller then hands it to the worker.
    */
   private async settleUnlinked(
     row: AttentionRow,
     actor: WorkItemActor,
     request: ResolveAttention,
+    runsCall: boolean,
     correlationId: string,
   ): Promise<void> {
-    const runsCall = parseSubject(row.subject)?.kind === 'call' && request.optionId === 'execute';
     const settled = await settleOne(this.prisma, {
       attentionItemId: row.id,
       status: 'RESOLVED',
@@ -413,7 +419,6 @@ export class AttentionService {
     });
     if (!settled) throw new AppError('attention_item_settled', 'The item is already settled');
     await this.announce(row.workspaceId, [row.id], 'settled', correlationId);
-    if (runsCall) await this.calls.run(row.id, correlationId);
   }
 
   /** The answer is in; if it paused a run, the run goes on (issue #140). */
@@ -510,7 +515,7 @@ export class AttentionService {
         optionId: undefined,
         note: undefined,
         reason: undefined,
-        obsoleteReason: 'subject_changed',
+        obsoleteReason: reason,
         blocking: row.blocking,
         correlationId,
       });
@@ -659,7 +664,7 @@ export class AttentionService {
     via: AnswerPath,
   ): Promise<void> {
     assertApprovalAnswerable(row, actor, via);
-    assertCallDecidableVia(row, via);
+    assertCallDecidableVia(row, via, actor.userId);
     // A chat's item is its recipient's to answer, and nobody stands in for
     // them, whatever their role (issue #420). Whoever gets this far may read
     // it (`loadReadable`), so a refusal here says no rather than "gone".

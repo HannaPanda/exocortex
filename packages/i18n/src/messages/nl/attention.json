@@ -96,7 +96,8 @@
       "refused": "De aanroep is niet uitgevoerd: een controle heeft deze bij het uitvoeren geweigerd ({code}).",
       "not_started": "De aanroep is niet uitgevoerd: deze kwam niet op tijd aan de beurt.",
       "pending": "De aanroep wacht op uitvoering.",
-      "running": "De aanroep liep nog toen de chat doorging. Het resultaat verschijnt hier zodra deze klaar is."
+      "running": "De aanroep loopt. Zodra deze klaar is, verschijnt het resultaat hier en gaat het naar de chat of de opdracht.",
+      "lost": "De aanroep heeft niets meer van zich laten horen. Het is niet bekend of deze iets heeft uitgericht."
     }
   },
   "option": {

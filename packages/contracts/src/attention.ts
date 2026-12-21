@@ -249,6 +249,8 @@ export const attentionResolutionSchema = z.object({
   callOutcome: callApprovalOutcomeSchema.optional(),
   /** Why an approved call failed or was refused when it was run, as a closed code. */
   callCode: z.string().optional(),
+  /** True when the approved call ended after `CALL_APPROVAL_WAIT_MS` (issue #441). */
+  callLate: z.boolean().optional(),
   /** The run the answer carried the paused work on in (issue #140). */
   resumedRunId: idSchema.optional(),
   /** Why the answer could not carry the work on, as an error code (issue #140). */

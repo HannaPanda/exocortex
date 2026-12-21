@@ -96,7 +96,8 @@
       "refused": "L’appel n’a pas été exécuté : une vérification l’a refusé lors de l’exécution ({code}).",
       "not_started": "L’appel n’a pas été exécuté : son tour n’est pas venu à temps.",
       "pending": "L’appel attend d’être exécuté.",
-      "running": "L’appel était encore en cours lorsque la discussion a continué. Le résultat s’affichera ici dès qu’il sera terminé."
+      "running": "L’appel est en cours. Dès qu’il sera terminé, le résultat apparaîtra ici et sera transmis au chat ou à l’ordre de travail.",
+      "lost": "L’appel n’a pas répondu. On ne sait pas s’il a eu un effet."
     }
   },
   "option": {

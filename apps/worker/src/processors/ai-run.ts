@@ -21,6 +21,7 @@ import {
   type ToolUsageTally,
 } from '@exocortex/database';
 import { currentTraceIds, withSpan } from '@exocortex/logger';
+import { type ExocortexApiClient } from '@exocortex/mcp-tools';
 import { type JobContext, type QueueRegistry, type RedisEventBus } from '@exocortex/queue';
 import { type ObjectStorage } from '@exocortex/storage';
 
@@ -115,6 +116,12 @@ export interface AiRunDependencies {
   toolUsage?: ToolUsageTally;
   /** The approved tools of a workspace's external MCP servers (issue #196); absent in tests. */
   externalTools?: ExternalToolLoader;
+  /**
+   * The one route a run of a work item lays a refused call before the
+   * requester through (issue #441), on a token for it alone; absent or null
+   * leaves such a run without that way out.
+   */
+  callApprovalClientFor?: ((userId: string, runId: string) => ExocortexApiClient) | null;
   /**
    * Resolves (and caches) a vision companion preprocessor for a given model
    * slug. Deliberately widened to accept `null`, meaning "no explicit
@@ -281,7 +288,7 @@ function buildRunRouting(input: {
  * the work item and the agent profile. A profile can only ever take
  * something away, so every number here is a minimum.
  */
-async function resolveRunPolicy(input: {
+export async function resolveRunPolicy(input: {
   prisma: PrismaClient;
   run: AiRun;
   settings: Settings;
