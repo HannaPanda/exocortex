@@ -214,5 +214,13 @@ Three points stayed open in #427 and are decided here.
    post twice. A late outcome is carried like a timely one, and its line says
    it came after the wait.
 
+Two guards keep the end from being lost or doubled. A chat that a run the
+person started meanwhile holds (`ai_conversation_locked`) keeps the outcome
+unposted, and the sweep brings it in after that run. And while an approval
+of a call is on its way, or its outcome not yet posted, the same call is not
+laid before the person again (`on_its_way`), because a second approval could
+run it twice. A call the sweep gives up on still redraws its Telegram notice
+(`callNotice`, kept on the resolution and never shown to a reader).
+
 The consequences above change accordingly: a work item's run offers the
 approval, and no call is reported as still running.

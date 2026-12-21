@@ -181,6 +181,12 @@ export class ChatQuestionAnswersService {
       facts = posted.run === null ? { resumeError: 'no_run' } : { resumedRunId: posted.run.id };
     } catch (error) {
       if (!(error instanceof AppError)) throw error;
+      // A run the person started meanwhile holds the chat (issue #441): an
+      // approved call's outcome waits for it and goes in afterwards, by the
+      // sweep, rather than being lost to the card alone.
+      if (error.code === 'ai_conversation_locked' && answers.some((a) => a.kind === 'call')) {
+        return;
+      }
       facts = { resumeError: error.code };
     }
     await this.mark(

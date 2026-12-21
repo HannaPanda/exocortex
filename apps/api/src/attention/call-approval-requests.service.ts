@@ -10,6 +10,7 @@ import {
   callApprovalDedupeKey,
   callApprovalDraft,
   callApprovalHash,
+  callApprovalOnItsWay,
   openCallApprovalsWhere,
   type PrismaClient,
 } from '@exocortex/database';
@@ -58,37 +59,9 @@ export class CallApprovalRequestsService {
     correlationId: string;
   }): Promise<CallApprovalRaiseResponse> {
     const { request } = input;
-    const run = await this.prisma.aiRun.findUnique({
-      where: { id: input.runId },
-      select: {
-        id: true,
-        workspaceId: true,
-        createdById: true,
-        workItemId: true,
-        evalAttemptId: true,
-        status: true,
-      },
-    });
-    if (
-      run?.workItemId == null ||
-      run.createdById !== input.userId ||
-      run.evalAttemptId !== null ||
-      run.status !== 'RUNNING'
-    ) {
-      return UNAVAILABLE;
-    }
-    const work = await this.prisma.workItem.findUnique({
-      where: { id: run.workItemId },
-      select: { requesterKind: true, requesterId: true, closedAt: true },
-    });
-    if (
-      work === null ||
-      work.closedAt !== null ||
-      work.requesterKind === 'AGENT' ||
-      work.requesterId !== run.createdById
-    ) {
-      return UNAVAILABLE;
-    }
+    const decider = await this.decider(input.runId, input.userId);
+    if (decider === null) return UNAVAILABLE;
+    const { run, person } = decider;
     assertCanonical(request.arguments);
 
     // The same call already waits: here, or somewhere this work does not hear from.
@@ -108,12 +81,12 @@ export class CallApprovalRequestsService {
         attentionItemId: open.id,
       };
     }
+    // Approved already and not back yet: a second approval could run it twice.
+    if (await callApprovalOnItsWay(this.prisma, dedupeKey)) {
+      return { outcome: 'on_its_way', attentionItemId: null };
+    }
 
-    const person = await this.prisma.user.findUnique({
-      where: { id: run.createdById },
-      select: { locale: true },
-    });
-    const t = serverTranslator(resolveLocale({ preference: person?.locale ?? null }), 'attention');
+    const t = serverTranslator(resolveLocale({ preference: person.locale }), 'attention');
     const draft = callApprovalDraft({
       workspaceId: run.workspaceId,
       runId: run.id,
@@ -162,6 +135,53 @@ export class CallApprovalRequestsService {
       if (error instanceof AppError && error.code === 'work_item_closed') return UNAVAILABLE;
       throw error;
     }
+  }
+
+  /**
+   * The running run of a work item the token's person acts in, and that
+   * person, when they asked for the work and may still sign in; null when
+   * nobody here can decide about the call.
+   */
+  private async decider(runId: string, userId: string) {
+    const run = await this.prisma.aiRun.findUnique({
+      where: { id: runId },
+      select: {
+        id: true,
+        workspaceId: true,
+        createdById: true,
+        workItemId: true,
+        evalAttemptId: true,
+        status: true,
+      },
+    });
+    if (
+      run?.workItemId == null ||
+      run.createdById !== userId ||
+      run.evalAttemptId !== null ||
+      run.status !== 'RUNNING'
+    ) {
+      return null;
+    }
+    const work = await this.prisma.workItem.findUnique({
+      where: { id: run.workItemId },
+      select: { requesterKind: true, requesterId: true, closedAt: true },
+    });
+    if (
+      work === null ||
+      work.closedAt !== null ||
+      work.requesterKind === 'AGENT' ||
+      work.requesterId !== run.createdById
+    ) {
+      return null;
+    }
+    // A person who can no longer sign in can no longer decide, as
+    // `SessionGuard` holds every other service token to it.
+    const person = await this.prisma.user.findUnique({
+      where: { id: run.createdById },
+      select: { locale: true, disabledAt: true },
+    });
+    if (person === null || person.disabledAt !== null) return null;
+    return { run: { ...run, workItemId: run.workItemId }, person };
   }
 }
 

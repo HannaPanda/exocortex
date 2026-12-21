@@ -22,6 +22,13 @@ import { RealtimeService } from '../realtime/realtime.service';
 
 import { AttentionCarryOnService } from './attention-carry-on.service';
 
+/** A call the sweep ended, and the Telegram press it came from, if any. */
+interface Ended {
+  id: string;
+  workspaceId: string;
+  notice: string | null;
+}
+
 /** How often ended calls nobody carried on, and calls nobody took, are looked for. */
 const SWEEP_INTERVAL_MS = 60_000;
 /** An ended call this long after its answer is no longer carried on by the sweep. */
@@ -134,6 +141,14 @@ export class CallApprovalsService implements OnModuleInit, OnModuleDestroy {
     correlationId: string,
     channelUpdateRowId: string | undefined,
   ): Promise<void> {
+    if (channelUpdateRowId !== undefined) {
+      // Kept beside the outcome, so the sweep can still redraw the notice
+      // when no worker ever reports back. Never shown to a reader.
+      await this.prisma.$executeRaw`
+        UPDATE "attention_item"
+           SET "resolution" = "resolution" || ${JSON.stringify({ callNotice: channelUpdateRowId })}::jsonb
+         WHERE "id" = ${attentionItemId}`;
+    }
     try {
       await this.queues.enqueue(QUEUE_NAMES.approvedCall, {
         correlationId,
@@ -225,27 +240,36 @@ export class CallApprovalsService implements OnModuleInit, OnModuleDestroy {
       const waitedOut = new Date(now.getTime() - CALL_APPROVAL_WAIT_MS);
       const lostSince = new Date(now.getTime() - CALL_APPROVAL_LOST_MS);
       const horizon = new Date(now.getTime() - CARRY_ON_HORIZON_MS);
-      const given = await this.prisma.$queryRaw<{ id: string; workspaceId: string }[]>`
+      const given = await this.prisma.$queryRaw<Ended[]>`
         UPDATE "attention_item"
            SET "resolution" = "resolution" || '{"callOutcome":"not_started","callCode":"not_started"}'::jsonb
          WHERE "status" = 'RESOLVED'
            AND "resolution"->>'callOutcome' = 'pending'
            AND "settledAt" < ${waitedOut}
            ${scope}
-         RETURNING "id", "workspaceId"`;
-      const lost = await this.prisma.$queryRaw<{ id: string; workspaceId: string }[]>`
+         RETURNING "id", "workspaceId", "resolution"->>'callNotice' AS "notice"`;
+      const lost = await this.prisma.$queryRaw<Ended[]>`
         UPDATE "attention_item"
            SET "resolution" = "resolution" || '{"callOutcome":"lost","callCode":"lost"}'::jsonb
          WHERE "status" = 'RESOLVED'
            AND "resolution"->>'callOutcome' = 'running'
            AND "settledAt" < ${lostSince}
            ${scope}
-         RETURNING "id", "workspaceId"`;
+         RETURNING "id", "workspaceId", "resolution"->>'callNotice' AS "notice"`;
       for (const row of [...given, ...lost]) {
         await this.realtime.emit('attention.changed', row.workspaceId, 'call-sweep', {
           attentionItemIds: [row.id],
           action: 'call_ended',
         });
+        // A Telegram notice that still says "läuft" says what became of it.
+        if (row.notice !== null) {
+          await this.queues.enqueue(QUEUE_NAMES.channelInbound, {
+            correlationId: 'call-sweep',
+            kind: 'approval_notice',
+            updateRowId: row.notice,
+            attentionItemId: row.id,
+          });
+        }
       }
       const ended = await this.prisma.$queryRaw<{ id: string }[]>`
         SELECT "id" FROM "attention_item"

@@ -68,6 +68,10 @@ const posted: {
 const queued: string[] = [];
 /** Calls handed over without waiting, as a Telegram press hands them (issue #441). */
 const started: { attentionItemId: string; channelUpdateRowId?: string }[] = [];
+/** Telegram notices queued to be drawn again (issue #441). */
+const notices: { updateRowId: string; attentionItemId: string }[] = [];
+/** The conversation is held by a run the person started meanwhile. */
+let conversationBusy = false;
 let worker: 'executes' | 'times_out' | 'still_running' = 'executes';
 
 const realtime = { emit: async () => undefined } as unknown as RealtimeService;
@@ -114,8 +118,17 @@ const queues = {
   },
   async enqueue(
     _queue: string,
-    payload: { attentionItemId: string; channelUpdateRowId?: string },
+    payload: {
+      attentionItemId: string;
+      channelUpdateRowId?: string;
+      kind?: string;
+      updateRowId?: string;
+    },
   ): Promise<string> {
+    if (payload.kind === 'approval_notice') {
+      notices.push({ updateRowId: payload.updateRowId!, attentionItemId: payload.attentionItemId });
+      return 'job-2';
+    }
     started.push({
       attentionItemId: payload.attentionItemId,
       ...(payload.channelUpdateRowId === undefined
@@ -149,6 +162,9 @@ beforeAll(async () => {
       answer?: ChatAnswerPrelude;
       untrustedOrigin?: UntrustedOrigin | null;
     }): Promise<Pick<PostConversationMessageResponse, 'run'>> => {
+      if (conversationBusy) {
+        throw new AppError('ai_conversation_locked', 'A run is already in progress');
+      }
       posted.push({
         content: input.request.content,
         answer: input.answer,
@@ -234,6 +250,8 @@ beforeEach(() => {
   posted.length = 0;
   queued.length = 0;
   started.length = 0;
+  notices.length = 0;
+  conversationBusy = false;
   worker = 'executes';
 });
 
@@ -534,9 +552,34 @@ describe('an approved call nobody waits for (issue #441)', () => {
     );
   });
 
+  it('holds the outcome while the person’s next run holds the chat, and brings it in after', async () => {
+    const { id } = await presented({ args: '{"kg":63}' });
+    await answer(id, 'execute', { via: 'approval_button' });
+    expect(await claim(id)).toBe(true);
+    await finishRunning(id);
+    // The person wrote on in Telegram; that run still holds the chat.
+    conversationBusy = true;
+    await calls.afterCallEndedQuietly(id, 'bus');
+    const held = await prisma.attentionItem.findUniqueOrThrow({ where: { id } });
+    expect(held.resolution).not.toHaveProperty('resumeError');
+    expect(posted).toEqual([]);
+    // That run ended: the sweep brings the outcome in.
+    conversationBusy = false;
+    await calls.sweep({ workspaceId });
+    expect(posted).toHaveLength(1);
+    expect(posted[0]!.answer?.prelude).toContain('ausgeführt');
+  });
+
   it('gives up on a call nobody took in time, and on one that never came back', async () => {
     const waiting = await presented({ args: '{"kg":67}' });
-    await answer(waiting.id, 'execute', { via: 'approval_button' });
+    await attention.resolve({
+      attentionItemId: waiting.id,
+      actor: person(ownerId),
+      via: 'approval_button',
+      request: { optionId: 'execute' },
+      correlationId,
+      channelUpdateRowId: 'update-row-2',
+    });
     const running = await presented({ args: '{"kg":66}' });
     await answer(running.id, 'execute', { via: 'approval_button' });
     expect(await claim(running.id)).toBe(true);
@@ -557,6 +600,8 @@ describe('an approved call nobody waits for (issue #441)', () => {
     );
     expect(first!.resolution).toMatchObject({ callOutcome: 'not_started' });
     expect(second!.resolution).toMatchObject({ callOutcome: 'lost' });
+    // The press's notice no longer says "läuft".
+    expect(notices).toEqual([{ updateRowId: 'update-row-2', attentionItemId: waiting.id }]);
     const preludes = posted.map((entry) => entry.answer?.prelude ?? '');
     expect(preludes).toHaveLength(2);
     expect(preludes).toEqual(
@@ -674,6 +719,17 @@ describe('a refused call on a work item (issue #441)', () => {
     await answer(id, 'execute', { via: 'approval_button' });
     expect(started.map((entry) => entry.attentionItemId)).toEqual([id]);
     expect(posted).toEqual([]);
+    // Approved and on its way: laid before the person again, it could run twice.
+    expect(
+      (
+        await requests.raise({
+          runId,
+          userId: ownerId,
+          request: { ...frozen, arguments: '{"kg":64}' },
+          correlationId,
+        })
+      ).outcome,
+    ).toBe('on_its_way');
 
     expect(await claim(id)).toBe(true);
     await finishRunning(id);

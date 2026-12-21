@@ -11,6 +11,7 @@ import {
 import {
   type AttentionDraft,
   callApprovalDraft,
+  callApprovalOnItsWay,
   openCallApprovalsWhere,
   type PrismaClient,
   raiseAttentionItems,
@@ -169,6 +170,21 @@ async function alreadyOpen(
   };
 }
 
+/**
+ * The same call was approved already and has not come back (issue #441): a
+ * second approval could run it twice, so the run waits for the outcome.
+ */
+function onItsWay(): PresentedCall {
+  return {
+    text:
+      'Genau dieser Aufruf ist schon freigegeben und hat sich noch nicht zurückgemeldet. Lege ' +
+      'ihn nicht noch einmal vor: was aus ihm wurde, kommt als Nachricht in den Chat oder den ' +
+      'Auftrag, für den er freigegeben wurde. Sag der Person das.',
+    isError: false,
+    refused: false,
+  };
+}
+
 function refusedToPresent(text: string, failureCode: string): PresentedCall {
   return { text, isError: true, refused: false, failureCode };
 }
@@ -220,6 +236,8 @@ function presentedOnWorkItem(
         isError: false,
         refused: false,
       };
+    case 'on_its_way':
+      return onItsWay();
     case 'limit':
       return refusedToPresent(
         `Dieser Lauf hat schon ${String(MAX_OPEN_CALL_APPROVALS_PER_RUN)} offene Freigaben. ` +
@@ -355,6 +373,7 @@ export function createCallApprovals(input: {
         return presentOnWorkItem(input.workItemRaiser, call, callNumber, correlationId);
       }
       const draft = await approvalDraft(prisma, run, call, callNumber, now());
+      if (await callApprovalOnItsWay(prisma, draft.dedupeKey ?? '', now())) return onItsWay();
       // Counted and raised under one lock per run, so calls of the same turn
       // cannot pass the limit side by side.
       const raised = await prisma.$transaction(async (tx) => {

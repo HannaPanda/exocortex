@@ -59,6 +59,9 @@ function fakeSource() {
   return { source, calls };
 }
 
+/** Approvals already settled, as `callApprovalOnItsWay` reads them (issue #441). */
+const settledCalls: { blocking: boolean; resolution: Record<string, unknown> }[] = [];
+
 /** Just enough of Prisma for raising and counting attention items. */
 function fakePrisma(openAlready = 0, openInConversation = 'conv-1', openBlocking = true) {
   const raised: Record<string, unknown>[] = [];
@@ -74,6 +77,7 @@ function fakePrisma(openAlready = 0, openInConversation = 'conv-1', openBlocking
       findFirst: () =>
         Promise.resolve({ blocking: openBlocking, aiRun: { conversationId: openInConversation } }),
       count: () => Promise.resolve(openAlready + raised.length),
+      findMany: () => Promise.resolve(settledCalls),
       createManyAndReturn: (input: { data: Record<string, unknown>[] }) => {
         const created = input.data.filter((row) => {
           const key = row.dedupeKey as string;
@@ -313,6 +317,25 @@ describe('laying a refused call before the person', () => {
     // Counted and raised under the run's own lock.
     expect(locks).toEqual(['call-approvals:run-1', 'call-approvals:run-1']);
   });
+  it('does not lay a call before the person again while its approval is on its way (issue #441)', async () => {
+    settledCalls.push({
+      blocking: true,
+      resolution: { optionId: 'execute', callOutcome: 'running' },
+    });
+    try {
+      const { runner, raised } = runnerWith();
+      await runner.run(call('mcp_health__get_weight'));
+      await runner.run(call('mcp_health__log_meal', { meal: 'Suppe', kcal: 600 }));
+      const presented = await runner.run(call(CALL_APPROVAL_TOOL_NAME, { call: 2 }));
+      expect(presented.isError).toBe(false);
+      expect(presented.pausesRun).toBeUndefined();
+      expect(presented.text).toContain('schon freigegeben');
+      expect(raised).toEqual([]);
+    } finally {
+      settledCalls.length = 0;
+    }
+  });
+
   it('lays a work item’s call before the requester through the API, as frozen (issue #441)', async () => {
     const { source } = fakeSource();
     const { prisma, raised } = fakePrisma();

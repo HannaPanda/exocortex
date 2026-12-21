@@ -167,13 +167,14 @@ export type CallApprovalRaiseRequest = z.infer<typeof callApprovalRaiseRequestSc
 /**
  * What became of laying the call before the person: `raised`; `open_here`
  * when the same call already waits on this work; `open_elsewhere` when it
- * waits somewhere this work does not hear from; `limit` when the run has
+ * waits somewhere this work does not hear from; `on_its_way` when it was
+ * approved already and has not come back yet; `limit` when the run has
  * `MAX_OPEN_CALL_APPROVALS_PER_RUN` open already; `unavailable` when this run
  * cannot lay a call before anybody (no person asked for the work, or another
  * person acts in its runs).
  */
 export const callApprovalRaiseResponseSchema = z.object({
-  outcome: z.enum(['raised', 'open_here', 'open_elsewhere', 'limit', 'unavailable']),
+  outcome: z.enum(['raised', 'open_here', 'open_elsewhere', 'on_its_way', 'limit', 'unavailable']),
   attentionItemId: idSchema.nullable(),
 });
 export type CallApprovalRaiseResponse = z.infer<typeof callApprovalRaiseResponseSchema>;

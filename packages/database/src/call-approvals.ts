@@ -1,9 +1,14 @@
 import { createHash } from 'node:crypto';
 
-import { CALL_APPROVAL_LIFETIME_MS, type CallApprovalSubject } from '@exocortex/contracts';
+import {
+  attentionResolutionSchema,
+  CALL_APPROVAL_LIFETIME_MS,
+  callApprovalEnded,
+  type CallApprovalSubject,
+} from '@exocortex/contracts';
 
 import { type AttentionDraft } from './attention';
-import { type Prisma } from './client';
+import { type Prisma, type PrismaClient, type PrismaTransactionClient } from './client';
 
 /**
  * The approval a refused call becomes (issue #427, ADR-141), shared by the
@@ -118,4 +123,34 @@ export function callApprovalDraft(input: {
     // work laid it before them: two open approvals could run it twice.
     dedupeKey: callApprovalDedupeKey(input.workspaceId, input.recipientId, hash),
   };
+}
+
+/**
+ * Whether the same call was approved and has not come back yet (issue #441):
+ * it is still on its way, or it ended and its chat or work has not heard
+ * of it. Laying it before the person again then could run it twice, so the
+ * run is told to wait for the outcome instead. Read for the last day only,
+ * the lifetime of an approval.
+ */
+export async function callApprovalOnItsWay(
+  client: PrismaClient | PrismaTransactionClient,
+  dedupeKey: string,
+  now: Date = new Date(),
+): Promise<boolean> {
+  const rows = await client.attentionItem.findMany({
+    where: {
+      dedupeKey,
+      status: 'RESOLVED',
+      settledAt: { gt: new Date(now.getTime() - CALL_APPROVAL_LIFETIME_MS) },
+    },
+    select: { blocking: true, resolution: true },
+  });
+  return rows.some((row) => {
+    const facts = attentionResolutionSchema.safeParse(row.resolution);
+    if (!facts.success || facts.data.optionId !== 'execute') return false;
+    if (!callApprovalEnded(facts.data.callOutcome)) return true;
+    return (
+      row.blocking && facts.data.resumedRunId === undefined && facts.data.resumeError === undefined
+    );
+  });
 }

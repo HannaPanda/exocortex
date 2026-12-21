@@ -230,7 +230,14 @@ dich"), one list across every workspace.
   older than the wait and records only over its own `running`, so a lost call
   stays lost. Carrying on runs under `withCarryOnLock` (one advisory lock per
   run or work item), so the three never post twice. An end after the wait is
-  marked `callLate`, and the chat's line says so.
+  marked `callLate`, and the chat's line says so. A chat held by a run the
+  person started meanwhile (`ai_conversation_locked`) keeps the outcome
+  unposted, and the sweep brings it in once that run ended. While an approval
+  is on its way or its outcome not yet posted, the same call is not laid
+  before the person again (`callApprovalOnItsWay`, answer `on_its_way`), so
+  one approval never turns into two runs of the call. The sweep also queues
+  `approval_notice` for a press whose call it gave up on (`callNotice` on the
+  resolution, never shown to a reader).
 - **A work item's run lays its call before the requester** (issue #441).
   Only when the requester (a person, or the person the assistant asked for)
   is the person the run acts for, and never in an eval replay
@@ -241,7 +248,8 @@ dich"), one list across every workspace.
   `WorkItemQuestionsService.raiseRequest`, so the work waits in
   `waiting_for_human` with a checkpoint and a history line like for any
   question. Only its recipient answers it, whoever else manages the work
-  (`assertMayAnswer`). The worker runs the call under the run's policy read
+  (`assertMayAnswer`), and none is raised for a person whose account is
+  disabled. The worker runs the call under the run's policy read
   again (`resolveRunPolicy`: profile, mode, grant), without needing the run's
   conversation; the resumed run is told the outcome and the fenced answer
   (`work-item-answers.ts`), with the answer's origin on the message. The
