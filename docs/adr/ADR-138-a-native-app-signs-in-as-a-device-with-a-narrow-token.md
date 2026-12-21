@@ -55,7 +55,8 @@ must not touch.
    request. Refresh tokens (`exor_`) live 30 days and work once: each use
    issues a new pair. A refresh token used a second time, two refreshes
    racing with one token, and a code exchanged a second time all revoke the
-   whole device. A code is spent by its first exchange attempt, right or
+   whole device (the racing refresh since issue #437 with one grace answer,
+   see the addendum). A code is spent by its first exchange attempt, right or
    wrong.
 
 4. **The token is held to the app's purpose by the existing guard.**
