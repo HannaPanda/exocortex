@@ -43,7 +43,9 @@
   "shell": {
     "loading": "Ładowanie bazy danych",
     "loadFailed": "Nie udało się załadować bazy danych",
-    "creatingView": "Tworzenie widoku"
+    "creatingView": "Tworzenie widoku",
+    "viewGoneTitle": "Ten widok już nie istnieje",
+    "viewGoneDescription": "Został usunięty. Usuń ten blok lub przypnij inny widok."
   },
   "views": {
     "tabsLabel": "Widoki",

@@ -495,6 +495,16 @@
     },
     "where": "Página inicial de um espaço de trabalho, botão „Personalizar página inicial“ no canto superior direito, ou Strg + K e „Personalizar página inicial“."
   },
+  "startseite-anheften": {
+    "title": "Fixar caixas personalizadas na página inicial",
+    "summary": "Você pode fixar uma visualização de um banco de dados, uma busca salva, uma página ou uma seção na página inicial de um espaço de trabalho. Assim, você tem seu quadro ou sua lista logo à mão ao abrir.",
+    "details": {
+      "p1": "No menu de uma visualização (os três pontos ao lado das abas) ou no menu de uma página, escolha „Fixar na página inicial“. Na página inicial, isso também pode ser feito no modo de edição com „Fixar caixa“: você escolhe um banco de dados e sua visualização, uma busca salva ou uma página e, se desejar, uma seção dela. A caixa é inserida no final e pode ser movida, redimensionada em largura e ocultada exatamente como as seções padrão.",
+      "p2": "Uma visualização fixada funciona como na sua própria página. Você pode mover cartões, abrir uma linha na barra lateral e criar novas linhas. „Abrir“ leva à página completa. Uma caixa só carrega o conteúdo quando você rola até ela, e uma caixa lenta não atrasa as outras.",
+      "p3": "A caixa só guarda a referência para onde aponta e lê o conteúdo a cada abertura com as suas permissões. Se o destino for excluído, estiver na lixeira ou não estiver mais acessível para você, será exibido „Não está mais disponível“ e um botão para remover. As caixas fixadas pertencem a você e apenas a este espaço de trabalho. Os agentes podem ler e modificá-las com exo_overview_layout, exo_overview_pin, exo_overview_unpin e exo_overview_arrange."
+    },
+    "where": "No menu de uma visualização ou página, em „Fixar na página inicial“; na página inicial, em „Personalizar página inicial“ e depois „Fixar caixa“; ou com Strg + K."
+  },
   "arbeitsbereiche-sortieren": {
     "title": "Reordenar espaços de trabalho",
     "summary": "Você define a ordem em que seus espaços de trabalho aparecem no seletor. O primeiro é aberto quando você acessa o eXocortex.",

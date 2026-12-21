@@ -495,6 +495,16 @@
     },
     "where": "Home page di un’area di lavoro, pulsante «Personalizza la home page» in alto a destra, oppure Strg + K e «Personalizza la home page»."
   },
+  "startseite-anheften": {
+    "title": "Fissare riquadri personalizzati alla pagina iniziale",
+    "summary": "Fissa una vista di un database, una ricerca salvata oppure una pagina o una sezione alla pagina iniziale di un’area di lavoro. In questo modo avrai la tua bacheca o il tuo elenco subito davanti a te all’apertura.",
+    "details": {
+      "p1": "Nel menu di una vista (i tre punti accanto alle schede) o nel menu di una pagina seleziona «Fissa alla pagina iniziale». Sulla pagina iniziale puoi farlo anche in modalità di modifica con «Fissa riquadro»: scegli un database e la sua vista, una ricerca salvata oppure una pagina e, se desideri, una sezione al suo interno. Il riquadro apparirà in fondo e potrà essere spostato, allargato o ristretto e nascosto proprio come le sezioni predefinite.",
+      "p2": "Una vista fissata funziona esattamente come sulla sua pagina. Puoi spostare le schede, aprire una riga nella barra laterale e creare nuove righe. «Apri» porta alla pagina completa. Un riquadro carica il proprio contenuto solo quando ci scorri sopra, e un riquadro lento non rallenta gli altri.",
+      "p3": "Il riquadro memorizza solo ciò a cui punta e ne legge il contenuto a ogni apertura con i tuoi permessi. Se la destinazione viene eliminata, si trova nel cestino o non è più accessibile in lettura, vedrai «Non più disponibile» e un pulsante per rimuoverla. I riquadri fissati appartengono a te e solo a questa area di lavoro. Gli agenti li leggono e li modificano con exo_overview_layout, exo_overview_pin, exo_overview_unpin ed exo_overview_arrange."
+    },
+    "where": "Menu di una vista o di una pagina, «Fissa alla pagina iniziale»; sulla pagina iniziale «Personalizza pagina iniziale» e poi «Fissa riquadro»; oppure Strg + K."
+  },
   "arbeitsbereiche-sortieren": {
     "title": "Riordinare le aree di lavoro",
     "summary": "Decidi tu in quale ordine mostrare le tue aree di lavoro nel selettore. La prima si apre all’avvio di eXocortex.",

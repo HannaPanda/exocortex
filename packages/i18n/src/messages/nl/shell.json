@@ -98,7 +98,7 @@
     "upcomingHideHint": "Items uit agendaweergaven voor de komende zeven dagen. Schakel dit weer in via Instellingen, Weergave.",
     "upcomingPushHint": "Afspraken uit een gekoppelde agenda kunnen je vooraf via pushberichten herinneren, zelfs als eXocortex niet geopend is. Meld dit apparaat daarvoor aan via <link>Instellingen, Meldingen</link>.",
     "arrangeLabel": "Startpagina aanpassen",
-    "arrangeHint": "Sleep een sectie aan het handvat naar een andere plek of verplaats deze met de pijlen, kies de breedte en verberg wat je niet nodig hebt. De indeling geldt voor jou in elke werkruimte en wordt direct opgeslagen. Op een telefoon staat alles onder elkaar.",
+    "arrangeHint": "Sleep een sectie met de greep naar een andere plek of verplaats deze met de pijlen, kies de breedte en verberg wat je niet nodig hebt. De vaste secties orden je eenmaal voor alle werkruimten. Vastgemaakte boxen horen alleen bij deze werkruimte. Alles wordt direct opgeslagen. Op je telefoon staat alles onder elkaar.",
     "arrangeWidth": "Paginabreedte",
     "arrangeReset": "Terugzetten naar standaard",
     "arrangeDone": "Klaar",
@@ -122,7 +122,10 @@
     "sizeFullLabel": "De hele regel",
     "arrangeHidden": "Verborgen. Verschijnt pas weer als je het weergeeft.",
     "arrangeEmpty": "Momenteel leeg. De sectie verschijnt zodra er hier iets te tonen is.",
-    "arrangeMoved": "„{block}” staat nu op positie {position} van {count}."
+    "arrangeMoved": "„{block}” staat nu op positie {position} van {count}.",
+    "pinAdd": "Box vastmaken",
+    "pinRemove": "„{block}” van de startpagina verwijderen",
+    "pinRemoveHint": "Van de startpagina verwijderen"
   },
   "pageTreeHeader": {
     "title": "Pagina’s",
@@ -800,7 +803,16 @@
       "reset": "Startpagina terugzetten naar standaard",
       "hint": "Geldt voor jou in elke werkruimte",
       "keywords": "startpagina overzicht aanpassen ordenen verplaatsen omzetten secties tegels verbergen weergeven grootte breedte paginabreedte layout bewerken instellen",
-      "resetKeywords": "startpagina overzicht terugzetten standaard indeling layout oorspronkelijk"
+      "resetKeywords": "startpagina overzicht terugzetten standaard indeling layout oorspronkelijk",
+      "pin": "Box aan de startpagina vastmaken",
+      "pinKeywords": "startpagina vastmaken pinnen box tegel database weergave board tabel opgeslagen zoekopdracht smart view pagina sectie overzicht toevoegen",
+      "unpin": "Vastgemaakte box verwijderen",
+      "unpinPlaceholder": "Welke box moet weg?",
+      "unpinKeywords": "startpagina losmaken verwijderen ontpinnen ontkoppelen box tegel vastgemaakt overzicht",
+      "pinPage": "Aan startpagina vastmaken",
+      "unpinPage": "Van startpagina losmaken",
+      "pinView": "Weergave aan startpagina vastmaken",
+      "unpinView": "Weergave van startpagina losmaken"
     },
     "sendMessage": "Bericht naar een lid sturen",
     "sendMessageKeywords": "bericht push melding schrijven mobiel porren waarschuwen persoon collega",
@@ -901,6 +913,40 @@
       "collectingLinks": "Verwijzingen worden verzameld",
       "done": "Pagina verwerkt",
       "failed": "Pagina kon niet worden verwerkt"
+    }
+  },
+  "overviewPins": {
+    "pin": "Aan startpagina vastmaken",
+    "unpin": "Van startpagina losmaken",
+    "open": "Openen",
+    "loading": "Box wordt geladen …",
+    "untitled": "Naamloos",
+    "withDetail": "{title} · {detail}",
+    "unavailableTitle": "Niet meer beschikbaar",
+    "unavailableDescription": "Het doel van deze box is verwijderd, staat in de prullenbak of je mag het niet meer bekijken.",
+    "sectionGoneDescription": "De sectie staat niet meer op de pagina.",
+    "remove": "Box verwijderen",
+    "queryFailed": "De zoekopdracht kon niet worden uitgevoerd.",
+    "queryEmpty": "Momenteel geen resultaten.",
+    "allResults": "Alle resultaten tonen",
+    "nested": "{count, plural, one {# ingesloten pagina is hier alleen als verwijzing te zien.} other {# ingesloten pagina’s zijn hier alleen als verwijzing te zien.}}",
+    "chooser": {
+      "placeholder": "Wat moet de box tonen?",
+      "searchPages": "Pagina zoeken …",
+      "empty": "Niets gevonden.",
+      "failed": "Vastmaken is mislukt. Probeer het nog eens.",
+      "kinds": "Box vastmaken",
+      "databaseView": "Weergave van een database",
+      "savedQuery": "Opgeslagen zoekopdracht",
+      "page": "Pagina of sectie",
+      "databases": "Databases",
+      "views": "Weergaven",
+      "savedQueries": "Opgeslagen zoekopdrachten",
+      "recent": "Onlangs bewerkt",
+      "found": "Pagina’s",
+      "sections": "Wat van de pagina?",
+      "wholePage": "De hele pagina",
+      "untitled": "Zonder titel"
     }
   }
 }

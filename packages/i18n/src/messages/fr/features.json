@@ -495,6 +495,16 @@
     },
     "where": "Page d’accueil d’un espace de travail, bouton « Personnaliser la page d’accueil » en haut à droite, ou Strg + K et « Personnaliser la page d’accueil »."
   },
+  "startseite-anheften": {
+    "title": "Épingler ses propres encadrés sur la page d’accueil",
+    "summary": "Épingle une vue d’une base de données, une recherche enregistrée, une page ou une section sur la page d’accueil d’un espace de travail. Tu as ainsi directement ton tableau ou ta liste sous les yeux dès l’ouverture.",
+    "details": {
+      "p1": "Dans le menu d’une vue (les trois points à côté des onglets) ou dans le menu d’une page, choisis « Épingler à la page d’accueil ». Sur la page d’accueil, c’est aussi possible en mode édition avec « Épingler un encadré » : choisis une base de données et sa vue, une recherche enregistrée ou une page, et si tu le souhaites une section précise. L’encadré s’affiche alors tout en bas et peut être déplacé, élargi, rétréci ou masqué tout comme les sections fixes.",
+      "p2": "Une vue épinglée fonctionne exactement comme sur sa page d’origine. Tu peux déplacer des cartes, ouvrir une ligne dans la barre latérale et créer de nouvelles lignes. « Ouvrir » mène à la page complète. Un encadré ne charge son contenu que lorsque tu le fais défiler à l’écran, et un encadré plus lent ne ralentit pas les autres.",
+      "p3": "L’encadré mémorise uniquement ce vers quoi il pointe et lit le contenu à chaque consultation avec tes droits d’accès. Si la cible est supprimée, dans la corbeille ou inaccessible pour toi, la mention « Plus disponible » s’affiche avec un bouton pour la retirer. Les encadrés épinglés t’appartiennent et ne concernent que cet espace de travail. Les agents peuvent les lire et les modifier avec exo_overview_layout, exo_overview_pin, exo_overview_unpin et exo_overview_arrange."
+    },
+    "where": "Menu d’une vue ou d’une page, « Épingler à la page d’accueil » ; sur la page d’accueil, « Personnaliser la page d’accueil » puis « Épingler un encadré » ; ou bien Ctrl + K."
+  },
   "arbeitsbereiche-sortieren": {
     "title": "Réorganiser les espaces de travail",
     "summary": "Tu choisis toi-même l’ordre dans lequel tes espaces de travail apparaissent dans le sélecteur. Le premier s’ouvre dès que tu accèdes à eXocortex.",

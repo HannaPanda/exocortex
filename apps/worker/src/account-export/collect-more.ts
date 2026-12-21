@@ -32,6 +32,7 @@ import {
   invitationRecord,
   memberMessageRecord,
   memoryCheckpointRecord,
+  overviewPinRecord,
   savedQueryRecord,
   templateRecord,
 } from './personal-records';
@@ -59,6 +60,7 @@ type Section = (input: FurtherSectionsInput, out: JsonArrayWriter) => Promise<vo
 /** In the order they are written into the archive and named in its manifest. */
 const SECTIONS: readonly (readonly [string, Section])[] = [
   ['favorites', favorites],
+  ['start-page-pins', startPagePins],
   ['saved-queries', savedQueries],
   ['templates', templates],
   ['databases', databases],
@@ -118,6 +120,29 @@ async function favorites({ prisma, userId, access }: FurtherSectionsInput, out: 
     },
   });
   rows.forEach((row, index) => out.push(favoriteRecord(row, index + 1, access)));
+}
+
+/** The boxes pinned to start pages (issue #432), per workspace in their order. */
+async function startPagePins({ prisma, userId }: FurtherSectionsInput, out: JsonArrayWriter) {
+  const rows = await prisma.overviewPin.findMany({
+    where: { userId },
+    orderBy: [{ workspaceId: 'asc' }, { position: 'asc' }, { id: 'asc' }],
+    select: {
+      id: true,
+      workspaceId: true,
+      kind: true,
+      documentId: true,
+      viewId: true,
+      savedQueryId: true,
+      blockId: true,
+      size: true,
+      hidden: true,
+      anchor: true,
+      position: true,
+      createdAt: true,
+    },
+  });
+  for (const row of rows) out.push(overviewPinRecord(row));
 }
 
 async function savedQueries({ prisma, userId }: FurtherSectionsInput, out: JsonArrayWriter) {

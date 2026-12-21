@@ -98,7 +98,7 @@
     "upcomingHideHint": "Entries from calendar views over the next seven days. Turn back on under Settings, Appearance.",
     "upcomingPushHint": "Events from a connected calendar can remind you beforehand via push, even when eXocortex isn’t open. To do this, register this device under <link>Settings, Notifications</link>.",
     "arrangeLabel": "Customize start page",
-    "arrangeHint": "Drag a section by its handle to a different spot or move it with the arrows, choose its width, and hide what you don’t need. The layout applies to you in every workspace and is saved immediately. On mobile, everything is stacked.",
+    "arrangeHint": "Drag a section by its handle or move it with the arrows, choose its width, and hide what you don’t need. Fixed sections are arranged once across all workspaces. Pinned boxes belong only to this workspace. Everything is saved instantly. On mobile, everything is stacked.",
     "arrangeWidth": "Page width",
     "arrangeReset": "Reset to default",
     "arrangeDone": "Done",
@@ -122,7 +122,10 @@
     "sizeFullLabel": "The full row",
     "arrangeHidden": "Hidden. Won’t appear again until you show it.",
     "arrangeEmpty": "Currently empty. This section will appear as soon as there is something to show.",
-    "arrangeMoved": "“{block}” is now at position {position} of {count}."
+    "arrangeMoved": "“{block}” is now at position {position} of {count}.",
+    "pinAdd": "Pin box",
+    "pinRemove": "Remove “{block}” from home",
+    "pinRemoveHint": "Remove from home"
   },
   "pageTreeHeader": {
     "title": "Pages",
@@ -800,7 +803,16 @@
       "reset": "Reset start page to default",
       "hint": "Applies to you in every workspace",
       "keywords": "start page home overview customize arrange move rearrange sections tiles hide show size width page width layout edit set up",
-      "resetKeywords": "start page home overview reset default arrangement layout original"
+      "resetKeywords": "start page home overview reset default arrangement layout original",
+      "pin": "Pin box to home",
+      "pinKeywords": "home pin box tile database view board table saved search smart view page section overview add",
+      "unpin": "Remove pinned box",
+      "unpinPlaceholder": "Which box do you want to remove?",
+      "unpinKeywords": "home unpin remove detach box tile pinned overview",
+      "pinPage": "Pin to home",
+      "unpinPage": "Unpin from home",
+      "pinView": "Pin view to home",
+      "unpinView": "Unpin view from home"
     },
     "sendMessage": "Send message to a member",
     "sendMessageKeywords": "message push text write mobile nudge notify person colleague",
@@ -901,6 +913,40 @@
       "collectingLinks": "Collecting links",
       "done": "Page processed",
       "failed": "Page could not be processed"
+    }
+  },
+  "overviewPins": {
+    "pin": "Pin to home",
+    "unpin": "Unpin from home",
+    "open": "Open",
+    "loading": "Loading box…",
+    "untitled": "Untitled",
+    "withDetail": "{title} · {detail}",
+    "unavailableTitle": "No longer available",
+    "unavailableDescription": "The target of this box was deleted, is in the trash, or you no longer have access to read it.",
+    "sectionGoneDescription": "This section no longer exists on the page.",
+    "remove": "Remove box",
+    "queryFailed": "The search couldn’t be performed.",
+    "queryEmpty": "No results right now.",
+    "allResults": "Show all results",
+    "nested": "{count, plural, one {# embedded page is only shown here as a reference.} other {# embedded pages are only shown here as references.}}",
+    "chooser": {
+      "placeholder": "What should this box show?",
+      "searchPages": "Search pages…",
+      "empty": "Nothing found.",
+      "failed": "Couldn’t pin this. Try again.",
+      "kinds": "Pin box",
+      "databaseView": "Database view",
+      "savedQuery": "Saved search",
+      "page": "Page or section",
+      "databases": "Databases",
+      "views": "Views",
+      "savedQueries": "Saved searches",
+      "recent": "Recently edited",
+      "found": "Pages",
+      "sections": "Which part of the page?",
+      "wholePage": "The entire page",
+      "untitled": "Untitled"
     }
   }
 }

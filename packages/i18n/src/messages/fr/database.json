@@ -43,7 +43,9 @@
   "shell": {
     "loading": "Chargement de la base de données",
     "loadFailed": "Base de données non chargée",
-    "creatingView": "Création de la vue"
+    "creatingView": "Création de la vue",
+    "viewGoneTitle": "Cette vue n’existe plus",
+    "viewGoneDescription": "Elle a été supprimée. Supprime le bloc ou épingle une autre vue."
   },
   "views": {
     "tabsLabel": "Vues",

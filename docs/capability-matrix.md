@@ -20,7 +20,7 @@ counts for nothing here, and the gate goes red until it is rendered or
 deleted. It used to count, which is how a project build history and two
 reorder routes shipped with no way to them in the browser.
 
-401 routes are reachable from at least one client; 217 from all three.
+405 routes are reachable from at least one client; 221 from all three.
 
 | Route | UI | AI | MCP | Tools |
 | --- | :-: | :-: | :-: | --- |
@@ -68,6 +68,7 @@ reorder routes shipped with no way to them in the browser.
 | `DELETE /api/workspaces/:x/invitations/:x` | · | · | ✓ | `exo_invitation_revoke` |
 | `DELETE /api/workspaces/:x/mcp-servers/:x` | ✓ | · | · | — |
 | `DELETE /api/workspaces/:x/members/:x` | ✓ | · | · | — |
+| `DELETE /api/workspaces/:x/overview/pins/:x` | ✓ | ✓ | ✓ | `exo_overview_unpin` |
 | `GET /api/admin/account-deletions` | ✓ | ✓ | ✓ | `exo_account_deletion_list` |
 | `GET /api/admin/ai-models` | ✓ | · | · | — |
 | `GET /api/admin/ai-models/:x/endpoints` | ✓ | · | · | — |
@@ -209,6 +210,7 @@ reorder routes shipped with no way to them in the browser.
 | `GET /api/workspaces/:x/members` | ✓ | ✓ | ✓ | `exo_workspace_members` |
 | `GET /api/workspaces/:x/notion-imports` | ✓ | ✓ | ✓ | `exo_notion_import_list` |
 | `GET /api/workspaces/:x/overview` | ✓ | ✓ | ✓ | `exo_workspace_overview` |
+| `GET /api/workspaces/:x/overview/layout` | ✓ | ✓ | ✓ | `exo_overview_layout` |
 | `GET /api/workspaces/:x/projects` | · | ✓ | ✓ | `exo_project_list` |
 | `GET /api/workspaces/:x/projects/builds` | ✓ | ✓ | ✓ | `exo_project_builds` |
 | `GET /api/workspaces/:x/render/jobs` | ✓ | ✓ | ✓ | `exo_render_jobs` |
@@ -265,6 +267,7 @@ reorder routes shipped with no way to them in the browser.
 | `PATCH /api/workspaces/:x/mcp-servers/:x/tools` | ✓ | · | · | — |
 | `PATCH /api/workspaces/:x/mcp-servers/:x/tools/:x` | ✓ | · | · | — |
 | `PATCH /api/workspaces/:x/members/:x` | ✓ | · | · | — |
+| `PATCH /api/workspaces/:x/overview/layout` | ✓ | ✓ | ✓ | `exo_overview_arrange` |
 | `PATCH /api/workspaces/:x/settings` | ✓ | · | · | — |
 | `PATCH /api/workspaces/order` | ✓ | ✓ | ✓ | `exo_workspace_reorder` |
 | `POST /api/admin/account-deletions/:x/cancel` | ✓ | · | ✓ | `exo_account_deletion_cancel` |
@@ -409,6 +412,7 @@ reorder routes shipped with no way to them in the browser.
 | `POST /api/workspaces/:x/mcp-servers` | ✓ | · | · | — |
 | `POST /api/workspaces/:x/mcp-servers/:x/check` | ✓ | · | · | — |
 | `POST /api/workspaces/:x/notion-imports` | ✓ | ✓ | ✓ | `exo_notion_import_create` |
+| `POST /api/workspaces/:x/overview/pins` | ✓ | ✓ | ✓ | `exo_overview_pin` |
 | `POST /api/workspaces/:x/projects` | ✓ | ✓ | ✓ | `exo_project_create` |
 | `POST /api/workspaces/:x/render/templates` | ✓ | ✓ | ✓ | `exo_render_template_create` |
 | `POST /api/workspaces/:x/research/fetch` | · | ✓ | ✓ | `exo_web_fetch` |

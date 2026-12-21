@@ -130,7 +130,7 @@ const MOTION_WORDS: Record<MotionLevel, string> = {
   more: 'mehr (more): längere Übergänge, Menüs wachsen aus ihrem Auslöser, KI-Text blendet ein',
 };
 
-const OVERVIEW_BLOCK_WORDS: Record<OverviewBlock, string> = {
+export const OVERVIEW_BLOCK_WORDS: Record<OverviewBlock, string> = {
   recent: 'Weitermachen (recent)',
   upcoming: 'Demnächst fällig (upcoming)',
   chats: 'Letzte KI-Chats (chats)',
@@ -139,7 +139,7 @@ const OVERVIEW_BLOCK_WORDS: Record<OverviewBlock, string> = {
   sections: 'Bereiche (sections)',
 };
 
-const OVERVIEW_WIDTH_WORDS: Record<OverviewLayout['width'], string> = {
+export const OVERVIEW_WIDTH_WORDS: Record<OverviewLayout['width'], string> = {
   narrow: 'schmal (narrow, Standard)',
   wide: 'breit (wide)',
   full: 'volle Breite (full)',

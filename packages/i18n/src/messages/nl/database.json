@@ -43,7 +43,9 @@
   "shell": {
     "loading": "Database wordt geladen",
     "loadFailed": "Database niet geladen",
-    "creatingView": "Weergave wordt gemaakt"
+    "creatingView": "Weergave wordt gemaakt",
+    "viewGoneTitle": "Deze weergave bestaat niet meer",
+    "viewGoneDescription": "Hij is verwijderd. Verwijder het blok of zet een andere weergave vast."
   },
   "views": {
     "tabsLabel": "Weergaven",

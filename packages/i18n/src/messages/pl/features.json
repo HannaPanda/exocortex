@@ -495,6 +495,16 @@
     },
     "where": "Strona główna obszaru roboczego, przycisk „Dostosuj stronę główną” w prawym górnym rogu lub Strg + K i „Dostosuj stronę główną”."
   },
+  "startseite-anheften": {
+    "title": "Przypinanie własnych kafelków do strony głównej",
+    "summary": "Możesz przypiąć widok bazy danych, zapisane wyszukiwanie, stronę lub sekcję do strony głównej obszaru roboczego. Dzięki temu twoja tablica lub lista jest od razu widoczna po otwarciu.",
+    "details": {
+      "p1": "W menu widoku (trzy kropki obok kart) lub w menu strony wybierz „Przypnij do strony głównej”. Na stronie głównej możesz to także zrobić w trybie edycji za pomocą „Przypnij kafelek”: wybierasz bazę danych i jej widok, zapisane wyszukiwanie albo stronę i opcjonalnie wybraną sekcję. Kafelek pojawi się na końcu – możesz go przesuwać, zwężać lub rozszerzać, a także ukrywać tak jak stałe sekcje.",
+      "p2": "Przypięty widok działa dokładnie tak jak na swojej stronie. Możesz przesuwać karty, otwierać wiersze na pasku bocznym i tworzyć nowe wiersze. Opcja „Otwórz” prowadzi do pełnej strony. Kafelek ładuje swoją zawartość dopiero po przewinięciu do niego, a wolniejszy kafelek nie blokuje pozostałych.",
+      "p3": "Kafelek zapamiętuje jedynie, na co wskazuje, i odczytuje zawartość przy każdym otwarciu zgodnie z twoimi uprawnieniami. Jeśli element docelowy zostanie usunięty, trafi do kosza lub przestanie być dla ciebie dostępny, pojawi się komunikat „Niedostępne” oraz przycisk do usunięcia. Przypięte kafelki są widoczne tylko dla ciebie i tylko w tym obszarze roboczym. Agenci mogą je odczytywać i modyfikować za pomocą exo_overview_layout, exo_overview_pin, exo_overview_unpin oraz exo_overview_arrange."
+    },
+    "where": "Menu widoku lub strony, „Przypnij do strony głównej”; na stronie głównej „Dostosuj stronę główną”, a następnie „Przypnij kafelek”; lub Ctrl + K."
+  },
   "arbeitsbereiche-sortieren": {
     "title": "Zmienianie kolejności obszarów roboczych",
     "summary": "Możesz samodzielnie zdecydować, w jakiej kolejności twoje obszary robocze pojawiają się w przełączniku. Pierwszy z nich otwiera się po uruchomieniu eXocortex.",

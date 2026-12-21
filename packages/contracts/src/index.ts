@@ -76,6 +76,7 @@ export * from './notifications';
 export * from './notion-import';
 export * from './ops-notices';
 export * from './overview-layout';
+export * from './overview-pins';
 export * from './overviews';
 export * from './page-history';
 export * from './page-icon-suggestion';

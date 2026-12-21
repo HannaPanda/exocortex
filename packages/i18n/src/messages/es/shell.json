@@ -98,7 +98,7 @@
     "upcomingHideHint": "Entradas de vistas de calendario de los próximos siete días. Vuelve a activarlo en Ajustes, Apariencia.",
     "upcomingPushHint": "Los eventos de un calendario conectado pueden avisarte antes mediante notificaciones push, incluso si eXocortex no está abierto. Registra este dispositivo en <link>Ajustes, Notificaciones</link>.",
     "arrangeLabel": "Personalizar página de inicio",
-    "arrangeHint": "Arrastra una sección desde el tirador a otro lugar o muévela con las flechas, elige su ancho y oculta lo que no necesites. La distribución se aplica a ti en cada espacio de trabajo y se guarda al instante. En el móvil, todo se muestra en columna.",
+    "arrangeHint": "Arrastra una sección desde el tirador a otra posición o muévela con las flechas, elige su ancho y oculta lo que no necesites. Las secciones fijas se organizan una vez para todos los espacios de trabajo. Las cajas fijadas pertenecen solo a este espacio de trabajo. Todo se guarda de inmediato. En el móvil todo se muestra en una sola columna.",
     "arrangeWidth": "Ancho de la página",
     "arrangeReset": "Restablecer valores predeterminados",
     "arrangeDone": "Listo",
@@ -122,7 +122,10 @@
     "sizeFullLabel": "Toda la fila",
     "arrangeHidden": "Oculto. Solo volverá a aparecer cuando lo muestres.",
     "arrangeEmpty": "Actualmente vacío. Esta sección aparecerá en cuanto haya algo que mostrar.",
-    "arrangeMoved": "«{block}» está ahora en la posición {position} de {count}."
+    "arrangeMoved": "«{block}» está ahora en la posición {position} de {count}.",
+    "pinAdd": "Fijar caja",
+    "pinRemove": "Quitar «{block}» de la página de inicio",
+    "pinRemoveHint": "Quitar de la página de inicio"
   },
   "pageTreeHeader": {
     "title": "Páginas",
@@ -800,7 +803,16 @@
       "reset": "Restablecer página de inicio por defecto",
       "hint": "Se aplica a ti en cada espacio de trabajo",
       "keywords": "inicio resumen personalizar organizar mover reordenar secciones tarjetas ocultar mostrar tamaño ancho ancho de página diseño editar configurar",
-      "resetKeywords": "inicio resumen restablecer predeterminado distribución diseño original"
+      "resetKeywords": "inicio resumen restablecer predeterminado distribución diseño original",
+      "pin": "Fijar caja a la página de inicio",
+      "pinKeywords": "página de inicio fijar pin caja tarjeta base de datos vista tablero tabla búsqueda guardada smart view página sección resumen añadir agregar",
+      "unpin": "Quitar caja fijada",
+      "unpinPlaceholder": "¿Qué caja quieres quitar?",
+      "unpinKeywords": "página de inicio soltar quitar desfijar caja tarjeta fijada resumen",
+      "pinPage": "Fijar a la página de inicio",
+      "unpinPage": "Desfijar de la página de inicio",
+      "pinView": "Fijar vista a la página de inicio",
+      "unpinView": "Desfijar vista de la página de inicio"
     },
     "sendMessage": "Enviar mensaje a un miembro",
     "sendMessageKeywords": "mensaje push aviso escribir móvil toque notificar persona compañero colega",
@@ -901,6 +913,40 @@
       "collectingLinks": "Recopilando enlaces",
       "done": "Página procesada",
       "failed": "No se pudo procesar la página"
+    }
+  },
+  "overviewPins": {
+    "pin": "Fijar a la página de inicio",
+    "unpin": "Desfijar de la página de inicio",
+    "open": "Abrir",
+    "loading": "Cargando caja…",
+    "untitled": "Sin título",
+    "withDetail": "{title} · {detail}",
+    "unavailableTitle": "Ya no está disponible",
+    "unavailableDescription": "El destino de esta caja se ha eliminado, está en la papelera o ya no tienes permiso para leerlo.",
+    "sectionGoneDescription": "Esta sección ya no existe en la página.",
+    "remove": "Quitar caja",
+    "queryFailed": "No se pudo ejecutar la búsqueda.",
+    "queryEmpty": "No hay resultados en este momento.",
+    "allResults": "Mostrar todos los resultados",
+    "nested": "{count, plural, one {# página incrustada solo se muestra aquí como referencia.} many {# páginas incrustadas solo se muestran aquí como referencia.} other {# páginas incrustadas solo se muestran aquí como referencia.}}",
+    "chooser": {
+      "placeholder": "¿Qué debe mostrar la caja?",
+      "searchPages": "Buscar página…",
+      "empty": "No se ha encontrado nada.",
+      "failed": "No se pudo fijar. Inténtalo de nuevo.",
+      "kinds": "Fijar caja",
+      "databaseView": "Vista de una base de datos",
+      "savedQuery": "Búsqueda guardada",
+      "page": "Página o sección",
+      "databases": "Bases de datos",
+      "views": "Vistas",
+      "savedQueries": "Búsquedas guardadas",
+      "recent": "Editado recientemente",
+      "found": "Páginas",
+      "sections": "¿Qué parte de la página?",
+      "wholePage": "Toda la página",
+      "untitled": "Sin título"
     }
   }
 }

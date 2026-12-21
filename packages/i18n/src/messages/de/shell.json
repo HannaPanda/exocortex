@@ -98,7 +98,7 @@
     "upcomingHideHint": "Einträge aus Kalender-Ansichten der nächsten sieben Tage. Wieder einschalten unter Einstellungen, Darstellung.",
     "upcomingPushHint": "Termine aus einem verbundenen Kalender können dich vorher per Push erinnern, auch wenn eXocortex nicht offen ist. Dafür dieses Gerät unter <link>Einstellungen, Benachrichtigungen</link> anmelden.",
     "arrangeLabel": "Startseite anpassen",
-    "arrangeHint": "Zieh einen Bereich am Griff an eine andere Stelle oder verschieb ihn mit den Pfeilen, wähl seine Breite und blende aus, was du nicht brauchst. Die Anordnung gilt für dich in jedem Arbeitsbereich und wird sofort gespeichert. Auf dem Handy steht alles untereinander.",
+    "arrangeHint": "Zieh einen Bereich am Griff an eine andere Stelle oder verschieb ihn mit den Pfeilen, wähl seine Breite und blende aus, was du nicht brauchst. Die festen Bereiche ordnest du einmal für alle Arbeitsbereiche. Angeheftete Boxen gehören nur zu diesem Arbeitsbereich. Alles wird sofort gespeichert. Auf dem Handy steht alles untereinander.",
     "arrangeWidth": "Seitenbreite",
     "arrangeReset": "Auf Standard zurücksetzen",
     "arrangeDone": "Fertig",
@@ -122,7 +122,10 @@
     "sizeFullLabel": "Die ganze Zeile",
     "arrangeHidden": "Ausgeblendet. Erscheint erst wieder, wenn du ihn einblendest.",
     "arrangeEmpty": "Gerade leer. Der Bereich erscheint, sobald es hier etwas zu zeigen gibt.",
-    "arrangeMoved": "„{block}“ steht jetzt an Stelle {position} von {count}."
+    "arrangeMoved": "„{block}“ steht jetzt an Stelle {position} von {count}.",
+    "pinAdd": "Box anheften",
+    "pinRemove": "„{block}“ von der Startseite entfernen",
+    "pinRemoveHint": "Von der Startseite entfernen"
   },
   "pageTreeHeader": {
     "title": "Seiten",
@@ -800,7 +803,16 @@
       "reset": "Startseite auf Standard zurücksetzen",
       "hint": "Gilt für dich in jedem Arbeitsbereich",
       "keywords": "startseite übersicht anpassen anordnen verschieben umstellen bereiche kacheln ausblenden einblenden größe breite seitenbreite layout bearbeiten einrichten",
-      "resetKeywords": "startseite übersicht zurücksetzen standard anordnung layout ursprünglich"
+      "resetKeywords": "startseite übersicht zurücksetzen standard anordnung layout ursprünglich",
+      "pin": "Box an die Startseite anheften",
+      "pinKeywords": "startseite anheften pinnen box kachel datenbank ansicht board tabelle gespeicherte suche smart view seite abschnitt übersicht hinzufügen",
+      "unpin": "Angeheftete Box entfernen",
+      "unpinPlaceholder": "Welche Box soll weg?",
+      "unpinKeywords": "startseite lösen entfernen abheften loslösen box kachel angeheftet übersicht",
+      "pinPage": "An Startseite anheften",
+      "unpinPage": "Von Startseite lösen",
+      "pinView": "Ansicht an Startseite anheften",
+      "unpinView": "Ansicht von Startseite lösen"
     },
     "sendMessage": "Nachricht an ein Mitglied schicken",
     "sendMessageKeywords": "nachricht push mitteilung schreiben handy anstupsen benachrichtigen person kollegin",
@@ -901,6 +913,40 @@
       "collectingLinks": "Verweise werden erfasst",
       "done": "Seite verarbeitet",
       "failed": "Seite konnte nicht verarbeitet werden"
+    }
+  },
+  "overviewPins": {
+    "pin": "An Startseite anheften",
+    "unpin": "Von Startseite lösen",
+    "open": "Öffnen",
+    "loading": "Box wird geladen …",
+    "untitled": "Ohne Titel",
+    "withDetail": "{title} · {detail}",
+    "unavailableTitle": "Nicht mehr verfügbar",
+    "unavailableDescription": "Das Ziel dieser Box ist gelöscht, liegt im Papierkorb oder du darfst es nicht mehr lesen.",
+    "sectionGoneDescription": "Den Abschnitt gibt es auf der Seite nicht mehr.",
+    "remove": "Box entfernen",
+    "queryFailed": "Die Suche ließ sich nicht ausführen.",
+    "queryEmpty": "Gerade keine Treffer.",
+    "allResults": "Alle Treffer anzeigen",
+    "nested": "{count, plural, one {# eingebettete Seite ist hier nur als Verweis zu sehen.} other {# eingebettete Seiten sind hier nur als Verweis zu sehen.}}",
+    "chooser": {
+      "placeholder": "Was soll die Box zeigen?",
+      "searchPages": "Seite suchen …",
+      "empty": "Nichts gefunden.",
+      "failed": "Das ließ sich nicht anheften. Versuch es noch einmal.",
+      "kinds": "Box anheften",
+      "databaseView": "Ansicht einer Datenbank",
+      "savedQuery": "Gespeicherte Suche",
+      "page": "Seite oder Abschnitt",
+      "databases": "Datenbanken",
+      "views": "Ansichten",
+      "savedQueries": "Gespeicherte Suchen",
+      "recent": "Zuletzt bearbeitet",
+      "found": "Seiten",
+      "sections": "Was von der Seite?",
+      "wholePage": "Die ganze Seite",
+      "untitled": "Ohne Titel"
     }
   }
 }

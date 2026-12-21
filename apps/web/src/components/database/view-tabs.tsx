@@ -31,6 +31,7 @@ import {
 } from '@exocortex/ui';
 
 import { useDestructiveConfirmDialog } from '@/components/editor/destructive-confirm';
+import { OverviewPinMenuItem } from '@/components/shell/overview-pin-menu';
 import {
   useCreateDatabaseView,
   useDeleteDatabaseView,
@@ -69,6 +70,11 @@ interface ViewTabsProps {
   readOnly: boolean;
   /** The database's own description (issue #341), offered in the ⋯ menu. */
   description: DatabaseDescriptionState;
+  /**
+   * The workspace whose start page the active view can be pinned to (issue
+   * #432). Pinning is the reader's own, so it is offered read-only too.
+   */
+  pinWorkspaceId?: string;
 }
 
 export function ViewTabs({
@@ -78,6 +84,7 @@ export function ViewTabs({
   onSelect,
   readOnly,
   description,
+  pinWorkspaceId,
 }: ViewTabsProps) {
   const createView = useCreateDatabaseView(documentId);
   const deleteView = useDeleteDatabaseView(documentId);
@@ -206,7 +213,7 @@ export function ViewTabs({
           );
         })}
       </div>
-      {!readOnly && activeView !== undefined ? (
+      {(!readOnly || pinWorkspaceId !== undefined) && activeView !== undefined ? (
         <DropdownMenu>
           <DropdownMenuTrigger
             render={
@@ -221,7 +228,14 @@ export function ViewTabs({
             }
           />
           <DropdownMenuContent align="start">
-            <DatabaseDescriptionMenuItems state={description} />
+            {readOnly ? null : <DatabaseDescriptionMenuItems state={description} />}
+            {pinWorkspaceId === undefined ? null : (
+              <OverviewPinMenuItem
+                workspaceId={pinWorkspaceId}
+                target={{ kind: 'database_view', databaseId: documentId, viewId: activeView.id }}
+                testId="view-pin-overview"
+              />
+            )}
             {editable
               ? actionsOf(activeView, activeIndex).map((action, index) => (
                   <React.Fragment key={action.key}>

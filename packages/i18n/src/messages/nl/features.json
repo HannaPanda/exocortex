@@ -495,6 +495,16 @@
     },
     "where": "Startpagina van een werkruimte, knop „Startpagina aanpassen” rechtsboven, of Strg + K en „Startpagina aanpassen”."
   },
+  "startseite-anheften": {
+    "title": "Eigen vakken aan de startpagina vastmaken",
+    "summary": "Maak een weergave van een database, een opgeslagen zoekopdracht, een pagina of een sectie vast aan de startpagina van een werkruimte. Zo heb je je bord of lijst meteen bij het openen voor je.",
+    "details": {
+      "p1": "Kies in het menu van een weergave (de drie puntjes naast de tabbladen) of in het menu van een pagina voor „Aan startpagina vastmaken”. Op de startpagina kan het ook in de bewerkingsmodus met „Vak vastmaken”: je kiest een database en de bijbehorende weergave, een opgeslagen zoekopdracht of een pagina en daarin eventueel een sectie. Het vak staat dan onderaan en kan worden verplaatst, breder of smaller worden gemaakt en verborgen worden, net als de vaste onderdelen.",
+      "p2": "Een vastgemaakte weergave werkt net zoals op de eigen pagina. Je verplaatst kaarten, opent een rij in de zijbalk en maakt nieuwe rijen aan. „Openen” leidt naar de volledige pagina. Een vak laadt de inhoud pas wanneer je ernaartoe scrolt, en een traag vak houdt de andere niet tegen.",
+      "p3": "Het vak onthoudt alleen waar het naar verwijst en leest de inhoud bij elk bezoek met jouw rechten. Als het doel is verwijderd, in de prullenbak staat of niet meer leesbaar voor je is, staat er „Niet meer beschikbaar” en een knop om het te verwijderen. Vastgemaakte vakken zijn van jou en horen alleen bij deze werkruimte. Agenten lezen en wijzigen ze met exo_overview_layout, exo_overview_pin, exo_overview_unpin en exo_overview_arrange."
+    },
+    "where": "Menu van een weergave of pagina, „Aan startpagina vastmaken”; op de startpagina „Startpagina aanpassen” en dan „Vak vastmaken”; of Strg + K."
+  },
   "arbeitsbereiche-sortieren": {
     "title": "Werkruimtes herschikken",
     "summary": "Je bepaalt zelf in welke volgorde je werkruimtes in de schakelaar staan. De eerste opent wanneer je eXocortex start.",

@@ -43,6 +43,7 @@ import { MEMORY_FACT_TOOLS } from './tools/memory-facts.js';
 import { NOTIFICATION_TOOLS } from './tools/notifications.js';
 import { NOTION_IMPORT_TOOLS } from './tools/notion-import.js';
 import { OPS_NOTICE_TOOLS } from './tools/ops-notices.js';
+import { OVERVIEW_PIN_TOOLS } from './tools/overview-pins.js';
 import { OVERVIEW_TOOLS } from './tools/overviews.js';
 import { PAGE_HISTORY_TOOLS } from './tools/page-history.js';
 import { PAGE_TOOLS } from './tools/pages.js';
@@ -93,6 +94,7 @@ const CATALOGUED_TOOLS: readonly AnyToolDefinition[] = [
   ...COMMENT_TOOLS,
   ...SHARE_TOOLS,
   ...FAVORITE_TOOLS,
+  ...OVERVIEW_PIN_TOOLS,
   ...SEARCH_TOOLS,
   ...SAVED_QUERY_TOOLS,
   ...WORK_ITEM_TOOLS,

@@ -131,6 +131,12 @@ const PINNED = [
   'exo_notion_import_list',
   'exo_notion_import_retry',
   'exo_notion_import_start',
+  // The person's own start page (issue #432): a reference per box, read as
+  // the person, nothing lost when one goes.
+  'exo_overview_arrange',
+  'exo_overview_layout',
+  'exo_overview_pin',
+  'exo_overview_unpin',
   'exo_page_activity',
   'exo_page_backlinks',
   'exo_page_generate_cover',

@@ -43,7 +43,9 @@
   "shell": {
     "loading": "Cargando base de datos",
     "loadFailed": "No se pudo cargar la base de datos",
-    "creatingView": "Creando vista"
+    "creatingView": "Creando vista",
+    "viewGoneTitle": "Esta vista ya no existe",
+    "viewGoneDescription": "Se ha eliminado. Elimina el bloque o fija otra vista."
   },
   "views": {
     "tabsLabel": "Vistas",

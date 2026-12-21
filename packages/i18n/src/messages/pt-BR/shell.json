@@ -98,7 +98,7 @@
     "upcomingHideHint": "Entradas de visualizações de calendário dos próximos sete dias. Reative em Configurações, Aparência.",
     "upcomingPushHint": "Eventos de um calendário conectado podem enviar lembretes por notificação push com antecedência, mesmo se o eXocortex não estiver aberto. Para isso, registre este dispositivo em <link>Configurações, Notificações</link>.",
     "arrangeLabel": "Personalizar página inicial",
-    "arrangeHint": "Arraste uma seção pela alça para outro lugar ou mova-a com as setas, escolha a largura dela e oculte o que você não precisa. A organização vale para você em cada espaço de trabalho e é salva imediatamente. No celular, tudo fica um embaixo do outro.",
+    "arrangeHint": "Arraste uma seção pela alça para outro lugar ou mova-a com as setas, escolha a largura dela e oculte o que não precisar. As seções fixas são organizadas de uma só vez para todos os espaços de trabalho. Os quadros fixados pertencem apenas a este espaço de trabalho. Tudo é salvo imediatamente. No celular, tudo fica empilhado verticalmente.",
     "arrangeWidth": "Largura da página",
     "arrangeReset": "Restaurar padrão",
     "arrangeDone": "Concluído",
@@ -122,7 +122,10 @@
     "sizeFullLabel": "A linha inteira",
     "arrangeHidden": "Oculto. Só volta a aparecer quando você exibir novamente.",
     "arrangeEmpty": "Vazio no momento. A seção aparecerá assim que houver algo para mostrar aqui.",
-    "arrangeMoved": "“{block}” agora está na posição {position} de {count}."
+    "arrangeMoved": "“{block}” agora está na posição {position} de {count}.",
+    "pinAdd": "Fixar quadro",
+    "pinRemove": "Remover “{block}” da página inicial",
+    "pinRemoveHint": "Remover da página inicial"
   },
   "pageTreeHeader": {
     "title": "Páginas",
@@ -800,7 +803,16 @@
       "reset": "Restaurar página inicial para o padrão",
       "hint": "Vale para você em cada espaço de trabalho",
       "keywords": "página inicial visão geral personalizar organizar mover reorganizar seções blocos ocultar exibir tamanho largura largura da página layout editar configurar",
-      "resetKeywords": "página inicial visão geral redefinir restaurar padrão organização layout original"
+      "resetKeywords": "página inicial visão geral redefinir restaurar padrão organização layout original",
+      "pin": "Fixar quadro na página inicial",
+      "pinKeywords": "página inicial fixar quadro bloco banco de dados visualização quadro tabela busca salva smart view página seção visão geral adicionar",
+      "unpin": "Remover quadro fixado",
+      "unpinPlaceholder": "Qual quadro deve ser removido?",
+      "unpinKeywords": "página inicial desfixar remover quadro bloco fixado visão geral",
+      "pinPage": "Fixar na página inicial",
+      "unpinPage": "Desafixar da página inicial",
+      "pinView": "Fixar visualização na página inicial",
+      "unpinView": "Desafixar visualização da página inicial"
     },
     "sendMessage": "Enviar mensagem a um membro",
     "sendMessageKeywords": "mensagem push aviso escrever celular cutucar notificar pessoa colega",
@@ -901,6 +913,40 @@
       "collectingLinks": "Coletando links",
       "done": "Página processada",
       "failed": "Não foi possível processar a página"
+    }
+  },
+  "overviewPins": {
+    "pin": "Fixar na página inicial",
+    "unpin": "Desafixar da página inicial",
+    "open": "Abrir",
+    "loading": "Carregando quadro…",
+    "untitled": "Sem título",
+    "withDetail": "{title} · {detail}",
+    "unavailableTitle": "Não disponível mais",
+    "unavailableDescription": "O destino deste quadro foi excluído, está na lixeira ou você não tem mais permissão para lê-lo.",
+    "sectionGoneDescription": "Esta seção não existe mais na página.",
+    "remove": "Remover quadro",
+    "queryFailed": "Não foi possível executar a busca.",
+    "queryEmpty": "Nenhum resultado no momento.",
+    "allResults": "Mostrar todos os resultados",
+    "nested": "{count, plural, one {# página incorporada é exibida aqui apenas como referência.} many {# páginas incorporadas são exibidas aqui apenas como referência.} other {# páginas incorporadas são exibidas aqui apenas como referência.}}",
+    "chooser": {
+      "placeholder": "O que o quadro deve mostrar?",
+      "searchPages": "Buscar página…",
+      "empty": "Nada encontrado.",
+      "failed": "Não foi possível fixar. Tente novamente.",
+      "kinds": "Fixar quadro",
+      "databaseView": "Visualização de um banco de dados",
+      "savedQuery": "Busca salva",
+      "page": "Página ou seção",
+      "databases": "Bancos de dados",
+      "views": "Visualizações",
+      "savedQueries": "Buscas salvas",
+      "recent": "Editados recentemente",
+      "found": "Páginas",
+      "sections": "O que da página?",
+      "wholePage": "A página inteira",
+      "untitled": "Sem título"
     }
   }
 }

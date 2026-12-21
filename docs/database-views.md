@@ -244,6 +244,22 @@ start page's own arrangement (`overviewLayout`, issue #375) reads the hidden
 state of this block from the same preference, so hiding it there and here is
 one switch.
 
+### A view pinned to the start page (issue #432)
+
+A person can pin one view of a database to the start page of its workspace,
+from the view's ⋯ menu ("An Startseite anheften", offered read-only too,
+since the box is the reader's own), from the palette on the database's page,
+or from the start page's arranging mode. The box is an `overview_pin` row
+holding the database and the view id and nothing else. On the start page it
+is drawn by the same `DatabaseShell` the database's page uses, with
+`pinnedViewId`: that one view without its tabs and description, no default
+view made on the side, and a view that is gone said rather than replaced by
+the first. Cards move, a row opens in the side panel (the start page has its
+own `RowPeekProvider`) and a row is created in place, under the reader's own
+access, which `useDocument` decides exactly as on the page. The box loads
+when it comes near the screen. Everything else about pinned boxes is in
+`docs/mcp.md` under "The start page and its pinned boxes".
+
 ### Reminders on a date column (issue #372)
 
 A person can ask to be reminded of the dates in one DATE column: a

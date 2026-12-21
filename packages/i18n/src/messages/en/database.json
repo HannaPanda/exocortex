@@ -43,7 +43,9 @@
   "shell": {
     "loading": "Loading database",
     "loadFailed": "Database not loaded",
-    "creatingView": "Creating view"
+    "creatingView": "Creating view",
+    "viewGoneTitle": "This view no longer exists",
+    "viewGoneDescription": "It was deleted. Remove the block or pin a different view."
   },
   "views": {
     "tabsLabel": "Views",

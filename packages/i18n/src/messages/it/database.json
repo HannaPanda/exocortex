@@ -43,7 +43,9 @@
   "shell": {
     "loading": "Caricamento del database",
     "loadFailed": "Database non caricato",
-    "creatingView": "Creazione della vista"
+    "creatingView": "Creazione della vista",
+    "viewGoneTitle": "Questa vista non esiste più",
+    "viewGoneDescription": "È stata eliminata. Rimuovi il blocco oppure fissa un’altra vista."
   },
   "views": {
     "tabsLabel": "Viste",

@@ -328,6 +328,20 @@ export const PAGE_FEATURES: readonly RegisteredFeature[] = [
     // `sprache-waehlen` claims; the words name them.
   }),
   defineFeature({
+    id: 'startseite-anheften',
+    area: 'struktur',
+    since: '2026-12-21',
+    references: ['#432', 'ADR-042', 'ADR-045'],
+    ui: { path: '/arbeitsbereich' },
+    shortcuts: ['Strg+K, dann „Box an die Startseite anheften“ oder „An Startseite anheften“'],
+    tools: [
+      'exo_overview_layout',
+      'exo_overview_pin',
+      'exo_overview_unpin',
+      'exo_overview_arrange',
+    ],
+  }),
+  defineFeature({
     id: 'arbeitsbereiche-sortieren',
     area: 'struktur',
     since: '2026-09-25',

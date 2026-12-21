@@ -100,7 +100,13 @@ architecture decision behind it, so the details are one search away.
   `exo_workspace_overview` too (issue #353); each person arranges its blocks
   (order, size in four steps, hidden) and its width once for every
   workspace, stored as the account preference `overviewLayout` and set
-  through `exo_me_preferences_set` too (issue #375)
+  through `exo_me_preferences_set` too (issue #375); and boxes of their own
+  pinned to one workspace's start page: a database view (cards move, rows
+  open beside it), a saved search or a page or section, stored as a
+  reference and read as the reader on every visit, "nicht mehr verfügbar"
+  once the target is gone or out of reach, arranged together with the fixed
+  blocks (`GET`/`PATCH /api/workspaces/:id/overview/layout`, `exo_overview_*`,
+  issue #432)
 - the logo opens the start page of the workspace last used in this browser,
   or of a workspace the account chose (`homeWorkspaceId`, on every device,
   falling back to the last used once that one is left or archived)

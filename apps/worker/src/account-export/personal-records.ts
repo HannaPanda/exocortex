@@ -69,6 +69,41 @@ export function favoriteRecord(
   };
 }
 
+export interface OverviewPinRow {
+  id: string;
+  workspaceId: string;
+  kind: string;
+  documentId: string | null;
+  viewId: string | null;
+  savedQueryId: string | null;
+  blockId: string | null;
+  size: string;
+  hidden: boolean;
+  anchor: string | null;
+  position: number;
+  createdAt: Date;
+}
+
+/**
+ * A box pinned to a start page (issue #432): what it points at, by id only,
+ * and where it stands. A box holds no content, so neither does its record.
+ */
+export function overviewPinRecord(row: OverviewPinRow): JsonRecord {
+  return {
+    workspaceId: row.workspaceId,
+    kind: row.kind,
+    documentId: row.documentId,
+    viewId: row.viewId,
+    savedQueryId: row.savedQueryId,
+    blockId: row.blockId,
+    size: row.size,
+    hidden: row.hidden,
+    after: row.anchor,
+    position: row.position,
+    createdAt: row.createdAt.toISOString(),
+  };
+}
+
 export interface SavedQueryRow {
   id: string;
   workspaceId: string;

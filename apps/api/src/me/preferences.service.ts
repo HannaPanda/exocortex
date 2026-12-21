@@ -13,7 +13,8 @@ import {
   normalizeOverviewLayout,
   type OutlinePinnedMode,
   type OutlineTransparency,
-  type OverviewLayout,
+  overviewLayoutWithUpcoming,
+  storableOverviewLayout,
   type TimeFormat,
   type UpdateUserPreferencesRequest,
   type UserPreferences,
@@ -219,7 +220,7 @@ export class PreferencesService {
       accent: ACCENT_FROM_ROW[user.accent],
       typingFocus: user.typingFocus,
       overviewUpcoming: user.overviewUpcoming,
-      overviewLayout: withUpcoming(
+      overviewLayout: overviewLayoutWithUpcoming(
         normalizeOverviewLayout(user.overviewLayout),
         user.overviewUpcoming,
       ),
@@ -300,19 +301,13 @@ export class PreferencesService {
     if (user === null)
       throw AppError.unauthenticated('Session references a user that no longer exists');
     const next = applyOverviewLayoutPatch(
-      withUpcoming(normalizeOverviewLayout(user.overviewLayout), user.overviewUpcoming),
+      overviewLayoutWithUpcoming(
+        normalizeOverviewLayout(user.overviewLayout),
+        user.overviewUpcoming,
+      ),
       body.overviewLayout,
     );
-    const upcomingHidden = next.blocks.find((entry) => entry.block === 'upcoming')?.hidden ?? false;
-    return {
-      overviewLayout: {
-        width: next.width,
-        blocks: next.blocks.map((entry) =>
-          entry.block === 'upcoming' ? { ...entry, hidden: false } : entry,
-        ),
-      },
-      overviewUpcoming: !upcomingHidden,
-    };
+    return storableOverviewLayout(next);
   }
 
   /**
@@ -374,14 +369,4 @@ export class PreferencesService {
       );
     }
   }
-}
-
-/** The layout as read: `upcoming` is hidden exactly when the account switched it off. */
-function withUpcoming(layout: OverviewLayout, overviewUpcoming: boolean): OverviewLayout {
-  return {
-    width: layout.width,
-    blocks: layout.blocks.map((entry) =>
-      entry.block === 'upcoming' ? { ...entry, hidden: !overviewUpcoming } : entry,
-    ),
-  };
 }

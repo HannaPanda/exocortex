@@ -495,6 +495,16 @@
     },
     "where": "Workspace home page, “Customize home page” button at the top right, or Strg + K and “Customize home page”."
   },
+  "startseite-anheften": {
+    "title": "Pin custom boxes to the home page",
+    "summary": "Pin a database view, a saved search, a page, or a section to a workspace’s home page. That way, your board or list is right in front of you as soon as you open it.",
+    "details": {
+      "p1": "In a view’s menu (the three dots next to the tabs) or in a page menu, choose “Pin to home page”. On the home page, you can also do this in edit mode via “Pin box”: select a database and its view, a saved search, or a page—and optionally a section within it. The box appears at the bottom and can be moved, resized wider or narrower, and hidden just like the fixed sections.",
+      "p2": "A pinned view works just like it does on its page. You can move cards, open a row in the sidebar, and create new rows. “Open” takes you to the full page. A box loads its content only when you scroll to it, so a slow box won’t hold up the others.",
+      "p3": "The box only remembers what it points to, reading its content on each visit using your permissions. If the target is deleted, in the trash, or no longer readable for you, it says “No longer available” with a button to remove it. Pinned boxes belong to you and only to this workspace. Agents read and modify them with exo_overview_layout, exo_overview_pin, exo_overview_unpin, and exo_overview_arrange."
+    },
+    "where": "Menu of a view or page, “Pin to home page”; on the home page via “Customize home page” and then “Pin box”; or Strg + K."
+  },
   "arbeitsbereiche-sortieren": {
     "title": "Reorder workspaces",
     "summary": "You decide the order in which your workspaces appear in the switcher. The first one opens when you launch eXocortex.",

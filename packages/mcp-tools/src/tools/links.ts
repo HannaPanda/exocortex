@@ -81,7 +81,7 @@ function renderOutgoing(result: DocumentLinksResponse): string {
 export const pageBacklinksTool: AnyToolDefinition = defineTool({
   name: 'exo_page_backlinks',
   description:
-    'Liest den Verweisindex einer Seite: welche Seiten auf sie verweisen (mit der Textstelle) ' +
+    'Liest den Verweisindex einer Seite (Rückverweise): welche Seiten sie verlinken, mit der Textstelle, ' +
     'und auf welche Seiten sie selbst verweist. Unaufgelöste Verweise (ein Titel, zu dem es ' +
     'keine Seite gibt) werden ausdrücklich mitgeliefert. Mit "direction" lässt sich eine ' +
     'Richtung auswählen.',

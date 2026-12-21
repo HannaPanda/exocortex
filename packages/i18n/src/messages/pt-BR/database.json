@@ -43,7 +43,9 @@
   "shell": {
     "loading": "Carregando banco de dados",
     "loadFailed": "Banco de dados não carregado",
-    "creatingView": "Criando visualização"
+    "creatingView": "Criando visualização",
+    "viewGoneTitle": "Esta visualização não existe mais",
+    "viewGoneDescription": "Ela foi excluída. Remova o bloco ou fixe outra visualização."
   },
   "views": {
     "tabsLabel": "Visualizações",

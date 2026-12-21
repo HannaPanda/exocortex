@@ -495,6 +495,16 @@
     },
     "where": "Página de inicio de un espacio de trabajo, botón «Personalizar la página de inicio» arriba a la derecha, o Ctrl + K y «Personalizar la página de inicio»."
   },
+  "startseite-anheften": {
+    "title": "Fijar cuadros propios a la página de inicio",
+    "summary": "Fija una vista de una base de datos, una búsqueda guardada o una página o sección a la página de inicio de un espacio de trabajo. Así tendrás tu tablero o lista justo delante nada más abrir.",
+    "details": {
+      "p1": "En el menú de una vista (los tres puntos junto a las pestañas) o en el menú de una página, selecciona «Fijar a la página de inicio». En la página de inicio también puedes hacerlo en el modo de edición con «Fijar cuadro»: eliges una base de datos y su vista, una búsqueda guardada o una página y, opcionalmente, una sección de esta. El cuadro aparecerá al final y podrás moverlo, ensancharlo, estrecharlo u ocultarlo al igual que las secciones fijas.",
+      "p2": "Una vista fijada funciona igual que en su página. Puedes mover tarjetas, abrir una fila en la barra lateral y crear filas nuevas. «Abrir» te lleva a la página completa. El cuadro solo carga su contenido cuando te desplazas hasta él, y si un cuadro tarda en cargar, no ralentiza a los demás.",
+      "p3": "El cuadro solo recuerda a qué apunta y consulta el contenido en cada acceso según tus permisos. Si el destino se ha eliminado, está en la papelera o ya no puedes leerlo, se mostrará «Ya no disponible» y un botón para quitarlo. Los cuadros fijados son tuyos y exclusivos de este espacio de trabajo. Los agentes pueden leerlos y modificarlos con exo_overview_layout, exo_overview_pin, exo_overview_unpin y exo_overview_arrange."
+    },
+    "where": "Menú de una vista o página, «Fijar a la página de inicio»; en la página de inicio, «Personalizar página de inicio» y luego «Fijar cuadro»; o bien Ctrl + K."
+  },
   "arbeitsbereiche-sortieren": {
     "title": "Reordenar espacios de trabajo",
     "summary": "Tú decides el orden de tus espacios de trabajo en el selector. El primero se abrirá cada vez que accedas a eXocortex.",

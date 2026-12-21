@@ -98,7 +98,7 @@
     "upcomingHideHint": "Voci dalle viste calendario per i prossimi sette giorni. Riattiva in Impostazioni, Aspetto.",
     "upcomingPushHint": "Gli eventi da un calendario collegato possono ricordarti le scadenze via push, anche se eXocortex non è aperto. Registra questo dispositivo in <link>Impostazioni, Notifiche</link>.",
     "arrangeLabel": "Personalizza pagina iniziale",
-    "arrangeHint": "Trascina una sezione usando la maniglia o spostala con le frecce, scegli la sua larghezza e nascondi ciò che non ti serve. La disposizione vale per te in ogni area di lavoro e viene salvata subito. Su smartphone gli elementi appaiono uno sotto l’altro.",
+    "arrangeHint": "Trascina una sezione usando la maniglia per spostarla o usa le frecce, scegline la larghezza e nascondi ciò che non ti serve. Le sezioni fisse si configurano una volta per tutte le aree di lavoro. I riquadri fissati appartengono solo a quest’area di lavoro. Tutto viene salvato immediatamente. Sullo smartphone gli elementi appaiono uno sotto l’altro.",
     "arrangeWidth": "Larghezza della pagina",
     "arrangeReset": "Ripristina impostazioni predefinite",
     "arrangeDone": "Fine",
@@ -122,7 +122,10 @@
     "sizeFullLabel": "L’intera riga",
     "arrangeHidden": "Nascosto. Riapparirà solo quando deciderai di mostrarlo.",
     "arrangeEmpty": "Al momento vuoto. La sezione apparirà non appena ci sarà qualcosa da mostrare.",
-    "arrangeMoved": "«{block}» è ora in posizione {position} di {count}."
+    "arrangeMoved": "«{block}» è ora in posizione {position} di {count}.",
+    "pinAdd": "Fissa riquadro",
+    "pinRemove": "Rimuovi «{block}» dalla pagina iniziale",
+    "pinRemoveHint": "Rimuovi dalla pagina iniziale"
   },
   "pageTreeHeader": {
     "title": "Pagine",
@@ -800,7 +803,16 @@
       "reset": "Ripristina pagina iniziale predefinita",
       "hint": "Vale per te in ogni area di lavoro",
       "keywords": "pagina iniziale panoramica personalizza disponi sposta riorganizza sezioni riquadri nascondi mostra dimensione larghezza larghezza pagina layout modifica configura",
-      "resetKeywords": "pagina iniziale panoramica ripristina predefinito disposizione layout originale"
+      "resetKeywords": "pagina iniziale panoramica ripristina predefinito disposizione layout originale",
+      "pin": "Fissa riquadro alla pagina iniziale",
+      "pinKeywords": "pagina iniziale fissa appunta riquadro scheda database vista bacheca tabella ricerca salvata smart view pagina sezione panoramica aggiungi",
+      "unpin": "Rimuovi riquadro fissato",
+      "unpinPlaceholder": "Quale riquadro vuoi rimuovere?",
+      "unpinKeywords": "pagina iniziale stacca rimuovi sfissa riquadro scheda fissato panoramica",
+      "pinPage": "Fissa alla pagina iniziale",
+      "unpinPage": "Rimuovi dalla pagina iniziale",
+      "pinView": "Fissa vista alla pagina iniziale",
+      "unpinView": "Rimuovi vista dalla pagina iniziale"
     },
     "sendMessage": "Invia un messaggio a un membro",
     "sendMessageKeywords": "messaggio push comunicazione scrivere cellulare poke notificare persona collega",
@@ -901,6 +913,40 @@
       "collectingLinks": "Rilevamento dei collegamenti",
       "done": "Pagina elaborata",
       "failed": "Impossibile elaborare la pagina"
+    }
+  },
+  "overviewPins": {
+    "pin": "Fissa alla pagina iniziale",
+    "unpin": "Rimuovi dalla pagina iniziale",
+    "open": "Apri",
+    "loading": "Caricamento del riquadro…",
+    "untitled": "Senza titolo",
+    "withDetail": "{title} · {detail}",
+    "unavailableTitle": "Non più disponibile",
+    "unavailableDescription": "La destinazione di questo riquadro è stata eliminata, si trova nel cestino oppure non hai più il permesso di visualizzarla.",
+    "sectionGoneDescription": "La sezione non esiste più nella pagina.",
+    "remove": "Rimuovi riquadro",
+    "queryFailed": "Impossibile eseguire la ricerca.",
+    "queryEmpty": "Al momento nessun risultato.",
+    "allResults": "Mostra tutti i risultati",
+    "nested": "{count, plural, one {# pagina incorporata è mostrata qui solo come riferimento.} many {# pagine incorporate sono mostrate qui solo come riferimento.} other {# pagine incorporate sono mostrate qui solo come riferimento.}}",
+    "chooser": {
+      "placeholder": "Cosa deve mostrare il riquadro?",
+      "searchPages": "Cerca pagina…",
+      "empty": "Nessun risultato.",
+      "failed": "Impossibile fissare l’elemento. Riprova.",
+      "kinds": "Fissa riquadro",
+      "databaseView": "Vista di un database",
+      "savedQuery": "Ricerca salvata",
+      "page": "Pagina o sezione",
+      "databases": "Database",
+      "views": "Viste",
+      "savedQueries": "Ricerche salvate",
+      "recent": "Modificati di recente",
+      "found": "Pagine",
+      "sections": "Cosa della pagina?",
+      "wholePage": "L’intera pagina",
+      "untitled": "Senza titolo"
     }
   }
 }

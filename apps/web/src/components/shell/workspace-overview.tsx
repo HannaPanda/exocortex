@@ -16,11 +16,16 @@ import { useRouter } from 'next/navigation';
 import { useNow, useTranslations } from 'next-intl';
 import * as React from 'react';
 
-import type {
-  OverviewAttention,
-  OverviewBlock,
-  OverviewDocument,
-  WorkspaceOverviewResponse,
+import {
+  DEFAULT_OVERVIEW_LAYOUT,
+  isOverviewPinKey,
+  type OverviewAttention,
+  type OverviewBlock,
+  type OverviewDocument,
+  type OverviewPin,
+  type StartPageEntry,
+  type StartPageEntryKey,
+  type WorkspaceOverviewResponse,
 } from '@exocortex/contracts';
 import {
   AppPage,
@@ -36,19 +41,24 @@ import {
 } from '@exocortex/ui';
 
 import { ChatStarter } from '@/components/ai/chat-starter';
+import { RowPeekProvider } from '@/components/database/row-peek';
+import { RowPeekPanel } from '@/components/database/row-peek-panel';
 import { DocumentIcon } from '@/components/document/document-icon';
 import { useOverviewCommands } from '@/components/palette/overview-commands';
 import { useSettingsDialog } from '@/components/settings-dialog/settings-dialog-context';
 import { useCreateDocument } from '@/lib/api/document-queries';
 import {
-  type OverviewLayoutPreference,
-  useOverviewLayoutPreference,
-} from '@/lib/api/overview-layout-preference';
+  useUnpinFromOverview,
+  useWorkspaceOverviewArrangement,
+  type WorkspaceOverviewArrangement,
+} from '@/lib/api/overview-pin-queries';
 import { useWorkspaceOverview } from '@/lib/api/workspace-queries';
 import { formatBytes } from '@/lib/bytes';
 import { useFormatter } from '@/lib/formatter';
 import { isPlainClick } from '@/lib/plain-click';
 
+import { OverviewPinChooser } from './overview-pin-chooser';
+import { OverviewPinnedBox, pinLabel } from './overview-pinned-box';
 import { RecentChatsSection, UpcomingSection } from './workspace-overview-extras';
 import {
   OVERVIEW_WIDTH_CLASS,
@@ -308,9 +318,20 @@ export function WorkspaceOverview({ workspaceId }: { workspaceId: string }) {
   const router = useRouter();
   const overview = useWorkspaceOverview(workspaceId);
   const createDocument = useCreateDocument(workspaceId);
-  const layout = useOverviewLayoutPreference();
+  const arrangement = useWorkspaceOverviewArrangement(workspaceId);
+  const unpin = useUnpinFromOverview(workspaceId);
+  const tPins = useTranslations('shell.overviewPins');
   const [arranging, setArranging] = React.useState(false);
-  useOverviewCommands({ arranging, onArrange: setArranging, preference: layout });
+  const [choosing, setChoosing] = React.useState(false);
+  const pinTitle = React.useCallback((pin: OverviewPin) => pinLabel(pin, tPins), [tPins]);
+  useOverviewCommands({
+    arranging,
+    onArrange: setArranging,
+    arrangement,
+    onPin: () => setChoosing(true),
+    onUnpin: (pin) => unpin.mutate(pin.id),
+    pinTitle,
+  });
 
   const createPage = React.useCallback(() => {
     void createDocument
@@ -320,7 +341,7 @@ export function WorkspaceOverview({ workspaceId }: { workspaceId: string }) {
 
   // The width class is one of three literals, so the Tailwind scanner sees
   // each of them in `workspace-overview-layout.tsx`.
-  const maxWidth = OVERVIEW_WIDTH_CLASS[layout.layout.width];
+  const maxWidth = OVERVIEW_WIDTH_CLASS[arrangement.layout?.width ?? 'narrow'];
 
   if (overview.isError) {
     return (
@@ -331,101 +352,129 @@ export function WorkspaceOverview({ workspaceId }: { workspaceId: string }) {
   }
 
   const data = overview.data;
+  // The start page waits for its arrangement, so the boxes do not jump into
+  // their place a moment later; one that cannot be read is the default.
+  const entries: readonly StartPageEntry[] | undefined = arrangement.failed
+    ? DEFAULT_OVERVIEW_LAYOUT.blocks
+    : arrangement.layout?.blocks;
 
   return (
-    <AppPage maxWidth={maxWidth}>
-      <header className="mb-10 flex flex-wrap items-start justify-between gap-4">
-        <div className="min-w-0">
-          {/* No `truncate`: `.exocortex-page-title` already answers a long name
+    // A row of a pinned database opens beside the start page, as it would
+    // beside its own (issue #432); the panel needs the whole height.
+    <RowPeekProvider workspaceId={workspaceId} documentId={workspaceId}>
+      <div className="relative flex min-h-0 flex-1 flex-col">
+        <div className="flex min-h-0 flex-1 flex-col pr-[var(--row-peek-inset,0px)]">
+          <AppPage maxWidth={maxWidth}>
+            <header className="mb-10 flex flex-wrap items-start justify-between gap-4">
+              <div className="min-w-0">
+                {/* No `truncate`: `.exocortex-page-title` already answers a long name
               by breaking inside it and balancing the wrap, and an ellipsis here
               would hide the end of the one word that says where you are. The
               wrapper keeps `min-w-0` so the wrap happens instead of pushing the
               actions off the row. */}
-          <h1 className="exocortex-page-title">{data?.workspaceName ?? t('title')}</h1>
-          {data === undefined ? (
-            <Skeleton className="mt-2 h-4 w-72" />
-          ) : (
-            <p className="exocortex-numeric mt-1 text-xs text-muted-foreground">
-              {formatPulse(data.stats, t, format)}
-            </p>
-          )}
-          {data === undefined ? null : (
-            <TextExtractionLine text={formatTextExtraction(data.textExtraction, t)} />
-          )}
-        </div>
-        <div className="flex shrink-0 items-center gap-2">
-          <Tooltip>
-            <TooltipTrigger
-              render={
-                <Button
-                  variant="ghost"
-                  size="icon-sm"
-                  aria-label={t('arrangeLabel')}
-                  aria-pressed={arranging}
-                  data-testid="overview-arrange"
-                  onClick={() => setArranging((value) => !value)}
-                >
-                  <LayoutDashboardIcon />
+                <h1 className="exocortex-page-title">{data?.workspaceName ?? t('title')}</h1>
+                {data === undefined ? (
+                  <Skeleton className="mt-2 h-4 w-72" />
+                ) : (
+                  <p className="exocortex-numeric mt-1 text-xs text-muted-foreground">
+                    {formatPulse(data.stats, t, format)}
+                  </p>
+                )}
+                {data === undefined ? null : (
+                  <TextExtractionLine text={formatTextExtraction(data.textExtraction, t)} />
+                )}
+              </div>
+              <div className="flex shrink-0 items-center gap-2">
+                <Tooltip>
+                  <TooltipTrigger
+                    render={
+                      <Button
+                        variant="ghost"
+                        size="icon-sm"
+                        aria-label={t('arrangeLabel')}
+                        aria-pressed={arranging}
+                        data-testid="overview-arrange"
+                        onClick={() => setArranging((value) => !value)}
+                      >
+                        <LayoutDashboardIcon />
+                      </Button>
+                    }
+                  />
+                  <TooltipContent>{t('arrangeLabel')}</TooltipContent>
+                </Tooltip>
+                <Tooltip>
+                  <TooltipTrigger
+                    render={
+                      <Button
+                        variant="ghost"
+                        size="icon-sm"
+                        aria-label={t('settingsLabel')}
+                        data-testid="open-workspace-settings"
+                        render={
+                          <Link
+                            href={settings.href('workspace')}
+                            onClick={(event) => {
+                              if (!isPlainClick(event)) return;
+                              event.preventDefault();
+                              settings.open('workspace');
+                            }}
+                          />
+                        }
+                      >
+                        <SettingsIcon />
+                      </Button>
+                    }
+                  />
+                  <TooltipContent>{t('settings')}</TooltipContent>
+                </Tooltip>
+                <Button size="sm" data-testid="overview-create-page" onClick={createPage}>
+                  <PlusIcon /> {t('createPage')}
                 </Button>
-              }
-            />
-            <TooltipContent>{t('arrangeLabel')}</TooltipContent>
-          </Tooltip>
-          <Tooltip>
-            <TooltipTrigger
-              render={
-                <Button
-                  variant="ghost"
-                  size="icon-sm"
-                  aria-label={t('settingsLabel')}
-                  data-testid="open-workspace-settings"
-                  render={
-                    <Link
-                      href={settings.href('workspace')}
-                      onClick={(event) => {
-                        if (!isPlainClick(event)) return;
-                        event.preventDefault();
-                        settings.open('workspace');
-                      }}
-                    />
-                  }
-                >
-                  <SettingsIcon />
-                </Button>
-              }
-            />
-            <TooltipContent>{t('settings')}</TooltipContent>
-          </Tooltip>
-          <Button size="sm" data-testid="overview-create-page" onClick={createPage}>
-            <PlusIcon /> {t('createPage')}
-          </Button>
-        </div>
-      </header>
+              </div>
+            </header>
 
-      {arranging ? (
-        <OverviewArrangeBar preference={layout} onDone={() => setArranging(false)} />
-      ) : null}
+            {arranging ? (
+              <OverviewArrangeBar
+                arrangement={arrangement}
+                onPin={() => setChoosing(true)}
+                onDone={() => setArranging(false)}
+              />
+            ) : null}
 
-      {/* Above "Weitermachen": asking something is as much a way into the
+            {/* Above "Weitermachen": asking something is as much a way into the
           workspace as going back to a page (issue #288). */}
-      <ChatStarter workspaceId={workspaceId} />
+            <ChatStarter workspaceId={workspaceId} />
 
-      {data === undefined ? (
-        <div className="flex flex-col gap-3" role="status" aria-label={t('loading')}>
-          {Array.from({ length: 6 }, (_, index) => (
-            <Skeleton key={index} className="h-8 w-full" />
-          ))}
+            {data === undefined || entries === undefined ? (
+              <div className="flex flex-col gap-3" role="status" aria-label={t('loading')}>
+                {Array.from({ length: 6 }, (_, index) => (
+                  <Skeleton key={index} className="h-8 w-full" />
+                ))}
+              </div>
+            ) : (
+              <WorkspaceOverviewBody
+                workspaceId={workspaceId}
+                data={data}
+                onCreatePage={createPage}
+                arrangement={arrangement}
+                entries={entries}
+                pins={arrangement.layout?.pins ?? []}
+                onUnpin={(pin) => unpin.mutate(pin.id)}
+                arranging={arranging}
+              />
+            )}
+          </AppPage>
         </div>
-      ) : (
-        <WorkspaceOverviewBody
-          workspaceId={workspaceId}
-          data={data}
-          onCreatePage={createPage}
-          preference={layout}
-          arranging={arranging}
-        />
-      )}
-    </AppPage>
+        <RowPeekPanel />
+      </div>
+      <OverviewPinChooser
+        workspaceId={workspaceId}
+        open={choosing}
+        onOpenChange={setChoosing}
+        databases={data?.databases ?? []}
+        recentPages={data?.recentlyEdited ?? []}
+      />
+    </RowPeekProvider>
   );
 }
 
@@ -493,18 +542,25 @@ function WorkspaceOverviewBody({
   workspaceId,
   data,
   onCreatePage,
-  preference,
+  arrangement,
+  entries,
+  pins,
+  onUnpin,
   arranging,
 }: {
   workspaceId: string;
   data: WorkspaceOverviewResponse;
   onCreatePage: () => void;
-  preference: OverviewLayoutPreference;
+  arrangement: WorkspaceOverviewArrangement;
+  entries: readonly StartPageEntry[];
+  pins: readonly OverviewPin[];
+  onUnpin: (pin: OverviewPin) => void;
   arranging: boolean;
 }) {
   const t = useTranslations('shell.workspaceOverview');
+  const tPins = useTranslations('shell.overviewPins');
 
-  if (data.recentlyEdited.length === 0 && !arranging) {
+  if (data.recentlyEdited.length === 0 && pins.length === 0 && !arranging) {
     return (
       <EmptyState
         title={t('emptyTitle')}
@@ -573,12 +629,30 @@ function WorkspaceOverviewBody({
       ),
   };
 
+  const pinOf = (key: StartPageEntryKey): OverviewPin | undefined =>
+    pins.find((pin) => pin.key === key);
+
   return (
     <OverviewBlocks
-      preference={preference}
+      arrangement={arrangement}
+      entries={entries}
       arranging={arranging}
-      labels={labels}
-      content={content}
+      labelOf={(key) => {
+        if (!isOverviewPinKey(key)) return labels[key];
+        const pin = pinOf(key);
+        return pin === undefined ? tPins('unavailableTitle') : pinLabel(pin, tPins);
+      }}
+      contentOf={(key) => {
+        if (!isOverviewPinKey(key)) return content[key];
+        const pin = pinOf(key);
+        return pin === undefined ? null : (
+          <OverviewPinnedBox workspaceId={workspaceId} pin={pin} onRemove={() => onUnpin(pin)} />
+        );
+      }}
+      onRemove={(key) => {
+        const pin = pinOf(key);
+        if (pin !== undefined) onUnpin(pin);
+      }}
     />
   );
 }

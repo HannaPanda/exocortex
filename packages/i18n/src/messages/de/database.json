@@ -43,7 +43,9 @@
   "shell": {
     "loading": "Datenbank wird geladen",
     "loadFailed": "Datenbank nicht geladen",
-    "creatingView": "Ansicht wird angelegt"
+    "creatingView": "Ansicht wird angelegt",
+    "viewGoneTitle": "Diese Ansicht gibt es nicht mehr",
+    "viewGoneDescription": "Sie wurde gelöscht. Entferne die Box oder hefte eine andere Ansicht an."
   },
   "views": {
     "tabsLabel": "Ansichten",

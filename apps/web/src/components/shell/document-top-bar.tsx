@@ -22,7 +22,7 @@ import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
 
-import { type DocumentDetail } from '@exocortex/contracts';
+import { type DocumentDetail, type OverviewPinTarget } from '@exocortex/contracts';
 import {
   Badge,
   Button,
@@ -36,6 +36,7 @@ import {
 } from '@exocortex/ui';
 
 import { useFavoriteToggleCommand } from '@/components/palette/favorite-commands';
+import { useOverviewPinCommand } from '@/components/palette/overview-commands';
 import { usePageMenuCommands } from '@/components/palette/page-commands';
 import {
   useArchiveDocument,
@@ -52,6 +53,7 @@ import { useArchiveConfirm } from './archive-confirm';
 import { type CopyPageLink, CopyPageLinkStatus } from './copy-page-link';
 import { useGuardedMove } from './guarded-move';
 import { useMovePagePicker } from './move-page-picker';
+import { OverviewPinMenuItem } from './overview-pin-menu';
 import { PageBreadcrumb } from './page-breadcrumb';
 import { usePageHistoryDialog } from './page-history-dialog';
 import { SaveIndicator } from './save-indicator';
@@ -163,6 +165,7 @@ export function DocumentTopBar({
     treeNodes,
   );
   useFavoriteToggleCommand(documentId, archived);
+  const { pinWorkspaceId, pinTarget } = usePagePin(workspaceId, detail, archived);
 
   return (
     <div className="flex items-center gap-2 border-b border-border px-6 py-2">
@@ -230,6 +233,8 @@ export function DocumentTopBar({
           onOpenImport={onOpenImport}
           onOpenNotionImport={onOpenNotionImport}
           onArchive={archive}
+          pinWorkspaceId={pinWorkspaceId}
+          pinTarget={pinTarget}
         />
       </div>
 
@@ -289,6 +294,8 @@ function PageActionsMenu({
   onOpenImport,
   onOpenNotionImport,
   onArchive,
+  pinWorkspaceId,
+  pinTarget,
 }: {
   documentId: string;
   title: string;
@@ -311,6 +318,9 @@ function PageActionsMenu({
   onOpenImport: () => void;
   onOpenNotionImport: (() => void) | undefined;
   onArchive: () => void;
+  /** The start page this page can be pinned to (issue #432); absent where it cannot. */
+  pinWorkspaceId: string | undefined;
+  pinTarget: OverviewPinTarget;
 }) {
   const t = useTranslations('shell.documentTopBar');
   return (
@@ -342,6 +352,13 @@ function PageActionsMenu({
           <LinkIcon /> {t('copyLink')}
         </DropdownMenuItem>
         {archived ? null : <FavoriteMenuItem documentId={documentId} />}
+        {pinWorkspaceId === undefined ? null : (
+          <OverviewPinMenuItem
+            workspaceId={pinWorkspaceId}
+            target={pinTarget}
+            testId="page-pin-overview"
+          />
+        )}
         <DropdownMenuSeparator />
         <DropdownMenuItem data-testid="open-page-properties" onClick={onOpenProperties}>
           <SlidersHorizontalIcon /> {t('properties')}
@@ -426,4 +443,25 @@ function FavoriteMenuItem({ documentId }: { documentId: string }) {
       {favorite ? t('favoriteRemove') : t('favoriteAdd')}
     </DropdownMenuItem>
   );
+}
+
+/**
+ * Whether this page can go on its workspace's start page (issue #432), and
+ * the palette command for it. A database is pinned by one of its views, a
+ * reader through a share has no start page here, and a page in the trash
+ * would only show as gone.
+ */
+function usePagePin(
+  workspaceId: string,
+  detail: DocumentDetail,
+  archived: boolean,
+): { pinWorkspaceId: string | undefined; pinTarget: OverviewPinTarget } {
+  const pinnable = !detail.viaShare && !archived && detail.type === 'PAGE';
+  const pinWorkspaceId = pinnable ? workspaceId : undefined;
+  const pinTarget = React.useMemo<OverviewPinTarget>(
+    () => ({ kind: 'page', documentId: detail.id, blockId: null }),
+    [detail.id],
+  );
+  useOverviewPinCommand('page', pinWorkspaceId, pinTarget);
+  return { pinWorkspaceId, pinTarget };
 }

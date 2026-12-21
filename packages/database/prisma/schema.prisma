@@ -249,6 +249,7 @@ model User {
   transcriptionConsent        TranscriptionConsent?      @relation("TranscriptionConsentOwner")
   transcriptions              Transcription[]            @relation("TranscriptionOwner")
   foreignContentMarks         ForeignContentMark[]       @relation("ForeignContentMarkOwner")
+  overviewPins                OverviewPin[]              @relation("OverviewPinOwner")
 
   @@map("user")
 }
@@ -986,6 +987,7 @@ model Workspace {
   workflowTriggers        WorkflowTrigger[]
   transcriptions          Transcription[]
   foreignContentMarks     ForeignContentMark[]
+  overviewPins            OverviewPin[]
 
   @@index([isMemory])
   @@map("workspace")
@@ -6980,4 +6982,56 @@ enum ForeignContentKind {
   FILE
   APPOINTMENT
   AI_CELL
+}
+
+/// What a pinned box on a workspace's start page shows (issue #432).
+enum OverviewPinKind {
+  /// One view of a database: `documentId` is the database, `viewId` the view.
+  DATABASE_VIEW
+  /// A saved search or smart view (ADR-042): `savedQueryId`.
+  SAVED_QUERY
+  /// A page, or one section of it through the transclusion (ADR-045):
+  /// `documentId`, and `blockId` for the section.
+  PAGE
+}
+
+/// A box one person pinned to the start page of one workspace (issue #432).
+///
+/// It stores the reference and nothing of what it shows: the content is read
+/// as the reader on every visit, so a lost permission, a page in the trash or
+/// a view that was deleted turn the box into "nicht mehr verfügbar" rather
+/// than into a copy. The targets are plain ids, not relations, for the same
+/// reason a favourite of a deleted page would otherwise vanish without a word.
+///
+/// The fixed boxes are arranged once for every workspace (`User.overviewLayout`,
+/// issue #375); a pinned one sits among them by naming the fixed box it
+/// follows (`anchor`, null at the very start) and its `position` in the
+/// combined order. Moving a fixed box elsewhere carries the pins behind it
+/// along in the other workspaces, which is what "after Zuletzt" means.
+model OverviewPin {
+  id           String          @id @default(cuid(2))
+  userId       String
+  user         User            @relation("OverviewPinOwner", fields: [userId], references: [id], onDelete: Cascade)
+  workspaceId  String
+  workspace    Workspace       @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  kind         OverviewPinKind
+  documentId   String?
+  viewId       String?
+  savedQueryId String?
+  blockId      String?
+  /// One string per target (`view:<id>`, `query:<id>`, `page:<id>` or
+  /// `page:<id>#<blockId>`), so pinning the same thing twice finds the box
+  /// that is already there.
+  targetKey    String
+  /// `small`, `medium`, `large` or `full`, like a fixed box.
+  size         String
+  hidden       Boolean         @default(false)
+  /// The fixed box this one follows (`recent`, `upcoming`, ...), or null.
+  anchor       String?
+  position     Int
+  createdAt    DateTime        @default(now())
+
+  @@unique([userId, workspaceId, targetKey])
+  @@index([workspaceId])
+  @@map("overview_pin")
 }

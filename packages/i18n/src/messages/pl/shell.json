@@ -98,7 +98,7 @@
     "upcomingHideHint": "Wpisy z widoków kalendarza na najbliższe siedem dni. Możesz włączyć ponownie w Ustawienia, Wygląd.",
     "upcomingPushHint": "Wydarzenia z połączonego kalendarza mogą przypominać ci powiadomieniami push, nawet gdy eXocortex jest zamknięty. Zarejestruj to urządzenie w sekcji <link>Ustawienia, Powiadomienia</link>.",
     "arrangeLabel": "Dostosuj stronę główną",
-    "arrangeHint": "Przeciągnij sekcję za uchwyt w inne miejsce lub przesuń ją strzałkami, wybierz jej szerokość i ukryj to, czego nie potrzebujesz. Układ obowiązuje dla ciebie w każdym obszarze roboczym i jest zapisywany od razu. Na telefonie wszystko wyświetla się jedno pod drugim.",
+    "arrangeHint": "Przeciągnij sekcję za uchwyt w inne miejsce lub przesuń ją strzałkami, wybierz jej szerokość i ukryj to, czego nie potrzebujesz. Stałe sekcje ustawiasz raz dla wszystkich obszarów roboczych. Przypięte kafelki należą tylko do tego obszaru roboczego. Wszystko zapisuje się natychmiast. Na telefonie elementy wyświetlają się jeden pod drugim.",
     "arrangeWidth": "Szerokość strony",
     "arrangeReset": "Przywróć domyślne",
     "arrangeDone": "Gotowe",
@@ -122,7 +122,10 @@
     "sizeFullLabel": "Cały wiersz",
     "arrangeHidden": "Ukryte. Pojawi się ponownie dopiero wtedy, gdy zostanie włączone.",
     "arrangeEmpty": "Aktualnie puste. Ta sekcja pojawi się, gdy będzie tu coś do pokazania.",
-    "arrangeMoved": "„{block}” znajduje się teraz na pozycji {position} z {count}."
+    "arrangeMoved": "„{block}” znajduje się teraz na pozycji {position} z {count}.",
+    "pinAdd": "Przypnij kafelek",
+    "pinRemove": "Usuń „{block}” ze strony głównej",
+    "pinRemoveHint": "Usuń ze strony głównej"
   },
   "pageTreeHeader": {
     "title": "Strony",
@@ -800,7 +803,16 @@
       "reset": "Przywróć domyślną stronę główną",
       "hint": "Obowiązuje dla ciebie w każdym obszarze roboczym",
       "keywords": "strona główna przegląd dostosuj ułóż przesuń przestaw sekcje kafelki ukryj pokaż rozmiar szerokość szerokość strony układ edytuj konfiguruj",
-      "resetKeywords": "strona główna przegląd przywróć domyślne układ pierwotny"
+      "resetKeywords": "strona główna przegląd przywróć domyślne układ pierwotny",
+      "pin": "Przypnij kafelek do strony głównej",
+      "pinKeywords": "strona główna przypnij kafelek baza danych widok tablica tabela zapisane wyszukiwanie smart view strona sekcja przegląd dodaj",
+      "unpin": "Usuń przypięty kafelek",
+      "unpinPlaceholder": "Który kafelek usunąć?",
+      "unpinKeywords": "strona główna odepnij usuń odczep kafelek przypięte przegląd",
+      "pinPage": "Przypnij do strony głównej",
+      "unpinPage": "Odepnij od strony głównej",
+      "pinView": "Przypnij widok do strony głównej",
+      "unpinView": "Odepnij widok od strony głównej"
     },
     "sendMessage": "Wyślij wiadomość do członka",
     "sendMessageKeywords": "wiadomość push powiadomienie napisz telefon szturchnij powiadom osoba współpracownik",
@@ -901,6 +913,40 @@
       "collectingLinks": "Gromadzenie odnośników",
       "done": "Strona przetworzona",
       "failed": "Nie udało się przetworzyć strony"
+    }
+  },
+  "overviewPins": {
+    "pin": "Przypnij do strony głównej",
+    "unpin": "Odepnij od strony głównej",
+    "open": "Otwórz",
+    "loading": "Ładowanie kafelka…",
+    "untitled": "Bez tytułu",
+    "withDetail": "{title} · {detail}",
+    "unavailableTitle": "Już niedostępne",
+    "unavailableDescription": "Element docelowy tego kafelka został usunięty, znajduje się w koszu lub nie masz już do niego uprawnień do odczytu.",
+    "sectionGoneDescription": "Ta sekcja nie istnieje już na stronie.",
+    "remove": "Usuń kafelek",
+    "queryFailed": "Nie udało się wykonać wyszukiwania.",
+    "queryEmpty": "Brak wyników.",
+    "allResults": "Pokaż wszystkie wyniki",
+    "nested": "{count, plural, one {# osadzona strona jest tutaj widoczna tylko jako odnośnik.} few {# osadzone strony są tutaj widoczne tylko jako odnośniki.} many {# osadzonych stron jest tutaj widocznych tylko jako odnośniki.} other {# osadzonej strony jest tutaj widoczne tylko jako odnośnik.}}",
+    "chooser": {
+      "placeholder": "Co ma wyświetlać ten kafelek?",
+      "searchPages": "Szukaj strony…",
+      "empty": "Nic nie znaleziono.",
+      "failed": "Nie udało się przypiąć. Spróbuj ponownie.",
+      "kinds": "Przypnij kafelek",
+      "databaseView": "Widok bazy danych",
+      "savedQuery": "Zapisane wyszukiwanie",
+      "page": "Strona lub sekcja",
+      "databases": "Bazy danych",
+      "views": "Widoki",
+      "savedQueries": "Zapisane wyszukiwania",
+      "recent": "Ostatnio edytowane",
+      "found": "Strony",
+      "sections": "Co ze strony?",
+      "wholePage": "Cała strona",
+      "untitled": "Bez tytułu"
     }
   }
 }

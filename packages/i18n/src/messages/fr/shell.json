@@ -98,7 +98,7 @@
     "upcomingHideHint": "Éléments des vues Calendrier pour les sept prochains jours. Réactive-les dans Paramètres, Apparence.",
     "upcomingPushHint": "Les événements d’un calendrier connecté peuvent t’envoyer un rappel push à l’avance, même si eXocortex n’est pas ouvert. Pour cela, enregistre cet appareil sous <link>Paramètres, Notifications</link>.",
     "arrangeLabel": "Personnaliser la page d’accueil",
-    "arrangeHint": "Fais glisser une section par sa poignée ou déplace-la avec les flèches, choisis sa largeur et masque ce dont tu n’as pas besoin. La disposition s’applique pour toi dans chaque espace de travail et est enregistrée immédiatement. Sur mobile, tout s’affiche les uns sous les autres.",
+    "arrangeHint": "Fais glisser une section par sa poignée ou déplace-la avec les flèches, choisis sa largeur et masque ce dont tu n’as pas besoin. La disposition des sections fixes s’applique à tous les espaces de travail. Les blocs épinglés n’appartiennent qu’à cet espace de travail. Tout est enregistré immédiatement. Sur mobile, tout s’affiche les uns sous les autres.",
     "arrangeWidth": "Largeur de la page",
     "arrangeReset": "Rétablir les valeurs par défaut",
     "arrangeDone": "Terminé",
@@ -122,7 +122,10 @@
     "sizeFullLabel": "Toute la ligne",
     "arrangeHidden": "Masqué. Ne réapparaîtra que si tu l’affiches à nouveau.",
     "arrangeEmpty": "Actuellement vide. La section apparaîtra dès qu’il y aura quelque chose à afficher ici.",
-    "arrangeMoved": "« {block} » est maintenant en position {position} sur {count}."
+    "arrangeMoved": "« {block} » est maintenant en position {position} sur {count}.",
+    "pinAdd": "Épingler un bloc",
+    "pinRemove": "Retirer « {block} » de la page d’accueil",
+    "pinRemoveHint": "Retirer de la page d’accueil"
   },
   "pageTreeHeader": {
     "title": "Pages",
@@ -800,7 +803,16 @@
       "reset": "Réinitialiser la page d’accueil aux valeurs par défaut",
       "hint": "S’applique pour toi dans chaque espace de travail",
       "keywords": "accueil vue d'ensemble personnaliser réorganiser déplacer réarranger sections tuiles masquer afficher taille largeur largeur de page mise en page modifier configurer",
-      "resetKeywords": "accueil vue d'ensemble réinitialiser par défaut disposition mise en page initial"
+      "resetKeywords": "accueil vue d'ensemble réinitialiser par défaut disposition mise en page initial",
+      "pin": "Épingler un bloc à la page d’accueil",
+      "pinKeywords": "page d’accueil épingler fixer bloc tuile base de données vue tableau table recherche enregistrée vue intelligente page section aperçu vue d’ensemble ajouter",
+      "unpin": "Retirer le bloc épinglé",
+      "unpinPlaceholder": "Quel bloc retirer ?",
+      "unpinKeywords": "page d’accueil détacher retirer désépingler bloc tuile épinglé aperçu vue d’ensemble",
+      "pinPage": "Épingler à la page d’accueil",
+      "unpinPage": "Détacher de la page d’accueil",
+      "pinView": "Épingler la vue à la page d’accueil",
+      "unpinView": "Détacher la vue de la page d’accueil"
     },
     "sendMessage": "Envoyer un message à un membre",
     "sendMessageKeywords": "message push notification écrire mobile envoyer notifier personne collègue",
@@ -901,6 +913,40 @@
       "collectingLinks": "Collecte des liens",
       "done": "Page traitée",
       "failed": "Impossible de traiter la page"
+    }
+  },
+  "overviewPins": {
+    "pin": "Épingler à la page d’accueil",
+    "unpin": "Détacher de la page d’accueil",
+    "open": "Ouvrir",
+    "loading": "Chargement du bloc…",
+    "untitled": "Sans titre",
+    "withDetail": "{title} · {detail}",
+    "unavailableTitle": "Plus disponible",
+    "unavailableDescription": "La cible de ce bloc a été supprimée, se trouve dans la corbeille ou tu n’as plus l’autorisation d’y accéder.",
+    "sectionGoneDescription": "Cette section n’existe plus sur la page.",
+    "remove": "Retirer le bloc",
+    "queryFailed": "Impossible d’exécuter la recherche.",
+    "queryEmpty": "Aucun résultat pour le moment.",
+    "allResults": "Afficher tous les résultats",
+    "nested": "{count, plural, one {# page intégrée n’apparaît ici que sous forme de lien.} many {# de pages intégrées n’apparaissent ici que sous forme de lien.} other {# pages intégrées n’apparaissent ici que sous forme de lien.}}",
+    "chooser": {
+      "placeholder": "Que doit afficher le bloc ?",
+      "searchPages": "Rechercher une page…",
+      "empty": "Rien trouvé.",
+      "failed": "Impossible d’épingler cet élément. Réessaie.",
+      "kinds": "Épingler un bloc",
+      "databaseView": "Vue d’une base de données",
+      "savedQuery": "Recherche enregistrée",
+      "page": "Page ou section",
+      "databases": "Bases de données",
+      "views": "Vues",
+      "savedQueries": "Recherches enregistrées",
+      "recent": "Récemment modifié",
+      "found": "Pages",
+      "sections": "Quelle partie de la page ?",
+      "wholePage": "Toute la page",
+      "untitled": "Sans titre"
     }
   }
 }

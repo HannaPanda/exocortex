@@ -495,6 +495,16 @@
     },
     "where": "Startseite eines Arbeitsbereichs, Knopf „Startseite anpassen“ oben rechts, oder Strg + K und „Startseite anpassen“."
   },
+  "startseite-anheften": {
+    "title": "Eigene Boxen an die Startseite anheften",
+    "summary": "Du heftest eine Ansicht einer Datenbank, eine gespeicherte Suche oder eine Seite oder einen Abschnitt an die Startseite eines Arbeitsbereichs. So hast du dein Board oder deine Liste beim Öffnen gleich vor dir.",
+    "details": {
+      "p1": "Im Menü einer Ansicht (die drei Punkte neben den Reitern) oder im Menü einer Seite wählst du „An Startseite anheften“. Auf der Startseite geht es auch im Bearbeiten-Modus mit „Box anheften“: Du wählst eine Datenbank und ihre Ansicht, eine gespeicherte Suche oder eine Seite und darin auf Wunsch einen Abschnitt. Die Box steht dann am Ende und lässt sich verschieben, breiter oder schmaler machen und ausblenden wie die festen Bereiche.",
+      "p2": "Eine angeheftete Ansicht funktioniert wie auf ihrer Seite. Du verschiebst Karten, öffnest eine Zeile in der Seitenleiste und legst neue Zeilen an. „Öffnen“ führt zur ganzen Seite. Eine Box lädt ihren Inhalt erst, wenn du zu ihr scrollst, und eine langsame Box hält die anderen nicht auf.",
+      "p3": "Die Box merkt sich nur, worauf sie zeigt, und liest den Inhalt bei jedem Aufruf mit deinen Rechten. Ist das Ziel gelöscht, im Papierkorb oder für dich nicht mehr lesbar, steht dort „Nicht mehr verfügbar“ und ein Knopf zum Entfernen. Angeheftete Boxen gehören dir und nur diesem Arbeitsbereich. Agenten lesen und ändern sie mit exo_overview_layout, exo_overview_pin, exo_overview_unpin und exo_overview_arrange."
+    },
+    "where": "Menü einer Ansicht oder Seite, „An Startseite anheften“; auf der Startseite „Startseite anpassen“ und dann „Box anheften“; oder Strg + K."
+  },
   "arbeitsbereiche-sortieren": {
     "title": "Arbeitsbereiche umsortieren",
     "summary": "Du legst selbst fest, in welcher Reihenfolge deine Arbeitsbereiche im Umschalter stehen. Der erste öffnet sich, wenn du eXocortex aufrufst.",

@@ -167,3 +167,40 @@ export function applyOverviewLayoutPatch(
     blocks: [...named, ...changed.filter((entry) => !order.includes(entry.block))],
   });
 }
+
+/**
+ * The arrangement as read: `upcoming` is hidden exactly when the account
+ * switched "Demnächst fällig" off (`overviewUpcoming`), so there is one
+ * switch and not two.
+ */
+export function overviewLayoutWithUpcoming(
+  layout: OverviewLayout,
+  overviewUpcoming: boolean,
+): OverviewLayout {
+  return {
+    width: layout.width,
+    blocks: layout.blocks.map((entry) =>
+      entry.block === 'upcoming' ? { ...entry, hidden: !overviewUpcoming } : entry,
+    ),
+  };
+}
+
+/**
+ * The arrangement as stored: the `hidden` of `upcoming` goes into
+ * `overviewUpcoming`, and the stored layout keeps it visible.
+ */
+export function storableOverviewLayout(layout: OverviewLayout): {
+  overviewLayout: OverviewLayout;
+  overviewUpcoming: boolean;
+} {
+  const upcomingHidden = layout.blocks.find((entry) => entry.block === 'upcoming')?.hidden ?? false;
+  return {
+    overviewLayout: {
+      width: layout.width,
+      blocks: layout.blocks.map((entry) =>
+        entry.block === 'upcoming' ? { ...entry, hidden: false } : entry,
+      ),
+    },
+    overviewUpcoming: !upcomingHidden,
+  };
+}

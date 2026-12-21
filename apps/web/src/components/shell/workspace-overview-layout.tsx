@@ -6,6 +6,8 @@ import {
   EyeIcon,
   EyeOffIcon,
   GripVerticalIcon,
+  PinIcon,
+  PinOffIcon,
   RotateCcwIcon,
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -14,10 +16,9 @@ import * as React from 'react';
 import {
   type DocumentLayout,
   OVERVIEW_BLOCK_SIZES,
-  type OverviewBlock,
-  type OverviewBlockLayout,
   type OverviewBlockSize,
-  type OverviewLayout,
+  type StartPageEntry,
+  type StartPageEntryKey,
 } from '@exocortex/contracts';
 import {
   Button,
@@ -29,7 +30,7 @@ import {
   TooltipTrigger,
 } from '@exocortex/ui';
 
-import { type OverviewLayoutPreference } from '@/lib/api/overview-layout-preference';
+import { type WorkspaceOverviewArrangement } from '@/lib/api/overview-pin-queries';
 
 /**
  * The start page as a person arranged it (issue #375): its blocks in their
@@ -42,6 +43,9 @@ import { type OverviewLayoutPreference } from '@/lib/api/overview-layout-prefere
  * moves the real blocks and sees the result where it will stay. Every change
  * is saved at once, so there is nothing to lose and "Fertig" only leaves the
  * mode.
+ *
+ * Boxes a person pinned to this workspace (issue #432) sit in the same row
+ * and are arranged the same way; their frame adds a way to take them off.
  */
 
 /** The column each width step gives the page; `narrow` is the page as it always was. */
@@ -64,21 +68,25 @@ const SIZE_CLASS: Record<OverviewBlockSize, string> = {
   full: 'lg:basis-full',
 };
 
-type BlockLabels = Record<OverviewBlock, string>;
-
 /** The order with `block` moved to `index`. */
-function moved(layout: OverviewLayout, block: OverviewBlock, index: number): OverviewBlock[] {
-  const order = layout.blocks.map((entry) => entry.block).filter((entry) => entry !== block);
+function moved(
+  entries: readonly StartPageEntry[],
+  block: StartPageEntryKey,
+  index: number,
+): StartPageEntryKey[] {
+  const order = entries.map((entry) => entry.block).filter((entry) => entry !== block);
   order.splice(Math.max(0, Math.min(index, order.length)), 0, block);
   return order;
 }
 
-/** The bar over the blocks while arranging: width, back to the default, done. */
+/** The bar over the blocks while arranging: width, a new box, back to the default, done. */
 export function OverviewArrangeBar({
-  preference,
+  arrangement,
+  onPin,
   onDone,
 }: {
-  preference: OverviewLayoutPreference;
+  arrangement: WorkspaceOverviewArrangement;
+  onPin: () => void;
   onDone: () => void;
 }) {
   const t = useTranslations('shell.workspaceOverview');
@@ -95,10 +103,10 @@ export function OverviewArrangeBar({
         </span>
         <ToggleGroup
           aria-labelledby="overview-width-label"
-          value={[preference.layout.width]}
+          value={[arrangement.layout?.width ?? 'narrow']}
           onValueChange={(next: string[]) => {
             const chosen = WIDTHS.find((width) => width === next[0]);
-            if (chosen !== undefined) preference.change({ width: chosen });
+            if (chosen !== undefined) arrangement.change({ width: chosen });
           }}
         >
           {WIDTHS.map((width) => (
@@ -114,11 +122,14 @@ export function OverviewArrangeBar({
           ))}
         </ToggleGroup>
         <span className="flex-1" />
+        <Button variant="outline" size="sm" onClick={onPin} data-testid="overview-pin-add">
+          <PinIcon /> {t('pinAdd')}
+        </Button>
         <Button
           variant="ghost"
           size="sm"
-          disabled={!preference.custom}
-          onClick={() => preference.change(null)}
+          disabled={!arrangement.custom}
+          onClick={arrangement.reset}
           data-testid="overview-arrange-reset"
         >
           <RotateCcwIcon /> {t('arrangeReset')}
@@ -132,32 +143,36 @@ export function OverviewArrangeBar({
 }
 
 /**
- * The blocks, flowing in rows. `content` holds what each block draws, which
+ * The blocks, flowing in rows. `contentOf` says what each block draws, which
  * may be nothing (no chats yet, nothing due): outside the arranging mode the
  * slot is then `:empty` and takes no room at all.
  */
 export function OverviewBlocks({
-  preference,
+  arrangement,
+  entries,
   arranging,
-  labels,
-  content,
+  labelOf,
+  contentOf,
+  onRemove,
 }: {
-  preference: OverviewLayoutPreference;
+  arrangement: WorkspaceOverviewArrangement;
+  entries: readonly StartPageEntry[];
   arranging: boolean;
-  labels: BlockLabels;
-  content: Record<OverviewBlock, React.ReactNode>;
+  labelOf: (block: StartPageEntryKey) => string;
+  contentOf: (block: StartPageEntryKey) => React.ReactNode;
+  /** Takes a pinned box off the start page; fixed boxes are only hidden. */
+  onRemove: (block: StartPageEntryKey) => void;
 }) {
   const t = useTranslations('shell.workspaceOverview');
-  const [dragged, setDragged] = React.useState<OverviewBlock | null>(null);
+  const [dragged, setDragged] = React.useState<StartPageEntryKey | null>(null);
   const [announcement, setAnnouncement] = React.useState('');
-  const { layout } = preference;
 
-  const moveTo = (block: OverviewBlock, index: number) => {
-    const order = moved(layout, block, index);
-    preference.change({ order });
+  const moveTo = (block: StartPageEntryKey, index: number) => {
+    const order = moved(entries, block, index);
+    arrangement.change({ order });
     setAnnouncement(
       t('arrangeMoved', {
-        block: labels[block],
+        block: labelOf(block),
         position: order.indexOf(block) + 1,
         count: order.length,
       }),
@@ -167,7 +182,7 @@ export function OverviewBlocks({
   return (
     <>
       <div className="flex flex-wrap gap-10" data-testid="overview-blocks">
-        {layout.blocks.map((entry, index) => {
+        {entries.map((entry, index) => {
           if (entry.hidden && !arranging) return null;
           return (
             <div
@@ -200,21 +215,24 @@ export function OverviewBlocks({
               {arranging ? (
                 <BlockFrame
                   entry={entry}
-                  label={labels[entry.block]}
+                  label={labelOf(entry.block)}
                   first={index === 0}
-                  last={index === layout.blocks.length - 1}
+                  last={index === entries.length - 1}
                   dragging={dragged === entry.block}
                   onDragStart={() => setDragged(entry.block)}
                   onDragEnd={() => setDragged(null)}
                   onMove={(step) => moveTo(entry.block, index + step)}
                   onChange={(change) =>
-                    preference.change({ blocks: [{ block: entry.block, ...change }] })
+                    arrangement.change({ blocks: [{ block: entry.block, ...change }] })
+                  }
+                  onRemove={
+                    entry.block.startsWith('pin:') ? () => onRemove(entry.block) : undefined
                   }
                 >
-                  {content[entry.block]}
+                  {contentOf(entry.block)}
                 </BlockFrame>
               ) : (
-                content[entry.block]
+                contentOf(entry.block)
               )}
             </div>
           );
@@ -250,9 +268,10 @@ function BlockFrame({
   onDragEnd,
   onMove,
   onChange,
+  onRemove,
   children,
 }: {
-  entry: OverviewBlockLayout;
+  entry: StartPageEntry;
   label: string;
   first: boolean;
   last: boolean;
@@ -261,6 +280,7 @@ function BlockFrame({
   onDragEnd: () => void;
   onMove: (step: -1 | 1) => void;
   onChange: (change: { size?: OverviewBlockSize; hidden?: boolean }) => void;
+  onRemove: (() => void) | undefined;
   children: React.ReactNode;
 }) {
   const t = useTranslations('shell.workspaceOverview');
@@ -316,6 +336,16 @@ function BlockFrame({
         >
           {entry.hidden ? <EyeOffIcon /> : <EyeIcon />}
         </IconAction>
+        {onRemove === undefined ? null : (
+          <IconAction
+            label={t('pinRemove', { block: label })}
+            hint={t('pinRemoveHint')}
+            onClick={onRemove}
+            testId={`overview-block-${entry.block}-remove`}
+          >
+            <PinOffIcon />
+          </IconAction>
+        )}
       </div>
       <ToggleGroup
         aria-label={t('arrangeSize', { block: label })}
