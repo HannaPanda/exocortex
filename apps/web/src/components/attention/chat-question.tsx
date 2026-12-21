@@ -3,7 +3,12 @@
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
 
-import { type AttentionItem, isApprovalAttention } from '@exocortex/contracts';
+import {
+  type AttentionItem,
+  CATALOGUED_ATTENTION_OPTIONS,
+  type CataloguedAttentionOption,
+  isApprovalAttention,
+} from '@exocortex/contracts';
 import { Button, Textarea } from '@exocortex/ui';
 
 import { useResolveAttention } from '@/lib/api/attention-queries';
@@ -50,6 +55,14 @@ export function ChatQuestion({
 }) {
   const t = useTranslations('attention.chatQuestion');
   const tItem = useTranslations('attention.item');
+  const tOption = useTranslations('attention.option');
+  // A click and never words, like an approval of a refused call (issue #427).
+  const takesWords = item.noteMode !== 'none';
+  const optionLabel = (option: AttentionItem['options'][number]): string =>
+    option.label ??
+    ((CATALOGUED_ATTENTION_OPTIONS as readonly string[]).includes(option.id)
+      ? tOption(option.id as CataloguedAttentionOption)
+      : option.id);
   const resolve = useResolveAttention();
   const wordsOnly = item.options.length === 0;
   const [writing, setWriting] = React.useState(wordsOnly);
@@ -61,7 +74,7 @@ export function ChatQuestion({
   const approval = isApprovalAttention({
     kind: item.kind,
     action: item.action,
-    bound: item.subject !== null || item.changeset !== null,
+    bound: item.subject !== null || item.changeset !== null || item.call !== null,
     workflow: item.workflow !== null,
   });
 
@@ -105,13 +118,13 @@ export function ChatQuestion({
               onClick={() => answer({ optionId: option.id })}
               data-testid={`chat-question-option-${option.id}`}
             >
-              {option.label ?? option.id}
+              {optionLabel(option)}
             </Button>
           ))}
         </div>
       )}
 
-      {writing ? (
+      {!takesWords ? null : writing ? (
         <form
           className="flex flex-col gap-2"
           onSubmit={(event) => {

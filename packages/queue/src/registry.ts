@@ -101,6 +101,13 @@ export const QUEUE_JOB_OPTIONS: Partial<Record<QueueName, JobsOptions>> = {
     removeOnComplete: { age: 60, count: 100 },
     removeOnFail: { age: 3_600, count: 200 },
   },
+  // An approved call (issue #427) runs once or not at all: its row is claimed
+  // before anything goes out, and a second attempt would find it taken.
+  [QUEUE_NAMES.approvedCall]: {
+    attempts: 1,
+    removeOnComplete: { age: 300, count: 200 },
+    removeOnFail: { age: 3_600, count: 200 },
+  },
   // A picture (issue #350) is waited on like a title and is a paid call:
   // no retry, kept briefly.
   [QUEUE_NAMES.imageGeneration]: {
@@ -683,6 +690,9 @@ export class QueueRegistry {
     // Same cadence: a run that ended unfinished leaves a working state within
     // two minutes, so a retry from the inbox already starts from it (#142).
     await schedule('checkpoint-interrupted-runs', { every: 60_000 });
+    // Every ten minutes: an approval of a refused call lives a day (issue
+    // #427), and one that ran out stays answerable for no longer than that.
+    await schedule('expire-call-approvals', { every: 600_000 });
     // Hourly, off the hour so it never lands with the nightly sweeps. The
     // safety net under materialization: whoever writes the canonical state
     // enqueues the job that derives everything else, and a lost enqueue is

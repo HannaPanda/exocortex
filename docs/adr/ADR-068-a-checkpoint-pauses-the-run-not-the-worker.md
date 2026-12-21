@@ -191,3 +191,14 @@ over: the challenge refuses a page that moved since it was issued
 (`app_decision_revision_changed`), and `resolve` still settles an approval
 whose pages moved since it was asked as `subject_changed`. The app's token
 by itself is a `credential` and decides no approval.
+
+## Addendum (2026-12-21, issue #427): an approval bound to a call
+
+A third member joins the subject union: `call`, a refused call frozen by the
+loop, bound by the SHA-256 of its tool and canonical arguments and by a
+lifetime of a day (ADR-141). It is answered like every approval, by a
+person on `browser`, `approval_button` or `app_signature`. An answer after
+the lifetime, or once its chat is deleted, settles it `obsolete` (`expired`,
+`conversation_deleted`) instead of approving anything. "Ausführen" marks the
+call `pending` in the statement that settles the item, the worker runs it
+once, and the chat is carried on with the outcome.

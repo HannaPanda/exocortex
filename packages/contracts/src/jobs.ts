@@ -44,6 +44,7 @@ export const QUEUE_NAMES = {
   channelInbound: 'channel-inbound',
   channelDelivery: 'channel-delivery',
   transcription: 'transcription',
+  approvedCall: 'approved-call',
 } as const;
 
 export const queueNameSchema = z.enum([
@@ -77,6 +78,7 @@ export const queueNameSchema = z.enum([
   QUEUE_NAMES.channelInbound,
   QUEUE_NAMES.channelDelivery,
   QUEUE_NAMES.transcription,
+  QUEUE_NAMES.approvedCall,
 ]);
 export type QueueName = z.infer<typeof queueNameSchema>;
 
@@ -372,6 +374,13 @@ export const maintenanceJobSchema = jobBase.extend({
      * deduplicated by a partial unique index over the run's id.
      */
     'checkpoint-interrupted-runs',
+    /**
+     * Settles approvals of refused calls that nobody answered within their
+     * day, or whose chat is gone (issue #427, ADR-141), as obsolete: an
+     * approval of a call is never given late. Every ten minutes; one indexed
+     * query while nothing waits.
+     */
+    'expire-call-approvals',
     /**
      * Hands every content row whose derived data is behind its canonical Yjs
      * state back to the materialization queue, in small batches.
@@ -1083,6 +1092,19 @@ export const channelDeliveryJobSchema = jobBase.extend({
 });
 export type ChannelDeliveryJob = z.infer<typeof channelDeliveryJobSchema>;
 
+/**
+ * An approved call to run (issue #427, ADR-141). The answer settled its
+ * attention item and marked the call `pending` in one statement; the worker
+ * claims it from there, asks every check again but the foreign-text lock,
+ * runs exactly the frozen call and records what happened. Waited on like a
+ * picture (`QueueRegistry.enqueueAndWait`): the answer carries the chat on
+ * with the outcome. Answers a `CallApprovalRunResult`.
+ */
+export const approvedCallJobSchema = jobBase.extend({
+  attentionItemId: idSchema,
+});
+export type ApprovedCallJob = z.infer<typeof approvedCallJobSchema>;
+
 export const JOB_SCHEMAS = {
   [QUEUE_NAMES.documentMaterialization]: materializeDocumentJobSchema,
   [QUEUE_NAMES.searchIndexing]: indexDocumentJobSchema,
@@ -1114,6 +1136,7 @@ export const JOB_SCHEMAS = {
   [QUEUE_NAMES.channelInbound]: channelInboundJobSchema,
   [QUEUE_NAMES.channelDelivery]: channelDeliveryJobSchema,
   [QUEUE_NAMES.transcription]: transcriptionJobSchema,
+  [QUEUE_NAMES.approvedCall]: approvedCallJobSchema,
 } as const;
 
 export type JobPayloadMap = {
@@ -1147,4 +1170,5 @@ export type JobPayloadMap = {
   [QUEUE_NAMES.channelInbound]: ChannelInboundJob;
   [QUEUE_NAMES.channelDelivery]: ChannelDeliveryJob;
   [QUEUE_NAMES.transcription]: TranscriptionJob;
+  [QUEUE_NAMES.approvedCall]: ApprovedCallJob;
 };

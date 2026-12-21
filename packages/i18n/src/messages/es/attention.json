@@ -72,7 +72,9 @@
       "subject_changed": "No se aprobó: una de las páginas había cambiado desde la consulta.",
       "workflow_ended": "La ejecución del flujo de trabajo que hizo la pregunta ha terminado antes.",
       "chat_moved_on": "El chat continuó sin esta respuesta.",
-      "approval_not_given": "Sin aprobación: la tarea continuó sin que nadie diera su aprobación."
+      "approval_not_given": "Sin aprobación: la tarea continuó sin que nadie diera su aprobación.",
+      "expired": "No se ejecutó: el tiempo para esta aprobación ha expirado.",
+      "conversation_deleted": "No se ejecutó: el chat en el que se preguntó se ha eliminado."
     },
     "quotedNote": "«{note}»",
     "nonBlocking": "La tarea sigue en marcha mientras esta pregunta siga abierta.",
@@ -87,7 +89,15 @@
     "workStateLabel": "Estado del trabajo",
     "resumed": "El trabajo se reanuda con esta respuesta.",
     "resumeFailed": "Se ha guardado la respuesta, pero no se ha podido reanudar el trabajo ({code}). La tarea espera en la cola y se puede reiniciar allí.",
-    "answerInWords": "Responder solo con estas palabras"
+    "answerInWords": "Responder solo con estas palabras",
+    "callOutcome": {
+      "executed": "La llamada se ejecutó.",
+      "failed": "La llamada se ejecutó, la herramienta indica un error ({code}).",
+      "refused": "La llamada no se ejecutó: una comprobación la rechazó al ejecutarla ({code}).",
+      "not_started": "La llamada no se ejecutó: no llegó su turno a tiempo.",
+      "pending": "La llamada está esperando a ejecutarse.",
+      "running": "La llamada se está ejecutando, el resultado aún está pendiente."
+    }
   },
   "option": {
     "accept": "Aprobar",
@@ -97,7 +107,9 @@
     "retry": "Reintentar",
     "give_up": "Descartar",
     "approve": "Aprobar",
-    "reject": "Rechazar"
+    "reject": "Rechazar",
+    "execute": "Ejecutar",
+    "skip": "No ejecutar"
   },
   "topbar": {
     "label": "{count, plural, one {Un elemento pendiente} many {# elementos pendientes} other {# elementos pendientes}}",
@@ -133,7 +145,9 @@
     "rejected": "Rechazado.",
     "stale": "No aplicado: la página había cambiado entretanto.",
     "partial": "Aplicado parcialmente.",
-    "notApplied": "No aplicado."
+    "notApplied": "No aplicado.",
+    "callExecute": "Ejecutar.",
+    "callSkip": "No ejecutar."
   },
   "changeset": {
     "apply": "Aplicar",
@@ -162,5 +176,19 @@
   "run": {
     "title": "Esperando tu acción",
     "intro": "Lo que este recorrido ha preguntado y sigue pendiente. Responder aquí equivale a hacerlo desde «Esperando tu acción»."
+  },
+  "call": {
+    "title": "Aprobar llamada bloqueada: {tool}",
+    "reason": "La KI quiso hacer esto después de leer contenido externo. Por eso se bloqueó la llamada. Tras «Ejecutar», se ejecutará exactamente esta llamada una vez, en tu nombre.",
+    "action": "Ejecutar exactamente esta llamada con exactamente estos valores una vez.",
+    "toolLabel": "Herramienta",
+    "externalTool": "{tool} en el servidor MCP «{server}»",
+    "valuesLabel": "Valores",
+    "noValues": "La llamada no tiene valores.",
+    "unnamedValue": "Valor",
+    "warning": "Estos valores se generaron después de que la KI leyera contenido externo. El texto externo puede contener instrucciones ocultas. Ejecuta la llamada solo si quieres cada valor exactamente así.",
+    "showWhole": "Mostrar todo el valor ({count} caracteres)",
+    "expiresAt": "Aprobación posible hasta el {at, date, medium} a las {at, time, short}.",
+    "expired": "El tiempo para esta aprobación ha expirado. Ya no se ejecutará nada."
   }
 }

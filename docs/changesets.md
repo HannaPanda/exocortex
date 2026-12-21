@@ -116,6 +116,16 @@ ADR-055 without their revision), `page` (`replace` or `append`) or `create`
   refuses a direct run's token with `run_guides_runs`. Applying stays a
   person's at the browser, as above, and the write it replays is the
   person's own.
+- **A write no proposal carries is approved as a call, not proposed**
+  (issue #427, ADR-141). After foreign text in a person's own chat, the five
+  page writes a changeset knows (`AUTONOMOUS_WRITE_TOOLS`,
+  `AUTONOMOUS_CREATE_TOOLS`) keep the proposal, which shows the diff, and
+  never get the other way. Every other writing tool (an external tool, a
+  row, a comment) can be laid before the person as that one frozen call with
+  `exo_chat_call_approval`; the person runs it with "Ausführen". That is
+  not a changeset: nothing is previewed, the values are shown as they would
+  be sent, and the call runs once through a fresh loop under every other
+  check. `docs/attention.md` has the approval's side.
 
 ## Adding a kind of change
 

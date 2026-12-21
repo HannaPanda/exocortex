@@ -134,6 +134,7 @@
     "waysTitle": "Co można teraz zrobić:",
     "way": {
       "propose": "Zgłosić jako propozycję: człowiek sprawdzi zmianę i ją zastosuje.",
+      "approve_call": "Przekaż to wywołanie do zatwierdzenia: użytkownik widzi narzędzie oraz wartości i podejmuje decyzję. Po kliknięciu „Wykonaj” dokładnie to wywołanie zostanie uruchomione raz, z dokładnie tymi wartościami.",
       "new_conversation": "Rozpocząć nową rozmowę: blokada wynika z historii tej rozmowy, a nowa rozpocznie się bez niej.",
       "do_it_yourself": "Wprowadzić samodzielnie: użytkownik wprowadza zmianę we własnym zakresie."
     }

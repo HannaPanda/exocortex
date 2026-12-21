@@ -134,6 +134,7 @@
     "waysTitle": "O que é possível fazer agora:",
     "way": {
       "propose": "Enviar como proposta: uma pessoa analisa a alteração e a aplica.",
+      "approve_call": "Enviar esta chamada para aprovação: a pessoa vê a ferramenta e os valores e decide. Após „Executar“, exatamente esta chamada é executada uma vez, com exatamente estes valores.",
       "new_conversation": "Iniciar uma nova conversa: o bloqueio está vinculado ao histórico desta conversa, e uma nova começará sem ele.",
       "do_it_yourself": "Registrar manualmente: a própria pessoa faz a alteração."
     }

@@ -72,7 +72,9 @@
       "subject_changed": "Nicht freigegeben: eine der Seiten hatte sich seit der Frage geändert.",
       "workflow_ended": "Der Workflow-Lauf, der gefragt hat, ist vorher zu Ende gegangen.",
       "chat_moved_on": "Im Chat ging es ohne diese Antwort weiter.",
-      "approval_not_given": "Nicht freigegeben: der Auftrag ging weiter, ohne dass jemand die Freigabe erteilt hat."
+      "approval_not_given": "Nicht freigegeben: der Auftrag ging weiter, ohne dass jemand die Freigabe erteilt hat.",
+      "expired": "Nicht ausgeführt: die Zeit für diese Freigabe ist abgelaufen.",
+      "conversation_deleted": "Nicht ausgeführt: der Chat, in dem gefragt wurde, ist gelöscht."
     },
     "quotedNote": "„{note}“",
     "nonBlocking": "Der Auftrag läuft weiter, während diese Frage offen ist.",
@@ -87,7 +89,15 @@
     "workStateLabel": "Stand der Arbeit",
     "resumed": "Die Arbeit läuft mit dieser Antwort weiter.",
     "resumeFailed": "Die Antwort ist gespeichert, aber die Arbeit ließ sich nicht fortsetzen ({code}). Der Auftrag wartet in der Warteschlange und lässt sich dort neu starten.",
-    "answerInWords": "Nur mit diesen Worten antworten"
+    "answerInWords": "Nur mit diesen Worten antworten",
+    "callOutcome": {
+      "executed": "Der Aufruf wurde ausgeführt.",
+      "failed": "Der Aufruf wurde ausgeführt, das Werkzeug meldet einen Fehler ({code}).",
+      "refused": "Der Aufruf wurde nicht ausgeführt: eine Prüfung hat ihn beim Ausführen abgelehnt ({code}).",
+      "not_started": "Der Aufruf wurde nicht ausgeführt: er kam nicht rechtzeitig an die Reihe.",
+      "pending": "Der Aufruf wartet darauf, ausgeführt zu werden.",
+      "running": "Der Aufruf läuft gerade, das Ergebnis steht noch aus."
+    }
   },
   "option": {
     "accept": "Abnehmen",
@@ -97,7 +107,9 @@
     "retry": "Neuer Versuch",
     "give_up": "Aufgeben",
     "approve": "Freigeben",
-    "reject": "Ablehnen"
+    "reject": "Ablehnen",
+    "execute": "Ausführen",
+    "skip": "Nicht ausführen"
   },
   "topbar": {
     "label": "{count, plural, one {Ein Eintrag wartet auf dich} other {# Einträge warten auf dich}}",
@@ -133,7 +145,9 @@
     "rejected": "Abgelehnt.",
     "stale": "Nicht übernommen: die Seite hatte sich inzwischen geändert.",
     "partial": "Teilweise übernommen.",
-    "notApplied": "Nicht übernommen."
+    "notApplied": "Nicht übernommen.",
+    "callExecute": "Ausführen.",
+    "callSkip": "Nicht ausführen."
   },
   "changeset": {
     "apply": "Übernehmen",
@@ -162,5 +176,19 @@
   "run": {
     "title": "Wartet auf dich",
     "intro": "Was dieser Lauf gefragt hat und noch offen ist. Eine Antwort hier ist dieselbe wie unter „Wartet auf dich“."
+  },
+  "call": {
+    "title": "Gesperrten Aufruf freigeben: {tool}",
+    "reason": "Die KI wollte das tun, nachdem sie fremde Inhalte gelesen hatte. Deshalb wurde der Aufruf gesperrt. Nach „Ausführen“ läuft genau dieser Aufruf einmal, in deinem Namen.",
+    "action": "Genau diesen Aufruf mit genau diesen Werten einmal ausführen.",
+    "toolLabel": "Werkzeug",
+    "externalTool": "{tool} auf dem MCP-Server „{server}“",
+    "valuesLabel": "Werte",
+    "noValues": "Der Aufruf hat keine Werte.",
+    "unnamedValue": "Wert",
+    "warning": "Diese Werte sind entstanden, nachdem die KI fremde Inhalte gelesen hat. Fremder Text kann versteckte Anweisungen enthalten. Führe den Aufruf nur aus, wenn du jeden Wert genau so willst.",
+    "showWhole": "Ganzen Wert zeigen ({count} Zeichen)",
+    "expiresAt": "Freigabe möglich bis {at, date, medium}, {at, time, short}.",
+    "expired": "Die Zeit für diese Freigabe ist abgelaufen. Ausgeführt wird nichts mehr."
   }
 }

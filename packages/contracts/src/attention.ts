@@ -1,6 +1,12 @@
 import { z } from 'zod';
 
 import { untrustedOriginSchema } from './ai-trust';
+import {
+  attentionCallSchema,
+  CALL_APPROVAL_OPTIONS,
+  callApprovalOutcomeSchema,
+  callApprovalSubjectSchema,
+} from './call-approvals';
 import { idSchema, isoDateTimeSchema } from './primitives';
 import {
   workItemParticipantSchema,
@@ -140,10 +146,15 @@ export type SystemAttentionOption = (typeof SYSTEM_ATTENTION_OPTIONS)[number];
 export const WORKFLOW_APPROVAL_OPTIONS = ['approve', 'reject'] as const;
 export type WorkflowApprovalOption = (typeof WORKFLOW_APPROVAL_OPTIONS)[number];
 
-/** Every option id whose words the catalogue has rather than the row. */
+/**
+ * Every option id whose words the catalogue has rather than the row: the
+ * system's, a workflow approval's, and an approval of a refused call's
+ * (issue #427).
+ */
 export const CATALOGUED_ATTENTION_OPTIONS = [
   ...SYSTEM_ATTENTION_OPTIONS,
   ...WORKFLOW_APPROVAL_OPTIONS,
+  ...CALL_APPROVAL_OPTIONS,
 ] as const;
 export type CataloguedAttentionOption = (typeof CATALOGUED_ATTENTION_OPTIONS)[number];
 
@@ -195,6 +206,11 @@ export const attentionSubjectSchema = z.discriminatedUnion('kind', [
     changesetId: idSchema,
     hash: z.string(),
   }),
+  /**
+   * A call the foreign-text lock refused, frozen by the loop (issue #427,
+   * ADR-141): bound by the hash of its tool and arguments, and by a time.
+   */
+  callApprovalSubjectSchema,
 ]);
 export type AttentionSubject = z.infer<typeof attentionSubjectSchema>;
 
@@ -224,9 +240,15 @@ export const attentionResolutionSchema = z.object({
    * `workflow_ended` when the workflow run that asked ended first (issue #163),
    * `chat_moved_on` when the person wrote on in the chat that asked instead
    * of answering (issue #275), `approval_not_given` when the work left
-   * `waiting_for_human` without anybody granting the approval (issue #211).
+   * `waiting_for_human` without anybody granting the approval (issue #211),
+   * `expired` when an approval of a call ran out of time and
+   * `conversation_deleted` when its chat was deleted (issue #427).
    */
   reason: z.string().optional(),
+  /** What became of an approved call (issue #427); absent for every other item. */
+  callOutcome: callApprovalOutcomeSchema.optional(),
+  /** Why an approved call failed or was refused when it was run, as a closed code. */
+  callCode: z.string().optional(),
   /** The run the answer carried the paused work on in (issue #140). */
   resumedRunId: idSchema.optional(),
   /** Why the answer could not carry the work on, as an error code (issue #140). */
@@ -291,6 +313,8 @@ export const attentionItemSchema = z.object({
       nodeId: z.string().nullable(),
     })
     .nullable(),
+  /** The refused call an approval is about (issue #427); null otherwise. */
+  call: attentionCallSchema.nullable(),
   /** The changeset a review or approval is about (issue #141); null otherwise. */
   changeset: z
     .object({

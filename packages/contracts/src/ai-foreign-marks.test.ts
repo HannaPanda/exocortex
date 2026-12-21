@@ -69,12 +69,39 @@ describe('mutationWaysOut', () => {
     expect(ways('exo_page_write', [])).not.toContain('new_conversation');
   });
 
-  it('always leaves the person a way, and never an approval yet (issue #427)', () => {
+  it('always leaves the person a way, and an approval only for a frozen call', () => {
     for (const marks of [[fromWebCall], [fromHistory], [fromWorkItem]]) {
       const offered = ways('mcp_crm__add_contact', marks);
       expect(offered).toContain('do_it_yourself');
+      // The loop did not freeze the call: nothing to lay before the person.
       expect(offered).not.toContain('approve_call');
     }
+  });
+
+  it('offers an approval of the call in a chat for a tool no proposal carries (issue #427)', () => {
+    const presentable = (toolName: string, marks: ForeignMark[], chat = true) =>
+      mutationWaysOut({
+        toolName,
+        marks,
+        chat,
+        proposalsReachable: true,
+        callPresentable: true,
+      });
+    expect(presentable('mcp_crm__add_contact', [fromWebCall])).toEqual([
+      'approve_call',
+      'do_it_yourself',
+    ]);
+    expect(presentable('exo_database_row_update', [fromHistory])).toEqual([
+      'approve_call',
+      'new_conversation',
+      'do_it_yourself',
+    ]);
+    // A page write keeps the proposal, which shows the diff, and gets no approval.
+    for (const tool of ['exo_page_write', 'exo_page_patch', 'exo_page_create']) {
+      expect(presentable(tool, [fromWebCall])).not.toContain('approve_call');
+    }
+    // A work item's run has nobody chatting to ask.
+    expect(presentable('mcp_crm__add_contact', [fromWorkItem], false)).toEqual(['do_it_yourself']);
   });
 });
 

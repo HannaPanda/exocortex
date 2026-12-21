@@ -34,6 +34,18 @@ describe('channelApprovalButtonOptions', () => {
         ],
       }).map((option) => option.id),
     ).toEqual(['approve', 'reject']);
+    // A refused call laid before the person (issue #427): its two answers.
+    expect(
+      channelApprovalButtonOptions({
+        ...approval,
+        subjectKind: 'call',
+        noteMode: 'NONE',
+        options: [
+          { id: 'execute', label: null },
+          { id: 'skip', label: null },
+        ],
+      }).map((option) => option.id),
+    ).toEqual(['execute', 'skip']);
   });
 
   it('offers nothing for a changeset, a required note, no options, a question or a settled item', () => {

@@ -46,6 +46,7 @@ const PRIMARY: ReadonlySet<string> = new Set<CataloguedAttentionOption>([
   'unblock',
   'retry',
   'approve',
+  'execute',
 ]);
 
 /**
@@ -287,6 +288,8 @@ const OBSOLETE_REASONS = [
   'workflow_ended',
   'chat_moved_on',
   'approval_not_given',
+  'expired',
+  'conversation_deleted',
 ] as const;
 
 function obsoleteReason(reason: string | undefined): (typeof OBSOLETE_REASONS)[number] | null {
@@ -321,6 +324,18 @@ function Settled({
       </p>
       {chosen === undefined ? null : <p>{t('chose', { option: optionLabel(chosen) })}</p>}
       {knownReason === null ? null : <p>{t(`obsoleteReason.${knownReason}`)}</p>}
+      {item.resolution?.callOutcome === undefined ? null : (
+        <p
+          className={
+            item.resolution.callOutcome === 'executed' ? 'text-foreground' : 'text-destructive-text'
+          }
+          data-testid="attention-call-outcome"
+        >
+          {t(`callOutcome.${item.resolution.callOutcome}`, {
+            code: item.resolution.callCode ?? '',
+          })}
+        </p>
+      )}
       {/* A changeset's decision is said by its progress line; the note here is the agent's account. */}
       {item.resolution?.note === undefined || item.changeset !== null ? null : (
         <p className="whitespace-pre-wrap text-foreground">

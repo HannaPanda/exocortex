@@ -14,6 +14,7 @@ import { type Logger } from '@exocortex/logger';
 import { createTypedWorker } from '@exocortex/queue';
 
 import { startAccountWorkers } from './account-workers';
+import { startApprovedCallWorker } from './approved-call-worker';
 import { remindVia } from './calendar/remind-via';
 import { startChannelWorkers } from './channel-workers';
 import {
@@ -82,6 +83,7 @@ export function startQueueWorkers(
     startSearchAnswerWorker(env, runtime, logger),
     startDecisionShadowWorker(env, runtime, logger),
     startImageGenerationWorker(env, runtime, logger),
+    startApprovedCallWorker(env, runtime, logger),
     startTranscriptionWorker(env, runtime, logger),
     ...startImportExportWorkers(env, runtime, logger),
     ...startChannelWorkers(env, runtime, logger),

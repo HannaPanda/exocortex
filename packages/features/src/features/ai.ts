@@ -148,6 +148,14 @@ export const AI_FEATURES: readonly RegisteredFeature[] = [
     tools: ['exo_chat_ask'],
   }),
   defineFeature({
+    id: 'gesperrten-aufruf-freigeben',
+    area: 'ki',
+    since: '2026-12-21',
+    references: ['#427', 'ADR-141'],
+    ui: {},
+    tools: ['exo_chat_call_approval'],
+  }),
+  defineFeature({
     id: 'ki-checkliste',
     area: 'ki',
     since: '2026-11-28',

@@ -50,12 +50,14 @@ import {
 } from './attention-privacy';
 import {
   parseSubject,
-  subjectChanged,
+  staleSubject,
+  type StaleReason,
   subjectChangesetsFor,
   subjectForRequest,
   subjectPagesFor,
 } from './attention-subject';
 import { assertApprovalAnswerable, settleOne, workItemRecipient } from './attention-sync';
+import { CallApprovalsService } from './call-approvals.service';
 
 /**
  * What needs a person (issue #139, ADR-067).
@@ -181,6 +183,7 @@ export class AttentionService {
     private readonly workItems: WorkItemsService,
     private readonly questions: WorkItemQuestionsService,
     private readonly carrying: AttentionCarryOnService,
+    private readonly calls: CallApprovalsService,
   ) {}
 
   private readonly answerListeners: ((attentionItemId: string) => Promise<void>)[] = [];
@@ -309,7 +312,8 @@ export class AttentionService {
     }
     this.validateAnswer(row, request);
 
-    if (await this.subjectMoved(row)) return this.settleStale(row, actor, input.correlationId);
+    const stale = await staleSubject(this.prisma, row);
+    if (stale !== null) return this.settleStale(row, actor, input.correlationId, stale);
 
     const resolving = {
       attentionItemId: row.id,
@@ -359,17 +363,7 @@ export class AttentionService {
         correlationId: input.correlationId,
       });
     } else {
-      const settled = await settleOne(this.prisma, {
-        attentionItemId: row.id,
-        status: 'RESOLVED',
-        actor,
-        resolution: {
-          ...(request.optionId === undefined ? {} : { optionId: request.optionId }),
-          ...(request.note === undefined ? {} : { note: request.note }),
-        },
-      });
-      if (!settled) throw new AppError('attention_item_settled', 'The item is already settled');
-      await this.announce(row.workspaceId, [row.id], 'settled', input.correlationId);
+      await this.settleUnlinked(row, actor, request, input.correlationId);
     }
     await this.carryOn(row, actor, input.correlationId);
     if (row.workflowExecutionId !== null) await this.tellListeners(row.id);
@@ -393,6 +387,34 @@ export class AttentionService {
     }
   }
 
+  /**
+   * An answer that changes no work item. "Ausführen" on an approval of a
+   * refused call claims the call in the statement that settles the item
+   * (issue #427), and the call runs before the chat is carried on, so the
+   * chat goes on with what happened.
+   */
+  private async settleUnlinked(
+    row: AttentionRow,
+    actor: WorkItemActor,
+    request: ResolveAttention,
+    correlationId: string,
+  ): Promise<void> {
+    const runsCall = parseSubject(row.subject)?.kind === 'call' && request.optionId === 'execute';
+    const settled = await settleOne(this.prisma, {
+      attentionItemId: row.id,
+      status: 'RESOLVED',
+      actor,
+      resolution: {
+        ...(request.optionId === undefined ? {} : { optionId: request.optionId }),
+        ...(request.note === undefined ? {} : { note: request.note }),
+        ...(runsCall ? { callOutcome: 'pending' as const } : {}),
+      },
+    });
+    if (!settled) throw new AppError('attention_item_settled', 'The item is already settled');
+    await this.announce(row.workspaceId, [row.id], 'settled', correlationId);
+    if (runsCall) await this.calls.run(row.id, correlationId);
+  }
+
   /** The answer is in; if it paused a run, the run goes on (issue #140). */
   private async carryOn(row: AttentionRow, actor: WorkItemActor, correlationId: string) {
     await this.carrying.afterSettled({
@@ -400,40 +422,6 @@ export class AttentionService {
       actor,
       correlationId,
     });
-  }
-
-  /**
-   * An approval answered after what it was bound to moved approves nothing
-   * (issue #140): the person saw a state that no longer exists. The item is
-   * settled as obsolete rather than refused, so the asker hears about it and
-   * can ask again about the page as it is now.
-   *
-   * An approval of a changeset is that changeset's decision (issue #398):
-   * answering it without applying or rejecting would settle the question and
-   * leave the proposal lying open, so that is refused. Deciding the last
-   * change settles it.
-   */
-  private async subjectMoved(row: AttentionRow): Promise<boolean> {
-    const subject = parseSubject(row.subject);
-    if (subject === null) return false;
-    if (await subjectChanged(this.prisma, row.workspaceId, subject)) return true;
-    if (subject.kind === 'changeset' && (await this.changesetOpen(subject.changesetId))) {
-      throw new AppError(
-        'attention_changeset_undecided',
-        'Decide the changeset (apply or reject); that settles this item',
-        { changesetId: subject.changesetId },
-      );
-    }
-    return false;
-  }
-
-  /** Whether a changeset an approval is about still has changes to decide. */
-  private async changesetOpen(changesetId: string): Promise<boolean> {
-    const changeset = await this.prisma.changeset.findUnique({
-      where: { id: changesetId },
-      select: { closedAt: true },
-    });
-    return changeset !== null && changeset.closedAt === null;
   }
 
   /**
@@ -499,6 +487,7 @@ export class AttentionService {
     row: AttentionRow,
     actor: WorkItemActor,
     correlationId: string,
+    reason: StaleReason,
   ): Promise<AttentionItemResponse> {
     const workItemId = row.workItem?.id ?? null;
     if (workItemId === null) {
@@ -506,7 +495,7 @@ export class AttentionService {
         attentionItemId: row.id,
         status: 'OBSOLETE',
         actor,
-        resolution: { reason: 'subject_changed' },
+        resolution: { reason },
       });
       if (!settled) throw new AppError('attention_item_settled', 'The item is already settled');
       await this.announce(row.workspaceId, [row.id], 'settled', correlationId);

@@ -11,6 +11,7 @@ import { pruneAppSignIns } from './maintenance-tasks/app-sign-ins';
 import { screenAttachments } from './maintenance-tasks/attachment-screening';
 import { retryWaitingAttachments } from './maintenance-tasks/attachment-waiting';
 import { raiseRunFailureAttention } from './maintenance-tasks/attention';
+import { expireCallApprovals } from './maintenance-tasks/call-approvals';
 import { runDueAutomations } from './maintenance-tasks/automation-schedules';
 import { notifyChannelAttention } from './maintenance-tasks/channel-attention';
 import { sweepChannels } from './maintenance-tasks/channels';
@@ -153,6 +154,7 @@ const TASKS: Record<MaintenanceTaskName, MaintenanceTask> = {
   'reap-project-builds': reapProjectBuilds,
   'raise-run-failure-attention': raiseRunFailureAttention,
   'checkpoint-interrupted-runs': checkpointInterruptedRuns,
+  'expire-call-approvals': expireCallApprovals,
   'sweep-channels': sweepChannels,
   'notify-channel-attention': notifyChannelAttention,
 };

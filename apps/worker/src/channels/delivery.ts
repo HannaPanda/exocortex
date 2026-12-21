@@ -251,12 +251,14 @@ async function runNotice(
  * are still a member of (ADR-067, ADR-135).
  */
 /** What an item is bound to, read from its stored subject (ADR-068, ADR-070). */
-function subjectKindOf(subject: unknown): 'pages' | 'changeset' | null {
+function subjectKindOf(subject: unknown): 'pages' | 'changeset' | 'call' | null {
   if (subject === null || typeof subject !== 'object') return null;
   const kind = (subject as { kind?: unknown }).kind;
-  // Anything bound that is not plainly a page list is treated like a
-  // changeset: it gets no buttons, only the link.
-  return kind === 'pages' ? 'pages' : 'changeset';
+  // A refused call laid before the person (issue #427) takes buttons like an
+  // approval of pages. Anything else bound that is not plainly a page list is
+  // treated like a changeset: it gets no buttons, only the link.
+  if (kind === 'pages' || kind === 'call') return kind;
+  return 'changeset';
 }
 
 /** The stored options of an item, read leniently: a malformed entry is left out. */

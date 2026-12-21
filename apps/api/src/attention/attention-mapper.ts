@@ -6,6 +6,8 @@ import {
   attentionResolutionSchema,
   type AttentionStatus,
   type AttentionSubjectPage,
+  callApprovalSubjectSchema,
+  callApprovalValues,
   parseForeignOrigins,
 } from '@exocortex/contracts';
 import {
@@ -127,6 +129,31 @@ function parseResolution(value: Prisma.JsonValue | null): AttentionItem['resolut
 }
 
 /**
+ * The refused call an approval is about (issue #427), as the reader sees it:
+ * the tool, the server for an external one, every value as plain text, and
+ * whether the time to answer ran out. Straight from the stored subject.
+ */
+function callOf(value: Prisma.JsonValue | null, now: Date = new Date()): AttentionItem['call'] {
+  const parsed = callApprovalSubjectSchema.safeParse(value);
+  if (!parsed.success) return null;
+  const subject = parsed.data;
+  return {
+    tool: subject.tool,
+    external:
+      subject.external === null
+        ? null
+        : {
+            serverName: subject.external.serverName,
+            toolName: subject.external.toolName,
+            toolTitle: subject.external.toolTitle,
+          },
+    values: callApprovalValues(subject.arguments),
+    expiresAt: subject.expiresAt,
+    expired: Date.parse(subject.expiresAt) <= now.getTime(),
+  };
+}
+
+/**
  * `subject` is the item's subject pages as the reader sees them, from
  * `subjectPagesFor`; an item bound to pages whose lookup the caller skipped
  * reads as bound to none.
@@ -171,6 +198,7 @@ export function toAttentionItem(
     action: row.action,
     workState: row.workState,
     subject,
+    call: callOf(row.subject),
     changeset,
     workflow:
       row.workflowExecutionId === null

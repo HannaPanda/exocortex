@@ -2235,5 +2235,15 @@
       "p3": "If you turn off approvals or sign out the device, the key is no longer valid. If you log the same phone back in, it is a new device without a key. The list shows for each device whether a key is stored and when a decision was last made. Agents, the built-in AI, and tokens still cannot grant approval."
     },
     "where": "Settings, Connections, Logged-in apps."
+  },
+  "gesperrten-aufruf-freigeben": {
+    "title": "Approve a blocked AI call",
+    "summary": "If the AI has read third-party content in a chat, it blocks writing tools afterwards. It can present such a blocked call, such as an entry on an external MCP server, to you for approval. You see the tool and values and decide with “Run” or “Do not run”.",
+    "details": {
+      "p1": "The card appears in the chat and under “Waiting on you”. It shows the tool, for an external tool also the server, and each value as text. You can expand long values. A notice reminds you that the values were created after reading third-party content.",
+      "p2": "After “Run”, precisely this call runs once, with these exact values and on your behalf. All other checks still apply; your decision only lifts the lock following third-party content. The result goes into the chat as the next message. “Do not run” executes nothing and informs the AI.",
+      "p3": "You can make your decision in the browser, with an approval button in Telegram if you turned it on, or signed in the app. Typing “Yes” in the chat runs nothing. An approval remains valid for one day. Changes to pages continue to run as a suggestion with a diff."
+    },
+    "where": "In the chat beneath the AI’s answer and under “Waiting on you”."
   }
 }

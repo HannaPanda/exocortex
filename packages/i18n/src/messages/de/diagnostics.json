@@ -134,6 +134,7 @@
     "waysTitle": "Was jetzt geht:",
     "way": {
       "propose": "Als Vorschlag einreichen: ein Mensch prüft die Änderung und übernimmt sie.",
+      "approve_call": "Diesen Aufruf zur Freigabe vorlegen: die Person sieht Werkzeug und Werte und entscheidet. Nach „Ausführen“ läuft genau dieser Aufruf einmal, mit genau diesen Werten.",
       "new_conversation": "Eine neue Unterhaltung beginnen: die Sperre hängt am Verlauf dieser Unterhaltung, und eine neue beginnt ohne ihn.",
       "do_it_yourself": "Selbst eintragen: die Person nimmt die Änderung selbst vor."
     }

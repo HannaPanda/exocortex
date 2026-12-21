@@ -1075,6 +1075,7 @@ describe('the tool runner as a duplicate guard', () => {
       moreSources: 0,
       // This run read it itself: a new conversation would read it again.
       ways: ['propose', 'do_it_yourself'],
+      call: 3,
     });
     expect(write.text).toContain('Aus diesem Lauf: Aufruf 2 (exo_search)');
     expect(write.text).toContain('exo_changeset_propose');
@@ -1272,11 +1273,12 @@ describe('the refusal after foreign text', () => {
         sources: [{ ...fromHistory, origin: 'web', count: 1 }],
         moreSources: 0,
         ways: ['propose', 'new_conversation', 'do_it_yourself'],
+        call: 1,
       },
     });
     expect(result.text).toContain('Aus dem Verlauf dieser Unterhaltung');
     expect(result.text).toContain('Eine neue Unterhaltung beginnen');
-    expect(result.text).toContain('auch eine Bestätigung in dieser Unterhaltung hebt die Sperre');
+    expect(result.text).toContain('in diese Unterhaltung tippt, hebt die Sperre nicht auf');
   });
 
   it('offers no new conversation once this run has read foreign text itself', async () => {

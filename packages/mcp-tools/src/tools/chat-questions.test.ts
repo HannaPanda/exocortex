@@ -3,7 +3,9 @@ import { describe, expect, it } from 'vitest';
 import { type ExocortexApiClient } from '../client.js';
 import { selectToolDomains } from '../domains.js';
 
-import { chatAskTool } from './chat-questions.js';
+import { CALL_APPROVAL_TOOL_NAME } from '@exocortex/contracts';
+
+import { chatAskTool, chatCallApprovalTool } from './chat-questions.js';
 
 interface RecordedCall {
   method: string;
@@ -54,6 +56,7 @@ function item(overrides: Record<string, unknown> = {}) {
     action: null,
     workState: null,
     subject: null,
+    call: null,
     changeset: null,
     workflow: null,
     settledAt: null,
@@ -116,5 +119,22 @@ describe('exo_chat_ask (issue #275)', () => {
     expect(chatAskTool.domain).toBe('core');
     expect(selectToolDomains({ text: 'Fass die Seite zusammen' })).toContain('core');
     expect(chatAskTool.surfaces).toEqual(['ai']);
+  });
+
+  it('lays a refused call before the person only by its number (issue #427)', async () => {
+    // The loop matches on the contract's name; the gates read the literal.
+    expect(chatCallApprovalTool.name).toBe(CALL_APPROVAL_TOOL_NAME);
+    expect(chatCallApprovalTool.surfaces).toEqual(['ai']);
+    expect(chatCallApprovalTool.domain).toBe('core');
+    expect(chatCallApprovalTool.writeClass).toBe('proposal');
+    expect(chatCallApprovalTool.jsonSchema).toMatchObject({ properties: { call: {} } });
+    expect(
+      Object.keys((chatCallApprovalTool.jsonSchema as { properties: object }).properties),
+    ).toEqual(['call']);
+    // Outside the built-in loop it does nothing at all.
+    const { client, calls } = createFakeClient({});
+    const result = await chatCallApprovalTool.run(client, { call: 3 });
+    expect(result.isError).toBe(true);
+    expect(calls).toEqual([]);
   });
 });

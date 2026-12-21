@@ -2235,5 +2235,15 @@
       "p3": "Si desactivas las aprobaciones o cierras sesión en el dispositivo, la clave deja de ser válida. Si vuelves a iniciar sesión con el mismo teléfono, contará como un dispositivo nuevo sin clave. La lista muestra en cada dispositivo si tiene una clave registrada y cuándo se tomó una decisión por última vez. Los agentes, la IA integrada y los tokens siguen sin poder conceder ninguna aprobación."
     },
     "where": "Ajustes, Conexiones, Apps conectadas."
+  },
+  "gesperrten-aufruf-freigeben": {
+    "title": "Aprobar una llamada bloqueada de la IA",
+    "summary": "Si la IA ha leído contenido externo en un chat, bloqueará después las herramientas de escritura. Puede presentarte una llamada bloqueada de este tipo, como una entrada en un servidor MCP externo, para que la apruebes. Ves la herramienta y los valores, y decides con «Ejecutar» o «No ejecutar».",
+    "details": {
+      "p1": "La tarjeta aparece en el chat y en «Esperando por ti». Muestra la herramienta (en una herramienta externa, también el servidor) y cada valor en texto. Puedes desplegar los valores largos. Un aviso recuerda que los valores se generaron tras leer contenido externo.",
+      "p2": "Tras «Ejecutar», se ejecuta exactamente esa llamada una vez, con exactamente esos valores y en tu nombre. Todas las demás comprobaciones siguen vigentes; tu decisión solo anula el bloqueo por contenido externo. El resultado pasa al chat como siguiente mensaje. «No ejecutar» no ejecuta nada y se lo comunica a la IA.",
+      "p3": "Puedes decidir en el navegador, con un botón de aprobación en Telegram si lo has activado, o de forma firmada en la app. Escribir «Sí» en el chat no ejecuta nada. Una aprobación es válida durante un día. Los cambios en las páginas siguen gestionándose como propuestas con comparación."
+    },
+    "where": "En el chat, debajo de la respuesta de la IA y en «Esperando por ti»."
   }
 }

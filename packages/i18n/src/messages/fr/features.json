@@ -2235,5 +2235,15 @@
       "p3": "Si tu désactives les approbations ou si tu déconnectes l’appareil, la clé n’est plus valable. Si tu reconnectes le même téléphone, il est considéré comme un nouvel appareil sans clé. La liste indique pour chaque appareil si une clé est enregistrée et quand la dernière décision a été prise. Les agents, l’IA intégrée et les jetons ne peuvent toujours accorder aucune approbation."
     },
     "where": "Paramètres, Connexions, Applications connectées."
+  },
+  "gesperrten-aufruf-freigeben": {
+    "title": "Approuver un appel bloqué de l’IA",
+    "summary": "Si l’IA a lu du contenu externe dans un chat, elle bloque ensuite les outils d’écriture. Elle peut te soumettre un tel appel bloqué, par exemple une entrée sur un serveur MCP externe, pour approbation. Tu vois l’outil ainsi que les valeurs et décides avec « Exécuter » ou « Ne pas exécuter ».",
+    "details": {
+      "p1": "La carte apparaît dans le chat et sous « En attente de ta réponse ». Elle affiche l’outil, pour un outil externe aussi le serveur, et chaque valeur sous forme de texte. Tu peux déplier les valeurs longues. Une remarque rappelle que les valeurs ont été générées après la lecture de contenus externes.",
+      "p2": "Après « Exécuter », cet appel précis s’exécute une fois, avec exactement ces valeurs et en ton nom. Toutes les autres vérifications restent applicables, seule la restriction liée aux contenus externes est levée par ta décision. Le résultat est envoyé dans le chat comme message suivant. « Ne pas exécuter » n’exécute rien et en informe l’IA.",
+      "p3": "Tu peux prendre ta décision dans le navigateur, à l’aide d’un bouton d’approbation dans Telegram si tu l’as activé, ou de manière signée dans l’application. Écrire « Oui » dans le chat n’exécute rien. Une approbation reste valable un jour. Les modifications de page continuent de passer par une proposition avec comparaison."
+    },
+    "where": "Dans le chat sous la réponse de l’IA et sous « En attente de ta réponse »."
   }
 }

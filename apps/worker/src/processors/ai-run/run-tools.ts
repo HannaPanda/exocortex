@@ -4,6 +4,7 @@ import {
   type AiRun,
   loadAncestorChain,
   pageGuidesRuns,
+  type PrismaClient,
   subtreeGuidesRuns,
 } from '@exocortex/database';
 import { type Logger } from '@exocortex/logger';
@@ -11,11 +12,12 @@ import { toolOfferNote } from '@exocortex/mcp-tools';
 
 import { replyLanguageMessage } from '../../answer-rules';
 import { type AutonomyReviewer, createAutonomyReviewer } from '../../autonomy-review';
+import { createCallApprovals } from '../../call-approvals';
 import { type ExternalToolLoader, type ExternalToolSource } from '../../external-mcp-tools';
 import { externalOfferNote } from '../../external-offer';
 import { type ToolImageDescriber } from '../../tool-images';
 import { routeToolDomains, type ToolRoutingOutcome } from '../../tool-routing';
-import { type ToolRunner } from '../../tool-runner';
+import { type ToolRunner, type ToolRunnerFactoryInput } from '../../tool-runner';
 import { type AiRunDependencies } from '../ai-run';
 
 import { profileToolDomains, type RunProfile } from './agent-profile';
@@ -120,17 +122,28 @@ async function routeRunTools(input: RunToolsInput): Promise<ToolRoutingOutcome> 
   });
 }
 
-/** The tool loop of one run, told what it may offer and what it may call. */
-function createRunToolRunner(
-  input: RunToolsInput & {
-    externalTools: ExternalToolSource | null;
-    describeImage: ToolImageDescriber | null;
-    routing: ToolRoutingOutcome;
-  },
-): ToolRunner {
-  const { run, settings, policy } = input;
+/**
+ * What holds a run's tool loop whatever it is offered: who it acts for, the
+ * switches, the mode, the grant, the profile's limits and confinement, the
+ * external tools. Shared with an approved call (issue #427), which is run
+ * under the same rules as the run that was refused it, read again now.
+ */
+export function heldRunnerInput(input: {
+  prisma: PrismaClient;
+  run: AiRun;
+  settings: Settings;
+  policy: Pick<
+    RunPolicy,
+    'profile' | 'evalHold' | 'writeMode' | 'autonomousPageIds' | 'autonomousSubtreeIds' | 'timeouts'
+  >;
+  externalTools: ExternalToolSource | null;
+}): Omit<
+  ToolRunnerFactoryInput,
+  'taskText' | 'requiredDomains' | 'offeredDomains' | 'describeImage' | 'reviewer' | 'callApprovals'
+> {
+  const { run, settings, policy, prisma } = input;
   const proposing = policy.writeMode === 'propose';
-  return input.dependencies.toolRunnerFactory!({
+  return {
     userId: run.createdById,
     includeMutating: settings['ai.mutatingToolsEnabled'],
     mutationPolicy: settings['ai.untrustedContentPolicy'],
@@ -139,19 +152,14 @@ function createRunToolRunner(
     autonomousSubtreeIds: policy.autonomousSubtreeIds,
     // Where a page stands in the tree, asked at each call (issue #397): a
     // subtree grant is never a stored list of the pages under it.
-    ancestorChain: (documentId) => loadAncestorChain(input.dependencies.prisma, documentId),
-    guidesRuns: (documentId) => pageGuidesRuns(input.dependencies.prisma, documentId),
-    subtreeGuidesRuns: (documentId) => subtreeGuidesRuns(input.dependencies.prisma, documentId),
+    ancestorChain: (documentId) => loadAncestorChain(prisma, documentId),
+    guidesRuns: (documentId) => pageGuidesRuns(prisma, documentId),
+    subtreeGuidesRuns: (documentId) => subtreeGuidesRuns(prisma, documentId),
     // Zero when web research is off, which is also how the fetch tool
     // disappears from the catalogue instead of refusing every call.
     webFetchesPerRun: settings['ai.webResearchEnabled']
       ? settings['ai.webResearchMaxFetchesPerRun']
       : 0,
-    // Which part of the catalogue this run hears about (issues #121 and
-    // #206): chosen before the runner exists, by `routeRunTools`.
-    taskText: taskTextFor(input.rest),
-    requiredDomains: [],
-    offeredDomains: input.routing.domains,
     // The agent profile's domains are a limit, not an offer (issue #143),
     // and an eval case can narrow them further (issue #146).
     allowedDomains: evalToolDomains(
@@ -172,11 +180,43 @@ function createRunToolRunner(
     // "what the assistant did while answering that question".
     agentSession: { externalId: `ai-run-${run.id}`, label: 'eXocortex KI' },
     runId: run.id,
-    describeImage: input.describeImage,
-    reviewer: runReviewer(input),
     // A new conversation is a way out of a refusal only in a person's own
     // chat; a work item hands its text to every run it starts (issue #428).
     chatRun: run.workItemId === null && run.conversationId !== null,
+  };
+}
+
+/** The tool loop of one run, told what it may offer and what it may call. */
+function createRunToolRunner(
+  input: RunToolsInput & {
+    externalTools: ExternalToolSource | null;
+    describeImage: ToolImageDescriber | null;
+    routing: ToolRoutingOutcome;
+  },
+): ToolRunner {
+  const { run, policy } = input;
+  // A refused call is laid before the person chatting, and only there (issue
+  // #427): a work item has no chat to wait in, and an eval replay nobody to ask.
+  const ownChat = run.workItemId === null && run.conversationId !== null;
+  return input.dependencies.toolRunnerFactory!({
+    ...heldRunnerInput({ ...input, prisma: input.dependencies.prisma }),
+    // Which part of the catalogue this run hears about (issues #121 and
+    // #206): chosen before the runner exists, by `routeRunTools`.
+    taskText: taskTextFor(input.rest),
+    requiredDomains: [],
+    offeredDomains: input.routing.domains,
+    describeImage: input.describeImage,
+    reviewer: runReviewer(input),
+    callApprovals:
+      ownChat && policy.evalHold === null
+        ? createCallApprovals({
+            prisma: input.dependencies.prisma,
+            bus: input.dependencies.bus,
+            run,
+            externalTools: input.externalTools,
+            logger: input.logger,
+          })
+        : null,
   });
 }
 

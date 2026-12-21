@@ -1,6 +1,10 @@
 import { Inject, Injectable } from '@nestjs/common';
 
-import { attentionResolutionSchema } from '@exocortex/contracts';
+import {
+  attentionResolutionSchema,
+  type UntrustedOrigin,
+  untrustedOriginSchema,
+} from '@exocortex/contracts';
 import { type PrismaClient } from '@exocortex/database';
 import { resolveLocale } from '@exocortex/i18n';
 import { serverTranslator } from '@exocortex/i18n/catalog';
@@ -18,6 +22,63 @@ import {
   type ChatDecisionOutcome,
   chatDecisionOutcome,
 } from './chat-question-answer';
+
+type DecisionWords = (outcome: ChatDecisionOutcome | 'callExecute' | 'callSkip') => string;
+
+/** One settled item's answer, and what an approved call answered when it ran (issue #427). */
+interface PendingAnswer {
+  id: string;
+  answer: ChatCarryOn;
+  result: { content: string; untrustedOrigin: UntrustedOrigin | null } | null;
+}
+
+/** The raw resolution, for the call's answer the schema keeps out of every reader's view. */
+function callResultOf(
+  resolution: unknown,
+): { text: string; untrustedOrigin: UntrustedOrigin | null } | null {
+  if (resolution === null || typeof resolution !== 'object') return null;
+  const { callResult, callResultOrigin } = resolution as Record<string, unknown>;
+  if (typeof callResult !== 'string' || callResult.length === 0) return null;
+  const origin = untrustedOriginSchema.safeParse(callResultOrigin);
+  return { text: callResult, untrustedOrigin: origin.success ? origin.data : null };
+}
+
+/**
+ * A refused call the person decided on (issue #427): the decision in their
+ * words, the outcome in the system line, and the call's answer as a message
+ * of its own, as foreign as it was when the tool returned it.
+ */
+function callCarryOn(
+  row: { id: string; title: string; resolution: unknown },
+  tool: string,
+  facts: { optionId?: string; callOutcome?: AttentionResolutionOutcome; callCode?: string },
+  words: DecisionWords,
+): PendingAnswer {
+  const run = facts.optionId === 'execute';
+  const result = run ? callResultOf(row.resolution) : null;
+  return {
+    id: row.id,
+    answer: {
+      kind: 'call',
+      title: row.title,
+      tool,
+      decision: words(run ? 'callExecute' : 'callSkip'),
+      outcome: run ? (facts.callOutcome ?? 'running') : null,
+      code: facts.callCode ?? null,
+    },
+    result:
+      result === null
+        ? null
+        : {
+            content: `Antwort des freigegebenen Aufrufs ${tool}:\n${result.text}`,
+            untrustedOrigin: result.untrustedOrigin,
+          },
+  };
+}
+
+type AttentionResolutionOutcome = NonNullable<
+  ReturnType<typeof attentionResolutionSchema.parse>['callOutcome']
+>;
 
 /**
  * Carrying a chat on with the answer its run asked for (issue #275, ADR-103).
@@ -71,6 +132,7 @@ export class ChatQuestionAnswersService {
     if (pending.length === 0) return;
 
     const answers = pending.map((entry) => entry.answer);
+    const results = pending.flatMap((entry) => (entry.result === null ? [] : [entry.result]));
     let facts: { resumedRunId: string } | { resumeError: string };
     try {
       const posted = await this.conversations.postMessage({
@@ -78,7 +140,7 @@ export class ChatQuestionAnswersService {
         userId: run.createdById,
         correlationId: input.correlationId,
         request: { content: chatAnswerContent(answers) },
-        answer: { prelude: chatAnswerPrelude(answers) },
+        answer: { prelude: chatAnswerPrelude(answers), results },
       });
       facts = posted.run === null ? { resumeError: 'no_run' } : { resumedRunId: posted.run.id };
     } catch (error) {
@@ -96,17 +158,14 @@ export class ChatQuestionAnswersService {
    * in the order they were raised: a question's answer, or a proposal's
    * decision (issue #400).
    */
-  private async notYetPosted(
-    runId: string,
-    personId: string,
-  ): Promise<{ id: string; answer: ChatCarryOn }[]> {
+  private async notYetPosted(runId: string, personId: string): Promise<PendingAnswer[]> {
     const rows = await this.prisma.attentionItem.findMany({
       where: { aiRunId: runId, workItemId: null, blocking: true, status: 'RESOLVED' },
       select: { id: true, title: true, options: true, resolution: true, subject: true },
       orderBy: { createdAt: 'asc' },
     });
     const words = await this.decisionWords(personId);
-    const pending: { id: string; answer: ChatCarryOn }[] = [];
+    const pending: PendingAnswer[] = [];
     for (const row of rows) {
       const parsed = attentionResolutionSchema.safeParse(row.resolution);
       const facts = parsed.success ? parsed.data : {};
@@ -114,7 +173,11 @@ export class ChatQuestionAnswersService {
       const subject = parseSubject(row.subject);
       if (subject?.kind === 'changeset') {
         const decided = await this.decision(row.title, subject.changesetId, words);
-        if (decided !== null) pending.push({ id: row.id, answer: decided });
+        if (decided !== null) pending.push({ id: row.id, answer: decided, result: null });
+        continue;
+      }
+      if (subject?.kind === 'call') {
+        pending.push(callCarryOn(row, subject.tool, facts, words));
         continue;
       }
       const option = parseOptions(row.options).find((entry) => entry.id === facts.optionId);
@@ -126,6 +189,7 @@ export class ChatQuestionAnswersService {
           optionLabel: option?.label ?? null,
           note: facts.note ?? null,
         },
+        result: null,
       });
     }
     return pending;
@@ -141,7 +205,7 @@ export class ChatQuestionAnswersService {
   private async decision(
     title: string,
     changesetId: string,
-    words: (outcome: ChatDecisionOutcome) => string,
+    words: DecisionWords,
   ): Promise<ChatCarryOn | null> {
     const changeset = await this.prisma.changeset.findUnique({
       where: { id: changesetId },
@@ -172,7 +236,7 @@ export class ChatQuestionAnswersService {
   }
 
   /** The decision's words in the language of the person whose chat it is (ADR-062). */
-  private async decisionWords(userId: string): Promise<(outcome: ChatDecisionOutcome) => string> {
+  private async decisionWords(userId: string): Promise<DecisionWords> {
     const user = await this.prisma.user.findUnique({
       where: { id: userId },
       select: { locale: true },

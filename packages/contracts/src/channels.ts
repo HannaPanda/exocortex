@@ -405,8 +405,8 @@ export function channelApprovalButtonOptions(item: {
   status: string;
   kind: string;
   action: string | null;
-  /** What the item is bound to: pages, a changeset, or nothing. */
-  subjectKind: 'pages' | 'changeset' | null;
+  /** What the item is bound to: pages, a changeset, a refused call (issue #427), or nothing. */
+  subjectKind: 'pages' | 'changeset' | 'call' | null;
   workflow: boolean;
   options: readonly { id: string; label: string | null }[];
   noteMode: string;

@@ -134,6 +134,7 @@
     "waysTitle": "What you can do now:",
     "way": {
       "propose": "Submit as a suggestion: a human reviews the change and accepts it.",
+      "approve_call": "Submit this call for approval: the person sees the tool and values and decides. After clicking “Run”, exactly this call runs once, with exactly these values.",
       "new_conversation": "Start a new conversation: the lock is tied to this conversation’s history, and a new one starts without it.",
       "do_it_yourself": "Enter it manually: you make the change yourself."
     }

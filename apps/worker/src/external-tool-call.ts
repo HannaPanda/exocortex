@@ -63,6 +63,8 @@ export interface ExternalCallContext {
   chatRun?: boolean;
   /** This call's number in the run, which a mark it sets names. */
   callNumber?: number;
+  /** Whether the loop can freeze this call for an approval (issue #427). */
+  callPresentable?: ((toolName: string, argumentsJson: string) => boolean) | undefined;
   noteUntrustedContent: (origin: UntrustedOrigin, source?: ForeignMarkSource) => void;
   timeoutMs: number;
   /** The loop's cap; the answer is cut to it before it is fenced. */
@@ -214,7 +216,14 @@ export async function runExternalToolCall(
         toolName: binding.functionName,
         untrustedOrigins: context.untrustedOrigins,
         foreignMarks: context.foreignMarks ?? [],
-        context: { chatRun: context.chatRun ?? false, allowedDomains: context.allowedDomains },
+        context: {
+          chatRun: context.chatRun ?? false,
+          allowedDomains: context.allowedDomains,
+          callPresentable: context.callPresentable,
+        },
+        ...(context.callNumber === undefined
+          ? {}
+          : { call: { number: context.callNumber, argumentsJson: context.argumentsJson } }),
       });
       return { ...refusal(explained.text, decision.code), refusal: explained.refusal };
     }

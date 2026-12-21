@@ -1074,6 +1074,13 @@ same `exo_*` tool catalogue the external MCP server serves
   because the run decides for itself that it has to ask or has steps. The
   checklist's description asks for the call in the same turn as the next
   piece of work, so ticking costs no iteration of `ai.maxToolIterations`.
+- **A refused call, laid before the person** (issue #427, ADR-141). In a
+  person's own chat, a write the foreign-text lock refused that no proposal
+  carries is frozen by the loop (`apps/worker/src/call-approvals.ts`), and
+  its refusal names `approve_call` with the call's number.
+  `exo_chat_call_approval` lays it before the person; their "Ausführen" runs
+  it once in `processors/approved-call.ts`, through a fresh loop built by
+  `heldRunnerInput` and every check but the foreign-text lock.
 - **A run never answers itself twice** (issue #118, ADR-059).
   `ToolCallLedger` in `apps/worker/src/tool-ledger.ts` hashes each finished
   tool result against what that same call (same tool, same arguments, key

@@ -108,6 +108,9 @@ export async function subjectChanged(
   workspaceId: string,
   subject: AttentionSubject,
 ): Promise<boolean> {
+  // A refused call is bound by its hash, which nothing rewrites, and by its
+  // day, which `CallApprovalsService.staleReason` asks before this (issue #427).
+  if (subject.kind === 'call') return false;
   if (subject.kind === 'changeset') {
     const changeset = await client.changeset.findUnique({
       where: { id: subject.changesetId },
@@ -242,4 +245,59 @@ export async function subjectChangesetsFor(
     });
   }
   return result;
+}
+
+/** Why an approval can no longer be given (issues #140 and #427). */
+export type StaleReason = 'subject_changed' | 'expired' | 'conversation_deleted';
+
+/** Whether an approval of a call can still be given: within its day, its chat still there. */
+export function callApprovalStale(
+  subject: AttentionSubject | null,
+  run: { conversationId: string | null } | null,
+  now: Date = new Date(),
+): Extract<StaleReason, 'expired' | 'conversation_deleted'> | null {
+  if (subject?.kind !== 'call') return null;
+  if (run?.conversationId == null) return 'conversation_deleted';
+  return Date.parse(subject.expiresAt) <= now.getTime() ? 'expired' : null;
+}
+
+/**
+ * Why answering an item now would approve nothing, or null (issue #140): a
+ * page it is bound to moved, the person saw a state that no longer exists;
+ * an approval of a refused call ran out of its day or lost its chat (issue
+ * #427). The item is then settled as obsolete rather than refused, so the
+ * asker hears about it and can ask again.
+ *
+ * An approval of a changeset is that changeset's decision (issue #398):
+ * answering it without applying or rejecting would settle the question and
+ * leave the proposal lying open, so that is refused. Deciding the last
+ * change settles it.
+ */
+export async function staleSubject(
+  prisma: PrismaClient,
+  row: {
+    workspaceId: string;
+    subject: Prisma.JsonValue | null;
+    aiRun: { conversationId: string | null } | null;
+  },
+): Promise<StaleReason | null> {
+  const subject = parseSubject(row.subject);
+  if (subject === null) return null;
+  const call = callApprovalStale(subject, row.aiRun);
+  if (call !== null) return call;
+  if (await subjectChanged(prisma, row.workspaceId, subject)) return 'subject_changed';
+  if (subject.kind === 'changeset') {
+    const changeset = await prisma.changeset.findUnique({
+      where: { id: subject.changesetId },
+      select: { closedAt: true },
+    });
+    if (changeset !== null && changeset.closedAt === null) {
+      throw new AppError(
+        'attention_changeset_undecided',
+        'Decide the changeset (apply or reject); that settles this item',
+        { changesetId: subject.changesetId },
+      );
+    }
+  }
+  return null;
 }

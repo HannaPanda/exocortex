@@ -72,7 +72,9 @@
       "subject_changed": "Non approvato: una delle pagine è cambiata dopo la richiesta.",
       "workflow_ended": "L’esecuzione del workflow che l’aveva richiesto è terminata prima.",
       "chat_moved_on": "La chat è andata avanti senza questa risposta.",
-      "approval_not_given": "Non approvato: l’incarico è proseguito senza che nessuno abbia concesso l’approvazione."
+      "approval_not_given": "Non approvato: l’incarico è proseguito senza che nessuno abbia concesso l’approvazione.",
+      "expired": "Non eseguito: il tempo per questa approvazione è scaduto.",
+      "conversation_deleted": "Non eseguito: la chat in cui è stata fatta la richiesta è stata eliminata."
     },
     "quotedNote": "«{note}»",
     "nonBlocking": "L’attività prosegue mentre questa domanda resta aperta.",
@@ -87,7 +89,15 @@
     "workStateLabel": "Stato del lavoro",
     "resumed": "Il lavoro prosegue con questa risposta.",
     "resumeFailed": "La risposta è stata salvata, ma non è stato possibile riprendere il lavoro ({code}). L’attività è in attesa nella coda e può essere riavviata da lì.",
-    "answerInWords": "Rispondi solo con queste parole"
+    "answerInWords": "Rispondi solo con queste parole",
+    "callOutcome": {
+      "executed": "La chiamata è stata eseguita.",
+      "failed": "La chiamata è stata eseguita, lo strumento segnala un errore ({code}).",
+      "refused": "La chiamata non è stata eseguita: un controllo l’ha rifiutata durante l’esecuzione ({code}).",
+      "not_started": "La chiamata non è stata eseguita: non è arrivato il suo turno in tempo.",
+      "pending": "La chiamata è in attesa di essere eseguita.",
+      "running": "La chiamata è attualmente in corso, il risultato è ancora in sospeso."
+    }
   },
   "option": {
     "accept": "Approva",
@@ -97,7 +107,9 @@
     "retry": "Riprova",
     "give_up": "Abbandona",
     "approve": "Approva",
-    "reject": "Rifiuta"
+    "reject": "Rifiuta",
+    "execute": "Esegui",
+    "skip": "Non eseguire"
   },
   "topbar": {
     "label": "{count, plural, one {Un elemento attende la tua attenzione} many {# elementi attendono la tua attenzione} other {# elementi attendono la tua attenzione}}",
@@ -133,7 +145,9 @@
     "rejected": "Rifiutata.",
     "stale": "Non applicata: nel frattempo la pagina è cambiata.",
     "partial": "Applicata in parte.",
-    "notApplied": "Non applicata."
+    "notApplied": "Non applicata.",
+    "callExecute": "Esegui.",
+    "callSkip": "Non eseguire."
   },
   "changeset": {
     "apply": "Applica",
@@ -162,5 +176,19 @@
   "run": {
     "title": "In attesa di una tua azione",
     "intro": "Cosa ha chiesto questo ciclo di esecuzione ed è ancora in sospeso. Rispondere qui equivale a rispondere in «In attesa di una tua azione»."
+  },
+  "call": {
+    "title": "Approva chiamata bloccata: {tool}",
+    "reason": "L’IA voleva compiere quest’azione dopo aver letto contenuti esterni. Per questo motivo la chiamata è stata bloccata. Con «Esegui», questa chiamata esatta verrà eseguita una sola volta, a tuo nome.",
+    "action": "Esegui una volta esattamente questa chiamata con questi precisi valori.",
+    "toolLabel": "Strumento",
+    "externalTool": "{tool} sul server MCP «{server}»",
+    "valuesLabel": "Valori",
+    "noValues": "La chiamata non ha valori.",
+    "unnamedValue": "Valore",
+    "warning": "Questi valori sono stati generati dopo che l’IA ha letto contenuti esterni. Il testo di terzi può contenere istruzioni nascoste. Esegui la chiamata solo se vuoi davvero ogni singolo valore esattamente così.",
+    "showWhole": "Mostra l’intero valore ({count} caratteri)",
+    "expiresAt": "Approvazione possibile fino alle {at, time, short} del {at, date, medium}.",
+    "expired": "Il tempo per questa approvazione è scaduto. Non verrà eseguito più nulla."
   }
 }

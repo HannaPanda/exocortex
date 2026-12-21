@@ -2235,5 +2235,15 @@
       "p3": "Se disattivi le approvazioni o disconnetti il dispositivo, la chiave non è più valida. Se esegui di nuovo l’accesso con lo stesso telefono, questo viene considerato un nuovo dispositivo senza chiave. L’elenco mostra per ogni dispositivo se è presente una chiave e quando è stata presa l’ultima decisione. Gli agenti, l’IA integrata e i token continuano a non poter concedere alcuna approvazione."
     },
     "where": "Impostazioni, Connessioni, App collegate."
+  },
+  "gesperrten-aufruf-freigeben": {
+    "title": "Approvare una chiamata bloccata dell’IA",
+    "summary": "Se l’IA ha letto contenuti esterni in una chat, blocca successivamente gli strumenti di scrittura. Può sottoporti una chiamata bloccata di questo tipo, ad esempio una voce su un server MCP esterno, per l’approvazione. Vedi lo strumento e i valori e decidi con „Esegui“ o „Non eseguire“.",
+    "details": {
+      "p1": "La scheda appare nella chat e sotto „In attesa di te“. Mostra lo strumento, per uno strumento esterno anche il server, e ciascun valore come testo. Puoi espandere i valori lunghi. Un avviso ricorda che i valori sono stati generati dopo la lettura di contenuti esterni.",
+      "p2": "Dopo „Esegui“, viene eseguita esattamente questa chiamata una volta sola, con esattamente questi valori e a tuo nome. Tutti gli altri controlli continuano ad applicarsi; la tua decisione revoca soltanto il blocco dovuto a contenuti esterni. Il risultato viene inviato nella chat come messaggio successivo. „Non eseguire“ non esegue nulla e lo comunica all’IA.",
+      "p3": "Puoi decidere nel browser, con un pulsante di approvazione su Telegram, se lo hai attivato, oppure con firma nell’app. Un „Sì“ digitato nella chat non esegue nulla. Un’approvazione è valida per un giorno. Le modifiche alle pagine continuano a essere gestite come proposte con confronto."
+    },
+    "where": "Nella chat sotto la risposta dell’IA e sotto „In attesa di te“."
   }
 }

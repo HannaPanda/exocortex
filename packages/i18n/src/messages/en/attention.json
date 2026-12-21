@@ -72,7 +72,9 @@
       "subject_changed": "Not approved: one of the pages had changed since the request.",
       "workflow_ended": "The workflow run that asked ended earlier.",
       "chat_moved_on": "The chat moved on without this answer.",
-      "approval_not_given": "Not approved: the work item continued without anyone granting approval."
+      "approval_not_given": "Not approved: the work item continued without anyone granting approval.",
+      "expired": "Not executed: the time for this approval has expired.",
+      "conversation_deleted": "Not executed: the chat asking for this was deleted."
     },
     "quotedNote": "“{note}”",
     "nonBlocking": "Work continues while this question is open.",
@@ -87,7 +89,15 @@
     "workStateLabel": "Status of work",
     "resumed": "Work continues with this reply.",
     "resumeFailed": "The reply was saved, but work could not be resumed ({code}). The work item is waiting in the queue and can be restarted there.",
-    "answerInWords": "Answer only with these words"
+    "answerInWords": "Answer only with these words",
+    "callOutcome": {
+      "executed": "The call was executed.",
+      "failed": "The call was executed, but the tool reported an error ({code}).",
+      "refused": "The call was not executed: a check rejected it during execution ({code}).",
+      "not_started": "The call was not executed: it did not get its turn in time.",
+      "pending": "The call is waiting to be executed.",
+      "running": "The call is currently running, the result is still pending."
+    }
   },
   "option": {
     "accept": "Accept",
@@ -97,7 +107,9 @@
     "retry": "Try again",
     "give_up": "Give up",
     "approve": "Approve",
-    "reject": "Reject"
+    "reject": "Reject",
+    "execute": "Execute",
+    "skip": "Do not execute"
   },
   "topbar": {
     "label": "{count, plural, one {One item waiting for you} other {# items waiting for you}}",
@@ -133,7 +145,9 @@
     "rejected": "Rejected.",
     "stale": "Not applied: the page had changed in the meantime.",
     "partial": "Partially applied.",
-    "notApplied": "Not applied."
+    "notApplied": "Not applied.",
+    "callExecute": "Execute.",
+    "callSkip": "Do not execute."
   },
   "changeset": {
     "apply": "Apply",
@@ -162,5 +176,19 @@
   "run": {
     "title": "Waiting for you",
     "intro": "What this run has asked and is still pending. Answering here is the same as in “Waiting for you”."
+  },
+  "call": {
+    "title": "Approve blocked call: {tool}",
+    "reason": "The AI wanted to do this after reading external content. That is why the call was blocked. After clicking “Execute”, exactly this call will run once, on your behalf.",
+    "action": "Run exactly this call once with exactly these values.",
+    "toolLabel": "Tool",
+    "externalTool": "{tool} on MCP server “{server}”",
+    "valuesLabel": "Values",
+    "noValues": "The call has no values.",
+    "unnamedValue": "Value",
+    "warning": "These values were generated after the AI read external content. External text can contain hidden instructions. Only execute the call if you want every single value exactly as shown.",
+    "showWhole": "Show entire value ({count} characters)",
+    "expiresAt": "Approval possible until {at, date, medium}, {at, time, short}.",
+    "expired": "The time for this approval has expired. Nothing will be executed anymore."
   }
 }

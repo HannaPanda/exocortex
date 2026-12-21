@@ -30,6 +30,7 @@ import { WorkItemsService } from '../work-items/work-items.service';
 import { AttentionService } from './attention.service';
 import { AttentionCarryOnService } from './attention-carry-on.service';
 import { supersedeChatQuestions } from './attention-sync';
+import { type CallApprovalsService } from './call-approvals.service';
 import { ChatQuestionAnswersService } from './chat-question-answers.service';
 
 /**
@@ -136,6 +137,7 @@ beforeAll(async () => {
       new WorkItemResumeService(prisma, workItems, conversations),
       new ChatQuestionAnswersService(prisma, conversations),
     ),
+    {} as CallApprovalsService,
   );
 
   const suffix = Date.now().toString(36);

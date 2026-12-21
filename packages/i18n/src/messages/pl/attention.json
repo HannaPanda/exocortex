@@ -72,7 +72,9 @@
       "subject_changed": "Nie zatwierdzono: jedna ze stron zmieniła się od czasu pytania.",
       "workflow_ended": "Uruchomienie przepływu pracy, które zadało to pytanie, zakończyło się wcześniej.",
       "chat_moved_on": "Rozmowa na czacie była kontynuowana bez tej odpowiedzi.",
-      "approval_not_given": "Brak zatwierdzenia: zadanie było kontynuowane bez czyjegokolwiek zatwierdzenia."
+      "approval_not_given": "Brak zatwierdzenia: zadanie było kontynuowane bez czyjegokolwiek zatwierdzenia.",
+      "expired": "Nie wykonano: minął czas na to zatwierdzenie.",
+      "conversation_deleted": "Nie wykonano: czat, w którym zadano pytanie, został usunięty."
     },
     "quotedNote": "„{note}”",
     "nonBlocking": "Zadanie jest kontynuowane, gdy to pytanie pozostaje otwarte.",
@@ -87,7 +89,15 @@
     "workStateLabel": "Stan prac",
     "resumed": "Prace są kontynuowane z tą odpowiedzią.",
     "resumeFailed": "Odpowiedź została zapisana, ale nie udało się wznowić prac ({code}). Zadanie czeka w kolejce i można je tam uruchomić ponownie.",
-    "answerInWords": "Odpowiedz tylko tymi słowami"
+    "answerInWords": "Odpowiedz tylko tymi słowami",
+    "callOutcome": {
+      "executed": "Wywołanie zostało wykonane.",
+      "failed": "Wywołanie zostało wykonane, narzędzie zgłasza błąd ({code}).",
+      "refused": "Wywołanie nie zostało wykonane: weryfikacja odrzuciła je podczas wykonywania ({code}).",
+      "not_started": "Wywołanie nie zostało wykonane: nie doczekało się swojej kolejki na czas.",
+      "pending": "Wywołanie czeka na wykonanie.",
+      "running": "Wywołanie trwa, wynik nie jest jeszcze znany."
+    }
   },
   "option": {
     "accept": "Zaakceptuj",
@@ -97,7 +107,9 @@
     "retry": "Spróbuj ponownie",
     "give_up": "Zrezygnuj",
     "approve": "Zatwierdź",
-    "reject": "Odrzuć"
+    "reject": "Odrzuć",
+    "execute": "Wykonaj",
+    "skip": "Nie wykonuj"
   },
   "topbar": {
     "label": "{count, plural, one {Jeden wpis czeka na ciebie} few {# wpisy czekają na ciebie} many {# wpisów czeka na ciebie} other {# wpisu czeka na ciebie}}",
@@ -133,7 +145,9 @@
     "rejected": "Odrzucono.",
     "stale": "Nie zastosowano: strona zmieniła się w międzyczasie.",
     "partial": "Częściowo zastosowano.",
-    "notApplied": "Nie zastosowano."
+    "notApplied": "Nie zastosowano.",
+    "callExecute": "Wykonaj.",
+    "callSkip": "Nie wykonuj."
   },
   "changeset": {
     "apply": "Zastosuj",
@@ -162,5 +176,19 @@
   "run": {
     "title": "Czeka na ciebie",
     "intro": "Pytania zadane przez ten przebieg, które nadal pozostają otwarte. Odpowiedź w tym miejscu zadziała tak samo, jak w sekcji „Czeka na ciebie”."
+  },
+  "call": {
+    "title": "Zatwierdź zablokowane wywołanie: {tool}",
+    "reason": "Sztuczna inteligencja chciała to zrobić po przeczytaniu zewnętrznych treści. Z tego powodu wywołanie zostało zablokowane. Po kliknięciu „Wykonaj” dokładnie to wywołanie zostanie uruchomione jeden raz w twoim imieniu.",
+    "action": "Wykonaj dokładnie to wywołanie z dokładnie tymi wartościami jeden raz.",
+    "toolLabel": "Narzędzie",
+    "externalTool": "{tool} na serwerze MCP „{server}”",
+    "valuesLabel": "Wartości",
+    "noValues": "Wywołanie nie ma żadnych wartości.",
+    "unnamedValue": "Wartość",
+    "warning": "Te wartości powstały po przeczytaniu przez sztuczną inteligencję zewnętrznych treści. Zewnętrzny tekst może zawierać ukryte polecenia. Uruchom to wywołanie tylko wtedy, gdy każda wartość w pełni ci odpowiada.",
+    "showWhole": "Pokaż całą wartość ({count} znaków)",
+    "expiresAt": "Zatwierdzenie możliwe do {at, date, medium}, {at, time, short}.",
+    "expired": "Czas na to zatwierdzenie minął. Nic więcej nie zostanie wykonane."
   }
 }

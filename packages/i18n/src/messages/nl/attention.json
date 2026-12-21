@@ -72,7 +72,9 @@
       "subject_changed": "Niet goedgekeurd: een van de pagina’s was veranderd sinds de vraag.",
       "workflow_ended": "De workflow-uitvoering die de vraag stelde, is al beëindigd.",
       "chat_moved_on": "In de chat is al verdergegaan zonder dit antwoord.",
-      "approval_not_given": "Niet goedgekeurd: de opdracht ging verder zonder dat iemand goedkeuring heeft gegeven."
+      "approval_not_given": "Niet goedgekeurd: de opdracht ging verder zonder dat iemand goedkeuring heeft gegeven.",
+      "expired": "Niet uitgevoerd: de tijd voor deze goedkeuring is verlopen.",
+      "conversation_deleted": "Niet uitgevoerd: de chat waarin dit gevraagd werd, is verwijderd."
     },
     "quotedNote": "„{note}”",
     "nonBlocking": "De opdracht loopt door zolang deze vraag openstaat.",
@@ -87,7 +89,15 @@
     "workStateLabel": "Status van het werk",
     "resumed": "Het werk gaat door met dit antwoord.",
     "resumeFailed": "Het antwoord is opgeslagen, maar het werk kon niet worden voortgezet ({code}). De opdracht staat in de wachtrij en kan daar opnieuw worden gestart.",
-    "answerInWords": "Alleen met deze woorden antwoorden"
+    "answerInWords": "Alleen met deze woorden antwoorden",
+    "callOutcome": {
+      "executed": "De aanroep is uitgevoerd.",
+      "failed": "De aanroep is uitgevoerd, de tool meldt een fout ({code}).",
+      "refused": "De aanroep is niet uitgevoerd: een controle heeft deze bij het uitvoeren geweigerd ({code}).",
+      "not_started": "De aanroep is niet uitgevoerd: deze kwam niet op tijd aan de beurt.",
+      "pending": "De aanroep wacht op uitvoering.",
+      "running": "De aanroep wordt nu uitgevoerd, het resultaat ontbreekt nog."
+    }
   },
   "option": {
     "accept": "Goedkeuren",
@@ -97,7 +107,9 @@
     "retry": "Opnieuw proberen",
     "give_up": "Opgeven",
     "approve": "Goedkeuren",
-    "reject": "Afwijzen"
+    "reject": "Afwijzen",
+    "execute": "Uitvoeren",
+    "skip": "Niet uitvoeren"
   },
   "topbar": {
     "label": "{count, plural, one {Eén item wacht op je} other {# items wachten op je}}",
@@ -133,7 +145,9 @@
     "rejected": "Afgewezen.",
     "stale": "Niet toegepast: de pagina was intussen gewijzigd.",
     "partial": "Gedeeltelijk toegepast.",
-    "notApplied": "Niet toegepast."
+    "notApplied": "Niet toegepast.",
+    "callExecute": "Uitvoeren.",
+    "callSkip": "Niet uitvoeren."
   },
   "changeset": {
     "apply": "Toepassen",
@@ -162,5 +176,19 @@
   "run": {
     "title": "Wacht op jou",
     "intro": "Wat deze run heeft gevraagd en nog openstaat. Een antwoord hier is hetzelfde als onder „Wacht op jou”."
+  },
+  "call": {
+    "title": "Geblokkeerde aanroep goedkeuren: {tool}",
+    "reason": "De AI wilde dit doen na het lezen van externe inhoud. Daarom is de aanroep geblokkeerd. Na „Uitvoeren” wordt precies deze aanroep eenmalig uitgevoerd, namens jou.",
+    "action": "Precies deze aanroep met precies deze waarden eenmalig uitvoeren.",
+    "toolLabel": "Tool",
+    "externalTool": "{tool} op de MCP-server „{server}”",
+    "valuesLabel": "Waarden",
+    "noValues": "De aanroep heeft geen waarden.",
+    "unnamedValue": "Waarde",
+    "warning": "Deze waarden zijn ontstaan nadat de AI externe inhoud heeft gelezen. Externe tekst kan verborgen instructies bevatten. Voer de aanroep alleen uit als je elke waarde precies zo wilt.",
+    "showWhole": "Volledige waarde tonen ({count} tekens)",
+    "expiresAt": "Goedkeuring mogelijk tot {at, date, medium}, {at, time, short}.",
+    "expired": "De tijd voor deze goedkeuring is verstreken. Er wordt niets meer uitgevoerd."
   }
 }

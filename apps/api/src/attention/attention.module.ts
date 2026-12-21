@@ -7,6 +7,7 @@ import { WorkItemsModule } from '../work-items/work-items.module';
 import { AttentionController } from './attention.controller';
 import { AttentionService } from './attention.service';
 import { AttentionCarryOnService } from './attention-carry-on.service';
+import { CallApprovalsService } from './call-approvals.service';
 import { ChatQuestionAnswersService } from './chat-question-answers.service';
 
 /**
@@ -19,7 +20,12 @@ import { ChatQuestionAnswersService } from './chat-question-answers.service';
 @Module({
   imports: [AiModule, RealtimeModule, WorkItemsModule],
   controllers: [AttentionController],
-  providers: [AttentionService, AttentionCarryOnService, ChatQuestionAnswersService],
+  providers: [
+    AttentionService,
+    AttentionCarryOnService,
+    CallApprovalsService,
+    ChatQuestionAnswersService,
+  ],
   // The workflow wake listens for answers to the approvals workflows ask (issue #163);
   // a changeset decided from its card carries its run on the same way (issue #398).
   exports: [AttentionService, AttentionCarryOnService],

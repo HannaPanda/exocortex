@@ -134,6 +134,7 @@
     "waysTitle": "Cosa è possibile fare ora:",
     "way": {
       "propose": "Inviare come proposta: una persona esamina la modifica e la applica.",
+      "approve_call": "Sottoporre questa chiamata ad approvazione: la persona vede lo strumento e i valori e decide. Dopo „Esegui“, questa chiamata specifica viene eseguita una volta, esattamente con questi valori.",
       "new_conversation": "Iniziare una nuova conversazione: il blocco dipende dalla cronologia di questa conversazione, e una nuova inizierà senza di essa.",
       "do_it_yourself": "Inserire manualmente: la modifica viene effettuata direttamente dalla persona."
     }

@@ -1610,6 +1610,22 @@ describes each of them.
   agent and a run stay refused. Revoking the device ends the key.
   `apps.debugAttestationAllowed` (`SETTING_BROWSER_ONLY`) admits only the
   debug build's software key.
+- ADR-141: a refused call is laid before the person and run once, as
+  frozen. When the foreign-text lock refuses a write in a person's own chat
+  that no proposal carries (an external tool, a row, a comment), the loop
+  freezes tool and canonical arguments under the call's number, and the
+  refusal names `approve_call` (`mutationWaysOut`, nowhere else).
+  `exo_chat_call_approval` (`ai`, `core`, class `proposal`, no route) names
+  only that number and raises an approval addressed to the person chatting,
+  its subject `call` with the SHA-256 of tool and arguments, a day's
+  lifetime and an external tool's fingerprint; at most three open per run,
+  one per hash. Only a person answers it (browser, Telegram button, signed
+  app); typing releases it. "Ausführen" writes `callOutcome: pending` in the
+  settling statement, the API waits on the `approved-call` queue, the worker
+  claims it once, checks the hash and the external approval, and runs it
+  through a fresh loop (`heldRunnerInput`) as the person under every check
+  but the foreign-text lock. The outcome and the fenced answer carry the
+  chat on; `expire-call-approvals` settles the late and the orphaned.
   Full list: `docs/adr/`.
 
 ## How to extend the system

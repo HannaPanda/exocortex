@@ -184,3 +184,14 @@ refusal carries:
 
 The system prompt's paragraph on foreign text gained one sentence: pass on
 only the source and the ways out the refusal names, and promise no other.
+
+## Addendum 2026-12-21: a refused call can be laid before the person (issue #427)
+
+`approve_call` is the fourth way out, decided in `mutationWaysOut` and named
+nowhere else: in a person's own chat, for a writing tool no proposal can
+carry, the loop freezes the refused call (tool and canonical arguments) and
+the run may lay it before the person with `exo_chat_call_approval` and the
+call's number. The person's "Ausführen" runs exactly that call once, through
+a fresh loop that asks every other check again; the foreign-text lock is
+the only one the decision replaces. A confirmation typed into the chat is
+still nothing. ADR-141 has the decision.

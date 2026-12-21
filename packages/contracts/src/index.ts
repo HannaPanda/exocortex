@@ -26,6 +26,7 @@ export * from './auth';
 export * from './automation-schedule';
 export * from './automations';
 export * from './calendar';
+export * from './call-approvals';
 export * from './changesets';
 export * from './channels';
 export * from './clips';

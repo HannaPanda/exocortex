@@ -7,6 +7,7 @@ import { type AttentionItem } from '@exocortex/contracts';
 
 import { documentHref } from '@/lib/document-href';
 
+import { AttentionCallDetails } from './attention-call';
 import { ChangesetProgress } from './attention-changeset';
 
 /**
@@ -36,6 +37,8 @@ export function AttentionCheckpoint({ item }: { item: AttentionItem }) {
           <p className="whitespace-pre-wrap">{item.action}</p>
         </div>
       )}
+
+      {item.call === null ? null : <AttentionCallDetails call={item.call} open={open} />}
 
       {item.changeset === null ? null : (
         <div className="flex flex-col gap-1" data-testid="attention-changeset">

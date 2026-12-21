@@ -5,6 +5,7 @@ import {
   type AiMutationPolicy,
   type AiRunAutonomyReview,
   type AiWriteMode,
+  CALL_APPROVAL_TOOL_NAME,
   fenceUntrustedContent,
   FOREIGN_ORIGINS_HEADER,
   type ForeignMark,
@@ -30,6 +31,7 @@ import {
 } from '@exocortex/mcp-tools';
 
 import { type AutonomyReviewer } from './autonomy-review';
+import { type CallApprovals } from './call-approvals';
 import { type ExternalToolSource } from './external-mcp-tools';
 import { type ClosedExternalServer, openExternalTools } from './external-offer';
 import { EXTERNAL_DOMAIN, runExternalToolCall } from './external-tool-call';
@@ -336,6 +338,12 @@ export interface CreateToolRunnerInput {
    * #428): only there is a new conversation a way out of a refusal.
    */
   chatRun?: boolean;
+  /**
+   * Where a call the foreign-text lock refused is frozen, and laid before the
+   * person on `exo_chat_call_approval` (issue #427); null or absent for a run
+   * that may lay none before anybody: a work item's, an eval replay's.
+   */
+  callApprovals?: CallApprovals | null;
 }
 
 /**
@@ -368,6 +376,7 @@ export type ToolRunnerFactoryInput = Pick<
   | 'describeImage'
   | 'reviewer'
   | 'chatRun'
+  | 'callApprovals'
 >;
 
 export type ToolRunnerFactory = (input: ToolRunnerFactoryInput) => ToolRunner;
@@ -527,6 +536,7 @@ function executeExternalCall(context: {
     foreignMarks: context.foreignMarks,
     chatRun: input.chatRun ?? false,
     callNumber: call.number,
+    callPresentable: input.callApprovals?.presentable,
     noteUntrustedContent: context.noteUntrustedContent,
     timeoutMs: input.toolCallTimeoutMs,
     truncate,
@@ -610,6 +620,50 @@ function fencedOutcome(input: {
   return { ...shared, untrustedOrigin: input.origin };
 }
 
+/** The model's arguments, or the answer it reads when they are not JSON. */
+function parseCallArguments(
+  argumentsJson: string,
+): { args: unknown } | { invalid: ToolCallOutcome } {
+  try {
+    return { args: JSON.parse(argumentsJson) as unknown };
+  } catch (error) {
+    return {
+      invalid: {
+        text: `Die Argumente waren kein gültiges JSON: ${
+          error instanceof Error ? error.message : String(error)
+        }`,
+        isError: true,
+        refused: false,
+      },
+    };
+  }
+}
+
+/**
+ * `exo_chat_call_approval`: lays a call this run froze before the person
+ * (issue #427). Only the number travels; the tool and the values are the ones
+ * the loop kept when it refused them.
+ */
+async function presentFrozenCall(
+  input: CreateToolRunnerInput,
+  args: unknown,
+  correlationId: string,
+): Promise<ToolCallOutcome> {
+  const call =
+    typeof args === 'object' && args !== null && 'call' in args && typeof args.call === 'number'
+      ? args.call
+      : null;
+  if (input.callApprovals == null || call === null) {
+    return {
+      text: 'Dieser Lauf kann keinen Aufruf zur Freigabe vorlegen.',
+      isError: true,
+      refused: false,
+      failureCode: 'call_not_presentable',
+    };
+  }
+  return input.callApprovals.present(call, correlationId);
+}
+
 export function createToolRunner(input: CreateToolRunnerInput): ToolRunner {
   const offer = createToolOffer(input);
 
@@ -617,7 +671,7 @@ export function createToolRunner(input: CreateToolRunnerInput): ToolRunner {
   let client: ExocortexApiClient | null = null;
   const untrustedOrigins: UntrustedOrigin[] = [];
   const foreignMarks: ForeignMark[] = [];
-  const gate = createToolGate(input);
+  const gate = createToolGate({ ...input, callPresentable: input.callApprovals?.presentable });
   const ledger = new ToolCallLedger();
   // Calls started, so each one has its number in the run before it runs
   // (issue #428); the ledger only counts a call once it has an answer.
@@ -716,23 +770,15 @@ export function createToolRunner(input: CreateToolRunnerInput): ToolRunner {
       foreignMarks,
       correlationId,
       client: ensureClient,
+      callNumber,
     });
     if ('refused' in pass) return pass;
 
-    let args: unknown;
-    try {
-      args = JSON.parse(argumentsJson) as unknown;
-    } catch (error) {
-      return {
-        text: `Die Argumente waren kein gültiges JSON: ${
-          error instanceof Error ? error.message : String(error)
-        }`,
-        isError: true,
-        refused: false,
-      };
-    }
-
-    args = withinFetchBudget(pass, args);
+    const parsed = parseCallArguments(argumentsJson);
+    if ('invalid' in parsed) return parsed.invalid;
+    const args = withinFetchBudget(pass, parsed.args);
+    // The loop's own: the number names a call it froze, never values (issue #427).
+    if (tool.name === CALL_APPROVAL_TOOL_NAME) return presentFrozenCall(input, args, correlationId);
 
     // A tool error is never a thrown exception out of `run` -- the loop must
     // be able to hand the failure back to the model as a `tool` message
@@ -827,11 +873,16 @@ export function createToolRunner(input: CreateToolRunnerInput): ToolRunner {
       return withSpan(
         `ai.tool ${name}`,
         async (span) => {
+          const outcome = await executeToolCall(name, argumentsJson, correlationId, callNumber);
+          // Frozen as it was refused, for an approval (issue #427).
+          if (outcome.refusal?.args.ways.includes('approve_call') === true) {
+            input.callApprovals?.freeze(callNumber, name, argumentsJson);
+          }
           const result = bookCall(
             ledger,
             input.logger,
             { name, argumentsJson, mutating: isMutating(offer, name) },
-            await executeToolCall(name, argumentsJson, correlationId, callNumber),
+            outcome,
           );
           span.setAttributes({
             'ai.tool.refused': result.refused,

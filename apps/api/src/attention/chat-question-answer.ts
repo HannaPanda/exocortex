@@ -1,3 +1,5 @@
+import { type CallApprovalOutcome } from '@exocortex/contracts';
+
 /**
  * How the answer to a chat's question goes back into that chat (issue #275,
  * ADR-103), and the decision on a chat's proposal with it (issue #400).
@@ -36,7 +38,43 @@ export interface ChatProposalDecision {
   notes: readonly string[];
 }
 
-export type ChatCarryOn = ChatQuestionAnswer | ChatProposalDecision;
+/**
+ * The decision on a refused call laid before the person (issue #427): run or
+ * not, and what became of it. Its answer, when it ran, travels as its own
+ * system message with its origin (`ChatAnswerPrelude.results`).
+ */
+export interface ChatCallDecision {
+  kind: 'call';
+  title: string;
+  tool: string;
+  /** The decision in the person's words, e.g. "Ausführen." */
+  decision: string;
+  /** Null when the person chose not to run it. */
+  outcome: CallApprovalOutcome | null;
+  code: string | null;
+}
+
+export type ChatCarryOn = ChatQuestionAnswer | ChatProposalDecision | ChatCallDecision;
+
+/** What became of a call, as the system line says it. German like every line the chat writes. */
+function callWords(decision: ChatCallDecision): string {
+  const code = decision.code === null ? '' : ` (Code ${decision.code})`;
+  switch (decision.outcome) {
+    case null:
+      return 'nicht ausgeführt, die Person hat ihn abgelehnt';
+    case 'executed':
+      return 'ausgeführt';
+    case 'failed':
+      return `ausgeführt, das Werkzeug meldet einen Fehler${code}`;
+    case 'refused':
+      return `nicht ausgeführt, eine Prüfung hat ihn beim Ausführen abgelehnt${code}`;
+    case 'not_started':
+      return 'nicht ausgeführt, er kam nicht rechtzeitig an die Reihe';
+    case 'pending':
+    case 'running':
+      return 'freigegeben, das Ergebnis steht noch aus';
+  }
+}
 
 /** Which message key words a decision: the counts decide, nothing else. */
 export type ChatDecisionOutcome = 'applied' | 'rejected' | 'stale' | 'partial' | 'notApplied';
@@ -88,6 +126,9 @@ export function chatAnswerPrelude(answers: readonly ChatCarryOn[]): string {
         : `Entscheidungen über die Vorschläge ${named}`,
     );
   }
+  for (const call of answers.filter((answer) => answer.kind === 'call')) {
+    parts.push(`Freigabe des gesperrten Aufrufs ${call.tool}: ${callWords(call)}`);
+  }
   return `↳ ${parts.join(' und ')}`;
 }
 
@@ -95,7 +136,9 @@ function answerText(answer: ChatCarryOn): string {
   const parts =
     answer.kind === 'question'
       ? [answer.optionLabel, answer.note]
-      : [answer.decision, ...answer.notes];
+      : answer.kind === 'call'
+        ? [answer.decision]
+        : [answer.decision, ...answer.notes];
   return parts.filter((part): part is string => part !== null && part.length > 0).join('\n\n');
 }
 

@@ -107,6 +107,11 @@ export interface RefusalContext {
   chatRun: boolean;
   /** The domains the run's profile allows, null for all. */
   allowedDomains: readonly ToolDomain[] | null;
+  /**
+   * Whether the loop can freeze this call for an approval (issue #427);
+   * absent when the run may lay no call before anybody.
+   */
+  callPresentable?: ((toolName: string, argumentsJson: string) => boolean) | undefined;
 }
 
 /** Whether a run may call the proposal tool at all: its profile has to allow the domain. */
@@ -126,13 +131,21 @@ export function untrustedRefusal(input: {
   untrustedOrigins: readonly UntrustedOrigin[];
   foreignMarks: readonly ForeignMark[];
   context: RefusalContext;
+  /** The refused call itself, which the loop may freeze for an approval (issue #427). */
+  call?: { number: number; argumentsJson: string };
 }): { text: string; refusal: MutationRefusalDetail } {
+  const presentable =
+    input.call !== undefined &&
+    input.context.callPresentable !== undefined &&
+    input.context.callPresentable(input.toolName, input.call.argumentsJson);
   const refusal = untrustedRefusalDetail({
     toolName: input.toolName,
     untrustedOrigins: input.untrustedOrigins,
     marks: input.foreignMarks,
     proposalsReachable: proposalsReachable(input.context.allowedDomains),
     chat: input.context.chatRun,
+    callPresentable: presentable,
+    ...(input.call === undefined ? {} : { call: input.call.number }),
   });
   return { text: refusalForModel(refusal), refusal };
 }
@@ -166,6 +179,8 @@ export interface ToolGate {
     /** Where that foreign text came from (issue #428), named when a write is refused. */
     foreignMarks: readonly ForeignMark[];
     correlationId: string;
+    /** The call's number in the run, which a refusal points at (issue #427). */
+    callNumber?: number;
     /** The run's own client, for the proposal a doubted write becomes. */
     client: () => ExocortexApiClient;
   }): Promise<GateRefusal | GateDiversion | GatePass>;
@@ -221,7 +236,8 @@ export function createToolGate(input: ToolGateInput): ToolGate {
   let webFetches = 0;
 
   return {
-    async check({ tool, argumentsJson, untrustedOrigins, foreignMarks, correlationId, client }) {
+    async check(call) {
+      const { tool, argumentsJson, untrustedOrigins, foreignMarks, correlationId, client } = call;
       const scope = await mutationScopeFor({
         grant,
         tool,
@@ -267,7 +283,11 @@ export function createToolGate(input: ToolGateInput): ToolGate {
             context: {
               chatRun: input.chatRun ?? false,
               allowedDomains: input.allowedDomains ?? null,
+              callPresentable: input.callPresentable,
             },
+            ...(call.callNumber === undefined
+              ? {}
+              : { call: { number: call.callNumber, argumentsJson } }),
           });
           return { ...explained, isError: true, refused: true, failureCode: decision.code };
         }

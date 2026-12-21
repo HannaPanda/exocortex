@@ -72,4 +72,44 @@ export const chatAskTool: AnyToolDefinition = defineTool({
   },
 });
 
-export const CHAT_QUESTION_TOOLS: readonly AnyToolDefinition[] = [chatAskTool];
+/**
+ * A call the foreign-text lock refused, laid before the person in the chat
+ * (issue #427, ADR-141).
+ *
+ * The built-in loop answers it itself and reaches no route: it froze the
+ * refused call, tool and values, at the refusal, and this tool names that
+ * call by its number and nothing else, so the model cannot reword a value on
+ * the way to the person. A proposal in class, because it changes nothing
+ * until a person runs it: so it stays open after foreign text, and
+ * `ai.mutatingToolsEnabled` off closes it with every write. `ai` only: an
+ * external session has no refused call of ours and no chat to wait in.
+ */
+export const chatCallApprovalTool: AnyToolDefinition = defineTool({
+  // Spelled out for the gates, which read names from the source; the same
+  // as `CALL_APPROVAL_TOOL_NAME`, which the loop matches on (a test holds them).
+  name: 'exo_chat_call_approval',
+  description:
+    'Legt der Person einen Aufruf zur Freigabe vor, den die Sperre nach Fremdinhalt in diesem ' +
+    'Lauf abgelehnt hat, aber nur, wenn die Ablehnung diesen Ausweg nennt. call ist die Nummer ' +
+    'aus der Ablehnung; Werkzeug und Werte sind festgehalten, wie du sie geschickt hast. Die ' +
+    'Person sieht sie und entscheidet; nach „Ausführen“ läuft genau dieser Aufruf einmal. Dein ' +
+    'Lauf endet nach diesem Aufruf: schreib vorher, was du vorlegst und warum.',
+  inputSchema: z.object({ call: z.number().int().positive().max(100_000) }),
+  surfaces: ['ai'],
+  domain: 'core',
+  mutating: true,
+  writeClass: 'proposal',
+  target: (input) => `call-approval:${String(input.call)}`,
+  execute() {
+    // The loop answers this tool before it gets here (`tool-runner.ts`).
+    return Promise.resolve({
+      text: 'Nur ein Lauf der eingebauten KI kann einen abgelehnten Aufruf vorlegen.',
+      isError: true,
+    });
+  },
+});
+
+export const CHAT_QUESTION_TOOLS: readonly AnyToolDefinition[] = [
+  chatAskTool,
+  chatCallApprovalTool,
+];

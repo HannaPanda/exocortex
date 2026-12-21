@@ -134,6 +134,7 @@
     "waysTitle": "Wat nu mogelijk is:",
     "way": {
       "propose": "Indienen als voorstel: een mens controleert de wijziging en past deze toe.",
+      "approve_call": "Deze aanroep ter goedkeuring voorleggen: de persoon ziet de tool en waarden en beslist. Na „Uitvoeren” wordt precies deze aanroep één keer uitgevoerd, met exact deze waarden.",
       "new_conversation": "Een nieuw gesprek beginnen: de blokkade is gekoppeld aan de geschiedenis van dit gesprek, en een nieuw gesprek begint zonder die geschiedenis.",
       "do_it_yourself": "Zelf invoeren: je voert de wijziging zelf door."
     }

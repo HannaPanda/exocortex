@@ -134,6 +134,7 @@
     "waysTitle": "Ce qui est possible maintenant :",
     "way": {
       "propose": "Soumettre sous forme de proposition : une personne vérifie la modification et l’applique.",
+      "approve_call": "Soumettre cet appel pour approbation : la personne voit l’outil ainsi que les valeurs et prend sa décision. Après avoir cliqué sur « Exécuter », cet appel précis s’exécute une fois, avec exactement ces valeurs.",
       "new_conversation": "Démarrer une nouvelle conversation : le blocage est lié à l’historique de cette conversation, et une nouvelle démarrera sans lui.",
       "do_it_yourself": "L’ajouter toi-même : la personne effectue elle-même la modification."
     }

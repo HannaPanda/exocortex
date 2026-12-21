@@ -10,6 +10,7 @@ import { type WorkItemsService } from '../work-items/work-items.service';
 
 import { AttentionService } from './attention.service';
 import { type AttentionCarryOnService } from './attention-carry-on.service';
+import { type CallApprovalsService } from './call-approvals.service';
 import { isApprovalRow, supersedeChatQuestions } from './attention-sync';
 
 /**
@@ -119,6 +120,7 @@ function service(row: Row): AttentionService {
     untouched<WorkItemsService>('workItems'),
     untouched<WorkItemQuestionsService>('questions'),
     untouched<AttentionCarryOnService>('carrying'),
+    untouched<CallApprovalsService>('calls'),
   );
 }
 

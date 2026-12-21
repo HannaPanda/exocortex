@@ -72,7 +72,9 @@
       "subject_changed": "Non approuvé : l’une des pages a été modifiée depuis la demande.",
       "workflow_ended": "L’exécution du workflow à l’origine de la demande s’est terminée entre-temps.",
       "chat_moved_on": "Le chat a continué sans cette réponse.",
-      "approval_not_given": "Non approuvé : la tâche a continué sans que personne ne donne son approbation."
+      "approval_not_given": "Non approuvé : la tâche a continué sans que personne ne donne son approbation.",
+      "expired": "Non exécuté : le délai pour cette approbation a expiré.",
+      "conversation_deleted": "Non exécuté : la discussion dans laquelle la question a été posée a été supprimée."
     },
     "quotedNote": "« {note} »",
     "nonBlocking": "La tâche continue pendant que cette question reste en attente.",
@@ -87,7 +89,15 @@
     "workStateLabel": "État du travail",
     "resumed": "Le travail reprend avec cette réponse.",
     "resumeFailed": "La réponse est enregistrée, mais impossible de reprendre le travail ({code}). La tâche attend dans la file et peut y être relancée.",
-    "answerInWords": "Répondre uniquement avec ces mots"
+    "answerInWords": "Répondre uniquement avec ces mots",
+    "callOutcome": {
+      "executed": "L’appel a été exécuté.",
+      "failed": "L’appel a été exécuté, l’outil signale une erreur ({code}).",
+      "refused": "L’appel n’a pas été exécuté : une vérification l’a refusé lors de l’exécution ({code}).",
+      "not_started": "L’appel n’a pas été exécuté : son tour n’est pas venu à temps.",
+      "pending": "L’appel attend d’être exécuté.",
+      "running": "L’appel est en cours d’exécution, le résultat est en attente."
+    }
   },
   "option": {
     "accept": "Valider",
@@ -97,7 +107,9 @@
     "retry": "Réessayer",
     "give_up": "Abandonner",
     "approve": "Approuver",
-    "reject": "Refuser"
+    "reject": "Refuser",
+    "execute": "Exécuter",
+    "skip": "Ne pas exécuter"
   },
   "topbar": {
     "label": "{count, plural, one {Un élément t’attend} many {# éléments t’attendent} other {# éléments t’attendent}}",
@@ -133,7 +145,9 @@
     "rejected": "Refusé.",
     "stale": "Non appliqué : la page avait été modifiée entre-temps.",
     "partial": "Partiellement appliqué.",
-    "notApplied": "Non appliqué."
+    "notApplied": "Non appliqué.",
+    "callExecute": "Exécuter.",
+    "callSkip": "Ne pas exécuter."
   },
   "changeset": {
     "apply": "Appliquer",
@@ -162,5 +176,19 @@
   "run": {
     "title": "T’attend",
     "intro": "Ce que cette exécution a demandé et qui reste en attente. Répondre ici revient au même que sous « T’attend »."
+  },
+  "call": {
+    "title": "Approuver l’appel bloqué : {tool}",
+    "reason": "L’IA a voulu effectuer cette action après avoir lu du contenu externe. L’appel a donc été bloqué. Après avoir cliqué sur « Exécuter », cet appel précis sera exécuté une fois, en ton nom.",
+    "action": "Exécuter précisément cet appel une fois avec exactement ces valeurs.",
+    "toolLabel": "Outil",
+    "externalTool": "{tool} sur le serveur MCP « {server} »",
+    "valuesLabel": "Valeurs",
+    "noValues": "L’appel ne contient aucune valeur.",
+    "unnamedValue": "Valeur",
+    "warning": "Ces valeurs ont été générées après que l’IA a lu du contenu externe. Un texte tiers peut contenir des instructions cachées. N’exécute l’appel que si tu souhaites vraiment chacune de ces valeurs telle quelle.",
+    "showWhole": "Afficher toute la valeur ({count} caractères)",
+    "expiresAt": "Approbation possible jusqu’au {at, date, medium} à {at, time, short}.",
+    "expired": "Le délai pour cette approbation a expiré. Plus rien ne sera exécuté."
   }
 }

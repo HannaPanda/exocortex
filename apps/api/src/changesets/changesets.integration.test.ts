@@ -13,6 +13,7 @@ import { AgentProfilesService } from '../agent-profiles/agent-profiles.service';
 import { type ConversationsService } from '../ai/conversations.service';
 import { AttentionService } from '../attention/attention.service';
 import { AttentionCarryOnService } from '../attention/attention-carry-on.service';
+import { type CallApprovalsService } from '../attention/call-approvals.service';
 import { supersedeChatQuestions } from '../attention/attention-sync';
 import { ChatQuestionAnswersService } from '../attention/chat-question-answers.service';
 import { AppError } from '../common/app-error';
@@ -237,7 +238,15 @@ beforeAll(async () => {
     new ChangesetApplyService(prisma, logger, edits, content, documents),
     new ChangesetReviewService(prisma, realtime, workItems, questions, carrying),
   );
-  attention = new AttentionService(prisma, access, realtime, workItems, questions, carrying);
+  attention = new AttentionService(
+    prisma,
+    access,
+    realtime,
+    workItems,
+    questions,
+    carrying,
+    {} as CallApprovalsService,
+  );
 
   const suffix = Date.now().toString(36);
   const [owner, member, stranger] = await Promise.all(

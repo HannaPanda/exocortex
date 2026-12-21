@@ -182,14 +182,23 @@ export function addForeignMark(
  *   and the run may reach `exo_changeset_propose`.
  * - `new_conversation`: every mark comes from the history of a person's own
  *   chat, so a new conversation starts without it.
+ * - `approve_call`: the run may lay exactly this call before the person
+ *   (issue #427, ADR-141): a person's own chat, a tool no proposal can
+ *   carry, arguments the loop could freeze. Their "Ausführen" on the card
+ *   runs it once, as frozen; a typed "yes" is still nothing.
+ * - `new_conversation`: every mark comes from the history of a person's own
+ *   chat, so a new conversation starts without it.
  * - `do_it_yourself`: the person makes the change. Always there.
  *
- * Issue #427 adds an approval of this one call; it belongs in this list and
- * in `mutationWaysOut`, and nowhere else. "Answer yes and I will do it" is not
- * a way out and never becomes one: the next run of the same conversation
- * carries the same mark.
+ * "Answer yes and I will do it" is not a way out and never becomes one: the
+ * next run of the same conversation carries the same mark.
  */
-export const MUTATION_WAYS_OUT = ['propose', 'new_conversation', 'do_it_yourself'] as const;
+export const MUTATION_WAYS_OUT = [
+  'propose',
+  'approve_call',
+  'new_conversation',
+  'do_it_yourself',
+] as const;
 export const mutationWayOutSchema = z.enum(MUTATION_WAYS_OUT);
 export type MutationWayOut = z.infer<typeof mutationWayOutSchema>;
 
@@ -211,9 +220,19 @@ export function mutationWaysOut(input: {
   /** Whether the run belongs to a person's own chat rather than to a work item. */
   chat: boolean;
   marks: readonly ForeignMark[];
+  /**
+   * Whether the loop froze this call so the run can lay it before the person
+   * (issue #427): a person's own chat, outside an eval replay, with arguments
+   * that parse. Absent counts as no.
+   */
+  callPresentable?: boolean;
 }): MutationWayOut[] {
   const ways: MutationWayOut[] = [];
-  if (input.proposalsReachable && isProposableWriteTool(input.toolName)) ways.push('propose');
+  const proposable = isProposableWriteTool(input.toolName);
+  if (input.proposalsReachable && proposable) ways.push('propose');
+  // A page write the proposing mode knows keeps the proposal, which shows the
+  // diff; an approval of a call shows only its values.
+  if (input.chat && input.callPresentable === true && !proposable) ways.push('approve_call');
   const fromHistoryOnly =
     input.marks.length > 0 &&
     input.marks.every((mark) => foreignMarkScope(mark) === 'conversation');
@@ -232,6 +251,8 @@ export const untrustedRefusalArgsSchema = z.object({
   sources: z.array(foreignMarkSchema).max(MAX_REFUSAL_SOURCES),
   moreSources: z.number().int().nonnegative(),
   ways: z.array(mutationWayOutSchema).min(1),
+  /** The refused call's number in its run, which `approve_call` points at (issue #427). */
+  call: z.number().int().positive().optional(),
 });
 export type UntrustedRefusalArgs = z.infer<typeof untrustedRefusalArgsSchema>;
 
@@ -268,6 +289,10 @@ export function untrustedRefusalDetail(input: {
   marks: readonly ForeignMark[];
   proposalsReachable: boolean;
   chat: boolean;
+  /** Whether the loop froze this call for an approval (issue #427). */
+  callPresentable?: boolean;
+  /** The call's number in its run. */
+  call?: number;
 }): MutationRefusalDetail {
   const marks = [...input.marks];
   for (const origin of input.untrustedOrigins) {
@@ -286,7 +311,9 @@ export function untrustedRefusalDetail(input: {
         proposalsReachable: input.proposalsReachable,
         chat: input.chat,
         marks,
+        ...(input.callPresentable === undefined ? {} : { callPresentable: input.callPresentable }),
       }),
+      ...(input.call === undefined ? {} : { call: input.call }),
     },
   };
 }

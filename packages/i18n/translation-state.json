@@ -5624,6 +5624,54 @@
       "source": "0644782b9b664e4c",
       "output": "53d507c8e1129dd9"
     },
+    "attention.call.action": {
+      "source": "d7f2fcf4df8a49e4",
+      "output": "1f08ee00b3c2b4f2"
+    },
+    "attention.call.expired": {
+      "source": "bfc5257f8fa451de",
+      "output": "714fc9e12a2fbc35"
+    },
+    "attention.call.expiresAt": {
+      "source": "da3fc8b8a5e43dff",
+      "output": "8d757b09788f140f"
+    },
+    "attention.call.externalTool": {
+      "source": "9d07068bba29c297",
+      "output": "f3e6bddfc2fa3ab0"
+    },
+    "attention.call.noValues": {
+      "source": "4be61901bcb1b609",
+      "output": "dfc2d8e9c09b7a3d"
+    },
+    "attention.call.reason": {
+      "source": "642b3bdacf37a4ff",
+      "output": "61e2cb62c327ca60"
+    },
+    "attention.call.showWhole": {
+      "source": "a70b4afdd48c80c7",
+      "output": "41295715b09a690d"
+    },
+    "attention.call.title": {
+      "source": "201b528df90ce04b",
+      "output": "aa66f0272bceb0cc"
+    },
+    "attention.call.toolLabel": {
+      "source": "bf1349a8663e5a85",
+      "output": "2e53bdcd0740867b"
+    },
+    "attention.call.unnamedValue": {
+      "source": "7e347daa5ec7fbe8",
+      "output": "8e37953d23daca5f"
+    },
+    "attention.call.valuesLabel": {
+      "source": "6fac4487cf49841f",
+      "output": "53b09e104f608daa"
+    },
+    "attention.call.warning": {
+      "source": "562551963f79bc9c",
+      "output": "74a8a8ed17b5be4d"
+    },
     "attention.changeset.applied": {
       "source": "1b8fa340d81315dd",
       "output": "ba2e4a80a4275b84"
@@ -5715,6 +5763,14 @@
     "attention.chatDecision.applied": {
       "source": "b0c0b47497b4c318",
       "output": "954b4955ec92e5da"
+    },
+    "attention.chatDecision.callExecute": {
+      "source": "369037ff7e1b07ce",
+      "output": "9760a7c9eb2ca6d7"
+    },
+    "attention.chatDecision.callSkip": {
+      "source": "9c9779be0d7fd9c6",
+      "output": "84853ccf9632f8b6"
     },
     "attention.chatDecision.notApplied": {
       "source": "c1f479c2cfa95edb",
@@ -5812,6 +5868,30 @@
       "source": "99fe85239aaba1d5",
       "output": "c26abd987ae6fc51"
     },
+    "attention.item.callOutcome.executed": {
+      "source": "8bb38e7def229908",
+      "output": "002c6dc705fc44cd"
+    },
+    "attention.item.callOutcome.failed": {
+      "source": "297383810b743dc6",
+      "output": "b2b493d425ea69fb"
+    },
+    "attention.item.callOutcome.not_started": {
+      "source": "ef165e17ef82c08e",
+      "output": "5d8e373838648067"
+    },
+    "attention.item.callOutcome.pending": {
+      "source": "4acb3dab582974d1",
+      "output": "691f8b7edb157359"
+    },
+    "attention.item.callOutcome.refused": {
+      "source": "aa6d53814867a0f2",
+      "output": "8c9291fe02e31fbb"
+    },
+    "attention.item.callOutcome.running": {
+      "source": "5dac67d1938a7bc4",
+      "output": "0d6d39edd65cf989"
+    },
     "attention.item.changesetAltered": {
       "source": "6b407f77c95268c9",
       "output": "f4d92179e3c25d39"
@@ -5855,6 +5935,14 @@
     "attention.item.obsoleteReason.chat_moved_on": {
       "source": "533e8e42c3cb1cf0",
       "output": "dadf5e7c302a397e"
+    },
+    "attention.item.obsoleteReason.conversation_deleted": {
+      "source": "3f9b19a235f09706",
+      "output": "c684eddbc1735dec"
+    },
+    "attention.item.obsoleteReason.expired": {
+      "source": "8ef8bd7c95dc62d7",
+      "output": "8361d9801cd751a0"
     },
     "attention.item.obsoleteReason.subject_changed": {
       "source": "1b73c9278a532cda",
@@ -6016,6 +6104,10 @@
       "source": "4bdc1659681ce22e",
       "output": "6007acbe30b2cd98"
     },
+    "attention.option.execute": {
+      "source": "e8a9c7dd73bc9323",
+      "output": "e3a67d9540e9a204"
+    },
     "attention.option.give_up": {
       "source": "a050ebd54f0705c2",
       "output": "7af6d450c965ba02"
@@ -6031,6 +6123,10 @@
     "attention.option.return": {
       "source": "96ee1fd465988267",
       "output": "a7b87f6843ab4ba3"
+    },
+    "attention.option.skip": {
+      "source": "0a1eb8a0c75ebb84",
+      "output": "f1c35bb972945edd"
     },
     "attention.option.unblock": {
       "source": "4dd7d300e0a51302",
@@ -10167,6 +10263,10 @@
     "diagnostics.untrustedRefusal.sourcesTitle": {
       "source": "185ae54e6c0f36cc",
       "output": "458b66aad0c8b988"
+    },
+    "diagnostics.untrustedRefusal.way.approve_call": {
+      "source": "93557a5549c80787",
+      "output": "70473edadc867dfa"
     },
     "diagnostics.untrustedRefusal.way.do_it_yourself": {
       "source": "58deb6c69ff25740",
@@ -19315,6 +19415,30 @@
     "features.gespeicherte-suchen.where": {
       "source": "b7d848b2d23d9d2b",
       "output": "8707e241ad8aa91d"
+    },
+    "features.gesperrten-aufruf-freigeben.details.p1": {
+      "source": "68d6f435698c3bc6",
+      "output": "9e453f5fa6044a8b"
+    },
+    "features.gesperrten-aufruf-freigeben.details.p2": {
+      "source": "055ee3c4dad27971",
+      "output": "3596909ec29e57e5"
+    },
+    "features.gesperrten-aufruf-freigeben.details.p3": {
+      "source": "1ad2edc437209aa2",
+      "output": "08f480868e7cf6c2"
+    },
+    "features.gesperrten-aufruf-freigeben.summary": {
+      "source": "6f2391fa53e3065a",
+      "output": "1ee25711cc3e9b7b"
+    },
+    "features.gesperrten-aufruf-freigeben.title": {
+      "source": "1f0834c0bbd78f5b",
+      "output": "64255a91a48c2232"
+    },
+    "features.gesperrten-aufruf-freigeben.where": {
+      "source": "1ad3c78fe5284b19",
+      "output": "965218e9d6d198da"
     },
     "features.gliederung-beim-ueberfahren.details.p1": {
       "source": "9c7fd0a43fe7f3cc",
@@ -40770,6 +40894,54 @@
       "source": "0644782b9b664e4c",
       "output": "8d727b6c4a670d34"
     },
+    "attention.call.action": {
+      "source": "d7f2fcf4df8a49e4",
+      "output": "a76ddab33424fdbe"
+    },
+    "attention.call.expired": {
+      "source": "bfc5257f8fa451de",
+      "output": "9e6c98ad4f321295"
+    },
+    "attention.call.expiresAt": {
+      "source": "da3fc8b8a5e43dff",
+      "output": "34927b61e72b5002"
+    },
+    "attention.call.externalTool": {
+      "source": "9d07068bba29c297",
+      "output": "b73ff72a286aa119"
+    },
+    "attention.call.noValues": {
+      "source": "4be61901bcb1b609",
+      "output": "8b1031b66871de65"
+    },
+    "attention.call.reason": {
+      "source": "642b3bdacf37a4ff",
+      "output": "3e4a05dbb32eeb4c"
+    },
+    "attention.call.showWhole": {
+      "source": "a70b4afdd48c80c7",
+      "output": "93f7ea299d1ff359"
+    },
+    "attention.call.title": {
+      "source": "201b528df90ce04b",
+      "output": "e19d0a32591bbbe7"
+    },
+    "attention.call.toolLabel": {
+      "source": "bf1349a8663e5a85",
+      "output": "d96883cb96534014"
+    },
+    "attention.call.unnamedValue": {
+      "source": "7e347daa5ec7fbe8",
+      "output": "b2f530c46991311c"
+    },
+    "attention.call.valuesLabel": {
+      "source": "6fac4487cf49841f",
+      "output": "a43866f244e960fa"
+    },
+    "attention.call.warning": {
+      "source": "562551963f79bc9c",
+      "output": "a71b2e26229a7f98"
+    },
     "attention.changeset.applied": {
       "source": "1b8fa340d81315dd",
       "output": "926e3102eedec633"
@@ -40861,6 +41033,14 @@
     "attention.chatDecision.applied": {
       "source": "b0c0b47497b4c318",
       "output": "c0d2a541c135f3ea"
+    },
+    "attention.chatDecision.callExecute": {
+      "source": "369037ff7e1b07ce",
+      "output": "a9aec4bd2dee5361"
+    },
+    "attention.chatDecision.callSkip": {
+      "source": "9c9779be0d7fd9c6",
+      "output": "123f8fb23efc4c81"
     },
     "attention.chatDecision.notApplied": {
       "source": "c1f479c2cfa95edb",
@@ -40958,6 +41138,30 @@
       "source": "99fe85239aaba1d5",
       "output": "ba9f4cc123e6e2ac"
     },
+    "attention.item.callOutcome.executed": {
+      "source": "8bb38e7def229908",
+      "output": "24d9dc5f31d2f697"
+    },
+    "attention.item.callOutcome.failed": {
+      "source": "297383810b743dc6",
+      "output": "5fc876e958fcd4bb"
+    },
+    "attention.item.callOutcome.not_started": {
+      "source": "ef165e17ef82c08e",
+      "output": "c6b5dbccff44bb92"
+    },
+    "attention.item.callOutcome.pending": {
+      "source": "4acb3dab582974d1",
+      "output": "55b98cf3bcc48725"
+    },
+    "attention.item.callOutcome.refused": {
+      "source": "aa6d53814867a0f2",
+      "output": "e037390dfce35734"
+    },
+    "attention.item.callOutcome.running": {
+      "source": "5dac67d1938a7bc4",
+      "output": "c4cf225debc8ecbc"
+    },
     "attention.item.changesetAltered": {
       "source": "6b407f77c95268c9",
       "output": "8772056b0b7ea5a4"
@@ -41001,6 +41205,14 @@
     "attention.item.obsoleteReason.chat_moved_on": {
       "source": "533e8e42c3cb1cf0",
       "output": "9ec8f42cb52c8620"
+    },
+    "attention.item.obsoleteReason.conversation_deleted": {
+      "source": "3f9b19a235f09706",
+      "output": "47f829e894394303"
+    },
+    "attention.item.obsoleteReason.expired": {
+      "source": "8ef8bd7c95dc62d7",
+      "output": "b404c58dbd78f8e9"
     },
     "attention.item.obsoleteReason.subject_changed": {
       "source": "1b73c9278a532cda",
@@ -41162,6 +41374,10 @@
       "source": "4bdc1659681ce22e",
       "output": "10a00fdf1a44dec2"
     },
+    "attention.option.execute": {
+      "source": "e8a9c7dd73bc9323",
+      "output": "5db3899bd4ca4505"
+    },
     "attention.option.give_up": {
       "source": "a050ebd54f0705c2",
       "output": "1a878a55c594b0f7"
@@ -41177,6 +41393,10 @@
     "attention.option.return": {
       "source": "96ee1fd465988267",
       "output": "b4047e5d8e339c5b"
+    },
+    "attention.option.skip": {
+      "source": "0a1eb8a0c75ebb84",
+      "output": "1d684941d5fd807b"
     },
     "attention.option.unblock": {
       "source": "4dd7d300e0a51302",
@@ -45313,6 +45533,10 @@
     "diagnostics.untrustedRefusal.sourcesTitle": {
       "source": "185ae54e6c0f36cc",
       "output": "55a43692e299d81a"
+    },
+    "diagnostics.untrustedRefusal.way.approve_call": {
+      "source": "93557a5549c80787",
+      "output": "6d56b3617c29df11"
     },
     "diagnostics.untrustedRefusal.way.do_it_yourself": {
       "source": "58deb6c69ff25740",
@@ -54461,6 +54685,30 @@
     "features.gespeicherte-suchen.where": {
       "source": "b7d848b2d23d9d2b",
       "output": "c9ece4645a79aa0f"
+    },
+    "features.gesperrten-aufruf-freigeben.details.p1": {
+      "source": "68d6f435698c3bc6",
+      "output": "696884ba8b856972"
+    },
+    "features.gesperrten-aufruf-freigeben.details.p2": {
+      "source": "055ee3c4dad27971",
+      "output": "816caf99a96ce774"
+    },
+    "features.gesperrten-aufruf-freigeben.details.p3": {
+      "source": "1ad2edc437209aa2",
+      "output": "5b77499cc0b788b7"
+    },
+    "features.gesperrten-aufruf-freigeben.summary": {
+      "source": "6f2391fa53e3065a",
+      "output": "f99ed403fc0e2bf5"
+    },
+    "features.gesperrten-aufruf-freigeben.title": {
+      "source": "1f0834c0bbd78f5b",
+      "output": "6ad9e75508c590ab"
+    },
+    "features.gesperrten-aufruf-freigeben.where": {
+      "source": "1ad3c78fe5284b19",
+      "output": "122ed4e3f6e26e70"
     },
     "features.gliederung-beim-ueberfahren.details.p1": {
       "source": "9c7fd0a43fe7f3cc",
@@ -75916,6 +76164,54 @@
       "source": "0644782b9b664e4c",
       "output": "79b1de3f65026c91"
     },
+    "attention.call.action": {
+      "source": "d7f2fcf4df8a49e4",
+      "output": "f6abb548136e45e2"
+    },
+    "attention.call.expired": {
+      "source": "bfc5257f8fa451de",
+      "output": "333e2a889d214fcd"
+    },
+    "attention.call.expiresAt": {
+      "source": "da3fc8b8a5e43dff",
+      "output": "f3a657788c9ae09e"
+    },
+    "attention.call.externalTool": {
+      "source": "9d07068bba29c297",
+      "output": "e70a61feac647c49"
+    },
+    "attention.call.noValues": {
+      "source": "4be61901bcb1b609",
+      "output": "c0d4fa39bfab6811"
+    },
+    "attention.call.reason": {
+      "source": "642b3bdacf37a4ff",
+      "output": "6d7281e9b9e30412"
+    },
+    "attention.call.showWhole": {
+      "source": "a70b4afdd48c80c7",
+      "output": "f7683451dde7a697"
+    },
+    "attention.call.title": {
+      "source": "201b528df90ce04b",
+      "output": "3356c85906cd76e1"
+    },
+    "attention.call.toolLabel": {
+      "source": "bf1349a8663e5a85",
+      "output": "8cdc40a7d99e19b4"
+    },
+    "attention.call.unnamedValue": {
+      "source": "7e347daa5ec7fbe8",
+      "output": "6e8f3132d8e2e2a8"
+    },
+    "attention.call.valuesLabel": {
+      "source": "6fac4487cf49841f",
+      "output": "b47959b5e4b125eb"
+    },
+    "attention.call.warning": {
+      "source": "562551963f79bc9c",
+      "output": "d5c791ed313b6bb1"
+    },
     "attention.changeset.applied": {
       "source": "1b8fa340d81315dd",
       "output": "171fb221c30e2e37"
@@ -76007,6 +76303,14 @@
     "attention.chatDecision.applied": {
       "source": "b0c0b47497b4c318",
       "output": "07e40c251aa6f077"
+    },
+    "attention.chatDecision.callExecute": {
+      "source": "369037ff7e1b07ce",
+      "output": "3987f2b8e52ae087"
+    },
+    "attention.chatDecision.callSkip": {
+      "source": "9c9779be0d7fd9c6",
+      "output": "74f9b1d4d08089b9"
     },
     "attention.chatDecision.notApplied": {
       "source": "c1f479c2cfa95edb",
@@ -76104,6 +76408,30 @@
       "source": "99fe85239aaba1d5",
       "output": "f53ac0de2f3d9976"
     },
+    "attention.item.callOutcome.executed": {
+      "source": "8bb38e7def229908",
+      "output": "015e171a18c6611d"
+    },
+    "attention.item.callOutcome.failed": {
+      "source": "297383810b743dc6",
+      "output": "0f6fae1ef856ab28"
+    },
+    "attention.item.callOutcome.not_started": {
+      "source": "ef165e17ef82c08e",
+      "output": "e20d4c5405c8904a"
+    },
+    "attention.item.callOutcome.pending": {
+      "source": "4acb3dab582974d1",
+      "output": "6d3b47a9a88c4653"
+    },
+    "attention.item.callOutcome.refused": {
+      "source": "aa6d53814867a0f2",
+      "output": "9760618788dc853c"
+    },
+    "attention.item.callOutcome.running": {
+      "source": "5dac67d1938a7bc4",
+      "output": "7355938cf55caebe"
+    },
     "attention.item.changesetAltered": {
       "source": "6b407f77c95268c9",
       "output": "6a2ac484b916d569"
@@ -76147,6 +76475,14 @@
     "attention.item.obsoleteReason.chat_moved_on": {
       "source": "533e8e42c3cb1cf0",
       "output": "f2a30a683558fabe"
+    },
+    "attention.item.obsoleteReason.conversation_deleted": {
+      "source": "3f9b19a235f09706",
+      "output": "a76a6ded962ebd0a"
+    },
+    "attention.item.obsoleteReason.expired": {
+      "source": "8ef8bd7c95dc62d7",
+      "output": "6b8fdddccf4f4397"
     },
     "attention.item.obsoleteReason.subject_changed": {
       "source": "1b73c9278a532cda",
@@ -76308,6 +76644,10 @@
       "source": "4bdc1659681ce22e",
       "output": "96fa3db66de18a98"
     },
+    "attention.option.execute": {
+      "source": "e8a9c7dd73bc9323",
+      "output": "1ef9d952e087ae39"
+    },
     "attention.option.give_up": {
       "source": "a050ebd54f0705c2",
       "output": "f488c800e76284b9"
@@ -76323,6 +76663,10 @@
     "attention.option.return": {
       "source": "96ee1fd465988267",
       "output": "58c0fa009a92774b"
+    },
+    "attention.option.skip": {
+      "source": "0a1eb8a0c75ebb84",
+      "output": "b39265f47ac53201"
     },
     "attention.option.unblock": {
       "source": "4dd7d300e0a51302",
@@ -80459,6 +80803,10 @@
     "diagnostics.untrustedRefusal.sourcesTitle": {
       "source": "185ae54e6c0f36cc",
       "output": "8788626087502e5d"
+    },
+    "diagnostics.untrustedRefusal.way.approve_call": {
+      "source": "93557a5549c80787",
+      "output": "1aa57a37a35c6b3e"
     },
     "diagnostics.untrustedRefusal.way.do_it_yourself": {
       "source": "58deb6c69ff25740",
@@ -89607,6 +89955,30 @@
     "features.gespeicherte-suchen.where": {
       "source": "b7d848b2d23d9d2b",
       "output": "c8277cc22bea413f"
+    },
+    "features.gesperrten-aufruf-freigeben.details.p1": {
+      "source": "68d6f435698c3bc6",
+      "output": "69f456c610b112b5"
+    },
+    "features.gesperrten-aufruf-freigeben.details.p2": {
+      "source": "055ee3c4dad27971",
+      "output": "14b0c36f58707e19"
+    },
+    "features.gesperrten-aufruf-freigeben.details.p3": {
+      "source": "1ad2edc437209aa2",
+      "output": "84f3e1f9819e6eb9"
+    },
+    "features.gesperrten-aufruf-freigeben.summary": {
+      "source": "6f2391fa53e3065a",
+      "output": "fd89a63262474d5d"
+    },
+    "features.gesperrten-aufruf-freigeben.title": {
+      "source": "1f0834c0bbd78f5b",
+      "output": "2826395fe991c3a9"
+    },
+    "features.gesperrten-aufruf-freigeben.where": {
+      "source": "1ad3c78fe5284b19",
+      "output": "5ada946808dcb547"
     },
     "features.gliederung-beim-ueberfahren.details.p1": {
       "source": "9c7fd0a43fe7f3cc",
@@ -111062,6 +111434,54 @@
       "source": "0644782b9b664e4c",
       "output": "f96e1290a85df9fb"
     },
+    "attention.call.action": {
+      "source": "d7f2fcf4df8a49e4",
+      "output": "8b245cac6e22c0b5"
+    },
+    "attention.call.expired": {
+      "source": "bfc5257f8fa451de",
+      "output": "07a1de3f1eaec1c4"
+    },
+    "attention.call.expiresAt": {
+      "source": "da3fc8b8a5e43dff",
+      "output": "9539bac7f3d9e3fe"
+    },
+    "attention.call.externalTool": {
+      "source": "9d07068bba29c297",
+      "output": "48f6cf3299615fa9"
+    },
+    "attention.call.noValues": {
+      "source": "4be61901bcb1b609",
+      "output": "6240defd6a53ed9a"
+    },
+    "attention.call.reason": {
+      "source": "642b3bdacf37a4ff",
+      "output": "092fe87c3dafbc25"
+    },
+    "attention.call.showWhole": {
+      "source": "a70b4afdd48c80c7",
+      "output": "2b92db1c53537729"
+    },
+    "attention.call.title": {
+      "source": "201b528df90ce04b",
+      "output": "2acf255482ff09bd"
+    },
+    "attention.call.toolLabel": {
+      "source": "bf1349a8663e5a85",
+      "output": "942e714d7599dfef"
+    },
+    "attention.call.unnamedValue": {
+      "source": "7e347daa5ec7fbe8",
+      "output": "3b50ed0e6ec24418"
+    },
+    "attention.call.valuesLabel": {
+      "source": "6fac4487cf49841f",
+      "output": "9a270e4dfac80983"
+    },
+    "attention.call.warning": {
+      "source": "562551963f79bc9c",
+      "output": "29ab05e204ce54e2"
+    },
     "attention.changeset.applied": {
       "source": "1b8fa340d81315dd",
       "output": "06dfd7e950095fb5"
@@ -111153,6 +111573,14 @@
     "attention.chatDecision.applied": {
       "source": "b0c0b47497b4c318",
       "output": "b3f38612f00e521f"
+    },
+    "attention.chatDecision.callExecute": {
+      "source": "369037ff7e1b07ce",
+      "output": "8e801d6e262cfe21"
+    },
+    "attention.chatDecision.callSkip": {
+      "source": "9c9779be0d7fd9c6",
+      "output": "736a2d41774c6c26"
     },
     "attention.chatDecision.notApplied": {
       "source": "c1f479c2cfa95edb",
@@ -111250,6 +111678,30 @@
       "source": "99fe85239aaba1d5",
       "output": "eb12b8e02084e918"
     },
+    "attention.item.callOutcome.executed": {
+      "source": "8bb38e7def229908",
+      "output": "a3d5fdfac0223610"
+    },
+    "attention.item.callOutcome.failed": {
+      "source": "297383810b743dc6",
+      "output": "e313584bddd65f89"
+    },
+    "attention.item.callOutcome.not_started": {
+      "source": "ef165e17ef82c08e",
+      "output": "a281b3c88c689145"
+    },
+    "attention.item.callOutcome.pending": {
+      "source": "4acb3dab582974d1",
+      "output": "1a9e74ab7312fc8c"
+    },
+    "attention.item.callOutcome.refused": {
+      "source": "aa6d53814867a0f2",
+      "output": "ddf90f9faeac4508"
+    },
+    "attention.item.callOutcome.running": {
+      "source": "5dac67d1938a7bc4",
+      "output": "387f48dac29c6eaa"
+    },
     "attention.item.changesetAltered": {
       "source": "6b407f77c95268c9",
       "output": "54fc6e9a69061615"
@@ -111293,6 +111745,14 @@
     "attention.item.obsoleteReason.chat_moved_on": {
       "source": "533e8e42c3cb1cf0",
       "output": "ee6f93eb4faeb7c5"
+    },
+    "attention.item.obsoleteReason.conversation_deleted": {
+      "source": "3f9b19a235f09706",
+      "output": "bce2f55033c95369"
+    },
+    "attention.item.obsoleteReason.expired": {
+      "source": "8ef8bd7c95dc62d7",
+      "output": "d2b65e299421e2ac"
     },
     "attention.item.obsoleteReason.subject_changed": {
       "source": "1b73c9278a532cda",
@@ -111454,6 +111914,10 @@
       "source": "4bdc1659681ce22e",
       "output": "dc501b99debdf250"
     },
+    "attention.option.execute": {
+      "source": "e8a9c7dd73bc9323",
+      "output": "984594f4c1f2f418"
+    },
     "attention.option.give_up": {
       "source": "a050ebd54f0705c2",
       "output": "d287be2d7e14994c"
@@ -111469,6 +111933,10 @@
     "attention.option.return": {
       "source": "96ee1fd465988267",
       "output": "873571eaf9844455"
+    },
+    "attention.option.skip": {
+      "source": "0a1eb8a0c75ebb84",
+      "output": "0db99c4a29f1bf8b"
     },
     "attention.option.unblock": {
       "source": "4dd7d300e0a51302",
@@ -115605,6 +116073,10 @@
     "diagnostics.untrustedRefusal.sourcesTitle": {
       "source": "185ae54e6c0f36cc",
       "output": "328cc92cbdd3b992"
+    },
+    "diagnostics.untrustedRefusal.way.approve_call": {
+      "source": "93557a5549c80787",
+      "output": "3c834076a8384741"
     },
     "diagnostics.untrustedRefusal.way.do_it_yourself": {
       "source": "58deb6c69ff25740",
@@ -124753,6 +125225,30 @@
     "features.gespeicherte-suchen.where": {
       "source": "b7d848b2d23d9d2b",
       "output": "1cf16fb0ab828458"
+    },
+    "features.gesperrten-aufruf-freigeben.details.p1": {
+      "source": "68d6f435698c3bc6",
+      "output": "3abb2bd1080d39ca"
+    },
+    "features.gesperrten-aufruf-freigeben.details.p2": {
+      "source": "055ee3c4dad27971",
+      "output": "957df97b1e330b07"
+    },
+    "features.gesperrten-aufruf-freigeben.details.p3": {
+      "source": "1ad2edc437209aa2",
+      "output": "243dd4dc032bf062"
+    },
+    "features.gesperrten-aufruf-freigeben.summary": {
+      "source": "6f2391fa53e3065a",
+      "output": "087797b849f2626b"
+    },
+    "features.gesperrten-aufruf-freigeben.title": {
+      "source": "1f0834c0bbd78f5b",
+      "output": "36a563619d8ea521"
+    },
+    "features.gesperrten-aufruf-freigeben.where": {
+      "source": "1ad3c78fe5284b19",
+      "output": "3ccd78158d31a814"
     },
     "features.gliederung-beim-ueberfahren.details.p1": {
       "source": "9c7fd0a43fe7f3cc",
@@ -146208,6 +146704,54 @@
       "source": "0644782b9b664e4c",
       "output": "a62f872be92c50e0"
     },
+    "attention.call.action": {
+      "source": "d7f2fcf4df8a49e4",
+      "output": "31665c564bcf5f95"
+    },
+    "attention.call.expired": {
+      "source": "bfc5257f8fa451de",
+      "output": "b3b1deea2b389ca2"
+    },
+    "attention.call.expiresAt": {
+      "source": "da3fc8b8a5e43dff",
+      "output": "36ec42a16cd37b35"
+    },
+    "attention.call.externalTool": {
+      "source": "9d07068bba29c297",
+      "output": "abf1bffa6ad2e639"
+    },
+    "attention.call.noValues": {
+      "source": "4be61901bcb1b609",
+      "output": "028acd7b68730c2a"
+    },
+    "attention.call.reason": {
+      "source": "642b3bdacf37a4ff",
+      "output": "2be4f9a7c5c01c8f"
+    },
+    "attention.call.showWhole": {
+      "source": "a70b4afdd48c80c7",
+      "output": "ad82320c3b484313"
+    },
+    "attention.call.title": {
+      "source": "201b528df90ce04b",
+      "output": "ff63050e5de3aa3f"
+    },
+    "attention.call.toolLabel": {
+      "source": "bf1349a8663e5a85",
+      "output": "2e53bdcd0740867b"
+    },
+    "attention.call.unnamedValue": {
+      "source": "7e347daa5ec7fbe8",
+      "output": "2bea5ab708c74ff9"
+    },
+    "attention.call.valuesLabel": {
+      "source": "6fac4487cf49841f",
+      "output": "b9b27e2c9fabd27e"
+    },
+    "attention.call.warning": {
+      "source": "562551963f79bc9c",
+      "output": "e0199fdb30011bbc"
+    },
     "attention.changeset.applied": {
       "source": "1b8fa340d81315dd",
       "output": "49d1404ef3a7c6f2"
@@ -146299,6 +146843,14 @@
     "attention.chatDecision.applied": {
       "source": "b0c0b47497b4c318",
       "output": "d1f2f1ffaec40bd4"
+    },
+    "attention.chatDecision.callExecute": {
+      "source": "369037ff7e1b07ce",
+      "output": "ec971dd1ae75228c"
+    },
+    "attention.chatDecision.callSkip": {
+      "source": "9c9779be0d7fd9c6",
+      "output": "368f441b51d092e8"
     },
     "attention.chatDecision.notApplied": {
       "source": "c1f479c2cfa95edb",
@@ -146396,6 +146948,30 @@
       "source": "99fe85239aaba1d5",
       "output": "f72cacb8b44a6024"
     },
+    "attention.item.callOutcome.executed": {
+      "source": "8bb38e7def229908",
+      "output": "6baaf993c3b33c58"
+    },
+    "attention.item.callOutcome.failed": {
+      "source": "297383810b743dc6",
+      "output": "33e1181f5107772a"
+    },
+    "attention.item.callOutcome.not_started": {
+      "source": "ef165e17ef82c08e",
+      "output": "79994cf91631dbf2"
+    },
+    "attention.item.callOutcome.pending": {
+      "source": "4acb3dab582974d1",
+      "output": "13c851b20170bf7e"
+    },
+    "attention.item.callOutcome.refused": {
+      "source": "aa6d53814867a0f2",
+      "output": "2a75201c89208fa6"
+    },
+    "attention.item.callOutcome.running": {
+      "source": "5dac67d1938a7bc4",
+      "output": "5631e8fa7400eb34"
+    },
     "attention.item.changesetAltered": {
       "source": "6b407f77c95268c9",
       "output": "e8fda3b52586f940"
@@ -146439,6 +147015,14 @@
     "attention.item.obsoleteReason.chat_moved_on": {
       "source": "533e8e42c3cb1cf0",
       "output": "32743582c79b49cf"
+    },
+    "attention.item.obsoleteReason.conversation_deleted": {
+      "source": "3f9b19a235f09706",
+      "output": "edd861c742fb843a"
+    },
+    "attention.item.obsoleteReason.expired": {
+      "source": "8ef8bd7c95dc62d7",
+      "output": "c3b8f08a48eb26a9"
     },
     "attention.item.obsoleteReason.subject_changed": {
       "source": "1b73c9278a532cda",
@@ -146600,6 +147184,10 @@
       "source": "4bdc1659681ce22e",
       "output": "984b9d3829d966a0"
     },
+    "attention.option.execute": {
+      "source": "e8a9c7dd73bc9323",
+      "output": "a870c6bed9efb6bf"
+    },
     "attention.option.give_up": {
       "source": "a050ebd54f0705c2",
       "output": "b4cb960921338200"
@@ -146615,6 +147203,10 @@
     "attention.option.return": {
       "source": "96ee1fd465988267",
       "output": "d199a3179a027956"
+    },
+    "attention.option.skip": {
+      "source": "0a1eb8a0c75ebb84",
+      "output": "79cbe17cc90bf7dc"
     },
     "attention.option.unblock": {
       "source": "4dd7d300e0a51302",
@@ -150751,6 +151343,10 @@
     "diagnostics.untrustedRefusal.sourcesTitle": {
       "source": "185ae54e6c0f36cc",
       "output": "fd6730d13996ee2f"
+    },
+    "diagnostics.untrustedRefusal.way.approve_call": {
+      "source": "93557a5549c80787",
+      "output": "6a9d450ecc86a6ae"
     },
     "diagnostics.untrustedRefusal.way.do_it_yourself": {
       "source": "58deb6c69ff25740",
@@ -159899,6 +160495,30 @@
     "features.gespeicherte-suchen.where": {
       "source": "b7d848b2d23d9d2b",
       "output": "8f3eef6834a7564c"
+    },
+    "features.gesperrten-aufruf-freigeben.details.p1": {
+      "source": "68d6f435698c3bc6",
+      "output": "f392b46c25b0eb29"
+    },
+    "features.gesperrten-aufruf-freigeben.details.p2": {
+      "source": "055ee3c4dad27971",
+      "output": "66898f115a066933"
+    },
+    "features.gesperrten-aufruf-freigeben.details.p3": {
+      "source": "1ad2edc437209aa2",
+      "output": "45d497a6abdc0951"
+    },
+    "features.gesperrten-aufruf-freigeben.summary": {
+      "source": "6f2391fa53e3065a",
+      "output": "1ba0ef53f5bd56a1"
+    },
+    "features.gesperrten-aufruf-freigeben.title": {
+      "source": "1f0834c0bbd78f5b",
+      "output": "fb796e949e2dd700"
+    },
+    "features.gesperrten-aufruf-freigeben.where": {
+      "source": "1ad3c78fe5284b19",
+      "output": "067259c352f5fb65"
     },
     "features.gliederung-beim-ueberfahren.details.p1": {
       "source": "9c7fd0a43fe7f3cc",
@@ -181354,6 +181974,54 @@
       "source": "0644782b9b664e4c",
       "output": "99cd7089407ab367"
     },
+    "attention.call.action": {
+      "source": "d7f2fcf4df8a49e4",
+      "output": "9aafff1925def02d"
+    },
+    "attention.call.expired": {
+      "source": "bfc5257f8fa451de",
+      "output": "4c8b13c2e640b2c0"
+    },
+    "attention.call.expiresAt": {
+      "source": "da3fc8b8a5e43dff",
+      "output": "a15a72ff8a10de3d"
+    },
+    "attention.call.externalTool": {
+      "source": "9d07068bba29c297",
+      "output": "44bdc2d0aa7892a5"
+    },
+    "attention.call.noValues": {
+      "source": "4be61901bcb1b609",
+      "output": "08a72b0ce4be4220"
+    },
+    "attention.call.reason": {
+      "source": "642b3bdacf37a4ff",
+      "output": "2f6a418ef60c12e2"
+    },
+    "attention.call.showWhole": {
+      "source": "a70b4afdd48c80c7",
+      "output": "e9051aa85141357d"
+    },
+    "attention.call.title": {
+      "source": "201b528df90ce04b",
+      "output": "4c1311b774ab9e8d"
+    },
+    "attention.call.toolLabel": {
+      "source": "bf1349a8663e5a85",
+      "output": "86286aa383463b17"
+    },
+    "attention.call.unnamedValue": {
+      "source": "7e347daa5ec7fbe8",
+      "output": "373e115458ae4b6a"
+    },
+    "attention.call.valuesLabel": {
+      "source": "6fac4487cf49841f",
+      "output": "c7e7a02dd6cb19f3"
+    },
+    "attention.call.warning": {
+      "source": "562551963f79bc9c",
+      "output": "80c8bb6e86dcc4fe"
+    },
     "attention.changeset.applied": {
       "source": "1b8fa340d81315dd",
       "output": "e4959bbd897eec30"
@@ -181445,6 +182113,14 @@
     "attention.chatDecision.applied": {
       "source": "b0c0b47497b4c318",
       "output": "cabbd51e9254b9f6"
+    },
+    "attention.chatDecision.callExecute": {
+      "source": "369037ff7e1b07ce",
+      "output": "a80738ac80291886"
+    },
+    "attention.chatDecision.callSkip": {
+      "source": "9c9779be0d7fd9c6",
+      "output": "9764898c2858ce01"
     },
     "attention.chatDecision.notApplied": {
       "source": "c1f479c2cfa95edb",
@@ -181542,6 +182218,30 @@
       "source": "99fe85239aaba1d5",
       "output": "db57bb27367fb437"
     },
+    "attention.item.callOutcome.executed": {
+      "source": "8bb38e7def229908",
+      "output": "96ee82e2e251d5d5"
+    },
+    "attention.item.callOutcome.failed": {
+      "source": "297383810b743dc6",
+      "output": "dd6dac42ac00acd3"
+    },
+    "attention.item.callOutcome.not_started": {
+      "source": "ef165e17ef82c08e",
+      "output": "a2072eed67973e0c"
+    },
+    "attention.item.callOutcome.pending": {
+      "source": "4acb3dab582974d1",
+      "output": "aa853dc2d4c9bafd"
+    },
+    "attention.item.callOutcome.refused": {
+      "source": "aa6d53814867a0f2",
+      "output": "36ff39ed2f891520"
+    },
+    "attention.item.callOutcome.running": {
+      "source": "5dac67d1938a7bc4",
+      "output": "faa6f991428dc9a2"
+    },
     "attention.item.changesetAltered": {
       "source": "6b407f77c95268c9",
       "output": "fcbe0f9839866873"
@@ -181585,6 +182285,14 @@
     "attention.item.obsoleteReason.chat_moved_on": {
       "source": "533e8e42c3cb1cf0",
       "output": "32e183cdb7c4dd20"
+    },
+    "attention.item.obsoleteReason.conversation_deleted": {
+      "source": "3f9b19a235f09706",
+      "output": "4fcdd1a266471a81"
+    },
+    "attention.item.obsoleteReason.expired": {
+      "source": "8ef8bd7c95dc62d7",
+      "output": "c0828c600f7a09c3"
     },
     "attention.item.obsoleteReason.subject_changed": {
       "source": "1b73c9278a532cda",
@@ -181746,6 +182454,10 @@
       "source": "4bdc1659681ce22e",
       "output": "34e78226bc597d02"
     },
+    "attention.option.execute": {
+      "source": "e8a9c7dd73bc9323",
+      "output": "f1442fd50aaa64fb"
+    },
     "attention.option.give_up": {
       "source": "a050ebd54f0705c2",
       "output": "c7573e61b1e66ae2"
@@ -181761,6 +182473,10 @@
     "attention.option.return": {
       "source": "96ee1fd465988267",
       "output": "4b61d61860a842cb"
+    },
+    "attention.option.skip": {
+      "source": "0a1eb8a0c75ebb84",
+      "output": "cd4144e33fa4011d"
     },
     "attention.option.unblock": {
       "source": "4dd7d300e0a51302",
@@ -185897,6 +186613,10 @@
     "diagnostics.untrustedRefusal.sourcesTitle": {
       "source": "185ae54e6c0f36cc",
       "output": "c390bc44020669fb"
+    },
+    "diagnostics.untrustedRefusal.way.approve_call": {
+      "source": "93557a5549c80787",
+      "output": "db002c42b67af91f"
     },
     "diagnostics.untrustedRefusal.way.do_it_yourself": {
       "source": "58deb6c69ff25740",
@@ -195045,6 +195765,30 @@
     "features.gespeicherte-suchen.where": {
       "source": "b7d848b2d23d9d2b",
       "output": "3cd212c5316941bf"
+    },
+    "features.gesperrten-aufruf-freigeben.details.p1": {
+      "source": "68d6f435698c3bc6",
+      "output": "f336ede6d8bbd782"
+    },
+    "features.gesperrten-aufruf-freigeben.details.p2": {
+      "source": "055ee3c4dad27971",
+      "output": "d6756aa5f68b1f11"
+    },
+    "features.gesperrten-aufruf-freigeben.details.p3": {
+      "source": "1ad2edc437209aa2",
+      "output": "2e1fb5fe49420089"
+    },
+    "features.gesperrten-aufruf-freigeben.summary": {
+      "source": "6f2391fa53e3065a",
+      "output": "105b2f51714c87dc"
+    },
+    "features.gesperrten-aufruf-freigeben.title": {
+      "source": "1f0834c0bbd78f5b",
+      "output": "8e51f1dcacb1c9e8"
+    },
+    "features.gesperrten-aufruf-freigeben.where": {
+      "source": "1ad3c78fe5284b19",
+      "output": "1239c81ef3f683ac"
     },
     "features.gliederung-beim-ueberfahren.details.p1": {
       "source": "9c7fd0a43fe7f3cc",
@@ -216500,6 +217244,54 @@
       "source": "0644782b9b664e4c",
       "output": "367827fb396f3d07"
     },
+    "attention.call.action": {
+      "source": "d7f2fcf4df8a49e4",
+      "output": "3ad29c75efebf004"
+    },
+    "attention.call.expired": {
+      "source": "bfc5257f8fa451de",
+      "output": "7ff869e2807552e0"
+    },
+    "attention.call.expiresAt": {
+      "source": "da3fc8b8a5e43dff",
+      "output": "09b116e52983c96a"
+    },
+    "attention.call.externalTool": {
+      "source": "9d07068bba29c297",
+      "output": "01888911847c397c"
+    },
+    "attention.call.noValues": {
+      "source": "4be61901bcb1b609",
+      "output": "66ca71c0ef5f493c"
+    },
+    "attention.call.reason": {
+      "source": "642b3bdacf37a4ff",
+      "output": "83bf035a6ea42e41"
+    },
+    "attention.call.showWhole": {
+      "source": "a70b4afdd48c80c7",
+      "output": "34c6286fc6426a29"
+    },
+    "attention.call.title": {
+      "source": "201b528df90ce04b",
+      "output": "8bc55e9dfea15f29"
+    },
+    "attention.call.toolLabel": {
+      "source": "bf1349a8663e5a85",
+      "output": "c188272ba40c3f9d"
+    },
+    "attention.call.unnamedValue": {
+      "source": "7e347daa5ec7fbe8",
+      "output": "b2f530c46991311c"
+    },
+    "attention.call.valuesLabel": {
+      "source": "6fac4487cf49841f",
+      "output": "a43866f244e960fa"
+    },
+    "attention.call.warning": {
+      "source": "562551963f79bc9c",
+      "output": "74fa983b2eb19cd2"
+    },
     "attention.changeset.applied": {
       "source": "1b8fa340d81315dd",
       "output": "6aefbee38164b9f8"
@@ -216591,6 +217383,14 @@
     "attention.chatDecision.applied": {
       "source": "b0c0b47497b4c318",
       "output": "c0d2a541c135f3ea"
+    },
+    "attention.chatDecision.callExecute": {
+      "source": "369037ff7e1b07ce",
+      "output": "4c704d4337096cd1"
+    },
+    "attention.chatDecision.callSkip": {
+      "source": "9c9779be0d7fd9c6",
+      "output": "c59830222a954b81"
     },
     "attention.chatDecision.notApplied": {
       "source": "c1f479c2cfa95edb",
@@ -216688,6 +217488,30 @@
       "source": "99fe85239aaba1d5",
       "output": "521ba6ab69ce57e4"
     },
+    "attention.item.callOutcome.executed": {
+      "source": "8bb38e7def229908",
+      "output": "07995c591f6cbf6b"
+    },
+    "attention.item.callOutcome.failed": {
+      "source": "297383810b743dc6",
+      "output": "99e056ac7c3dbfb4"
+    },
+    "attention.item.callOutcome.not_started": {
+      "source": "ef165e17ef82c08e",
+      "output": "be9fa5817ee00429"
+    },
+    "attention.item.callOutcome.pending": {
+      "source": "4acb3dab582974d1",
+      "output": "a1483794aa5cd3d2"
+    },
+    "attention.item.callOutcome.refused": {
+      "source": "aa6d53814867a0f2",
+      "output": "e0de6cc52f98aa7f"
+    },
+    "attention.item.callOutcome.running": {
+      "source": "5dac67d1938a7bc4",
+      "output": "b84b178591f807ca"
+    },
     "attention.item.changesetAltered": {
       "source": "6b407f77c95268c9",
       "output": "8de86c4db40e9780"
@@ -216731,6 +217555,14 @@
     "attention.item.obsoleteReason.chat_moved_on": {
       "source": "533e8e42c3cb1cf0",
       "output": "a5b924246d54b67b"
+    },
+    "attention.item.obsoleteReason.conversation_deleted": {
+      "source": "3f9b19a235f09706",
+      "output": "c958466c77d82fa9"
+    },
+    "attention.item.obsoleteReason.expired": {
+      "source": "8ef8bd7c95dc62d7",
+      "output": "ad2ae3c975bed899"
     },
     "attention.item.obsoleteReason.subject_changed": {
       "source": "1b73c9278a532cda",
@@ -216892,6 +217724,10 @@
       "source": "4bdc1659681ce22e",
       "output": "c764f8c3621fb0ab"
     },
+    "attention.option.execute": {
+      "source": "e8a9c7dd73bc9323",
+      "output": "608d26670525e24e"
+    },
     "attention.option.give_up": {
       "source": "a050ebd54f0705c2",
       "output": "b617daca78aac5b6"
@@ -216907,6 +217743,10 @@
     "attention.option.return": {
       "source": "96ee1fd465988267",
       "output": "b4047e5d8e339c5b"
+    },
+    "attention.option.skip": {
+      "source": "0a1eb8a0c75ebb84",
+      "output": "6491310b37bea58e"
     },
     "attention.option.unblock": {
       "source": "4dd7d300e0a51302",
@@ -221043,6 +221883,10 @@
     "diagnostics.untrustedRefusal.sourcesTitle": {
       "source": "185ae54e6c0f36cc",
       "output": "f8bae600cd72fc3e"
+    },
+    "diagnostics.untrustedRefusal.way.approve_call": {
+      "source": "93557a5549c80787",
+      "output": "0e42dc8dfc191838"
     },
     "diagnostics.untrustedRefusal.way.do_it_yourself": {
       "source": "58deb6c69ff25740",
@@ -230191,6 +231035,30 @@
     "features.gespeicherte-suchen.where": {
       "source": "b7d848b2d23d9d2b",
       "output": "89c11da96fa5d2cb"
+    },
+    "features.gesperrten-aufruf-freigeben.details.p1": {
+      "source": "68d6f435698c3bc6",
+      "output": "752d4597df75868e"
+    },
+    "features.gesperrten-aufruf-freigeben.details.p2": {
+      "source": "055ee3c4dad27971",
+      "output": "f6d8014778e2d991"
+    },
+    "features.gesperrten-aufruf-freigeben.details.p3": {
+      "source": "1ad2edc437209aa2",
+      "output": "a59562629de71a60"
+    },
+    "features.gesperrten-aufruf-freigeben.summary": {
+      "source": "6f2391fa53e3065a",
+      "output": "a891165b8b505b99"
+    },
+    "features.gesperrten-aufruf-freigeben.title": {
+      "source": "1f0834c0bbd78f5b",
+      "output": "aa527f18bc863ff0"
+    },
+    "features.gesperrten-aufruf-freigeben.where": {
+      "source": "1ad3c78fe5284b19",
+      "output": "81e604df9d83c48b"
     },
     "features.gliederung-beim-ueberfahren.details.p1": {
       "source": "9c7fd0a43fe7f3cc",

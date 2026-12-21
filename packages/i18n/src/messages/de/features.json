@@ -2235,5 +2235,15 @@
       "p3": "Schaltest du die Freigaben aus oder meldest das Gerät ab, gilt der Schlüssel nicht mehr. Meldest du dasselbe Telefon neu an, ist es ein neues Gerät ohne Schlüssel. Die Liste zeigt bei jedem Gerät, ob ein Schlüssel hinterlegt ist und wann zuletzt entschieden wurde. Agenten, die eingebaute KI und Tokens können weiterhin keine Freigabe erteilen."
     },
     "where": "Einstellungen, Verbindungen, Angemeldete Apps."
+  },
+  "gesperrten-aufruf-freigeben": {
+    "title": "Gesperrten Aufruf der KI freigeben",
+    "summary": "Hat die KI in einem Chat fremde Inhalte gelesen, sperrt sie danach schreibende Werkzeuge. Einen solchen gesperrten Aufruf, etwa einen Eintrag auf einem externen MCP-Server, kann sie dir zur Freigabe vorlegen. Du siehst Werkzeug und Werte und entscheidest mit „Ausführen“ oder „Nicht ausführen“.",
+    "details": {
+      "p1": "Die Karte erscheint im Chat und unter „Wartet auf dich“. Sie zeigt das Werkzeug, bei einem externen Werkzeug auch den Server, und jeden Wert als Text. Lange Werte klappst du auf. Ein Hinweis erinnert daran, dass die Werte nach dem Lesen fremder Inhalte entstanden sind.",
+      "p2": "Nach „Ausführen“ läuft genau dieser Aufruf einmal, mit genau diesen Werten und in deinem Namen. Alle anderen Prüfungen gelten dabei weiter, nur die Sperre nach Fremdinhalt hebt deine Entscheidung auf. Das Ergebnis geht als nächste Nachricht in den Chat. „Nicht ausführen“ führt nichts aus und sagt das der KI.",
+      "p3": "Entscheiden kannst du im Browser, mit einem Freigabe-Knopf in Telegram, wenn du ihn eingeschaltet hast, oder signiert in der App. Ein getipptes „Ja“ im Chat führt nichts aus. Eine Freigabe gilt einen Tag. Seiten-Änderungen laufen weiter als Vorschlag mit Vergleich."
+    },
+    "where": "Im Chat unter der Antwort der KI und unter „Wartet auf dich“."
   }
 }

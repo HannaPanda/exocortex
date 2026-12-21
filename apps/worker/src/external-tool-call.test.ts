@@ -253,6 +253,7 @@ describe('calling an external tool', () => {
         ],
         moreSources: 0,
         ways: ['do_it_yourself'],
+        call: 2,
       },
     });
     expect(result.text).toContain('Aufruf 1 (mcp_health__get_weight)');

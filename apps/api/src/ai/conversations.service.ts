@@ -49,6 +49,12 @@ import { runChatCommand } from './chat-command-runner';
 import { parseChatCommand, type ParsedChatCommand } from './chat-commands';
 import { requestConversationCompaction } from './conversation-compaction';
 import {
+  answerPrelude,
+  type ChatAnswerPrelude,
+  type PreludeEntry,
+  writePrelude,
+} from './conversation-prelude';
+import {
   compactionHolds,
   CONVERSATION_SELECT,
   conversationMessageToContract,
@@ -117,9 +123,6 @@ function commandIn(input: {
 }
 
 /** The system line naming the questions an answer answers (issue #275). */
-function answerPrelude(input: { answer?: { prelude: string } }): string[] {
-  return input.answer === undefined ? [] : [input.answer.prelude];
-}
 
 /** The list preview of a first user line: collapsed and cut to `PREVIEW_MAX_CHARS`. */
 function previewOf(content: string): string {
@@ -454,7 +457,7 @@ export class ConversationsService {
      * question; an answer leaves the chat's other questions as they are,
      * where a message the person typed overtakes them.
      */
-    answer?: { prelude: string };
+    answer?: ChatAnswerPrelude;
     /**
      * Internal, like `workItemId`: the message hands on words a run wrote
      * after reading foreign text (issue #397), a work item's report or a
@@ -529,7 +532,7 @@ export class ConversationsService {
     // sort before it. Explicit timestamps rather than `now()` defaults: two
     // consecutive statements are not guaranteed to land on different
     // milliseconds, and `orderBy createdAt` would then be free to invert them.
-    const preludeContents: string[] = [];
+    const preludeContents: (string | PreludeEntry)[] = [];
     if (announceSwitch) preludeContents.push(formatContextSwitch(documentTitle));
     preludeContents.push(...answerPrelude(input));
 
@@ -553,20 +556,12 @@ export class ConversationsService {
     await this.overtakeQuestions(conversation, input);
 
     const startedAt = new Date();
-    const preludeMessages = [];
-    for (const [index, preludeContent] of preludeContents.entries()) {
-      preludeMessages.push(
-        await this.prisma.aiConversationMessage.create({
-          data: {
-            conversationId: conversation.id,
-            role: 'SYSTEM',
-            content: preludeContent,
-            estimatedTokens: estimateMessageTokens({ role: 'system', content: preludeContent }),
-            createdAt: new Date(startedAt.getTime() + index),
-          },
-        }),
-      );
-    }
+    const preludeMessages = await writePrelude(
+      this.prisma,
+      conversation.id,
+      preludeContents,
+      startedAt,
+    );
 
     const userMessage = await this.prisma.aiConversationMessage.create({
       data: {
