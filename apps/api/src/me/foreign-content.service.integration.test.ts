@@ -7,7 +7,7 @@ import { type ExocortexCredential } from '../auth/session.guard';
 import { runWithRequestContext } from '../common/correlation';
 import { type WorkItemActor } from '../work-items/work-item-actor';
 
-import { ForeignContentService,type ForeignMarkCaller } from './foreign-content.service';
+import { ForeignContentService, type ForeignMarkCaller } from './foreign-content.service';
 
 /**
  * "Als fremd markiert" and "Ist sicher" against the real database (issue
