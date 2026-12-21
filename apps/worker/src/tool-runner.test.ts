@@ -8,6 +8,7 @@ import { GUIDED_PAGE_TOOLS } from '@exocortex/contracts';
 import { createLogger, type Logger } from '@exocortex/logger';
 import { TOOL_DOMAINS, toolsFor } from '@exocortex/mcp-tools';
 
+import { toolCallEvent } from './processors/ai-run/run-events';
 import { WEB_REACH_TOOLS } from './tool-gate';
 import { createToolRunner, type CreateToolRunnerInput, type ToolRunner } from './tool-runner';
 
@@ -1059,6 +1060,26 @@ describe('the tool runner as a duplicate guard', () => {
     expect((await runner.run(A_WRITE)).refused).toBe(true);
   });
 
+  it('names the call of this run that locked writing, by number and tool (issue #428)', async () => {
+    const runner = await servingRunner([
+      searchBody(null),
+      searchBody({ trusted: false, reason: 'not_own' }),
+    ]);
+    await runner.run(A_SEARCH);
+    await runner.run(A_SEARCH);
+    const write = await runner.run(A_WRITE);
+
+    expect(write.refusal?.args).toEqual({
+      tool: 'exo_page_write',
+      sources: [{ via: 'tool_call', origin: 'attachment', tool: 'exo_search', call: 2, count: 1 }],
+      moreSources: 0,
+      // This run read it itself: a new conversation would read it again.
+      ways: ['propose', 'do_it_yourself'],
+    });
+    expect(write.text).toContain('Aus diesem Lauf: Aufruf 2 (exo_search)');
+    expect(write.text).toContain('exo_changeset_propose');
+  });
+
   it("fences a snippet out of the requester's own screened file but keeps writing open", async () => {
     const runner = await servingRunner([searchBody({ trusted: true, reason: 'own_screened' })]);
     const found = await runner.run(A_SEARCH);
@@ -1216,5 +1237,109 @@ describe('the agent profile as a limit (issue #143)', () => {
     });
     expect(outcome).toMatchObject({ isError: true, refused: true });
     expect(runner.toolContext().domains).not.toContain('web');
+  });
+});
+
+/**
+ * A refusal after foreign text names its real source and only the ways out
+ * that exist for this call (issue #428): no network, the marks are set the
+ * way the run sets them before its first turn.
+ */
+describe('the refusal after foreign text', () => {
+  const EARLIER = '2026-12-20T09:14:00.000Z';
+  const fromHistory = {
+    via: 'conversation',
+    message: 'tool_answer',
+    tool: 'exo_web_fetch',
+    at: EARLIER,
+  } as const;
+  const write = (name: string, args: Record<string, unknown>) => ({
+    name,
+    argumentsJson: JSON.stringify(args),
+    correlationId: 'corr-428',
+  });
+
+  it("names the chat's earlier message and offers a new conversation", async () => {
+    const runner = runnerWith({ chatRun: true });
+    runner.noteUntrustedContent('web', fromHistory);
+    const result = await runner.run(A_WRITE);
+
+    expect(result.failureCode).toBe('untrusted_context');
+    expect(result.refusal).toEqual({
+      key: 'untrustedContext',
+      args: {
+        tool: 'exo_page_write',
+        sources: [{ ...fromHistory, origin: 'web', count: 1 }],
+        moreSources: 0,
+        ways: ['propose', 'new_conversation', 'do_it_yourself'],
+      },
+    });
+    expect(result.text).toContain('Aus dem Verlauf dieser Unterhaltung');
+    expect(result.text).toContain('Eine neue Unterhaltung beginnen');
+    expect(result.text).toContain('auch eine Bestätigung in dieser Unterhaltung hebt die Sperre');
+  });
+
+  it('offers no new conversation once this run has read foreign text itself', async () => {
+    const runner = runnerWith({ chatRun: true });
+    runner.noteUntrustedContent('web', fromHistory);
+    runner.noteUntrustedContent('attachment', { via: 'context', part: 'page_images' });
+    const result = await runner.run(A_WRITE);
+
+    expect(result.refusal?.args.ways).toEqual(['propose', 'do_it_yourself']);
+    expect(result.refusal?.args.sources.map((source) => source.via)).toEqual([
+      'conversation',
+      'context',
+    ]);
+    expect(result.text).toContain('die Bilder und Dateien der geöffneten Seite');
+  });
+
+  it("names a work item's hand-over and offers no new conversation for it", async () => {
+    const runner = runnerWith({ chatRun: false });
+    runner.noteUntrustedContent('web', { via: 'work_item', at: EARLIER });
+    const result = await runner.run(A_WRITE);
+
+    expect(result.refusal?.args.sources).toEqual([
+      { via: 'work_item', origin: 'web', at: EARLIER, count: 1 },
+    ]);
+    expect(result.refusal?.args.ways).toEqual(['propose', 'do_it_yourself']);
+    expect(result.text).toContain('Aus dem Auftrag');
+  });
+
+  it('offers a proposal only for a page write a proposal can carry', async () => {
+    const runner = runnerWith({ chatRun: true });
+    runner.noteUntrustedContent('web', fromHistory);
+    const rename = await runner.run(
+      write('exo_page_rename', { documentId: 'doc-1', title: 'Neuer Titel' }),
+    );
+    expect(rename.failureCode).toBe('untrusted_context');
+    expect(rename.refusal?.args.ways).toEqual(['new_conversation', 'do_it_yourself']);
+    expect(rename.text).not.toContain('exo_changeset_propose');
+    expect(rename.text).not.toContain('Als Vorschlag');
+
+    const create = await runner.run(
+      write('exo_page_create', { workspaceId: 'ws-1', title: 'Neu' }),
+    );
+    expect(create.refusal?.args.ways).toContain('propose');
+  });
+
+  it('offers no proposal to a run whose profile keeps the proposal tool out', async () => {
+    const runner = runnerWith({ chatRun: true, allowedDomains: ['core', 'pages'] });
+    runner.noteUntrustedContent('web', fromHistory);
+    const result = await runner.run(A_WRITE);
+    expect(result.refusal?.args.ways).toEqual(['new_conversation', 'do_it_yourself']);
+  });
+
+  it('keeps the refusal on the timeline as facts', async () => {
+    const runner = runnerWith({ chatRun: true });
+    runner.noteUntrustedContent('web', fromHistory);
+    const result = await runner.run(A_WRITE);
+    const event = toolCallEvent({
+      iteration: 1,
+      toolName: 'exo_page_write',
+      target: 'document:doc-1',
+      result,
+      skipped: false,
+    });
+    expect(event.kind === 'tool_call' ? event.data.refusal : undefined).toEqual(result.refusal);
   });
 });

@@ -145,7 +145,11 @@ function renderToolCall(entry: TimelineEntryOf<'tool_call'>): string {
     ...(entry.review === undefined ? [] : [describeReview(entry.review)]),
   ];
   const target = entry.target === null ? '' : ` → ${entry.targetTitle ?? entry.target}`;
-  return `${entry.toolName} ${entry.status}${target}, ${notes.join(', ')}`;
+  const line = `${entry.toolName} ${entry.status}${target}, ${notes.join(', ')}`;
+  // Why a write was refused and what was left to do (issue #428), as the API
+  // rendered it for the reader; the facts behind it are in `data`.
+  if (entry.refusalText === undefined) return line;
+  return [line, ...entry.refusalText.split('\n').map((text) => `    ${text}`)].join('\n');
 }
 
 const REVIEW_WORDS: Record<AiRunAutonomyReview['verdict'], string> = {

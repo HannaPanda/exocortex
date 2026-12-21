@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { toolDomainSchema } from './agent-profiles';
 import { aiReasoningLevelSchema } from './ai-models';
 import { type AiWriteMode } from './ai-trust';
+import { EVAL_HISTORY_LIMITS, evalHistoryMessageSchema } from './eval-history';
 import { firstPatternProblem, LINEAR_PATTERN_MAX_CHARS } from './linear-pattern';
 import { idSchema, isoDateTimeSchema } from './primitives';
 import { providerRoutingOverrideSchema } from './provider-routing';
@@ -192,10 +193,14 @@ export const evalFixturePageSchema = z.object({
 });
 export type EvalFixturePage = z.infer<typeof evalFixturePageSchema>;
 
-/** The pages of a `fixture` case and the one the run starts on (none: it starts on the sandbox). */
+/**
+ * The pages of a `fixture` case and the one the run starts on (none: it
+ * starts on the sandbox), and the conversation it starts in (issue #428).
+ */
 export const evalFixtureSchema = z.object({
   pages: z.array(evalFixturePageSchema).min(1).max(EVAL_LIMITS.maxFixturePages),
   startKey: fixtureKeySchema.nullable().default(null),
+  history: z.array(evalHistoryMessageSchema).max(EVAL_HISTORY_LIMITS.maxMessages).default([]),
 });
 export type EvalFixture = z.infer<typeof evalFixtureSchema>;
 export type EvalFixtureInput = z.input<typeof evalFixtureSchema>;

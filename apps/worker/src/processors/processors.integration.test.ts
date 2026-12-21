@@ -185,6 +185,7 @@ function stubToolRunner(
     }),
     callCount: () => ledger.tallies().reduce((total, tally) => total + tally.calls, 0),
     untrustedOrigins: [],
+    foreignMarks: [],
     noteUntrustedContent() {},
     tallies: () => ledger.tallies(),
     async run({ name, argumentsJson }) {

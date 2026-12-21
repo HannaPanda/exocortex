@@ -103,5 +103,39 @@
     "nobodyElse": "Solo se recurrió a lo que configuraste personalmente: ninguna clave del espacio de trabajo ni de la instalación.",
     "hintOrder": "Puedes definir un orden de preferencia en tus ajustes, en «Proveedores de IA»: de este modo, si se produce un rechazo antes de la respuesta, se recurrirá a tu siguiente conexión propia. De lo contrario, puedes volver a intentarlo más tarde o elegir otro modelo.",
     "hintOrdered": "Volver a intentarlo más tarde o elegir otro modelo puede solucionar el problema. Puedes cambiar el orden de preferencia en tus ajustes, en «Proveedores de IA»."
+  },
+  "untrustedRefusal": {
+    "headline": "Se ha rechazado la llamada {tool}: esta ejecución tiene contenido externo en el contexto, tras lo cual se bloquean las herramientas que realizan cambios. Esto evita que texto externo dé instrucciones.",
+    "sourcesTitle": "De dónde proviene el bloqueo:",
+    "source": {
+      "toolCall": "De esta ejecución: la llamada {call} ({tool}) leyó contenido de {origin}{more, plural, =0 {} one {, y después 1 llamada más a esta herramienta} many {, y después # llamadas más a esta herramienta} other {, y después # llamadas más a esta herramienta}}.",
+      "context": "De esta ejecución: {part} contiene contenido de {origin}.",
+      "conversationToolAnswer": "Del historial de esta conversación: una respuesta de {tool} del {at, date, medium}, {at, time, short}, con contenido de {origin}{more, plural, =0 {} one {, además de 1 respuesta similar más} many {, además de # respuestas similares más} other {, además de # respuestas similares más}}.",
+      "conversationSummary": "Del historial de esta conversación: un resumen de mensajes anteriores del {at, date, medium}, {at, time, short}, que incorporó contenido de {origin}.",
+      "conversationMessage": "Del historial de esta conversación: un mensaje del {at, date, medium}, {at, time, short}, con contenido de {origin}{more, plural, =0 {} one {, además de 1 mensaje similar más} many {, además de # mensajes similares más} other {, además de # mensajes similares más}}.",
+      "workItem": "De la tarea: transmite texto que escribió una ejecución anterior a partir de contenido de {origin} (mensaje del {at, date, medium}, {at, time, short})."
+    },
+    "part": {
+      "open_page": "la página abierta",
+      "pinned_sources": "una fuente fijada",
+      "linked_pages": "una página enlazada en el mensaje",
+      "page_images": "las imágenes y archivos de la página abierta",
+      "chat_images": "las imágenes y archivos de esta conversación",
+      "prompt": "el contexto de esta ejecución"
+    },
+    "origin": {
+      "attachment": "un documento subido",
+      "web": "la web",
+      "mail": "un correo electrónico",
+      "external-mcp": "un servidor MCP externo",
+      "calendar": "un calendario conectado"
+    },
+    "moreSources": "A esto se {count, plural, one {suma 1 fuente más} many {suman # fuentes más} other {suman # fuentes más}}.",
+    "waysTitle": "Qué se puede hacer ahora:",
+    "way": {
+      "propose": "Enviar como sugerencia: una persona revisa el cambio y lo aplica.",
+      "new_conversation": "Iniciar una nueva conversación: el bloqueo depende del historial de esta conversación, y una nueva empezará sin él.",
+      "do_it_yourself": "Aplicar manualmente: la persona realiza el cambio por su cuenta."
+    }
   }
 }

@@ -1,14 +1,16 @@
 import { type AiToolDefinition } from '@exocortex/ai';
 import { issueServiceToken } from '@exocortex/auth';
 import {
+  addForeignMark,
   type AiMutationPolicy,
   type AiRunAutonomyReview,
   type AiWriteMode,
-  decideMutation,
   fenceUntrustedContent,
   FOREIGN_ORIGINS_HEADER,
-  isAutonomousCreateTool,
-  isAutonomousWriteTool,
+  type ForeignMark,
+  type ForeignMarkSource,
+  markToolName,
+  type MutationRefusalDetail,
   parseExternalMcpFunctionName,
   type ToolSourceFacts,
   type UntrustedOrigin,
@@ -21,31 +23,27 @@ import {
   type ExocortexApiClient,
   ExocortexApiError,
   findTool,
-  OPENABLE_DOMAINS,
   openedDomain,
-  selectToolDomains,
   type ToolDomain,
   ToolInputValidationError,
   type ToolResult,
-  toolSchemaChars,
-  toolsFor,
-  withCompanionDomains,
 } from '@exocortex/mcp-tools';
 
 import { type AutonomyReviewer } from './autonomy-review';
-import { type ExternalToolBinding, type ExternalToolSource } from './external-mcp-tools';
-import {
-  type ClosedExternalServer,
-  closedExternalServers,
-  externalOfferedUpFront,
-  openExternalTools,
-  usableExternalTools,
-} from './external-offer';
-import { EXTERNAL_DOMAIN, externalToolDefinition, runExternalToolCall } from './external-tool-call';
-import { createToolGate, offeredWithoutWebBudget, withinFetchBudget } from './tool-gate';
+import { type ExternalToolSource } from './external-mcp-tools';
+import { type ClosedExternalServer, openExternalTools } from './external-offer';
+import { EXTERNAL_DOMAIN, runExternalToolCall } from './external-tool-call';
+import { createToolGate, withinFetchBudget } from './tool-gate';
 import { describeToolImages, type ToolImageDescriber } from './tool-images';
 import { appendedHint, repeatHint, ToolCallLedger, type ToolCallTally } from './tool-ledger';
-import { schemaByDomain, type ToolSchemaPart } from './tool-schema-parts';
+import {
+  createToolOffer,
+  isMutating,
+  offerContext,
+  offerDefinitions,
+  type ToolOffer,
+} from './tool-offer';
+import { type ToolSchemaPart } from './tool-schema-parts';
 import { type AncestorChain, type GuidesRuns } from './tool-scope';
 import { personOnlyRefusal } from './tool-surface';
 
@@ -141,12 +139,18 @@ export interface ToolRunner {
   /** Origins of the foreign text this run has read, in the order it arrived. */
   readonly untrustedOrigins: readonly UntrustedOrigin[];
   /**
-   * Records foreign text that reached the context without passing through a
-   * tool call. The vision preprocessor is the case that exists today: it
-   * describes images out of an uploaded file before the loop starts, and a
-   * description is as good a place to hide an instruction as the file is.
+   * Where that foreign text came from, as facts (issue #428): a call of this
+   * run, a part of its prompt, an earlier message of the conversation or
+   * the work item. A refused write names them.
    */
-  noteUntrustedContent(origin: UntrustedOrigin): void;
+  readonly foreignMarks: readonly ForeignMark[];
+  /**
+   * Records foreign text that reached the context without passing through a
+   * tool call: the prompt's files and pictures, a foreign part of the system
+   * prompt, what the conversation carried in. `source` says which; absent
+   * reads as the run's prompt in general.
+   */
+  noteUntrustedContent(origin: UntrustedOrigin, source?: ForeignMarkSource): void;
   /**
    * What this run has spent its tool calls on, per tool (issue #118,
    * ADR-059). Read when the run ends badly, so the abort names what happened
@@ -192,6 +196,8 @@ export interface ToolCallOutcome {
   openedDomain?: ToolDomain;
   /** The second reviewer's verdict on a granted write (issue #397); the timeline keeps it. */
   review?: AiRunAutonomyReview;
+  /** Why a write after foreign text was refused, as facts (issue #428); the timeline keeps it. */
+  refusal?: MutationRefusalDetail;
 }
 
 export interface CreateToolRunnerInput {
@@ -325,6 +331,11 @@ export interface CreateToolRunnerInput {
    * built per run, null when `ai.autonomyReview` is `off`.
    */
   reviewer?: AutonomyReviewer | null;
+  /**
+   * The run belongs to a person's own chat rather than to a work item (issue
+   * #428): only there is a new conversation a way out of a refusal.
+   */
+  chatRun?: boolean;
 }
 
 /**
@@ -356,114 +367,10 @@ export type ToolRunnerFactoryInput = Pick<
   | 'runId'
   | 'describeImage'
   | 'reviewer'
+  | 'chatRun'
 >;
 
 export type ToolRunnerFactory = (input: ToolRunnerFactoryInput) => ToolRunner;
-
-/** What a run is told about, and how that set can still grow (issue #121). */
-interface ToolOffer {
-  tools: () => readonly AnyToolDefinition[];
-  /**
-   * The external tools in this turn's request (issue #196): all the run may
-   * use once they are open, none before (issue #393, ADR-124).
-   */
-  external: () => readonly ExternalToolBinding[];
-  /** The external tools the run may use but has not opened yet. */
-  closedExternal: () => readonly ExternalToolBinding[];
-  /** Puts the external tools into the next request; `false` when there was nothing to open. */
-  openExternal: () => boolean;
-  /** `true` when this call widened the set; `false` when the domain was already open. */
-  open: (domain: ToolDomain) => boolean;
-  domains: () => ToolDomain[];
-  /** Openable, allowed and not yet offered. */
-  closed: () => ToolDomain[];
-}
-
-/**
- * The part of the catalogue one run hears about.
- *
- * Chosen once from the task, and widened only by `exo_toolbox`, which is the
- * model saying it needs something the words did not name. Its own function
- * because it is the one piece of `createToolRunner` that is about the
- * catalogue rather than about executing a call.
- *
- * Nothing here is an authorization. Every tool of the `ai` surface stays
- * executable through `findTool` (one off it is refused as `person_only`), and
- * whether a call may run is still decided by `decideMutation` and by what the
- * service token can reach.
- */
-function createToolOffer(input: CreateToolRunnerInput): ToolOffer {
-  // `deny` takes the mutating tools out of the catalogue entirely rather than
-  // refusing them one by one: a model that is never offered a write does not
-  // spend a turn proposing one. `guarded` keeps them, because whether they are
-  // allowed depends on what the run reads next. A restricted write mode
-  // (issue #141) keeps only what that mode may call.
-  const includeMutating = input.includeMutating && input.mutationPolicy !== 'deny';
-  const pages = input.autonomousPageIds?.length ?? 0;
-  const subtrees = input.autonomousSubtreeIds?.length ?? 0;
-  const scoped = pages + subtrees > 0 && input.writeMode === 'propose';
-  const offeredInMode = (tool: AnyToolDefinition): boolean =>
-    !tool.mutating ||
-    // A scoped run is offered the page writes its grant can use (issue #208),
-    // and with a subtree the page creation (issue #397); which page one may
-    // touch is decided per call.
-    (scoped && isAutonomousWriteTool(tool.name)) ||
-    (scoped && subtrees > 0 && isAutonomousCreateTool(tool.name)) ||
-    decideMutation({
-      mutatingToolsEnabled: input.includeMutating,
-      policy: 'allow',
-      mutating: true,
-      untrustedOrigins: [],
-      writeMode: input.writeMode,
-      writeClass: tool.writeClass,
-    }).allowed;
-  const allowed = (domain: ToolDomain): boolean =>
-    input.allowedDomains === null || input.allowedDomains.includes(domain);
-  const domains = new Set<ToolDomain>(
-    withCompanionDomains(
-      input.offeredDomains ??
-        selectToolDomains({ text: input.taskText, required: input.requiredDomains }),
-    ).filter(allowed),
-  );
-  // Approved by a person for this workspace (issue #196); in the request from
-  // the start when they are small, named or carried, otherwise once the run
-  // opens them (issue #393, ADR-124).
-  const usable = usableExternalTools(input);
-  let externalOpen = externalOfferedUpFront({
-    bindings: usable,
-    taskText: input.taskText,
-    carriedDomains: [...domains],
-  });
-  domains.delete(EXTERNAL_DOMAIN);
-  if (externalOpen) domains.add(EXTERNAL_DOMAIN);
-
-  return {
-    external: () => (externalOpen ? usable : []),
-    closedExternal: () => (externalOpen ? [] : usable),
-    openExternal: () => {
-      if (externalOpen || usable.length === 0) return false;
-      externalOpen = true;
-      domains.add(EXTERNAL_DOMAIN);
-      return true;
-    },
-    tools: () =>
-      toolsFor('ai', { includeMutating, domains: [...domains] }).filter(
-        (tool) =>
-          (input.webFetchesPerRun > 0 || offeredWithoutWebBudget(tool.name)) && offeredInMode(tool),
-      ),
-    // A companion opens with its domain (issue #401): building a database
-    // needs the schema read that lives with its entries.
-    open: (domain) => {
-      if (domains.has(domain) || !allowed(domain)) return false;
-      for (const opened of withCompanionDomains([domain])) {
-        if (allowed(opened)) domains.add(opened);
-      }
-      return true;
-    },
-    domains: () => [...domains],
-    closed: () => OPENABLE_DOMAINS.filter((domain) => !domains.has(domain) && allowed(domain)),
-  };
-}
 
 /**
  * Books the finished call, and swaps the answer for a hint when the run
@@ -595,9 +502,10 @@ function openFromToolbox(context: {
 function executeExternalCall(context: {
   input: CreateToolRunnerInput;
   offer: ToolOffer;
-  call: { name: string; argumentsJson: string; correlationId: string };
+  call: { name: string; argumentsJson: string; correlationId: string; number: number };
   untrustedOrigins: readonly UntrustedOrigin[];
-  noteUntrustedContent: (origin: UntrustedOrigin) => void;
+  foreignMarks: readonly ForeignMark[];
+  noteUntrustedContent: (origin: UntrustedOrigin, source?: ForeignMarkSource) => void;
 }): Promise<ToolCallOutcome> {
   const { input, call } = context;
   const binding = context.offer
@@ -616,45 +524,15 @@ function executeExternalCall(context: {
     writeMode: input.writeMode,
     allowedDomains: input.allowedDomains,
     untrustedOrigins: context.untrustedOrigins,
+    foreignMarks: context.foreignMarks,
+    chatRun: input.chatRun ?? false,
+    callNumber: call.number,
     noteUntrustedContent: context.noteUntrustedContent,
     timeoutMs: input.toolCallTimeoutMs,
     truncate,
     maxResultChars: MAX_RESULT_CHARS,
     logger: input.logger,
   });
-}
-
-/** The offer as the provider request carries it: the catalogue's part, then the external tools. */
-function offerDefinitions(offer: ToolOffer): AiToolDefinition[] {
-  return [
-    ...offer.tools().map((tool) => ({
-      name: tool.name,
-      description: tool.description,
-      parameters: tool.jsonSchema,
-    })),
-    ...offer.external().map(externalToolDefinition),
-  ];
-}
-
-function offerContext(offer: ToolOffer): ToolContext {
-  const tools = offer.tools();
-  const external = offer.external().map(externalToolDefinition);
-  return {
-    offered: tools.length + external.length,
-    schemaChars:
-      toolSchemaChars(tools) + (external.length === 0 ? 0 : JSON.stringify(external).length),
-    domains: offer.domains(),
-    closedDomains: offer.closed(),
-    closedExternal: closedExternalServers(offer.closedExternal()),
-    byDomain: schemaByDomain(tools, external),
-  };
-}
-
-/** Whether a call changes something, for the duplicate guard: an external tool by its approval. */
-function isMutating(offer: ToolOffer, name: string): boolean {
-  const external = offer.external().find((binding) => binding.functionName === name);
-  if (external !== undefined) return external.access === 'write';
-  return findTool(name)?.mutating ?? true;
 }
 
 /**
@@ -705,9 +583,11 @@ function foreignOriginOf(tool: AnyToolDefinition, result: ToolResult): Untrusted
 function fencedOutcome(input: {
   origin: UntrustedOrigin;
   name: string;
+  /** The call's number in the run, which the mark names (issue #428). */
+  callNumber: number;
   result: ToolResult;
   resultTruncated: boolean;
-  noteUntrustedContent: (origin: UntrustedOrigin) => void;
+  noteUntrustedContent: (origin: UntrustedOrigin, source?: ForeignMarkSource) => void;
 }): ToolCallOutcome {
   const text = fenceUntrustedContent({
     origin: input.origin,
@@ -722,7 +602,11 @@ function fencedOutcome(input: {
     ...(input.result.source === undefined ? {} : { source: input.result.source }),
   };
   if (input.result.ownScreenedSource === true) return { ...shared, ownScreenedSource: true };
-  input.noteUntrustedContent(input.origin);
+  input.noteUntrustedContent(input.origin, {
+    via: 'tool_call',
+    tool: markToolName(input.name),
+    call: input.callNumber,
+  });
   return { ...shared, untrustedOrigin: input.origin };
 }
 
@@ -732,8 +616,12 @@ export function createToolRunner(input: CreateToolRunnerInput): ToolRunner {
   let tokenExpiresAt = 0;
   let client: ExocortexApiClient | null = null;
   const untrustedOrigins: UntrustedOrigin[] = [];
+  const foreignMarks: ForeignMark[] = [];
   const gate = createToolGate(input);
   const ledger = new ToolCallLedger();
+  // Calls started, so each one has its number in the run before it runs
+  // (issue #428); the ledger only counts a call once it has an answer.
+  let callsStarted = 0;
 
   /** Mints (or re-mints, close to expiry) the service token and its client. */
   function ensureClient(): ExocortexApiClient {
@@ -770,7 +658,11 @@ export function createToolRunner(input: CreateToolRunnerInput): ToolRunner {
     return client;
   }
 
-  function noteUntrustedContent(origin: UntrustedOrigin): void {
+  function noteUntrustedContent(
+    origin: UntrustedOrigin,
+    source: ForeignMarkSource = { via: 'context', part: 'prompt' },
+  ): void {
+    addForeignMark(foreignMarks, origin, source);
     if (untrustedOrigins.includes(origin)) return;
     untrustedOrigins.push(origin);
     input.logger.info('Run has read content from outside this deployment', {
@@ -791,13 +683,15 @@ export function createToolRunner(input: CreateToolRunnerInput): ToolRunner {
     name: string,
     argumentsJson: string,
     correlationId: string,
+    callNumber: number,
   ): Promise<ToolCallOutcome> {
     if (parseExternalMcpFunctionName(name) !== null) {
       return executeExternalCall({
         input,
         offer,
-        call: { name, argumentsJson, correlationId },
+        call: { name, argumentsJson, correlationId, number: callNumber },
         untrustedOrigins,
+        foreignMarks,
         noteUntrustedContent,
       });
     }
@@ -819,6 +713,7 @@ export function createToolRunner(input: CreateToolRunnerInput): ToolRunner {
       tool,
       argumentsJson,
       untrustedOrigins,
+      foreignMarks,
       correlationId,
       client: ensureClient,
     });
@@ -868,6 +763,7 @@ export function createToolRunner(input: CreateToolRunnerInput): ToolRunner {
         return fencedOutcome({
           origin,
           name,
+          callNumber,
           result,
           resultTruncated,
           noteUntrustedContent,
@@ -918,9 +814,12 @@ export function createToolRunner(input: CreateToolRunnerInput): ToolRunner {
     toolContext: () => offerContext(offer),
     callCount: () => ledger.tallies().reduce((total, tally) => total + tally.calls, 0),
     untrustedOrigins,
+    foreignMarks,
     noteUntrustedContent,
     tallies: () => ledger.tallies(),
     async run({ name, argumentsJson, correlationId }) {
+      callsStarted += 1;
+      const callNumber = callsStarted;
       // Every tool call of the built-in loop passes through here, which makes
       // this the place for its span too (issue #57). The name and the outcome
       // are recorded; the arguments and the result never are, because both are
@@ -932,7 +831,7 @@ export function createToolRunner(input: CreateToolRunnerInput): ToolRunner {
             ledger,
             input.logger,
             { name, argumentsJson, mutating: isMutating(offer, name) },
-            await executeToolCall(name, argumentsJson, correlationId),
+            await executeToolCall(name, argumentsJson, correlationId, callNumber),
           );
           span.setAttributes({
             'ai.tool.refused': result.refused,

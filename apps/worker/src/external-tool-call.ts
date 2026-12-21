@@ -4,12 +4,17 @@ import {
   type AiWriteMode,
   decideMutation,
   fenceUntrustedContent,
+  type ForeignMark,
+  type ForeignMarkSource,
+  markToolName,
+  type MutationRefusalDetail,
   type ToolDomain,
   type UntrustedOrigin,
 } from '@exocortex/contracts';
 import { type Logger } from '@exocortex/logger';
 
 import { type ExternalToolBinding, type ExternalToolSource } from './external-mcp-tools';
+import { untrustedRefusal } from './tool-gate';
 
 /**
  * The built-in loop's half of an external MCP tool (issue #196, stage 3,
@@ -52,7 +57,13 @@ export interface ExternalCallContext {
   writeMode: AiWriteMode;
   allowedDomains: readonly ToolDomain[] | null;
   untrustedOrigins: readonly UntrustedOrigin[];
-  noteUntrustedContent: (origin: UntrustedOrigin) => void;
+  /** Where that foreign text came from (issue #428), named when a write is refused. */
+  foreignMarks?: readonly ForeignMark[];
+  /** The run belongs to a person's own chat, where a new conversation is a way out. */
+  chatRun?: boolean;
+  /** This call's number in the run, which a mark it sets names. */
+  callNumber?: number;
+  noteUntrustedContent: (origin: UntrustedOrigin, source?: ForeignMarkSource) => void;
   timeoutMs: number;
   /** The loop's cap; the answer is cut to it before it is fenced. */
   truncate: (text: string) => string;
@@ -69,6 +80,8 @@ export interface ExternalCallResult {
   source?: { server: string };
   resultTruncated?: boolean;
   failureCode?: string;
+  /** Why a write after foreign text was refused, as facts (issue #428). */
+  refusal?: MutationRefusalDetail;
 }
 
 /**
@@ -131,24 +144,20 @@ const REVOKED_TEXT: Readonly<Record<string, string>> = {
 };
 
 /**
- * The refusal the model reads for an external write. `decideMutation` names
- * `exo_changeset_propose` as the way out, which is right for a page and wrong
- * here: a proposal holds page writes, and nothing can propose a change on
- * somebody else's server. So the way out is the person, in the next message.
+ * The refusal the model reads for an external write that is not about
+ * foreign text (that one is `untrustedRefusal`, issue #428). A proposal holds
+ * page writes, and nothing can propose a change on somebody else's server, so
+ * the way out is the person doing it. Not "confirm it in your next message":
+ * the next run of the conversation is held to the same mode and settings.
  */
 function externalRefusalText(code: string, message: string): string {
   if (code === 'mutations_disabled' || code === 'mutating_tools_off') return message;
-  const reason =
-    code === 'untrusted_context'
-      ? 'Dieser Lauf hat Fremdinhalte gelesen, und danach sind schreibende Werkzeuge gesperrt. ' +
-        'Das ist kein Fehler, sondern der Schutz davor, dass fremder Text Anweisungen erteilt.'
-      : 'Dieser Lauf darf nichts verändern, auch nicht auf einem externen Server.';
   return (
-    `Dieser Aufruf wurde abgelehnt: ${reason} Ein Änderungsvorschlag (exo_changeset_propose) ` +
-    'kann auf einem externen Server nichts ändern, versuche es also nicht damit und rufe auch ' +
-    'kein anderes schreibendes Werkzeug auf. Nenne in deiner Antwort genau, was du eingetragen ' +
-    'hättest (Werkzeug und Werte), damit die Person es in ihrer nächsten Nachricht bestätigen ' +
-    'kann.'
+    'Dieser Aufruf wurde abgelehnt: Dieser Lauf darf nichts verändern, auch nicht auf einem ' +
+    'externen Server. Ein Änderungsvorschlag (exo_changeset_propose) kann auf einem externen ' +
+    'Server nichts ändern, versuche es also nicht damit und rufe auch kein anderes schreibendes ' +
+    'Werkzeug auf. Nenne in deiner Antwort genau, was du eingetragen hättest (Werkzeug und ' +
+    'Werte), damit die Person es selbst eintragen kann.'
   );
 }
 
@@ -198,6 +207,17 @@ export async function runExternalToolCall(
       code: decision.code,
       correlationId,
     });
+    if (decision.code === 'untrusted_context') {
+      // No proposal for a tool on somebody else's server: `untrustedRefusal`
+      // offers one for a page write only.
+      const explained = untrustedRefusal({
+        toolName: binding.functionName,
+        untrustedOrigins: context.untrustedOrigins,
+        foreignMarks: context.foreignMarks ?? [],
+        context: { chatRun: context.chatRun ?? false, allowedDomains: context.allowedDomains },
+      });
+      return { ...refusal(explained.text, decision.code), refusal: explained.refusal };
+    }
     return refusal(externalRefusalText(decision.code, decision.message), decision.code);
   }
 
@@ -241,7 +261,13 @@ export async function runExternalToolCall(
 
   // The server's words, error or not: always fenced as data. The run is
   // marked unless a person declared this server's answers their own data.
-  if (!outcome.trusted) context.noteUntrustedContent('external-mcp');
+  if (!outcome.trusted) {
+    context.noteUntrustedContent('external-mcp', {
+      via: 'tool_call',
+      tool: markToolName(binding.functionName),
+      call: context.callNumber ?? 1,
+    });
+  }
   return {
     text: fenceUntrustedContent({
       origin: 'external-mcp',

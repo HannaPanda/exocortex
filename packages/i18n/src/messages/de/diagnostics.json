@@ -103,5 +103,39 @@
     "nobodyElse": "Eingesprungen ist nur, was du selbst festgelegt hast: kein Schlüssel des Arbeitsbereichs und keiner der Installation.",
     "hintOrder": "Du kannst in deinen Einstellungen unter „KI-Anbieter“ eine Reihenfolge festlegen: dann springt bei einer Ablehnung vor der Antwort deine nächste eigene Verbindung ein. Sonst hilft ein neuer Versuch später oder ein anderes Modell.",
     "hintOrdered": "Ein neuer Versuch später oder ein anderes Modell kommt hier weiter. Deine Reihenfolge änderst du in deinen Einstellungen unter „KI-Anbieter“."
+  },
+  "untrustedRefusal": {
+    "headline": "Der Aufruf {tool} wurde abgelehnt: Dieser Lauf hat Fremdinhalt im Kontext, und danach sind verändernde Werkzeuge gesperrt. Das schützt davor, dass fremder Text Anweisungen erteilt.",
+    "sourcesTitle": "Woher die Sperre kommt:",
+    "source": {
+      "toolCall": "Aus diesem Lauf: Aufruf {call} ({tool}) hat Inhalt aus {origin} gelesen{more, plural, =0 {} one {, danach noch ein Aufruf dieses Werkzeugs} other {, danach noch # Aufrufe dieses Werkzeugs}}.",
+      "context": "Aus diesem Lauf: {part} enthält Inhalt aus {origin}.",
+      "conversationToolAnswer": "Aus dem Verlauf dieser Unterhaltung: eine Antwort von {tool} vom {at, date, medium}, {at, time, short}, mit Inhalt aus {origin}{more, plural, =0 {} one {, dazu eine weitere solche Antwort} other {, dazu # weitere solche Antworten}}.",
+      "conversationSummary": "Aus dem Verlauf dieser Unterhaltung: eine Zusammenfassung früherer Nachrichten vom {at, date, medium}, {at, time, short}, die Inhalt aus {origin} aufgenommen hat.",
+      "conversationMessage": "Aus dem Verlauf dieser Unterhaltung: eine Nachricht vom {at, date, medium}, {at, time, short}, mit Inhalt aus {origin}{more, plural, =0 {} one {, dazu eine weitere solche Nachricht} other {, dazu # weitere solche Nachrichten}}.",
+      "workItem": "Aus dem Auftrag: er gibt Text weiter, den ein früherer Lauf nach Inhalt aus {origin} geschrieben hat (Nachricht vom {at, date, medium}, {at, time, short})."
+    },
+    "part": {
+      "open_page": "die geöffnete Seite",
+      "pinned_sources": "eine angeheftete Quelle",
+      "linked_pages": "eine in der Nachricht verlinkte Seite",
+      "page_images": "die Bilder und Dateien der geöffneten Seite",
+      "chat_images": "die Bilder und Dateien dieser Unterhaltung",
+      "prompt": "der Kontext dieses Laufs"
+    },
+    "origin": {
+      "attachment": "einem hochgeladenen Dokument",
+      "web": "dem Web",
+      "mail": "einer E-Mail",
+      "external-mcp": "einem fremden MCP-Server",
+      "calendar": "einem verbundenen Kalender"
+    },
+    "moreSources": "Dazu {count, plural, one {kommt eine weitere Quelle} other {kommen # weitere Quellen}}.",
+    "waysTitle": "Was jetzt geht:",
+    "way": {
+      "propose": "Als Vorschlag einreichen: ein Mensch prüft die Änderung und übernimmt sie.",
+      "new_conversation": "Eine neue Unterhaltung beginnen: die Sperre hängt am Verlauf dieser Unterhaltung, und eine neue beginnt ohne ihn.",
+      "do_it_yourself": "Selbst eintragen: die Person nimmt die Änderung selbst vor."
+    }
   }
 }

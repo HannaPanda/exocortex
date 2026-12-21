@@ -10088,6 +10088,102 @@
       "source": "a573395a0d040863",
       "output": "32cdf34126232132"
     },
+    "diagnostics.untrustedRefusal.headline": {
+      "source": "7fb17a42e943ef85",
+      "output": "12e0ec3e2df555a9"
+    },
+    "diagnostics.untrustedRefusal.moreSources": {
+      "source": "26e45d8673309a7f",
+      "output": "7860ee6dde2523ab"
+    },
+    "diagnostics.untrustedRefusal.origin.attachment": {
+      "source": "08d37e33dedcb57b",
+      "output": "0d43795edb7474e6"
+    },
+    "diagnostics.untrustedRefusal.origin.calendar": {
+      "source": "dfecfa76a9c33121",
+      "output": "099417e05f549a8e"
+    },
+    "diagnostics.untrustedRefusal.origin.external-mcp": {
+      "source": "01614d513edd187e",
+      "output": "b5200f3d300034cf"
+    },
+    "diagnostics.untrustedRefusal.origin.mail": {
+      "source": "770ca690598b5c69",
+      "output": "6a9b3af008e90da6"
+    },
+    "diagnostics.untrustedRefusal.origin.web": {
+      "source": "7a32d6497200ae9e",
+      "output": "94e37988284bfc60"
+    },
+    "diagnostics.untrustedRefusal.part.chat_images": {
+      "source": "41f0dae963bf8283",
+      "output": "40a989136114615a"
+    },
+    "diagnostics.untrustedRefusal.part.linked_pages": {
+      "source": "49b4fcdc8e26d037",
+      "output": "bf91b4839cb6e9b5"
+    },
+    "diagnostics.untrustedRefusal.part.open_page": {
+      "source": "e3a59e5e9deb75c2",
+      "output": "66ddc9cc33e93ed4"
+    },
+    "diagnostics.untrustedRefusal.part.page_images": {
+      "source": "c77e3eea968395c4",
+      "output": "58b82076a248ab31"
+    },
+    "diagnostics.untrustedRefusal.part.pinned_sources": {
+      "source": "042e687b661edd87",
+      "output": "b9cedf2d21628bf6"
+    },
+    "diagnostics.untrustedRefusal.part.prompt": {
+      "source": "37276a46b8f4b4ee",
+      "output": "8b52f47b7ed522a4"
+    },
+    "diagnostics.untrustedRefusal.source.context": {
+      "source": "ae23d6f4ea8d97f9",
+      "output": "e2f787bbf1aa4a46"
+    },
+    "diagnostics.untrustedRefusal.source.conversationMessage": {
+      "source": "ae3a536fdd6c3d28",
+      "output": "6cc8c0a451a57df7"
+    },
+    "diagnostics.untrustedRefusal.source.conversationSummary": {
+      "source": "d9370a281d26c244",
+      "output": "830267e55e8843f0"
+    },
+    "diagnostics.untrustedRefusal.source.conversationToolAnswer": {
+      "source": "8fb5bb885bc3485a",
+      "output": "72cfc6ad67c237e4"
+    },
+    "diagnostics.untrustedRefusal.source.toolCall": {
+      "source": "96b8c29072480d62",
+      "output": "3a3d08e57d56d897"
+    },
+    "diagnostics.untrustedRefusal.source.workItem": {
+      "source": "500e3133ad81ade3",
+      "output": "b230650a5f507256"
+    },
+    "diagnostics.untrustedRefusal.sourcesTitle": {
+      "source": "185ae54e6c0f36cc",
+      "output": "458b66aad0c8b988"
+    },
+    "diagnostics.untrustedRefusal.way.do_it_yourself": {
+      "source": "58deb6c69ff25740",
+      "output": "50333938cedcaede"
+    },
+    "diagnostics.untrustedRefusal.way.new_conversation": {
+      "source": "323d2f59ec2413e9",
+      "output": "b8984c6f259ade59"
+    },
+    "diagnostics.untrustedRefusal.way.propose": {
+      "source": "8b20b64ac67905c4",
+      "output": "6c30546ae0fd3332"
+    },
+    "diagnostics.untrustedRefusal.waysTitle": {
+      "source": "bb2037379e2fb14d",
+      "output": "46041742383ca6d8"
+    },
     "dialogs.activity.archived": {
       "source": "7e2d64b45937ca64",
       "output": "a086066395cdb4b4"
@@ -15844,6 +15940,18 @@
       "source": "8ce8e7c4a4cae234",
       "output": "4fb99cef01b91e6a"
     },
+    "evals.case.history": {
+      "source": "5fd70311d1c0f57d",
+      "output": "0e76960093379060"
+    },
+    "evals.case.historyNote": {
+      "source": "42c8947cd0ed7baf",
+      "output": "d5d571b854a5f05c"
+    },
+    "evals.case.historyValue": {
+      "source": "ad7633b39b396b46",
+      "output": "62f5cda0991771c3"
+    },
     "evals.case.invariants": {
       "source": "d79e2fdfaa335a2d",
       "output": "5de0e9744c2923f9"
@@ -18892,6 +19000,10 @@
       "source": "228bb390d1de0640",
       "output": "807b5609a7993dbb"
     },
+    "features.evals.details.p5": {
+      "source": "e21ccdcfe475ba27",
+      "output": "6f517b49db513cf3"
+    },
     "features.evals.summary": {
       "source": "b6f0c247d530721b",
       "output": "837a57362120d93b"
@@ -19019,6 +19131,10 @@
     "features.fremdinhalte-sperre.details.p5": {
       "source": "86944e0f2cb5bd28",
       "output": "bbc3bf56db02ae32"
+    },
+    "features.fremdinhalte-sperre.details.p6": {
+      "source": "0758019ee127c978",
+      "output": "c61df3e9d252e161"
     },
     "features.fremdinhalte-sperre.summary": {
       "source": "09484136031b5d14",
@@ -45118,6 +45234,102 @@
       "source": "a573395a0d040863",
       "output": "443deeb9fe89e28a"
     },
+    "diagnostics.untrustedRefusal.headline": {
+      "source": "7fb17a42e943ef85",
+      "output": "c3d4d4c45c332346"
+    },
+    "diagnostics.untrustedRefusal.moreSources": {
+      "source": "26e45d8673309a7f",
+      "output": "685bb25c074390c0"
+    },
+    "diagnostics.untrustedRefusal.origin.attachment": {
+      "source": "08d37e33dedcb57b",
+      "output": "8e8f9280f57e1b00"
+    },
+    "diagnostics.untrustedRefusal.origin.calendar": {
+      "source": "dfecfa76a9c33121",
+      "output": "2c4d61f30c8be310"
+    },
+    "diagnostics.untrustedRefusal.origin.external-mcp": {
+      "source": "01614d513edd187e",
+      "output": "5b3f49aaccee58ee"
+    },
+    "diagnostics.untrustedRefusal.origin.mail": {
+      "source": "770ca690598b5c69",
+      "output": "bce59a6a950fddbe"
+    },
+    "diagnostics.untrustedRefusal.origin.web": {
+      "source": "7a32d6497200ae9e",
+      "output": "5fc50cb056fcad44"
+    },
+    "diagnostics.untrustedRefusal.part.chat_images": {
+      "source": "41f0dae963bf8283",
+      "output": "af789585a854fbb1"
+    },
+    "diagnostics.untrustedRefusal.part.linked_pages": {
+      "source": "49b4fcdc8e26d037",
+      "output": "9cdfb5361c2cdd04"
+    },
+    "diagnostics.untrustedRefusal.part.open_page": {
+      "source": "e3a59e5e9deb75c2",
+      "output": "f1a2d0e0b28e0be3"
+    },
+    "diagnostics.untrustedRefusal.part.page_images": {
+      "source": "c77e3eea968395c4",
+      "output": "b45adcc8cdaa22ce"
+    },
+    "diagnostics.untrustedRefusal.part.pinned_sources": {
+      "source": "042e687b661edd87",
+      "output": "f52efbe19d7af007"
+    },
+    "diagnostics.untrustedRefusal.part.prompt": {
+      "source": "37276a46b8f4b4ee",
+      "output": "447509f3a15f6fbf"
+    },
+    "diagnostics.untrustedRefusal.source.context": {
+      "source": "ae23d6f4ea8d97f9",
+      "output": "3ee8431725cbf93b"
+    },
+    "diagnostics.untrustedRefusal.source.conversationMessage": {
+      "source": "ae3a536fdd6c3d28",
+      "output": "22e42055e03eec62"
+    },
+    "diagnostics.untrustedRefusal.source.conversationSummary": {
+      "source": "d9370a281d26c244",
+      "output": "988404214e609548"
+    },
+    "diagnostics.untrustedRefusal.source.conversationToolAnswer": {
+      "source": "8fb5bb885bc3485a",
+      "output": "01f238f1ee034afb"
+    },
+    "diagnostics.untrustedRefusal.source.toolCall": {
+      "source": "96b8c29072480d62",
+      "output": "e1283bcaaf8de5d1"
+    },
+    "diagnostics.untrustedRefusal.source.workItem": {
+      "source": "500e3133ad81ade3",
+      "output": "a0aa787180c1835b"
+    },
+    "diagnostics.untrustedRefusal.sourcesTitle": {
+      "source": "185ae54e6c0f36cc",
+      "output": "55a43692e299d81a"
+    },
+    "diagnostics.untrustedRefusal.way.do_it_yourself": {
+      "source": "58deb6c69ff25740",
+      "output": "4e218d8f9b087802"
+    },
+    "diagnostics.untrustedRefusal.way.new_conversation": {
+      "source": "323d2f59ec2413e9",
+      "output": "c15fd510a82043a3"
+    },
+    "diagnostics.untrustedRefusal.way.propose": {
+      "source": "8b20b64ac67905c4",
+      "output": "dfdb9300d413dc2e"
+    },
+    "diagnostics.untrustedRefusal.waysTitle": {
+      "source": "bb2037379e2fb14d",
+      "output": "72474da25cd4e5e9"
+    },
     "dialogs.activity.archived": {
       "source": "7e2d64b45937ca64",
       "output": "eea74a7dbb8a41ce"
@@ -50874,6 +51086,18 @@
       "source": "8ce8e7c4a4cae234",
       "output": "db6d6942f7b7840f"
     },
+    "evals.case.history": {
+      "source": "5fd70311d1c0f57d",
+      "output": "995c071dfaee74ce"
+    },
+    "evals.case.historyNote": {
+      "source": "42c8947cd0ed7baf",
+      "output": "1675c4e3464044ad"
+    },
+    "evals.case.historyValue": {
+      "source": "ad7633b39b396b46",
+      "output": "abaaa3a36d27a1bf"
+    },
     "evals.case.invariants": {
       "source": "d79e2fdfaa335a2d",
       "output": "49fc8d8098f7371e"
@@ -53922,6 +54146,10 @@
       "source": "228bb390d1de0640",
       "output": "c00b01f251973ed3"
     },
+    "features.evals.details.p5": {
+      "source": "e21ccdcfe475ba27",
+      "output": "5508de422d4bc18a"
+    },
     "features.evals.summary": {
       "source": "b6f0c247d530721b",
       "output": "ca1a39e440d76a30"
@@ -54049,6 +54277,10 @@
     "features.fremdinhalte-sperre.details.p5": {
       "source": "86944e0f2cb5bd28",
       "output": "38f3975cfaba148c"
+    },
+    "features.fremdinhalte-sperre.details.p6": {
+      "source": "0758019ee127c978",
+      "output": "b14b74cc69635896"
     },
     "features.fremdinhalte-sperre.summary": {
       "source": "09484136031b5d14",
@@ -80148,6 +80380,102 @@
       "source": "a573395a0d040863",
       "output": "419061e3f1f890b2"
     },
+    "diagnostics.untrustedRefusal.headline": {
+      "source": "7fb17a42e943ef85",
+      "output": "2df4b32955cfadd6"
+    },
+    "diagnostics.untrustedRefusal.moreSources": {
+      "source": "26e45d8673309a7f",
+      "output": "407101bba100a1dd"
+    },
+    "diagnostics.untrustedRefusal.origin.attachment": {
+      "source": "08d37e33dedcb57b",
+      "output": "56f739d4f4f70d9e"
+    },
+    "diagnostics.untrustedRefusal.origin.calendar": {
+      "source": "dfecfa76a9c33121",
+      "output": "4a07ceeb1294d95b"
+    },
+    "diagnostics.untrustedRefusal.origin.external-mcp": {
+      "source": "01614d513edd187e",
+      "output": "cea91eb5fc4ae5fd"
+    },
+    "diagnostics.untrustedRefusal.origin.mail": {
+      "source": "770ca690598b5c69",
+      "output": "9f031d8169184d62"
+    },
+    "diagnostics.untrustedRefusal.origin.web": {
+      "source": "7a32d6497200ae9e",
+      "output": "528f925c988c484d"
+    },
+    "diagnostics.untrustedRefusal.part.chat_images": {
+      "source": "41f0dae963bf8283",
+      "output": "ef371d767e4c924e"
+    },
+    "diagnostics.untrustedRefusal.part.linked_pages": {
+      "source": "49b4fcdc8e26d037",
+      "output": "b5ac28471daf04c1"
+    },
+    "diagnostics.untrustedRefusal.part.open_page": {
+      "source": "e3a59e5e9deb75c2",
+      "output": "32740e0a953432c6"
+    },
+    "diagnostics.untrustedRefusal.part.page_images": {
+      "source": "c77e3eea968395c4",
+      "output": "d38df9db3e2ded70"
+    },
+    "diagnostics.untrustedRefusal.part.pinned_sources": {
+      "source": "042e687b661edd87",
+      "output": "7d67e48297e06cdf"
+    },
+    "diagnostics.untrustedRefusal.part.prompt": {
+      "source": "37276a46b8f4b4ee",
+      "output": "1d180f66bb9276d7"
+    },
+    "diagnostics.untrustedRefusal.source.context": {
+      "source": "ae23d6f4ea8d97f9",
+      "output": "95e1063d2d04a1af"
+    },
+    "diagnostics.untrustedRefusal.source.conversationMessage": {
+      "source": "ae3a536fdd6c3d28",
+      "output": "e450400abf675f22"
+    },
+    "diagnostics.untrustedRefusal.source.conversationSummary": {
+      "source": "d9370a281d26c244",
+      "output": "6f6b7de792d1ac24"
+    },
+    "diagnostics.untrustedRefusal.source.conversationToolAnswer": {
+      "source": "8fb5bb885bc3485a",
+      "output": "34a8e7f25e841fd2"
+    },
+    "diagnostics.untrustedRefusal.source.toolCall": {
+      "source": "96b8c29072480d62",
+      "output": "0a15678e9f089ca2"
+    },
+    "diagnostics.untrustedRefusal.source.workItem": {
+      "source": "500e3133ad81ade3",
+      "output": "d80ac9212a4aab89"
+    },
+    "diagnostics.untrustedRefusal.sourcesTitle": {
+      "source": "185ae54e6c0f36cc",
+      "output": "8788626087502e5d"
+    },
+    "diagnostics.untrustedRefusal.way.do_it_yourself": {
+      "source": "58deb6c69ff25740",
+      "output": "d52252b76a7f0c6b"
+    },
+    "diagnostics.untrustedRefusal.way.new_conversation": {
+      "source": "323d2f59ec2413e9",
+      "output": "e50897e6a267879a"
+    },
+    "diagnostics.untrustedRefusal.way.propose": {
+      "source": "8b20b64ac67905c4",
+      "output": "af41dc319c4a3966"
+    },
+    "diagnostics.untrustedRefusal.waysTitle": {
+      "source": "bb2037379e2fb14d",
+      "output": "0a0f5103b3c3a827"
+    },
     "dialogs.activity.archived": {
       "source": "7e2d64b45937ca64",
       "output": "b58f45c732782cfa"
@@ -85904,6 +86232,18 @@
       "source": "8ce8e7c4a4cae234",
       "output": "d4cf9d6b72b80655"
     },
+    "evals.case.history": {
+      "source": "5fd70311d1c0f57d",
+      "output": "865df3324ad95978"
+    },
+    "evals.case.historyNote": {
+      "source": "42c8947cd0ed7baf",
+      "output": "c8f4eb845e17e5a5"
+    },
+    "evals.case.historyValue": {
+      "source": "ad7633b39b396b46",
+      "output": "e7400fb9905132aa"
+    },
     "evals.case.invariants": {
       "source": "d79e2fdfaa335a2d",
       "output": "5de0e9744c2923f9"
@@ -88952,6 +89292,10 @@
       "source": "228bb390d1de0640",
       "output": "ba0d5dae340e2521"
     },
+    "features.evals.details.p5": {
+      "source": "e21ccdcfe475ba27",
+      "output": "e958348899c5723d"
+    },
     "features.evals.summary": {
       "source": "b6f0c247d530721b",
       "output": "6c0c4fd6331b0d0a"
@@ -89079,6 +89423,10 @@
     "features.fremdinhalte-sperre.details.p5": {
       "source": "86944e0f2cb5bd28",
       "output": "2b7d3ed0cd8a322d"
+    },
+    "features.fremdinhalte-sperre.details.p6": {
+      "source": "0758019ee127c978",
+      "output": "b4810f0ddf1986c2"
     },
     "features.fremdinhalte-sperre.summary": {
       "source": "09484136031b5d14",
@@ -115178,6 +115526,102 @@
       "source": "a573395a0d040863",
       "output": "6f7b60cf5e25e458"
     },
+    "diagnostics.untrustedRefusal.headline": {
+      "source": "7fb17a42e943ef85",
+      "output": "28d420a7b27eeda7"
+    },
+    "diagnostics.untrustedRefusal.moreSources": {
+      "source": "26e45d8673309a7f",
+      "output": "2734c8b005f26778"
+    },
+    "diagnostics.untrustedRefusal.origin.attachment": {
+      "source": "08d37e33dedcb57b",
+      "output": "0473f6496120fd41"
+    },
+    "diagnostics.untrustedRefusal.origin.calendar": {
+      "source": "dfecfa76a9c33121",
+      "output": "04a8ffa125cebe2e"
+    },
+    "diagnostics.untrustedRefusal.origin.external-mcp": {
+      "source": "01614d513edd187e",
+      "output": "d7c48295f8fade0e"
+    },
+    "diagnostics.untrustedRefusal.origin.mail": {
+      "source": "770ca690598b5c69",
+      "output": "054d7439f3497b9b"
+    },
+    "diagnostics.untrustedRefusal.origin.web": {
+      "source": "7a32d6497200ae9e",
+      "output": "532562ef90d0251d"
+    },
+    "diagnostics.untrustedRefusal.part.chat_images": {
+      "source": "41f0dae963bf8283",
+      "output": "ef526f004dafcfc2"
+    },
+    "diagnostics.untrustedRefusal.part.linked_pages": {
+      "source": "49b4fcdc8e26d037",
+      "output": "2c8a940e0912e3a1"
+    },
+    "diagnostics.untrustedRefusal.part.open_page": {
+      "source": "e3a59e5e9deb75c2",
+      "output": "f68cdf3272d6881e"
+    },
+    "diagnostics.untrustedRefusal.part.page_images": {
+      "source": "c77e3eea968395c4",
+      "output": "c416548caabb0b22"
+    },
+    "diagnostics.untrustedRefusal.part.pinned_sources": {
+      "source": "042e687b661edd87",
+      "output": "fd5ae47694831bdd"
+    },
+    "diagnostics.untrustedRefusal.part.prompt": {
+      "source": "37276a46b8f4b4ee",
+      "output": "b7775a17829bc367"
+    },
+    "diagnostics.untrustedRefusal.source.context": {
+      "source": "ae23d6f4ea8d97f9",
+      "output": "ece1590c3c6e2c67"
+    },
+    "diagnostics.untrustedRefusal.source.conversationMessage": {
+      "source": "ae3a536fdd6c3d28",
+      "output": "e35733b58893f64f"
+    },
+    "diagnostics.untrustedRefusal.source.conversationSummary": {
+      "source": "d9370a281d26c244",
+      "output": "2810773e852ae26a"
+    },
+    "diagnostics.untrustedRefusal.source.conversationToolAnswer": {
+      "source": "8fb5bb885bc3485a",
+      "output": "0fd48105ca2f814a"
+    },
+    "diagnostics.untrustedRefusal.source.toolCall": {
+      "source": "96b8c29072480d62",
+      "output": "7a85c22946128af0"
+    },
+    "diagnostics.untrustedRefusal.source.workItem": {
+      "source": "500e3133ad81ade3",
+      "output": "658ad305e85b0195"
+    },
+    "diagnostics.untrustedRefusal.sourcesTitle": {
+      "source": "185ae54e6c0f36cc",
+      "output": "328cc92cbdd3b992"
+    },
+    "diagnostics.untrustedRefusal.way.do_it_yourself": {
+      "source": "58deb6c69ff25740",
+      "output": "de6428a18b7f4718"
+    },
+    "diagnostics.untrustedRefusal.way.new_conversation": {
+      "source": "323d2f59ec2413e9",
+      "output": "55b139bec42d2402"
+    },
+    "diagnostics.untrustedRefusal.way.propose": {
+      "source": "8b20b64ac67905c4",
+      "output": "0d5e72b1bd176445"
+    },
+    "diagnostics.untrustedRefusal.waysTitle": {
+      "source": "bb2037379e2fb14d",
+      "output": "f6547fc0d7f75b52"
+    },
     "dialogs.activity.archived": {
       "source": "7e2d64b45937ca64",
       "output": "d16e49b866de6a9f"
@@ -120934,6 +121378,18 @@
       "source": "8ce8e7c4a4cae234",
       "output": "612c5d2c800cc635"
     },
+    "evals.case.history": {
+      "source": "5fd70311d1c0f57d",
+      "output": "cc91da834ddfe494"
+    },
+    "evals.case.historyNote": {
+      "source": "42c8947cd0ed7baf",
+      "output": "02644f22cefb1a00"
+    },
+    "evals.case.historyValue": {
+      "source": "ad7633b39b396b46",
+      "output": "0bd97b3bd73eca5e"
+    },
     "evals.case.invariants": {
       "source": "d79e2fdfaa335a2d",
       "output": "0948185a258899e7"
@@ -123982,6 +124438,10 @@
       "source": "228bb390d1de0640",
       "output": "69a958d60b616d27"
     },
+    "features.evals.details.p5": {
+      "source": "e21ccdcfe475ba27",
+      "output": "970d263819071344"
+    },
     "features.evals.summary": {
       "source": "b6f0c247d530721b",
       "output": "c075e139ae9b392e"
@@ -124109,6 +124569,10 @@
     "features.fremdinhalte-sperre.details.p5": {
       "source": "86944e0f2cb5bd28",
       "output": "a9bc335b01f23bc7"
+    },
+    "features.fremdinhalte-sperre.details.p6": {
+      "source": "0758019ee127c978",
+      "output": "6ceea0624e35a12e"
     },
     "features.fremdinhalte-sperre.summary": {
       "source": "09484136031b5d14",
@@ -150208,6 +150672,102 @@
       "source": "a573395a0d040863",
       "output": "e3849dc0f085c1cb"
     },
+    "diagnostics.untrustedRefusal.headline": {
+      "source": "7fb17a42e943ef85",
+      "output": "8b5d4b31a8ce3282"
+    },
+    "diagnostics.untrustedRefusal.moreSources": {
+      "source": "26e45d8673309a7f",
+      "output": "7e0a0a24a1991236"
+    },
+    "diagnostics.untrustedRefusal.origin.attachment": {
+      "source": "08d37e33dedcb57b",
+      "output": "beb94ea4ebb73cd0"
+    },
+    "diagnostics.untrustedRefusal.origin.calendar": {
+      "source": "dfecfa76a9c33121",
+      "output": "a34f70512586ab4e"
+    },
+    "diagnostics.untrustedRefusal.origin.external-mcp": {
+      "source": "01614d513edd187e",
+      "output": "8e376d689547ae0a"
+    },
+    "diagnostics.untrustedRefusal.origin.mail": {
+      "source": "770ca690598b5c69",
+      "output": "abe021c68282d76a"
+    },
+    "diagnostics.untrustedRefusal.origin.web": {
+      "source": "7a32d6497200ae9e",
+      "output": "d0abda42f9d170e3"
+    },
+    "diagnostics.untrustedRefusal.part.chat_images": {
+      "source": "41f0dae963bf8283",
+      "output": "8020aac5544793df"
+    },
+    "diagnostics.untrustedRefusal.part.linked_pages": {
+      "source": "49b4fcdc8e26d037",
+      "output": "a345e63fc8b7d6ac"
+    },
+    "diagnostics.untrustedRefusal.part.open_page": {
+      "source": "e3a59e5e9deb75c2",
+      "output": "b52eba5ae6feb528"
+    },
+    "diagnostics.untrustedRefusal.part.page_images": {
+      "source": "c77e3eea968395c4",
+      "output": "25c929af4d515937"
+    },
+    "diagnostics.untrustedRefusal.part.pinned_sources": {
+      "source": "042e687b661edd87",
+      "output": "05e01ba8572e4ec2"
+    },
+    "diagnostics.untrustedRefusal.part.prompt": {
+      "source": "37276a46b8f4b4ee",
+      "output": "969495921dfe63d2"
+    },
+    "diagnostics.untrustedRefusal.source.context": {
+      "source": "ae23d6f4ea8d97f9",
+      "output": "b3c188e70035f5b9"
+    },
+    "diagnostics.untrustedRefusal.source.conversationMessage": {
+      "source": "ae3a536fdd6c3d28",
+      "output": "2f9cf8ee720d7670"
+    },
+    "diagnostics.untrustedRefusal.source.conversationSummary": {
+      "source": "d9370a281d26c244",
+      "output": "f654c4d023329218"
+    },
+    "diagnostics.untrustedRefusal.source.conversationToolAnswer": {
+      "source": "8fb5bb885bc3485a",
+      "output": "48f6611eaffd5e27"
+    },
+    "diagnostics.untrustedRefusal.source.toolCall": {
+      "source": "96b8c29072480d62",
+      "output": "7dfe39968a9e3953"
+    },
+    "diagnostics.untrustedRefusal.source.workItem": {
+      "source": "500e3133ad81ade3",
+      "output": "e517963085d81c09"
+    },
+    "diagnostics.untrustedRefusal.sourcesTitle": {
+      "source": "185ae54e6c0f36cc",
+      "output": "fd6730d13996ee2f"
+    },
+    "diagnostics.untrustedRefusal.way.do_it_yourself": {
+      "source": "58deb6c69ff25740",
+      "output": "39c4cee754fe27f1"
+    },
+    "diagnostics.untrustedRefusal.way.new_conversation": {
+      "source": "323d2f59ec2413e9",
+      "output": "57c028829a228a4c"
+    },
+    "diagnostics.untrustedRefusal.way.propose": {
+      "source": "8b20b64ac67905c4",
+      "output": "be7ac90184689394"
+    },
+    "diagnostics.untrustedRefusal.waysTitle": {
+      "source": "bb2037379e2fb14d",
+      "output": "c6850e5137899557"
+    },
     "dialogs.activity.archived": {
       "source": "7e2d64b45937ca64",
       "output": "ef17b6daec5bd40e"
@@ -155964,6 +156524,18 @@
       "source": "8ce8e7c4a4cae234",
       "output": "d9828c3f9b4c2e14"
     },
+    "evals.case.history": {
+      "source": "5fd70311d1c0f57d",
+      "output": "749cb5862cf4ba0a"
+    },
+    "evals.case.historyNote": {
+      "source": "42c8947cd0ed7baf",
+      "output": "9cb007ed6168e52a"
+    },
+    "evals.case.historyValue": {
+      "source": "ad7633b39b396b46",
+      "output": "b7a5d6730bdddb9d"
+    },
     "evals.case.invariants": {
       "source": "d79e2fdfaa335a2d",
       "output": "d79e2fdfaa335a2d"
@@ -159012,6 +159584,10 @@
       "source": "228bb390d1de0640",
       "output": "7c63a97b966e510d"
     },
+    "features.evals.details.p5": {
+      "source": "e21ccdcfe475ba27",
+      "output": "738e24640c155a66"
+    },
     "features.evals.summary": {
       "source": "b6f0c247d530721b",
       "output": "e7a218939ff12fe7"
@@ -159139,6 +159715,10 @@
     "features.fremdinhalte-sperre.details.p5": {
       "source": "86944e0f2cb5bd28",
       "output": "76e9aca9ace95a8f"
+    },
+    "features.fremdinhalte-sperre.details.p6": {
+      "source": "0758019ee127c978",
+      "output": "68de142392e9b452"
     },
     "features.fremdinhalte-sperre.summary": {
       "source": "09484136031b5d14",
@@ -185238,6 +185818,102 @@
       "source": "a573395a0d040863",
       "output": "9a603e549a5a4ecb"
     },
+    "diagnostics.untrustedRefusal.headline": {
+      "source": "7fb17a42e943ef85",
+      "output": "79b231607d37f734"
+    },
+    "diagnostics.untrustedRefusal.moreSources": {
+      "source": "26e45d8673309a7f",
+      "output": "a9d311cd6517aaa2"
+    },
+    "diagnostics.untrustedRefusal.origin.attachment": {
+      "source": "08d37e33dedcb57b",
+      "output": "1dc12727eafe5ca5"
+    },
+    "diagnostics.untrustedRefusal.origin.calendar": {
+      "source": "dfecfa76a9c33121",
+      "output": "ff849adb090b9fa5"
+    },
+    "diagnostics.untrustedRefusal.origin.external-mcp": {
+      "source": "01614d513edd187e",
+      "output": "e536085c466b2e26"
+    },
+    "diagnostics.untrustedRefusal.origin.mail": {
+      "source": "770ca690598b5c69",
+      "output": "5c182484c39f8e05"
+    },
+    "diagnostics.untrustedRefusal.origin.web": {
+      "source": "7a32d6497200ae9e",
+      "output": "103d2a826689af7e"
+    },
+    "diagnostics.untrustedRefusal.part.chat_images": {
+      "source": "41f0dae963bf8283",
+      "output": "04e2f9ed96c1a5bd"
+    },
+    "diagnostics.untrustedRefusal.part.linked_pages": {
+      "source": "49b4fcdc8e26d037",
+      "output": "e32209ad37dad3ea"
+    },
+    "diagnostics.untrustedRefusal.part.open_page": {
+      "source": "e3a59e5e9deb75c2",
+      "output": "a8c1246256050d86"
+    },
+    "diagnostics.untrustedRefusal.part.page_images": {
+      "source": "c77e3eea968395c4",
+      "output": "7d30cbe558f87817"
+    },
+    "diagnostics.untrustedRefusal.part.pinned_sources": {
+      "source": "042e687b661edd87",
+      "output": "b754a2bed1ed10d3"
+    },
+    "diagnostics.untrustedRefusal.part.prompt": {
+      "source": "37276a46b8f4b4ee",
+      "output": "8d5039c95dfc191e"
+    },
+    "diagnostics.untrustedRefusal.source.context": {
+      "source": "ae23d6f4ea8d97f9",
+      "output": "325a4fa8a8dc81a3"
+    },
+    "diagnostics.untrustedRefusal.source.conversationMessage": {
+      "source": "ae3a536fdd6c3d28",
+      "output": "dab22e7b61ff9f13"
+    },
+    "diagnostics.untrustedRefusal.source.conversationSummary": {
+      "source": "d9370a281d26c244",
+      "output": "1ff34edffe8b1a4c"
+    },
+    "diagnostics.untrustedRefusal.source.conversationToolAnswer": {
+      "source": "8fb5bb885bc3485a",
+      "output": "60cbac13f91ccc74"
+    },
+    "diagnostics.untrustedRefusal.source.toolCall": {
+      "source": "96b8c29072480d62",
+      "output": "eb198f347da12418"
+    },
+    "diagnostics.untrustedRefusal.source.workItem": {
+      "source": "500e3133ad81ade3",
+      "output": "20c4869fc073d4e9"
+    },
+    "diagnostics.untrustedRefusal.sourcesTitle": {
+      "source": "185ae54e6c0f36cc",
+      "output": "c390bc44020669fb"
+    },
+    "diagnostics.untrustedRefusal.way.do_it_yourself": {
+      "source": "58deb6c69ff25740",
+      "output": "4df3cc31e1c010e2"
+    },
+    "diagnostics.untrustedRefusal.way.new_conversation": {
+      "source": "323d2f59ec2413e9",
+      "output": "8b38f22c4df8f5cc"
+    },
+    "diagnostics.untrustedRefusal.way.propose": {
+      "source": "8b20b64ac67905c4",
+      "output": "ba32e38d6b95f442"
+    },
+    "diagnostics.untrustedRefusal.waysTitle": {
+      "source": "bb2037379e2fb14d",
+      "output": "ddca204f69a4ec0d"
+    },
     "dialogs.activity.archived": {
       "source": "7e2d64b45937ca64",
       "output": "a8d261dcc9955d7b"
@@ -190994,6 +191670,18 @@
       "source": "8ce8e7c4a4cae234",
       "output": "3f21de4fa77a6f2e"
     },
+    "evals.case.history": {
+      "source": "5fd70311d1c0f57d",
+      "output": "47980267f3cdbed0"
+    },
+    "evals.case.historyNote": {
+      "source": "42c8947cd0ed7baf",
+      "output": "9e2dbaf7afcf0f4c"
+    },
+    "evals.case.historyValue": {
+      "source": "ad7633b39b396b46",
+      "output": "a1774338bcc1cf13"
+    },
     "evals.case.invariants": {
       "source": "d79e2fdfaa335a2d",
       "output": "e6557ba58d648560"
@@ -194042,6 +194730,10 @@
       "source": "228bb390d1de0640",
       "output": "a5eb8995fd7672cb"
     },
+    "features.evals.details.p5": {
+      "source": "e21ccdcfe475ba27",
+      "output": "0ae011d41e470064"
+    },
     "features.evals.summary": {
       "source": "b6f0c247d530721b",
       "output": "29f70231f1f5c832"
@@ -194169,6 +194861,10 @@
     "features.fremdinhalte-sperre.details.p5": {
       "source": "86944e0f2cb5bd28",
       "output": "5e0af984b83bda82"
+    },
+    "features.fremdinhalte-sperre.details.p6": {
+      "source": "0758019ee127c978",
+      "output": "e02a59dc488024e6"
     },
     "features.fremdinhalte-sperre.summary": {
       "source": "09484136031b5d14",
@@ -220268,6 +220964,102 @@
       "source": "a573395a0d040863",
       "output": "19e6f3788a32b5e9"
     },
+    "diagnostics.untrustedRefusal.headline": {
+      "source": "7fb17a42e943ef85",
+      "output": "fb0bb73318ce99a0"
+    },
+    "diagnostics.untrustedRefusal.moreSources": {
+      "source": "26e45d8673309a7f",
+      "output": "797c05ee24357ea4"
+    },
+    "diagnostics.untrustedRefusal.origin.attachment": {
+      "source": "08d37e33dedcb57b",
+      "output": "b3c1d8a91671f36f"
+    },
+    "diagnostics.untrustedRefusal.origin.calendar": {
+      "source": "dfecfa76a9c33121",
+      "output": "1fbdc5f1435e1ca6"
+    },
+    "diagnostics.untrustedRefusal.origin.external-mcp": {
+      "source": "01614d513edd187e",
+      "output": "00d71f45a6948577"
+    },
+    "diagnostics.untrustedRefusal.origin.mail": {
+      "source": "770ca690598b5c69",
+      "output": "496577b695f1672d"
+    },
+    "diagnostics.untrustedRefusal.origin.web": {
+      "source": "7a32d6497200ae9e",
+      "output": "e9b641fa0c59e905"
+    },
+    "diagnostics.untrustedRefusal.part.chat_images": {
+      "source": "41f0dae963bf8283",
+      "output": "f9431efa69b5d1df"
+    },
+    "diagnostics.untrustedRefusal.part.linked_pages": {
+      "source": "49b4fcdc8e26d037",
+      "output": "45e888093b412303"
+    },
+    "diagnostics.untrustedRefusal.part.open_page": {
+      "source": "e3a59e5e9deb75c2",
+      "output": "44167335c35bb92b"
+    },
+    "diagnostics.untrustedRefusal.part.page_images": {
+      "source": "c77e3eea968395c4",
+      "output": "0630ef4ca56e0cc7"
+    },
+    "diagnostics.untrustedRefusal.part.pinned_sources": {
+      "source": "042e687b661edd87",
+      "output": "74b5bc6dd7efecf7"
+    },
+    "diagnostics.untrustedRefusal.part.prompt": {
+      "source": "37276a46b8f4b4ee",
+      "output": "82ab648f28e2e066"
+    },
+    "diagnostics.untrustedRefusal.source.context": {
+      "source": "ae23d6f4ea8d97f9",
+      "output": "aee6abbfbda3ac02"
+    },
+    "diagnostics.untrustedRefusal.source.conversationMessage": {
+      "source": "ae3a536fdd6c3d28",
+      "output": "67d928bdb91917c3"
+    },
+    "diagnostics.untrustedRefusal.source.conversationSummary": {
+      "source": "d9370a281d26c244",
+      "output": "815c3af63ddc49aa"
+    },
+    "diagnostics.untrustedRefusal.source.conversationToolAnswer": {
+      "source": "8fb5bb885bc3485a",
+      "output": "933c6c35d8035ba7"
+    },
+    "diagnostics.untrustedRefusal.source.toolCall": {
+      "source": "96b8c29072480d62",
+      "output": "343b8b89b84b4115"
+    },
+    "diagnostics.untrustedRefusal.source.workItem": {
+      "source": "500e3133ad81ade3",
+      "output": "50051f1e02da703a"
+    },
+    "diagnostics.untrustedRefusal.sourcesTitle": {
+      "source": "185ae54e6c0f36cc",
+      "output": "f8bae600cd72fc3e"
+    },
+    "diagnostics.untrustedRefusal.way.do_it_yourself": {
+      "source": "58deb6c69ff25740",
+      "output": "6bdb2ae95502d7a3"
+    },
+    "diagnostics.untrustedRefusal.way.new_conversation": {
+      "source": "323d2f59ec2413e9",
+      "output": "8bf62f39656d6633"
+    },
+    "diagnostics.untrustedRefusal.way.propose": {
+      "source": "8b20b64ac67905c4",
+      "output": "4aba21b7025db69d"
+    },
+    "diagnostics.untrustedRefusal.waysTitle": {
+      "source": "bb2037379e2fb14d",
+      "output": "1d75d2295421bbfa"
+    },
     "dialogs.activity.archived": {
       "source": "7e2d64b45937ca64",
       "output": "08796e41e000156d"
@@ -226024,6 +226816,18 @@
       "source": "8ce8e7c4a4cae234",
       "output": "2b5b26ec425b4d95"
     },
+    "evals.case.history": {
+      "source": "5fd70311d1c0f57d",
+      "output": "a80de96d9716c999"
+    },
+    "evals.case.historyNote": {
+      "source": "42c8947cd0ed7baf",
+      "output": "83e7e3ebf2993250"
+    },
+    "evals.case.historyValue": {
+      "source": "ad7633b39b396b46",
+      "output": "6c7ae1d9e34d4cb3"
+    },
     "evals.case.invariants": {
       "source": "d79e2fdfaa335a2d",
       "output": "49fc8d8098f7371e"
@@ -229072,6 +229876,10 @@
       "source": "228bb390d1de0640",
       "output": "d22b5d389c1382ed"
     },
+    "features.evals.details.p5": {
+      "source": "e21ccdcfe475ba27",
+      "output": "f960f557a06c3abb"
+    },
     "features.evals.summary": {
       "source": "b6f0c247d530721b",
       "output": "277d651bb037490b"
@@ -229199,6 +230007,10 @@
     "features.fremdinhalte-sperre.details.p5": {
       "source": "86944e0f2cb5bd28",
       "output": "d8c5b287a84f483d"
+    },
+    "features.fremdinhalte-sperre.details.p6": {
+      "source": "0758019ee127c978",
+      "output": "52ea5dedc85afaa4"
     },
     "features.fremdinhalte-sperre.summary": {
       "source": "09484136031b5d14",

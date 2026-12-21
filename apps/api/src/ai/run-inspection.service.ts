@@ -1,12 +1,18 @@
 import { Inject, Injectable } from '@nestjs/common';
 
 import { WorkspaceAccessService } from '@exocortex/auth';
-import { type AiRunInspection, attentionResolutionSchema } from '@exocortex/contracts';
+import {
+  type AiRunInspection,
+  attentionResolutionSchema,
+  parseMutationRefusal,
+} from '@exocortex/contracts';
 import { type PrismaClient } from '@exocortex/database';
+import { renderMutationRefusal } from '@exocortex/i18n';
+import { serverTranslator } from '@exocortex/i18n/catalog';
 
 import { KIND_FROM_PRISMA, STATUS_FROM } from '../attention/attention-mapper';
 import { STATUS_FROM_PRISMA as CHANGESET_STATUS_FROM_PRISMA } from '../changesets/changeset-mapper';
-import { readerLocale, type ReaderLocaleHeaders } from '../common/reader-locale';
+import { readerLocale, type ReaderLocaleHeaders, readerTimeZone } from '../common/reader-locale';
 import { PRISMA } from '../platform/platform.module';
 
 import { requireRunReader } from './run-access';
@@ -89,8 +95,15 @@ export class RunInspectionService {
       }),
     ]);
 
-    const run = mapAiRunRow(row, await readerLocale(this.prisma, userId, headers));
+    const locale = await readerLocale(this.prisma, userId, headers);
+    const run = mapAiRunRow(row, locale);
+    const refusalWords = serverTranslator(locale, 'diagnostics', readerTimeZone(headers));
     return buildRunInspection({
+      // Why a write was refused (issue #428), in the reader's language.
+      describeRefusal: (refusal) => {
+        const detail = parseMutationRefusal(refusal);
+        return detail === null ? null : renderMutationRefusal(refusalWords, detail);
+      },
       // The answer is the run's, not the inspector's: it stays behind
       // `GET /api/ai/runs/:id`, and the inspection carries no text at all.
       run: { ...run, resultText: null },

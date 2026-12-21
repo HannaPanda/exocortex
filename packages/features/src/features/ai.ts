@@ -267,7 +267,7 @@ export const AI_FEATURES: readonly RegisteredFeature[] = [
     id: 'fremdinhalte-sperre',
     area: 'ki',
     since: '2026-09-16',
-    references: ['#56', 'ADR-030', '#223', 'ADR-096', '#356', 'ADR-107'],
+    references: ['#56', 'ADR-030', '#223', 'ADR-096', '#356', 'ADR-107', '#428'],
     ui: {},
     settings: ['ai.untrustedContentPolicy'],
   }),
@@ -328,7 +328,7 @@ export const AI_FEATURES: readonly RegisteredFeature[] = [
     id: 'evals',
     area: 'ki',
     since: '2026-10-11',
-    references: ['#146', 'ADR-074'],
+    references: ['#146', 'ADR-074', '#428'],
     ui: {},
     tools: [
       'exo_eval_case_list',

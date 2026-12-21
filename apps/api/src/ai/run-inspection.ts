@@ -167,7 +167,24 @@ function withTitles(sections: readonly AiRunContextSection[], titles: VisibleTit
   }));
 }
 
-function recordedEntry(event: RecordedEvent, titles: VisibleTitles): AiRunTimelineEntry {
+/** The rendered refusal as the entry carries it: left out when there is none to show. */
+function refusalTextOf(
+  refusal: unknown,
+  describeRefusal: RefusalDescriber,
+): { refusalText?: string } {
+  if (refusal === undefined) return {};
+  const text = describeRefusal(refusal);
+  return text === null ? {} : { refusalText: text };
+}
+
+/** A stored refusal in the reader's words, or null for none or a key this reader does not know. */
+export type RefusalDescriber = (refusal: unknown) => string | null;
+
+function recordedEntry(
+  event: RecordedEvent,
+  titles: VisibleTitles,
+  describeRefusal: RefusalDescriber,
+): AiRunTimelineEntry {
   const base = { at: iso(event.at), durationMs: event.durationMs };
   switch (event.kind) {
     case 'context':
@@ -187,6 +204,7 @@ function recordedEntry(event: RecordedEvent, titles: VisibleTitles): AiRunTimeli
         kind: 'tool_call',
         ...event.data,
         targetTitle: documentId === null ? null : (titles.documents.get(documentId) ?? null),
+        ...refusalTextOf(event.data.refusal, describeRefusal),
         ...(event.data.source?.attachmentId === undefined
           ? {}
           : {
@@ -390,6 +408,8 @@ export function buildRunInspection(input: {
   events: readonly RunEventRow[];
   relations: RunRelations;
   titles: VisibleTitles;
+  /** Renders a refused write's facts in the reader's language (issue #428); absent: none. */
+  describeRefusal?: RefusalDescriber;
 }): AiRunInspection {
   const { run, row, relations, titles } = input;
   const events = parseEvents(input.events);
@@ -400,7 +420,7 @@ export function buildRunInspection(input: {
     ...(row.startedAt === null
       ? []
       : [{ at: iso(row.startedAt), durationMs: null, kind: 'started' as const }]),
-    ...events.map((event) => recordedEntry(event, titles)),
+    ...events.map((event) => recordedEntry(event, titles, input.describeRefusal ?? (() => null))),
     ...relationEntries(run, relations),
     ...(row.finishedAt === null
       ? []

@@ -1,6 +1,12 @@
 import { type Locale } from '@exocortex/contracts';
 import { type PrismaClient } from '@exocortex/database';
-import { LOCALE_COOKIE, resolveLocale } from '@exocortex/i18n';
+import {
+  DEFAULT_TIME_ZONE,
+  LOCALE_COOKIE,
+  resolveLocale,
+  TIME_ZONE_COOKIE,
+  validTimeZone,
+} from '@exocortex/i18n';
 
 export interface ReaderLocaleHeaders {
   cookie?: string | string[] | undefined;
@@ -46,4 +52,13 @@ export async function readerLocale(
     cookie: cookieValue(single(headers.cookie), LOCALE_COOKIE),
     acceptLanguage: single(headers['accept-language']),
   });
+}
+
+/**
+ * The zone the person reading this response sees times in: the one their
+ * browser handed over in its cookie, otherwise the default locale's. An MCP
+ * client sends no cookie and reads the default.
+ */
+export function readerTimeZone(headers: ReaderLocaleHeaders): string {
+  return validTimeZone(cookieValue(single(headers.cookie), TIME_ZONE_COOKIE)) ?? DEFAULT_TIME_ZONE;
 }

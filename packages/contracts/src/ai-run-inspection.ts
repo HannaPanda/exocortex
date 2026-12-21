@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { toolDomainSchema } from './agent-profiles';
 import { aiRunSchema, aiRunStatusSchema } from './ai';
 import { autonomousPageSchema } from './ai-autonomy';
+import { storedMutationRefusalSchema } from './ai-foreign-marks';
 import { aiWriteModeSchema } from './ai-trust';
 import { contentOriginSchema, untrustedOriginSchema } from './ai-trust';
 import { attentionKindSchema, attentionStatusSchema } from './attention';
@@ -306,6 +307,13 @@ export const aiRunToolCallEventDataSchema = z.object({
   afterSources: z.array(z.number().int().positive()).max(200).optional(),
   /** The second reviewer's verdict on this granted write (issue #397); absent when nobody reviewed it. */
   review: aiRunAutonomyReviewSchema.optional(),
+  /**
+   * Why the trust boundary refused it, as key and arguments (issue #428):
+   * which text marked the run and the ways out that existed for this call
+   * (`mutationRefusalDetailSchema`). Stored open, so a newer key does not
+   * hide the row from an older reader. Absent for every other call.
+   */
+  refusal: storedMutationRefusalSchema.optional(),
 });
 
 /** Who chose a run's first tool offer (issue #206, ADR-089). */
@@ -453,6 +461,8 @@ export const aiRunTimelineEntrySchema = z.discriminatedUnion('kind', [
     targetTitle: z.string().nullable(),
     /** The name of the file `source` read, when it is one of the run's workspace. */
     sourceFilename: z.string().nullable().optional(),
+    /** `refusal` in the reader's language; absent when there is none or the key is unknown. */
+    refusalText: z.string().optional(),
   }),
   z.object({
     ...entryBase,

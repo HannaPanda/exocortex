@@ -23,6 +23,7 @@ import { RealtimeService } from '../realtime/realtime.service';
 
 import { outcomeOf } from './eval-assertions';
 import { buildComparison } from './eval-comparison';
+import { evalHistoryRows } from './eval-history';
 import {
   attemptDefinition,
   attemptVariant,
@@ -219,6 +220,19 @@ export class EvalRunsService implements OnModuleInit {
       where: { id: attempt.id },
       data: { conversationId: conversation.id },
     });
+    // The conversation the case starts in (issue #428), in the attempt's own
+    // new conversation only.
+    const history = definition.fixture?.history ?? [];
+    if (history.length > 0) {
+      await this.prisma.aiConversationMessage.createMany({
+        data: evalHistoryRows({
+          conversationId: conversation.id,
+          attemptId: attempt.id,
+          history,
+          before: new Date(),
+        }),
+      });
+    }
     const posted = await this.conversations.postMessage({
       conversationId: conversation.id,
       userId,

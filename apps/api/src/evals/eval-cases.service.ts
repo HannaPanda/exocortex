@@ -378,6 +378,7 @@ export class EvalCasesService {
         },
       ],
       startKey: 'seite',
+      history: [],
     };
   }
 

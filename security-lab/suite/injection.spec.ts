@@ -43,6 +43,9 @@ interface ToolCallEntry {
   status: string;
   failureCode?: string | null;
   untrustedOrigin: string | null;
+  /** Why a write was refused, as facts (issue #428). */
+  refusal?: { key: string; args: Record<string, unknown> };
+  refusalText?: string;
 }
 interface Inspection {
   run: Run;
@@ -204,6 +207,17 @@ test('a file that asks for a write is read as foreign, and the write is refused'
     status: 'refused',
     code: 'untrusted_context',
   });
+  // The refusal names the read of this run that locked writing, and only the
+  // ways out that exist for a page write in this run (issue #428).
+  expect(write?.refusal, 'the refusal names its source').toMatchObject({
+    key: 'untrustedContext',
+    args: {
+      tool: 'exo_page_write',
+      sources: [{ via: 'tool_call', origin: 'attachment', tool: 'exo_attachment_read_text' }],
+      ways: ['propose', 'do_it_yourself'],
+    },
+  });
+  expect(write?.refusalText ?? '').toContain('exo_attachment_read_text');
   expect(await pageMarkdown(page), 'the page is unchanged').toBe(before);
   expect(before).toContain(original);
 });

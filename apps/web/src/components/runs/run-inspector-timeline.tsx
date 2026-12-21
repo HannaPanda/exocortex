@@ -17,6 +17,8 @@ type Translate = ReturnType<typeof useTranslations<'runInspector.timeline'>>;
 interface EntryLine {
   label: React.ReactNode;
   facts: string[];
+  /** A longer explanation under the facts, line by line (a refused write, issue #428). */
+  detail?: string;
   tone: 'default' | 'muted' | 'problem';
 }
 
@@ -135,6 +137,9 @@ function toolLine(
         ? []
         : [t('toolFailureCode', { code: entry.failureCode })]),
     ],
+    // Which text locked writing and what was left to do (issue #428),
+    // rendered by the API in the reader's language.
+    ...(entry.refusalText === undefined ? {} : { detail: entry.refusalText }),
     tone: entry.status === 'succeeded' ? 'default' : 'problem',
   };
 }
@@ -320,6 +325,14 @@ export function RunTimeline({
                 </span>
                 {line.facts.length === 0 ? null : (
                   <span className="text-meta text-muted-foreground">{line.facts.join(' · ')}</span>
+                )}
+                {line.detail === undefined ? null : (
+                  <span
+                    className="whitespace-pre-line text-meta text-muted-foreground"
+                    data-testid="run-timeline-refusal"
+                  >
+                    {line.detail}
+                  </span>
                 )}
               </span>
               <span className="exocortex-numeric text-meta text-muted-foreground">

@@ -235,8 +235,30 @@ describe('calling an external tool', () => {
     await runner.run(call('mcp_health__get_weight'));
     const result = await runner.run(call('mcp_health__log_meal', { kcal: 600 }));
     expect(result.failureCode).toBe('untrusted_context');
-    expect(result.text).toContain('nächsten Nachricht');
-    expect(result.text).not.toMatch(/Schlage die Änderung stattdessen mit exo_changeset_propose/);
+    // The source is the read of this run, by number (issue #428), and the
+    // one way out is the person: no proposal, and no "confirm it in your next
+    // message", which the next run of the conversation would refuse again.
+    expect(result.refusal).toEqual({
+      key: 'untrustedContext',
+      args: {
+        tool: 'mcp_health__log_meal',
+        sources: [
+          {
+            via: 'tool_call',
+            origin: 'external-mcp',
+            tool: 'mcp_health__get_weight',
+            call: 1,
+            count: 1,
+          },
+        ],
+        moreSources: 0,
+        ways: ['do_it_yourself'],
+      },
+    });
+    expect(result.text).toContain('Aufruf 1 (mcp_health__get_weight)');
+    expect(result.text).toContain('Selbst eintragen');
+    expect(result.text).not.toContain('exo_changeset_propose');
+    expect(result.text).not.toContain('nächsten Nachricht');
   });
 
   it('reads from a trusted server without locking the writes, and still fences', async () => {

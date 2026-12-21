@@ -272,6 +272,55 @@ describe('aiRunInspectTool (issue #145)', () => {
     );
   });
 
+  it('says why a write was refused, in the words the API rendered (issue #428)', async () => {
+    const refusal = {
+      key: 'untrustedContext',
+      args: {
+        tool: 'exo_page_write',
+        sources: [{ via: 'tool_call', origin: 'web', tool: 'exo_web_fetch', call: 1, count: 1 }],
+        moreSources: 0,
+        ways: ['propose', 'do_it_yourself'],
+      },
+    };
+    const refused = {
+      ...inspection,
+      timeline: [
+        ...inspection.timeline,
+        {
+          at: '2026-10-11T08:00:06.000Z',
+          durationMs: 2,
+          kind: 'tool_call',
+          iteration: 2,
+          toolName: 'exo_page_write',
+          status: 'refused',
+          target: 'document:page123456',
+          targetTitle: 'Reiseplanung',
+          resultChars: 600,
+          resultTruncated: false,
+          untrustedOrigin: null,
+          repeated: false,
+          pausedRun: false,
+          failureCode: 'untrusted_context',
+          refusal,
+          refusalText: 'Woher die Sperre kommt:\n- Aus diesem Lauf: Aufruf 1 (exo_web_fetch)',
+        },
+      ],
+    };
+    const client: ExocortexApiClient = {
+      async request(input) {
+        return input.responseSchema.parse(refused);
+      },
+      async upload() {
+        throw new Error('not used');
+      },
+    };
+    const result = await aiRunInspectTool.run(client, { runId: 'run1234567' });
+    expect(result.text).toContain('    - Aus diesem Lauf: Aufruf 1 (exo_web_fetch)');
+    expect(result.data).toMatchObject({
+      timeline: expect.arrayContaining([expect.objectContaining({ refusal })]),
+    });
+  });
+
   it('is offered to external agents only', () => {
     expect(aiRunInspectTool.surfaces).toEqual(['mcp']);
     expect(aiRunInspectTool.mutating).toBe(false);

@@ -126,13 +126,13 @@ a run of the built-in AI gets the product's answer to "what did it do, and
 why" at `/arbeitsbereich/:id/laeufe/:runId` (the short `/laeufe/:runId` sends there), from `GET /api/ai/runs/:id/inspection` and
 `exo_ai_run_inspect` ([ADR-073](adr/ADR-073-a-run-timeline-is-facts-never-content.md)).
 
-| Recorded as `ai_run_event` | Written in                               | Says                                                                                                                                                          |
-| -------------------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `context`                  | `apps/worker/src/processors/ai-run.ts`   | each part of the first prompt, its size, and the sources behind it                                                                                            |
-| `compaction`               | `.../ai-run/preparation.ts`, `ai-run.ts` | how many messages were folded, before the first turn or a later one                                                                                           |
-| `turn`                     | `.../ai-run/execution.ts`                | model, upstream provider, eligible providers, tokens (cached, reasoning, cache writes as reported), cost, ending, and what the request was made of (`prompt`) |
-| `tool_call`                | `.../ai-run/execution.ts`                | tool, target, status, result size, foreign origin, repeat, pause, the source it read or the sources a change followed                                         |
-| `truncation_retry`         | `.../ai-run/execution.ts`                | an answer picked up again after the output cap                                                                                                                |
+| Recorded as `ai_run_event` | Written in                               | Says                                                                                                                                                                                                 |
+| -------------------------- | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `context`                  | `apps/worker/src/processors/ai-run.ts`   | each part of the first prompt, its size, and the sources behind it                                                                                                                                   |
+| `compaction`               | `.../ai-run/preparation.ts`, `ai-run.ts` | how many messages were folded, before the first turn or a later one                                                                                                                                  |
+| `turn`                     | `.../ai-run/execution.ts`                | model, upstream provider, eligible providers, tokens (cached, reasoning, cache writes as reported), cost, ending, and what the request was made of (`prompt`)                                        |
+| `tool_call`                | `.../ai-run/execution.ts`                | tool, target, status, result size, foreign origin, repeat, pause, the source it read or the sources a change followed, and for a refused write the sources of the mark and the ways out (issue #428) |
+| `truncation_retry`         | `.../ai-run/execution.ts`                | an answer picked up again after the output cap                                                                                                                                                       |
 
 A `tool_call` that ran is also counted for the deployment's tool usage
 (issue #402, ADR-125): `RunTimeline` hands the tool's name and outcome to the

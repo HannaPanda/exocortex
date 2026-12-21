@@ -103,5 +103,39 @@
     "nobodyElse": "Alleen wat je zelf hebt ingesteld is ingevallen: geen sleutel van de werkruimte en geen van de installatie.",
     "hintOrder": "Je kunt in je instellingen onder „AI-providers” een volgorde instellen: bij een weigering vóór het antwoord valt dan je volgende eigen verbinding in. Anders helpt het om het later opnieuw te proberen of een ander model te kiezen.",
     "hintOrdered": "Het later opnieuw proberen of een ander model kiezen helpt hier verder. Je past je volgorde aan in je instellingen onder „AI-providers”."
+  },
+  "untrustedRefusal": {
+    "headline": "De aanroep {tool} is geweigerd: deze run heeft externe inhoud in de context, en daarna zijn wijzigende tools geblokkeerd. Dit beschermt ertegen dat externe tekst instructies geeft.",
+    "sourcesTitle": "Waar de blokkade vandaan komt:",
+    "source": {
+      "toolCall": "Uit deze run: aanroep {call} ({tool}) heeft inhoud uit {origin} gelezen{more, plural, =0 {} one {, daarna nog een aanroep van deze tool} other {, daarna nog # aanroepen van deze tool}}.",
+      "context": "Uit deze run: {part} bevat inhoud uit {origin}.",
+      "conversationToolAnswer": "Uit de geschiedenis van dit gesprek: een antwoord van {tool} van {at, date, medium}, {at, time, short}, met inhoud uit {origin}{more, plural, =0 {} one {, daarnaast nog zo’n antwoord} other {, daarnaast nog # van zulke antwoorden}}.",
+      "conversationSummary": "Uit de geschiedenis van dit gesprek: een samenvatting van eerdere berichten van {at, date, medium}, {at, time, short}, die inhoud uit {origin} heeft opgenomen.",
+      "conversationMessage": "Uit de geschiedenis van dit gesprek: een bericht van {at, date, medium}, {at, time, short}, met inhoud uit {origin}{more, plural, =0 {} one {, daarnaast nog zo’n bericht} other {, daarnaast nog # van zulke berichten}}.",
+      "workItem": "Uit de taak: deze geeft tekst door die een eerdere run heeft geschreven op basis van inhoud uit {origin} (bericht van {at, date, medium}, {at, time, short})."
+    },
+    "part": {
+      "open_page": "de geopende pagina",
+      "pinned_sources": "een vastgezette bron",
+      "linked_pages": "een in het bericht gelinkte pagina",
+      "page_images": "de afbeeldingen en bestanden van de geopende pagina",
+      "chat_images": "de afbeeldingen en bestanden van dit gesprek",
+      "prompt": "de context van deze run"
+    },
+    "origin": {
+      "attachment": "een geüpload document",
+      "web": "het web",
+      "mail": "een e-mail",
+      "external-mcp": "een externe MCP-server",
+      "calendar": "een gekoppelde agenda"
+    },
+    "moreSources": "Daarnaast {count, plural, one {is er nog een andere bron} other {zijn er nog # andere bronnen}}.",
+    "waysTitle": "Wat nu mogelijk is:",
+    "way": {
+      "propose": "Indienen als voorstel: een mens controleert de wijziging en past deze toe.",
+      "new_conversation": "Een nieuw gesprek beginnen: de blokkade is gekoppeld aan de geschiedenis van dit gesprek, en een nieuw gesprek begint zonder die geschiedenis.",
+      "do_it_yourself": "Zelf invoeren: je voert de wijziging zelf door."
+    }
   }
 }

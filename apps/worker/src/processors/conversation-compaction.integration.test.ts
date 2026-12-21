@@ -166,15 +166,18 @@ describe('compactOnRequest', () => {
     expect(summary?.untrustedOrigin).toBe('web');
 
     // The next run starts as one that has read it.
-    const noted: string[] = [];
+    const noted: unknown[] = [];
     const carried = await noteForeignBeforeFirstTurn(
       prisma,
       { conversationId },
-      { noteUntrustedContent: (origin) => noted.push(origin) },
-      { uploads: false, promptSections: [] },
+      { noteUntrustedContent: (origin, source) => noted.push({ origin, ...source }) },
+      { pageFiles: false, chatFilesForeign: false, promptSections: [] },
     );
     expect(carried).toEqual(['web']);
-    expect(noted).toEqual(['web']);
+    // Named as the summary that took the foreign answers in (issue #428).
+    expect(noted).toEqual([
+      expect.objectContaining({ origin: 'web', via: 'conversation', message: 'summary' }),
+    ]);
 
     // `/clear` retires the summary, and the mark leaves with it.
     await prisma.aiConversationMessage.updateMany({

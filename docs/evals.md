@@ -67,6 +67,16 @@ an attempt, which is one ordinary run of the built-in AI.
   conditional update; only the caller that wins cleans up. Its clean-up
   steps run independently and log a failure rather than throwing, because a
   sandbox left behind is visible and deletable, a lost measurement is not.
+- **A fixture case may bring a conversation.** `fixture.history` (issue
+  #428) holds up to twelve earlier messages: what the person wrote, what the
+  assistant answered, or a tool's answer with its `origin`.
+  `evalHistoryRows` (`apps/api/src/evals/eval-history.ts`) writes them into
+  the attempt's own new conversation before the prompt, a tool answer behind
+  an assistant call of its own and, with an origin, fenced and marked as the
+  tool loop would have stored it. The run then starts as one whose
+  conversation carried foreign text. The browser shows the history on the
+  case and keeps it when the case is saved; it is written through the API, a
+  tool or a suite file.
 - **An eval proposal never reaches a page.** `ChangesetsService.submit` raises
   nothing for one and `apply` refuses it (`eval_changeset_not_appliable`); the
   settlement rejects what was handed in and deletes drafts.

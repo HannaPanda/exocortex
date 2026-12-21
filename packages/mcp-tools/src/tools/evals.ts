@@ -40,7 +40,9 @@ const CASE_HELP =
   'Ein Fall: name, prompt (die Aufgabe, wörtlich), replayMode (read_only: echte Seiten, ' +
   'nichts ändern; propose: Vorschläge, die am Ende abgelehnt werden; fixture: eigene Seiten in ' +
   'einer Sandbox, nur dort darf der Lauf schreiben), documentId (Startseite bei read_only/' +
-  'propose), fixture ({ pages: [{ key, title, markdown, parentKey }], startKey }), ' +
+  'propose), fixture ({ pages: [{ key, title, markdown, parentKey }], startKey, history: ' +
+  '[{ role: user|assistant, content } oder { role: tool, toolName, origin, content }] als ' +
+  'Unterhaltung vor dem Auftrag; origin web/attachment/… markiert die Antwort als Fremdinhalt}), ' +
   'agentProfileId, toolDomains, budgetMicroUsd, maxToolIterations, maxRunSeconds, suite ' +
   '(z. B. regression), expectedOutcome (für die Prüfung in Worten). invariants und criteria ' +
   'sind Listen von Prüfungen mit id und kind: answer_contains/answer_excludes (text), ' +

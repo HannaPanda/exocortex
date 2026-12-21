@@ -38,9 +38,13 @@ describe('fixtureProblem', () => {
   it('refuses a parent listed after its child, a duplicate key and an unknown start', () => {
     const child = { key: 'a', title: 'A', markdown: '', parentKey: 'b' };
     const parent = { key: 'b', title: 'B', markdown: '', parentKey: null };
-    expect(fixtureProblem({ pages: [child, parent], startKey: null })).toMatch(/parent/);
-    expect(fixtureProblem({ pages: [parent, parent], startKey: null })).toMatch(/duplicate/);
-    expect(fixtureProblem({ pages: [parent], startKey: 'x' })).toMatch(/start page/);
+    expect(fixtureProblem({ pages: [child, parent], startKey: null, history: [] })).toMatch(
+      /parent/,
+    );
+    expect(fixtureProblem({ pages: [parent, parent], startKey: null, history: [] })).toMatch(
+      /duplicate/,
+    );
+    expect(fixtureProblem({ pages: [parent], startKey: 'x', history: [] })).toMatch(/start page/);
   });
 });
 

@@ -103,5 +103,39 @@
     "nobodyElse": "Apenas as opções que você mesmo definiu foram acionadas: nenhuma chave do espaço de trabalho nem da instalação foi usada.",
     "hintOrder": "Você pode definir uma ordem de prioridade nas suas configurações em „Provedores de IA“: se uma conexão recusar antes de responder, a sua próxima conexão pessoal será acionada. Caso contrário, tente novamente mais tarde ou escolha outro modelo.",
     "hintOrdered": "Tentar novamente mais tarde ou escolher outro modelo pode resolver o problema. Você pode alterar a ordem de prioridade nas suas configurações em „Provedores de IA“."
+  },
+  "untrustedRefusal": {
+    "headline": "A chamada {tool} foi recusada: esta execução possui conteúdo externo no contexto e, depois disso, ferramentas de alteração são bloqueadas. Isso protege contra texto externo dando instruções.",
+    "sourcesTitle": "De onde vem o bloqueio:",
+    "source": {
+      "toolCall": "Desta execução: a chamada {call} ({tool}) leu conteúdo de {origin}{more, plural, =0 {} one {, e depois mais uma chamada desta ferramenta} many {, e depois mais # chamadas desta ferramenta} other {, e depois mais # chamadas desta ferramenta}}.",
+      "context": "Desta execução: {part} contém conteúdo de {origin}.",
+      "conversationToolAnswer": "Do histórico desta conversa: uma resposta de {tool} de {at, date, medium} às {at, time, short}, com conteúdo de {origin}{more, plural, =0 {} one {, e mais uma resposta semelhante} many {, e mais # respostas semelhantes} other {, e mais # respostas semelhantes}}.",
+      "conversationSummary": "Do histórico desta conversa: um resumo de mensagens anteriores de {at, date, medium} às {at, time, short}, que incluiu conteúdo de {origin}.",
+      "conversationMessage": "Do histórico desta conversa: uma mensagem de {at, date, medium} às {at, time, short}, com conteúdo de {origin}{more, plural, =0 {} one {, e mais uma mensagem semelhante} many {, e mais # mensagens semelhantes} other {, e mais # mensagens semelhantes}}.",
+      "workItem": "Da tarefa: ela repassa texto que uma execução anterior escreveu com base em conteúdo de {origin} (mensagem de {at, date, medium} às {at, time, short})."
+    },
+    "part": {
+      "open_page": "a página aberta",
+      "pinned_sources": "uma fonte fixada",
+      "linked_pages": "uma página vinculada na mensagem",
+      "page_images": "as imagens e arquivos da página aberta",
+      "chat_images": "as imagens e arquivos desta conversa",
+      "prompt": "o contexto desta execução"
+    },
+    "origin": {
+      "attachment": "um documento enviado",
+      "web": "a web",
+      "mail": "um e-mail",
+      "external-mcp": "um servidor MCP externo",
+      "calendar": "um calendário conectado"
+    },
+    "moreSources": "Além disso, {count, plural, one {há mais uma fonte} many {há mais # fontes} other {há mais # fontes}}.",
+    "waysTitle": "O que é possível fazer agora:",
+    "way": {
+      "propose": "Enviar como proposta: uma pessoa analisa a alteração e a aplica.",
+      "new_conversation": "Iniciar uma nova conversa: o bloqueio está vinculado ao histórico desta conversa, e uma nova começará sem ele.",
+      "do_it_yourself": "Registrar manualmente: a própria pessoa faz a alteração."
+    }
   }
 }

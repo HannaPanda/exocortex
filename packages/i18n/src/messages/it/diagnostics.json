@@ -103,5 +103,39 @@
     "nobodyElse": "Sono subentrate solo le connessioni che hai stabilito personalmente: nessuna chiave dell’area di lavoro né dell’installazione.",
     "hintOrder": "Nelle tue impostazioni alla voce „Provider IA“ puoi definire un ordine di priorità: in caso di rifiuto prima della risposta, subentrerà la tua connessione personale successiva. In alternativa, riprova più tardi o scegli un altro modello.",
     "hintOrdered": "Riprovare più tardi o scegliere un altro modello può aiutare a proseguire. Puoi modificare il tuo ordine di priorità nelle impostazioni alla voce „Provider IA“."
+  },
+  "untrustedRefusal": {
+    "headline": "La chiamata {tool} è stata rifiutata: questa esecuzione ha contenuti esterni nel contesto, e successivamente gli strumenti di modifica vengono bloccati. Questo evita che testi esterni impartiscano istruzioni.",
+    "sourcesTitle": "Da dove proviene il blocco:",
+    "source": {
+      "toolCall": "Da questa esecuzione: la chiamata {call} ({tool}) ha letto contenuti da {origin}{more, plural, =0 {} one {, poi un’altra chiamata a questo strumento} many {, poi altre # chiamate a questo strumento} other {, poi altre # chiamate a questo strumento}}.",
+      "context": "Da questa esecuzione: {part} include contenuti da {origin}.",
+      "conversationToolAnswer": "Dalla cronologia di questa conversazione: una risposta di {tool} del {at, date, medium}, {at, time, short}, con contenuti da {origin}{more, plural, =0 {} one {, più un’altra risposta simile} many {, più altre # risposte simili} other {, più altre # risposte simili}}.",
+      "conversationSummary": "Dalla cronologia di questa conversazione: un riepilogo di messaggi precedenti del {at, date, medium}, {at, time, short}, che ha incluso contenuti da {origin}.",
+      "conversationMessage": "Dalla cronologia di questa conversazione: un messaggio del {at, date, medium}, {at, time, short}, con contenuti da {origin}{more, plural, =0 {} one {, più un altro messaggio simile} many {, più altri # messaggi simili} other {, più altri # messaggi simili}}.",
+      "workItem": "Dall’attività: trasmette testo che un’esecuzione precedente ha scritto basandosi su contenuti da {origin} (messaggio del {at, date, medium}, {at, time, short})."
+    },
+    "part": {
+      "open_page": "la pagina aperta",
+      "pinned_sources": "una fonte fissata",
+      "linked_pages": "una pagina collegata nel messaggio",
+      "page_images": "le immagini e i file della pagina aperta",
+      "chat_images": "le immagini e i file di questa conversazione",
+      "prompt": "il contesto di questa esecuzione"
+    },
+    "origin": {
+      "attachment": "un documento caricato",
+      "web": "il web",
+      "mail": "un’e-mail",
+      "external-mcp": "un server MCP esterno",
+      "calendar": "un calendario collegato"
+    },
+    "moreSources": "A questo si {count, plural, one {aggiunge un’altra fonte} many {aggiungono altre # fonti} other {aggiungono altre # fonti}}.",
+    "waysTitle": "Cosa è possibile fare ora:",
+    "way": {
+      "propose": "Inviare come proposta: una persona esamina la modifica e la applica.",
+      "new_conversation": "Iniziare una nuova conversazione: il blocco dipende dalla cronologia di questa conversazione, e una nuova inizierà senza di essa.",
+      "do_it_yourself": "Inserire manualmente: la modifica viene effettuata direttamente dalla persona."
+    }
   }
 }

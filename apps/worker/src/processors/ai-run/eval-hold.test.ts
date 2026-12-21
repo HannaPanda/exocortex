@@ -29,7 +29,11 @@ const snapshot = {
   prompt: 'Tu etwas',
   replayMode: 'fixture',
   documentId: null,
-  fixture: { pages: [{ key: 'a', title: 'A', markdown: '', parentKey: null }], startKey: 'a' },
+  fixture: {
+    pages: [{ key: 'a', title: 'A', markdown: '', parentKey: null }],
+    startKey: 'a',
+    history: [],
+  },
   agentProfileId: null,
   toolDomains: null,
   budgetMicroUsd: null,

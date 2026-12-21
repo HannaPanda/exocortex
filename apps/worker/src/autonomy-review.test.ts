@@ -278,6 +278,7 @@ describe('the gate asks the reviewer only about granted writes after foreign tex
       tool: write,
       argumentsJson,
       untrustedOrigins: [],
+      foreignMarks: [],
       correlationId: 'c',
       client: () => client,
     });
@@ -287,6 +288,7 @@ describe('the gate asks the reviewer only about granted writes after foreign tex
       tool: write,
       argumentsJson,
       untrustedOrigins: WEB,
+      foreignMarks: [],
       correlationId: 'c',
       client: () => client,
     });

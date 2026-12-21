@@ -1208,6 +1208,14 @@ the single funnel every tool call of the built-in loop passes through.
   declared exception for a workflow whose job is to read foreign documents and
   write about them. A workspace may be stricter than the deployment and never
   looser (`SETTING_VALUE_RANKS`, ADR-023).
+- **A refusal says why and what is left.** Every mark the run carries records
+  its source as a `ForeignMark` (a call of this run by number and tool, a part
+  of the prompt, an earlier message of the conversation, a work item's
+  hand-over), and the refusal carries those sources and the ways out
+  `mutationWaysOut` computes for exactly this call, as key and arguments
+  (ADR-030 addendum, issue #428). The model reads them rendered from the
+  `diagnostics` catalogue, the timeline keeps them as `refusal`, the run
+  inspection renders them for its reader.
 
 What counts as foreign is declared per tool, as `untrustedOutput` on the
 catalogue entry (`packages/mcp-tools/src/tool.ts`): today

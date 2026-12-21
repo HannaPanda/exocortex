@@ -337,6 +337,61 @@ describe('provenance in the inspection (issue #397)', () => {
   });
 });
 
+describe('a refused write in the inspection (issue #428)', () => {
+  const refusal = {
+    key: 'untrustedContext',
+    args: {
+      tool: 'exo_page_write',
+      sources: [
+        {
+          via: 'conversation',
+          origin: 'web',
+          message: 'tool_answer',
+          tool: 'exo_web_fetch',
+          at: '2026-12-20T09:14:00.000Z',
+          count: 1,
+        },
+      ],
+      moreSources: 0,
+      ways: ['propose', 'new_conversation', 'do_it_yourself'],
+    },
+  };
+  const inspect = (stored: unknown) =>
+    buildRunInspection({
+      run,
+      row,
+      events: [
+        withFacts(toolRow(1, 'exo_page_write', 'document:page-open', 'refused', null), {
+          failureCode: 'untrusted_context',
+          refusal: stored,
+        }),
+      ],
+      relations: { attention: [], changesets: [], checkpoints: [], resumedFrom: [] },
+      titles: { documents: new Map(), savedQueries: new Map() },
+      describeRefusal: (value) =>
+        typeof value === 'object' &&
+        value !== null &&
+        'key' in value &&
+        value.key === 'untrustedContext'
+          ? 'Abgelehnt: Fremdinhalt aus dem Verlauf'
+          : null,
+    }).timeline.find((entry) => entry.kind === 'tool_call');
+
+  it('keeps the facts and adds them in the reader words', () => {
+    expect(inspect(refusal)).toMatchObject({
+      failureCode: 'untrusted_context',
+      refusal,
+      refusalText: 'Abgelehnt: Fremdinhalt aus dem Verlauf',
+    });
+  });
+
+  it('keeps a row with a key this reader does not know, without words for it', () => {
+    const entry = inspect({ key: 'approveCall', args: {} });
+    expect(entry).toMatchObject({ refusal: { key: 'approveCall' } });
+    expect(entry).not.toHaveProperty('refusalText');
+  });
+});
+
 describe('targetDocumentId', () => {
   it('reads a page out of a document or page target and nothing else', () => {
     expect(targetDocumentId('document:abc')).toBe('abc');

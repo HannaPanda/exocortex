@@ -103,5 +103,39 @@
     "nobodyElse": "Only what you configured yourself stepped in: no workspace key and no installation key.",
     "hintOrder": "You can set an order in your settings under “AI Providers”: then, if rejected before an answer begins, your next personal connection will step in. Otherwise, trying again later or choosing another model will help.",
     "hintOrdered": "Trying again later or choosing another model will help here. You can change your order in your settings under “AI Providers”."
+  },
+  "untrustedRefusal": {
+    "headline": "The call {tool} was refused: this run has third-party content in its context, which locks mutating tools. This prevents external text from issuing instructions.",
+    "sourcesTitle": "Where the lock comes from:",
+    "source": {
+      "toolCall": "From this run: call {call} ({tool}) read content from {origin}{more, plural, =0 {} one {, followed by one more call to this tool} other {, followed by # more calls to this tool}}.",
+      "context": "From this run: {part} contains content from {origin}.",
+      "conversationToolAnswer": "From this conversation’s history: a reply from {tool} on {at, date, medium}, {at, time, short}, with content from {origin}{more, plural, =0 {} one {, plus one more such reply} other {, plus # more such replies}}.",
+      "conversationSummary": "From this conversation’s history: a summary of earlier messages on {at, date, medium}, {at, time, short}, which incorporated content from {origin}.",
+      "conversationMessage": "From this conversation’s history: a message on {at, date, medium}, {at, time, short}, with content from {origin}{more, plural, =0 {} one {, plus one more such message} other {, plus # more such messages}}.",
+      "workItem": "From the task: it passes on text that an earlier run wrote based on content from {origin} (message from {at, date, medium}, {at, time, short})."
+    },
+    "part": {
+      "open_page": "the open page",
+      "pinned_sources": "a pinned source",
+      "linked_pages": "a page linked in the message",
+      "page_images": "the open page’s images and files",
+      "chat_images": "this conversation’s images and files",
+      "prompt": "this run’s context"
+    },
+    "origin": {
+      "attachment": "an uploaded document",
+      "web": "the web",
+      "mail": "an email",
+      "external-mcp": "an external MCP server",
+      "calendar": "a connected calendar"
+    },
+    "moreSources": "Plus {count, plural, one {one more source} other {# more sources}}.",
+    "waysTitle": "What you can do now:",
+    "way": {
+      "propose": "Submit as a suggestion: a human reviews the change and accepts it.",
+      "new_conversation": "Start a new conversation: the lock is tied to this conversation’s history, and a new one starts without it.",
+      "do_it_yourself": "Enter it manually: you make the change yourself."
+    }
   }
 }

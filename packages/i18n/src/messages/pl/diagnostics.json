@@ -103,5 +103,39 @@
     "nobodyElse": "W zastępstwie użyto tylko połączeń określonych przez ciebie: żadnego klucza obszaru roboczego ani instalacji.",
     "hintOrder": "W swoich ustawieniach w sekcji „Dostawcy AI” możesz określić kolejność: wtedy w razie odrzucenia przed nadejściem odpowiedzi zadziała twoje kolejne własne połączenie. Poza tym warto spróbować ponownie później lub wybrać inny model.",
     "hintOrdered": "Spróbuj ponownie później lub wybierz inny model. Swoją kolejność możesz zmienić w ustawieniach w sekcji „Dostawcy AI”."
+  },
+  "untrustedRefusal": {
+    "headline": "Wywołanie {tool} zostało odrzucone: to uruchomienie ma w kontekście treści zewnętrzne, a po nich narzędzia wprowadzające zmiany są zablokowane. Chroni to przed sytuacją, w której obcy tekst wydaje instrukcje.",
+    "sourcesTitle": "Skąd pochodzi blokada:",
+    "source": {
+      "toolCall": "Z tego uruchomienia: wywołanie {call} ({tool}) odczytało treść z: {origin}{more, plural, =0 {} one {, potem jeszcze jedno wywołanie tego narzędzia} few {, potem jeszcze # wywołania tego narzędzia} many {, potem jeszcze # wywołań tego narzędzia} other {, potem jeszcze # wywołania tego narzędzia}}.",
+      "context": "Z tego uruchomienia: {part} zawiera treść z: {origin}.",
+      "conversationToolAnswer": "Z historii tej rozmowy: odpowiedź od {tool} z {at, date, medium}, {at, time, short}, z treścią z: {origin}{more, plural, =0 {} one {, do tego jeszcze jedna taka odpowiedź} few {, do tego jeszcze # takie odpowiedzi} many {, do tego jeszcze # takich odpowiedzi} other {, do tego jeszcze # takiej odpowiedzi}}.",
+      "conversationSummary": "Z historii tej rozmowy: podsumowanie wcześniejszych wiadomości z {at, date, medium}, {at, time, short}, które uwzględniło treść z: {origin}.",
+      "conversationMessage": "Z historii tej rozmowy: wiadomość z {at, date, medium}, {at, time, short}, z treścią z: {origin}{more, plural, =0 {} one {, do tego jeszcze jedna taka wiadomość} few {, do tego jeszcze # takie wiadomości} many {, do tego jeszcze # takich wiadomości} other {, do tego jeszcze # takiej wiadomości}}.",
+      "workItem": "Z zadania: przekazuje tekst napisany przez wcześniejsze uruchomienie na podstawie treści z: {origin} (wiadomość z {at, date, medium}, {at, time, short})."
+    },
+    "part": {
+      "open_page": "otwarta strona",
+      "pinned_sources": "przypięte źródło",
+      "linked_pages": "strona podlinkowana w wiadomości",
+      "page_images": "obrazy i pliki otwartej strony",
+      "chat_images": "obrazy i pliki tej rozmowy",
+      "prompt": "kontekst tego uruchomienia"
+    },
+    "origin": {
+      "attachment": "przesłanego dokumentu",
+      "web": "sieci",
+      "mail": "wiadomości e-mail",
+      "external-mcp": "zewnętrznego serwera MCP",
+      "calendar": "połączonego kalendarza"
+    },
+    "moreSources": "Do tego {count, plural, one {dochodzi jeszcze jedno źródło} few {dochodzą jeszcze # inne źródła} many {dochodzi jeszcze # innych źródeł} other {dochodzi jeszcze # innego źródła}}.",
+    "waysTitle": "Co można teraz zrobić:",
+    "way": {
+      "propose": "Zgłosić jako propozycję: człowiek sprawdzi zmianę i ją zastosuje.",
+      "new_conversation": "Rozpocząć nową rozmowę: blokada wynika z historii tej rozmowy, a nowa rozpocznie się bez niej.",
+      "do_it_yourself": "Wprowadzić samodzielnie: użytkownik wprowadza zmianę we własnym zakresie."
+    }
   }
 }

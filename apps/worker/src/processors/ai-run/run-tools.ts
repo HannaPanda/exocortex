@@ -174,6 +174,9 @@ function createRunToolRunner(
     runId: run.id,
     describeImage: input.describeImage,
     reviewer: runReviewer(input),
+    // A new conversation is a way out of a refusal only in a person's own
+    // chat; a work item hands its text to every run it starts (issue #428).
+    chatRun: run.workItemId === null && run.conversationId !== null,
   });
 }
 

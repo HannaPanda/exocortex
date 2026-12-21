@@ -177,6 +177,18 @@ function CaseView({
               }
             />
           )}
+          {evalCase.fixture === null || evalCase.fixture.history.length === 0 ? null : (
+            <Readout
+              label={t('history')}
+              value={t('historyValue', {
+                count: evalCase.fixture.history.length,
+                foreign: evalCase.fixture.history.filter(
+                  (message) => message.role === 'tool' && message.origin !== null,
+                ).length,
+              })}
+              note={t('historyNote')}
+            />
+          )}
           <Readout label={t('profile')} value={evalCase.agentProfileName ?? t('noProfile')} />
           <Readout
             label={t('tools')}

@@ -58,6 +58,7 @@ describe('caseRequestOf (issue #146)', () => {
     expect('request' in built && built.request.fixture).toEqual({
       pages: [{ key: 'seite1', title: 'Notizen', markdown: '# A', parentKey: null }],
       startKey: 'seite1',
+      history: [],
     });
   });
 });

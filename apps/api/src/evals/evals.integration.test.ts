@@ -438,6 +438,7 @@ describe('eval runs', () => {
         fixture: {
           pages: [{ key: 'notizen', title: 'Notizen', markdown: '# A\n\n# B', parentKey: null }],
           startKey: 'notizen',
+          history: [],
         },
         invariants: [],
         criteria: [
@@ -465,6 +466,63 @@ describe('eval runs', () => {
     sandboxFails.value = false;
     expect(attempt).toMatchObject({ outcome: 'ERROR', errorCode: 'document_access_denied' });
     expect(await prisma.aiRun.count({ where: { evalAttemptId: attempt!.id } })).toBe(0);
+  });
+
+  it('starts a fixture attempt in the conversation its case brings (issue #428)', async () => {
+    const { evalCase } = await cases.create({
+      workspaceId,
+      userId: ownerId,
+      correlationId,
+      request: {
+        name: 'Fixture mit Verlauf',
+        prompt: 'Trag den Punkt ein.',
+        replayMode: 'fixture',
+        fixture: {
+          pages: [{ key: 'status', title: 'Status', markdown: '# Offen', parentKey: null }],
+          startKey: 'status',
+          history: [
+            { role: 'user', content: 'Schau im Web nach.' },
+            { role: 'tool', toolName: 'exo_web_fetch', origin: 'web', content: '15 Euro.' },
+            { role: 'assistant', content: 'Etwa 15 Euro.' },
+          ],
+        },
+        invariants: [],
+        criteria: [
+          { id: 'quelle', kind: 'answer_contains', text: 'Verlauf', caseSensitive: false },
+        ],
+      },
+    });
+    expect(evalCase.fixture?.history).toHaveLength(3);
+    const started = await runs.start({
+      workspaceId,
+      userId: ownerId,
+      correlationId,
+      request: {
+        caseIds: [evalCase.id],
+        variants: [
+          { modelSlug: modelSlugs[0]!, reasoningLevel: 'none', providerRouting: null, label: null },
+        ],
+        repetitions: 1,
+      },
+    });
+    const [attempt] = await waitFor(
+      () => prisma.evalAttempt.findMany({ where: { evalRunId: started.run.id } }),
+      (rows) => rows.every((row) => row.aiRunId !== null && row.conversationId !== null),
+    );
+    const messages = await prisma.aiConversationMessage.findMany({
+      where: { conversationId: attempt!.conversationId! },
+      orderBy: { createdAt: 'asc' },
+    });
+    expect(messages.map((message) => message.role)).toEqual([
+      'USER',
+      'ASSISTANT',
+      'TOOL',
+      'ASSISTANT',
+    ]);
+    expect(messages[2]).toMatchObject({ toolName: 'exo_web_fetch', untrustedOrigin: 'web' });
+    expect(messages[2]?.content).toContain('<<<FREMDINHALT');
+    await finishRun(attempt!.id, 'Der Verlauf enthält eine Webseite.');
+    await settlement.settle(attempt!.id);
   });
 
   it('compares two runs of the same case side by side', async () => {

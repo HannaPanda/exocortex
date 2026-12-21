@@ -3,15 +3,21 @@ import {
   type AiRunAutonomyReview,
   type AiWriteMode,
   decideMutation,
+  type ForeignMark,
   grantsAnything,
   MAX_AUTONOMOUS_NEW_PAGES_PER_RUN,
+  type MutationRefusalDetail,
   type MutationScope,
+  PROPOSE_TOOL_NAME,
+  type ToolDomain,
   type UntrustedOrigin,
+  untrustedRefusalDetail,
 } from '@exocortex/contracts';
 import { type Logger } from '@exocortex/logger';
-import { type AnyToolDefinition, type ExocortexApiClient } from '@exocortex/mcp-tools';
+import { type AnyToolDefinition, type ExocortexApiClient, findTool } from '@exocortex/mcp-tools';
 
 import { type AutonomyReviewer, type ReviewDiversion } from './autonomy-review';
+import { refusalForModel } from './diagnosis';
 import {
   type AncestorChain,
   guidedTargetOf,
@@ -88,6 +94,47 @@ export interface GateRefusal {
   isError: true;
   refused: true;
   failureCode: string;
+  /** Why, as facts the timeline keeps (issue #428); only for a refusal after foreign text. */
+  refusal?: MutationRefusalDetail;
+}
+
+/**
+ * Who a run is and what it may reach, as far as a refusal after foreign text
+ * names its ways out (issue #428).
+ */
+export interface RefusalContext {
+  /** The run belongs to a person's own chat, not to a work item. */
+  chatRun: boolean;
+  /** The domains the run's profile allows, null for all. */
+  allowedDomains: readonly ToolDomain[] | null;
+}
+
+/** Whether a run may call the proposal tool at all: its profile has to allow the domain. */
+export function proposalsReachable(allowedDomains: readonly ToolDomain[] | null): boolean {
+  const tool = findTool(PROPOSE_TOOL_NAME);
+  if (tool === null || !tool.surfaces.includes('ai')) return false;
+  return allowedDomains === null || allowedDomains.includes(tool.domain);
+}
+
+/**
+ * The refusal of a call after foreign text, as the model reads it and as the
+ * timeline keeps it (issue #428): which text marked the run, and only the
+ * ways out that exist for this call.
+ */
+export function untrustedRefusal(input: {
+  toolName: string;
+  untrustedOrigins: readonly UntrustedOrigin[];
+  foreignMarks: readonly ForeignMark[];
+  context: RefusalContext;
+}): { text: string; refusal: MutationRefusalDetail } {
+  const refusal = untrustedRefusalDetail({
+    toolName: input.toolName,
+    untrustedOrigins: input.untrustedOrigins,
+    marks: input.foreignMarks,
+    proposalsReachable: proposalsReachable(input.context.allowedDomains),
+    chat: input.context.chatRun,
+  });
+  return { text: refusalForModel(refusal), refusal };
 }
 
 /** A granted write the second reviewer did not let through (issue #397). */
@@ -116,6 +163,8 @@ export interface ToolGate {
     tool: AnyToolDefinition;
     argumentsJson: string;
     untrustedOrigins: readonly UntrustedOrigin[];
+    /** Where that foreign text came from (issue #428), named when a write is refused. */
+    foreignMarks: readonly ForeignMark[];
     correlationId: string;
     /** The run's own client, for the proposal a doubted write becomes. */
     client: () => ExocortexApiClient;
@@ -128,7 +177,7 @@ export interface ToolGate {
   settle(pass: GatePass, isError: boolean, data?: unknown): void;
 }
 
-export interface ToolGateInput {
+export interface ToolGateInput extends Partial<RefusalContext> {
   includeMutating: boolean;
   mutationPolicy: AiMutationPolicy;
   writeMode: AiWriteMode;
@@ -172,7 +221,7 @@ export function createToolGate(input: ToolGateInput): ToolGate {
   let webFetches = 0;
 
   return {
-    async check({ tool, argumentsJson, untrustedOrigins, correlationId, client }) {
+    async check({ tool, argumentsJson, untrustedOrigins, foreignMarks, correlationId, client }) {
       const scope = await mutationScopeFor({
         grant,
         tool,
@@ -210,6 +259,18 @@ export function createToolGate(input: ToolGateInput): ToolGate {
           untrustedOrigins,
           scope,
         });
+        if (decision.code === 'untrusted_context') {
+          const explained = untrustedRefusal({
+            toolName: tool.name,
+            untrustedOrigins,
+            foreignMarks,
+            context: {
+              chatRun: input.chatRun ?? false,
+              allowedDomains: input.allowedDomains ?? null,
+            },
+          });
+          return { ...explained, isError: true, refused: true, failureCode: decision.code };
+        }
         return { text: decision.message, isError: true, refused: true, failureCode: decision.code };
       }
       // The budget is spent on the call, not on the page: a fetch that failed

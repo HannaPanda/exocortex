@@ -5,6 +5,7 @@ import {
   evalAssertionSchema,
   type EvalCase,
   type EvalFixture,
+  type EvalHistoryMessage,
   evalPatternProblem,
   type EvalReplayMode,
   fixtureProblem,
@@ -78,6 +79,12 @@ export interface CaseDraft {
   documentTitle: string | null;
   pages: PageDraft[];
   startKey: string | null;
+  /**
+   * The conversation a fixture case starts in (issue #428). Not edited here:
+   * it comes with a case written through the API or a suite file, and is
+   * kept as it was when the case is saved.
+   */
+  history: EvalHistoryMessage[];
   agentProfileId: string | null;
   allTools: boolean;
   toolDomains: ToolDomain[];
@@ -155,6 +162,7 @@ export const NEW_CASE: CaseDraft = {
   documentTitle: null,
   pages: [],
   startKey: null,
+  history: [],
   agentProfileId: null,
   allTools: true,
   toolDomains: ['pages'],
@@ -177,6 +185,7 @@ export function caseDraftOf(evalCase: EvalCase | null): CaseDraft {
     documentTitle: evalCase.documentTitle,
     pages: (evalCase.fixture?.pages ?? []).map((page) => ({ ...page, rowKey: rowKey() })),
     startKey: evalCase.fixture?.startKey ?? null,
+    history: evalCase.fixture?.history ?? [],
     agentProfileId: evalCase.agentProfileId,
     allTools: evalCase.toolDomains === null,
     toolDomains: evalCase.toolDomains ?? NEW_CASE.toolDomains,
@@ -252,6 +261,7 @@ export function fixtureOf(draft: CaseDraft): EvalFixture | null {
       parentKey: page.parentKey,
     })),
     startKey: draft.startKey,
+    history: draft.history,
   };
 }
 

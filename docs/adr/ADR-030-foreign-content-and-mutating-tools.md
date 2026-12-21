@@ -144,3 +144,43 @@ The answer carries the facts (`foreignText`, `untrustedOrigin`), computed by
 the API for the reader; the tool reports them as `ToolResult.untrustedOrigin`,
 and `decideMutation` is unchanged. A title is a name, like a file's name, and
 is not judged.
+
+## Addendum 2026-12-21: a refusal names its real source and real ways out (issue #428)
+
+The refusal said only that the run had read foreign text. The model then
+explained it in its own words, and those were often wrong twice: it named a
+source that was not the cause, and it promised a way out that does not exist
+("answer yes and I will enter it"). When the mark comes from the
+conversation's history, the next run of that conversation carries it again,
+so such a promise sends the person round in circles.
+
+`decideMutation` still decides, and decides alone. What changes is what the
+refusal carries:
+
+- **The source, as facts.** Every place that marks a run records a
+  `ForeignMark` (`packages/contracts/src/ai-foreign-marks.ts`) beside the
+  origin: a call of this run by its number and tool (`tool_call`), a part of
+  the prompt before the first turn (`context`: the open page, a pinned source,
+  the page's or the chat's files and pictures), an earlier message of the
+  conversation with its time and kind (`conversation`: a tool answer, a
+  summary), or the text a work item hands its run (`work_item`). A source is
+  named once and counted. No text of the source, and no name a foreign party
+  chose: a tool name outside the plain alphabet becomes `external`.
+- **Only the ways out that exist for this call.** `mutationWaysOut` computes
+  them from the tool and the marks: `propose` for a page write a proposal can
+  carry, while the run's profile reaches `exo_changeset_propose`;
+  `new_conversation` only when every mark comes from the history of a
+  person's own chat (not from this run, not from a work item);
+  `do_it_yourself` always. An approval of one call (issue #427) is added to
+  this list and to that function, and nowhere else. A confirmation in the
+  next message is never a way out.
+- **Key and arguments, rendered by each reader.** The refusal is
+  `{ key: 'untrustedContext', args }` like a run diagnosis (ADR-059). The tool
+  runner renders it in German from the `diagnostics` catalogue for the model,
+  followed by one line telling it to pass on only these; the timeline keeps
+  it on the `tool_call` event as `refusal`, stored open so a newer key never
+  hides the row; the run inspection adds `refusalText` in the reader's
+  language and zone, and `exo_ai_run_inspect` prints it.
+
+The system prompt's paragraph on foreign text gained one sentence: pass on
+only the source and the ways out the refusal names, and promise no other.

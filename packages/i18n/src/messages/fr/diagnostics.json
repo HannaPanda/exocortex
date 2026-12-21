@@ -103,5 +103,39 @@
     "nobodyElse": "Seules les connexions que tu as toi-même définies ont été sollicitées : aucune clé de l’espace de travail ni de l’installation n’a été utilisée.",
     "hintOrder": "Tu peux définir un ordre de priorité dans tes paramètres sous « Fournisseurs d’IA » : en cas de refus avant la réponse, ta connexion personnelle suivante prendra le relais. Sinon, réessaie plus tard ou choisis un autre modèle.",
     "hintOrdered": "Réessayer plus tard ou choisir un autre modèle permettra de débloquer la situation. Tu peux modifier ton ordre de priorité dans tes paramètres sous « Fournisseurs d’IA »."
+  },
+  "untrustedRefusal": {
+    "headline": "L’appel {tool} a été refusé : cette exécution contient du contenu externe dans son contexte, après quoi les outils de modification sont bloqués. Cela empêche qu’un texte tiers ne donne des instructions.",
+    "sourcesTitle": "Origine du blocage :",
+    "source": {
+      "toolCall": "De cette exécution : l’appel {call} ({tool}) a lu du contenu provenant de {origin}{more, plural, =0 {} one {, suivi d’un autre appel de cet outil} many {, suivi de # autres appels de cet outil} other {, suivi de # autres appels de cet outil}}.",
+      "context": "De cette exécution : {part} contient du contenu provenant de {origin}.",
+      "conversationToolAnswer": "De l’historique de cette conversation : une réponse de {tool} du {at, date, medium} à {at, time, short}, avec du contenu provenant de {origin}{more, plural, =0 {} one {, ainsi qu’une autre réponse similaire} many {, ainsi que # autres réponses similaires} other {, ainsi que # autres réponses similaires}}.",
+      "conversationSummary": "De l’historique de cette conversation : un résumé de messages précédents du {at, date, medium} à {at, time, short}, qui a intégré du contenu provenant de {origin}.",
+      "conversationMessage": "De l’historique de cette conversation : un message du {at, date, medium} à {at, time, short}, avec du contenu provenant de {origin}{more, plural, =0 {} one {, ainsi qu’un autre message similaire} many {, ainsi que # autres messages similaires} other {, ainsi que # autres messages similaires}}.",
+      "workItem": "De la tâche : elle transmet du texte rédigé lors d’une exécution précédente d’après du contenu provenant de {origin} (message du {at, date, medium} à {at, time, short})."
+    },
+    "part": {
+      "open_page": "la page ouverte",
+      "pinned_sources": "une source épinglée",
+      "linked_pages": "une page liée dans le message",
+      "page_images": "les images et fichiers de la page ouverte",
+      "chat_images": "les images et fichiers de cette conversation",
+      "prompt": "le contexte de cette exécution"
+    },
+    "origin": {
+      "attachment": "un document téléversé",
+      "web": "le Web",
+      "mail": "un e-mail",
+      "external-mcp": "un serveur MCP externe",
+      "calendar": "un calendrier connecté"
+    },
+    "moreSources": "À cela {count, plural, one {s’ajoute une autre source} many {s’ajoutent # autres sources} other {s’ajoutent # autres sources}}.",
+    "waysTitle": "Ce qui est possible maintenant :",
+    "way": {
+      "propose": "Soumettre sous forme de proposition : une personne vérifie la modification et l’applique.",
+      "new_conversation": "Démarrer une nouvelle conversation : le blocage est lié à l’historique de cette conversation, et une nouvelle démarrera sans lui.",
+      "do_it_yourself": "L’ajouter toi-même : la personne effectue elle-même la modification."
+    }
   }
 }

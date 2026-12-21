@@ -77,11 +77,20 @@ export function pickMessages(locale: Locale, namespaces: readonly Namespace[]): 
  * `use-intl/core` is the engine `next-intl` runs in the browser, so the same
  * ICU message formats identically on both sides.
  */
-export function serverTranslator<N extends Namespace>(locale: Locale, namespace: N) {
+export function serverTranslator<N extends Namespace>(
+  locale: Locale,
+  namespace: N,
+  /**
+   * The zone a date or time in the message is shown in; absent leaves it to
+   * the process, which on a server is UTC. A message without one ignores it.
+   */
+  timeZone?: string,
+) {
   return createTranslator<Messages, N>({
     locale,
     messages: messagesFor(locale),
     namespace,
+    ...(timeZone === undefined ? {} : { timeZone }),
     onError: () => undefined,
   });
 }

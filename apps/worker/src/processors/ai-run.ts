@@ -649,7 +649,7 @@ export function createAiRunProcessor(dependencies: AiRunDependencies) {
       describeImage,
       logger,
     });
-    const foreign = { uploads: pagePictures?.foreign === true || chatFilesForeign, promptSections };
+    const foreign = { pageFiles: pagePictures?.foreign === true, chatFilesForeign, promptSections };
     const carried = await noteForeignBeforeFirstTurn(prisma, run, runner, foreign);
 
     const preamble: AiMessage[] = [...base, ...notes.map((note) => note.message)];
