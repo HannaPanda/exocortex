@@ -39,15 +39,15 @@ import { type AnyToolDefinition, defineTool } from '../tool.js';
  * followed the description therefore sent the frontmatter's `updatedAt`, was
  * refused with `document_content_conflict`, and learned to leave the guard
  * off. So the sentence names the line the value stands on, names the value it
- * is not, and says what a conflict means.
+ * is not, and says what a conflict means. Issue #429 cut it to exactly those
+ * facts: it stands five times in the tools every run of the built-in AI is
+ * offered, so each word is paid for five times on every turn.
  */
 export const WHERE_THE_REVISION_COMES_FROM =
-  'expectedYjsUpdatedAt ist die Revision der Seite. Sie steht am Ende jeder Antwort von ' +
-  'exo_page_read und exo_page_block_read („Revision dieser Seite: …“) und nur von dort: das ' +
-  'updatedAt aus dem Frontmatter ist ein anderer Zeitstempel. Mit dem Parameter schlägt der ' +
-  'Aufruf fehl, statt eine zwischenzeitliche Änderung zu überschreiben; die Fehlermeldung nennt ' +
-  'dann die aktuelle Revision, also erneut lesen und darauf aufbauend schreiben. Ohne den ' +
-  'Parameter wird ohne diese Sicherung geschrieben.';
+  'expectedYjsUpdatedAt ist die Revision vom Ende der letzten Antwort von exo_page_read oder ' +
+  'exo_page_block_read („Revision dieser Seite: …“), nicht das updatedAt aus dem Frontmatter. ' +
+  'Damit schlägt der Aufruf bei einer zwischenzeitlichen Änderung fehl und nennt die aktuelle ' +
+  'Revision: neu lesen, dann schreiben. Ohne den Parameter wird ohne diese Sicherung geschrieben.';
 
 /**
  * How a link to a place on the same page is written (issue #197).
@@ -55,14 +55,14 @@ export const WHERE_THE_REVISION_COMES_FROM =
  * Said on every tool that reads or writes a page's Markdown, because the agent
  * that got it wrong had the block ids in front of it and no sentence anywhere
  * telling it what they were for. Without one, a model falls back on Obsidian's
- * `[[#Überschrift]]`, which here is a reference to a page of that name.
+ * `[[#Überschrift]]`, which here is a reference to a page of that name. Cut
+ * to its facts by issue #429, for the same reason as the revision above.
  */
 export const HOW_TO_LINK_A_SECTION =
-  'Ein Verweis auf einen Abschnitt oder Block derselben Seite heißt [Linktext](#blockId): ' +
-  'die Blockkennung der Überschrift oder des Blocks, wie sie als "^blockId" hinter dem Block ' +
-  'steht, aber ohne das ^. Die Kennung immer aus einer Leseantwort übernehmen, nie aus dem ' +
-  'Text der Überschrift ableiten oder erfinden. [[#Überschrift]] ist hier kein Abschnittslink, ' +
-  'sondern ein Verweis auf eine Seite dieses Namens, und bleibt unaufgelöst.';
+  'Ein Abschnitt oder Block derselben Seite wird als [Linktext](#blockId) verlinkt: mit der ' +
+  'Kennung, die eine Leseantwort als "^blockId" hinter ihn schreibt, ohne das ^, nie aus dem ' +
+  'Text der Überschrift abgeleitet. [[#Überschrift]] ist hier kein Abschnittslink, sondern ein ' +
+  'Verweis auf eine Seite dieses Namens.';
 
 /**
  * How an agent places the table of contents (issue #228): a marker, because
