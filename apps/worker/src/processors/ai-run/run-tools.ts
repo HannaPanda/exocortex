@@ -26,7 +26,7 @@ import { type ToolRunner, type ToolRunnerFactoryInput } from '../../tool-runner'
 import { type AiRunDependencies } from '../ai-run';
 
 import { profileToolDomains, type RunProfile } from './agent-profile';
-import { carriedToolUse, type CarriedToolUse } from './carried-domains';
+import { type CarriedToolUse, carriedToolUse } from './carried-domains';
 import { type RunNote } from './context-record';
 import { type EvalHold, evalToolDomains } from './eval-hold';
 import { taskTextFor } from './preparation';

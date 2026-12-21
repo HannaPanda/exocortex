@@ -4,8 +4,8 @@ import {
   EXOCORTEX_TOOLS,
   findTool,
   modelToolParameters,
-  toOpenAiToolList,
   toolsFor,
+  toOpenAiToolList,
 } from './catalog.js';
 import { type ExocortexApiClient } from './client.js';
 import { TOOL_DOMAINS } from './tool.js';
