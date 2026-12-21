@@ -2219,9 +2219,19 @@
     "summary": "L’application eXocortex sur ton téléphone se connecte via le navigateur, et non avec ton mot de passe dans l’application. Chaque téléphone apparaît ensuite comme un appareil dans les paramètres et peut être déconnecté individuellement.",
     "details": {
       "p1": "Pour te connecter, l’application ouvre une page d’eXocortex dans le navigateur de ton téléphone. Tu t’y connectes comme d’habitude et tu confirmes que l’application peut accéder à ton compte. Tu ne saisis ton mot de passe que sur cette page, jamais dans l’application.",
-      "p2": "L’application peut ensuite discuter par chat, joindre des fichiers aux chats et lire tes pages. La réponse de l’assistant s’affiche mot à mot dans l’application, exactement comme dans le navigateur. Elle ne modifie pas les pages : ce que l’assistant souhaite modifier sur des pages depuis un chat de l’application t’est soumis sous forme de suggestion, et tu l’appliques dans le navigateur. Elle n’a pas accès aux partages, aux paramètres, aux clés, aux jetons, à la suppression de compte ni à l’export de données.",
+      "p2": "L’application peut ensuite discuter, joindre des fichiers aux discussions et lire tes pages. La réponse de l’assistant apparaît mot à mot dans l’application, comme dans le navigateur. Elle ne modifie pas les pages : ce que l’assistant souhaite modifier sur des pages depuis une discussion dans l’application t’est présenté sous forme de suggestion, et tu l’acceptes dans le navigateur. Elle n’a pas accès aux paramètres, clés, jetons, à la suppression de compte ni à l’export de données. Elle ne tranche les approbations et suggestions que si tu l’actives pour cet appareil dans le navigateur, et à chaque fois avec ton empreinte digitale ou le code PIN de l’appareil.",
       "p3": "Chaque connexion apparaît comme un appareil sous Paramètres, Connexions, avec son nom, sa date et sa dernière utilisation. Si tu y déconnectes un appareil, l’effet est immédiat."
     },
     "where": "Dans l’application, et sous Paramètres, Connexions."
+  },
+  "app-freigaben": {
+    "title": "Décider des approbations dans l’application Android",
+    "summary": "Répondre aux approbations, accepter ou refuser des suggestions et répondre aux questions d’une exécution, directement dans l’application. Tu confirmes chaque décision sur le téléphone avec ton empreinte digitale ou le code PIN de l’appareil. Désactivé par défaut ; tu l’actives par appareil dans le navigateur.",
+    "details": {
+      "p1": "Pour l’activer : Paramètres, Connexions, Applications connectées, interrupteur « Approbations dans l’application » sur l’appareil, avec ton mot de passe. Tu as ensuite dix minutes pour ouvrir l’application. Elle crée sur le téléphone une clé qui ne signe qu’après empreinte digitale ou code PIN de l’appareil, et dépose la partie publique. eXocortex vérifie alors que la clé se trouve dans le matériel de sécurité du téléphone et appartient à la véritable application eXocortex.",
+      "p2": "Pour chaque décision, l’application demande une confirmation unique valable deux minutes. Elle indique ce que tu décides et consigne l’état actuel des pages concernées. Si une page a changé depuis, rien n’est appliqué. Le jeton de l’application seul ne décide jamais de rien ; sans la signature de la clé, eXocortex refuse.",
+      "p3": "Si tu désactives les approbations ou si tu déconnectes l’appareil, la clé n’est plus valable. Si tu reconnectes le même téléphone, il est considéré comme un nouvel appareil sans clé. La liste indique pour chaque appareil si une clé est enregistrée et quand la dernière décision a été prise. Les agents, l’IA intégrée et les jetons ne peuvent toujours accorder aucune approbation."
+    },
+    "where": "Paramètres, Connexions, Applications connectées."
   }
 }

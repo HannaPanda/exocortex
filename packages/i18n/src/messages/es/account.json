@@ -37,7 +37,31 @@
     "signOut": "Cerrar sesión",
     "signOutTitle": "¿Cerrar sesión en el dispositivo?",
     "signOutDescription": "«{name}» dejará de tener acceso a tu cuenta inmediatamente. Para volver a usar la app allí, tendrás que iniciar sesión de nuevo.",
-    "cancel": "Cancelar"
+    "cancel": "Cancelar",
+    "columnApprovals": "Aprobaciones",
+    "approvals": {
+      "switchLabel": "Aprobaciones en la app",
+      "switchHint": "Decide aprobaciones, sugerencias y consultas en este dispositivo. Confirmarás cada decisión allí con tu huella dactilar o el PIN del dispositivo.",
+      "keyMissing": "No hay clave registrada",
+      "keyRegistered": "Clave registrada ({level})",
+      "levelTee": "entorno seguro del teléfono",
+      "levelStrongbox": "chip de seguridad propio",
+      "levelSoftware": "sin hardware, solo para desarrollo",
+      "windowOpen": "Abre la app en este dispositivo. Puede registrar su clave hasta las {time}.",
+      "windowClosed": "El plazo para registrar la clave ha expirado. Desactiva las aprobaciones y vuelve a activarlas para intentarlo de nuevo.",
+      "lastDecision": "Última decisión: {time}",
+      "neverDecided": "Aún no se ha decidido nada",
+      "renewKey": "Volver a registrar la clave",
+      "enableTitle": "¿Activar las aprobaciones en la app?",
+      "enableDescription": "«{name}» podrá responder a aprobaciones, aceptar o rechazar sugerencias y responder a consultas. Confirmarás cada decisión en el teléfono con tu huella dactilar o el PIN del dispositivo. Tras activarlo, tendrás diez minutos para abrir la app y que registre su clave.",
+      "renewTitle": "¿Volver a registrar la clave?",
+      "renewDescription": "«{name}» tendrá diez minutos para registrar una nueva clave. La clave actual seguirá siendo válida hasta que se registre la nueva.",
+      "passwordLabel": "Tu contraseña",
+      "passwordHint": "Para confirmar que eres tú.",
+      "confirm": "Activar",
+      "confirmRenew": "Habilitar plazo",
+      "cancel": "Cancelar"
+    }
   },
   "tokens": {
     "title": "Tokens",

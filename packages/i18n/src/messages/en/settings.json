@@ -256,7 +256,8 @@
     "projects": "Projects",
     "agents": "Agents",
     "attachments": "Attachments",
-    "retention": "Retention"
+    "retention": "Retention",
+    "apps": "Apps"
   },
   "keys": {
     "ai": {
@@ -841,6 +842,12 @@
       "deletedFileDays": {
         "label": "Remove deleted file records after (days)",
         "help": "A deleted file loses its contents and extracted text immediately. A record with the file name, size, and type remains until the page is permanently deleted. With a limit, it also disappears after this many days."
+      }
+    },
+    "apps": {
+      "debugAttestationAllowed": {
+        "label": "Development: Allow debug version of the app for approvals",
+        "help": "Only for development and testing. When enabled, the debug version of the Android app may store a key for approvals without hardware attestation, for example from an emulator. The release version always requires the hardware key. If you turn this off, all keys from the debug version immediately lose their validity. You can only change this here in the browser, never with a token."
       }
     }
   },

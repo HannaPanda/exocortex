@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Headers, Param, Patch, Query } from '@nestjs/common';
+import { Body, Controller, Get, Headers, Param, Patch, Query, Req } from '@nestjs/common';
 import { ApiBody, ApiOkResponse, ApiQuery, ApiTags } from '@nestjs/swagger';
 
 import { type VerifiedSession } from '@exocortex/auth';
@@ -42,7 +42,7 @@ import {
 } from '@exocortex/contracts';
 
 import { AdminOnly } from '../auth/admin.guard';
-import { CurrentSession } from '../auth/session.guard';
+import { type AuthenticatedRequest, CurrentSession } from '../auth/session.guard';
 import { type ReaderLocaleHeaders } from '../common/reader-locale';
 import { openApiResponseSchema, openApiSchema, zodPipe } from '../common/zod';
 
@@ -178,9 +178,10 @@ export class AdminController {
   @ApiOkResponse({ schema: openApiResponseSchema(settingsResponseSchema) })
   async updateSettings(
     @CurrentSession() session: VerifiedSession,
+    @Req() request: AuthenticatedRequest,
     @Body(zodPipe(updateSettingsRequestSchema)) body: UpdateSettingsRequest,
   ): Promise<SettingsResponse> {
-    return this.admin.updateSettings(body, session.userId);
+    return this.admin.updateSettings(body, session.userId, request.exocortexCredential);
   }
 
   @Get('users')

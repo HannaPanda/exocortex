@@ -178,3 +178,16 @@ Questions are unchanged: a run, an agent and a token answer them as before.
 Deciding a proposal follows the same line (ADR-070 addendum), and so do a
 workflow's approvals (ADR-078). A person's script that used to answer
 approvals asks the person at the browser instead.
+
+## Addendum (2026-12-21, issue #438): the person's app, signed
+
+A third path joins `browser` and `approval_button`: `app_signature`, the
+person's own signed-in app after they unlocked the phone for this one
+decision and its attested key signed a one-time challenge (ADR-140). Only
+`AppDecisionsService` names it, after it claimed the challenge and checked
+the device, the switch, the key, the signature and the revisions of every
+page the challenge bound. The binding to page revisions above holds twice
+over: the challenge refuses a page that moved since it was issued
+(`app_decision_revision_changed`), and `resolve` still settles an approval
+whose pages moved since it was asked as `subject_changed`. The app's token
+by itself is a `credential` and decides no approval.

@@ -487,7 +487,8 @@
         "projects": "projekt latex build kompilacja",
         "agents": "agenci sesja skrzynka",
         "attachments": "załączniki pliki upload przesyłanie rozmiar limit pamięć",
-        "retention": "przechowywanie okres okresy usuwanie retencja rodo ochrona danych kosz dziennik sesje"
+        "retention": "przechowywanie okres okresy usuwanie retencja rodo ochrona danych kosz dziennik sesje",
+        "apps": "aplikacje aplikacja app android telefon komórka udostępnienia zatwierdzenia debugowanie emulator programowanie klucze"
       },
       "menu": "Ustawienia",
       "menuKeywords": "ustawienia settings opcje konfiguracja",

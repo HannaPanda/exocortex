@@ -487,7 +487,8 @@
         "projects": "project latex build compileren",
         "agents": "agenten sessie postvak",
         "attachments": "bijlagen bestanden upload uploaden grootte limiet opslag",
-        "retention": "bewaring bewaartermijn termijnen verwijderen verwijderingstermijn avg privacy retention prullenbak logboek sessies"
+        "retention": "bewaring bewaartermijn termijnen verwijderen verwijderingstermijn avg privacy retention prullenbak logboek sessies",
+        "apps": "apps app android telefoon mobiel delingen debug emulator ontwikkeling sleutels"
       },
       "menu": "Instellingen",
       "menuKeywords": "instellingen settings opties configuratie",

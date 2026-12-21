@@ -487,7 +487,8 @@
         "projects": "proyecto latex build compilar",
         "agents": "agente sesión buzón",
         "attachments": "adjuntos archivos subir subida tamaño límite almacenamiento",
-        "retention": "conservación plazo plazos eliminar plazo de eliminación rgpd protección de datos retención papelera registro sesiones"
+        "retention": "conservación plazo plazos eliminar plazo de eliminación rgpd protección de datos retención papelera registro sesiones",
+        "apps": "apps app android teléfono móvil smartphone usos compartidos depuración emulador desarrollo claves llaves"
       },
       "menu": "Ajustes",
       "menuKeywords": "ajustes configuración opciones preferencias",

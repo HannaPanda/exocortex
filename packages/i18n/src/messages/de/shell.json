@@ -487,7 +487,8 @@
         "projects": "projekt latex build kompilieren",
         "agents": "agenten sitzung postfach",
         "attachments": "anhänge dateien upload hochladen größe grenze speicher",
-        "retention": "aufbewahrung frist fristen löschen löschfrist dsgvo datenschutz retention papierkorb protokoll sitzungen"
+        "retention": "aufbewahrung frist fristen löschen löschfrist dsgvo datenschutz retention papierkorb protokoll sitzungen",
+        "apps": "apps app android telefon handy freigaben debug emulator entwicklung schlüssel"
       },
       "menu": "Einstellungen",
       "menuKeywords": "einstellungen settings optionen konfiguration",

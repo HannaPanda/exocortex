@@ -37,7 +37,31 @@
     "signOut": "Sign out",
     "signOutTitle": "Sign out device?",
     "signOutDescription": "“{name}” will immediately no longer be able to do anything in your account. To use the app there again, sign in to it anew.",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "columnApprovals": "Approvals",
+    "approvals": {
+      "switchLabel": "In-app approvals",
+      "switchHint": "Decide on approvals, suggestions, and queries on this device. You confirm each decision there with your fingerprint or device PIN.",
+      "keyMissing": "No key stored",
+      "keyRegistered": "Key stored ({level})",
+      "levelTee": "phone’s secure environment",
+      "levelStrongbox": "dedicated security chip",
+      "levelSoftware": "no hardware, development only",
+      "windowOpen": "Open the app on this device now. It can store its key until {time}.",
+      "windowClosed": "The time to store the key has expired. Turn approvals off and back on to try again.",
+      "lastDecision": "Last decision: {time}",
+      "neverDecided": "No decisions yet",
+      "renewKey": "Store new key",
+      "enableTitle": "Turn on in-app approvals?",
+      "enableDescription": "“{name}” will then be allowed to respond to approvals, accept or reject suggestions, and answer queries. You confirm each decision on your phone with your fingerprint or device PIN. After turning this on, you have ten minutes to open the app so it can store its key.",
+      "renewTitle": "Store new key?",
+      "renewDescription": "“{name}” will have ten minutes to store a new key. The previous one remains valid until the new one is registered.",
+      "passwordLabel": "Your password",
+      "passwordHint": "To confirm that it’s really you.",
+      "confirm": "Turn on",
+      "confirmRenew": "Open window",
+      "cancel": "Cancel"
+    }
   },
   "tokens": {
     "title": "Tokens",

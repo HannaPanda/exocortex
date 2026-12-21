@@ -1,5 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 
+import { APP_ATTESTATION_DEBUG_PACKAGE } from '@exocortex/auth';
 import {
   ADMIN_USER_RECENT_DAYS,
   type AdminOverviewResponse,
@@ -8,6 +9,7 @@ import {
   type AdminUserListResponse,
   type AdminUserSort,
   DELETED_ACCOUNT_USER_ID,
+  SETTING_BROWSER_ONLY,
   type SettingsResponse,
   type SortOrder,
   type UpdateSettingsRequest,
@@ -21,6 +23,7 @@ import {
 } from '@exocortex/database';
 import { type Logger } from '@exocortex/logger';
 
+import { type ExocortexCredential } from '../auth/session.guard';
 import { AppError } from '../common/app-error';
 import { LOGGER } from '../common/logger.provider';
 import { PRISMA } from '../platform/platform-tokens';
@@ -238,8 +241,35 @@ export class AdminService {
     return { settings, invalidKeys: await this.settingsService.invalidKeys() };
   }
 
-  async updateSettings(patch: UpdateSettingsRequest, actorId: string): Promise<SettingsResponse> {
+  async updateSettings(
+    patch: UpdateSettingsRequest,
+    actorId: string,
+    credential: ExocortexCredential | undefined,
+  ): Promise<SettingsResponse> {
+    // A few keys widen what may decide in a person's name (issue #438): only
+    // an admin at the browser changes them, never a token of any scope.
+    const browserOnly = Object.keys(patch).filter((key) =>
+      (SETTING_BROWSER_ONLY as readonly string[]).includes(key),
+    );
+    if (browserOnly.length > 0 && credential !== 'session') {
+      throw new AppError(
+        'setting_browser_only',
+        'These settings are changed by an admin signed in at the browser, never with a token',
+        { keys: browserOnly },
+      );
+    }
+    const before = await this.settingsService.get();
     const settings = await this.settingsService.update({ patch, actorId });
+    if (before['apps.debugAttestationAllowed'] && !settings['apps.debugAttestationAllowed']) {
+      // The switch let debug builds hold keys; off, none of them decides again.
+      const removed = await this.prisma.appDeviceKey.deleteMany({
+        where: { packageName: APP_ATTESTATION_DEBUG_PACKAGE },
+      });
+      this.logger.info('Development switch for app keys off; debug keys removed', {
+        actorId,
+        removed: removed.count,
+      });
+    }
     // Read after the write: a save that corrected a bad row must not answer with
     // the list from before it.
     return { settings, invalidKeys: await this.settingsService.invalidKeys() };

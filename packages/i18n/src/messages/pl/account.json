@@ -37,7 +37,31 @@
     "signOut": "Wyloguj",
     "signOutTitle": "Wylogować urządzenie?",
     "signOutDescription": "Aplikacja „{name}” natychmiast straci dostęp do twojego konta. Aby korzystać z niej ponownie na tym urządzeniu, zaloguj się w niej jeszcze raz.",
-    "cancel": "Anuluj"
+    "cancel": "Anuluj",
+    "columnApprovals": "Zatwierdzenia",
+    "approvals": {
+      "switchLabel": "Zatwierdzenia w aplikacji",
+      "switchHint": "Podejmuj decyzje o zatwierdzeniach, propozycjach i pytaniach na tym urządzeniu. Każdą decyzję potwierdzasz tam odciskiem palca lub kodem PIN urządzenia.",
+      "keyMissing": "Brak zapisanego klucza",
+      "keyRegistered": "Zapisany klucz ({level})",
+      "levelTee": "bezpieczne środowisko telefonu",
+      "levelStrongbox": "dedykowany układ bezpieczeństwa",
+      "levelSoftware": "bez sprzętu, tylko do programowania",
+      "windowOpen": "Otwórz teraz aplikację na tym urządzeniu. Klucz można zapisać do {time}.",
+      "windowClosed": "Czas na zapisanie minął. Wyłącz zatwierdzenia i włącz je ponownie, aby spróbować jeszcze raz.",
+      "lastDecision": "Ostatnia decyzja: {time}",
+      "neverDecided": "Brak decyzji",
+      "renewKey": "Zapisz klucz ponownie",
+      "enableTitle": "Włączyć zatwierdzenia w aplikacji?",
+      "enableDescription": "Urządzenie „{name}” będzie mogło odpowiadać na zatwierdzenia, przyjmować lub odrzucać propozycje oraz odpowiadać na pytania. Każdą decyzję potwierdzasz na telefonie odciskiem palca lub kodem PIN urządzenia. Po włączeniu masz dziesięć minut na otwarcie aplikacji, aby zapisała swój klucz.",
+      "renewTitle": "Zapisać klucz ponownie?",
+      "renewDescription": "Urządzenie „{name}” otrzyma dziesięć minut na zapisanie nowego klucza. Dotychczasowy obowiązuje, dopóki nie pojawi się nowy.",
+      "passwordLabel": "Twoje hasło",
+      "passwordHint": "Dla potwierdzenia twojej tożsamości.",
+      "confirm": "Włącz",
+      "confirmRenew": "Rozpocznij odliczanie",
+      "cancel": "Anuluj"
+    }
   },
   "tokens": {
     "title": "Tokeny",

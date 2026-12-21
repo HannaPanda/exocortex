@@ -487,7 +487,8 @@
         "projects": "project latex build compile",
         "agents": "agents session inbox",
         "attachments": "attachments files upload uploaded size limit storage",
-        "retention": "retention period periods delete deletion period gdpr privacy trash log sessions"
+        "retention": "retention period periods delete deletion period gdpr privacy trash log sessions",
+        "apps": "apps app android phone mobile shares debug emulator development keys"
       },
       "menu": "Settings",
       "menuKeywords": "settings options configuration preferences",

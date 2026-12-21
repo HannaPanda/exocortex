@@ -1576,7 +1576,8 @@ describes each of them.
   `PROPOSE`, a ceiling the worker keeps. Devices are listed and revoked at
   `/api/me/app-devices` (admin class); a revocation is published with
   `credentialId` `app:<id>` (ADR-029) and ends only that credential's
-  connections. The run stream for apps is ADR-139.
+  connections. The run stream for apps is ADR-139, decisions in the app
+  ADR-140.
 - ADR-139: a token client follows a run on a stream of its own.
   `GET /api/ai/runs/:runId/events` is server-sent events behind the ordinary
   guards (a read; cookie, `exo_` and app tokens, never a service token), gated
@@ -1591,6 +1592,24 @@ describes each of them.
   the streams, MCP streams included, opened with it; access is asked again in
   the request's own context on every other revocation of the account and
   every 30 s, an unannounced end every 5 s, and a stream dies with its token.
+- ADR-140: an app decides with a signature of its attested key, never with
+  its token. Per device, off by default, switched on in the browser only
+  (`app_approvals_browser_only`, password), which opens ten minutes for the
+  app to hand in an EC P-256 Keystore key with its attestation chain:
+  Google's vendored roots, TEE or StrongBox, per-use unlock, the package and
+  `APP_RELEASE_SIGNING_CERT_SHA256` (environment, not a setting; unset
+  refuses with `app_attestation_fingerprint_missing`), the one-time
+  challenge, and Google's revocation list through the guarded fetch (asked
+  then, never per decision). Boot state is recorded, never required. Each
+  decision signs a canonical challenge bound to person, device, item,
+  option or apply/reject, changes, the pages' revisions, a nonce and two
+  minutes; only its hash is stored, redeeming deletes it first, then
+  re-checks device, switch, key, signature and revisions, and decides
+  through `AttentionService.resolve` or the changeset service as a `human`
+  on the path `app_signature`. The app token alone, an `exo_` token, an
+  agent and a run stay refused. Revoking the device ends the key.
+  `apps.debugAttestationAllowed` (`SETTING_BROWSER_ONLY`) admits only the
+  debug build's software key.
   Full list: `docs/adr/`.
 
 ## How to extend the system

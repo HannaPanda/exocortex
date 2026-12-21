@@ -510,7 +510,8 @@ export function changesetHash(row: {
 
 /**
  * Deciding a proposal is a person's (ADR-070), and since issue #425 a
- * person's own presence: a cookie session at the browser. Applying settles
+ * person's own presence: a cookie session at the browser, and since issue
+ * #438 the person's app signing with its attested key. Applying settles
  * the approval a proposal raised (ADR-119), so the line is the one an
  * approval keeps (ADR-068 addendum), minus the messenger button, which is
  * never made for a proposal (ADR-137). A run of the built-in AI, an agent
@@ -525,9 +526,11 @@ function assertPersonDecides(
   decision: 'apply' | 'reject',
 ): void {
   if (via === 'settlement' && decision === 'reject') return;
-  if (actor.kind === 'human' && via === 'browser') return;
+  // The person's own app, signed with its attested key after an unlock
+  // for this decision (issue #438, ADR-140), is the person as well.
+  if (actor.kind === 'human' && (via === 'browser' || via === 'app_signature')) return;
   throw new AppError(
     'changeset_human_only',
-    'Only a person decides a proposal, signed in at the browser',
+    'Only a person decides a proposal, signed in at the browser or signed in the app',
   );
 }

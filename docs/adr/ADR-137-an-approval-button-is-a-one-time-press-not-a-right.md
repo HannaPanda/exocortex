@@ -126,3 +126,13 @@ approvalButtons` is false until the person switches it on under
   through its tool and gets `attention_human_only`.
 - Several conversations from one chat (`/new`) and groups stay as ADR-134
   left them: the bot speaks only with linked people in their private chat.
+
+## Addendum (2026-12-21, issue #438): the app is a second way, not a wider button
+
+The Android app may now decide approvals, proposals and questions (ADR-140).
+It does not widen what a button does: buttons stay on approvals without
+words, never on a proposal, and a press is still claimed, checked and
+answered here as before. The app's way rests on a different proof, a
+signature of a hardware key after an unlock, switched on per device in the
+browser like the buttons are switched on per link. `approval_button` and
+`app_signature` are separate answer paths, each named by its one caller.

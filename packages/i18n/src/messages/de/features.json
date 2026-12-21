@@ -2219,9 +2219,19 @@
     "summary": "Die eXocortex-App auf deinem Telefon meldet sich über den Browser an, nicht mit deinem Passwort in der App. Jedes Telefon steht danach als Gerät in den Einstellungen und lässt sich einzeln abmelden.",
     "details": {
       "p1": "Die App öffnet zum Anmelden eine Seite von eXocortex im Browser deines Telefons. Dort meldest du dich an, wie du es kennst, und bestätigst, dass die App auf dein Konto zugreifen darf. Dein Passwort gibst du nur auf dieser Seite ein, nie in der App.",
-      "p2": "Die App darf danach chatten, Dateien an Chats anhängen und deine Seiten lesen. Die Antwort des Assistenten erscheint in der App Wort für Wort, so wie im Browser. Seiten ändert sie nicht: Was der Assistent aus einem Chat in der App an Seiten ändern will, legt er dir als Vorschlag vor, und du übernimmst ihn im Browser. Freigaben, Einstellungen, Schlüssel, Token, Kontolöschung und Datenexport darf sie nicht.",
+      "p2": "Die App darf danach chatten, Dateien an Chats anhängen und deine Seiten lesen. Die Antwort des Assistenten erscheint in der App Wort für Wort, so wie im Browser. Seiten ändert sie nicht: Was der Assistent aus einem Chat in der App an Seiten ändern will, legt er dir als Vorschlag vor, und du übernimmst ihn im Browser. Einstellungen, Schlüssel, Token, Kontolöschung und Datenexport darf sie nicht. Freigaben und Vorschläge entscheidet sie nur, wenn du das für das Gerät im Browser einschaltest, und dann jedes Mal mit Fingerabdruck oder Geräte-PIN.",
       "p3": "Jede Anmeldung steht als Gerät unter Einstellungen, Verbindungen, mit Name, Datum und letzter Nutzung. Meldest du ein Gerät dort ab, wirkt das sofort."
     },
     "where": "In der App, und unter Einstellungen, Verbindungen."
+  },
+  "app-freigaben": {
+    "title": "Freigaben in der Android-App entscheiden",
+    "summary": "Freigaben beantworten, Vorschläge übernehmen oder ablehnen und Rückfragen eines Laufs beantworten, direkt in der App. Jede Entscheidung bestätigst du auf dem Telefon mit Fingerabdruck oder Geräte-PIN. Ab Werk aus; du schaltest es pro Gerät im Browser ein.",
+    "details": {
+      "p1": "Einschalten: Einstellungen, Verbindungen, Angemeldete Apps, Schalter „Freigaben in der App“ beim Gerät, mit deinem Passwort. Danach hast du zehn Minuten Zeit, die App zu öffnen. Sie legt im Telefon einen Schlüssel an, der nur nach Fingerabdruck oder Geräte-PIN unterschreibt, und hinterlegt den öffentlichen Teil. eXocortex prüft dabei, dass der Schlüssel in der Sicherheits-Hardware des Telefons liegt und zur echten eXocortex-App gehört.",
+      "p2": "Für jede Entscheidung holt die App eine einmalige Bestätigung, die zwei Minuten gilt. Sie nennt, was du entscheidest, und hält fest, wie die betroffenen Seiten gerade aussehen. Hat sich eine Seite seitdem geändert, wird nichts übernommen. Das App-Token allein entscheidet nie etwas; ohne die Unterschrift des Schlüssels lehnt eXocortex ab.",
+      "p3": "Schaltest du die Freigaben aus oder meldest das Gerät ab, gilt der Schlüssel nicht mehr. Meldest du dasselbe Telefon neu an, ist es ein neues Gerät ohne Schlüssel. Die Liste zeigt bei jedem Gerät, ob ein Schlüssel hinterlegt ist und wann zuletzt entschieden wurde. Agenten, die eingebaute KI und Tokens können weiterhin keine Freigabe erteilen."
+    },
+    "where": "Einstellungen, Verbindungen, Angemeldete Apps."
   }
 }

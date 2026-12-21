@@ -256,7 +256,8 @@
     "projects": "Proyectos",
     "agents": "Agentes",
     "attachments": "Archivos adjuntos",
-    "retention": "Retención"
+    "retention": "Retención",
+    "apps": "Apps"
   },
   "keys": {
     "ai": {
@@ -841,6 +842,12 @@
       "deletedFileDays": {
         "label": "Eliminar registros de archivos borrados tras (días)",
         "help": "Un archivo borrado pierde de inmediato su contenido y su texto extraído. Queda un registro con el nombre del archivo, el tamaño y el tipo, que permanece hasta que la página se elimina definitivamente. Con un plazo, también desaparece tras esa cantidad de días."
+      }
+    },
+    "apps": {
+      "debugAttestationAllowed": {
+        "label": "Desarrollo: permitir versión de depuración de la app para aprobaciones",
+        "help": "Solo para desarrollo y pruebas. Si se activa, la versión de depuración de la app de Android puede registrar una clave para aprobaciones sin atestación de hardware, por ejemplo desde el emulador. La versión final siempre necesita la clave de hardware. Si desactivas esto, todas las claves de la versión de depuración dejarán de ser válidas de inmediato. Solo puedes cambiar esto aquí en el navegador, nunca con un token."
       }
     }
   },

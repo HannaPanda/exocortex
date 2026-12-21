@@ -2219,9 +2219,19 @@
     "summary": "L’app eXocortex sul tuo telefono accede tramite il browser, non inserendo la password nell’app. Ogni telefono compare poi come dispositivo nelle impostazioni e può essere disconnesso singolarmente.",
     "details": {
       "p1": "Per accedere, l’app apre una pagina di eXocortex nel browser del tuo telefono. Lì effettui l’accesso come al solito e confermi che l’app può accedere al tuo account. La password la inserisci solo su questa pagina, mai nell’app.",
-      "p2": "L’app potrà quindi chattare, allegare file alle chat e leggere le tue pagine. La risposta dell’assistente comparirà nell’app parola per parola, proprio come nel browser. Non modificherà le pagine: se l’assistente desidera apportare modifiche alle pagine partendo da una chat nell’app, te le presenterà come proposta e sarai tu ad applicarla nel browser. Non potrà gestire condivisioni, impostazioni, chiavi, token, eliminazione dell’account ed esportazione dei dati.",
+      "p2": "L’app può quindi chattare, allegare file alle chat e leggere le tue pagine. La risposta dell’assistente compare nell’app parola per parola, proprio come nel browser. Non modifica le pagine: le modifiche alle pagine che l’assistente vuole apportare a partire da una chat nell’app ti vengono presentate come proposta, e le applichi nel browser. Non ha accesso a impostazioni, chiavi, token, eliminazione dell’account ed esportazione dei dati. Decide su approvazioni e proposte solo se attivi questa opzione per il dispositivo nel browser, e in tal caso ogni volta con l’impronta digitale o il PIN del dispositivo.",
       "p3": "Ogni accesso compare come dispositivo sotto Impostazioni, Connessioni, con nome, data e ultimo utilizzo. Se disconnetti un dispositivo da lì, la modifica ha effetto immediato."
     },
     "where": "Nell’app e sotto Impostazioni, Connessioni."
+  },
+  "app-freigaben": {
+    "title": "Decidere le approvazioni nell’app Android",
+    "summary": "Rispondi alle approvazioni, accetta o rifiuta le proposte e rispondi alle domande di chiarimento di un’esecuzione direttamente nell’app. Confermi ogni decisione sul telefono con l’impronta digitale o il PIN del dispositivo. Disattivato per impostazione predefinita; lo attivi per ciascun dispositivo nel browser.",
+    "details": {
+      "p1": "Per attivare: Impostazioni, Connessioni, App collegate, interruttore „Approvazioni nell’app“ accanto al dispositivo, inserendo la tua password. Dopodiché hai dieci minuti di tempo per aprire l’app. Questa genera nel telefono una chiave che firma solo dopo l’impronta digitale o il PIN del dispositivo e ne deposita la parte pubblica. Durante questa operazione, eXocortex verifica che la chiave risieda nell’hardware di sicurezza del telefono e appartenga all’autentica app eXocortex.",
+      "p2": "Per ogni decisione, l’app richiede una conferma monouso valida per due minuti. Questa specifica cosa stai decidendo e memorizza lo stato attuale delle pagine interessate. Se nel frattempo una pagina è cambiata, non viene applicato nulla. Il token dell’app da solo non decide mai nulla; senza la firma della chiave, eXocortex rifiuta l’operazione.",
+      "p3": "Se disattivi le approvazioni o disconnetti il dispositivo, la chiave non è più valida. Se esegui di nuovo l’accesso con lo stesso telefono, questo viene considerato un nuovo dispositivo senza chiave. L’elenco mostra per ogni dispositivo se è presente una chiave e quando è stata presa l’ultima decisione. Gli agenti, l’IA integrata e i token continuano a non poter concedere alcuna approvazione."
+    },
+    "where": "Impostazioni, Connessioni, App collegate."
   }
 }

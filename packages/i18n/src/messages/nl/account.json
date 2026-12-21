@@ -37,7 +37,31 @@
     "signOut": "Afmelden",
     "signOutTitle": "Apparaat afmelden?",
     "signOutDescription": "„{name}” kan daarna direct niets meer in je account doen. Om de app daar weer te gebruiken, meld je je er opnieuw in aan.",
-    "cancel": "Annuleren"
+    "cancel": "Annuleren",
+    "columnApprovals": "Goedkeuringen",
+    "approvals": {
+      "switchLabel": "Goedkeuringen in de app",
+      "switchHint": "Goedkeuringen, voorstellen en vragen op dit apparaat beslissen. Elke beslissing bevestig je daar met je vingerafdruk of apparaat-pincode.",
+      "keyMissing": "Geen sleutel opgeslagen",
+      "keyRegistered": "Sleutel opgeslagen ({level})",
+      "levelTee": "veilige omgeving van de telefoon",
+      "levelStrongbox": "aparte beveiligingschip",
+      "levelSoftware": "zonder hardware, alleen voor ontwikkeling",
+      "windowOpen": "Open nu de app op dit apparaat. De sleutel kan tot {time} worden opgeslagen.",
+      "windowClosed": "De tijd om de sleutel op te slaan is verlopen. Schakel goedkeuringen uit en weer in om het opnieuw te proberen.",
+      "lastDecision": "Laatst beslist: {time}",
+      "neverDecided": "Nog niets beslist",
+      "renewKey": "Sleutel opnieuw opslaan",
+      "enableTitle": "Goedkeuringen in de app inschakelen?",
+      "enableDescription": "„{name}” mag daarna goedkeuringen beantwoorden, voorstellen accepteren of weigeren en vragen beantwoorden. Elke beslissing bevestig je op de telefoon met je vingerafdruk of apparaat-pincode. Na het inschakelen heb je tien minuten de tijd om de app te openen, zodat deze de sleutel kan opslaan.",
+      "renewTitle": "Sleutel opnieuw opslaan?",
+      "renewDescription": "„{name}” krijgt tien minuten de tijd om een nieuwe sleutel op te slaan. De huidige sleutel blijft geldig totdat de nieuwe er is.",
+      "passwordLabel": "Je wachtwoord",
+      "passwordHint": "Ter bevestiging dat jij het zelf bent.",
+      "confirm": "Inschakelen",
+      "confirmRenew": "Tijdvenster openen",
+      "cancel": "Annuleren"
+    }
   },
   "tokens": {
     "title": "Tokens",

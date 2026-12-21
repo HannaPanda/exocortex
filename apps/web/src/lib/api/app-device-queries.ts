@@ -9,6 +9,8 @@ import {
   type AppDevice,
   type AppDeviceListResponse,
   type RevokeAppDeviceResponse,
+  type SetAppDeviceApprovalsRequest,
+  type SetAppDeviceApprovalsResponse,
 } from '@exocortex/contracts';
 
 import { apiRequest } from './client';
@@ -41,6 +43,23 @@ export function useRevokeAppDevice() {
       apiRequest<RevokeAppDeviceResponse>(`/api/me/app-devices/${encodeURIComponent(deviceId)}`, {
         method: 'DELETE',
       }),
+    onSuccess: () => void client.invalidateQueries({ queryKey: appDeviceKeys.devices }),
+  });
+}
+
+/**
+ * Deciding approvals in the app, on or off for one device (issue #438,
+ * ADR-140). On asks for the password and opens the window in which the app
+ * hands in its key.
+ */
+export function useSetAppDeviceApprovals() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (input: { deviceId: string; request: SetAppDeviceApprovalsRequest }) =>
+      apiRequest<SetAppDeviceApprovalsResponse>(
+        `/api/me/app-devices/${encodeURIComponent(input.deviceId)}/approvals`,
+        { method: 'PUT', body: input.request },
+      ),
     onSuccess: () => void client.invalidateQueries({ queryKey: appDeviceKeys.devices }),
   });
 }

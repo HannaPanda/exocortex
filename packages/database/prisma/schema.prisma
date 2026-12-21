@@ -664,26 +664,98 @@ model ApiToken {
 /// what every token of that sign-in belongs to. Revoking the row ends all of
 /// them at once; a refresh token presented a second time does the same.
 model AppDevice {
-  id            String            @id @default(cuid(2))
-  userId        String
-  user          User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id                              String                 @id @default(cuid(2))
+  userId                          String
+  user                            User                   @relation(fields: [userId], references: [id], onDelete: Cascade)
   /// The registered client (`APP_OAUTH_CLIENTS` in `@exocortex/auth`).
-  clientId      String
+  clientId                        String
   /// What the app called the device at sign-in, shown in the settings.
-  name          String
+  name                            String
   /// The OAuth scopes granted; today only `app`.
-  scopes        String[]
-  createdAt     DateTime          @default(now())
+  scopes                          String[]
+  createdAt                       DateTime               @default(now())
   /// Updated at most once a minute by the API, never on the hot path.
-  lastUsedAt    DateTime?
-  revokedAt     DateTime?
+  lastUsedAt                      DateTime?
+  revokedAt                       DateTime?
   /// `person`, `sign_out`, `refresh_reuse`, `code_reuse`, `expired` or `account_locked`.
-  revokedReason String?
-  accessTokens  AppAccessToken[]
-  refreshTokens AppRefreshToken[]
+  revokedReason                   String?
+  accessTokens                    AppAccessToken[]
+  refreshTokens                   AppRefreshToken[]
+  /// Deciding approvals in the app (issue #438, ADR-140): off until the
+  /// person switches it on in the browser, with their password.
+  approvalsEnabled                Boolean                @default(false)
+  approvalsEnabledAt              DateTime?
+  /// Until when the app may hand in its key after the switch went on.
+  keyEnrollmentOpenUntil          DateTime?
+  /// Hash of the one enrolment challenge out (`hashEnrollmentChallenge`),
+  /// never the challenge; spent by the first key handed in against it.
+  keyEnrollmentChallengeHash      String?
+  keyEnrollmentChallengeExpiresAt DateTime?
+  /// The last decision this device signed; shown in the settings.
+  lastDecisionAt                  DateTime?
+  decisionKey                     AppDeviceKey?
+  decisionChallenges              AppDecisionChallenge[]
 
   @@index([userId])
   @@map("app_device")
+}
+
+/// The key a device signs its decisions with (issue #438, ADR-140): the
+/// public half only, as the Android Keystore's attestation proved it. One per
+/// device; a new one replaces it only after the person switched approvals on
+/// again in the browser. Gone with the device's revocation.
+model AppDeviceKey {
+  id                 String    @id @default(cuid(2))
+  deviceId           String    @unique
+  device             AppDevice @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  /// DER SubjectPublicKeyInfo of an EC P-256 key.
+  publicKey          Bytes
+  /// `tee`, `strongbox`, or `software` (a debug build under the development switch).
+  securityLevel      String
+  packageName        String
+  attestationVersion Int
+  keyMintVersion     Int
+  /// Whether the chain ended at one of Google's roots.
+  rootTrusted        Boolean
+  /// Recorded from the attestation, never required.
+  deviceLocked       Boolean?
+  verifiedBootState  String?
+  osPatchLevel       Int?
+  createdAt          DateTime  @default(now())
+
+  @@map("app_device_key")
+}
+
+/// One decision an app is about to sign (issue #438, ADR-140): what it
+/// decides, bound to the person, the device and the revisions the person
+/// saw. Only the hash of the challenge text is stored; redeeming deletes the
+/// row before anything else is asked, so a challenge decides once.
+model AppDecisionChallenge {
+  id              String    @id @default(cuid(2))
+  challengeHash   String    @unique
+  userId          String
+  deviceId        String
+  device          AppDevice @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  /// `attention` or `changeset`.
+  subjectKind     String
+  attentionItemId String?
+  changesetId     String?
+  /// `answer`, `apply` or `reject`.
+  decision        String
+  optionId        String?
+  /// The person's note, handed to the decision as it was confirmed.
+  note            String?
+  changeIds       String[]
+  /// The hash the handed-in changeset was bound to when the challenge was issued.
+  changesetHash   String?
+  /// `[{ documentId, revision }]`: the pages and the revisions the person saw.
+  pages           Json
+  expiresAt       DateTime
+  createdAt       DateTime  @default(now())
+
+  @@index([deviceId])
+  @@index([expiresAt])
+  @@map("app_decision_challenge")
 }
 
 /// The one-time code between the consent in the browser and the app's

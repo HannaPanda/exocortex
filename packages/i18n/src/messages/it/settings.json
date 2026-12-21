@@ -256,7 +256,8 @@
     "projects": "Progetti",
     "agents": "Agenti",
     "attachments": "Allegati",
-    "retention": "Conservazione"
+    "retention": "Conservazione",
+    "apps": "App"
   },
   "keys": {
     "ai": {
@@ -841,6 +842,12 @@
       "deletedFileDays": {
         "label": "Rimuovi le voci dei file eliminati dopo (giorni)",
         "help": "Un file eliminato perde subito il proprio contenuto e il testo estratto. Rimane una voce con nome del file, dimensione e tipo, che persiste fino all’eliminazione definitiva della pagina. Impostando un termine, sparirà anch’essa dopo questo numero di giorni."
+      }
+    },
+    "apps": {
+      "debugAttestationAllowed": {
+        "label": "Sviluppo: consenti versione di debug dell’app per le approvazioni",
+        "help": "Solo per sviluppo e test. Se attiva, la versione di debug dell’app Android può registrare una chiave per le approvazioni senza attestazione hardware, ad esempio da un emulatore. La versione di rilascio richiede sempre la chiave hardware. Se disattivi questa opzione, tutte le chiavi della versione di debug perderanno immediatamente validità. Puoi modificare questa impostazione solo qui nel browser, mai tramite un token."
       }
     }
   },

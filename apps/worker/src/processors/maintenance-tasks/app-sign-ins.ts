@@ -79,8 +79,9 @@ async function endExpiredDevices(prisma: PrismaClient, now: Date): Promise<numbe
  * Every refresh already sweeps its own device's expired tokens, so what is
  * left for this task is what nobody touches again: devices whose refresh
  * tokens all ran out (ended, see `endExpiredDevices`), expired access and
- * refresh tokens, codes a day after they expired, and revoked devices after
- * `REVOKED_APP_DEVICE_RETENTION_MS`. Every delete repeats its condition, so a
+ * refresh tokens, codes a day after they expired, revoked devices after
+ * `REVOKED_APP_DEVICE_RETENTION_MS`, and since issue #438 the decision
+ * challenges an app never signed. Every delete repeats its condition, so a
  * row that changed between the read and the delete stays. Logs counts only.
  */
 export const pruneAppSignIns: MaintenanceTask = async ({ prisma, logger, reportProgress }) => {
@@ -158,14 +159,34 @@ export const pruneAppSignIns: MaintenanceTask = async ({ prisma, logger, reportP
       ).count,
   );
 
+  // A decision's challenge lives two minutes (issue #438, ADR-140); one the
+  // app never signed is of no use to anyone once it ran out.
+  const decisionChallenges = await inBatches(
+    async () =>
+      (
+        await prisma.appDecisionChallenge.findMany({
+          where: { expiresAt: { lt: now } },
+          select: { id: true },
+          take: BATCH_SIZE,
+        })
+      ).map((row) => row.id),
+    async (ids) =>
+      (
+        await prisma.appDecisionChallenge.deleteMany({
+          where: { id: { in: ids }, expiresAt: { lt: now } },
+        })
+      ).count,
+  );
+
   await reportProgress(100, 'done');
-  if (endedDevices + accessTokens + refreshTokens + codes + devices > 0) {
+  if (endedDevices + accessTokens + refreshTokens + codes + devices + decisionChallenges > 0) {
     logger.info('App sign-ins pruned', {
       endedDevices,
       accessTokens,
       refreshTokens,
       codes,
       devices,
+      decisionChallenges,
     });
   }
 };

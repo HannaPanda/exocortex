@@ -65,6 +65,14 @@ export const PLATFORM_FEATURES: readonly RegisteredFeature[] = [
     claims: { screens: ['/app-verbinden'] },
   }),
   defineFeature({
+    id: 'app-freigaben',
+    area: 'agenten',
+    since: '2026-12-21',
+    references: ['#438', 'ADR-140'],
+    ui: { path: '/arbeitsbereich?einstellungen=connections' },
+    settings: ['apps.debugAttestationAllowed'],
+  }),
+  defineFeature({
     id: 'token-seitenbereiche',
     area: 'agenten',
     since: '2026-09-19',

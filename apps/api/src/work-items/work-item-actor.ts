@@ -58,13 +58,18 @@ export function workItemActorOf(session: VerifiedSession): WorkItemActor {
  * - `approval_button`: a one-time button in the person's private messenger
  *   chat, claimed before anything else is asked (ADR-137). Named by the one
  *   caller that presses it, never derived from a request.
+ * - `app_signature`: the person's own signed-in app, after they unlocked the
+ *   device for this one decision and its attested key signed a one-time
+ *   challenge (issue #438, ADR-140). Named by `AppDecisionsService` alone,
+ *   after its own checks; the app token by itself is a `credential`.
  * - `credential`: any bearer token. A person's own token without an agent
  *   session looks exactly like an agent holding that token and announcing
  *   none, so it decides neither.
  * - `settlement`: eXocortex ending an eval attempt (ADR-074), which rejects
  *   what the attempt proposed and never applies anything.
  */
-export type AnswerPath = 'browser' | 'approval_button' | 'credential' | 'settlement';
+export type AnswerPath =
+  'browser' | 'approval_button' | 'app_signature' | 'credential' | 'settlement';
 
 /** The path of a request that arrived over HTTP: the browser or a token. */
 export function answerPathOf(

@@ -1048,6 +1048,12 @@ export const settingsSchema = z.object({
    * type, which a page's history and the audit log can name.
    */
   'retention.deletedFileDays': z.number().int().min(0).max(3_650).default(0),
+  /**
+   * Lets the Android debug build hand in a key without a hardware attestation
+   * (issue #438, ADR-140), never the release build. Off; browser only
+   * (`SETTING_BROWSER_ONLY`); off again takes every debug key.
+   */
+  'apps.debugAttestationAllowed': z.boolean().default(false),
 });
 
 export type Settings = z.infer<typeof settingsSchema>;
@@ -1332,6 +1338,8 @@ export const SETTING_SCOPES = {
   'retention.weeklySnapshotDays': 'deployment',
   'retention.trashDays': 'deployment',
   'retention.deletedFileDays': 'deployment',
+  /** Which builds of the app may hold a key is a fact about the installation (ADR-140). */
+  'apps.debugAttestationAllowed': 'deployment',
 } satisfies Record<SettingKey, SettingScope>;
 
 /** A key a workspace may override. Derived from `SETTING_SCOPES`, not repeated. */
@@ -1442,6 +1450,13 @@ export const SETTING_ADMIN_HELD: readonly WorkspaceSettingKey[] = [
 ];
 
 const ADMIN_HELD_KEYS = new Set<string>(SETTING_ADMIN_HELD);
+
+/**
+ * Keys an admin changes only at the browser, never with a token of any scope
+ * (issue #438): they widen what may decide in a person's name. The settings
+ * route refuses them otherwise with `setting_browser_only`.
+ */
+export const SETTING_BROWSER_ONLY: readonly SettingKey[] = ['apps.debugAttestationAllowed'];
 
 /** Whether a workspace's own value of `key` is an admin's to write, not the workspace's. */
 export function isAdminHeldSetting(key: string): boolean {

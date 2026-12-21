@@ -497,7 +497,11 @@ architecture decision behind it, so the details are one search away.
   chat, conversations, their files and reading; each device is listed in the
   settings and signed out there at once (ADR-138, `docs/app-sign-in.md`). The
   app follows the assistant's answer word for word on a run's event stream,
-  resumed after a dropped connection (ADR-139)
+  resumed after a dropped connection (ADR-139), and, switched on per device
+  in the browser, decides approvals, proposals and a run's questions with a
+  fingerprint: each decision is signed by an attested hardware key over a
+  one-time challenge bound to the pages' revisions, never by the token
+  (ADR-140)
 - all three halves of MCP on both transports: tools, resources and prompts a
   person attaches, and subscriptions that notify a client when an attached page
   changes, authorized per message rather than per connection (ADR-035)
@@ -744,7 +748,10 @@ Deliberately absent, while the architecture leaves room for each:
 
 - public sharing of a whole workspace (a page and its subtree can be shared,
   ADR-044), billing, subscriptions. The native Android app is its own
-  repository; this one has its sign-in (ADR-138) and its run stream (ADR-139)
+  repository; this one has its sign-in (ADR-138), its run stream (ADR-139)
+  and its signed decisions (ADR-140). The release app has no signing
+  certificate yet, so only the debug build under the development switch can
+  hand in a key today
 - real Claude Code / Codex execution. `packages/ai/src/agent-runners.ts`
   defines the contract and `createUnimplementedRunner()` throws rather than
   pretending; when they are built they run from `apps/worker` in a container

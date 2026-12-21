@@ -266,6 +266,10 @@ const PERSON_ONLY_ROUTES: readonly [string, RegExp][] = [
   ['POST', /^\/api\/invitations\/accept$/u],
   ['DELETE', /^\/api\/work-items\/[^/]+$/u],
   ['POST', /^\/api\/changesets\/[^/]+\/(?:apply|reject)$/u],
+  // The app's signed decisions and its key (issue #438): a person's phone,
+  // never the worker.
+  ['POST', /^\/api\/app-device\/(?:key\/challenge|decision-challenges|decisions)$/u],
+  ['PUT', /^\/api\/app-device\/key$/u],
   // Promotion into a curated workspace stays a human act (issue #431,
   // ADR-021): the memory may be swept, the brain may not.
   ['POST', /^\/api\/memory\/facts\/[^/]+\/promote$/u],
@@ -393,8 +397,9 @@ const APP_TOKEN_DENIED: readonly RegExp[] = [
 /**
  * The writes a signed-in app may make (issue #434, ADR-138), and nothing
  * else: start and rename or archive a conversation of its own, put a file
- * into one, send a message, stop a run. Each route still asks the services
- * whether the conversation or the run belongs to the caller.
+ * into one, send a message, stop a run, and since issue #438 hand in its
+ * key and sign a decision. Each route still asks the services whether the
+ * conversation, the run or the device belongs to the caller.
  */
 const APP_TOKEN_WRITES: readonly [string, RegExp][] = [
   ['POST', /^\/api\/ai\/conversations$/u],
@@ -403,6 +408,15 @@ const APP_TOKEN_WRITES: readonly [string, RegExp][] = [
   ['POST', /^\/api\/ai\/conversations\/[^/]+\/attachments$/u],
   ['POST', /^\/api\/ai\/conversations\/[^/]+\/messages$/u],
   ['POST', /^\/api\/ai\/runs\/[^/]+\/cancel$/u],
+  // The app's own device (issue #438, ADR-140): a challenge for the key it
+  // is about to generate, the key's attestation, and a decision's challenge
+  // and its signature. Each route answers the app's own device only, and a
+  // decision is made only on a valid signature of the attested key over a
+  // one-time challenge: these writes are the way to a decision, never one.
+  ['POST', /^\/api\/app-device\/key\/challenge$/u],
+  ['PUT', /^\/api\/app-device\/key$/u],
+  ['POST', /^\/api\/app-device\/decision-challenges$/u],
+  ['POST', /^\/api\/app-device\/decisions$/u],
 ];
 
 /**

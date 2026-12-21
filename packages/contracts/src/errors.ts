@@ -548,6 +548,45 @@ export const API_ERROR_CODES = [
    * change instead (issue #431, ADR-121 addendum).
    */
   'run_guides_runs',
+  /**
+   * Approvals in the app were switched with a token. Only the person does
+   * that, signed in at the browser (issue #438, ADR-140).
+   */
+  'app_approvals_browser_only',
+  /** Switching approvals in the app on: the password is not correct. */
+  'app_approvals_password_invalid',
+  /** Switching approvals in the app on, for an account without a password: sign in again first. */
+  'app_approvals_reauth_required',
+  /** A route of the app's own device was called with anything but that app's token. */
+  'app_device_only',
+  /** Approvals in the app are switched off for this device. */
+  'app_approvals_off',
+  /** The device was signed out while the decision was on its way. */
+  'app_device_revoked',
+  /** No window to hand in a key is open: switch approvals on again in the browser. */
+  'app_key_enrollment_closed',
+  /**
+   * The key's attestation does not hold. `details.reason` names the fault:
+   * `format`, `chain`, `root`, `expired`, `revoked`, `challenge`,
+   * `security_level`, `key`, `user_auth`, `package` or `signing_certificate`.
+   */
+  'app_attestation_invalid',
+  /** Google's revocation list for attestation keys could not be read, or is too old. */
+  'app_attestation_revocation_list_unavailable',
+  /** The release app's signing certificate is not configured on this deployment. */
+  'app_attestation_fingerprint_missing',
+  /** The device has no key for signed decisions. */
+  'app_decision_no_key',
+  /** The challenge is unknown, used already, or belongs to another device. */
+  'app_decision_challenge_invalid',
+  /** The challenge ran out before it was signed. */
+  'app_decision_challenge_expired',
+  /** The signature is not the device key's signature over this challenge. */
+  'app_decision_signature_invalid',
+  /** A page the decision is about changed after the challenge was issued: nothing was decided. */
+  'app_decision_revision_changed',
+  /** A setting only an admin signed in at the browser changes was sent with a token. */
+  'setting_browser_only',
 ] as const;
 
 export const apiErrorCodeSchema = z.enum(API_ERROR_CODES);
@@ -871,4 +910,20 @@ export const API_ERROR_STATUS: Record<ApiErrorCode, number> = {
   changeset_human_only: 403,
   autonomy_guides_runs: 403,
   run_guides_runs: 403,
+  app_approvals_browser_only: 403,
+  app_approvals_password_invalid: 403,
+  app_approvals_reauth_required: 403,
+  app_device_only: 403,
+  app_approvals_off: 403,
+  app_device_revoked: 403,
+  app_key_enrollment_closed: 409,
+  app_attestation_invalid: 422,
+  app_attestation_revocation_list_unavailable: 503,
+  app_attestation_fingerprint_missing: 409,
+  app_decision_no_key: 409,
+  app_decision_challenge_invalid: 409,
+  app_decision_challenge_expired: 410,
+  app_decision_signature_invalid: 403,
+  app_decision_revision_changed: 409,
+  setting_browser_only: 403,
 };

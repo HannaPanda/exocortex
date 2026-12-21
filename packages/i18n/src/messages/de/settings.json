@@ -256,7 +256,8 @@
     "projects": "Projekte",
     "agents": "Agenten",
     "attachments": "Anhänge",
-    "retention": "Aufbewahrung"
+    "retention": "Aufbewahrung",
+    "apps": "Apps"
   },
   "keys": {
     "ai": {
@@ -841,6 +842,12 @@
       "deletedFileDays": {
         "label": "Einträge gelöschter Dateien entfernen nach (Tage)",
         "help": "Eine gelöschte Datei verliert ihren Inhalt und ihren gelesenen Text sofort. Übrig bleibt ein Eintrag mit Dateiname, Größe und Typ, der so lange stehen bleibt, bis die Seite endgültig gelöscht wird. Mit einer Frist verschwindet auch er nach so vielen Tagen."
+      }
+    },
+    "apps": {
+      "debugAttestationAllowed": {
+        "label": "Entwicklung: Debug-Version der App für Freigaben zulassen",
+        "help": "Nur zum Entwickeln und Testen. An, darf die Debug-Version der Android-App einen Schlüssel für Freigaben ohne Hardware-Bestätigung hinterlegen, zum Beispiel aus dem Emulator. Die Release-Version braucht immer den Hardware-Schlüssel. Schaltest du das aus, verlieren alle Schlüssel der Debug-Version sofort ihre Gültigkeit. Ändern kannst du das nur hier im Browser, nie mit einem Token."
       }
     }
   },

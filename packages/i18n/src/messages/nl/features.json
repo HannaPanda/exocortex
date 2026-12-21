@@ -2219,9 +2219,19 @@
     "summary": "De eXocortex-app op je telefoon logt in via de browser, niet met je wachtwoord in de app. Elke telefoon staat daarna als apparaat in de instellingen en kan afzonderlijk worden afgemeld.",
     "details": {
       "p1": "Om in te loggen opent de app een pagina van eXocortex in de browser van je telefoon. Daar log je in zoals je gewend bent en bevestig je dat de app toegang mag krijgen tot je account. Je wachtwoord voer je alleen op die pagina in, nooit in de app.",
-      "p2": "De app mag daarna chatten, bestanden aan chats toevoegen en je pagina’s lezen. Het antwoord van de assistent verschijnt in de app woord voor woord, net zoals in de browser. Pagina’s bewerkt de app niet: wat de assistent vanuit een chat in de app aan pagina’s wil wijzigen, legt hij als voorstel aan je voor, en jij accepteert het in de browser. Delingen, instellingen, sleutels, tokens, accountverwijdering en gegevensexport mag de app niet.",
+      "p2": "De app mag daarna chatten, bestanden aan chats toevoegen en je pagina’s lezen. Het antwoord van de assistent verschijnt in de app woord voor woord, net zoals in de browser. Pagina’s wijzigt de app niet: wat de assistent vanuit een chat in de app aan pagina’s wil wijzigen, legt hij als voorstel aan je voor, en jij accepteert het in de browser. Instellingen, sleutels, tokens, accountverwijdering en gegevensexport mag de app niet. Over goedkeuringen en voorstellen beslist de app alleen als je dat voor het apparaat in de browser inschakelt, en dan telkens met vingerafdruk of apparaat-pincode.",
       "p3": "Elke aanmelding staat als apparaat onder Instellingen, Verbindingen, met naam, datum en recentste gebruik. Als je een apparaat daar afmeldt, is dat direct van kracht."
     },
     "where": "In de app, en onder Instellingen, Verbindingen."
+  },
+  "app-freigaben": {
+    "title": "Goedkeuringen in de Android-app beslissen",
+    "summary": "Goedkeuringen beantwoorden, voorstellen overnemen of weigeren en vragen van een run beantwoorden, direct in de app. Elke beslissing bevestig je op de telefoon met vingerafdruk of apparaat-pincode. Standaard uitgeschakeld; je schakelt het per apparaat in de browser in.",
+    "details": {
+      "p1": "Inschakelen: Instellingen, Verbindingen, Aangemelde apps, schakelaar „Goedkeuringen in de app” bij het apparaat, met je wachtwoord. Daarna heb je tien minuten de tijd om de app te openen. Die maakt op de telefoon een sleutel aan die alleen na vingerafdruk of apparaat-pincode ondertekent, en slaat het publieke deel op. eXocortex controleert daarbij of de sleutel in de beveiligingshardware van de telefoon ligt en bij de echte eXocortex-app hoort.",
+      "p2": "Voor elke beslissing haalt de app een eenmalige bevestiging op die twee minuten geldig is. Die vermeldt waarover je beslist en legt vast hoe de betreffende pagina’s er op dat moment uitzien. Is een pagina sindsdien gewijzigd, dan wordt er niets overgenomen. Het app-token alleen beslist nooit iets; zonder de handtekening van de sleutel weigert eXocortex.",
+      "p3": "Schakel je de goedkeuringen uit of meld je het apparaat af, dan is de sleutel niet meer geldig. Meld je dezelfde telefoon opnieuw aan, dan is het een nieuw apparaat zonder sleutel. De lijst toont bij elk apparaat of er een sleutel is opgeslagen en wanneer er voor het laatst een beslissing is genomen. Agenten, de ingebouwde AI en tokens kunnen nog steeds geen goedkeuring verlenen."
+    },
+    "where": "Instellingen, Verbindingen, Aangemelde apps."
   }
 }

@@ -2219,9 +2219,19 @@
     "summary": "The eXocortex app on your phone signs in via your browser, not with your password in the app. Each phone then appears as a device in settings and can be signed out individually.",
     "details": {
       "p1": "To sign in, the app opens an eXocortex page in your phone’s browser. You sign in there as usual and confirm that the app may access your account. You enter your password only on this page, never in the app.",
-      "p2": "After that, the app can chat, attach files to chats, and read your pages. The assistant’s reply appears in the app word for word, just like in the browser. It does not modify pages: anything the assistant wants to change on pages from a chat in the app is presented to you as a suggestion, and you accept it in the browser. It is not allowed to manage shares, approvals, settings, keys, tokens, account deletion, or data export.",
+      "p2": "The app is then allowed to chat, attach files to chats, and read your pages. The assistant’s response appears in the app word by word, just like in the browser. It does not modify pages: anything the assistant wants to change on pages from a chat in the app is presented to you as a suggestion, and you accept it in the browser. It is not allowed to access settings, keys, tokens, account deletion, or data export. It only decides on approvals and suggestions if you enable this for the device in the browser, and then each time with a fingerprint or device PIN.",
       "p3": "Each sign-in is listed as a device under Settings, Connections, showing its name, date, and last activity. If you sign out a device there, it takes effect immediately."
     },
     "where": "In the app, and under Settings, Connections."
+  },
+  "app-freigaben": {
+    "title": "Decide approvals in the Android app",
+    "summary": "Respond to approvals, accept or reject suggestions, and answer queries from a run, directly in the app. You confirm each decision on your phone with a fingerprint or device PIN. Disabled by default; you turn it on per device in the browser.",
+    "details": {
+      "p1": "Enabling: Settings, Connections, Logged-in apps, “Approvals in the app” switch next to the device, with your password. After that, you have ten minutes to open the app. It creates a key on the phone that only signs after a fingerprint or device PIN, and stores the public part. In doing so, eXocortex verifies that the key resides in the phone’s security hardware and belongs to the genuine eXocortex app.",
+      "p2": "For each decision, the app retrieves a one-time confirmation valid for two minutes. It states what you are deciding and records what the affected pages currently look like. If a page has changed since then, nothing is applied. The app token alone never decides anything; without the key’s signature, eXocortex rejects it.",
+      "p3": "If you turn off approvals or sign out the device, the key is no longer valid. If you log the same phone back in, it is a new device without a key. The list shows for each device whether a key is stored and when a decision was last made. Agents, the built-in AI, and tokens still cannot grant approval."
+    },
+    "where": "Settings, Connections, Logged-in apps."
   }
 }

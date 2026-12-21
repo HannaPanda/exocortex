@@ -256,7 +256,8 @@
     "projects": "Projecten",
     "agents": "Agents",
     "attachments": "Bijlagen",
-    "retention": "Bewaartermijn"
+    "retention": "Bewaartermijn",
+    "apps": "Apps"
   },
   "keys": {
     "ai": {
@@ -841,6 +842,12 @@
       "deletedFileDays": {
         "label": "Vermeldingen van verwijderde bestanden wissen na (dagen)",
         "help": "Een verwijderd bestand verliest direct zijn inhoud en uitgelezen tekst. Er blijft een vermelding over met bestandsnaam, grootte en type, die blijft staan totdat de pagina definitief wordt verwijderd. Met een termijn verdwijnt ook deze vermelding na dit aantal dagen."
+      }
+    },
+    "apps": {
+      "debugAttestationAllowed": {
+        "label": "Ontwikkeling: debugversie van de app toestaan voor goedkeuringen",
+        "help": "Alleen voor ontwikkelen en testen. Indien ingeschakeld, mag de debugversie van de Android-app een sleutel voor goedkeuringen registreren zonder hardwarebevestiging, bijvoorbeeld vanuit de emulator. De releaseversie vereist altijd de hardwaresleutel. Schakel je dit uit, dan verliezen alle sleutels van de debugversie direct hun geldigheid. Dit kun je alleen hier in de browser wijzigen, nooit met een token."
       }
     }
   },

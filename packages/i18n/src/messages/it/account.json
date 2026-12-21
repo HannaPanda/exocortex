@@ -37,7 +37,31 @@
     "signOut": "Disconnetti",
     "signOutTitle": "Disconnettere il dispositivo?",
     "signOutDescription": "Da quel momento, „{name}“ non potrà più eseguire alcuna operazione nel tuo account. Per usare di nuovo l’app lì, dovrai accedere nuovamente.",
-    "cancel": "Annulla"
+    "cancel": "Annulla",
+    "columnApprovals": "Approvazioni",
+    "approvals": {
+      "switchLabel": "Approvazioni nell’app",
+      "switchHint": "Decidi approvazioni, suggerimenti e chiarimenti su questo dispositivo. Confermi ogni decisione lì con l’impronta digitale o il PIN del dispositivo.",
+      "keyMissing": "Nessuna chiave registrata",
+      "keyRegistered": "Chiave registrata ({level})",
+      "levelTee": "ambiente sicuro del telefono",
+      "levelStrongbox": "chip di sicurezza dedicato",
+      "levelSoftware": "senza hardware, solo per sviluppo",
+      "windowOpen": "Apri ora l’app su questo dispositivo. Può registrare la sua chiave fino alle {time}.",
+      "windowClosed": "Il tempo per la registrazione è scaduto. Disattiva e riattiva le approvazioni per riprovare.",
+      "lastDecision": "Ultima decisione: {time}",
+      "neverDecided": "Nessuna decisione finora",
+      "renewKey": "Registra nuovamente la chiave",
+      "enableTitle": "Attivare le approvazioni nell’app?",
+      "enableDescription": "„{name}“ potrà poi rispondere alle approvazioni, accettare o rifiutare suggerimenti e rispondere ai chiarimenti. Confermi ogni decisione sul telefono con l’impronta digitale o il PIN del dispositivo. Dopo l’attivazione hai dieci minuti per aprire l’app in modo che registri la sua chiave.",
+      "renewTitle": "Registrare nuovamente la chiave?",
+      "renewDescription": "„{name}“ ha dieci minuti per registrare una nuova chiave. Quella attuale rimane valida fino all’arrivo della nuova.",
+      "passwordLabel": "La tua password",
+      "passwordHint": "Per confermare che sei proprio tu.",
+      "confirm": "Attiva",
+      "confirmRenew": "Avvia intervallo",
+      "cancel": "Annulla"
+    }
   },
   "tokens": {
     "title": "Token",

@@ -2219,9 +2219,19 @@
     "summary": "O aplicativo do eXocortex no seu telefone faz login pelo navegador, e não com sua senha no próprio app. Cada telefone aparece depois como um dispositivo nas configurações e pode ser desconectado individualmente.",
     "details": {
       "p1": "Para fazer login, o aplicativo abre uma página do eXocortex no navegador do seu telefone. Lá você faz login normalmente e confirma que o app pode acessar sua conta. Você só digita sua senha nessa página, nunca no aplicativo.",
-      "p2": "O aplicativo pode então conversar, anexar arquivos aos chats e ler suas páginas. A resposta do assistente aparece no aplicativo palavra por palavra, assim como no navegador. Ele não altera páginas: o que o assistente quiser alterar nas páginas a partir de um chat no aplicativo, ele apresenta a você como sugestão, e você aplica no navegador. Compartilhamentos, configurações, chaves, tokens, exclusão de conta e exportação de dados não são permitidos ao aplicativo.",
+      "p2": "O aplicativo pode então conversar, anexar arquivos aos chats e ler suas páginas. A resposta do assistente aparece no aplicativo palavra por palavra, assim como no navegador. Ele não altera páginas: o que o assistente quiser alterar nas páginas a partir de um chat no aplicativo, ele apresenta como sugestão, e você aplica no navegador. Configurações, chaves, tokens, exclusão de conta e exportação de dados não são permitidos. Aprovações e sugestões só podem ser decididas se você ativar isso para o dispositivo no navegador, e sempre com impressão digital ou PIN do aparelho.",
       "p3": "Cada login aparece como um dispositivo em Configurações, Conexões, com nome, data e último uso. Se você desconectar um dispositivo por lá, o efeito é imediato."
     },
     "where": "No aplicativo e em Configurações, Conexões."
+  },
+  "app-freigaben": {
+    "title": "Decidir aprovações no aplicativo Android",
+    "summary": "Responder a aprovações, aceitar ou recusar sugestões e responder a perguntas de uma execução, diretamente no aplicativo. Você confirma cada decisão no celular com impressão digital ou PIN do aparelho. Desativado de fábrica; você ativa individualmente por dispositivo no navegador.",
+    "details": {
+      "p1": "Para ativar: Configurações, Conexões, Aplicativos conectados, ative a opção „Aprovações no aplicativo“ no dispositivo desejado, informando sua senha. Em seguida, você tem dez minutos para abrir o aplicativo. Ele cria uma chave no celular que só assina após impressão digital ou PIN do aparelho e armazena a parte pública. O eXocortex verifica se a chave está no hardware de segurança do celular e se pertence ao aplicativo eXocortex autêntico.",
+      "p2": "Para cada decisão, o aplicativo obtém uma confirmação única válida por dois minutos. Ela descreve o que você está decidindo e registra como estão as páginas afetadas no momento. Se uma página tiver sido alterada desde então, nada é aplicado. O token do aplicativo sozinho nunca decide nada; sem a assinatura da chave, o eXocortex recusa.",
+      "p3": "Se você desativar as aprovações ou desconectar o dispositivo, a chave deixará de ser válida. Se conectar o mesmo celular novamente, ele será um novo dispositivo sem chave. A lista mostra, para cada dispositivo, se há uma chave registrada e quando ocorreu a última decisão. Agentes, a IA integrada e tokens continuam sem poder conceder aprovações."
+    },
+    "where": "Configurações, Conexões, Aplicativos conectados."
   }
 }

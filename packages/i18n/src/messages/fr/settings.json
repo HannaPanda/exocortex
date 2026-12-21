@@ -256,7 +256,8 @@
     "projects": "Projets",
     "agents": "Agents",
     "attachments": "Pièces jointes",
-    "retention": "Rétention"
+    "retention": "Rétention",
+    "apps": "Apps"
   },
   "keys": {
     "ai": {
@@ -841,6 +842,12 @@
       "deletedFileDays": {
         "label": "Supprimer les entrées de fichiers effacés après (jours)",
         "help": "Un fichier supprimé perd immédiatement son contenu et son texte extrait. Il ne reste qu’une entrée mentionnant le nom, la taille et le type de fichier, qui subsiste jusqu’à ce que la page soit définitivement supprimée. Avec un délai, cette entrée disparaît également après ce nombre de jours."
+      }
+    },
+    "apps": {
+      "debugAttestationAllowed": {
+        "label": "Développement : autoriser la version debug de l’application pour les approbations",
+        "help": "Réservé au développement et aux tests. Si activé, la version debug de l’application Android peut enregistrer une clé pour les approbations sans attestation matérielle, par exemple depuis l’émulateur. La version release requiert toujours la clé matérielle. Si tu désactives cette option, toutes les clés de la version debug perdent immédiatement leur validité. Tu ne peux modifier cela qu’ici dans le navigateur, jamais avec un token."
       }
     }
   },

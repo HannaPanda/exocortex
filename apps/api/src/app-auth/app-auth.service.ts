@@ -22,7 +22,6 @@ import {
   type AppAuthorizationParams,
   type AppAuthorizationPreview,
   type AppAuthorizeResponse,
-  type AppDeviceListResponse,
   type RevokeAppDeviceResponse,
 } from '@exocortex/contracts';
 import {
@@ -414,33 +413,6 @@ export class AppAuthService {
       return row?.device ?? null;
     }
     return null;
-  }
-
-  /** The person's signed-in apps, newest first. */
-  async listDevices(userId: string): Promise<AppDeviceListResponse> {
-    const rows = await this.prisma.appDevice.findMany({
-      where: { userId, revokedAt: null },
-      orderBy: { createdAt: 'desc' },
-      select: {
-        id: true,
-        clientId: true,
-        name: true,
-        scopes: true,
-        createdAt: true,
-        lastUsedAt: true,
-      },
-    });
-    return {
-      devices: rows.map((row) => ({
-        id: row.id,
-        clientId: row.clientId,
-        clientName: findAppClient(row.clientId)?.name ?? row.clientId,
-        name: row.name,
-        scopes: row.scopes,
-        createdAt: row.createdAt.toISOString(),
-        lastUsedAt: row.lastUsedAt === null ? null : row.lastUsedAt.toISOString(),
-      })),
-    };
   }
 
   /** Signs one app out, from the settings. Another account's device is not found. */

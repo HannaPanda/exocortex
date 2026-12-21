@@ -504,6 +504,31 @@ and is written also when every period is 0. Which values are right is a legal
 decision; `docs/privacy-data-lifecycle.md` lists the open ones and what no
 setting reaches (backups, the host's logs, AI providers).
 
+### Apps: the development switch for signed decisions (issue #438, ADR-140)
+
+Under Einstellungen → Apps (`?gruppe=apps`) sits one switch,
+`apps.debugAttestationAllowed`, deployment-wide and **off by default**:
+"Entwicklung: Debug-Version der App für Freigaben zulassen". On, the debug
+build of the Android app (`io.github.hannapanda.exocortex.debug`) may hand
+in a key for signed decisions without a hardware attestation, from any
+root, as an emulator gives it. The release build never may. Switching it
+off deletes every key a debug build handed in.
+
+It is the one key in `SETTING_BROWSER_ONLY`: `PATCH /api/admin/settings`
+refuses it to every token, an admin token included, with
+`setting_browser_only`, and the settings page in the browser is the only
+way to change it. A switch that lets a phone decide in a person's name
+without proof of its hardware is not something a credential flips.
+
+The release build's own trust anchor is not a setting:
+`APP_RELEASE_SIGNING_CERT_SHA256` in the environment names the SHA-256 of
+the release app's signing certificate (hex, colons allowed, several
+comma-separated during a rotation). It is unset until the app has a release
+(`signing-certificate.txt` on the release page); until then switching
+approvals on for the release app is refused with
+`app_attestation_fingerprint_missing`. `docs/app-sign-in.md` ("Deciding in
+the app") has the whole flow.
+
 ## The AI model registry
 
 `AiModel` is the admin-editable catalogue of selectable models. The picker, the

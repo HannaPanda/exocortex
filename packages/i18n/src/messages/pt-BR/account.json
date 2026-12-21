@@ -37,7 +37,31 @@
     "signOut": "Desconectar",
     "signOutTitle": "Desconectar dispositivo?",
     "signOutDescription": "“{name}” perderá imediatamente o acesso à sua conta. Para usar o app lá novamente, basta iniciar sessão de novo.",
-    "cancel": "Cancelar"
+    "cancel": "Cancelar",
+    "columnApprovals": "Aprovações",
+    "approvals": {
+      "switchLabel": "Aprovações no app",
+      "switchHint": "Decida aprovações, sugestões e perguntas neste dispositivo. Você confirma cada decisão lá com impressão digital ou PIN do aparelho.",
+      "keyMissing": "Nenhuma chave cadastrada",
+      "keyRegistered": "Chave cadastrada ({level})",
+      "levelTee": "ambiente seguro do telefone",
+      "levelStrongbox": "chip de segurança dedicado",
+      "levelSoftware": "sem hardware, apenas para desenvolvimento",
+      "windowOpen": "Abra o app neste dispositivo agora. Ele pode cadastrar a chave até {time}.",
+      "windowClosed": "O tempo para o cadastro expirou. Desative e ative as aprovações novamente para tentar outra vez.",
+      "lastDecision": "Última decisão: {time}",
+      "neverDecided": "Nenhuma decisão tomada ainda",
+      "renewKey": "Recadastrar chave",
+      "enableTitle": "Ativar aprovações no app?",
+      "enableDescription": "“{name}” poderá responder a aprovações, aceitar ou rejeitar sugestões e responder a perguntas. Você confirma cada decisão no telefone com impressão digital ou PIN do aparelho. Após a ativação, você terá dez minutos para abrir o app para que ele cadastre a chave.",
+      "renewTitle": "Recadastrar chave?",
+      "renewDescription": "“{name}” terá dez minutos para cadastrar uma nova chave. A chave atual permanece válida até que a nova seja registrada.",
+      "passwordLabel": "Sua senha",
+      "passwordHint": "Para confirmar que é você.",
+      "confirm": "Ativar",
+      "confirmRenew": "Liberar tempo",
+      "cancel": "Cancelar"
+    }
   },
   "tokens": {
     "title": "Tokens",

@@ -433,11 +433,11 @@ export function assertApprovalAnswerable(
   actor: WorkItemActor,
   via: AnswerPath,
 ): void {
-  const present = via === 'browser' || via === 'approval_button';
+  const present = via === 'browser' || via === 'approval_button' || via === 'app_signature';
   if (!isApprovalRow(row) || (actor.kind === 'human' && present)) return;
   throw new AppError(
     'attention_human_only',
-    'Only a person answers an approval, at the browser or with a messenger approval button',
+    'Only a person answers an approval: at the browser, with a messenger approval button, or signed in the app',
   );
 }
 

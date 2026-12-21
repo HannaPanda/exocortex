@@ -32,9 +32,20 @@ export async function revokeAppDevices(
   if (ids.length === 0) return [];
   await tx.appDevice.updateMany({
     where: { id: { in: ids }, revokedAt: null },
-    data: { revokedAt: input.now, revokedReason: input.reason },
+    // Its key for signed decisions ends with it (issue #438, ADR-140): a
+    // device signed in again is a new device, without a key.
+    data: {
+      revokedAt: input.now,
+      revokedReason: input.reason,
+      approvalsEnabled: false,
+      keyEnrollmentOpenUntil: null,
+      keyEnrollmentChallengeHash: null,
+      keyEnrollmentChallengeExpiresAt: null,
+    },
   });
   await tx.appAccessToken.deleteMany({ where: { deviceId: { in: ids } } });
   await tx.appRefreshToken.deleteMany({ where: { deviceId: { in: ids } } });
+  await tx.appDeviceKey.deleteMany({ where: { deviceId: { in: ids } } });
+  await tx.appDecisionChallenge.deleteMany({ where: { deviceId: { in: ids } } });
   return ids;
 }

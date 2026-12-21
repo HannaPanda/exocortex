@@ -487,7 +487,8 @@
         "projects": "projeto latex build compilar",
         "agents": "agentes sessão caixa de entrada",
         "attachments": "anexos arquivos upload enviar tamanho limite armazenamento",
-        "retention": "retenção prazo prazos excluir prazo de exclusão lgpd privacidade retention lixeira registro sessões"
+        "retention": "retenção prazo prazos excluir prazo de exclusão lgpd privacidade retention lixeira registro sessões",
+        "apps": "apps app android telefone celular compartilhamentos debug emulador desenvolvimento chaves"
       },
       "menu": "Configurações",
       "menuKeywords": "configurações settings opções configuração",

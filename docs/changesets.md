@@ -93,10 +93,14 @@ ADR-055 without their revision), `page` (`replace` or `append`) or `create`
   and is not touched by any of this.
 - **Only a person or a writing token loosens a work item's mode**
   (`assertWriteModeChange`, fed by the controller from the credential).
-- **Deciding is a person's at the browser** (issue #425, ADR-070 addendum).
+- **Deciding is a person's at the browser** (issue #425, ADR-070 addendum),
+  **or signed in their app** (issue #438, ADR-140).
   `ChangesetsService.apply` and `reject` take how the decision arrived
   (`AnswerPath`) and refuse anything but a `human` actor with a cookie
-  session (`changeset_human_only`): a run, an agent session and a bearer
+  session or the path `app_signature`, which only `AppDecisionsService`
+  names after checking the device key's signature over a one-time challenge
+  bound to the set, the decision, the changes and every page's revision
+  (`changeset_human_only`): a run, an agent session and a bearer
   token without one alike, because an agent holding the person's token
   would simply announce no session. `TokenScopeGuard` refuses the routes to
   a run's service token as well (`run_person_only`). There are no apply and

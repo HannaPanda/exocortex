@@ -159,7 +159,10 @@ from the same request class every other token is judged by
 - **writes**, and only these: `POST /api/ai/conversations`,
   `PATCH` and `DELETE /api/ai/conversations/:id` (rename, archive),
   `POST /api/ai/conversations/:id/attachments`,
-  `POST /api/ai/conversations/:id/messages`, `POST /api/ai/runs/:id/cancel`;
+  `POST /api/ai/conversations/:id/messages`, `POST /api/ai/runs/:id/cancel`,
+  and the app's own device (issue #438, see "Deciding in the app" below):
+  `POST /api/app-device/key/challenge`, `PUT /api/app-device/key`,
+  `POST /api/app-device/decision-challenges`, `POST /api/app-device/decisions`;
 - **never**: the admin class (the admin API, API tokens, connections, the
   signed-in apps themselves, standing decisions), the account's credentials
   and keys (`/api/me/ai-connections`, `/api/me/calendars`,
@@ -184,17 +187,19 @@ proposal the person applies in the browser (ADR-070). Research on the web and
 every other write of the run are held to the proposing mode the same way.
 
 Each allowed route still asks its service as usual: a conversation, a run or
-a file of another person is not found. An approval stays a person's at the
-browser (ADR-068, ADR-070, ADR-137); an app token is a bearer and is refused
-there like every other. A new write route is refused to apps until somebody
-adds it to the list on purpose.
+a file of another person is not found. The app token is a bearer and is
+refused at the approval, apply and reject routes like every other; the app
+decides only through its own device's routes, with a signature of its
+attested key over a one-time challenge (below). A new write route is refused
+to apps until somebody adds it to the list on purpose.
 
 ## Devices and revocation
 
 Every sign-in is a row in `app_device`: the account, the client, the device
 name the app sent, when it signed in and when it was last used (to the
 minute). The person sees them in the settings under "Verbindungen", "Angemeldete
-Apps", and signs each out on its own (`GET` and `DELETE /api/me/app-devices`,
+Apps", switches approvals in the app per device (issue #438, below), and
+signs each out on its own (`GET` and `DELETE /api/me/app-devices`,
 browser or an `admin` token; never an app).
 
 A revocation, from the settings, from the app's sign-out, from a replayed
@@ -216,7 +221,230 @@ SHA-256 over a domain-separated value that includes the prefix.
 ending devices that can no longer refresh, it deletes expired access and
 refresh tokens, codes one day after they expired (until then a second
 exchange still ends the device it made), and revoked devices 90 days after
-their revocation. It works in batches and logs counts only.
+their revocation, and since issue #438 decision challenges nobody signed in
+time. It works in batches and logs counts only.
+
+## Deciding in the app (issue #438, ADR-140)
+
+The app answers approvals and questions and applies or rejects proposals
+itself, without the browser. The token alone never decides anything: every
+decision carries a signature of a key that lives in the phone's hardware and
+signs only after the person unlocked it, over a challenge that works once
+and for two minutes.
+
+### 1. The switch, in the browser
+
+Off for every device until the person switches it on under Einstellungen,
+Verbindungen, Angemeldete Apps, with their password
+(`PUT /api/me/app-devices/:deviceId/approvals`, a cookie session only; every
+token, the app's own included, gets `app_approvals_browser_only`). Switching
+on opens a **ten-minute window** in which the app hands in its key. The app
+cannot switch anything; it shows the state and links to the browser page
+(`<deployment>/arbeitsbereich?einstellungen=connections`).
+
+### 2. What the app reads about itself
+
+```
+GET /api/app-device
+Authorization: Bearer exoa_…
+```
+
+```json
+{
+  "deviceId": "…",
+  "approvals": {
+    "enabled": true,
+    "enrollmentOpenUntil": "2026-12-21T10:10:00.000Z",
+    "key": null,
+    "lastDecisionAt": null
+  }
+}
+```
+
+`key` is `{ securityLevel: "tee" | "strongbox" | "software", packageName,
+registeredAt, deviceLocked, verifiedBootState }` once one is handed in.
+`enrollmentOpenUntil` is set while the window is open. When `enabled` is
+true, `key` is null and the window is open, hand the key in now.
+
+### 3. Handing the key in
+
+1. `POST /api/app-device/key/challenge` (no body) answers
+   `{ "challenge": "<base64url, 32 bytes>", "expiresAt": "…" }`. Each call
+   replaces the previous challenge; it lives until the window closes.
+2. Generate the key with that challenge, for example:
+
+   ```kotlin
+   KeyGenParameterSpec.Builder(alias, KeyProperties.PURPOSE_SIGN)
+     .setAlgorithmParameterSpec(ECGenParameterSpec("secp256r1"))
+     .setDigests(KeyProperties.DIGEST_SHA256)
+     .setUserAuthenticationRequired(true)
+     .setUserAuthenticationParameters(
+       0, KeyProperties.AUTH_BIOMETRIC_STRONG or KeyProperties.AUTH_DEVICE_CREDENTIAL)
+     .setAttestationChallenge(Base64.decode(challenge, Base64.URL_SAFE or Base64.NO_PADDING))
+     .setIsStrongBoxBacked(strongBoxAvailable)   // fall back to TEE without it
+     .build()
+   ```
+
+3. Send the whole chain the Keystore returns
+   (`keyStore.getCertificateChain(alias)`), leaf first, each certificate's
+   DER in base64:
+
+   ```
+   PUT /api/app-device/key
+   { "certificateChain": ["MIIC…", "MIIC…", "MIIF…"] }
+   ```
+
+   The answer is the device state of step 2, with `key` filled and the
+   window closed.
+
+The server requires, or refuses with `422 app_attestation_invalid` and
+`details.reason`:
+
+| `reason`              | What it means                                                                   |
+| --------------------- | ------------------------------------------------------------------------------- |
+| `format`              | not a chain of 2 to 10 certificates with an attestation record in the leaf only |
+| `chain`               | a certificate is not signed by the next one                                     |
+| `root`                | the chain does not end at one of Google's attestation roots                     |
+| `expired`             | a certificate under Google's newer roots is outside its validity                |
+| `revoked`             | a certificate of the chain is on Google's revocation list                       |
+| `challenge`           | the record does not carry the challenge of step 1                               |
+| `security_level`      | not TEE or StrongBox                                                            |
+| `key`                 | not an EC P-256 signing key generated in the Keystore                           |
+| `user_auth`           | no user authentication for every use (a timeout, or none required)              |
+| `package`             | not `io.github.hannapanda.exocortex` (or the debug build without the switch)    |
+| `signing_certificate` | the app is not signed with the release certificate this deployment names        |
+
+The challenge is spent by the first `PUT`, right or wrong: after a refusal,
+ask for a new one and generate a new key. Bootloader and verified-boot state
+are stored and shown, never required.
+
+The release certificate is `APP_RELEASE_SIGNING_CERT_SHA256` on the
+deployment (SHA-256 hex, from the release page's `signing-certificate.txt`).
+**It is not set yet, because no release exists**: until it is, switching on
+for the release app is refused with `app_attestation_fingerprint_missing`.
+The debug build (`io.github.hannapanda.exocortex.debug`) is accepted only
+while an admin has switched on "Entwicklung: Debug-Version der App für
+Freigaben zulassen" in the browser (`apps.debugAttestationAllowed`), with
+any root and also a software key, for the emulator. The release build never
+gets a software key accepted.
+
+### 4. Deciding
+
+```
+POST /api/app-device/decision-challenges
+```
+
+with one of
+
+```json
+{ "kind": "attention", "attentionItemId": "…", "optionId": "approve" }
+{ "kind": "attention", "attentionItemId": "…", "note": "Lieber erst morgen" }
+{ "kind": "changeset", "changesetId": "…", "decision": "apply" }
+{ "kind": "changeset", "changesetId": "…", "decision": "reject", "changeIds": ["…"], "note": "…" }
+```
+
+An approval (`attention` with options, `approval` or `budget`), a run's
+question (`attention`, an option or words), and a proposal (`changeset`,
+apply or reject, all pending changes or the ones named). The approval of a
+proposal is decided as the proposal (`kind: "changeset"`; the item answers
+`attention_changeset_undecided`). The answer:
+
+```json
+{
+  "challenge": "exocortex-app-decision/1\nnonce:…\nuser:…\n…",
+  "expiresAt": "…",
+  "subject": { "kind": "changeset", "id": "…" },
+  "decision": "apply",
+  "optionId": null,
+  "changeIds": [],
+  "pages": [{ "documentId": "…", "revision": "2026-12-21T10:00:00.000Z" }]
+}
+```
+
+Show the person what will happen (the item, the option or apply/reject, the
+pages), then sign **the bytes of `challenge` exactly as received**, UTF-8,
+with `Signature.getInstance("SHA256withECDSA")` initialised with the key,
+through a `BiometricPrompt` with that `CryptoObject`. Never build or change
+the text; send it back verbatim:
+
+```
+POST /api/app-device/decisions
+{ "challenge": "<the text as received>", "signature": "<DER signature, base64>" }
+```
+
+A raw 64-byte `r||s` signature is accepted too. The answer is what the
+decision did: `{ "kind": "attention", "attentionItem": … }` (status
+`resolved`, or `obsolete` with reason `subject_changed` when the approval's
+pages moved since it was asked) or
+`{ "kind": "changeset", "changeset": …, "outcomes": [ … ] }` (per change
+`applied`, `rejected`, `stale`, `failed`, `skipped`).
+
+**The canonical text**, for reading and logging nothing of it: lines joined
+by a single `\n`, no trailing line feed, in this order:
+
+```
+exocortex-app-decision/1
+nonce:<base64url, 32 bytes>
+user:<user id>
+device:<device id>
+subject:attention:<id> | subject:changeset:<id>
+decision:answer | apply | reject
+option:<option id> | -
+note-sha256:<hex SHA-256 of the note> | -
+changes:<change ids, sorted, comma-separated> | -
+changeset-sha256:<the proposal's content hash> | -
+pages:<documentId>@<revision>,… (sorted by id; `none` for a page without content) | -
+issued:<ISO time>
+expires:<ISO time>
+```
+
+The note itself never appears in the text, only its hash. The server keeps
+only the hash of the text; what is decided comes from its own row, never
+from the text.
+
+**Never retry a decision by itself.** A challenge works once: the server
+deletes it before it checks anything, so a second attempt with the same
+challenge is `app_decision_challenge_invalid`. A new attempt is a new
+challenge and a new prompt. Do not log the challenge, the signature or the
+decision's content.
+
+### 5. Refusals and what the person reads
+
+Every refusal is in the API's envelope (`code`, `message`, `correlationId`).
+The German sentence for each code is in the web catalogue
+(`packages/i18n/src/messages/de/errors.json`, `codes.<code>`); the app maps
+the same codes.
+
+| Status and code                                   | When                                                              | The app                                                       |
+| ------------------------------------------------- | ----------------------------------------------------------------- | ------------------------------------------------------------- |
+| `403 app_approvals_off`                           | the switch is off for this device                                 | link to the browser page                                      |
+| `409 app_decision_no_key`                         | switched on, no key handed in                                     | hand in a key if the window is open, else link to the browser |
+| `409 app_key_enrollment_closed`                   | no window open, or the enrolment challenge is spent or ran out    | ask the person to switch on again in the browser              |
+| `422 app_attestation_invalid` (`details.reason`)  | the key's attestation does not hold (table above)                 | explain, no retry with the same key                           |
+| `503 app_attestation_revocation_list_unavailable` | Google's revocation list could not be read or is older than a day | try again later                                               |
+| `409 app_attestation_fingerprint_missing`         | no release certificate configured on the deployment               | explain; nothing the person can do in the app                 |
+| `409 app_decision_challenge_invalid`              | unknown, used already, or issued to another device                | new challenge, new prompt                                     |
+| `410 app_decision_challenge_expired`              | older than two minutes                                            | new challenge, new prompt                                     |
+| `403 app_decision_signature_invalid`              | not this device key's signature over this text                    | delete the key, ask to switch on again                        |
+| `409 app_decision_revision_changed`               | a bound page changed (or the proposal) since the challenge        | nothing was decided: reload, show again                       |
+| `403 app_device_revoked`                          | the device was signed out while the request was on its way        | delete tokens and key, sign in again                          |
+| `401 api_token_invalid`                           | the device is revoked (the usual way to find out)                 | delete tokens and key, sign in again                          |
+| `403 app_device_only`                             | the route was called with anything but the app's own token        | (a bug in the caller)                                         |
+
+Besides these, the decision's own refusals pass through unchanged:
+`attention_item_settled`, `attention_option_invalid`,
+`attention_note_required`, `attention_changeset_undecided`, `forbidden` (not
+the person's to answer), `changeset_closed`, `changeset_not_draft`,
+`not_found`.
+
+### 6. Revocation and the key
+
+Switching off in the browser deletes the key and every open challenge.
+Signing the device out (settings, the app's own sign-out, a replayed token,
+an expired refresh token, a locked account) deletes them with its tokens.
+The same phone signed in again is a new device without a key, so the app
+deletes its Keystore key on sign-out and when it hears `api_token_invalid`.
+Expired challenges are swept by `prune-app-sign-ins`.
 
 ## App Link (not set up yet)
 
@@ -365,8 +593,17 @@ run.
   while an id containing the word changes no route's answer.
 - `apps/worker/src/processors/maintenance-tasks/app-sign-ins.integration.test.ts`:
   the clean-up ends a device that can no longer refresh, deletes what expired
-  and old revoked devices, keeps what a live device needs, and logs counts
-  only.
+  (decision challenges included) and old revoked devices, keeps what a live
+  device needs, and logs counts only.
+- `packages/auth/src/app-attestation.test.ts` and
+  `app-decision-challenge.test.ts`: the DER reader, the attestation checks
+  against synthetic chains (`app-attestation-fixture.ts`), the vendored
+  roots' fingerprints, the canonical challenge and its signature.
+- `apps/api/src/app-auth/app-decisions.integration.test.ts`: the switch in
+  the browser, handing in a key and every attestation refusal, the
+  development switch, deciding an approval, a proposal (apply and reject) and
+  a question, and every refusal of a decision; the app token alone, a
+  session, an `exo_` token and a run's token refused as before.
 - `apps/api/src/realtime/realtime.gateway.test.ts`: a credential's revocation
   ends only connections opened with it.
 - `apps/api/src/ai/run-stream/run-event-streams.integration.test.ts`: the

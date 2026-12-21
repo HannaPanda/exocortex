@@ -37,7 +37,31 @@
     "signOut": "Abmelden",
     "signOutTitle": "Gerät abmelden?",
     "signOutDescription": "„{name}“ kann danach sofort nichts mehr in deinem Konto tun. Um die App dort wieder zu nutzen, meldest du dich in ihr neu an.",
-    "cancel": "Abbrechen"
+    "cancel": "Abbrechen",
+    "columnApprovals": "Freigaben",
+    "approvals": {
+      "switchLabel": "Freigaben in der App",
+      "switchHint": "Freigaben, Vorschläge und Rückfragen auf diesem Gerät entscheiden. Jede Entscheidung bestätigst du dort mit Fingerabdruck oder Geräte-PIN.",
+      "keyMissing": "Kein Schlüssel hinterlegt",
+      "keyRegistered": "Schlüssel hinterlegt ({level})",
+      "levelTee": "sichere Umgebung des Telefons",
+      "levelStrongbox": "eigener Sicherheitschip",
+      "levelSoftware": "ohne Hardware, nur zum Entwickeln",
+      "windowOpen": "Öffne jetzt die App auf diesem Gerät. Sie kann ihren Schlüssel bis {time} hinterlegen.",
+      "windowClosed": "Die Zeit zum Hinterlegen ist abgelaufen. Schalte die Freigaben aus und wieder ein, um es noch einmal zu versuchen.",
+      "lastDecision": "Zuletzt entschieden: {time}",
+      "neverDecided": "Noch nichts entschieden",
+      "renewKey": "Schlüssel neu hinterlegen",
+      "enableTitle": "Freigaben in der App einschalten?",
+      "enableDescription": "„{name}“ darf danach Freigaben beantworten, Vorschläge übernehmen oder ablehnen und Rückfragen beantworten. Jede Entscheidung bestätigst du auf dem Telefon mit Fingerabdruck oder Geräte-PIN. Nach dem Einschalten hast du zehn Minuten Zeit, die App zu öffnen, damit sie ihren Schlüssel hinterlegt.",
+      "renewTitle": "Schlüssel neu hinterlegen?",
+      "renewDescription": "„{name}“ bekommt zehn Minuten Zeit, einen neuen Schlüssel zu hinterlegen. Der bisherige gilt, bis der neue da ist.",
+      "passwordLabel": "Dein Passwort",
+      "passwordHint": "Zur Bestätigung, dass du es selbst bist.",
+      "confirm": "Einschalten",
+      "confirmRenew": "Zeit öffnen",
+      "cancel": "Abbrechen"
+    }
   },
   "tokens": {
     "title": "Token",

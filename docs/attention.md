@@ -146,8 +146,10 @@ dich"), one list across every workspace.
   built-in AI or as an agent with a session (`WorkItemActor.kind`), and since
   issue #425 to every bearer token, with `attention_human_only`, before
   anything else: `resolve` takes how the answer arrived (`AnswerPath` in
-  `work-item-actor.ts`), and only `browser` (a cookie session) and
-  `approval_button` (ADR-137) give an approval. A person's own token without
+  `work-item-actor.ts`), and only `browser` (a cookie session),
+  `approval_button` (ADR-137) and `app_signature` (the person's app, signing
+  a one-time challenge with its attested key after an unlock, ADR-140) give
+  an approval. A person's own token without
   an agent session no longer counts, because an agent holding it would simply
   announce no session. Questions stay answerable
   by a run in the person's name. A typed chat message lets go of an approval
@@ -170,6 +172,14 @@ dich"), one list across every workspace.
   approvals through `exo_attention_resolve` alone and get
   `attention_human_only`. A new kind of item that should get buttons changes
   `channelApprovalButtonOptions`, nothing else.
+- **A decision signed in the app is the person's click** (issue #438,
+  ADR-140). `AppDecisionsService` issues a challenge bound to the item, the
+  option, the note's hash and every subject page at its revision, claims it
+  by deleting it when the signature comes, checks device, switch, key,
+  signature and revisions, and answers through `AttentionService.resolve` with
+  a `human` actor and the path `app_signature`, named there and nowhere else.
+  Everything `resolve` checks holds unchanged; a question is answered the
+  same way, an option or words. The app token by itself reaches no answer.
 - **A workflow's approval** (issue #163, ADR-078) is raised by the worker, not
   here, and carries `workflowExecutionId`. Only a person answers it, like
   every approval: an agent, a token or the built-in AI gets

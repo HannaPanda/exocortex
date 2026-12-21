@@ -487,7 +487,8 @@
         "projects": "projet latex build compiler",
         "agents": "agents session boîte de réception",
         "attachments": "pièces jointes fichiers upload téléverser taille limite stockage",
-        "retention": "conservation délai délais supprimer délai de suppression rgpd confidentialité rétention corbeille journal sessions"
+        "retention": "conservation délai délais supprimer délai de suppression rgpd confidentialité rétention corbeille journal sessions",
+        "apps": "apps app android téléphone mobile partages débogage émulateur développement clé clés"
       },
       "menu": "Paramètres",
       "menuKeywords": "paramètres réglages options configuration",

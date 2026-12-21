@@ -316,6 +316,35 @@ export const publicSchema = z.object({
   ),
 });
 
+/**
+ * The release build of the Android app, as its signing certificate's SHA-256
+ * (issue #438, ADR-140): a key for signed decisions is accepted only from an
+ * app the Keystore says was signed with one of these. Comma-separated, hex,
+ * colons allowed (`AB:CD:…`), so a rotated certificate can sit beside the
+ * old one for a while.
+ *
+ * In the environment and not in the `setting` table (ADR-013): it is the
+ * trust anchor of the decision the setting table cannot be trusted to hold,
+ * since an admin token writes settings, and whoever may change it decides
+ * which software may hold the keys. It is public, not a secret. Unset means
+ * the release app has no fingerprint yet (no release exists), and switching
+ * approvals on for it is refused with `app_attestation_fingerprint_missing`;
+ * nothing is assumed.
+ */
+export const appAttestationSchema = z.object({
+  APP_RELEASE_SIGNING_CERT_SHA256: z.preprocess(
+    (value) => (typeof value === 'string' && value.trim().length === 0 ? undefined : value),
+    z
+      .string()
+      .trim()
+      .regex(/^(?:[0-9A-Fa-f:]{64,95})(?:\s*,\s*[0-9A-Fa-f:]{64,95})*$/u, {
+        message:
+          'APP_RELEASE_SIGNING_CERT_SHA256 must be one or more SHA-256 digests in hex, comma-separated',
+      })
+      .optional(),
+  ),
+});
+
 export const apiEnvSchema = baseSchema
   .extend(databaseSchema.shape)
   .extend(redisSchema.shape)
@@ -330,6 +359,7 @@ export const apiEnvSchema = baseSchema
   .extend(credentialEncryptionSchema.shape)
   .extend(pushSchema.shape)
   .extend(telegramWebhookSchema.shape)
+  .extend(appAttestationSchema.shape)
   .extend(internalCollaborationSchema.shape)
   .extend(tracingSchema.shape);
 

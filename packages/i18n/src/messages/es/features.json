@@ -2219,9 +2219,19 @@
     "summary": "La app de eXocortex de tu teléfono inicia sesión a través del navegador, no introduciendo tu contraseña en la app. Después, cada teléfono aparece como dispositivo en los ajustes y se puede desconectar de forma individual.",
     "details": {
       "p1": "Para iniciar sesión, la app abre una página de eXocortex en el navegador de tu teléfono. Allí inicias sesión de la forma habitual y confirmas que la app puede acceder a tu cuenta. La contraseña solo se introduce en esa página, nunca en la app.",
-      "p2": "A partir de ese momento, la app puede chatear, adjuntar archivos a los chats y leer tus páginas. La respuesta del asistente aparece en la app palabra por palabra, igual que en el navegador. No modifica páginas: lo que el asistente quiera cambiar en las páginas desde un chat en la app te lo presenta como sugerencia, y tú lo aceptas en el navegador. No puede gestionar usos compartidos, ajustes, claves, tokens, eliminación de cuentas ni exportación de datos.",
+      "p2": "A partir de ahí, la app puede chatear, adjuntar archivos a los chats y leer tus páginas. La respuesta del asistente aparece en la app palabra por palabra, igual que en el navegador. No modifica páginas: si el asistente quiere cambiar algo en una página a partir de un chat en la app, te lo presenta como sugerencia y tú lo aceptas en el navegador. No tiene permisos para cambiar ajustes, claves, tokens, eliminar la cuenta ni exportar datos. Solo resuelve aprobaciones y sugerencias si activas esa opción para el dispositivo en el navegador, y siempre solicitando la huella digital o el PIN del dispositivo en cada ocasión.",
       "p3": "Cada inicio de sesión aparece como dispositivo en Ajustes, Conexiones, con nombre, fecha y último uso. Si desconectas un dispositivo desde allí, el efecto es inmediato."
     },
     "where": "En la app y en Ajustes, Conexiones."
+  },
+  "app-freigaben": {
+    "title": "Resolver aprobaciones en la app para Android",
+    "summary": "Responde a aprobaciones, acepta o rechaza sugerencias y responde a consultas de una ejecución directamente desde la app. Cada decisión se confirma en el teléfono con la huella digital o el PIN del dispositivo. Desactivado de serie; se activa por dispositivo en el navegador.",
+    "details": {
+      "p1": "Para activarlo: Ajustes, Conexiones, Apps conectadas, interruptor «Aprobaciones en la app» junto al dispositivo, confirmando con tu contraseña. A continuación, dispones de diez minutos para abrir la app. Esta genera en el teléfono una clave que solo firma tras validar la huella digital o el PIN del dispositivo, y registra la parte pública. Durante el proceso, eXocortex comprueba que la clave resida en el hardware de seguridad del teléfono y pertenezca a la app auténtica de eXocortex.",
+      "p2": "Para cada decisión, la app obtiene una confirmación de un solo uso válida durante dos minutos. En ella se indica lo que vas a resolver y se registra el estado exacto de las páginas afectadas en ese instante. Si una página ha cambiado desde entonces, no se aplica nada. El token de la app por sí solo nunca decide nada; sin la firma de la clave, eXocortex lo rechaza.",
+      "p3": "Si desactivas las aprobaciones o cierras sesión en el dispositivo, la clave deja de ser válida. Si vuelves a iniciar sesión con el mismo teléfono, contará como un dispositivo nuevo sin clave. La lista muestra en cada dispositivo si tiene una clave registrada y cuándo se tomó una decisión por última vez. Los agentes, la IA integrada y los tokens siguen sin poder conceder ninguna aprobación."
+    },
+    "where": "Ajustes, Conexiones, Apps conectadas."
   }
 }

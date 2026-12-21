@@ -332,6 +332,90 @@
       "source": "86c52bddf71a2d14",
       "output": "0fef52cdce4e19f3"
     },
+    "account.appDevices.approvals.cancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "19766ed6ccb2f4a3"
+    },
+    "account.appDevices.approvals.confirm": {
+      "source": "a64f4d09eac150cd",
+      "output": "5a1f096a0d8d7674"
+    },
+    "account.appDevices.approvals.confirmRenew": {
+      "source": "42a5d37f38f7442f",
+      "output": "14fc93d02bb42078"
+    },
+    "account.appDevices.approvals.enableDescription": {
+      "source": "ca4fb5b9fc5ae1e2",
+      "output": "9d55cbda591f73d7"
+    },
+    "account.appDevices.approvals.enableTitle": {
+      "source": "39bde0b3c92c1852",
+      "output": "cd0a289034b2f71b"
+    },
+    "account.appDevices.approvals.keyMissing": {
+      "source": "a8e119af8e7bc37b",
+      "output": "b5850a946782e327"
+    },
+    "account.appDevices.approvals.keyRegistered": {
+      "source": "ddd12a61329d0b18",
+      "output": "91e5771a620ec165"
+    },
+    "account.appDevices.approvals.lastDecision": {
+      "source": "81568e27dbec976d",
+      "output": "b77060b88e26a7d1"
+    },
+    "account.appDevices.approvals.levelSoftware": {
+      "source": "a7b467689b38f884",
+      "output": "cfcde753ab6e266d"
+    },
+    "account.appDevices.approvals.levelStrongbox": {
+      "source": "7a86ae75dd3a4674",
+      "output": "7734224e2973ebe6"
+    },
+    "account.appDevices.approvals.levelTee": {
+      "source": "043ef6498a32c44c",
+      "output": "ac839037049149ef"
+    },
+    "account.appDevices.approvals.neverDecided": {
+      "source": "210c92b4112d10bf",
+      "output": "a30edf5923b97aa2"
+    },
+    "account.appDevices.approvals.passwordHint": {
+      "source": "d656ea6cc5a26c9c",
+      "output": "80c59dab5d11fbf7"
+    },
+    "account.appDevices.approvals.passwordLabel": {
+      "source": "dedbd30cd53bc146",
+      "output": "bbda702b4b0324a1"
+    },
+    "account.appDevices.approvals.renewDescription": {
+      "source": "8feab4da6d1e739f",
+      "output": "17665021e1646ae7"
+    },
+    "account.appDevices.approvals.renewKey": {
+      "source": "8f743c2c45901baf",
+      "output": "ef0cba1fc48dea17"
+    },
+    "account.appDevices.approvals.renewTitle": {
+      "source": "5b1b4ec2dba805dc",
+      "output": "2eb8fc4e79b152a4"
+    },
+    "account.appDevices.approvals.switchHint": {
+      "source": "bd3fd9ff925da451",
+      "output": "aaf6264b5ec17dff"
+    },
+    "account.appDevices.approvals.switchLabel": {
+      "source": "218b0254bb4cfe27",
+      "output": "499f59c837db867d"
+    },
+    "account.appDevices.approvals.windowClosed": {
+      "source": "9f23e2a3deb7591e",
+      "output": "1df66f3fbac557eb"
+    },
+    "account.appDevices.approvals.windowOpen": {
+      "source": "0a480c9a870ff507",
+      "output": "debe30d96ffab6f5"
+    },
     "account.appDevices.cancel": {
       "source": "f7ff1178af202f6f",
       "output": "19766ed6ccb2f4a3"
@@ -343,6 +427,10 @@
     "account.appDevices.columnActions": {
       "source": "5656f92db78df688",
       "output": "ff8059dc6752afdd"
+    },
+    "account.appDevices.columnApprovals": {
+      "source": "e3365406964cf54e",
+      "output": "2bfc3471571e5c00"
     },
     "account.appDevices.columnDevice": {
       "source": "b32db78620d9fa3b",
@@ -14768,9 +14856,69 @@
       "source": "10c68dab72061522",
       "output": "3d652f97537e3a3e"
     },
+    "errors.codes.app_approvals_browser_only": {
+      "source": "37065d1905f78ab7",
+      "output": "49b9e27c16b07e5d"
+    },
+    "errors.codes.app_approvals_off": {
+      "source": "088e436eb835e079",
+      "output": "fe2a29eae5f67bdc"
+    },
+    "errors.codes.app_approvals_password_invalid": {
+      "source": "d281a07def751a92",
+      "output": "10f587bc44d4f844"
+    },
+    "errors.codes.app_approvals_reauth_required": {
+      "source": "3effddc09b00b6d2",
+      "output": "5287301e12302be2"
+    },
+    "errors.codes.app_attestation_fingerprint_missing": {
+      "source": "3833e531f24564fd",
+      "output": "bdf2ddf1afa79f8d"
+    },
+    "errors.codes.app_attestation_invalid": {
+      "source": "337445cbdd8d3018",
+      "output": "d50364d70709dc9f"
+    },
+    "errors.codes.app_attestation_revocation_list_unavailable": {
+      "source": "78325314e8c03e7b",
+      "output": "e50d083bca28ce2d"
+    },
     "errors.codes.app_authorization_browser_only": {
       "source": "e58744612effd16d",
       "output": "7570d4a4f947d73b"
+    },
+    "errors.codes.app_decision_challenge_expired": {
+      "source": "787c6152c17886f0",
+      "output": "e225e7df86dd1a68"
+    },
+    "errors.codes.app_decision_challenge_invalid": {
+      "source": "aed094e766eb87fa",
+      "output": "cb1c4cba6c469009"
+    },
+    "errors.codes.app_decision_no_key": {
+      "source": "94ae3a57b1dc710f",
+      "output": "0f557802e36786d3"
+    },
+    "errors.codes.app_decision_revision_changed": {
+      "source": "99f3635b350c7aa9",
+      "output": "b0ed05d1352744a2"
+    },
+    "errors.codes.app_decision_signature_invalid": {
+      "source": "4b5ac486224a2761",
+      "output": "386679e6e96cb580"
+    },
+    "errors.codes.app_device_only": {
+      "source": "a19c1fb1e78980c3",
+      "output": "5df4a38e5fd04abd"
+    },
+    "errors.codes.app_device_revoked": {
+      "source": "c3348d5e54d53094",
+      "output": "32f37707c83af7e6"
+    },
+    "errors.codes.app_key_enrollment_closed": {
+      "source": "a8a09c92988d3686",
+      "output": "deae4b3b63d6f102"
     },
     "errors.codes.attachment_access_denied": {
       "source": "a6567b84d0564254",
@@ -15231,6 +15379,10 @@
     "errors.codes.setting_admin_only": {
       "source": "dafad3a2ce683fe3",
       "output": "c2b15872a1205bea"
+    },
+    "errors.codes.setting_browser_only": {
+      "source": "8285c917b3b26bbc",
+      "output": "3b7a5db72b66cef3"
     },
     "errors.codes.setting_not_overridable": {
       "source": "a86549b4f4b9919b",
@@ -17093,8 +17245,8 @@
       "output": "330fe28d2dad8e80"
     },
     "features.app-anmeldung.details.p2": {
-      "source": "312db5ce5689873a",
-      "output": "d4b3a8f941f20502"
+      "source": "c89d81aefc359eb3",
+      "output": "9818e16566c31858"
     },
     "features.app-anmeldung.details.p3": {
       "source": "f1d54e864434c651",
@@ -17111,6 +17263,30 @@
     "features.app-anmeldung.where": {
       "source": "33d11f39ed2368d9",
       "output": "63696c3e9d9e6f24"
+    },
+    "features.app-freigaben.details.p1": {
+      "source": "8b2d2d7c09bef5e1",
+      "output": "5a418a1a1691f24a"
+    },
+    "features.app-freigaben.details.p2": {
+      "source": "d50dc7b0ed5b0972",
+      "output": "35f7f4f9d88ef60b"
+    },
+    "features.app-freigaben.details.p3": {
+      "source": "bfd24aa5b1294dea",
+      "output": "da96c16e3c855957"
+    },
+    "features.app-freigaben.summary": {
+      "source": "557de480b2c3b40d",
+      "output": "c53a59d5f5b6ee08"
+    },
+    "features.app-freigaben.title": {
+      "source": "c3d3d810c659c99b",
+      "output": "453b6856f1fe122c"
+    },
+    "features.app-freigaben.where": {
+      "source": "160fc8ec9a8c9085",
+      "output": "b7ea2c69f0255116"
     },
     "features.arbeitsbereiche-sortieren.details.p1": {
       "source": "00c0786fbf695767",
@@ -26852,6 +27028,10 @@
       "source": "fd184691f9867a82",
       "output": "11fb682be0a0233d"
     },
+    "settings.groups.apps": {
+      "source": "89dd748442c19485",
+      "output": "89dd748442c19485"
+    },
     "settings.groups.attachments": {
       "source": "8f43449876a41604",
       "output": "634de114775082f0"
@@ -27383,6 +27563,14 @@
     "settings.keys.ai.writeMode.label": {
       "source": "6e59791c23f67170",
       "output": "2129a5180ae45a80"
+    },
+    "settings.keys.apps.debugAttestationAllowed.help": {
+      "source": "11d007ead38df493",
+      "output": "76e81eb2b608d8db"
+    },
+    "settings.keys.apps.debugAttestationAllowed.label": {
+      "source": "89a316be35f200a5",
+      "output": "189306cdd0b02550"
     },
     "settings.keys.attachments.maxUploadBytes.help": {
       "source": "f6a1d0322a4875dd",
@@ -31163,6 +31351,10 @@
     "shell.paletteCommands.settings.groups.ai": {
       "source": "ec34725f79367fe9",
       "output": "aff36e4f482fdeba"
+    },
+    "shell.paletteCommands.settings.groups.apps": {
+      "source": "646230fb3965c237",
+      "output": "81bcea7278db6f44"
     },
     "shell.paletteCommands.settings.groups.attachments": {
       "source": "8661cb863c7a18ac",
@@ -35170,6 +35362,90 @@
       "source": "86c52bddf71a2d14",
       "output": "421cad65098ab821"
     },
+    "account.appDevices.approvals.cancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "bb9dbb406dcbd524"
+    },
+    "account.appDevices.approvals.confirm": {
+      "source": "a64f4d09eac150cd",
+      "output": "8e38c2571d87f6ee"
+    },
+    "account.appDevices.approvals.confirmRenew": {
+      "source": "42a5d37f38f7442f",
+      "output": "70ef1e8f2624b2bf"
+    },
+    "account.appDevices.approvals.enableDescription": {
+      "source": "ca4fb5b9fc5ae1e2",
+      "output": "06ff680a8b7c1545"
+    },
+    "account.appDevices.approvals.enableTitle": {
+      "source": "39bde0b3c92c1852",
+      "output": "224048003b268ee6"
+    },
+    "account.appDevices.approvals.keyMissing": {
+      "source": "a8e119af8e7bc37b",
+      "output": "6ffd6d68eece2b67"
+    },
+    "account.appDevices.approvals.keyRegistered": {
+      "source": "ddd12a61329d0b18",
+      "output": "aaf8355e3d85b0a8"
+    },
+    "account.appDevices.approvals.lastDecision": {
+      "source": "81568e27dbec976d",
+      "output": "23cc58eacdcb3349"
+    },
+    "account.appDevices.approvals.levelSoftware": {
+      "source": "a7b467689b38f884",
+      "output": "b0d7f7e23d7bea16"
+    },
+    "account.appDevices.approvals.levelStrongbox": {
+      "source": "7a86ae75dd3a4674",
+      "output": "e8a62840a41e8bdd"
+    },
+    "account.appDevices.approvals.levelTee": {
+      "source": "043ef6498a32c44c",
+      "output": "424d72046d01afea"
+    },
+    "account.appDevices.approvals.neverDecided": {
+      "source": "210c92b4112d10bf",
+      "output": "675b87b343470dbe"
+    },
+    "account.appDevices.approvals.passwordHint": {
+      "source": "d656ea6cc5a26c9c",
+      "output": "c0f4ac8847fee342"
+    },
+    "account.appDevices.approvals.passwordLabel": {
+      "source": "dedbd30cd53bc146",
+      "output": "e21e0810e29e22d0"
+    },
+    "account.appDevices.approvals.renewDescription": {
+      "source": "8feab4da6d1e739f",
+      "output": "7846c6927afcfe5c"
+    },
+    "account.appDevices.approvals.renewKey": {
+      "source": "8f743c2c45901baf",
+      "output": "593b25bd6422c304"
+    },
+    "account.appDevices.approvals.renewTitle": {
+      "source": "5b1b4ec2dba805dc",
+      "output": "0e7d2d53649b2ced"
+    },
+    "account.appDevices.approvals.switchHint": {
+      "source": "bd3fd9ff925da451",
+      "output": "f21db8cd93124da2"
+    },
+    "account.appDevices.approvals.switchLabel": {
+      "source": "218b0254bb4cfe27",
+      "output": "344966c29b9fea13"
+    },
+    "account.appDevices.approvals.windowClosed": {
+      "source": "9f23e2a3deb7591e",
+      "output": "e469dbe4b9b2f306"
+    },
+    "account.appDevices.approvals.windowOpen": {
+      "source": "0a480c9a870ff507",
+      "output": "0c55f7d10659abd5"
+    },
     "account.appDevices.cancel": {
       "source": "f7ff1178af202f6f",
       "output": "bb9dbb406dcbd524"
@@ -35181,6 +35457,10 @@
     "account.appDevices.columnActions": {
       "source": "5656f92db78df688",
       "output": "fb89a30ba7f64d18"
+    },
+    "account.appDevices.columnApprovals": {
+      "source": "e3365406964cf54e",
+      "output": "cbc38fd638114853"
     },
     "account.appDevices.columnDevice": {
       "source": "b32db78620d9fa3b",
@@ -49606,9 +49886,69 @@
       "source": "10c68dab72061522",
       "output": "d8cac1f1bd8ddfc3"
     },
+    "errors.codes.app_approvals_browser_only": {
+      "source": "37065d1905f78ab7",
+      "output": "00f97b6a3758963b"
+    },
+    "errors.codes.app_approvals_off": {
+      "source": "088e436eb835e079",
+      "output": "4dfd0b5d407d4f51"
+    },
+    "errors.codes.app_approvals_password_invalid": {
+      "source": "d281a07def751a92",
+      "output": "070a26240fb72de5"
+    },
+    "errors.codes.app_approvals_reauth_required": {
+      "source": "3effddc09b00b6d2",
+      "output": "41eef9370b03effd"
+    },
+    "errors.codes.app_attestation_fingerprint_missing": {
+      "source": "3833e531f24564fd",
+      "output": "3e532f009370ff13"
+    },
+    "errors.codes.app_attestation_invalid": {
+      "source": "337445cbdd8d3018",
+      "output": "8b195b7cebb4080e"
+    },
+    "errors.codes.app_attestation_revocation_list_unavailable": {
+      "source": "78325314e8c03e7b",
+      "output": "e269b958d5cc4200"
+    },
     "errors.codes.app_authorization_browser_only": {
       "source": "e58744612effd16d",
       "output": "6200dbdfa7cad853"
+    },
+    "errors.codes.app_decision_challenge_expired": {
+      "source": "787c6152c17886f0",
+      "output": "d4d8b6fd0eae537e"
+    },
+    "errors.codes.app_decision_challenge_invalid": {
+      "source": "aed094e766eb87fa",
+      "output": "d0e4e995324b9dee"
+    },
+    "errors.codes.app_decision_no_key": {
+      "source": "94ae3a57b1dc710f",
+      "output": "8b66b942328dda97"
+    },
+    "errors.codes.app_decision_revision_changed": {
+      "source": "99f3635b350c7aa9",
+      "output": "a7e152a6ffa28bd0"
+    },
+    "errors.codes.app_decision_signature_invalid": {
+      "source": "4b5ac486224a2761",
+      "output": "54a6fed55b237f86"
+    },
+    "errors.codes.app_device_only": {
+      "source": "a19c1fb1e78980c3",
+      "output": "1f518266f49550ed"
+    },
+    "errors.codes.app_device_revoked": {
+      "source": "c3348d5e54d53094",
+      "output": "b3662ba33ba1b323"
+    },
+    "errors.codes.app_key_enrollment_closed": {
+      "source": "a8a09c92988d3686",
+      "output": "df7a4b8c64340966"
     },
     "errors.codes.attachment_access_denied": {
       "source": "a6567b84d0564254",
@@ -50069,6 +50409,10 @@
     "errors.codes.setting_admin_only": {
       "source": "dafad3a2ce683fe3",
       "output": "cea87933b8ebbe9a"
+    },
+    "errors.codes.setting_browser_only": {
+      "source": "8285c917b3b26bbc",
+      "output": "fdc654de8645931c"
     },
     "errors.codes.setting_not_overridable": {
       "source": "a86549b4f4b9919b",
@@ -51931,8 +52275,8 @@
       "output": "c6abdc48766f73e4"
     },
     "features.app-anmeldung.details.p2": {
-      "source": "312db5ce5689873a",
-      "output": "dc44ba432a33d86a"
+      "source": "c89d81aefc359eb3",
+      "output": "443ee280ed4e5480"
     },
     "features.app-anmeldung.details.p3": {
       "source": "f1d54e864434c651",
@@ -51949,6 +52293,30 @@
     "features.app-anmeldung.where": {
       "source": "33d11f39ed2368d9",
       "output": "092f8945582024b0"
+    },
+    "features.app-freigaben.details.p1": {
+      "source": "8b2d2d7c09bef5e1",
+      "output": "c03974c82fa0d2e4"
+    },
+    "features.app-freigaben.details.p2": {
+      "source": "d50dc7b0ed5b0972",
+      "output": "4d390c58d9002355"
+    },
+    "features.app-freigaben.details.p3": {
+      "source": "bfd24aa5b1294dea",
+      "output": "18ded960310d2657"
+    },
+    "features.app-freigaben.summary": {
+      "source": "557de480b2c3b40d",
+      "output": "6e572f4afccfa5a8"
+    },
+    "features.app-freigaben.title": {
+      "source": "c3d3d810c659c99b",
+      "output": "4d313a8de7307c5a"
+    },
+    "features.app-freigaben.where": {
+      "source": "160fc8ec9a8c9085",
+      "output": "0741d77fcce18143"
     },
     "features.arbeitsbereiche-sortieren.details.p1": {
       "source": "00c0786fbf695767",
@@ -61690,6 +62058,10 @@
       "source": "fd184691f9867a82",
       "output": "a75d067fa44bca81"
     },
+    "settings.groups.apps": {
+      "source": "89dd748442c19485",
+      "output": "89dd748442c19485"
+    },
     "settings.groups.attachments": {
       "source": "8f43449876a41604",
       "output": "a85fad96eea98af3"
@@ -62221,6 +62593,14 @@
     "settings.keys.ai.writeMode.label": {
       "source": "6e59791c23f67170",
       "output": "7b43ac365beda308"
+    },
+    "settings.keys.apps.debugAttestationAllowed.help": {
+      "source": "11d007ead38df493",
+      "output": "68eacb61e7e24c98"
+    },
+    "settings.keys.apps.debugAttestationAllowed.label": {
+      "source": "89a316be35f200a5",
+      "output": "b00b40220bf607d3"
     },
     "settings.keys.attachments.maxUploadBytes.help": {
       "source": "f6a1d0322a4875dd",
@@ -66001,6 +66381,10 @@
     "shell.paletteCommands.settings.groups.ai": {
       "source": "ec34725f79367fe9",
       "output": "9d3db7bc473024bf"
+    },
+    "shell.paletteCommands.settings.groups.apps": {
+      "source": "646230fb3965c237",
+      "output": "dbb21fc851d303d9"
     },
     "shell.paletteCommands.settings.groups.attachments": {
       "source": "8661cb863c7a18ac",
@@ -70008,6 +70392,90 @@
       "source": "86c52bddf71a2d14",
       "output": "98bdc9c1b96448d2"
     },
+    "account.appDevices.approvals.cancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "46ad3916f6a09798"
+    },
+    "account.appDevices.approvals.confirm": {
+      "source": "a64f4d09eac150cd",
+      "output": "77bf4e88dbc88e6a"
+    },
+    "account.appDevices.approvals.confirmRenew": {
+      "source": "42a5d37f38f7442f",
+      "output": "a1165de85a8fefa9"
+    },
+    "account.appDevices.approvals.enableDescription": {
+      "source": "ca4fb5b9fc5ae1e2",
+      "output": "312669c2c2516d67"
+    },
+    "account.appDevices.approvals.enableTitle": {
+      "source": "39bde0b3c92c1852",
+      "output": "3218d1eb3fed04ad"
+    },
+    "account.appDevices.approvals.keyMissing": {
+      "source": "a8e119af8e7bc37b",
+      "output": "f10e7f9fdaecd2da"
+    },
+    "account.appDevices.approvals.keyRegistered": {
+      "source": "ddd12a61329d0b18",
+      "output": "f1918b67caa06c06"
+    },
+    "account.appDevices.approvals.lastDecision": {
+      "source": "81568e27dbec976d",
+      "output": "e46623ccaebef04e"
+    },
+    "account.appDevices.approvals.levelSoftware": {
+      "source": "a7b467689b38f884",
+      "output": "478579f1fb432043"
+    },
+    "account.appDevices.approvals.levelStrongbox": {
+      "source": "7a86ae75dd3a4674",
+      "output": "636fa56a1e382fea"
+    },
+    "account.appDevices.approvals.levelTee": {
+      "source": "043ef6498a32c44c",
+      "output": "f1170ec4d97ac1fb"
+    },
+    "account.appDevices.approvals.neverDecided": {
+      "source": "210c92b4112d10bf",
+      "output": "c58c1cf076401f57"
+    },
+    "account.appDevices.approvals.passwordHint": {
+      "source": "d656ea6cc5a26c9c",
+      "output": "6c80be7ba4e15b17"
+    },
+    "account.appDevices.approvals.passwordLabel": {
+      "source": "dedbd30cd53bc146",
+      "output": "c21b1695d8b20989"
+    },
+    "account.appDevices.approvals.renewDescription": {
+      "source": "8feab4da6d1e739f",
+      "output": "fef47808e4138f79"
+    },
+    "account.appDevices.approvals.renewKey": {
+      "source": "8f743c2c45901baf",
+      "output": "3099fc3de5f261fd"
+    },
+    "account.appDevices.approvals.renewTitle": {
+      "source": "5b1b4ec2dba805dc",
+      "output": "fd001461b8628a9e"
+    },
+    "account.appDevices.approvals.switchHint": {
+      "source": "bd3fd9ff925da451",
+      "output": "76deb2c90f2f144a"
+    },
+    "account.appDevices.approvals.switchLabel": {
+      "source": "218b0254bb4cfe27",
+      "output": "edc68d257d84d074"
+    },
+    "account.appDevices.approvals.windowClosed": {
+      "source": "9f23e2a3deb7591e",
+      "output": "83771c01edd15892"
+    },
+    "account.appDevices.approvals.windowOpen": {
+      "source": "0a480c9a870ff507",
+      "output": "200eed0b8dde4c38"
+    },
     "account.appDevices.cancel": {
       "source": "f7ff1178af202f6f",
       "output": "46ad3916f6a09798"
@@ -70019,6 +70487,10 @@
     "account.appDevices.columnActions": {
       "source": "5656f92db78df688",
       "output": "ff8059dc6752afdd"
+    },
+    "account.appDevices.columnApprovals": {
+      "source": "e3365406964cf54e",
+      "output": "961e50d2eb301d0d"
     },
     "account.appDevices.columnDevice": {
       "source": "b32db78620d9fa3b",
@@ -84444,9 +84916,69 @@
       "source": "10c68dab72061522",
       "output": "f1c73244e4d0da0c"
     },
+    "errors.codes.app_approvals_browser_only": {
+      "source": "37065d1905f78ab7",
+      "output": "3a4c11f361ce7381"
+    },
+    "errors.codes.app_approvals_off": {
+      "source": "088e436eb835e079",
+      "output": "7b9a370f9e311afd"
+    },
+    "errors.codes.app_approvals_password_invalid": {
+      "source": "d281a07def751a92",
+      "output": "3c8f68aa071e3f74"
+    },
+    "errors.codes.app_approvals_reauth_required": {
+      "source": "3effddc09b00b6d2",
+      "output": "06c2e48bfa45c683"
+    },
+    "errors.codes.app_attestation_fingerprint_missing": {
+      "source": "3833e531f24564fd",
+      "output": "7ef56314eb535ffe"
+    },
+    "errors.codes.app_attestation_invalid": {
+      "source": "337445cbdd8d3018",
+      "output": "14b71f382c9c2efd"
+    },
+    "errors.codes.app_attestation_revocation_list_unavailable": {
+      "source": "78325314e8c03e7b",
+      "output": "becd2325126610b1"
+    },
     "errors.codes.app_authorization_browser_only": {
       "source": "e58744612effd16d",
       "output": "38435b48d3a72445"
+    },
+    "errors.codes.app_decision_challenge_expired": {
+      "source": "787c6152c17886f0",
+      "output": "f1f1b70c4400de98"
+    },
+    "errors.codes.app_decision_challenge_invalid": {
+      "source": "aed094e766eb87fa",
+      "output": "6cebdd768d8547b7"
+    },
+    "errors.codes.app_decision_no_key": {
+      "source": "94ae3a57b1dc710f",
+      "output": "f07e46b304d75561"
+    },
+    "errors.codes.app_decision_revision_changed": {
+      "source": "99f3635b350c7aa9",
+      "output": "4f476975ddee11f9"
+    },
+    "errors.codes.app_decision_signature_invalid": {
+      "source": "4b5ac486224a2761",
+      "output": "6b26e107ad0b589b"
+    },
+    "errors.codes.app_device_only": {
+      "source": "a19c1fb1e78980c3",
+      "output": "5ec0d91ef07a1fa9"
+    },
+    "errors.codes.app_device_revoked": {
+      "source": "c3348d5e54d53094",
+      "output": "413a4b8e350264bd"
+    },
+    "errors.codes.app_key_enrollment_closed": {
+      "source": "a8a09c92988d3686",
+      "output": "87340bf758605b0a"
     },
     "errors.codes.attachment_access_denied": {
       "source": "a6567b84d0564254",
@@ -84907,6 +85439,10 @@
     "errors.codes.setting_admin_only": {
       "source": "dafad3a2ce683fe3",
       "output": "fcc1fa23739a2abf"
+    },
+    "errors.codes.setting_browser_only": {
+      "source": "8285c917b3b26bbc",
+      "output": "b5ad6ca90803e87b"
     },
     "errors.codes.setting_not_overridable": {
       "source": "a86549b4f4b9919b",
@@ -86769,8 +87305,8 @@
       "output": "69e171152555dbc3"
     },
     "features.app-anmeldung.details.p2": {
-      "source": "312db5ce5689873a",
-      "output": "1860152572c5914a"
+      "source": "c89d81aefc359eb3",
+      "output": "dfebd5ec8d8ad046"
     },
     "features.app-anmeldung.details.p3": {
       "source": "f1d54e864434c651",
@@ -86787,6 +87323,30 @@
     "features.app-anmeldung.where": {
       "source": "33d11f39ed2368d9",
       "output": "102ba11b26fa69a6"
+    },
+    "features.app-freigaben.details.p1": {
+      "source": "8b2d2d7c09bef5e1",
+      "output": "5ab78ea4b7278e15"
+    },
+    "features.app-freigaben.details.p2": {
+      "source": "d50dc7b0ed5b0972",
+      "output": "880f97986792fa26"
+    },
+    "features.app-freigaben.details.p3": {
+      "source": "bfd24aa5b1294dea",
+      "output": "51a45b0e544e86d6"
+    },
+    "features.app-freigaben.summary": {
+      "source": "557de480b2c3b40d",
+      "output": "0f31d2468d1b8aec"
+    },
+    "features.app-freigaben.title": {
+      "source": "c3d3d810c659c99b",
+      "output": "dc7181632c97a38f"
+    },
+    "features.app-freigaben.where": {
+      "source": "160fc8ec9a8c9085",
+      "output": "ae6749d5402b2399"
     },
     "features.arbeitsbereiche-sortieren.details.p1": {
       "source": "00c0786fbf695767",
@@ -96528,6 +97088,10 @@
       "source": "fd184691f9867a82",
       "output": "a75d067fa44bca81"
     },
+    "settings.groups.apps": {
+      "source": "89dd748442c19485",
+      "output": "89dd748442c19485"
+    },
     "settings.groups.attachments": {
       "source": "8f43449876a41604",
       "output": "4bd35b0f537af7c5"
@@ -97059,6 +97623,14 @@
     "settings.keys.ai.writeMode.label": {
       "source": "6e59791c23f67170",
       "output": "e9612bd834a5b1cc"
+    },
+    "settings.keys.apps.debugAttestationAllowed.help": {
+      "source": "11d007ead38df493",
+      "output": "d22cd4eb45f55b12"
+    },
+    "settings.keys.apps.debugAttestationAllowed.label": {
+      "source": "89a316be35f200a5",
+      "output": "85831dc05270e7c5"
     },
     "settings.keys.attachments.maxUploadBytes.help": {
       "source": "f6a1d0322a4875dd",
@@ -100839,6 +101411,10 @@
     "shell.paletteCommands.settings.groups.ai": {
       "source": "ec34725f79367fe9",
       "output": "1dfb7f795af3996f"
+    },
+    "shell.paletteCommands.settings.groups.apps": {
+      "source": "646230fb3965c237",
+      "output": "ddcbe6a24b5fdc17"
     },
     "shell.paletteCommands.settings.groups.attachments": {
       "source": "8661cb863c7a18ac",
@@ -104846,6 +105422,90 @@
       "source": "86c52bddf71a2d14",
       "output": "0620101c47337d0e"
     },
+    "account.appDevices.approvals.cancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "18c9d912a21072dd"
+    },
+    "account.appDevices.approvals.confirm": {
+      "source": "a64f4d09eac150cd",
+      "output": "c8cfaa196b24fbaf"
+    },
+    "account.appDevices.approvals.confirmRenew": {
+      "source": "42a5d37f38f7442f",
+      "output": "395dbc34d7330e37"
+    },
+    "account.appDevices.approvals.enableDescription": {
+      "source": "ca4fb5b9fc5ae1e2",
+      "output": "6ed4aa402769c14e"
+    },
+    "account.appDevices.approvals.enableTitle": {
+      "source": "39bde0b3c92c1852",
+      "output": "0c71cd3c54bad0a9"
+    },
+    "account.appDevices.approvals.keyMissing": {
+      "source": "a8e119af8e7bc37b",
+      "output": "6c8042d67fa88a3e"
+    },
+    "account.appDevices.approvals.keyRegistered": {
+      "source": "ddd12a61329d0b18",
+      "output": "89888785cfd90394"
+    },
+    "account.appDevices.approvals.lastDecision": {
+      "source": "81568e27dbec976d",
+      "output": "f6a8f4a3fb329201"
+    },
+    "account.appDevices.approvals.levelSoftware": {
+      "source": "a7b467689b38f884",
+      "output": "3fbef8860940da1d"
+    },
+    "account.appDevices.approvals.levelStrongbox": {
+      "source": "7a86ae75dd3a4674",
+      "output": "b0525df5decdc4e3"
+    },
+    "account.appDevices.approvals.levelTee": {
+      "source": "043ef6498a32c44c",
+      "output": "b089ac030a24de85"
+    },
+    "account.appDevices.approvals.neverDecided": {
+      "source": "210c92b4112d10bf",
+      "output": "6679ac3543184f13"
+    },
+    "account.appDevices.approvals.passwordHint": {
+      "source": "d656ea6cc5a26c9c",
+      "output": "5dad4e7b5c34be74"
+    },
+    "account.appDevices.approvals.passwordLabel": {
+      "source": "dedbd30cd53bc146",
+      "output": "b9e23a861d73d957"
+    },
+    "account.appDevices.approvals.renewDescription": {
+      "source": "8feab4da6d1e739f",
+      "output": "73a87c40c441862e"
+    },
+    "account.appDevices.approvals.renewKey": {
+      "source": "8f743c2c45901baf",
+      "output": "05e0663a304bfbef"
+    },
+    "account.appDevices.approvals.renewTitle": {
+      "source": "5b1b4ec2dba805dc",
+      "output": "9e6f7f5f0f73812a"
+    },
+    "account.appDevices.approvals.switchHint": {
+      "source": "bd3fd9ff925da451",
+      "output": "094ec687b8800578"
+    },
+    "account.appDevices.approvals.switchLabel": {
+      "source": "218b0254bb4cfe27",
+      "output": "9debd8db2573acac"
+    },
+    "account.appDevices.approvals.windowClosed": {
+      "source": "9f23e2a3deb7591e",
+      "output": "c406f7cdf597b902"
+    },
+    "account.appDevices.approvals.windowOpen": {
+      "source": "0a480c9a870ff507",
+      "output": "e3361155a6886687"
+    },
     "account.appDevices.cancel": {
       "source": "f7ff1178af202f6f",
       "output": "18c9d912a21072dd"
@@ -104857,6 +105517,10 @@
     "account.appDevices.columnActions": {
       "source": "5656f92db78df688",
       "output": "1c3e6183f58fe753"
+    },
+    "account.appDevices.columnApprovals": {
+      "source": "e3365406964cf54e",
+      "output": "a8023e2ea1e0b039"
     },
     "account.appDevices.columnDevice": {
       "source": "b32db78620d9fa3b",
@@ -119282,9 +119946,69 @@
       "source": "10c68dab72061522",
       "output": "41d498a36bb8e762"
     },
+    "errors.codes.app_approvals_browser_only": {
+      "source": "37065d1905f78ab7",
+      "output": "76331359111b507a"
+    },
+    "errors.codes.app_approvals_off": {
+      "source": "088e436eb835e079",
+      "output": "572cd4f5b6758433"
+    },
+    "errors.codes.app_approvals_password_invalid": {
+      "source": "d281a07def751a92",
+      "output": "67f6d885955cc667"
+    },
+    "errors.codes.app_approvals_reauth_required": {
+      "source": "3effddc09b00b6d2",
+      "output": "b4c5fff68cfd1d1f"
+    },
+    "errors.codes.app_attestation_fingerprint_missing": {
+      "source": "3833e531f24564fd",
+      "output": "c7608b3b096db79b"
+    },
+    "errors.codes.app_attestation_invalid": {
+      "source": "337445cbdd8d3018",
+      "output": "1d3950bd3875af8d"
+    },
+    "errors.codes.app_attestation_revocation_list_unavailable": {
+      "source": "78325314e8c03e7b",
+      "output": "b8cb07fb944c4204"
+    },
     "errors.codes.app_authorization_browser_only": {
       "source": "e58744612effd16d",
       "output": "287045f6763508ea"
+    },
+    "errors.codes.app_decision_challenge_expired": {
+      "source": "787c6152c17886f0",
+      "output": "c2d072ac63d5d4c0"
+    },
+    "errors.codes.app_decision_challenge_invalid": {
+      "source": "aed094e766eb87fa",
+      "output": "8aa39bfa19314f51"
+    },
+    "errors.codes.app_decision_no_key": {
+      "source": "94ae3a57b1dc710f",
+      "output": "966cc5bf47301145"
+    },
+    "errors.codes.app_decision_revision_changed": {
+      "source": "99f3635b350c7aa9",
+      "output": "c372f98ab76791cc"
+    },
+    "errors.codes.app_decision_signature_invalid": {
+      "source": "4b5ac486224a2761",
+      "output": "7a76e17dd8cbc98f"
+    },
+    "errors.codes.app_device_only": {
+      "source": "a19c1fb1e78980c3",
+      "output": "3677fb76df8bd7eb"
+    },
+    "errors.codes.app_device_revoked": {
+      "source": "c3348d5e54d53094",
+      "output": "47c036d49416d628"
+    },
+    "errors.codes.app_key_enrollment_closed": {
+      "source": "a8a09c92988d3686",
+      "output": "f6866808632ddeb1"
     },
     "errors.codes.attachment_access_denied": {
       "source": "a6567b84d0564254",
@@ -119745,6 +120469,10 @@
     "errors.codes.setting_admin_only": {
       "source": "dafad3a2ce683fe3",
       "output": "43b49fda24808339"
+    },
+    "errors.codes.setting_browser_only": {
+      "source": "8285c917b3b26bbc",
+      "output": "595f4d7089752789"
     },
     "errors.codes.setting_not_overridable": {
       "source": "a86549b4f4b9919b",
@@ -121607,8 +122335,8 @@
       "output": "fdcce2bc09349d32"
     },
     "features.app-anmeldung.details.p2": {
-      "source": "312db5ce5689873a",
-      "output": "977b8950af713b36"
+      "source": "c89d81aefc359eb3",
+      "output": "811a234a2d901bdc"
     },
     "features.app-anmeldung.details.p3": {
       "source": "f1d54e864434c651",
@@ -121625,6 +122353,30 @@
     "features.app-anmeldung.where": {
       "source": "33d11f39ed2368d9",
       "output": "4284c72a7488f311"
+    },
+    "features.app-freigaben.details.p1": {
+      "source": "8b2d2d7c09bef5e1",
+      "output": "c77e0603adb4bdd1"
+    },
+    "features.app-freigaben.details.p2": {
+      "source": "d50dc7b0ed5b0972",
+      "output": "e6edcd10e1cf6e09"
+    },
+    "features.app-freigaben.details.p3": {
+      "source": "bfd24aa5b1294dea",
+      "output": "5dbe54e21780f98c"
+    },
+    "features.app-freigaben.summary": {
+      "source": "557de480b2c3b40d",
+      "output": "d970a001c5a95c1c"
+    },
+    "features.app-freigaben.title": {
+      "source": "c3d3d810c659c99b",
+      "output": "175e98633975dba9"
+    },
+    "features.app-freigaben.where": {
+      "source": "160fc8ec9a8c9085",
+      "output": "c658ffea179a4b6e"
     },
     "features.arbeitsbereiche-sortieren.details.p1": {
       "source": "00c0786fbf695767",
@@ -131366,6 +132118,10 @@
       "source": "fd184691f9867a82",
       "output": "a75d067fa44bca81"
     },
+    "settings.groups.apps": {
+      "source": "89dd748442c19485",
+      "output": "0d04bfeb7d64b71c"
+    },
     "settings.groups.attachments": {
       "source": "8f43449876a41604",
       "output": "92a776eacf2a343c"
@@ -131897,6 +132653,14 @@
     "settings.keys.ai.writeMode.label": {
       "source": "6e59791c23f67170",
       "output": "ab8700043114d002"
+    },
+    "settings.keys.apps.debugAttestationAllowed.help": {
+      "source": "11d007ead38df493",
+      "output": "c74c1ba4e4f1bb12"
+    },
+    "settings.keys.apps.debugAttestationAllowed.label": {
+      "source": "89a316be35f200a5",
+      "output": "0413b1f8be562469"
     },
     "settings.keys.attachments.maxUploadBytes.help": {
       "source": "f6a1d0322a4875dd",
@@ -135677,6 +136441,10 @@
     "shell.paletteCommands.settings.groups.ai": {
       "source": "ec34725f79367fe9",
       "output": "1f9e48d9cd43b933"
+    },
+    "shell.paletteCommands.settings.groups.apps": {
+      "source": "646230fb3965c237",
+      "output": "d543de2c6145beda"
     },
     "shell.paletteCommands.settings.groups.attachments": {
       "source": "8661cb863c7a18ac",
@@ -139684,6 +140452,90 @@
       "source": "86c52bddf71a2d14",
       "output": "6e8ac2a8ef23c890"
     },
+    "account.appDevices.approvals.cancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "c6a8d25fe37a7cc5"
+    },
+    "account.appDevices.approvals.confirm": {
+      "source": "a64f4d09eac150cd",
+      "output": "5ee6b113d417c3a0"
+    },
+    "account.appDevices.approvals.confirmRenew": {
+      "source": "42a5d37f38f7442f",
+      "output": "122b8b218a8014b4"
+    },
+    "account.appDevices.approvals.enableDescription": {
+      "source": "ca4fb5b9fc5ae1e2",
+      "output": "f8c7771e57b35781"
+    },
+    "account.appDevices.approvals.enableTitle": {
+      "source": "39bde0b3c92c1852",
+      "output": "c62c126695700ae5"
+    },
+    "account.appDevices.approvals.keyMissing": {
+      "source": "a8e119af8e7bc37b",
+      "output": "64e947ea11a5e865"
+    },
+    "account.appDevices.approvals.keyRegistered": {
+      "source": "ddd12a61329d0b18",
+      "output": "a14935d65d123325"
+    },
+    "account.appDevices.approvals.lastDecision": {
+      "source": "81568e27dbec976d",
+      "output": "8bcc788e72d27c89"
+    },
+    "account.appDevices.approvals.levelSoftware": {
+      "source": "a7b467689b38f884",
+      "output": "afac1d862901fa23"
+    },
+    "account.appDevices.approvals.levelStrongbox": {
+      "source": "7a86ae75dd3a4674",
+      "output": "4df05d36c84f3921"
+    },
+    "account.appDevices.approvals.levelTee": {
+      "source": "043ef6498a32c44c",
+      "output": "f19049533a901442"
+    },
+    "account.appDevices.approvals.neverDecided": {
+      "source": "210c92b4112d10bf",
+      "output": "90c764b0e0a7b0cf"
+    },
+    "account.appDevices.approvals.passwordHint": {
+      "source": "d656ea6cc5a26c9c",
+      "output": "27d304c87922ae69"
+    },
+    "account.appDevices.approvals.passwordLabel": {
+      "source": "dedbd30cd53bc146",
+      "output": "58cf870b261a1976"
+    },
+    "account.appDevices.approvals.renewDescription": {
+      "source": "8feab4da6d1e739f",
+      "output": "3c04b366e1def101"
+    },
+    "account.appDevices.approvals.renewKey": {
+      "source": "8f743c2c45901baf",
+      "output": "358eece8ed064b34"
+    },
+    "account.appDevices.approvals.renewTitle": {
+      "source": "5b1b4ec2dba805dc",
+      "output": "4db0f7a61aa6ffd7"
+    },
+    "account.appDevices.approvals.switchHint": {
+      "source": "bd3fd9ff925da451",
+      "output": "1c349505d8993823"
+    },
+    "account.appDevices.approvals.switchLabel": {
+      "source": "218b0254bb4cfe27",
+      "output": "998b3ecb629d5b54"
+    },
+    "account.appDevices.approvals.windowClosed": {
+      "source": "9f23e2a3deb7591e",
+      "output": "ef4c6a8f567fbc13"
+    },
+    "account.appDevices.approvals.windowOpen": {
+      "source": "0a480c9a870ff507",
+      "output": "1f69ecda06ed79a3"
+    },
     "account.appDevices.cancel": {
       "source": "f7ff1178af202f6f",
       "output": "c6a8d25fe37a7cc5"
@@ -139695,6 +140547,10 @@
     "account.appDevices.columnActions": {
       "source": "5656f92db78df688",
       "output": "de4bc8356417db0e"
+    },
+    "account.appDevices.columnApprovals": {
+      "source": "e3365406964cf54e",
+      "output": "edecdbea2206fb01"
     },
     "account.appDevices.columnDevice": {
       "source": "b32db78620d9fa3b",
@@ -154120,9 +154976,69 @@
       "source": "10c68dab72061522",
       "output": "caa599194a6a7b80"
     },
+    "errors.codes.app_approvals_browser_only": {
+      "source": "37065d1905f78ab7",
+      "output": "64404d35c14d7659"
+    },
+    "errors.codes.app_approvals_off": {
+      "source": "088e436eb835e079",
+      "output": "0cc8b232b7988868"
+    },
+    "errors.codes.app_approvals_password_invalid": {
+      "source": "d281a07def751a92",
+      "output": "7a826a49cb44a217"
+    },
+    "errors.codes.app_approvals_reauth_required": {
+      "source": "3effddc09b00b6d2",
+      "output": "89f1f975774fdca5"
+    },
+    "errors.codes.app_attestation_fingerprint_missing": {
+      "source": "3833e531f24564fd",
+      "output": "9305e9af32468487"
+    },
+    "errors.codes.app_attestation_invalid": {
+      "source": "337445cbdd8d3018",
+      "output": "2d33f05e4d435bf6"
+    },
+    "errors.codes.app_attestation_revocation_list_unavailable": {
+      "source": "78325314e8c03e7b",
+      "output": "4cd27d56fbdc8b3f"
+    },
     "errors.codes.app_authorization_browser_only": {
       "source": "e58744612effd16d",
       "output": "e3f056d77a6686b0"
+    },
+    "errors.codes.app_decision_challenge_expired": {
+      "source": "787c6152c17886f0",
+      "output": "af24df0a24142478"
+    },
+    "errors.codes.app_decision_challenge_invalid": {
+      "source": "aed094e766eb87fa",
+      "output": "1e6f79b86b6a952a"
+    },
+    "errors.codes.app_decision_no_key": {
+      "source": "94ae3a57b1dc710f",
+      "output": "94a0258dbfbb7665"
+    },
+    "errors.codes.app_decision_revision_changed": {
+      "source": "99f3635b350c7aa9",
+      "output": "f75f0ca2c0a07b2a"
+    },
+    "errors.codes.app_decision_signature_invalid": {
+      "source": "4b5ac486224a2761",
+      "output": "0fbe92be1ed630c9"
+    },
+    "errors.codes.app_device_only": {
+      "source": "a19c1fb1e78980c3",
+      "output": "119cb5c680eb8e8c"
+    },
+    "errors.codes.app_device_revoked": {
+      "source": "c3348d5e54d53094",
+      "output": "7aea1a82658a7da2"
+    },
+    "errors.codes.app_key_enrollment_closed": {
+      "source": "a8a09c92988d3686",
+      "output": "07ca1b3d3c40a539"
     },
     "errors.codes.attachment_access_denied": {
       "source": "a6567b84d0564254",
@@ -154583,6 +155499,10 @@
     "errors.codes.setting_admin_only": {
       "source": "dafad3a2ce683fe3",
       "output": "1a00cc310f943633"
+    },
+    "errors.codes.setting_browser_only": {
+      "source": "8285c917b3b26bbc",
+      "output": "136092318ec8513c"
     },
     "errors.codes.setting_not_overridable": {
       "source": "a86549b4f4b9919b",
@@ -156445,8 +157365,8 @@
       "output": "65313fb27451bdc8"
     },
     "features.app-anmeldung.details.p2": {
-      "source": "312db5ce5689873a",
-      "output": "8e0b1a9f00a3ae8d"
+      "source": "c89d81aefc359eb3",
+      "output": "060f86c9629c6f2d"
     },
     "features.app-anmeldung.details.p3": {
       "source": "f1d54e864434c651",
@@ -156463,6 +157383,30 @@
     "features.app-anmeldung.where": {
       "source": "33d11f39ed2368d9",
       "output": "0c9650a40de6b0e4"
+    },
+    "features.app-freigaben.details.p1": {
+      "source": "8b2d2d7c09bef5e1",
+      "output": "e10731d0fcde6d96"
+    },
+    "features.app-freigaben.details.p2": {
+      "source": "d50dc7b0ed5b0972",
+      "output": "99f501d1327fff11"
+    },
+    "features.app-freigaben.details.p3": {
+      "source": "bfd24aa5b1294dea",
+      "output": "ae21302e905574af"
+    },
+    "features.app-freigaben.summary": {
+      "source": "557de480b2c3b40d",
+      "output": "68ef96985e49d763"
+    },
+    "features.app-freigaben.title": {
+      "source": "c3d3d810c659c99b",
+      "output": "d2947a77191df41e"
+    },
+    "features.app-freigaben.where": {
+      "source": "160fc8ec9a8c9085",
+      "output": "8b760dc30c8368a9"
     },
     "features.arbeitsbereiche-sortieren.details.p1": {
       "source": "00c0786fbf695767",
@@ -166204,6 +167148,10 @@
       "source": "fd184691f9867a82",
       "output": "11fb682be0a0233d"
     },
+    "settings.groups.apps": {
+      "source": "89dd748442c19485",
+      "output": "89dd748442c19485"
+    },
     "settings.groups.attachments": {
       "source": "8f43449876a41604",
       "output": "1c07751594fd4158"
@@ -166735,6 +167683,14 @@
     "settings.keys.ai.writeMode.label": {
       "source": "6e59791c23f67170",
       "output": "4798b39ad60dea8d"
+    },
+    "settings.keys.apps.debugAttestationAllowed.help": {
+      "source": "11d007ead38df493",
+      "output": "b32a747a22d0a732"
+    },
+    "settings.keys.apps.debugAttestationAllowed.label": {
+      "source": "89a316be35f200a5",
+      "output": "8f1ec1ae76b3ccb4"
     },
     "settings.keys.attachments.maxUploadBytes.help": {
       "source": "f6a1d0322a4875dd",
@@ -170515,6 +171471,10 @@
     "shell.paletteCommands.settings.groups.ai": {
       "source": "ec34725f79367fe9",
       "output": "6b2a531ea3493c08"
+    },
+    "shell.paletteCommands.settings.groups.apps": {
+      "source": "646230fb3965c237",
+      "output": "14f32ed2d60711af"
     },
     "shell.paletteCommands.settings.groups.attachments": {
       "source": "8661cb863c7a18ac",
@@ -174522,6 +175482,90 @@
       "source": "86c52bddf71a2d14",
       "output": "65dca52b55d7b625"
     },
+    "account.appDevices.approvals.cancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "49285f0029725b67"
+    },
+    "account.appDevices.approvals.confirm": {
+      "source": "a64f4d09eac150cd",
+      "output": "9635286a093bac3f"
+    },
+    "account.appDevices.approvals.confirmRenew": {
+      "source": "42a5d37f38f7442f",
+      "output": "131d5997a383e4d4"
+    },
+    "account.appDevices.approvals.enableDescription": {
+      "source": "ca4fb5b9fc5ae1e2",
+      "output": "276e4f94693686ef"
+    },
+    "account.appDevices.approvals.enableTitle": {
+      "source": "39bde0b3c92c1852",
+      "output": "bda39ffb1986b716"
+    },
+    "account.appDevices.approvals.keyMissing": {
+      "source": "a8e119af8e7bc37b",
+      "output": "ef13bdc0c109842c"
+    },
+    "account.appDevices.approvals.keyRegistered": {
+      "source": "ddd12a61329d0b18",
+      "output": "f5a6e2046e971e9c"
+    },
+    "account.appDevices.approvals.lastDecision": {
+      "source": "81568e27dbec976d",
+      "output": "fe2c23b46555992f"
+    },
+    "account.appDevices.approvals.levelSoftware": {
+      "source": "a7b467689b38f884",
+      "output": "d7c19af79563c89d"
+    },
+    "account.appDevices.approvals.levelStrongbox": {
+      "source": "7a86ae75dd3a4674",
+      "output": "cf705b0875ae254e"
+    },
+    "account.appDevices.approvals.levelTee": {
+      "source": "043ef6498a32c44c",
+      "output": "e467afac6dbfbbcf"
+    },
+    "account.appDevices.approvals.neverDecided": {
+      "source": "210c92b4112d10bf",
+      "output": "8a42caf6ddc2f263"
+    },
+    "account.appDevices.approvals.passwordHint": {
+      "source": "d656ea6cc5a26c9c",
+      "output": "2c50ba4ea7a519ae"
+    },
+    "account.appDevices.approvals.passwordLabel": {
+      "source": "dedbd30cd53bc146",
+      "output": "17fd4d4ce0289d47"
+    },
+    "account.appDevices.approvals.renewDescription": {
+      "source": "8feab4da6d1e739f",
+      "output": "cb94883b591401e8"
+    },
+    "account.appDevices.approvals.renewKey": {
+      "source": "8f743c2c45901baf",
+      "output": "aaad703fd5ca9cd6"
+    },
+    "account.appDevices.approvals.renewTitle": {
+      "source": "5b1b4ec2dba805dc",
+      "output": "223492d7762ca80c"
+    },
+    "account.appDevices.approvals.switchHint": {
+      "source": "bd3fd9ff925da451",
+      "output": "1833d41f6cf3d80c"
+    },
+    "account.appDevices.approvals.switchLabel": {
+      "source": "218b0254bb4cfe27",
+      "output": "245fecde1ba82f8e"
+    },
+    "account.appDevices.approvals.windowClosed": {
+      "source": "9f23e2a3deb7591e",
+      "output": "f8ac5ab80a6df969"
+    },
+    "account.appDevices.approvals.windowOpen": {
+      "source": "0a480c9a870ff507",
+      "output": "1767370aa5015795"
+    },
     "account.appDevices.cancel": {
       "source": "f7ff1178af202f6f",
       "output": "49285f0029725b67"
@@ -174533,6 +175577,10 @@
     "account.appDevices.columnActions": {
       "source": "5656f92db78df688",
       "output": "7ae30805570ad29e"
+    },
+    "account.appDevices.columnApprovals": {
+      "source": "e3365406964cf54e",
+      "output": "2d608814623b0276"
     },
     "account.appDevices.columnDevice": {
       "source": "b32db78620d9fa3b",
@@ -188958,9 +190006,69 @@
       "source": "10c68dab72061522",
       "output": "26deaa79e25ce77f"
     },
+    "errors.codes.app_approvals_browser_only": {
+      "source": "37065d1905f78ab7",
+      "output": "d32f5eb7552a2500"
+    },
+    "errors.codes.app_approvals_off": {
+      "source": "088e436eb835e079",
+      "output": "4a762fccb920da53"
+    },
+    "errors.codes.app_approvals_password_invalid": {
+      "source": "d281a07def751a92",
+      "output": "30eb53379c56f3aa"
+    },
+    "errors.codes.app_approvals_reauth_required": {
+      "source": "3effddc09b00b6d2",
+      "output": "3f18938c8c343c38"
+    },
+    "errors.codes.app_attestation_fingerprint_missing": {
+      "source": "3833e531f24564fd",
+      "output": "4ffbe1799efaf9d9"
+    },
+    "errors.codes.app_attestation_invalid": {
+      "source": "337445cbdd8d3018",
+      "output": "f30cc0fe06148f6b"
+    },
+    "errors.codes.app_attestation_revocation_list_unavailable": {
+      "source": "78325314e8c03e7b",
+      "output": "1bcb0dd6239e42ef"
+    },
     "errors.codes.app_authorization_browser_only": {
       "source": "e58744612effd16d",
       "output": "d6e94597140117f9"
+    },
+    "errors.codes.app_decision_challenge_expired": {
+      "source": "787c6152c17886f0",
+      "output": "aa2608468e1c8050"
+    },
+    "errors.codes.app_decision_challenge_invalid": {
+      "source": "aed094e766eb87fa",
+      "output": "be7a6d2e6d8e287b"
+    },
+    "errors.codes.app_decision_no_key": {
+      "source": "94ae3a57b1dc710f",
+      "output": "c9f5bd2b58a7e8c5"
+    },
+    "errors.codes.app_decision_revision_changed": {
+      "source": "99f3635b350c7aa9",
+      "output": "2931a90e7bb22f6f"
+    },
+    "errors.codes.app_decision_signature_invalid": {
+      "source": "4b5ac486224a2761",
+      "output": "2aa0d0d6355a33b3"
+    },
+    "errors.codes.app_device_only": {
+      "source": "a19c1fb1e78980c3",
+      "output": "1aaef7d655e0b3bd"
+    },
+    "errors.codes.app_device_revoked": {
+      "source": "c3348d5e54d53094",
+      "output": "d10058503d5f522e"
+    },
+    "errors.codes.app_key_enrollment_closed": {
+      "source": "a8a09c92988d3686",
+      "output": "de46532310a98fa8"
     },
     "errors.codes.attachment_access_denied": {
       "source": "a6567b84d0564254",
@@ -189421,6 +190529,10 @@
     "errors.codes.setting_admin_only": {
       "source": "dafad3a2ce683fe3",
       "output": "824ff2ba3225b13f"
+    },
+    "errors.codes.setting_browser_only": {
+      "source": "8285c917b3b26bbc",
+      "output": "2a86c711a7b00459"
     },
     "errors.codes.setting_not_overridable": {
       "source": "a86549b4f4b9919b",
@@ -191283,8 +192395,8 @@
       "output": "ee166fef9e8a6234"
     },
     "features.app-anmeldung.details.p2": {
-      "source": "312db5ce5689873a",
-      "output": "ebb2eef9213f6428"
+      "source": "c89d81aefc359eb3",
+      "output": "43231744b7770715"
     },
     "features.app-anmeldung.details.p3": {
       "source": "f1d54e864434c651",
@@ -191301,6 +192413,30 @@
     "features.app-anmeldung.where": {
       "source": "33d11f39ed2368d9",
       "output": "0758b16aa0758abe"
+    },
+    "features.app-freigaben.details.p1": {
+      "source": "8b2d2d7c09bef5e1",
+      "output": "6dc2f408b80ac330"
+    },
+    "features.app-freigaben.details.p2": {
+      "source": "d50dc7b0ed5b0972",
+      "output": "3357f12df6bfdd55"
+    },
+    "features.app-freigaben.details.p3": {
+      "source": "bfd24aa5b1294dea",
+      "output": "30973c5ac01922ad"
+    },
+    "features.app-freigaben.summary": {
+      "source": "557de480b2c3b40d",
+      "output": "14fd4d3225415fff"
+    },
+    "features.app-freigaben.title": {
+      "source": "c3d3d810c659c99b",
+      "output": "1ee0455bad18c28d"
+    },
+    "features.app-freigaben.where": {
+      "source": "160fc8ec9a8c9085",
+      "output": "0f6a83ef2efc5d89"
     },
     "features.arbeitsbereiche-sortieren.details.p1": {
       "source": "00c0786fbf695767",
@@ -201042,6 +202178,10 @@
       "source": "fd184691f9867a82",
       "output": "11fb682be0a0233d"
     },
+    "settings.groups.apps": {
+      "source": "89dd748442c19485",
+      "output": "f12418a7df687709"
+    },
     "settings.groups.attachments": {
       "source": "8f43449876a41604",
       "output": "2f5ef53859457090"
@@ -201573,6 +202713,14 @@
     "settings.keys.ai.writeMode.label": {
       "source": "6e59791c23f67170",
       "output": "8dd57d65289731ed"
+    },
+    "settings.keys.apps.debugAttestationAllowed.help": {
+      "source": "11d007ead38df493",
+      "output": "27feed10db1ba80b"
+    },
+    "settings.keys.apps.debugAttestationAllowed.label": {
+      "source": "89a316be35f200a5",
+      "output": "be6215bfa6512d7c"
     },
     "settings.keys.attachments.maxUploadBytes.help": {
       "source": "f6a1d0322a4875dd",
@@ -205353,6 +206501,10 @@
     "shell.paletteCommands.settings.groups.ai": {
       "source": "ec34725f79367fe9",
       "output": "ce2d9e64b6632c48"
+    },
+    "shell.paletteCommands.settings.groups.apps": {
+      "source": "646230fb3965c237",
+      "output": "e78bb9dc1825ce6f"
     },
     "shell.paletteCommands.settings.groups.attachments": {
       "source": "8661cb863c7a18ac",
@@ -209360,6 +210512,90 @@
       "source": "86c52bddf71a2d14",
       "output": "9b4da57014930db8"
     },
+    "account.appDevices.approvals.cancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "bb9dbb406dcbd524"
+    },
+    "account.appDevices.approvals.confirm": {
+      "source": "a64f4d09eac150cd",
+      "output": "631205572827d2f7"
+    },
+    "account.appDevices.approvals.confirmRenew": {
+      "source": "42a5d37f38f7442f",
+      "output": "2ecc332657be85be"
+    },
+    "account.appDevices.approvals.enableDescription": {
+      "source": "ca4fb5b9fc5ae1e2",
+      "output": "b0c7800284f7c9b1"
+    },
+    "account.appDevices.approvals.enableTitle": {
+      "source": "39bde0b3c92c1852",
+      "output": "050675b383396184"
+    },
+    "account.appDevices.approvals.keyMissing": {
+      "source": "a8e119af8e7bc37b",
+      "output": "ddb4ce28a77a5565"
+    },
+    "account.appDevices.approvals.keyRegistered": {
+      "source": "ddd12a61329d0b18",
+      "output": "bb044f235c72b3a0"
+    },
+    "account.appDevices.approvals.lastDecision": {
+      "source": "81568e27dbec976d",
+      "output": "d7508285eccce659"
+    },
+    "account.appDevices.approvals.levelSoftware": {
+      "source": "a7b467689b38f884",
+      "output": "93f40fdb062b7b33"
+    },
+    "account.appDevices.approvals.levelStrongbox": {
+      "source": "7a86ae75dd3a4674",
+      "output": "6a656368d58d1bf1"
+    },
+    "account.appDevices.approvals.levelTee": {
+      "source": "043ef6498a32c44c",
+      "output": "8f5d03b4d7430e5d"
+    },
+    "account.appDevices.approvals.neverDecided": {
+      "source": "210c92b4112d10bf",
+      "output": "67bbb0f6e3877dba"
+    },
+    "account.appDevices.approvals.passwordHint": {
+      "source": "d656ea6cc5a26c9c",
+      "output": "7a3b9df98f485074"
+    },
+    "account.appDevices.approvals.passwordLabel": {
+      "source": "dedbd30cd53bc146",
+      "output": "d0403526e4afeb8f"
+    },
+    "account.appDevices.approvals.renewDescription": {
+      "source": "8feab4da6d1e739f",
+      "output": "b3b1a2b687a4b08d"
+    },
+    "account.appDevices.approvals.renewKey": {
+      "source": "8f743c2c45901baf",
+      "output": "0ec9aff604ac15cc"
+    },
+    "account.appDevices.approvals.renewTitle": {
+      "source": "5b1b4ec2dba805dc",
+      "output": "d8dcc39d411880d4"
+    },
+    "account.appDevices.approvals.switchHint": {
+      "source": "bd3fd9ff925da451",
+      "output": "8c38c03f683f5be2"
+    },
+    "account.appDevices.approvals.switchLabel": {
+      "source": "218b0254bb4cfe27",
+      "output": "97e347c9c432efed"
+    },
+    "account.appDevices.approvals.windowClosed": {
+      "source": "9f23e2a3deb7591e",
+      "output": "cf295a6022f6c347"
+    },
+    "account.appDevices.approvals.windowOpen": {
+      "source": "0a480c9a870ff507",
+      "output": "4578142800f4ce43"
+    },
     "account.appDevices.cancel": {
       "source": "f7ff1178af202f6f",
       "output": "bb9dbb406dcbd524"
@@ -209371,6 +210607,10 @@
     "account.appDevices.columnActions": {
       "source": "5656f92db78df688",
       "output": "7d3e4d6dc900b59b"
+    },
+    "account.appDevices.columnApprovals": {
+      "source": "e3365406964cf54e",
+      "output": "981fb71e76c5674e"
     },
     "account.appDevices.columnDevice": {
       "source": "b32db78620d9fa3b",
@@ -223796,9 +225036,69 @@
       "source": "10c68dab72061522",
       "output": "45cafe523e64ebb2"
     },
+    "errors.codes.app_approvals_browser_only": {
+      "source": "37065d1905f78ab7",
+      "output": "bf74eed1f36cc478"
+    },
+    "errors.codes.app_approvals_off": {
+      "source": "088e436eb835e079",
+      "output": "3ff81af350e34538"
+    },
+    "errors.codes.app_approvals_password_invalid": {
+      "source": "d281a07def751a92",
+      "output": "1e81e167f7f28bf2"
+    },
+    "errors.codes.app_approvals_reauth_required": {
+      "source": "3effddc09b00b6d2",
+      "output": "7ed7dccd87426dea"
+    },
+    "errors.codes.app_attestation_fingerprint_missing": {
+      "source": "3833e531f24564fd",
+      "output": "fd168a945ece32d9"
+    },
+    "errors.codes.app_attestation_invalid": {
+      "source": "337445cbdd8d3018",
+      "output": "c6f5d17e4f7c3f18"
+    },
+    "errors.codes.app_attestation_revocation_list_unavailable": {
+      "source": "78325314e8c03e7b",
+      "output": "b47201dedeba9126"
+    },
     "errors.codes.app_authorization_browser_only": {
       "source": "e58744612effd16d",
       "output": "0aeae8568bb6e67d"
+    },
+    "errors.codes.app_decision_challenge_expired": {
+      "source": "787c6152c17886f0",
+      "output": "7cdd651212d93600"
+    },
+    "errors.codes.app_decision_challenge_invalid": {
+      "source": "aed094e766eb87fa",
+      "output": "73e16d23233c53f8"
+    },
+    "errors.codes.app_decision_no_key": {
+      "source": "94ae3a57b1dc710f",
+      "output": "367d8124e87ecf23"
+    },
+    "errors.codes.app_decision_revision_changed": {
+      "source": "99f3635b350c7aa9",
+      "output": "37cbaed1cb623b81"
+    },
+    "errors.codes.app_decision_signature_invalid": {
+      "source": "4b5ac486224a2761",
+      "output": "f00932c79d55fd30"
+    },
+    "errors.codes.app_device_only": {
+      "source": "a19c1fb1e78980c3",
+      "output": "952573298b7ee76b"
+    },
+    "errors.codes.app_device_revoked": {
+      "source": "c3348d5e54d53094",
+      "output": "5fe88dbb08c397be"
+    },
+    "errors.codes.app_key_enrollment_closed": {
+      "source": "a8a09c92988d3686",
+      "output": "9f900750b71175b1"
     },
     "errors.codes.attachment_access_denied": {
       "source": "a6567b84d0564254",
@@ -224259,6 +225559,10 @@
     "errors.codes.setting_admin_only": {
       "source": "dafad3a2ce683fe3",
       "output": "62acabf06826e0a6"
+    },
+    "errors.codes.setting_browser_only": {
+      "source": "8285c917b3b26bbc",
+      "output": "790fe7f68305b56d"
     },
     "errors.codes.setting_not_overridable": {
       "source": "a86549b4f4b9919b",
@@ -226121,8 +227425,8 @@
       "output": "802cd35fcc5ac1fa"
     },
     "features.app-anmeldung.details.p2": {
-      "source": "312db5ce5689873a",
-      "output": "ef90a2c2245e698d"
+      "source": "c89d81aefc359eb3",
+      "output": "7ab6a1904ac44f51"
     },
     "features.app-anmeldung.details.p3": {
       "source": "f1d54e864434c651",
@@ -226139,6 +227443,30 @@
     "features.app-anmeldung.where": {
       "source": "33d11f39ed2368d9",
       "output": "7e3e58751d101154"
+    },
+    "features.app-freigaben.details.p1": {
+      "source": "8b2d2d7c09bef5e1",
+      "output": "a8ccef987734ea9f"
+    },
+    "features.app-freigaben.details.p2": {
+      "source": "d50dc7b0ed5b0972",
+      "output": "be1988fb9aa9ce2f"
+    },
+    "features.app-freigaben.details.p3": {
+      "source": "bfd24aa5b1294dea",
+      "output": "e3165c3ebf45f9b3"
+    },
+    "features.app-freigaben.summary": {
+      "source": "557de480b2c3b40d",
+      "output": "2e69ca0cab750850"
+    },
+    "features.app-freigaben.title": {
+      "source": "c3d3d810c659c99b",
+      "output": "16ad7ca2aaeaf158"
+    },
+    "features.app-freigaben.where": {
+      "source": "160fc8ec9a8c9085",
+      "output": "ec14f90fdd74102e"
     },
     "features.arbeitsbereiche-sortieren.details.p1": {
       "source": "00c0786fbf695767",
@@ -235880,6 +237208,10 @@
       "source": "fd184691f9867a82",
       "output": "a75d067fa44bca81"
     },
+    "settings.groups.apps": {
+      "source": "89dd748442c19485",
+      "output": "89dd748442c19485"
+    },
     "settings.groups.attachments": {
       "source": "8f43449876a41604",
       "output": "c8a5098d6b466ece"
@@ -236411,6 +237743,14 @@
     "settings.keys.ai.writeMode.label": {
       "source": "6e59791c23f67170",
       "output": "5511713aecd2c26b"
+    },
+    "settings.keys.apps.debugAttestationAllowed.help": {
+      "source": "11d007ead38df493",
+      "output": "4ead4f306db8f116"
+    },
+    "settings.keys.apps.debugAttestationAllowed.label": {
+      "source": "89a316be35f200a5",
+      "output": "ccb6db06e69e7852"
     },
     "settings.keys.attachments.maxUploadBytes.help": {
       "source": "f6a1d0322a4875dd",
@@ -240191,6 +241531,10 @@
     "shell.paletteCommands.settings.groups.ai": {
       "source": "ec34725f79367fe9",
       "output": "90099ea7ae543dc8"
+    },
+    "shell.paletteCommands.settings.groups.apps": {
+      "source": "646230fb3965c237",
+      "output": "77d75bbaa6c02a14"
     },
     "shell.paletteCommands.settings.groups.attachments": {
       "source": "8661cb863c7a18ac",

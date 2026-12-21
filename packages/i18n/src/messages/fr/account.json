@@ -37,7 +37,31 @@
     "signOut": "Déconnecter",
     "signOutTitle": "Déconnecter l’appareil ?",
     "signOutDescription": "« {name} » ne pourra immédiatement plus rien faire sur ton compte. Pour réutiliser l’application dessus, il te suffira de t’y reconnecter.",
-    "cancel": "Annuler"
+    "cancel": "Annuler",
+    "columnApprovals": "Approbations",
+    "approvals": {
+      "switchLabel": "Approbations dans l’application",
+      "switchHint": "Trancher les approbations, suggestions et questions sur cet appareil. Tu y confirmes chaque décision avec ton empreinte digitale ou le code PIN de l’appareil.",
+      "keyMissing": "Aucune clé enregistrée",
+      "keyRegistered": "Clé enregistrée ({level})",
+      "levelTee": "environnement sécurisé du téléphone",
+      "levelStrongbox": "puce de sécurité dédiée",
+      "levelSoftware": "sans matériel, uniquement pour le développement",
+      "windowOpen": "Ouvre maintenant l’application sur cet appareil. Elle peut enregistrer sa clé jusqu’à {time}.",
+      "windowClosed": "Le délai pour enregistrer la clé a expiré. Désactive puis réactive les approbations pour réessayer.",
+      "lastDecision": "Dernière décision : {time}",
+      "neverDecided": "Aucune décision pour l’instant",
+      "renewKey": "Enregistrer à nouveau la clé",
+      "enableTitle": "Activer les approbations dans l’application ?",
+      "enableDescription": "« {name} » pourra ensuite répondre aux approbations, accepter ou refuser des suggestions et répondre aux questions. Tu confirmes chaque décision sur le téléphone avec ton empreinte digitale ou le code PIN de l’appareil. Après l’activation, tu as dix minutes pour ouvrir l’application afin qu’elle enregistre sa clé.",
+      "renewTitle": "Enregistrer à nouveau la clé ?",
+      "renewDescription": "« {name} » dispose de dix minutes pour enregistrer une nouvelle clé. L’ancienne reste valable jusqu’à l’arrivée de la nouvelle.",
+      "passwordLabel": "Ton mot de passe",
+      "passwordHint": "Pour confirmer qu’il s’agit bien de toi.",
+      "confirm": "Activer",
+      "confirmRenew": "Ouvrir le délai",
+      "cancel": "Annuler"
+    }
   },
   "tokens": {
     "title": "Jetons",

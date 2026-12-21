@@ -150,3 +150,13 @@ never succeed, and a tool that cannot is a promise the catalogue does not
 make. Both routes are in `EXEMPT` of `check-mcp-catalog.mjs` with this
 reason. An agent proposes, hands in, reads and withdraws as before, and
 tells the person where to decide.
+
+## Addendum (2026-12-21, issue #438): or signed in the person's app
+
+`ChangesetsService` also takes the path `app_signature` (ADR-140): the
+person's app, after an unlock, signing a challenge bound to the changeset,
+the decision, the chosen changes, the set's content hash and every page the
+changes write at its revision when the challenge was issued. A page that
+moved since then refuses the decision before anything is applied, and the
+apply itself still writes each change at its own expected revision. The app
+token alone is refused the apply and reject routes as every bearer is.

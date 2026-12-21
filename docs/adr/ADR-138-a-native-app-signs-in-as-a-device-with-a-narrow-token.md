@@ -175,3 +175,13 @@ real app in everyday use.
    `APP_URL` and compared whole, the app's verified intent filter, and the
    custom scheme kept for the debug build. Until then the consequence above
    about a claimed scheme holds unchanged.
+
+## Addendum (issue #438): decisions in the app take a signature
+
+Decision 4 said an approval stays the person's at the browser. Since
+ADR-140 the person may also decide in the app, per device and only after
+switching it on in the browser: each decision needs the signature of the
+device's attested hardware key over a one-time challenge. The app token
+alone still passes no approval and decides no proposal; `APP_TOKEN_WRITES`
+gained the four routes of the app's own device, each answering only that
+device, and a revocation deletes the device's key with its tokens.

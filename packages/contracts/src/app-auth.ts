@@ -1,5 +1,7 @@
 import { z } from 'zod';
 
+import { attentionItemSchema, resolveAttentionSchema } from './attention';
+import { changesetDecisionResponseSchema, decideChangesetRequestSchema } from './changesets';
 import { idSchema, isoDateTimeSchema } from './primitives';
 
 /**
@@ -53,6 +55,40 @@ export type AppAuthorizeRequest = z.infer<typeof appAuthorizeRequestSchema>;
 export const appAuthorizeResponseSchema = z.object({ redirectTo: z.string() });
 export type AppAuthorizeResponse = z.infer<typeof appAuthorizeResponseSchema>;
 
+/**
+ * Where a device's key for signed decisions stands (issue #438, ADR-140).
+ * The Keystore's word on it, as the attestation proved it.
+ */
+export const appDeviceKeySecurityLevelSchema = z.enum(['tee', 'strongbox', 'software']);
+export type AppDeviceKeySecurityLevel = z.infer<typeof appDeviceKeySecurityLevelSchema>;
+
+export const appDeviceKeySchema = z.object({
+  securityLevel: appDeviceKeySecurityLevelSchema,
+  /** The app the key belongs to: the release build, or the debug build under the development switch. */
+  packageName: z.string(),
+  registeredAt: isoDateTimeSchema,
+  /** Recorded from the attestation, never required (a person's own system is allowed). */
+  deviceLocked: z.boolean().nullable(),
+  verifiedBootState: z.enum(['verified', 'self_signed', 'unverified', 'failed']).nullable(),
+});
+export type AppDeviceKey = z.infer<typeof appDeviceKeySchema>;
+
+/**
+ * Deciding approvals in the app, per device (issue #438, ADR-140): off until
+ * the person switches it on in the browser. Switching on opens a short
+ * window in which the app hands in its key; without a key nothing is
+ * decided.
+ */
+export const appDeviceApprovalsSchema = z.object({
+  enabled: z.boolean(),
+  /** Until when the app may hand in its key; null when no window is open. */
+  enrollmentOpenUntil: isoDateTimeSchema.nullable(),
+  key: appDeviceKeySchema.nullable(),
+  /** The last decision the app signed on this device; null before the first. */
+  lastDecisionAt: isoDateTimeSchema.nullable(),
+});
+export type AppDeviceApprovals = z.infer<typeof appDeviceApprovalsSchema>;
+
 /** One signed-in app, as the person sees it in their settings. */
 export const appDeviceSchema = z.object({
   id: idSchema,
@@ -65,6 +101,7 @@ export const appDeviceSchema = z.object({
   createdAt: isoDateTimeSchema,
   /** Last request or refresh, to the minute; null before the first one. */
   lastUsedAt: isoDateTimeSchema.nullable(),
+  approvals: appDeviceApprovalsSchema,
 });
 export type AppDevice = z.infer<typeof appDeviceSchema>;
 
@@ -73,3 +110,104 @@ export type AppDeviceListResponse = z.infer<typeof appDeviceListResponseSchema>;
 
 export const revokeAppDeviceResponseSchema = z.object({ revoked: z.literal(true) });
 export type RevokeAppDeviceResponse = z.infer<typeof revokeAppDeviceResponseSchema>;
+
+/**
+ * Switching approvals in the app on or off for one device, in the browser
+ * only (issue #438, ADR-140). Switching on asks for the password (an account
+ * without one signs in again first); switching off asks for nothing.
+ */
+export const setAppDeviceApprovalsRequestSchema = z.object({
+  enabled: z.boolean(),
+  password: z.string().min(1).max(1_000).optional(),
+});
+export type SetAppDeviceApprovalsRequest = z.infer<typeof setAppDeviceApprovalsRequestSchema>;
+
+export const setAppDeviceApprovalsResponseSchema = z.object({ device: appDeviceSchema });
+export type SetAppDeviceApprovalsResponse = z.infer<typeof setAppDeviceApprovalsResponseSchema>;
+
+/** What the app reads about itself: `GET /api/app-device`. */
+export const appDeviceStateSchema = z.object({
+  deviceId: idSchema,
+  approvals: appDeviceApprovalsSchema,
+});
+export type AppDeviceState = z.infer<typeof appDeviceStateSchema>;
+
+/**
+ * The challenge the app's new key has to be generated with
+ * (`setAttestationChallenge`): 32 random bytes, base64url without padding.
+ */
+export const appKeyEnrollmentChallengeSchema = z.object({
+  challenge: z.string(),
+  expiresAt: isoDateTimeSchema,
+});
+export type AppKeyEnrollmentChallenge = z.infer<typeof appKeyEnrollmentChallengeSchema>;
+
+/**
+ * The key, handed in as the Keystore's attestation chain: every certificate
+ * DER, base64 (standard or url-safe), leaf first, root last.
+ */
+export const registerAppKeyRequestSchema = z.object({
+  certificateChain: z
+    .array(
+      z
+        .string()
+        .min(16)
+        .max(32_000)
+        .regex(/^[A-Za-z0-9+/_-]+={0,2}$/u),
+    )
+    .min(2)
+    .max(10),
+});
+export type RegisterAppKeyRequest = z.infer<typeof registerAppKeyRequestSchema>;
+
+/** What the app wants to decide, before the person confirms it. */
+export const appDecisionChallengeRequestSchema = z.discriminatedUnion('kind', [
+  z
+    .object({
+      kind: z.literal('attention'),
+      attentionItemId: idSchema,
+    })
+    .extend(resolveAttentionSchema.shape),
+  z
+    .object({
+      kind: z.literal('changeset'),
+      changesetId: idSchema,
+      decision: z.enum(['apply', 'reject']),
+    })
+    .extend(decideChangesetRequestSchema.shape),
+]);
+export type AppDecisionChallengeRequest = z.infer<typeof appDecisionChallengeRequestSchema>;
+
+/**
+ * The challenge to sign, and what it binds, so the app can show the person
+ * exactly that before the fingerprint prompt. `challenge` is the canonical
+ * text (`docs/app-sign-in.md`); the app signs its UTF-8 bytes as they are.
+ */
+export const appDecisionChallengeResponseSchema = z.object({
+  challenge: z.string(),
+  expiresAt: isoDateTimeSchema,
+  subject: z.object({ kind: z.enum(['attention', 'changeset']), id: idSchema }),
+  decision: z.enum(['answer', 'apply', 'reject']),
+  optionId: z.string().nullable(),
+  changeIds: z.array(idSchema),
+  pages: z.array(z.object({ documentId: idSchema, revision: isoDateTimeSchema.nullable() })),
+});
+export type AppDecisionChallengeResponse = z.infer<typeof appDecisionChallengeResponseSchema>;
+
+/** The signed challenge: the text as it came, and the signature, base64. */
+export const appDecisionRequestSchema = z.object({
+  challenge: z.string().min(1).max(8_000),
+  signature: z
+    .string()
+    .min(16)
+    .max(400)
+    .regex(/^[A-Za-z0-9+/_-]+={0,2}$/u),
+});
+export type AppDecisionRequest = z.infer<typeof appDecisionRequestSchema>;
+
+/** What the decision did, the answer of the route it went through. */
+export const appDecisionResponseSchema = z.discriminatedUnion('kind', [
+  z.object({ kind: z.literal('attention'), attentionItem: attentionItemSchema }),
+  z.object({ kind: z.literal('changeset') }).extend(changesetDecisionResponseSchema.shape),
+]);
+export type AppDecisionResponse = z.infer<typeof appDecisionResponseSchema>;

@@ -66,6 +66,22 @@ async function accessToken(deviceId: string, expiresAt: Date): Promise<string> {
   return row.id;
 }
 
+async function decisionChallenge(deviceId: string, expiresAt: Date): Promise<string> {
+  const row = await prisma.appDecisionChallenge.create({
+    data: {
+      challengeHash: `test-${randomUUID()}`,
+      userId,
+      deviceId,
+      subjectKind: 'attention',
+      attentionItemId: 'test-attention-item',
+      decision: 'answer',
+      pages: [],
+      expiresAt,
+    },
+  });
+  return row.id;
+}
+
 async function code(expiresAt: Date): Promise<string> {
   const row = await prisma.appAuthorizationCode.create({
     data: {
@@ -112,6 +128,9 @@ describe('prune-app-sign-ins', () => {
     const dead = await device('Schublade');
     const deadRefresh = await refreshToken(dead, ago(DAY_MS));
 
+    const spentChallenge = await decisionChallenge(live, ago(60 * 1000));
+    const openChallenge = await decisionChallenge(live, ahead(60 * 1000));
+
     const oldCode = await code(ago(2 * DAY_MS));
     const recentCode = await code(ago(HOUR_MS));
     const openCode = await code(ahead(60 * 1000));
@@ -154,11 +173,26 @@ describe('prune-app-sign-ins', () => {
       .map((row) => row.id)
       .sort();
     expect(codeIds).toEqual([recentCode, openCode].sort());
+    // A decision's challenge nobody signed in time (issue #438).
+    const challengeIds = (
+      await prisma.appDecisionChallenge.findMany({
+        where: { id: { in: [spentChallenge, openChallenge] } },
+        select: { id: true },
+      })
+    ).map((row) => row.id);
+    expect(challengeIds).toEqual([openChallenge]);
 
     // Counts only: no id, no name, no account in the log line.
     const line = logged.at(-1) ?? {};
     expect(Object.keys(line).sort()).toEqual(
-      ['accessTokens', 'codes', 'devices', 'endedDevices', 'refreshTokens'].sort(),
+      [
+        'accessTokens',
+        'codes',
+        'decisionChallenges',
+        'devices',
+        'endedDevices',
+        'refreshTokens',
+      ].sort(),
     );
     for (const value of Object.values(line)) expect(typeof value).toBe('number');
   });

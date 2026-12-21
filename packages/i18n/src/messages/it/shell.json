@@ -487,7 +487,8 @@
         "projects": "progetto latex build compila",
         "agents": "agenti sessione casella di posta",
         "attachments": "allegati file upload caricare carica dimensione limite spazio archiviazione memoria",
-        "retention": "conservazione termine termini cancellare scadenza gdpr privacy retention cestino registro sessioni"
+        "retention": "conservazione termine termini cancellare scadenza gdpr privacy retention cestino registro sessioni",
+        "apps": "apps app android telefono cellulare condivisioni debug emulatore sviluppo chiavi"
       },
       "menu": "Impostazioni",
       "menuKeywords": "impostazioni settings opzioni configurazione",

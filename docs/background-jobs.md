@@ -727,10 +727,12 @@ this sweep only finds what nobody touches again, in this order:
    it;
 4. revoked devices 90 days after their revocation
    (`REVOKED_APP_DEVICE_RETENTION_MS`); the row by then holds only when and
-   why a sign-in ended.
+   why a sign-in ended;
+5. decision challenges an app never signed within their two minutes (issue
+   #438, [ADR-140](adr/ADR-140-an-app-decides-with-a-signature-of-its-attested-key.md)).
 
 Batches of 500 per statement and at most twenty per kind and run; every
-delete repeats its condition. The log line carries five counts and nothing
+delete repeats its condition. The log line carries six counts and nothing
 else.
 
 ### `prune-upload-tickets`: ten-minute addresses do not pile up
@@ -1570,7 +1572,7 @@ so. See `docs/mail.md`.
 | failed runs behind open work             | one attention item per latest failed run within a minute (`raise-run-failure-attention`, every minute, a sweep deduplicated by the run's id; issue #139, ADR-067)                                                                                                                                                                             |
 | unfinished runs behind open work         | one `run_interrupted` working state per latest failed, timed-out or cancelled run within a minute (`checkpoint-interrupted-runs`, every minute, a sweep deduplicated by a partial unique index over the run's id; issue #142, ADR-069)                                                                                                        |
 | OAuth clients nobody used                | deleted a week after an anonymous registration that was never consented to and never given a token (`prune-oauth-clients`, hourly; issue #421)                                                                                                                                                                                                |
-| native app sign-ins                      | a device that can no longer refresh ended; expired access and refresh tokens deleted; codes a day after expiry; revoked devices after 90 days (`prune-app-sign-ins`, daily at 04:42; issue #437)                                                                                                                                              |
+| native app sign-ins                      | a device that can no longer refresh ended; expired access and refresh tokens deleted; codes a day after expiry; revoked devices after 90 days; unsigned decision challenges (`prune-app-sign-ins`, daily at 04:42; issues #437, #438)                                                                                                         |
 | personal data export archives            | 7 days after they are ready, then deleted from the storage; the row stays a receipt for 30 days, and an export unfinished 6 h after the request is closed as `worker_lost` (`prune-account-exports`, hourly; issue #150, ADR-128)                                                                                                             |
 | account deletions                        | locked at the request, deleted 7 days later within ten minutes (`run-account-deletions`); a failed attempt retried after 1 h × attempts, at most 5; the `account_deletion` row stays as a receipt without an address until `retention.deletionReceiptDays` (default 0, for ever); the register stays always (issue #150, ADR-131, ADR-132)    |
 | retention periods                        | every `retention.*` setting, default 0 (for ever), applied by `apply-retention` daily at 05:10 (issue #150 stage 3, ADR-132)                                                                                                                                                                                                                  |

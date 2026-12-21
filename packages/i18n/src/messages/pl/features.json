@@ -2219,9 +2219,19 @@
     "summary": "Aplikacja eXocortex na twoim telefonie loguje się przez przeglądarkę, a nie za pomocą hasła wpisywanego w aplikacji. Każdy telefon pojawia się potem jako urządzenie w ustawieniach i można go w każdej chwili wylogować.",
     "details": {
       "p1": "Aby się zalogować, aplikacja otwiera stronę eXocortex w przeglądarce twojego telefonu. Logujesz się tam standardowo i potwierdzasz, że aplikacja może mieć dostęp do twojego konta. Hasło podajesz wyłącznie na tej stronie, nigdy w aplikacji.",
-      "p2": "Aplikacja może od tej pory prowadzić czaty, załączać pliki do czatów i czytać twoje strony. Odpowiedź asystenta pojawia się w aplikacji słowo po słowie, tak samo jak w przeglądarce. Stron ona nie zmienia: to, co asystent z poziomu czatu w aplikacji chce zmienić na stronach, przedstawia ci jako propozycję, a ty zatwierdzasz ją w przeglądarce. Udostępnienia, ustawienia, klucze, tokeny, usuwanie konta ani eksport danych nie są dla niej dozwolone.",
+      "p2": "Aplikacja może odtąd czatować, załączać pliki do czatów i czytać twoje strony. Odpowiedź asystenta pojawia się w aplikacji słowo po słowie, tak jak w przeglądarce. Stron ona nie zmienia: to, co asystent z poziomu czatu w aplikacji chce zmienić na stronach, przedstawia ci jako propozycję, a ty zatwierdzasz ją w przeglądarce. Aplikacja nie ma dostępu do ustawień, kluczy, tokenów, usuwania konta ani eksportu danych. O zatwierdzeniach i propozycjach decyduje tylko wtedy, gdy włączysz to dla danego urządzenia w przeglądarce, a wtedy każdorazowo wymaga odcisku palca lub kodu PIN urządzenia.",
       "p3": "Każde logowanie widnieje jako urządzenie w sekcji Ustawienia, Połączenia, wraz z nazwą, datą i czasem ostatniego użycia. Jeśli wylogujesz tam urządzenie, zadziała to natychmiast."
     },
     "where": "W aplikacji oraz w sekcji Ustawienia, Połączenia."
+  },
+  "app-freigaben": {
+    "title": "Decydowanie o zatwierdzeniach w aplikacji na Androida",
+    "summary": "Odpowiadaj na zatwierdzenia, przyjmuj lub odrzucaj propozycje oraz odpowiadaj na pytania zwrotne z przebiegu bezpośrednio w aplikacji. Każdą decyzję potwierdzasz na telefonie odciskiem palca lub kodem PIN urządzenia. Domyślnie wyłączone; włączasz to dla każdego urządzenia w przeglądarce.",
+    "details": {
+      "p1": "Włączanie: Ustawienia, Połączenia, Zalogowane aplikacje, przełącznik „Zatwierdzenia w aplikacji” przy danym urządzeniu, z użyciem twojego hasła. Od tego momentu masz dziesięć minut na otwarcie aplikacji. Tworzy ona w telefonie klucz, który podpisuje operacje wyłącznie po użyciu odcisku palca lub kodu PIN urządzenia, i zapisuje jego część publiczną. eXocortex sprawdza przy tym, czy klucz znajduje się w sprzętowym module bezpieczeństwa telefonu i należy do autentycznej aplikacji eXocortex.",
+      "p2": "Dla każdej decyzji aplikacja pobiera jednorazowe potwierdzenie ważne przez dwie minuty. Wskazuje ono, o czym decydujesz, i rejestruje aktualny stan zmienianych stron. Jeśli strona zmieniła się w międzyczasie, nic nie zostanie wprowadzone. Sam token aplikacji nigdy o niczym nie decyduje; bez podpisu klucza eXocortex odrzuca żądanie.",
+      "p3": "Jeśli wyłączysz zatwierdzenia lub wylogujesz urządzenie, klucz przestaje obowiązywać. Jeśli zalogujesz ten sam telefon ponownie, będzie on nowym urządzeniem bez klucza. Lista pokazuje przy każdym urządzeniu, czy ma przypisany klucz i kiedy podjęto ostatnią decyzję. Agenci, wbudowana AI i tokeny nadal nie mogą udzielać zatwierdzeń."
+    },
+    "where": "Ustawienia, Połączenia, Zalogowane aplikacje."
   }
 }
