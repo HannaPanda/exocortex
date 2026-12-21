@@ -378,6 +378,12 @@ export class WorkspacesService {
 
     await this.prisma.$transaction(async (tx) => {
       await tx.workspaceMember.delete({ where: { id: target.id } });
+      // The boxes they pinned to this workspace's start page (issue #432)
+      // go with it: there is no start page left to show them on, and no
+      // route that could still remove them.
+      await tx.overviewPin.deleteMany({
+        where: { workspaceId: input.workspaceId, userId: input.targetUserId },
+      });
       await this.outbox.writeAudit(tx, {
         workspaceId: input.workspaceId,
         actorId: input.actorUserId,

@@ -200,23 +200,27 @@ export class OverviewPinsService {
     confined: boolean,
   ): Promise<WorkspaceOverviewLayout> {
     const { entries, width, rows } = await this.loadRow(client, workspaceId, userId);
-    const pins: OverviewPin[] = [];
-    for (const row of rows) {
+    // Side by side rather than one after another: a start page holds at
+    // most MAX_OVERVIEW_PINS boxes, and every arranging step reads them all.
+    const resolved = await Promise.all(
+      rows.map((row) => this.resolve(workspaceId, userId, targetOf(row), confined)),
+    );
+    const pins: OverviewPin[] = rows.map((row, index) => {
       const target = targetOf(row);
-      const resolved = await this.resolve(workspaceId, userId, target, confined);
-      pins.push({
+      const found = resolved[index] ?? null;
+      return {
         id: row.id,
         key: overviewPinKey(row.id),
         target,
-        available: resolved !== null,
-        title: resolved?.title ?? null,
-        detail: resolved?.detail ?? null,
-        viewType: resolved?.viewType ?? null,
-        icon: resolved?.icon ?? null,
-        iconColor: resolved?.iconColor ?? null,
+        available: found !== null,
+        title: found?.title ?? null,
+        detail: found?.detail ?? null,
+        viewType: found?.viewType ?? null,
+        icon: found?.icon ?? null,
+        iconColor: found?.iconColor ?? null,
         createdAt: row.createdAt.toISOString(),
-      });
-    }
+      };
+    });
     return { workspaceId, width, blocks: entries, pins };
   }
 

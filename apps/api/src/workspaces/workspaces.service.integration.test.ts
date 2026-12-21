@@ -232,6 +232,19 @@ describe('membership changes', () => {
     await prisma.workspaceMember.create({
       data: { workspaceId, userId: throwaway.id, role: 'MEMBER' },
     });
+    // A box on this workspace's start page (issue #432) goes with the
+    // membership: there is no start page left to show it on.
+    await prisma.overviewPin.create({
+      data: {
+        userId: throwaway.id,
+        workspaceId,
+        kind: 'SAVED_QUERY',
+        savedQueryId: 'gone-query-1',
+        targetKey: 'query:gone-query-1',
+        size: 'medium',
+        position: 0,
+      },
+    });
     revoked.length = 0;
 
     await service.removeMember({
@@ -244,6 +257,7 @@ describe('membership changes', () => {
     expect(
       await prisma.workspaceMember.findFirst({ where: { workspaceId, userId: throwaway.id } }),
     ).toBeNull();
+    expect(await prisma.overviewPin.count({ where: { userId: throwaway.id } })).toBe(0);
     expect(revoked).toEqual([
       {
         userId: throwaway.id,

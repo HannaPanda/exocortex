@@ -41,7 +41,10 @@ async function boardWithCard(page: Page, origin: string): Promise<Board> {
     data: {
       type: 'SELECT',
       name: 'Status',
-      options: [{ label: 'Offen' }, { label: 'Erledigt' }],
+      options: [
+        { label: 'Offen', color: 'gray' },
+        { label: 'Erledigt', color: 'green' },
+      ],
     },
   });
   expect(property.ok(), await property.text()).toBe(true);

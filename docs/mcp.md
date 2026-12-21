@@ -736,7 +736,8 @@ pages): a deleted view, a page in the trash, a target moved to another
 workspace and a target the caller lost all read alike, `available: false`
 with no title, so the box says "nicht mehr verfügbar" without naming what it
 was. Pinning such a target is `not_found`; removing a box asks nothing about
-its target.
+its target. A member removed from the workspace loses their boxes there in
+the same transaction, since no start page is left to show them on.
 
 The fixed boxes keep their one arrangement for every workspace in
 `User.overviewLayout` (issue #375). A pinned box stands among them by the
