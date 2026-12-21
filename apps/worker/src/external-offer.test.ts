@@ -150,7 +150,7 @@ describe('external tools on demand (issues #393 and #429, ADR-124)', () => {
       correlationId: 'corr-1',
     });
     expect(result.refused || result.isError).toBe(true);
-    expect(result.text).toContain('tools: ["tool_1"]');
+    expect(result.text).toContain('tools: ["mcp_health__tool_1"]');
   });
 
   it('starts with the tools a conversation carried, not the whole server', () => {
@@ -166,6 +166,24 @@ describe('external tools on demand (issues #393 and #429, ADR-124)', () => {
     expect(externalNames(runnerWith({ offeredDomains: ['core', 'pages', 'external'] }))).toEqual(
       [],
     );
+  });
+
+  it('opens a tool name two servers share on both, and a function name on one', async () => {
+    const other: ExternalToolBinding = {
+      ...binding(3),
+      functionName: 'mcp_lab__tool_3',
+      serverId: 'server-2',
+      serverKey: 'lab',
+      serverName: 'Labor',
+      fingerprint: 'fp-lab-3',
+    };
+    const shared = runnerWith({ externalTools: source([...LARGE, other]) });
+    await shared.run(toolbox('external', ['tool_3']));
+    expect(externalNames(shared)).toEqual(['mcp_health__tool_3', 'mcp_lab__tool_3']);
+
+    const exact = runnerWith({ externalTools: source([...LARGE, other]) });
+    await exact.run(toolbox('external', ['mcp_lab__tool_3']));
+    expect(externalNames(exact)).toEqual(['mcp_lab__tool_3']);
   });
 
   it('reads the names a toolbox call asked for', () => {

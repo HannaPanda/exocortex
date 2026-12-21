@@ -86,7 +86,9 @@ export function externalOpenedUpFront(input: {
 /**
  * The bindings `requested` names, by function name or by the server's own
  * tool name, and the names that matched none. Compared without case, because
- * a model retypes what the note listed.
+ * a model retypes what the note listed. A tool name two servers share opens
+ * both: the note lists tools by name per server, and picking one of them
+ * would leave the other unreachable by that name.
  */
 export function resolveExternalNames(
   bindings: readonly ExternalToolBinding[],
@@ -96,13 +98,13 @@ export function resolveExternalNames(
   const unknown: string[] = [];
   for (const name of requested) {
     const wanted = name.trim().toLowerCase();
-    const binding = bindings.find(
-      (candidate) =>
-        candidate.functionName.toLowerCase() === wanted ||
-        candidate.toolName.toLowerCase() === wanted,
-    );
-    if (binding === undefined) unknown.push(name);
-    else found.set(binding.functionName, binding);
+    const exact = bindings.filter((candidate) => candidate.functionName.toLowerCase() === wanted);
+    const matches =
+      exact.length > 0
+        ? exact
+        : bindings.filter((candidate) => candidate.toolName.toLowerCase() === wanted);
+    if (matches.length === 0) unknown.push(name);
+    for (const binding of matches) found.set(binding.functionName, binding);
   }
   return { found: [...found.values()], unknown };
 }

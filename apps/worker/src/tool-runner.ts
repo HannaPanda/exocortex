@@ -537,7 +537,7 @@ function executeExternalCall(context: {
     return Promise.resolve({
       text:
         `Das externe Werkzeug ${call.name} ist noch nicht freigeschaltet. Ruf zuerst ` +
-        `exo_toolbox mit domain "external" und tools: ["${closed.toolName}"] auf; ab dem ` +
+        `exo_toolbox mit domain "external" und tools: ["${closed.functionName}"] auf; ab dem ` +
         'nächsten Schritt steht es mit Beschreibung und Eingabeschema in deinen ' +
         'Werkzeugdefinitionen.',
       ...UNKNOWN_TOOL,

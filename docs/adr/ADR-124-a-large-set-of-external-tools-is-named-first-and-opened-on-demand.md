@@ -68,8 +68,8 @@ named the server.
 
 1. **A large set opens by name.** `exo_toolbox` takes `tools` beside
    `domain: "external"`: the tools the task needs, by the server's tool name
-   or the function name, compared without case. Only those go into the next
-   turn. Called without names, it opens the rest only while the rest is
+   or the function name, compared without case; a tool name two servers
+   share opens both. Only those go into the next turn. Called without names, it opens the rest only while the rest is
    small (`EXTERNAL_UPFRONT_CHARS`); a large rest is listed back, so the next
    call names what it needs. The prompt note now names each tool by name and
    title, which is what the call takes.
@@ -79,7 +79,7 @@ named the server.
    named. Naming the server no longer opens anything by itself: it saved one
    turn and cost 85,000 characters on every turn after it.
 3. **A tool that is approved but not open is not called.** The run is told
-   how to open it instead (`tools: ["<name>"]`), so a call never goes out
+   how to open it instead (`tools: ["<function name>"]`), so a call never goes out
    with arguments guessed without the schema. An approved call (ADR-141)
    names its frozen tool and finds it whatever the size of its server.
 4. **Small stays whole**, exactly as before, and nothing about authority
