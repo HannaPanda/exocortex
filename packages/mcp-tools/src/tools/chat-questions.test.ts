@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
+import { CALL_APPROVAL_TOOL_NAME } from '@exocortex/contracts';
+
 import { type ExocortexApiClient } from '../client.js';
 import { selectToolDomains } from '../domains.js';
-
-import { CALL_APPROVAL_TOOL_NAME } from '@exocortex/contracts';
 
 import { chatAskTool, chatCallApprovalTool } from './chat-questions.js';
 

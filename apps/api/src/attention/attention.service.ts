@@ -50,8 +50,8 @@ import {
 } from './attention-privacy';
 import {
   parseSubject,
-  staleSubject,
   type StaleReason,
+  staleSubject,
   subjectChangesetsFor,
   subjectForRequest,
   subjectPagesFor,

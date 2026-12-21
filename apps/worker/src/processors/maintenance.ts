@@ -11,8 +11,8 @@ import { pruneAppSignIns } from './maintenance-tasks/app-sign-ins';
 import { screenAttachments } from './maintenance-tasks/attachment-screening';
 import { retryWaitingAttachments } from './maintenance-tasks/attachment-waiting';
 import { raiseRunFailureAttention } from './maintenance-tasks/attention';
-import { expireCallApprovals } from './maintenance-tasks/call-approvals';
 import { runDueAutomations } from './maintenance-tasks/automation-schedules';
+import { expireCallApprovals } from './maintenance-tasks/call-approvals';
 import { notifyChannelAttention } from './maintenance-tasks/channel-attention';
 import { sweepChannels } from './maintenance-tasks/channels';
 import {

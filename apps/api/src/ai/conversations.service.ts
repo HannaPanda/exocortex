@@ -49,12 +49,6 @@ import { runChatCommand } from './chat-command-runner';
 import { parseChatCommand, type ParsedChatCommand } from './chat-commands';
 import { requestConversationCompaction } from './conversation-compaction';
 import {
-  answerPrelude,
-  type ChatAnswerPrelude,
-  type PreludeEntry,
-  writePrelude,
-} from './conversation-prelude';
-import {
   compactionHolds,
   CONVERSATION_SELECT,
   conversationMessageToContract,
@@ -64,6 +58,12 @@ import {
   loadOwnedConversation,
   PREVIEW_MAX_CHARS,
 } from './conversation-mapping';
+import {
+  answerPrelude,
+  type ChatAnswerPrelude,
+  type PreludeEntry,
+  writePrelude,
+} from './conversation-prelude';
 import { suggestConversationTitle } from './conversation-title';
 import { readRunWrites } from './run-changes';
 import { runChecklists } from './run-checklists';

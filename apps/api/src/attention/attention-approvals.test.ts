@@ -10,8 +10,8 @@ import { type WorkItemsService } from '../work-items/work-items.service';
 
 import { AttentionService } from './attention.service';
 import { type AttentionCarryOnService } from './attention-carry-on.service';
-import { type CallApprovalsService } from './call-approvals.service';
 import { isApprovalRow, supersedeChatQuestions } from './attention-sync';
+import { type CallApprovalsService } from './call-approvals.service';
 
 /**
  * An approval is a person's to give (issue #211): the service-level half of
