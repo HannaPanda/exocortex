@@ -15,9 +15,9 @@ import {
 
 const lab = fileURLToPath(new URL('..', import.meta.url));
 // A fixed day, so the expiry checks stay deterministic; it has to be at least
-// the newest `reviewed` date in the committed lists (issues #211 and #434
+// the newest `reviewed` date in the committed lists (issues #211, #434 and #441
 // moved it).
-const today = '2026-12-20';
+const today = '2026-12-21';
 
 const semgrepFinding = (overrides: Record<string, unknown> = {}) => ({
   rule: 'exo-public-route',
