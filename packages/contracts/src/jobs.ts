@@ -259,6 +259,13 @@ export const maintenanceJobSchema = jobBase.extend({
      */
     'prune-oauth-clients',
     /**
+     * Cleans up the native apps' sign-in (issue #437, ADR-138): ends a
+     * device whose refresh tokens all ran out, deletes expired access and
+     * refresh tokens, codes a day after they expired, and revoked devices
+     * after 90 days. Batched; logs counts only.
+     */
+    'prune-app-sign-ins',
+    /**
      * Deletes upload tickets a day after they expired (ADR-064), and the
      * download tickets with them (issue #204). A ticket is a ten-minute
      * address, used or not; the file it produced or handed out does not

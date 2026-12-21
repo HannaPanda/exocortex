@@ -7,6 +7,7 @@ import { type ObjectStorage } from '@exocortex/storage';
 import { runAccountDeletions } from './maintenance-tasks/account-deletions';
 import { pruneAccountExports } from './maintenance-tasks/account-exports';
 import { syncAiModelRoutes } from './maintenance-tasks/ai-model-routes';
+import { pruneAppSignIns } from './maintenance-tasks/app-sign-ins';
 import { screenAttachments } from './maintenance-tasks/attachment-screening';
 import { retryWaitingAttachments } from './maintenance-tasks/attachment-waiting';
 import { raiseRunFailureAttention } from './maintenance-tasks/attention';
@@ -137,6 +138,7 @@ const TASKS: Record<MaintenanceTaskName, MaintenanceTask> = {
   'prune-memories': pruneMemories,
   'prune-invitations': pruneInvitations,
   'prune-oauth-clients': pruneOauthClients,
+  'prune-app-sign-ins': pruneAppSignIns,
   'prune-upload-tickets': pruneUploadTickets,
   'prune-agent-messages': pruneAgentMessages,
   'consolidate-memories': consolidateMemories,

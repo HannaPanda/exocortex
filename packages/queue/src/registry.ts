@@ -615,6 +615,10 @@ export class QueueRegistry {
     // almost every run; it reads the table without an index on `createdAt`,
     // which is cheap for as long as the sweep keeps the table small.
     await schedule('prune-oauth-clients', { pattern: '40 * * * *' });
+    // Daily, beside the other prunes (issue #437): every refresh already
+    // sweeps its own device, so this only finds the devices nobody uses any
+    // more, a code nobody exchanged and the revoked devices of months ago.
+    await schedule('prune-app-sign-ins', { pattern: '42 4 * * *' });
     // Daily, beside it. Tickets live ten minutes and are kept a day after
     // that, so a failed upload can still be read back the next morning; the
     // files they produced do not depend on them (ADR-064).
