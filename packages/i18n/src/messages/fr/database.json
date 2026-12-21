@@ -149,7 +149,19 @@
     "noValue": "Sans valeur",
     "moveCard": "Actions pour cette carte",
     "moveTo": "Déplacer vers « {column} »",
-    "newCard": "Nouvelle carte"
+    "newCard": "Nouvelle carte",
+    "moveUp": "Vers le haut",
+    "moveDown": "Vers le bas",
+    "grip": "Déplacer la carte « {title} »",
+    "gripHint": "Appuie sur Espace pour saisir, sur les flèches pour déplacer, sur Espace pour déposer. Échap pour annuler.",
+    "place": "Colonne « {column} », position {position} sur {count}",
+    "placeSorted": "Colonne « {column} », le tri détermine l’emplacement",
+    "grabbed": "« {title} » saisie. {place}.",
+    "cancelled": "Déplacement annulé. « {title} » reste à son emplacement d’origine.",
+    "dropped": "« {title} » déposée. {place}.",
+    "sortedHint": "Cette vue est triée, le tri détermine donc la place dans la colonne. Supprime le tri pour organiser les cartes manuellement.",
+    "moveFailed": "« {title} » n’a pas été déplacée : {reason}",
+    "dismiss": "Fermer le message"
   },
   "gallery": {
     "loading": "Chargement des cartes",

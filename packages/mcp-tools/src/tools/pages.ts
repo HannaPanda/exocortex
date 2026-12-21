@@ -506,7 +506,9 @@ export const pageRenameTool: AnyToolDefinition = defineTool({
 export const pageMoveTool: AnyToolDefinition = defineTool({
   name: 'exo_page_move',
   description:
-    'Verschiebt eine Seite zu einem neuen übergeordneten Element oder einer neuen Position. Mit ' +
+    'Verschiebt eine Seite zu einem neuen übergeordneten Element oder einer neuen Position. ' +
+    'Ordnet auch die Zeilen einer Datenbank, also die Karten in einer Board-Spalte: parentId ist ' +
+    'die Datenbank, afterSiblingId oder beforeSiblingId die Nachbarzeile. Mit ' +
     'workspaceId wandert der gesamte Unterbaum (samt Anhängen und eingebetteten Datenbanken) in ' +
     'einen anderen Arbeitsbereich; das braucht Schreibrecht in beiden Arbeitsbereichen.',
   inputSchema: z.object({ documentId: idSchema }).extend(moveDocumentRequestSchema.shape),

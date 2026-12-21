@@ -149,7 +149,19 @@
     "noValue": "No value",
     "moveCard": "Actions for this card",
     "moveTo": "Move to “{column}”",
-    "newCard": "New card"
+    "newCard": "New card",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "grip": "Move “{title}” card",
+    "gripHint": "Press Space to pick up, arrow keys to move, Space to drop. Escape cancels.",
+    "place": "Column “{column}”, position {position} of {count}",
+    "placeSorted": "Column “{column}”, placement is determined by sorting",
+    "grabbed": "Picked up “{title}”. {place}.",
+    "cancelled": "Move cancelled. “{title}” stays where it was.",
+    "dropped": "Dropped “{title}”. {place}.",
+    "sortedHint": "This view is sorted, so the sort order determines the position in the column. Remove sorting to rearrange cards manually.",
+    "moveFailed": "“{title}” wasn’t moved: {reason}",
+    "dismiss": "Dismiss message"
   },
   "gallery": {
     "loading": "Loading cards",

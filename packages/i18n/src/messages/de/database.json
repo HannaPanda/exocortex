@@ -149,7 +149,19 @@
     "noValue": "Ohne Wert",
     "moveCard": "Aktionen für diese Karte",
     "moveTo": "Verschieben nach „{column}“",
-    "newCard": "Neue Karte"
+    "newCard": "Neue Karte",
+    "moveUp": "Nach oben",
+    "moveDown": "Nach unten",
+    "grip": "Karte „{title}“ verschieben",
+    "gripHint": "Mit der Leertaste aufnehmen, mit den Pfeiltasten verschieben, mit der Leertaste ablegen. Escape bricht ab.",
+    "place": "Spalte „{column}“, Position {position} von {count}",
+    "placeSorted": "Spalte „{column}“, die Sortierung bestimmt den Platz",
+    "grabbed": "„{title}“ aufgenommen. {place}.",
+    "cancelled": "Verschieben abgebrochen. „{title}“ bleibt, wo die Karte war.",
+    "dropped": "„{title}“ abgelegt. {place}.",
+    "sortedHint": "Diese Ansicht ist sortiert, deshalb bestimmt die Sortierung den Platz in der Spalte. Entferne die Sortierung, um Karten von Hand zu ordnen.",
+    "moveFailed": "„{title}“ wurde nicht verschoben: {reason}",
+    "dismiss": "Meldung schließen"
   },
   "gallery": {
     "loading": "Karten werden geladen",

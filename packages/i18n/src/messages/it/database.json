@@ -149,7 +149,19 @@
     "noValue": "Senza valore",
     "moveCard": "Azioni per questa scheda",
     "moveTo": "Sposta in “{column}”",
-    "newCard": "Nuova scheda"
+    "newCard": "Nuova scheda",
+    "moveUp": "Sposta in alto",
+    "moveDown": "Sposta in basso",
+    "grip": "Sposta la scheda «{title}»",
+    "gripHint": "Premi la barra spaziatrice per afferrare, i tasti freccia per spostare, la barra spaziatrice per rilasciare. Esc per annullare.",
+    "place": "Colonna «{column}», posizione {position} di {count}",
+    "placeSorted": "Colonna «{column}», l’ordinamento determina la posizione",
+    "grabbed": "«{title}» afferrata. {place}.",
+    "cancelled": "Spostamento annullato. «{title}» rimane dove si trovava.",
+    "dropped": "«{title}» rilasciata. {place}.",
+    "sortedHint": "Questa vista è ordinata, quindi l’ordinamento determina la posizione nella colonna. Rimuovi l’ordinamento per ordinare le schede manualmente.",
+    "moveFailed": "Impossibile spostare «{title}»: {reason}",
+    "dismiss": "Chiudi avviso"
   },
   "gallery": {
     "loading": "Caricamento schede",

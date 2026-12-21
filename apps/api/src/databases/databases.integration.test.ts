@@ -758,6 +758,43 @@ describe('database rows', () => {
     expect(result.rows[0]?.document.title).toBe('Wichtig und erledigt');
   });
 
+  it('orders the rows by moving one beside another (issue #433)', async () => {
+    const { collectionId } = await setupTaskDatabase();
+    const ids: Record<string, string> = {};
+    for (const title of ['Eins', 'Zwei', 'Drei']) {
+      const row = await rows.create({
+        collectionDocumentId: collectionId,
+        userId: ownerId,
+        request: { title, values: [] },
+        correlationId,
+      });
+      ids[title] = row.document.id;
+    }
+    const move = (
+      title: string,
+      beside: { afterSiblingId?: string; beforeSiblingId?: string },
+    ): Promise<unknown> =>
+      documents.move({
+        documentId: ids[title] ?? '',
+        userId: ownerId,
+        request: { parentId: collectionId, ...beside },
+        correlationId,
+      });
+    const titles = async (): Promise<string[]> => {
+      const result = await rows.query({
+        collectionDocumentId: collectionId,
+        userId: ownerId,
+        request: { limit: 50 },
+      });
+      return result.rows.map((row) => row.document.title);
+    };
+
+    await move('Drei', { afterSiblingId: ids.Eins });
+    expect(await titles()).toEqual(['Eins', 'Drei', 'Zwei']);
+    await move('Zwei', { beforeSiblingId: ids.Eins });
+    expect(await titles()).toEqual(['Zwei', 'Eins', 'Drei']);
+  });
+
   it('sorts rows by a NUMBER property', async () => {
     const { collectionId, priority } = await setupTaskDatabase();
     await rows.create({

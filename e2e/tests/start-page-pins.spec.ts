@@ -130,6 +130,17 @@ test('pins a board to the start page and moves a card there', async ({ page, bas
     await page.getByRole('menuitem', { name: 'Verschieben nach „Erledigt“' }).click();
     await expect.poll(() => statusOf(page, board, origin), { timeout: 15_000 }).not.toBe(before);
 
+    // And back by dragging it, as in the database itself (issue #433).
+    const link = await box.getByRole('link', { name: 'Karte auf der Startseite' }).boundingBox();
+    const target = await box.locator('[data-board-column]').first().boundingBox();
+    if (link === null || target === null) throw new Error('the board is not on the screen');
+    await page.mouse.move(link.x + 20, link.y + 8);
+    await page.mouse.down();
+    await page.mouse.move(target.x + 80, target.y + 60, { steps: 10 });
+    await expect(page.getByTestId('board-card-ghost')).toBeVisible();
+    await page.mouse.up();
+    await expect.poll(() => statusOf(page, board, origin)).toBe(before);
+
     // The row opens beside the start page, not as a page of its own.
     await box.getByRole('link', { name: 'Karte auf der Startseite' }).click();
     await expect(page.getByTestId('row-peek')).toBeVisible({ timeout: 15_000 });

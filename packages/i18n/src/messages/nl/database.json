@@ -149,7 +149,19 @@
     "noValue": "Zonder waarde",
     "moveCard": "Acties voor deze kaart",
     "moveTo": "Verplaatsen naar “{column}”",
-    "newCard": "Nieuwe kaart"
+    "newCard": "Nieuwe kaart",
+    "moveUp": "Omhoog",
+    "moveDown": "Omlaag",
+    "grip": "Kaart „{title}” verplaatsen",
+    "gripHint": "Druk op de spatiebalk om op te pakken, verplaats met de pijltjestoetsen en druk op de spatiebalk om neer te zetten. Escape annuleert.",
+    "place": "Kolom „{column}”, positie {position} van {count}",
+    "placeSorted": "Kolom „{column}”, de sortering bepaalt de positie",
+    "grabbed": "„{title}” opgepakt. {place}.",
+    "cancelled": "Verplaatsen geannuleerd. „{title}” blijft waar de kaart was.",
+    "dropped": "„{title}” neergezet. {place}.",
+    "sortedHint": "Deze weergave is gesorteerd, daarom bepaalt de sortering de positie in de kolom. Verwijder de sortering om kaarten handmatig te ordenen.",
+    "moveFailed": "„{title}” is niet verplaatst: {reason}",
+    "dismiss": "Melding sluiten"
   },
   "gallery": {
     "loading": "Kaarten worden geladen",

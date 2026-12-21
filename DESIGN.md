@@ -1088,6 +1088,18 @@ its own, because there is none to give: on a wide page the gutter is the
 handle's, on a phone it is gone and the handle is pushed onto the mark. The
 pointer resting on the block says where the reader is while the mark is away.
 
+### A card in the hand
+
+A board card being moved (issue #433) speaks the page tree's words: the card
+stays where it was at `opacity-40`, a copy of its title on `card` with
+`shadow-md` follows the pointer, and the amber `primary` line stands in the
+gap it would land in. Where no gap can be chosen (an empty column, a sorted
+view) the column says it instead, `accent` with a 1px `primary` ring, as a
+page does that something is dropped into. Taken by the keyboard it is the same
+line and no copy, so the card keeps its full ink and wears a 1px `primary` ring. The line jumps, because the place is the state. The grip
+waits for the pointer or the focus and always shows on a touch screen, like
+every row control.
+
 ### A block selection
 
 Blocks selected as blocks (by the handle, by `Strg` with a mouse drag, by a

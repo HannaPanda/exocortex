@@ -1,25 +1,15 @@
 'use client';
 
-import {
-  CopyIcon,
-  KanbanIcon,
-  LinkIcon,
-  MoreHorizontalIcon,
-  PlusIcon,
-  Trash2Icon,
-} from 'lucide-react';
+import { KanbanIcon, PlusIcon, XIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
+import { createPortal } from 'react-dom';
 
 import { type DatabaseProperty, type DatabaseRow, type DatabaseView } from '@exocortex/contracts';
 import {
   Badge,
   Button,
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
+  cn,
   EmptyState,
   ErrorState,
   LoadingState,
@@ -35,14 +25,23 @@ import {
   useDatabaseRows,
   useDuplicateDatabaseRows,
   useTrashDatabaseRows,
-  useUpdateDatabaseRowValues,
   useUpdateDatabaseView,
 } from '@/lib/api/database-queries';
 import { useDocumentHrefs } from '@/lib/document-href-context';
 
-import { PropertyValueDisplay } from './cells';
+import { BoardCard, type BoardCardActions } from './board-card';
+import {
+  cardColumns,
+  type CardSlot,
+  moveToSlot,
+  NO_VALUE_COLUMN,
+  placesIn,
+  slotOfCard,
+} from './board-cards';
 import { optionBadgeClass } from './property-types';
-import { RowPeekLink, useRowPeek, useRowPeekOrder } from './row-peek';
+import { useRowPeek, useRowPeekOrder } from './row-peek';
+import { useBoardMoves } from './use-board-moves';
+import { BOARD_COLUMN_ATTRIBUTE, type CarryChange, useCardDrag } from './use-card-drag';
 
 interface BoardViewProps {
   workspaceId: string;
@@ -52,29 +51,11 @@ interface BoardViewProps {
   readOnly: boolean;
 }
 
-const NO_VALUE_COLUMN = '__no_value__';
-
 /**
- * The cards in the order the board shows them: column by column, in the
- * order of the property's options and the column without a value last, and
- * top to bottom in each.
- */
-function boardRowOrder(rows: readonly DatabaseRow[], groupProperty: DatabaseProperty): string[] {
-  const valueOf = (row: DatabaseRow): string =>
-    (row.values.find((entry) => entry.propertyId === groupProperty.id)?.value as
-      string | null | undefined) ?? NO_VALUE_COLUMN;
-  const columns = [...groupProperty.options.map((option) => option.id), NO_VALUE_COLUMN];
-  return columns.flatMap((column) =>
-    rows.filter((row) => valueOf(row) === column).map((row) => row.document.id),
-  );
-}
-
-/**
- * Groups rows into columns by a SELECT property's value. Card reorder within
- * or across columns reuses `documents.move`/row-value updates rather than a
- * dedicated board endpoint — see ADR-011: a row is a `Document`, so it
- * already has an `orderKey` and the existing move/update-values routes cover
- * both "reorder in place" and "move to another column".
+ * Groups rows into columns by a SELECT property's value. A card moves
+ * by the two routes a row already has, its values and the page move, rather
+ * than by a board endpoint of its own: a row is a `Document` (ADR-011), so its
+ * place in a column is its `orderKey` among its siblings.
  */
 export function BoardView({ workspaceId, documentId, view, properties, readOnly }: BoardViewProps) {
   const groupProperty = properties.find((property) => property.id === view.groupByPropertyId);
@@ -134,6 +115,9 @@ export function BoardView({ workspaceId, documentId, view, properties, readOnly 
   );
 }
 
+/** Stable, so the moves laid over the rows are not rebuilt while they load. */
+const NO_ROWS: DatabaseRow[] = [];
+
 function BoardColumns({
   workspaceId,
   documentId,
@@ -141,38 +125,59 @@ function BoardColumns({
   properties,
   groupProperty,
   readOnly,
-}: {
-  workspaceId: string;
-  documentId: string;
-  view: DatabaseView;
-  properties: DatabaseProperty[];
-  groupProperty: DatabaseProperty;
-  readOnly: boolean;
-}) {
+}: BoardViewProps & { groupProperty: DatabaseProperty }) {
   const t = useTranslations('database.board');
-  const tRows = useTranslations('database.rows');
+  const hintId = React.useId();
   const rowsQuery = useDatabaseRows(documentId, { viewId: view.id, limit: 100 });
-  const createRow = useCreateDatabaseRow(documentId);
-  const peek = useRowPeek();
+  const moves = useBoardMoves(documentId, groupProperty.id, rowsQuery.data?.rows ?? NO_ROWS);
+  const { rows } = moves;
+  const columns = React.useMemo(() => cardColumns(rows, groupProperty), [groupProperty, rows]);
   // The panel steps through the cards column by column, top to bottom, the
   // way the board is read (issue #332).
   const rowOrder = React.useMemo(
-    () => boardRowOrder(rowsQuery.data?.rows ?? [], groupProperty),
-    [groupProperty, rowsQuery.data],
+    () => columns.flatMap((column) => column.rows.map((row) => row.document.id)),
+    [columns],
   );
   useRowPeekOrder(rowOrder);
-  const updateValues = useUpdateDatabaseRowValues(documentId);
-  // The card menu carries the row actions of the table's handle that fit a
-  // card (issue #244); selecting several cards is the table's.
-  const tRow = useTranslations('database.rowActions');
-  const duplicateRows = useDuplicateDatabaseRows(documentId);
-  const trashRows = useTrashDatabaseRows(documentId);
-  const hrefs = useDocumentHrefs();
-  const copyLink = (row: DatabaseRow): void => {
-    void window.navigator.clipboard.writeText(
-      `${window.location.origin}${hrefs.href(workspaceId, row.document.id, row.document.type)}`,
+  // A sorted view has no order of its own to drag into; cards only change
+  // columns there.
+  const sorted = view.sorts.length > 0;
+  const [announcement, setAnnouncement] = React.useState('');
+  const [sortNotice, setSortNotice] = React.useState(false);
+
+  const titleOf = (rowId: string): string =>
+    rows.find((row) => row.document.id === rowId)?.document.title ?? '';
+  const labelOf = (columnId: string): string =>
+    groupProperty.options.find((option) => option.id === columnId)?.label ?? t('noValue');
+  const placeText = (rowId: string, slot: CardSlot): string =>
+    sorted
+      ? t('placeSorted', { column: labelOf(slot.columnId) })
+      : t('place', {
+          column: labelOf(slot.columnId),
+          position: slot.index + 1,
+          count: placesIn(columns, slot.columnId, rowId),
+        });
+
+  const moveCard = (rowId: string, slot: CardSlot): void => {
+    const from = slotOfCard(columns, rowId);
+    const move = moveToSlot(rows, groupProperty, rowId, slot, sorted);
+    setSortNotice(
+      sorted && move === null && from?.columnId === slot.columnId && from.index !== slot.index,
     );
+    if (move !== null) moves.move(move);
+    setAnnouncement(t('dropped', { title: titleOf(rowId), place: placeText(rowId, slot) }));
   };
+  const announceStep = (change: CarryChange, rowId: string, slot: CardSlot): void => {
+    const place = placeText(rowId, slot);
+    if (change === 'over') setAnnouncement(place);
+    else setAnnouncement(t(change, { title: titleOf(rowId), place }));
+  };
+  const { boardRef, ghostRef, carry, cardProps, gripProps } = useCardDrag({
+    columns,
+    onDrop: moveCard,
+    onKeyboard: announceStep,
+  });
+  const actionsFor = useCardActions({ workspaceId, documentId });
 
   if (rowsQuery.isPending) return <LoadingState variant="skeleton" rows={4} label={t('loading')} />;
   if (rowsQuery.isError)
@@ -181,160 +186,288 @@ function BoardColumns({
   const otherProperties = properties
     .filter((property) => property.id !== groupProperty.id)
     .slice(0, 3);
-
-  const propertyValue = (row: DatabaseRow, propertyId: string) =>
-    row.values.find((entry) => entry.propertyId === propertyId)?.value ?? null;
-
-  const columnValue = (row: DatabaseRow): string =>
-    (propertyValue(row, groupProperty.id) as string | null) ?? NO_VALUE_COLUMN;
-
-  const rowsByColumn = new Map<string, DatabaseRow[]>();
-  for (const row of rowsQuery.data.rows) {
-    const key = columnValue(row);
-    const list = rowsByColumn.get(key);
-    if (list === undefined) rowsByColumn.set(key, [row]);
-    else list.push(row);
-  }
-
-  const columns = [
-    ...groupProperty.options.map((option) => ({
-      id: option.id,
-      label: option.label,
-      color: option.color,
-    })),
-    { id: NO_VALUE_COLUMN, label: t('noValue'), color: 'gray' as const },
-  ];
-
-  const moveRow = (row: DatabaseRow, targetOptionId: string) => {
-    updateValues.mutate({
-      rowId: row.document.id,
-      request: {
-        values: [
-          {
-            propertyId: groupProperty.id,
-            value: targetOptionId === NO_VALUE_COLUMN ? null : targetOptionId,
-          },
-        ],
-      },
-    });
-  };
+  const slot = carry?.slot ?? null;
 
   return (
-    <div className="flex min-h-0 flex-1 gap-3 overflow-x-auto p-3">
-      {columns.map((column) => {
-        const rows = rowsByColumn.get(column.id) ?? [];
-        return (
-          <div
-            key={column.id}
-            className="flex w-64 shrink-0 flex-col gap-2 rounded-lg bg-surface p-2"
-          >
-            <div className="flex items-center justify-between px-1">
-              {column.id === NO_VALUE_COLUMN ? (
-                <span className="text-xs font-medium text-muted-foreground">{column.label}</span>
-              ) : (
-                <Badge variant="outline" className={optionBadgeClass(column.color)}>
-                  {column.label}
-                </Badge>
+    <div className="flex min-h-0 flex-1 flex-col">
+      <BoardNotice
+        failure={
+          moves.failure === null
+            ? null
+            : t('moveFailed', {
+                title: titleOf(moves.failure.rowId),
+                reason: moves.failure.reason,
+              })
+        }
+        hint={sortNotice ? t('sortedHint') : null}
+        onDismiss={() => {
+          moves.dismissFailure();
+          setSortNotice(false);
+        }}
+      />
+      <div
+        ref={boardRef}
+        data-testid="board"
+        className={cn(
+          'flex min-h-0 flex-1 gap-3 overflow-x-auto p-3',
+          carry?.by === 'pointer' && 'cursor-grabbing select-none',
+        )}
+      >
+        {columns.map((column) => {
+          const targeted = slot?.columnId === column.id;
+          const others = column.rows.filter((row) => row.document.id !== carry?.rowId);
+          // Between cards a line says where it lands; with no card to stand
+          // beside, or no order to choose, the column itself is the answer.
+          const line = targeted && !sorted && others.length > 0 ? slot.index : null;
+          return (
+            <div
+              key={column.id}
+              {...{ [BOARD_COLUMN_ATTRIBUTE]: column.id }}
+              data-testid={`board-column-${column.id}`}
+              data-drop-target={targeted ? '' : undefined}
+              className={cn(
+                'flex w-64 shrink-0 flex-col gap-2 rounded-lg bg-surface p-2',
+                targeted && line === null && 'bg-accent ring-1 ring-primary ring-inset',
               )}
-              <span className="text-xs text-muted-foreground">{rows.length}</span>
-            </div>
-
-            <div className="flex flex-col gap-1.5">
-              {rows.map((row) => (
-                <div
-                  key={row.document.id}
-                  className="flex flex-col gap-1.5 rounded-md border border-border bg-card p-2"
-                >
-                  <div className="flex items-start justify-between gap-1">
-                    <RowPeekLink
+            >
+              <ColumnHeader
+                option={groupProperty.options.find((option) => option.id === column.id)}
+                count={column.rows.length}
+              />
+              <div className="flex flex-col gap-1.5">
+                {column.rows.map((row, index) => {
+                  const rowId = row.document.id;
+                  const place = others.indexOf(row);
+                  const edge =
+                    line === null || place === -1
+                      ? null
+                      : line === place
+                        ? 'before'
+                        : line === others.length && place === line - 1
+                          ? 'after'
+                          : null;
+                  return (
+                    <BoardCard
+                      key={rowId}
                       workspaceId={workspaceId}
-                      rowId={row.document.id}
-                      className="min-w-0 flex-1 truncate text-sm font-medium hover:underline"
-                    >
-                      {row.document.title}
-                    </RowPeekLink>
-                    {readOnly ? null : (
-                      <DropdownMenu>
-                        <DropdownMenuTrigger
-                          render={
-                            <Button variant="ghost" size="icon-sm" aria-label={t('moveCard')}>
-                              <MoreHorizontalIcon className="size-3.5" />
-                            </Button>
-                          }
-                        />
-                        <DropdownMenuContent align="end">
-                          {columns
-                            .filter((target) => target.id !== column.id)
-                            .map((target) => (
-                              <DropdownMenuItem
-                                key={target.id}
-                                onClick={() => moveRow(row, target.id)}
-                              >
-                                {t('moveTo', { column: target.label })}
-                              </DropdownMenuItem>
-                            ))}
-                          <DropdownMenuSeparator />
-                          <DropdownMenuItem
-                            data-testid="card-duplicate"
-                            onClick={() => duplicateRows.mutate([row.document.id])}
-                          >
-                            <CopyIcon /> {tRow('duplicate')}
-                          </DropdownMenuItem>
-                          <DropdownMenuItem
-                            data-testid="card-copy-link"
-                            onClick={() => copyLink(row)}
-                          >
-                            <LinkIcon /> {tRow('copyLink')}
-                          </DropdownMenuItem>
-                          <DropdownMenuSeparator />
-                          <DropdownMenuItem
-                            variant="destructive"
-                            data-testid="card-trash"
-                            onClick={() => trashRows.mutate([row.document.id])}
-                          >
-                            <Trash2Icon /> {tRow('trash')}
-                          </DropdownMenuItem>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
-                    )}
-                  </div>
-                  {otherProperties.map((property) => (
-                    <PropertyValueDisplay
-                      key={property.id}
-                      property={property}
-                      value={propertyValue(row, property.id)}
                       row={row}
+                      properties={otherProperties}
+                      drag={
+                        readOnly
+                          ? null
+                          : {
+                              carried: carry?.rowId === rowId ? carry.by : null,
+                              hintId,
+                              cardProps: cardProps(rowId),
+                              gripProps: gripProps(rowId),
+                            }
+                      }
+                      actions={
+                        readOnly
+                          ? null
+                          : {
+                              ...actionsFor(row),
+                              targets: columns
+                                .filter((target) => target.id !== column.id)
+                                .map(({ id }) => ({ id, label: labelOf(id) })),
+                              // Only the value, as before: the card keeps its
+                              // place in the database's order.
+                              moveTo: (columnId) => moves.move({ rowId, columnId, place: null }),
+                              reorder: sorted
+                                ? null
+                                : {
+                                    up:
+                                      index === 0
+                                        ? null
+                                        : () =>
+                                            moveCard(rowId, {
+                                              columnId: column.id,
+                                              index: index - 1,
+                                            }),
+                                    down:
+                                      index === column.rows.length - 1
+                                        ? null
+                                        : () =>
+                                            moveCard(rowId, {
+                                              columnId: column.id,
+                                              index: index + 1,
+                                            }),
+                                  },
+                            }
+                      }
+                      mark={
+                        edge === null ? null : (
+                          <DropLine edge={edge} follow={carry?.by === 'keyboard'} />
+                        )
+                      }
                     />
-                  ))}
-                </div>
-              ))}
-
-              {readOnly ? null : (
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="justify-start text-muted-foreground"
-                  onClick={() =>
-                    void createRow
-                      .mutateAsync({
-                        title: tRows('untitled'),
-                        values:
-                          column.id === NO_VALUE_COLUMN
-                            ? []
-                            : [{ propertyId: groupProperty.id, value: column.id }],
-                      })
-                      // A new card opens beside the board, its name selected
-                      // (issue #239).
-                      .then((created) => peek?.open(created.document.id, { selectTitle: true }))
-                  }
-                >
-                  <PlusIcon /> {t('newCard')}
-                </Button>
-              )}
+                  );
+                })}
+                {readOnly ? null : (
+                  <NewCardButton
+                    documentId={documentId}
+                    groupPropertyId={groupProperty.id}
+                    columnId={column.id}
+                  />
+                )}
+              </div>
             </div>
-          </div>
-        );
-      })}
+          );
+        })}
+      </div>
+      {readOnly ? null : (
+        <p id={hintId} hidden>
+          {t('gripHint')}
+        </p>
+      )}
+      <p className="sr-only" aria-live="assertive" data-testid="board-announcement">
+        {announcement}
+      </p>
+      {carry?.by === 'pointer'
+        ? createPortal(
+            <div
+              ref={ghostRef}
+              aria-hidden
+              data-testid="board-card-ghost"
+              className="pointer-events-none fixed top-0 left-0 z-50 truncate rounded-md border border-border bg-card p-2 text-sm font-medium text-card-foreground shadow-md"
+              style={{ width: carry.width }}
+            >
+              {titleOf(carry.rowId)}
+            </div>,
+            document.body,
+          )
+        : null}
     </div>
+  );
+}
+
+/** The row actions of the table's handle that fit a card (issue #244). */
+function useCardActions({
+  workspaceId,
+  documentId,
+}: {
+  workspaceId: string;
+  documentId: string;
+}): (row: DatabaseRow) => Pick<BoardCardActions, 'duplicate' | 'copyLink' | 'trash'> {
+  const duplicateRows = useDuplicateDatabaseRows(documentId);
+  const trashRows = useTrashDatabaseRows(documentId);
+  const hrefs = useDocumentHrefs();
+  return ({ document: { id, type } }) => ({
+    duplicate: () => duplicateRows.mutate([id]),
+    copyLink: () =>
+      void window.navigator.clipboard.writeText(
+        `${window.location.origin}${hrefs.href(workspaceId, id, type)}`,
+      ),
+    trash: () => trashRows.mutate([id]),
+  });
+}
+
+function ColumnHeader({
+  option,
+  count,
+}: {
+  option: DatabaseProperty['options'][number] | undefined;
+  count: number;
+}) {
+  const t = useTranslations('database.board');
+  return (
+    <div className="flex items-center justify-between px-1">
+      {option === undefined ? (
+        <span className="text-xs font-medium text-muted-foreground">{t('noValue')}</span>
+      ) : (
+        <Badge variant="outline" className={optionBadgeClass(option.color)}>
+          {option.label}
+        </Badge>
+      )}
+      <span className="text-xs text-muted-foreground">{count}</span>
+    </div>
+  );
+}
+
+/**
+ * The page tree's amber drop line, in the gap above or below a card. Moved by
+ * the keyboard it brings itself into view; under a pointer the board scrolls.
+ */
+function DropLine({ edge, follow }: { edge: 'before' | 'after'; follow: boolean }) {
+  const line = React.useRef<HTMLSpanElement>(null);
+  React.useEffect(() => {
+    if (follow) line.current?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }, [follow]);
+  return (
+    <span
+      ref={line}
+      aria-hidden
+      data-testid="board-drop-line"
+      className={cn(
+        'pointer-events-none absolute inset-x-0 h-0.5 rounded-full bg-primary',
+        edge === 'before' ? '-top-1.25' : '-bottom-1.25',
+      )}
+    />
+  );
+}
+
+/** Why a card went back, or why it did not move: said above the board. */
+function BoardNotice({
+  failure,
+  hint,
+  onDismiss,
+}: {
+  failure: string | null;
+  hint: string | null;
+  onDismiss: () => void;
+}) {
+  const t = useTranslations('database.board');
+  const text = failure ?? hint;
+  if (text === null) return null;
+  return (
+    <div
+      role={failure === null ? 'status' : 'alert'}
+      data-testid="board-notice"
+      className={cn(
+        'flex items-center gap-1 px-3 pt-2 text-sm',
+        failure === null ? 'text-muted-foreground' : 'text-destructive-text',
+      )}
+    >
+      <span className="min-w-0 flex-1">{text}</span>
+      <Button variant="ghost" size="icon-sm" aria-label={t('dismiss')} onClick={onDismiss}>
+        <XIcon className="size-3.5" />
+      </Button>
+    </div>
+  );
+}
+
+function NewCardButton({
+  documentId,
+  groupPropertyId,
+  columnId,
+}: {
+  documentId: string;
+  groupPropertyId: string;
+  columnId: string;
+}) {
+  const t = useTranslations('database.board');
+  const tRows = useTranslations('database.rows');
+  const createRow = useCreateDatabaseRow(documentId);
+  const peek = useRowPeek();
+  return (
+    <Button
+      variant="ghost"
+      size="sm"
+      className="justify-start text-muted-foreground"
+      onClick={() =>
+        void createRow
+          .mutateAsync({
+            title: tRows('untitled'),
+            values:
+              columnId === NO_VALUE_COLUMN
+                ? []
+                : [{ propertyId: groupPropertyId, value: columnId }],
+          })
+          // A new card opens beside the board, its name selected (issue #239).
+          .then((created) => peek?.open(created.document.id, { selectTitle: true }))
+      }
+    >
+      <PlusIcon /> {t('newCard')}
+    </Button>
   );
 }

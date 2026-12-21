@@ -149,7 +149,19 @@
     "noValue": "Sem valor",
     "moveCard": "Ações para este cartão",
     "moveTo": "Mover para “{column}”",
-    "newCard": "Novo cartão"
+    "newCard": "Novo cartão",
+    "moveUp": "Mover para cima",
+    "moveDown": "Mover para baixo",
+    "grip": "Mover cartão “{title}”",
+    "gripHint": "Pressione a barra de espaço para pegar, as teclas de seta para mover e a barra de espaço para soltar. Pressione Escape para cancelar.",
+    "place": "Coluna “{column}”, posição {position} de {count}",
+    "placeSorted": "Coluna “{column}”, a ordenação determina a posição",
+    "grabbed": "“{title}” pego. {place}.",
+    "cancelled": "Movimentação cancelada. “{title}” permanece onde estava.",
+    "dropped": "“{title}” solto. {place}.",
+    "sortedHint": "Esta visualização está ordenada, portanto a ordenação determina a posição na coluna. Remova a ordenação para organizar os cartões manualmente.",
+    "moveFailed": "“{title}” não foi movido: {reason}",
+    "dismiss": "Fechar mensagem"
   },
   "gallery": {
     "loading": "Carregando cartões",

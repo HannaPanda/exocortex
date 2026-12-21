@@ -8644,6 +8644,10 @@
       "source": "a86c52cf1134f030",
       "output": "4b37d9601a6c5797"
     },
+    "database.board.cancelled": {
+      "source": "56b2370635a17787",
+      "output": "166303a4fe8bbcf5"
+    },
     "database.board.chooseGroupProperty": {
       "source": "e5b414d9288ce8ce",
       "output": "4cac12bacfb18574"
@@ -8651,6 +8655,26 @@
     "database.board.choosePropertyPlaceholder": {
       "source": "cb4be4eae1f558c5",
       "output": "b8c95ff4612679c1"
+    },
+    "database.board.dismiss": {
+      "source": "91b884fe922674f8",
+      "output": "e8722f00fcd535bc"
+    },
+    "database.board.dropped": {
+      "source": "5799ad1b854b9222",
+      "output": "d2a5c9146c14b6c1"
+    },
+    "database.board.grabbed": {
+      "source": "06cd077586f6377f",
+      "output": "e4958f2538198fdb"
+    },
+    "database.board.grip": {
+      "source": "1501687a7ec397c9",
+      "output": "b2aa5f5d278aff5b"
+    },
+    "database.board.gripHint": {
+      "source": "ad195436fc866760",
+      "output": "5d967aafcb3c6440"
     },
     "database.board.loadFailed": {
       "source": "5122e8d57601e05d",
@@ -8664,9 +8688,21 @@
       "source": "5f24468b6a1b3464",
       "output": "8a0d8b0e6ccb1e56"
     },
+    "database.board.moveDown": {
+      "source": "54245735eed0043a",
+      "output": "40bb50da160cdc21"
+    },
+    "database.board.moveFailed": {
+      "source": "4c882887d0573429",
+      "output": "54ff1ffb6f4e3bba"
+    },
     "database.board.moveTo": {
       "source": "3da84fe5c7a25db0",
       "output": "1313ee12c804ee94"
+    },
+    "database.board.moveUp": {
+      "source": "ed16527abbf53609",
+      "output": "c66feb5eb8f217c7"
     },
     "database.board.newCard": {
       "source": "a2d3641399ae1aac",
@@ -8683,6 +8719,18 @@
     "database.board.notGroupedTitle": {
       "source": "ecb5a567bb430d41",
       "output": "b09e9bb4ef407be8"
+    },
+    "database.board.place": {
+      "source": "20d3037b3d7c31f1",
+      "output": "6c186c2041a506e7"
+    },
+    "database.board.placeSorted": {
+      "source": "aea8a669dce5060b",
+      "output": "8aec86eaa7d9781c"
+    },
+    "database.board.sortedHint": {
+      "source": "891e50562b8327af",
+      "output": "99b4fb6d8eeaf7d6"
     },
     "database.cells.checkbox": {
       "source": "d8624ded712e9b2e",
@@ -18661,8 +18709,8 @@
       "output": "ad667ade308650ff"
     },
     "features.datenbank-ansichten.details.p2": {
-      "source": "4c318079e9687059",
-      "output": "862fad9375fead32"
+      "source": "01cc5615861e11c3",
+      "output": "567747e56e82c7cb"
     },
     "features.datenbank-ansichten.details.p3": {
       "source": "6b5f3de931cfa302",
@@ -44390,6 +44438,10 @@
       "source": "a86c52cf1134f030",
       "output": "3dac83f71b27ff7a"
     },
+    "database.board.cancelled": {
+      "source": "56b2370635a17787",
+      "output": "d777e86ec0d0f631"
+    },
     "database.board.chooseGroupProperty": {
       "source": "e5b414d9288ce8ce",
       "output": "ca71acd60442f8ca"
@@ -44397,6 +44449,26 @@
     "database.board.choosePropertyPlaceholder": {
       "source": "cb4be4eae1f558c5",
       "output": "8d2e9c5fe3d8fdcb"
+    },
+    "database.board.dismiss": {
+      "source": "91b884fe922674f8",
+      "output": "a49387ee3efba412"
+    },
+    "database.board.dropped": {
+      "source": "5799ad1b854b9222",
+      "output": "4c4afef7f7aaa9d4"
+    },
+    "database.board.grabbed": {
+      "source": "06cd077586f6377f",
+      "output": "5ed85aedcfa04cfd"
+    },
+    "database.board.grip": {
+      "source": "1501687a7ec397c9",
+      "output": "854c6efad02d9508"
+    },
+    "database.board.gripHint": {
+      "source": "ad195436fc866760",
+      "output": "bd1b95b9cfdf21be"
     },
     "database.board.loadFailed": {
       "source": "5122e8d57601e05d",
@@ -44410,9 +44482,21 @@
       "source": "5f24468b6a1b3464",
       "output": "a7ebf53673f3bef4"
     },
+    "database.board.moveDown": {
+      "source": "54245735eed0043a",
+      "output": "da2aee8c0f08afc1"
+    },
+    "database.board.moveFailed": {
+      "source": "4c882887d0573429",
+      "output": "56b9ea654e2aa3fe"
+    },
     "database.board.moveTo": {
       "source": "3da84fe5c7a25db0",
       "output": "0c1b0997349d04bf"
+    },
+    "database.board.moveUp": {
+      "source": "ed16527abbf53609",
+      "output": "9384a7e63dda7784"
     },
     "database.board.newCard": {
       "source": "a2d3641399ae1aac",
@@ -44429,6 +44513,18 @@
     "database.board.notGroupedTitle": {
       "source": "ecb5a567bb430d41",
       "output": "8facfd0b09ce97a4"
+    },
+    "database.board.place": {
+      "source": "20d3037b3d7c31f1",
+      "output": "8f2146e696a2ccd2"
+    },
+    "database.board.placeSorted": {
+      "source": "aea8a669dce5060b",
+      "output": "327c5b43cb4da935"
+    },
+    "database.board.sortedHint": {
+      "source": "891e50562b8327af",
+      "output": "edb32327d9ceb18a"
     },
     "database.cells.checkbox": {
       "source": "d8624ded712e9b2e",
@@ -54407,8 +54503,8 @@
       "output": "0945966b2ac75764"
     },
     "features.datenbank-ansichten.details.p2": {
-      "source": "4c318079e9687059",
-      "output": "534bc575e371309f"
+      "source": "01cc5615861e11c3",
+      "output": "d409a4b1a5a5908d"
     },
     "features.datenbank-ansichten.details.p3": {
       "source": "6b5f3de931cfa302",
@@ -80136,6 +80232,10 @@
       "source": "a86c52cf1134f030",
       "output": "eb71d93fe193ca83"
     },
+    "database.board.cancelled": {
+      "source": "56b2370635a17787",
+      "output": "a1cac2d862b55102"
+    },
     "database.board.chooseGroupProperty": {
       "source": "e5b414d9288ce8ce",
       "output": "4fa56638d77e9003"
@@ -80143,6 +80243,26 @@
     "database.board.choosePropertyPlaceholder": {
       "source": "cb4be4eae1f558c5",
       "output": "ae10ad362fa62d2b"
+    },
+    "database.board.dismiss": {
+      "source": "91b884fe922674f8",
+      "output": "462e0444d2523522"
+    },
+    "database.board.dropped": {
+      "source": "5799ad1b854b9222",
+      "output": "8b9068ef7a802882"
+    },
+    "database.board.grabbed": {
+      "source": "06cd077586f6377f",
+      "output": "981aa82f639b10ba"
+    },
+    "database.board.grip": {
+      "source": "1501687a7ec397c9",
+      "output": "48fc6824f1bcf111"
+    },
+    "database.board.gripHint": {
+      "source": "ad195436fc866760",
+      "output": "40b102e715327a69"
     },
     "database.board.loadFailed": {
       "source": "5122e8d57601e05d",
@@ -80156,9 +80276,21 @@
       "source": "5f24468b6a1b3464",
       "output": "d6545d3fbe46812c"
     },
+    "database.board.moveDown": {
+      "source": "54245735eed0043a",
+      "output": "64da6fdbedf762f1"
+    },
+    "database.board.moveFailed": {
+      "source": "4c882887d0573429",
+      "output": "8c5287a85fac94f4"
+    },
     "database.board.moveTo": {
       "source": "3da84fe5c7a25db0",
       "output": "ff3802e63858049e"
+    },
+    "database.board.moveUp": {
+      "source": "ed16527abbf53609",
+      "output": "eb8bb7362e55bdd3"
     },
     "database.board.newCard": {
       "source": "a2d3641399ae1aac",
@@ -80175,6 +80307,18 @@
     "database.board.notGroupedTitle": {
       "source": "ecb5a567bb430d41",
       "output": "c36a9295c871357e"
+    },
+    "database.board.place": {
+      "source": "20d3037b3d7c31f1",
+      "output": "9822c0b3d7b5fff6"
+    },
+    "database.board.placeSorted": {
+      "source": "aea8a669dce5060b",
+      "output": "a98a725e30030c22"
+    },
+    "database.board.sortedHint": {
+      "source": "891e50562b8327af",
+      "output": "e239306684752e26"
     },
     "database.cells.checkbox": {
       "source": "d8624ded712e9b2e",
@@ -90153,8 +90297,8 @@
       "output": "a65df7971d9b801e"
     },
     "features.datenbank-ansichten.details.p2": {
-      "source": "4c318079e9687059",
-      "output": "658df62c06264117"
+      "source": "01cc5615861e11c3",
+      "output": "c54e4731bd2d6ff7"
     },
     "features.datenbank-ansichten.details.p3": {
       "source": "6b5f3de931cfa302",
@@ -115882,6 +116026,10 @@
       "source": "a86c52cf1134f030",
       "output": "5c76e1f7ad0b8bc7"
     },
+    "database.board.cancelled": {
+      "source": "56b2370635a17787",
+      "output": "e958930539fc8e35"
+    },
     "database.board.chooseGroupProperty": {
       "source": "e5b414d9288ce8ce",
       "output": "ccc563a616b3c29e"
@@ -115889,6 +116037,26 @@
     "database.board.choosePropertyPlaceholder": {
       "source": "cb4be4eae1f558c5",
       "output": "a2a697d937827548"
+    },
+    "database.board.dismiss": {
+      "source": "91b884fe922674f8",
+      "output": "892129a2f0d9b29e"
+    },
+    "database.board.dropped": {
+      "source": "5799ad1b854b9222",
+      "output": "660b684339a589e0"
+    },
+    "database.board.grabbed": {
+      "source": "06cd077586f6377f",
+      "output": "a424e2220295471d"
+    },
+    "database.board.grip": {
+      "source": "1501687a7ec397c9",
+      "output": "5013becb39fb4e03"
+    },
+    "database.board.gripHint": {
+      "source": "ad195436fc866760",
+      "output": "db34ffc4bacc3182"
     },
     "database.board.loadFailed": {
       "source": "5122e8d57601e05d",
@@ -115902,9 +116070,21 @@
       "source": "5f24468b6a1b3464",
       "output": "24d5890102034594"
     },
+    "database.board.moveDown": {
+      "source": "54245735eed0043a",
+      "output": "d32203c0c59fac32"
+    },
+    "database.board.moveFailed": {
+      "source": "4c882887d0573429",
+      "output": "2fb377f75df7c92d"
+    },
     "database.board.moveTo": {
       "source": "3da84fe5c7a25db0",
       "output": "1c8040607ac53ad9"
+    },
+    "database.board.moveUp": {
+      "source": "ed16527abbf53609",
+      "output": "9491978a5b93e235"
     },
     "database.board.newCard": {
       "source": "a2d3641399ae1aac",
@@ -115921,6 +116101,18 @@
     "database.board.notGroupedTitle": {
       "source": "ecb5a567bb430d41",
       "output": "5b04b88b3aaeb6b6"
+    },
+    "database.board.place": {
+      "source": "20d3037b3d7c31f1",
+      "output": "a8f0af1819da2906"
+    },
+    "database.board.placeSorted": {
+      "source": "aea8a669dce5060b",
+      "output": "27689ebec365c397"
+    },
+    "database.board.sortedHint": {
+      "source": "891e50562b8327af",
+      "output": "82433bb25fc235cf"
     },
     "database.cells.checkbox": {
       "source": "d8624ded712e9b2e",
@@ -125899,8 +126091,8 @@
       "output": "adfb553c6a375524"
     },
     "features.datenbank-ansichten.details.p2": {
-      "source": "4c318079e9687059",
-      "output": "518faa7cdd8a6875"
+      "source": "01cc5615861e11c3",
+      "output": "6e01df3f8918ef3d"
     },
     "features.datenbank-ansichten.details.p3": {
       "source": "6b5f3de931cfa302",
@@ -151628,6 +151820,10 @@
       "source": "a86c52cf1134f030",
       "output": "c89cd27a8a89a0be"
     },
+    "database.board.cancelled": {
+      "source": "56b2370635a17787",
+      "output": "8f51861c6bfc896a"
+    },
     "database.board.chooseGroupProperty": {
       "source": "e5b414d9288ce8ce",
       "output": "b4ed67a07829398b"
@@ -151635,6 +151831,26 @@
     "database.board.choosePropertyPlaceholder": {
       "source": "cb4be4eae1f558c5",
       "output": "fdb791d42a19c57d"
+    },
+    "database.board.dismiss": {
+      "source": "91b884fe922674f8",
+      "output": "c7f0efbc268249d8"
+    },
+    "database.board.dropped": {
+      "source": "5799ad1b854b9222",
+      "output": "10543da82999f118"
+    },
+    "database.board.grabbed": {
+      "source": "06cd077586f6377f",
+      "output": "12345fc95c8a298b"
+    },
+    "database.board.grip": {
+      "source": "1501687a7ec397c9",
+      "output": "454e061a69825e35"
+    },
+    "database.board.gripHint": {
+      "source": "ad195436fc866760",
+      "output": "bd98be4ae9fe3e6d"
     },
     "database.board.loadFailed": {
       "source": "5122e8d57601e05d",
@@ -151648,9 +151864,21 @@
       "source": "5f24468b6a1b3464",
       "output": "6ed6c0dbeb775910"
     },
+    "database.board.moveDown": {
+      "source": "54245735eed0043a",
+      "output": "f90f15e40a4bb504"
+    },
+    "database.board.moveFailed": {
+      "source": "4c882887d0573429",
+      "output": "96a8e9da6b619ca3"
+    },
     "database.board.moveTo": {
       "source": "3da84fe5c7a25db0",
       "output": "546afc3b9829ef5e"
+    },
+    "database.board.moveUp": {
+      "source": "ed16527abbf53609",
+      "output": "54c04dd59e9ebbcf"
     },
     "database.board.newCard": {
       "source": "a2d3641399ae1aac",
@@ -151667,6 +151895,18 @@
     "database.board.notGroupedTitle": {
       "source": "ecb5a567bb430d41",
       "output": "95dfcd221c152532"
+    },
+    "database.board.place": {
+      "source": "20d3037b3d7c31f1",
+      "output": "a533a51535ca1c05"
+    },
+    "database.board.placeSorted": {
+      "source": "aea8a669dce5060b",
+      "output": "0f57504095e6e39c"
+    },
+    "database.board.sortedHint": {
+      "source": "891e50562b8327af",
+      "output": "8405613e76fc6ae2"
     },
     "database.cells.checkbox": {
       "source": "d8624ded712e9b2e",
@@ -161645,8 +161885,8 @@
       "output": "42a9ea6b71041961"
     },
     "features.datenbank-ansichten.details.p2": {
-      "source": "4c318079e9687059",
-      "output": "085d978fb894fae4"
+      "source": "01cc5615861e11c3",
+      "output": "8945c2137e309c9a"
     },
     "features.datenbank-ansichten.details.p3": {
       "source": "6b5f3de931cfa302",
@@ -187374,6 +187614,10 @@
       "source": "a86c52cf1134f030",
       "output": "daf86fd15dc1f7c3"
     },
+    "database.board.cancelled": {
+      "source": "56b2370635a17787",
+      "output": "aab0f2f32d2d5337"
+    },
     "database.board.chooseGroupProperty": {
       "source": "e5b414d9288ce8ce",
       "output": "73ed2c61643a70ff"
@@ -187381,6 +187625,26 @@
     "database.board.choosePropertyPlaceholder": {
       "source": "cb4be4eae1f558c5",
       "output": "a4ed96fbf874332b"
+    },
+    "database.board.dismiss": {
+      "source": "91b884fe922674f8",
+      "output": "aaa819b02b7efafa"
+    },
+    "database.board.dropped": {
+      "source": "5799ad1b854b9222",
+      "output": "b87a5b6f5d42738d"
+    },
+    "database.board.grabbed": {
+      "source": "06cd077586f6377f",
+      "output": "62bb13695a62d831"
+    },
+    "database.board.grip": {
+      "source": "1501687a7ec397c9",
+      "output": "35d672ab1e9e6cca"
+    },
+    "database.board.gripHint": {
+      "source": "ad195436fc866760",
+      "output": "a3ab9f387f7eb8ad"
     },
     "database.board.loadFailed": {
       "source": "5122e8d57601e05d",
@@ -187394,9 +187658,21 @@
       "source": "5f24468b6a1b3464",
       "output": "a6b53a1b192dfab0"
     },
+    "database.board.moveDown": {
+      "source": "54245735eed0043a",
+      "output": "f4b9bf8c69e884b1"
+    },
+    "database.board.moveFailed": {
+      "source": "4c882887d0573429",
+      "output": "896910ff3f20faf4"
+    },
     "database.board.moveTo": {
       "source": "3da84fe5c7a25db0",
       "output": "7dc053bc48c6bf8f"
+    },
+    "database.board.moveUp": {
+      "source": "ed16527abbf53609",
+      "output": "b7970f9a080c1863"
     },
     "database.board.newCard": {
       "source": "a2d3641399ae1aac",
@@ -187413,6 +187689,18 @@
     "database.board.notGroupedTitle": {
       "source": "ecb5a567bb430d41",
       "output": "0a6e92935bc31111"
+    },
+    "database.board.place": {
+      "source": "20d3037b3d7c31f1",
+      "output": "fb7f711ea7d51981"
+    },
+    "database.board.placeSorted": {
+      "source": "aea8a669dce5060b",
+      "output": "a669595c8bc30185"
+    },
+    "database.board.sortedHint": {
+      "source": "891e50562b8327af",
+      "output": "c2ef39a9238cf991"
     },
     "database.cells.checkbox": {
       "source": "d8624ded712e9b2e",
@@ -197391,8 +197679,8 @@
       "output": "d603099a56490074"
     },
     "features.datenbank-ansichten.details.p2": {
-      "source": "4c318079e9687059",
-      "output": "84dc62d1fe9ca90e"
+      "source": "01cc5615861e11c3",
+      "output": "340edbf6651afe60"
     },
     "features.datenbank-ansichten.details.p3": {
       "source": "6b5f3de931cfa302",
@@ -223120,6 +223408,10 @@
       "source": "a86c52cf1134f030",
       "output": "1aa63bc214f4e08d"
     },
+    "database.board.cancelled": {
+      "source": "56b2370635a17787",
+      "output": "57df5ea4c95f258b"
+    },
     "database.board.chooseGroupProperty": {
       "source": "e5b414d9288ce8ce",
       "output": "b31168a2e6fe1661"
@@ -223127,6 +223419,26 @@
     "database.board.choosePropertyPlaceholder": {
       "source": "cb4be4eae1f558c5",
       "output": "778fe5a250766acf"
+    },
+    "database.board.dismiss": {
+      "source": "91b884fe922674f8",
+      "output": "4fe1891878a80065"
+    },
+    "database.board.dropped": {
+      "source": "5799ad1b854b9222",
+      "output": "0ac5b464f94d14bc"
+    },
+    "database.board.grabbed": {
+      "source": "06cd077586f6377f",
+      "output": "2f65928e122493a3"
+    },
+    "database.board.grip": {
+      "source": "1501687a7ec397c9",
+      "output": "80b61c08368c97bf"
+    },
+    "database.board.gripHint": {
+      "source": "ad195436fc866760",
+      "output": "2b0ec997d6ab871d"
     },
     "database.board.loadFailed": {
       "source": "5122e8d57601e05d",
@@ -223140,9 +223452,21 @@
       "source": "5f24468b6a1b3464",
       "output": "61b589a34f60d8e8"
     },
+    "database.board.moveDown": {
+      "source": "54245735eed0043a",
+      "output": "b063a2b49f639a40"
+    },
+    "database.board.moveFailed": {
+      "source": "4c882887d0573429",
+      "output": "3ad707e6b47b0d44"
+    },
     "database.board.moveTo": {
       "source": "3da84fe5c7a25db0",
       "output": "d20bba9e6a941acb"
+    },
+    "database.board.moveUp": {
+      "source": "ed16527abbf53609",
+      "output": "971b6d4927a96a8f"
     },
     "database.board.newCard": {
       "source": "a2d3641399ae1aac",
@@ -223159,6 +223483,18 @@
     "database.board.notGroupedTitle": {
       "source": "ecb5a567bb430d41",
       "output": "ee07917f51328605"
+    },
+    "database.board.place": {
+      "source": "20d3037b3d7c31f1",
+      "output": "e336584143789569"
+    },
+    "database.board.placeSorted": {
+      "source": "aea8a669dce5060b",
+      "output": "63dd95eb2846b796"
+    },
+    "database.board.sortedHint": {
+      "source": "891e50562b8327af",
+      "output": "a278c30ed177bfcb"
     },
     "database.cells.checkbox": {
       "source": "d8624ded712e9b2e",
@@ -233137,8 +233473,8 @@
       "output": "3465e7350e629735"
     },
     "features.datenbank-ansichten.details.p2": {
-      "source": "4c318079e9687059",
-      "output": "510c39f02d9a19db"
+      "source": "01cc5615861e11c3",
+      "output": "59f25327171d3f62"
     },
     "features.datenbank-ansichten.details.p3": {
       "source": "6b5f3de931cfa302",

@@ -149,7 +149,19 @@
     "noValue": "Bez wartości",
     "moveCard": "Działania dla tej karty",
     "moveTo": "Przenieś do „{column}”",
-    "newCard": "Nowa karta"
+    "newCard": "Nowa karta",
+    "moveUp": "W górę",
+    "moveDown": "W dół",
+    "grip": "Przenieś kartę „{title}”",
+    "gripHint": "Spacja: podnieś, strzałki: przesuń, spacja: upuść. Escape: anuluj.",
+    "place": "Kolumna „{column}”, pozycja {position} z {count}",
+    "placeSorted": "Kolumna „{column}”, sortowanie decyduje o miejscu",
+    "grabbed": "Podniesiono kartę „{title}”. {place}.",
+    "cancelled": "Przenoszenie anulowane. Karta „{title}” pozostaje na swoim miejscu.",
+    "dropped": "Upuszczono kartę „{title}”. {place}.",
+    "sortedHint": "Ten widok jest posortowany, dlatego sortowanie decyduje o miejscu w kolumnie. Usuń sortowanie, aby układać karty ręcznie.",
+    "moveFailed": "Nie przeniesiono karty „{title}”: {reason}",
+    "dismiss": "Zamknij komunikat"
   },
   "gallery": {
     "loading": "Ładowanie kart",

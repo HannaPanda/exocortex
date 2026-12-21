@@ -571,6 +571,40 @@ own, so the grid lines of #305 and the pinned cell's tint are unchanged.
   fight the click that opens the row. Their rows are selected in a table view
   of the same database.
 
+## Moving the cards of a board
+
+A card is dragged into another column, up and down its own, or onto "Ohne
+Wert" (issue #433). There is no board endpoint: a new column is
+`PATCH /api/documents/:id/values`, a new place among the cards is
+`POST /api/documents/:id/move` with the database as `parentId` and the
+neighbour as `afterSiblingId` or `beforeSiblingId` (ADR-011), and the second
+is only sent when the new value alone does not put the card there. An agent
+does the same with `exo_database_row_update` and `exo_page_move`.
+
+- **The rules** are pure functions in `board-cards.ts`, unit-tested: which slot
+  is under the pointer, what an arrow key does, which move a slot stands for.
+  A view with sorts has no order to drag into, so only the column changes
+  there, the target column is tinted instead of a line drawn, and dropping a
+  card elsewhere in its own column says why nothing moved.
+- **The gesture** is `use-card-drag.ts`, on pointer events like the sort
+  editor. A mouse takes the whole card, a finger only its grip, so swiping
+  over cards still scrolls. The card stays in the DOM until it is let go; a
+  copy follows the pointer and the page tree's amber line marks the place.
+  Near an edge the board, or the box around it, scrolls. Escape, or letting go
+  away from the board, changes nothing.
+- **Without dragging.** The grip is a button: Space or Enter takes the card,
+  the arrows move the mark, Space or Enter drops it, Escape or leaving the
+  grip gives it back, each step announced in a live region. The card's menu
+  keeps "Verschieben nach …" and adds "Nach oben" and "Nach unten".
+- **At once, and back** (`use-board-moves.ts`). Moves on their way are laid
+  over the loaded rows instead of written into the query cache, because the
+  realtime event of the first request makes the board read its rows before
+  the second is through. A refused move leaves the overlay, so the card goes
+  back, and the reason stands above the board.
+
+A reader without write access gets no grip and cannot drag. The board on the
+start page (issue #432) is the same component and behaves the same.
+
 ## A row beside its database: the side panel
 
 Issue #239, Notion's "side peek". The arrow beside a row's name, "Öffnen" in
