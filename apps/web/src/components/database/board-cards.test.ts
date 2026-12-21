@@ -44,31 +44,46 @@ function layout(rows: readonly DatabaseRow[]): Record<string, string[]> {
 
 function after(rowId: string, columnId: string, index: number, sorted = false) {
   const move = moveToSlot(ROWS, GROUP, rowId, { columnId, index }, sorted);
-  return { move, layout: layout(move === null ? ROWS : applyCardMove(ROWS, GROUP.id, move)) };
+  return { move, layout: layout(move === null ? ROWS : applyCardMove(ROWS, move)) };
 }
 
 describe('moving a card to a slot', () => {
   it('reorders within a column without touching the value', () => {
     const { move, layout: result } = after('c', 'open', 0);
-    expect(move).toEqual({ rowId: 'c', columnId: null, place: { side: 'before', rowId: 'a' } });
+    expect(move).toEqual({
+      rowId: 'c',
+      propertyId: 'status',
+      columnId: null,
+      place: { side: 'before', rowId: 'a' },
+    });
     expect(result.open).toEqual(['c', 'a', 'b']);
   });
 
   it('lands between two cards of another column', () => {
     const { move, layout: result } = after('d', 'open', 2);
-    expect(move).toEqual({ rowId: 'd', columnId: 'open', place: { side: 'after', rowId: 'b' } });
+    expect(move).toEqual({
+      rowId: 'd',
+      propertyId: 'status',
+      columnId: 'open',
+      place: { side: 'after', rowId: 'b' },
+    });
     expect(result).toEqual({ open: ['a', 'b', 'd', 'c'], done: [], [NO_VALUE_COLUMN]: ['e'] });
   });
 
   it('writes no order when the value alone puts the card there', () => {
     // d already stands between a and b in the database's order.
-    expect(after('d', 'open', 1).move).toEqual({ rowId: 'd', columnId: 'open', place: null });
+    expect(after('d', 'open', 1).move).toEqual({
+      rowId: 'd',
+      propertyId: 'status',
+      columnId: 'open',
+      place: null,
+    });
   });
 
   it('clears the value on the column without one', () => {
     const { layout: result, move } = after('a', NO_VALUE_COLUMN, 1);
     expect(result[NO_VALUE_COLUMN]).toEqual(['e', 'a']);
-    const moved = applyCardMove(ROWS, GROUP.id, move!).find((entry) => entry.document.id === 'a');
+    const moved = applyCardMove(ROWS, move!).find((entry) => entry.document.id === 'a');
     expect(moved?.values).toEqual([{ propertyId: 'status', value: null }]);
   });
 
@@ -78,21 +93,37 @@ describe('moving a card to a slot', () => {
 
   it('changes only the column in a sorted view', () => {
     expect(after('c', 'open', 0, true).move).toBeNull();
-    expect(after('d', 'open', 3, true).move).toEqual({ rowId: 'd', columnId: 'open', place: null });
+    expect(after('d', 'open', 3, true).move).toEqual({
+      rowId: 'd',
+      propertyId: 'status',
+      columnId: 'open',
+      place: null,
+    });
   });
 
   it('gives the same rows when a move is applied to an answer that has it already', () => {
     const { move } = after('d', 'open', 2);
-    const once = applyCardMove(ROWS, GROUP.id, move!);
-    expect(layout(applyCardMove(once, GROUP.id, move!))).toEqual(layout(once));
+    const once = applyCardMove(ROWS, move!);
+    expect(layout(applyCardMove(once, move!))).toEqual(layout(once));
+  });
+
+  it('changes the column the move was made in, whatever the board groups by now', () => {
+    const { move } = after('a', NO_VALUE_COLUMN, 1);
+    const other = { propertyId: 'priority', value: 'high' };
+    const rows = ROWS.map((entry) => ({ ...entry, values: [...entry.values, other] }));
+    const moved = applyCardMove(rows, move!).find((entry) => entry.document.id === 'a');
+    expect(moved?.values).toContainEqual(other);
+    expect(moved?.values).toContainEqual({ propertyId: 'status', value: null });
   });
 
   it('keeps the rows when the card or its neighbour is gone', () => {
     const place = { side: 'after' as const, rowId: 'gone' };
-    expect(applyCardMove(ROWS, GROUP.id, { rowId: 'x', columnId: 'done', place })).toEqual(ROWS);
-    expect(layout(applyCardMove(ROWS, GROUP.id, { rowId: 'a', columnId: null, place }))).toEqual(
-      layout(ROWS),
-    );
+    expect(
+      applyCardMove(ROWS, { rowId: 'x', propertyId: 'status', columnId: 'done', place }),
+    ).toEqual(ROWS);
+    expect(
+      layout(applyCardMove(ROWS, { rowId: 'a', propertyId: 'status', columnId: null, place })),
+    ).toEqual(layout(ROWS));
   });
 });
 

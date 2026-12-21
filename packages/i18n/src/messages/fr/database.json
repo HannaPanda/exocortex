@@ -161,6 +161,7 @@
     "dropped": "« {title} » déposée. {place}.",
     "sortedHint": "Cette vue est triée, le tri détermine donc la place dans la colonne. Supprime le tri pour organiser les cartes manuellement.",
     "moveFailed": "« {title} » n’a pas été déplacée : {reason}",
+    "placeFailed": "« {title} » se trouve dans la nouvelle colonne, mais pas à l’emplacement choisi : {reason}",
     "dismiss": "Fermer le message"
   },
   "gallery": {

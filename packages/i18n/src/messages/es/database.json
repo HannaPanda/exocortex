@@ -161,6 +161,7 @@
     "dropped": "«{title}» soltada. {place}.",
     "sortedHint": "Esta vista está ordenada, por lo que la ordenación determina la posición en la columna. Quita la ordenación para organizar las tarjetas a mano.",
     "moveFailed": "No se ha movido «{title}»: {reason}",
+    "placeFailed": "«{title}» está en la nueva columna, pero no en la posición elegida: {reason}",
     "dismiss": "Cerrar aviso"
   },
   "gallery": {

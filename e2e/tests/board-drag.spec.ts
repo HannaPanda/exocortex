@@ -250,6 +250,24 @@ test('puts the card back and says why when the server refuses', async ({ page, b
   await expectCards(column(page, board, 'Offen'), ['Eins', 'Zwei', 'Drei']);
 });
 
+test('keeps the card in its new column when only its place is refused', async ({
+  page,
+  baseURL,
+}) => {
+  const board = await openBoard(page, baseURL as string);
+  await page.route('**/api/documents/*/move', (route) =>
+    route.fulfill({ status: 403, json: { error: { code: 'forbidden', message: 'no' } } }),
+  );
+  const last = await card(page, 'Vier').boundingBox();
+  await carryTo(page, 'Zwei', { x: last!.x + 40, y: last!.y + last!.height + 30 });
+  await page.mouse.up();
+  await expect(page.getByTestId('board-notice')).toContainText('„Zwei“ liegt in der neuen Spalte');
+  await expect(page.getByTestId('board-notice')).toHaveRole('alert');
+  await expect(column(page, board, 'Erledigt')).toContainText('Zwei');
+  await expectCards(column(page, board, 'Offen'), ['Eins', 'Drei']);
+  expect(await stored(page, board)).toContain('Zwei: Erledigt');
+});
+
 test('changes only the column in a sorted view', async ({ page, baseURL }) => {
   const board = await openBoard(page, baseURL as string);
   await patchView(page, board, { sorts: [{ propertyId: 'title', direction: 'asc' }] });

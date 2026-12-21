@@ -27,6 +27,11 @@ export interface CardSlot {
  */
 export interface CardMove {
   rowId: string;
+  /**
+   * The grouping column the move was made in. It travels with the move,
+   * because the board may be showing another one before the move is sent.
+   */
+  propertyId: string;
   /** The new column, or `null` when the card stays in its own. */
   columnId: string | null;
   /** The new neighbour, or `null` when the order stays as it is. */
@@ -50,14 +55,10 @@ export function cardColumns(
 }
 
 /** The rows as they will be once the server has made this move. */
-export function applyCardMove(
-  rows: readonly DatabaseRow[],
-  propertyId: string,
-  move: CardMove,
-): DatabaseRow[] {
+export function applyCardMove(rows: readonly DatabaseRow[], move: CardMove): DatabaseRow[] {
   const card = rows.find((row) => row.document.id === move.rowId);
   if (card === undefined) return [...rows];
-  const { columnId, place } = move;
+  const { propertyId, columnId, place } = move;
   const moved =
     columnId === null
       ? card
@@ -116,13 +117,11 @@ export function moveToSlot(
   if (from === null || !columns.some((column) => column.id === slot.columnId)) return null;
   const valueOnly: CardMove = {
     rowId,
+    propertyId: groupProperty.id,
     columnId: from.columnId === slot.columnId ? null : slot.columnId,
     place: null,
   };
-  const landed = slotOfCard(
-    cardColumns(applyCardMove(rows, groupProperty.id, valueOnly), groupProperty),
-    rowId,
-  );
+  const landed = slotOfCard(cardColumns(applyCardMove(rows, valueOnly), groupProperty), rowId);
   const others = othersIn(columns, slot.columnId, rowId);
   const index = Math.min(slot.index, others.length);
   if (sorted || landed?.index === index) return valueOnly.columnId === null ? null : valueOnly;

@@ -129,7 +129,7 @@ function BoardColumns({
   const t = useTranslations('database.board');
   const hintId = React.useId();
   const rowsQuery = useDatabaseRows(documentId, { viewId: view.id, limit: 100 });
-  const moves = useBoardMoves(documentId, groupProperty.id, rowsQuery.data?.rows ?? NO_ROWS);
+  const moves = useBoardMoves(documentId, rowsQuery.data?.rows ?? NO_ROWS);
   const { rows } = moves;
   const columns = React.useMemo(() => cardColumns(rows, groupProperty), [groupProperty, rows]);
   // The panel steps through the cards column by column, top to bottom, the
@@ -194,7 +194,7 @@ function BoardColumns({
         failure={
           moves.failure === null
             ? null
-            : t('moveFailed', {
+            : t(moves.failure.inNewColumn ? 'placeFailed' : 'moveFailed', {
                 title: titleOf(moves.failure.rowId),
                 reason: moves.failure.reason,
               })
@@ -272,7 +272,13 @@ function BoardColumns({
                                 .map(({ id }) => ({ id, label: labelOf(id) })),
                               // Only the value, as before: the card keeps its
                               // place in the database's order.
-                              moveTo: (columnId) => moves.move({ rowId, columnId, place: null }),
+                              moveTo: (columnId) =>
+                                moves.move({
+                                  rowId,
+                                  propertyId: groupProperty.id,
+                                  columnId,
+                                  place: null,
+                                }),
                               reorder: sorted
                                 ? null
                                 : {

@@ -8724,6 +8724,10 @@
       "source": "20d3037b3d7c31f1",
       "output": "6c186c2041a506e7"
     },
+    "database.board.placeFailed": {
+      "source": "24508b5255dbfb64",
+      "output": "28f208827234f5cc"
+    },
     "database.board.placeSorted": {
       "source": "aea8a669dce5060b",
       "output": "8aec86eaa7d9781c"
@@ -44517,6 +44521,10 @@
     "database.board.place": {
       "source": "20d3037b3d7c31f1",
       "output": "8f2146e696a2ccd2"
+    },
+    "database.board.placeFailed": {
+      "source": "24508b5255dbfb64",
+      "output": "ce964dbbc29e4ff5"
     },
     "database.board.placeSorted": {
       "source": "aea8a669dce5060b",
@@ -80312,6 +80320,10 @@
       "source": "20d3037b3d7c31f1",
       "output": "9822c0b3d7b5fff6"
     },
+    "database.board.placeFailed": {
+      "source": "24508b5255dbfb64",
+      "output": "5070cbf8da3c80d4"
+    },
     "database.board.placeSorted": {
       "source": "aea8a669dce5060b",
       "output": "a98a725e30030c22"
@@ -116105,6 +116117,10 @@
     "database.board.place": {
       "source": "20d3037b3d7c31f1",
       "output": "a8f0af1819da2906"
+    },
+    "database.board.placeFailed": {
+      "source": "24508b5255dbfb64",
+      "output": "bb484ed1c292a320"
     },
     "database.board.placeSorted": {
       "source": "aea8a669dce5060b",
@@ -151900,6 +151916,10 @@
       "source": "20d3037b3d7c31f1",
       "output": "a533a51535ca1c05"
     },
+    "database.board.placeFailed": {
+      "source": "24508b5255dbfb64",
+      "output": "6dc76177f596b369"
+    },
     "database.board.placeSorted": {
       "source": "aea8a669dce5060b",
       "output": "0f57504095e6e39c"
@@ -187694,6 +187714,10 @@
       "source": "20d3037b3d7c31f1",
       "output": "fb7f711ea7d51981"
     },
+    "database.board.placeFailed": {
+      "source": "24508b5255dbfb64",
+      "output": "c62bc78a20a6ed2d"
+    },
     "database.board.placeSorted": {
       "source": "aea8a669dce5060b",
       "output": "a669595c8bc30185"
@@ -223487,6 +223511,10 @@
     "database.board.place": {
       "source": "20d3037b3d7c31f1",
       "output": "e336584143789569"
+    },
+    "database.board.placeFailed": {
+      "source": "24508b5255dbfb64",
+      "output": "695f887bdd356a42"
     },
     "database.board.placeSorted": {
       "source": "aea8a669dce5060b",

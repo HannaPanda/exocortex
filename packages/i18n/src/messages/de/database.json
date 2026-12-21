@@ -161,6 +161,7 @@
     "dropped": "„{title}“ abgelegt. {place}.",
     "sortedHint": "Diese Ansicht ist sortiert, deshalb bestimmt die Sortierung den Platz in der Spalte. Entferne die Sortierung, um Karten von Hand zu ordnen.",
     "moveFailed": "„{title}“ wurde nicht verschoben: {reason}",
+    "placeFailed": "„{title}“ liegt in der neuen Spalte, aber nicht an der gewählten Stelle: {reason}",
     "dismiss": "Meldung schließen"
   },
   "gallery": {

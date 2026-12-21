@@ -600,7 +600,10 @@ does the same with `exo_database_row_update` and `exo_page_move`.
   over the loaded rows instead of written into the query cache, because the
   realtime event of the first request makes the board read its rows before
   the second is through. A refused move leaves the overlay, so the card goes
-  back, and the reason stands above the board.
+  back, and the reason stands above the board. When the new value was stored
+  and only the place refused, the card stays in its new column and the board
+  says so. A move carries the column it was made in, so a view switched while
+  it waits does not redirect it.
 
 A reader without write access gets no grip and cannot drag. The board on the
 start page (issue #432) is the same component and behaves the same.

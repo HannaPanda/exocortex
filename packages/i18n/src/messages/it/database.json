@@ -161,6 +161,7 @@
     "dropped": "«{title}» rilasciata. {place}.",
     "sortedHint": "Questa vista è ordinata, quindi l’ordinamento determina la posizione nella colonna. Rimuovi l’ordinamento per ordinare le schede manualmente.",
     "moveFailed": "Impossibile spostare «{title}»: {reason}",
+    "placeFailed": "«{title}» si trova nella nuova colonna, ma non nella posizione scelta: {reason}",
     "dismiss": "Chiudi avviso"
   },
   "gallery": {

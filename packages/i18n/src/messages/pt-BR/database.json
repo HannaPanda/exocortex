@@ -161,6 +161,7 @@
     "dropped": "“{title}” solto. {place}.",
     "sortedHint": "Esta visualização está ordenada, portanto a ordenação determina a posição na coluna. Remova a ordenação para organizar os cartões manualmente.",
     "moveFailed": "“{title}” não foi movido: {reason}",
+    "placeFailed": "“{title}” está na nova coluna, mas não na posição selecionada: {reason}",
     "dismiss": "Fechar mensagem"
   },
   "gallery": {

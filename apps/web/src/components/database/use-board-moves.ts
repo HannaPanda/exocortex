@@ -15,9 +15,12 @@ export interface BoardMoves {
   rows: DatabaseRow[];
   move: (move: CardMove) => void;
   /** The last refused move, until the next one or until it is dismissed. */
-  failure: { rowId: string; reason: string } | null;
+  failure: { rowId: string; reason: string; inNewColumn: boolean } | null;
   dismissFailure: () => void;
 }
+
+/** The new value is stored and only the place in the order was refused. */
+class PlaceRefusedError extends Error {}
 
 /**
  * A board's moves, shown the moment a card is let go (issue #433).
@@ -28,18 +31,15 @@ export interface BoardMoves {
  * answer written over the cache would show the card in its new column at its
  * old height for that moment. A move leaves the overlay once the rows have
  * been read after it, or at once when it is refused, which is the card going
- * back.
+ * back. When only the second request is refused, the card is in its new column
+ * and stays there; the failure says that its place is not the chosen one.
  *
  * Both requests are the ordinary ones: the row's values, and the page move
  * that sets a row's place among its siblings (ADR-011). The moves of one
  * database run one after another, because each names a neighbour that the one
  * before it may just have put there.
  */
-export function useBoardMoves(
-  documentId: string,
-  groupPropertyId: string,
-  loaded: readonly DatabaseRow[],
-): BoardMoves {
+export function useBoardMoves(documentId: string, loaded: readonly DatabaseRow[]): BoardMoves {
   const client = useQueryClient();
   const [pending, setPending] = React.useState<readonly CardMove[]>([]);
   const [failure, setFailure] = React.useState<BoardMoves['failure']>(null);
@@ -48,14 +48,14 @@ export function useBoardMoves(
 
   const mutation = useMutation({
     scope: { id: `database-board-moves-${documentId}` },
-    mutationFn: async ({ rowId, columnId, place }: CardMove) => {
+    mutationFn: async ({ rowId, propertyId, columnId, place }: CardMove) => {
       if (columnId !== null) {
         await apiRequest(`/api/documents/${rowId}/values`, {
           method: 'PATCH',
           body: {
             values: [
               {
-                propertyId: groupPropertyId,
+                propertyId,
                 value: columnId === NO_VALUE_COLUMN ? null : columnId,
               },
             ],
@@ -71,12 +71,17 @@ export function useBoardMoves(
               ? { afterSiblingId: place.rowId }
               : { beforeSiblingId: place.rowId }),
           },
+        }).catch((error: unknown) => {
+          if (columnId === null) throw error;
+          throw new PlaceRefusedError(error instanceof Error ? error.message : String(error));
         });
       }
     },
     onError: (error, move) => {
-      settle(move);
-      setFailure({ rowId: move.rowId, reason: error.message });
+      const inNewColumn = error instanceof PlaceRefusedError;
+      // With the value stored the card stays until the rows have been read.
+      if (!inNewColumn) settle(move);
+      setFailure({ rowId: move.rowId, reason: error.message, inNewColumn });
     },
     onSettled: async (_data, _error, move) => {
       void client.invalidateQueries({ queryKey: databaseQueryKeys.row(move.rowId) });
@@ -86,12 +91,8 @@ export function useBoardMoves(
   });
 
   const rows = React.useMemo(
-    () =>
-      pending.reduce<DatabaseRow[]>(
-        (current, move) => applyCardMove(current, groupPropertyId, move),
-        [...loaded],
-      ),
-    [groupPropertyId, loaded, pending],
+    () => pending.reduce<DatabaseRow[]>(applyCardMove, [...loaded]),
+    [loaded, pending],
   );
 
   return {

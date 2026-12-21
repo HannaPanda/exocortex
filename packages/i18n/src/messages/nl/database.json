@@ -161,6 +161,7 @@
     "dropped": "„{title}” neergezet. {place}.",
     "sortedHint": "Deze weergave is gesorteerd, daarom bepaalt de sortering de positie in de kolom. Verwijder de sortering om kaarten handmatig te ordenen.",
     "moveFailed": "„{title}” is niet verplaatst: {reason}",
+    "placeFailed": "„{title}” staat in de nieuwe kolom, maar niet op de gekozen plek: {reason}",
     "dismiss": "Melding sluiten"
   },
   "gallery": {

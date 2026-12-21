@@ -161,6 +161,7 @@
     "dropped": "Dropped “{title}”. {place}.",
     "sortedHint": "This view is sorted, so the sort order determines the position in the column. Remove sorting to rearrange cards manually.",
     "moveFailed": "“{title}” wasn’t moved: {reason}",
+    "placeFailed": "“{title}” is in the new column, but not at the selected spot: {reason}",
     "dismiss": "Dismiss message"
   },
   "gallery": {
