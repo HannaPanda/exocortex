@@ -468,4 +468,63 @@ describe('a refused call the person approves', () => {
     expect(published).toHaveLength(2);
     expect(written).toEqual([]);
   });
+
+  it('runs a catalogue tool through the loop as the person, with exactly the frozen values', async () => {
+    const run = await chatRun();
+    const args = '{"body":"Danke","documentId":"doc12345678"}';
+    const item = await prisma.attentionItem.create({
+      data: {
+        workspaceId,
+        kind: 'APPROVAL',
+        status: 'OPEN',
+        title: 'Gesperrten Aufruf freigeben: exo_comment_create',
+        urgency: 'NORMAL',
+        recipientId: ownerId,
+        raisedByKind: 'ASSISTANT',
+        raisedById: ownerId,
+        system: false,
+        aiRunId: run.id,
+        options: [
+          { id: 'execute', label: null },
+          { id: 'skip', label: null },
+        ],
+        noteMode: 'NONE',
+        blocking: true,
+        action: 'Genau diesen Aufruf einmal ausführen.',
+        subject: {
+          kind: 'call',
+          tool: 'exo_comment_create',
+          arguments: args,
+          hash: callApprovalHash('exo_comment_create', args),
+          call: 1,
+          expiresAt: new Date(Date.now() + 60_000).toISOString(),
+          external: null,
+        },
+      },
+    });
+    await answer(item.id, 'execute');
+    const handed: { input: ToolRunnerFactoryInput; name: string; argumentsJson: string }[] = [];
+    const outcome = await createApprovedCallProcessor({
+      prisma,
+      settings: () => Promise.resolve(settings),
+      toolRunnerFactory: (input) => ({
+        ...factory(input),
+        run: ({ name, argumentsJson }) => {
+          handed.push({ input, name, argumentsJson });
+          return Promise.resolve({ text: 'Kommentar angelegt.', isError: false, refused: false });
+        },
+      }),
+    })(job(item.id));
+    expect(outcome).toEqual({ outcome: 'executed', code: null });
+    expect(handed).toHaveLength(1);
+    expect(handed[0]).toMatchObject({ name: 'exo_comment_create', argumentsJson: args });
+    // As the person the run acts for, under the run's own id and rules.
+    expect(handed[0]!.input).toMatchObject({
+      userId: ownerId,
+      runId: run.id,
+      writeMode: 'direct',
+      callApprovals: null,
+    });
+    expect((await resolutionOf(item.id)).callResult).toBe('Kommentar angelegt.');
+  });
 });

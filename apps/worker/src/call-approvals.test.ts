@@ -206,6 +206,22 @@ describe('laying a refused call before the person', () => {
     expect(subject.arguments).toBe('{"kcal":600}');
   });
 
+  it('freezes a writing tool of the catalogue that no proposal carries', async () => {
+    const { runner, raised } = runnerWith();
+    runner.noteUntrustedContent('web');
+    const refused = await runner.run(
+      call('exo_comment_create', { documentId: 'doc12345678', body: 'Danke' }),
+    );
+    expect(refused.refusal?.args.ways).toEqual(['approve_call', 'do_it_yourself']);
+    await runner.run(call(CALL_APPROVAL_TOOL_NAME, { call: 1 }));
+    const subject = callApprovalSubjectSchema.parse(raised[0]!.subject);
+    expect(subject).toMatchObject({
+      tool: 'exo_comment_create',
+      arguments: '{"body":"Danke","documentId":"doc12345678"}',
+      external: null,
+    });
+  });
+
   it('presents nothing for a number the lock did not refuse', async () => {
     const { runner, raised } = runnerWith();
     await runner.run(call('mcp_health__get_weight'));
