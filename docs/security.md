@@ -792,6 +792,15 @@ person, so the link is treated like a credential:
   a run and an agent still get `attention_human_only`. Every refusal is the
   same sentence, its reason only in `channel_event`. A proposal never gets a
   button.
+- **A work item's refused call (issue #441, ADR-141 addendum).** The worker's
+  loop hands the frozen call to `POST /api/ai/runs/:runId/call-approvals` on a
+  `call-approval` service token, the run's id signed into it and compared with
+  the path; `SessionGuard` never accepts that purpose and the route takes no
+  other. The API reads who decides from the work item (its requester, only
+  when that is the person the run acts for), checks the arguments are their
+  own canonical form, and raises the approval through the work's questions.
+  Only its recipient answers it, whoever else manages the work, and only as a
+  person (`attention_human_only` for every run, agent and token).
 - **Messages to oneself.** `POST /api/me/notify` is the one way a tool
   outside the deployment reaches a chat, and only its own owner's: the
   delivery names the person and the chat is read from their link when it is

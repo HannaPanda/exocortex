@@ -210,7 +210,9 @@ export class CallApprovalsService implements OnModuleInit, OnModuleDestroy {
   /**
    * The net under the bus: calls nobody took within the wait are not started,
    * calls nobody brought back are lost, and ended calls nobody carried on are
-   * carried on now.
+   * carried on now. Only an item that holds its run (`blocking`) is carried
+   * on at all, and the newest first, so an item that never will be (its
+   * work closed meanwhile) cannot keep the ones behind it waiting.
    */
   async sweep(options: { now?: Date; workspaceId?: string } = {}): Promise<void> {
     const now = options.now ?? new Date();
@@ -248,13 +250,15 @@ export class CallApprovalsService implements OnModuleInit, OnModuleDestroy {
       const ended = await this.prisma.$queryRaw<{ id: string }[]>`
         SELECT "id" FROM "attention_item"
          WHERE "status" = 'RESOLVED'
+           AND "blocking" = true
+           AND "aiRunId" IS NOT NULL
            AND "subject"->>'kind' = 'call'
            AND "resolution"->>'callOutcome' IN ('executed', 'failed', 'refused', 'not_started', 'lost')
            AND NOT ("resolution" ? 'resumedRunId')
            AND NOT ("resolution" ? 'resumeError')
            AND "settledAt" > ${horizon}
            ${scope}
-         ORDER BY "settledAt" ASC
+         ORDER BY "settledAt" DESC
          LIMIT ${SWEEP_BATCH}`;
       for (const row of ended) await this.afterCallEndedQuietly(row.id, `call-sweep-${row.id}`);
     } catch (error) {

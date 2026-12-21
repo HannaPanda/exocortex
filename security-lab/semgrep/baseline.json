@@ -56,6 +56,13 @@
       "reviewed": "2026-12-19"
     },
     {
+      "rule": "exo-public-route",
+      "path": "apps/api/src/attention/call-approval-requests.controller.ts",
+      "line": "async raise(",
+      "reason": "Public so that SessionGuard steps aside: the worker's tool loop laying a refused call of a work item's run before the requester (issue #441, ADR-141 addendum). The route verifies a service token of the purpose call-approval itself, with the run's id signed into it and equal to the path's, which no session and no other route accepts; who decides is read from the work item, never from the request, and without the service secret the route answers 404.",
+      "reviewed": "2026-12-21"
+    },
+    {
       "rule": "exo-server-fetch-dynamic-url",
       "path": "apps/api/src/documents/collaboration-bridge.service.ts",
       "reason": "The address is COLLABORATION_INTERNAL_URL from the validated environment plus a path built from a document id; no request chooses the host.",
