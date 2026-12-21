@@ -109,6 +109,9 @@ const PINNED = [
   'exo_favorite_reorder',
   'exo_favorites',
   'exo_features',
+  // The list of foreign text and withdrawing a mark (issue #430); setting one is no tool.
+  'exo_foreign_content',
+  'exo_foreign_mark_revoke',
   'exo_image_generate',
   'exo_inbox',
   'exo_knowledge_map',
