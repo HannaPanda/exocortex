@@ -1,5 +1,5 @@
 import { Prisma, type PrismaClient } from './client';
-import { fileDigestColumns } from './foreign-marks';
+import { FILE_DIGEST_COLUMNS } from './foreign-marks';
 
 /**
  * The stored foreign text one person may read, for the list "Als fremd
@@ -85,7 +85,7 @@ function fileBranch(readerId: string): Prisma.Sql {
       CASE WHEN a."correctedText" IS NULL THEN NULL ELSE a."textCorrectedById" END
         AS "correctedById",
       a."fetchedFromUrl" AS "fetchedFromUrl", a."screening"::text AS "screening",
-      a."storageKey" AS "storageKey", ${fileDigestColumns('a')},
+      a."storageKey" AS "storageKey", ${FILE_DIGEST_COLUMNS},
       'attachment' AS "origin", NULL::text AS "aiRunId",
       'FILE' AS "markKind"
     FROM "attachment" a

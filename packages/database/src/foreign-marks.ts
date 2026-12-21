@@ -25,7 +25,7 @@ import { Prisma, type PrismaClient } from './client';
  *
  * A file's text can be five million characters, so the text and the
  * description go in as digests (`contentDigest`), which PostgreSQL computes
- * for the list without handing the text over (`fileDigestColumns`). The
+ * for the list without handing the text over (`FILE_DIGEST_COLUMNS`). The
  * composition is one function either way, so both sides agree by
  * construction; an integration test holds the two digest implementations to
  * each other.
@@ -157,19 +157,17 @@ export function aiCellKey(rowId: string, propertyId: string): string {
 }
 
 /**
- * The digest columns of a file, computed by PostgreSQL. Must agree with
- * `contentDigest`: `convert_to(…, 'UTF8')` is the text's UTF-8 bytes.
+ * The digest columns of a file, computed by PostgreSQL, for the table read
+ * as `a`. Must agree with `contentDigest`: `convert_to(…, 'UTF8')` is the
+ * text's UTF-8 bytes.
  */
-export function fileDigestColumns(alias: string): Prisma.Sql {
-  const a = Prisma.raw(`"${alias}"`);
-  return Prisma.sql`
-    CASE WHEN COALESCE(${a}."correctedText", ${a}."extractedText") IS NULL THEN ${NO_TEXT}
-      ELSE encode(sha256(convert_to(COALESCE(${a}."correctedText", ${a}."extractedText"), 'UTF8')), 'hex')
+export const FILE_DIGEST_COLUMNS: Prisma.Sql = Prisma.sql`
+    CASE WHEN COALESCE(a."correctedText", a."extractedText") IS NULL THEN ${NO_TEXT}
+      ELSE encode(sha256(convert_to(COALESCE(a."correctedText", a."extractedText"), 'UTF8')), 'hex')
     END AS "textDigest",
-    CASE WHEN ${a}."imageDescription" IS NULL THEN ${NO_TEXT}
-      ELSE encode(sha256(convert_to(${a}."imageDescription", 'UTF8')), 'hex')
+    CASE WHEN a."imageDescription" IS NULL THEN ${NO_TEXT}
+      ELSE encode(sha256(convert_to(a."imageDescription", 'UTF8')), 'hex')
     END AS "descriptionDigest"`;
-}
 
 /** The fingerprints of these files as they are now; a file that is gone is left out. */
 export async function currentFileFingerprints(
@@ -178,9 +176,9 @@ export async function currentFileFingerprints(
 ): Promise<Map<string, string>> {
   if (ids.length === 0) return new Map();
   const rows = await prisma.$queryRaw<FileContent[]>(Prisma.sql`
-    SELECT "id", "storageKey", ${fileDigestColumns('attachment')}
-    FROM "attachment"
-    WHERE "id" = ANY(${[...new Set(ids)]}::text[]) AND "deletedAt" IS NULL
+    SELECT a."id", a."storageKey", ${FILE_DIGEST_COLUMNS}
+    FROM "attachment" a
+    WHERE a."id" = ANY(${[...new Set(ids)]}::text[]) AND a."deletedAt" IS NULL
   `);
   return new Map(rows.map((row) => [row.id, fileFingerprint(row)]));
 }

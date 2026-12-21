@@ -10,7 +10,7 @@ import {
   currentAiCellFingerprints,
   currentAppointmentFingerprints,
   currentFileFingerprints,
-  fileDigestColumns,
+  FILE_DIGEST_COLUMNS,
   validAiCellMarks,
   validAppointmentMarks,
   validFileMarks,
@@ -237,7 +237,7 @@ async function fileFingerprintNow(id: string): Promise<string> {
 describe('the fingerprint (issue #430)', () => {
   it('is the same whether PostgreSQL or the code digests the text', async () => {
     const rows = await prisma.$queryRaw<{ textDigest: string; descriptionDigest: string }[]>(
-      Prisma.sql`SELECT ${fileDigestColumns('attachment')} FROM "attachment" WHERE "id" = ${fileId}`,
+      Prisma.sql`SELECT ${FILE_DIGEST_COLUMNS} FROM "attachment" a WHERE a."id" = ${fileId}`,
     );
     expect(rows[0]).toEqual({
       textDigest: contentDigest(LETTER),
