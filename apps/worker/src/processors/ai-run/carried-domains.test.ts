@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { domainsFromToolCalls } from './carried-domains';
+import { domainsFromToolCalls, externalToolsFromToolCalls } from './carried-domains';
 
 function call(toolName: string, status = 'succeeded', openedDomain?: string): unknown {
   return {
@@ -60,5 +60,24 @@ describe('domainsFromToolCalls and external tools (issue #393, ADR-124)', () => 
     expect(domainsFromToolCalls([call('exo_toolbox', 'succeeded', 'external')])).toEqual([
       'external',
     ]);
+  });
+});
+
+describe('externalToolsFromToolCalls (issue #429)', () => {
+  it('carries the external tools that were called, once each, not the opening', () => {
+    expect(
+      externalToolsFromToolCalls([
+        call('mcp_health__log_meal'),
+        call('mcp_health__search_foods'),
+        call('mcp_health__search_foods', 'failed'),
+        call('exo_toolbox', 'succeeded', 'external'),
+        call('exo_page_read'),
+      ]),
+    ).toEqual(['mcp_health__log_meal', 'mcp_health__search_foods']);
+  });
+
+  it('leaves out a call that never reached its tool', () => {
+    expect(externalToolsFromToolCalls([call('mcp_health__log_meal', 'refused')])).toEqual([]);
+    expect(externalToolsFromToolCalls([{ toolName: 3 }])).toEqual([]);
   });
 });

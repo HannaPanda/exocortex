@@ -89,7 +89,8 @@ decision does not reopen it; web research stays as it is.
   share of some pages, not the workspace, and gets none.
 - **Offered whole, not guessed.** (Amended by ADR-124 on 2026-12-13: a set
   above 8,000 characters of definitions is named in the prompt and opened
-  with `exo_toolbox`, `domain: "external"`.) They form the domain `external`. A person
+  with `exo_toolbox`, `domain: "external"`; since issue #429 by name, tool by
+  tool.) They form the domain `external`. A person
   chose every one of them, so they are in every turn rather than picked by
   keywords, and `exo_toolbox` neither lists nor opens the domain. An agent
   profile that names domains has to name this one; one that names none

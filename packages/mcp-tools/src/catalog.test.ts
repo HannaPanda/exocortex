@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { EXOCORTEX_TOOLS, findTool, toolsFor } from './catalog.js';
+import {
+  EXOCORTEX_TOOLS,
+  findTool,
+  modelToolParameters,
+  toOpenAiToolList,
+  toolsFor,
+} from './catalog.js';
 import { type ExocortexApiClient } from './client.js';
 import { TOOL_DOMAINS } from './tool.js';
 
@@ -346,5 +352,54 @@ describe('tool domains', () => {
     const one = await toolbox.run(client, { domain: 'databases' });
     expect(one.text).toContain('exo_database_query');
     expect(one.text).not.toContain('exo_project_build');
+  });
+});
+
+describe('modelToolParameters (issue #429)', () => {
+  const ID = { type: 'string', minLength: 8, maxLength: 64, pattern: '^[^/?#\\\\%\\s]+$' };
+
+  it('drops the dialect line and the bounds of an identifier, nothing else', () => {
+    const schema = {
+      $schema: 'https://json-schema.org/draft/2020-12/schema',
+      type: 'object',
+      properties: {
+        documentId: ID,
+        ids: { type: 'array', items: { ...ID, description: 'Zeilen' }, maxItems: 50 },
+        time: { type: 'string', pattern: '^([01]\\d|2[0-3]):[0-5]\\d$' },
+        title: { type: 'string', minLength: 1, maxLength: 300 },
+      },
+      required: ['documentId'],
+    };
+    expect(modelToolParameters(schema)).toEqual({
+      type: 'object',
+      properties: {
+        documentId: { type: 'string' },
+        ids: { type: 'array', items: { type: 'string', description: 'Zeilen' }, maxItems: 50 },
+        time: { type: 'string', pattern: '^([01]\\d|2[0-3]):[0-5]\\d$' },
+        title: { type: 'string', minLength: 1, maxLength: 300 },
+      },
+      required: ['documentId'],
+    });
+  });
+
+  it('recognises the identifier rule the catalogue actually uses', () => {
+    const tool = findTool('exo_page_read')!;
+    const raw = JSON.stringify(tool.jsonSchema);
+    const told = JSON.stringify(modelToolParameters(tool.jsonSchema));
+    expect(raw).toContain('$schema');
+    expect(told).not.toContain('$schema');
+    expect(told).not.toContain('"pattern"');
+    expect(told.length).toBeLessThan(raw.length);
+  });
+
+  it('is what the built-in AI is sent, while the MCP schema stays whole', () => {
+    const [entry] = toOpenAiToolList([findTool('exo_page_rename')!]);
+    expect(JSON.stringify(entry!.function.parameters)).not.toContain('$schema');
+    expect(JSON.stringify(findTool('exo_page_rename')!.jsonSchema)).toContain('$schema');
+  });
+
+  it('leaves anything that is not an object alone', () => {
+    expect(modelToolParameters(null)).toBeNull();
+    expect(modelToolParameters([1])).toEqual([1]);
   });
 });

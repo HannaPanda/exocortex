@@ -12,6 +12,7 @@ import {
   type UntrustedOrigin,
 } from '@exocortex/contracts';
 import { type Logger } from '@exocortex/logger';
+import { modelToolParameters } from '@exocortex/mcp-tools';
 
 import { type ExternalToolBinding, type ExternalToolSource } from './external-mcp-tools';
 import { untrustedRefusal } from './tool-gate';
@@ -102,7 +103,9 @@ export function externalToolDefinition(binding: ExternalToolBinding): AiToolDefi
   return {
     name: binding.functionName,
     description: binding.description === '' ? head : `${head}\n\n${binding.description}`,
-    parameters: binding.inputSchema,
+    // Without the dialect line, like a catalogue tool's (issue #429): the
+    // fingerprint a person approved is the server's schema, unchanged.
+    parameters: modelToolParameters(binding.inputSchema),
   };
 }
 

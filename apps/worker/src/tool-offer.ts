@@ -7,6 +7,7 @@ import {
 import {
   type AnyToolDefinition,
   findTool,
+  modelToolParameters,
   OPENABLE_DOMAINS,
   selectToolDomains,
   type ToolDomain,
@@ -18,7 +19,7 @@ import {
 import { type ExternalToolBinding } from './external-mcp-tools';
 import {
   closedExternalServers,
-  externalOfferedUpFront,
+  externalOpenedUpFront,
   usableExternalTools,
 } from './external-offer';
 import { EXTERNAL_DOMAIN, externalToolDefinition } from './external-tool-call';
@@ -36,14 +37,18 @@ import { schemaByDomain } from './tool-schema-parts';
 export interface ToolOffer {
   tools: () => readonly AnyToolDefinition[];
   /**
-   * The external tools in this turn's request (issue #196): all the run may
-   * use once they are open, none before (issue #393, ADR-124).
+   * The external tools in this turn's request (issue #196): the ones the run
+   * has open, all of a small set, of a large one only what was carried or
+   * opened by name (issues #393 and #429, ADR-124).
    */
   external: () => readonly ExternalToolBinding[];
   /** The external tools the run may use but has not opened yet. */
   closedExternal: () => readonly ExternalToolBinding[];
-  /** Puts the external tools into the next request; `false` when there was nothing to open. */
-  openExternal: () => boolean;
+  /**
+   * Puts these external tools into the next request, as far as the run may
+   * use them; returns the ones that were not open before.
+   */
+  openExternal: (bindings: readonly ExternalToolBinding[]) => ExternalToolBinding[];
   /** `true` when this call widened the set; `false` when the domain was already open. */
   open: (domain: ToolDomain) => boolean;
   domains: () => ToolDomain[];
@@ -98,25 +103,32 @@ export function createToolOffer(input: CreateToolRunnerInput): ToolOffer {
     ).filter(allowed),
   );
   // Approved by a person for this workspace (issue #196); in the request from
-  // the start when they are small, named or carried, otherwise once the run
-  // opens them (issue #393, ADR-124).
+  // the start when they are small, otherwise the ones the conversation's last
+  // runs called, and the rest once the run opens them by name (issues #393
+  // and #429, ADR-124).
   const usable = usableExternalTools(input);
-  let externalOpen = externalOfferedUpFront({
+  const openNames = externalOpenedUpFront({
     bindings: usable,
-    taskText: input.taskText,
-    carriedDomains: [...domains],
+    carried: input.carriedExternalTools ?? [],
   });
-  domains.delete(EXTERNAL_DOMAIN);
-  if (externalOpen) domains.add(EXTERNAL_DOMAIN);
+  const syncExternalDomain = (): void => {
+    if (openNames.size > 0) domains.add(EXTERNAL_DOMAIN);
+    else domains.delete(EXTERNAL_DOMAIN);
+  };
+  syncExternalDomain();
 
   return {
-    external: () => (externalOpen ? usable : []),
-    closedExternal: () => (externalOpen ? [] : usable),
-    openExternal: () => {
-      if (externalOpen || usable.length === 0) return false;
-      externalOpen = true;
-      domains.add(EXTERNAL_DOMAIN);
-      return true;
+    external: () => usable.filter((binding) => openNames.has(binding.functionName)),
+    closedExternal: () => usable.filter((binding) => !openNames.has(binding.functionName)),
+    openExternal: (bindings) => {
+      const opened = bindings.filter(
+        (binding) =>
+          !openNames.has(binding.functionName) &&
+          usable.some((candidate) => candidate.functionName === binding.functionName),
+      );
+      for (const binding of opened) openNames.add(binding.functionName);
+      syncExternalDomain();
+      return opened;
     },
     tools: () =>
       toolsFor('ai', { includeMutating, domains: [...domains] }).filter(
@@ -143,7 +155,7 @@ export function offerDefinitions(offer: ToolOffer): AiToolDefinition[] {
     ...offer.tools().map((tool) => ({
       name: tool.name,
       description: tool.description,
-      parameters: tool.jsonSchema,
+      parameters: modelToolParameters(tool.jsonSchema),
     })),
     ...offer.external().map(externalToolDefinition),
   ];

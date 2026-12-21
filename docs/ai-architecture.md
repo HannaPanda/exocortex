@@ -1042,11 +1042,14 @@ same `exo_*` tool catalogue the external MCP server serves
   chosen by keywords: a person picked them. Up to `EXTERNAL_UPFRONT_CHARS`
   (8,000 characters of definitions) they are in every turn while the run's
   profile allows the domain; above it the prompt names each server and its
-  tools' titles, and `exo_toolbox` with `domain: "external"` (answered by
-  the loop, `apps/worker/src/external-offer.ts`) puts them into the next
-  turn. A task naming a server and a conversation whose earlier run used one
-  start with them open (issue #393, ADR-124: 64 tools of one server were 63 %
-  of a first request). `apps/worker/src/external-mcp-tools.ts` loads them when the run
+  tools by name and title, and `exo_toolbox` with `domain: "external"` and
+  `tools` (answered by the loop, `apps/worker/src/external-offer.ts`) puts
+  the named ones into the next turn (issue #393, ADR-124: 64 tools of one
+  server were 63 % of a first request). A conversation starts with the
+  external tools its last three runs called, never with the whole server,
+  and a tool not open yet is refused with the call that opens it (issue
+  #429: carrying the server put 145,000 characters into every turn of a
+  two-call meal entry). `apps/worker/src/external-mcp-tools.ts` loads them when the run
   starts and checks each call against the database again;
   `apps/worker/src/external-tool-call.ts` decides it (profile, write mode,
   `decideMutation` with the approved access class), calls the server through

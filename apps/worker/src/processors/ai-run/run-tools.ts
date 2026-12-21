@@ -26,7 +26,7 @@ import { type ToolRunner, type ToolRunnerFactoryInput } from '../../tool-runner'
 import { type AiRunDependencies } from '../ai-run';
 
 import { profileToolDomains, type RunProfile } from './agent-profile';
-import { carriedToolDomains } from './carried-domains';
+import { carriedToolUse, type CarriedToolUse } from './carried-domains';
 import { type RunNote } from './context-record';
 import { type EvalHold, evalToolDomains } from './eval-hold';
 import { taskTextFor } from './preparation';
@@ -107,9 +107,12 @@ interface RunToolsInput {
  * conversation's last runs already reached for a domain; and a page carrying
  * a picture or a PDF needs the attachment tools before anybody names them.
  */
-async function routeRunTools(input: RunToolsInput): Promise<ToolRoutingOutcome> {
+async function routeRunTools(
+  input: RunToolsInput,
+  carriedUse: CarriedToolUse,
+): Promise<ToolRoutingOutcome> {
   const { dependencies, run } = input;
-  const carried = await carriedToolDomains(dependencies.prisma, run);
+  const carried = carriedUse.domains;
   return routeToolDomains({
     enabled: input.settings['ai.semanticToolRouting'],
     text: taskTextFor(input.rest),
@@ -221,6 +224,7 @@ function createRunToolRunner(
     externalTools: ExternalToolSource | null;
     describeImage: ToolImageDescriber | null;
     routing: ToolRoutingOutcome;
+    carriedExternalTools: readonly string[];
     callTarget: 'chat' | 'work_item' | null;
   },
 ): ToolRunner {
@@ -233,6 +237,9 @@ function createRunToolRunner(
     taskText: taskTextFor(input.rest),
     requiredDomains: [],
     offeredDomains: input.routing.domains,
+    // The external tools the conversation called, not its whole server
+    // (issue #429, ADR-124).
+    carriedExternalTools: input.carriedExternalTools,
     describeImage: input.describeImage,
     reviewer: runReviewer(input),
     callApprovals:
@@ -308,7 +315,8 @@ export async function prepareRunTools(
   if (!input.enabled || input.dependencies.toolRunnerFactory === null) {
     return { runner: null, notes: [...input.policy.notes, ...(await replyLanguageNotes(input))] };
   }
-  const routing = await routeRunTools(input);
+  const carried = await carriedToolUse(input.dependencies.prisma, input.run);
+  const routing = await routeRunTools(input, carried);
   input.timeline.record(
     { kind: 'tool_routing', data: routing.event },
     routing.durationMs === null ? {} : { durationMs: routing.durationMs },
@@ -322,6 +330,7 @@ export async function prepareRunTools(
       input.logger,
     ),
     routing,
+    carriedExternalTools: carried.externalTools,
     callTarget: await callApprovalTarget(input),
   });
   // What the run was not offered, by name: told in the prompt, because the

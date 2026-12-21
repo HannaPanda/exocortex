@@ -1,3 +1,7 @@
+import { z } from 'zod';
+
+import { idSchema } from '@exocortex/contracts';
+
 import { type AnyToolDefinition, type ToolDomain, type ToolSurface } from './tool.js';
 import { ACCOUNT_DELETION_TOOLS } from './tools/account-deletion.js';
 import { ACCOUNT_EXPORT_TOOLS } from './tools/account-export.js';
@@ -188,6 +192,65 @@ export function toolSchemaChars(tools: readonly AnyToolDefinition[]): number {
   return JSON.stringify(toOpenAiToolList(tools)).length;
 }
 
+/**
+ * How an identifier argument is spelled in a converted schema: what
+ * `idSchema` turns into, read from the conversion rather than copied, so a
+ * change to the identifier rule is followed here without anybody noticing.
+ */
+const ID_JSON_SCHEMA = z.toJSONSchema(idSchema, { target: 'draft-2020-12', io: 'input' }) as {
+  type?: unknown;
+  minLength?: unknown;
+  maxLength?: unknown;
+  pattern?: unknown;
+};
+
+function isIdentifierSchema(node: Record<string, unknown>): boolean {
+  return (
+    node.type === 'string' &&
+    node.pattern === ID_JSON_SCHEMA.pattern &&
+    node.minLength === ID_JSON_SCHEMA.minLength &&
+    node.maxLength === ID_JSON_SCHEMA.maxLength
+  );
+}
+
+function compactSchemaNode(node: unknown): unknown {
+  if (Array.isArray(node)) return node.map(compactSchemaNode);
+  if (node === null || typeof node !== 'object') return node;
+  const record = node as Record<string, unknown>;
+  const identifier = isIdentifierSchema(record);
+  const result: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(record)) {
+    if (identifier && (key === 'pattern' || key === 'minLength' || key === 'maxLength')) continue;
+    result[key] = compactSchemaNode(value);
+  }
+  return result;
+}
+
+/**
+ * The input schema as the built-in AI's provider request carries it (issue
+ * #429): the tool's own schema without what tells a model nothing.
+ *
+ * Two things go. The `$schema` line names the JSON Schema dialect, which the
+ * provider does not read; at 54 characters on every tool it was 5 % of the
+ * whole catalogue. And an identifier argument loses its length bounds and
+ * its one-path-segment pattern: a model copies an id from an answer and
+ * never composes one, so the 70 characters it carried 368 times in the
+ * catalogue guided nothing. Everything that describes a value stays: a
+ * description, an enum, a date or time pattern, a numeric bound.
+ *
+ * This is what the model is *told*, never what is checked. The tool still
+ * parses its arguments with its own zod schema (`defineTool`), and the API
+ * validates behind that, so a malformed id gets the same readable refusal it
+ * always did. The MCP surfaces keep the full schema: their clients validate
+ * with it, and a changed `tools/list` is a change for every connected client.
+ */
+export function modelToolParameters(schema: unknown): unknown {
+  if (schema === null || typeof schema !== 'object' || Array.isArray(schema)) return schema;
+  return compactSchemaNode(
+    Object.fromEntries(Object.entries(schema).filter(([key]) => key !== '$schema')),
+  );
+}
+
 export function findTool(name: string): AnyToolDefinition | null {
   return EXOCORTEX_TOOLS.find((tool) => tool.name === name) ?? null;
 }
@@ -201,7 +264,7 @@ export function toOpenAiToolList(
     function: {
       name: tool.name,
       description: tool.description,
-      parameters: tool.jsonSchema,
+      parameters: modelToolParameters(tool.jsonSchema),
     },
   }));
 }

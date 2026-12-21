@@ -56,6 +56,16 @@ export function createToolboxTool(catalogue: readonly AnyToolDefinition[]): AnyT
             '"external" schaltet die freigegebenen Werkzeuge externer MCP-Server frei, wenn ' +
             'dein Prompt welche nennt.',
         ),
+      // Issue #429: a large external server is opened tool by tool, so a run
+      // carries the four tools it needs instead of 64 into every turn.
+      tools: z
+        .array(z.string().min(1).max(128))
+        .max(64)
+        .optional()
+        .describe(
+          'Nur mit domain "external": die Namen der externen Werkzeuge, die die Aufgabe ' +
+            'braucht, wie dein Prompt sie nennt. Nur diese werden freigeschaltet.',
+        ),
     }),
     surfaces: ['ai'],
     domain: 'core',

@@ -19,7 +19,7 @@ const CARRYING_STATUSES = new Set(['succeeded', 'failed']);
 
 /**
  * The domains the last runs of this conversation actually used or opened
- * (issue #206).
+ * (issue #206), and the external tools they called (issue #429).
  *
  * An `exo_toolbox` opening used to last one run. The next message of the same
  * conversation was offered only what its own words named, so "und die anderen
@@ -32,8 +32,8 @@ const CARRYING_STATUSES = new Set(['succeeded', 'failed']);
  * also holds everything a run was merely offered: carrying that forward would
  * make every guess permanent.
  */
-export async function carriedToolDomains(prisma: PrismaClient, run: AiRun): Promise<ToolDomain[]> {
-  if (run.conversationId === null) return [];
+export async function carriedToolUse(prisma: PrismaClient, run: AiRun): Promise<CarriedToolUse> {
+  if (run.conversationId === null) return { domains: [], externalTools: [] };
   const earlier = await prisma.aiRun.findMany({
     where: {
       conversationId: run.conversationId,
@@ -44,12 +44,41 @@ export async function carriedToolDomains(prisma: PrismaClient, run: AiRun): Prom
     take: CARRIED_RUNS,
     select: { id: true },
   });
-  if (earlier.length === 0) return [];
+  if (earlier.length === 0) return { domains: [], externalTools: [] };
   const events = await prisma.aiRunEvent.findMany({
     where: { runId: { in: earlier.map((entry) => entry.id) }, kind: 'tool_call' },
     select: { data: true },
   });
-  return domainsFromToolCalls(events.map((event) => event.data));
+  const data = events.map((event) => event.data);
+  return { domains: domainsFromToolCalls(data), externalTools: externalToolsFromToolCalls(data) };
+}
+
+/** What the last runs of a conversation hand on to the next one. */
+export interface CarriedToolUse {
+  /** The domains they used or opened, without the ones every run has. */
+  domains: ToolDomain[];
+  /** The external tools they called, by function name (issue #429). */
+  externalTools: string[];
+}
+
+/**
+ * The external tools a list of recorded tool calls reached (issue #429), by
+ * function name, sorted so two runs of the same history compare equal.
+ *
+ * The tools, not the server: the next message of a conversation that logged
+ * a meal needs the meal tools again, and carrying the whole server brought
+ * its 64 definitions into every turn of every later run.
+ */
+export function externalToolsFromToolCalls(data: readonly unknown[]): string[] {
+  const called = new Set<string>();
+  for (const entry of data) {
+    const parsed = aiRunToolCallEventDataSchema.safeParse(entry);
+    if (!parsed.success || !CARRYING_STATUSES.has(parsed.data.status)) continue;
+    if (parseExternalMcpFunctionName(parsed.data.toolName) !== null) {
+      called.add(parsed.data.toolName);
+    }
+  }
+  return [...called].sort();
 }
 
 /** The domains a list of recorded tool calls reached, without the ones every run has. */

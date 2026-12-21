@@ -360,8 +360,10 @@ async function runClaimed(
     ...heldRunnerInput({ prisma, run, settings, policy, externalTools }),
     taskText: '',
     requiredDomains: [],
-    // The external tools in the offer from the start, so the frozen name is found.
+    // The frozen external tool in the offer from the start, so its name is
+    // found however large its server is (issue #429).
     offeredDomains: subject.external === null ? ['core'] : ['core', 'external'],
+    carriedExternalTools: subject.external === null ? [] : [subject.tool],
     describeImage: null,
     reviewer: null,
     callApprovals: null,

@@ -55,3 +55,41 @@ it; a run that does not need it no longer carries 85,000 characters per
 turn. A model can still overlook the note and answer without the tools; the
 note says not to claim access is missing, and the inspector makes such a
 run visible. Eval replays are unchanged: they never get external tools.
+
+## Addendum (issue #429, 2026-12-21): opened tool by tool, carried tool by tool
+
+Point 3 left a hole that the health app found within a week. Once one run of
+a conversation had used or opened its tools, `external` was carried, and
+every later run of that conversation started with all 64 definitions again.
+A Telegram conversation lasts as long as its messages keep coming, so a meal
+entry with two calls carried 102 tools and 145,173 characters of schema into
+each of its turns, about 100,000 input tokens. The same happened when a task
+named the server.
+
+1. **A large set opens by name.** `exo_toolbox` takes `tools` beside
+   `domain: "external"`: the tools the task needs, by the server's tool name
+   or the function name, compared without case. Only those go into the next
+   turn. Called without names, it opens the rest only while the rest is
+   small (`EXTERNAL_UPFRONT_CHARS`); a large rest is listed back, so the next
+   call names what it needs. The prompt note now names each tool by name and
+   title, which is what the call takes.
+2. **A conversation carries tools, not servers.** The external tools the
+   last three runs called (`externalToolsFromToolCalls` in
+   `carried-domains.ts`) are in the request from the start; the rest stays
+   named. Naming the server no longer opens anything by itself: it saved one
+   turn and cost 85,000 characters on every turn after it.
+3. **A tool that is approved but not open is not called.** The run is told
+   how to open it instead (`tools: ["<name>"]`), so a call never goes out
+   with arguments guessed without the schema. An approved call (ADR-141)
+   names its frozen tool and finds it whatever the size of its server.
+4. **Small stays whole**, exactly as before, and nothing about authority
+   moves: approval, profile, write mode and the access class decide every
+   call as they did.
+
+Measured with `apps/worker/src/offer-measurement.ts` on the size profile of
+the health app: the Telegram meal entry went from 103 tools and 145,069
+characters to 43 tools and 67,731 (the external part from 83,959 to 12,770),
+the first meal of a new conversation pays the same from its second turn
+instead of the whole server. The note grew by about 700 characters, because
+it names each tool as well as its title. The test beside the module holds
+these numbers as ceilings.

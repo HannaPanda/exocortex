@@ -308,6 +308,13 @@ export interface CreateToolRunnerInput {
    * #196, ADR-086), or null when it has none or may use none.
    */
   externalTools: ExternalToolSource | null;
+  /**
+   * The external tools the conversation's last runs called, by function name
+   * (issue #429): in the request from the start when the workspace's set is
+   * too large to send whole (ADR-124). Absent opens none of a large set; an
+   * approved call names its own tool here.
+   */
+  carriedExternalTools?: readonly string[];
   logger: Logger;
   /** Ceiling for one tool call; see `AI_TOOL_CALL_TIMEOUT_MS`. */
   toolCallTimeoutMs: number;
@@ -370,6 +377,7 @@ export type ToolRunnerFactoryInput = Pick<
   | 'confinedWorkspaceId'
   | 'confinedPageRootId'
   | 'externalTools'
+  | 'carriedExternalTools'
   | 'toolCallTimeoutMs'
   | 'agentSession'
   | 'runId'
@@ -520,6 +528,21 @@ function executeExternalCall(context: {
   const binding = context.offer
     .external()
     .find((candidate) => candidate.functionName === call.name);
+  // Approved and usable, but not opened yet (issue #429): said with the way
+  // to open it, still without calling a tool whose definition the run lacks.
+  const closed = context.offer
+    .closedExternal()
+    .find((candidate) => candidate.functionName === call.name);
+  if (binding === undefined && closed !== undefined) {
+    return Promise.resolve({
+      text:
+        `Das externe Werkzeug ${call.name} ist noch nicht freigeschaltet. Ruf zuerst ` +
+        `exo_toolbox mit domain "external" und tools: ["${closed.toolName}"] auf; ab dem ` +
+        'nächsten Schritt steht es mit Beschreibung und Eingabeschema in deinen ' +
+        'Werkzeugdefinitionen.',
+      ...UNKNOWN_TOOL,
+    });
+  }
   if (input.externalTools === null || binding === undefined) {
     return Promise.resolve({ text: `Unbekanntes Werkzeug: ${call.name}`, ...UNKNOWN_TOOL });
   }
@@ -750,7 +773,7 @@ export function createToolRunner(input: CreateToolRunnerInput): ToolRunner {
       });
     }
     if (name === TOOLBOX_TOOL && openedDomain(argumentsJson) === EXTERNAL_DOMAIN) {
-      return openExternalTools(offer, input.logger, correlationId);
+      return openExternalTools(offer, argumentsJson, input.logger, correlationId);
     }
     const found = usableTool(input, name, correlationId);
     if ('refusal' in found) return found.refusal;

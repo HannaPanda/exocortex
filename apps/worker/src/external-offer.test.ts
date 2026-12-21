@@ -9,7 +9,7 @@ import {
   EXTERNAL_UPFRONT_CHARS,
   externalOfferNote,
   externalSchemaChars,
-  taskNamesServer,
+  requestedExternalNames,
 } from './external-offer';
 import { createToolRunner, type CreateToolRunnerInput } from './tool-runner';
 
@@ -74,13 +74,13 @@ function runnerWith(overrides: Partial<CreateToolRunnerInput> = {}) {
 const externalNames = (runner: ReturnType<typeof runnerWith>) =>
   runner.definitions.map((definition) => definition.name).filter((name) => name.startsWith('mcp_'));
 
-const toolbox = (domain: string) => ({
+const toolbox = (domain: string, tools?: readonly string[]) => ({
   name: 'exo_toolbox',
-  argumentsJson: JSON.stringify({ domain }),
+  argumentsJson: JSON.stringify(tools === undefined ? { domain } : { domain, tools }),
   correlationId: 'corr-1',
 });
 
-describe('external tools on demand (issue #393, ADR-124)', () => {
+describe('external tools on demand (issues #393 and #429, ADR-124)', () => {
   it('measures the fixture as large and its first two tools as small', () => {
     expect(externalSchemaChars(LARGE)).toBeGreaterThan(EXTERNAL_UPFRONT_CHARS);
     expect(externalSchemaChars(SMALL)).toBeLessThanOrEqual(EXTERNAL_UPFRONT_CHARS);
@@ -90,30 +90,59 @@ describe('external tools on demand (issue #393, ADR-124)', () => {
     expect(externalNames(runnerWith({ externalTools: source(SMALL) }))).toHaveLength(2);
   });
 
-  it('names a large set in the prompt instead of sending its definitions', () => {
+  it('names a large set in the prompt, by name and title, instead of sending its definitions', () => {
     const runner = runnerWith();
     expect(externalNames(runner)).toEqual([]);
     expect(runner.toolContext().domains).not.toContain('external');
     const note = externalOfferNote(runner.toolContext().closedExternal);
-    expect(note).toContain('- Health-App: Messwert 0 abrufen, Messwert 1 abrufen');
-    expect(note).toContain('exo_toolbox (domain: external)');
+    expect(note).toContain(
+      '- Health-App: tool_0 (Messwert 0 abrufen), tool_1 (Messwert 1 abrufen)',
+    );
+    expect(note).toContain('exo_toolbox (domain: external, tools: [Namen])');
     expect(note!.length).toBeLessThan(externalSchemaChars(LARGE) / 5);
   });
 
-  it('opens them with exo_toolbox, once, and the next turn carries them', async () => {
+  it('opens what the toolbox names, by tool or function name, and nothing else', async () => {
     const runner = runnerWith();
-    const opened = await runner.run(toolbox('external'));
+    const opened = await runner.run(
+      toolbox('external', ['tool_3', 'MCP_HEALTH__TOOL_7', 'tool_99']),
+    );
     expect(opened).toMatchObject({ isError: false, refused: false, openedDomain: 'external' });
-    expect(opened.text).toContain('mcp_health__tool_29: Messwert 29 abrufen');
-    expect(externalNames(runner)).toHaveLength(30);
-    expect(runner.toolContext().closedExternal).toEqual([]);
+    expect(opened.text).toContain('mcp_health__tool_3: Messwert 3 abrufen');
+    expect(opened.text).toContain(
+      'Diese Namen gibt es unter den freigegebenen Werkzeugen nicht: tool_99',
+    );
+    expect(externalNames(runner)).toEqual(['mcp_health__tool_3', 'mcp_health__tool_7']);
+    expect(runner.toolContext().domains).toContain('external');
+    expect(runner.toolContext().closedExternal[0]!.tools).toHaveLength(28);
 
-    const again = await runner.run(toolbox('external'));
+    const again = await runner.run(toolbox('external', ['tool_3']));
     expect(again.openedDomain).toBeUndefined();
-    expect(again.text).toContain('keine weiteren externen Werkzeuge');
+    expect(again.text).toContain('schon freigeschaltet');
   });
 
-  it('does not call a tool that is not open yet', async () => {
+  it('lists a large set back instead of opening all of it when no name is given', async () => {
+    const runner = runnerWith();
+    const listed = await runner.run(toolbox('external'));
+    expect(listed).toMatchObject({ isError: false, refused: false });
+    expect(listed.openedDomain).toBeUndefined();
+    expect(listed.text).toContain('Nenne in tools');
+    expect(listed.text).toContain('tool_29 (Messwert 29 abrufen)');
+    expect(externalNames(runner)).toEqual([]);
+  });
+
+  it('opens the rest without names once the rest is small', async () => {
+    const carried = LARGE.slice(0, 28).map((entry) => entry.functionName);
+    const runner = runnerWith({ carriedExternalTools: carried });
+    expect(externalNames(runner)).toHaveLength(28);
+    const opened = await runner.run(toolbox('external'));
+    expect(opened.openedDomain).toBe('external');
+    expect(externalNames(runner)).toHaveLength(30);
+    const nothing = await runner.run(toolbox('external'));
+    expect(nothing.text).toContain('keine weiteren externen Werkzeuge');
+  });
+
+  it('does not call a tool that is not open yet, and says how to open it', async () => {
     const runner = runnerWith();
     const result = await runner.run({
       name: 'mcp_health__tool_1',
@@ -121,21 +150,38 @@ describe('external tools on demand (issue #393, ADR-124)', () => {
       correlationId: 'corr-1',
     });
     expect(result.refused || result.isError).toBe(true);
+    expect(result.text).toContain('tools: ["tool_1"]');
   });
 
-  it('starts open when the task names the server or a conversation carried it', () => {
-    expect(taskNamesServer('Was sagt die Health-App zu meinem Schlaf?', LARGE)).toBe(true);
-    expect(taskNamesServer('Was habe ich gestern gegessen?', LARGE)).toBe(false);
-    expect(externalNames(runnerWith({ taskText: 'Hol aus health meinen Puls.' }))).toHaveLength(30);
-    expect(
-      externalNames(runnerWith({ offeredDomains: ['core', 'pages', 'external'] })),
-    ).toHaveLength(30);
+  it('starts with the tools a conversation carried, not the whole server', () => {
+    const carried = ['mcp_health__tool_2', 'mcp_health__tool_5', 'mcp_health__unknown'];
+    const runner = runnerWith({
+      offeredDomains: ['core', 'pages', 'external'],
+      carriedExternalTools: carried,
+    });
+    expect(externalNames(runner)).toEqual(['mcp_health__tool_2', 'mcp_health__tool_5']);
+    // Naming the server no longer opens all of it: that cost a turn's worth
+    // of schema on every turn after it (issue #429).
+    expect(externalNames(runnerWith({ taskText: 'Hol aus health meinen Puls.' }))).toEqual([]);
+    expect(externalNames(runnerWith({ offeredDomains: ['core', 'pages', 'external'] }))).toEqual(
+      [],
+    );
+  });
+
+  it('reads the names a toolbox call asked for', () => {
+    expect(requestedExternalNames('{"domain":"external","tools":["a","",3,"b"]}')).toEqual([
+      'a',
+      'b',
+    ]);
+    expect(requestedExternalNames('{"domain":"external"}')).toBeNull();
+    expect(requestedExternalNames('{"domain":"external","tools":[]}')).toBeNull();
+    expect(requestedExternalNames('not json')).toBeNull();
   });
 
   it('opens nothing a profile without the domain forbids', async () => {
     const runner = runnerWith({ allowedDomains: ['core', 'pages'] });
     expect(runner.toolContext().closedExternal).toEqual([]);
-    const result = await runner.run(toolbox('external'));
+    const result = await runner.run(toolbox('external', ['tool_1']));
     expect(result.openedDomain).toBeUndefined();
     expect(externalNames(runner)).toEqual([]);
   });
