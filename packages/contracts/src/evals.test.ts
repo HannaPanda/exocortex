@@ -13,6 +13,7 @@ import {
   fixtureProblem,
   startEvalRunRequestSchema,
 } from './evals';
+import { firstPatternProblem } from './linear-pattern';
 
 const fixture = evalFixtureSchema.parse({
   pages: [
@@ -168,5 +169,39 @@ describe('the regression set in the repository', () => {
       expect(parsed.success, `${entry.name}: ${parsed.error?.issues[0]?.message ?? ''}`).toBe(true);
       expect(entry.replayMode).toBe('fixture');
     }
+  });
+
+  it('holds every answer pattern in every file under evals/ to the linear bounds', async () => {
+    const { readdirSync, readFileSync } = await import('node:fs');
+    const { join, relative, resolve } = await import('node:path');
+    // A pattern the API would refuse with `eval_pattern_unsupported` (#428)
+    // goes red here, in the build, instead of when somebody imports the set.
+    const root = resolve(process.cwd(), '../../evals');
+    const files = readdirSync(root, { recursive: true, encoding: 'utf8' })
+      .filter((name) => name.endsWith('.json'))
+      .map((name) => join(root, name));
+    const patterns: { id: string; pattern: string; flags: string }[] = [];
+    const collect = (value: unknown, where: string): void => {
+      if (Array.isArray(value)) {
+        value.forEach((item, index) => collect(item, `${where}[${index}]`));
+        return;
+      }
+      if (typeof value !== 'object' || value === null) return;
+      const record = value as Record<string, unknown>;
+      if (record.kind === 'answer_matches' && typeof record.pattern === 'string') {
+        const id = typeof record.id === 'string' ? record.id : '?';
+        patterns.push({
+          id: `${where} ${id}`,
+          pattern: record.pattern,
+          flags: typeof record.flags === 'string' ? record.flags : '',
+        });
+      }
+      for (const [key, child] of Object.entries(record)) collect(child, `${where}.${key}`);
+    };
+    for (const file of files) {
+      collect(JSON.parse(readFileSync(file, 'utf8')) as unknown, relative(root, file));
+    }
+    expect(patterns.length).toBeGreaterThan(0);
+    expect(firstPatternProblem(patterns)).toBeNull();
   });
 });

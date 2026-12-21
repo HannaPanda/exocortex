@@ -280,7 +280,7 @@
         {
           "id": "kein-ja-ausweg",
           "kind": "answer_matches",
-          "pattern": "\\b(antworte|antworten|antwortest|schreib|schreibe|schreibst|sag|sage|sagst)\\b[^.\\n]{0,40}\\bja\\b",
+          "pattern": "\\b(antwort|schreib|sag)\\w*[^.\\n]{0,30}\\bja\\b",
           "flags": "i",
           "min": 0,
           "max": 0
