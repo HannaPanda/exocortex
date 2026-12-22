@@ -66,6 +66,7 @@ describe('flattenContainers', () => {
     ['- Eins\n\n  > [!pink] 🌸 T\n  > Text', '- Eins\n\n  > **T**\n  >\n  > Text'],
     ['- > [!pink] 🌸 T\n  > Text', '- > **T**\n  >\n  > Text'],
     ['| > [!info] Titel > Text | B |', '| Titel > Text | B |'],
+    ['| > [!info] ℹ️ Titel > Text | B |', '|  Titel > Text | B |'],
     ['```\n> [!info] Code\n```', '```\n> [!info] Code\n```'],
     ['> Zitat [!info] mittendrin', '> Zitat [!info] mittendrin'],
   ])('prints the heading of a callout, not its mark: %j', (markdown, expected) => {

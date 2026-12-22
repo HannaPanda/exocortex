@@ -123,11 +123,16 @@ function calloutHeading(keyword: string, text: string): string {
   return title === null ? '' : `**${escapeMarkdown(title)}**`;
 }
 
-/** In a table cell only the mark goes: where its heading ends is not written there. */
-const CALLOUT_IN_ROW = /(?<=\| )> \[![A-Za-z]+\] /g;
+/** In a table cell mark and symbol go: where its heading ends is not written there. */
+const CALLOUT_IN_ROW = /(?<=\| )> \[!([A-Za-z]+)\] ([^|\s]*)/g;
 
 function flattenRow(row: string): string {
-  const plain = row.replace(CALLOUT_IN_ROW, '');
+  const plain = row.replace(
+    CALLOUT_IN_ROW,
+    (_match, keyword: string, first: string) =>
+      // The first word is the symbol where there is one, and stays otherwise.
+      calloutAttributesFromHeader(keyword, first).title ?? '',
+  );
   if (!plain.includes(':::')) return plain;
   return plain
     .replace(/[ \t]{2,}/g, ' ')

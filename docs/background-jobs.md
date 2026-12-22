@@ -937,7 +937,8 @@ acts. A scoped maintenance job (`workspaceId`) sweeps one workspace.
 
 ### `backfill-embeddings`: the semantic index catches up
 
-A no-op while `search.semanticEnabled` is off (ADR-020). With it on, every two
+A no-op while `search.semanticEnabled` is off (ADR-020), and in a deployment
+with neither an OpenRouter key nor a local model server, without a log line. With it on, every two
 minutes it takes the newest pages, 32 at a time, that have no vector under the configured
 model, embeds them through the same `HybridSearchAdapter` the indexing worker
 writes through, and stops being work at all once they all have one. Newest

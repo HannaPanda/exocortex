@@ -99,18 +99,18 @@ take raw LaTeX from the page; a template without `$toc$` prints none.
 (`containers.ts`, issue #416) turns every `:::` block, and the heading line of a
 callout, into ordinary Markdown before Pandoc sees it:
 
-| Block                         | In the PDF                                                    |
-| ----------------------------- | ------------------------------------------------------------- |
-| toggle                        | opened: the title in bold, the content below                  |
-| columns                       | the columns one below the other, in their order               |
-| callout                       | a quote, its heading in bold, without symbol and colour       |
-| page, transclusion            | one line naming the page (the embedded text is not fetched)   |
-| database, saved search        | one line naming it; a table that changes daily is not printed |
-| file, PDF, video, audio       | one line with the file name                                   |
-| embed, bookmark               | one line with the web address, as a link                      |
-| path (breadcrumb)             | left out: it is navigation                                    |
-| table of contents             | Pandoc's own, see above                                       |
-| anything else in the notation | its words, without the colons                                 |
+| Block                         | In the PDF                                                                      |
+| ----------------------------- | ------------------------------------------------------------------------------- |
+| toggle                        | opened: the title in bold, the content below                                    |
+| columns                       | the columns one below the other, in their order                                 |
+| callout                       | a quote, its heading in bold (plain in a table cell), without symbol and colour |
+| page, transclusion            | one line naming the page (the embedded text is not fetched)                     |
+| database, saved search        | one line naming it; a table that changes daily is not printed                   |
+| file, PDF, video, audio       | one line with the file name                                                     |
+| embed, bookmark               | one line with the web address, as a link                                        |
+| path (breadcrumb)             | left out: it is navigation                                                      |
+| table of contents             | Pandoc's own, see above                                                         |
+| anything else in the notation | its words, without the colons                                                   |
 
 A new block needs an entry in `PDF_CONTAINERS`; a test compares the list with
 the editor's. An image keeps its size (33, 50 or 75 percent of the text width)
