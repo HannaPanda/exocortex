@@ -148,7 +148,7 @@ export function TableView({
     () => ({
       open: (rowId) => latest.current.openRow(rowId),
       toggle: (rowId, range) => latest.current.rowActions.toggleRow(rowId, range),
-      act: (row, action) => latest.current.rowActions.actionsFor(row)[action](),
+      act: (row, run) => run(latest.current.rowActions.actionsFor(row)),
       fill: (rowId, property, callbacks) =>
         latest.current.ai.fillCells(property, [rowId], callbacks),
       setValue: (rowId, propertyId, value) =>

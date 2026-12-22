@@ -202,7 +202,7 @@ function BoardColumns({
       // database's order.
       moveTo: (rowId, columnId) =>
         latest.current.moves.move({ rowId, propertyId: groupProperty.id, columnId, place: null }),
-      act: (row, action) => latest.current.actionsFor(row)[action](),
+      act: (row, run) => run(latest.current.actionsFor(row)),
       cardProps: (rowId) => latest.current.cardProps(rowId),
       gripProps: (rowId) => latest.current.gripProps(rowId),
     }),
@@ -335,7 +335,10 @@ function BoardColumns({
 interface BoardCardHandlers {
   place: (rowId: string, slot: CardSlot) => void;
   moveTo: (rowId: string, columnId: string) => void;
-  act: (row: DatabaseRow, action: 'duplicate' | 'copyLink' | 'trash') => void;
+  act: (
+    row: DatabaseRow,
+    run: (actions: Pick<BoardCardActions, 'duplicate' | 'copyLink' | 'trash'>) => void,
+  ) => void;
   cardProps: ReturnType<typeof useCardDrag>['cardProps'];
   gripProps: ReturnType<typeof useCardDrag>['gripProps'];
 }
@@ -386,9 +389,9 @@ const BoardCardItem = React.memo(function BoardCardItem({
           up: index === 0 ? null : () => handlers.place(rowId, { columnId, index: index - 1 }),
           down: last ? null : () => handlers.place(rowId, { columnId, index: index + 1 }),
         },
-    duplicate: () => handlers.act(row, 'duplicate'),
-    copyLink: () => handlers.act(row, 'copyLink'),
-    trash: () => handlers.act(row, 'trash'),
+    duplicate: () => handlers.act(row, (all) => all.duplicate()),
+    copyLink: () => handlers.act(row, (all) => all.copyLink()),
+    trash: () => handlers.act(row, (all) => all.trash()),
   };
   return (
     <BoardCard

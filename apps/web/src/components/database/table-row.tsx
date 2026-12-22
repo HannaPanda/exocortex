@@ -61,7 +61,7 @@ export const ROW_CONTROL_REVEAL =
 export interface TableRowHandlers {
   open: (rowId: string) => void;
   toggle: (rowId: string, range: boolean) => void;
-  act: (row: DatabaseRow, action: keyof RowHandleActions) => void;
+  act: (row: DatabaseRow, run: (actions: RowHandleActions) => void) => void;
   fill: (rowId: string, property: DatabaseProperty, callbacks: FillCallbacks) => void;
   setValue: (rowId: string, propertyId: string, value: CellValue) => void;
 }
@@ -100,12 +100,12 @@ export const DatabaseTableRow = React.memo(function DatabaseTableRow({
   const t = useTranslations('database.table');
   const actions = React.useMemo<RowHandleActions>(
     () => ({
-      openPeek: () => handlers.act(row, 'openPeek'),
-      openPage: () => handlers.act(row, 'openPage'),
-      duplicate: () => handlers.act(row, 'duplicate'),
-      copyLink: () => handlers.act(row, 'copyLink'),
-      move: () => handlers.act(row, 'move'),
-      trash: () => handlers.act(row, 'trash'),
+      openPeek: () => handlers.act(row, (all) => all.openPeek()),
+      openPage: () => handlers.act(row, (all) => all.openPage()),
+      duplicate: () => handlers.act(row, (all) => all.duplicate()),
+      copyLink: () => handlers.act(row, (all) => all.copyLink()),
+      move: () => handlers.act(row, (all) => all.move()),
+      trash: () => handlers.act(row, (all) => all.trash()),
     }),
     [handlers, row],
   );
