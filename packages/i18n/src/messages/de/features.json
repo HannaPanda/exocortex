@@ -1739,7 +1739,8 @@
     "details": {
       "p1": "Über das Seitenmenü stößt du die Veröffentlichung an, der Satz läuft im Hintergrund auf dem Server, und du bekommst ein PDF, das nach Buch aussieht und nicht nach Bildschirmausdruck: richtige Absatzumbrüche, Silbentrennung, Kopfzeilen, Inhaltsverzeichnis, Formeln im Satz statt als Bild. Ein Umschalter steht ausgeklappt im PDF, Spalten stehen untereinander, Bilder behalten Größe und Rahmen. Eine eingebettete Datenbank, Datei oder Webseite wird als Zeile mit ihrem Namen genannt.",
       "p2": "Das fertige PDF hängt als gewöhnlicher Anhang an der Seite. Das heißt: herunterladbar, löschbar, im Verlauf sichtbar, durchsuchbar wie jede andere Datei. Auch ein Agent kann es lesen, was der Weg ist, auf dem er prüft, ob sein Ergebnis wirklich so aussieht, wie es soll.",
-      "p3": "Aus dem Inhalt wird eine Prüfsumme gebildet, und die ist beides zugleich: Zwischenspeicher und Veraltet-Anzeige. Änderst du nichts, kostet ein zweiter Aufruf nichts und liefert dieselbe Datei. Änderst du die Seite, ist am PDF zu sehen, dass es nicht mehr zum Text passt. Ein Lauf lässt sich verfolgen, abbrechen und im Fehlerfall über sein Protokoll nachlesen."
+      "p3": "Aus dem Inhalt wird eine Prüfsumme gebildet, und die ist beides zugleich: Zwischenspeicher und Veraltet-Anzeige. Änderst du nichts, kostet ein zweiter Aufruf nichts und liefert dieselbe Datei. Änderst du die Seite, ist am PDF zu sehen, dass es nicht mehr zum Text passt. Ein Lauf lässt sich verfolgen, abbrechen und im Fehlerfall über sein Protokoll nachlesen.",
+      "p4": "Lässt du ein PDF von einem Programm wie Claude Code bauen, meldet es sich dort von selbst, sobald die Datei fertig ist. Das Programm muss dafür MCP-Tasks unterstützen; sonst fragt es wie bisher nach dem Stand."
     },
     "where": "Im Seitenmenü unter \"Als PDF veröffentlichen\"."
   },

@@ -1739,7 +1739,8 @@
     "details": {
       "p1": "Dal menu della pagina avvii la pubblicazione: l’impaginazione viene eseguita in background sul server e ottieni un PDF che sembra un libro vero e proprio anziché una stampa dello schermo: interruzioni di paragrafo corrette, sillabazione, intestazioni, indice, formule composte nel testo anziché come immagini. I blocchi a comparsa appaiono espansi nel PDF, le colonne sono disposte una sotto l’altra, le immagini mantengono dimensioni e bordi. Un database incorporato, un file o una pagina web vengono indicati con una riga con il loro nome.",
       "p2": "Il PDF finito viene salvato come un normale allegato alla pagina. Questo significa che è scaricabile, eliminabile, visibile nella cronologia e ricercabile come qualsiasi altro file. Anche un agente può leggerlo, verificando così se il risultato corrisponde davvero a quanto desiderato.",
-      "p3": "Dal contenuto viene generato un checksum, che funge al contempo da cache e da indicatore di obsolescenza. Se non modifichi nulla, una seconda richiesta non richiede tempo di calcolo e restituisce lo stesso file. Se modifichi la pagina, il PDF mostra che non corrisponde più al testo. Ogni esecuzione può essere monitorata, interrotta o analizzata tramite il log in caso di errori."
+      "p3": "Dal contenuto viene generato un checksum, che funge al contempo da cache e da indicatore di obsolescenza. Se non modifichi nulla, una seconda richiesta non richiede tempo di calcolo e restituisce lo stesso file. Se modifichi la pagina, il PDF mostra che non corrisponde più al testo. Ogni esecuzione può essere monitorata, interrotta o analizzata tramite il log in caso di errori.",
+      "p4": "Se fai creare un PDF a un programma come Claude Code, ti avvisa lì da solo appena il file è pronto. Per questo il programma deve supportare i task MCP; altrimenti chiede lo stato come prima."
     },
     "where": "Nel menu della pagina sotto «Pubblica come PDF»."
   },

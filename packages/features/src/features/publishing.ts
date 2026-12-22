@@ -6,7 +6,7 @@ export const PUBLISHING_FEATURES: readonly RegisteredFeature[] = [
     id: 'pdf-veroeffentlichen',
     area: 'veroeffentlichen',
     since: '2026-09-13',
-    references: ['#44', 'ADR-026'],
+    references: ['#44', 'ADR-026', '#446', 'ADR-152'],
     ui: {},
     settings: ['render.enabled', 'render.image', 'render.timeoutSeconds'],
     tools: [

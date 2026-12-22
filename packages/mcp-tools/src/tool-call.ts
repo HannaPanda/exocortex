@@ -1,26 +1,11 @@
 import { type HeldCall } from './ask-person.js';
 import { JSON_RPC_ERROR_CODES, type JsonRpcRequest, type JsonRpcResponse } from './json-rpc.js';
+import { taskForCall } from './task.js';
 import { type AnyToolDefinition, type ToolResult } from './tool.js';
+import { toMcpResult } from './tool-result.js';
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
-
-export function toMcpResult(result: ToolResult): Record<string, unknown> {
-  return {
-    content: [
-      { type: 'text', text: result.text },
-      // MCP's own content type for a picture (issue #204): a client that
-      // speaks to a multimodal model hands it over as an image, not as text.
-      ...(result.images ?? []).map((image) => ({
-        type: 'image',
-        data: image.data,
-        mimeType: image.mimeType,
-      })),
-    ],
-    structuredContent: result.data,
-    isError: result.isError ?? false,
-  };
 }
 
 /**
@@ -60,7 +45,7 @@ export function createToolCallAnswerer(input: {
       const text = confirmed
         ? `${ran.text}\n\n(Die Person hat der Rückfrage im Programm zugestimmt.)`
         : ran.text;
-      result = toMcpResult({ ...ran, text });
+      result = taskForCall(request, tool, ran) ?? toMcpResult({ ...ran, text });
     }
     return id === undefined || id === null ? null : { jsonrpc: '2.0', id, result };
   };

@@ -5,7 +5,7 @@ import { type ToolUsageCall } from '@exocortex/contracts';
 import { announceAgentSession, clientLabelFrom } from './agent-session.js';
 import { needsConfirmation, personQuestion } from './ask-person.js';
 import { createToolCallAnswerer } from './tool-call.js';
-export { toMcpResult } from './tool-call.js';
+export { toMcpResult } from './tool-result.js';
 import { describeApiError, type ExocortexApiClient, ExocortexApiError } from './client.js';
 import { type WriteConfirmationGate } from './confirm.js';
 import { buildServerInstructions } from './instructions.js';
@@ -20,6 +20,7 @@ import { cancelListening, createModernHandler, type ListenChannel } from './mode
 import { getMcpPrompt, listMcpPrompts } from './prompts.js';
 import { listMcpResources, listMcpResourceTemplates, readMcpResource } from './resources.js';
 import { MAX_RESOURCE_SUBSCRIPTIONS, type ResourceSubscriptions } from './subscriptions.js';
+import { offersTasks } from './task.js';
 import { type AnyToolDefinition, ToolInputValidationError, type ToolResult } from './tool.js';
 import { toolCallOutcome } from './tool-usage.js';
 import { createToolDiscoveryTools } from './tools/tool-discovery.js';
@@ -367,6 +368,7 @@ export function createMcpRequestHandler(options: McpRequestHandlerOptions): McpR
     agentSessionId: options.agentSession?.externalId,
     listen: options.listen,
     offered: { toolsListChanged, resources: context },
+    tasks: offersTasks(byName),
     handleShared: (request) => handleShared(request),
   });
 

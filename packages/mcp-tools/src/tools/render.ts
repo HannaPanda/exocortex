@@ -50,7 +50,7 @@ function describeTemplate(template: RenderTemplate): string {
   return `${template.name} [${template.renderer}] ${source}, ${variables} (id: ${template.id})`;
 }
 
-function describeJob(job: RenderJob): string {
+export function describeJob(job: RenderJob): string {
   const artifact =
     job.attachmentId === null
       ? 'noch keine Datei'

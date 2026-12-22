@@ -1739,7 +1739,8 @@
     "details": {
       "p1": "Publikację uruchamiasz z menu strony, skład odbywa się w tle na serwerze, a ty otrzymujesz plik PDF, który wygląda jak książka, a nie jak wydruk z ekranu: właściwe łamanie akapitów, dzielenie wyrazów, nagłówki, spis treści, wzory złożone jako tekst zamiast obrazu. Przełącznik jest w pliku PDF rozwinięty, kolumny są ułożone jedna pod drugą, a obrazy zachowują rozmiar i ramki. Osadzona baza danych, plik lub strona internetowa są wymieniane jako wiersz z ich nazwą.",
       "p2": "Gotowy dokument PDF pojawia się jako zwykły załącznik do strony. Oznacza to, że można go pobrać, usunąć, zobaczyć w historii i przeszukiwać jak każdy inny plik. Może go odczytać również agent – w ten sposób sprawdza, czy przygotowany przez niego wynik naprawdę wygląda tak, jak powinien.",
-      "p3": "Z treści wyliczana jest suma kontrolna, która pełni dwie funkcje naraz: służy jako pamięć podręczna i wskaźnik nieaktualności. Jeśli nic nie zmieniasz, ponowne wywołanie nic nie kosztuje i zwraca ten sam plik. Gdy zmienisz stronę, po pliku PDF widać, że nie pasuje już do tekstu. Przebieg procesu można śledzić, przerwać, a w razie problemów sprawdzić w protokole zdarzeń."
+      "p3": "Z treści wyliczana jest suma kontrolna, która pełni dwie funkcje naraz: służy jako pamięć podręczna i wskaźnik nieaktualności. Jeśli nic nie zmieniasz, ponowne wywołanie nic nie kosztuje i zwraca ten sam plik. Gdy zmienisz stronę, po pliku PDF widać, że nie pasuje już do tekstu. Przebieg procesu można śledzić, przerwać, a w razie problemów sprawdzić w protokole zdarzeń.",
+      "p4": "Jeśli zlecisz utworzenie pliku PDF programowi takiemu jak Claude Code, sam da ci tam znać, gdy plik będzie gotowy. Program musi w tym celu obsługiwać zadania MCP; w przeciwnym razie pyta o stan jak dotychczas."
     },
     "where": "W menu strony pod „Opublikuj jako PDF”."
   },

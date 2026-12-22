@@ -77,6 +77,10 @@ exo_render_artifact         → attachment id and download path
 exo_attachment_read_text    → read back what the PDF actually says
 ```
 
+An MCP client that declares the tasks extension on the call gets a handle from
+`exo_render_start` instead, asks for itself and hands the model the finished file
+(issue #446, [ADR-152](adr/ADR-152-a-pdf-export-as-a-task.md)).
+
 `exo_render_cancel` stops a build; `exo_render_jobs` lists what a workspace has
 built; `exo_render_delete` removes a finished build and its PDF.
 

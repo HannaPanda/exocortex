@@ -1739,7 +1739,8 @@
     "details": {
       "p1": "Trigger publication via the page menu, typesetting runs in the background on the server, and you get a PDF that looks like a book rather than a screen printout: proper paragraph breaks, hyphenation, headers, table of contents, and formulas typeset directly rather than rendered as images. Toggles appear expanded in the PDF, columns are stacked vertically, and images retain their size and border. An embedded database, file, or web page is referenced as a single line displaying its name.",
       "p2": "The finished PDF is attached to the page as an ordinary attachment. That means: downloadable, deletable, visible in the history, searchable just like any other file. An agent can read it too, which is how it checks whether its output truly looks the way it should.",
-      "p3": "A checksum is computed from the content, serving two purposes at once: cache and outdated indicator. If you change nothing, calling it a second time costs nothing and returns the same file. If you change the page, the PDF shows that it no longer matches the text. A run can be tracked, cancelled, and examined via its log in case of errors."
+      "p3": "A checksum is computed from the content, serving two purposes at once: cache and outdated indicator. If you change nothing, calling it a second time costs nothing and returns the same file. If you change the page, the PDF shows that it no longer matches the text. A run can be tracked, cancelled, and examined via its log in case of errors.",
+      "p4": "If you have a program such as Claude Code build a PDF, it tells you there by itself as soon as the file is ready. The program has to support MCP tasks for this; otherwise it asks for the status as before."
     },
     "where": "In the page menu under “Publish as PDF”."
   },

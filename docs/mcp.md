@@ -1986,10 +1986,12 @@ that nginx rule is added.
   download ticket (`exo_attachment_download_ticket`), so nothing has to cross
   a tool call as Base64. The _address_ needs no tool either: it is
   `/api/attachments/<id>/download` for every attachment, forever.
-- **No tasks, skills or file uploads over MCP.** The revision that
-  carries them is served; these parts of it are not announced. What each would
-  bring, and in which order, is decided in `docs/spikes/mcp-2026-07-28-412.md`
-  (issue #412).
+- **One task, no skills, no file uploads over MCP.** `exo_render_start` answers
+  with a task (`tasks/get`, `tasks/cancel`) where the call declares
+  `io.modelcontextprotocol/tasks` (issue #446,
+  [ADR-152](adr/ADR-152-a-pdf-export-as-a-task.md)); every other tool answers at once.
+  Skills and uploads are not announced. What each would bring, and in which order, is
+  decided in `docs/spikes/mcp-2026-07-28-412.md` (issue #412).
 - **Commenting is not editing.** The comment tools are the catalogue's answer to a problem `exo_page_write`
   cannot solve: an assistant asked to review a page has, until now, had only
   one way to say something — by changing the page. `exo_comment_create` lets it

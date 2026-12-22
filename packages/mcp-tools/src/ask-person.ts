@@ -1,7 +1,7 @@
 import { type ExocortexApiClient } from './client.js';
 import { type WriteConfirmationGate } from './confirm.js';
 import { type JsonRpcRequest } from './json-rpc.js';
-import { isModernRequest, requestMetaOf } from './modern.js';
+import { clientCapabilitiesOf, isModernRequest } from './modern.js';
 import { type AnyToolDefinition, type ToolResult } from './tool.js';
 
 /**
@@ -16,7 +16,6 @@ import { type AnyToolDefinition, type ToolResult } from './tool.js';
 
 /** The one question a held call carries. */
 const QUESTION_KEY = 'confirm';
-const CAPABILITIES_KEY = 'io.modelcontextprotocol/clientCapabilities';
 /** A dialog, not a document: enough to recognise the call by. */
 const MAX_ARGUMENTS_SHOWN = 1_200;
 
@@ -53,8 +52,7 @@ export function needsConfirmation(
  */
 function clientCanAsk(request: JsonRpcRequest): boolean {
   if (!isModernRequest(request)) return false;
-  const capabilities = requestMetaOf(request)[CAPABILITIES_KEY];
-  const elicitation = isRecord(capabilities) ? capabilities.elicitation : undefined;
+  const { elicitation } = clientCapabilitiesOf(request);
   if (!isRecord(elicitation)) return false;
   return Object.keys(elicitation).length === 0 || 'form' in elicitation;
 }

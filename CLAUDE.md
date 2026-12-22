@@ -1755,6 +1755,12 @@ describes each of them.
   `elicitation`. A decline and a dismissed dialog end the call, never the repeat.
   The question is a random name kept in `WriteConfirmationGate`, bound to tool,
   arguments and account, five minutes, one answer. It is no authorization.
+- ADR-152: a PDF export is an MCP task where the very call declares the
+  extension (`packages/mcp-tools/src/task.ts`, an experiment, `exo_render_start`
+  only). The handle is `render:<id>` and the export's row is the only state: every
+  `tasks/get` and `tasks/cancel` is the ordinary REST call as the caller, and what
+  is out of reach reads "Unknown task". A failed build is a completed task with an
+  error as its result; everybody else gets the answer they always got.
   Full list: `docs/adr/`.
 
 ## How to extend the system

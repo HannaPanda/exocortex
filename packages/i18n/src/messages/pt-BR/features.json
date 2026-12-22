@@ -1739,7 +1739,8 @@
     "details": {
       "p1": "Pelo menu da página você inicia a publicação, a diagramação acontece em segundo plano no servidor e você recebe um PDF com aparência de livro, e não de captura de tela: quebras de parágrafo corretas, hifenização, cabeçalhos, sumário e fórmulas diagramadas em vez de imagens. Um alternador aparece expandido no PDF, colunas ficam uma embaixo da outra e imagens mantêm o tamanho e a moldura. Um banco de dados, arquivo ou página da web incorporado é listado como uma linha com o seu nome.",
       "p2": "O PDF final fica como um anexo comum na página. Isso significa: pronto para download, descartável, visível no histórico e pesquisável como qualquer outro arquivo. Um agente também pode lê-lo, sendo essa a forma pela qual ele verifica se o resultado ficou realmente como esperado.",
-      "p3": "Um checksum é gerado a partir do conteúdo e serve para duas coisas ao mesmo tempo: cache e indicador de desatualização. Se você não alterar nada, uma segunda chamada não custa nada e retorna o mesmo arquivo. Se você alterar a página, dá para ver no PDF que ele não corresponde mais ao texto. O processo pode ser acompanhado, cancelado e, em caso de erro, consultado por meio do seu log."
+      "p3": "Um checksum é gerado a partir do conteúdo e serve para duas coisas ao mesmo tempo: cache e indicador de desatualização. Se você não alterar nada, uma segunda chamada não custa nada e retorna o mesmo arquivo. Se você alterar a página, dá para ver no PDF que ele não corresponde mais ao texto. O processo pode ser acompanhado, cancelado e, em caso de erro, consultado por meio do seu log.",
+      "p4": "Se você pedir a um programa como o Claude Code para gerar um PDF, ele avisa por conta própria assim que o arquivo estiver pronto. Para isso o programa precisa ser compatível com tarefas MCP; caso contrário, ele pergunta pelo status como antes."
     },
     "where": "No menu da página, em \"Publicar como PDF\"."
   },

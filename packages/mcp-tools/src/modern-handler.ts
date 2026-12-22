@@ -13,9 +13,11 @@ import {
   modernClientInfo,
   refuseModernRequest,
   REMOVED_METHODS,
+  TASKS_EXTENSION,
   toModernErrorCode,
   toModernResult,
 } from './modern.js';
+import { answerTaskMethod } from './task.js';
 
 /** Where a transport with one shared channel keeps its subscriptions. */
 export interface ListenChannel {
@@ -46,9 +48,14 @@ export function createModernHandler(input: {
   agentSessionId: string | undefined;
   listen: ListenChannel | undefined;
   offered: { toolsListChanged: boolean; resources: boolean };
+  /** Whether a tool here can answer with a task (issue #446). */
+  tasks: boolean;
   handleShared: (request: JsonRpcRequest) => Promise<JsonRpcResponse | null>;
 }): (request: JsonRpcRequest) => Promise<JsonRpcResponse | null> {
   const { client, listen } = input;
+  const capabilities = input.tasks
+    ? { ...input.capabilities, extensions: { [TASKS_EXTENSION]: {} } }
+    : input.capabilities;
 
   return async (request) => {
     const { id } = request;
@@ -76,7 +83,7 @@ export function createModernHandler(input: {
       const text = await input.instructions();
       return complete({
         supportedVersions: [MODERN_PROTOCOL_VERSION],
-        capabilities: input.capabilities,
+        capabilities,
         ...(text === null || text.length === 0 ? {} : { instructions: text }),
       });
     }
@@ -98,7 +105,8 @@ export function createModernHandler(input: {
       };
     }
 
-    const response = await input.handleShared(request);
+    const ofTask = input.tasks ? await answerTaskMethod(client, request) : null;
+    const response = ofTask ?? (await input.handleShared(request));
     if (response === null) return null;
     if ('result' in response) return complete(response.result);
     return {

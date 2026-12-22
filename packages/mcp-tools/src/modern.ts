@@ -19,6 +19,9 @@ import { MAX_RESOURCE_SUBSCRIPTIONS } from './subscriptions.js';
  */
 export const MODERN_PROTOCOL_VERSION = '2026-07-28';
 
+/** The extension that answers a call with a handle (issue #446, ADR-152). */
+export const TASKS_EXTENSION = 'io.modelcontextprotocol/tasks';
+
 const META = {
   protocolVersion: 'io.modelcontextprotocol/protocolVersion',
   clientInfo: 'io.modelcontextprotocol/clientInfo',
@@ -74,6 +77,12 @@ export function requestMetaOf(request: JsonRpcRequest): Record<string, unknown> 
   return isRecord(meta) ? meta : {};
 }
 
+/** What the client of this one request can do; nothing for a handshake client. */
+export function clientCapabilitiesOf(request: JsonRpcRequest): Record<string, unknown> {
+  const capabilities = requestMetaOf(request)[META.clientCapabilities];
+  return isRecord(capabilities) ? capabilities : {};
+}
+
 /**
  * Which era a request belongs to. It names its version in `_meta`, or in the
  * header, or asks for something only this revision has; everything else is a
@@ -113,14 +122,21 @@ function decodeHeaderValue(value: string): string {
   return encoded === undefined ? value : Buffer.from(encoded, 'base64').toString('utf8');
 }
 
-/** The body value `Mcp-Name` has to repeat, for the three methods that have one. */
+/** The parameter `Mcp-Name` has to repeat, for the methods that have one. */
+const NAMED_BY: ReadonlyMap<string, string> = new Map([
+  ['tools/call', 'name'],
+  ['prompts/get', 'name'],
+  ['resources/read', 'uri'],
+  ['tasks/get', 'taskId'],
+  ['tasks/update', 'taskId'],
+  ['tasks/cancel', 'taskId'],
+]);
+
 function nameInBody(request: JsonRpcRequest): string | undefined {
-  const params = paramsOf(request);
-  const value = request.method === 'resources/read' ? params.uri : params.name;
+  const key = NAMED_BY.get(request.method);
+  const value = key === undefined ? undefined : paramsOf(request)[key];
   return typeof value === 'string' ? value : undefined;
 }
-
-const NAMED_METHODS = new Set(['tools/call', 'resources/read', 'prompts/get']);
 
 function headerMismatch(request: JsonRpcRequest, headers: ModernHeaders): string | null {
   const version = requestMetaOf(request)[META.protocolVersion];
@@ -128,9 +144,8 @@ function headerMismatch(request: JsonRpcRequest, headers: ModernHeaders): string
     return 'MCP-Protocol-Version does not match the protocol version in _meta';
   }
   if (headers.method !== request.method) return 'Mcp-Method does not match the method in the body';
-  if (!NAMED_METHODS.has(request.method)) return null;
   const expected = nameInBody(request);
-  // A call without a name is refused for that by the method itself.
+  // Named by nothing, or a call without its name, which the method refuses.
   if (expected === undefined) return null;
   return headers.name === undefined || decodeHeaderValue(headers.name) !== expected
     ? 'Mcp-Name does not match the body'
@@ -182,8 +197,11 @@ export function toModernResult(
   const ttlMs = Object.hasOwn(TTL_MS, method) ? TTL_MS[method] : undefined;
   return {
     ...body,
-    // The one result that is a question carries its own type (issue #445).
-    resultType: body.resultType === 'input_required' ? 'input_required' : 'complete',
+    // A question (issue #445) and a task (issue #446) say so themselves.
+    resultType:
+      body.resultType === 'input_required' || body.resultType === 'task'
+        ? body.resultType
+        : 'complete',
     // Private, always: every list here depends on whose token asked.
     ...(ttlMs === undefined ? {} : { ttlMs, cacheScope: 'private' }),
     _meta: { ...(isRecord(body._meta) ? body._meta : {}), [META.serverInfo]: serverInfo },
@@ -219,6 +237,19 @@ export function listenFilterOf(
         request,
         JSON_RPC_ERROR_CODES.invalidParams,
         'subscriptions/listen needs a notifications filter',
+      ),
+    };
+  }
+  // No task is announced on a stream: a client asks how far one is. Wanting it
+  // without having declared tasks is an error all the same (issue #446).
+  const { extensions } = clientCapabilitiesOf(request);
+  if ('taskIds' in asked && !(isRecord(extensions) && TASKS_EXTENSION in extensions)) {
+    return {
+      refused: refusal(
+        request,
+        JSON_RPC_ERROR_CODES.missingClientCapability,
+        'Missing required client capability',
+        { requiredCapabilities: { extensions: { [TASKS_EXTENSION]: {} } } },
       ),
     };
   }

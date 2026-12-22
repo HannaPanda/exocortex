@@ -67,6 +67,8 @@ let streams: McpStreamsService;
 let ledger: MemoryLedger;
 let counted: ToolUsageCall[];
 /** What reached the REST API: method, path, journal headers. */
+/** The one export of the stand-in REST API; `null` once it is out of reach. */
+let job: Record<string, unknown> | null;
 let calls: { route: string; session: string; label: string }[];
 let clients: Client[];
 let controller: McpController;
@@ -88,9 +90,41 @@ function caller(token: string): McpCaller {
   };
 }
 
+/** A PDF export in one state, as the REST API answers it. */
+function exportJob(status: string): Record<string, unknown> {
+  const done = status === 'COMPLETED';
+  return {
+    id: 'renderjob1',
+    workspaceId: 'workspace1',
+    documentId: 'document1',
+    documentTitle: 'Bericht',
+    templateId: 'template1',
+    templateName: 'Standard',
+    renderer: 'LATEX_PDF',
+    source: 'DOCUMENT',
+    status,
+    variables: {},
+    inputHash: 'hash',
+    stale: false,
+    errorCode: status === 'FAILED' ? 'latex_failed' : null,
+    error: status === 'FAILED' ? 'LaTeX ist gescheitert.' : null,
+    logTail: null,
+    attachmentId: done ? 'attachment1' : null,
+    attachmentFilename: done ? 'bericht.pdf' : null,
+    attachmentByteSize: done ? 1000 : null,
+    createdAt: '2026-12-22T10:00:00.000Z',
+    startedAt: null,
+    finishedAt: null,
+    durationMs: null,
+    createdById: 'someuser1',
+    createdByName: 'Someone',
+  };
+}
+
 beforeEach(async () => {
   counted = [];
   calls = [];
+  job = exportJob('PENDING');
   clients = [];
   ledger = new MemoryLedger();
   app = Fastify();
@@ -106,6 +140,16 @@ beforeEach(async () => {
         label: String(request.headers['x-exocortex-agent-client']),
       });
       if (path === '/api/workspaces') return { workspaces: [] };
+      if (path === '/api/documents/document1/render')
+        return { job, reused: job?.status === 'COMPLETED' };
+      if (path.startsWith('/api/render/jobs/renderjob1') && job !== null) {
+        if (!path.endsWith('/cancel')) return { job };
+        if (job.status === 'COMPLETED') {
+          return reply.status(409).send({ code: 'conflict', message: 'Already finished' });
+        }
+        job = { ...job, status: 'CANCELLED' };
+        return { job };
+      }
       return reply.status(404).send({ code: 'not_found', message: 'Nothing here' });
     },
   });
@@ -470,6 +514,87 @@ describe('the envelope of 2026-07-28', () => {
       7,
     ]);
     expect(calls).toEqual([]);
+  });
+
+  describe('a PDF export as a task (issue #446)', () => {
+    const TASKS = { extensions: { 'io.modelcontextprotocol/tasks': {} } };
+    const meta = { ...META, 'io.modelcontextprotocol/clientCapabilities': TASKS };
+    const start = async (_meta: Record<string, unknown> = meta): Promise<Answer> =>
+      (
+        await post(
+          'tools/call',
+          {
+            _meta,
+            name: 'exo_render_start',
+            arguments: { documentId: 'document1', templateId: 'template1' },
+          },
+          { 'mcp-name': 'exo_render_start' },
+        )
+      ).body;
+    const ask = async (method: string, taskId = 'render:renderjob1'): Promise<Answer> =>
+      (await post(method, { _meta: meta, taskId, inputResponses: {} }, { 'mcp-name': taskId }))
+        .body;
+
+    it('hands out a handle, says how far it is and ends with the ordinary answer', async () => {
+      const discovered = await post('server/discover', { _meta: meta });
+      expect(discovered.body.result.capabilities).toMatchObject(TASKS);
+
+      expect((await start()).result).toMatchObject({
+        resultType: 'task',
+        taskId: 'render:renderjob1',
+        status: 'working',
+        ttlMs: null,
+      });
+      job = exportJob('RUNNING');
+      expect((await ask('tasks/get')).result).toMatchObject({
+        resultType: 'complete',
+        status: 'working',
+      });
+      expect((await ask('tasks/update')).result).toMatchObject({ resultType: 'complete' });
+      job = exportJob('COMPLETED');
+      const done = (await ask('tasks/get')).result;
+      expect(done).toMatchObject({ status: 'completed', result: { isError: false } });
+      expect(JSON.stringify(done.result)).toContain('bericht.pdf');
+      // One call, however often its state was asked.
+      expect(counted.map((call) => call.tool)).toEqual(['exo_render_start']);
+    });
+
+    it('reports a build that failed as a result that is an error', async () => {
+      job = exportJob('FAILED');
+      const { result } = await ask('tasks/get');
+      expect(result).toMatchObject({ status: 'completed', result: { isError: true } });
+      expect(JSON.stringify(result.result)).toContain('LaTeX ist gescheitert');
+    });
+
+    it('cancels, and lets a cancel that came too late pass', async () => {
+      expect((await ask('tasks/cancel')).error).toBeUndefined();
+      expect((await ask('tasks/get')).result).toMatchObject({ status: 'cancelled' });
+      job = exportJob('COMPLETED');
+      expect((await ask('tasks/cancel')).error).toBeUndefined();
+    });
+
+    it('says nothing about a task out of reach or never made', async () => {
+      job = null;
+      const gone = await ask('tasks/get');
+      expect(gone.error).toEqual({ code: -32602, message: 'Unknown task' });
+      calls = [];
+      expect((await ask('tasks/cancel', '../../api/me')).error).toEqual(gone.error);
+      expect(calls).toEqual([]);
+    });
+
+    it('answers as ever without the extension, and for a PDF that is there', async () => {
+      const plain = await start(META);
+      expect(plain.result).toMatchObject({ resultType: 'complete', isError: false });
+      expect(JSON.stringify(plain.result)).toContain('Bau eingereiht');
+      job = exportJob('COMPLETED');
+      expect((await start()).result).toMatchObject({ resultType: 'complete', isError: false });
+    });
+
+    it('refuses to announce tasks to a client that declared none', async () => {
+      const filter = { notifications: { taskIds: ['render:renderjob1'] } };
+      const answer = await post('subscriptions/listen', { _meta: META, ...filter });
+      expect(answer.body.error?.code).toBe(-32021);
+    });
   });
 
   it('reads a tool header that arrives encoded', async () => {

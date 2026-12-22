@@ -1739,7 +1739,8 @@
     "details": {
       "p1": "Via het paginamenu start je de publicatie, het zetten draait op de achtergrond op de server, en je krijgt een pdf die eruitziet als een boek en niet als een schermafdruk: juiste alinea-afbrekingen, woordafbreking, kopteksten, inhoudsopgave, formules gezet in plaats van als afbeelding. Een schakelaar staat uitgeklapt in de pdf, kolommen staan onder elkaar, afbeeldingen behouden grootte en kader. Een ingebedde database, bestand of webpagina wordt als een regel met de bijbehorende naam vermeld.",
       "p2": "De voltooide pdf hangt als een gewone bijlage aan de pagina. Dat betekent: downloadbaar, verwijderbaar, zichtbaar in de geschiedenis, doorzoekbaar zoals elk ander bestand. Ook een agent kan hem lezen, wat de manier is waarop deze controleert of zijn resultaat er echt uitziet zoals het hoort.",
-      "p3": "Van de inhoud wordt een controlesom gemaakt, en die is twee dingen tegelijk: cache en verouderingsindicator. Verander je niets, dan kost een tweede oproep niets en levert die hetzelfde bestand op. Verander je de pagina, dan is aan de pdf te zien dat hij niet meer bij de tekst past. Een proces kan worden gevolgd, afgebroken en bij fouten via het logboek worden nagelezen."
+      "p3": "Van de inhoud wordt een controlesom gemaakt, en die is twee dingen tegelijk: cache en verouderingsindicator. Verander je niets, dan kost een tweede oproep niets en levert die hetzelfde bestand op. Verander je de pagina, dan is aan de pdf te zien dat hij niet meer bij de tekst past. Een proces kan worden gevolgd, afgebroken en bij fouten via het logboek worden nagelezen.",
+      "p4": "Laat je een programma zoals Claude Code een pdf maken, dan meldt het zich daar vanzelf zodra het bestand klaar is. Het programma moet daarvoor MCP-taken ondersteunen; anders vraagt het zoals voorheen naar de status."
     },
     "where": "In het paginamenu onder „Als pdf publiceren”."
   },

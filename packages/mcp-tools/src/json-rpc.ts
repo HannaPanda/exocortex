@@ -50,6 +50,8 @@ export const JSON_RPC_ERROR_CODES = {
   resourceNotFound: -32002,
   /** 2026-07-28: a header and the body say different things. */
   headerMismatch: -32020,
+  /** 2026-07-28: asked for something its client did not declare. */
+  missingClientCapability: -32021,
   /** 2026-07-28: a version this server does not speak. */
   unsupportedProtocolVersion: -32022,
 } as const;
