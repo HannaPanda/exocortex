@@ -205,7 +205,7 @@ of the built-in AI changes a page that acts on later runs only as a proposal
 The loop decides before the call. `GUIDED_PAGE_TOOLS` in
 `packages/contracts` names every tool that changes a page a run names, with
 the argument naming it: the four text writes, taking a section out, renaming,
-moving, archiving, restoring from the trash or a snapshot, embedding pictures,
+writing the description, moving, archiving, restoring from the trash or a snapshot, embedding pictures,
 and a row's values (single and batch, because a template row hands them on).
 In the direct mode the gate asks `pageGuidesRuns` of each named page and
 `decideMutation` refuses a content write with `guides_runs`, naming

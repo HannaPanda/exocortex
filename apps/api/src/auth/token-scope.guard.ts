@@ -169,8 +169,8 @@ export class TokenScopeGuard implements CanActivate {
 
   /**
    * Refuses a direct run's write that would change a page acting on later
-   * runs (issue #431, ADR-121 addendum): its text, title, place, standing or
-   * row values, or a restore from one of its snapshots, whatever page the
+   * runs (issue #431, ADR-121 addendum): its text, title, description,
+   * place, standing or row values, or a restore from one of its snapshots, whatever page the
    * path names; archiving, restoring or moving a page into another workspace
    * also for every page under it. Asked of the database at the request, like
    * a grant; without

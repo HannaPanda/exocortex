@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   autonomyBlockedBy,
+  guidedPagesOf,
   isAutonomousWriteTool,
   isAutonomyEligibleTool,
   resolveRunAutonomy,
@@ -374,5 +375,16 @@ describe('decideMutation with a granted subtree (issue #397)', () => {
     ).toEqual({ writeMode: 'read_only', pageIds: [], subtreeIds: [] });
     expect(isAutonomyEligibleTool('exo_page_create')).toBe(true);
     expect(isAutonomyEligibleTool('exo_page_move')).toBe(false);
+  });
+});
+
+describe('the pages a description call names (issue #451)', () => {
+  it('asks about a written description, and not about hiding one', () => {
+    const named = (args: object) =>
+      guidedPagesOf('exo_page_description_set', JSON.stringify({ documentId: 'd1', ...args }));
+
+    expect(named({ description: 'x' }).pageIds).toEqual(['d1']);
+    expect(named({ description: null, hidden: true }).pageIds).toEqual(['d1']);
+    expect(named({ hidden: true }).pageIds).toEqual([]);
   });
 });

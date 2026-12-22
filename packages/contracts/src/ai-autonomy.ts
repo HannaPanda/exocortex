@@ -134,6 +134,8 @@ export function guidedPagesOf(
   }
   if (typeof parsed !== 'object' || parsed === null) return none;
   const args = parsed as Record<string, unknown>;
+  // Hiding a description is the page's look, like its layout (ADR-121).
+  if (toolName === 'exo_page_description_set' && args.description === undefined) return none;
   const named = args[field];
   const pageIds = (Array.isArray(named) ? named : [named]).filter(
     (id): id is string => typeof id === 'string' && id.length > 0,
