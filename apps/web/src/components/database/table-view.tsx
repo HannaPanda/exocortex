@@ -1,7 +1,6 @@
 'use client';
 
-import { Maximize2Icon, PlusIcon } from 'lucide-react';
-import Link from 'next/link';
+import { PlusIcon } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
@@ -11,9 +10,7 @@ import {
   DATABASE_COLUMN_MIN_WIDTH,
   DATABASE_TITLE_COLUMN_KEY,
   type DatabaseProperty,
-  type DatabaseRow,
   type DatabaseView,
-  isEmptyCellValue,
 } from '@exocortex/contracts';
 import {
   Button,
@@ -24,13 +21,12 @@ import {
   LoadingState,
   Table,
   TableBody,
-  TableCell,
   TableHead,
   TableHeader,
   TableRow,
 } from '@exocortex/ui';
 
-import { DocumentIcon } from '@/components/document/document-icon';
+import { useLatest } from '@/components/palette/contributions';
 import {
   useCreateDatabaseRow,
   useDatabaseRows,
@@ -41,10 +37,8 @@ import {
 import { useDocumentHrefs } from '@/lib/document-href-context';
 
 import { AddPropertyButton } from './add-property-button';
-import { AiCellMark } from './ai-cell-mark';
 import { useAiFillControls } from './ai-fill';
 import { AiFillProgress } from './ai-fill-progress';
-import { PropertyCell } from './cells';
 import {
   COLUMN_KEY_ATTRIBUTE,
   fittedColumnWidth,
@@ -52,18 +46,22 @@ import {
   TABLE_VIEW_ATTRIBUTE,
 } from './column-fit';
 import { type ColumnSortControls, TitleColumnHeader } from './column-sort';
-import { MoreRows } from './more-rows';
+import { MoreRows, useGrowingRows } from './more-rows';
 import { PropertyMenu } from './property-menu';
-import { RowHandle, type RowHandleActions } from './row-handle';
-import { PEEK_TRIGGER_ATTRIBUTE, useRowPeek, useRowPeekOrder } from './row-peek';
+import { useRowPeek, useRowPeekOrder } from './row-peek';
 import {
   clampColumnWidth,
   columnWidthOf,
-  ROW_HEIGHT_LINE_CLAMP,
   rowHeightOf,
   showRowIconsOf,
   visibleTableProperties,
 } from './table-columns';
+import {
+  CELL_LINES,
+  DatabaseTableRow,
+  ROW_CONTROL_REVEAL,
+  type TableRowHandlers,
+} from './table-row';
 import { useRowActions } from './use-row-actions';
 
 interface TableViewProps {
@@ -85,40 +83,6 @@ interface TableViewProps {
  * table is narrower than the page.
  */
 const TRAILING_COLUMN_WIDTH = 44;
-
-/**
- * The grid line every cell draws on its right and bottom edge (issue #305).
- *
- * Real borders, never a 1px background box: a browser rounds a border's width
- * to whole device pixels, a background only its edges, so at 150 % zoom a
- * line drawn as a box came out twice as thick as the borders beside it. The
- * trailing column carries no right border, because nothing follows it.
- */
-const CELL_LINES = 'border-r border-b border-border';
-
-/**
- * The row tint (`TableRow`: `muted/50` on hover, or while one of its cells has
- * a menu open) for the pinned title cell, made opaque. The pinned cell covers
- * the columns scrolling underneath it, so a translucent tint let their text
- * show through it, and it doubled the row's own tint where both overlapped.
- * Mixed in sRGB with the page colour, it is the colour the rest of the row
- * shows, pixel for pixel.
- */
-const PINNED_ROW_TINT = cn(
-  'group-hover:bg-[color-mix(in_srgb,var(--color-muted)_50%,var(--color-background))]',
-  'group-has-aria-expanded:bg-[color-mix(in_srgb,var(--color-muted)_50%,var(--color-background))]',
-  // A selected row is tinted all the way (issue #244); muted is opaque, so the
-  // pinned cell shows exactly what the row behind it shows.
-  'group-data-[state=selected]:bg-muted',
-);
-
-/**
- * A row's checkbox and handle wait for the pointer (issue #244): hidden
- * until the row is hovered or one of them has focus, shown on every row while
- * any row is selected, and always on a touch screen, where nothing hovers.
- */
-const ROW_CONTROL_REVEAL =
-  'opacity-0 focus-visible:opacity-100 group-hover:opacity-100 pointer-coarse:opacity-100';
 
 export function TableView({
   workspaceId,
@@ -169,13 +133,33 @@ export function TableView({
 
   const rowHeight = rowHeightOf(view);
   const showRowIcons = showRowIconsOf(view);
-  const columns = visibleTableProperties(view, properties);
+  const columns = React.useMemo(() => visibleTableProperties(view, properties), [properties, view]);
   const propertyNames = React.useMemo(
     () => properties.map((property) => property.name),
     [properties],
   );
 
   const { widthOf, dragWidth, commitWidth } = useColumnWidths(documentId, view);
+
+  // One object for the table's lifetime, so that a row is drawn again only
+  // when something it shows has changed (issue #447).
+  const latest = useLatest({ openRow, rowActions, ai, updateValues });
+  const handlers = React.useMemo<TableRowHandlers>(
+    () => ({
+      open: (rowId) => latest.current.openRow(rowId),
+      toggle: (rowId, range) => latest.current.rowActions.toggleRow(rowId, range),
+      act: (row, action) => latest.current.rowActions.actionsFor(row)[action](),
+      fill: (rowId, property, callbacks) =>
+        latest.current.ai.fillCells(property, [rowId], callbacks),
+      setValue: (rowId, propertyId, value) =>
+        latest.current.updateValues.mutate({
+          rowId,
+          request: { values: [{ propertyId, value }] },
+        }),
+    }),
+    [latest],
+  );
+  const rows = useGrowingRows(rowsQuery.rows);
 
   /**
    * A column as wide as its widest content (issue #277), stored like a
@@ -196,19 +180,10 @@ export function TableView({
     return <ErrorState title={t('loadFailed')} onRetry={rowsQuery.refetch} />;
   }
 
-  const { rows } = rowsQuery;
   const totalWidth =
     widthOf(DATABASE_TITLE_COLUMN_KEY) +
     columns.reduce((sum, property) => sum + widthOf(property.id), 0) +
     TRAILING_COLUMN_WIDTH;
-
-  const setValue = (
-    row: DatabaseRow,
-    propertyId: string,
-    value: DatabaseRow['values'][number]['value'],
-  ) => {
-    updateValues.mutate({ rowId: row.document.id, request: { values: [{ propertyId, value }] } });
-  };
 
   return (
     <>
@@ -320,101 +295,22 @@ export function TableView({
               </TableHead>
             </TableRow>
           </TableHeader>
-          <TableBody>
+          {/* Every checkbox shows while one row is selected. Said once here, not
+              to each row, or the first tick would draw them all again. */}
+          <TableBody className="group/rows" data-selecting={rowActions.selecting ? '' : undefined}>
             {rows.map((row) => (
-              <TableRow
+              <DatabaseTableRow
                 key={row.document.id}
-                className="group"
-                data-testid={`database-row-${row.document.id}`}
-                data-state={rowActions.isSelected(row.document.id) ? 'selected' : undefined}
-              >
-                <TableCell
-                  className={cn(
-                    'sticky left-0 z-10 bg-background p-0 align-top',
-                    CELL_LINES,
-                    PINNED_ROW_TINT,
-                  )}
-                  {...{ [COLUMN_KEY_ATTRIBUTE]: DATABASE_TITLE_COLUMN_KEY }}
-                >
-                  <div className="flex min-h-8 items-start gap-1 px-1.5 py-1.5">
-                    <RowControls
-                      title={row.document.title}
-                      readOnly={readOnly}
-                      selecting={rowActions.selecting}
-                      selected={rowActions.isSelected(row.document.id)}
-                      onToggle={(range) => rowActions.toggleRow(row.document.id, range)}
-                      actions={rowActions.actionsFor(row)}
-                    />
-                    {showRowIcons && row.document.icon !== null ? (
-                      // Same box height as one line of the title, so the icon
-                      // sits on the first line however many lines wrap below.
-                      <DocumentIcon
-                        icon={row.document.icon}
-                        iconColor={row.document.iconColor}
-                        type={row.document.type}
-                        className="h-5 text-muted-foreground"
-                      />
-                    ) : null}
-                    <Link
-                      href={hrefs.href(workspaceId, row.document.id, row.document.type)}
-                      title={row.document.title}
-                      // `whitespace-normal` undoes the `nowrap` the TableCell
-                      // primitive sets: white-space inherits, so without it a
-                      // wrapped row height would still render one line.
-                      className={cn(
-                        'min-w-0 flex-1 break-words whitespace-normal hover:underline',
-                        ROW_HEIGHT_LINE_CLAMP[rowHeight],
-                      )}
-                    >
-                      {row.document.title}
-                    </Link>
-                    <Button
-                      variant="ghost"
-                      size="icon-sm"
-                      aria-label={t('openRow')}
-                      title={t('openRow')}
-                      data-testid="open-row-peek"
-                      aria-pressed={peek?.peekId === row.document.id}
-                      {...{ [PEEK_TRIGGER_ATTRIBUTE]: row.document.id }}
-                      className={cn(
-                        'shrink-0',
-                        peek?.peekId === row.document.id ? null : ROW_CONTROL_REVEAL,
-                      )}
-                      onClick={() => openRow(row.document.id)}
-                    >
-                      <Maximize2Icon />
-                    </Button>
-                  </div>
-                </TableCell>
-                {columns.map((property) => {
-                  const cellValue =
-                    row.values.find((entry) => entry.propertyId === property.id)?.value ?? null;
-                  return (
-                    <TableCell
-                      key={property.id}
-                      className={cn('group/cell relative p-0 align-top', CELL_LINES)}
-                      {...{ [COLUMN_KEY_ATTRIBUTE]: property.id }}
-                    >
-                      <AiCellMark
-                        row={row}
-                        property={property}
-                        empty={isEmptyCellValue(cellValue)}
-                        readOnly={readOnly}
-                        onFill={(callbacks) => ai.fillCells(property, [row.document.id], callbacks)}
-                      />
-                      <PropertyCell
-                        property={property}
-                        value={cellValue}
-                        readOnly={readOnly}
-                        rowHeight={rowHeight}
-                        row={row}
-                        onChange={(next) => setValue(row, property.id, next)}
-                      />
-                    </TableCell>
-                  );
-                })}
-                <TableCell className="border-b border-border" />
-              </TableRow>
+                row={row}
+                href={hrefs.href(workspaceId, row.document.id, row.document.type)}
+                columns={columns}
+                rowHeight={rowHeight}
+                showIcon={showRowIcons}
+                readOnly={readOnly}
+                selected={rowActions.isSelected(row.document.id)}
+                peeked={peek?.peekId === row.document.id}
+                handlers={handlers}
+              />
             ))}
           </TableBody>
         </Table>
@@ -486,51 +382,6 @@ function useColumnWidths(documentId: string, view: DatabaseView) {
     updateColumnWidths({ ...view.config.columnWidths, [key]: width });
   };
   return { widthOf, dragWidth, commitWidth };
-}
-
-/**
- * The start of a row (issue #244): its checkbox and its handle. The checkbox
- * selects; Shift with a click selects the range from the last row clicked.
- * A click into any other cell still edits that cell, never selects.
- */
-function RowControls({
-  title,
-  readOnly,
-  selecting,
-  selected,
-  onToggle,
-  actions,
-}: {
-  title: string;
-  readOnly: boolean;
-  selecting: boolean;
-  selected: boolean;
-  onToggle: (range: boolean) => void;
-  actions: RowHandleActions;
-}) {
-  const t = useTranslations('database.rowActions');
-  return (
-    <div className="flex shrink-0 items-center gap-0.5">
-      {readOnly ? null : (
-        <Checkbox
-          checked={selected}
-          aria-label={t('select', { title })}
-          data-testid="row-select"
-          className={cn('mx-1 mt-1.5 pointer-coarse:size-5', selecting ? null : ROW_CONTROL_REVEAL)}
-          onCheckedChange={(_checked, details) => {
-            const event = details.event;
-            onToggle('shiftKey' in event && event.shiftKey === true);
-          }}
-        />
-      )}
-      <RowHandle
-        title={title}
-        readOnly={readOnly}
-        actions={actions}
-        className={cn('size-7', ROW_CONTROL_REVEAL, 'aria-expanded:opacity-100')}
-      />
-    </div>
-  );
 }
 
 interface ColumnResizeHandleProps {

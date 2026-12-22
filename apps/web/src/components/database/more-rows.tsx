@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
 
+import { type DatabaseRow } from '@exocortex/contracts';
 import { Button } from '@exocortex/ui';
 
 import { type DatabaseRowsQuery } from '@/lib/api/database-queries';
@@ -81,7 +82,7 @@ function MoreRowsLine({ query, text }: { query: DatabaseRowsQuery; text: string 
       <Button
         variant="ghost"
         size="sm"
-        disabled={query.isLoadingMore}
+        disabled={query.isBusy}
         onClick={query.loadMore}
         data-testid="load-more-rows"
       >
@@ -89,4 +90,17 @@ function MoreRowsLine({ query, text }: { query: DatabaseRowsQuery; text: string 
       </Button>
     </p>
   );
+}
+
+/**
+ * The loaded rows, with a batch of new ones drawn in the background.
+ *
+ * The next page is up to five hundred rows, and drawing them in one go would
+ * hold the page still while somebody scrolls. So while the list grows, the old
+ * one stays until React has the longer one ready in between frames. Everything
+ * else -- an edit, a move, a removed row -- is shown at once.
+ */
+export function useGrowingRows(loaded: DatabaseRow[]): DatabaseRow[] {
+  const drawn = React.useDeferredValue(loaded);
+  return drawn.length < loaded.length ? drawn : loaded;
 }

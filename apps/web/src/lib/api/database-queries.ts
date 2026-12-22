@@ -341,8 +341,9 @@ export interface DatabaseRowsQuery {
   refetch: () => void;
   /** Rows exist that `rows` does not hold yet. */
   hasMore: boolean;
-  isLoadingMore: boolean;
   loadMoreFailed: boolean;
+  /** A read of any kind is under way; `loadMore` would wait for nobody and do nothing. */
+  isBusy: boolean;
   /** Whether loading may go on by itself: something is left, nothing runs, nothing failed. */
   canLoadMore: boolean;
   loadMore: () => void;
@@ -383,16 +384,20 @@ export function useDatabaseRows(
     }
     return [...byId.values()];
   }, [data]);
-  const loadMore = React.useCallback(() => void fetchNextPage(), [fetchNextPage]);
+  const loadMore = React.useCallback(
+    () => void fetchNextPage({ cancelRefetch: false }),
+    [fetchNextPage],
+  );
   return {
     rows,
     isPending: query.isPending,
     isError: query.isError && data === undefined,
     refetch: React.useCallback(() => void refetch(), [refetch]),
     hasMore: query.hasNextPage,
-    isLoadingMore: query.isFetchingNextPage,
+    isBusy: query.isFetching,
     loadMoreFailed: query.isFetchNextPageError,
-    // Not while a refetch runs either: asking for the next page would end it.
+    // Not while a refresh runs either: asking for the next page would end it,
+    // and the pages already loaded would keep their old values.
     canLoadMore: query.hasNextPage && !query.isFetching && !query.isFetchNextPageError,
     loadMore,
   };
@@ -669,7 +674,7 @@ export function invalidateDatabaseAfterEvent(
 /**
  * How many rows of a linked database the relation picker offers at once.
  *
- * The API pages at 100, and a picker that has to scroll past several hundred
+ * A picker that has to scroll past several hundred
  * entries is the wrong shape for the problem anyway -- the honest fix for a
  * database that large is a search field, not a longer list. Until then the
  * limit is visible: the picker says when it is showing only the beginning.

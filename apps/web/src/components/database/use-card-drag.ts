@@ -2,6 +2,8 @@
 
 import * as React from 'react';
 
+import { useLatest } from '@/components/palette/contributions';
+
 import {
   type CardColumn,
   type CardSlot,
@@ -138,11 +140,10 @@ export function useCardDrag({ columns, onDrop, onKeyboard }: CardDragOptions) {
   const endPointer = React.useRef<(() => void) | null>(null);
   const swallowClick = React.useRef(false);
   const refocus = React.useRef<string | null>(null);
-  const latest = React.useRef(onDrop);
-
-  React.useLayoutEffect(() => {
-    latest.current = onDrop;
-  });
+  // The handlers of a card read what is current when they run, never what it
+  // was when the card was drawn: a card that did not change is not drawn again
+  // (issue #447).
+  const latest = useLatest({ columns, onDrop, onKeyboard, carry });
   React.useEffect(() => () => endPointer.current?.(), []);
 
   // A card dropped into another column is a new node there; the keyboard goes
@@ -216,7 +217,7 @@ export function useCardDrag({ columns, onDrop, onKeyboard }: CardDragOptions) {
           ? slotUnder(board, rowId, released.clientX, released.clientY)
           : null;
       end();
-      if (target !== null) latest.current(rowId, target);
+      if (target !== null) latest.current.onDrop(rowId, target);
     };
     const onCancel = (cancelled: PointerEvent): void => {
       if (cancelled.pointerId === pointerId) end();
@@ -240,14 +241,16 @@ export function useCardDrag({ columns, onDrop, onKeyboard }: CardDragOptions) {
     endPointer.current = end;
   };
 
-  const held = (rowId: string): CardSlot | null =>
-    carry !== null && carry.by === 'keyboard' && carry.rowId === rowId ? carry.slot : null;
+  const held = (rowId: string): CardSlot | null => {
+    const now = latest.current.carry;
+    return now !== null && now.by === 'keyboard' && now.rowId === rowId ? now.slot : null;
+  };
 
   const cancelKeyboard = (rowId: string): void => {
     const slot = held(rowId);
     if (slot === null) return;
     setCarry(null);
-    onKeyboard('cancelled', rowId, slot);
+    latest.current.onKeyboard('cancelled', rowId, slot);
   };
 
   return {
@@ -276,17 +279,17 @@ export function useCardDrag({ columns, onDrop, onKeyboard }: CardDragOptions) {
         if (slot !== null) {
           setCarry(null);
           refocus.current = rowId;
-          onDrop(rowId, slot);
+          latest.current.onDrop(rowId, slot);
           return;
         }
         // A tap has no arrow keys to follow it; a finger drags.
         if ((event.nativeEvent as PointerEvent).pointerType === 'touch') return;
-        const from = slotOfCard(columns, rowId);
+        const from = slotOfCard(latest.current.columns, rowId);
         if (from === null) return;
         // Safari does not focus a clicked button.
         event.currentTarget.focus();
         setCarry({ rowId, by: 'keyboard', slot: from, width: 0 });
-        onKeyboard('grabbed', rowId, from);
+        latest.current.onKeyboard('grabbed', rowId, from);
       },
       onKeyDown: (event: React.KeyboardEvent) => {
         const slot = held(rowId);
@@ -301,9 +304,9 @@ export function useCardDrag({ columns, onDrop, onKeyboard }: CardDragOptions) {
         if (step === undefined) return;
         event.preventDefault();
         event.stopPropagation();
-        const next = stepSlot(columns, rowId, slot, step);
+        const next = stepSlot(latest.current.columns, rowId, slot, step);
         setCarry({ rowId, by: 'keyboard', slot: next, width: 0 });
-        onKeyboard('over', rowId, next);
+        latest.current.onKeyboard('over', rowId, next);
       },
       onBlur: () => cancelKeyboard(rowId),
     }),

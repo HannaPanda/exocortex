@@ -219,7 +219,8 @@ test.describe('a database with more rows than one page (issue #447)', () => {
     await expect(rows).toHaveCount(0, { timeout: 90_000 });
     // Empty, not failed: the refreshes of 250 events stay under the rate limit.
     await expect(page.getByTestId('table-scroll')).toBeVisible();
-    await expect(page.getByRole('alert')).toHaveCount(0);
+    // Next's own route announcer is an alert too, an empty one.
+    await expect(page.getByRole('alert').filter({ hasText: /\S/ })).toHaveCount(0);
     const left = await answered<Rows>(
       await page.request.post(`${base}/rows/query`, { headers, data: { limit: 100 } }),
     );

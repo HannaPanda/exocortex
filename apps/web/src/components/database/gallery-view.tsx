@@ -6,6 +6,7 @@ import * as React from 'react';
 
 import {
   type DatabaseProperty,
+  type DatabaseRow,
   type DatabaseRowFile,
   type DatabaseView,
   isAttachmentImageSource,
@@ -15,7 +16,7 @@ import { Button, EmptyState, ErrorState, LoadingState } from '@exocortex/ui';
 import { useCreateDatabaseRow, useDatabaseRows } from '@/lib/api/database-queries';
 
 import { PropertyValueDisplay } from './cells';
-import { MoreRows } from './more-rows';
+import { MoreRows, useGrowingRows } from './more-rows';
 import { RowPeekLink, useRowPeek, useRowPeekOrder } from './row-peek';
 
 interface GalleryViewProps {
@@ -42,6 +43,59 @@ function coverImageOf(
   return ids.find((id) => pictures.has(id));
 }
 
+/** One card, drawn again only when it changed: a gallery holds every loaded row. */
+const GalleryCard = React.memo(function GalleryCard({
+  workspaceId,
+  row,
+  coverPropertyId,
+  properties,
+}: {
+  workspaceId: string;
+  row: DatabaseRow;
+  coverPropertyId: string | undefined;
+  properties: readonly DatabaseProperty[];
+}) {
+  const coverValue =
+    coverPropertyId === undefined
+      ? null
+      : row.values.find((entry) => entry.propertyId === coverPropertyId)?.value;
+  const coverAttachmentId = Array.isArray(coverValue)
+    ? coverImageOf(coverValue, row.files)
+    : undefined;
+
+  return (
+    <RowPeekLink
+      workspaceId={workspaceId}
+      rowId={row.document.id}
+      className="flex flex-col overflow-hidden rounded-lg border border-border bg-card hover:border-border-strong aria-[current=true]:border-border-strong"
+    >
+      <div className="flex aspect-video items-center justify-center bg-surface text-muted-foreground">
+        {coverAttachmentId !== undefined ? (
+          // oxlint-disable-next-line nextjs/no-img-element -- attachment ids are arbitrary user uploads, not build-time-known assets next/image can optimize.
+          <img
+            // A grid of thumbnails is where the full-size originals hurt
+            // most; the route serves the original when no preview exists.
+            src={`/api/attachments/${coverAttachmentId}/download?variant=preview`}
+            alt=""
+            className="size-full object-cover"
+          />
+        ) : (
+          <ImageIcon className="size-6" />
+        )}
+      </div>
+      <div className="flex flex-col gap-1 p-2.5">
+        <span className="truncate text-sm font-medium">{row.document.title}</span>
+        {properties.map((property) => {
+          const value = row.values.find((entry) => entry.propertyId === property.id)?.value ?? null;
+          return (
+            <PropertyValueDisplay key={property.id} property={property} value={value} row={row} />
+          );
+        })}
+      </div>
+    </RowPeekLink>
+  );
+});
+
 /**
  * Card grid. Cover comes from `view.config.coverPropertyId` (a FILES
  * property): its first picture, shown through the attachment download route.
@@ -65,66 +119,28 @@ export function GalleryView({
   );
   useRowPeekOrder(rowOrder);
 
+  const rows = useGrowingRows(rowsQuery.rows);
+  const coverProperty = properties.find((property) => property.id === view.config.coverPropertyId);
+  const otherProperties = React.useMemo(
+    () => properties.filter((property) => property.id !== coverProperty?.id).slice(0, 3),
+    [coverProperty?.id, properties],
+  );
+
   if (rowsQuery.isPending) return <LoadingState variant="skeleton" rows={4} label={t('loading')} />;
   if (rowsQuery.isError) return <ErrorState title={t('loadFailed')} onRetry={rowsQuery.refetch} />;
-
-  const coverProperty = properties.find((property) => property.id === view.config.coverPropertyId);
-  const otherProperties = properties
-    .filter((property) => property.id !== coverProperty?.id)
-    .slice(0, 3);
-  const { rows } = rowsQuery;
 
   return (
     <div className="min-h-0 flex-1 overflow-auto p-3">
       <div className="grid grid-cols-[repeat(auto-fill,minmax(14rem,1fr))] gap-3">
-        {rows.map((row) => {
-          const coverValue =
-            coverProperty === undefined
-              ? null
-              : row.values.find((entry) => entry.propertyId === coverProperty.id)?.value;
-          const coverAttachmentId = Array.isArray(coverValue)
-            ? coverImageOf(coverValue, row.files)
-            : undefined;
-
-          return (
-            <RowPeekLink
-              key={row.document.id}
-              workspaceId={workspaceId}
-              rowId={row.document.id}
-              className="flex flex-col overflow-hidden rounded-lg border border-border bg-card hover:border-border-strong aria-[current=true]:border-border-strong"
-            >
-              <div className="flex aspect-video items-center justify-center bg-surface text-muted-foreground">
-                {coverAttachmentId !== undefined ? (
-                  // oxlint-disable-next-line nextjs/no-img-element -- attachment ids are arbitrary user uploads, not build-time-known assets next/image can optimize.
-                  <img
-                    // A grid of thumbnails is where the full-size originals hurt
-                    // most; the route serves the original when no preview exists.
-                    src={`/api/attachments/${coverAttachmentId}/download?variant=preview`}
-                    alt=""
-                    className="size-full object-cover"
-                  />
-                ) : (
-                  <ImageIcon className="size-6" />
-                )}
-              </div>
-              <div className="flex flex-col gap-1 p-2.5">
-                <span className="truncate text-sm font-medium">{row.document.title}</span>
-                {otherProperties.map((property) => {
-                  const value =
-                    row.values.find((entry) => entry.propertyId === property.id)?.value ?? null;
-                  return (
-                    <PropertyValueDisplay
-                      key={property.id}
-                      property={property}
-                      value={value}
-                      row={row}
-                    />
-                  );
-                })}
-              </div>
-            </RowPeekLink>
-          );
-        })}
+        {rows.map((row) => (
+          <GalleryCard
+            key={row.document.id}
+            workspaceId={workspaceId}
+            row={row}
+            coverPropertyId={coverProperty?.id}
+            properties={otherProperties}
+          />
+        ))}
       </div>
 
       <MoreRows query={rowsQuery} />

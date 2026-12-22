@@ -20,6 +20,7 @@ import {
   SelectValue,
 } from '@exocortex/ui';
 
+import { useLatest } from '@/components/palette/contributions';
 import {
   useAllDatabaseRows,
   useCreateDatabaseRow,
@@ -38,7 +39,7 @@ import {
   placesIn,
   slotOfCard,
 } from './board-cards';
-import { BoardMoreRows } from './more-rows';
+import { BoardMoreRows, useGrowingRows } from './more-rows';
 import { optionBadgeClass } from './property-types';
 import { useRowPeek, useRowPeekOrder } from './row-peek';
 import { useBoardMoves } from './use-board-moves';
@@ -116,8 +117,6 @@ export function BoardView({ workspaceId, documentId, view, properties, readOnly 
   );
 }
 
-/** Stable, so the moves laid over the rows are not rebuilt while they load. */
-
 function BoardColumns({
   workspaceId,
   documentId,
@@ -129,7 +128,8 @@ function BoardColumns({
   const t = useTranslations('database.board');
   const hintId = React.useId();
   const rowsQuery = useAllDatabaseRows(documentId, view.id);
-  const moves = useBoardMoves(documentId, rowsQuery.rows);
+  const loaded = useGrowingRows(rowsQuery.rows);
+  const moves = useBoardMoves(documentId, loaded);
   const { rows } = moves;
   const columns = React.useMemo(() => cardColumns(rows, groupProperty), [groupProperty, rows]);
   // The panel steps through the cards column by column, top to bottom, the
@@ -178,13 +178,40 @@ function BoardColumns({
     onKeyboard: announceStep,
   });
   const actionsFor = useCardActions({ workspaceId, documentId });
+  // By the ids alone: a move makes new columns, and the same targets.
+  const columnIds = columns.map((column) => column.id).join(' ');
+  const targets = React.useMemo(
+    () =>
+      columnIds.split(' ').map((id) => ({
+        id,
+        label: groupProperty.options.find((option) => option.id === id)?.label ?? t('noValue'),
+      })),
+    [columnIds, groupProperty, t],
+  );
+  const otherProperties = React.useMemo(
+    () => properties.filter((property) => property.id !== groupProperty.id).slice(0, 3),
+    [groupProperty.id, properties],
+  );
+  // One object for the board's lifetime, so that a card is drawn again only
+  // when something it shows has changed (issue #447).
+  const latest = useLatest({ moveCard, moves, actionsFor, cardProps, gripProps });
+  const handlers = React.useMemo<BoardCardHandlers>(
+    () => ({
+      place: (rowId, slot) => latest.current.moveCard(rowId, slot),
+      // Only the value, as before: the card keeps its place in the
+      // database's order.
+      moveTo: (rowId, columnId) =>
+        latest.current.moves.move({ rowId, propertyId: groupProperty.id, columnId, place: null }),
+      act: (row, action) => latest.current.actionsFor(row)[action](),
+      cardProps: (rowId) => latest.current.cardProps(rowId),
+      gripProps: (rowId) => latest.current.gripProps(rowId),
+    }),
+    [groupProperty.id, latest],
+  );
 
   if (rowsQuery.isPending) return <LoadingState variant="skeleton" rows={4} label={t('loading')} />;
   if (rowsQuery.isError) return <ErrorState title={t('loadFailed')} onRetry={rowsQuery.refetch} />;
 
-  const otherProperties = properties
-    .filter((property) => property.id !== groupProperty.id)
-    .slice(0, 3);
   const slot = carry?.slot ?? null;
 
   return (
@@ -247,65 +274,22 @@ function BoardColumns({
                           ? 'after'
                           : null;
                   return (
-                    <BoardCard
+                    <BoardCardItem
                       key={rowId}
                       workspaceId={workspaceId}
                       row={row}
                       properties={otherProperties}
-                      drag={
-                        readOnly
-                          ? null
-                          : {
-                              carried: carry?.rowId === rowId ? carry.by : null,
-                              hintId,
-                              cardProps: cardProps(rowId),
-                              gripProps: gripProps(rowId),
-                            }
-                      }
-                      actions={
-                        readOnly
-                          ? null
-                          : {
-                              ...actionsFor(row),
-                              targets: columns
-                                .filter((target) => target.id !== column.id)
-                                .map(({ id }) => ({ id, label: labelOf(id) })),
-                              // Only the value, as before: the card keeps its
-                              // place in the database's order.
-                              moveTo: (columnId) =>
-                                moves.move({
-                                  rowId,
-                                  propertyId: groupProperty.id,
-                                  columnId,
-                                  place: null,
-                                }),
-                              reorder: sorted
-                                ? null
-                                : {
-                                    up:
-                                      index === 0
-                                        ? null
-                                        : () =>
-                                            moveCard(rowId, {
-                                              columnId: column.id,
-                                              index: index - 1,
-                                            }),
-                                    down:
-                                      index === column.rows.length - 1
-                                        ? null
-                                        : () =>
-                                            moveCard(rowId, {
-                                              columnId: column.id,
-                                              index: index + 1,
-                                            }),
-                                  },
-                            }
-                      }
-                      mark={
-                        edge === null ? null : (
-                          <DropLine edge={edge} follow={carry?.by === 'keyboard'} />
-                        )
-                      }
+                      readOnly={readOnly}
+                      columnId={column.id}
+                      index={index}
+                      last={index === column.rows.length - 1}
+                      sorted={sorted}
+                      targets={targets}
+                      hintId={hintId}
+                      carried={carry?.rowId === rowId ? carry.by : null}
+                      edge={edge}
+                      followEdge={edge !== null && carry?.by === 'keyboard'}
+                      handlers={handlers}
                     />
                   );
                 })}
@@ -346,6 +330,86 @@ function BoardColumns({
     </div>
   );
 }
+
+/** What a card asks its board to do; the same object for the board's lifetime. */
+interface BoardCardHandlers {
+  place: (rowId: string, slot: CardSlot) => void;
+  moveTo: (rowId: string, columnId: string) => void;
+  act: (row: DatabaseRow, action: 'duplicate' | 'copyLink' | 'trash') => void;
+  cardProps: ReturnType<typeof useCardDrag>['cardProps'];
+  gripProps: ReturnType<typeof useCardDrag>['gripProps'];
+}
+
+/**
+ * One card in its column, drawn again only when it changed: a board holds
+ * every row of its view, and one step of a drag is one render of the board.
+ */
+const BoardCardItem = React.memo(function BoardCardItem({
+  workspaceId,
+  row,
+  properties,
+  readOnly,
+  columnId,
+  index,
+  last,
+  sorted,
+  targets,
+  hintId,
+  carried,
+  edge,
+  followEdge,
+  handlers,
+}: {
+  workspaceId: string;
+  row: DatabaseRow;
+  properties: readonly DatabaseProperty[];
+  readOnly: boolean;
+  columnId: string;
+  index: number;
+  last: boolean;
+  sorted: boolean;
+  /** Every column of the board; a card leaves out its own. */
+  targets: BoardCardActions['targets'];
+  hintId: string;
+  carried: 'pointer' | 'keyboard' | null;
+  edge: 'before' | 'after' | null;
+  followEdge: boolean;
+  handlers: BoardCardHandlers;
+}) {
+  const rowId = row.document.id;
+  const actions: BoardCardActions = {
+    targets: targets.filter((target) => target.id !== columnId),
+    moveTo: (target) => handlers.moveTo(rowId, target),
+    reorder: sorted
+      ? null
+      : {
+          up: index === 0 ? null : () => handlers.place(rowId, { columnId, index: index - 1 }),
+          down: last ? null : () => handlers.place(rowId, { columnId, index: index + 1 }),
+        },
+    duplicate: () => handlers.act(row, 'duplicate'),
+    copyLink: () => handlers.act(row, 'copyLink'),
+    trash: () => handlers.act(row, 'trash'),
+  };
+  return (
+    <BoardCard
+      workspaceId={workspaceId}
+      row={row}
+      properties={properties}
+      drag={
+        readOnly
+          ? null
+          : {
+              carried,
+              hintId,
+              cardProps: handlers.cardProps(rowId),
+              gripProps: handlers.gripProps(rowId),
+            }
+      }
+      actions={readOnly ? null : actions}
+      mark={edge === null ? null : <DropLine edge={edge} follow={followEdge} />}
+    />
+  );
+});
 
 /** The row actions of the table's handle that fit a card (issue #244). */
 function useCardActions({

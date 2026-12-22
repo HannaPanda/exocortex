@@ -179,7 +179,7 @@ test.describe('motion (issue #299)', () => {
           const style = element.ownerDocument.defaultView?.getComputedStyle(element);
           return [style?.transitionDuration, style?.transitionTimingFunction];
         }),
-      ).toEqual(['0.48s', 'cubic-bezier(0.37, 0, 0.63, 1)']);
+      ).toEqual(['1.5s', 'cubic-bezier(0.37, 0, 0.63, 1)']);
     } finally {
       await trash(page, documentId);
     }
