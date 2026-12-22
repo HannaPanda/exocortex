@@ -16,10 +16,11 @@ title = "eXocortex secret scanning"
 useDefault = true
 
 [[allowlists]]
-description = "Counting-run dummies (0123456789..., fedcba...) in tests of stored credentials, external MCP tokens and the OpenRouter key header"
+description = "Counting-run dummies (0123456789..., fedcba...) in tests of stored credentials, external MCP tokens, the OpenRouter key header and an outdated tool list fingerprint"
 condition = "AND"
 targetRules = ["generic-api-key"]
 paths = [
+  '''(^|/)apps/api/src/mcp/mcp-revisions\.test\.ts$''',
   '''(^|/)apps/api/src/external-mcp/external-mcp\.service\.integration\.test\.ts$''',
   '''(^|/)apps/api/src/workspaces/workspace-credentials\.service\.integration\.test\.ts$''',
   '''(^|/)apps/worker/src/external-mcp-end-to-end\.integration\.test\.ts$''',
