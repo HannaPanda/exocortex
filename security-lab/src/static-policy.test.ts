@@ -15,8 +15,7 @@ import {
 
 const lab = fileURLToPath(new URL('..', import.meta.url));
 // A fixed day, so the expiry checks stay deterministic; it has to be at least
-// the newest `reviewed` date in the committed lists (issues #211, #434 and #441
-// moved it).
+// the newest `added` date in the committed exceptions.
 const today = '2026-12-21';
 
 const semgrepFinding = (overrides: Record<string, unknown> = {}) => ({
@@ -56,7 +55,10 @@ describe('the committed lists', () => {
   it('are well formed today', () => {
     const baseline = JSON.parse(readFileSync(`${lab}semgrep/baseline.json`, 'utf8'));
     const exceptions = JSON.parse(readFileSync(`${lab}trivy/exceptions.json`, 'utf8'));
-    expect(validateBaseline(baseline, today)).toEqual([]);
+    // The real day: these entries never expire, so only a date ahead can fail.
+    // An exception does expire, which the static run judges and not this test.
+    const now = new Date().toISOString().slice(0, 10);
+    expect(validateBaseline(baseline, now)).toEqual([]);
     expect(validateTrivyExceptions(exceptions, today)).toEqual([]);
   });
 });
