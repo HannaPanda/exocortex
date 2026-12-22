@@ -328,6 +328,9 @@ architecture decision behind it, so the details are one search away.
   a hit names where it stands: a keyword hit its block (in a long list the list
   point) and section, or the attached file, a semantic hit its section
   (ADR-058, ADR-100)
+- the vectors for it from a hosted model or from one on your own host, and a
+  change of the model without a gap, because the new index is built beside the
+  old one first (ADR-146)
 - a context compiler for agents: one question and a character budget in,
   the verbatim passages out of several pages and workspaces that answer it,
   each with title, path, date and heading, exact keyword hits protected and no

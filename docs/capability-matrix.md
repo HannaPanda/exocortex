@@ -20,11 +20,12 @@ counts for nothing here, and the gate goes red until it is rendered or
 deleted. It used to count, which is how a project build history and two
 reorder routes shipped with no way to them in the browser.
 
-416 routes are reachable from at least one client; 225 from all three.
+418 routes are reachable from at least one client; 225 from all three.
 
 | Route | UI | AI | MCP | Tools |
 | --- | :-: | :-: | :-: | --- |
 | `DELETE /api/admin/ai-models/:x` | ✓ | · | · | — |
+| `DELETE /api/admin/embedding-indexes` | · | ✓ | ✓ | `exo_embedding_index_delete` |
 | `DELETE /api/admin/invitations/:x` | · | · | ✓ | `exo_invitation_revoke` |
 | `DELETE /api/agent-profiles/:x` | ✓ | · | ✓ | `exo_agent_profile_delete` |
 | `DELETE /api/ai/conversations/:x` | ✓ | · | · | — |
@@ -76,6 +77,7 @@ reorder routes shipped with no way to them in the browser.
 | `GET /api/admin/ai-models/catalog` | ✓ | · | · | — |
 | `GET /api/admin/ai-usage` | ✓ | · | ✓ | `exo_ai_usage` |
 | `GET /api/admin/decisions` | · | ✓ | ✓ | `exo_decision_shadow` |
+| `GET /api/admin/embedding-indexes` | · | ✓ | ✓ | `exo_embedding_indexes` |
 | `GET /api/admin/invitations` | · | ✓ | ✓ | `exo_invitation_list` |
 | `GET /api/admin/ops-notices` | ✓ | ✓ | ✓ | `exo_ops_notices` |
 | `GET /api/admin/overview` | ✓ | · | · | — |

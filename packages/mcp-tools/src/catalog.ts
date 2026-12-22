@@ -28,6 +28,7 @@ import { DATABASE_REMINDER_TOOLS } from './tools/database-reminders.js';
 import { DATABASE_ROW_BATCH_TOOLS } from './tools/database-rows-batch.js';
 import { DATABASE_TOOLS } from './tools/databases.js';
 import { DECISION_SHADOW_TOOLS } from './tools/decision-shadow-report.js';
+import { EMBEDDING_INDEX_TOOLS } from './tools/embedding-indexes.js';
 import { ENTITY_TOOLS } from './tools/entities.js';
 import { EVAL_TOOLS } from './tools/evals.js';
 import { FAVORITE_TOOLS } from './tools/favorites.js';
@@ -132,6 +133,7 @@ const CATALOGUED_TOOLS: readonly AnyToolDefinition[] = [
   ...INVITATION_TOOLS,
   ...TOOL_ROUTING_TOOLS,
   ...OPS_NOTICE_TOOLS,
+  ...EMBEDDING_INDEX_TOOLS,
   ...STORAGE_USAGE_TOOLS,
   ...TOOL_USAGE_REPORT_TOOLS,
   ...DECISION_SHADOW_TOOLS,

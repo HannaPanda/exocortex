@@ -44,6 +44,7 @@ Host ports are non-default so the stack can coexist with other services:
 | Mailpit SMTP  | `1026`    |                                             |
 | Mailpit UI    | `8026`    | verification and reset mails land here      |
 | Docling       | `5010`    | optional, see below                         |
+| embeddings    | `11434`   | optional, profile `embeddings`, see below   |
 | SearXNG       | `8090`    | optional, see below                         |
 | stealth-fetch | `8092`    | optional, profile `stealth`, see below      |
 
@@ -61,6 +62,16 @@ docker compose up -d docling
 
 Model weights are baked into the image, so the first conversion needs no
 download. Conversion is CPU-bound at roughly 1.5 seconds per page.
+
+`embeddings` is an Ollama server that turns pages and questions into vectors for
+the semantic search on this host (ADR-146). The image has 8.6 GB, so it sits
+behind a profile. `docs/admin.md` describes how to change over to it:
+
+```bash
+docker compose --profile embeddings up -d embeddings
+docker exec exocortex-embeddings ollama pull embeddinggemma-2:270m
+# then set EMBEDDING_LOCAL_BASE_URL=http://127.0.0.1:11434 in .env
+```
 
 `searxng` is optional in the same way. It is the search half of web research
 (ADR-033): a metasearch engine that forwards a query to the real engines and

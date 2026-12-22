@@ -78,7 +78,8 @@ describe('fuse', () => {
 });
 
 /** A character cut, standing in for the client's token budget. */
-const fit = (text: string): string => text.slice(0, 24_000);
+const fit = (page: { title: string; text: string }): string =>
+  `${page.title}\n\n${page.text}`.slice(0, 24_000);
 
 describe('embeddingInputFor', () => {
   it('puts the title in front of the body', () => {
@@ -88,8 +89,8 @@ describe('embeddingInputFor', () => {
   });
 
   it('truncates to the model window', () => {
-    const input = embeddingInputFor({ title: 'T', plainText: 'x'.repeat(1_000) }, (text) =>
-      text.slice(0, 20),
+    const input = embeddingInputFor({ title: 'T', plainText: 'x'.repeat(1_000) }, (page) =>
+      fit(page).slice(0, 20),
     );
     expect(input).toHaveLength(20);
   });
@@ -167,7 +168,7 @@ describe('embeddingTargetsFor', () => {
   });
 
   it('puts every passage through the same budget as the page (issue #329)', () => {
-    const budget = (text: string): string => text.slice(0, 120);
+    const budget = (input: { title: string; text: string }): string => fit(input).slice(0, 120);
     const targets = embeddingTargetsFor(
       page('Absatz mit Zahlen 1,23 4,56.\n'.repeat(400)),
       budget,

@@ -452,11 +452,7 @@ export const PAGE_FEATURES: readonly RegisteredFeature[] = [
     references: ['ADR-020', 'ADR-034', 'ADR-058', 'ADR-100'],
     ui: {},
     shortcuts: ['Strg+K'],
-    settings: [
-      'search.semanticEnabled',
-      'search.embeddingModelSlug',
-      'search.semanticWeightPercent',
-    ],
+    settings: ['search.semanticEnabled', 'search.semanticWeightPercent'],
     tools: ['exo_search'],
   }),
   defineFeature({

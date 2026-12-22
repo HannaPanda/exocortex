@@ -1,0 +1,259 @@
+{
+  "version": 1,
+  "corpus": "packages/i18n/src/messages/de/features.json",
+  "note": "Written for this file: nobody's question and nobody's page. The expected entry is the one a reader would want first; others may answer too, so recall at five says more than the first place.",
+  "questions": [
+    {
+      "id": "sprache-waehlen",
+      "question": "Kann ich die Oberfläche auf Englisch umstellen?"
+    },
+    {
+      "id": "meine-daten-exportieren",
+      "question": "Wie bekomme ich alles, was über mich gespeichert ist, als Archiv?"
+    },
+    {
+      "id": "konto-loeschen",
+      "question": "Ich will hier nicht mehr mitmachen, wie werde ich meinen Zugang ganz los?"
+    },
+    {
+      "id": "uhrzeit-24-oder-12-stunden",
+      "question": "Termine sollen als 3 pm statt 15:00 erscheinen"
+    },
+    {
+      "id": "transklusion",
+      "question": "Denselben Absatz an zwei Stellen zeigen, ohne ihn zu kopieren"
+    },
+    {
+      "id": "hinweisbox",
+      "question": "Einen Warnkasten in den Text setzen"
+    },
+    {
+      "id": "emoji-per-doppelpunkt",
+      "question": "Smileys mit der Tastatur eintippen"
+    },
+    {
+      "id": "inhaltsverzeichnis",
+      "question": "Eine Liste aller Überschriften oben im Dokument"
+    },
+    {
+      "id": "listen-sortieren",
+      "question": "Erledigte Aufgaben nach unten schieben"
+    },
+    {
+      "id": "bild-vergroessern",
+      "question": "Foto in groß ansehen"
+    },
+    {
+      "id": "rechtschreibpruefung",
+      "question": "Tippfehler rot unterstreichen"
+    },
+    {
+      "id": "zeilennummern-im-codeblock",
+      "question": "Nummern links neben dem Quelltext"
+    },
+    {
+      "id": "vorlagen",
+      "question": "Immer wieder dasselbe Grundgerüst für Besprechungsnotizen verwenden"
+    },
+    {
+      "id": "papierkorb",
+      "question": "Ich habe aus Versehen eine Seite weggeworfen"
+    },
+    {
+      "id": "seite-verschieben",
+      "question": "Eine Notiz unter eine andere hängen"
+    },
+    {
+      "id": "gespeicherte-suchen",
+      "question": "Eine Abfrage behalten und später wieder ausführen"
+    },
+    {
+      "id": "verweise",
+      "question": "Welche Seiten zeigen auf diese hier?"
+    },
+    {
+      "id": "wissenskarte",
+      "question": "Alle Notizen als Sternenhimmel mit Linien dazwischen"
+    },
+    {
+      "id": "befehlspalette",
+      "question": "Alles nur mit der Tastatur bedienen und Befehle eintippen"
+    },
+    {
+      "id": "kalenderansicht",
+      "question": "Einträge einer Tabelle nach Datum im Monat sehen"
+    },
+    {
+      "id": "eigener-kalender",
+      "question": "Meine Termine aus Nextcloud hier anzeigen"
+    },
+    {
+      "id": "datenbank-verknuepfungen",
+      "question": "Aus einer anderen Tabelle eine Summe berechnen"
+    },
+    {
+      "id": "eingang",
+      "question": "Schnell einen Gedanken festhalten und später einsortieren"
+    },
+    {
+      "id": "web-clipper",
+      "question": "Einen Artikel aus dem Internet ablegen"
+    },
+    {
+      "id": "versionsvergleich",
+      "question": "Was hat sich seit gestern an diesem Text geändert?"
+    },
+    {
+      "id": "kommentare",
+      "question": "Eine Anmerkung an eine Textstelle schreiben"
+    },
+    {
+      "id": "texterkennung",
+      "question": "Gescannte Rechnung durchsuchbar machen"
+    },
+    {
+      "id": "datenbank-erinnerungen",
+      "question": "Mich drei Tage vor Ablauf eines Datums benachrichtigen"
+    },
+    {
+      "id": "datenbank-eindeutige-id",
+      "question": "Fortlaufende Ticketnummern vergeben"
+    },
+    {
+      "id": "notion-import",
+      "question": "Umzug von einem anderen Notizprogramm mit ZIP-Datei"
+    },
+    {
+      "id": "grosse-dateien-hochladen",
+      "question": "Eine Datei mit 5 GB hinzufügen"
+    },
+    {
+      "id": "videos-abspielen-und-weitergeben",
+      "question": "Film im Browser anschauen und jemandem zeigen"
+    },
+    {
+      "id": "web-recherche",
+      "question": "Die KI soll im Internet nachschlagen"
+    },
+    {
+      "id": "python-rechnen",
+      "question": "Die KI soll eine Statistik wirklich ausrechnen statt zu schätzen"
+    },
+    {
+      "id": "bilder-erzeugen-im-chat",
+      "question": "Eine Illustration malen lassen"
+    },
+    {
+      "id": "kompaktierung",
+      "question": "Was passiert, wenn das Gespräch zu lang für das Modell wird?"
+    },
+    {
+      "id": "ki-lauf-zuruecknehmen",
+      "question": "Alles ungeschehen machen, was der Assistent gerade geschrieben hat"
+    },
+    {
+      "id": "evals",
+      "question": "Prüfen, ob ein anderes Modell dieselbe Aufgabe besser löst"
+    },
+    {
+      "id": "chat-modelle-auswaehlen",
+      "question": "Nur drei Sprachmodelle zur Auswahl haben"
+    },
+    {
+      "id": "eigene-ki-verbindungen",
+      "question": "Mit meinem persönlichen API-Schlüssel bezahlen"
+    },
+    {
+      "id": "gedankengang",
+      "question": "Sehen, was das Modell überlegt, bevor es antwortet"
+    },
+    {
+      "id": "zeitplaene",
+      "question": "Jeden Montag um acht automatisch etwas ausführen"
+    },
+    {
+      "id": "automation-webhook",
+      "question": "Bei einer Änderung ein anderes System anstoßen"
+    },
+    {
+      "id": "seiten-teilen",
+      "question": "Jemandem ohne Konto einen Link zum Lesen schicken"
+    },
+    {
+      "id": "projekt-bauen",
+      "question": "Eine Abschlussarbeit in LaTeX übersetzen"
+    },
+    {
+      "id": "pdf-veroeffentlichen",
+      "question": "Eine Seite schön gesetzt drucken"
+    },
+    {
+      "id": "push-benachrichtigungen",
+      "question": "Mitteilungen aufs Handy bekommen"
+    },
+    {
+      "id": "api-tokens",
+      "question": "Ein Skript soll sich ohne Passwort anmelden"
+    },
+    {
+      "id": "aufbewahrungsfristen",
+      "question": "Alte Unterhaltungen nach einem Jahr automatisch entfernen"
+    },
+    {
+      "id": "einladungen",
+      "question": "Eine neue Kollegin dazuholen"
+    },
+    {
+      "id": "kosten",
+      "question": "Wie viel Geld haben wir diesen Monat für KI ausgegeben?"
+    },
+    {
+      "id": "teilauftraege",
+      "question": "Eine große Aufgabe auf mehrere Helfer verteilen"
+    },
+    {
+      "id": "aenderungsvorschlaege",
+      "question": "Erst ansehen, was geändert werden soll, dann zustimmen"
+    },
+    {
+      "id": "wartet-auf-dich",
+      "question": "Wo sehe ich, was noch von mir entschieden werden muss?"
+    },
+    {
+      "id": "externe-mcp-server",
+      "question": "GitHub mit dem Assistenten verbinden"
+    },
+    {
+      "id": "akzentfarbe",
+      "question": "Die Knöpfe sollen grün sein"
+    },
+    {
+      "id": "telegram-chat",
+      "question": "Vom Messenger aus mit der KI schreiben"
+    },
+    {
+      "id": "sprachnachrichten",
+      "question": "Etwas einsprechen statt tippen"
+    },
+    {
+      "id": "vorlesen",
+      "question": "Die Antwort anhören, während ich koche"
+    },
+    {
+      "id": "app-freigaben",
+      "question": "Mit dem Fingerabdruck am Telefon zustimmen"
+    }
+  ],
+  "unrelated": [
+    "Wie lange muss ein Apfelkuchen backen?",
+    "Wann fährt der nächste Zug nach Leipzig?",
+    "Symptome einer Grippe bei Kindern",
+    "Wer hat die Weltmeisterschaft 1974 gewonnen?",
+    "Reifendruck für ein Fahrrad mit 28 Zoll",
+    "Balkonpflanzen für Nordseite",
+    "Steuererklärung für Selbstständige Frist",
+    "Unterschied zwischen Bratsche und Geige",
+    "Hund frisst Gras, ist das schlimm?",
+    "Wie wird das Wetter am Wochenende in Hamburg?"
+  ]
+}

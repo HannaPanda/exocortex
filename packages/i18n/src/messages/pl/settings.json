@@ -625,7 +625,11 @@
       },
       "embeddingModelSlug": {
         "label": "Model wektorowy",
-        "help": "Dostępne są tylko modele, które rzeczywiście zwracają 1536 wymiarów – taka jest szerokość kolumny. Model o innej długości zostanie odrzucony, aby uniknąć błędnego zapisu."
+        "help": "Na czym opiera się wyszukiwanie według znaczenia. Modele z „local/” działają na twoim serwerze i nic nie kosztują, pozostałe działają przez OpenRouter. Najpierw uruchom nowy model jako „drugi model”, inaczej po zmianie eXocortex przez jakiś czas będzie szukać prawie wyłącznie po słowach."
+      },
+      "embeddingShadowModelSlug": {
+        "label": "Drugi model wektorowy (w budowie)",
+        "help": "Ten model dostaje własny indeks, z którego wyszukiwanie nie korzysta. Tak przygotujesz zmianę: poczekaj, aż w „Administracja, Modele AI” nie będzie brakować żadnej strony, a potem zamień oba ustawienia. Stary model pozostaje aktualny jako droga powrotna."
       },
       "semanticWeightPercent": {
         "label": "Waga znaczenia (%)",
@@ -995,7 +999,8 @@
         "defaultModel": "Model domyślny",
         "compaction": "Tak jak przy podsumowaniach",
         "capture": "Tak jak przy zagęszczaniu",
-        "off": "Bez generowania obrazów"
+        "off": "Bez generowania obrazów",
+        "noShadow": "Bez drugiego modelu"
       },
       "inheritDetail": {
         "automatic": "Model określony domyślnie przez instalację",
@@ -1003,7 +1008,8 @@
         "defaultModel": "Dziedziczy model domyślny",
         "compaction": "Dziedziczy model do podsumowań, a w razie jego braku – model domyślny",
         "capture": "Dziedziczy model do zagęszczania sesji",
-        "off": "Bez modelu generowanie obrazów pozostaje wyłączone"
+        "off": "Bez modelu generowanie obrazów pozostaje wyłączone",
+        "noShadow": "Istnieje tylko indeks używany przez wyszukiwanie"
       }
     },
     "entityDatabase": {

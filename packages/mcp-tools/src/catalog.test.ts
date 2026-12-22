@@ -141,6 +141,8 @@ describe('EXOCORTEX_TOOLS', () => {
       'exo_database_rows_update',
       'exo_database_view_delete',
       'exo_database_view_update',
+      // An index somebody would have to compute again (ADR-146).
+      'exo_embedding_index_delete',
       'exo_entity_candidate_dismiss',
       'exo_entity_unlink_page',
       'exo_entity_update',

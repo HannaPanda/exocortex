@@ -1,4 +1,4 @@
-import { type ContextStage } from '@exocortex/contracts';
+import { type ContextStage, parseEmbeddingModel } from '@exocortex/contracts';
 import { type Logger } from '@exocortex/logger';
 
 import { CHUNK_THRESHOLD_CHARS, chunkBlockId, isChunkBlockId } from './chunking';
@@ -12,7 +12,12 @@ import {
   type PassageSection,
   type RankedPassage,
 } from './context-packing';
-import { EmbeddingSpaceGuard, embeddingSpaceOf } from './embedding-space-guard';
+import {
+  cosineDistance,
+  EmbeddingSpaceGuard,
+  embeddingSpaceOf,
+  indexedAt,
+} from './embedding-space-guard';
 import { keywordMatchSql } from './search';
 import { type EmbeddingClient, type SemanticOptions } from './semantic-search';
 
@@ -71,7 +76,7 @@ export interface PostgresPassageSearchOptions {
    * (issue #406, stage 4). The query is embedded only when every workspace
    * asked allows it; otherwise the answer is the keyword passages alone.
    */
-  semanticAllowed?: (workspaceId: string) => Promise<boolean>;
+  semanticAllowed?: (workspaceId: string, model: string) => Promise<boolean>;
 }
 
 interface KeywordRow {
@@ -91,6 +96,7 @@ interface PassageRow {
   text: string | null;
   headingBlockId: string | null;
   headingPath: unknown;
+  similarity: number;
   updatedAt: Date;
 }
 
@@ -110,7 +116,8 @@ interface AnchorRow {
 const KEYWORD_TEXT_CEILING = 600_000;
 
 /**
- * Floor on the cosine similarity between the question and a passage.
+ * Floor on the cosine similarity between the question and a passage, kept per
+ * model as `floors.passage` (`packages/contracts/src/embedding-model.ts`).
  *
  * Every question has nearest neighbours, so without a floor the semantic half
  * always hands over a full list, and the packer would fill the budget with it.
@@ -121,7 +128,9 @@ const KEYWORD_TEXT_CEILING = 600_000;
  * question about an apple cake) at 0.31. The same 0.35 `findRelated` uses for
  * pages turned out to be the line here too.
  */
-export const SEMANTIC_PASSAGE_FLOOR = 0.35;
+function passageFloor(slug: string): number {
+  return parseEmbeddingModel(slug)?.floors.passage ?? 1;
+}
 
 /**
  * Full-text and passage vectors, over any number of workspaces at once.
@@ -146,11 +155,11 @@ export class PostgresPassageSearch implements PassageSearchPort {
     const tokens = keywordTokens(query.query);
     const keyword = keywordPassageList(await this.keywordPages(query), tokens);
 
-    const semanticOptions =
-      this.deps.embeddings === null || !(await this.semanticAllowedFor(query))
-        ? null
-        : await this.deps.options();
-    if (semanticOptions === null) {
+    const semanticOptions = this.deps.embeddings === null ? null : await this.deps.options();
+    if (
+      semanticOptions === null ||
+      !(await this.semanticAllowedFor(query, semanticOptions.model))
+    ) {
       return { candidates: fusePassages(keyword, [], 0), stages: ['keyword'] };
     }
 
@@ -165,7 +174,7 @@ export class PostgresPassageSearch implements PassageSearchPort {
     }
 
     const candidates = fusePassages(keyword, semantic, semanticOptions.weight);
-    await this.locateKeywordPassages(candidates, semanticOptions.model);
+    await this.locateKeywordPassages(candidates, embeddingSpaceOf(semanticOptions.model).model);
     return { candidates, stages: ['keyword', 'semantic'] };
   }
 
@@ -219,12 +228,12 @@ export class PostgresPassageSearch implements PassageSearchPort {
   }
 
   /** Whether every workspace of the query allows the embedding provider (stage 4). */
-  private async semanticAllowedFor(query: PassageSearchQuery): Promise<boolean> {
+  private async semanticAllowedFor(query: PassageSearchQuery, model: string): Promise<boolean> {
     const check = this.deps.semanticAllowed;
     if (check === undefined) return true;
     try {
       for (const scope of query.scopes) {
-        if (!(await check(scope.workspaceId))) return false;
+        if (!(await check(scope.workspaceId, model))) return false;
       }
       return true;
     } catch (error) {
@@ -255,13 +264,17 @@ export class PostgresPassageSearch implements PassageSearchPort {
     const client = this.deps.embeddings;
     if (client === null) return [];
     // Thrown, so the caller answers from the keyword passages and says so.
-    await this.spaces.assertReadable(embeddingSpaceOf(client, semantic.model));
+    const space = embeddingSpaceOf(semantic.model);
+    await this.spaces.assertReadable(space);
     const [vector] = await client.embed({
-      texts: [client.fitInput(query.query)],
+      texts: [client.prepare({ kind: 'query', text: query.query }, semantic.model)],
       model: semantic.model,
       correlationId: 'context-compile',
+      purpose: 'query',
     });
-    if (vector === undefined || vector.length !== client.dimensions) return [];
+    if (vector === undefined || vector.length !== space.dimensions) return [];
+    const distance = cosineDistance(space.dimensions);
+    const floor = passageFloor(semantic.model);
 
     const literal = `[${vector.join(',')}]`;
     const rows = await this.deps.prisma.$queryRaw<PassageRow[]>(Prisma.sql`
@@ -276,24 +289,26 @@ export class PostgresPassageSearch implements PassageSearchPort {
         END                                              AS "text",
         embedding."headingBlockId"                       AS "headingBlockId",
         embedding."headingPath"                          AS "headingPath",
+        1 - ${distance(literal)}                         AS "similarity",
         index."updatedAt"                                AS "updatedAt"
       FROM "document_embedding" AS embedding
       JOIN "document_search_index" AS index ON index."documentId" = embedding."documentId"
       JOIN "document" AS document ON document."id" = embedding."documentId"
       JOIN "document_content" AS content ON content."documentId" = embedding."documentId"
       WHERE ${this.scopePredicate(query.scopes, Prisma.sql`embedding."documentId"`)}
-        AND embedding."model" = ${semantic.model}
+        AND embedding."model" = ${space.model}
+        AND ${indexedAt(space.dimensions)}
         AND index."archivedAt" IS NULL
-        AND 1 - (embedding."embedding" <=> ${literal}::vector) >= ${SEMANTIC_PASSAGE_FLOOR}
         AND (
           (embedding."blockId" IS NOT NULL AND strpos(content."plainText", embedding."chunkText") > 0)
           OR (embedding."blockId" IS NULL AND length(index."plainText") <= ${CHUNK_THRESHOLD_CHARS})
         )
-      ORDER BY embedding."embedding" <=> ${literal}::vector
+      ORDER BY ${distance(literal)}
       LIMIT ${query.passageLimit}
     `);
 
     return rows.flatMap((row): RankedPassage[] => {
+      if (Number(row.similarity) < floor) return [];
       const ordinal = ordinalOf(row.blockId);
       const text = (row.text ?? '').trim();
       if (ordinal === null || text.length === 0) return [];

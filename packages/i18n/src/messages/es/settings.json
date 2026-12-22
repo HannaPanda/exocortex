@@ -625,7 +625,11 @@
       },
       "embeddingModelSlug": {
         "label": "Modelo para vectores",
-        "help": "Solo se ofrecen modelos que generen de forma comprobada 1536 dimensiones, que es el ancho de la columna. Un modelo con otra longitud se rechazaría en lugar de guardarse de forma incorrecta."
+        "help": "Con qué trabaja la búsqueda por significado. Los modelos con «local/» funcionan en tu propio servidor y no cuestan nada, los demás pasan por OpenRouter. Deja que el modelo nuevo trabaje primero como «segundo modelo»; si no, tras el cambio eXocortex buscará durante un tiempo casi solo por palabras."
+      },
+      "embeddingShadowModelSlug": {
+        "label": "Segundo modelo para vectores (en construcción)",
+        "help": "Este modelo recibe un índice propio que la búsqueda no usa. Así preparas un cambio: espera a que no falte ninguna página en «Administración, Modelos de IA» y luego intercambia los dos ajustes. El modelo antiguo sigue al día como camino de vuelta."
       },
       "semanticWeightPercent": {
         "label": "Peso del significado (%)",
@@ -995,7 +999,8 @@
         "defaultModel": "Modelo predeterminado",
         "compaction": "Igual que en resúmenes",
         "capture": "Igual que al condensar",
-        "off": "Sin generación de imágenes"
+        "off": "Sin generación de imágenes",
+        "noShadow": "Sin segundo modelo"
       },
       "inheritDetail": {
         "automatic": "El modelo predeterminado de la instalación",
@@ -1003,7 +1008,8 @@
         "defaultModel": "Hereda el modelo predeterminado",
         "compaction": "Hereda el modelo para resúmenes o, si no hay, el modelo predeterminado",
         "capture": "Hereda el modelo para condensar sesiones",
-        "off": "Sin un modelo, la generación de imágenes permanece desactivada"
+        "off": "Sin un modelo, la generación de imágenes permanece desactivada",
+        "noShadow": "Solo existe el índice que usa la búsqueda"
       }
     },
     "entityDatabase": {

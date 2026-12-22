@@ -571,5 +571,24 @@
     "remove": "Entfernen",
     "removeTitle": "Server-Schlüssel entfernen?",
     "removeDescription": "Danach liest eXocortex nur noch Mitgliedern vor, die eine eigene ElevenLabs-Verbindung haben."
+  },
+  "embeddingIndexes": {
+    "heading": "Indexe der semantischen Suche",
+    "intro": "Jedes Vektor-Modell hat einen eigenen Index. Welches Modell die Suche nutzt und welches daneben aufgebaut wird, steht in den Einstellungen unter „Suche“.",
+    "loading": "Indexe werden geladen …",
+    "loadError": "Die Indexe ließen sich nicht laden.",
+    "off": "Die semantische Suche ist ausgeschaltet. Es kommen keine Vektoren dazu.",
+    "noLocalServer": "Für ein Modell mit „local/“ fehlt dieser Installation der Modell-Server (EMBEDDING_LOCAL_BASE_URL). Bis er eingerichtet ist, entstehen für dieses Modell keine Vektoren.",
+    "counts": "{pages, number} Seiten und {passages, number} Abschnitte.",
+    "missing": "{count, plural, =0 {Vollständig: Keine Seite fehlt.} one {# Seite fehlt noch.} other {# Seiten fehlen noch.}}",
+    "remove": "Löschen",
+    "removeLabel": "Index {key} löschen",
+    "removeTitle": "Index löschen?",
+    "removeDescription": "„{key}“ wird gelöscht. Willst du später zu diesem Modell zurück, muss eXocortex alle Vektoren neu berechnen.",
+    "role": {
+      "active": "Die Suche nutzt ihn.",
+      "shadow": "Er wird daneben aufgebaut.",
+      "retired": "Er wird nicht mehr geführt."
+    }
   }
 }

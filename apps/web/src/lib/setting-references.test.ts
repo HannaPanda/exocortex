@@ -5,6 +5,8 @@ import {
   type AiModelCatalogEntry,
   type DatabaseProperty,
   EMBEDDING_MODELS_FITTING_COLUMN,
+  LOCAL_EMBEDDING_MODELS,
+  parseEmbeddingModel,
 } from '@exocortex/contracts';
 
 import {
@@ -132,7 +134,7 @@ describe('embeddingOptions', () => {
       entry('openai/text-embedding-ada-002'),
       entry('baai/bge-m3'),
     ]);
-    expect(options).toEqual([
+    expect(options.filter((option) => !option.detail.startsWith('local/'))).toEqual([
       {
         value: 'openai/text-embedding-3-small',
         label: 'Name of openai/text-embedding-3-small',
@@ -144,7 +146,14 @@ describe('embeddingOptions', () => {
   it('falls back to the measured slugs when the catalogue has not answered', () => {
     expect(embeddingOptions([]).map((option) => option.value)).toEqual([
       ...EMBEDDING_MODELS_FITTING_COLUMN,
+      ...LOCAL_EMBEDDING_MODELS,
     ]);
+  });
+
+  it('offers only local models an index can be kept for', () => {
+    for (const slug of LOCAL_EMBEDDING_MODELS) {
+      expect(parseEmbeddingModel(slug)?.provider).toBe('local');
+    }
   });
 
   it('holds the default model, or a fresh deployment starts on a value it cannot pick', () => {

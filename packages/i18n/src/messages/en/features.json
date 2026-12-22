@@ -1914,6 +1914,15 @@
     },
     "where": "Administration, Usage."
   },
+  "eigenes-suchmodell": {
+    "title": "Semantic search with your own model",
+    "summary": "The search by meaning can run with a model on your own server. Then no text leaves eXocortex for it, and it costs nothing. The change leaves no gap, because the new index is built beside the old one first.",
+    "details": {
+      "p1": "In the settings under “Search” you choose a “second model for vectors”. eXocortex computes all pages for it bit by bit while search keeps answering with the first model. On a server without a graphics card this takes several hours for a few thousand pages.",
+      "p2": "Under “Administration, AI models” you see how many pages are still missing. Once the index is complete, you swap the two models in the settings. The old index is still kept up to date, so you can go back at any time. When you no longer need it, you remove the second model and delete the index there."
+    },
+    "where": "Settings, Search. The state is shown in the administration under AI models."
+  },
   "betriebsmeldungen": {
     "title": "Operational notifications to admins",
     "summary": "What goes wrong in the background and would otherwise only be in the log, admins learn via push: when the subscription hands off responses to OpenRouter, does not cover a model, a model no longer has a provider, or memory jobs fail.",

@@ -625,7 +625,11 @@
       },
       "embeddingModelSlug": {
         "label": "Modèle pour les vecteurs",
-        "help": "Seuls les modèles fournissant exactement 1536 dimensions sont proposés, ce qui correspond à la taille de la colonne. Un modèle d’une autre dimension serait rejeté au lieu d’être enregistré de façon erronée."
+        "help": "Ce que la recherche par le sens utilise. Les modèles avec « local/ » tournent sur ton propre serveur et ne coûtent rien, les autres passent par OpenRouter. Fais d’abord tourner le nouveau modèle comme « second modèle », sinon eXocortex ne cherche presque plus que par mots pendant un moment après le changement."
+      },
+      "embeddingShadowModelSlug": {
+        "label": "Second modèle de vecteurs (en construction)",
+        "help": "Ce modèle reçoit son propre index, que la recherche n’utilise pas. C’est ainsi que tu prépares un changement : attends qu’aucune page ne manque sous « Administration, Modèles d’IA », puis échange les deux réglages. L’ancien modèle reste à jour pour pouvoir revenir en arrière."
       },
       "semanticWeightPercent": {
         "label": "Poids du sens (%)",
@@ -995,7 +999,8 @@
         "defaultModel": "Modèle par défaut",
         "compaction": "Comme pour les résumés",
         "capture": "Comme pour la condensation",
-        "off": "Aucune génération d’images"
+        "off": "Aucune génération d’images",
+        "noShadow": "Pas de second modèle"
       },
       "inheritDetail": {
         "automatic": "Le modèle défini par l’installation",
@@ -1003,7 +1008,8 @@
         "defaultModel": "Hérite du modèle par défaut",
         "compaction": "Hérite du modèle pour les résumés, sinon du modèle par défaut",
         "capture": "Hérite du modèle pour la condensation des sessions",
-        "off": "Sans modèle, la génération d’images reste désactivée"
+        "off": "Sans modèle, la génération d’images reste désactivée",
+        "noShadow": "Il n’y a que l’index utilisé par la recherche"
       }
     },
     "entityDatabase": {

@@ -571,5 +571,24 @@
     "remove": "Remove",
     "removeTitle": "Remove server key?",
     "removeDescription": "After this, eXocortex will only read aloud to members who have their own ElevenLabs connection."
+  },
+  "embeddingIndexes": {
+    "heading": "Indexes of the semantic search",
+    "intro": "Every vector model has an index of its own. Which model search uses and which one is being built beside it is set under “Search” in the settings.",
+    "loading": "Loading indexes …",
+    "loadError": "The indexes could not be loaded.",
+    "off": "Semantic search is switched off. No vectors are being added.",
+    "noLocalServer": "This installation has no model server for a model with “local/” (EMBEDDING_LOCAL_BASE_URL). Until it is set up, no vectors are created for this model.",
+    "counts": "{pages, number} pages and {passages, number} passages.",
+    "missing": "{count, plural, =0 {Complete: no page is missing.} one {# page is still missing.} other {# pages are still missing.}}",
+    "remove": "Delete",
+    "removeLabel": "Delete index {key}",
+    "removeTitle": "Delete index?",
+    "removeDescription": "“{key}” will be deleted. If you want to return to this model later, eXocortex has to compute all vectors again.",
+    "role": {
+      "active": "Search uses it.",
+      "shadow": "It is being built beside the other one.",
+      "retired": "It is no longer kept up to date."
+    }
   }
 }

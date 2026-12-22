@@ -1842,7 +1842,9 @@ model AttachmentSearchPassage {
   @@map("attachment_search_passage")
 }
 
-/// Semantic search projection (issue #34, AP4). One row per document and model:
+/// Semantic search projection (issue #34, AP4). One row per document and model,
+/// `model` being the index key of ADR-146, whose vectors all have one length;
+/// the HNSW indexes are one per length and live in the migration only.
 /// `blockId` stays null until per-block chunking exists. Written and read
 /// through raw SQL in `semantic-search.ts`, because Prisma has no vector type.
 /// `textHash` is what keeps re-indexing an unchanged page free.
@@ -1854,7 +1856,7 @@ model DocumentEmbedding {
   /// `chunk:0000`, `chunk:0001` and so on (issue #36, see `chunkBlockId`).
   blockId        String?
   model          String
-  embedding      Unsupported("vector(1536)")?
+  embedding      Unsupported("vector")?
   textHash       String?
   /// The passage this vector was built from, so a hit can show the paragraph
   /// that matched instead of the first 200 characters of the page. `NULL` on a
@@ -1871,6 +1873,7 @@ model DocumentEmbedding {
 
   @@unique([documentId, blockId, model])
   @@index([documentId])
+  @@index([model])
   @@map("document_embedding")
 }
 

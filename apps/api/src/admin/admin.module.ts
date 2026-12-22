@@ -15,6 +15,8 @@ import { AdminAiModelsController } from './ai-models.controller';
 import { AiModelsService } from './ai-models.service';
 import { AiUsageService } from './ai-usage.service';
 import { DecisionShadowReportService } from './decision-shadow-report.service';
+import { EmbeddingIndexesController } from './embedding-indexes.controller';
+import { EmbeddingIndexesService } from './embedding-indexes.service';
 import { OpsNoticesService } from './ops-notices.service';
 import { StorageUsageService } from './storage-usage.service';
 import { ToolRoutingController } from './tool-routing.controller';
@@ -27,6 +29,7 @@ import { ToolUsageReportService } from './tool-usage-report.service';
     AdminController,
     AdminAiModelsController,
     ToolRoutingController,
+    EmbeddingIndexesController,
     AdminAccountDeletionsController,
     OwnAccountDeletionController,
   ],
@@ -35,6 +38,7 @@ import { ToolUsageReportService } from './tool-usage-report.service';
     AdminService,
     AiModelsService,
     AiUsageService,
+    EmbeddingIndexesService,
     OpsNoticesService,
     StorageUsageService,
     ToolRoutingService,

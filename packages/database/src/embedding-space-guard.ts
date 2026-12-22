@@ -1,12 +1,14 @@
 import {
   compareEmbeddingSpaces,
-  type EmbeddingNormalization,
+  EMBEDDING_INDEX_DIMENSIONS,
+  embeddingModelSpace,
   type EmbeddingSpace,
   embeddingSpaceFingerprint,
   type EmbeddingSpaceMismatch,
+  parseEmbeddingModel,
 } from '@exocortex/contracts';
 
-import { type PrismaClient } from './client';
+import { Prisma, type PrismaClient } from './client';
 
 /**
  * Holds every embedding index to the space it was written in (issue #406,
@@ -35,18 +37,34 @@ export class EmbeddingSpaceMismatchError extends Error {
   }
 }
 
-/** What a client says about the vectors it makes; the model comes per call. */
-export interface EmbeddingSpaceSource {
-  readonly dimensions: number;
-  readonly normalization?: EmbeddingNormalization;
+/** The space of a model's vectors; `model` in it is the key they are stored under. */
+export function embeddingSpaceOf(slug: string): EmbeddingSpace {
+  const model = parseEmbeddingModel(slug);
+  if (model === null) throw new Error(`"${slug}" names no embedding model that can be indexed`);
+  return embeddingModelSpace(model);
 }
 
-export function embeddingSpaceOf(client: EmbeddingSpaceSource, model: string): EmbeddingSpace {
-  return {
-    model,
-    dimensions: client.dimensions,
-    normalization: client.normalization ?? 'unit',
-  };
+/**
+ * The part of a query that has to be written out rather than bound: the
+ * indexes of `document_embedding` are one per length, over the column cast to
+ * it, and the planner only uses one when the query says the same words. The
+ * length comes from `EMBEDDING_INDEX_DIMENSIONS`, never from a caller.
+ */
+function lengthOf(dimensions: number): string {
+  const known = EMBEDDING_INDEX_DIMENSIONS.find((entry) => entry === dimensions);
+  if (known === undefined) throw new Error(`No index for ${String(dimensions)} dimensions`);
+  return String(known);
+}
+
+/** Cosine distance of a stored vector (`embedding`) to a bound one. */
+export function cosineDistance(dimensions: number): (literal: string) => Prisma.Sql {
+  const type = Prisma.raw(`vector(${lengthOf(dimensions)})`);
+  return (literal) => Prisma.sql`(embedding."embedding"::${type} <=> ${literal}::${type})`;
+}
+
+/** Keeps a query to the rows the index for this length covers. */
+export function indexedAt(dimensions: number): Prisma.Sql {
+  return Prisma.raw(`vector_dims(embedding."embedding") = ${lengthOf(dimensions)}`);
 }
 
 export class EmbeddingSpaceGuard {

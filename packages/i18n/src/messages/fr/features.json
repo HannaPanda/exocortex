@@ -1914,6 +1914,15 @@
     },
     "where": "Administration, Utilisation."
   },
+  "eigenes-suchmodell": {
+    "title": "Recherche sémantique avec ton propre modèle",
+    "summary": "La recherche par le sens peut fonctionner avec un modèle sur ton propre serveur. Aucun texte ne quitte alors eXocortex pour cela, et cela ne coûte rien. Le changement se fait sans interruption, car le nouvel index est d’abord construit à côté de l’ancien.",
+    "details": {
+      "p1": "Dans les réglages, sous « Recherche », tu choisis un « second modèle de vecteurs ». eXocortex calcule alors toutes les pages peu à peu, pendant que la recherche continue de répondre avec le premier modèle. Sur un serveur sans carte graphique, cela prend plusieurs heures pour quelques milliers de pages.",
+      "p2": "Sous « Administration, Modèles d’IA », tu vois combien de pages manquent encore. Une fois l’index complet, tu échanges les deux modèles dans les réglages. L’ancien index reste à jour, tu peux donc revenir en arrière à tout moment. Quand tu n’en as plus besoin, tu retires le second modèle et tu supprimes l’index à cet endroit."
+    },
+    "where": "Réglages, Recherche. L’administration affiche l’état sous Modèles d’IA."
+  },
   "betriebsmeldungen": {
     "title": "Notifications d’exploitation destinées aux administrateurs",
     "summary": "Ce qui dysfonctionne en arrière-plan et ne figurerait autrement que dans les logs est envoyé aux admins par notification push : si l’abonnement délègue des réponses à OpenRouter, ne couvre pas un modèle, si un modèle n’a plus de fournisseur ou si des tâches de mémoire échouent.",

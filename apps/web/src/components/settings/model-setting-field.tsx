@@ -77,7 +77,12 @@ export function ModelSettingField({
       ...registryOptions(models, value, t('disabled')),
     ];
   } else if (field.source === 'embeddings') {
-    options = embeddingOptions(catalogs?.embeddings?.entries ?? []);
+    options = [
+      ...(field.empty === undefined
+        ? []
+        : [{ value: null, label: t('inherit.noShadow'), detail: t('inheritDetail.noShadow') }]),
+      ...embeddingOptions(catalogs?.embeddings?.entries ?? []),
+    ];
     loading = catalogs?.embeddings?.loading ?? false;
   } else {
     options = [

@@ -949,6 +949,12 @@ The same sweep carries a page over to passage vectors (ADR-034): a page above
 counts as owing work, exactly like a page with no vector at all. Without that,
 an archive nobody edits would never be cut up.
 
+With a second model set (`search.embeddingShadowModelSlug`, ADR-146) a run is
+split: the first half of its time belongs to the index search answers from, the
+other half to the one being built, so neither waits for the other. How many
+pages each still misses is on Verwaltung, KI-Modelle and in
+`exo_embedding_indexes`.
+
 One page the model refuses is logged and skipped, not retried in a loop:
 nothing was written for it, so the next run picks it up again. Ordinary
 indexing embeds a page as it goes, so this sweep exists only for pages that

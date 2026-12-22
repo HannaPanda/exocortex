@@ -128,6 +128,41 @@ services:
       retries: 10
       start_period: 60s
 
+  embeddings:
+    # Vectors for the semantic search, computed on this host (issue #153,
+    # ADR-146). Behind a profile, because the image is large and a deployment
+    # that searches through OpenRouter has no use for it:
+    #   docker compose --profile embeddings up -d embeddings
+    #   docker exec exocortex-embeddings ollama pull embeddinggemma-2:270m
+    # Then EMBEDDING_LOCAL_BASE_URL, and the model in the search settings.
+    image: ollama/ollama:0.40.25
+    container_name: exocortex-embeddings
+    profiles: ['embeddings']
+    restart: unless-stopped
+    ports:
+      - '127.0.0.1:${EMBEDDING_LOCAL_HOST_PORT:-11434}:11434'
+    environment:
+      # Ollama's default would cut a page at half of what is sent to it.
+      OLLAMA_CONTEXT_LENGTH: '2048'
+      # One model, kept in memory: loading it again costs a question seconds.
+      OLLAMA_MAX_LOADED_MODELS: '1'
+      OLLAMA_KEEP_ALIVE: '-1'
+      # A question gets through while a page is being computed.
+      OLLAMA_NUM_PARALLEL: '2'
+    volumes:
+      - exocortex-embeddings:/root/.ollama
+    # Measured at about 900 MB with one model.
+    mem_limit: 2g
+    # Building an index takes hours; the four units win meanwhile, as with
+    # Docling above.
+    cpu_shares: 256
+    cpus: 4
+    healthcheck:
+      test: ['CMD', 'ollama', 'list']
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
   searxng:
     # Metasearch in front of the real engines (issue #26). Steel fetches a page
     # it is given; it cannot find one, and a model that must already know the
@@ -227,6 +262,9 @@ volumes:
     name: exocortex-minio-data
   mailpit-data:
     name: exocortex-mailpit-data
+  # Only the model, which can be fetched again: nothing to back up.
+  exocortex-embeddings:
+    name: exocortex-embeddings
 
 networks:
   # The stealth browser alone on its own bridge, so the host's DOCKER-USER

@@ -30,10 +30,12 @@ import {
   ATTACHMENT_TEXT_MAX_CHARS,
   type DocumentCoverErrorDetail,
   type DocumentTextMetadata,
+  type EmbeddingInput,
   type JobPayloadMap,
   QUEUE_NAMES,
   type Settings,
   settingsSchema,
+  wordEmbeddingInput,
 } from '@exocortex/contracts';
 import {
   applyModelRouteSnapshot,
@@ -375,7 +377,7 @@ beforeAll(async () => {
   search = new HybridSearchAdapter({
     prisma,
     keyword: keywordSearch,
-    embeddings: createEmbeddingClient(new MockEmbeddingProvider()),
+    embeddings: createEmbeddingClient({ openrouter: new MockEmbeddingProvider(), local: null }),
     options: async () => (semanticModel === null ? null : { model: semanticModel, weight: 0.5 }),
     logger,
   });
@@ -1188,8 +1190,7 @@ describe('semantic search', () => {
         prisma,
         keyword: new PostgresSearchAdapter(prisma),
         embeddings: {
-          dimensions: 1536,
-          fitInput: (text: string) => text.slice(0, 24_000),
+          prepare: (input: EmbeddingInput) => wordEmbeddingInput(input, 'plain').slice(0, 24_000),
           embed: async () => {
             throw new Error('no credit');
           },
@@ -1260,17 +1261,22 @@ describe('semantic search', () => {
       prisma,
       keyword: new PostgresSearchAdapter(prisma),
       embeddings: createEmbeddingClient({
-        id: 'strict',
-        embed: async (request) => {
-          asked.push([...request.input]);
-          if (request.input.some((text) => Buffer.byteLength(text) > EMBEDDING_MAX_INPUT_TOKENS)) {
-            throw new AiProviderError(
-              EMBEDDING_INPUT_TOO_LONG,
-              'maximum input length is 8192 tokens',
-              { status: 400 },
-            );
-          }
-          return new MockEmbeddingProvider().embed(request);
+        local: null,
+        openrouter: {
+          id: 'strict',
+          embed: async (request) => {
+            asked.push([...request.input]);
+            if (
+              request.input.some((text) => Buffer.byteLength(text) > EMBEDDING_MAX_INPUT_TOKENS)
+            ) {
+              throw new AiProviderError(
+                EMBEDDING_INPUT_TOO_LONG,
+                'maximum input length is 8192 tokens',
+                { status: 400 },
+              );
+            }
+            return new MockEmbeddingProvider().embed(request);
+          },
         },
       }),
       options: async () => ({ model: TEST_EMBEDDING_MODEL, weight: 0.5 }),
@@ -1336,8 +1342,7 @@ describe('semantic search', () => {
       prisma,
       keyword: new PostgresSearchAdapter(prisma),
       embeddings: {
-        dimensions: 1536,
-        fitInput: (text: string) => text.slice(0, 24_000),
+        prepare: (input: EmbeddingInput) => wordEmbeddingInput(input, 'plain').slice(0, 24_000),
         embed: async (input) => {
           requests += 1;
           return (
@@ -1480,8 +1485,7 @@ describe('related documents', () => {
         prisma,
         keyword: new PostgresSearchAdapter(prisma),
         embeddings: {
-          dimensions: 1536,
-          fitInput: (text: string) => text.slice(0, 24_000),
+          prepare: (input: EmbeddingInput) => wordEmbeddingInput(input, 'plain').slice(0, 24_000),
           embed: async () => {
             requests += 1;
             throw new Error('findRelated must not ask the model');

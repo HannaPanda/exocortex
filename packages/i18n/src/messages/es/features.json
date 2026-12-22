@@ -1914,6 +1914,15 @@
     },
     "where": "Administración, Uso."
   },
+  "eigenes-suchmodell": {
+    "title": "Búsqueda semántica con un modelo propio",
+    "summary": "La búsqueda por significado puede funcionar con un modelo en tu propio servidor. Así ningún texto sale de eXocortex para ello, y no cuesta nada. El cambio no deja huecos, porque el índice nuevo se crea primero junto al antiguo.",
+    "details": {
+      "p1": "En los ajustes, en «Búsqueda», eliges un «segundo modelo para vectores». eXocortex calcula poco a poco todas las páginas mientras la búsqueda sigue respondiendo con el primer modelo. En un servidor sin tarjeta gráfica tarda varias horas para unos miles de páginas.",
+      "p2": "En «Administración, Modelos de IA» ves cuántas páginas faltan. Cuando el índice está completo, intercambias los dos modelos en los ajustes. El índice antiguo sigue al día, así que puedes volver en cualquier momento. Cuando ya no lo necesites, quitas el segundo modelo y eliminas allí el índice."
+    },
+    "where": "Ajustes, Búsqueda. El estado se ve en la administración, en Modelos de IA."
+  },
   "betriebsmeldungen": {
     "title": "Notificaciones de estado para administradores",
     "summary": "Lo que falla en segundo plano y de otro modo solo aparecería en el registro, la administración lo recibe por notificación push: si la suscripción delega respuestas a OpenRouter, si un modelo no tiene cobertura, si un modelo se queda sin proveedor o si fallan las tareas de memoria.",

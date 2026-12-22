@@ -6,7 +6,11 @@ import {
   WorkspaceAccessService,
 } from '@exocortex/auth';
 import { loadDotEnv } from '@exocortex/config';
-import { contextCompileRequestSchema } from '@exocortex/contracts';
+import {
+  contextCompileRequestSchema,
+  type EmbeddingInput,
+  wordEmbeddingInput,
+} from '@exocortex/contracts';
 import {
   createPrismaClient,
   type EmbeddingClient,
@@ -55,8 +59,7 @@ function bagOfWords(text: string): number[] {
 
 let embeddingsWork = true;
 const embeddings: EmbeddingClient = {
-  dimensions: DIMENSIONS,
-  fitInput: (text: string) => text.slice(0, 24_000),
+  prepare: (input: EmbeddingInput) => wordEmbeddingInput(input, 'plain').slice(0, 24_000),
   embed: async ({ texts }) => {
     if (!embeddingsWork) throw new Error('model unreachable');
     return texts.map(bagOfWords);

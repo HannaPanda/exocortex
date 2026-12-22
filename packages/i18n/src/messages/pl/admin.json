@@ -571,5 +571,24 @@
     "remove": "Usuń",
     "removeTitle": "Usunąć klucz serwera?",
     "removeDescription": "Po usunięciu eXocortex będzie czytać na głos tylko tym członkom, którzy mają własne połączenie z ElevenLabs."
+  },
+  "embeddingIndexes": {
+    "heading": "Indeksy wyszukiwania semantycznego",
+    "intro": "Każdy model wektorowy ma własny indeks. To, którego modelu używa wyszukiwanie, a który jest budowany obok, ustawia się w ustawieniach w sekcji „Wyszukiwanie”.",
+    "loading": "Ładowanie indeksów …",
+    "loadError": "Nie udało się załadować indeksów.",
+    "off": "Wyszukiwanie semantyczne jest wyłączone. Nowe wektory nie powstają.",
+    "noLocalServer": "Tej instalacji brakuje serwera modeli dla modelu z „local/” (EMBEDDING_LOCAL_BASE_URL). Dopóki nie zostanie skonfigurowany, dla tego modelu nie powstają wektory.",
+    "counts": "Strony: {pages, number}, fragmenty: {passages, number}.",
+    "missing": "{count, plural, =0 {Kompletny: nie brakuje żadnej strony.} one {Brakuje jeszcze # strony.} few {Brakuje jeszcze # stron.} many {Brakuje jeszcze # stron.} other {Brakuje jeszcze # strony.}}",
+    "remove": "Usuń",
+    "removeLabel": "Usuń indeks {key}",
+    "removeTitle": "Usunąć indeks?",
+    "removeDescription": "Indeks „{key}” zostanie usunięty. Jeśli zechcesz później wrócić do tego modelu, eXocortex musi od nowa obliczyć wszystkie wektory.",
+    "role": {
+      "active": "Korzysta z niego wyszukiwanie.",
+      "shadow": "Jest budowany obok drugiego.",
+      "retired": "Nie jest już aktualizowany."
+    }
   }
 }

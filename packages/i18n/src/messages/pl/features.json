@@ -1914,6 +1914,15 @@
     },
     "where": "Administracja, Użycie."
   },
+  "eigenes-suchmodell": {
+    "title": "Wyszukiwanie semantyczne z własnym modelem",
+    "summary": "Wyszukiwanie według znaczenia może działać z modelem na twoim serwerze. Wtedy żaden tekst nie opuszcza w tym celu eXocortex i nic to nie kosztuje. Zmiana odbywa się bez przerwy, bo nowy indeks powstaje najpierw obok starego.",
+    "details": {
+      "p1": "W ustawieniach w sekcji „Wyszukiwanie” wybierasz „drugi model wektorowy”. eXocortex oblicza stopniowo wszystkie strony, a wyszukiwanie nadal odpowiada za pomocą pierwszego modelu. Na serwerze bez karty graficznej trwa to kilka godzin przy kilku tysiącach stron.",
+      "p2": "W „Administracja, Modele AI” widzisz, ilu stron jeszcze brakuje. Gdy indeks jest kompletny, zamieniasz oba modele w ustawieniach. Stary indeks jest nadal aktualizowany, więc w każdej chwili możesz wrócić. Gdy nie będzie już potrzebny, usuwasz drugi model i kasujesz tam indeks."
+    },
+    "where": "Ustawienia, Wyszukiwanie. Stan pokazuje administracja w sekcji Modele AI."
+  },
   "betriebsmeldungen": {
     "title": "Powiadomienia operacyjne dla administratorów",
     "summary": "O problemach w tle, które normalnie trafiłyby tylko do logów, administratorzy dowiadują się przez powiadomienia push: gdy subskrypcja przekazuje odpowiedzi do OpenRouter, model nie ma pokrycia, model nie ma już żadnego dostawcy lub gdy zadania pamięci kończą się błędem.",

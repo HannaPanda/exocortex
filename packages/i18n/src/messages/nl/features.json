@@ -1914,6 +1914,15 @@
     },
     "where": "Beheer, Gebruik."
   },
+  "eigenes-suchmodell": {
+    "title": "Semantisch zoeken met een eigen model",
+    "summary": "Het zoeken op betekenis kan met een model op je eigen server werken. Dan verlaat er hiervoor geen tekst eXocortex, en het kost niets. De wissel gaat zonder gat, omdat de nieuwe index eerst naast de oude ontstaat.",
+    "details": {
+      "p1": "In de instellingen onder „Zoeken” kies je een „tweede model voor vectoren”. eXocortex berekent daarvoor stap voor stap alle pagina’s, terwijl het zoeken gewoon met het eerste model antwoordt. Op een server zonder grafische kaart duurt dat bij enkele duizenden pagina’s meerdere uren.",
+      "p2": "Onder „Beheer, AI-modellen” zie je hoeveel pagina’s nog ontbreken. Is de index volledig, dan wissel je de twee modellen in de instellingen om. De oude index blijft bijgehouden, je kunt dus altijd terug. Heb je hem niet meer nodig, dan verwijder je het tweede model en wis je daar de index."
+    },
+    "where": "Instellingen, Zoeken. De stand staat in het beheer onder AI-modellen."
+  },
   "betriebsmeldungen": {
     "title": "Systeemmeldingen aan de beheerders",
     "summary": "Wat er op de achtergrond misgaat en anders alleen in het logboek zou staan, zien de beheerders via pushmeldingen: wanneer het abonnement antwoorden overdraagt aan OpenRouter, een model niet dekt, een model geen provider meer heeft of geheugen-taken mislukken.",

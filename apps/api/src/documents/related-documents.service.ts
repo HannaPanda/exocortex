@@ -26,16 +26,6 @@ import { toIconColor } from './documents.service';
 const RELATED_LIMIT = 8;
 
 /**
- * Floor on cosine similarity.
- *
- * Every page has nearest neighbours, so without a floor the list is always
- * full and always looks confident. 0.35 is where this installation's own pages
- * stop sharing a subject: below it the pairs are held together by nothing more
- * than both being German prose about work.
- */
-const MIN_SIMILARITY = 0.35;
-
-/**
  * "Verwandte Notizen": pages that resemble this one without referencing it
  * (issue #33).
  *
@@ -68,7 +58,8 @@ export class RelatedDocumentsService {
       // caller is not in can never appear in the list.
       workspaceId: context.workspaceId,
       limit: RELATED_LIMIT,
-      minSimilarity: MIN_SIMILARITY,
+      // No floor of its own: every page has nearest neighbours, and where a
+      // shared subject begins depends on the model (`floors.related`).
       // An archived page is in the trash. Suggesting it as related reading is
       // an invitation to work on something that was deliberately put away.
       includeArchived: false,

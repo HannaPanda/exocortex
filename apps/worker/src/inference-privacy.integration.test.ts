@@ -6,8 +6,10 @@ import { encryptCredential, workspaceAllowsProvider } from '@exocortex/auth';
 import { loadDotEnv, type WorkerEnv } from '@exocortex/config';
 import {
   aiConnectionSecretPurpose,
+  type EmbeddingInput,
   PROVIDER_ALLOW_SETTINGS,
   USER_CONNECTION_PURPOSES,
+  wordEmbeddingInput,
 } from '@exocortex/contracts';
 import {
   createPrismaClient,
@@ -202,7 +204,7 @@ describe('the lists of allowed providers, asked on every call', () => {
     const embed = vi.fn();
     const embeddings = {
       embed,
-      fitInput: (text: string) => text,
+      prepare: (input: EmbeddingInput) => wordEmbeddingInput(input, 'plain').slice(0, 24_000),
       dimensions: 1536,
     } as unknown as EmbeddingClient;
     const search = new HybridSearchAdapter({

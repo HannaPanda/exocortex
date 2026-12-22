@@ -2,9 +2,15 @@ import { createHash } from 'node:crypto';
 
 import { z } from 'zod';
 
+import { type EmbeddingInput, parseEmbeddingModel, wordEmbeddingInput } from '@exocortex/contracts';
 import { type Logger } from '@exocortex/logger';
 
-import { boundEmbeddingInputByBytes, fitEmbeddingInput } from './embedding-budget';
+import {
+  boundEmbeddingInputByBytes,
+  EMBEDDING_MAX_INPUT_TOKENS,
+  EMBEDDING_TOKEN_BUDGET,
+  fitEmbeddingInput,
+} from './embedding-budget';
 import { AiProviderError } from './provider';
 
 /**
@@ -17,7 +23,7 @@ import { AiProviderError } from './provider';
  * rather than silently making paid calls.
  */
 
-/** The dimension the `document_embedding.embedding` column is declared with. */
+/** What every hosted model is asked for; a local one has its own (`parseEmbeddingModel`). */
 export const EMBEDDING_DIMENSIONS = 1536;
 
 /**
@@ -49,6 +55,8 @@ export interface EmbeddingRequest {
    */
   dimensions?: number;
   correlationId: string;
+  /** A question somebody waits for, or pages being indexed. Only a local server cares. */
+  purpose?: 'query' | 'document';
   signal?: AbortSignal;
 }
 
@@ -249,8 +257,17 @@ export function hashEmbedding(text: string, dimensions: number): number[] {
   return vector.map((value) => value / length);
 }
 
+/** Who can answer; `null` where this deployment has no way to ask. */
+export interface EmbeddingProviders {
+  openrouter: EmbeddingProvider | null;
+  local: EmbeddingProvider | null;
+}
+
+/** Kept free below a local model's limit: the estimate is a little off either way. */
+const LOCAL_TOKEN_MARGIN = 150;
+
 /**
- * The provider in the shape `packages/database`'s `HybridSearchAdapter` wants.
+ * The providers in the shape `packages/database`'s `HybridSearchAdapter` wants.
  *
  * The adapter cannot import this package (the dependency graph forbids it), so
  * it declares its own `EmbeddingClient` port and this satisfies it
@@ -258,59 +275,74 @@ export function hashEmbedding(text: string, dimensions: number): number[] {
  * the two shapes ever drift, the assignment in `apps/api` and `apps/worker`
  * stops compiling, which is where it should be noticed.
  *
- * `fitInput` is the token budget (issue #329), handed to the adapter so that
- * what it hashes is exactly what is sent. `embed` adds the one answer an
- * estimate cannot give itself: when the provider still refuses for length, the
- * same request goes out once more with every input that could have been the
- * culprit cut to the byte bound, which no tokenizer of this family can exceed.
- * Only an input longer than the bound in bytes can be over the limit in
- * tokens, so a passage in the same request is sent unchanged. The row keeps
- * the hash of the fitted text, which is what stops the backfill from asking
- * again: the page is settled, with a shorter whole-page vector than it could
- * have had.
+ * The slug names the provider (`parseEmbeddingModel`, ADR-146), and nothing
+ * else ever answers for it: vectors of another model would be compared with
+ * an index they have nothing to do with.
+ *
+ * `prepare` words a text for its model and cuts it to the token budget (issue
+ * #329), so that what the adapter hashes is exactly what is sent. `embed` adds
+ * the one answer an estimate cannot give itself: when the provider still
+ * refuses for length, the same request goes out once more with every input
+ * that could have been the culprit cut to the byte bound, which no tokenizer
+ * of this family can exceed. Only an input longer than the bound in bytes can
+ * be over the limit in tokens, so a passage in the same request is sent
+ * unchanged. The row keeps the hash of the fitted text, which is what stops
+ * the backfill from asking again: the page is settled, with a shorter
+ * whole-page vector than it could have had.
  */
-export function createEmbeddingClient(provider: EmbeddingProvider | null): {
-  dimensions: number;
-  /**
-   * Whether the vectors come unit length (issue #406, stage 3): OpenRouter's
-   * OpenAI-shaped embeddings do and the mock normalises its own. Part of the
-   * space an index is held to (`EmbeddingSpace`).
-   */
-  normalization: 'unit' | 'none';
-  fitInput(text: string): string;
+export function createEmbeddingClient(providers: EmbeddingProviders): {
+  prepare(input: EmbeddingInput, model: string): string;
   embed(input: {
     texts: readonly string[];
     model: string;
     correlationId: string;
+    purpose?: 'query' | 'document';
   }): Promise<readonly (readonly number[])[]>;
 } | null {
-  if (provider === null) return null;
-  const send = async (
-    texts: readonly string[],
-    model: string,
-    correlationId: string,
-  ): Promise<readonly (readonly number[])[]> => {
-    const result = await provider.embed({
-      input: texts,
-      model,
-      dimensions: EMBEDDING_DIMENSIONS,
-      correlationId,
-    });
-    return result.vectors;
-  };
+  if (providers.openrouter === null && providers.local === null) return null;
   return {
-    dimensions: EMBEDDING_DIMENSIONS,
-    normalization: 'unit',
-    fitInput: (text) => fitEmbeddingInput(text.slice(0, EMBEDDING_MAX_CHARS)),
+    prepare: (input, slug) => {
+      const model = parseEmbeddingModel(slug);
+      const worded = wordEmbeddingInput(input, model?.prompts ?? 'plain');
+      // The hosted budget is part of what every stored hash was built from.
+      const budget =
+        model?.provider === 'local'
+          ? model.maxInputTokens - LOCAL_TOKEN_MARGIN
+          : EMBEDDING_TOKEN_BUDGET;
+      return fitEmbeddingInput(worded.slice(0, EMBEDDING_MAX_CHARS), budget).trim();
+    },
     embed: async (input) => {
+      const model = parseEmbeddingModel(input.model);
+      const provider = model === null ? null : providers[model.provider];
+      if (model === null || provider === null) {
+        throw new AiProviderError(
+          'ai_embedding_unavailable',
+          model === null
+            ? 'The embedding model is not one this deployment can name.'
+            : `This deployment has no ${model.provider} embedding provider.`,
+        );
+      }
+      const send = async (texts: readonly string[], correlationId: string) =>
+        (
+          await provider.embed({
+            input: texts,
+            model: model.name,
+            dimensions: model.dimensions,
+            correlationId,
+            purpose: input.purpose ?? 'document',
+          })
+        ).vectors;
       try {
-        return await send(input.texts, input.model, input.correlationId);
+        return await send(input.texts, input.correlationId);
       } catch (error) {
         if (!(error instanceof AiProviderError) || error.code !== EMBEDDING_INPUT_TOO_LONG) {
           throw error;
         }
-        const bounded = input.texts.map((text) => boundEmbeddingInputByBytes(text));
-        return send(bounded, input.model, `${input.correlationId}-bounded`);
+        // Room for the tokens a model adds around a text itself.
+        const bound =
+          model.provider === 'local' ? model.maxInputTokens - 8 : EMBEDDING_MAX_INPUT_TOKENS;
+        const bounded = input.texts.map((text) => boundEmbeddingInputByBytes(text, bound));
+        return send(bounded, `${input.correlationId}-bounded`);
       }
     },
   };

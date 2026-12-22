@@ -310,6 +310,15 @@ export const PLATFORM_FEATURES: readonly RegisteredFeature[] = [
     claims: { screens: ['/admin/nutzung'] },
   }),
   defineFeature({
+    id: 'eigenes-suchmodell',
+    area: 'verwaltung',
+    since: '2026-12-22',
+    references: ['#153', '#154', '#155', 'ADR-146'],
+    ui: { path: '/admin/ki-modelle' },
+    settings: ['search.embeddingModelSlug', 'search.embeddingShadowModelSlug'],
+    tools: ['exo_embedding_indexes', 'exo_embedding_index_delete'],
+  }),
+  defineFeature({
     id: 'betriebsmeldungen',
     area: 'verwaltung',
     since: '2026-12-10',

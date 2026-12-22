@@ -330,6 +330,14 @@ The vectors come from `EmbeddingProvider` in `packages/ai`, which
 `EmbeddingClient` port and the composition root passes the bridge
 (`createEmbeddingClient`).
 
+The model's slug decides everything two processes have to agree on
+(`parseEmbeddingModel`, ADR-146): a `local/…` slug is answered by the
+deployment's own Ollama container, every other one by OpenRouter. Vectors are
+stored under the model's index key, several models beside each other, and only
+`search.embeddingModelSlug` answers. An optional second model
+(`search.embeddingShadowModelSlug`) is written along, which is how a model is
+changed without a gap.
+
 ## References between pages
 
 `DocumentLink` is the index behind the Verweise panel, `exo_page_backlinks` and

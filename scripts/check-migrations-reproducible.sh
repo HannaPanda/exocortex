@@ -128,7 +128,6 @@ fi
 # -- removing the index means removing the line here in the same commit.
 UNMODELLABLE=(
   'DROP INDEX "document_title_trgm_idx";'
-  'DROP INDEX "document_embedding_embedding_hnsw_idx";'
   'DROP INDEX "document_property_value_json_gin";'
   'DROP INDEX "document_search_index_searchVector_idx";'
   'DROP INDEX "document_search_index_title_trgm_idx";'

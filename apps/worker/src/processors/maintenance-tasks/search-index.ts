@@ -1,11 +1,17 @@
 import {
   ATTACHMENT_SEARCH_TEXT_MAX_CHARS,
+  parseEmbeddingModel,
   QUEUE_NAMES,
   semanticSearchOptions,
 } from '@exocortex/contracts';
-import { CHUNK_THRESHOLD_CHARS, Prisma } from '@exocortex/database';
+import {
+  CHUNK_THRESHOLD_CHARS,
+  embeddingSpaceOf,
+  OWED_AN_EMBEDDING,
+  Prisma,
+} from '@exocortex/database';
 
-import { type MaintenanceTask } from './context';
+import { type MaintenanceContext, type MaintenanceTask } from './context';
 
 /**
  * How long one `backfill-embeddings` run may keep working. Long enough that a
@@ -99,11 +105,19 @@ export const backfillPassageAnchors: MaintenanceTask = async ({
   queues,
   payload,
   logger,
+  settings,
 }) => {
   const scope =
     payload.workspaceId === null
       ? Prisma.empty
       : Prisma.sql`AND index."workspaceId" = ${payload.workspaceId}`;
+
+  const semantic = semanticSearchOptions(await settings());
+  const kept = [semantic?.model, semantic?.shadowModel].flatMap((slug) => {
+    const model = slug == null ? null : parseEmbeddingModel(slug);
+    return model === null ? [] : [model.indexKey];
+  });
+  if (kept.length === 0) return;
 
   const pending = await prisma.$queryRaw<{ documentId: string; workspaceId: string }[]>(Prisma.sql`
     SELECT DISTINCT
@@ -113,6 +127,8 @@ export const backfillPassageAnchors: MaintenanceTask = async ({
     JOIN "document_search_index" AS index ON index."documentId" = embedding."documentId"
     WHERE embedding."blockId" IS NOT NULL
       AND embedding."headingPath" IS NULL
+      -- An index nobody writes any more is never brought up to date either.
+      AND embedding."model" = ANY(${kept}::text[])
       ${scope}
     LIMIT ${ATTACHMENT_SEARCH_BACKFILL_BATCH}
   `);
@@ -265,12 +281,32 @@ export const backfillAttachmentSearchPassages: MaintenanceTask = async ({
   }
 };
 
-/** Fills in vectors for the pages the semantic index has never seen. */
+/**
+ * Fills in vectors for the pages a semantic index has never seen: the one the
+ * search answers from first, then the one being built beside it (ADR-146),
+ * each in its own share of the run, so neither waits for the other to be
+ * complete or to be reachable.
+ */
 export const backfillEmbeddings: MaintenanceTask = async (context) => {
-  const { prisma, search, payload, logger, reportProgress } = context;
-  const settings = await context.settings();
-  const semantic = semanticSearchOptions(settings);
+  const semantic = semanticSearchOptions(await context.settings());
   if (semantic === null) return;
+  const models = [semantic.model, ...(semantic.shadowModel === null ? [] : [semantic.shadowModel])];
+  for (const model of models) {
+    if (parseEmbeddingModel(model) === null) {
+      context.logger.warn('No index can be kept for this embedding model', { model });
+      continue;
+    }
+    await backfillIndex(context, model, EMBEDDING_BACKFILL_RUN_MS / models.length);
+  }
+};
+
+async function backfillIndex(
+  context: MaintenanceContext,
+  model: string,
+  runMs: number,
+): Promise<void> {
+  const { prisma, search, payload, logger, reportProgress } = context;
+  const { model: indexKey } = embeddingSpaceOf(model);
 
   // Pages the vector index has never seen under the model that is
   // currently configured, plus the long ones that have a whole-document
@@ -304,7 +340,7 @@ export const backfillEmbeddings: MaintenanceTask = async (context) => {
       LEFT JOIN "document_embedding" AS embedding
         ON embedding."documentId" = index."documentId"
        AND embedding."blockId" IS NULL
-       AND embedding."model" = ${semantic.model}
+       AND embedding."model" = ${indexKey}
       WHERE (
           embedding."id" IS NULL
           OR (
@@ -313,23 +349,14 @@ export const backfillEmbeddings: MaintenanceTask = async (context) => {
               SELECT 1 FROM "document_embedding" AS passage
               WHERE passage."documentId" = index."documentId"
                 AND passage."blockId" IS NOT NULL
-                AND passage."model" = ${semantic.model}
+                AND passage."model" = ${indexKey}
             )
           )
         )
         -- A database row with nothing but its title gets no vector (issue
         -- #221), so it is not owed one either; left in, a table of empty rows
         -- would fill every batch and stop the sweep before any real page.
-        AND NOT (
-          btrim(index."plainText") = ''
-          AND EXISTS (
-            SELECT 1
-            FROM "document" AS row
-            JOIN "document" AS parent ON parent."id" = row."parentId"
-            WHERE row."id" = index."documentId"
-              AND parent."type" = 'COLLECTION'
-          )
-        )
+        AND ${OWED_AN_EMBEDDING}
         ${scope}
       ORDER BY index."updatedAt" DESC
       LIMIT ${context.embeddingBackfillBatchSize}
@@ -344,7 +371,7 @@ export const backfillEmbeddings: MaintenanceTask = async (context) => {
    * The budget keeps both ends honest, and the sweep is a no-op once
    * every page has a vector.
    */
-  const deadline = Date.now() + EMBEDDING_BACKFILL_RUN_MS;
+  const deadline = Date.now() + runMs;
   let embedded = 0;
   let seen = 0;
   let progressed = false;
@@ -357,7 +384,7 @@ export const backfillEmbeddings: MaintenanceTask = async (context) => {
     }
     seen += pending.length;
     try {
-      const written = await search.writeEmbeddings(pending, semantic.model);
+      const written = await search.writeEmbeddings(pending, model);
       embedded += written;
       if (written === 0) {
         // The batch is owed work that writing does not settle -- a page of
@@ -386,5 +413,5 @@ export const backfillEmbeddings: MaintenanceTask = async (context) => {
   if (!progressed) return;
 
   await reportProgress(100, 'done');
-  logger.info('Embeddings backfilled', { embedded, seen, model: semantic.model });
-};
+  logger.info('Embeddings backfilled', { embedded, seen, model });
+}

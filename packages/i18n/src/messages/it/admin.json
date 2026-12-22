@@ -571,5 +571,24 @@
     "remove": "Rimuovi",
     "removeTitle": "Rimuovere la chiave del server?",
     "removeDescription": "In seguito, eXocortex leggerà ad alta voce solo per i membri che dispongono di una propria connessione a ElevenLabs."
+  },
+  "embeddingIndexes": {
+    "heading": "Indici della ricerca semantica",
+    "intro": "Ogni modello di vettori ha un indice proprio. Quale modello usa la ricerca e quale viene costruito accanto si imposta in «Ricerca» nelle impostazioni.",
+    "loading": "Caricamento degli indici …",
+    "loadError": "Impossibile caricare gli indici.",
+    "off": "La ricerca semantica è disattivata. Non vengono aggiunti vettori.",
+    "noLocalServer": "A questa installazione manca il server dei modelli per un modello con «local/» (EMBEDDING_LOCAL_BASE_URL). Finché non viene configurato, per questo modello non nascono vettori.",
+    "counts": "{pages, number} pagine e {passages, number} passaggi.",
+    "missing": "{count, plural, =0 {Completo: non manca alcuna pagina.} one {Manca ancora # pagina.} many {Mancano ancora # di pagine.} other {Mancano ancora # pagine.}}",
+    "remove": "Elimina",
+    "removeLabel": "Elimina l’indice {key}",
+    "removeTitle": "Eliminare l’indice?",
+    "removeDescription": "«{key}» verrà eliminato. Se in seguito vorrai tornare a questo modello, eXocortex dovrà ricalcolare tutti i vettori.",
+    "role": {
+      "active": "La ricerca lo usa.",
+      "shadow": "Viene costruito accanto all’altro.",
+      "retired": "Non viene più aggiornato."
+    }
   }
 }

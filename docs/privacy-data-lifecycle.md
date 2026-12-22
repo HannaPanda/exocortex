@@ -228,7 +228,7 @@ deployment, and to whom:
 | `extraction`                                                    | A PDF file, when the hosted reader is configured                                                                                                                     | OpenRouter                                                                                                                                                        | The deployment                                                                                                       |
 | `transcription`                                                 | The audio of a voice message (browser recording or file, Telegram voice note, audio or round video), once, as `input_audio`; nothing else                            | OpenRouter, model `ai.transcriptionModel`, routed with `ai.transcriptionProviderRouting` (default: `data_collection: "deny"`, zero-data-retention endpoints only) | The person's own connection; the workspace's or the deployment's only where the workspace switched voice messages on |
 | `speech`                                                        | The words of one finished answer, without code blocks and formatting, in parts; the voice id                                                                         | ElevenLabs, model `ai.speechModel`; it keeps text and audio in the history of the paying account                                                                  | The person's own connection, else the server's stored key; never a workspace's                                       |
-| `embedding`                                                     | Page text in passages, and a search query                                                                                                                            | OpenRouter                                                                                                                                                        | The deployment                                                                                                       |
+| `embedding`                                                     | Page text in passages, and a search query                                                                                                                            | OpenRouter, or nobody with a `local/…` model                                                                                                                      | The deployment                                                                                                       |
 
 The limits that apply to every row:
 
@@ -253,10 +253,11 @@ The limits that apply to every row:
 - **Nothing here is about the key.** No answer, log line, job payload, run
   timeline or export carries a key; a person's connection and its quota are
   visible to that person alone.
-- **Not yet.** Personal or local embedding models and a re-indexing to another
-  model space are #152 to #155; until then every embedding goes to the
-  deployment's OpenRouter connection, and a workspace that does not allow
-  OpenRouter has no semantic search.
+- **A local embedding model is no recipient.** With `search.embeddingModelSlug`
+  set to `local/…` the text goes to a container on this host and to nobody
+  else (ADR-146), and the two lists do not apply to it. While a hosted second
+  model is still set, page text keeps going there too: remove it to end that.
+  Personal embedding models do not exist.
 
 ### Notifications, push subscriptions, calendar accounts and messenger links
 

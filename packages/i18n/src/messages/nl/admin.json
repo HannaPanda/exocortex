@@ -571,5 +571,24 @@
     "remove": "Verwijderen",
     "removeTitle": "Serversleutel verwijderen?",
     "removeDescription": "Daarna leest eXocortex alleen nog voor aan leden die een eigen ElevenLabs-verbinding hebben."
+  },
+  "embeddingIndexes": {
+    "heading": "Indexen van het semantisch zoeken",
+    "intro": "Elk vectormodel heeft een eigen index. Welk model het zoeken gebruikt en welk model ernaast wordt opgebouwd, staat in de instellingen onder „Zoeken”.",
+    "loading": "Indexen worden geladen …",
+    "loadError": "De indexen konden niet worden geladen.",
+    "off": "Het semantisch zoeken staat uit. Er komen geen vectoren bij.",
+    "noLocalServer": "Voor een model met „local/” mist deze installatie de modelserver (EMBEDDING_LOCAL_BASE_URL). Tot die is ingericht, ontstaan er voor dit model geen vectoren.",
+    "counts": "{pages, number} pagina’s en {passages, number} passages.",
+    "missing": "{count, plural, =0 {Volledig: er ontbreekt geen pagina.} one {Er ontbreekt nog # pagina.} other {Er ontbreken nog # pagina’s.}}",
+    "remove": "Verwijderen",
+    "removeLabel": "Index {key} verwijderen",
+    "removeTitle": "Index verwijderen?",
+    "removeDescription": "„{key}” wordt verwijderd. Wil je later terug naar dit model, dan moet eXocortex alle vectoren opnieuw berekenen.",
+    "role": {
+      "active": "Het zoeken gebruikt hem.",
+      "shadow": "Hij wordt ernaast opgebouwd.",
+      "retired": "Hij wordt niet meer bijgehouden."
+    }
   }
 }

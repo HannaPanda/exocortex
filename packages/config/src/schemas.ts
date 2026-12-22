@@ -93,6 +93,12 @@ export const aiSchema = z.object({
    */
   DOCLING_BASE_URL: z.url().optional(),
   /**
+   * Base URL of an Ollama server for embeddings, e.g. `http://127.0.0.1:11434`
+   * (issue #153, ADR-146). Unset means a `local/…` embedding model has nobody
+   * to answer it, and the search stays with full text.
+   */
+  EMBEDDING_LOCAL_BASE_URL: z.url().optional(),
+  /**
    * Base URL of a Steel browser, e.g. `http://127.0.0.1:3000`. Unset means web
    * research has no way to fetch a page, so `POST /api/research/fetch` answers
    * "not configured" instead of failing somewhere deeper (issue #26).

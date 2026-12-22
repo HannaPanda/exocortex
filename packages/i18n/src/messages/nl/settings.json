@@ -625,7 +625,11 @@
       },
       "embeddingModelSlug": {
         "label": "Model voor vectoren",
-        "help": "Alleen modellen die aantoonbaar 1536 dimensies leveren worden aangeboden; zo breed is de kolom. Een model met een andere lengte wordt geweigerd in plaats van onjuist opgeslagen."
+        "help": "Waarmee het zoeken op betekenis werkt. Modellen met „local/” draaien op je eigen server en kosten niets, de andere lopen via OpenRouter. Laat het nieuwe model eerst meelopen als „tweede model”, anders zoekt eXocortex na de wissel een tijdje bijna alleen op woorden."
+      },
+      "embeddingShadowModelSlug": {
+        "label": "Tweede model voor vectoren (in opbouw)",
+        "help": "Dit model krijgt een eigen index die het zoeken niet gebruikt. Zo bereid je een wissel voor: wacht tot onder „Beheer, AI-modellen” geen pagina meer ontbreekt en wissel dan de twee instellingen om. Het oude model blijft actueel als weg terug."
       },
       "semanticWeightPercent": {
         "label": "Gewicht van de betekenis (%)",
@@ -995,7 +999,8 @@
         "defaultModel": "Standaardmodel",
         "compaction": "Hetzelfde als bij samenvattingen",
         "capture": "Hetzelfde als bij comprimeren",
-        "off": "Geen beeldgeneratie"
+        "off": "Geen beeldgeneratie",
+        "noShadow": "Geen tweede model"
       },
       "inheritDetail": {
         "automatic": "Het model dat door de installatie wordt voorgeschreven",
@@ -1003,7 +1008,8 @@
         "defaultModel": "Erft het standaardmodel",
         "compaction": "Erft het model voor samenvattingen, anders het standaardmodel",
         "capture": "Erft het model voor het comprimeren van sessies",
-        "off": "Zonder model blijft beeldgeneratie uitgeschakeld"
+        "off": "Zonder model blijft beeldgeneratie uitgeschakeld",
+        "noShadow": "Er is alleen de index die het zoeken gebruikt"
       }
     },
     "entityDatabase": {

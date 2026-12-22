@@ -5,6 +5,7 @@ import {
   type DecisionProvider,
   type DocumentTextExtractor,
   type ImageGenerator,
+  localEmbeddingProvider,
   type PdfDocumentInfoReader,
   type VisionPreprocessor,
 } from '@exocortex/ai';
@@ -13,6 +14,7 @@ import { type WorkerEnv } from '@exocortex/config';
 import {
   type BackgroundInferencePurpose,
   type InferencePurpose,
+  isLocalEmbeddingModel,
   semanticSearchOptions,
   type Settings,
 } from '@exocortex/contracts';
@@ -361,8 +363,9 @@ function createSearch(
     keyword: keywordSearch,
     // The index and every query in one model space, paid by the deployment's
     // connection and never a person's (issue #406, stage 3; ADR-020).
-    embeddings: createEmbeddingClient(
-      createKeyedEmbeddingProvider({
+    embeddings: createEmbeddingClient({
+      local: localEmbeddingProvider(env.EMBEDDING_LOCAL_BASE_URL),
+      openrouter: createKeyedEmbeddingProvider({
         providerId: env.AI_PROVIDER,
         logger,
         appUrl: env.APP_URL,
@@ -370,12 +373,14 @@ function createSearch(
         configured: (env.OPENROUTER_API_KEY ?? '').length > 0,
         keyFor: embeddingKey,
       }),
-    ),
+    }),
     options: async () => semanticSearchOptions(await readSettings()),
     logger,
     // The embedding provider sees a workspace's pages only when the
-    // workspace allows it (issue #406, stage 4); otherwise full text alone.
-    semanticAllowed: (workspaceId) => workspaceAllowsProvider(prisma, workspaceId, 'openrouter'),
+    // workspace allows it (issue #406, stage 4); otherwise full text alone. A
+    // local model is no provider: nothing leaves this deployment.
+    semanticAllowed: async (workspaceId, model) =>
+      isLocalEmbeddingModel(model) || workspaceAllowsProvider(prisma, workspaceId, 'openrouter'),
   });
   return { keywordSearch, search };
 }

@@ -2239,6 +2239,51 @@
       "source": "375e84034b8ff2d6",
       "output": "c587c2601ccfc456"
     },
+    "admin.embeddingIndexes.counts": {
+      "source": "ddca581cf56dc080"
+    },
+    "admin.embeddingIndexes.heading": {
+      "source": "01a39f5ecda35033"
+    },
+    "admin.embeddingIndexes.intro": {
+      "source": "d27b6c7587a19615"
+    },
+    "admin.embeddingIndexes.loadError": {
+      "source": "1d46598a554e5de7"
+    },
+    "admin.embeddingIndexes.loading": {
+      "source": "31bf55624f46aff5"
+    },
+    "admin.embeddingIndexes.missing": {
+      "source": "2711fa2e2419f6c5"
+    },
+    "admin.embeddingIndexes.noLocalServer": {
+      "source": "2506d066af8c985e"
+    },
+    "admin.embeddingIndexes.off": {
+      "source": "be794c5e8e19706e"
+    },
+    "admin.embeddingIndexes.remove": {
+      "source": "6c2d352161df5809"
+    },
+    "admin.embeddingIndexes.removeDescription": {
+      "source": "783d6a1e86b8bdf3"
+    },
+    "admin.embeddingIndexes.removeLabel": {
+      "source": "127e09c536ac817b"
+    },
+    "admin.embeddingIndexes.removeTitle": {
+      "source": "9a729447a0b0eb03"
+    },
+    "admin.embeddingIndexes.role.active": {
+      "source": "a92b604863a0797f"
+    },
+    "admin.embeddingIndexes.role.retired": {
+      "source": "240bb88eac8be205"
+    },
+    "admin.embeddingIndexes.role.shadow": {
+      "source": "b16aa8a2a54601c2"
+    },
     "admin.endpoints.columns.capabilities": {
       "source": "6f7b6d12404d9c64",
       "output": "9460f16ac9b5171e"
@@ -19509,6 +19554,21 @@
       "source": "4868aebb7fe456cc",
       "output": "6d93ad12fc83d570"
     },
+    "features.eigenes-suchmodell.details.p1": {
+      "source": "0d3f96facbaa0d59"
+    },
+    "features.eigenes-suchmodell.details.p2": {
+      "source": "ca1e2460150da9f3"
+    },
+    "features.eigenes-suchmodell.summary": {
+      "source": "8382a6f56c045314"
+    },
+    "features.eigenes-suchmodell.title": {
+      "source": "0cfc062d9fb6832f"
+    },
+    "features.eigenes-suchmodell.where": {
+      "source": "5d4149a33ced9a84"
+    },
     "features.eingang.details.p1": {
       "source": "260f5c52194aa401",
       "output": "62a7c74a1e382b52"
@@ -29264,12 +29324,17 @@
       "output": "341e950bedb945b7"
     },
     "settings.keys.search.embeddingModelSlug.help": {
-      "source": "baa86f0a70272b8e",
-      "output": "96840c3bde9801ab"
+      "source": "c84a84ee0191cf90"
     },
     "settings.keys.search.embeddingModelSlug.label": {
       "source": "a729dc4b06014879",
       "output": "a73f776657ecbfb0"
+    },
+    "settings.keys.search.embeddingShadowModelSlug.help": {
+      "source": "1bbd16ab345d6fc4"
+    },
+    "settings.keys.search.embeddingShadowModelSlug.label": {
+      "source": "427634df12b4de59"
     },
     "settings.keys.search.rerankShadow.help": {
       "source": "09e541d95fefb84c",
@@ -29855,6 +29920,9 @@
       "source": "be0d52b29512aea8",
       "output": "3840d9d29421c46c"
     },
+    "settings.row.modelPicker.inherit.noShadow": {
+      "source": "e56347258f56ebf7"
+    },
     "settings.row.modelPicker.inherit.off": {
       "source": "e19f9bca8742a9ee",
       "output": "2b3de6a4973d628e"
@@ -29878,6 +29946,9 @@
     "settings.row.modelPicker.inheritDetail.defaultModel": {
       "source": "1a71ddb10e7c495f",
       "output": "5d585fcc5b635847"
+    },
+    "settings.row.modelPicker.inheritDetail.noShadow": {
+      "source": "5792bbb81af2e5d3"
     },
     "settings.row.modelPicker.inheritDetail.off": {
       "source": "252cd4954a9a4e7b",
@@ -38603,6 +38674,51 @@
     "admin.catalog.vision": {
       "source": "375e84034b8ff2d6",
       "output": "51ee0186976e4d57"
+    },
+    "admin.embeddingIndexes.counts": {
+      "source": "ddca581cf56dc080"
+    },
+    "admin.embeddingIndexes.heading": {
+      "source": "01a39f5ecda35033"
+    },
+    "admin.embeddingIndexes.intro": {
+      "source": "d27b6c7587a19615"
+    },
+    "admin.embeddingIndexes.loadError": {
+      "source": "1d46598a554e5de7"
+    },
+    "admin.embeddingIndexes.loading": {
+      "source": "31bf55624f46aff5"
+    },
+    "admin.embeddingIndexes.missing": {
+      "source": "2711fa2e2419f6c5"
+    },
+    "admin.embeddingIndexes.noLocalServer": {
+      "source": "2506d066af8c985e"
+    },
+    "admin.embeddingIndexes.off": {
+      "source": "be794c5e8e19706e"
+    },
+    "admin.embeddingIndexes.remove": {
+      "source": "6c2d352161df5809"
+    },
+    "admin.embeddingIndexes.removeDescription": {
+      "source": "783d6a1e86b8bdf3"
+    },
+    "admin.embeddingIndexes.removeLabel": {
+      "source": "127e09c536ac817b"
+    },
+    "admin.embeddingIndexes.removeTitle": {
+      "source": "9a729447a0b0eb03"
+    },
+    "admin.embeddingIndexes.role.active": {
+      "source": "a92b604863a0797f"
+    },
+    "admin.embeddingIndexes.role.retired": {
+      "source": "240bb88eac8be205"
+    },
+    "admin.embeddingIndexes.role.shadow": {
+      "source": "b16aa8a2a54601c2"
     },
     "admin.endpoints.columns.capabilities": {
       "source": "6f7b6d12404d9c64",
@@ -55874,6 +55990,21 @@
       "source": "4868aebb7fe456cc",
       "output": "883214b3a6139d25"
     },
+    "features.eigenes-suchmodell.details.p1": {
+      "source": "0d3f96facbaa0d59"
+    },
+    "features.eigenes-suchmodell.details.p2": {
+      "source": "ca1e2460150da9f3"
+    },
+    "features.eigenes-suchmodell.summary": {
+      "source": "8382a6f56c045314"
+    },
+    "features.eigenes-suchmodell.title": {
+      "source": "0cfc062d9fb6832f"
+    },
+    "features.eigenes-suchmodell.where": {
+      "source": "5d4149a33ced9a84"
+    },
     "features.eingang.details.p1": {
       "source": "260f5c52194aa401",
       "output": "0dd8b10d01347fcf"
@@ -65625,12 +65756,17 @@
       "output": "81aec5cfa210e375"
     },
     "settings.keys.search.embeddingModelSlug.help": {
-      "source": "baa86f0a70272b8e",
-      "output": "35d45309408e5f8f"
+      "source": "c84a84ee0191cf90"
     },
     "settings.keys.search.embeddingModelSlug.label": {
       "source": "a729dc4b06014879",
       "output": "1ee88ba20d77ea3d"
+    },
+    "settings.keys.search.embeddingShadowModelSlug.help": {
+      "source": "1bbd16ab345d6fc4"
+    },
+    "settings.keys.search.embeddingShadowModelSlug.label": {
+      "source": "427634df12b4de59"
     },
     "settings.keys.search.rerankShadow.help": {
       "source": "09e541d95fefb84c",
@@ -66216,6 +66352,9 @@
       "source": "be0d52b29512aea8",
       "output": "a1e90f7fdbbf8c0a"
     },
+    "settings.row.modelPicker.inherit.noShadow": {
+      "source": "e56347258f56ebf7"
+    },
     "settings.row.modelPicker.inherit.off": {
       "source": "e19f9bca8742a9ee",
       "output": "cf76eaeef1dc0f5f"
@@ -66239,6 +66378,9 @@
     "settings.row.modelPicker.inheritDetail.defaultModel": {
       "source": "1a71ddb10e7c495f",
       "output": "6feb8f0fe91de22e"
+    },
+    "settings.row.modelPicker.inheritDetail.noShadow": {
+      "source": "5792bbb81af2e5d3"
     },
     "settings.row.modelPicker.inheritDetail.off": {
       "source": "252cd4954a9a4e7b",
@@ -74963,6 +75105,51 @@
     "admin.catalog.vision": {
       "source": "375e84034b8ff2d6",
       "output": "c587c2601ccfc456"
+    },
+    "admin.embeddingIndexes.counts": {
+      "source": "ddca581cf56dc080"
+    },
+    "admin.embeddingIndexes.heading": {
+      "source": "01a39f5ecda35033"
+    },
+    "admin.embeddingIndexes.intro": {
+      "source": "d27b6c7587a19615"
+    },
+    "admin.embeddingIndexes.loadError": {
+      "source": "1d46598a554e5de7"
+    },
+    "admin.embeddingIndexes.loading": {
+      "source": "31bf55624f46aff5"
+    },
+    "admin.embeddingIndexes.missing": {
+      "source": "2711fa2e2419f6c5"
+    },
+    "admin.embeddingIndexes.noLocalServer": {
+      "source": "2506d066af8c985e"
+    },
+    "admin.embeddingIndexes.off": {
+      "source": "be794c5e8e19706e"
+    },
+    "admin.embeddingIndexes.remove": {
+      "source": "6c2d352161df5809"
+    },
+    "admin.embeddingIndexes.removeDescription": {
+      "source": "783d6a1e86b8bdf3"
+    },
+    "admin.embeddingIndexes.removeLabel": {
+      "source": "127e09c536ac817b"
+    },
+    "admin.embeddingIndexes.removeTitle": {
+      "source": "9a729447a0b0eb03"
+    },
+    "admin.embeddingIndexes.role.active": {
+      "source": "a92b604863a0797f"
+    },
+    "admin.embeddingIndexes.role.retired": {
+      "source": "240bb88eac8be205"
+    },
+    "admin.embeddingIndexes.role.shadow": {
+      "source": "b16aa8a2a54601c2"
     },
     "admin.endpoints.columns.capabilities": {
       "source": "6f7b6d12404d9c64",
@@ -92214,6 +92401,21 @@
       "source": "4868aebb7fe456cc",
       "output": "ea73d809fd350576"
     },
+    "features.eigenes-suchmodell.details.p1": {
+      "source": "0d3f96facbaa0d59"
+    },
+    "features.eigenes-suchmodell.details.p2": {
+      "source": "ca1e2460150da9f3"
+    },
+    "features.eigenes-suchmodell.summary": {
+      "source": "8382a6f56c045314"
+    },
+    "features.eigenes-suchmodell.title": {
+      "source": "0cfc062d9fb6832f"
+    },
+    "features.eigenes-suchmodell.where": {
+      "source": "5d4149a33ced9a84"
+    },
     "features.eingang.details.p1": {
       "source": "260f5c52194aa401",
       "output": "e3f7ad6e3b3bee06"
@@ -101962,12 +102164,17 @@
       "output": "4bc0f31756eab523"
     },
     "settings.keys.search.embeddingModelSlug.help": {
-      "source": "baa86f0a70272b8e",
-      "output": "ebd765bfc37da339"
+      "source": "c84a84ee0191cf90"
     },
     "settings.keys.search.embeddingModelSlug.label": {
       "source": "a729dc4b06014879",
       "output": "db71780fb08a95cf"
+    },
+    "settings.keys.search.embeddingShadowModelSlug.help": {
+      "source": "1bbd16ab345d6fc4"
+    },
+    "settings.keys.search.embeddingShadowModelSlug.label": {
+      "source": "427634df12b4de59"
     },
     "settings.keys.search.rerankShadow.help": {
       "source": "09e541d95fefb84c",
@@ -102553,6 +102760,9 @@
       "source": "be0d52b29512aea8",
       "output": "5758d1577e505772"
     },
+    "settings.row.modelPicker.inherit.noShadow": {
+      "source": "e56347258f56ebf7"
+    },
     "settings.row.modelPicker.inherit.off": {
       "source": "e19f9bca8742a9ee",
       "output": "95373270c6b5a517"
@@ -102576,6 +102786,9 @@
     "settings.row.modelPicker.inheritDetail.defaultModel": {
       "source": "1a71ddb10e7c495f",
       "output": "3aca7f4e23253cc7"
+    },
+    "settings.row.modelPicker.inheritDetail.noShadow": {
+      "source": "5792bbb81af2e5d3"
     },
     "settings.row.modelPicker.inheritDetail.off": {
       "source": "252cd4954a9a4e7b",
@@ -111300,6 +111513,51 @@
     "admin.catalog.vision": {
       "source": "375e84034b8ff2d6",
       "output": "29023f9ca98690e5"
+    },
+    "admin.embeddingIndexes.counts": {
+      "source": "ddca581cf56dc080"
+    },
+    "admin.embeddingIndexes.heading": {
+      "source": "01a39f5ecda35033"
+    },
+    "admin.embeddingIndexes.intro": {
+      "source": "d27b6c7587a19615"
+    },
+    "admin.embeddingIndexes.loadError": {
+      "source": "1d46598a554e5de7"
+    },
+    "admin.embeddingIndexes.loading": {
+      "source": "31bf55624f46aff5"
+    },
+    "admin.embeddingIndexes.missing": {
+      "source": "2711fa2e2419f6c5"
+    },
+    "admin.embeddingIndexes.noLocalServer": {
+      "source": "2506d066af8c985e"
+    },
+    "admin.embeddingIndexes.off": {
+      "source": "be794c5e8e19706e"
+    },
+    "admin.embeddingIndexes.remove": {
+      "source": "6c2d352161df5809"
+    },
+    "admin.embeddingIndexes.removeDescription": {
+      "source": "783d6a1e86b8bdf3"
+    },
+    "admin.embeddingIndexes.removeLabel": {
+      "source": "127e09c536ac817b"
+    },
+    "admin.embeddingIndexes.removeTitle": {
+      "source": "9a729447a0b0eb03"
+    },
+    "admin.embeddingIndexes.role.active": {
+      "source": "a92b604863a0797f"
+    },
+    "admin.embeddingIndexes.role.retired": {
+      "source": "240bb88eac8be205"
+    },
+    "admin.embeddingIndexes.role.shadow": {
+      "source": "b16aa8a2a54601c2"
     },
     "admin.endpoints.columns.capabilities": {
       "source": "6f7b6d12404d9c64",
@@ -128549,6 +128807,21 @@
       "source": "4868aebb7fe456cc",
       "output": "1474b0fa7d6b29f7"
     },
+    "features.eigenes-suchmodell.details.p1": {
+      "source": "0d3f96facbaa0d59"
+    },
+    "features.eigenes-suchmodell.details.p2": {
+      "source": "ca1e2460150da9f3"
+    },
+    "features.eigenes-suchmodell.summary": {
+      "source": "8382a6f56c045314"
+    },
+    "features.eigenes-suchmodell.title": {
+      "source": "0cfc062d9fb6832f"
+    },
+    "features.eigenes-suchmodell.where": {
+      "source": "5d4149a33ced9a84"
+    },
     "features.eingang.details.p1": {
       "source": "260f5c52194aa401",
       "output": "ac121ee0d3a77b62"
@@ -138296,12 +138569,17 @@
       "output": "532b0d6a662c6807"
     },
     "settings.keys.search.embeddingModelSlug.help": {
-      "source": "baa86f0a70272b8e",
-      "output": "36816546a0bb0296"
+      "source": "c84a84ee0191cf90"
     },
     "settings.keys.search.embeddingModelSlug.label": {
       "source": "a729dc4b06014879",
       "output": "63a397fa85558e18"
+    },
+    "settings.keys.search.embeddingShadowModelSlug.help": {
+      "source": "1bbd16ab345d6fc4"
+    },
+    "settings.keys.search.embeddingShadowModelSlug.label": {
+      "source": "427634df12b4de59"
     },
     "settings.keys.search.rerankShadow.help": {
       "source": "09e541d95fefb84c",
@@ -138887,6 +139165,9 @@
       "source": "be0d52b29512aea8",
       "output": "28be58a3b7074b59"
     },
+    "settings.row.modelPicker.inherit.noShadow": {
+      "source": "e56347258f56ebf7"
+    },
     "settings.row.modelPicker.inherit.off": {
       "source": "e19f9bca8742a9ee",
       "output": "a5b4c146dd18d5a1"
@@ -138910,6 +139191,9 @@
     "settings.row.modelPicker.inheritDetail.defaultModel": {
       "source": "1a71ddb10e7c495f",
       "output": "d2bdd203560d572f"
+    },
+    "settings.row.modelPicker.inheritDetail.noShadow": {
+      "source": "5792bbb81af2e5d3"
     },
     "settings.row.modelPicker.inheritDetail.off": {
       "source": "252cd4954a9a4e7b",
@@ -147634,6 +147918,51 @@
     "admin.catalog.vision": {
       "source": "375e84034b8ff2d6",
       "output": "b4704d4f57016ecd"
+    },
+    "admin.embeddingIndexes.counts": {
+      "source": "ddca581cf56dc080"
+    },
+    "admin.embeddingIndexes.heading": {
+      "source": "01a39f5ecda35033"
+    },
+    "admin.embeddingIndexes.intro": {
+      "source": "d27b6c7587a19615"
+    },
+    "admin.embeddingIndexes.loadError": {
+      "source": "1d46598a554e5de7"
+    },
+    "admin.embeddingIndexes.loading": {
+      "source": "31bf55624f46aff5"
+    },
+    "admin.embeddingIndexes.missing": {
+      "source": "2711fa2e2419f6c5"
+    },
+    "admin.embeddingIndexes.noLocalServer": {
+      "source": "2506d066af8c985e"
+    },
+    "admin.embeddingIndexes.off": {
+      "source": "be794c5e8e19706e"
+    },
+    "admin.embeddingIndexes.remove": {
+      "source": "6c2d352161df5809"
+    },
+    "admin.embeddingIndexes.removeDescription": {
+      "source": "783d6a1e86b8bdf3"
+    },
+    "admin.embeddingIndexes.removeLabel": {
+      "source": "127e09c536ac817b"
+    },
+    "admin.embeddingIndexes.removeTitle": {
+      "source": "9a729447a0b0eb03"
+    },
+    "admin.embeddingIndexes.role.active": {
+      "source": "a92b604863a0797f"
+    },
+    "admin.embeddingIndexes.role.retired": {
+      "source": "240bb88eac8be205"
+    },
+    "admin.embeddingIndexes.role.shadow": {
+      "source": "b16aa8a2a54601c2"
     },
     "admin.endpoints.columns.capabilities": {
       "source": "6f7b6d12404d9c64",
@@ -164883,6 +165212,21 @@
       "source": "4868aebb7fe456cc",
       "output": "53e439826decb9e5"
     },
+    "features.eigenes-suchmodell.details.p1": {
+      "source": "0d3f96facbaa0d59"
+    },
+    "features.eigenes-suchmodell.details.p2": {
+      "source": "ca1e2460150da9f3"
+    },
+    "features.eigenes-suchmodell.summary": {
+      "source": "8382a6f56c045314"
+    },
+    "features.eigenes-suchmodell.title": {
+      "source": "0cfc062d9fb6832f"
+    },
+    "features.eigenes-suchmodell.where": {
+      "source": "5d4149a33ced9a84"
+    },
     "features.eingang.details.p1": {
       "source": "260f5c52194aa401",
       "output": "5b26811e435612b1"
@@ -174630,12 +174974,17 @@
       "output": "988332b4ba19339a"
     },
     "settings.keys.search.embeddingModelSlug.help": {
-      "source": "baa86f0a70272b8e",
-      "output": "29bb381cebf6e2a2"
+      "source": "c84a84ee0191cf90"
     },
     "settings.keys.search.embeddingModelSlug.label": {
       "source": "a729dc4b06014879",
       "output": "7c3eccf59fc72918"
+    },
+    "settings.keys.search.embeddingShadowModelSlug.help": {
+      "source": "1bbd16ab345d6fc4"
+    },
+    "settings.keys.search.embeddingShadowModelSlug.label": {
+      "source": "427634df12b4de59"
     },
     "settings.keys.search.rerankShadow.help": {
       "source": "09e541d95fefb84c",
@@ -175221,6 +175570,9 @@
       "source": "be0d52b29512aea8",
       "output": "73e75ff64bcaede8"
     },
+    "settings.row.modelPicker.inherit.noShadow": {
+      "source": "e56347258f56ebf7"
+    },
     "settings.row.modelPicker.inherit.off": {
       "source": "e19f9bca8742a9ee",
       "output": "cb0f42dbeed08544"
@@ -175244,6 +175596,9 @@
     "settings.row.modelPicker.inheritDetail.defaultModel": {
       "source": "1a71ddb10e7c495f",
       "output": "f4683453369147ca"
+    },
+    "settings.row.modelPicker.inheritDetail.noShadow": {
+      "source": "5792bbb81af2e5d3"
     },
     "settings.row.modelPicker.inheritDetail.off": {
       "source": "252cd4954a9a4e7b",
@@ -183968,6 +184323,51 @@
     "admin.catalog.vision": {
       "source": "375e84034b8ff2d6",
       "output": "98732be95aba0405"
+    },
+    "admin.embeddingIndexes.counts": {
+      "source": "ddca581cf56dc080"
+    },
+    "admin.embeddingIndexes.heading": {
+      "source": "01a39f5ecda35033"
+    },
+    "admin.embeddingIndexes.intro": {
+      "source": "d27b6c7587a19615"
+    },
+    "admin.embeddingIndexes.loadError": {
+      "source": "1d46598a554e5de7"
+    },
+    "admin.embeddingIndexes.loading": {
+      "source": "31bf55624f46aff5"
+    },
+    "admin.embeddingIndexes.missing": {
+      "source": "2711fa2e2419f6c5"
+    },
+    "admin.embeddingIndexes.noLocalServer": {
+      "source": "2506d066af8c985e"
+    },
+    "admin.embeddingIndexes.off": {
+      "source": "be794c5e8e19706e"
+    },
+    "admin.embeddingIndexes.remove": {
+      "source": "6c2d352161df5809"
+    },
+    "admin.embeddingIndexes.removeDescription": {
+      "source": "783d6a1e86b8bdf3"
+    },
+    "admin.embeddingIndexes.removeLabel": {
+      "source": "127e09c536ac817b"
+    },
+    "admin.embeddingIndexes.removeTitle": {
+      "source": "9a729447a0b0eb03"
+    },
+    "admin.embeddingIndexes.role.active": {
+      "source": "a92b604863a0797f"
+    },
+    "admin.embeddingIndexes.role.retired": {
+      "source": "240bb88eac8be205"
+    },
+    "admin.embeddingIndexes.role.shadow": {
+      "source": "b16aa8a2a54601c2"
     },
     "admin.endpoints.columns.capabilities": {
       "source": "6f7b6d12404d9c64",
@@ -201217,6 +201617,21 @@
       "source": "4868aebb7fe456cc",
       "output": "39c277ddc7717ee6"
     },
+    "features.eigenes-suchmodell.details.p1": {
+      "source": "0d3f96facbaa0d59"
+    },
+    "features.eigenes-suchmodell.details.p2": {
+      "source": "ca1e2460150da9f3"
+    },
+    "features.eigenes-suchmodell.summary": {
+      "source": "8382a6f56c045314"
+    },
+    "features.eigenes-suchmodell.title": {
+      "source": "0cfc062d9fb6832f"
+    },
+    "features.eigenes-suchmodell.where": {
+      "source": "5d4149a33ced9a84"
+    },
     "features.eingang.details.p1": {
       "source": "260f5c52194aa401",
       "output": "d1f18549dc62943c"
@@ -210964,12 +211379,17 @@
       "output": "9cc2f36fb6033f23"
     },
     "settings.keys.search.embeddingModelSlug.help": {
-      "source": "baa86f0a70272b8e",
-      "output": "49734cb1adbfaade"
+      "source": "c84a84ee0191cf90"
     },
     "settings.keys.search.embeddingModelSlug.label": {
       "source": "a729dc4b06014879",
       "output": "0adc71a0cf786991"
+    },
+    "settings.keys.search.embeddingShadowModelSlug.help": {
+      "source": "1bbd16ab345d6fc4"
+    },
+    "settings.keys.search.embeddingShadowModelSlug.label": {
+      "source": "427634df12b4de59"
     },
     "settings.keys.search.rerankShadow.help": {
       "source": "09e541d95fefb84c",
@@ -211555,6 +211975,9 @@
       "source": "be0d52b29512aea8",
       "output": "af876ec1382f80ad"
     },
+    "settings.row.modelPicker.inherit.noShadow": {
+      "source": "e56347258f56ebf7"
+    },
     "settings.row.modelPicker.inherit.off": {
       "source": "e19f9bca8742a9ee",
       "output": "f733f8e5476cb018"
@@ -211578,6 +212001,9 @@
     "settings.row.modelPicker.inheritDetail.defaultModel": {
       "source": "1a71ddb10e7c495f",
       "output": "1b0f30572c7d172e"
+    },
+    "settings.row.modelPicker.inheritDetail.noShadow": {
+      "source": "5792bbb81af2e5d3"
     },
     "settings.row.modelPicker.inheritDetail.off": {
       "source": "252cd4954a9a4e7b",
@@ -220302,6 +220728,51 @@
     "admin.catalog.vision": {
       "source": "375e84034b8ff2d6",
       "output": "ecf7984e8ec72f6e"
+    },
+    "admin.embeddingIndexes.counts": {
+      "source": "ddca581cf56dc080"
+    },
+    "admin.embeddingIndexes.heading": {
+      "source": "01a39f5ecda35033"
+    },
+    "admin.embeddingIndexes.intro": {
+      "source": "d27b6c7587a19615"
+    },
+    "admin.embeddingIndexes.loadError": {
+      "source": "1d46598a554e5de7"
+    },
+    "admin.embeddingIndexes.loading": {
+      "source": "31bf55624f46aff5"
+    },
+    "admin.embeddingIndexes.missing": {
+      "source": "2711fa2e2419f6c5"
+    },
+    "admin.embeddingIndexes.noLocalServer": {
+      "source": "2506d066af8c985e"
+    },
+    "admin.embeddingIndexes.off": {
+      "source": "be794c5e8e19706e"
+    },
+    "admin.embeddingIndexes.remove": {
+      "source": "6c2d352161df5809"
+    },
+    "admin.embeddingIndexes.removeDescription": {
+      "source": "783d6a1e86b8bdf3"
+    },
+    "admin.embeddingIndexes.removeLabel": {
+      "source": "127e09c536ac817b"
+    },
+    "admin.embeddingIndexes.removeTitle": {
+      "source": "9a729447a0b0eb03"
+    },
+    "admin.embeddingIndexes.role.active": {
+      "source": "a92b604863a0797f"
+    },
+    "admin.embeddingIndexes.role.retired": {
+      "source": "240bb88eac8be205"
+    },
+    "admin.embeddingIndexes.role.shadow": {
+      "source": "b16aa8a2a54601c2"
     },
     "admin.endpoints.columns.capabilities": {
       "source": "6f7b6d12404d9c64",
@@ -237530,6 +238001,21 @@
       "source": "4868aebb7fe456cc",
       "output": "30e95f7e6bdf4370"
     },
+    "features.eigenes-suchmodell.details.p1": {
+      "source": "0d3f96facbaa0d59"
+    },
+    "features.eigenes-suchmodell.details.p2": {
+      "source": "ca1e2460150da9f3"
+    },
+    "features.eigenes-suchmodell.summary": {
+      "source": "8382a6f56c045314"
+    },
+    "features.eigenes-suchmodell.title": {
+      "source": "0cfc062d9fb6832f"
+    },
+    "features.eigenes-suchmodell.where": {
+      "source": "5d4149a33ced9a84"
+    },
     "features.eingang.details.p1": {
       "source": "260f5c52194aa401",
       "output": "e81509f9619b56d5"
@@ -247242,12 +247728,17 @@
       "output": "6093a672507fc4f4"
     },
     "settings.keys.search.embeddingModelSlug.help": {
-      "source": "baa86f0a70272b8e",
-      "output": "6fdd195017e7d022"
+      "source": "c84a84ee0191cf90"
     },
     "settings.keys.search.embeddingModelSlug.label": {
       "source": "a729dc4b06014879",
       "output": "20501b857a245b1f"
+    },
+    "settings.keys.search.embeddingShadowModelSlug.help": {
+      "source": "1bbd16ab345d6fc4"
+    },
+    "settings.keys.search.embeddingShadowModelSlug.label": {
+      "source": "427634df12b4de59"
     },
     "settings.keys.search.rerankShadow.help": {
       "source": "09e541d95fefb84c",
@@ -247833,6 +248324,9 @@
       "source": "be0d52b29512aea8",
       "output": "91c637c807f499f9"
     },
+    "settings.row.modelPicker.inherit.noShadow": {
+      "source": "e56347258f56ebf7"
+    },
     "settings.row.modelPicker.inherit.off": {
       "source": "e19f9bca8742a9ee",
       "output": "594d8815004ae31c"
@@ -247856,6 +248350,9 @@
     "settings.row.modelPicker.inheritDetail.defaultModel": {
       "source": "1a71ddb10e7c495f",
       "output": "4fb4b330ac1fd444"
+    },
+    "settings.row.modelPicker.inheritDetail.noShadow": {
+      "source": "5792bbb81af2e5d3"
     },
     "settings.row.modelPicker.inheritDetail.off": {
       "source": "252cd4954a9a4e7b",

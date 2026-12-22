@@ -1,6 +1,10 @@
 import { Inject, Injectable, Optional } from '@nestjs/common';
 
-import { createEmbeddingClient, createKeyedEmbeddingProvider } from '@exocortex/ai';
+import {
+  createEmbeddingClient,
+  createKeyedEmbeddingProvider,
+  localEmbeddingProvider,
+} from '@exocortex/ai';
 import {
   resolveDeploymentSecret,
   WorkspaceAccessService,
@@ -9,6 +13,7 @@ import {
 import { type ApiEnv } from '@exocortex/config';
 import {
   type DocumentPathEntry,
+  isLocalEmbeddingModel,
   type SearchRequest,
   type SearchResponse,
   semanticSearchOptions,
@@ -187,8 +192,9 @@ function embeddingClientFor(
   logger: Logger,
   prisma: PrismaClient,
 ): EmbeddingClient | null {
-  return createEmbeddingClient(
-    createKeyedEmbeddingProvider({
+  return createEmbeddingClient({
+    local: localEmbeddingProvider(env.EMBEDDING_LOCAL_BASE_URL),
+    openrouter: createKeyedEmbeddingProvider({
       providerId: env.AI_PROVIDER,
       logger,
       appUrl: env.APP_URL,
@@ -201,7 +207,18 @@ function embeddingClientFor(
           environment: { OPENROUTER_API_KEY: env.OPENROUTER_API_KEY },
         }),
     }),
-  );
+  });
+}
+
+/**
+ * Only where the workspace allows the embedding provider (issue #406, stage
+ * 4). A local model is no provider: nothing leaves this deployment (ADR-146).
+ */
+function semanticAllowedFor(
+  prisma: PrismaClient,
+): (workspaceId: string, model: string) => Promise<boolean> {
+  return async (workspaceId, model) =>
+    isLocalEmbeddingModel(model) || workspaceAllowsProvider(prisma, workspaceId, 'openrouter');
 }
 
 export const searchAdapterProvider = {
@@ -219,8 +236,7 @@ export const searchAdapterProvider = {
       embeddings: embeddingClientFor(env, logger, prisma),
       options: async () => semanticSearchOptions(await settings.get()),
       logger,
-      // Only where the workspace allows the embedding provider (issue #406, stage 4).
-      semanticAllowed: (workspaceId) => workspaceAllowsProvider(prisma, workspaceId, 'openrouter'),
+      semanticAllowed: semanticAllowedFor(prisma),
     }),
 };
 
@@ -238,7 +254,6 @@ export const passageSearchProvider = {
       embeddings: embeddingClientFor(env, logger, prisma),
       options: async () => semanticSearchOptions(await settings.get()),
       logger,
-      // Only where the workspace allows the embedding provider (issue #406, stage 4).
-      semanticAllowed: (workspaceId) => workspaceAllowsProvider(prisma, workspaceId, 'openrouter'),
+      semanticAllowed: semanticAllowedFor(prisma),
     }),
 };

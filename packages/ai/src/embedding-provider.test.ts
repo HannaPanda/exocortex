@@ -249,10 +249,10 @@ describe('createEmbeddingClient', () => {
     });
 
   it('fits what it is handed to the token budget, not to a character count', () => {
-    const client = createEmbeddingClient(new MockEmbeddingProvider());
+    const client = createEmbeddingClient({ openrouter: new MockEmbeddingProvider(), local: null });
     const figures = '12.345,67 EUR | 01.02.2026 | 4711-0815\n'.repeat(600);
 
-    const fitted = client?.fitInput(figures) ?? '';
+    const fitted = client?.prepare({ kind: 'query', text: figures }, 'm') ?? '';
 
     expect(fitted.length).toBeLessThan(figures.length);
     expect(figures.startsWith(fitted)).toBe(true);
@@ -260,7 +260,7 @@ describe('createEmbeddingClient', () => {
 
   it('answers a refusal for length once more, with only the texts that could be too long cut to the byte bound', async () => {
     const { provider, calls } = scripted([tooLong()]);
-    const client = createEmbeddingClient(provider);
+    const client = createEmbeddingClient({ openrouter: provider, local: null });
     const passage = 'Ein Absatz.';
     const long = '9'.repeat(EMBEDDING_MAX_INPUT_TOKENS * 2);
 
@@ -278,7 +278,7 @@ describe('createEmbeddingClient', () => {
 
   it('asks only once more, so a refusal can never become a loop', async () => {
     const { provider, calls } = scripted([tooLong(), tooLong()]);
-    const client = createEmbeddingClient(provider);
+    const client = createEmbeddingClient({ openrouter: provider, local: null });
 
     await expect(
       client?.embed({ texts: ['x'.repeat(20_000)], model: 'm', correlationId: 'c1' }),
@@ -290,7 +290,7 @@ describe('createEmbeddingClient', () => {
     const { provider, calls } = scripted([
       new AiProviderError('ai_embedding_unavailable', 'no credit'),
     ]);
-    const client = createEmbeddingClient(provider);
+    const client = createEmbeddingClient({ openrouter: provider, local: null });
 
     await expect(
       client?.embed({ texts: ['a'], model: 'm', correlationId: 'c1' }),

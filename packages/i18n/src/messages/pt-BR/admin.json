@@ -571,5 +571,24 @@
     "remove": "Remover",
     "removeTitle": "Remover chave do servidor?",
     "removeDescription": "Depois disso, o eXocortex só lerá em voz alta para membros que tenham uma conexão própria com a ElevenLabs."
+  },
+  "embeddingIndexes": {
+    "heading": "Índices da busca semântica",
+    "intro": "Cada modelo de vetores tem um índice próprio. Qual modelo a busca usa e qual é construído ao lado se define em “Busca”, nas configurações.",
+    "loading": "Carregando índices …",
+    "loadError": "Não foi possível carregar os índices.",
+    "off": "A busca semântica está desativada. Nenhum vetor é adicionado.",
+    "noLocalServer": "Falta a esta instalação o servidor de modelos para um modelo com “local/” (EMBEDDING_LOCAL_BASE_URL). Até ele ser configurado, nenhum vetor é criado para este modelo.",
+    "counts": "{pages, number} páginas e {passages, number} trechos.",
+    "missing": "{count, plural, =0 {Completo: não falta nenhuma página.} one {Ainda falta # página.} many {Ainda faltam # de páginas.} other {Ainda faltam # páginas.}}",
+    "remove": "Excluir",
+    "removeLabel": "Excluir o índice {key}",
+    "removeTitle": "Excluir o índice?",
+    "removeDescription": "“{key}” será excluído. Se você quiser voltar a este modelo depois, o eXocortex terá que calcular todos os vetores de novo.",
+    "role": {
+      "active": "A busca o usa.",
+      "shadow": "Está sendo construído ao lado do outro.",
+      "retired": "Não é mais mantido atualizado."
+    }
   }
 }

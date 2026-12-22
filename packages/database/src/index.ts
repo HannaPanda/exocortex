@@ -15,6 +15,7 @@ export * from './conversation-source';
 export * from './database-derived';
 export * from './database-query';
 export * from './decision-records';
+export * from './embedding-indexes';
 export * from './embedding-space-guard';
 export * from './entities';
 export * from './excerpt-trust';

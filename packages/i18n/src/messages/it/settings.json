@@ -625,7 +625,11 @@
       },
       "embeddingModelSlug": {
         "label": "Modello per vettori",
-        "help": "Vengono offerti solo modelli che forniscono dimostrabilmente 1536 dimensioni, pari alla larghezza della colonna. Un modello con una lunghezza diversa verrebbe rifiutato anziché memorizzato in modo errato."
+        "help": "Con che cosa lavora la ricerca per significato. I modelli con «local/» girano sul tuo server e non costano nulla, gli altri passano da OpenRouter. Fai prima lavorare il nuovo modello come «secondo modello», altrimenti dopo il cambio eXocortex cerca per un po’ quasi solo per parole."
+      },
+      "embeddingShadowModelSlug": {
+        "label": "Secondo modello per i vettori (in costruzione)",
+        "help": "Questo modello riceve un indice proprio che la ricerca non usa. Così prepari un cambio: aspetta che in «Amministrazione, Modelli di IA» non manchi più alcuna pagina, poi scambia le due impostazioni. Il vecchio modello resta aggiornato come via di ritorno."
       },
       "semanticWeightPercent": {
         "label": "Peso del significato (%)",
@@ -995,7 +999,8 @@
         "defaultModel": "Modello predefinito",
         "compaction": "Come per i riepiloghi",
         "capture": "Come per la compressione",
-        "off": "Nessuna generazione di immagini"
+        "off": "Nessuna generazione di immagini",
+        "noShadow": "Nessun secondo modello"
       },
       "inheritDetail": {
         "automatic": "Il modello specificato dall’installazione",
@@ -1003,7 +1008,8 @@
         "defaultModel": "Eredita il modello predefinito",
         "compaction": "Eredita il modello per i riepiloghi, altrimenti il modello predefinito",
         "capture": "Eredita il modello per la compressione delle sessioni",
-        "off": "Senza un modello la generazione di immagini rimane disattivata"
+        "off": "Senza un modello la generazione di immagini rimane disattivata",
+        "noShadow": "C’è solo l’indice usato dalla ricerca"
       }
     },
     "entityDatabase": {

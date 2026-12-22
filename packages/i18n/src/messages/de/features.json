@@ -1914,6 +1914,15 @@
     },
     "where": "Verwaltung, Nutzung."
   },
+  "eigenes-suchmodell": {
+    "title": "Semantische Suche mit eigenem Modell",
+    "summary": "Die Suche nach Bedeutung kann mit einem Modell auf deinem eigenen Server laufen. Dann verlässt dafür kein Text eXocortex, und es kostet nichts. Der Wechsel geht ohne Lücke, weil der neue Index zuerst neben dem alten entsteht.",
+    "details": {
+      "p1": "In den Einstellungen unter „Suche“ wählst du ein „zweites Modell für Vektoren“. eXocortex berechnet dafür nach und nach alle Seiten, während die Suche unverändert mit dem ersten Modell antwortet. Auf einem Server ohne Grafikkarte dauert das bei einigen Tausend Seiten mehrere Stunden.",
+      "p2": "Unter „Verwaltung, KI-Modelle“ siehst du, wie viele Seiten noch fehlen. Ist der Index vollständig, tauschst du die beiden Modelle in den Einstellungen. Der alte Index wird weiter geführt, du kannst also jederzeit zurück. Brauchst du ihn nicht mehr, entfernst du das zweite Modell und löschst den Index dort."
+    },
+    "where": "Einstellungen, Suche. Den Stand zeigt die Verwaltung unter KI-Modelle."
+  },
   "betriebsmeldungen": {
     "title": "Betriebsmeldungen an die Admins",
     "summary": "Was im Hintergrund schiefgeht und sonst nur im Log stünde, erfahren die Admins per Push: wenn das Abo Antworten an OpenRouter abgibt, ein Modell nicht abdeckt, ein Modell keinen Anbieter mehr hat oder Gedächtnis-Jobs scheitern.",

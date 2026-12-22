@@ -625,7 +625,11 @@
       },
       "embeddingModelSlug": {
         "label": "Model for vectors",
-        "help": "Only models known to produce 1536 dimensions are offered, which is the width of the column. A model with a different length would be rejected rather than stored incorrectly."
+        "help": "What the search by meaning works with. Models with “local/” run on your own server and cost nothing, the others run through OpenRouter. Let the new model run along as the “second model” first, otherwise eXocortex searches almost only by words for a while after the change."
+      },
+      "embeddingShadowModelSlug": {
+        "label": "Second model for vectors (being built)",
+        "help": "This model gets an index of its own that search does not use. That is how you prepare a change: wait until no page is missing under “Administration, AI models”, then swap the two settings. The old model stays up to date as the way back."
       },
       "semanticWeightPercent": {
         "label": "Semantic weight (%)",
@@ -995,7 +999,8 @@
         "defaultModel": "Default model",
         "compaction": "Same as summaries",
         "capture": "Same as compacting",
-        "off": "No image generation"
+        "off": "No image generation",
+        "noShadow": "No second model"
       },
       "inheritDetail": {
         "automatic": "The model specified by the installation",
@@ -1003,7 +1008,8 @@
         "defaultModel": "Inherits the default model",
         "compaction": "Inherits the model for summaries, otherwise the default model",
         "capture": "Inherits the model for compacting sessions",
-        "off": "Without a model, image generation stays off"
+        "off": "Without a model, image generation stays off",
+        "noShadow": "There is only the index search uses"
       }
     },
     "entityDatabase": {

@@ -4,6 +4,8 @@ import {
   type DatabaseProperty,
   EMBEDDING_MODELS_FITTING_COLUMN,
   ENTITY_PROPERTY_NAMES,
+  LOCAL_EMBEDDING_MODELS,
+  LOCAL_EMBEDDING_PREFIX,
   type SettingKey,
 } from '@exocortex/contracts';
 
@@ -61,7 +63,7 @@ export function withStoredValue(
  */
 export type ModelField =
   | { source: 'registry'; empty: ModelEmpty }
-  | { source: 'embeddings' }
+  | { source: 'embeddings'; empty?: 'off' }
   | { source: 'image'; empty: 'off' };
 
 /** What a model setting's `null` falls back to; each one is a sentence in the catalogue. */
@@ -75,6 +77,7 @@ const MODEL_FIELDS: Partial<Record<SettingKey, ModelField>> = {
   'memory.consolidationModelSlug': { source: 'registry', empty: 'capture' },
   'overview.modelSlug': { source: 'registry', empty: 'defaultModel' },
   'search.embeddingModelSlug': { source: 'embeddings' },
+  'search.embeddingShadowModelSlug': { source: 'embeddings', empty: 'off' },
   'ai.imageModelSlug': { source: 'image', empty: 'off' },
 };
 
@@ -114,10 +117,16 @@ export function registryOptions(
  * still make a list, because which models fit does not depend on the request.
  */
 export function embeddingOptions(entries: readonly AiModelCatalogEntry[]): ReferenceOption[] {
+  const local = LOCAL_EMBEDDING_MODELS.map((slug) => ({
+    value: slug,
+    label: slug.slice(LOCAL_EMBEDDING_PREFIX.length),
+    detail: slug,
+  }));
   const bySlug = new Map(entries.map((entry) => [entry.slug, entry]));
-  return EMBEDDING_MODELS_FITTING_COLUMN.filter(
+  const hosted = EMBEDDING_MODELS_FITTING_COLUMN.filter(
     (slug) => entries.length === 0 || bySlug.has(slug),
   ).map((slug) => ({ value: slug, label: bySlug.get(slug)?.displayName ?? slug, detail: slug }));
+  return [...hosted, ...local];
 }
 
 export function catalogOptions(entries: readonly AiModelCatalogEntry[]): ReferenceOption[] {

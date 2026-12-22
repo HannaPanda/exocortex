@@ -625,7 +625,11 @@
       },
       "embeddingModelSlug": {
         "label": "Modell für Vektoren",
-        "help": "Angeboten werden nur Modelle, die nachweislich 1536 Dimensionen liefern, so breit ist die Spalte. Ein Modell mit anderer Länge würde abgelehnt statt falsch gespeichert."
+        "help": "Womit die Suche nach Bedeutung rechnet. Modelle mit „local/“ laufen auf deinem eigenen Server und kosten nichts, die anderen laufen über OpenRouter. Lass das neue Modell zuerst als „zweites Modell“ mitlaufen, sonst sucht eXocortex nach dem Wechsel erst einmal fast nur nach Wörtern."
+      },
+      "embeddingShadowModelSlug": {
+        "label": "Zweites Modell für Vektoren (im Aufbau)",
+        "help": "Dieses Modell bekommt einen eigenen Index, ohne dass die Suche ihn nutzt. So bereitest du einen Wechsel vor: warte, bis unter „Verwaltung, KI-Modelle“ keine Seite mehr fehlt, und tausche dann beide Einstellungen. Das alte Modell bleibt so als Weg zurück aktuell."
       },
       "semanticWeightPercent": {
         "label": "Gewicht der Bedeutung (%)",
@@ -995,7 +999,8 @@
         "defaultModel": "Standardmodell",
         "compaction": "Wie bei Zusammenfassungen",
         "capture": "Wie beim Verdichten",
-        "off": "Keine Bilderzeugung"
+        "off": "Keine Bilderzeugung",
+        "noShadow": "Kein zweites Modell"
       },
       "inheritDetail": {
         "automatic": "Das Modell, das die Installation vorgibt",
@@ -1003,7 +1008,8 @@
         "defaultModel": "Erbt das Standardmodell",
         "compaction": "Erbt das Modell für Zusammenfassungen, sonst das Standardmodell",
         "capture": "Erbt das Modell fürs Verdichten von Sitzungen",
-        "off": "Ohne Modell bleibt die Bilderzeugung aus"
+        "off": "Ohne Modell bleibt die Bilderzeugung aus",
+        "noShadow": "Es gibt nur den Index, den die Suche nutzt"
       }
     },
     "entityDatabase": {

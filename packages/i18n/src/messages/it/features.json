@@ -1914,6 +1914,15 @@
     },
     "where": "Amministrazione, Utilizzo."
   },
+  "eigenes-suchmodell": {
+    "title": "Ricerca semantica con un modello tuo",
+    "summary": "La ricerca per significato può funzionare con un modello sul tuo server. Così nessun testo lascia eXocortex per questo, e non costa nulla. Il cambio avviene senza interruzioni, perché il nuovo indice nasce prima accanto al vecchio.",
+    "details": {
+      "p1": "Nelle impostazioni, in «Ricerca», scegli un «secondo modello per i vettori». eXocortex calcola poco a poco tutte le pagine, mentre la ricerca continua a rispondere con il primo modello. Su un server senza scheda grafica servono diverse ore per qualche migliaio di pagine.",
+      "p2": "In «Amministrazione, Modelli di IA» vedi quante pagine mancano ancora. Quando l’indice è completo, scambi i due modelli nelle impostazioni. Il vecchio indice resta aggiornato, quindi puoi tornare indietro in ogni momento. Quando non ti serve più, togli il secondo modello ed elimini lì l’indice."
+    },
+    "where": "Impostazioni, Ricerca. Lo stato si vede nell’amministrazione, in Modelli di IA."
+  },
   "betriebsmeldungen": {
     "title": "Notifiche operative per chi amministra",
     "summary": "Ciò che va storto in background e che altrimenti comparirebbe solo nei log viene comunicato alle persone con ruolo di admin tramite notifica push: quando l’abbonamento trasferisce le risposte a OpenRouter, un modello non è coperto, un modello non ha più alcun fornitore o i processi relativi alla memoria falliscono.",

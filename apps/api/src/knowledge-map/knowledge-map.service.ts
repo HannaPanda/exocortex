@@ -7,6 +7,7 @@ import {
   type KnowledgeMapNode,
   type KnowledgeMapResponse,
   type KnowledgeMapSemanticState,
+  parseEmbeddingModel,
 } from '@exocortex/contracts';
 import {
   type PrismaClient,
@@ -27,10 +28,10 @@ import { parseVector, SimilarityIndex, type SimilarPair } from './similarity';
  * Higher than the 0.35 of "Verwandte Notizen" on purpose. That panel lists
  * eight candidates for one page and the reader judges them; the map draws the
  * lines of every page at once, and at 0.35 the whole workspace becomes one
- * felt of German prose about work. From 0.55 on, a line means a shared subject.
+ * felt of German prose about work. From 0.55 on, a line means a shared subject;
+ * the figure is the hosted model's, each model has its own (`floors.map`).
  */
 const SIMILAR_PER_PAGE = 3;
-const SIMILAR_MIN = 0.55;
 
 /** A reference made this often or more draws at full strength. */
 const LINK_FULL_WEIGHT_AT = 4;
@@ -50,6 +51,8 @@ interface DocumentRow {
 interface SimilarityAnswer {
   pairs: SimilarPair[];
   vectorCount: number;
+  /** The floor the pairs were found above. */
+  floor: number;
 }
 
 /**
@@ -65,7 +68,7 @@ interface SimilarityAnswer {
  */
 @Injectable()
 export class KnowledgeMapService {
-  private readonly similarityIndexes = new Map<string, SimilarityIndex>();
+  private readonly similarityIndexes = new Map<string, { key: string; index: SimilarityIndex }>();
   private readonly similarityLocks = new Map<string, Promise<void>>();
 
   constructor(
@@ -120,7 +123,7 @@ export class KnowledgeMapService {
         // A pair that is already connected says nothing new as a similarity:
         // the point of the line is the connection nobody drew.
         if (edges.connects(pair.source, pair.target)) continue;
-        const weight = (pair.similarity - SIMILAR_MIN) / (1 - SIMILAR_MIN);
+        const weight = (pair.similarity - similarity.floor) / (1 - similarity.floor);
         edges.add(pair.source, pair.target, 'similar', weight);
       }
     }
@@ -210,8 +213,11 @@ export class KnowledgeMapService {
 
   private async refreshSimilarity(workspaceId: string): Promise<SimilarityAnswer> {
     // The whole-document row only (`blockId IS NULL`), never the passages:
-    // the map is about pages, like `findRelated` (ADR-034). Newest first, so a
-    // page embedded under two models keeps the newer vector.
+    // the map is about pages, like `findRelated` (ADR-034). Of the index the
+    // search answers from and no other: vectors of two models are not
+    // comparable, and may not even be the same length (ADR-146).
+    const model = parseEmbeddingModel((await this.settings.get())['search.embeddingModelSlug']);
+    const key = model?.indexKey ?? '';
     const stamps = await this.prisma.$queryRaw<{ documentId: string; createdAt: Date }[]>`
       SELECT DISTINCT ON (e."documentId") e."documentId" AS "documentId", e."createdAt" AS "createdAt"
       FROM document_embedding e
@@ -219,16 +225,16 @@ export class KnowledgeMapService {
       WHERE d."workspaceId" = ${workspaceId}
         AND d."archivedAt" IS NULL
         AND e."blockId" IS NULL
+        AND e."model" = ${key}
         AND e.embedding IS NOT NULL
       ORDER BY e."documentId", e."createdAt" DESC
     `;
     const versions = new Map(stamps.map((row) => [row.documentId, row.createdAt.toISOString()]));
 
-    let index = this.similarityIndexes.get(workspaceId);
-    if (index === undefined) {
-      index = new SimilarityIndex(SIMILAR_MIN);
-      this.similarityIndexes.set(workspaceId, index);
-    }
+    const floor = model?.floors.map ?? 1;
+    const kept = this.similarityIndexes.get(workspaceId);
+    const index = kept?.key === key ? kept.index : new SimilarityIndex(floor);
+    this.similarityIndexes.set(workspaceId, { key, index });
 
     const stale = index.stale(versions);
     const changed = new Map<string, Float32Array>();
@@ -238,6 +244,7 @@ export class KnowledgeMapService {
         FROM document_embedding e
         WHERE e."documentId" = ANY(${stale})
           AND e."blockId" IS NULL
+          AND e."model" = ${key}
           AND e.embedding IS NOT NULL
         ORDER BY e."documentId", e."createdAt" DESC
       `;
@@ -247,7 +254,7 @@ export class KnowledgeMapService {
       }
     }
     await index.apply(versions, changed);
-    return { pairs: index.pairs(SIMILAR_PER_PAGE), vectorCount: index.size };
+    return { pairs: index.pairs(SIMILAR_PER_PAGE), vectorCount: index.size, floor };
   }
 }
 

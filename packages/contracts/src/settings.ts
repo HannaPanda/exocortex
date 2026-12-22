@@ -9,6 +9,7 @@ import {
   aiWriteModeSchema,
 } from './ai-trust';
 import { isContainerImageReference } from './container-image';
+import { parseEmbeddingModel } from './embedding-model';
 import { providerRoutingSchema } from './provider-routing';
 import { isUsableTimeZone } from './zoned-time';
 
@@ -24,6 +25,15 @@ import { isUsableTimeZone } from './zoned-time';
 const modelSlugSchema = z.string().trim().min(1).max(120);
 /** No provider that stores or trains on a voice message (ADR-136). */
 const TRANSCRIPTION_ROUTING = { data_collection: 'deny' as const, zdr: true };
+
+/** Refused when no index could be kept for it, so a typing error is heard at once (ADR-146). */
+const embeddingModelSlugSchema = z
+  .string()
+  .trim()
+  .max(120)
+  .refine((slug) => slug === '' || parseEmbeddingModel(slug) !== null, {
+    message: 'Names no embedding model that can be indexed',
+  });
 
 export const settingsSchema = z.object({
   'ai.enabled': z.boolean().default(true),
@@ -569,17 +579,25 @@ export const settingsSchema = z.object({
    */
   'search.semanticEnabled': z.boolean().default(false),
   /**
-   * Embedding model, an OpenRouter slug. Must return 1536 dimensions, which is
-   * what the column holds: `openai/text-embedding-3-small` does natively, and
-   * the larger `text-embedding-3-large` shortens to it on request. A model that
-   * answers with another length is refused rather than stored.
+   * Embedding model the search answers with. An OpenRouter slug must return
+   * 1536 dimensions, `openai/text-embedding-3-small` natively and the larger
+   * `text-embedding-3-large` on request; `local/<name>` is the deployment's
+   * own endpoint (`EMBEDDING_LOCAL_BASE_URL`), at 768 dimensions or what
+   * `@512` or `@256` says (ADR-146). A model that answers with another length
+   * is refused rather than stored.
    */
-  'search.embeddingModelSlug': z
-    .string()
-    .trim()
-    .min(1)
-    .max(120)
+  'search.embeddingModelSlug': embeddingModelSlugSchema
+    .refine((slug) => slug.length > 0)
     .default('openai/text-embedding-3-small'),
+  /**
+   * A second model whose index is kept complete beside the first and answers
+   * nothing (ADR-146): the way to change the model without a day of worse
+   * answers, and the way back. `null` keeps one index.
+   */
+  'search.embeddingShadowModelSlug': embeddingModelSlugSchema
+    .refine((slug) => slug.length > 0)
+    .nullable()
+    .default(null),
   /**
    * How much the semantic list counts against the full-text list when the two
    * are fused, in percent. Half and half is the honest starting point:
@@ -1098,10 +1116,14 @@ export type Settings = z.infer<typeof settingsSchema>;
  */
 export function semanticSearchOptions(
   settings: Settings,
-): { model: string; weight: number } | null {
+): { model: string; weight: number; shadowModel: string | null } | null {
   if (!settings['search.semanticEnabled']) return null;
   return {
     model: settings['search.embeddingModelSlug'],
+    shadowModel:
+      settings['search.embeddingShadowModelSlug'] === settings['search.embeddingModelSlug']
+        ? null
+        : settings['search.embeddingShadowModelSlug'],
     weight: settings['search.semanticWeightPercent'] / 100,
   };
 }
@@ -1267,6 +1289,7 @@ export const SETTING_SCOPES = {
   'entities.recallProfileEnabled': 'deployment',
   'search.semanticEnabled': 'deployment',
   'search.embeddingModelSlug': 'deployment',
+  'search.embeddingShadowModelSlug': 'deployment',
   'search.semanticWeightPercent': 'deployment',
   // Whose text goes to the decision engine is the workspace's question.
   'search.rerankShadow': 'workspace',

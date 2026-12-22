@@ -13,6 +13,7 @@ export * from './guarded-fetch';
 export * from './image-generator';
 export * from './injection-screen';
 export * from './link-title';
+export * from './local-embedding-provider';
 export * from './mcp-client';
 export * from './memory-distill';
 export * from './mock-provider';

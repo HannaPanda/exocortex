@@ -1702,6 +1702,16 @@ describes each of them.
   freezes and a person decides through ADR-141, whatever the foreign-text
   policy says; where nobody can be asked nothing goes out
   (`call_needs_person`), and only `callApproved` lets a frozen call past it.
+- ADR-146: a search model changes beside the old one, and may be this host's
+  own. `parseEmbeddingModel` derives provider, length, wording, floors and
+  the key the vectors are stored under from the slug; `local/<name>[@512|@256]`
+  is Ollama at `EMBEDDING_LOCAL_BASE_URL`, and nothing steps in for it.
+  `document_embedding.embedding` has no length, each length its own partial
+  HNSW index, and a query says the same cast and condition (`cosineDistance`,
+  `indexedAt`). `search.embeddingShadowModelSlug` is written beside the active
+  model and never read; changing over is exchanging the two settings. No write
+  deletes another model's rows: a retired index goes by hand
+  (`/api/admin/embedding-indexes`), the active and the second one never.
   Full list: `docs/adr/`.
 
 ## How to extend the system

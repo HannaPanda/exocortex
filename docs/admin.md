@@ -500,12 +500,13 @@ can look a food up and then log the meal. Changing the address clears it.
 Semantic search is off until somebody turns it on, because switching it on
 turns every indexed page into a paid embedding call.
 
-| Setting                        | Meaning                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `search.semanticEnabled`       | Adds vector similarity beside full-text, fused by rank. Off: the search box and `recall` behave exactly as before. On: newly indexed pages are embedded as they are written, and `backfill-embeddings` works through the ones that already exist.                                                                                                                                                                                                                |
-| `search.embeddingModelSlug`    | An OpenRouter slug that returns 1536 dimensions when asked for them. The picker offers only `EMBEDDING_MODELS_FITTING_COLUMN` (`packages/contracts/src/ai-models.ts`), every OpenRouter embedding model measured once on 2026-10-13; `text-embedding-ada-002` is not among them, because it refuses the `dimensions` parameter. Anything else is refused rather than stored wrong. Changing it makes the old vectors invisible and the backfill writes new ones. |
-| `search.semanticWeightPercent` | How much the semantic list counts against the full-text list. `0` is pure full-text, `100` pure meaning, `50` weighs them equally.                                                                                                                                                                                                                                                                                                                               |
-| `search.rerankShadow`          | Off by default. After a search has answered, asks Jev whether each of the first ten hits is relevant and records the probabilities beside the ranks (issue #108, ADR-127). Shadow only: hits and order never change and the search never waits. Sends the query, titles and excerpts to OpenRouter's Decisions API. Per workspace, unlike the rest of `search.*`; `ai.decisionsEnabled` stops it everywhere.                                                     |
+| Setting                           | Meaning                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `search.semanticEnabled`          | Adds vector similarity beside full-text, fused by rank. Off: the search box and `recall` behave exactly as before. On: newly indexed pages are embedded as they are written, and `backfill-embeddings` works through the ones that already exist.                                                                                                                                                                                                                                                        |
+| `search.embeddingModelSlug`       | The model search answers with. A `local/…` slug is served by this host (below), any other is an OpenRouter slug that returns 1536 dimensions when asked for them. The picker offers `EMBEDDING_MODELS_FITTING_COLUMN` (`packages/contracts/src/ai-models.ts`), every OpenRouter embedding model measured once on 2026-10-13, and `LOCAL_EMBEDDING_MODELS`; `text-embedding-ada-002` is not among them, because it refuses the `dimensions` parameter. Anything else is refused rather than stored wrong. |
+| `search.embeddingShadowModelSlug` | A second model whose index is built and kept beside the first without answering anything (ADR-146). `null`: one index.                                                                                                                                                                                                                                                                                                                                                                                   |
+| `search.semanticWeightPercent`    | How much the semantic list counts against the full-text list. `0` is pure full-text, `100` pure meaning, `50` weighs them equally.                                                                                                                                                                                                                                                                                                                                                                       |
+| `search.rerankShadow`             | Off by default. After a search has answered, asks Jev whether each of the first ten hits is relevant and records the probabilities beside the ranks (issue #108, ADR-127). Shadow only: hits and order never change and the search never waits. Sends the query, titles and excerpts to OpenRouter's Decisions API. Per workspace, unlike the rest of `search.*`; `ai.decisionsEnabled` stops it everywhere.                                                                                             |
 
 Cost, so it is not a surprise: `text-embedding-3-small` is about two cents per
 million tokens, one vector per page of up to about 8000 tokens (22k characters
@@ -516,6 +517,29 @@ for its passages on top of that, at most 64 of them
 installation that is about 2 percent of the pages. Searching costs one embedding
 of the query per search
 ([ADR-020](adr/ADR-020-semantic-search-beside-full-text.md)).
+
+#### Changing the embedding model, and running one yourself (ADR-146)
+
+A model on this host costs nothing per page and sends no text anywhere. It
+needs about 1 GB of memory and an image of 8.6 GB:
+
+```bash
+docker compose --profile embeddings up -d embeddings
+docker exec exocortex-embeddings ollama pull embeddinggemma-2:270m
+```
+
+Then set `EMBEDDING_LOCAL_BASE_URL=http://127.0.0.1:11434` and restart the API
+and the worker. Changing over, for any two models:
+
+1. Set the new model as the second one (`search.embeddingShadowModelSlug`).
+2. Wait until Verwaltung, KI-Modelle says that no page is missing. On a CPU
+   that is hours for some thousand pages; search answers as before meanwhile.
+3. Exchange the two settings. To go back, exchange them again.
+4. When nobody wants the way back, empty the second model and delete its index
+   on the same page.
+
+Setting the new model as the first one straight away works too, but search
+answers almost only from full text until the index has filled.
 
 ### Retention periods (issue #150 stage 3, ADR-132)
 
