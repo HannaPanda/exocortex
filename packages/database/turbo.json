@@ -1,0 +1,15 @@
+{
+  // Its build writes the Prisma client into generated/, and its own type check
+  // and tests read that directory. Side by side, a test met a half-written
+  // package.json and failed the CI for code that was right.
+  "$schema": "https://turbo.build/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    // Named as an output too, or a build taken from the cache brings no client.
+    "build": { "outputs": ["dist/**", "generated/**"] },
+    "typecheck": { "dependsOn": ["^build", "build"] },
+    "test": { "dependsOn": ["^build", "build"] },
+    "test:unit": { "dependsOn": ["^build", "build"] },
+    "test:integration": { "dependsOn": ["^build", "build"] }
+  }
+}
