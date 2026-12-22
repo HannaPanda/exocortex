@@ -43,6 +43,14 @@ export function useBoardLayout({
   const [expanded, setExpanded] = React.useState<ReadonlySet<string>>(new Set());
   const [followed, setFollowed] = React.useState<ReadonlySet<string>>(new Set());
   const settings = view.config.boardColumns;
+  // A limit or an order just chosen, here or in the palette, applies at once:
+  // what was kept in sight before it does not hold it off.
+  const [appliedSettings, setAppliedSettings] = React.useState(settings);
+  if (appliedSettings !== settings) {
+    setAppliedSettings(settings);
+    setFollowed(new Set());
+    setExpanded(new Set([...expanded].filter((id) => settings[id] === appliedSettings[id])));
+  }
   const { shown, hidden } = React.useMemo(
     () => layOutColumns(columns, settings, properties, expanded, followed),
     [columns, expanded, followed, properties, settings],

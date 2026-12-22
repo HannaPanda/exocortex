@@ -139,6 +139,11 @@ test('draws every column down to below the last card', async ({ page, baseURL })
 test('sorts and limits one column, and keeps both after a reload', async ({ page, baseURL }) => {
   const board = await openBoard(page, baseURL as string, 7);
   const open = column(page, board, 'Offen');
+  // A card moved before the limit is chosen must not hold the limit off.
+  const second = open.locator('[data-board-card]').filter({ hasText: 'Karte 2' });
+  await second.getByRole('button', { name: 'Aktionen für diese Karte' }).click();
+  await page.getByRole('menuitem', { name: 'Nach oben' }).click();
+  await expect(titles(open).first()).toHaveText('Karte 2');
   await openMenu(page, board, 'Offen');
   await page.getByTestId('board-column-sort').click();
   await page.getByRole('menuitemcheckbox', { name: 'Fällig' }).click();
