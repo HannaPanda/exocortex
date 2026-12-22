@@ -1,0 +1,259 @@
+{
+  "version": 1,
+  "corpus": "packages/i18n/src/messages/en/features.json",
+  "note": "The questions of v1.json in English, over the English catalogue.",
+  "questions": [
+    {
+      "id": "sprache-waehlen",
+      "question": "Can I switch the interface to English?"
+    },
+    {
+      "id": "meine-daten-exportieren",
+      "question": "How do I get an archive of everything stored about me?"
+    },
+    {
+      "id": "konto-loeschen",
+      "question": "I don't want to be here any more, how do I get rid of my login for good?"
+    },
+    {
+      "id": "uhrzeit-24-oder-12-stunden",
+      "question": "Appointments should read 3 pm instead of 15:00"
+    },
+    {
+      "id": "transklusion",
+      "question": "Show the same paragraph in two places without copying it"
+    },
+    {
+      "id": "hinweisbox",
+      "question": "Put a warning box into the text"
+    },
+    {
+      "id": "emoji-per-doppelpunkt",
+      "question": "Type smileys with the keyboard"
+    },
+    {
+      "id": "inhaltsverzeichnis",
+      "question": "A list of all headings at the top of the document"
+    },
+    {
+      "id": "listen-sortieren",
+      "question": "Push finished to-dos to the bottom"
+    },
+    {
+      "id": "bild-vergroessern",
+      "question": "Look at a photo in full size"
+    },
+    {
+      "id": "rechtschreibpruefung",
+      "question": "Underline typos in red"
+    },
+    {
+      "id": "zeilennummern-im-codeblock",
+      "question": "Numbers to the left of the source code"
+    },
+    {
+      "id": "vorlagen",
+      "question": "Use the same skeleton for meeting notes again and again"
+    },
+    {
+      "id": "papierkorb",
+      "question": "I threw a page away by accident"
+    },
+    {
+      "id": "seite-verschieben",
+      "question": "Hang a note under another one"
+    },
+    {
+      "id": "gespeicherte-suchen",
+      "question": "Keep a query and run it again later"
+    },
+    {
+      "id": "verweise",
+      "question": "Which pages point to this one?"
+    },
+    {
+      "id": "wissenskarte",
+      "question": "All my notes as a starry sky with lines between them"
+    },
+    {
+      "id": "befehlspalette",
+      "question": "Do everything from the keyboard and type commands"
+    },
+    {
+      "id": "kalenderansicht",
+      "question": "See the entries of a table by date in a month"
+    },
+    {
+      "id": "eigener-kalender",
+      "question": "Show my appointments from Nextcloud here"
+    },
+    {
+      "id": "datenbank-verknuepfungen",
+      "question": "Add up a total from another table"
+    },
+    {
+      "id": "eingang",
+      "question": "Jot down a thought quickly and sort it in later"
+    },
+    {
+      "id": "web-clipper",
+      "question": "Put away an article from the internet"
+    },
+    {
+      "id": "versionsvergleich",
+      "question": "What has changed in this text since yesterday?"
+    },
+    {
+      "id": "kommentare",
+      "question": "Write a remark on a passage"
+    },
+    {
+      "id": "texterkennung",
+      "question": "Make a scanned invoice searchable"
+    },
+    {
+      "id": "datenbank-erinnerungen",
+      "question": "Tell me three days before a date runs out"
+    },
+    {
+      "id": "datenbank-eindeutige-id",
+      "question": "Give out consecutive ticket numbers"
+    },
+    {
+      "id": "notion-import",
+      "question": "Move over from another note app with a ZIP file"
+    },
+    {
+      "id": "grosse-dateien-hochladen",
+      "question": "Add a file of 5 GB"
+    },
+    {
+      "id": "videos-abspielen-und-weitergeben",
+      "question": "Watch a film in the browser and show it to somebody"
+    },
+    {
+      "id": "web-recherche",
+      "question": "The AI should look something up online"
+    },
+    {
+      "id": "python-rechnen",
+      "question": "The AI should really work out a statistic instead of guessing"
+    },
+    {
+      "id": "bilder-erzeugen-im-chat",
+      "question": "Have an illustration painted"
+    },
+    {
+      "id": "kompaktierung",
+      "question": "What happens when the conversation gets too long for the model?"
+    },
+    {
+      "id": "ki-lauf-zuruecknehmen",
+      "question": "Undo everything the assistant has just written"
+    },
+    {
+      "id": "evals",
+      "question": "Check whether another model does the same task better"
+    },
+    {
+      "id": "chat-modelle-auswaehlen",
+      "question": "Have only three language models to choose from"
+    },
+    {
+      "id": "eigene-ki-verbindungen",
+      "question": "Pay with my own API key"
+    },
+    {
+      "id": "gedankengang",
+      "question": "See what the model is thinking before it answers"
+    },
+    {
+      "id": "zeitplaene",
+      "question": "Run something automatically every Monday at eight"
+    },
+    {
+      "id": "automation-webhook",
+      "question": "Trigger another system when something changes"
+    },
+    {
+      "id": "seiten-teilen",
+      "question": "Send somebody without an account a link to read"
+    },
+    {
+      "id": "projekt-bauen",
+      "question": "Typeset a thesis in LaTeX"
+    },
+    {
+      "id": "pdf-veroeffentlichen",
+      "question": "Print a page nicely laid out"
+    },
+    {
+      "id": "push-benachrichtigungen",
+      "question": "Get messages on my phone"
+    },
+    {
+      "id": "api-tokens",
+      "question": "A script should sign in without a password"
+    },
+    {
+      "id": "aufbewahrungsfristen",
+      "question": "Remove old conversations automatically after a year"
+    },
+    {
+      "id": "einladungen",
+      "question": "Bring in a new colleague"
+    },
+    {
+      "id": "kosten",
+      "question": "How much money have we spent on AI this month?"
+    },
+    {
+      "id": "teilauftraege",
+      "question": "Split a big task among several helpers"
+    },
+    {
+      "id": "aenderungsvorschlaege",
+      "question": "Look at what is to be changed first, then agree"
+    },
+    {
+      "id": "wartet-auf-dich",
+      "question": "Where do I see what I still have to decide?"
+    },
+    {
+      "id": "externe-mcp-server",
+      "question": "Connect GitHub to the assistant"
+    },
+    {
+      "id": "akzentfarbe",
+      "question": "The buttons should be green"
+    },
+    {
+      "id": "telegram-chat",
+      "question": "Write with the AI from a messenger"
+    },
+    {
+      "id": "sprachnachrichten",
+      "question": "Speak something instead of typing"
+    },
+    {
+      "id": "vorlesen",
+      "question": "Listen to the answer while I am cooking"
+    },
+    {
+      "id": "app-freigaben",
+      "question": "Agree on the phone with my fingerprint"
+    }
+  ],
+  "unrelated": [
+    "How long does an apple pie have to bake?",
+    "When is the next train to Leipzig?",
+    "Symptoms of the flu in children",
+    "How do I change a bicycle tyre?",
+    "The capital of Australia",
+    "Best time to plant tomatoes",
+    "Who won the football match last night?",
+    "How do I get red wine out of a carpet?",
+    "Yoga exercises for a stiff neck",
+    "Rent law: how long is the notice period?"
+  ]
+}

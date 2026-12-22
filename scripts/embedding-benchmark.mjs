@@ -1,20 +1,23 @@
 #!/usr/bin/env node
 /**
- * Measures an embedding model on the German feature catalogue (issue
- * #157): does the entry somebody means stand among the first, how far apart
+ * Measures an embedding model on the feature catalogue or on this
+ * repository's source files (issue #157): does the entry somebody means stand among the first, how far apart
  * do related and unrelated texts lie, and how long does it take.
  *
  *   node scripts/embedding-benchmark.mjs --url http://127.0.0.1:11434 \
  *     --model embeddinggemma-2:270m
  *   OPENROUTER_API_KEY=... node scripts/embedding-benchmark.mjs \
  *     --openrouter --model openai/text-embedding-3-small --prompts plain
+ *   ... --gold v1-en | v1-code     the English and the source code questions
+ *   ... --load                     how long questions take side by side,
+ *                                  and while pages are being computed
  *
  * Synthetic questions and this repository's own texts only, and nothing goes
  * anywhere but to the address given. The shorter lengths are cut from the
  * full vectors, which is what the server does for them. Needs `pnpm build` of
  * `@exocortex/contracts`, whose wording of a question and a page it measures.
  */
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 
 import { wordEmbeddingInput } from '../packages/contracts/dist/embedding-model.js';
@@ -25,13 +28,49 @@ const { values } = parseArgs({
     model: { type: 'string', default: 'embeddinggemma-2:270m' },
     prompts: { type: 'string', default: 'gemma-v1' },
     openrouter: { type: 'boolean', default: false },
+    gold: { type: 'string', default: 'v1' },
+    load: { type: 'boolean', default: false },
+    batch: { type: 'string', default: '1' },
   },
 });
 
 const root = new URL('..', import.meta.url);
 const read = (path) => JSON.parse(readFileSync(new URL(path, root), 'utf8'));
-const gold = read('evals/embeddings/v1.json');
-const catalogue = Object.entries(read(gold.corpus)).filter(([, entry]) => entry.title);
+const gold = read(`evals/embeddings/${values.gold}.json`);
+
+/** Source files as pages: the name is not the title, or it would answer the question. */
+function sourceFiles({ files, maxChars }) {
+  return files.flatMap((workspace) => {
+    const directory = new URL(`packages/${workspace}/src/`, root);
+    return readdirSync(directory)
+      .filter((name) => /^(?!index\.)[^.]+\.ts$/u.test(name))
+      .map((name) => {
+        const code = readFileSync(new URL(name, directory), 'utf8')
+          .replace(/\/\*[\s\S]*?\*\//gu, '')
+          .replace(/^\s*\/\/.*$/gmu, '')
+          .replace(/^import [\s\S]*?;$/gmu, '')
+          .replace(/\n{2,}/gu, '\n');
+        return [
+          `${workspace}/${name.replace(/\.ts$/u, '')}`,
+          { title: '', summary: code.slice(0, maxChars) },
+        ];
+      });
+  });
+}
+
+const catalogue =
+  typeof gold.corpus === 'string'
+    ? Object.entries(read(gold.corpus)).filter(([, entry]) => entry.title)
+    : sourceFiles(gold.corpus);
+const asPage = ([, entry]) =>
+  wordEmbeddingInput(
+    {
+      kind: 'document',
+      title: entry.title,
+      text: [entry.summary, ...Object.values(entry.details ?? {})].join('\n\n'),
+    },
+    values.prompts,
+  );
 
 async function embed(input) {
   if (values.openrouter) {
@@ -74,22 +113,67 @@ const spread = (list) => {
     .join('  ');
 };
 
+/**
+ * Questions side by side for fifteen seconds each, alone and beside an index
+ * being built: one request of `--batch` pages after the other, the way the
+ * worker sends them. A search gives up after five seconds.
+ */
+async function measureLoad() {
+  const questions = gold.questions.map(({ question }) =>
+    wordEmbeddingInput({ kind: 'query', text: question }, values.prompts),
+  );
+  const batch = Number(values.batch);
+  await embed([questions[0]]);
+  for (const indexing of [false, true]) {
+    for (const parallel of [1, 5, 10]) {
+      let running = true;
+      let computed = 0;
+      const build = async () => {
+        for (let index = 0; indexing && running; index = (index + batch) % catalogue.length) {
+          const answer = await embed(catalogue.slice(index, index + batch).map(asPage));
+          computed += answer.prompt_eval_count ?? 0;
+        }
+      };
+      const building = build();
+      const from = performance.now();
+      const taken = [];
+      let next = 0;
+      const person = async () => {
+        while (performance.now() - from < 15_000) {
+          const question = questions[next % questions.length];
+          next += 1;
+          const asked = performance.now();
+          await embed([question]);
+          taken.push((performance.now() - asked) / 1000);
+        }
+      };
+      await Promise.all(Array.from({ length: parallel }, person));
+      const seconds = (performance.now() - from) / 1000;
+      running = false;
+      await building;
+      const sorted = taken.sort((a, b) => a - b);
+      const at = (share) => percentile(sorted, share).toFixed(2);
+      console.log(
+        `${String(parallel).padStart(2)} at once${indexing ? ', index being built' : ''}: ` +
+          `p50 ${at(0.5)} s, p95 ${at(0.95)} s, slowest ${at(1)} s, ` +
+          `${sorted.filter((time) => time > 5).length} of ${sorted.length} over 5 s, ` +
+          `${(taken.length / seconds).toFixed(1)} questions/s` +
+          (indexing ? `, about ${(computed / seconds).toFixed(0)} page tokens/s` : ''),
+      );
+    }
+  }
+}
+
+if (values.load) {
+  await measureLoad();
+  process.exit(0);
+}
+
 const started = performance.now();
 let tokens = 0;
 const pages = [];
 for (let index = 0; index < catalogue.length; index += 4) {
-  const answer = await embed(
-    catalogue.slice(index, index + 4).map(([, entry]) =>
-      wordEmbeddingInput(
-        {
-          kind: 'document',
-          title: entry.title,
-          text: [entry.summary, ...Object.values(entry.details ?? {})].join('\n\n'),
-        },
-        values.prompts,
-      ),
-    ),
-  );
+  const answer = await embed(catalogue.slice(index, index + 4).map(asPage));
   pages.push(...answer.embeddings);
   tokens += answer.prompt_eval_count ?? 0;
 }

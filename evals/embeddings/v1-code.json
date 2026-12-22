@@ -1,0 +1,153 @@
+{
+  "version": 1,
+  "corpus": {
+    "files": [
+      "contracts",
+      "database",
+      "editor",
+      "queue",
+      "ai",
+      "auth",
+      "storage",
+      "calendar",
+      "mail",
+      "logger"
+    ],
+    "maxChars": 1200
+  },
+  "note": "Source files of this repository without their comments, cut at maxChars; a question describes what a file does, in German or English.",
+  "questions": [
+    {
+      "id": "contracts/zoned-time",
+      "question": "Uhrzeit einer Zeitzone in einen Zeitpunkt umrechnen"
+    },
+    {
+      "id": "contracts/template-title",
+      "question": "Platzhalter wie das heutige Datum in einem Titel ersetzen"
+    },
+    {
+      "id": "contracts/database-formula",
+      "question": "parse and type-check an expression language"
+    },
+    {
+      "id": "contracts/automation-schedule",
+      "question": "compute when a recurring rule fires next"
+    },
+    {
+      "id": "contracts/workflow-validation",
+      "question": "find a cycle in a graph of nodes and edges"
+    },
+    {
+      "id": "contracts/embedding-model",
+      "question": "Modellname in Anbieter, Länge und Tokenlimit zerlegen"
+    },
+    {
+      "id": "contracts/channels",
+      "question": "settings of a messenger link"
+    },
+    {
+      "id": "database/order-key",
+      "question": "generate a sort key between two neighbours"
+    },
+    {
+      "id": "database/chunking",
+      "question": "langen Text in überlappende Abschnitte schneiden"
+    },
+    {
+      "id": "database/hierarchy",
+      "question": "alle Vorfahren einer Seite laden"
+    },
+    {
+      "id": "database/context-packing",
+      "question": "fill a character budget greedily with ranked snippets"
+    },
+    {
+      "id": "database/extraction-priority",
+      "question": "einen einzelnen Upload vor einem großen Import drannehmen"
+    },
+    {
+      "id": "database/attachment-search-passages",
+      "question": "den Rest langer Dateien durchsuchbar machen"
+    },
+    {
+      "id": "editor/block-id",
+      "question": "assign a unique identifier to every paragraph"
+    },
+    {
+      "id": "editor/list-sort",
+      "question": "abgehakte Punkte ans Ende sortieren"
+    },
+    {
+      "id": "editor/code-highlight",
+      "question": "colour the keywords of source code"
+    },
+    {
+      "id": "editor/document-diff",
+      "question": "compare two versions of a document block by block"
+    },
+    {
+      "id": "editor/table-of-contents",
+      "question": "Überschriften als verschachtelte Liste darstellen"
+    },
+    {
+      "id": "queue/event-bus",
+      "question": "publish and subscribe over Redis"
+    },
+    {
+      "id": "ai/public-address",
+      "question": "prüfen, ob eine IP-Adresse privat ist"
+    },
+    {
+      "id": "ai/token-estimate",
+      "question": "guess how many tokens a string has"
+    },
+    {
+      "id": "ai/fallback-provider",
+      "question": "anderen Anbieter nehmen, wenn der erste ablehnt"
+    },
+    {
+      "id": "ai/pdf-info",
+      "question": "read the page count and metadata of a PDF"
+    },
+    {
+      "id": "ai/transcription",
+      "question": "Tonaufnahme in Text umwandeln"
+    },
+    {
+      "id": "auth/credential-cipher",
+      "question": "encrypt a secret with AES-256-GCM"
+    },
+    {
+      "id": "auth/collaboration-ticket",
+      "question": "kurzlebiges signiertes Ticket für den Editor-Socket"
+    },
+    {
+      "id": "storage/image-preview",
+      "question": "Vorschaubild verkleinern"
+    },
+    {
+      "id": "storage/mime",
+      "question": "detect a file type from its first bytes"
+    },
+    {
+      "id": "calendar/recurrence",
+      "question": "expand a repeating appointment into its dates"
+    },
+    {
+      "id": "logger/redaction",
+      "question": "Passwörter aus Logzeilen entfernen"
+    }
+  ],
+  "unrelated": [
+    "How long does an apple pie have to bake?",
+    "When is the next train to Leipzig?",
+    "Symptoms of the flu in children",
+    "How do I change a bicycle tyre?",
+    "The capital of Australia",
+    "Best time to plant tomatoes",
+    "Who won the football match last night?",
+    "How do I get red wine out of a carpet?",
+    "Yoga exercises for a stiff neck",
+    "Rent law: how long is the notice period?"
+  ]
+}
