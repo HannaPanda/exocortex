@@ -399,7 +399,7 @@ const help: ChatCommandHandler = async (context) => {
           {
             name: rule.command,
             line: `- \`/${rule.command} <${t('help.requestArgument')}>\`: ${escapeInlineText(
-              t('help.rulePage', { title: rule.title, trigger: rule.aiRuleTrigger ?? '' }),
+              t('help.rulePage', { title: rule.title, trigger: rule.aiRuleTrigger ?? '' }).trim(),
             )}`,
           },
         ],

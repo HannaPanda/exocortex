@@ -19,6 +19,7 @@ import {
   type IndexDocumentJob,
   type MoveDocumentRequest,
   QUEUE_NAMES,
+  ruleCommandName,
   ruleCommands,
   type UpdateDocumentRequest,
   type UpdateDocumentResponse,
@@ -358,17 +359,21 @@ export class DocumentsService {
     if (unchanged !== null) return unchanged;
 
     if (input.request.aiRuleMode === 'on_demand') {
-      const effectiveTrigger =
-        input.request.aiRuleTrigger !== undefined
-          ? input.request.aiRuleTrigger
-          : ((
-              await this.prisma.document.findUnique({
-                where: { id: input.documentId },
-                select: { aiRuleTrigger: true },
-              })
-            )?.aiRuleTrigger ?? null);
-      if (effectiveTrigger === null || effectiveTrigger.trim().length === 0) {
-        throw AppError.validation('An ON_DEMAND rule page requires a non-empty aiRuleTrigger');
+      const stored = await this.prisma.document.findUnique({
+        where: { id: input.documentId },
+        select: { title: true, aiRuleTrigger: true },
+      });
+      const trigger =
+        (input.request.aiRuleTrigger === undefined
+          ? stored?.aiRuleTrigger
+          : input.request.aiRuleTrigger) ?? '';
+      const title = input.request.title ?? stored?.title ?? '';
+      // Without a trigger the rule is called by its command only (issue #461);
+      // with neither, nothing could ever load it.
+      if (trigger.trim() === '' && ruleCommandName(title) === '') {
+        throw AppError.validation(
+          'An ON_DEMAND rule page needs an aiRuleTrigger, or a title that makes a chat command',
+        );
       }
     }
 
@@ -517,7 +522,9 @@ export class DocumentsService {
       ...(request.aiRuleMode === undefined
         ? {}
         : { aiRuleMode: AI_RULE_MODE_TO_DB[request.aiRuleMode] }),
-      ...(request.aiRuleTrigger === undefined ? {} : { aiRuleTrigger: request.aiRuleTrigger }),
+      ...(request.aiRuleTrigger === undefined
+        ? {}
+        : { aiRuleTrigger: request.aiRuleTrigger || null }),
       ...(request.aiRulePriority === undefined ? {} : { aiRulePriority: request.aiRulePriority }),
       ...(request.overviewMode === undefined
         ? {}

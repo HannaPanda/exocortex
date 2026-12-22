@@ -657,6 +657,8 @@ summaries — is its own `AiConversationMessage` row.
   as the part `invoked_rules`, or names `exo_rules_load` for one over the rule
   budget, never a cut one. That is why it works in every client: Telegram hands
   a word it does not know on when it names a rule (`callsRule`).
+  Without a trigger (issue #461) no prompt names the page and the command is
+  its only way in, so the trigger stays required where the title makes none.
 - **The field completes what is typed** (issue #459). `command-completion.ts`
   is the pure half: the commands a first word may become, then the values of
   its argument (`/think`, `/vision`, `/context`, `/help`), and the grey rest

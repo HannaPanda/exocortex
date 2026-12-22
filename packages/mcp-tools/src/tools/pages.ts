@@ -541,7 +541,7 @@ const pageSetAiRuleInputSchema = z.object({
 export const pageSetAiRuleTool: AnyToolDefinition = defineTool({
   name: 'exo_page_set_ai_rule',
   description:
-    'Markiert eine Seite als KI-Regelseite (immer aktiv oder auf Anfrage geladen) oder hebt diese Markierung auf.',
+    'Markiert eine Seite als KI-Regelseite (immer aktiv oder auf Anfrage geladen) oder hebt diese Markierung auf. on_demand mit aiRuleTrigger null: Die KI erfährt nichts von der Seite, sie lädt nur per Befehl im Chat (/titel-der-seite).',
   inputSchema: pageSetAiRuleInputSchema,
   // `mcp` only (issue #431): a page that acts on later runs is a person's to
   // make or unmake, at the browser or with their own client; the API refuses

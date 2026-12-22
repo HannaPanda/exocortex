@@ -72,6 +72,22 @@ test('a rule page is a command, completed in grey, and its line stays while typi
   };
   expect(rules.find((rule) => rule.documentId === id)?.command).toBe(name);
 
+  // Without a description the page is called by its command only (issue #461).
+  const only = await page.request.patch(`/api/documents/${id}`, {
+    headers,
+    data: { aiRuleMode: 'on_demand', aiRuleTrigger: null },
+  });
+  expect(only.ok(), await only.text()).toBe(true);
+  const nameless = await page.request.patch(`/api/documents/${id}`, {
+    headers,
+    data: { title: '!!!', aiRuleMode: 'on_demand', aiRuleTrigger: null },
+  });
+  expect(nameless.status()).toBe(400);
+  await page.request.patch(`/api/documents/${id}`, {
+    headers,
+    data: { aiRuleTrigger: 'Nur in diesem Test' },
+  });
+
   // An argument with known values: grey rest, Tab, and the arrows elsewhere.
   await field.fill('');
   await page.keyboard.type('/think l');

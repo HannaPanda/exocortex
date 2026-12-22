@@ -13210,6 +13210,9 @@
     "document.propertiesDialog.commandHint": {
       "source": "bf3900c2d8e97214"
     },
+    "document.propertiesDialog.commandOnlyHint": {
+      "source": "56871280d7d7cfde"
+    },
     "document.propertiesDialog.created": {
       "source": "1155fc66f4db5477",
       "output": "d70b9e24bca26b40"
@@ -13294,9 +13297,11 @@
       "source": "bcfce5a976943397",
       "output": "f4d73da015822593"
     },
+    "document.propertiesDialog.triggerLabelOptional": {
+      "source": "a5d74199432648e5"
+    },
     "document.propertiesDialog.triggerMissing": {
-      "source": "47a9fcef03dbe56e",
-      "output": "244f505b472be328"
+      "source": "2f8d96b3ab45771b"
     },
     "document.propertiesDialog.triggerPlaceholder": {
       "source": "49f86ec091c2f4d8",
@@ -20890,7 +20895,7 @@
       "output": "94546e8551ea175d"
     },
     "features.ki-regeln.details.p1": {
-      "source": "a2462ba98360eeb4"
+      "source": "1d4b488d9bf780c7"
     },
     "features.ki-regeln.details.p2": {
       "source": "1ba58c0e46b04912",
@@ -50096,6 +50101,9 @@
     "document.propertiesDialog.commandHint": {
       "source": "bf3900c2d8e97214"
     },
+    "document.propertiesDialog.commandOnlyHint": {
+      "source": "56871280d7d7cfde"
+    },
     "document.propertiesDialog.created": {
       "source": "1155fc66f4db5477",
       "output": "1bba71a51144f309"
@@ -50180,9 +50188,11 @@
       "source": "bcfce5a976943397",
       "output": "55341ad4b3e1b094"
     },
+    "document.propertiesDialog.triggerLabelOptional": {
+      "source": "a5d74199432648e5"
+    },
     "document.propertiesDialog.triggerMissing": {
-      "source": "47a9fcef03dbe56e",
-      "output": "e484b367b983e3ba"
+      "source": "2f8d96b3ab45771b"
     },
     "document.propertiesDialog.triggerPlaceholder": {
       "source": "49f86ec091c2f4d8",
@@ -57776,7 +57786,7 @@
       "output": "3dd256f196a96946"
     },
     "features.ki-regeln.details.p1": {
-      "source": "a2462ba98360eeb4"
+      "source": "1d4b488d9bf780c7"
     },
     "features.ki-regeln.details.p2": {
       "source": "1ba58c0e46b04912",
@@ -86964,6 +86974,9 @@
     "document.propertiesDialog.commandHint": {
       "source": "bf3900c2d8e97214"
     },
+    "document.propertiesDialog.commandOnlyHint": {
+      "source": "56871280d7d7cfde"
+    },
     "document.propertiesDialog.created": {
       "source": "1155fc66f4db5477",
       "output": "c966b06bc0666aaa"
@@ -87048,9 +87061,11 @@
       "source": "bcfce5a976943397",
       "output": "fcfb7ae6c752ecd3"
     },
+    "document.propertiesDialog.triggerLabelOptional": {
+      "source": "a5d74199432648e5"
+    },
     "document.propertiesDialog.triggerMissing": {
-      "source": "47a9fcef03dbe56e",
-      "output": "d51870edede44245"
+      "source": "2f8d96b3ab45771b"
     },
     "document.propertiesDialog.triggerPlaceholder": {
       "source": "49f86ec091c2f4d8",
@@ -94637,7 +94652,7 @@
       "output": "6b5c898336f7f3e4"
     },
     "features.ki-regeln.details.p1": {
-      "source": "a2462ba98360eeb4"
+      "source": "1d4b488d9bf780c7"
     },
     "features.ki-regeln.details.p2": {
       "source": "1ba58c0e46b04912",
@@ -123821,6 +123836,9 @@
     "document.propertiesDialog.commandHint": {
       "source": "bf3900c2d8e97214"
     },
+    "document.propertiesDialog.commandOnlyHint": {
+      "source": "56871280d7d7cfde"
+    },
     "document.propertiesDialog.created": {
       "source": "1155fc66f4db5477",
       "output": "212b43f7500d2e8a"
@@ -123905,9 +123923,11 @@
       "source": "bcfce5a976943397",
       "output": "013b8159134f2e2c"
     },
+    "document.propertiesDialog.triggerLabelOptional": {
+      "source": "a5d74199432648e5"
+    },
     "document.propertiesDialog.triggerMissing": {
-      "source": "47a9fcef03dbe56e",
-      "output": "518054e4a7e3db1c"
+      "source": "2f8d96b3ab45771b"
     },
     "document.propertiesDialog.triggerPlaceholder": {
       "source": "49f86ec091c2f4d8",
@@ -131493,7 +131513,7 @@
       "output": "35a6f7b6e38c13fc"
     },
     "features.ki-regeln.details.p1": {
-      "source": "a2462ba98360eeb4"
+      "source": "1d4b488d9bf780c7"
     },
     "features.ki-regeln.details.p2": {
       "source": "1ba58c0e46b04912",
@@ -160676,6 +160696,9 @@
     "document.propertiesDialog.commandHint": {
       "source": "bf3900c2d8e97214"
     },
+    "document.propertiesDialog.commandOnlyHint": {
+      "source": "56871280d7d7cfde"
+    },
     "document.propertiesDialog.created": {
       "source": "1155fc66f4db5477",
       "output": "1022499eef434fe4"
@@ -160760,9 +160783,11 @@
       "source": "bcfce5a976943397",
       "output": "d911357ce54c4bdb"
     },
+    "document.propertiesDialog.triggerLabelOptional": {
+      "source": "a5d74199432648e5"
+    },
     "document.propertiesDialog.triggerMissing": {
-      "source": "47a9fcef03dbe56e",
-      "output": "75ce6c3019f886cc"
+      "source": "2f8d96b3ab45771b"
     },
     "document.propertiesDialog.triggerPlaceholder": {
       "source": "49f86ec091c2f4d8",
@@ -168348,7 +168373,7 @@
       "output": "3b86c5f6739c0be0"
     },
     "features.ki-regeln.details.p1": {
-      "source": "a2462ba98360eeb4"
+      "source": "1d4b488d9bf780c7"
     },
     "features.ki-regeln.details.p2": {
       "source": "1ba58c0e46b04912",
@@ -197531,6 +197556,9 @@
     "document.propertiesDialog.commandHint": {
       "source": "bf3900c2d8e97214"
     },
+    "document.propertiesDialog.commandOnlyHint": {
+      "source": "56871280d7d7cfde"
+    },
     "document.propertiesDialog.created": {
       "source": "1155fc66f4db5477",
       "output": "83cf305b77469c0c"
@@ -197615,9 +197643,11 @@
       "source": "bcfce5a976943397",
       "output": "2f12d9d0294707f5"
     },
+    "document.propertiesDialog.triggerLabelOptional": {
+      "source": "a5d74199432648e5"
+    },
     "document.propertiesDialog.triggerMissing": {
-      "source": "47a9fcef03dbe56e",
-      "output": "943b76e7113e4bec"
+      "source": "2f8d96b3ab45771b"
     },
     "document.propertiesDialog.triggerPlaceholder": {
       "source": "49f86ec091c2f4d8",
@@ -205203,7 +205233,7 @@
       "output": "4b1acadd6da0b43f"
     },
     "features.ki-regeln.details.p1": {
-      "source": "a2462ba98360eeb4"
+      "source": "1d4b488d9bf780c7"
     },
     "features.ki-regeln.details.p2": {
       "source": "1ba58c0e46b04912",
@@ -234373,6 +234403,9 @@
     "document.propertiesDialog.commandHint": {
       "source": "bf3900c2d8e97214"
     },
+    "document.propertiesDialog.commandOnlyHint": {
+      "source": "56871280d7d7cfde"
+    },
     "document.propertiesDialog.created": {
       "source": "1155fc66f4db5477",
       "output": "f6d7d1b50677930a"
@@ -234457,9 +234490,11 @@
       "source": "bcfce5a976943397",
       "output": "c11209cf20078cb1"
     },
+    "document.propertiesDialog.triggerLabelOptional": {
+      "source": "a5d74199432648e5"
+    },
     "document.propertiesDialog.triggerMissing": {
-      "source": "47a9fcef03dbe56e",
-      "output": "e8c81bd33bbd4813"
+      "source": "2f8d96b3ab45771b"
     },
     "document.propertiesDialog.triggerPlaceholder": {
       "source": "49f86ec091c2f4d8",
@@ -242037,7 +242072,7 @@
       "output": "60152872ab85f587"
     },
     "features.ki-regeln.details.p1": {
-      "source": "a2462ba98360eeb4"
+      "source": "1d4b488d9bf780c7"
     },
     "features.ki-regeln.details.p2": {
       "source": "1ba58c0e46b04912",

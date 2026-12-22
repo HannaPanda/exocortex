@@ -67,10 +67,13 @@ function RuleCommandLine({
   mode,
   title,
   detail,
+  commandOnly,
 }: {
   mode: AiRuleMode;
   title: string;
   detail: DocumentDetail;
+  /** Nothing tells the AI when to load it, so the command is the only way in. */
+  commandOnly: boolean;
 }) {
   const t = useTranslations('document.propertiesDialog');
   const rules = useAiRules(mode === 'on_demand' ? detail.workspaceId : null);
@@ -79,7 +82,7 @@ function RuleCommandLine({
   if (mode !== 'on_demand' || command === '') return null;
   return (
     <p className="text-xs text-muted-foreground" data-testid="ai-rule-command">
-      {t('commandHint', { command })}
+      {t(commandOnly ? 'commandOnlyHint' : 'commandHint', { command })}
     </p>
   );
 }
@@ -137,8 +140,11 @@ export function PagePropertiesDialog({
   }
 
   const readOnly = detail.access === 'read';
-  const triggerInvalid = mode === 'on_demand' && trigger.trim().length === 0;
   const trimmedTitle = title.trim();
+  // Without a description the page is called by its command only (issue
+  // #461), so it is missing only where the title makes no command either.
+  const triggerInvalid =
+    mode === 'on_demand' && trigger.trim() === '' && ruleCommandName(trimmedTitle) === '';
   const titleInvalid = trimmedTitle.length === 0;
 
   const save = async (): Promise<void> => {
@@ -314,7 +320,9 @@ export function PagePropertiesDialog({
           {mode !== 'off' ? (
             <>
               <div className="flex flex-col gap-1.5">
-                <Label htmlFor="ai-rule-trigger">{t('triggerLabel')}</Label>
+                <Label htmlFor="ai-rule-trigger">
+                  {t(mode === 'on_demand' ? 'triggerLabelOptional' : 'triggerLabel')}
+                </Label>
                 <Input
                   id="ai-rule-trigger"
                   value={trigger}
@@ -326,7 +334,12 @@ export function PagePropertiesDialog({
                   onChange={(event) => setTrigger(event.target.value)}
                   placeholder={t('triggerPlaceholder')}
                 />
-                <RuleCommandLine mode={mode} title={trimmedTitle} detail={detail} />
+                <RuleCommandLine
+                  mode={mode}
+                  title={trimmedTitle}
+                  detail={detail}
+                  commandOnly={trigger.trim() === ''}
+                />
                 {triggerInvalid ? (
                   <p id="ai-rule-trigger-error" className="text-xs text-destructive-text">
                     {t('triggerMissing')}
