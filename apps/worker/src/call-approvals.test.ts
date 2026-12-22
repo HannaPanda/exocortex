@@ -35,6 +35,7 @@ const WRITE: ExternalToolBinding = {
   description: 'Trägt eine Mahlzeit ein.',
   inputSchema: { type: 'object' },
   access: 'write',
+  confirmEachCall: false,
   fingerprint: 'fp-2',
 };
 const READ: ExternalToolBinding = {
@@ -44,6 +45,7 @@ const READ: ExternalToolBinding = {
   toolName: 'get_weight',
   title: 'Gewicht abrufen',
   access: 'read',
+  confirmEachCall: false,
   fingerprint: 'fp-1',
 };
 

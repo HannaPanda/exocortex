@@ -1151,7 +1151,7 @@
     "trustedHint": "Se attivata, la lettura da questo server non bloccherà più la scrittura nella stessa esecuzione, nemmeno verso questo server. Le risposte rimarranno contrassegnate come dati, non come istruzioni. Da usare solo per server i cui contenuti sono inseriti da te. Se modifichi l’indirizzo, l’opzione verrà disattivata.",
     "tools": "Strumenti",
     "toolCount": "{approved} su {total} approvati",
-    "toolsHint": "Leggi cosa fa uno strumento in base al server e decidi autonomamente: Lettura significa che recupera solo dati. Scrittura significa che apporta modifiche, e per l’IA vale come qualsiasi altra modifica.",
+    "toolsHint": "Leggi cosa fa uno strumento in base al server e decidi autonomamente: Lettura significa che recupera solo dati. Scrittura significa che apporta modifiche, e per l’IA vale come qualsiasi altra modifica. «Su richiesta» è scrittura con il tuo consenso: vedi ogni chiamata con tutti i valori e decidi caso per caso. Usalo per tutto ciò che altri possono vedere, per esempio le issue pubbliche.",
     "suggest": {
       "summary": "Suggerimento in base al nome dello strumento: {read} lettura, {write} scrittura. {differ, plural, =0 {È già tutto impostato così.} one {# strumento è impostato diversamente.} many {# strumenti sono impostati diversamente.} other {# strumenti sono impostati diversamente.}}",
       "review": "Mostra suggerimenti",
@@ -1229,6 +1229,7 @@
       "access": {
         "blocked": "Bloccato",
         "read": "Lettura",
+        "ask": "Su richiesta",
         "write": "Scrittura"
       },
       "noDescription": "Il server non fornisce una descrizione per questo strumento.",
@@ -1255,6 +1256,12 @@
       "changed": "Modificato",
       "changedHint": "Il server ha modificato la descrizione o i parametri dopo la tua approvazione, quindi è stato bloccato di nuovo. Controllalo di nuovo.",
       "suggested": "Suggerimento: {access}"
+    },
+    "github": {
+      "choose": "Prepara GitHub",
+      "token": "Crea su GitHub un <link>token apposito solo per repository selezionati</link> («Fine-grained personal access token») e inseriscilo qui sotto. L’IA non può raggiungere i repository privati che non selezioni lì.",
+      "rights": "Per leggere bastano i permessi «Contents», «Issues» e «Pull requests» con «Read-only». Se l’IA deve creare o modificare issue, assegna a «Issues» il permesso «Read and write».",
+      "after": "Dopo la verifica della connessione autorizzi gli strumenti. Per issue e commenti, «Su richiesta» è la scelta sicura."
     }
   },
   "providerRouting": {

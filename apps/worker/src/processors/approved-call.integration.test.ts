@@ -149,7 +149,7 @@ async function chatRun(): Promise<{
  * The loop of a chat run: reads the server (foreign), is refused the write,
  * and lays it before the person. Answers the raised item's id.
  */
-async function refuseAndPresent(args: Record<string, unknown>): Promise<string> {
+async function refuseAndPresent(args: Record<string, unknown>, asks = false): Promise<string> {
   const run = await chatRun();
   const source = await createExternalToolLoader({
     prisma,
@@ -183,17 +183,19 @@ async function refuseAndPresent(args: Record<string, unknown>): Promise<string> 
     }),
   });
   const json = (value: Record<string, unknown>) => JSON.stringify(value);
-  await runner.run({ name: 'mcp_health__get_weight', argumentsJson: '{}', correlationId: 'c' });
+  if (!asks) {
+    await runner.run({ name: 'mcp_health__get_weight', argumentsJson: '{}', correlationId: 'c' });
+  }
   const refused = await runner.run({
     name: 'mcp_health__log_weight',
     argumentsJson: json(args),
     correlationId: 'c',
   });
-  expect(refused.failureCode).toBe('untrusted_context');
-  expect(refused.refusal?.args.ways).toContain('approve_call');
+  expect(refused.failureCode).toBe(asks ? 'call_needs_approval' : 'untrusted_context');
+  if (!asks) expect(refused.refusal?.args.ways).toContain('approve_call');
   const presented = await runner.run({
     name: CALL_APPROVAL_TOOL_NAME,
-    argumentsJson: json({ call: 2 }),
+    argumentsJson: json({ call: asks ? 1 : 2 }),
     correlationId: 'c',
   });
   expect(presented.pausesRun).toBe(true);
@@ -350,6 +352,21 @@ describe('a refused call the person approves', () => {
     // A second job, a retry, a second answer: nothing more goes out.
     expect(await processor()(job(itemId))).toEqual({ outcome: 'not_started', code: 'not_claimed' });
     expect(written).toEqual([{ kg: 72.4 }]);
+  });
+
+  it('runs a call of a tool that always asks, without any foreign text (issue #210)', async () => {
+    const setAccess = (access: 'ASK' | 'WRITE') =>
+      prisma.externalMcpTool.updateMany({
+        where: { serverId, name: 'log_weight' },
+        data: { access },
+      });
+    await setAccess('ASK');
+    const itemId = await refuseAndPresent({ kg: 71 }, true);
+    expect(written).toEqual([]);
+    await answer(itemId, 'execute');
+    expect((await processor()(job(itemId))).outcome).toBe('executed');
+    expect(written).toEqual([{ kg: 71 }]);
+    await setAccess('WRITE');
   });
 
   it('runs nothing after "Nicht ausführen"', async () => {
@@ -551,7 +568,7 @@ describe('a refused call the person approves', () => {
         workspaceId,
         kind: 'APPROVAL',
         status: 'OPEN',
-        title: 'Gesperrten Aufruf freigeben: exo_comment_create',
+        title: 'Aufruf freigeben: exo_comment_create',
         urgency: 'NORMAL',
         recipientId: ownerId,
         raisedByKind: 'ASSISTANT',
@@ -644,7 +661,7 @@ describe('a refused call the person approves', () => {
         workspaceId,
         kind: 'APPROVAL',
         status: 'OPEN',
-        title: 'Gesperrten Aufruf freigeben: exo_comment_create',
+        title: 'Aufruf freigeben: exo_comment_create',
         urgency: 'NORMAL',
         recipientId: ownerId,
         raisedByKind: 'ASSISTANT',

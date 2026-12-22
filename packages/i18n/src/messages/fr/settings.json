@@ -1151,7 +1151,7 @@
     "trustedHint": "Une fois activé, la lecture depuis ce serveur ne bloque plus l’écriture au cours de la même exécution, y compris en réécriture vers ce serveur. Les réponses restent marquées comme données, pas comme instructions. À réserver aux serveurs dont tu saisis toi-même les contenus. Si tu modifies l’adresse, cette option se désactive.",
     "tools": "Outils",
     "toolCount": "{approved} sur {total} approuvés",
-    "toolsHint": "Lis la description de l’outil fournie par le serveur et décide toi-même : la lecture signifie qu’il récupère seulement des données. L’écriture signifie qu’il modifie quelque chose, ce qui compte alors pour l’IA comme n’importe quelle autre modification.",
+    "toolsHint": "Lis la description de l’outil fournie par le serveur et décide toi-même : la lecture signifie qu’il récupère seulement des données. L’écriture signifie qu’il modifie quelque chose, ce qui compte alors pour l’IA comme n’importe quelle autre modification. « Demander » est une écriture avec ton accord : tu vois chaque appel avec toutes ses valeurs et tu décides au cas par cas. Choisis-le pour tout ce que d’autres peuvent voir, par exemple des issues publiques.",
     "suggest": {
       "summary": "Suggestion basée sur le nom des outils : {read} en lecture, {write} en écriture. {differ, plural, =0 {Tout est déjà configuré ainsi.} one {# outil est configuré différemment.} many {# d’outils sont configurés différemment.} other {# outils sont configurés différemment.}}",
       "review": "Voir les suggestions",
@@ -1229,6 +1229,7 @@
       "access": {
         "blocked": "Bloqué",
         "read": "Lecture",
+        "ask": "Demander",
         "write": "Écriture"
       },
       "noDescription": "Le serveur ne fournit aucune description pour cet outil.",
@@ -1255,6 +1256,12 @@
       "changed": "Modifié",
       "changedHint": "Le serveur a modifié la description ou les paramètres depuis ton approbation. L’outil est donc de nouveau bloqué. Examine-le à nouveau.",
       "suggested": "Suggestion : {access}"
+    },
+    "github": {
+      "choose": "Préparer GitHub",
+      "token": "Crée sur GitHub un <link>jeton réservé à des dépôts choisis</link> (« Fine-grained personal access token ») et saisis-le ci-dessous. L’IA ne peut pas atteindre les dépôts privés que tu n’y sélectionnes pas.",
+      "rights": "Pour lire, les droits « Contents », « Issues » et « Pull requests » en « Read-only » suffisent. Si l’IA doit créer ou modifier des issues, donne à « Issues » le droit « Read and write ».",
+      "after": "Après la vérification de la connexion, tu autorises les outils. Pour les issues et les commentaires, « Demander » est le choix sûr."
     }
   },
   "providerRouting": {

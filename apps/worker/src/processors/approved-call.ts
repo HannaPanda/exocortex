@@ -367,6 +367,7 @@ async function runClaimed(
     describeImage: null,
     reviewer: null,
     callApprovals: null,
+    callApproved: true,
   });
   const outcome = await runner.run({
     name: subject.tool,

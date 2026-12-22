@@ -1151,7 +1151,7 @@
     "trustedHint": "Gdy włączone, odczyt z tego serwera nie blokuje już zapisu w tym samym przebiegu, również z powrotem na ten serwer. Odpowiedzi pozostają oznaczone jako dane, a nie instrukcje. Używaj tylko dla serwerów, których zawartość wprowadzasz osobiście. Jeśli zmienisz adres, przełącznik się wyłączy.",
     "tools": "Narzędzia",
     "toolCount": "Zatwierdzono {approved} z {total}",
-    "toolsHint": "Przeczytaj, co według serwera robi narzędzie, i zdecyduj: Odczyt oznacza, że tylko pobiera dane. Zapis oznacza, że wprowadza zmiany – i jest traktowany przez SI jak każda inna modyfikacja.",
+    "toolsHint": "Przeczytaj, co według serwera robi narzędzie, i zdecyduj: Odczyt oznacza, że tylko pobiera dane. Zapis oznacza, że wprowadza zmiany – i jest traktowany przez SI jak każda inna modyfikacja. „Po zapytaniu” to zapis za twoją zgodą: widzisz każde wywołanie ze wszystkimi wartościami i decydujesz osobno o każdym. Wybierz to dla wszystkiego, co widzą inni, na przykład dla publicznych zgłoszeń.",
     "suggest": {
       "summary": "Sugestia na podstawie nazw narzędzi: {read} do odczytu, {write} do zapisu. {differ, plural, =0 {Wszystko jest już tak ustawione.} one {# narzędzie ma inne ustawienie.} few {# narzędzia mają inne ustawienia.} many {# narzędzi ma inne ustawienia.} other {# narzędzi ma inne ustawienia.}}",
       "review": "Przejrzyj sugestie",
@@ -1229,6 +1229,7 @@
       "access": {
         "blocked": "Zablokowany",
         "read": "Odczyt",
+        "ask": "Po zapytaniu",
         "write": "Zapis"
       },
       "noDescription": "Serwer nie zawiera opisu tego narzędzia.",
@@ -1255,6 +1256,12 @@
       "changed": "Zmieniono",
       "changedHint": "Serwer zmienił opis lub parametry od czasu twojego zatwierdzenia. Z tego powodu narzędzie jest ponownie zablokowane. Przejrzyj je jeszcze raz.",
       "suggested": "Sugestia: {access}"
+    },
+    "github": {
+      "choose": "Przygotuj GitHub",
+      "token": "Utwórz w GitHubie <link>osobny token tylko dla wybranych repozytoriów</link> („Fine-grained personal access token”) i wpisz go poniżej. Do prywatnych repozytoriów, których tam nie wybierzesz, SI nie ma dostępu.",
+      "rights": "Do odczytu wystarczą uprawnienia „Contents”, „Issues” i „Pull requests” z „Read-only”. Jeśli SI ma tworzyć lub zmieniać zgłoszenia, nadaj „Issues” uprawnienie „Read and write”.",
+      "after": "Po sprawdzeniu połączenia zatwierdzasz narzędzia. Dla zgłoszeń i komentarzy bezpiecznym wyborem jest „Po zapytaniu”."
     }
   },
   "providerRouting": {

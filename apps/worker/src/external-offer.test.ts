@@ -33,6 +33,7 @@ function binding(index: number): ExternalToolBinding {
     description: 'Liefert Messwerte eines Zeitraums. '.repeat(20),
     inputSchema: { type: 'object', properties: { from: { type: 'string' } } },
     access: 'read',
+    confirmEachCall: false,
     fingerprint: `fp-${String(index)}`,
   };
 }

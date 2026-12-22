@@ -285,7 +285,7 @@ export const AI_FEATURES: readonly RegisteredFeature[] = [
     id: 'externe-mcp-server',
     area: 'ki',
     since: '2026-10-14',
-    references: ['#196', 'ADR-086'],
+    references: ['#196', 'ADR-086', '#210', 'ADR-145'],
     ui: { path: '/arbeitsbereich?einstellungen=tools' },
     settings: ['ai.externalMcpEnabled', 'ai.externalMcpTimeoutSeconds'],
   }),

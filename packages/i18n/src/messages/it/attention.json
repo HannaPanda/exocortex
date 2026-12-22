@@ -179,15 +179,15 @@
     "intro": "Cosa ha chiesto questo ciclo di esecuzione ed è ancora in sospeso. Rispondere qui equivale a rispondere in «In attesa di una tua azione»."
   },
   "call": {
-    "title": "Approva chiamata bloccata: {tool}",
-    "reason": "L’IA voleva compiere quest’azione dopo aver letto contenuti esterni. Per questo motivo la chiamata è stata bloccata. Con «Esegui», questa chiamata esatta verrà eseguita una sola volta, a tuo nome.",
+    "title": "Approva chiamata: {tool}",
+    "reason": "L’IA non può farlo da sola: o ha letto prima contenuti esterni, oppure questo strumento è impostato su «Su richiesta». Con «Esegui», questa chiamata esatta verrà eseguita una sola volta, a tuo nome.",
     "action": "Esegui una volta esattamente questa chiamata con questi precisi valori.",
     "toolLabel": "Strumento",
     "externalTool": "{tool} sul server MCP «{server}»",
     "valuesLabel": "Valori",
     "noValues": "La chiamata non ha valori.",
     "unnamedValue": "Valore",
-    "warning": "Questi valori sono stati generati dopo che l’IA ha letto contenuti esterni. Il testo di terzi può contenere istruzioni nascoste. Esegui la chiamata solo se vuoi davvero ogni singolo valore esattamente così.",
+    "warning": "Esegui la chiamata solo se vuoi ogni singolo valore esattamente così. Se l’IA ha letto prima contenuti esterni, istruzioni nascoste possono aver influenzato i valori. Se la chiamata va a un server esterno, questi valori escono da eXocortex.",
     "showWhole": "Mostra l’intero valore ({count} caratteri)",
     "expiresAt": "Approvazione possibile fino alle {at, time, short} del {at, date, medium}.",
     "expired": "Il tempo per questa approvazione è scaduto. Non verrà eseguito più nulla."

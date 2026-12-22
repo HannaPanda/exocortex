@@ -179,15 +179,15 @@
     "intro": "Lo que este recorrido ha preguntado y sigue pendiente. Responder aquí equivale a hacerlo desde «Esperando tu acción»."
   },
   "call": {
-    "title": "Aprobar llamada bloqueada: {tool}",
-    "reason": "La KI quiso hacer esto después de leer contenido externo. Por eso se bloqueó la llamada. Tras «Ejecutar», se ejecutará exactamente esta llamada una vez, en tu nombre.",
+    "title": "Aprobar llamada: {tool}",
+    "reason": "La IA no puede hacerlo por sí sola: o bien leyó antes contenido externo, o bien esta herramienta está en «Preguntar». Tras «Ejecutar», se ejecutará exactamente esta llamada una vez, en tu nombre.",
     "action": "Ejecutar exactamente esta llamada con exactamente estos valores una vez.",
     "toolLabel": "Herramienta",
     "externalTool": "{tool} en el servidor MCP «{server}»",
     "valuesLabel": "Valores",
     "noValues": "La llamada no tiene valores.",
     "unnamedValue": "Valor",
-    "warning": "Estos valores se generaron después de que la KI leyera contenido externo. El texto externo puede contener instrucciones ocultas. Ejecuta la llamada solo si quieres cada valor exactamente así.",
+    "warning": "Ejecuta la llamada solo si quieres cada valor exactamente así. Si la IA leyó antes contenido externo, instrucciones ocultas pueden haber influido en los valores. Si la llamada va a un servidor externo, estos valores salen de eXocortex.",
     "showWhole": "Mostrar todo el valor ({count} caracteres)",
     "expiresAt": "Aprobación posible hasta el {at, date, medium} a las {at, time, short}.",
     "expired": "El tiempo para esta aprobación ha expirado. Ya no se ejecutará nada."

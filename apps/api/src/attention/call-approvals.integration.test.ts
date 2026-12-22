@@ -304,7 +304,7 @@ async function presented(
       workspaceId,
       kind: 'APPROVAL',
       status: 'OPEN',
-      title: 'Gesperrten Aufruf freigeben: Health-App: log_weight',
+      title: 'Aufruf freigeben: Health-App: log_weight',
       reason: null,
       urgency: 'NORMAL',
       recipientId: ownerId,

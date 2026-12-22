@@ -115,8 +115,11 @@ export type ExternalMcpStatus = z.infer<typeof externalMcpStatusSchema>;
  * What a person decided a tool is. `blocked` is the default and the state a
  * changed tool falls back to; `read` and `write` are the person's word, not
  * the server's, and the run policy (ADR-030, ADR-070) treats them accordingly.
+ * `ask` is a writing tool whose every call a person sees with its values and
+ * runs or refuses (issue #210): for what leaves the workspace for good, such
+ * as a public GitHub issue.
  */
-export const EXTERNAL_MCP_TOOL_ACCESS = ['blocked', 'read', 'write'] as const;
+export const EXTERNAL_MCP_TOOL_ACCESS = ['blocked', 'read', 'ask', 'write'] as const;
 export const externalMcpToolAccessSchema = z.enum(EXTERNAL_MCP_TOOL_ACCESS);
 export type ExternalMcpToolAccess = z.infer<typeof externalMcpToolAccessSchema>;
 
@@ -283,6 +286,29 @@ export function suggestExternalMcpToolAccess(tool: {
   if (tool.hints.readOnlyHint === true) return 'read';
   return words.some((word) => READING_WORDS.has(word)) ? 'read' : 'write';
 }
+
+/**
+ * Whether applying the suggestions has nothing to do for this tool. `ask` is a
+ * person's own, tighter choice, so a suggestion never takes the question away.
+ */
+export function followsSuggestedAccess(tool: {
+  access: ExternalMcpToolAccess;
+  suggestedAccess: 'read' | 'write';
+}): boolean {
+  return tool.access === 'ask' || tool.access === tool.suggestedAccess;
+}
+
+/**
+ * GitHub's own MCP server (issue #210, ADR-145), as the form fills it in. The
+ * default toolset: repositories, issues and pull requests. Which repositories
+ * it reaches is the token's decision, made at GitHub.
+ */
+export const GITHUB_MCP_PRESET = {
+  key: 'github',
+  name: 'GitHub',
+  url: 'https://api.githubcopilot.com/mcp/',
+  tokenUrl: 'https://github.com/settings/personal-access-tokens/new',
+} as const;
 
 export const externalMcpToolSchema = z.object({
   id: idSchema,

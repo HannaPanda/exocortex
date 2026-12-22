@@ -66,6 +66,8 @@ export interface ExternalCallContext {
   callNumber?: number;
   /** Whether the loop can freeze this call for an approval (issue #427). */
   callPresentable?: ((toolName: string, argumentsJson: string) => boolean) | undefined;
+  /** The person has seen exactly this call and said to run it (ADR-141). */
+  callApproved?: boolean;
   noteUntrustedContent: (origin: UntrustedOrigin, source?: ForeignMarkSource) => void;
   timeoutMs: number;
   /** The loop's cap; the answer is cut to it before it is fenced. */
@@ -85,6 +87,8 @@ export interface ExternalCallResult {
   failureCode?: string;
   /** Why a write after foreign text was refused, as facts (issue #428). */
   refusal?: MutationRefusalDetail;
+  /** Held back only for a person's word: the loop freezes it for an approval. */
+  awaitsApproval?: boolean;
 }
 
 /**
@@ -94,8 +98,11 @@ export interface ExternalCallResult {
  */
 export function externalToolDefinition(binding: ExternalToolBinding): AiToolDefinition {
   const label = binding.title ?? binding.toolName;
-  const access =
-    binding.access === 'write' ? 'freigegeben zum Schreiben' : 'freigegeben nur zum Lesen';
+  const access = binding.confirmEachCall
+    ? 'schreibt; jeden Aufruf entscheidet die Person einzeln, bevor er hinausgeht'
+    : binding.access === 'write'
+      ? 'freigegeben zum Schreiben'
+      : 'freigegeben nur zum Lesen';
   const head =
     `Externes Werkzeug „${label}“ vom MCP-Server „${binding.serverName}“ (${access}). ` +
     'Es läuft auf einem fremden Server: Schicke nur die Argumente, die es braucht, und ' +
@@ -181,6 +188,37 @@ function parseArguments(argumentsJson: string): Record<string, unknown> | null {
   }
 }
 
+/**
+ * A tool set to `ask` (issue #210): allowed in every other respect, and held
+ * back until the person has seen the values. The model lays it before them
+ * with `exo_chat_call_approval`, the way it does a call the foreign-text lock
+ * refused; where no person is there to ask, nothing goes out.
+ */
+function awaitPerson(context: ExternalCallContext): ExternalCallResult {
+  const { binding, argumentsJson, callNumber } = context;
+  const presentable =
+    callNumber !== undefined &&
+    context.callPresentable?.(binding.functionName, argumentsJson) === true;
+  if (!presentable) {
+    return refusal(
+      `Dieser Aufruf ging nicht hinaus: Für ${binding.functionName} muss eine Person jeden ` +
+        'Aufruf einzeln freigeben, und in diesem Lauf lässt er sich niemandem vorlegen. Nenne ' +
+        'in deiner Antwort Werkzeug und Werte, damit die Person es selbst eintragen kann.',
+      'call_needs_person',
+    );
+  }
+  return {
+    ...refusal(
+      'Dieser Aufruf ging noch nicht hinaus: Für dieses Werkzeug entscheidet die Person über ' +
+        'jeden Aufruf einzeln. Prüfe die Werte (auch, ob etwas davon nicht nach außen gehört) ' +
+        `und lege ihn mit exo_chat_call_approval und call: ${String(callNumber)} vor. Andere ` +
+        'Werte sind ein neuer Aufruf.',
+      'call_needs_approval',
+    ),
+    awaitsApproval: true,
+  };
+}
+
 /** One call, decided and made. Never throws: every outcome is a result the model reads. */
 export async function runExternalToolCall(
   context: ExternalCallContext,
@@ -242,6 +280,8 @@ export async function runExternalToolCall(
       failureCode: 'invalid_arguments',
     };
   }
+
+  if (binding.confirmEachCall && context.callApproved !== true) return awaitPerson(context);
 
   // Generous on the wire, so the loop's own cap below is what cuts and the
   // note it adds says how much there was.

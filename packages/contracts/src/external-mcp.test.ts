@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest';
 import {
   createExternalMcpServerRequestSchema,
   externalMcpFunctionName,
+  followsSuggestedAccess,
+  GITHUB_MCP_PRESET,
   parseExternalMcpFunctionName,
   suggestExternalMcpToolAccess,
 } from './external-mcp';
@@ -63,6 +65,28 @@ describe('createExternalMcpServerRequestSchema', () => {
         secret: '01234567\r\nX-Evil: 1',
       }).success,
     ).toBe(false);
+  });
+});
+
+describe('followsSuggestedAccess (issue #210)', () => {
+  it('leaves a tool that asks alone, whatever its name suggests', () => {
+    expect(followsSuggestedAccess({ access: 'ask', suggestedAccess: 'write' })).toBe(true);
+    expect(followsSuggestedAccess({ access: 'ask', suggestedAccess: 'read' })).toBe(true);
+    expect(followsSuggestedAccess({ access: 'blocked', suggestedAccess: 'write' })).toBe(false);
+    expect(followsSuggestedAccess({ access: 'read', suggestedAccess: 'read' })).toBe(true);
+  });
+
+  it('prepares GitHub with values the form accepts', () => {
+    const { key, name, url } = GITHUB_MCP_PRESET;
+    expect(
+      createExternalMcpServerRequestSchema.safeParse({
+        key,
+        name,
+        url,
+        authKind: 'bearer',
+        secret: 'github_pat_example',
+      }).success,
+    ).toBe(true);
   });
 });
 

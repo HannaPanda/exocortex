@@ -1151,7 +1151,7 @@
     "trustedHint": "When enabled, reading from this server no longer blocks writing in the same run, including writing back to this server. Responses remain marked as data, not as instructions. Only for servers whose contents you enter yourself. If you change the address, this toggle turns off.",
     "tools": "Tools",
     "toolCount": "{approved} of {total} approved",
-    "toolsHint": "Read what the server says a tool does and decide for yourself: Reading means it only fetches data. Writing means it changes something, and is then treated for the AI like any other change.",
+    "toolsHint": "Read what the server says a tool does and decide for yourself: Reading means it only fetches data. Writing means it changes something, and is then treated for the AI like any other change. “Ask first” is writing with your say: you see every call with all its values and decide each one. Use it for anything other people can see, such as public issues.",
     "suggest": {
       "summary": "Suggestion based on tool names: {read} read, {write} write. {differ, plural, =0 {Everything is already set this way.} one {# tool is set differently.} other {# tools are set differently.}}",
       "review": "Review suggestions",
@@ -1229,6 +1229,7 @@
       "access": {
         "blocked": "Blocked",
         "read": "Read",
+        "ask": "Ask first",
         "write": "Write"
       },
       "noDescription": "The server provides no description for this tool.",
@@ -1255,6 +1256,12 @@
       "changed": "Changed",
       "changedHint": "The server changed the description or parameters since you approved it. That is why it is locked again. Review it again.",
       "suggested": "Suggested: {access}"
+    },
+    "github": {
+      "choose": "Prepare GitHub",
+      "token": "Create a <link>token of its own for selected repositories only</link> at GitHub (“Fine-grained personal access token”) and enter it below. The AI cannot reach private repositories you do not select there.",
+      "rights": "For reading, the permissions “Contents”, “Issues” and “Pull requests” with “Read-only” are enough. If the AI should create or change issues, give “Issues” the permission “Read and write”.",
+      "after": "After the connection check you approve the tools. For issues and comments, “Ask first” is the safe choice."
     }
   },
   "providerRouting": {

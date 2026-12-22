@@ -227,3 +227,19 @@ test('die Vorschläge lassen sich gesammelt übernehmen, geänderte bleiben auß
   await expect(dialog).toBeHidden();
   await expect(page.getByTestId('external-mcp-suggestions-review')).toBeHidden();
 });
+
+test('GitHub ist im Formular vorbereitet, das Token trägt die Person ein', async ({ page }) => {
+  await page.route(`**/api/workspaces/${workspaceId}/mcp-servers**`, (route: Route) =>
+    route.fulfill({ json: { servers: [], enabled: true, credentialsAvailable: true } }),
+  );
+  await openTab(page);
+  await page.getByTestId('external-mcp-add').click();
+  await page.getByTestId('mcp-form-github').click();
+  await expect(page.getByTestId('mcp-form-url')).toHaveValue('https://api.githubcopilot.com/mcp/');
+  await expect(page.getByTestId('mcp-form-key')).toHaveValue('github');
+  await expect(page.getByTestId('mcp-form-secret')).toHaveValue('');
+  await expect(page.getByTestId('mcp-form-github-steps').getByRole('link')).toHaveAttribute(
+    'href',
+    /^https:\/\/github\.com\//,
+  );
+});

@@ -179,15 +179,15 @@
     "intro": "Pytania zadane przez ten przebieg, które nadal pozostają otwarte. Odpowiedź w tym miejscu zadziała tak samo, jak w sekcji „Czeka na ciebie”."
   },
   "call": {
-    "title": "Zatwierdź zablokowane wywołanie: {tool}",
-    "reason": "Sztuczna inteligencja chciała to zrobić po przeczytaniu zewnętrznych treści. Z tego powodu wywołanie zostało zablokowane. Po kliknięciu „Wykonaj” dokładnie to wywołanie zostanie uruchomione jeden raz w twoim imieniu.",
+    "title": "Zatwierdź wywołanie: {tool}",
+    "reason": "SI nie może zrobić tego sama: albo wcześniej przeczytała zewnętrzne treści, albo to narzędzie ma ustawienie „Po zapytaniu”. Po kliknięciu „Wykonaj” dokładnie to wywołanie zostanie uruchomione jeden raz w twoim imieniu.",
     "action": "Wykonaj dokładnie to wywołanie z dokładnie tymi wartościami jeden raz.",
     "toolLabel": "Narzędzie",
     "externalTool": "{tool} na serwerze MCP „{server}”",
     "valuesLabel": "Wartości",
     "noValues": "Wywołanie nie ma żadnych wartości.",
     "unnamedValue": "Wartość",
-    "warning": "Te wartości powstały po przeczytaniu przez sztuczną inteligencję zewnętrznych treści. Zewnętrzny tekst może zawierać ukryte polecenia. Uruchom to wywołanie tylko wtedy, gdy każda wartość w pełni ci odpowiada.",
+    "warning": "Uruchom to wywołanie tylko wtedy, gdy każda wartość w pełni ci odpowiada. Jeśli SI przeczytała wcześniej zewnętrzne treści, ukryte polecenia mogły wpłynąć na wartości. Jeśli wywołanie trafia na zewnętrzny serwer, te wartości opuszczają eXocortex.",
     "showWhole": "Pokaż całą wartość ({count} znaków)",
     "expiresAt": "Zatwierdzenie możliwe do {at, date, medium}, {at, time, short}.",
     "expired": "Czas na to zatwierdzenie minął. Nic więcej nie zostanie wykonane."

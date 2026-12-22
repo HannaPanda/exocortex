@@ -36,6 +36,7 @@ function binding(overrides: Partial<ExternalToolBinding> = {}): ExternalToolBind
     description: 'Liefert Gewichtsmessungen.',
     inputSchema: { type: 'object', properties: { from: { type: 'string' } } },
     access: 'read',
+    confirmEachCall: false,
     fingerprint: 'fp-1',
     ...overrides,
   };
@@ -48,6 +49,7 @@ const WRITE = binding({
   toolName: 'log_meal',
   title: 'Mahlzeit eintragen',
   access: 'write',
+  confirmEachCall: false,
   fingerprint: 'fp-2',
 });
 /** Same tool name on a second server: the namespace keeps them apart. */
@@ -406,8 +408,78 @@ describe('which stored tools are offerable', () => {
         approvedFingerprint: 'fp-9',
       }),
     ).toBe(false);
+    // Set to ask while the run went on: a call nobody has seen stops, and one
+    // a person has seen goes out whether the question is still set or not.
+    expect(stillApproved(offered, server, { ...row, access: 'ASK' })).toBe(false);
+    const reading = offerableTool(server, { ...row, access: 'READ' })!;
+    expect(stillApproved(reading, server, { ...row, access: 'WRITE' })).toBe(true);
+    expect(stillApproved(reading, server, { ...row, access: 'ASK' })).toBe(false);
+    const asked = offerableTool(server, { ...row, access: 'ASK' })!;
+    expect(asked).toMatchObject({ access: 'write', confirmEachCall: true });
+    expect(stillApproved(asked, server, { ...row, access: 'ASK' })).toBe(true);
+    expect(stillApproved(asked, server, { ...row, access: 'WRITE' })).toBe(true);
+    expect(stillApproved(asked, server, row)).toBe(false);
     // Widened to write: a read call is still what was approved.
     const read = offerableTool(server, row)!;
     expect(stillApproved(read, server, { ...row, access: 'WRITE' })).toBe(true);
+  });
+});
+
+describe('a tool that asks before every call (issue #210)', () => {
+  const ASK = binding({
+    ...WRITE,
+    functionName: 'mcp_health__publish',
+    toolId: 'tool-9',
+    toolName: 'publish',
+    confirmEachCall: true,
+  });
+  const askingRunner = (overrides: Partial<CreateToolRunnerInput> = {}) => {
+    const { source, calls } = fakeSource();
+    const frozen: number[] = [];
+    const runner = runnerWith({
+      externalTools: { ...source, tools: [READ, ASK] },
+      chatRun: true,
+      callApprovals: {
+        presentable: () => true,
+        freeze: (number) => frozen.push(number),
+        present: () => Promise.resolve({ text: '', isError: false, refused: false }),
+      },
+      ...overrides,
+    });
+    return { runner, calls, frozen };
+  };
+
+  it('sends nothing, freezes the call and names the way to the person', async () => {
+    const { runner, calls, frozen } = askingRunner();
+    const result = await runner.run(call(ASK.functionName, { title: 'x' }));
+    expect(result).toMatchObject({ refused: true, failureCode: 'call_needs_approval' });
+    expect(result.text).toContain('exo_chat_call_approval und call: 1');
+    expect(frozen).toEqual([1]);
+    expect(calls).toEqual([]);
+  });
+
+  it('asks even where the policy lets every other write through', async () => {
+    const { runner, calls } = askingRunner({ mutationPolicy: 'allow' });
+    expect(await runner.run(call(ASK.functionName))).toMatchObject({ refused: true });
+    expect(calls).toEqual([]);
+  });
+
+  it('sends nothing where nobody can be asked', async () => {
+    const { runner, calls } = askingRunner({ callApprovals: null });
+    expect(await runner.run(call(ASK.functionName))).toMatchObject({
+      refused: true,
+      failureCode: 'call_needs_person',
+    });
+    expect(calls).toEqual([]);
+  });
+
+  it('is not offered to a run that may not write', () => {
+    expect(names(askingRunner({ writeMode: 'propose' }).runner)).not.toContain(ASK.functionName);
+  });
+
+  it('sends the call a person approved', async () => {
+    const { runner, calls } = askingRunner({ callApproved: true });
+    await runner.run(call(ASK.functionName, { title: 'x' }));
+    expect(calls).toEqual([{ functionName: ASK.functionName, args: { title: 'x' } }]);
   });
 });

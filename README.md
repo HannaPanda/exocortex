@@ -558,6 +558,9 @@ architecture decision behind it, so the details are one search away.
 - Python the built-in AI writes to calculate or evaluate data, run in a
   container without a network or any file of the deployment (ADR-144), off
   until an admin switches it on
+- GitHub for the built-in AI through GitHub's own MCP server: code, commits,
+  pull requests and issues of the repositories a token covers, with a writing
+  tool that can ask before every call (ADR-145)
 - agent workflows as versioned graphs (triggers, agent steps, conditions,
   parallel branches, joins, approvals, ends) through the API and the
   `exo_workflow_*` tools: drafts are validated element by element, published

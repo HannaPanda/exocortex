@@ -363,8 +363,7 @@ export function createCallApprovals(input: {
       if (call === undefined) {
         return refusedToPresent(
           `Aufruf ${String(callNumber)} kann nicht vorgelegt werden: nur ein Aufruf dieses Laufs, ` +
-            'den die Sperre nach Fremdinhalt abgelehnt hat und dessen Ablehnung diesen Ausweg ' +
-            'nennt, lässt sich vorlegen.',
+            'der abgelehnt wurde und dessen Ablehnung diesen Ausweg nennt, lässt sich vorlegen.',
           'call_not_presentable',
         );
       }

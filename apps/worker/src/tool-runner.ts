@@ -190,6 +190,8 @@ export interface ToolCallOutcome {
   source?: ToolSourceFacts;
   resultTruncated?: boolean;
   repeated?: boolean;
+  /** Held back only for a person's word (issue #210): frozen like a refused call. */
+  awaitsApproval?: boolean;
   /** Why it was refused or failed, as a closed code (issue #196); the timeline keeps it. */
   failureCode?: string;
   /**
@@ -355,6 +357,8 @@ export interface CreateToolRunnerInput {
    * that may lay none before anybody: a work item's, an eval replay's.
    */
   callApprovals?: CallApprovals | null;
+  /** This runner exists for one call a person approved as frozen (ADR-141). */
+  callApproved?: boolean;
   /**
    * Where this run's Python is executed (issue #209, ADR-144); null or absent
    * while `ai.codeExecutionEnabled` is off, and then the tool does not exist
@@ -395,6 +399,7 @@ export type ToolRunnerFactoryInput = Pick<
   | 'reviewer'
   | 'chatRun'
   | 'callApprovals'
+  | 'callApproved'
   | 'codeExecution'
 >;
 
@@ -572,6 +577,7 @@ function executeExternalCall(context: {
     chatRun: input.chatRun ?? false,
     callNumber: call.number,
     callPresentable: input.callApprovals?.presentable,
+    callApproved: input.callApproved ?? false,
     noteUntrustedContent: context.noteUntrustedContent,
     timeoutMs: input.toolCallTimeoutMs,
     truncate,
@@ -885,8 +891,11 @@ export function createToolRunner(input: CreateToolRunnerInput): ToolRunner {
         `ai.tool ${name}`,
         async (span) => {
           const outcome = await executeToolCall(name, argumentsJson, correlationId, callNumber);
-          // Frozen as it was refused, for an approval (issue #427).
-          if (outcome.refusal?.args.ways.includes('approve_call') === true) {
+          // Frozen as it was refused, for an approval (issues #427, #210).
+          if (
+            outcome.awaitsApproval === true ||
+            outcome.refusal?.args.ways.includes('approve_call') === true
+          ) {
             input.callApprovals?.freeze(callNumber, name, argumentsJson);
           }
           const result = bookCall(

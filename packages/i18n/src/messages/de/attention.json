@@ -179,15 +179,15 @@
     "intro": "Was dieser Lauf gefragt hat und noch offen ist. Eine Antwort hier ist dieselbe wie unter „Wartet auf dich“."
   },
   "call": {
-    "title": "Gesperrten Aufruf freigeben: {tool}",
-    "reason": "Die KI wollte das tun, nachdem sie fremde Inhalte gelesen hatte. Deshalb wurde der Aufruf gesperrt. Nach „Ausführen“ läuft genau dieser Aufruf einmal, in deinem Namen.",
+    "title": "Aufruf freigeben: {tool}",
+    "reason": "Die KI darf das nicht von selbst ausführen: Entweder hat sie vorher fremde Inhalte gelesen, oder dieses Werkzeug ist auf „Nach Rückfrage“ gestellt. Nach „Ausführen“ läuft genau dieser Aufruf einmal, in deinem Namen.",
     "action": "Genau diesen Aufruf mit genau diesen Werten einmal ausführen.",
     "toolLabel": "Werkzeug",
     "externalTool": "{tool} auf dem MCP-Server „{server}“",
     "valuesLabel": "Werte",
     "noValues": "Der Aufruf hat keine Werte.",
     "unnamedValue": "Wert",
-    "warning": "Diese Werte sind entstanden, nachdem die KI fremde Inhalte gelesen hat. Fremder Text kann versteckte Anweisungen enthalten. Führe den Aufruf nur aus, wenn du jeden Wert genau so willst.",
+    "warning": "Führe den Aufruf nur aus, wenn du jeden Wert genau so willst. Hat die KI vorher fremde Inhalte gelesen, können versteckte Anweisungen darin die Werte beeinflusst haben. Geht der Aufruf an einen fremden Server, verlassen diese Werte eXocortex.",
     "showWhole": "Ganzen Wert zeigen ({count} Zeichen)",
     "expiresAt": "Freigabe möglich bis {at, date, medium}, {at, time, short}.",
     "expired": "Die Zeit für diese Freigabe ist abgelaufen. Ausgeführt wird nichts mehr."

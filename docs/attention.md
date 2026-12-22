@@ -190,12 +190,12 @@ dich"), one list across every workspace.
   same way, an option or words. The app token by itself reaches no answer.
 - **An approval of a refused call** (issue #427, ADR-141). When the
   foreign-text lock refuses a write in a person's own chat that no proposal
-  carries, the worker's loop freezes the call (tool, canonical arguments)
+  carries, or an external tool is set to ask every time (ADR-145), the worker's loop freezes the call (tool, canonical arguments)
   and `exo_chat_call_approval` raises an approval with the subject `call`:
   the SHA-256 over tool and arguments, the call's number, `expiresAt` a day
   on, and an external tool's server and fingerprint. The item answers
-  `call` with every value as text; the card warns that the values arose
-  after foreign text. Options `execute` and `skip`, no words, so Telegram
+  `call` with every value as text; the card warns that foreign text may have
+  shaped the values. Options `execute` and `skip`, no words, so Telegram
   buttons apply (`channelApprovalButtonOptions` takes subject kind `call`),
   but only under a notice that carries every value whole
   (`channels/call-notice.ts`); values that do not fit take no buttons. The

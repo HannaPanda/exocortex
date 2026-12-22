@@ -1151,7 +1151,7 @@
     "trustedHint": "Ingeschakeld blokkeert lezen van deze server schrijven in dezelfde run niet meer, ook niet terug naar deze server. De antwoorden blijven gemarkeerd als gegevens, niet als instructie. Alleen voor servers waarvan je de inhoud zelf invoert. Als je het adres wijzigt, gaat de schakelaar uit.",
     "tools": "Tools",
     "toolCount": "{approved} van {total} goedgekeurd",
-    "toolsHint": "Lees wat een tool volgens de server doet en beslis zelf: lezen betekent dat het alleen gegevens ophaalt. Schrijven betekent dat het iets wijzigt, en geldt dan voor de AI net als elke andere wijziging.",
+    "toolsHint": "Lees wat een tool volgens de server doet en beslis zelf: lezen betekent dat het alleen gegevens ophaalt. Schrijven betekent dat het iets wijzigt, en geldt dan voor de AI net als elke andere wijziging. „Eerst vragen” is schrijven met jouw akkoord: je ziet elke aanroep met alle waarden en beslist per keer. Kies dit voor alles wat anderen kunnen zien, bijvoorbeeld openbare issues.",
     "suggest": {
       "summary": "Suggestie op basis van toolnamen: {read} lezen, {write} schrijven. {differ, plural, =0 {Alles is al zo ingesteld.} one {# tool is anders ingesteld.} other {# tools zijn anders ingesteld.}}",
       "review": "Suggesties bekijken",
@@ -1229,6 +1229,7 @@
       "access": {
         "blocked": "Geblokkeerd",
         "read": "Lezen",
+        "ask": "Eerst vragen",
         "write": "Schrijven"
       },
       "noDescription": "De server geeft geen beschrijving voor deze tool.",
@@ -1255,6 +1256,12 @@
       "changed": "Gewijzigd",
       "changedHint": "De server heeft de beschrijving of parameters gewijzigd sinds je deze hebt goedgekeurd. Daarom is hij weer geblokkeerd. Bekijk hem opnieuw.",
       "suggested": "Suggestie: {access}"
+    },
+    "github": {
+      "choose": "GitHub voorbereiden",
+      "token": "Maak bij GitHub een <link>eigen token voor alleen geselecteerde repositories</link> („Fine-grained personal access token”) en vul het hieronder in. Privérepositories die je daar niet selecteert, kan de AI niet bereiken.",
+      "rights": "Voor lezen volstaan de rechten „Contents”, „Issues” en „Pull requests” met „Read-only”. Moet de AI issues aanmaken of wijzigen, geef „Issues” dan het recht „Read and write”.",
+      "after": "Na de verbindingscontrole geef je de tools vrij. Voor issues en opmerkingen is „Eerst vragen” de veilige keuze."
     }
   },
   "providerRouting": {

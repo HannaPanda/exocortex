@@ -466,9 +466,17 @@ Every token is refused for a change. A server needs an `https` address that
 resolves to a public address, which today includes reaching an app on this
 host through its public name. Its secret is stored like a workspace's provider
 key and needs `CREDENTIAL_ENCRYPTION_KEY`. Every tool the server lists starts
-blocked; a person approves it as reading or writing, and a server that changes
+blocked; a person approves it as reading, as writing, or as writing after a
+question about each call (issue #210), and a server that changes
 a tool's description or schema afterwards gets it blocked again
 ([ADR-086](adr/ADR-086-an-external-tool-is-blocked-until-a-person-approves-what-they-saw.md)).
+
+GitHub is prepared in the form ("GitHub vorbereiten"): it fills in GitHub's own
+MCP server, and the person makes a fine-grained token for selected repositories
+at GitHub (Contents, Issues and Pull requests read-only; Issues read and write if
+the assistant is to write issues). After the check, approve what should be read,
+and set `issue_write` and `add_issue_comment` to "Nach Rückfrage"
+([ADR-145](adr/ADR-145-github-is-its-own-mcp-server-and-a-write-can-ask-every-time.md)).
 
 A run sees an approved tool as `mcp_<key>__<tool>`. Its answers count as
 foreign content, so `ai.untrustedContentPolicy` decides what the run may still

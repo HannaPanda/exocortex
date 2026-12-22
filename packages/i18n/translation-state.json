@@ -5981,16 +5981,14 @@
       "output": "dfc2d8e9c09b7a3d"
     },
     "attention.call.reason": {
-      "source": "642b3bdacf37a4ff",
-      "output": "61e2cb62c327ca60"
+      "source": "df308eee3ed4d450"
     },
     "attention.call.showWhole": {
       "source": "a70b4afdd48c80c7",
       "output": "41295715b09a690d"
     },
     "attention.call.title": {
-      "source": "201b528df90ce04b",
-      "output": "aa66f0272bceb0cc"
+      "source": "d102ee04fb35eecd"
     },
     "attention.call.toolLabel": {
       "source": "bf1349a8663e5a85",
@@ -6005,8 +6003,7 @@
       "output": "53b09e104f608daa"
     },
     "attention.call.warning": {
-      "source": "562551963f79bc9c",
-      "output": "74a8a8ed17b5be4d"
+      "source": "338d756734f79c48"
     },
     "attention.changeset.applied": {
       "source": "1b8fa340d81315dd",
@@ -19736,6 +19733,9 @@
       "source": "5aa3df098acca509",
       "output": "c256b3e793326c84"
     },
+    "features.externe-mcp-server.details.p5": {
+      "source": "8388e4227eebbb1d"
+    },
     "features.externe-mcp-server.summary": {
       "source": "35d10a4015a93888",
       "output": "8c69237512864417"
@@ -27889,6 +27889,18 @@
       "source": "e2d22869cee13fcb",
       "output": "9f0aba5c3bbc3ea7"
     },
+    "settings.externalMcp.github.after": {
+      "source": "e2e31197296caabc"
+    },
+    "settings.externalMcp.github.choose": {
+      "source": "c934f1271e61d670"
+    },
+    "settings.externalMcp.github.rights": {
+      "source": "134a95f80bf19e3e"
+    },
+    "settings.externalMcp.github.token": {
+      "source": "057f49fc0bc7c4a8"
+    },
     "settings.externalMcp.instructions": {
       "source": "4247ac51c6982c5b",
       "output": "8d1ecf86f2d28e9b"
@@ -27964,6 +27976,9 @@
     "settings.externalMcp.suggest.toWrite": {
       "source": "eba88d672028f2e6",
       "output": "5773977fdb2d76e0"
+    },
+    "settings.externalMcp.tool.access.ask": {
+      "source": "adbb3714a570793c"
     },
     "settings.externalMcp.tool.access.blocked": {
       "source": "45f96e916050cd8a",
@@ -28066,8 +28081,7 @@
       "output": "ea93d6a262ecb87a"
     },
     "settings.externalMcp.toolsHint": {
-      "source": "a572899cba8d2284",
-      "output": "4cd33bd4c9b8b28a"
+      "source": "7df2d6b6a950cd4f"
     },
     "settings.externalMcp.truncated": {
       "source": "68e897293635f711",
@@ -42332,16 +42346,14 @@
       "output": "8b1031b66871de65"
     },
     "attention.call.reason": {
-      "source": "642b3bdacf37a4ff",
-      "output": "3e4a05dbb32eeb4c"
+      "source": "df308eee3ed4d450"
     },
     "attention.call.showWhole": {
       "source": "a70b4afdd48c80c7",
       "output": "93f7ea299d1ff359"
     },
     "attention.call.title": {
-      "source": "201b528df90ce04b",
-      "output": "e19d0a32591bbbe7"
+      "source": "d102ee04fb35eecd"
     },
     "attention.call.toolLabel": {
       "source": "bf1349a8663e5a85",
@@ -42356,8 +42368,7 @@
       "output": "a43866f244e960fa"
     },
     "attention.call.warning": {
-      "source": "562551963f79bc9c",
-      "output": "a71b2e26229a7f98"
+      "source": "338d756734f79c48"
     },
     "attention.changeset.applied": {
       "source": "1b8fa340d81315dd",
@@ -56087,6 +56098,9 @@
       "source": "5aa3df098acca509",
       "output": "31f86228bbaf99ba"
     },
+    "features.externe-mcp-server.details.p5": {
+      "source": "8388e4227eebbb1d"
+    },
     "features.externe-mcp-server.summary": {
       "source": "35d10a4015a93888",
       "output": "c809766e15c0a74e"
@@ -64236,6 +64250,18 @@
       "source": "e2d22869cee13fcb",
       "output": "bbe7a229ed40290e"
     },
+    "settings.externalMcp.github.after": {
+      "source": "e2e31197296caabc"
+    },
+    "settings.externalMcp.github.choose": {
+      "source": "c934f1271e61d670"
+    },
+    "settings.externalMcp.github.rights": {
+      "source": "134a95f80bf19e3e"
+    },
+    "settings.externalMcp.github.token": {
+      "source": "057f49fc0bc7c4a8"
+    },
     "settings.externalMcp.instructions": {
       "source": "4247ac51c6982c5b",
       "output": "e8f630395aa7c15a"
@@ -64311,6 +64337,9 @@
     "settings.externalMcp.suggest.toWrite": {
       "source": "eba88d672028f2e6",
       "output": "b2e69543276d2125"
+    },
+    "settings.externalMcp.tool.access.ask": {
+      "source": "adbb3714a570793c"
     },
     "settings.externalMcp.tool.access.blocked": {
       "source": "45f96e916050cd8a",
@@ -64413,8 +64442,7 @@
       "output": "a558a4d8c3e61bcd"
     },
     "settings.externalMcp.toolsHint": {
-      "source": "a572899cba8d2284",
-      "output": "73ac30311a3aa50e"
+      "source": "7df2d6b6a950cd4f"
     },
     "settings.externalMcp.truncated": {
       "source": "68e897293635f711",
@@ -78678,16 +78706,14 @@
       "output": "c0d4fa39bfab6811"
     },
     "attention.call.reason": {
-      "source": "642b3bdacf37a4ff",
-      "output": "6d7281e9b9e30412"
+      "source": "df308eee3ed4d450"
     },
     "attention.call.showWhole": {
       "source": "a70b4afdd48c80c7",
       "output": "f7683451dde7a697"
     },
     "attention.call.title": {
-      "source": "201b528df90ce04b",
-      "output": "3356c85906cd76e1"
+      "source": "d102ee04fb35eecd"
     },
     "attention.call.toolLabel": {
       "source": "bf1349a8663e5a85",
@@ -78702,8 +78728,7 @@
       "output": "b47959b5e4b125eb"
     },
     "attention.call.warning": {
-      "source": "562551963f79bc9c",
-      "output": "d5c791ed313b6bb1"
+      "source": "338d756734f79c48"
     },
     "attention.changeset.applied": {
       "source": "1b8fa340d81315dd",
@@ -92413,6 +92438,9 @@
       "source": "5aa3df098acca509",
       "output": "369dad89ecdd6682"
     },
+    "features.externe-mcp-server.details.p5": {
+      "source": "8388e4227eebbb1d"
+    },
     "features.externe-mcp-server.summary": {
       "source": "35d10a4015a93888",
       "output": "c4599cadd73280c9"
@@ -100562,6 +100590,18 @@
       "source": "e2d22869cee13fcb",
       "output": "61468b64e502963b"
     },
+    "settings.externalMcp.github.after": {
+      "source": "e2e31197296caabc"
+    },
+    "settings.externalMcp.github.choose": {
+      "source": "c934f1271e61d670"
+    },
+    "settings.externalMcp.github.rights": {
+      "source": "134a95f80bf19e3e"
+    },
+    "settings.externalMcp.github.token": {
+      "source": "057f49fc0bc7c4a8"
+    },
     "settings.externalMcp.instructions": {
       "source": "4247ac51c6982c5b",
       "output": "4dabbad632f3a842"
@@ -100637,6 +100677,9 @@
     "settings.externalMcp.suggest.toWrite": {
       "source": "eba88d672028f2e6",
       "output": "c6f8a72b31e01319"
+    },
+    "settings.externalMcp.tool.access.ask": {
+      "source": "adbb3714a570793c"
     },
     "settings.externalMcp.tool.access.blocked": {
       "source": "45f96e916050cd8a",
@@ -100739,8 +100782,7 @@
       "output": "8c54187d131cad9a"
     },
     "settings.externalMcp.toolsHint": {
-      "source": "a572899cba8d2284",
-      "output": "08c709987d58723f"
+      "source": "7df2d6b6a950cd4f"
     },
     "settings.externalMcp.truncated": {
       "source": "68e897293635f711",
@@ -115000,16 +115042,14 @@
       "output": "6240defd6a53ed9a"
     },
     "attention.call.reason": {
-      "source": "642b3bdacf37a4ff",
-      "output": "092fe87c3dafbc25"
+      "source": "df308eee3ed4d450"
     },
     "attention.call.showWhole": {
       "source": "a70b4afdd48c80c7",
       "output": "2b92db1c53537729"
     },
     "attention.call.title": {
-      "source": "201b528df90ce04b",
-      "output": "2acf255482ff09bd"
+      "source": "d102ee04fb35eecd"
     },
     "attention.call.toolLabel": {
       "source": "bf1349a8663e5a85",
@@ -115024,8 +115064,7 @@
       "output": "9a270e4dfac80983"
     },
     "attention.call.warning": {
-      "source": "562551963f79bc9c",
-      "output": "29ab05e204ce54e2"
+      "source": "338d756734f79c48"
     },
     "attention.changeset.applied": {
       "source": "1b8fa340d81315dd",
@@ -128734,6 +128773,9 @@
       "source": "5aa3df098acca509",
       "output": "ce16cb3a6b8cc14c"
     },
+    "features.externe-mcp-server.details.p5": {
+      "source": "8388e4227eebbb1d"
+    },
     "features.externe-mcp-server.summary": {
       "source": "35d10a4015a93888",
       "output": "225944bccef9ead2"
@@ -136882,6 +136924,18 @@
       "source": "e2d22869cee13fcb",
       "output": "96633486db705057"
     },
+    "settings.externalMcp.github.after": {
+      "source": "e2e31197296caabc"
+    },
+    "settings.externalMcp.github.choose": {
+      "source": "c934f1271e61d670"
+    },
+    "settings.externalMcp.github.rights": {
+      "source": "134a95f80bf19e3e"
+    },
+    "settings.externalMcp.github.token": {
+      "source": "057f49fc0bc7c4a8"
+    },
     "settings.externalMcp.instructions": {
       "source": "4247ac51c6982c5b",
       "output": "152f0135b0d5baa7"
@@ -136957,6 +137011,9 @@
     "settings.externalMcp.suggest.toWrite": {
       "source": "eba88d672028f2e6",
       "output": "12ead6e8860bd86d"
+    },
+    "settings.externalMcp.tool.access.ask": {
+      "source": "adbb3714a570793c"
     },
     "settings.externalMcp.tool.access.blocked": {
       "source": "45f96e916050cd8a",
@@ -137059,8 +137116,7 @@
       "output": "bb1ca9a0ad66edf4"
     },
     "settings.externalMcp.toolsHint": {
-      "source": "a572899cba8d2284",
-      "output": "7692428be447e53a"
+      "source": "7df2d6b6a950cd4f"
     },
     "settings.externalMcp.truncated": {
       "source": "68e897293635f711",
@@ -151320,16 +151376,14 @@
       "output": "028acd7b68730c2a"
     },
     "attention.call.reason": {
-      "source": "642b3bdacf37a4ff",
-      "output": "2be4f9a7c5c01c8f"
+      "source": "df308eee3ed4d450"
     },
     "attention.call.showWhole": {
       "source": "a70b4afdd48c80c7",
       "output": "ad82320c3b484313"
     },
     "attention.call.title": {
-      "source": "201b528df90ce04b",
-      "output": "ff63050e5de3aa3f"
+      "source": "d102ee04fb35eecd"
     },
     "attention.call.toolLabel": {
       "source": "bf1349a8663e5a85",
@@ -151344,8 +151398,7 @@
       "output": "b9b27e2c9fabd27e"
     },
     "attention.call.warning": {
-      "source": "562551963f79bc9c",
-      "output": "e0199fdb30011bbc"
+      "source": "338d756734f79c48"
     },
     "attention.changeset.applied": {
       "source": "1b8fa340d81315dd",
@@ -165054,6 +165107,9 @@
       "source": "5aa3df098acca509",
       "output": "243e5cc47bf13c91"
     },
+    "features.externe-mcp-server.details.p5": {
+      "source": "8388e4227eebbb1d"
+    },
     "features.externe-mcp-server.summary": {
       "source": "35d10a4015a93888",
       "output": "2eb171a64e84e09b"
@@ -173202,6 +173258,18 @@
       "source": "e2d22869cee13fcb",
       "output": "cc46e54171974ccd"
     },
+    "settings.externalMcp.github.after": {
+      "source": "e2e31197296caabc"
+    },
+    "settings.externalMcp.github.choose": {
+      "source": "c934f1271e61d670"
+    },
+    "settings.externalMcp.github.rights": {
+      "source": "134a95f80bf19e3e"
+    },
+    "settings.externalMcp.github.token": {
+      "source": "057f49fc0bc7c4a8"
+    },
     "settings.externalMcp.instructions": {
       "source": "4247ac51c6982c5b",
       "output": "9dc1cc8959383147"
@@ -173277,6 +173345,9 @@
     "settings.externalMcp.suggest.toWrite": {
       "source": "eba88d672028f2e6",
       "output": "ef5c8a7c82c71dc6"
+    },
+    "settings.externalMcp.tool.access.ask": {
+      "source": "adbb3714a570793c"
     },
     "settings.externalMcp.tool.access.blocked": {
       "source": "45f96e916050cd8a",
@@ -173379,8 +173450,7 @@
       "output": "ea93d6a262ecb87a"
     },
     "settings.externalMcp.toolsHint": {
-      "source": "a572899cba8d2284",
-      "output": "76056db054255024"
+      "source": "7df2d6b6a950cd4f"
     },
     "settings.externalMcp.truncated": {
       "source": "68e897293635f711",
@@ -187640,16 +187710,14 @@
       "output": "08a72b0ce4be4220"
     },
     "attention.call.reason": {
-      "source": "642b3bdacf37a4ff",
-      "output": "2f6a418ef60c12e2"
+      "source": "df308eee3ed4d450"
     },
     "attention.call.showWhole": {
       "source": "a70b4afdd48c80c7",
       "output": "e9051aa85141357d"
     },
     "attention.call.title": {
-      "source": "201b528df90ce04b",
-      "output": "4c1311b774ab9e8d"
+      "source": "d102ee04fb35eecd"
     },
     "attention.call.toolLabel": {
       "source": "bf1349a8663e5a85",
@@ -187664,8 +187732,7 @@
       "output": "c7e7a02dd6cb19f3"
     },
     "attention.call.warning": {
-      "source": "562551963f79bc9c",
-      "output": "80c8bb6e86dcc4fe"
+      "source": "338d756734f79c48"
     },
     "attention.changeset.applied": {
       "source": "1b8fa340d81315dd",
@@ -201374,6 +201441,9 @@
       "source": "5aa3df098acca509",
       "output": "85411573b75b11da"
     },
+    "features.externe-mcp-server.details.p5": {
+      "source": "8388e4227eebbb1d"
+    },
     "features.externe-mcp-server.summary": {
       "source": "35d10a4015a93888",
       "output": "9cd4634df31cd18b"
@@ -209522,6 +209592,18 @@
       "source": "e2d22869cee13fcb",
       "output": "c0060e4eaaef2490"
     },
+    "settings.externalMcp.github.after": {
+      "source": "e2e31197296caabc"
+    },
+    "settings.externalMcp.github.choose": {
+      "source": "c934f1271e61d670"
+    },
+    "settings.externalMcp.github.rights": {
+      "source": "134a95f80bf19e3e"
+    },
+    "settings.externalMcp.github.token": {
+      "source": "057f49fc0bc7c4a8"
+    },
     "settings.externalMcp.instructions": {
       "source": "4247ac51c6982c5b",
       "output": "f6463d50d239ea6d"
@@ -209597,6 +209679,9 @@
     "settings.externalMcp.suggest.toWrite": {
       "source": "eba88d672028f2e6",
       "output": "c080aeaeb848bc6d"
+    },
+    "settings.externalMcp.tool.access.ask": {
+      "source": "adbb3714a570793c"
     },
     "settings.externalMcp.tool.access.blocked": {
       "source": "45f96e916050cd8a",
@@ -209699,8 +209784,7 @@
       "output": "d5a88eb012d57905"
     },
     "settings.externalMcp.toolsHint": {
-      "source": "a572899cba8d2284",
-      "output": "15084e8cbc88cdcc"
+      "source": "7df2d6b6a950cd4f"
     },
     "settings.externalMcp.truncated": {
       "source": "68e897293635f711",
@@ -223947,16 +224031,14 @@
       "output": "66ca71c0ef5f493c"
     },
     "attention.call.reason": {
-      "source": "642b3bdacf37a4ff",
-      "output": "83bf035a6ea42e41"
+      "source": "df308eee3ed4d450"
     },
     "attention.call.showWhole": {
       "source": "a70b4afdd48c80c7",
       "output": "34c6286fc6426a29"
     },
     "attention.call.title": {
-      "source": "201b528df90ce04b",
-      "output": "8bc55e9dfea15f29"
+      "source": "d102ee04fb35eecd"
     },
     "attention.call.toolLabel": {
       "source": "bf1349a8663e5a85",
@@ -223971,8 +224053,7 @@
       "output": "a43866f244e960fa"
     },
     "attention.call.warning": {
-      "source": "562551963f79bc9c",
-      "output": "74fa983b2eb19cd2"
+      "source": "338d756734f79c48"
     },
     "attention.changeset.applied": {
       "source": "1b8fa340d81315dd",
@@ -237673,6 +237754,9 @@
       "source": "5aa3df098acca509",
       "output": "24bf7757c7517690"
     },
+    "features.externe-mcp-server.details.p5": {
+      "source": "8388e4227eebbb1d"
+    },
     "features.externe-mcp-server.summary": {
       "source": "35d10a4015a93888",
       "output": "06381ea75e1937fe"
@@ -245792,6 +245876,18 @@
       "source": "e2d22869cee13fcb",
       "output": "5ac8144c1cb7c031"
     },
+    "settings.externalMcp.github.after": {
+      "source": "e2e31197296caabc"
+    },
+    "settings.externalMcp.github.choose": {
+      "source": "c934f1271e61d670"
+    },
+    "settings.externalMcp.github.rights": {
+      "source": "134a95f80bf19e3e"
+    },
+    "settings.externalMcp.github.token": {
+      "source": "057f49fc0bc7c4a8"
+    },
     "settings.externalMcp.instructions": {
       "source": "4247ac51c6982c5b",
       "output": "f49e60b6ffa7b9b7"
@@ -245867,6 +245963,9 @@
     "settings.externalMcp.suggest.toWrite": {
       "source": "eba88d672028f2e6",
       "output": "c25e21c56ad4b278"
+    },
+    "settings.externalMcp.tool.access.ask": {
+      "source": "adbb3714a570793c"
     },
     "settings.externalMcp.tool.access.blocked": {
       "source": "45f96e916050cd8a",
@@ -245969,8 +246068,7 @@
       "output": "b96a67bfde3ea52a"
     },
     "settings.externalMcp.toolsHint": {
-      "source": "a572899cba8d2284",
-      "output": "ff086dabf8699bbc"
+      "source": "7df2d6b6a950cd4f"
     },
     "settings.externalMcp.truncated": {
       "source": "68e897293635f711",

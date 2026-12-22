@@ -143,6 +143,7 @@ function healthBinding(
     description: filler(descriptionChars),
     inputSchema: schemaOfLength(schemaChars),
     access: 'write',
+    confirmEachCall: false,
     fingerprint: `fixture-${number}`,
   };
 }

@@ -1151,7 +1151,7 @@
     "trustedHint": "Quando ativado, ler deste servidor não bloqueia mais a escrita na mesma execução, nem mesmo de volta para este servidor. As respostas continuam marcadas como dados, não como instrução. Apenas para servidores cujo conteúdo você mesmo insere. Se você alterar o endereço, a opção será desativada.",
     "tools": "Ferramentas",
     "toolCount": "{approved} de {total} aprovadas",
-    "toolsHint": "Veja o que a ferramenta faz segundo o servidor e decida: leitura significa que ela apenas obtém dados. Escrita significa que ela altera algo, valendo para a IA como qualquer outra alteração.",
+    "toolsHint": "Veja o que a ferramenta faz segundo o servidor e decida: leitura significa que ela apenas obtém dados. Escrita significa que ela altera algo, valendo para a IA como qualquer outra alteração. “Perguntar antes” é escrita com o seu aval: você vê cada chamada com todos os valores e decide uma a uma. Use para tudo o que outras pessoas podem ver, por exemplo issues públicas.",
     "suggest": {
       "summary": "Sugestão com base no nome das ferramentas: {read} leitura, {write} escrita. {differ, plural, =0 {Tudo já está configurado assim.} one {# ferramenta está configurada de forma diferente.} many {# ferramentas estão configuradas de forma diferente.} other {# ferramentas estão configuradas de forma diferente.}}",
       "review": "Revisar sugestões",
@@ -1229,6 +1229,7 @@
       "access": {
         "blocked": "Bloqueado",
         "read": "Leitura",
+        "ask": "Perguntar antes",
         "write": "Gravação"
       },
       "noDescription": "O servidor não fornece uma descrição para esta ferramenta.",
@@ -1255,6 +1256,12 @@
       "changed": "Alterado",
       "changedHint": "O servidor alterou a descrição ou os parâmetros desde que você fez a aprovação. Por isso, ela foi bloqueada novamente. Revise-a.",
       "suggested": "Sugestão: {access}"
+    },
+    "github": {
+      "choose": "Preparar GitHub",
+      "token": "Crie no GitHub um <link>token próprio apenas para repositórios selecionados</link> (“Fine-grained personal access token”) e informe-o abaixo. A IA não consegue acessar repositórios privados que você não selecionar lá.",
+      "rights": "Para ler, bastam as permissões “Contents”, “Issues” e “Pull requests” com “Read-only”. Se a IA deve criar ou alterar issues, dê a “Issues” a permissão “Read and write”.",
+      "after": "Depois da verificação da conexão, você libera as ferramentas. Para issues e comentários, “Perguntar antes” é a escolha segura."
     }
   },
   "providerRouting": {

@@ -179,15 +179,15 @@
     "intro": "Wat deze run heeft gevraagd en nog openstaat. Een antwoord hier is hetzelfde als onder „Wacht op jou”."
   },
   "call": {
-    "title": "Geblokkeerde aanroep goedkeuren: {tool}",
-    "reason": "De AI wilde dit doen na het lezen van externe inhoud. Daarom is de aanroep geblokkeerd. Na „Uitvoeren” wordt precies deze aanroep eenmalig uitgevoerd, namens jou.",
+    "title": "Aanroep goedkeuren: {tool}",
+    "reason": "De AI mag dit niet uit zichzelf uitvoeren: ofwel heeft ze eerder externe inhoud gelezen, ofwel staat deze tool op „Eerst vragen”. Na „Uitvoeren” wordt precies deze aanroep eenmalig uitgevoerd, namens jou.",
     "action": "Precies deze aanroep met precies deze waarden eenmalig uitvoeren.",
     "toolLabel": "Tool",
     "externalTool": "{tool} op de MCP-server „{server}”",
     "valuesLabel": "Waarden",
     "noValues": "De aanroep heeft geen waarden.",
     "unnamedValue": "Waarde",
-    "warning": "Deze waarden zijn ontstaan nadat de AI externe inhoud heeft gelezen. Externe tekst kan verborgen instructies bevatten. Voer de aanroep alleen uit als je elke waarde precies zo wilt.",
+    "warning": "Voer de aanroep alleen uit als je elke waarde precies zo wilt. Heeft de AI eerder externe inhoud gelezen, dan kunnen verborgen instructies de waarden hebben beïnvloed. Gaat de aanroep naar een externe server, dan verlaten deze waarden eXocortex.",
     "showWhole": "Volledige waarde tonen ({count} tekens)",
     "expiresAt": "Goedkeuring mogelijk tot {at, date, medium}, {at, time, short}.",
     "expired": "De tijd voor deze goedkeuring is verstreken. Er wordt niets meer uitgevoerd."

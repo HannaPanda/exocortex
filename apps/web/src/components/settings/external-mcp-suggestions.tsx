@@ -3,7 +3,11 @@
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
 
-import { type ExternalMcpServer, type ExternalMcpTool } from '@exocortex/contracts';
+import {
+  type ExternalMcpServer,
+  type ExternalMcpTool,
+  followsSuggestedAccess,
+} from '@exocortex/contracts';
 import {
   Button,
   Dialog,
@@ -39,7 +43,7 @@ export function ExternalMcpSuggestions({
   const usable = server.tools.filter((tool) => tool.problem === null && tool.available);
   const changedLeftOut = usable.filter((tool) => tool.changedSinceApproval).length;
   const pending = usable.filter(
-    (tool) => !tool.changedSinceApproval && tool.access !== tool.suggestedAccess,
+    (tool) => !tool.changedSinceApproval && !followsSuggestedAccess(tool),
   );
   const toRead = pending.filter((tool) => tool.suggestedAccess === 'read');
   const toWrite = pending.filter((tool) => tool.suggestedAccess === 'write');

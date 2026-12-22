@@ -91,8 +91,8 @@ export const chatCallApprovalTool: AnyToolDefinition = defineTool({
   // as `CALL_APPROVAL_TOOL_NAME`, which the loop matches on (a test holds them).
   name: 'exo_chat_call_approval',
   description:
-    'Legt der Person einen Aufruf zur Freigabe vor, den die Sperre nach Fremdinhalt in diesem ' +
-    'Lauf abgelehnt hat, aber nur, wenn die Ablehnung diesen Ausweg nennt. call ist die Nummer ' +
+    'Legt der Person einen in diesem Lauf abgelehnten Aufruf zur Freigabe vor, aber nur, wenn ' +
+    'die Ablehnung diesen Ausweg nennt. call ist die Nummer ' +
     'aus der Ablehnung; Werkzeug und Werte sind festgehalten, wie du sie geschickt hast. Die ' +
     'Person sieht sie und entscheidet (im Chat die Person, die chattet; bei einem Auftrag die ' +
     'Person, die ihn gestellt hat); nach „Ausführen“ läuft genau dieser Aufruf einmal. Dein ' +

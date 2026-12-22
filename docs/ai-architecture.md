@@ -1076,7 +1076,10 @@ same `exo_*` tool catalogue the external MCP server serves
   `apps/worker/src/external-tool-call.ts` decides it (profile, write mode,
   `decideMutation` with the approved access class), calls the server through
   `callMcpTool` and fences every answer as `external-mcp`. An eval replay
-  gets none. A refused or failed call carries `failureCode` on its
+  gets none. A tool set to `ask` (issue #210, ADR-145) is held back at every
+  call: the loop freezes it like a refused one and its answer names
+  `exo_chat_call_approval`; without a person to ask it is `call_needs_person`.
+  A refused or failed call carries `failureCode` on its
   `tool_call` event, which every refusal of the loop now does.
 - **Caps.** `ai.maxToolIterations` (default 8) and `ai.budgetMicroUsdPerRun`
   (summed from every turn's reported usage) stop a runaway loop with

@@ -6,12 +6,13 @@ import {
   type ExternalMcpTool,
   type ExternalMcpToolAccess,
   type ExternalMcpToolHints,
+  followsSuggestedAccess,
 } from '@exocortex/contracts';
 import { Badge, Toggle, ToggleGroup } from '@exocortex/ui';
 
 import { useFormatter } from '@/lib/formatter';
 
-const ACCESS_ORDER: readonly ExternalMcpToolAccess[] = ['blocked', 'read', 'write'];
+const ACCESS_ORDER: readonly ExternalMcpToolAccess[] = ['blocked', 'read', 'ask', 'write'];
 
 /** The hints in the order a person weighs them, and only those the server stated. */
 function statedHints(hints: ExternalMcpToolHints): string[] {
@@ -104,7 +105,7 @@ export function ExternalMcpToolRow({
         ) : (
           <span>{t('noHints')}</span>
         )}
-        {approvable && !tool.changedSinceApproval && tool.access !== tool.suggestedAccess ? (
+        {approvable && !tool.changedSinceApproval && !followsSuggestedAccess(tool) ? (
           <span data-testid="mcp-tool-suggested">
             {t('suggested', { access: t(`access.${tool.suggestedAccess}`) })}
           </span>

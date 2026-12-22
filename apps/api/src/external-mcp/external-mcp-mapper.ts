@@ -49,11 +49,13 @@ const STATUS: Record<ExternalMcpServerRow['status'], ExternalMcpStatus> = {
 const ACCESS: Record<ExternalMcpToolRow['access'], ExternalMcpToolAccess> = {
   BLOCKED: 'blocked',
   READ: 'read',
+  ASK: 'ask',
   WRITE: 'write',
 };
 export const ACCESS_ROW: Record<ExternalMcpToolAccess, ExternalMcpToolRow['access']> = {
   blocked: 'BLOCKED',
   read: 'READ',
+  ask: 'ASK',
   write: 'WRITE',
 };
 

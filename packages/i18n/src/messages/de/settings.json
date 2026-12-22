@@ -1151,7 +1151,7 @@
     "trustedHint": "Eingeschaltet sperrt Lesen von diesem Server nicht mehr das Schreiben im selben Lauf, auch nicht zurück auf diesen Server. Die Antworten bleiben als Daten markiert, nicht als Anweisung. Nur für Server, deren Inhalte du selbst einträgst. Änderst du die Adresse, geht der Schalter aus.",
     "tools": "Werkzeuge",
     "toolCount": "{approved} von {total} freigegeben",
-    "toolsHint": "Lies, was ein Werkzeug laut Server tut, und entscheide selbst: Lesen heißt, es holt nur Daten. Schreiben heißt, es ändert etwas, und gilt dann für die KI wie jede andere Änderung.",
+    "toolsHint": "Lies, was ein Werkzeug laut Server tut, und entscheide selbst: Lesen heißt, es holt nur Daten. Schreiben heißt, es ändert etwas, und gilt dann für die KI wie jede andere Änderung. „Nach Rückfrage“ ist Schreiben mit Vorlage: Du siehst jeden Aufruf mit allen Werten und entscheidest einzeln. Nimm das für alles, was andere sehen, zum Beispiel öffentliche Issues.",
     "suggest": {
       "summary": "Vorschlag nach Werkzeugnamen: {read} lesen, {write} schreiben. {differ, plural, =0 {Alles ist schon so eingestellt.} one {# Werkzeug ist anders eingestellt.} other {# Werkzeuge sind anders eingestellt.}}",
       "review": "Vorschläge ansehen",
@@ -1229,6 +1229,7 @@
       "access": {
         "blocked": "Gesperrt",
         "read": "Lesen",
+        "ask": "Nach Rückfrage",
         "write": "Schreiben"
       },
       "noDescription": "Der Server beschreibt dieses Werkzeug nicht.",
@@ -1255,6 +1256,12 @@
       "changed": "Geändert",
       "changedHint": "Der Server hat Beschreibung oder Parameter geändert, seit du es freigegeben hast. Deshalb ist es wieder gesperrt. Sieh es dir neu an.",
       "suggested": "Vorschlag: {access}"
+    },
+    "github": {
+      "choose": "GitHub vorbereiten",
+      "token": "Leg bei GitHub ein <link>eigenes Token nur für ausgewählte Repositories</link> an („Fine-grained personal access token“) und trag es unten ein. Private Repositories, die du dort nicht auswählst, kann die KI nicht erreichen.",
+      "rights": "Zum Lesen reichen die Rechte „Contents“, „Issues“ und „Pull requests“ mit „Read-only“. Soll die KI Issues anlegen oder ändern, gib „Issues“ das Recht „Read and write“.",
+      "after": "Nach der Verbindungsprüfung gibst du die Werkzeuge frei. Für Issues und Kommentare ist „Nach Rückfrage“ die sichere Wahl."
     }
   },
   "providerRouting": {

@@ -179,15 +179,15 @@
     "intro": "Ce que cette exécution a demandé et qui reste en attente. Répondre ici revient au même que sous « T’attend »."
   },
   "call": {
-    "title": "Approuver l’appel bloqué : {tool}",
-    "reason": "L’IA a voulu effectuer cette action après avoir lu du contenu externe. L’appel a donc été bloqué. Après avoir cliqué sur « Exécuter », cet appel précis sera exécuté une fois, en ton nom.",
+    "title": "Approuver l’appel : {tool}",
+    "reason": "L’IA ne peut pas exécuter cela d’elle-même : soit elle a lu du contenu externe auparavant, soit cet outil est réglé sur « Demander ». Après « Exécuter », cet appel précis sera exécuté une fois, en ton nom.",
     "action": "Exécuter précisément cet appel une fois avec exactement ces valeurs.",
     "toolLabel": "Outil",
     "externalTool": "{tool} sur le serveur MCP « {server} »",
     "valuesLabel": "Valeurs",
     "noValues": "L’appel ne contient aucune valeur.",
     "unnamedValue": "Valeur",
-    "warning": "Ces valeurs ont été générées après que l’IA a lu du contenu externe. Un texte tiers peut contenir des instructions cachées. N’exécute l’appel que si tu souhaites vraiment chacune de ces valeurs telle quelle.",
+    "warning": "N’exécute l’appel que si tu souhaites chacune de ces valeurs telle quelle. Si l’IA a lu du contenu externe auparavant, des instructions cachées ont pu influencer les valeurs. Si l’appel part vers un serveur externe, ces valeurs quittent eXocortex.",
     "showWhole": "Afficher toute la valeur ({count} caractères)",
     "expiresAt": "Approbation possible jusqu’au {at, date, medium} à {at, time, short}.",
     "expired": "Le délai pour cette approbation a expiré. Plus rien ne sera exécuté."

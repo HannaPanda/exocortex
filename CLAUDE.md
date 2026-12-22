@@ -1694,6 +1694,14 @@ describes each of them.
   `ai.codeExecutionEnabled` is off by default and only tightened by a
   workspace; a profile has to name `code`. The run's row keeps how it ran
   (`execution`), never what it printed.
+- ADR-145: GitHub is its own MCP server, and a write can ask every time.
+  GitHub is connected as an ordinary external server (ADR-086); the form only
+  fills in its address, and which repositories are reachable is the
+  fine-grained token's, never a list here. The access level `ask`
+  (`ExternalMcpToolAccess.ASK`) is a writing tool whose every call the loop
+  freezes and a person decides through ADR-141, whatever the foreign-text
+  policy says; where nobody can be asked nothing goes out
+  (`call_needs_person`), and only `callApproved` lets a frozen call past it.
   Full list: `docs/adr/`.
 
 ## How to extend the system

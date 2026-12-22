@@ -1152,6 +1152,8 @@ enum ExternalMcpStatus {
 enum ExternalMcpToolAccess {
   BLOCKED
   READ
+  /// Writing, and a person decides about every single call (issue #210).
+  ASK
   WRITE
 }
 

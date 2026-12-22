@@ -53,6 +53,8 @@ export interface ExternalToolBinding {
   description: string;
   inputSchema: Record<string, unknown>;
   access: 'read' | 'write';
+  /** A person decides about every call, with its values (issue #210); only ever with `write`. */
+  confirmEachCall: boolean;
   /** What was approved; a call checks the row still carries it. */
   fingerprint: string;
 }
@@ -105,6 +107,7 @@ const FULL_MEMBER_ROLES: ReadonlySet<string> = new Set(['OWNER', 'ADMIN', 'MEMBE
 const ACCESS_FROM_ROW: Readonly<Record<string, 'read' | 'write' | null>> = {
   BLOCKED: null,
   READ: 'read',
+  ASK: 'write',
   WRITE: 'write',
 };
 
@@ -160,6 +163,7 @@ export function offerableTool(server: ServerRow, tool: ToolRow): ExternalToolBin
     description: tool.description,
     inputSchema: schema as Record<string, unknown>,
     access,
+    confirmEachCall: tool.access === 'ASK',
     fingerprint: tool.fingerprint,
   };
 }
@@ -176,6 +180,9 @@ export function stillApproved(
 ): boolean {
   const now = offerableTool(server, tool);
   if (now === null || now.fingerprint !== binding.fingerprint) return false;
+  // A question asked since the run started stops a call nobody has seen,
+  // whatever the tool was offered as.
+  if (now.confirmEachCall && !binding.confirmEachCall) return false;
   return binding.access === 'read' || now.access === 'write';
 }
 

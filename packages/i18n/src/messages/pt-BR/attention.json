@@ -179,15 +179,15 @@
     "intro": "O que esta execução perguntou e ainda está pendente. Responder aqui equivale a responder em “Aguardando você”."
   },
   "call": {
-    "title": "Aprovar chamada bloqueada: {tool}",
-    "reason": "A IA tentou realizar isto após ler conteúdos externos. Por isso, a chamada foi bloqueada. Ao escolher „Executar”, exatamente esta chamada será executada uma vez, em seu nome.",
+    "title": "Aprovar chamada: {tool}",
+    "reason": "A IA não pode fazer isto sozinha: ou ela leu conteúdos externos antes, ou esta ferramenta está em “Perguntar antes”. Ao escolher “Executar”, exatamente esta chamada será executada uma vez, em seu nome.",
     "action": "Executar exatamente esta chamada com estes valores exatos uma única vez.",
     "toolLabel": "Ferramenta",
     "externalTool": "{tool} no servidor MCP „{server}”",
     "valuesLabel": "Valores",
     "noValues": "A chamada não contém valores.",
     "unnamedValue": "Valor",
-    "warning": "Estes valores foram gerados depois que a IA leu conteúdos externos. Textos de terceiros podem conter instruções ocultas. Só execute a chamada se você concordar exatamente com cada valor.",
+    "warning": "Só execute a chamada se você quiser cada valor exatamente assim. Se a IA leu conteúdos externos antes, instruções ocultas podem ter influenciado os valores. Se a chamada vai para um servidor externo, estes valores saem do eXocortex.",
     "showWhole": "Mostrar valor completo ({count} caracteres)",
     "expiresAt": "Aprovação possível até {at, date, medium}, {at, time, short}.",
     "expired": "O prazo para esta aprovação expirou. Nada mais será executado."

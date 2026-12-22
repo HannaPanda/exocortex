@@ -700,7 +700,8 @@ somebody else's server (issue #196,
   workspace and key, never in a response, an audit row or a log line. A check
   decrypts in the API for one request; an error detail the server sends back
   has the secret replaced before it is stored.
-- **Tools.** Blocked until a person approves one as reading or writing; the
+- **Tools.** Blocked until a person approves one as reading, as writing, or as
+  writing with a question before every call (`ask`, ADR-145); the
   server's `readOnlyHint` and friends are shown, and feed only a suggestion
   (`suggestExternalMcpToolAccess`, erring towards write) that a person has to
   apply. The approval is

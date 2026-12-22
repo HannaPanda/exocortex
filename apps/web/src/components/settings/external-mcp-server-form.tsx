@@ -8,6 +8,7 @@ import {
   createExternalMcpServerRequestSchema,
   type ExternalMcpAuthKind,
   type ExternalMcpServer,
+  GITHUB_MCP_PRESET,
   type UpdateExternalMcpServerRequest,
   updateExternalMcpServerRequestSchema,
 } from '@exocortex/contracts';
@@ -156,6 +157,16 @@ export function ExternalMcpServerForm({
       data-testid="mcp-server-form"
       noValidate
     >
+      {server === null && credentialsAvailable ? (
+        <GitHubPreset
+          chosen={draft.url === GITHUB_MCP_PRESET.url}
+          onChoose={() => {
+            const { key, name, url } = GITHUB_MCP_PRESET;
+            setDraft((previous) => ({ ...previous, key, name, url, authKind: 'bearer' }));
+            setInvalid(null);
+          }}
+        />
+      ) : null}
       <div className="grid gap-4 sm:grid-cols-[1fr_10rem]">
         <div className="flex flex-col gap-1.5">
           <Label htmlFor={`${idPrefix}-name`}>{t('name')}</Label>
@@ -237,6 +248,51 @@ export function ExternalMcpServerForm({
         </Button>
       </div>
     </form>
+  );
+}
+
+/**
+ * GitHub, filled in (issue #210). What a person still does is the one thing
+ * that bounds it: a token for chosen repositories, made at GitHub.
+ */
+function GitHubPreset({ chosen, onChoose }: { chosen: boolean; onChoose: () => void }) {
+  const t = useTranslations('settings.externalMcp.github');
+  if (!chosen) {
+    return (
+      <Button
+        type="button"
+        variant="outline"
+        size="sm"
+        className="self-start"
+        onClick={onChoose}
+        data-testid="mcp-form-github"
+      >
+        {t('choose')}
+      </Button>
+    );
+  }
+  return (
+    <div
+      className="flex flex-col gap-2 text-sm text-muted-foreground"
+      data-testid="mcp-form-github-steps"
+    >
+      <p>
+        {t.rich('token', {
+          link: (chunks) => (
+            <a
+              href={GITHUB_MCP_PRESET.tokenUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="text-foreground underline underline-offset-4"
+            >
+              {chunks}
+            </a>
+          ),
+        })}
+      </p>
+      <p>{t('rights')}</p>
+      <p>{t('after')}</p>
+    </div>
   );
 }
 
