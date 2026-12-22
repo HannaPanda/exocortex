@@ -1481,6 +1481,41 @@ describe('semantic search', () => {
     expect(requests).toBe(1);
   }, 60_000);
 
+  it('walks no pages in a deployment that has no model to ask', async () => {
+    semanticModel = null;
+    await indexedPage('Ohne Modell', 'Ein Text.');
+    const without = new HybridSearchAdapter({
+      prisma,
+      keyword: new PostgresSearchAdapter(prisma),
+      embeddings: null,
+      options: async () => null,
+      logger,
+    });
+    const asked = vi.spyOn(without, 'writeEmbeddings');
+    const processor = createMaintenanceProcessor({
+      openRouterBaseUrl: OPENROUTER_TEST_BASE_URL,
+      appUrl: APP_TEST_URL,
+      prisma,
+      queues,
+      storage: recordingStorage(),
+      bus,
+      search: without,
+      settings: stubSettings({
+        'search.semanticEnabled': true,
+        'search.embeddingModelSlug': TEST_EMBEDDING_MODEL,
+      }),
+    });
+    await processor(
+      contextFor<'maintenance'>({
+        correlationId: 'backfill-none',
+        task: 'backfill-embeddings',
+        workspaceId,
+        documentId: null,
+      }).context,
+    );
+    expect(asked).not.toHaveBeenCalled();
+  }, 60_000);
+
   it('does nothing at all while the semantic half is off', async () => {
     semanticModel = null;
     const documentId = await indexedPage('Bleibt leer', 'Noch ein Text von vorher.');

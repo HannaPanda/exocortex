@@ -299,7 +299,7 @@ export const backfillAttachmentSearchPassages: MaintenanceTask = async ({
  */
 export const backfillEmbeddings: MaintenanceTask = async (context) => {
   const semantic = semanticSearchOptions(await context.settings());
-  if (semantic === null) return;
+  if (semantic === null || !context.search.canEmbed) return;
   const models = [semantic.model, ...(semantic.shadowModel === null ? [] : [semantic.shadowModel])];
   for (const model of models) {
     if (parseEmbeddingModel(model) === null) {

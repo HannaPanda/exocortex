@@ -463,6 +463,11 @@ export class HybridSearchAdapter implements SearchAdapter, RelatedDocumentsPort 
     return this.deps.keyword.healthCheck();
   }
 
+  /** Whether this deployment has any model to ask; without one no page is owed a vector. */
+  get canEmbed(): boolean {
+    return this.deps.embeddings !== null;
+  }
+
   /**
    * Writes the vectors of one document, or does nothing when the text they
    * would be built from has not changed. Editing a page re-runs indexing on
