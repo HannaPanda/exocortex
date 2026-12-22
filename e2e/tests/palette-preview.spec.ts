@@ -33,7 +33,8 @@ async function openWorkspace(page: Page): Promise<void> {
 }
 
 async function openPalette(page: Page): Promise<void> {
-  await page.getByTestId('open-search').click();
+  // One field on a desk, one button on a phone; only one of them is drawn.
+  await page.locator('[data-testid^="open-search"]:visible').first().click();
   await expect(page.getByRole('listbox')).toBeVisible();
 }
 
@@ -72,7 +73,8 @@ test('shows the marked page beside the list, and the answer above it on request'
   const field = page.getByRole('combobox');
   for (const which of ['Eins', 'Zwei']) {
     const row = page.getByRole('option', { name: new RegExp(`^${which} ${marker}`, 'u') });
-    for (let step = 0; step < 12; step += 1) {
+    await page.keyboard.press('Home');
+    for (let step = 0; step < 25; step += 1) {
       if ((await row.getAttribute('aria-selected')) === 'true') break;
       await page.keyboard.press('ArrowDown');
     }
