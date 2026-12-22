@@ -61,28 +61,27 @@ function logical(operator: 'and' | 'or', left: FormulaValue, right: FormulaValue
   return left === null || right === null ? null : !decisive;
 }
 
-const ARITHMETIC: Partial<
-  Record<FormulaBinaryOperator, (left: number, right: number) => number | null>
-> = {
-  '+': (left, right) => left + right,
-  '-': (left, right) => left - right,
-  '*': (left, right) => left * right,
-  '/': (left, right) => (right === 0 ? null : left / right),
-  '%': (left, right) => (right === 0 ? null : left % right),
-};
+function arithmetic(
+  operator: '+' | '-' | '*' | '/' | '%',
+  left: number,
+  right: number,
+): number | null {
+  switch (operator) {
+    case '+':
+      return finite(left + right);
+    case '-':
+      return finite(left - right);
+    case '*':
+      return finite(left * right);
+    // Dividing by zero is `Infinity` or `NaN`, and neither is a value.
+    case '/':
+      return finite(left / right);
+    case '%':
+      return finite(left % right);
+  }
+}
 
 type Comparable = number | string | boolean;
-
-const COMPARISON: Partial<
-  Record<FormulaBinaryOperator, (left: Comparable, right: Comparable) => boolean>
-> = {
-  '==': (left, right) => left === right,
-  '!=': (left, right) => left !== right,
-  '<': (left, right) => left < right,
-  '<=': (left, right) => left <= right,
-  '>': (left, right) => left > right,
-  '>=': (left, right) => left >= right,
-};
 
 function binary(
   operator: FormulaBinaryOperator,
@@ -91,12 +90,22 @@ function binary(
 ): FormulaValue {
   if (operator === 'and' || operator === 'or') return logical(operator, left, right);
   if (left === null || right === null) return null;
-  const compute = ARITHMETIC[operator];
-  if (compute !== undefined) {
-    const result = compute(Number(left), Number(right));
-    return result === null ? null : finite(result);
+  switch (operator) {
+    case '==':
+      return left === right;
+    case '!=':
+      return left !== right;
+    case '<':
+      return left < right;
+    case '<=':
+      return left <= right;
+    case '>':
+      return left > right;
+    case '>=':
+      return left >= right;
+    default:
+      return arithmetic(operator, Number(left), Number(right));
   }
-  return COMPARISON[operator]?.(left, right) ?? null;
 }
 
 /** Applies to its first argument alone and answers `null` for `null`. */
