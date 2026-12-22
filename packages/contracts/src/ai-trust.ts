@@ -592,8 +592,8 @@ const GUIDES_RUNS: MutationDecision = {
     'Vorlage oder eine Regelseite eines Agentenprofils). Ein Lauf ändert sie nie selbst, in ' +
     'keinem Schreibmodus und auch nicht in einem freigegebenen Bereich. Schlage eine Änderung ' +
     'des Texts mit exo_changeset_propose vor und reiche sie mit exo_changeset_submit ein; ein ' +
-    'Mensch prüft sie dann. Umbenennen, Verschieben, Archivieren oder Wiederherstellen einer ' +
-    'solchen Seite macht die Person selbst; sage ihr, was zu tun wäre.',
+    'Mensch prüft sie dann. Umbenennen, Beschreiben, Verschieben, Archivieren oder ' +
+    'Wiederherstellen einer solchen Seite macht die Person selbst; sage ihr, was zu tun wäre.',
 };
 
 function outsideScopeRefusal(toolEligible: boolean): MutationDecision {

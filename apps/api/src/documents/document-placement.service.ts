@@ -41,6 +41,7 @@ interface DocumentRow {
   parentId: string | null;
   title: string;
   description: string | null;
+  isInbox: boolean;
   type: 'PAGE' | 'COLLECTION' | 'PROJECT';
 }
 
@@ -95,7 +96,14 @@ export class DocumentPlacementService {
       }),
       this.prisma.document.findMany({
         where: { workspaceId, archivedAt: null },
-        select: { id: true, parentId: true, title: true, description: true, type: true },
+        select: {
+          id: true,
+          parentId: true,
+          title: true,
+          description: true,
+          isInbox: true,
+          type: true,
+        },
       }),
     ]);
     // Suggesting a home for a page is a reading of the whole tree, so a
@@ -202,8 +210,9 @@ export class DocumentPlacementService {
   ): Map<string | null, Candidate> {
     const candidates = new Map<string | null, Candidate>();
     const holdsPages = new Set([...byId.values()].map((row) => row.parentId));
+    // Never the inbox: it is where a page waits to be filed.
     const takesPages = (row: DocumentRow): boolean =>
-      row.type === 'PAGE' || (row.type === 'COLLECTION' && asRow);
+      !row.isInbox && (row.type === 'PAGE' || (row.type === 'COLLECTION' && asRow));
     const add = (
       parentId: string | null,
       weight: number,
@@ -222,7 +231,7 @@ export class DocumentPlacementService {
 
     hits.forEach((hit, position) => {
       const row = byId.get(hit.documentId);
-      if (row === undefined || excluded.has(row.id)) return;
+      if (row === undefined || row.isInbox || excluded.has(row.id)) return;
       const weight = 1 / (1 + position);
 
       const parent = row.parentId === null ? null : byId.get(row.parentId);

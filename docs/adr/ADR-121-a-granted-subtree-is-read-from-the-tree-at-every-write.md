@@ -223,7 +223,7 @@ it changes no run's instructions.
 
 The API is the backstop. For the worker's `ai-tools` token of a run in the
 direct mode, `TokenScopeGuard` reads the pages a write names
-(`guidedPageWrite` in `packages/auth`: the same routes, a title in a `PATCH`,
+(`guidedPageWrite` in `packages/auth`: the same routes, a title or a description in a `PATCH`,
 the rows of a batch from the body, and for a snapshot restore the page the
 snapshot belongs to, whatever the path says) and refuses with
 `run_guides_runs` when any of them acts on later runs. Proposing reaches no

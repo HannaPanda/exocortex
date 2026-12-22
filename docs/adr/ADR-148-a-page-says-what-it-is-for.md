@@ -34,12 +34,13 @@ answer carries the description as the reason.
 **A database is a place too, and the answer says so.** `parentType` is
 `COLLECTION`, and the browser asks before the move because the page becomes a
 row (ADR-011). Only a page is offered a database. Saving a chat leaves
-databases out.
+databases out. The inbox is never offered: things leave it.
 
 **A run may write a description where it may write a title.** Both say what a
 page is, and the suggestion reads both. So the ordinary rules hold: the write
 mode, the lock after foreign text (ADR-030), and on a page that acts on later
-runs a proposal only (`guidedPageWrite`, ADR-121). A suggestion moves nothing.
+runs a refusal (`guidedPageWrite`, ADR-121). No proposal carries a description,
+so there the person writes it. A suggestion moves nothing.
 
 **A public link does not show it.** A description often tells the people of the
 workspace what to put there, and whoever publishes a page has not been asked

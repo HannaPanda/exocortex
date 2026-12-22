@@ -506,6 +506,11 @@ describe('pages that act on later runs, in every write mode (issue #431)', () =>
     ['exo_page_block_update', { documentId: RULE }, { documentId: PLAIN }],
     ['exo_page_extract_section', { documentId: RULE }, { documentId: PLAIN }],
     ['exo_page_rename', { documentId: RULE, title: 'x' }, { documentId: PLAIN, title: 'x' }],
+    [
+      'exo_page_description_set',
+      { documentId: RULE, description: 'x' },
+      { documentId: PLAIN, description: 'x' },
+    ],
     ['exo_page_move', { documentId: RULE }, { documentId: PLAIN }],
     ['exo_page_archive', { documentId: RULE }, { documentId: PLAIN }],
     ['exo_page_restore', { documentId: RULE }, { documentId: PLAIN }],

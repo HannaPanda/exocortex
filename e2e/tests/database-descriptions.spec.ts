@@ -142,7 +142,7 @@ test.describe('describing a column and a database (issue #341)', () => {
           description: 'Alle Dokumente aus dem Archiv',
           hidden: false,
         }),
-      ).toContain('Beschreibung: Alle Dokumente aus dem Archiv');
+      ).toMatch(/^Beschreibung von „Dokumente .+“: Alle Dokumente aus dem Archiv/);
       await page.reload();
       await expect(page.getByTestId('page-description')).toHaveText(
         'Alle Dokumente aus dem Archiv',

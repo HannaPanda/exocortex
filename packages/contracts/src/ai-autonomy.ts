@@ -77,7 +77,7 @@ export const AUTONOMOUS_CREATE_TOOLS = ['exo_page_create'] as const;
 
 /**
  * The tools that change a page a run names, with the argument naming it
- * (issue #431): its text, title, place, standing or a row's values, each
+ * (issue #431): its text, title, description, place, standing or a row's values, each
  * through a route `guidedPageWrite` in `@exocortex/auth` names. A run asks
  * whether such a page acts on later runs before the call, in every write
  * mode, and proposes the change instead; the API asks again. Making a page a
@@ -90,6 +90,7 @@ export const GUIDED_PAGE_TOOLS: Readonly<Record<string, 'documentId' | 'rowId' |
   exo_page_block_update: 'documentId',
   exo_page_extract_section: 'documentId',
   exo_page_rename: 'documentId',
+  exo_page_description_set: 'documentId',
   exo_page_move: 'documentId',
   exo_page_archive: 'documentId',
   exo_page_restore: 'documentId',

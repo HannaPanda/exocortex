@@ -21,6 +21,7 @@ interface Row {
   title: string;
   type: 'PAGE' | 'COLLECTION' | 'PROJECT';
   description?: string;
+  isInbox?: boolean;
 }
 
 const ROWS: Row[] = [
@@ -66,7 +67,7 @@ function serviceWith(hits: SearchHit[], rows = ROWS): DocumentPlacementService {
 
   const prisma = {
     document: {
-      findMany: async () => rows.map((row) => ({ description: null, ...row })),
+      findMany: async () => rows.map((row) => ({ description: null, isInbox: false, ...row })),
       findFirst: async () => null,
     },
   } as unknown as PrismaClient;
@@ -205,5 +206,29 @@ describe('DocumentPlacementService', () => {
       title: 'Zutaten',
     });
     expect(database.suggestions).toEqual([]);
+  });
+
+  it('never offers the inbox, neither for itself nor for what waits in it', async () => {
+    const rows: Row[] = [
+      ...ROWS,
+      {
+        id: 'inbox12345',
+        parentId: null,
+        title: 'Eingang',
+        type: 'PAGE',
+        description: 'Hier landet alles',
+        isInbox: true,
+      },
+      { id: 'waiting123', parentId: 'inbox12345', title: 'Notiz', type: 'PAGE' },
+    ];
+    const service = serviceWith(
+      [hit('inbox12345', 0.8), hit('waiting123', 0.7), hit('fish123456', 0.6)],
+      rows,
+    );
+
+    const result = await service.suggestParent('ws1234567', 'user1234', { title: 'Musik-KI' });
+
+    expect(result.suggestions.map((entry) => entry.parentId)).not.toContain('inbox12345');
+    expect(result.suggestions[0]?.parentId).toBe('creative12');
   });
 });
