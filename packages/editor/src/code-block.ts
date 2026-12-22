@@ -75,7 +75,7 @@ lowlight.registerAlias({ ini: ['dotenv', 'env'] });
  * The picker entries whose label is a word rather than a language's own name,
  * and therefore lives in the message catalogue (`editor.codeBlock.<key>`).
  */
-export type CodeBlockLanguageLabelKey = 'diagram' | 'noHighlighting' | 'terminalSession';
+export type CodeBlockLanguageLabelKey = 'diagram' | 'figure' | 'noHighlighting' | 'terminalSession';
 
 /**
  * Languages offered in the picker, in the order they are shown.
@@ -109,8 +109,9 @@ export const CODE_BLOCK_LANGUAGES = [
   { value: 'scss', label: 'SCSS' },
   { value: 'markdown', label: 'Markdown' },
   { value: 'diff', label: 'Diff' },
-  // No grammar: its text is drawn instead of coloured (`diagram.ts`).
+  // No grammar: their text is drawn instead of coloured (`diagram.ts`, `figure.ts`).
   { value: DIAGRAM_LANGUAGE, labelKey: 'diagram' },
+  { value: 'figure', labelKey: 'figure' },
 ] as const satisfies readonly (
   { value: string; label: string } | { value: string; labelKey: CodeBlockLanguageLabelKey }
 )[];

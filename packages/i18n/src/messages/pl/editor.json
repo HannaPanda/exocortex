@@ -347,7 +347,8 @@
     "alreadyTidy": "Kod był już uporządkowany",
     "copy": "Kopiuj kod",
     "copied": "Skopiowano kod",
-    "diagram": "Diagram (Mermaid)"
+    "diagram": "Diagram (Mermaid)",
+    "figure": "Interaktywna figura"
   },
   "diagram": {
     "untitled": "Diagram",
@@ -356,7 +357,8 @@
     "hideSource": "Ukryj źródło",
     "failed": "Ten tekst nie tworzy jeszcze diagramu.",
     "failedAtLine": "Ten tekst nie tworzy jeszcze diagramu. Problem jest w wierszu {line}.",
-    "tooLong": "Źródło jest zbyt długie, aby je narysować."
+    "tooLong": "Źródło jest zbyt długie, aby je narysować.",
+    "figureFailed": "Ta figura nie jest jeszcze poprawna. Miejsce: {path}."
   },
   "callout": {
     "menuTitle": "Dostosuj wyróżnienie",

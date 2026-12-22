@@ -33,6 +33,7 @@ import { SettingsService } from '../platform/settings.service';
 
 import { assertExpectedRevision } from './document-revision';
 import { DocumentWriteCommitService } from './document-write-commit.service';
+import { figureWarnings } from './figure-warnings';
 import {
   judgePageGrowth,
   largePageWarning,
@@ -463,7 +464,10 @@ export class DocumentContentService {
     // What this write brought in, not what the page already carried: a page
     // that has had a broken image on it for a month would otherwise warn on
     // every append, and the warning would stop being read.
-    warnings.push(...foreignMediaWarnings(liveUpdate, this.env.APP_URL));
+    warnings.push(
+      ...foreignMediaWarnings(liveUpdate, this.env.APP_URL),
+      ...figureWarnings(liveUpdate),
+    );
     warnings.push(...sectionLinkWarnings(liveUpdate, applied.proseMirrorJson));
 
     // Only for a write that made the page bigger: a correction to a page that

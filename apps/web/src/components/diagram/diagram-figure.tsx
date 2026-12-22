@@ -6,12 +6,13 @@ import * as React from 'react';
 
 import { Button, ImageLightbox } from '@exocortex/ui';
 
-import { type DiagramState } from './use-diagram';
+import { InteractiveFigure } from './interactive-figure';
+import { type DiagramImage, type DiagramState, type Drawing } from './use-diagram';
 
 /**
  * A diagram as it is shown on a page, in a chat and behind a share link
- * (issue #424): the picture, which opens larger, and under it the way to its
- * source. Without a picture only the reason is said; the source is then shown
+ * (issue #424): the picture or the interactive figure, and under it the way to
+ * its source. Without either only the reason is said; the source is then shown
  * by whoever draws the code block.
  */
 export function DiagramFigure({
@@ -24,29 +25,11 @@ export function DiagramFigure({
   onToggleSource: () => void;
 }) {
   const t = useTranslations('editor.diagram');
-  const [enlarged, setEnlarged] = React.useState(false);
-  const { image, error } = state;
-  if (image === null && error === null) return null;
-  const name = image?.title ?? t('untitled');
+  const { drawing, error } = state;
+  if (drawing === null && error === null) return null;
   return (
     <figure className="m-0 flex flex-col gap-1 font-sans" data-testid="diagram">
-      {image === null ? null : (
-        <button
-          type="button"
-          aria-label={t('enlarge', { title: name })}
-          className="mx-auto block max-w-full cursor-zoom-in rounded-md outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
-          onClick={() => setEnlarged(true)}
-        >
-          {/* oxlint-disable-next-line nextjs/no-img-element -- a data URL drawn in this browser. */}
-          <img
-            src={image.src}
-            width={image.width}
-            height={image.height}
-            alt={name}
-            className="h-auto max-w-full"
-          />
-        </button>
-      )}
+      {drawing === null ? null : <DrawingView drawing={drawing} />}
       {error === null ? null : (
         <p
           role="status"
@@ -57,9 +40,11 @@ export function DiagramFigure({
           <span>
             {error.reason === 'too_long'
               ? t('tooLong')
-              : error.line === null
-                ? t('failed')
-                : t('failedAtLine', { line: error.line })}{' '}
+              : error.path !== null
+                ? t('figureFailed', { path: error.path === '' ? '{ }' : error.path })
+                : error.line === null
+                  ? t('failed')
+                  : t('failedAtLine', { line: error.line })}{' '}
             {error.reason === 'invalid' && error.message !== '' ? (
               <span lang="en">{error.message}</span>
             ) : null}
@@ -67,7 +52,7 @@ export function DiagramFigure({
         </p>
       )}
       {/* A text that is no diagram stays in sight, so there is nothing to put away. */}
-      {image === null || error !== null ? null : (
+      {drawing === null || error !== null ? null : (
         <Button
           variant="ghost"
           size="sm"
@@ -79,10 +64,44 @@ export function DiagramFigure({
           <CodeIcon /> {t(sourceShown ? 'hideSource' : 'showSource')}
         </Button>
       )}
+    </figure>
+  );
+}
+
+function DrawingView({ drawing }: { drawing: Drawing }) {
+  return drawing.kind === 'image' ? (
+    <DiagramPicture image={drawing} />
+  ) : (
+    <InteractiveFigure drawn={drawing} />
+  );
+}
+
+/** A diagram's picture, which opens larger. */
+function DiagramPicture({ image }: { image: DiagramImage }) {
+  const t = useTranslations('editor.diagram');
+  const [enlarged, setEnlarged] = React.useState(false);
+  const name = image.title ?? t('untitled');
+  return (
+    <>
+      <button
+        type="button"
+        aria-label={t('enlarge', { title: name })}
+        className="mx-auto block max-w-full cursor-zoom-in rounded-md outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+        onClick={() => setEnlarged(true)}
+      >
+        {/* oxlint-disable-next-line nextjs/no-img-element -- a data URL drawn in this browser. */}
+        <img
+          src={image.src}
+          width={image.width}
+          height={image.height}
+          alt={name}
+          className="h-auto max-w-full"
+        />
+      </button>
       <ImageLightbox
-        image={enlarged && image !== null ? { src: image.src, alt: name } : null}
+        image={enlarged ? { src: image.src, alt: name } : null}
         onClose={() => setEnlarged(false)}
       />
-    </figure>
+    </>
   );
 }

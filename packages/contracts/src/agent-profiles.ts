@@ -64,6 +64,8 @@ export const TOOL_DOMAINS = [
   'projects',
   'render',
   'web',
+  /** Interactive figures: calculators, sliders, stepped drawings (issue #424, ADR-149). */
+  'figures',
   /** Running Python the model wrote, in a container without a network (issue #209, ADR-144). */
   'code',
   /**

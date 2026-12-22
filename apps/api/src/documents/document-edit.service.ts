@@ -37,6 +37,7 @@ import { SettingsService } from '../platform/settings.service';
 import { foreignMediaWarnings, sectionLinkWarnings } from './document-content.service';
 import { assertExpectedRevision } from './document-revision';
 import { DocumentWriteCommitService } from './document-write-commit.service';
+import { figureWarnings } from './figure-warnings';
 import { judgePageGrowth, oversizedPageRefusal, pageGrowthLimits } from './page-growth-policy';
 import { type PageIdentityIndex, PageLinkIdentityService } from './page-link-identity.service';
 
@@ -328,7 +329,7 @@ export class DocumentEditService {
       const content = isBlank(step.markdown)
         ? EMPTY_FRAGMENT
         : keepIds(step, this.parse(step.markdown, identities, input));
-      warnings.push(...foreignMediaWarnings(content, this.env.APP_URL));
+      warnings.push(...foreignMediaWarnings(content, this.env.APP_URL), ...figureWarnings(content));
       try {
         applied = applyBlockRangeEditToState(state, content, step.edit);
       } catch (error) {

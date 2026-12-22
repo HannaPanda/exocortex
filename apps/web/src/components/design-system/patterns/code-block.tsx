@@ -87,16 +87,72 @@ const PIE = `pie title Stunden
   "Doku" : 12
   "Test" : 8`;
 
-function Diagram({ source }: { source: string }) {
+const FIGURE = JSON.stringify({
+  root: 'p',
+  state: { an: true, schwelle: 0.4, schritt: 1 },
+  elements: {
+    p: {
+      type: 'Panel',
+      props: { title: 'Neuron' },
+      children: ['an', 'schwelle', 'schritt', 'bild', 'text'],
+    },
+    an: { type: 'Toggle', props: { label: 'Eingang', value: { $bindState: '/an' } } },
+    schwelle: {
+      type: 'Slider',
+      props: { label: 'Schwelle', min: 0, max: 1, step: 0.1, value: { $bindState: '/schwelle' } },
+    },
+    schritt: {
+      type: 'Player',
+      props: { label: 'Weiter', steps: 3, value: { $bindState: '/schritt' } },
+    },
+    bild: {
+      type: 'Drawing',
+      props: { width: 360, height: 90 },
+      children: ['linie', 'ein', 'neuron', 'balken', 'name'],
+    },
+    linie: {
+      type: 'Line',
+      props: {
+        x1: 30,
+        y1: 45,
+        x2: 170,
+        y2: 45,
+        width: { $expr: 'if(prop("an"), 4, 1)' },
+        tone: { $expr: 'if(prop("an"), "active", "idle")' },
+      },
+    },
+    ein: { type: 'Circle', props: { x: 30, y: 45, r: 12, tone: 'idle' } },
+    neuron: {
+      type: 'Circle',
+      props: {
+        x: 190,
+        y: 45,
+        r: 24,
+        tone: { $expr: 'if(prop("an") and prop("schwelle") <= 0.5, "active", "idle")' },
+      },
+    },
+    balken: {
+      type: 'Rect',
+      props: { x: 240, y: 35, width: { $expr: '20 + prop("schritt") * 40' }, height: 20 },
+    },
+    name: { type: 'Label', props: { x: 30, y: 72, text: 'Eingang' } },
+    text: {
+      type: 'Text',
+      props: { text: { $expr: 'concat("Summe: ", if(prop("an"), 0.5, 0))' } },
+    },
+  },
+});
+
+function Diagram({ source, language = 'mermaid' }: { source: string; language?: string }) {
   const [sourceShown, setSourceShown] = React.useState(false);
   return (
     <div className="flex max-w-measure flex-col gap-2 rounded-md bg-sunken p-3">
       <DiagramFigure
-        state={useDiagram(source)}
+        state={useDiagram(language, source)}
         sourceShown={sourceShown}
         onToggleSource={() => setSourceShown(!sourceShown)}
       />
-      {sourceShown ? <Code language="mermaid" code={source} /> : null}
+      {sourceShown ? <Code language={language} code={source} /> : null}
     </div>
   );
 }
@@ -147,6 +203,15 @@ export function CodeBlockPattern() {
           <Diagram source={DIAGRAM} />
           <Diagram source={PIE} />
         </div>
+      </DsExample>
+
+      <DsExample
+        id="codeblock-figur"
+        title="Interaktive Figur"
+        source="apps/web/src/components/diagram/interactive-figure.tsx"
+        note="Die Sprache „figure“ ist eine geprüfte Definition aus festen Bausteinen. „active“ ist die Akzentfarbe, „idle“ die Karte mit gedämpftem Rand. Was jemand einstellt, bleibt im Browser."
+      >
+        <Diagram language="figure" source={FIGURE} />
       </DsExample>
 
       <DsExample

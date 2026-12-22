@@ -9,7 +9,6 @@ import { parseDocumentAddress } from '@exocortex/contracts';
 import {
   highlightCode,
   type HighlightNode,
-  isDiagramLanguage,
   type OutlineEntry,
   parseMarkdown,
   type ProseMirrorDocument,
@@ -34,7 +33,7 @@ import {
 } from '@exocortex/ui';
 
 import { DiagramFigure } from '@/components/diagram/diagram-figure';
-import { useDiagram } from '@/components/diagram/use-diagram';
+import { isDrawnLanguage, useDiagram } from '@/components/diagram/use-diagram';
 import { OutboundLink } from '@/components/outbound-link';
 import { useDocumentHrefs } from '@/lib/document-href-context';
 
@@ -309,7 +308,7 @@ function ChatCodeBlock({ node, keyPrefix }: { node: ProseMirrorNode; keyPrefix: 
   // The button sits in a strip of its own above the first line, like the bar
   // on the editor's code block, so it never covers code; it is always shown,
   // because a phone has no hover to reveal it (issue #388).
-  if (isDiagramLanguage(language)) return <ChatDiagram source={text} />;
+  if (isDrawnLanguage(language)) return <ChatDiagram language={language} source={text} />;
   return <CodeWell text={text}>{renderHighlightNodes(highlighted, keyPrefix)}</CodeWell>;
 }
 
@@ -318,10 +317,10 @@ function ChatCodeBlock({ node, keyPrefix }: { node: ProseMirrorNode; keyPrefix: 
  * the source behind a button. While there is no picture, because the answer is
  * still arriving or the source is no diagram, the source is what is shown.
  */
-function ChatDiagram({ source }: { source: string }) {
-  const state = useDiagram(source);
+function ChatDiagram({ language, source }: { language: string; source: string }) {
+  const state = useDiagram(language, source);
   const [opened, setOpened] = React.useState(false);
-  const sourceShown = opened || state.image === null || state.error !== null;
+  const sourceShown = opened || state.drawing === null || state.error !== null;
   return (
     <div className="mb-1.5 flex flex-col gap-1.5 last:mb-0">
       <div className="rounded-md border border-border bg-sunken p-3 empty:hidden">

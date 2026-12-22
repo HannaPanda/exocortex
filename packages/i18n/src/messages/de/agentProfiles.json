@@ -156,6 +156,7 @@
       "projects": "Projekte",
       "render": "PDF-Veröffentlichung",
       "web": "Web-Recherche",
+      "figures": "Interaktive Figuren",
       "code": "Python-Berechnungen",
       "external": "Externe Werkzeuge (MCP-Server)",
       "admin": "Verwaltung"

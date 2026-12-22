@@ -342,6 +342,15 @@
     },
     "where": "W edytorze przez /Diagram albo wybierając język „Diagram (Mermaid)” w bloku kodu. Na czacie po prostu poproś o diagram."
   },
+  "interaktive-figuren": {
+    "title": "Interaktywne kalkulatory i figury",
+    "summary": "Poproś AI o kalkulator, małą symulację albo rysunek do przejścia krok po kroku. Dostajesz suwaki, przełączniki i rysunek, który od razu reaguje, na czacie lub na stronie.",
+    "details": {
+      "p1": "Przykład: „Zrób mi kalkulator odsetek z suwakami dla kapitału, stopy i lat”. Gdy przesuwasz suwak, liczy twoja przeglądarka. Nie kosztuje to kolejnego wywołania AI i nikt inny nie widzi twojego ustawienia. Po ponownym wczytaniu figura zaczyna od początku.",
+      "p2": "Figura to blok kodu z językiem „Interaktywna figura”. Można ją kopiować, przenosić i pokazywać przez link udostępniania jak każdy inny blok. „Pokaż źródło” pokazuje opis, z którego jest rysowana. Aby ją zmienić, powiedz AI, co ma być inaczej. Są stałe elementy i nie ma dowolnego programu: suwak, przełącznik, przycisk kroku, tekst i proste kształty."
+    },
+    "where": "Poproś o nią na czacie, także słowami „na tej stronie”. Agenci sprawdzają figurę narzędziem exo_figure_check."
+  },
   "code-aufraeumen": {
     "title": "Uporządkuj kod",
     "summary": "Pędzel w menu w prawym górnym rogu bloku kodu porządkuje kod: spacje i tabulatory na końcach wierszy znikają, podobnie jak puste wiersze na początku i końcu bloku. Strg + Z cofa wszystko w jednym kroku.",

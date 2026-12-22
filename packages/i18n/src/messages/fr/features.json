@@ -342,6 +342,15 @@
     },
     "where": "Dans l’éditeur avec /Diagramme, ou en choisissant le langage « Diagramme (Mermaid) » dans un bloc de code. Dans le chat, demande simplement un diagramme."
   },
+  "interaktive-figuren": {
+    "title": "Calculateurs et figures interactifs",
+    "summary": "Demande à l’IA un calculateur, une petite simulation ou un dessin à parcourir étape par étape. Tu obtiens des curseurs, des interrupteurs et un dessin qui réagit aussitôt, dans le chat ou sur une page.",
+    "details": {
+      "p1": "Un exemple : « Fais-moi un calculateur d’intérêts avec des curseurs pour le capital, le taux et les années. » Quand tu les déplaces, c’est ton navigateur qui calcule. Cela ne coûte aucun autre appel à l’IA, et personne d’autre ne voit ton réglage. Après un rechargement, la figure repart du début.",
+      "p2": "La figure est un bloc de code avec le langage « Figure interactive ». Elle se copie, se déplace et se montre par un lien de partage comme tout autre bloc. « Afficher la source » montre la description dont elle est tirée. Pour la modifier, dis à l’IA ce qui doit changer. Il y a des éléments fixes et aucun programme libre : curseur, interrupteur, bouton d’étape, texte et formes simples."
+    },
+    "where": "Demande-la dans le chat, aussi avec « sur cette page ». Les agents vérifient une figure avec exo_figure_check."
+  },
   "code-aufraeumen": {
     "title": "Nettoyer le code",
     "summary": "Le pinceau dans le menu en haut à droite du bloc de code nettoie le code : les espaces et tabulations en fin de ligne disparaissent, tout comme les lignes vides au début et à la fin du bloc. Strg + Z permet de tout annuler en une seule étape.",

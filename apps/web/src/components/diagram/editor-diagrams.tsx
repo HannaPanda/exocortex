@@ -26,9 +26,9 @@ export function EditorDiagrams({ editor }: { editor: Editor }) {
 }
 
 function EditorDiagram({ editor, diagram }: { editor: Editor; diagram: PlacedDiagram }) {
-  const { key, source, sourceShown } = diagram;
-  const state = useDiagram(source);
-  const drawn = state.image !== null && state.error === null;
+  const { key, language, source, sourceShown } = diagram;
+  const state = useDiagram(language, source);
+  const drawn = state.drawing !== null && state.error === null;
   React.useEffect(() => {
     if (!editor.isDestroyed) reportDiagram(editor.view, key, drawn);
   }, [drawn, editor, key]);

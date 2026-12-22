@@ -1731,9 +1731,12 @@ describes each of them.
   code block with the language `mermaid` is drawn (`packages/editor/src/diagram.ts`,
   loaded only where one is), shown as an `<img>` and never as markup in the
   page, so nothing in it runs or loads; the document keeps the code block and
-  nothing else. Interactive figures (a closed catalogue of elements, state and
-  ADR-041 formulas, checked by the API) are decided and not built; free HTML
-  or JavaScript is not allowed.
+  nothing else. Step 2: the language `figure` holds a definition (a tree out of
+  `FIGURE_CATALOG`, flat state, ADR-041 formulas computed by
+  `evaluateFormula`), and `checkFigure` in contracts is the whole boundary
+  before `json-render` draws it; a page write with a wrong one stands and
+  warns, `exo_figure_check` carries the format. A reader's setting is never
+  stored; free HTML or JavaScript is not allowed.
   Full list: `docs/adr/`.
 
 ## How to extend the system

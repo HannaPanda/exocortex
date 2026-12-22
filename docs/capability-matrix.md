@@ -20,7 +20,7 @@ counts for nothing here, and the gate goes red until it is rendered or
 deleted. It used to count, which is how a project build history and two
 reorder routes shipped with no way to them in the browser.
 
-420 routes are reachable from at least one client; 225 from all three.
+421 routes are reachable from at least one client; 225 from all three.
 
 | Route | UI | AI | MCP | Tools |
 | --- | :-: | :-: | :-: | --- |
@@ -353,6 +353,7 @@ reorder routes shipped with no way to them in the browser.
 | `POST /api/entities/database` | ✓ | · | · | — |
 | `POST /api/eval-runs/:x/cancel` | ✓ | · | ✓ | `exo_eval_run_cancel` |
 | `POST /api/features/seen` | ✓ | · | · | — |
+| `POST /api/figures/check` | · | ✓ | ✓ | `exo_figure_check` |
 | `POST /api/invitations/accept` | ✓ | · | · | — |
 | `POST /api/invitations/preview` | ✓ | · | · | — |
 | `POST /api/large-uploads/:x/complete` | ✓ | · | ✓ | `exo_attachment_large_upload_complete` |

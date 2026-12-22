@@ -48,6 +48,7 @@ import { foreignMediaWarnings, sectionLinkWarnings } from './document-content.se
 import { DocumentFragmentService } from './document-fragment.service';
 import { toCoverPreset } from './document-shape';
 import { DOCUMENT_SELECT, toSummary } from './documents.service';
+import { figureWarnings } from './figure-warnings';
 import { PageLinkIdentityService } from './page-link-identity.service';
 import { applyResponseBudget } from './response-budget';
 import { mayListChildren, visiblePath } from './share-visibility';
@@ -408,6 +409,7 @@ export class DocumentMarkdownService {
       document: summary,
       warnings: [
         ...foreignMediaWarnings(imported.proseMirrorJson, this.env.APP_URL),
+        ...figureWarnings(imported.proseMirrorJson),
         ...sectionLinkWarnings(imported.proseMirrorJson, imported.proseMirrorJson),
       ],
     };

@@ -1281,6 +1281,30 @@ versions and every page tool see its text.
 
 Covered by `diagram.test.ts` and `e2e/tests/diagrams.spec.ts`.
 
+### Interactive figures
+
+A code block whose language is `figure` holds a definition: one JSON object
+with a tree of elements, a flat state and formulas (issue #424, ADR-149).
+
+- `packages/contracts/src/figure.ts` is the format. `FIGURE_CATALOG` names every
+  element and property, `FIGURE_LIMITS` every bound. `checkFigure` answers with
+  the figure or with one problem and its place. Nothing else decides whether a
+  definition may be drawn: the renderer behind it never ends on an element
+  that contains itself.
+- Formulas are the database's language (ADR-041) without dates, computed by
+  `formula-evaluate.ts` with the rules of the SQL half.
+- `interactive-figure.tsx` draws it with `json-render` and our own components.
+  A formula is its directive `$expr`. What a reader moves is React state.
+- A page write that brings in a wrong figure warns (`figure-warnings.ts`).
+  `exo_figure_check` carries the format for agents; its domain `figures` is
+  offered when a task's words ask for it (`mentionsFigures`).
+
+A new element: an entry in `FIGURE_CATALOG`, a component in `REGISTRY`, a word
+in the description of `exo_figure_check`, and an example on `/design-system`.
+
+Covered by `figure.test.ts`, `formula-evaluate.test.ts` and
+`e2e/tests/diagrams.spec.ts`.
+
 ## Tidying a code block
 
 "Code aufräumen" (issue #324) is a button in the code block's bar and a

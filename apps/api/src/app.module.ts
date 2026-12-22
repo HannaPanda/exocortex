@@ -29,6 +29,7 @@ import { EntitiesModule } from './entities/entities.module';
 import { EvalsModule } from './evals/evals.module';
 import { ExternalMcpModule } from './external-mcp/external-mcp.module';
 import { FeaturesModule } from './features/features.module';
+import { FiguresModule } from './figures/figures.module';
 import { HealthModule } from './health/health.module';
 import { InboxModule } from './inbox/inbox.module';
 import { InvitationsModule } from './invitations/invitations.module';
@@ -108,6 +109,7 @@ import { WorkspacesModule } from './workspaces/workspaces.module';
     EntitiesModule,
     KnowledgeMapModule,
     FeaturesModule,
+    FiguresModule,
     McpModule,
     ToolUsageModule,
     AgentSessionsModule,

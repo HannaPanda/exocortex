@@ -71,7 +71,7 @@ export const ROUTING_QUESTIONS = {
   admin: 'invite people, manage user accounts (lock, delete), or rename the workspace',
 } as const satisfies Partial<Record<ToolDomain, string>>;
 
-/** The domains a decision engine is asked about: everything but `core`, `pages`, `code` and `external`. */
+/** The domains a decision engine is asked about: everything but `core`, `pages`, `figures`, `code` and `external`. */
 export type RoutedDomain = keyof typeof ROUTING_QUESTIONS;
 export const ROUTED_DOMAINS = Object.keys(ROUTING_QUESTIONS) as RoutedDomain[];
 

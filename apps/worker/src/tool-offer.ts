@@ -7,6 +7,7 @@ import {
 import {
   type AnyToolDefinition,
   findTool,
+  mentionsFigures,
   modelToolParameters,
   OPENABLE_DOMAINS,
   selectToolDomains,
@@ -101,6 +102,8 @@ export function createToolOffer(input: CreateToolRunnerInput): ToolOffer {
     withCompanionDomains([
       ...(input.offeredDomains ??
         selectToolDomains({ text: input.taskText, required: input.requiredDomains })),
+      // Whoever chose the rest: the routing is not asked about it (issue #424).
+      ...(mentionsFigures(input.taskText) ? (['figures'] as const) : []),
       // One tool, there from the start wherever it may be used (ADR-144).
       'code',
     ]).filter(allowed),

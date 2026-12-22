@@ -4364,6 +4364,9 @@
       "source": "335d238341fc2f5d",
       "output": "b397204168a2e622"
     },
+    "agentProfiles.labels.domains.figures": {
+      "source": "35f43f644d4434d6"
+    },
     "agentProfiles.labels.domains.history": {
       "source": "9ded4c7377e55ec9",
       "output": "02e3308b9954e286"
@@ -14126,6 +14129,9 @@
     "editor.codeBlock.diagram": {
       "source": "97dcfac85ee2e2d6"
     },
+    "editor.codeBlock.figure": {
+      "source": "db612aff4c59117c"
+    },
     "editor.codeBlock.label": {
       "source": "6659914f26c1927a",
       "output": "7545380a2996b3b3"
@@ -14226,6 +14232,9 @@
     },
     "editor.diagram.failedAtLine": {
       "source": "e8318e0435311662"
+    },
+    "editor.diagram.figureFailed": {
+      "source": "fa00cb275f5f4066"
     },
     "editor.diagram.hideSource": {
       "source": "88312a3a77bb444b"
@@ -20574,6 +20583,21 @@
     "features.inhaltsverzeichnis.where": {
       "source": "555c89622c5c3c1c",
       "output": "af3d3d2f415abd5d"
+    },
+    "features.interaktive-figuren.details.p1": {
+      "source": "c5fc9bae05580074"
+    },
+    "features.interaktive-figuren.details.p2": {
+      "source": "f83e5c300001945a"
+    },
+    "features.interaktive-figuren.summary": {
+      "source": "670c8fa09de37d4f"
+    },
+    "features.interaktive-figuren.title": {
+      "source": "98c6588c32d0eae7"
+    },
+    "features.interaktive-figuren.where": {
+      "source": "eaf0d9e4c137297f"
     },
     "features.kalender-faerben.details.p1": {
       "source": "378cc6a06f9ebd29",
@@ -41156,6 +41180,9 @@
       "source": "335d238341fc2f5d",
       "output": "ce0a0aac66715f59"
     },
+    "agentProfiles.labels.domains.figures": {
+      "source": "35f43f644d4434d6"
+    },
     "agentProfiles.labels.domains.history": {
       "source": "9ded4c7377e55ec9",
       "output": "b085de0866999009"
@@ -50918,6 +50945,9 @@
     "editor.codeBlock.diagram": {
       "source": "97dcfac85ee2e2d6"
     },
+    "editor.codeBlock.figure": {
+      "source": "db612aff4c59117c"
+    },
     "editor.codeBlock.label": {
       "source": "6659914f26c1927a",
       "output": "519e4fa1d02f0d81"
@@ -51018,6 +51048,9 @@
     },
     "editor.diagram.failedAtLine": {
       "source": "e8318e0435311662"
+    },
+    "editor.diagram.figureFailed": {
+      "source": "fa00cb275f5f4066"
     },
     "editor.diagram.hideSource": {
       "source": "88312a3a77bb444b"
@@ -57366,6 +57399,21 @@
     "features.inhaltsverzeichnis.where": {
       "source": "555c89622c5c3c1c",
       "output": "b853078b06baf4aa"
+    },
+    "features.interaktive-figuren.details.p1": {
+      "source": "c5fc9bae05580074"
+    },
+    "features.interaktive-figuren.details.p2": {
+      "source": "f83e5c300001945a"
+    },
+    "features.interaktive-figuren.summary": {
+      "source": "670c8fa09de37d4f"
+    },
+    "features.interaktive-figuren.title": {
+      "source": "98c6588c32d0eae7"
+    },
+    "features.interaktive-figuren.where": {
+      "source": "eaf0d9e4c137297f"
     },
     "features.kalender-faerben.details.p1": {
       "source": "378cc6a06f9ebd29",
@@ -77943,6 +77991,9 @@
       "source": "335d238341fc2f5d",
       "output": "49024349b7f87404"
     },
+    "agentProfiles.labels.domains.figures": {
+      "source": "35f43f644d4434d6"
+    },
     "agentProfiles.labels.domains.history": {
       "source": "9ded4c7377e55ec9",
       "output": "f885f4556a590995"
@@ -87691,6 +87742,9 @@
     "editor.codeBlock.diagram": {
       "source": "97dcfac85ee2e2d6"
     },
+    "editor.codeBlock.figure": {
+      "source": "db612aff4c59117c"
+    },
     "editor.codeBlock.label": {
       "source": "6659914f26c1927a",
       "output": "a75173e6f2237317"
@@ -87791,6 +87845,9 @@
     },
     "editor.diagram.failedAtLine": {
       "source": "e8318e0435311662"
+    },
+    "editor.diagram.figureFailed": {
+      "source": "fa00cb275f5f4066"
     },
     "editor.diagram.hideSource": {
       "source": "88312a3a77bb444b"
@@ -94133,6 +94190,21 @@
     "features.inhaltsverzeichnis.where": {
       "source": "555c89622c5c3c1c",
       "output": "8dcf4c9bb6a4c1cc"
+    },
+    "features.interaktive-figuren.details.p1": {
+      "source": "c5fc9bae05580074"
+    },
+    "features.interaktive-figuren.details.p2": {
+      "source": "f83e5c300001945a"
+    },
+    "features.interaktive-figuren.summary": {
+      "source": "670c8fa09de37d4f"
+    },
+    "features.interaktive-figuren.title": {
+      "source": "98c6588c32d0eae7"
+    },
+    "features.interaktive-figuren.where": {
+      "source": "eaf0d9e4c137297f"
     },
     "features.kalender-faerben.details.p1": {
       "source": "378cc6a06f9ebd29",
@@ -114706,6 +114778,9 @@
       "source": "335d238341fc2f5d",
       "output": "0f610f6eccb0b84e"
     },
+    "agentProfiles.labels.domains.figures": {
+      "source": "35f43f644d4434d6"
+    },
     "agentProfiles.labels.domains.history": {
       "source": "9ded4c7377e55ec9",
       "output": "7dbea1fc9bf134cc"
@@ -124454,6 +124529,9 @@
     "editor.codeBlock.diagram": {
       "source": "97dcfac85ee2e2d6"
     },
+    "editor.codeBlock.figure": {
+      "source": "db612aff4c59117c"
+    },
     "editor.codeBlock.label": {
       "source": "6659914f26c1927a",
       "output": "7cc3e04d19c334a4"
@@ -124554,6 +124632,9 @@
     },
     "editor.diagram.failedAtLine": {
       "source": "e8318e0435311662"
+    },
+    "editor.diagram.figureFailed": {
+      "source": "fa00cb275f5f4066"
     },
     "editor.diagram.hideSource": {
       "source": "88312a3a77bb444b"
@@ -130895,6 +130976,21 @@
     "features.inhaltsverzeichnis.where": {
       "source": "555c89622c5c3c1c",
       "output": "e7bb2dd9d8274162"
+    },
+    "features.interaktive-figuren.details.p1": {
+      "source": "c5fc9bae05580074"
+    },
+    "features.interaktive-figuren.details.p2": {
+      "source": "f83e5c300001945a"
+    },
+    "features.interaktive-figuren.summary": {
+      "source": "670c8fa09de37d4f"
+    },
+    "features.interaktive-figuren.title": {
+      "source": "98c6588c32d0eae7"
+    },
+    "features.interaktive-figuren.where": {
+      "source": "eaf0d9e4c137297f"
     },
     "features.kalender-faerben.details.p1": {
       "source": "378cc6a06f9ebd29",
@@ -151467,6 +151563,9 @@
       "source": "335d238341fc2f5d",
       "output": "6ff9858a3ba5aeef"
     },
+    "agentProfiles.labels.domains.figures": {
+      "source": "35f43f644d4434d6"
+    },
     "agentProfiles.labels.domains.history": {
       "source": "9ded4c7377e55ec9",
       "output": "13e3bca8fc457265"
@@ -161215,6 +161314,9 @@
     "editor.codeBlock.diagram": {
       "source": "97dcfac85ee2e2d6"
     },
+    "editor.codeBlock.figure": {
+      "source": "db612aff4c59117c"
+    },
     "editor.codeBlock.label": {
       "source": "6659914f26c1927a",
       "output": "0beb1772d073cf8e"
@@ -161315,6 +161417,9 @@
     },
     "editor.diagram.failedAtLine": {
       "source": "e8318e0435311662"
+    },
+    "editor.diagram.figureFailed": {
+      "source": "fa00cb275f5f4066"
     },
     "editor.diagram.hideSource": {
       "source": "88312a3a77bb444b"
@@ -167656,6 +167761,21 @@
     "features.inhaltsverzeichnis.where": {
       "source": "555c89622c5c3c1c",
       "output": "a28c2bc0361239e9"
+    },
+    "features.interaktive-figuren.details.p1": {
+      "source": "c5fc9bae05580074"
+    },
+    "features.interaktive-figuren.details.p2": {
+      "source": "f83e5c300001945a"
+    },
+    "features.interaktive-figuren.summary": {
+      "source": "670c8fa09de37d4f"
+    },
+    "features.interaktive-figuren.title": {
+      "source": "98c6588c32d0eae7"
+    },
+    "features.interaktive-figuren.where": {
+      "source": "eaf0d9e4c137297f"
     },
     "features.kalender-faerben.details.p1": {
       "source": "378cc6a06f9ebd29",
@@ -188228,6 +188348,9 @@
       "source": "335d238341fc2f5d",
       "output": "aed2839e12e5b603"
     },
+    "agentProfiles.labels.domains.figures": {
+      "source": "35f43f644d4434d6"
+    },
     "agentProfiles.labels.domains.history": {
       "source": "9ded4c7377e55ec9",
       "output": "292fd4b5ec74f78e"
@@ -197976,6 +198099,9 @@
     "editor.codeBlock.diagram": {
       "source": "97dcfac85ee2e2d6"
     },
+    "editor.codeBlock.figure": {
+      "source": "db612aff4c59117c"
+    },
     "editor.codeBlock.label": {
       "source": "6659914f26c1927a",
       "output": "6b9faedbffb98ff4"
@@ -198076,6 +198202,9 @@
     },
     "editor.diagram.failedAtLine": {
       "source": "e8318e0435311662"
+    },
+    "editor.diagram.figureFailed": {
+      "source": "fa00cb275f5f4066"
     },
     "editor.diagram.hideSource": {
       "source": "88312a3a77bb444b"
@@ -204417,6 +204546,21 @@
     "features.inhaltsverzeichnis.where": {
       "source": "555c89622c5c3c1c",
       "output": "7bd4a0d09261070a"
+    },
+    "features.interaktive-figuren.details.p1": {
+      "source": "c5fc9bae05580074"
+    },
+    "features.interaktive-figuren.details.p2": {
+      "source": "f83e5c300001945a"
+    },
+    "features.interaktive-figuren.summary": {
+      "source": "670c8fa09de37d4f"
+    },
+    "features.interaktive-figuren.title": {
+      "source": "98c6588c32d0eae7"
+    },
+    "features.interaktive-figuren.where": {
+      "source": "eaf0d9e4c137297f"
     },
     "features.kalender-faerben.details.p1": {
       "source": "378cc6a06f9ebd29",
@@ -224989,6 +225133,9 @@
       "source": "335d238341fc2f5d",
       "output": "ff2f92eb134f1820"
     },
+    "agentProfiles.labels.domains.figures": {
+      "source": "35f43f644d4434d6"
+    },
     "agentProfiles.labels.domains.history": {
       "source": "9ded4c7377e55ec9",
       "output": "b6f1880943c8d3ba"
@@ -234724,6 +234871,9 @@
     "editor.codeBlock.diagram": {
       "source": "97dcfac85ee2e2d6"
     },
+    "editor.codeBlock.figure": {
+      "source": "db612aff4c59117c"
+    },
     "editor.codeBlock.label": {
       "source": "6659914f26c1927a",
       "output": "45b49b8b0365496e"
@@ -234824,6 +234974,9 @@
     },
     "editor.diagram.failedAtLine": {
       "source": "e8318e0435311662"
+    },
+    "editor.diagram.figureFailed": {
+      "source": "fa00cb275f5f4066"
     },
     "editor.diagram.hideSource": {
       "source": "88312a3a77bb444b"
@@ -241157,6 +241310,21 @@
     "features.inhaltsverzeichnis.where": {
       "source": "555c89622c5c3c1c",
       "output": "9464f01a814d7adc"
+    },
+    "features.interaktive-figuren.details.p1": {
+      "source": "c5fc9bae05580074"
+    },
+    "features.interaktive-figuren.details.p2": {
+      "source": "f83e5c300001945a"
+    },
+    "features.interaktive-figuren.summary": {
+      "source": "670c8fa09de37d4f"
+    },
+    "features.interaktive-figuren.title": {
+      "source": "98c6588c32d0eae7"
+    },
+    "features.interaktive-figuren.where": {
+      "source": "eaf0d9e4c137297f"
     },
     "features.kalender-faerben.details.p1": {
       "source": "378cc6a06f9ebd29",

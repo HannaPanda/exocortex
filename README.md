@@ -91,6 +91,8 @@ architecture decision behind it, so the details are one search away.
   back, never in code, switchable per account (issue #380)
 - diagrams from text: a code block in the language Mermaid is drawn, on a page,
   in a chat and behind a share link (ADR-149)
+- interactive calculators and small simulations the AI writes as a checked
+  definition, drawn in the same places and computed in the browser
 - pale line numbers beside a page's code blocks, off, on hover (default) or
   always per account; drawn by the editor, never copied, exported or stored
   (issue #321)

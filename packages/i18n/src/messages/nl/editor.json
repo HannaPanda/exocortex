@@ -347,7 +347,8 @@
     "alreadyTidy": "Code was al opgeschoond",
     "copy": "Code kopiëren",
     "copied": "Code gekopieerd",
-    "diagram": "Diagram (Mermaid)"
+    "diagram": "Diagram (Mermaid)",
+    "figure": "Interactieve figuur"
   },
   "diagram": {
     "untitled": "Diagram",
@@ -356,7 +357,8 @@
     "hideSource": "Bron verbergen",
     "failed": "Deze tekst is nog geen diagram.",
     "failedAtLine": "Deze tekst is nog geen diagram. Het probleem zit in regel {line}.",
-    "tooLong": "De bron is te lang om te tekenen."
+    "tooLong": "De bron is te lang om te tekenen.",
+    "figureFailed": "Deze figuur klopt nog niet. Plaats: {path}."
   },
   "callout": {
     "menuTitle": "Callout aanpassen",

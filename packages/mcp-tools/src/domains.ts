@@ -488,6 +488,24 @@ const DOMAIN_SPECS: Readonly<Record<ToolDomain, DomainSpec>> = {
       'url',
     ],
   },
+  // Chosen by its words alone, never by the routing (`mentionsFigures`): the
+  // questions of the routing are measured as they are (ADR-089).
+  figures: {
+    label: 'Interaktive Figuren im Chat und auf Seiten: Rechner, Regler, Schrittbilder.',
+    keywords: [
+      'interaktiv',
+      'interactive',
+      'rechner',
+      'calculator',
+      'regler',
+      'slider',
+      'simulation',
+      'simulier',
+      'simulat',
+      'animier',
+      'animat',
+    ],
+  },
   // Never chosen by keywords or by the routing: one tool, offered from the
   // start wherever `ai.codeExecutionEnabled` is on and the profile allows it
   // (issue #209, ADR-144). A task seldom says that it needs a calculation.
@@ -594,6 +612,12 @@ export function selectToolDomains(input: ToolSelectionInput): ToolDomain[] {
     }
   }
   return withCompanionDomains(chosen);
+}
+
+/** Whether the words of a task ask for an interactive figure (issue #424). */
+export function mentionsFigures(text: string): boolean {
+  const haystack = text.toLowerCase();
+  return DOMAIN_SPECS.figures.keywords.some((keyword) => haystack.includes(keyword));
 }
 
 /** The tools of `tools` that belong to one of `domains`. */

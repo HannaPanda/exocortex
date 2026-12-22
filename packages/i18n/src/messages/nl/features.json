@@ -342,6 +342,15 @@
     },
     "where": "In de editor met /Diagram, of kies in een codeblok de taal ‘Diagram (Mermaid)’. Vraag in de chat gewoon om een diagram."
   },
+  "interaktive-figuren": {
+    "title": "Interactieve rekenhulpen en figuren",
+    "summary": "Vraag de AI om een rekenhulp, een kleine simulatie of een tekening om stap voor stap te doorlopen. Je krijgt schuifregelaars, schakelaars en een tekening die meteen meebeweegt, in de chat of op een pagina.",
+    "details": {
+      "p1": "Een voorbeeld: ‘Maak een rentecalculator met schuifregelaars voor kapitaal, rente en jaren.’ Als je schuift, rekent je eigen browser. Het kost geen extra AI-aanroep en niemand anders ziet jouw instelling. Na het herladen begint de figuur opnieuw.",
+      "p2": "De figuur is een codeblok met de taal ‘Interactieve figuur’. Je kunt hem kopiëren, verplaatsen en via een deellink tonen zoals elk ander blok. ‘Bron tonen’ toont de beschrijving waaruit hij wordt getekend. Wil je hem veranderen, zeg de AI dan wat er anders moet. Er zijn vaste bouwstenen en geen vrij programma: schuifregelaar, schakelaar, stapknop, tekst en eenvoudige vormen."
+    },
+    "where": "Vraag erom in de chat, ook met ‘op deze pagina’. Agenten controleren een figuur met exo_figure_check."
+  },
   "code-aufraeumen": {
     "title": "Code opruimen",
     "summary": "Het penseel in het menu rechtsboven in het codeblok ruimt de code op: spaties en tabs aan het einde van regels verdwijnen, net als lege regels aan het begin en einde van het blok. Met Strg + Z haal je alles in één stap terug.",

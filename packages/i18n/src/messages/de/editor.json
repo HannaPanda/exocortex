@@ -347,7 +347,8 @@
     "alreadyTidy": "Code war schon aufgeräumt",
     "copy": "Code kopieren",
     "copied": "Code kopiert",
-    "diagram": "Diagramm (Mermaid)"
+    "diagram": "Diagramm (Mermaid)",
+    "figure": "Interaktive Figur"
   },
   "diagram": {
     "untitled": "Diagramm",
@@ -356,7 +357,8 @@
     "hideSource": "Quelltext ausblenden",
     "failed": "Dieser Text ergibt noch kein Diagramm.",
     "failedAtLine": "Dieser Text ergibt noch kein Diagramm. Es hakt in Zeile {line}.",
-    "tooLong": "Der Quelltext ist zu lang, um ihn zu zeichnen."
+    "tooLong": "Der Quelltext ist zu lang, um ihn zu zeichnen.",
+    "figureFailed": "Diese Figur stimmt noch nicht. Stelle: {path}."
   },
   "callout": {
     "menuTitle": "Hinweis anpassen",

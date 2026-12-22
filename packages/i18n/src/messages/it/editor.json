@@ -347,7 +347,8 @@
     "alreadyTidy": "Il codice era già formattato",
     "copy": "Copia codice",
     "copied": "Codice copiato",
-    "diagram": "Diagramma (Mermaid)"
+    "diagram": "Diagramma (Mermaid)",
+    "figure": "Figura interattiva"
   },
   "diagram": {
     "untitled": "Diagramma",
@@ -356,7 +357,8 @@
     "hideSource": "Nascondi sorgente",
     "failed": "Questo testo non è ancora un diagramma.",
     "failedAtLine": "Questo testo non è ancora un diagramma. Il problema è alla riga {line}.",
-    "tooLong": "Il sorgente è troppo lungo per essere disegnato."
+    "tooLong": "Il sorgente è troppo lungo per essere disegnato.",
+    "figureFailed": "Questa figura non è ancora corretta. Punto: {path}."
   },
   "callout": {
     "menuTitle": "Personalizza avviso",

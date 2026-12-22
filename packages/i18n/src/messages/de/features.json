@@ -342,6 +342,15 @@
     },
     "where": "Im Editor mit /Diagramm, oder in einem Codeblock die Sprache „Diagramm (Mermaid)“ wählen. Im Chat einfach um ein Diagramm bitten."
   },
+  "interaktive-figuren": {
+    "title": "Interaktive Rechner und Figuren",
+    "summary": "Bitte die KI um einen Rechner, eine kleine Simulation oder ein Bild zum Durchklicken. Du bekommst Regler, Schalter und eine Zeichnung, die sofort mitgeht, direkt im Chat oder auf einer Seite.",
+    "details": {
+      "p1": "Ein Beispiel: „Bau mir einen Zinsrechner mit Reglern für Kapital, Zins und Jahre.“ Beim Verschieben rechnet dein Browser selbst. Es kostet keinen weiteren KI-Aufruf, und niemand sonst sieht deine Einstellung. Nach dem Neuladen steht die Figur wieder am Anfang.",
+      "p2": "Die Figur ist ein Codeblock mit der Sprache „Interaktive Figur“. Er lässt sich kopieren, verschieben und per Freigabelink zeigen wie jeder andere Block. „Quelltext zeigen“ zeigt die Beschreibung, aus der sie gezeichnet wird. Zum Ändern sagst du der KI, was anders sein soll. Es gibt feste Bausteine und kein freies Programm: Regler, Schalter, Schrittknopf, Text und einfache Formen."
+    },
+    "where": "Im Chat darum bitten, auch mit „auf dieser Seite“. Agenten prüfen eine Figur mit exo_figure_check."
+  },
   "code-aufraeumen": {
     "title": "Code aufräumen",
     "summary": "Der Pinsel im Menü oben rechts im Codeblock räumt den Code auf: Leerzeichen und Tabs am Zeilenende verschwinden, ebenso leere Zeilen am Anfang und am Ende des Blocks. Strg + Z holt alles in einem Schritt zurück.",

@@ -342,6 +342,15 @@
     },
     "where": "Nell’editor con /Diagramma, oppure scegliendo il linguaggio «Diagramma (Mermaid)» in un blocco di codice. Nella chat basta chiedere un diagramma."
   },
+  "interaktive-figuren": {
+    "title": "Calcolatori e figure interattive",
+    "summary": "Chiedi all’IA un calcolatore, una piccola simulazione o un disegno da seguire passo per passo. Ottieni cursori, interruttori e un disegno che reagisce subito, nella chat o in una pagina.",
+    "details": {
+      "p1": "Un esempio: «Fammi un calcolatore di interessi con cursori per capitale, tasso e anni». Quando li sposti, calcola il tuo browser. Non costa un’altra chiamata all’IA e nessun altro vede la tua impostazione. Dopo il ricaricamento la figura riparte dall’inizio.",
+      "p2": "La figura è un blocco di codice con il linguaggio «Figura interattiva». Si può copiare, spostare e mostrare con un link di condivisione come ogni altro blocco. «Mostra sorgente» mostra la descrizione da cui viene disegnata. Per cambiarla, di’ all’IA che cosa deve essere diverso. Ci sono elementi fissi e nessun programma libero: cursore, interruttore, pulsante di passo, testo e forme semplici."
+    },
+    "where": "Chiedila nella chat, anche con «in questa pagina». Gli agenti verificano una figura con exo_figure_check."
+  },
   "code-aufraeumen": {
     "title": "Ripulisci codice",
     "summary": "Il pennello nel menu in alto a destra del blocco di codice ripulisce il codice: spazi e tabulazioni a fine riga scompaiono, così come le righe vuote all’inizio e alla fine del blocco. Con Strg + Z annulli tutto in un solo passaggio.",

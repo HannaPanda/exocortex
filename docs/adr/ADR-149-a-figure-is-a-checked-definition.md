@@ -1,6 +1,6 @@
 # ADR-149: a figure is a checked definition, not a program
 
-- Status: accepted for step 1 (Mermaid, live since 2026-12-22); steps 2 to 4 proposed
+- Status: accepted for steps 1 and 2; steps 3 and 4 proposed
 - Date: 2026-12-22
 
 ## Context
@@ -28,10 +28,13 @@ correctly six times out of six, against none in six for nested JSON.
 **The check is ours, and it comes before the renderer.** One pure function in
 `packages/contracts` refuses anything that is not a tree, unknown elements and
 properties, state names outside a fixed form, formulas that do not parse, and
-anything above fixed limits. The API asks it when writing, the browser before
-drawing. The renderer alone runs out of memory on an element containing itself.
+anything above fixed limits. The API asks it when a page is
+written and through `POST /api/figures/check`, the browser before drawing. A
+write with a figure that is not right stands and warns the writer: an import
+must not fail over one block, and nothing unchecked is ever drawn. The renderer alone runs out of memory on an element containing itself.
 
-**The definition lives in the page, as a block.** Its text is part of the Yjs
+**The definition lives in the page, as a code block** with the language
+`figure`, beside `mermaid`, so it needs no node of its own. Its text is part of the Yjs
 document, like everything else on the page (rule 5). There is no artifact table
 and no second permission question. What a reader does with a slider stays in
 their browser and is never written. A figure in a chat is part of the answer,

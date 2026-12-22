@@ -242,6 +242,14 @@ export const PAGE_FEATURES: readonly RegisteredFeature[] = [
     ui: {},
   }),
   defineFeature({
+    id: 'interaktive-figuren',
+    area: 'ki',
+    since: '2026-12-22',
+    references: ['#424'],
+    ui: {},
+    tools: ['exo_figure_check'],
+  }),
+  defineFeature({
     id: 'code-aufraeumen',
     area: 'seiten',
     since: '2026-12-02',

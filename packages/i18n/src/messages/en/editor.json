@@ -347,7 +347,8 @@
     "alreadyTidy": "Code was already tidy",
     "copy": "Copy code",
     "copied": "Code copied",
-    "diagram": "Diagram (Mermaid)"
+    "diagram": "Diagram (Mermaid)",
+    "figure": "Interactive figure"
   },
   "diagram": {
     "untitled": "Diagram",
@@ -356,7 +357,8 @@
     "hideSource": "Hide source",
     "failed": "This text is not a diagram yet.",
     "failedAtLine": "This text is not a diagram yet. The problem is in line {line}.",
-    "tooLong": "The source is too long to draw."
+    "tooLong": "The source is too long to draw.",
+    "figureFailed": "This figure is not right yet. Place: {path}."
   },
   "callout": {
     "menuTitle": "Customize callout",

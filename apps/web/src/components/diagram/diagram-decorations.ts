@@ -3,12 +3,15 @@ import { type Node as ProseMirrorNode } from '@tiptap/pm/model';
 import { type EditorState, Plugin, PluginKey, type Transaction } from '@tiptap/pm/state';
 import { Decoration, DecorationSet, type EditorView } from '@tiptap/pm/view';
 
-import { BLOCK_ID_ATTRIBUTE, codeBlocksOf, isDiagramLanguage } from '@exocortex/editor';
+import { BLOCK_ID_ATTRIBUTE, codeBlocksOf } from '@exocortex/editor';
+
+import { isDrawnLanguage } from './use-diagram';
 
 /** One diagram of the page: the element its picture goes into, and its text. */
 export interface PlacedDiagram {
   key: string;
   host: HTMLElement;
+  language: string;
   source: string;
   sourceShown: boolean;
 }
@@ -29,12 +32,14 @@ interface DiagramsState {
 
 type DiagramsMeta = { drawn: { key: string; ok: boolean } } | { toggle: string };
 
+const CONTROLS = 'input, [role="switch"], [data-slot="slider"]';
+
 const diagramsKey = new PluginKey<DiagramsState>('diagrams');
 
 function blocksOf(doc: ProseMirrorNode): DiagramsState['blocks'] {
   const seen = new Set<string>();
   return codeBlocksOf(doc, 'codeBlock')
-    .filter(({ node }) => isDiagramLanguage(node.attrs.language))
+    .filter(({ node }) => isDrawnLanguage(node.attrs.language))
     .map(({ node, pos }, index) => {
       const id: unknown = node.attrs[BLOCK_ID_ATTRIBUTE];
       // A block just made or pasted has no id of its own yet.
@@ -48,6 +53,10 @@ function caretBlock(state: EditorState, blocks: DiagramsState['blocks']): string
   const { from, to } = state.selection;
   const inside = blocks.find(({ node, pos }) => from > pos && to < pos + node.nodeSize);
   return inside?.key ?? null;
+}
+
+function textOf(blocks: DiagramsState['blocks'], key: string | null): string | null {
+  return blocks.find((block) => block.key === key)?.node.textContent ?? null;
 }
 
 /**
@@ -66,14 +75,19 @@ export const DiagramDecorations = Extension.create({
   addProseMirrorPlugins() {
     const { editor } = this;
     const hosts = new Map<string, HTMLElement>();
+    // A page just opened has a selection too, at its start, and nobody put it there.
+    let touched = false;
     const hostOf = (key: string): HTMLElement => {
       const known = hosts.get(key);
       if (known !== undefined) return known;
       const host = document.createElement('div');
       host.className = 'exocortex-diagram';
       host.contentEditable = 'false';
-      // Its buttons are no place for the caret.
-      host.addEventListener('mousedown', (event) => event.preventDefault());
+      // It is no place for the caret; a figure's controls take their own focus.
+      host.addEventListener('mousedown', (event) => {
+        const control = event.target instanceof Element ? event.target.closest(CONTROLS) : null;
+        if (control === null) event.preventDefault();
+      });
       hosts.set(key, host);
       return host;
     };
@@ -85,7 +99,13 @@ export const DiagramDecorations = Extension.create({
         const caretShows = next.caretIn === key && next.dismissed !== key;
         const sourceShown = !next.drawn.has(key) || next.opened.has(key) || caretShows;
         const host = hostOf(key);
-        placed.push({ key, host, source: node.textContent, sourceShown });
+        placed.push({
+          key,
+          host,
+          language: String(node.attrs.language),
+          source: node.textContent,
+          sourceShown,
+        });
         decorations.push(
           Decoration.node(pos, pos + node.nodeSize, {
             'data-diagram': sourceShown ? 'source' : 'picture',
@@ -122,7 +142,7 @@ export const DiagramDecorations = Extension.create({
       const blocks = docChanged ? blocksOf(transaction.doc) : previous.blocks;
       if (blocks.length === 0 && previous.blocks.length === 0) return previous;
       const caretIn =
-        (docChanged || selectionSet) && editor.isEditable
+        touched && (docChanged || selectionSet) && editor.isEditable
           ? caretBlock(state, blocks)
           : previous.caretIn;
       const next = {
@@ -131,7 +151,11 @@ export const DiagramDecorations = Extension.create({
         opened: previous.opened,
         caretIn,
         // Typing into a source brings it back: nobody writes blind.
-        dismissed: docChanged || caretIn !== previous.caretIn ? null : previous.dismissed,
+        dismissed:
+          caretIn !== previous.caretIn ||
+          textOf(blocks, caretIn) !== textOf(previous.blocks, caretIn)
+            ? null
+            : previous.dismissed,
       };
       if (meta === undefined) {
         const same = !docChanged && caretIn === previous.caretIn;
@@ -161,7 +185,15 @@ export const DiagramDecorations = Extension.create({
             }),
           apply: (transaction, previous, _, state) => apply(transaction, previous, state),
         },
-        props: { decorations: (state) => diagramsKey.getState(state)?.decorations },
+        props: {
+          decorations: (state) => diagramsKey.getState(state)?.decorations,
+          handleDOMEvents: {
+            focus: () => {
+              touched = true;
+              return false;
+            },
+          },
+        },
       }),
     ];
   },

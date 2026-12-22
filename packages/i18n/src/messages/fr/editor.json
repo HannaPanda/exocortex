@@ -347,7 +347,8 @@
     "alreadyTidy": "Le code était déjà propre",
     "copy": "Copier le code",
     "copied": "Code copié",
-    "diagram": "Diagramme (Mermaid)"
+    "diagram": "Diagramme (Mermaid)",
+    "figure": "Figure interactive"
   },
   "diagram": {
     "untitled": "Diagramme",
@@ -356,7 +357,8 @@
     "hideSource": "Masquer la source",
     "failed": "Ce texte ne forme pas encore un diagramme.",
     "failedAtLine": "Ce texte ne forme pas encore un diagramme. Le problème est à la ligne {line}.",
-    "tooLong": "La source est trop longue pour être dessinée."
+    "tooLong": "La source est trop longue pour être dessinée.",
+    "figureFailed": "Cette figure n’est pas encore correcte. Endroit : {path}."
   },
   "callout": {
     "menuTitle": "Personnaliser l’encadré",

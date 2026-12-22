@@ -33,6 +33,7 @@ import { ENTITY_TOOLS } from './tools/entities.js';
 import { EVAL_TOOLS } from './tools/evals.js';
 import { FAVORITE_TOOLS } from './tools/favorites.js';
 import { FEATURE_TOOLS } from './tools/features.js';
+import { FIGURE_TOOLS } from './tools/figures.js';
 import { FOREIGN_CONTENT_TOOLS } from './tools/foreign-content.js';
 import { IMAGE_GENERATION_TOOLS } from './tools/image-generation.js';
 import { INBOX_TOOLS } from './tools/inbox.js';
@@ -123,6 +124,7 @@ const CATALOGUED_TOOLS: readonly AnyToolDefinition[] = [
   ...CHAT_TOOLS,
   ...CHAT_QUESTION_TOOLS,
   ...CODE_TOOLS,
+  ...FIGURE_TOOLS,
   chatChecklistTool,
   ...IMAGE_GENERATION_TOOLS,
   ...RESEARCH_TOOLS,
