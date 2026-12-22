@@ -1,6 +1,13 @@
 'use client';
 
-import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import {
+  type InfiniteData,
+  type QueryClient,
+  useInfiniteQuery,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from '@tanstack/react-query';
 import * as React from 'react';
 
 import {
@@ -9,6 +16,7 @@ import {
   type CreateDatabaseRowRequest,
   type CreateDatabaseViewRequest,
   DATABASE_ROW_BATCH_MAX,
+  DATABASE_ROWS_PAGE_MAX,
   type DatabaseProperty,
   type DatabasePropertyOption,
   type DatabaseRow,
@@ -30,6 +38,7 @@ import {
 } from '@exocortex/contracts';
 
 import { apiRequest } from './client';
+import { refreshDatabaseRows } from './database-rows-refresh';
 import { queryKeys } from './query-keys';
 
 export const databaseQueryKeys = {
@@ -63,7 +72,7 @@ export function useDatabaseProperties(documentId: string | undefined) {
 
 function invalidateDatabase(client: ReturnType<typeof useQueryClient>, documentId: string): void {
   void client.invalidateQueries({ queryKey: databaseQueryKeys.properties(documentId) });
-  void client.invalidateQueries({ queryKey: ['database', documentId, 'rows'] });
+  void refreshDatabaseRows(client, documentId);
 }
 
 export function useCreateDatabaseProperty(documentId: string) {
@@ -193,7 +202,7 @@ export function useUpdateDatabaseView(documentId: string) {
       }),
     onSuccess: () => {
       void client.invalidateQueries({ queryKey: databaseQueryKeys.views(documentId) });
-      void client.invalidateQueries({ queryKey: ['database', documentId, 'rows'] });
+      void refreshDatabaseRows(client, documentId);
     },
   });
 }
@@ -228,7 +237,7 @@ export function useUpdateDatabaseViewSorts(documentId: string, viewId: string) {
       // This mutation still counts as running while its own callback runs.
       if (client.isMutating({ mutationKey }) > 1) return;
       void client.invalidateQueries({ queryKey: viewsKey });
-      void client.invalidateQueries({ queryKey: ['database', documentId, 'rows'] });
+      void refreshDatabaseRows(client, documentId);
     },
   });
 
@@ -308,8 +317,18 @@ export function useDeleteDatabaseView(documentId: string) {
 // Rows
 // ---------------------------------------------------------------------------
 
-/** The most rows one request answers with (`paginationSchema`). */
-const ROWS_PAGE_SIZE = 100;
+/**
+ * How many rows the first request of a view asks for, and each one after it.
+ * The first is small so that a view is there at once; the rest is large so
+ * that reading a big database again stays a handful of requests.
+ */
+const FIRST_ROWS = 100;
+const NEXT_ROWS = DATABASE_ROWS_PAGE_MAX;
+
+interface RowsPageParam {
+  limit: number;
+  cursor?: string;
+}
 
 const NO_ROWS: DatabaseRow[] = [];
 
@@ -317,7 +336,7 @@ const NO_ROWS: DatabaseRow[] = [];
 export interface DatabaseRowsQuery {
   rows: DatabaseRow[];
   isPending: boolean;
-  /** The rows could not be read at all; a failed further page is `loadMoreFailed`. */
+  /** No rows could be read at all. Rows already shown stay when a refresh fails. */
   isError: boolean;
   refetch: () => void;
   /** Rows exist that `rows` does not hold yet. */
@@ -330,8 +349,8 @@ export interface DatabaseRowsQuery {
 }
 
 /**
- * The rows of a view, a hundred at a time (issue #447): the first hundred are
- * there at once, `loadMore` appends the next. After a change every loaded page
+ * The rows of a view, page by page (issue #447): the first hundred are there
+ * at once, `loadMore` appends the next five hundred. After a change every loaded page
  * is read again in order, each from the place the one before it ended.
  *
  * The cursor counts rows, so a row created or trashed between two pages can
@@ -343,13 +362,16 @@ export function useDatabaseRows(
 ): DatabaseRowsQuery {
   const query = useInfiniteQuery({
     queryKey: [...databaseQueryKeys.rows(documentId ?? 'none', viewId), 'pages'],
-    initialPageParam: undefined as string | undefined,
-    queryFn: ({ pageParam }) =>
+    initialPageParam: { limit: FIRST_ROWS } as RowsPageParam,
+    queryFn: ({ pageParam, signal }) =>
       apiRequest<QueryDatabaseRowsResponse>(`/api/documents/${documentId ?? ''}/rows/query`, {
         method: 'POST',
-        body: { viewId, limit: ROWS_PAGE_SIZE, cursor: pageParam },
+        body: { viewId, ...pageParam },
+        // A refresh that is overtaken stops asking for its remaining pages.
+        signal,
       }),
-    getNextPageParam: (lastPage) => lastPage.nextCursor ?? undefined,
+    getNextPageParam: (lastPage): RowsPageParam | undefined =>
+      lastPage.nextCursor === null ? undefined : { limit: NEXT_ROWS, cursor: lastPage.nextCursor },
     enabled: documentId !== undefined,
   });
   const { data, fetchNextPage, refetch } = query;
@@ -365,7 +387,7 @@ export function useDatabaseRows(
   return {
     rows,
     isPending: query.isPending,
-    isError: query.isError && !query.isFetchNextPageError,
+    isError: query.isError && data === undefined,
     refetch: React.useCallback(() => void refetch(), [refetch]),
     hasMore: query.hasNextPage,
     isLoadingMore: query.isFetchingNextPage,
@@ -405,14 +427,14 @@ export function useAllDatabaseRows(
  * with `overlaps` (the operator exists for exactly this) and the pages are
  * followed to the end.
  */
-const CALENDAR_PAGE_SIZE = 100;
+const CALENDAR_PAGE_SIZE = DATABASE_ROWS_PAGE_MAX;
 
 /**
- * Where following the pages stops. Ten pages is far more than a year of one
+ * Where following the pages stops. A thousand rows is far more than a year of one
  * person's appointments and still a bounded number of requests, and the caller
  * is told when it was reached rather than being handed a silent truncation.
  */
-const CALENDAR_MAX_PAGES = 10;
+const CALENDAR_MAX_PAGES = 2;
 
 export interface CalendarRowsResult {
   rows: DatabaseRow[];
@@ -430,7 +452,7 @@ export function useDatabaseCalendarRows(input: {
   const { documentId, viewId, datePropertyId, from, to } = input;
   return useQuery({
     queryKey: [...databaseQueryKeys.rows(documentId, viewId), 'calendar', datePropertyId, from, to],
-    queryFn: async (): Promise<CalendarRowsResult> => {
+    queryFn: async ({ signal }): Promise<CalendarRowsResult> => {
       const rows: DatabaseRow[] = [];
       let cursor: string | undefined;
       for (let page = 0; page < CALENDAR_MAX_PAGES; page += 1) {
@@ -445,7 +467,7 @@ export function useDatabaseCalendarRows(input: {
         };
         const response = await apiRequest<QueryDatabaseRowsResponse>(
           `/api/documents/${documentId}/rows/query`,
-          { method: 'POST', body: request },
+          { method: 'POST', body: request, signal },
         );
         rows.push(...response.rows);
         if (response.nextCursor === null) return { rows, complete: true };
@@ -465,13 +487,43 @@ export function useCreateDatabaseRow(documentId: string) {
         body: request,
       }),
     onSuccess: () => {
-      void client.invalidateQueries({ queryKey: ['database', documentId, 'rows'] });
+      void refreshDatabaseRows(client, documentId);
       // The database's own detail carries `rowCount`, which the context panel
       // prints. Without this the panel keeps the number it was given when the
       // database was opened, so a freshly added row leaves it reading "0".
       void client.invalidateQueries({ queryKey: queryKeys.document(documentId) });
     },
   });
+}
+
+/**
+ * Puts rows a write has just answered with into the loaded views, so a changed
+ * cell shows its new value at once and not when the next refresh is due
+ * (`refreshDatabaseRows` paces them). Which rows a view holds, and in which
+ * order, is only the refresh's to say.
+ */
+function showWrittenRows(
+  client: QueryClient,
+  documentId: string,
+  written: readonly DatabaseRow[],
+): void {
+  const byId = new Map(written.map((row) => [row.document.id, row]));
+  client.setQueriesData<InfiniteData<QueryDatabaseRowsResponse, RowsPageParam>>(
+    {
+      queryKey: ['database', documentId, 'rows'],
+      predicate: (query) => query.queryKey.at(-1) === 'pages',
+    },
+    (data) =>
+      data === undefined
+        ? undefined
+        : {
+            ...data,
+            pages: data.pages.map((page) => ({
+              ...page,
+              rows: page.rows.map((row) => byId.get(row.document.id) ?? row),
+            })),
+          },
+  );
 }
 
 export function useUpdateDatabaseRowValues(documentId: string) {
@@ -482,8 +534,9 @@ export function useUpdateDatabaseRowValues(documentId: string) {
         method: 'PATCH',
         body: input.request,
       }),
-    onSuccess: (_row, variables) => {
-      void client.invalidateQueries({ queryKey: ['database', documentId, 'rows'] });
+    onSuccess: (row, variables) => {
+      showWrittenRows(client, documentId, [row]);
+      void refreshDatabaseRows(client, documentId);
       // The table, board and gallery all read from `rows` above; the
       // context panel's properties tab reads a single row by its own id
       // instead (`useDocumentRow`), so it needs its own invalidation.
@@ -502,8 +555,7 @@ function invalidateAfterRowBatch(
   documentId: string,
   structural: boolean,
 ): void {
-  void client.invalidateQueries({ queryKey: ['database', documentId, 'rows'] });
-  void client.invalidateQueries({ queryKey: ['database', 'row'] });
+  void refreshDatabaseRows(client, documentId);
   if (!structural) return;
   // The sidebar's tree follows through the `document.*` events every row
   // created or archived announces.
@@ -536,7 +588,7 @@ export function useUpdateDatabaseRows(documentId: string) {
         apiRequest<DatabaseRowsResponse>(`/api/documents/${documentId}/rows/values`, {
           method: 'PATCH',
           body: { ...request, rowIds },
-        }),
+        }).then(({ rows }) => showWrittenRows(client, documentId, rows)),
       ),
     onSettled: () => invalidateAfterRowBatch(client, documentId, false),
   });
@@ -604,7 +656,7 @@ export function invalidateDatabaseAfterEvent(
   client: ReturnType<typeof useQueryClient>,
   event: { kind: 'row' | 'property' | 'view'; documentId: string },
 ): void {
-  void client.invalidateQueries({ queryKey: ['database', event.documentId, 'rows'] });
+  void refreshDatabaseRows(client, event.documentId);
   if (event.kind === 'view') {
     void client.invalidateQueries({ queryKey: databaseQueryKeys.views(event.documentId) });
     return;
@@ -612,7 +664,6 @@ export function invalidateDatabaseAfterEvent(
   if (event.kind === 'property') {
     void client.invalidateQueries({ queryKey: databaseQueryKeys.properties(event.documentId) });
   }
-  void client.invalidateQueries({ queryKey: ['database', 'row'] });
 }
 
 /**

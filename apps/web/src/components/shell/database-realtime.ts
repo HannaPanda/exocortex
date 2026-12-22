@@ -4,6 +4,7 @@ import { useQueryClient } from '@tanstack/react-query';
 
 import { invalidateAiFillAfterEvent } from '@/lib/api/database-ai-fill-queries';
 import { invalidateDatabaseAfterEvent } from '@/lib/api/database-queries';
+import { refreshDatabaseRows } from '@/lib/api/database-rows-refresh';
 import { useRealtimeEvent } from '@/lib/realtime/realtime-provider';
 
 /**
@@ -34,7 +35,9 @@ export function useDatabaseRealtime(): void {
   // parent is no database invalidates nothing that is cached.
   const parentChanged = (parentId: string | null): void => {
     if (parentId === null) return;
-    void queryClient.invalidateQueries({ queryKey: ['database', parentId, 'rows'] });
+    const rowsKey = ['database', parentId, 'rows'];
+    if (queryClient.getQueryCache().findAll({ queryKey: rowsKey }).length === 0) return;
+    void refreshDatabaseRows(queryClient, parentId);
   };
   useRealtimeEvent('document.created', (event) => parentChanged(event.payload.document.parentId));
   // A row renamed (or given a symbol) where the table cannot see it: in the

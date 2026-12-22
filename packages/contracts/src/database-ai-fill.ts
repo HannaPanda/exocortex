@@ -264,8 +264,15 @@ const PRESET_INSTRUCTIONS: Record<AiFillPreset, (language: string) => string> = 
 // Runs and cells
 // ---------------------------------------------------------------------------
 
-/** A batch may name at most this many rows, whatever the setting says. */
+/** A batch may hold at most this many rows, whatever the setting says. */
 export const AI_FILL_MAX_ROWS_CEILING = 500;
+
+/**
+ * How many rows a request may name. Far above what a batch takes, so that a
+ * large selection is refused by the service, which says it is too many rows
+ * (`ai_fill_too_many_rows`), and not as a malformed request (issue #447).
+ */
+export const AI_FILL_NAMED_ROWS_MAX = 10_000;
 
 export const AI_FILL_CELL_STATUSES = [
   'queued',
@@ -329,7 +336,7 @@ export type AiFillCellErrorCode = z.infer<typeof aiFillCellErrorCodeSchema>;
 export const startAiFillRequestSchema = z.object({
   propertyId: idSchema,
   /** The rows to fill; absent means every row of the database. */
-  rowIds: z.array(idSchema).min(1).max(AI_FILL_MAX_ROWS_CEILING).optional(),
+  rowIds: z.array(idSchema).min(1).max(AI_FILL_NAMED_ROWS_MAX).optional(),
   mode: aiFillModeSchema.default('empty_only'),
   /** The model for this batch only; absent means the column's, then the workspace's default. */
   model: aiFillModelSlugSchema.optional(),

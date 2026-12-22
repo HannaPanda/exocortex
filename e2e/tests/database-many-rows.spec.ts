@@ -158,9 +158,51 @@ test.describe('a database with more rows than one page (issue #447)', () => {
     }).toPass({ timeout: 30_000 });
   });
 
+  test('a change to many rows costs a few refreshes, not one per row', async ({
+    page,
+    baseURL,
+  }) => {
+    test.setTimeout(240_000);
+    const { base, ordered, statusId, optionId, headers } = await databaseWithManyRows(
+      page,
+      baseURL,
+    );
+    await page.reload();
+    const rows = page.locator('[data-testid^="database-row-"]');
+    await expect(rows.first()).toBeVisible({ timeout: 15_000 });
+    await expect(async () => {
+      await page
+        .getByTestId('table-scroll')
+        .evaluate((element) => element.scrollTo(0, element.scrollHeight));
+      expect(await rows.count()).toBe(ROWS);
+    }).toPass({ timeout: 30_000 });
+
+    let reads = 0;
+    const refused: number[] = [];
+    page.on('response', (response) => {
+      if (!response.url().endsWith('/rows/query')) return;
+      reads += 1;
+      if (!response.ok()) refused.push(response.status());
+    });
+    for (let start = 0; start < ROWS; start += 100) {
+      await answered(
+        await page.request.patch(`${base}/rows/values`, {
+          headers,
+          data: {
+            rowIds: ordered.slice(start, start + 100),
+            values: [{ propertyId: statusId, value: optionId }],
+          },
+        }),
+      );
+    }
+    await expect(rows.filter({ hasText: 'Wartet' })).toHaveCount(ROWS, { timeout: 60_000 });
+    expect(refused).toEqual([]);
+    expect(reads).toBeLessThan(40);
+  });
+
   test('a selection of more than a hundred rows goes into the trash', async ({ page, baseURL }) => {
     test.setTimeout(240_000);
-    await databaseWithManyRows(page, baseURL);
+    const { base, headers } = await databaseWithManyRows(page, baseURL);
     await page.reload();
     const rows = page.locator('[data-testid^="database-row-"]');
     await expect(rows.first()).toBeVisible({ timeout: 15_000 });
@@ -175,5 +217,12 @@ test.describe('a database with more rows than one page (issue #447)', () => {
     await page.getByTestId('selection-trash').click();
     await page.getByTestId('destructive-confirm-button').click();
     await expect(rows).toHaveCount(0, { timeout: 90_000 });
+    // Empty, not failed: the refreshes of 250 events stay under the rate limit.
+    await expect(page.getByTestId('table-scroll')).toBeVisible();
+    await expect(page.getByRole('alert')).toHaveCount(0);
+    const left = await answered<Rows>(
+      await page.request.post(`${base}/rows/query`, { headers, data: { limit: 100 } }),
+    );
+    expect(left.rows).toHaveLength(0);
   });
 });

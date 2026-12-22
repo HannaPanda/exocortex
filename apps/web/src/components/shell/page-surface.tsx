@@ -14,6 +14,7 @@ import { PageCover, PageCoverAddButton } from '@/components/document/page-cover'
 import { PageIconAddButton, PageIconButton } from '@/components/document/page-icon-picker';
 import { PageOverview } from '@/components/document/page-overview';
 import { CollaborativeEditor } from '@/components/editor/collaborative-editor';
+import { refreshDatabaseRows } from '@/lib/api/database-rows-refresh';
 import { useUpdateDocument } from '@/lib/api/document-queries';
 import { useDocumentHrefs } from '@/lib/document-href-context';
 
@@ -71,9 +72,7 @@ export function PageHead({
             .mutateAsync({ documentId: detail.id, request: { title: nextTitle } })
             .then(() => {
               if (collectionId === null) return;
-              void queryClient.invalidateQueries({
-                queryKey: ['database', collectionId, 'rows'],
-              });
+              void refreshDatabaseRows(queryClient, collectionId);
             });
         }}
       />

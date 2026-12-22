@@ -324,15 +324,19 @@ order until the drop: moving the captured grip's node would end the drag.
    `databaseViewTypeSchema` in contracts.
 2. Add a renderer in `apps/web/src/components/database/`, taking the same
    props shape the other four use (`workspaceId`, `documentId`, `view`,
-   `properties`, `readOnly`) and reading rows via `useDatabaseRows(documentId, view.id)`. **100 rows is the
-   API's pagination ceiling** (`paginationSchema` in
-   `packages/contracts/src/primitives.ts`), so a view holds the loaded pages and
-   ends with `<MoreRows query={…}>`, which loads the next page before the reader
+   `properties`, `readOnly`) and reading rows via `useDatabaseRows(documentId, view.id)`. **One query answers at
+   most 500 rows** (`DATABASE_ROWS_PAGE_MAX`; the MCP tool stays at 100), so a view holds the loaded pages and
+   ends with `<MoreRows query={…}>`, which loads the next page (100 rows first, then 500 each) before the reader
    reaches the end and says so while rows are missing (issue #447). A view whose
    shape is wrong until it is complete reads everything: a board through
    `useAllDatabaseRows` (on its own up to 2000 rows, then by a button), a calendar
    by narrowing the query to its window (`useDatabaseCalendarRows`). No view may
-   stop at the first hundred without a word.
+   stop at the first hundred without a word. And no code
+   invalidates a database's rows itself: `refreshDatabaseRows`
+   (`lib/api/database-rows-refresh.ts`) reads at once after a single change and
+   gathers the rest, half a second per request the view takes, because a change
+   to several rows is one event per row and the API answers 300 requests a
+   minute.
 3. Wire it into `database-shell.tsx`'s per-type dispatch and into
    `view-tabs.tsx`'s `VIEW_TYPE_LABELS`/`VIEW_TYPE_ICONS`/`VIEW_TYPES` so the
    "+" menu can create one.

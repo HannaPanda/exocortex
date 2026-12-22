@@ -7,6 +7,7 @@ import { type DatabaseRow } from '@exocortex/contracts';
 
 import { apiRequest } from '@/lib/api/client';
 import { databaseQueryKeys } from '@/lib/api/database-queries';
+import { refreshDatabaseRows } from '@/lib/api/database-rows-refresh';
 
 import { applyCardMove, type CardMove, NO_VALUE_COLUMN } from './board-cards';
 
@@ -83,10 +84,11 @@ export function useBoardMoves(documentId: string, loaded: readonly DatabaseRow[]
       if (!inNewColumn) settle(move);
       setFailure({ rowId: move.rowId, reason: error.message, inNewColumn });
     },
-    onSettled: async (_data, _error, move) => {
+    onSettled: (_data, _error, move) => {
       void client.invalidateQueries({ queryKey: databaseQueryKeys.row(move.rowId) });
-      await client.invalidateQueries({ queryKey: ['database', documentId, 'rows'] });
-      settle(move);
+      // Not awaited: the next move is stored now, however long this one waits
+      // for its refresh; until then the overlay shows both.
+      void refreshDatabaseRows(client, documentId).then(() => settle(move));
     },
   });
 

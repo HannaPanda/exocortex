@@ -8,6 +8,7 @@ import {
   type DocumentRowResponse,
   documentRowResponseSchema,
   idSchema,
+  paginationSchema,
   queryDatabaseRowsRequestSchema,
   queryDatabaseRowsResponseSchema,
   updateDatabaseRowValuesRequestSchema,
@@ -63,7 +64,10 @@ export const ROW_VALUES_DESCRIPTION =
 
 const databaseQueryInputSchema = z
   .object({ documentId: idSchema })
-  .extend(queryDatabaseRowsRequestSchema.shape);
+  .extend(queryDatabaseRowsRequestSchema.shape)
+  // A person's view reads up to 500 rows at once; an answer to a model is
+  // shown to it whole in its context, so it stays at the usual hundred.
+  .extend({ limit: paginationSchema.shape.limit });
 
 export const databaseQueryTool: AnyToolDefinition = defineTool({
   name: 'exo_database_query',

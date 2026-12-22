@@ -838,6 +838,12 @@ export const documentRowResponseSchema = z.object({
 });
 export type DocumentRowResponse = z.infer<typeof documentRowResponseSchema>;
 
+/**
+ * The most rows one query answers with. Above the usual hundred, because a view
+ * holds every row it shows and reads them again after a change (issue #447).
+ */
+export const DATABASE_ROWS_PAGE_MAX = 500;
+
 export const queryDatabaseRowsRequestSchema = z.object({
   /** Omit to query ad hoc with inline filters/sorts instead of a saved view. */
   viewId: idSchema.optional(),
@@ -851,6 +857,7 @@ export const queryDatabaseRowsRequestSchema = z.object({
   filters: databaseQueryFilterGroupSchema.optional(),
   sorts: z.array(databaseQuerySortSchema).optional(),
   ...paginationSchema.shape,
+  limit: z.coerce.number().int().min(1).max(DATABASE_ROWS_PAGE_MAX).default(20),
 });
 export type QueryDatabaseRowsRequest = z.infer<typeof queryDatabaseRowsRequestSchema>;
 

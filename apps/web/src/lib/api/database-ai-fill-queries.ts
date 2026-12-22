@@ -13,6 +13,7 @@ import {
 
 import { apiRequest } from './client';
 import { databaseQueryKeys } from './database-queries';
+import { refreshDatabaseRows } from './database-rows-refresh';
 
 /**
  * A column's AI instruction and the batches that fill it (issue #237,
@@ -26,8 +27,7 @@ export const aiFillQueryKeys = {
 
 function invalidateAfterFill(client: ReturnType<typeof useQueryClient>, documentId: string): void {
   void client.invalidateQueries({ queryKey: aiFillQueryKeys.list(documentId) });
-  void client.invalidateQueries({ queryKey: ['database', documentId, 'rows'] });
-  void client.invalidateQueries({ queryKey: ['database', 'row'] });
+  void refreshDatabaseRows(client, documentId);
 }
 
 export function useSetPropertyAi(documentId: string) {

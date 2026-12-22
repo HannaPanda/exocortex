@@ -117,7 +117,7 @@ function attachPresence(
     color: presenceColor(currentUser.id),
   });
   // A field of its own rather than inside `user`: the caret extension sets
-  // `user` again with its own two keys and would drop a third. The account
+  // `user` again with the keys it was configured with and drops any other. The account
   // id is what lets a second device of the same person read as "you"
   // (issue #297); the people on the page already see who is there.
   provider.awareness?.setLocalStateField(PRESENCE_ACCOUNT_FIELD, currentUser.id);
