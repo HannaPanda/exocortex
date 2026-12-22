@@ -57,7 +57,7 @@ export function speakableText(markdown: string): string {
       continue;
     }
     const line = raw.replace(/^(?:\s{0,3}>\s?)+/u, '').replace(/^\s*\[![A-Za-z]+\]\s*/u, '');
-    if (line.trim().length === 0 || /^\s*(?:[-*_]\s*){3,}$/u.test(line)) {
+    if (line.trim().length === 0 || /^[-*_]{3,}$/u.test(line.replace(/\s/gu, ''))) {
       flush();
       continue;
     }

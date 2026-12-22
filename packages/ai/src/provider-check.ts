@@ -92,11 +92,11 @@ function elevenLabsQuota(body: unknown): AiConnectionQuota | null {
   };
 }
 
-const QUOTAS: Readonly<Record<string, (body: unknown) => AiConnectionQuota | null>> = {
-  openrouter: openRouterQuota,
-  synthetic: syntheticQuota,
-  elevenlabs: elevenLabsQuota,
-};
+const QUOTAS: ReadonlyMap<string, (body: unknown) => AiConnectionQuota | null> = new Map([
+  ['openrouter', openRouterQuota],
+  ['synthetic', syntheticQuota],
+  ['elevenlabs', elevenLabsQuota],
+]);
 
 export async function checkProviderKey(input: {
   provider: string;
@@ -138,6 +138,7 @@ export async function checkProviderKey(input: {
   } catch {
     return { ok: false, problem: 'unreachable', quota: null };
   }
-  const quota = QUOTAS[input.provider]?.(body) ?? null;
+  const readQuota = QUOTAS.get(input.provider);
+  const quota = readQuota === undefined ? null : readQuota(body);
   return { ok: true, problem: null, quota };
 }
