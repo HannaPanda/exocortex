@@ -37,6 +37,7 @@ import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import {
+  ensureLedger,
   headroomWarning,
   mayStart,
   needMiB,
@@ -116,7 +117,6 @@ for (const entry of readdirSync(tmpdir())) {
   }
 }
 const slot = join(ledger, `slot-${process.pid}`);
-mkdirSync(ledger, { recursive: true });
 
 function readPeaks() {
   try {
@@ -174,7 +174,7 @@ function tryLock() {
 const need = needMiB(plannedPeak(readPeaks()[key]));
 for (;;) {
   // Again on every round: the last task of a run removes the empty ledger.
-  mkdirSync(ledger, { recursive: true });
+  ensureLedger(() => mkdirSync(ledger, { recursive: true }));
   if (tryLock()) {
     try {
       if (mayStart({ held: heldReservations(), need, limitMiB: cgroup.limitMiB })) {

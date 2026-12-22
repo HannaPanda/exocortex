@@ -99,3 +99,21 @@ export function headroomWarning({ key, peakMiB, limitMiB }) {
     '(EXOCORTEX_TYPECHECK_MEMORY_MAX) or the project has to change.'
   );
 }
+
+/**
+ * Creates the shared ledger while other tasks may be removing it.
+ *
+ * `mkdir` with `recursive` finds the directory there, looks at it, and fails
+ * with ENOENT when the last task of the moment before took it away in between.
+ * That ended a CI run whose code was right, so it is simply tried again.
+ */
+export function ensureLedger(make, attempts = 50) {
+  for (let left = attempts; ; left -= 1) {
+    try {
+      make();
+      return;
+    } catch (error) {
+      if (error.code !== 'ENOENT' || left <= 1) throw error;
+    }
+  }
+}

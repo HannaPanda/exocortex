@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+  ensureLedger,
   headroomWarning,
   mayStart,
   needMiB,
@@ -57,5 +58,24 @@ describe('typecheck budget', () => {
       'apps/api',
     );
     expect(reserveMiB(4096)).toBe(410);
+  });
+
+  it('makes the ledger again when another task removed it meanwhile', () => {
+    let failures = 2;
+    const failing = (code: string) => () => {
+      if (failures === 0) return;
+      failures -= 1;
+      throw Object.assign(new Error(code), { code });
+    };
+    ensureLedger(failing('ENOENT'));
+    expect(failures).toBe(0);
+    failures = 1;
+    expect(() => {
+      ensureLedger(failing('EACCES'));
+    }).toThrow('EACCES');
+    failures = 100;
+    expect(() => {
+      ensureLedger(failing('ENOENT'), 3);
+    }).toThrow('ENOENT');
   });
 });
