@@ -570,6 +570,12 @@
       "path": "security-lab/src/zap.mjs",
       "reason": "Patterns from the lab's own constants and from security-lab/zap/exceptions.json, which is reviewed in the repository; it runs on the host against ZAP's report, never on a request.",
       "reviewed": "2026-12-17"
+    },
+    {
+      "rule": "exo-prisma-raw-interpolated",
+      "path": "packages/database/src/embedding-space-guard.ts",
+      "reason": "The length comes from lengthOf, which looks it up in EMBEDDING_INDEX_DIMENSIONS (1536, 768, 512, 256) and throws on anything else; it never comes from a request (ADR-146).",
+      "reviewed": "2026-12-22"
     }
   ]
 }
