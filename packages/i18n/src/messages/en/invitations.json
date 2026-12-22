@@ -74,6 +74,7 @@
     "accept": "Accept",
     "decline": "Decline",
     "failed": "That didn’t work: {reason}",
-    "loadFailed": "Could not load your invitations."
+    "loadFailed": "Could not load your invitations.",
+    "openMail": "To accept or decline, open the link in the invitation email."
   }
 }

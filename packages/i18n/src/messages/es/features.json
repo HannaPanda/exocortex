@@ -1858,7 +1858,7 @@
     "details": {
       "p1": "No hay formulario de registro. Una cuenta solo se crea a partir de una invitación: introduces una dirección de correo electrónico en la administración de usuarios, la persona invitada recibe un enlace y establece su contraseña con él.",
       "p2": "Las invitaciones caducan, pueden reenviarse si el correo acabó en la carpeta de correo no deseado y pueden revocarse si cambias de opinión. Las invitaciones pendientes aparecen en una lista para que ninguna quede olvidada.",
-      "p3": "Si la dirección ya tiene una cuenta, la persona verá la invitación tras iniciar sesión en «Te espera» y podrá aceptarla o rechazarla. Solo al aceptarla pasa a ser miembro. Al invitar, no sabrás si ya existe una cuenta asociada a esa dirección.",
+      "p3": "Si la dirección ya tiene una cuenta, la persona verá la invitación tras iniciar sesión en «Esperando por ti». Solo puede aceptarla o rechazarla a través del enlace del correo de invitación, ya que este demuestra que el buzón le pertenece. La membresía no se hace efectiva hasta que se acepta. Al enviar la invitación no sabrás si ya existe una cuenta asociada a esa dirección.",
       "p4": "Este es el motivo por el que esta instalación puede estar disponible en la red sin estar abierta a cualquiera. También puedes invitar a través de las herramientas, es decir, desde un agente."
     },
     "where": "Administración, Usuarios, o en los ajustes del espacio de trabajo, botón \"Invitar\"."

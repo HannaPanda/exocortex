@@ -183,6 +183,13 @@ export const receivedInvitationListResponseSchema = z.object({
 });
 export type ReceivedInvitationListResponse = z.infer<typeof receivedInvitationListResponseSchema>;
 
+/**
+ * Accepting or declining as an account that exists. The token is the one from
+ * the mail: the address of an account alone proves nobody's mailbox.
+ */
+export const answerInvitationRequestSchema = z.object({ token: z.string().min(16).max(200) });
+export type AnswerInvitationRequest = z.infer<typeof answerInvitationRequestSchema>;
+
 export const joinWorkspaceResponseSchema = z.object({ workspaceId: idSchema });
 export type JoinWorkspaceResponse = z.infer<typeof joinWorkspaceResponseSchema>;
 

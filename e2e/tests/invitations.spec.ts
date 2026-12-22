@@ -156,7 +156,7 @@ test.describe('invitations', () => {
     const created = await ownerApi.post(`${origin}/api/workspaces`, { data: { name } });
     const secondId = ((await created.json()) as { id: string }).id;
     recordWorkspace(secondId);
-    const { url, invitation } = await invite(email, secondId);
+    const { url } = await invite(email, secondId);
 
     const context = await browser.newContext({ httpCredentials: BASIC_AUTH_CREDENTIALS });
     const page = await context.newPage();
@@ -168,12 +168,14 @@ test.describe('invitations', () => {
     await page.getByLabel('Passwort').fill(password);
     await page.getByTestId('signin-submit').click();
 
-    await page.waitForURL(/\/wartet$/, { timeout: 30_000 });
+    // Signing in leads back to the link, which is where it is answered.
+    await expect(page.getByTestId('answer-invitation')).toContainText(name, { timeout: 30_000 });
+    // "Wartet auf dich" says that there is one, and answers nothing itself.
+    await page.goto('/wartet');
     await expect(page.getByTestId('received-invitations')).toContainText(name);
-    // Signed in, the link itself leads here too.
+    await expect(page.getByTestId('accept-invitation')).toHaveCount(0);
     await page.goto(url);
-    await page.waitForURL(/\/wartet$/, { timeout: 30_000 });
-    await page.getByTestId(`accept-invitation-${invitation.id}`).click();
+    await page.getByTestId('accept-invitation').click();
     await page.waitForURL(new RegExp(`/arbeitsbereich/${secondId}`), { timeout: 30_000 });
     await expect(page.getByTestId('workspace-switcher')).toContainText(name);
     await context.close();

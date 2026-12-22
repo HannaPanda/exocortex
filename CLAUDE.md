@@ -1655,9 +1655,10 @@ describes each of them.
 - ADR-142: an invited account says yes before it is a member. A workspace
   invitation to an address with an account is issued, mailed and answered like
   any other, and the page behind the link names no account, because the inviter
-  holds that link too. The account accepts or declines on `/wartet`
-  (`/api/me/invitations`), with a browser session only
-  (`invitation_browser_only`); the conditional update is the decision, a
+  holds that link too. The account sees it on `/wartet` and accepts or declines
+  on the page of the mail's link, with that token and a browser session only
+  (`invitation_browser_only`), because an account's address proves no mailbox;
+  the conditional update is the decision, a
   foreign or closed invitation is `not_found`, an existing role stays, and a
   global role is never granted this way. One open invitation per address and
   workspace.

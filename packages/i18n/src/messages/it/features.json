@@ -1858,7 +1858,7 @@
     "details": {
       "p1": "Non c’è alcun modulo di registrazione. Un account nasce solo da un invito: inserisci un indirizzo e-mail nella gestione utenti, la persona invitata riceve un link e imposta così la propria password.",
       "p2": "Un invito scade, può essere reinviato se l’e-mail è finita nello spam e può essere revocato se cambi idea. Gli inviti in sospeso compaiono in un elenco, così che nessuno resti dimenticato.",
-      "p3": "Se l’indirizzo ha già un account, la persona vede l’invito dopo l’accesso sotto «In attesa per te» e può accettarlo o rifiutarlo. Diventa membro solo dopo l’accettazione. Al momento dell’invito non puoi sapere se a un indirizzo corrisponde già un account.",
+      "p3": "Se l’indirizzo è già associato a un account, dopo l’accesso la persona vedrà l’invito nella sezione „In attesa per te“. Può accettarlo o rifiutarlo solo tramite il link presente nell’e-mail di invito, a conferma che la casella di posta le appartiene. L’ingresso come membro avviene solo con l’accettazione. Quando invii un invito, non puoi sapere se per quell’indirizzo esiste già un account.",
       "p4": "Questo è il motivo per cui questa installazione può essere accessibile sul web senza essere aperta a tutti. È possibile inviare inviti anche tramite gli strumenti, quindi dall’interno di un agente."
     },
     "where": "Amministrazione, Utenti, o nelle impostazioni dell’area di lavoro, pulsante «Invita»."

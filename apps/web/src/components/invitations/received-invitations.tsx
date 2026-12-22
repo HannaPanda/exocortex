@@ -3,8 +3,8 @@
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 
-import { type ReceivedInvitation } from '@exocortex/contracts';
-import { Alert, AlertDescription, Button, ErrorState } from '@exocortex/ui';
+import { type InvitationPreview, type ReceivedInvitation } from '@exocortex/contracts';
+import { Alert, AlertDescription, Button, Card, CardContent, ErrorState } from '@exocortex/ui';
 
 import { useAnswerInvitation, useReceivedInvitations } from '@/lib/api/invitation-queries';
 import { useFormatter } from '@/lib/formatter';
@@ -14,8 +14,8 @@ import { useFormatter } from '@/lib/formatter';
  *
  * Above the list and only while there is one: an invitation belongs to no
  * workspace the reader is in, so it is not an attention item, but it waits on
- * them in exactly the same sense. Accepting opens the workspace, because that
- * is what somebody accepts it for.
+ * them in exactly the same sense. It is answered on the page the link in the
+ * mail opens (`AnswerInvitation`), so here it says where to look.
  */
 export function ReceivedInvitations() {
   const t = useTranslations('invitations.received');
@@ -42,18 +42,6 @@ function InvitationCard({ invitation }: { invitation: ReceivedInvitation }) {
   const t = useTranslations('invitations.received');
   const roleLabel = useTranslations('invitations.table.roles');
   const format = useFormatter();
-  const router = useRouter();
-  const answer = useAnswerInvitation();
-  const respond = (accept: boolean): void => {
-    answer.mutate(
-      { id: invitation.id, accept },
-      {
-        onSuccess: (workspaceId) => {
-          if (workspaceId !== null) router.push(`/arbeitsbereich/${workspaceId}`);
-        },
-      },
-    );
-  };
   return (
     <article className="rounded-lg border border-border p-4">
       <p className="text-sm">
@@ -66,30 +54,67 @@ function InvitationCard({ invitation }: { invitation: ReceivedInvitation }) {
           date: format.dateTime(new Date(invitation.expiresAt), { dateStyle: 'medium' }),
         })}
       </p>
-      {answer.isError ? (
-        <Alert variant="destructive" className="mt-3">
-          <AlertDescription>{t('failed', { reason: answer.error.message })}</AlertDescription>
-        </Alert>
-      ) : null}
-      <div className="mt-3 flex flex-wrap gap-2">
-        <Button
-          size="sm"
-          disabled={answer.isPending}
-          onClick={() => respond(true)}
-          data-testid={`accept-invitation-${invitation.id}`}
-        >
-          {t('accept')}
-        </Button>
-        <Button
-          size="sm"
-          variant="outline"
-          disabled={answer.isPending}
-          onClick={() => respond(false)}
-          data-testid={`decline-invitation-${invitation.id}`}
-        >
-          {t('decline')}
-        </Button>
-      </div>
+      <p className="mt-3 text-sm">{t('openMail')}</p>
     </article>
+  );
+}
+
+/**
+ * The answer itself, on the page the link in the mail opens, for somebody
+ * signed in to the invited account. The link is the proof that the mailbox is
+ * theirs, so nothing else in the application can answer (ADR-142).
+ */
+export function AnswerInvitation({
+  token,
+  invitation,
+}: {
+  token: string;
+  invitation: InvitationPreview;
+}) {
+  const t = useTranslations('invitations.received');
+  const router = useRouter();
+  const answer = useAnswerInvitation();
+  const respond = (accept: boolean): void => {
+    answer.mutate(
+      { token, accept },
+      {
+        onSuccess: (workspaceId) =>
+          router.replace(
+            workspaceId === null ? '/arbeitsbereich' : `/arbeitsbereich/${workspaceId}`,
+          ),
+      },
+    );
+  };
+  const pending = answer.isPending || answer.isSuccess;
+  return (
+    <Card>
+      <CardContent className="flex flex-col gap-4 pt-6" data-testid="answer-invitation">
+        <h1 className="exocortex-page-title">{t('title')}</h1>
+        <p className="text-sm">
+          {t('text', {
+            inviter: invitation.invitedByName,
+            workspace: invitation.workspaceName ?? '',
+          })}
+        </p>
+        {answer.isError ? (
+          <Alert variant="destructive">
+            <AlertDescription>{t('failed', { reason: answer.error.message })}</AlertDescription>
+          </Alert>
+        ) : null}
+        <div className="flex flex-wrap gap-2">
+          <Button disabled={pending} onClick={() => respond(true)} data-testid="accept-invitation">
+            {t('accept')}
+          </Button>
+          <Button
+            variant="outline"
+            disabled={pending}
+            onClick={() => respond(false)}
+            data-testid="decline-invitation"
+          >
+            {t('decline')}
+          </Button>
+        </div>
+      </CardContent>
+    </Card>
   );
 }

@@ -358,8 +358,8 @@ reorder routes shipped with no way to them in the browser.
 | `POST /api/me/favorites/:x` | ✓ | ✓ | ✓ | `exo_favorite_add` |
 | `POST /api/me/favorites/:x/reorder` | ✓ | ✓ | ✓ | `exo_favorite_reorder` |
 | `POST /api/me/foreign-content/marks` | ✓ | · | · | — |
-| `POST /api/me/invitations/:x/accept` | ✓ | · | · | — |
-| `POST /api/me/invitations/:x/decline` | ✓ | · | · | — |
+| `POST /api/me/invitations/accept` | ✓ | · | · | — |
+| `POST /api/me/invitations/decline` | ✓ | · | · | — |
 | `POST /api/me/messages` | ✓ | · | ✓ | `exo_member_message_send` |
 | `POST /api/me/notify` | · | ✓ | ✓ | `exo_push_send` |
 | `POST /api/me/push/devices` | ✓ | · | · | — |
@@ -533,8 +533,8 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 - `POST /api/me/calendars` (reachable from MCP)
 - `POST /api/me/calendars/test` (reachable from MCP)
 - `POST /api/me/foreign-content/marks`
-- `POST /api/me/invitations/:x/accept`
-- `POST /api/me/invitations/:x/decline`
+- `POST /api/me/invitations/accept`
+- `POST /api/me/invitations/decline`
 - `POST /api/me/messages` (reachable from MCP)
 - `POST /api/me/push/devices`
 - `POST /api/me/push/send`

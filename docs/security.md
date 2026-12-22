@@ -171,7 +171,10 @@ Properties worth stating:
 - **Inviting says nothing about accounts.** An address with an account is
   invited and answered like any other, and the preview behind the link names no
   account either (issue #442). The owner of that account becomes a member only by
-  accepting, signed in at the browser (`invitation_browser_only`).
+  accepting, signed in at the browser (`invitation_browser_only`) and with the
+  token of that very invitation. The account's address is not enough: an
+  account can come from a link its inviter handed over, so it proves no
+  mailbox.
 - **A failed mail does not roll the invitation back.** `emailSent: false` comes
   back with a working link to hand over directly. The alternative would leave an
   administrator with a broken relay and no way to invite anybody, which is the

@@ -1858,7 +1858,7 @@
     "details": {
       "p1": "Il n’y a aucun formulaire d’inscription. Un compte ne naît que d’une invitation : tu renseignes une adresse e-mail dans la gestion des utilisateurs, la personne invitée reçoit un lien et définit son mot de passe avec.",
       "p2": "Une invitation expire, peut être renvoyée si le message est arrivé dans les spams, et révoquée si tu changes d’avis. Les invitations en attente apparaissent dans une liste pour qu’aucune ne reste oubliée.",
-      "p3": "Si l’adresse est déjà associée à un compte, la personne voit l’invitation après sa connexion sous « En attente » et peut l’accepter ou la refuser. Elle ne devient membre qu’une fois l’invitation acceptée. Au moment de l’invitation, tu ne sais pas si un compte existe déjà pour cette adresse.",
+      "p3": "Si l’adresse est déjà associée à un compte, la personne voit l’invitation après s’être connectée sous « En attente ». Elle ne peut l’accepter ou la refuser que via le lien contenu dans l’e-mail d’invitation, car cela prouve que la boîte de réception lui appartient. Elle ne devient membre qu’une fois l’invitation acceptée. Lors de l’envoi de l’invitation, tu ne sais pas si un compte existe déjà pour cette adresse.",
       "p4": "C’est la raison pour laquelle cette installation peut être accessible sur le réseau sans être ouverte à tout le monde. L’envoi d’invitations fonctionne aussi via les outils, c’est-à-dire directement depuis un agent."
     },
     "where": "Administration, Utilisateurs, ou dans les paramètres de l’espace de travail, bouton « Inviter »."

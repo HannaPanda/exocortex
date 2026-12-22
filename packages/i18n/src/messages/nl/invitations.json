@@ -74,6 +74,7 @@
     "accept": "Accepteren",
     "decline": "Afwijzen",
     "failed": "Dat is niet gelukt: {reason}",
-    "loadFailed": "Je uitnodigingen konden niet worden geladen."
+    "loadFailed": "Je uitnodigingen konden niet worden geladen.",
+    "openMail": "Open de link in de uitnodigingsmail om te accepteren of te weigeren."
   }
 }

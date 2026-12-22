@@ -74,6 +74,7 @@
     "accept": "Przyjmij",
     "decline": "Odrzuć",
     "failed": "Coś poszło nie tak: {reason}",
-    "loadFailed": "Nie udało się załadować twoich zaproszeń."
+    "loadFailed": "Nie udało się załadować twoich zaproszeń.",
+    "openMail": "Aby zaakceptować lub odrzucić, otwórz link z wiadomości z zaproszeniem."
   }
 }

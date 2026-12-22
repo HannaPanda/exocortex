@@ -156,17 +156,18 @@ export function useReceivedInvitations(): UseQueryResult<ReceivedInvitation[]> {
   });
 }
 
-/** Joins the workspace, or says no. */
+/** Joins the workspace, or says no, with the token of the link in the mail. */
 export function useAnswerInvitation() {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: async ({ id, accept }: { id: string; accept: boolean }) => {
+    mutationFn: async ({ token, accept }: { token: string; accept: boolean }) => {
       if (!accept) {
-        await apiRequest(`/api/me/invitations/${id}/decline`, { method: 'POST' });
+        await apiRequest('/api/me/invitations/decline', { method: 'POST', body: { token } });
         return null;
       }
-      const joined = await apiRequest<JoinWorkspaceResponse>(`/api/me/invitations/${id}/accept`, {
+      const joined = await apiRequest<JoinWorkspaceResponse>('/api/me/invitations/accept', {
         method: 'POST',
+        body: { token },
       });
       return joined.workspaceId;
     },

@@ -74,6 +74,7 @@
     "accept": "Annehmen",
     "decline": "Ablehnen",
     "failed": "Das hat nicht geklappt: {reason}",
-    "loadFailed": "Deine Einladungen ließen sich nicht laden."
+    "loadFailed": "Deine Einladungen ließen sich nicht laden.",
+    "openMail": "Zum Annehmen oder Ablehnen öffne den Link aus der Einladungsmail."
   }
 }

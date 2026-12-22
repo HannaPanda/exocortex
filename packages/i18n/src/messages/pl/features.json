@@ -1858,7 +1858,7 @@
     "details": {
       "p1": "Nie ma formularza rejestracji. Konto powstaje wyłącznie z zaproszenia: wpisujesz adres e-mail w zarządzaniu użytkownikami, a zaproszona osoba otrzymuje link i ustawia za jego pomocą swoje hasło.",
       "p2": "Zaproszenie wygasa, można je wysłać ponownie, jeśli wiadomość trafiła do spamu, oraz wycofać, jeśli zmienisz zdanie. Oczekujące zaproszenia znajdują się na liście, aby żadne nie umknęło uwadze.",
-      "p3": "Jeśli pod tym adresem istnieje już konto, dana osoba zobaczy zaproszenie po zalogowaniu w sekcji „Czeka na ciebie” i może je przyjąć lub odrzucić. Członkiem staje się dopiero po jego przyjęciu. Podczas wysyłania zaproszenia nie dowiesz się, czy dla danego adresu istnieje już konto.",
+      "p3": "Jeśli dany adres ma już konto, osoba ta zobaczy zaproszenie po zalogowaniu w sekcji „Czeka na ciebie”. Zaakceptować lub odrzucić zaproszenie może jednak wyłącznie przez link z wiadomości e-mail z zaproszeniem, ponieważ potwierdza on dostęp do skrzynki pocztowej. Członkiem staje się dopiero po zaakceptowaniu. Podczas wysyłania zaproszenia nie dowiesz się, czy dla danego adresu istnieje już konto.",
       "p4": "Dlatego ta instalacja może być publicznie dostępna w sieci, nie będąc otwartą dla wszystkich. Zapraszać można również za pomocą narzędzi, czyli bezpośrednio z poziomu agenta."
     },
     "where": "Administracja, Użytkownicy lub w ustawieniach obszaru roboczego, przycisk „Zaproś”."

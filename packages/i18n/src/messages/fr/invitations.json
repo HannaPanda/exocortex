@@ -74,6 +74,7 @@
     "accept": "Accepter",
     "decline": "Refuser",
     "failed": "Cela n’a pas fonctionné : {reason}",
-    "loadFailed": "Impossible de charger tes invitations."
+    "loadFailed": "Impossible de charger tes invitations.",
+    "openMail": "Pour accepter ou refuser, ouvre le lien contenu dans l’e-mail d’invitation."
   }
 }

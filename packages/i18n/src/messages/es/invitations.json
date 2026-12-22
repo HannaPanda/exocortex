@@ -74,6 +74,7 @@
     "accept": "Aceptar",
     "decline": "Rechazar",
     "failed": "No se ha podido completar: {reason}",
-    "loadFailed": "No se han podido cargar tus invitaciones."
+    "loadFailed": "No se han podido cargar tus invitaciones.",
+    "openMail": "Para aceptar o rechazar, abre el enlace del correo de invitación."
   }
 }

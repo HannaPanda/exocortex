@@ -74,6 +74,7 @@
     "accept": "Accetta",
     "decline": "Rifiuta",
     "failed": "Qualcosa è andato storto: {reason}",
-    "loadFailed": "Impossibile caricare i tuoi inviti."
+    "loadFailed": "Impossibile caricare i tuoi inviti.",
+    "openMail": "Per accettare o rifiutare, apri il link contenuto nell’e-mail d’invito."
   }
 }

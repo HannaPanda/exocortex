@@ -1858,7 +1858,7 @@
     "details": {
       "p1": "Es gibt kein Registrierungsformular. Ein Konto entsteht nur aus einer Einladung: du trägst in der Nutzerverwaltung eine E-Mail-Adresse ein, die eingeladene Person bekommt einen Link und setzt sich damit ihr Passwort.",
       "p2": "Eine Einladung läuft ab, lässt sich erneut senden, wenn die Mail im Spam gelandet ist, und zurückziehen, wenn du es dir anders überlegst. Die offenen Einladungen stehen in einer Liste, damit keine unbemerkt herumliegt.",
-      "p3": "Hat die Adresse schon ein Konto, sieht die Person die Einladung nach dem Anmelden unter „Wartet auf dich“ und nimmt sie an oder lehnt ab. Erst mit dem Annehmen ist sie Mitglied. Ob es zu einer Adresse schon ein Konto gibt, erfährst du beim Einladen nicht.",
+      "p3": "Hat die Adresse schon ein Konto, sieht die Person die Einladung nach dem Anmelden unter „Wartet auf dich“. Annehmen oder ablehnen kann sie nur über den Link aus der Einladungsmail, denn er zeigt, dass ihr das Postfach gehört. Erst mit dem Annehmen ist sie Mitglied. Ob es zu einer Adresse schon ein Konto gibt, erfährst du beim Einladen nicht.",
       "p4": "Das ist der Grund, warum diese Installation offen im Netz stehen kann, ohne allen offen zu stehen. Einladen geht auch über die Werkzeuge, also aus einem Agenten heraus."
     },
     "where": "Verwaltung, Nutzer, oder in den Einstellungen des Arbeitsbereichs, Schaltfläche \"Einladen\"."

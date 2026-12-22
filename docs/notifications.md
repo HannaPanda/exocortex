@@ -186,7 +186,7 @@ is MCP and browser only, the built-in AI may list recipients but not send
 (`SURFACE_EXEMPT`).
 
 `INVITATION` says that somebody invited this account into a workspace (issue
-#442), with a link to `/wartet`. Every existing device gained it. The mail with
+#442), with a link to `/wartet`, which names it; answering takes the link in the mail. Every existing device gained it. The mail with
 the link is not an occasion of this table: it is the invitation itself and
 always goes, because an inviter told `emailSent: false` would learn that the
 address has an account. For the same reason the push is not awaited.

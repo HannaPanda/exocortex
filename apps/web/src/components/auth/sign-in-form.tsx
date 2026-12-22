@@ -22,16 +22,16 @@ const OAUTH_AUTHORIZE_PATH = '/api/auth/oauth2/authorize';
 /**
  * The consent page of the native apps (issue #434) sends a signed-out person
  * here with `weiter` naming itself, and an invitation for an account that
- * exists names the page it is answered on (issue #442). Only these two are
+ * exists names its own page, where it is answered (issue #442). Only these two are
  * accepted as the way on, so the parameter can never send anybody elsewhere.
  */
 const APP_CONSENT_PREFIX = '/app-verbinden?';
-const INVITATIONS_PATH = '/wartet';
+const INVITATION_PATH = /^\/einladung\/[\w%-]+$/;
 
 function oauthContinuation(params: URLSearchParams): string | null {
   const next = params.get('weiter');
   if (next !== null) {
-    return next === INVITATIONS_PATH || next.startsWith(APP_CONSENT_PREFIX) ? next : null;
+    return INVITATION_PATH.test(next) || next.startsWith(APP_CONSENT_PREFIX) ? next : null;
   }
   if (params.get('client_id') === null || params.get('redirect_uri') === null) return null;
   return `${OAUTH_AUTHORIZE_PATH}?${params.toString()}`;

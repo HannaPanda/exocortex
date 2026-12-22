@@ -74,6 +74,7 @@
     "accept": "Aceitar",
     "decline": "Recusar",
     "failed": "Não deu certo: {reason}",
-    "loadFailed": "Não foi possível carregar os seus convites."
+    "loadFailed": "Não foi possível carregar os seus convites.",
+    "openMail": "Para aceitar ou recusar, abra o link no e-mail de convite."
   }
 }

@@ -122,6 +122,9 @@ function invitationMailLocale(
   return isLocale(row.locale) ? row.locale : resolveLocale({ preference: row.invitedBy.locale });
 }
 
+/** An invitation nobody has answered or withdrawn. Its expiry is asked separately. */
+export const STILL_OPEN = { acceptedAt: null, revokedAt: null, declinedAt: null } as const;
+
 /** Addresses are compared and stored lowercased, so one person cannot hold two invitations. */
 export function normalizeEmail(email: string): string {
   return email.trim().toLowerCase();
@@ -308,24 +311,39 @@ export class InvitationsService {
       throw new AppError('invitation_already_used', 'This invitation has already been redeemed');
     }
 
+    const account = await this.accountOf(existing.email);
+    await this.refuseMember(account, existing.workspaceId);
+
     const token = generateInvitationToken();
     const expiresAt = new Date(Date.now() + this.ttlDays(existing) * MILLISECONDS_PER_DAY);
 
-    const updated = await this.prisma.invitation.update({
-      where: { id: existing.id },
-      data: {
-        tokenHash: token.tokenHash,
-        expiresAt,
-        // Resending a revoked invitation revives it; that is what the button
-        // means, and it saves an admin from having to re-enter the address.
-        revokedAt: null,
-        declinedAt: null,
-        sentCount: { increment: 1 },
-      },
-      include: INVITATION_INCLUDE,
+    const updated = await this.prisma.$transaction(async (tx) => {
+      // Reviving one withdraws a newer one, as issuing does: one open
+      // invitation per address and workspace.
+      await tx.invitation.updateMany({
+        where: {
+          id: { not: existing.id },
+          email: existing.email,
+          workspaceId: existing.workspaceId,
+          ...STILL_OPEN,
+        },
+        data: { revokedAt: new Date() },
+      });
+      return tx.invitation.update({
+        where: { id: existing.id },
+        data: {
+          tokenHash: token.tokenHash,
+          expiresAt,
+          // Resending a revoked invitation revives it; that is what the button
+          // means, and it saves an admin from having to re-enter the address.
+          revokedAt: null,
+          declinedAt: null,
+          sentCount: { increment: 1 },
+        },
+        include: INVITATION_INCLUDE,
+      });
     });
 
-    const account = await this.accountOf(updated.email);
     this.notifyAccount(account, updated);
     const url = invitationUrl(this.env.APP_URL, token.secret);
     const sentAt = await this.sendInvitationMail({
@@ -436,7 +454,7 @@ export class InvitationsService {
 
     const result = await this.prisma.$transaction(async (tx) => {
       const claimed = await tx.invitation.updateMany({
-        where: { id: row.id, acceptedAt: null, revokedAt: null, declinedAt: null },
+        where: { id: row.id, ...STILL_OPEN },
         data: { acceptedAt: new Date() },
       });
       if (claimed.count === 0) {
@@ -518,6 +536,21 @@ export class InvitationsService {
       where: { email },
       select: { id: true, locale: true, disabledAt: true },
     });
+  }
+
+  /** Whoever may invite sees the member list, so this says nothing new. */
+  private async refuseMember(
+    account: ExistingAccount | null,
+    workspaceId: string | null,
+  ): Promise<void> {
+    if (account === null || workspaceId === null) return;
+    const member = await this.prisma.workspaceMember.findUnique({
+      where: { workspaceId_userId: { workspaceId, userId: account.id } },
+      select: { id: true },
+    });
+    if (member !== null) {
+      throw new AppError('invitation_already_member', 'This person is a member already');
+    }
   }
 
   /**
@@ -620,16 +653,7 @@ export class InvitationsService {
       if (input.workspaceId === null || input.globalRole === 'ADMIN') {
         throw new AppError('invitation_email_taken', 'An account for this address already exists');
       }
-      // Whoever may invite sees the member list, so this says nothing new.
-      const member = await this.prisma.workspaceMember.findUnique({
-        where: {
-          workspaceId_userId: { workspaceId: input.workspaceId, userId: existingUser.id },
-        },
-        select: { id: true },
-      });
-      if (member !== null) {
-        throw new AppError('invitation_already_member', 'This person is a member already');
-      }
+      await this.refuseMember(existingUser, input.workspaceId);
     }
 
     const token = generateInvitationToken();
@@ -644,9 +668,7 @@ export class InvitationsService {
         where: {
           email,
           workspaceId: input.workspaceId,
-          acceptedAt: null,
-          revokedAt: null,
-          declinedAt: null,
+          ...STILL_OPEN,
         },
         data: { revokedAt: new Date() },
       });

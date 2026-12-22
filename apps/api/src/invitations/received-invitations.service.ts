@@ -1,5 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 
+import { hashInvitationToken } from '@exocortex/auth';
 import { type JoinWorkspaceResponse, type ReceivedInvitation } from '@exocortex/contracts';
 import { type PrismaClient } from '@exocortex/database';
 import { type Logger } from '@exocortex/logger';
@@ -12,7 +13,7 @@ import { OutboxService } from '../common/outbox.service';
 import { PRISMA } from '../platform/platform-tokens';
 import { RealtimeService } from '../realtime/realtime.service';
 
-import { normalizeEmail } from './invitations.service';
+import { normalizeEmail, STILL_OPEN } from './invitations.service';
 
 /**
  * What an account that exists does with an invitation into a workspace
@@ -55,27 +56,35 @@ export class ReceivedInvitationsService {
   /**
    * Makes the signed-in person a member, with the role the invitation names.
    *
-   * Everything that decides is in the `updateMany`: addressed to this account,
-   * still open, the workspace still there. An invitation of somebody else is
+   * Everything that decides is in the `updateMany`: the token from the mail,
+   * addressed to this account, still open, the workspace still there. The
+   * address alone is not enough: an account made from a link its inviter
+   * handed over never proved the mailbox. An invitation of somebody else is
    * the same `not_found` as one that does not exist. The global role an
    * invitation may carry is for a new account and never reaches this one.
    */
   async accept(input: {
-    invitationId: string;
+    token: string;
     userId: string;
     credential: ExocortexCredential | undefined;
     correlationId: string;
   }): Promise<JoinWorkspaceResponse> {
     this.refuseToken(input.credential);
     const open = await this.openFor(input.userId);
-    const workspaceId = await this.prisma.$transaction(async (tx) => {
+    const { workspaceId, invitationId } = await this.prisma.$transaction(async (tx) => {
       const claimed = await tx.invitation.updateManyAndReturn({
-        where: { ...open, id: input.invitationId },
+        where: { ...open, tokenHash: hashInvitationToken(input.token) },
         data: { acceptedAt: new Date(), acceptedById: input.userId },
         select: { id: true, workspaceId: true, workspaceRole: true },
       });
       const row = claimed[0];
       if (row === undefined || row.workspaceId === null) throw AppError.notFound('Invitation');
+      // Any other open one into this workspace ends with it, so nobody returns
+      // with a left-over after being removed.
+      await tx.invitation.updateMany({
+        where: { email: open.email, workspaceId: row.workspaceId, ...STILL_OPEN },
+        data: { revokedAt: new Date() },
+      });
       const role = row.workspaceRole ?? 'MEMBER';
       // A person who became a member some other way meanwhile keeps the role
       // they have: an old invitation neither raises nor lowers it.
@@ -94,7 +103,7 @@ export class ReceivedInvitationsService {
           metadata: { invitationId: row.id, role },
         });
       }
-      return row.workspaceId;
+      return { workspaceId: row.workspaceId, invitationId: row.id };
     });
 
     await this.realtime.emit('workspace.updated', workspaceId, input.correlationId, {
@@ -109,7 +118,7 @@ export class ReceivedInvitationsService {
       correlationId: input.correlationId,
     });
     this.logger.info('Invitation accepted by an existing account', {
-      invitationId: input.invitationId,
+      invitationId,
       userId: input.userId,
       workspaceId,
     });
@@ -118,13 +127,16 @@ export class ReceivedInvitationsService {
 
   /** Says no. The inviter sees it on the invitation; nothing else changes. */
   async decline(input: {
-    invitationId: string;
+    token: string;
     userId: string;
     credential: ExocortexCredential | undefined;
   }): Promise<void> {
     this.refuseToken(input.credential);
     const declined = await this.prisma.invitation.updateMany({
-      where: { ...(await this.openFor(input.userId)), id: input.invitationId },
+      where: {
+        ...(await this.openFor(input.userId)),
+        tokenHash: hashInvitationToken(input.token),
+      },
       data: { declinedAt: new Date() },
     });
     if (declined.count === 0) throw AppError.notFound('Invitation');
@@ -148,9 +160,7 @@ export class ReceivedInvitationsService {
     return {
       email: normalizeEmail(user.email),
       workspace: { archivedAt: null },
-      acceptedAt: null,
-      revokedAt: null,
-      declinedAt: null,
+      ...STILL_OPEN,
       expiresAt: { gt: new Date() },
     };
   }

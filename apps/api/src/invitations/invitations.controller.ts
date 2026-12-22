@@ -9,6 +9,8 @@ import {
   acceptInvitationRequestSchema,
   type AcceptInvitationResponse,
   acceptInvitationResponseSchema,
+  type AnswerInvitationRequest,
+  answerInvitationRequestSchema,
   type CreateInvitationRequest,
   createInvitationRequestSchema,
   type DeclineInvitationResponse,
@@ -170,32 +172,36 @@ export class ReceivedInvitationsController {
     return { invitations: await this.invitations.list(session.userId) };
   }
 
-  @Post(':invitationId/accept')
+  @Post('accept')
+  @Throttle({ default: { limit: 10, ttl: 60_000 } })
   @HttpCode(200)
+  @ApiBody({ schema: openApiSchema(answerInvitationRequestSchema) })
   @ApiOkResponse({ schema: openApiResponseSchema(joinWorkspaceResponseSchema) })
   async accept(
     @CurrentSession() session: VerifiedSession,
     @Req() request: AuthenticatedRequest,
-    @Param('invitationId') invitationId: string,
+    @Body(zodPipe(answerInvitationRequestSchema)) body: AnswerInvitationRequest,
   ): Promise<JoinWorkspaceResponse> {
     return this.invitations.accept({
-      invitationId,
+      token: body.token,
       userId: session.userId,
       credential: request.exocortexCredential,
       correlationId: currentCorrelationId(),
     });
   }
 
-  @Post(':invitationId/decline')
+  @Post('decline')
+  @Throttle({ default: { limit: 10, ttl: 60_000 } })
   @HttpCode(200)
+  @ApiBody({ schema: openApiSchema(answerInvitationRequestSchema) })
   @ApiOkResponse({ schema: openApiResponseSchema(declineInvitationResponseSchema) })
   async decline(
     @CurrentSession() session: VerifiedSession,
     @Req() request: AuthenticatedRequest,
-    @Param('invitationId') invitationId: string,
+    @Body(zodPipe(answerInvitationRequestSchema)) body: AnswerInvitationRequest,
   ): Promise<DeclineInvitationResponse> {
     await this.invitations.decline({
-      invitationId,
+      token: body.token,
       userId: session.userId,
       credential: request.exocortexCredential,
     });

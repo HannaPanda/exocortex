@@ -53,7 +53,7 @@ export const invitationListTool: AnyToolDefinition = defineTool({
     'Administratorrechte), mit workspaceId nur die dieses Arbeitsbereichs (braucht dort OWNER ' +
     'oder ADMIN). Zeigt auch, ob die Einladungsmail rausging. received: true zeigt stattdessen die ' +
     'offenen Einladungen an dich selbst; annehmen oder ablehnen kann sie nur die Person, ' +
-    'angemeldet im Browser unter „Wartet auf dich“ (/wartet).',
+    'angemeldet im Browser über den Link aus der Einladungsmail.',
   inputSchema: z.object({
     workspaceId: idSchema
       .optional()

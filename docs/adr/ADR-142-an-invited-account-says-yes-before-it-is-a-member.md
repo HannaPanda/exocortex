@@ -20,20 +20,24 @@ to whoever held the link, and the inviter holds it.
    The preview behind the link no longer says that an account exists. A failed
    mail is reported either way, so the mail always goes, and the push to the
    account's devices is not awaited.
-2. **Membership needs the person's yes.** The invited account sees the open
-   invitations to its address (`GET /api/me/invitations`) on `/wartet` and
-   accepts or declines there. Only a browser session may answer
-   (`invitation_browser_only`); an agent reads them with `exo_invitation_list`
-   and `received`.
-3. **The claim decides.** Accepting is one conditional update: addressed to
-   this account, not accepted, declined, withdrawn or expired, the workspace not
+2. **Membership needs the person's yes, and the link from the mail.** The
+   invited account sees the open invitations to its address
+   (`GET /api/me/invitations`) on `/wartet` and answers on the page the link in
+   the mail opens (`POST /api/me/invitations/accept` and `/decline`, the token in
+   the body). The address of the account is not enough: an account may have been
+   created with a link its inviter handed over, so it proves no mailbox. Only a
+   browser session may answer (`invitation_browser_only`); an agent reads them
+   with `exo_invitation_list` and `received`.
+3. **The claim decides.** Accepting is one conditional update: this token,
+   addressed to this account, not accepted, declined, withdrawn or expired, the workspace not
    archived. Everything else is `not_found`, a stranger's invitation included.
    Somebody who became a member meanwhile keeps the role they have.
 4. **Never a global role.** An invitation that would grant one, or that names no
    workspace, is still refused for an existing account; only a global admin can
    issue it, and an admin sees the account list.
 5. **One open invitation per address and workspace.** Before, a new one withdrew
-   those of every other workspace too.
+   those of every other workspace too. Sending an older one again withdraws the
+   newer, a member gets none, and joining ends whatever is still open.
 
 After joining, the person's connections are replaced (ADR-029), because one
 opened under a page share of that workspace was authorized with less.

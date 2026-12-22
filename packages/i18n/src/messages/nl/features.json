@@ -1858,7 +1858,7 @@
     "details": {
       "p1": "Er is geen registratieformulier. Een account ontstaat uitsluitend via een uitnodiging: je voert in het gebruikersbeheer een e-mailadres in, de genodigde ontvangt een link en stelt daarmee een wachtwoord in.",
       "p2": "Een uitnodiging verloopt, kan opnieuw worden verzonden als de e-mail in de spambox is beland, en worden ingetrokken als je van gedachten verandert. De openstaande uitnodigingen staan in een lijst, zodat er geen onopgemerkt blijft liggen.",
-      "p3": "Heeft het adres al een account, dan ziet die persoon de uitnodiging na het inloggen onder „Wacht op jou” en accepteert of weigert deze. Pas na het accepteren is diegene lid. Of er bij een adres al een account bestaat, kom je tijdens het uitnodigen niet te weten.",
+      "p3": "Heeft het adres al een account, dan ziet die persoon de uitnodiging na het inloggen onder „Wacht op jou”. Accepteren of weigeren kan alleen via de link in de uitnodigingsmail, omdat die bewijst dat de mailbox van die persoon is. Pas na het accepteren is diegene lid. Of er voor een adres al een account bestaat, zie je niet tijdens het uitnodigen.",
       "p4": "Dat is de reden waarom deze installatie openbaar online kan staan zonder voor iedereen open te staan. Uitnodigen kan ook via de tools, dus vanuit een agent."
     },
     "where": "Beheer, Gebruikers, of in de instellingen van de werkruimte, knop „Uitnodigen”."

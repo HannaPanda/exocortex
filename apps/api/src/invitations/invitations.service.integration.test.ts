@@ -603,6 +603,7 @@ describe('inviting an account that exists', () => {
       actorUserId: ownerId,
       correlationId,
     });
+  const tokenOf = ({ url }: { url: string }) => decodeURIComponent(url.split('/einladung/')[1]!);
   const answer = { userId: '', credential: 'session' as const, correlationId };
   const roleOf = async (userId: string) =>
     (
@@ -637,22 +638,22 @@ describe('inviting an account that exists', () => {
   });
 
   it('makes the person a member with the invited role once they accept', async () => {
-    const { invitation } = await invite(guestEmail, workspaceId, 'ADMIN');
+    const created = await invite(guestEmail, workspaceId, 'ADMIN');
     expect(await received.list(guestId)).toMatchObject([
-      { id: invitation.id, workspaceRole: 'ADMIN', invitedByName: 'Owner' },
+      { id: created.invitation.id, workspaceRole: 'ADMIN', invitedByName: 'Owner' },
     ]);
     await expect(
-      received.accept({ ...answer, invitationId: invitation.id, userId: guestId }),
+      received.accept({ ...answer, token: tokenOf(created), userId: guestId }),
     ).resolves.toEqual({ workspaceId });
     expect(await roleOf(guestId)).toBe('ADMIN');
     expect(revoked).toMatchObject([{ userId: guestId, workspaceId }]);
     expect(await received.list(guestId)).toEqual([]);
     expect(await service.listForWorkspace(workspaceId, ownerId)).toContainEqual(
-      expect.objectContaining({ id: invitation.id, status: 'accepted' }),
+      expect.objectContaining({ id: created.invitation.id, status: 'accepted' }),
     );
     // Once: neither again nor by inviting a member.
     await expect(
-      received.accept({ ...answer, invitationId: invitation.id, userId: guestId }),
+      received.accept({ ...answer, token: tokenOf(created), userId: guestId }),
     ).rejects.toMatchObject({ code: 'not_found' });
     await expect(invite()).rejects.toMatchObject({ code: 'invitation_already_member' });
   });
@@ -660,8 +661,8 @@ describe('inviting an account that exists', () => {
   it('lets one account accept invitations into two workspaces', async () => {
     const first = await invite();
     const second = await invite(guestEmail, otherWorkspaceId);
-    for (const { invitation } of [first, second]) {
-      await received.accept({ ...answer, invitationId: invitation.id, userId: guestId });
+    for (const created of [first, second]) {
+      await received.accept({ ...answer, token: tokenOf(created), userId: guestId });
     }
     expect(await prisma.workspaceMember.count({ where: { userId: guestId } })).toBe(2);
   });
@@ -670,7 +671,7 @@ describe('inviting an account that exists', () => {
     const declined = await invite();
     await received.decline({
       ...answer,
-      invitationId: declined.invitation.id,
+      token: tokenOf(declined),
       userId: guestId,
     });
     const withdrawn = await invite();
@@ -681,9 +682,9 @@ describe('inviting an account that exists', () => {
       data: { expiresAt: new Date(Date.now() - 1000) },
     });
     expect(await received.list(guestId)).toEqual([]);
-    for (const { invitation } of [declined, withdrawn, late]) {
+    for (const created of [declined, withdrawn, late]) {
       await expect(
-        received.accept({ ...answer, invitationId: invitation.id, userId: guestId }),
+        received.accept({ ...answer, token: tokenOf(created), userId: guestId }),
       ).rejects.toMatchObject({ code: 'not_found' });
     }
     expect(await roleOf(guestId)).toBeNull();
@@ -693,8 +694,7 @@ describe('inviting an account that exists', () => {
   });
 
   it('is nobody else’s to answer, and no token’s', async () => {
-    const { invitation } = await invite();
-    const input = { ...answer, invitationId: invitation.id };
+    const input = { ...answer, token: tokenOf(await invite()) };
     await expect(received.accept({ ...input, userId: memberId })).rejects.toMatchObject({
       code: 'not_found',
     });
@@ -710,12 +710,54 @@ describe('inviting an account that exists', () => {
     expect(await roleOf(guestId)).toBeNull();
   });
 
+  it('takes the mail’s token, not the address: an account proves no mailbox', async () => {
+    // Somebody invites an address into a workspace of their own and redeems the
+    // link they were handed: an account under an address they never proved.
+    const squatted = addressFor('squatted');
+    const handedOver = await invite(squatted, otherWorkspaceId);
+    await service.accept({ token: tokenOf(handedOver), name: 'M', password: 'p'.repeat(16) });
+    const { id: userId } = await prisma.user.findUniqueOrThrow({ where: { email: squatted } });
+    const honest = await invite(squatted, workspaceId, 'ADMIN');
+    for (const token of [honest.invitation.id, tokenOf(handedOver), 'exoinv_guessed-token-000']) {
+      await expect(received.accept({ ...answer, token, userId })).rejects.toMatchObject({
+        code: 'not_found',
+      });
+      await expect(received.decline({ ...answer, token, userId })).rejects.toMatchObject({
+        code: 'not_found',
+      });
+    }
+    expect(await roleOf(userId)).toBeNull();
+  });
+
+  it('leaves no second way in: not by a resend, not after joining', async () => {
+    const first = await invite(guestEmail, workspaceId, 'ADMIN');
+    const second = await invite();
+    const revived = await service.resend({
+      invitationId: first.invitation.id,
+      actorUserId: ownerId,
+    });
+    expect((await received.list(guestId)).map(({ id }) => id)).toEqual([first.invitation.id]);
+    await expect(
+      received.accept({ ...answer, token: tokenOf(second), userId: guestId }),
+    ).rejects.toMatchObject({ code: 'not_found' });
+    // One that slipped past ends with the acceptance, and a member gets no new one.
+    await prisma.invitation.update({
+      where: { id: second.invitation.id },
+      data: { revokedAt: null },
+    });
+    await received.accept({ ...answer, token: tokenOf(revived), userId: guestId });
+    expect(await received.list(guestId)).toEqual([]);
+    await expect(
+      service.resend({ invitationId: second.invitation.id, actorUserId: ownerId }),
+    ).rejects.toMatchObject({ code: 'invitation_already_member' });
+  });
+
   it('keeps the role of somebody who became a member meanwhile', async () => {
-    const { invitation } = await invite(guestEmail, workspaceId, 'ADMIN');
+    const created = await invite(guestEmail, workspaceId, 'ADMIN');
     await prisma.workspaceMember.create({
       data: { workspaceId, userId: guestId, role: 'GUEST' },
     });
-    await received.accept({ ...answer, invitationId: invitation.id, userId: guestId });
+    await received.accept({ ...answer, token: tokenOf(created), userId: guestId });
     expect(await roleOf(guestId)).toBe('GUEST');
   });
 

@@ -17,6 +17,7 @@ import {
   LoadingState,
 } from '@exocortex/ui';
 
+import { AnswerInvitation } from '@/components/invitations/received-invitations';
 import { ApiError, apiRequest } from '@/lib/api/client';
 import { messageForCode } from '@/lib/api/error-messages';
 import { signIn, useSession } from '@/lib/auth/client';
@@ -36,7 +37,7 @@ const MIN_PASSWORD_LENGTH = 12;
  *
  * The page does not know whether the address has an account, and must not say:
  * the inviter holds this link too (issue #442). Somebody signed in to that
- * account goes straight to where invitations are answered; everybody else gets
+ * account answers it right here; everybody else gets
  * the form and, above it, the way to sign in instead.
  *
  * The token reaches the API in a request body rather than a URL, so it does not
@@ -91,10 +92,6 @@ export function AcceptInvitationForm({ token }: { token: string }) {
   }, [invitedLocale, locale, router]);
 
   const isMine = preview !== null && preview.workspaceName !== null && signedInAs === preview.email;
-  React.useEffect(() => {
-    if (isMine) router.replace('/wartet');
-  }, [isMine, router]);
-
   const onSubmit = async (event: React.FormEvent<HTMLFormElement>): Promise<void> => {
     event.preventDefault();
     if (preview === null) return;
@@ -137,9 +134,11 @@ export function AcceptInvitationForm({ token }: { token: string }) {
     );
   }
 
-  if (preview === null || session.isPending || isMine) {
+  if (preview === null || session.isPending) {
     return <LoadingState label={t('checking')} />;
   }
+
+  if (isMine) return <AnswerInvitation token={token} invitation={preview} />;
 
   const passwordTooShort = password.length > 0 && password.length < MIN_PASSWORD_LENGTH;
 
@@ -170,7 +169,7 @@ export function AcceptInvitationForm({ token }: { token: string }) {
             <p className="text-sm text-muted-foreground">
               {t('haveAccount')}{' '}
               <Link
-                href="/anmelden?weiter=/wartet"
+                href={`/anmelden?weiter=${encodeURIComponent(`/einladung/${token}`)}`}
                 className="text-foreground underline underline-offset-2"
                 data-testid="invitation-sign-in"
               >

@@ -1858,7 +1858,7 @@
     "details": {
       "p1": "There is no registration form. An account is only created from an invitation: you enter an email address in user administration, the invited person receives a link, and uses it to set their password.",
       "p2": "An invitation expires, can be resent if the email landed in spam, and can be revoked if you change your mind. Pending invitations are listed so none go unnoticed.",
-      "p3": "If the address already has an account, the person sees the invitation after signing in under “Waiting for you” and accepts or declines it. They only become a member once they accept. You do not find out when inviting whether an account already exists for an address.",
+      "p3": "If the address already has an account, the person sees the invitation under “Waiting for you” after logging in. They can only accept or decline it via the link in the invitation email, since it proves that the inbox belongs to them. They only become a member upon accepting. You will not find out whether an account already exists for an address when inviting.",
       "p4": "This is why this installation can be publicly accessible on the web without being open to everyone. Inviting can also be done via the tools, meaning from within an agent."
     },
     "where": "Administration, Users, or in the workspace settings, “Invite” button."
