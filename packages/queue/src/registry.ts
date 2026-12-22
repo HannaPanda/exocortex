@@ -1,6 +1,7 @@
 import { type Job, type JobsOptions, Queue, QueueEvents } from 'bullmq';
 
 import {
+  EMBEDDING_BACKFILL_TASK,
   JOB_SCHEMAS,
   type JobPayloadMap,
   type MaintenanceJob,
@@ -53,6 +54,10 @@ export const QUEUE_JOB_OPTIONS: Partial<Record<QueueName, JobsOptions>> = {
   // would only start a second container for a PDF nobody is waiting for any
   // more -- asking again is the human's decision, and there is a button for it.
   [QUEUE_NAMES.render]: {
+    attempts: 1,
+  },
+  // The next run is two minutes away and finds what this one left (issue #156).
+  [QUEUE_NAMES.embeddingBackfill]: {
     attempts: 1,
   },
   // A project build, for exactly the same reason (issue #43, ADR-027): LaTeX
@@ -547,7 +552,17 @@ export class QueueRegistry {
     // existed before it was switched on (issue #34, AP4). Faster than the link
     // backfill because a deployment that just enabled the feature is waiting
     // for it, and each batch is bounded by a paid call it pays for once.
-    await schedule('backfill-embeddings', { every: 120_000 });
+    // On a queue of its own (issue #156): this one dispatches the outbox. The
+    // scheduler that lived here until then is still in Redis and goes.
+    await queue.removeJobScheduler(EMBEDDING_BACKFILL_TASK);
+    await this.rawQueue(QUEUE_NAMES.embeddingBackfill).upsertJobScheduler(
+      EMBEDDING_BACKFILL_TASK,
+      { every: 120_000 },
+      {
+        name: QUEUE_NAMES.embeddingBackfill,
+        data: { correlationId, task: EMBEDDING_BACKFILL_TASK, workspaceId: null, documentId: null },
+      },
+    );
     // Every ten minutes, a batch of up to 200 pages, and nothing at all once
     // the projections have caught up: an extraction enqueues its own re-index,
     // so this only ever sees the attachments read before the projection

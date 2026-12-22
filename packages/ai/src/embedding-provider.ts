@@ -11,6 +11,7 @@ import {
   EMBEDDING_TOKEN_BUDGET,
   fitEmbeddingInput,
 } from './embedding-budget';
+import { HOSTED_DOCUMENT_TIMEOUT_MS, QUERY_TIMEOUT_MS, QueryPause } from './embedding-patience';
 import { AiProviderError } from './provider';
 
 /**
@@ -138,6 +139,9 @@ export class OpenRouterEmbeddingProvider implements EmbeddingProvider {
       return { vectors: [], model: request.model, totalTokens: 0, costMicroUsd: null };
     }
 
+    const limit = AbortSignal.timeout(
+      request.purpose === 'query' ? QUERY_TIMEOUT_MS : HOSTED_DOCUMENT_TIMEOUT_MS,
+    );
     const response = await fetch(`${this.options.baseUrl}/embeddings`, {
       method: 'POST',
       headers: {
@@ -151,7 +155,12 @@ export class OpenRouterEmbeddingProvider implements EmbeddingProvider {
         input: request.input,
         ...(request.dimensions === undefined ? {} : { dimensions: request.dimensions }),
       }),
-      signal: request.signal ?? null,
+      signal: request.signal === undefined ? limit : AbortSignal.any([request.signal, limit]),
+    }).catch((error: unknown) => {
+      throw new AiProviderError(
+        'ai_embedding_unavailable',
+        `OpenRouter did not answer (${error instanceof Error ? error.name : 'error'}).`,
+      );
     });
 
     if (!response.ok) {
@@ -279,6 +288,9 @@ const LOCAL_TOKEN_MARGIN = 150;
  * else ever answers for it: vectors of another model would be compared with
  * an index they have nothing to do with.
  *
+ * A question is held back for a while when the last ones got no answer
+ * (`QueryPause`, issue #156); the caller has a full-text answer already.
+ *
  * `prepare` words a text for its model and cuts it to the token budget (issue
  * #329), so that what the adapter hashes is exactly what is sent. `embed` adds
  * the one answer an estimate cannot give itself: when the provider still
@@ -300,6 +312,7 @@ export function createEmbeddingClient(providers: EmbeddingProviders): {
   }): Promise<readonly (readonly number[])[]>;
 } | null {
   if (providers.openrouter === null && providers.local === null) return null;
+  const pauses = { openrouter: new QueryPause(), local: new QueryPause() };
   return {
     prepare: (input, slug) => {
       const model = parseEmbeddingModel(slug);
@@ -332,18 +345,21 @@ export function createEmbeddingClient(providers: EmbeddingProviders): {
             purpose: input.purpose ?? 'document',
           })
         ).vectors;
-      try {
-        return await send(input.texts, input.correlationId);
-      } catch (error) {
-        if (!(error instanceof AiProviderError) || error.code !== EMBEDDING_INPUT_TOO_LONG) {
-          throw error;
+      const answer = async () => {
+        try {
+          return await send(input.texts, input.correlationId);
+        } catch (error) {
+          if (!(error instanceof AiProviderError) || error.code !== EMBEDDING_INPUT_TOO_LONG) {
+            throw error;
+          }
+          // Room for the tokens a model adds around a text itself.
+          const bound =
+            model.provider === 'local' ? model.maxInputTokens - 8 : EMBEDDING_MAX_INPUT_TOKENS;
+          const bounded = input.texts.map((text) => boundEmbeddingInputByBytes(text, bound));
+          return send(bounded, `${input.correlationId}-bounded`);
         }
-        // Room for the tokens a model adds around a text itself.
-        const bound =
-          model.provider === 'local' ? model.maxInputTokens - 8 : EMBEDDING_MAX_INPUT_TOKENS;
-        const bounded = input.texts.map((text) => boundEmbeddingInputByBytes(text, bound));
-        return send(bounded, `${input.correlationId}-bounded`);
-      }
+      };
+      return input.purpose === 'query' ? pauses[model.provider].run(answer) : answer();
     },
   };
 }

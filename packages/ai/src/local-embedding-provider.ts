@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { QUERY_TIMEOUT_MS } from './embedding-patience';
 import {
   EMBEDDING_INPUT_TOO_LONG,
   type EmbeddingProvider,
@@ -18,7 +19,6 @@ import { AiProviderError } from './provider';
  * and a question gives up early, because full text has already answered it.
  */
 const TEXTS_PER_REQUEST = 4;
-const QUERY_TIMEOUT_MS = 5_000;
 const DOCUMENT_TIMEOUT_MS = 180_000;
 
 const responseSchema = z.object({

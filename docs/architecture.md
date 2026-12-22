@@ -338,6 +338,12 @@ stored under the model's index key, several models beside each other, and only
 (`search.embeddingShadowModelSlug`) is written along, which is how a model is
 changed without a gap.
 
+A search never waits long for a vector (`embedding-patience.ts`, issue #156):
+five seconds for a question, a minute for a page sent to the hosted provider.
+After three questions in a row without an answer the next ones are not asked
+for thirty seconds and full text answers alone; then one question tests
+whether the provider is back.
+
 ## References between pages
 
 `DocumentLink` is the index behind the Verweise panel, `exo_page_backlinks` and

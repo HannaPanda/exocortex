@@ -19,14 +19,14 @@ import { type MaintenanceContext, type MaintenanceTask } from './context';
 /**
  * How long one `backfill-embeddings` run may keep working. Long enough that a
  * first fill of a large workspace is minutes rather than hours, short enough
- * that the shared maintenance queue is never held for a noticeable time.
+ * that a restart of the worker never waits long for it.
  */
 const EMBEDDING_BACKFILL_RUN_MS = 30_000;
 
 /**
  * Pages per batch for a model this host computes itself. A batch is stored as
  * a whole and the clock is read between two of them, so a hosted model's
- * thirty pages would hold the queue for minutes on a CPU.
+ * thirty pages would run on for minutes on a CPU.
  */
 const LOCAL_BACKFILL_BATCH_SIZE = 1;
 
@@ -390,8 +390,8 @@ async function backfillIndex(
    * Several batches per run, bounded by time rather than by count.
    *
    * A first fill is thousands of pages, and one batch every two minutes
-   * would take hours; a fixed higher count would instead hold the
-   * maintenance queue for however long the provider happens to be slow.
+   * would take hours; a fixed higher count would instead run for however
+   * long the provider happens to be slow.
    * The budget keeps both ends honest, and the sweep is a no-op once
    * every page has a vector.
    */

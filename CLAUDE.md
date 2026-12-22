@@ -1712,6 +1712,9 @@ describes each of them.
   model and never read; changing over is exchanging the two settings. No write
   deletes another model's rows: a retired index goes by hand
   (`/api/admin/embedding-indexes`), the active and the second one never.
+  A search waits five seconds for a vector at most, asks nobody for 30 s after
+  three questions without an answer (`QueryPause`), and the backfill runs on
+  its own queue, never on the one that dispatches the outbox (issue #156).
 - ADR-147: the memory endpoint is a protected resource of its own. A token for
   `/api/mcp/memory` opens nothing else, while that endpoint also takes a token
   of the whole surface. Home Assistant cannot register itself, so a person makes

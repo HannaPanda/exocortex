@@ -45,6 +45,8 @@ export const QUEUE_NAMES = {
   channelDelivery: 'channel-delivery',
   transcription: 'transcription',
   approvedCall: 'approved-call',
+  /** The one maintenance sweep with a lane of its own, see `EMBEDDING_BACKFILL_TASK`. */
+  embeddingBackfill: 'embedding-backfill',
 } as const;
 
 export const queueNameSchema = z.enum([
@@ -79,6 +81,7 @@ export const queueNameSchema = z.enum([
   QUEUE_NAMES.channelDelivery,
   QUEUE_NAMES.transcription,
   QUEUE_NAMES.approvedCall,
+  QUEUE_NAMES.embeddingBackfill,
 ]);
 export type QueueName = z.infer<typeof queueNameSchema>;
 
@@ -487,6 +490,13 @@ export const maintenanceJobSchema = jobBase.extend({
   documentId: idSchema.nullable().default(null),
 });
 export type MaintenanceJob = z.infer<typeof maintenanceJobSchema>;
+
+/**
+ * The sweep that asks a model for vectors runs on the `embedding-backfill`
+ * queue (issue #156). The maintenance queue does one thing at a time and
+ * dispatches the outbox, so a slow model there held up every event.
+ */
+export const EMBEDDING_BACKFILL_TASK = 'backfill-embeddings' satisfies MaintenanceJob['task'];
 
 export const attachmentTextJobSchema = jobBase.extend({
   attachmentId: idSchema,
@@ -1151,6 +1161,7 @@ export const JOB_SCHEMAS = {
   [QUEUE_NAMES.channelDelivery]: channelDeliveryJobSchema,
   [QUEUE_NAMES.transcription]: transcriptionJobSchema,
   [QUEUE_NAMES.approvedCall]: approvedCallJobSchema,
+  [QUEUE_NAMES.embeddingBackfill]: maintenanceJobSchema,
 } as const;
 
 export type JobPayloadMap = {
@@ -1185,4 +1196,5 @@ export type JobPayloadMap = {
   [QUEUE_NAMES.channelDelivery]: ChannelDeliveryJob;
   [QUEUE_NAMES.transcription]: TranscriptionJob;
   [QUEUE_NAMES.approvedCall]: ApprovedCallJob;
+  [QUEUE_NAMES.embeddingBackfill]: MaintenanceJob;
 };

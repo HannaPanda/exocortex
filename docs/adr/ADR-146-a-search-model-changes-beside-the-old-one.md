@@ -51,6 +51,12 @@ no way back but to pay again.
    second one. The page is Verwaltung, KI-Modelle; the tools are
    `exo_embedding_indexes` and `exo_embedding_index_delete`.
 
+7. **Nobody waits long for a vector** (issue #156). A question gets five
+   seconds, a page sent to the hosted provider a minute. After three questions
+   in a row without an answer the next ones are not asked for thirty seconds.
+   The backfill has the queue `embedding-backfill`, because the maintenance
+   queue does one thing at a time and dispatches the outbox.
+
 ## Alternatives
 
 - **A table or a column per model.** Every query and every deletion rule

@@ -86,6 +86,8 @@ export interface JobProgressEvent {
     | typeof QUEUE_NAMES.channelDelivery
     // Nor does an approved call: its end is announced on the bus as `call_ended` (issue #441).
     | typeof QUEUE_NAMES.approvedCall
+    // Nor does the embedding backfill: it spans every workspace (issue #156).
+    | typeof QUEUE_NAMES.embeddingBackfill
   >;
   workspaceId: string;
   correlationId: string;

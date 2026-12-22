@@ -24,6 +24,7 @@ import {
   startDecisionShadowWorker,
 } from './decision-workers';
 import { createExternalToolLoader } from './external-mcp-tools';
+import { startMaintenanceWorkers } from './maintenance-workers';
 import { createAiRunProcessor } from './processors/ai-run';
 import { createAttachmentTextProcessor } from './processors/attachment-text';
 import { createAutomationProcessor } from './processors/automation';
@@ -38,7 +39,6 @@ import { createImageGenerationProcessor } from './processors/image-generation';
 import { createImageRunRecorder } from './processors/image-run';
 import { createIndexDocumentProcessor } from './processors/index-document';
 import { createMailDeliveryProcessor } from './processors/mail-delivery';
-import { createMaintenanceProcessor } from './processors/maintenance';
 import { createMaterializeDocumentProcessor } from './processors/materialize-document';
 import { createMemoryCaptureProcessor } from './processors/memory-capture';
 import { createMemoryConsolidateProcessor } from './processors/memory-consolidate';
@@ -245,23 +245,6 @@ function startCoreWorkers(env: WorkerEnv, runtime: WorkerRuntime, logger: Logger
     },
   });
 
-  const maintenance = createTypedWorker({
-    name: QUEUE_NAMES.maintenance,
-    redisUrl: env.REDIS_URL,
-    logger,
-    concurrency: 1,
-    handler: createMaintenanceProcessor({
-      prisma,
-      queues,
-      storage,
-      bus,
-      search,
-      settings: readSettings,
-      openRouterBaseUrl: env.OPENROUTER_BASE_URL,
-      appUrl: env.APP_URL,
-    }),
-  });
-
   // A compaction somebody asked for (issue #287): one summariser call per
   // request, paid like the run the next message would be. Concurrency 1,
   // because nobody waits on two at once and a burst only meets rate limits.
@@ -320,7 +303,7 @@ function startCoreWorkers(env: WorkerEnv, runtime: WorkerRuntime, logger: Logger
     materialization,
     indexing,
     ai,
-    maintenance,
+    ...startMaintenanceWorkers(env, runtime, logger),
     conversationCompaction,
     conversationTitle,
     databaseAiFill,

@@ -4,7 +4,7 @@ import { type AddressInfo } from 'node:net';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { loadDotEnv } from '@exocortex/config';
-import { type ApplicationEvent, QUEUE_NAMES } from '@exocortex/contracts';
+import { type ApplicationEvent, EMBEDDING_BACKFILL_TASK, QUEUE_NAMES } from '@exocortex/contracts';
 import { createLogger, currentTraceIds, startTracing, withSpan } from '@exocortex/logger';
 
 import { RedisEventBus } from './event-bus';
@@ -448,5 +448,36 @@ describe('RedisEventBus', () => {
       bus.publish({ type: 'job.progress', workspaceId: 'w', payload: {} }),
     ).rejects.toThrow(/Refusing to publish/);
     await bus.close();
+  });
+});
+
+describe('the lane of the embedding backfill (issue #156)', () => {
+  it('moves the schedule off the maintenance queue, where an older version left it', async () => {
+    const own = new QueueRegistry({ redisUrl, logger, prefix: testQueuePrefix('backfill-lane') });
+    const schedulers = async (name: 'maintenance' | 'embedding-backfill') =>
+      (await own.getQueue(name).getJobSchedulers()).map((scheduler) => scheduler.key);
+    try {
+      await own.getQueue(QUEUE_NAMES.maintenance).upsertJobScheduler(
+        EMBEDDING_BACKFILL_TASK,
+        { every: 120_000 },
+        {
+          name: QUEUE_NAMES.maintenance,
+          data: {
+            correlationId: 'old',
+            task: EMBEDDING_BACKFILL_TASK,
+            workspaceId: null,
+            documentId: null,
+          },
+        },
+      );
+      await own.scheduleMaintenance('new');
+
+      expect(await schedulers('maintenance')).toContain('dispatch-outbox');
+      expect(await schedulers('maintenance')).not.toContain(EMBEDDING_BACKFILL_TASK);
+      expect(await schedulers('embedding-backfill')).toEqual([EMBEDDING_BACKFILL_TASK]);
+    } finally {
+      await own.obliterateAll();
+      await own.close();
+    }
   });
 });

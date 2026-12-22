@@ -164,14 +164,17 @@ const TASKS: Record<MaintenanceTaskName, MaintenanceTask> = {
  *
  * Thirty unrelated sweeps share one queue and one schedule; what they have
  * in common is that nobody is waiting for them. The work itself lives one per
- * function in `maintenance-tasks/`, grouped by what it touches.
+ * function in `maintenance-tasks/`, grouped by what it touches. The one that
+ * waits for a model runs on a queue of its own through this same function.
  */
 export function createMaintenanceProcessor(dependencies: MaintenanceDependencies) {
   return async ({
     payload,
     logger,
     reportProgress,
-  }: JobContext<typeof QUEUE_NAMES.maintenance>): Promise<void> => {
+  }: JobContext<
+    typeof QUEUE_NAMES.maintenance | typeof QUEUE_NAMES.embeddingBackfill
+  >): Promise<void> => {
     await TASKS[payload.task]({
       prisma: dependencies.prisma,
       queues: dependencies.queues,
