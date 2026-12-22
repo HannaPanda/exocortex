@@ -877,7 +877,7 @@
     "title": "Kommentare an einer Textstelle",
     "summary": "Ein Kommentar hängt an der markierten Stelle und wandert mit ihr mit, wenn der Text darüber wächst. Ein Gespräch lässt sich als erledigt markieren, statt gelöscht zu werden.",
     "details": {
-      "p1": "Du markierst eine Stelle im Text, klickst auf das Sprechblasen-Symbol in der Auswahlleiste und schreibst. Die Stelle bleibt farbig hinterlegt, ein Klick darauf öffnet den Faden. Antworten hängen darunter, sodass aus einem Kommentar ein Gespräch wird und nicht fünf einzelne Notizen.",
+      "p1": "Du markierst eine Stelle im Text, klickst auf das Sprechblasen-Symbol in der Auswahlleiste und schreibst. Die Stelle bleibt farbig hinterlegt, ein Klick darauf öffnet den Faden. Antworten hängen darunter, sodass aus einem Kommentar ein Gespräch wird und nicht fünf einzelne Notizen. Eine Webadresse im Kommentar lässt sich anklicken; eine Seite aus eXocortex öffnet sich im selben Tab, alles andere in einem neuen.",
       "p2": "Der Anker liegt am Text selbst, nicht an einer Zeilennummer. Schreibt jemand drei Absätze darüber, bleibt der Kommentar an seinem Satz. Wird der Satz gelöscht, bleibt der Kommentar als nicht mehr verankert erhalten, statt still zu verschwinden.",
       "p3": "Erledigt heißt erledigt und nicht weg: ein abgeschlossener Faden verschwindet aus dem Text, bleibt aber in der Liste im Kontextbereich rechts (Strg+Punkt) lesbar. Agenten können Kommentare schreiben, lesen und abschließen, was der übliche Weg ist, auf dem eine Automation ihr Ergebnis hinterlässt, ohne den Text anzufassen."
     },

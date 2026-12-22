@@ -877,7 +877,7 @@
     "title": "Comments on a passage of text",
     "summary": "A comment is attached to the selected passage and moves with it as the text above grows. A conversation can be marked as resolved rather than being deleted.",
     "details": {
-      "p1": "You select a passage in the text, click the speech bubble icon in the selection bar, and start typing. The passage remains highlighted in color, and clicking it opens the thread. Replies appear underneath, turning a comment into a conversation rather than five separate notes.",
+      "p1": "You highlight a passage of text, click the speech bubble icon in the selection bar, and start writing. The passage remains highlighted in color; clicking it opens the thread. Replies appear below it, turning a comment into a conversation rather than five separate notes. Web addresses in comments are clickable; an eXocortex page opens in the same tab, while everything else opens in a new one.",
       "p2": "The anchor is attached to the text itself, not to a line number. If someone writes three paragraphs above it, the comment stays on its sentence. If the sentence is deleted, the comment is kept as unanchored rather than disappearing silently.",
       "p3": "Resolved means resolved, not gone: a finished thread disappears from the text, but remains readable in the list in the right context panel (Ctrl+Period). Agents can write, read, and resolve comments, which is the standard way for an automation to leave its results without modifying the text."
     },

@@ -877,7 +877,7 @@
     "title": "Commenti su una porzione di testo",
     "summary": "Un commento è ancorato alla porzione di testo selezionata e si sposta insieme a essa se il testo sovrastante si allunga. Una conversazione può essere contrassegnata come completata anziché essere eliminata.",
     "details": {
-      "p1": "Selezioni una parte del testo, fai clic sull’icona del fumetto nella barra di selezione e scrivi. Il passaggio rimane evidenziato a colori; un clic su di esso apre la discussione. Le risposte rimangono collegate sotto, trasformando il commento in una conversazione anziché in cinque note separate.",
+      "p1": "Selezioni una porzione di testo, fai clic sull’icona del fumetto nella barra di selezione e scrivi. La parte selezionata rimane evidenziata e facendo clic su di essa si apre la conversazione. Le risposte rimangono collegate sotto, trasformando un singolo commento in una discussione anziché in cinque note separate. Gli indirizzi web presenti nei commenti sono cliccabili; una pagina di eXocortex si apre nella stessa scheda, mentre qualsiasi altro link in una nuova.",
       "p2": "L’ancoraggio è legato al testo stesso, non a un numero di riga. Se qualcuno scrive tre paragrafi sopra, il commento resta agganciato alla sua frase. Se la frase viene eliminata, il commento viene conservato come non più ancorato, anziché sparire silenziosamente.",
       "p3": "Completato significa completato e non cancellato: una discussione chiusa scompare dal testo, ma rimane consultabile nell’elenco dell’area contestuale a destra (Ctrl+Punto). Gli agenti possono scrivere, leggere e chiudere commenti, che è la modalità tipica con cui un’automazione lascia il proprio risultato senza modificare il testo."
     },

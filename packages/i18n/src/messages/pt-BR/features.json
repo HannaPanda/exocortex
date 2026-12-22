@@ -877,7 +877,7 @@
     "title": "Comentários em um trecho do texto",
     "summary": "Um comentário fica anexado ao trecho selecionado e se move com ele conforme o texto acima aumenta. Uma conversa pode ser marcada como concluída em vez de ser excluída.",
     "details": {
-      "p1": "Você seleciona um trecho no texto, clica no ícone de balão de fala na barra de seleção e escreve. O trecho permanece destacado com cor, e um clique nele abre a conversa. As respostas ficam agrupadas abaixo, transformando o comentário em uma conversa em vez de cinco notas avulsas.",
+      "p1": "Você seleciona um trecho no texto, clica no ícone de balão de fala na barra de seleção e escreve. O trecho permanece destacado com uma cor de fundo, e um clique nele abre a conversa. As respostas ficam agrupadas logo abaixo, transformando um comentário em um diálogo em vez de cinco notas separadas. Um endereço da web no comentário pode ser clicado; uma página do eXocortex se abre na mesma aba, todo o resto em uma nova.",
       "p2": "A âncora fica no próprio texto, não no número da linha. Se alguém escrever três parágrafos acima, o comentário continua fixado na frase dele. Se a frase for excluída, o comentário é mantido como desancorado, em vez de sumir silenciosamente.",
       "p3": "Concluído significa resolvido e não excluído: uma conversa finalizada desaparece do texto, mas continua legível na lista do painel de contexto à direita (Ctrl+Ponto). Agentes podem escrever, ler e concluir comentários, que é a forma habitual de uma automação deixar seu resultado sem tocar no texto."
     },

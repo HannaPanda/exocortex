@@ -877,7 +877,7 @@
     "title": "Comentarios en un fragmento de texto",
     "summary": "Un comentario queda anclado al fragmento seleccionado y se desplaza con él a medida que el texto superior crece. Una conversación se puede marcar como resuelta en lugar de eliminarse.",
     "details": {
-      "p1": "Seleccionas un fragmento de texto, haces clic en el icono del bocadillo en la barra de selección y escribes. El fragmento se mantiene resaltado en color y, al hacer clic en él, se abre el hilo. Las respuestas se agrupan debajo, de modo que el comentario pasa a ser una conversación y no cinco notas dispersas.",
+      "p1": "Seleccionas un fragmento de texto, haces clic en el icono del bocadillo de diálogo de la barra de selección y escribes. El fragmento permanece resaltado en color y, al hacer clic en él, se abre el hilo. Las respuestas aparecen debajo, de modo que un comentario se convierte en una conversación y no en cinco notas sueltas. Si incluyes una dirección web en el comentario, se podrá hacer clic en ella; si se trata de una página de eXocortex, se abrirá en la misma pestaña, y cualquier otra cosa, en una nueva.",
       "p2": "El ancla se fija al propio texto, no a un número de línea. Si alguien escribe tres párrafos más arriba, el comentario sigue vinculado a su frase. Si esa frase se elimina, el comentario se conserva desanclado en lugar de desaparecer en silencio.",
       "p3": "Resuelto significa resuelto, no borrado: un hilo cerrado desaparece del texto, pero sigue disponible para leer en la lista del panel contextual derecho (Strg+Punto). Los agentes pueden escribir, leer y cerrar comentarios, siendo esta la vía habitual para que una automatización deje su resultado sin tocar el texto."
     },

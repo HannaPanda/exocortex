@@ -877,7 +877,7 @@
     "title": "Commentaires sur un passage de texte",
     "summary": "Un commentaire est ancré au texte sélectionné et suit ses déplacements lorsque le texte situé au-dessus s’étoffe. Une discussion peut être marquée comme résolue au lieu d’être supprimée.",
     "details": {
-      "p1": "Sélectionne un passage dans le texte, clique sur l’icône de bulle dans la barre de sélection et écris. Le passage reste surligné en couleur, et un clic dessus ouvre le fil de discussion. Les réponses s’affichent en dessous, transformant le commentaire en un véritable échange plutôt qu’en cinq notes éparses.",
+      "p1": "Tu sélectionnes un passage dans le texte, cliques sur l’icône de bulle dans la barre de sélection et écris. Le passage reste surligné en couleur, un clic dessus ouvre le fil. Les réponses s’affichent en dessous, transformant un commentaire en conversation plutôt qu’en cinq notes éparpillées. Une adresse web dans le commentaire est cliquable ; une page d’eXocortex s’ouvre dans le même onglet, tout le reste dans un nouvel onglet.",
       "p2": "L’ancrage est lié au texte lui-même, pas à un numéro de ligne. Si quelqu’un ajoute trois paragraphes au-dessus, le commentaire reste attaché à sa phrase. Si la phrase est supprimée, le commentaire est conservé en tant qu’élément désancré, au lieu de disparaître discrètement.",
       "p3": "Résolu signifie résolu et non supprimé : un fil clos disparaît du corps du texte, mais reste consultable dans la liste du volet contextuel à droite (Ctrl+point). Les agents peuvent rédiger, lire et clore des commentaires, ce qui constitue le moyen privilégié pour une automatisation de consigner son résultat sans altérer le texte."
     },

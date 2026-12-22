@@ -877,7 +877,7 @@
     "title": "Komentarze do fragmentu tekstu",
     "summary": "Komentarz jest przypięty do zaznaczonego fragmentu i przesuwa się wraz z nim, gdy tekst powyżej się rozrasta. Wątek dyskusji można oznaczyć jako rozwiązany zamiast go usuwać.",
     "details": {
-      "p1": "Zaznaczasz fragment tekstu, klikasz ikonę dymka na pasku zaznaczenia i piszesz. Miejsce pozostaje podświetlone kolorem, a kliknięcie w nie otwiera wątek. Odpowiedzi pojawiają się poniżej, dzięki czemu komentarz staje się rozmową, a nie pięcioma osobnymi notatkami.",
+      "p1": "Zaznaczasz fragment tekstu, klikasz ikonę dymka na pasku zaznaczenia i piszesz. Miejsce pozostaje wyróżnione kolorem, a kliknięcie w nie otwiera wątek. Odpowiedzi pojawiają się pod spodem, dzięki czemu z jednego komentarza powstaje rozmowa, a nie pięć osobnych notatek. Adres internetowy w komentarzu można kliknąć; strona z eXocortex otwiera się w tej samej karcie, a wszystko inne w nowej.",
       "p2": "Kotwica jest powiązana z samym tekstem, a nie z numerem wiersza. Jeśli ktoś dopisze trzy akapity powyżej, komentarz pozostanie przy swoim zdaniu. Po usunięciu zdania komentarz zachowuje się jako odpięty, zamiast bez śladu zniknąć.",
       "p3": "Rozwiązany oznacza zamknięty, a nie usunięty: zakończony wątek znika z tekstu, ale wciąż można go przeczytać na liście w panelu kontekstowym po prawej (Ctrl+Kropka). Agenci mogą dodawać, czytać i rozwiązywać komentarze – to standardowy sposób, w jaki automatyzacja zostawia swój wynik bez modyfikowania treści."
     },

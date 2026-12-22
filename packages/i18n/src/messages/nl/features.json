@@ -877,7 +877,7 @@
     "title": "Opmerkingen bij een tekstfragment",
     "summary": "Een opmerking is gekoppeld aan het geselecteerde fragment en beweegt mee als de tekst erboven groeit. Een gesprek kan als voltooid worden gemarkeerd in plaats van te worden verwijderd.",
     "details": {
-      "p1": "Je selecteert een stuk tekst, klikt op het tekstballon-icoon in de selectiebalk en schrijft je opmerking. Het tekstdeel blijft gekleurd gemarkeerd; een klik erop opent het gesprek. Reacties komen eronder te staan, zodat een opmerking een doorlopend gesprek wordt in plaats van vijf losse notities.",
+      "p1": "Je selecteert een stuk tekst, klikt op het tekstballon-icoon in de selectiebalk en typt. Het tekstfragment blijft gemarkeerd; een klik erop opent de thread. Antwoorden verschijnen eronder, zodat een reactie uitgroeit tot een gesprek in plaats van vijf losse notities. Een webadres in een reactie is klikbaar; een pagina uit eXocortex opent in hetzelfde tabblad, al het andere in een nieuw tabblad.",
       "p2": "Het anker zit vast aan de tekst zelf, niet aan een regelnummer. Schrijft iemand er drie alinea’s boven, dan blijft de opmerking bij zijn zin horen. Wordt de zin verwijderd, dan blijft de opmerking bewaard als niet meer verankerd, in plaats van stilletjes te verdwijnen.",
       "p3": "Afgehandeld betekent afgehandeld en niet verdwenen: een afgesloten gesprek verdwijnt uit de tekst, maar blijft leesbaar in de lijst in het contextpaneel rechts (Ctrl+Punt). Agenten kunnen opmerkingen schrijven, lezen en afronden; dit is de gebruikelijke manier waarop een automatisering resultaten achterlaat zonder de tekst aan te raken."
     },

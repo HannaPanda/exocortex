@@ -22,6 +22,7 @@ import {
 import { Badge, Button, cn, EmptyState, ErrorState, LoadingState, Textarea } from '@exocortex/ui';
 
 import { type CommentAnchorRequest, useCommentAnchor } from '@/components/comments/comment-anchor';
+import { LinkedText } from '@/components/linked-text';
 import { initialsOf } from '@/components/shell/document-session';
 import {
   useCommentRealtimeSync,
@@ -126,7 +127,9 @@ function CommentBody({
   return (
     <div className="flex flex-col gap-1">
       <CommentByline comment={comment} />
-      <p className="text-xs whitespace-pre-wrap">{comment.body}</p>
+      <p className="text-xs whitespace-pre-wrap">
+        <LinkedText text={comment.body} />
+      </p>
       {canEdit || canDelete ? (
         <div className="flex gap-1">
           {canEdit ? (
