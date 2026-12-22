@@ -3,7 +3,8 @@ import { z } from 'zod';
 
 import { type ExocortexApiClient } from './client.js';
 import { WriteConfirmationGate } from './confirm.js';
-import { createMcpRequestHandler, type JsonRpcResponse } from './protocol.js';
+import { type JsonRpcResponse } from './json-rpc.js';
+import { createMcpRequestHandler } from './protocol.js';
 import { type AnyToolDefinition, defineTool } from './tool.js';
 
 /**

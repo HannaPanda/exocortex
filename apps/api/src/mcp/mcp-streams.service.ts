@@ -12,10 +12,16 @@ import { type ApiEnv } from '@exocortex/config';
 import { type ApplicationEvent, type AuthorizationRevocation } from '@exocortex/contracts';
 import { type Logger } from '@exocortex/logger';
 import {
+  forSubscription,
+  type JsonRpcId,
+  type JsonRpcNotification,
   LATEST_PROTOCOL_VERSION,
+  type ListenFilter,
+  MODERN_PROTOCOL_VERSION,
   ResourceSubscriptions,
   resourceUpdatedNotification,
   resourceUrisForEvent,
+  subscriptionAcknowledged,
   toolListChangedNotification,
 } from '@exocortex/mcp-tools';
 import { RedisEventBus, RedisRevocationBus } from '@exocortex/queue';
@@ -29,17 +35,20 @@ import { RedisToolListLedger, TOOL_LIST_LEDGER, type ToolListLedger } from './to
  *
  * Everything else in this module answers a request and forgets it. A
  * subscription cannot work that way: the client asks once and the answer
- * arrives minutes later, so something has to stay open. Two kinds of stream do
+ * arrives minutes later, so something has to stay open. Three kinds of stream do
  * that here, and they differ only in what they write:
  *
  *  * **A session stream** (`GET /api/mcp`) is the Streamable HTTP channel of
  *    one MCP connection. It carries JSON-RPC notifications and only for the
  *    URIs that connection subscribed to.
+ *  * **A listen stream** (`subscriptions/listen` on `POST /api/mcp`) is the
+ *    same for a client of protocol revision 2026-07-28 (issue #444). It says
+ *    itself what it wants to hear, so nothing outlives it.
  *  * **A change feed** (`GET /api/mcp/changes`) serves the stdio bin, which is
  *    an MCP *server* elsewhere and only needs to hear what changed. It carries
  *    plain URIs and the subprocess filters them against its own subscriptions.
  *
- * What both share is the part that matters: every message is authorized at the
+ * What all share is the part that matters: every message is authorized at the
  * moment it is written, by asking the database whether this user may read the
  * workspace the event came from. There is no cached room membership to go
  * stale, which is why these streams need no periodic re-authorization sweep
@@ -274,6 +283,60 @@ export class McpStreamsService implements OnModuleInit, OnModuleDestroy {
   }
 
   /**
+   * Opens one `subscriptions/listen` stream (revision 2026-07-28).
+   *
+   * The filter is the whole state, and it ends with the stream. `clientKey`
+   * stands where a session id stands for the older revisions: it is what the
+   * last listed catalogue is remembered under, so a client that comes back
+   * after a deploy hears that its list is old.
+   *
+   * A stream this process ends is dropped, never answered with a result. That
+   * result says "finished, nothing more to come", and after a restart or a
+   * withdrawn right the opposite is meant: come back and be asked again.
+   */
+  async openListenStream(input: {
+    userId: string;
+    credentialId?: string;
+    clientKey: string;
+    requestId: JsonRpcId;
+    filter: ListenFilter;
+    reply: FastifyReply;
+    toolListFingerprint: string;
+  }): Promise<boolean> {
+    if (this.countFor(input.userId) >= MAX_STREAMS_PER_USER) return false;
+
+    const subscriptions = new ResourceSubscriptions();
+    for (const uri of input.filter.resourceSubscriptions ?? []) subscriptions.subscribe(uri);
+    const sink = this.attach({
+      userId: input.userId,
+      credentialId: input.credentialId,
+      reply: input.reply,
+      subscriptions,
+      headers: { 'mcp-protocol-version': MODERN_PROTOCOL_VERSION },
+      subscriptionId: input.requestId,
+      retryMs: SESSION_STREAM_RETRY_MS,
+      onClose: () => undefined,
+    });
+    // In the same breath as `attach`: nothing may come before it.
+    sink.write(subscriptionAcknowledged(input.filter));
+
+    const listed =
+      input.filter.toolsListChanged === true
+        ? await this.toolLists.seen(input.userId, input.clientKey)
+        : null;
+    const stale = listed !== null && listed !== input.toolListFingerprint;
+    if (stale) sink.write(toolListChangedNotification());
+
+    this.logger.info('MCP listen stream opened', {
+      userId: input.userId,
+      subscriptions: subscriptions.size,
+      toolList: input.toolListFingerprint,
+      ...(stale ? { toolListChanged: true, listedBefore: listed } : {}),
+    });
+    return true;
+  }
+
+  /**
    * Opens the raw change feed for a stdio MCP server.
    *
    * No session and no subscription set: the subprocess holds those, because it
@@ -307,6 +370,8 @@ export class McpStreamsService implements OnModuleInit, OnModuleDestroy {
     ready?: unknown;
     /** An SSE `retry` field: how long a client waits before reconnecting. */
     retryMs?: number;
+    /** Set for a listen stream: every notification on it carries this id. */
+    subscriptionId?: JsonRpcId;
     onClose: () => void;
   }): Sink {
     const { raw } = input.reply;
@@ -334,7 +399,11 @@ export class McpStreamsService implements OnModuleInit, OnModuleDestroy {
       subscriptions: input.subscriptions,
       write: (payload: unknown): void => {
         if (!open) return;
-        raw.write(`data: ${JSON.stringify(payload)}\n\n`);
+        const message =
+          input.subscriptionId === undefined
+            ? payload
+            : forSubscription(input.subscriptionId, payload as JsonRpcNotification);
+        raw.write(`data: ${JSON.stringify(message)}\n\n`);
       },
       comment: (): void => {
         if (!open) return;

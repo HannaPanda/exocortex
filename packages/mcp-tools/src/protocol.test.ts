@@ -3,9 +3,9 @@ import { z } from 'zod';
 
 import { type ExocortexApiClient } from './client.js';
 import { WriteConfirmationGate } from './confirm.js';
+import { JSON_RPC_ERROR_CODES } from './json-rpc.js';
 import {
   createMcpRequestHandler,
-  JSON_RPC_ERROR_CODES,
   LATEST_PROTOCOL_VERSION,
   toMcpToolList,
   toolListChangedNotification,

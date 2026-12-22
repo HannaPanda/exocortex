@@ -11,6 +11,7 @@ import { type Logger } from '@exocortex/logger';
 import {
   COMPACT_ENDPOINT_EXECUTABLE,
   COMPACT_ENDPOINT_LISTED_NAMES,
+  isModernRequest,
   JSON_RPC_ERROR_CODES,
   type JsonRpcRequest,
   type JsonRpcResponse,
@@ -25,6 +26,7 @@ import { AppError } from '../common/app-error';
 import { API_ENV, LOGGER } from '../common/logger.provider';
 
 import { type McpCaller, type McpNarrowing, McpService } from './mcp.service';
+import { headerValue, McpModernService } from './mcp-modern.service';
 import { McpStreamsService } from './mcp-streams.service';
 
 /**
@@ -32,8 +34,9 @@ import { McpStreamsService } from './mcp-streams.service';
  *
  * One POST carries one JSON-RPC message (or, for the older protocol revision,
  * a batch of them) and the response comes straight back as JSON. A POST is
- * still never answered with a stream: nothing this server does mid-call
- * needs one.
+ * never answered with a stream, except `subscriptions/listen` of revision
+ * 2026-07-28 (issue #444, ADR-150): that revision has no `GET`, no session id
+ * and no handshake, and `McpModernService` serves it on the same URLs.
  *
  * `GET` is the standalone SSE channel of the specification, and since issue #48
  * it opens one instead of refusing: `resources/subscribe` promises messages
@@ -70,6 +73,7 @@ export class McpController {
   constructor(
     private readonly mcp: McpService,
     private readonly streams: McpStreamsService,
+    private readonly modern: McpModernService,
     @Inject(API_ENV) private readonly env: ApiEnv,
     @Inject(LOGGER) private readonly logger: Logger,
   ) {}
@@ -327,7 +331,6 @@ export class McpController {
       return;
     }
 
-    const sessionId = agentSessionId(headers['mcp-session-id']);
     const messages = toMessages(request.body);
     if (messages === null) {
       void reply.status(400).send({
@@ -338,6 +341,27 @@ export class McpController {
       return;
     }
 
+    const version = headerValue(headers['mcp-protocol-version']);
+    const modern = messages.find((message) => isModernRequest(message, version));
+    if (modern !== undefined) {
+      await this.modern.handle({
+        caller,
+        surface,
+        narrowing,
+        headers,
+        body: request.body,
+        message: modern,
+        reply,
+        credentialId: revocableCredentialId(caller),
+        dispatch: (handler) => this.dispatch(handler, modern, caller, surface),
+        tooManyStreams: () => {
+          this.tooManyStreams(reply);
+        },
+      });
+      return;
+    }
+
+    const sessionId = agentSessionId(headers['mcp-session-id']);
     const handler = await this.mcp.createHandler(caller, surface, sessionId, narrowing);
     const responses: JsonRpcResponse[] = [];
     for (const message of messages) {

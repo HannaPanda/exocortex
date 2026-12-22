@@ -821,6 +821,11 @@ an unreachable one, and an announced one that cannot deliver is worse.
 | stdio           | `GET /api/mcp/changes`, opened by the first subscription | resource URIs; the subprocess filters them against its own subscriptions and writes notifications to stdout |
 | Streamable HTTP | `GET /api/mcp` with `Accept: text/event-stream`          | the JSON-RPC notifications themselves, for the URIs this `Mcp-Session-Id` subscribed to                     |
 
+A client of revision 2026-07-28 sends `subscriptions/listen` instead, over either
+transport, and names the pages in the request. Over HTTP the stream is the answer
+to that request; over stdio every notification names the request it belongs to.
+The four rules below hold for it unchanged.
+
 What one change touches is more than the page that was edited:
 `resourceUrisForEvent` also names the **parent**, because a page resource
 carries its direct children, and the **workspace tree** for anything that
@@ -875,19 +880,23 @@ was pressed). The server's half of the answer is in the specification
   never saw list. The log line "MCP session stream opened" carries
   `toolList`, and `toolListChanged: true` with `listedBefore` when it
   notified.
+- **Revision 2026-07-28 has no session id**, so the list is recorded per
+  credential, client and endpoint, and the notice comes first on a reopened
+  `subscriptions/listen` that asked for it. Its lists are also good for an hour
+  at most (`ttlMs`).
 - **The stream opens with `retry: 10000`.** The official SDK reconnects a
   dropped stream twice, and without this both attempts landed inside the
   API's five-second boot (two 502s in the nginx log, then silence).
 
 What each client does with it:
 
-| Client                                            | Picks up a new catalogue                                                                                                                     | If it does not                                                                                          |
-| ------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| The built-in assistant                            | always: the worker sends the current definitions with every request; a run that started before a deploy finishes on the old worker           | --                                                                                                      |
-| Claude Code over HTTP (plugin, `/api/mcp`)        | holds the `GET` stream and reconnects after the restart; the official SDK refetches on the notification once the capability is announced     | `/mcp`, pick the server, "Reconnect"                                                                    |
-| Claude Code, Hermes or another client over stdio  | not while the subprocess runs: it still runs the code it was started with                                                                    | restart the server (`/mcp` "Reconnect", or a new session)                                               |
-| ChatGPT (`/api/mcp/compact`, `/api/mcp/research`) | only POSTs in practice (one `GET` probe in two weeks of logs), so it does not hear the notification; it keeps the list until told to refresh | **Settings, the connector, "Refresh tools"** (confirmed on 2026-12-12), or remove and add the connector |
-| claude.ai connectors and other POST-only clients  | not by itself; no `GET` stream is opened                                                                                                     | reconnect the connector                                                                                 |
+| Client                                            | Picks up a new catalogue                                                                                                                                                                   | If it does not                                                                                          |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
+| The built-in assistant                            | always: the worker sends the current definitions with every request; a run that started before a deploy finishes on the old worker                                                         | --                                                                                                      |
+| Claude Code over HTTP (plugin, `/api/mcp`)        | holds a stream (`GET`, or `subscriptions/listen` in revision 2026-07-28) and reconnects after the restart; the official SDK refetches on the notification once the capability is announced | `/mcp`, pick the server, "Reconnect"                                                                    |
+| Claude Code, Hermes or another client over stdio  | not while the subprocess runs: it still runs the code it was started with                                                                                                                  | restart the server (`/mcp` "Reconnect", or a new session)                                               |
+| ChatGPT (`/api/mcp/compact`, `/api/mcp/research`) | only POSTs in practice (one `GET` probe in two weeks of logs), so it does not hear the notification; it keeps the list until told to refresh                                               | **Settings, the connector, "Refresh tools"** (confirmed on 2026-12-12), or remove and add the connector |
+| claude.ai connectors and other POST-only clients  | not by itself; no `GET` stream is opened                                                                                                                                                   | reconnect the connector                                                                                 |
 
 That ChatGPT keeps a stale list is a limit of the client, not a fault of the
 server: `tools/list` answers the new contract the moment the deploy is done,
@@ -912,6 +921,12 @@ HTTP endpoint uses the client's `Mcp-Session-Id` and issues one when the client
 brought none; it still keys nothing in memory, so two API processes go on
 serving the same client interchangeably. A client that does not echo the header
 back loses the grouping and keeps everything else.
+
+A client of revision 2026-07-28 has no id to send. For it, one credential, one
+client name and version and one endpoint make a session, until 30 minutes of
+quiet or after 12 hours (`apps/api/src/mcp/work-session.ts`, ADR-150). Two
+windows of the same client with the same credential share it, and taking it back
+takes back both; a token per window keeps them apart.
 
 Announcing is best-effort by design: if the call fails, the handshake proceeds
 and the API creates the session row on the first write it journals. Provenance
@@ -1279,8 +1294,8 @@ every mutating tool one cross-site request away.
 ## The HTTP transport
 
 `POST /api/mcp` carries one JSON-RPC message per request and answers with the
-result as JSON; a POST is never answered with a stream, because nothing this
-server does mid-call needs one. `GET` is the standalone SSE channel of the
+result as JSON; a POST is never answered with a stream, except
+`subscriptions/listen` (see "Two protocol eras" below). `GET` is the standalone SSE channel of the
 specification and, since issue #48, opens one for a client that asks for
 `text/event-stream`; anything else still gets 405. Since issue #391 every
 surface opens it (`/api/mcp`, `/compact`, `/research`, `/memory`), because it
@@ -1292,6 +1307,34 @@ gets a plain "fine".
 its subscriptions in the memory of the process that answered. That is the one
 piece of state this endpoint holds, and it is why a second API process would
 need the set in Redis rather than in a `Map`.
+
+### Two protocol eras
+
+The endpoints and the stdio bin serve two kinds of client side by side (issue
+#444, [ADR-150](adr/ADR-150-a-protocol-without-sessions-beside-the-one-with-them.md)):
+
+|                     | 2025-06-18, 2025-03-26            | 2026-07-28                                                         |
+| ------------------- | --------------------------------- | ------------------------------------------------------------------ |
+| Opening             | `initialize`                      | none; `server/discover` answers the same if asked                  |
+| Version             | agreed once                       | in `_meta` of every request                                        |
+| Session             | `Mcp-Session-Id`                  | none on the wire; kept here per credential, client and endpoint    |
+| Notifications       | `GET`, plus `resources/subscribe` | `subscriptions/listen`, answered with a stream                     |
+| Headers             | `MCP-Protocol-Version`            | that, `Mcp-Method` and `Mcp-Name`, refused when the body disagrees |
+| Answers             | the bare result                   | with `resultType`, server identity and, for lists and reads, a TTL |
+| Unreadable resource | `-32002`                          | `-32602`                                                           |
+
+A request belongs to the new era when it names its version in `_meta`, when its
+version header is `2026-07-28`, or when it asks for a method only that revision
+has. A request of the new era that cannot be served is answered with status 400,
+an unknown method with 404; that is how a client tells which era a server
+speaks. What a tool does is the same code either way
+(`packages/mcp-tools/src/protocol.ts`; the envelope is `modern.ts` and
+`apps/api/src/mcp/mcp-modern.service.ts`).
+
+`apps/api/src/mcp/mcp-revisions.test.ts` and `apps/mcp/src/revisions.test.ts` run
+the official client against both.
+
+### The endpoints
 
 Four endpoints, differing only in which tools they serve:
 
@@ -1931,10 +1974,10 @@ that nginx rule is added.
   download ticket (`exo_attachment_download_ticket`), so nothing has to cross
   a tool call as Base64. The _address_ needs no tool either: it is
   `/api/attachments/<id>/download` for every attachment, forever.
-- **The protocol revision 2026-07-28 is not served.** The endpoints speak
-  2025-06-18 and 2025-03-26, and a newer client falls back to them. What the
-  revision, elicitation, tasks, skills and file uploads would bring, and in which
-  order, is decided in `docs/spikes/mcp-2026-07-28-412.md` (issue #412).
+- **No elicitation, tasks, skills or file uploads over MCP.** The revision that
+  carries them is served; these parts of it are not announced. What each would
+  bring, and in which order, is decided in `docs/spikes/mcp-2026-07-28-412.md`
+  (issue #412).
 - **Commenting is not editing.** The comment tools are the catalogue's answer to a problem `exo_page_write`
   cannot solve: an assistant asked to review a page has, until now, had only
   one way to say something — by changing the page. `exo_comment_create` lets it

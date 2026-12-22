@@ -6,6 +6,14 @@ import { announceAgentSession, clientLabelFrom } from './agent-session.js';
 import { describeApiError, type ExocortexApiClient, ExocortexApiError } from './client.js';
 import { type WriteConfirmationGate } from './confirm.js';
 import { buildServerInstructions } from './instructions.js';
+import {
+  JSON_RPC_ERROR_CODES,
+  type JsonRpcNotification,
+  type JsonRpcRequest,
+  type JsonRpcResponse,
+} from './json-rpc.js';
+import { isModernRequest } from './modern.js';
+import { cancelListening, createModernHandler, type ListenChannel } from './modern-handler.js';
 import { getMcpPrompt, listMcpPrompts } from './prompts.js';
 import { listMcpResources, listMcpResourceTemplates, readMcpResource } from './resources.js';
 import { MAX_RESOURCE_SUBSCRIPTIONS, type ResourceSubscriptions } from './subscriptions.js';
@@ -23,56 +31,11 @@ import { createToolDiscoveryTools } from './tools/tool-discovery.js';
  * the meaning lives here and each transport only carries bytes.
  */
 
-export type JsonRpcId = string | number | null;
-
-export interface JsonRpcRequest {
-  jsonrpc: '2.0';
-  id?: JsonRpcId;
-  method: string;
-  params?: unknown;
-}
-
-export interface JsonRpcSuccessResponse {
-  jsonrpc: '2.0';
-  id: JsonRpcId;
-  result: unknown;
-}
-
-export interface JsonRpcErrorResponse {
-  jsonrpc: '2.0';
-  id: JsonRpcId;
-  error: { code: number; message: string; data?: unknown };
-}
-
-export type JsonRpcResponse = JsonRpcSuccessResponse | JsonRpcErrorResponse;
-
 /**
- * A message the server sends without being asked.
- *
- * It has no `id`, so it is never answered, and it is the only shape that
- * travels from server to client outside a response. Today there are two:
- * `notifications/resources/updated` and `notifications/tools/list_changed`.
- */
-export interface JsonRpcNotification {
-  jsonrpc: '2.0';
-  method: string;
-  params?: unknown;
-}
-
-export const JSON_RPC_ERROR_CODES = {
-  parseError: -32700,
-  invalidRequest: -32600,
-  methodNotFound: -32601,
-  invalidParams: -32602,
-  internalError: -32603,
-  /** MCP's own code for `resources/read` on a URI this caller cannot have. */
-  resourceNotFound: -32002,
-} as const;
-
-/**
- * Protocol revisions this server implements. The newest is offered when a
- * client asks for something we do not know; `initialize` echoes the client's
- * own version when we do know it, which is what the specification asks for.
+ * Protocol revisions this server implements behind an `initialize`. The newest
+ * is offered when a client asks for something we do not know; `initialize` echoes the client's
+ * own version when we do know it, which is what the specification asks for. Revision 2026-07-28 has no handshake and is
+ * served beside these (`modern.ts`).
  */
 export const SUPPORTED_PROTOCOL_VERSIONS = ['2025-06-18', '2025-03-26'] as const;
 export const LATEST_PROTOCOL_VERSION = SUPPORTED_PROTOCOL_VERSIONS[0];
@@ -180,6 +143,13 @@ export interface McpRequestHandlerOptions {
    * new one arrives only with a new process, which lists afresh anyway.
    */
   toolsListChanged?: boolean;
+  /**
+   * Holds the `subscriptions/listen` streams of revision 2026-07-28 for a
+   * transport on which they share one channel, which is stdio. Over HTTP each
+   * is the response of its own request, so the controller opens it and never
+   * hands it to this dispatcher.
+   */
+  listen?: ListenChannel;
   /**
    * Told about every tool call this connection ran, with its outcome (issue
    * #402, ADR-125): the tool, `ok`/`error`/`refused`, and for a call a
@@ -382,7 +352,39 @@ export function createMcpRequestHandler(options: McpRequestHandlerOptions): McpR
     }
   }
 
+  const capabilities = buildCapabilities({
+    context,
+    subscribe: subscriptions !== undefined || options.listen !== undefined,
+    toolsListChanged,
+  });
+
+  /**
+   * The deployment's own filing and writing rules, for the clients that can
+   * act on them. A catalogue without `exo_page_create` is one of the two tiny
+   * surfaces shaped for a foreign client (research, memory); instructions
+   * about where a page belongs would be noise there.
+   */
+  async function instructions(): Promise<string | null> {
+    return byName.has('exo_page_create') ? buildServerInstructions(client) : null;
+  }
+
+  const handleModern = createModernHandler({
+    client,
+    capabilities,
+    serverInfo: announcedServerInfo,
+    instructions,
+    agentSessionId: options.agentSession?.externalId,
+    listen: options.listen,
+    offered: { toolsListChanged, resources: context },
+    handleShared: (request) => handleShared(request),
+  });
+
   async function handleRequest(request: JsonRpcRequest): Promise<JsonRpcResponse | null> {
+    return isModernRequest(request) ? handleModern(request) : handleShared(request);
+  }
+
+  /** The methods of the handshake revisions, most of which both eras have. */
+  async function handleShared(request: JsonRpcRequest): Promise<JsonRpcResponse | null> {
     const hasId = typeof request.id === 'string' || typeof request.id === 'number';
     const id = hasId ? (request.id as string | number) : null;
 
@@ -412,26 +414,20 @@ export function createMcpRequestHandler(options: McpRequestHandlerOptions): McpR
             },
           });
         }
-        // The deployment's own filing and writing rules, for the clients that
-        // can act on them. A catalogue without `exo_page_create` is one of the
-        // two tiny surfaces shaped for a foreign client (research, memory);
-        // instructions about where a page belongs would be noise there.
-        const instructions = byName.has('exo_page_create')
-          ? await buildServerInstructions(client)
-          : null;
         return respond(
           buildInitializeResult(params, {
-            context,
+            capabilities,
             serverInfo: announcedServerInfo,
-            instructions,
-            subscribe: subscriptions !== undefined,
-            toolsListChanged,
+            instructions: await instructions(),
           }),
         );
       }
 
       case 'notifications/initialized':
+        return null;
+
       case 'notifications/cancelled':
+        cancelListening(request, options.listen);
         return null;
 
       case 'ping':
@@ -480,44 +476,51 @@ export function createMcpRequestHandler(options: McpRequestHandlerOptions): McpR
 }
 
 /**
- * What `initialize` answers.
+ * What this connection offers, for `initialize` and `server/discover` alike.
  *
  * A client asks for nothing it was not offered here, so an unannounced
  * capability is an unreachable one however well it works.
  */
+function buildCapabilities(input: {
+  context: boolean;
+  subscribe: boolean;
+  toolsListChanged: boolean;
+}): Record<string, unknown> {
+  return {
+    // A client registers its handler for the notification only when this
+    // says true (the official SDK skips it otherwise), so the flag is what
+    // decides whether a changed catalogue can reach it at all.
+    tools: { listChanged: input.toolsListChanged },
+    ...(input.context
+      ? {
+          // `subscribe` follows the transport, not the deployment: a channel
+          // the server can write on unasked is what makes the promise
+          // keepable, and the stdio bin and the HTTP endpoint open one each
+          // in their own way (ADR-035). `listChanged` stays false, because
+          // the listing is "recently edited", which changes constantly and
+          // is not something a client should refetch on every keystroke.
+          resources: { subscribe: input.subscribe, listChanged: false },
+          prompts: { listChanged: false },
+        }
+      : {}),
+  };
+}
+
+/** What `initialize` answers. */
 function buildInitializeResult(
   params: Record<string, unknown>,
   input: {
-    context: boolean;
+    capabilities: Record<string, unknown>;
     serverInfo: { name: string; version: string };
     instructions: string | null;
-    subscribe: boolean;
-    toolsListChanged: boolean;
   },
 ): Record<string, unknown> {
-  const { context, serverInfo, instructions, subscribe } = input;
+  const { capabilities, serverInfo, instructions } = input;
   const asked = typeof params.protocolVersion === 'string' ? params.protocolVersion : undefined;
   const known = SUPPORTED_PROTOCOL_VERSIONS.find((version) => version === asked);
   return {
     protocolVersion: known ?? LATEST_PROTOCOL_VERSION,
-    capabilities: {
-      // A client registers its handler for the notification only when this
-      // says true (the official SDK skips it otherwise), so the flag is what
-      // decides whether a changed catalogue can reach it at all.
-      tools: { listChanged: input.toolsListChanged },
-      ...(context
-        ? {
-            // `subscribe` follows the transport, not the deployment: a channel
-            // the server can write on unasked is what makes the promise
-            // keepable, and the stdio bin and the HTTP endpoint open one each
-            // in their own way (ADR-035). `listChanged` stays false, because
-            // the listing is "recently edited", which changes constantly and
-            // is not something a client should refetch on every keystroke.
-            resources: { subscribe, listChanged: false },
-            prompts: { listChanged: false },
-          }
-        : {}),
-    },
+    capabilities,
     serverInfo,
     // Read by every client that has a system prompt to put it in. Omitted
     // rather than sent empty: a key with nothing behind it is a claim that

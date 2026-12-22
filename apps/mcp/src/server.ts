@@ -5,6 +5,7 @@ import {
   type ExocortexApiClient,
   type JsonRpcRequest,
   type JsonRpcResponse,
+  type ListenChannel,
   type ResourceSubscriptions,
   toolsFor,
   type WriteConfirmationGate,
@@ -34,6 +35,8 @@ export function createRequestHandler(options: {
    * client, so "this connection" and "this process" are the same thing.
    */
   subscriptions: ResourceSubscriptions;
+  /** The same for a client of revision 2026-07-28, which holds several (`listen.ts`). */
+  listen?: ListenChannel;
   /**
    * Where each call is reported for the tool usage count (issue #402). The
    * API cannot count a stdio call by itself: the REST requests a tool makes
@@ -54,6 +57,7 @@ export function createRequestHandler(options: {
     // And the third part of it: a page that was attached is watched, because
     // stdout stays open for as long as the client does (issue #48).
     subscriptions: options.subscriptions,
+    listen: options.listen,
     gate: options.gate,
     // The variable widens the gate rather than switching it on: the calls no
     // snapshot undoes are confirmed either way, and a deployment that wants the

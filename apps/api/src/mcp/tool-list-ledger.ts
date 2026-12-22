@@ -1,5 +1,6 @@
 import { type Logger } from '@exocortex/logger';
-import { closeConnection, createRedisConnection, type Redis } from '@exocortex/queue';
+
+import { LazyRedis } from './lazy-redis';
 
 /**
  * Which tool catalogue each HTTP MCP connection last listed (issue #391,
@@ -34,23 +35,19 @@ export const TOOL_LIST_LEDGER = Symbol('TOOL_LIST_LEDGER');
  */
 const LEDGER_TTL_SECONDS = 30 * 24 * 60 * 60;
 
-/**
- * How long a lookup may take. A stream opening is not worth waiting on Redis
- * for: past this the answer is "unknown", and unknown notifies nobody.
- */
-const COMMAND_TIMEOUT_MS = 1000;
-
 export class RedisToolListLedger implements ToolListLedger {
-  private connection: Redis | null = null;
+  private readonly redis: LazyRedis;
 
   constructor(
-    private readonly redisUrl: string,
+    redisUrl: string,
     private readonly logger: Logger,
-  ) {}
+  ) {
+    this.redis = new LazyRedis(redisUrl);
+  }
 
   async seen(userId: string, sessionId: string): Promise<string | null> {
     try {
-      return await this.redis().get(keyFor(userId, sessionId));
+      return await this.redis.get().get(keyFor(userId, sessionId));
     } catch (error) {
       this.logger.warn('MCP tool list ledger could not be read', {
         reason: error instanceof Error ? error.message : String(error),
@@ -61,7 +58,7 @@ export class RedisToolListLedger implements ToolListLedger {
 
   async remember(userId: string, sessionId: string, fingerprint: string): Promise<void> {
     try {
-      await this.redis().set(keyFor(userId, sessionId), fingerprint, 'EX', LEDGER_TTL_SECONDS);
+      await this.redis.get().set(keyFor(userId, sessionId), fingerprint, 'EX', LEDGER_TTL_SECONDS);
     } catch (error) {
       // A missed entry costs one notification that is not sent; the client
       // still has its manual refresh. Nothing about the request it answered
@@ -73,28 +70,7 @@ export class RedisToolListLedger implements ToolListLedger {
   }
 
   async close(): Promise<void> {
-    if (this.connection !== null) await closeConnection(this.connection);
-  }
-
-  /**
-   * Opened on first use rather than at boot: most API processes never see an
-   * HTTP MCP client, and a connection they never use is one more thing to
-   * keep alive. A command fails fast instead of queueing while Redis is away,
-   * because the caller treats a failure as "unknown".
-   */
-  private redis(): Redis {
-    if (this.connection === null) {
-      const connection = createRedisConnection(this.redisUrl, {
-        lazyConnect: true,
-        maxRetriesPerRequest: 1,
-        commandTimeout: COMMAND_TIMEOUT_MS,
-      });
-      // Reported where a command fails (`seen`, `remember`); an unhandled
-      // `error` event would only print the same thing again without context.
-      connection.on('error', () => undefined);
-      this.connection = connection;
-    }
-    return this.connection;
+    await this.redis.close();
   }
 }
 

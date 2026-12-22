@@ -1740,6 +1740,14 @@ describes each of them.
   before `json-render` draws it; a page write with a wrong one stands and
   warns, `exo_figure_check` carries the format. A reader's setting is never
   stored; free HTML or JavaScript is not allowed.
+- ADR-150: revision 2026-07-28 of MCP is served beside the handshake ones, on the
+  same URLs and stdio, by the same dispatcher (`modern.ts` is the envelope only).
+  It has no session on the wire, so one is kept here for the journal: one
+  credential, client name and version and endpoint, until 30 minutes of quiet or
+  12 hours (`work-session.ts`, Redis). `subscriptions/listen` is a stream of its
+  own, authorized per message; a stream this server ends is dropped, never
+  answered, so the client comes back. Lists are `private` with a TTL. The official
+  client is a dev dependency and runs the same tests in both eras.
   Full list: `docs/adr/`.
 
 ## How to extend the system

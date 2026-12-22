@@ -21,6 +21,7 @@ import {
 
 import { type ChangeFeed, createChangeFeed } from './changes.js';
 import { mcpEnvSchema } from './env.js';
+import { createListenChannel } from './listen.js';
 import { createDiagnosticsLogger } from './logger.js';
 import { createRequestHandler } from './server.js';
 import { createStdioServer, writeMessage } from './stdio.js';
@@ -65,6 +66,10 @@ function main(): void {
   // below, before anything can be read from stdin.
   let feed: ChangeFeed | null = null;
   const subscriptions = new ResourceSubscriptions(() => feed?.ensureStarted());
+  const listen = createListenChannel({
+    write: writeMessage,
+    onResources: () => feed?.ensureStarted(),
+  });
 
   // Every call is reported to the API's tool usage count (issue #402,
   // ADR-125), on its own request and never awaited by the call: a report that
@@ -81,6 +86,7 @@ function main(): void {
     logger,
     agentSessionId,
     subscriptions,
+    listen,
     onToolCall: (call) => usage.record(call),
   });
   const server = createStdioServer(handler, {
@@ -106,6 +112,7 @@ function main(): void {
       for (const uri of subscriptions.matching(uris)) {
         server.notify(resourceUpdatedNotification(uri));
       }
+      listen.changed(uris);
     },
   });
 

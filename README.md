@@ -526,7 +526,9 @@ architecture decision behind it, so the details are one search away.
   (ADR-140)
 - all three halves of MCP on both transports: tools, resources and prompts a
   person attaches, and subscriptions that notify a client when an attached page
-  changes, authorized per message rather than per connection (ADR-035)
+  changes, authorized per message rather than per connection (ADR-035);
+  served in the protocol revision 2026-07-28 and in the older ones side by
+  side (ADR-150)
 - a connections page that lists what has access (signed-in apps, connected
   OAuth clients, tokens), revokes it, and prints the
   finished setup line per client, plus a Claude Code plugin installed in two

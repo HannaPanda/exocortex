@@ -176,7 +176,7 @@ export async function configureApiHttp(app: NestFastifyApplication): Promise<voi
     void reply.header('access-control-allow-methods', 'GET, POST, DELETE, OPTIONS');
     void reply.header(
       'access-control-allow-headers',
-      'authorization, content-type, mcp-protocol-version, mcp-session-id',
+      'authorization, content-type, mcp-protocol-version, mcp-session-id, mcp-method, mcp-name',
     );
     void reply.header('access-control-expose-headers', 'WWW-Authenticate, Mcp-Session-Id');
     void reply.header('access-control-max-age', '86400');
