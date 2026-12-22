@@ -315,10 +315,9 @@ export type AiUsageResponse = z.infer<typeof aiUsageResponseSchema>;
 /**
  * How much of the object storage each workspace takes (issue #272, step 1b).
  *
- * Counted from the `attachment` rows that are still alive (`deletedAt` null),
- * because those are exactly the objects in the bucket: deleting a file removes
- * its objects at once. A file on a page in the trash still counts, its object
- * is still stored. Previews (the downscaled copy of an image) are objects of
+ * Counted from the `attachment` rows whose objects are in the bucket: the live
+ * ones and those in the file trash (`restorable`, issue #413). A file on a page
+ * in the trash still counts, its object is still stored. Previews (the downscaled copy of an image) are objects of
  * their own and are counted beside the files rather than inside them, so the
  * file figure stays the sum of what people uploaded and the total is what the
  * storage bills. A large upload still in parts is not counted: it has no row
