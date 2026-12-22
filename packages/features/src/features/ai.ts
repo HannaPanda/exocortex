@@ -273,6 +273,15 @@ export const AI_FEATURES: readonly RegisteredFeature[] = [
     settings: ['ai.webStealthFetchEnabled'],
   }),
   defineFeature({
+    id: 'python-rechnen',
+    area: 'ki',
+    since: '2026-12-22',
+    references: ['#209', 'ADR-144'],
+    ui: {},
+    settings: ['ai.codeExecutionEnabled', 'ai.codeMaxExecutionsPerRun'],
+    tools: ['exo_code_execute'],
+  }),
+  defineFeature({
     id: 'externe-mcp-server',
     area: 'ki',
     since: '2026-10-14',

@@ -461,6 +461,14 @@
         "label": "Mode furtif lors de la récupération",
         "help": "Permet à l’IA de récupérer une page avec un navigateur furtif lorsque la récupération normale ne renvoie qu’une page de vérification de bot, ou si elle le demande expressément. Sans profil ni connexion, chaque récupération démarre à zéro. Nécessite le service « stealth-fetch » sur le serveur ; un deuxième essai compte comme une récupération distincte."
       },
+      "codeExecutionEnabled": {
+        "label": "Exécuter du Python",
+        "help": "Permet à l’IA d’exécuter un programme Python qu’elle a écrit, pour calculer et analyser des données. Chaque programme s’exécute dans son propre conteneur vide, sans réseau et sans accès aux pages, aux fichiers ou aux identifiants, pendant 30 secondes au maximum. Nécessite le service de conteneurs et l’image Python sur le serveur."
+      },
+      "codeMaxExecutionsPerRun": {
+        "label": "Programmes par demande",
+        "help": "Nombre de programmes qu’une seule exécution peut lancer, corrections comprises."
+      },
       "externalMcpEnabled": {
         "label": "Serveurs MCP externes",
         "help": "Permet aux espaces de travail de connecter des serveurs MCP tiers dont l’IA peut ensuite utiliser les outils. Désactivé par défaut : des requêtes et des arguments d’outils sont alors envoyés depuis ce serveur vers des adresses tierces. Chaque outil reste bloqué jusqu’à ce qu’une personne l’autorise."

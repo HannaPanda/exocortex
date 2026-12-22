@@ -334,6 +334,11 @@ const SURFACE_EXEMPT = [
       "Lays a call the foreign-text lock refused in a run of the built-in AI before the person in its chat (issue #427, ADR-141), or on a work item before its requester (issue #441), by the call's number: the loop froze the tool and the values at the refusal and answers the tool itself, reaching no route an agent could (a work item's goes to the worker-only `call-approval` route). An external session has no run of ours, no refused call to point at and no chat to wait in; it asks a person through `exo_attention_request`, and its own client asks before a write anyway.",
   },
   {
+    tool: 'exo_code_execute',
+    reason:
+      "A run of the built-in AI executes Python it wrote in a container of the broker (issue #209, ADR-144). The worker's loop answers it, because the API never runs a program (rule 6) and only the loop knows the run whose budget it spends. An external agent brings its own interpreter on its own machine; offering it ours would lend this host's processor to every token. A person has no program to run here: they ask the assistant, and the run inspector shows how it ran.",
+  },
+  {
     tool: 'exo_chat_checklist',
     reason:
       "A run of the built-in AI shows its plan in its own chat and ticks it off (issue #275, ADR-104). The call is the record: it reaches no route, and the conversation's read hands each run's newest list back. An external session is no run of ours and has no answer in our chat to put a plan above; it keeps its own plan, and reads a run's checklist through `exo_chat_read`.",

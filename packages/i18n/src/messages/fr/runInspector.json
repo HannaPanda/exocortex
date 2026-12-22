@@ -135,6 +135,7 @@
     "toolPaused": "met l’exécution en pause",
     "toolSource": "Source {index}",
     "toolAfterSources": "après la source {list}",
+    "toolExecution": "{runtime}, {ending, select, time {arrêté à la limite de temps} output {arrêté pour sortie trop longue} memory {mémoire pleine} aborted {interrompu} other {code de sortie {code}}}, {duration}",
     "toolReview": {
       "passed": "seconde vérification : écrit",
       "doubted": "seconde vérification : doutes, soumis sous forme de suggestion",

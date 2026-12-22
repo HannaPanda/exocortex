@@ -197,6 +197,11 @@ export function refusedRequests(image) {
   const script = 'echo refused-request-ran';
   return [
     {
+      name: 'a code run that names its own image and command',
+      line: JSON.stringify({ profile: 'code', image, script }),
+      reason: 'request has unexpected fields',
+    },
+    {
       name: 'a request that asks for a privileged container',
       line: JSON.stringify({ profile: 'render', image, script, privileged: true }),
       reason: 'request has unexpected fields',

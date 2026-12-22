@@ -135,6 +135,7 @@
     "toolPaused": "pauses the run",
     "toolSource": "Source {index}",
     "toolAfterSources": "after source {list}",
+    "toolExecution": "{runtime}, {ending, select, time {stopped at the time limit} output {stopped for too much output} memory {out of memory} aborted {aborted} other {exit code {code}}}, {duration}",
     "toolReview": {
       "passed": "second review: written",
       "doubted": "second review: doubts, submitted as suggestion",

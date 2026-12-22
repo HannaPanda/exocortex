@@ -1074,6 +1074,16 @@
     },
     "where": "Administracja, Ustawienia, sekcja AI."
   },
+  "python-rechnen": {
+    "title": "Obliczać zamiast zgadywać",
+    "summary": "Tam, gdzie liczby muszą się zgadzać, AI pisze mały program w Pythonie, uruchamia go i pracuje z wynikiem: porównuje koszty, analizuje pomiary, sprawdza założenia.",
+    "details": {
+      "p1": "Poproś na czacie o obliczenie, na przykład: „Oblicz, ile kosztują mnie obie taryfy przy 200, 500 i 1000 jednostkach”. AI pisze program, czyta wynik, poprawia błędy i podaje założenia oraz sposób obliczenia.",
+      "p2": "Każdy program działa we własnym kontenerze, który potem znika. Nie ma sieci i nie widzi stron, plików ani danych logowania. Czas, pamięć i ilość danych wyjściowych są ograniczone. Dostępna jest tylko biblioteka standardowa Pythona. To, co program wypisze, nie daje AI dodatkowych uprawnień.",
+      "p3": "Program bez błędów nie dowodzi, że obliczenie jest poprawne: sprawdź założenia i dane. Przebieg programu widać w szczegółach przebiegu AI. Funkcję włącza się w ustawieniach; obszar roboczy może ją u siebie wyłączyć."
+    },
+    "where": "Administracja, Ustawienia, sekcja AI."
+  },
   "fremdinhalte-sperre": {
     "title": "Po odczytaniu obcego tekstu AI nic już nie zapisuje",
     "summary": "Gdy tylko proces odczyta tekst, który mógł zostać napisany przez kogoś z zewnątrz (plik PDF, obraz, strona internetowa), operacje zapisu zostają zablokowane do końca tego uruchomienia. Dzięki temu polecenie ukryte w dokumencie staje się bezskuteczne.",

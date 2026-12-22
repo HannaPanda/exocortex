@@ -30,6 +30,7 @@ export * from './call-approvals';
 export * from './changesets';
 export * from './channels';
 export * from './clips';
+export * from './code-execution';
 export * from './collaboration';
 export * from './comments';
 export * from './container-image';

@@ -95,12 +95,15 @@ export function createToolOffer(input: CreateToolRunnerInput): ToolOffer {
       writeClass: tool.writeClass,
     }).allowed;
   const allowed = (domain: ToolDomain): boolean =>
-    input.allowedDomains === null || input.allowedDomains.includes(domain);
+    (domain !== 'code' || input.codeExecution != null) &&
+    (input.allowedDomains === null || input.allowedDomains.includes(domain));
   const domains = new Set<ToolDomain>(
-    withCompanionDomains(
-      input.offeredDomains ??
-        selectToolDomains({ text: input.taskText, required: input.requiredDomains }),
-    ).filter(allowed),
+    withCompanionDomains([
+      ...(input.offeredDomains ??
+        selectToolDomains({ text: input.taskText, required: input.requiredDomains })),
+      // One tool, there from the start wherever it may be used (ADR-144).
+      'code',
+    ]).filter(allowed),
   );
   // Approved by a person for this workspace (issue #196); in the request from
   // the start when they are small, otherwise the ones the conversation's last

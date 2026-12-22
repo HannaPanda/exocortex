@@ -135,6 +135,7 @@
     "toolPaused": "onderbreekt de run",
     "toolSource": "Bron {index}",
     "toolAfterSources": "na bron {list}",
+    "toolExecution": "{runtime}, {ending, select, time {gestopt bij de tijdslimiet} output {gestopt wegens te veel uitvoer} memory {geheugen vol} aborted {afgebroken} other {exitcode {code}}}, {duration}",
     "toolReview": {
       "passed": "tweede controle: geschreven",
       "doubted": "tweede controle: twijfel, als voorstel voorgelegd",

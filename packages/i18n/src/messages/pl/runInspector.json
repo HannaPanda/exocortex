@@ -135,6 +135,7 @@
     "toolPaused": "wstrzymuje przebieg",
     "toolSource": "Źródło {index}",
     "toolAfterSources": "po źródle {list}",
+    "toolExecution": "{runtime}, {ending, select, time {zatrzymano po limicie czasu} output {zatrzymano z powodu zbyt dużej ilości danych wyjściowych} memory {brak pamięci} aborted {przerwano} other {kod wyjścia {code}}}, {duration}",
     "toolReview": {
       "passed": "druga weryfikacja: zapisano",
       "doubted": "druga weryfikacja: wątpliwości, zgłoszono jako sugestię",

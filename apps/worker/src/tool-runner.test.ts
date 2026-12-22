@@ -1345,3 +1345,50 @@ describe('the refusal after foreign text', () => {
     expect(event.kind === 'tool_call' ? event.data.refusal : undefined).toEqual(result.refusal);
   });
 });
+
+describe('running Python (issue #209, ADR-144)', () => {
+  const CALL = {
+    name: 'exo_code_execute',
+    argumentsJson: JSON.stringify({ code: 'print(1)' }),
+    correlationId: 'corr-1',
+  };
+  const execution = {
+    execute: () => Promise.resolve({ text: '1', isError: false, refused: false }),
+  };
+  const offers = (runner: ToolRunner) =>
+    runner.definitions.some((definition) => definition.name === 'exo_code_execute');
+
+  it('does not exist for a run while it is switched off', async () => {
+    const runner = runnerWith();
+    expect(offers(runner)).toBe(false);
+    expect(runner.toolContext().closedDomains).not.toContain('code');
+    expect(await runner.run(CALL)).toMatchObject({ refused: true, failureCode: 'code_off' });
+    const toolbox = await runner.run({
+      name: 'exo_toolbox',
+      argumentsJson: JSON.stringify({ domain: 'code' }),
+      correlationId: 'corr-1',
+    });
+    expect(toolbox).toMatchObject({ refused: true, failureCode: 'code_off' });
+  });
+
+  it('is offered from the start where it is on, in every write mode', async () => {
+    for (const writeMode of ['direct', 'propose', 'read_only'] as const) {
+      const runner = runnerWith({ codeExecution: execution, writeMode });
+      expect(offers(runner), writeMode).toBe(true);
+      expect(await runner.run(CALL)).toMatchObject({ text: '1', isError: false });
+    }
+  });
+
+  it('stays closed to a profile that does not name it', async () => {
+    const runner = runnerWith({ codeExecution: execution, allowedDomains: ['core', 'pages'] });
+    expect(offers(runner)).toBe(false);
+    expect(await runner.run(CALL)).toMatchObject({ refused: true, failureCode: 'profile_domain' });
+  });
+
+  it('opens no writing that foreign text has closed', async () => {
+    const runner = runnerWith({ codeExecution: execution });
+    runner.noteUntrustedContent('web');
+    await runner.run(CALL);
+    expect(await runner.run(A_WRITE)).toMatchObject({ refused: true });
+  });
+});

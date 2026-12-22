@@ -4,8 +4,8 @@ import {
   addForeignMark,
   type AiMutationPolicy,
   type AiRunAutonomyReview,
+  type AiRunCodeExecution,
   type AiWriteMode,
-  CALL_APPROVAL_TOOL_NAME,
   fenceUntrustedContent,
   FOREIGN_ORIGINS_HEADER,
   type ForeignMark,
@@ -32,9 +32,11 @@ import {
 
 import { type AutonomyReviewer } from './autonomy-review';
 import { type CallApprovals } from './call-approvals';
+import { type CodeExecution } from './code-execution';
 import { type ExternalToolSource } from './external-mcp-tools';
 import { type ClosedExternalServer, openExternalTools } from './external-offer';
 import { EXTERNAL_DOMAIN, runExternalToolCall } from './external-tool-call';
+import { answeredByLoop, codeExecutionOff } from './loop-answers';
 import { createToolGate, withinFetchBudget } from './tool-gate';
 import { describeToolImages, type ToolImageDescriber } from './tool-images';
 import { appendedHint, repeatHint, ToolCallLedger, type ToolCallTally } from './tool-ledger';
@@ -196,6 +198,8 @@ export interface ToolCallOutcome {
    * from the start (issue #206).
    */
   openedDomain?: ToolDomain;
+  /** How a program ran (issue #209); the timeline keeps it. */
+  execution?: AiRunCodeExecution;
   /** The second reviewer's verdict on a granted write (issue #397); the timeline keeps it. */
   review?: AiRunAutonomyReview;
   /** Why a write after foreign text was refused, as facts (issue #428); the timeline keeps it. */
@@ -351,6 +355,12 @@ export interface CreateToolRunnerInput {
    * that may lay none before anybody: a work item's, an eval replay's.
    */
   callApprovals?: CallApprovals | null;
+  /**
+   * Where this run's Python is executed (issue #209, ADR-144); null or absent
+   * while `ai.codeExecutionEnabled` is off, and then the tool does not exist
+   * for the run.
+   */
+  codeExecution?: CodeExecution | null;
 }
 
 /**
@@ -385,6 +395,7 @@ export type ToolRunnerFactoryInput = Pick<
   | 'reviewer'
   | 'chatRun'
   | 'callApprovals'
+  | 'codeExecution'
 >;
 
 export type ToolRunnerFactory = (input: ToolRunnerFactoryInput) => ToolRunner;
@@ -491,6 +502,7 @@ function openFromToolbox(context: {
   if (context.name !== TOOLBOX_TOOL || context.isError) return { opened: null };
   const opened = openedDomain(context.argumentsJson);
   if (opened === null) return { opened: null };
+  if (opened === 'code' && input.codeExecution == null) return { refusal: codeExecutionOff() };
   if (input.allowedDomains !== null && !input.allowedDomains.includes(opened)) {
     return {
       refusal: {
@@ -662,31 +674,6 @@ function parseCallArguments(
   }
 }
 
-/**
- * `exo_chat_call_approval`: lays a call this run froze before the person
- * (issue #427). Only the number travels; the tool and the values are the ones
- * the loop kept when it refused them.
- */
-async function presentFrozenCall(
-  input: CreateToolRunnerInput,
-  args: unknown,
-  correlationId: string,
-): Promise<ToolCallOutcome> {
-  const call =
-    typeof args === 'object' && args !== null && 'call' in args && typeof args.call === 'number'
-      ? args.call
-      : null;
-  if (input.callApprovals == null || call === null) {
-    return {
-      text: 'Dieser Lauf kann keinen Aufruf zur Freigabe vorlegen.',
-      isError: true,
-      refused: false,
-      failureCode: 'call_not_presentable',
-    };
-  }
-  return input.callApprovals.present(call, correlationId);
-}
-
 export function createToolRunner(input: CreateToolRunnerInput): ToolRunner {
   const offer = createToolOffer(input);
 
@@ -800,8 +787,9 @@ export function createToolRunner(input: CreateToolRunnerInput): ToolRunner {
     const parsed = parseCallArguments(argumentsJson);
     if ('invalid' in parsed) return parsed.invalid;
     const args = withinFetchBudget(pass, parsed.args);
-    // The loop's own: the number names a call it froze, never values (issue #427).
-    if (tool.name === CALL_APPROVAL_TOOL_NAME) return presentFrozenCall(input, args, correlationId);
+    // And the program it runs, which no API ever does (issue #209).
+    const answered = answeredByLoop({ input, tool, args, untrustedOrigins, correlationId });
+    if (answered !== null) return answered;
 
     // A tool error is never a thrown exception out of `run` -- the loop must
     // be able to hand the failure back to the model as a `tool` message

@@ -2,6 +2,7 @@ import { EventEmitter } from 'node:events';
 import { connect } from 'node:net';
 import { PassThrough, type Readable, type Writable } from 'node:stream';
 
+import { type SandboxRequest } from './policy';
 import {
   encodeFrame,
   encodeFrames,
@@ -12,7 +13,6 @@ import {
   FRAME_STDOUT,
   FrameDecoder,
   type SandboxExit,
-  type SandboxRequest,
 } from './protocol';
 
 /** Where the broker listens on a deployment (`exocortex-sandbox.socket`). */
@@ -31,7 +31,11 @@ export interface SandboxProcess extends EventEmitter {
   stderr: Readable;
   /** Ends the build. The broker kills the container when the connection drops. */
   kill(): void;
-  on(event: 'close', listener: (exitCode: number | null) => void): this;
+  /** `stopped` says why the broker ended it, `refused` why it never started. */
+  on(
+    event: 'close',
+    listener: (exitCode: number | null, end: Pick<SandboxExit, 'refused' | 'stopped'>) => void,
+  ): this;
   on(event: 'error', listener: (error: NodeJS.ErrnoException) => void): this;
 }
 
@@ -56,7 +60,7 @@ export function spawnSandboxed(socketPath: string, request: SandboxRequest): San
     closed = true;
     stdout.end();
     stderr.end();
-    emitter.emit('close', exitCode);
+    emitter.emit('close', exitCode, { refused: exit?.refused, stopped: exit?.stopped });
   };
 
   socket.write(`${JSON.stringify(request)}\n`);

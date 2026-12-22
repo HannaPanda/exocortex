@@ -18,6 +18,7 @@ import { toolOfferNote } from '@exocortex/mcp-tools';
 import { replyLanguageMessage } from '../../answer-rules';
 import { type AutonomyReviewer, createAutonomyReviewer } from '../../autonomy-review';
 import { createCallApprovals } from '../../call-approvals';
+import { type CodeExecution, createCodeExecution } from '../../code-execution';
 import { type ExternalToolLoader, type ExternalToolSource } from '../../external-mcp-tools';
 import { externalOfferNote } from '../../external-offer';
 import { type ToolImageDescriber } from '../../tool-images';
@@ -147,7 +148,13 @@ export function heldRunnerInput(input: {
   externalTools: ExternalToolSource | null;
 }): Omit<
   ToolRunnerFactoryInput,
-  'taskText' | 'requiredDomains' | 'offeredDomains' | 'describeImage' | 'reviewer' | 'callApprovals'
+  | 'taskText'
+  | 'requiredDomains'
+  | 'offeredDomains'
+  | 'describeImage'
+  | 'reviewer'
+  | 'callApprovals'
+  | 'codeExecution'
 > {
   const { run, settings, policy, prisma } = input;
   const proposing = policy.writeMode === 'propose';
@@ -242,6 +249,7 @@ function createRunToolRunner(
     carriedExternalTools: input.carriedExternalTools,
     describeImage: input.describeImage,
     reviewer: runReviewer(input),
+    codeExecution: runCodeExecution(input),
     callApprovals:
       input.callTarget === null
         ? null
@@ -280,6 +288,17 @@ function runReviewer(input: RunToolsInput): AutonomyReviewer | null {
     workspaceId: input.run.workspaceId,
     workItemId: input.run.workItemId,
     logger: input.logger,
+  });
+}
+
+/** This run's Python (issue #209, ADR-144); none while it is switched off or no broker is known. */
+function runCodeExecution(input: RunToolsInput): CodeExecution | null {
+  const { settings, dependencies, logger } = input;
+  if (!settings['ai.codeExecutionEnabled'] || dependencies.sandboxSocket === undefined) return null;
+  return createCodeExecution({
+    socketPath: dependencies.sandboxSocket,
+    maxExecutions: settings['ai.codeMaxExecutionsPerRun'],
+    logger,
   });
 }
 

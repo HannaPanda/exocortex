@@ -15,7 +15,9 @@ import {
 describe('tool routing questions', () => {
   it('asks about every domain except the ones every run has and the external one', () => {
     expect([...ROUTED_DOMAINS].sort()).toEqual(
-      TOOL_DOMAINS.filter((domain) => !['core', 'pages', 'external'].includes(domain)).sort(),
+      TOOL_DOMAINS.filter(
+        (domain) => !['core', 'pages', 'code', 'external'].includes(domain),
+      ).sort(),
     );
   });
 

@@ -156,6 +156,7 @@
       "projects": "Proyectos",
       "render": "Publicación en PDF",
       "web": "Investigación web",
+      "code": "Cálculos con Python",
       "external": "Herramientas externas (servidores MCP)",
       "admin": "Administración"
     }

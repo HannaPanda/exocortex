@@ -8,6 +8,7 @@ import { aiWriteModeSchema } from './ai-trust';
 import { contentOriginSchema, untrustedOriginSchema } from './ai-trust';
 import { attentionKindSchema, attentionStatusSchema } from './attention';
 import { changesetStatusSchema } from './changesets';
+import { aiRunCodeExecutionSchema } from './code-execution';
 import { AI_CONNECTION_SCOPES, INFERENCE_ROUTING_REASONS } from './inference-connections';
 import { idSchema, isoDateTimeSchema } from './primitives';
 
@@ -296,6 +297,8 @@ export const aiRunToolCallEventDataSchema = z.object({
    * conversation is offered it from the start. Absent when nothing was opened.
    */
   openedDomain: toolDomainSchema.optional(),
+  /** How the program of an `exo_code_execute` call ran (issue #209); absent for everything else. */
+  execution: aiRunCodeExecutionSchema.optional(),
   /** The foreign source this call read (issue #397); absent for everything else. */
   source: aiRunToolSourceSchema.optional(),
   /**

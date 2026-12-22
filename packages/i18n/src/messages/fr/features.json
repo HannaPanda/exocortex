@@ -1074,6 +1074,16 @@
     },
     "where": "Administration, Paramètres, section IA."
   },
+  "python-rechnen": {
+    "title": "Faire calculer plutôt que deviner",
+    "summary": "Quand les chiffres doivent être justes, l’IA écrit un petit programme Python, l’exécute et travaille avec le résultat : comparer des coûts, analyser des mesures, tester des hypothèses.",
+    "details": {
+      "p1": "Demandez simplement le calcul dans le chat, par exemple : « Calcule ce que me coûtent les deux tarifs pour 200, 500 et 1000 unités. » L’IA écrit le programme, lit la sortie, corrige les erreurs et indique ses hypothèses et son calcul.",
+      "p2": "Chaque programme s’exécute dans son propre conteneur, qui disparaît ensuite. Il n’a pas de réseau et ne voit ni pages, ni fichiers, ni identifiants. Le temps, la mémoire et la sortie sont limités. Seule la bibliothèque standard de Python est disponible. Ce que le programme affiche ne donne aucun droit supplémentaire à l’IA.",
+      "p3": "Un programme sans erreur ne prouve pas que le calcul est juste : vérifiez les hypothèses et les données. Les détails de l’exécution montrent comment un programme s’est déroulé. La fonction s’active dans les paramètres ; un espace de travail peut la désactiver pour lui-même."
+    },
+    "where": "Administration, Paramètres, section IA."
+  },
   "fremdinhalte-sperre": {
     "title": "Après un texte tiers, l’IA n’écrit plus rien",
     "summary": "Dès qu’une exécution a lu du texte susceptible d’avoir été rédigé de l’extérieur (un PDF, une image, une page web), les opérations d’écriture sont verrouillées pour le reste de l’exécution. Cela neutralise toute consigne dissimulée dans un document.",

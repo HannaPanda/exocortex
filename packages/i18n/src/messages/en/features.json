@@ -1074,6 +1074,16 @@
     },
     "where": "Administration, Settings, AI section."
   },
+  "python-rechnen": {
+    "title": "Have it calculated instead of guessed",
+    "summary": "Where numbers have to be right, the AI writes a small Python program, runs it and works with the result: comparing costs, evaluating measurements, playing through assumptions.",
+    "details": {
+      "p1": "Just ask for the calculation in the chat, for example: “Calculate what both plans cost me at 200, 500 and 1000 units.” The AI writes the program, reads the output, fixes errors and states its assumptions and the calculation.",
+      "p2": "Each program runs in a container of its own that disappears afterwards. It has no network and sees no pages, no files and no credentials. Time, memory and output are limited. Only the Python standard library is available. What the program prints gives the AI no additional rights.",
+      "p3": "A program without errors does not prove that the calculation is right: check assumptions and input. How a program ran is shown in the run’s details. It is switched on in the settings; a workspace can switch it off for itself."
+    },
+    "where": "Administration, Settings, AI section."
+  },
   "fremdinhalte-sperre": {
     "title": "The AI stops writing after untrusted text",
     "summary": "As soon as a run reads text that someone outside could have written (a PDF, an image, a web page), write operations are locked for the rest of the run. This renders any instruction hidden inside a document ineffective.",

@@ -21,6 +21,7 @@ import { CHANNEL_TOOLS } from './tools/channels.js';
 import { chatChecklistTool } from './tools/chat-checklist.js';
 import { CHAT_QUESTION_TOOLS } from './tools/chat-questions.js';
 import { CHAT_TOOLS } from './tools/chats.js';
+import { CODE_TOOLS } from './tools/code.js';
 import { COMMENT_TOOLS } from './tools/comments.js';
 import { DATABASE_AI_FILL_TOOLS } from './tools/database-ai-fill.js';
 import { DATABASE_REMINDER_TOOLS } from './tools/database-reminders.js';
@@ -120,6 +121,7 @@ const CATALOGUED_TOOLS: readonly AnyToolDefinition[] = [
   aiRunChangesTool,
   ...CHAT_TOOLS,
   ...CHAT_QUESTION_TOOLS,
+  ...CODE_TOOLS,
   chatChecklistTool,
   ...IMAGE_GENERATION_TOOLS,
   ...RESEARCH_TOOLS,

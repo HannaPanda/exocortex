@@ -112,6 +112,8 @@ export interface AiRunDependencies {
   settings: (workspaceId?: string) => Promise<Settings>;
   /** `null` when `SERVICE_TOKEN_SECRET` is unset: the AI simply runs without tools. */
   toolRunnerFactory: ToolRunnerFactory | null;
+  /** The container broker's socket, for the Python a run executes (issue #209); absent: none. */
+  sandboxSocket?: string;
   /** Counts each tool call that ran (issue #402, ADR-125); absent in tests. */
   toolUsage?: ToolUsageTally;
   /** The approved tools of a workspace's external MCP servers (issue #196); absent in tests. */

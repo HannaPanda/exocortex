@@ -195,6 +195,7 @@ function startCoreWorkers(env: WorkerEnv, runtime: WorkerRuntime, logger: Logger
       toolRunnerFactory,
       externalTools: createExternalToolLoader({ prisma, env, logger, settings: readSettings }),
       callApprovalClientFor: buildCallApprovalClientFactory(env),
+      sandboxSocket: env.EXOCORTEX_SANDBOX_SOCKET,
       visionPreprocessorFor,
       decisionsFor: decisionProviderFactory(env, logger),
       modelRegistry,

@@ -1684,6 +1684,16 @@ describes each of them.
   sends the voice message behind the text, once, about 5000 characters. A run
   never speaks (`speech_from_run`), an app token may. Each call is an `ai_run`
   of kind `SPEECH` with `characters` and no words.
+- ADR-144: a run's Python is run by the broker and answered by the loop.
+  `exo_code_execute` (`ai`, domain `code`, no route) hands a program to the
+  broker's profile `code`, whose request names nothing: image (pinned by
+  digest, pulled by `deploy.sh`), command and limits are the broker's (no
+  network, 512 MB, 30 s, 64 processes, `noexec`), standard library only, and
+  every program starts empty. Not mutating, open in every write mode; the
+  output opens no foreign source and is fenced once the run has read one.
+  `ai.codeExecutionEnabled` is off by default and only tightened by a
+  workspace; a profile has to name `code`. The run's row keeps how it ran
+  (`execution`), never what it printed.
   Full list: `docs/adr/`.
 
 ## How to extend the system

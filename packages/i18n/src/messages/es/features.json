@@ -1074,6 +1074,16 @@
     },
     "where": "Administración, Ajustes, sección IA."
   },
+  "python-rechnen": {
+    "title": "Que lo calcule en lugar de estimarlo",
+    "summary": "Cuando los números tienen que ser correctos, la IA escribe un pequeño programa de Python, lo ejecuta y trabaja con el resultado: comparar costes, analizar mediciones, probar supuestos.",
+    "details": {
+      "p1": "Pide el cálculo en el chat, por ejemplo: «Calcula cuánto me cuestan las dos tarifas con 200, 500 y 1000 unidades». La IA escribe el programa, lee la salida, corrige los errores e indica los supuestos y el cálculo.",
+      "p2": "Cada programa se ejecuta en su propio contenedor, que después desaparece. No tiene red y no ve páginas, archivos ni credenciales. El tiempo, la memoria y la salida están limitados. Solo está disponible la biblioteca estándar de Python. Lo que el programa imprime no da a la IA más permisos.",
+      "p3": "Un programa sin errores no demuestra que el cálculo sea correcto: comprueba los supuestos y los datos. Cómo se ejecutó un programa se ve en los detalles de la ejecución. Se activa en los ajustes; un espacio de trabajo puede desactivarlo para sí mismo."
+    },
+    "where": "Administración, Ajustes, sección IA."
+  },
   "fremdinhalte-sperre": {
     "title": "Tras leer texto externo, la IA deja de escribir",
     "summary": "En cuanto una ejecución lee texto que podría haber sido escrito por alguien desde el exterior (un PDF, una imagen, una página web), las operaciones de escritura quedan bloqueadas durante el resto de la ejecución. Esto neutraliza cualquier instrucción oculta en un documento.",

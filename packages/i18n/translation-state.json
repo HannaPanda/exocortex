@@ -4213,6 +4213,9 @@
       "source": "6a1722b9c244bfaf",
       "output": "1d432f58690c2b4a"
     },
+    "agentProfiles.labels.domains.code": {
+      "source": "036f62001ab45023"
+    },
     "agentProfiles.labels.domains.comments": {
       "source": "e0bf243de9a192a6",
       "output": "355f79f29d7d3c2d"
@@ -21397,6 +21400,24 @@
       "source": "f9c4c7c8c95ada87",
       "output": "3f0d158c69786cff"
     },
+    "features.python-rechnen.details.p1": {
+      "source": "b8e28ace35e40e24"
+    },
+    "features.python-rechnen.details.p2": {
+      "source": "c41632ca582980cf"
+    },
+    "features.python-rechnen.details.p3": {
+      "source": "6364fa0c774c9f11"
+    },
+    "features.python-rechnen.summary": {
+      "source": "f5452ad66e147dff"
+    },
+    "features.python-rechnen.title": {
+      "source": "93b86215511a88d6"
+    },
+    "features.python-rechnen.where": {
+      "source": "1196095f393aadcb"
+    },
     "features.rechtschreibpruefung.details.p1": {
       "source": "1abf1d367d51bae4",
       "output": "5272e2cc0cc1a1d7"
@@ -26053,6 +26074,9 @@
       "source": "15cf336b72802417",
       "output": "15cf336b72802417"
     },
+    "runInspector.timeline.toolExecution": {
+      "source": "f2e02cb9fcbb60ea"
+    },
     "runInspector.timeline.toolFailureCode": {
       "source": "633e7f3f0932261f",
       "output": "a9b2df2c1bb614fd"
@@ -28228,6 +28252,18 @@
     "settings.keys.ai.budgetMicroUsdPerRun.label": {
       "source": "c1ba112d4c26807b",
       "output": "5f9193fb27305161"
+    },
+    "settings.keys.ai.codeExecutionEnabled.help": {
+      "source": "3e584699ac17b3cf"
+    },
+    "settings.keys.ai.codeExecutionEnabled.label": {
+      "source": "2d1e375d7ae17e70"
+    },
+    "settings.keys.ai.codeMaxExecutionsPerRun.help": {
+      "source": "7585635d5d293db9"
+    },
+    "settings.keys.ai.codeMaxExecutionsPerRun.label": {
+      "source": "da5aa3590fc2ae7e"
     },
     "settings.keys.ai.compactionKeepRecentMessages.help": {
       "source": "88f9b2d26287157b",
@@ -40527,6 +40563,9 @@
     "agentProfiles.labels.domains.chats": {
       "source": "6a1722b9c244bfaf",
       "output": "abc7a1d8786469c1"
+    },
+    "agentProfiles.labels.domains.code": {
+      "source": "036f62001ab45023"
     },
     "agentProfiles.labels.domains.comments": {
       "source": "e0bf243de9a192a6",
@@ -57708,6 +57747,24 @@
       "source": "f9c4c7c8c95ada87",
       "output": "cb56bf7fee52f466"
     },
+    "features.python-rechnen.details.p1": {
+      "source": "b8e28ace35e40e24"
+    },
+    "features.python-rechnen.details.p2": {
+      "source": "c41632ca582980cf"
+    },
+    "features.python-rechnen.details.p3": {
+      "source": "6364fa0c774c9f11"
+    },
+    "features.python-rechnen.summary": {
+      "source": "f5452ad66e147dff"
+    },
+    "features.python-rechnen.title": {
+      "source": "93b86215511a88d6"
+    },
+    "features.python-rechnen.where": {
+      "source": "1196095f393aadcb"
+    },
     "features.rechtschreibpruefung.details.p1": {
       "source": "1abf1d367d51bae4",
       "output": "639ba06206c5435d"
@@ -62364,6 +62421,9 @@
       "source": "15cf336b72802417",
       "output": "15cf336b72802417"
     },
+    "runInspector.timeline.toolExecution": {
+      "source": "f2e02cb9fcbb60ea"
+    },
     "runInspector.timeline.toolFailureCode": {
       "source": "633e7f3f0932261f",
       "output": "4e1c04249fec8c3e"
@@ -64539,6 +64599,18 @@
     "settings.keys.ai.budgetMicroUsdPerRun.label": {
       "source": "c1ba112d4c26807b",
       "output": "6fb4053fb45790a2"
+    },
+    "settings.keys.ai.codeExecutionEnabled.help": {
+      "source": "3e584699ac17b3cf"
+    },
+    "settings.keys.ai.codeExecutionEnabled.label": {
+      "source": "2d1e375d7ae17e70"
+    },
+    "settings.keys.ai.codeMaxExecutionsPerRun.help": {
+      "source": "7585635d5d293db9"
+    },
+    "settings.keys.ai.codeMaxExecutionsPerRun.label": {
+      "source": "da5aa3590fc2ae7e"
     },
     "settings.keys.ai.compactionKeepRecentMessages.help": {
       "source": "88f9b2d26287157b",
@@ -76837,6 +76909,9 @@
     "agentProfiles.labels.domains.chats": {
       "source": "6a1722b9c244bfaf",
       "output": "1d432f58690c2b4a"
+    },
+    "agentProfiles.labels.domains.code": {
+      "source": "036f62001ab45023"
     },
     "agentProfiles.labels.domains.comments": {
       "source": "e0bf243de9a192a6",
@@ -93998,6 +94073,24 @@
       "source": "f9c4c7c8c95ada87",
       "output": "5d17a74f91134647"
     },
+    "features.python-rechnen.details.p1": {
+      "source": "b8e28ace35e40e24"
+    },
+    "features.python-rechnen.details.p2": {
+      "source": "c41632ca582980cf"
+    },
+    "features.python-rechnen.details.p3": {
+      "source": "6364fa0c774c9f11"
+    },
+    "features.python-rechnen.summary": {
+      "source": "f5452ad66e147dff"
+    },
+    "features.python-rechnen.title": {
+      "source": "93b86215511a88d6"
+    },
+    "features.python-rechnen.where": {
+      "source": "1196095f393aadcb"
+    },
     "features.rechtschreibpruefung.details.p1": {
       "source": "1abf1d367d51bae4",
       "output": "4407755bffee930a"
@@ -98654,6 +98747,9 @@
       "source": "15cf336b72802417",
       "output": "15cf336b72802417"
     },
+    "runInspector.timeline.toolExecution": {
+      "source": "f2e02cb9fcbb60ea"
+    },
     "runInspector.timeline.toolFailureCode": {
       "source": "633e7f3f0932261f",
       "output": "2871ed3f3058d253"
@@ -100829,6 +100925,18 @@
     "settings.keys.ai.budgetMicroUsdPerRun.label": {
       "source": "c1ba112d4c26807b",
       "output": "4a2f706f65d1d9fd"
+    },
+    "settings.keys.ai.codeExecutionEnabled.help": {
+      "source": "3e584699ac17b3cf"
+    },
+    "settings.keys.ai.codeExecutionEnabled.label": {
+      "source": "2d1e375d7ae17e70"
+    },
+    "settings.keys.ai.codeMaxExecutionsPerRun.help": {
+      "source": "7585635d5d293db9"
+    },
+    "settings.keys.ai.codeMaxExecutionsPerRun.label": {
+      "source": "da5aa3590fc2ae7e"
     },
     "settings.keys.ai.compactionKeepRecentMessages.help": {
       "source": "88f9b2d26287157b",
@@ -113123,6 +113231,9 @@
     "agentProfiles.labels.domains.chats": {
       "source": "6a1722b9c244bfaf",
       "output": "6f69a9351aeed9ad"
+    },
+    "agentProfiles.labels.domains.code": {
+      "source": "036f62001ab45023"
     },
     "agentProfiles.labels.domains.comments": {
       "source": "e0bf243de9a192a6",
@@ -130283,6 +130394,24 @@
       "source": "f9c4c7c8c95ada87",
       "output": "6a7b3160f6936e1d"
     },
+    "features.python-rechnen.details.p1": {
+      "source": "b8e28ace35e40e24"
+    },
+    "features.python-rechnen.details.p2": {
+      "source": "c41632ca582980cf"
+    },
+    "features.python-rechnen.details.p3": {
+      "source": "6364fa0c774c9f11"
+    },
+    "features.python-rechnen.summary": {
+      "source": "f5452ad66e147dff"
+    },
+    "features.python-rechnen.title": {
+      "source": "93b86215511a88d6"
+    },
+    "features.python-rechnen.where": {
+      "source": "1196095f393aadcb"
+    },
     "features.rechtschreibpruefung.details.p1": {
       "source": "1abf1d367d51bae4",
       "output": "9b75870e48203706"
@@ -134938,6 +135067,9 @@
       "source": "15cf336b72802417",
       "output": "15cf336b72802417"
     },
+    "runInspector.timeline.toolExecution": {
+      "source": "f2e02cb9fcbb60ea"
+    },
     "runInspector.timeline.toolFailureCode": {
       "source": "633e7f3f0932261f",
       "output": "4e1c04249fec8c3e"
@@ -137113,6 +137245,18 @@
     "settings.keys.ai.budgetMicroUsdPerRun.label": {
       "source": "c1ba112d4c26807b",
       "output": "3bdb70e7a1f8d07c"
+    },
+    "settings.keys.ai.codeExecutionEnabled.help": {
+      "source": "3e584699ac17b3cf"
+    },
+    "settings.keys.ai.codeExecutionEnabled.label": {
+      "source": "2d1e375d7ae17e70"
+    },
+    "settings.keys.ai.codeMaxExecutionsPerRun.help": {
+      "source": "7585635d5d293db9"
+    },
+    "settings.keys.ai.codeMaxExecutionsPerRun.label": {
+      "source": "da5aa3590fc2ae7e"
     },
     "settings.keys.ai.compactionKeepRecentMessages.help": {
       "source": "88f9b2d26287157b",
@@ -149407,6 +149551,9 @@
     "agentProfiles.labels.domains.chats": {
       "source": "6a1722b9c244bfaf",
       "output": "de845d42b4a62111"
+    },
+    "agentProfiles.labels.domains.code": {
+      "source": "036f62001ab45023"
     },
     "agentProfiles.labels.domains.comments": {
       "source": "e0bf243de9a192a6",
@@ -166567,6 +166714,24 @@
       "source": "f9c4c7c8c95ada87",
       "output": "71106c8fe1614439"
     },
+    "features.python-rechnen.details.p1": {
+      "source": "b8e28ace35e40e24"
+    },
+    "features.python-rechnen.details.p2": {
+      "source": "c41632ca582980cf"
+    },
+    "features.python-rechnen.details.p3": {
+      "source": "6364fa0c774c9f11"
+    },
+    "features.python-rechnen.summary": {
+      "source": "f5452ad66e147dff"
+    },
+    "features.python-rechnen.title": {
+      "source": "93b86215511a88d6"
+    },
+    "features.python-rechnen.where": {
+      "source": "1196095f393aadcb"
+    },
     "features.rechtschreibpruefung.details.p1": {
       "source": "1abf1d367d51bae4",
       "output": "ac834f8b92ec25e9"
@@ -171222,6 +171387,9 @@
       "source": "15cf336b72802417",
       "output": "15cf336b72802417"
     },
+    "runInspector.timeline.toolExecution": {
+      "source": "f2e02cb9fcbb60ea"
+    },
     "runInspector.timeline.toolFailureCode": {
       "source": "633e7f3f0932261f",
       "output": "7879bdaec4d00560"
@@ -173397,6 +173565,18 @@
     "settings.keys.ai.budgetMicroUsdPerRun.label": {
       "source": "c1ba112d4c26807b",
       "output": "b6bebda70d93eef7"
+    },
+    "settings.keys.ai.codeExecutionEnabled.help": {
+      "source": "3e584699ac17b3cf"
+    },
+    "settings.keys.ai.codeExecutionEnabled.label": {
+      "source": "2d1e375d7ae17e70"
+    },
+    "settings.keys.ai.codeMaxExecutionsPerRun.help": {
+      "source": "7585635d5d293db9"
+    },
+    "settings.keys.ai.codeMaxExecutionsPerRun.label": {
+      "source": "da5aa3590fc2ae7e"
     },
     "settings.keys.ai.compactionKeepRecentMessages.help": {
       "source": "88f9b2d26287157b",
@@ -185691,6 +185871,9 @@
     "agentProfiles.labels.domains.chats": {
       "source": "6a1722b9c244bfaf",
       "output": "fdfb91cb51a57f9d"
+    },
+    "agentProfiles.labels.domains.code": {
+      "source": "036f62001ab45023"
     },
     "agentProfiles.labels.domains.comments": {
       "source": "e0bf243de9a192a6",
@@ -202851,6 +203034,24 @@
       "source": "f9c4c7c8c95ada87",
       "output": "c724338490cb4dd2"
     },
+    "features.python-rechnen.details.p1": {
+      "source": "b8e28ace35e40e24"
+    },
+    "features.python-rechnen.details.p2": {
+      "source": "c41632ca582980cf"
+    },
+    "features.python-rechnen.details.p3": {
+      "source": "6364fa0c774c9f11"
+    },
+    "features.python-rechnen.summary": {
+      "source": "f5452ad66e147dff"
+    },
+    "features.python-rechnen.title": {
+      "source": "93b86215511a88d6"
+    },
+    "features.python-rechnen.where": {
+      "source": "1196095f393aadcb"
+    },
     "features.rechtschreibpruefung.details.p1": {
       "source": "1abf1d367d51bae4",
       "output": "3be865f19a5a0ff3"
@@ -207506,6 +207707,9 @@
       "source": "15cf336b72802417",
       "output": "15cf336b72802417"
     },
+    "runInspector.timeline.toolExecution": {
+      "source": "f2e02cb9fcbb60ea"
+    },
     "runInspector.timeline.toolFailureCode": {
       "source": "633e7f3f0932261f",
       "output": "d2e4edad4b85a920"
@@ -209681,6 +209885,18 @@
     "settings.keys.ai.budgetMicroUsdPerRun.label": {
       "source": "c1ba112d4c26807b",
       "output": "4b5035f3937f4814"
+    },
+    "settings.keys.ai.codeExecutionEnabled.help": {
+      "source": "3e584699ac17b3cf"
+    },
+    "settings.keys.ai.codeExecutionEnabled.label": {
+      "source": "2d1e375d7ae17e70"
+    },
+    "settings.keys.ai.codeMaxExecutionsPerRun.help": {
+      "source": "7585635d5d293db9"
+    },
+    "settings.keys.ai.codeMaxExecutionsPerRun.label": {
+      "source": "da5aa3590fc2ae7e"
     },
     "settings.keys.ai.compactionKeepRecentMessages.help": {
       "source": "88f9b2d26287157b",
@@ -221975,6 +222191,9 @@
     "agentProfiles.labels.domains.chats": {
       "source": "6a1722b9c244bfaf",
       "output": "071f649adb472b88"
+    },
+    "agentProfiles.labels.domains.code": {
+      "source": "036f62001ab45023"
     },
     "agentProfiles.labels.domains.comments": {
       "source": "e0bf243de9a192a6",
@@ -239114,6 +239333,24 @@
       "source": "f9c4c7c8c95ada87",
       "output": "6678c478a863b940"
     },
+    "features.python-rechnen.details.p1": {
+      "source": "b8e28ace35e40e24"
+    },
+    "features.python-rechnen.details.p2": {
+      "source": "c41632ca582980cf"
+    },
+    "features.python-rechnen.details.p3": {
+      "source": "6364fa0c774c9f11"
+    },
+    "features.python-rechnen.summary": {
+      "source": "f5452ad66e147dff"
+    },
+    "features.python-rechnen.title": {
+      "source": "93b86215511a88d6"
+    },
+    "features.python-rechnen.where": {
+      "source": "1196095f393aadcb"
+    },
     "features.rechtschreibpruefung.details.p1": {
       "source": "1abf1d367d51bae4",
       "output": "486dea22c1a12267"
@@ -243761,6 +243998,9 @@
       "source": "15cf336b72802417",
       "output": "15cf336b72802417"
     },
+    "runInspector.timeline.toolExecution": {
+      "source": "f2e02cb9fcbb60ea"
+    },
     "runInspector.timeline.toolFailureCode": {
       "source": "633e7f3f0932261f",
       "output": "4e1c04249fec8c3e"
@@ -245915,6 +246155,18 @@
     "settings.keys.ai.budgetMicroUsdPerRun.label": {
       "source": "c1ba112d4c26807b",
       "output": "280eeeeaa2eea782"
+    },
+    "settings.keys.ai.codeExecutionEnabled.help": {
+      "source": "3e584699ac17b3cf"
+    },
+    "settings.keys.ai.codeExecutionEnabled.label": {
+      "source": "2d1e375d7ae17e70"
+    },
+    "settings.keys.ai.codeMaxExecutionsPerRun.help": {
+      "source": "7585635d5d293db9"
+    },
+    "settings.keys.ai.codeMaxExecutionsPerRun.label": {
+      "source": "da5aa3590fc2ae7e"
     },
     "settings.keys.ai.compactionKeepRecentMessages.help": {
       "source": "88f9b2d26287157b",

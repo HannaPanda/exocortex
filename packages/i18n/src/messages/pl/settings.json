@@ -461,6 +461,14 @@
         "label": "Tryb maskowania podczas pobierania",
         "help": "Pozwala AI pobrać stronę za pomocą zamaskowanej przeglądarki, jeśli zwykłe pobieranie trafi na stronę weryfikacji botów lub gdy AI wyraźnie tego zażąda. Bez profilu i bez logowania, każde pobranie zaczyna się od zera. Wymaga usługi „stealth-fetch” na serwerze; druga próba liczy się jako osobne pobranie."
       },
+      "codeExecutionEnabled": {
+        "label": "Uruchamianie Pythona",
+        "help": "Pozwala AI uruchomić napisany przez nią program w Pythonie, aby liczyć i analizować dane. Każdy program działa we własnym, pustym kontenerze, bez sieci i bez dostępu do stron, plików ani danych logowania, najwyżej 30 sekund. Wymaga usługi kontenerów i obrazu Pythona na serwerze."
+      },
+      "codeMaxExecutionsPerRun": {
+        "label": "Programy na zapytanie",
+        "help": "Tyle programów może uruchomić jeden przebieg, wliczając poprawki."
+      },
       "externalMcpEnabled": {
         "label": "Zewnętrzne serwery MCP",
         "help": "Zezwala obszarom roboczym na podłączanie zewnętrznych serwerów MCP, z których narzędzi może potem korzystać AI. Domyślnie wyłączone: powoduje wysyłanie zapytań i argumentów narzędzi z tego serwera na obce adresy. Każde narzędzie jest zablokowane, dopóki człowiek go nie zatwierdzi."

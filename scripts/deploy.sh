@@ -588,6 +588,16 @@ else
     "Check: journalctl -u exocortex-sandbox -n 50 --no-pager"
   info "Broker unchanged — skipped."
 fi
+# The image Python runs in (issue #209, ADR-144), pinned by digest in the
+# broker's own policy. The broker never pulls, so it is fetched here. Without
+# it `exo_code_execute` answers that Python is not available and nothing else
+# is affected, which is why a failed pull is a warning and not a stop.
+CODE_IMAGE=$(node -e 'process.stdout.write(require("./packages/sandbox/dist/policy.js").CODE_IMAGE)')
+if ! docker image inspect "$CODE_IMAGE" >/dev/null 2>&1; then
+  docker pull --quiet "$CODE_IMAGE" >/dev/null \
+    && info "Python image for the code sandbox pulled." \
+    || warn "Could not pull $CODE_IMAGE; the assistant cannot run Python until it is there."
+fi
 
 # --- 5f. The Claude Code guard -----------------------------------------------
 # Issues #422 and #419. Every Claude Code session on this host, and every

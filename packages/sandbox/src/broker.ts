@@ -2,7 +2,14 @@ import { type ChildProcessWithoutNullStreams, spawn } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { createServer, type Server, type Socket } from 'node:net';
 
-import { dockerRunArguments, SANDBOX_PROFILES } from './policy';
+import {
+  CODE_IMAGE,
+  dockerRunArguments,
+  SANDBOX_PROFILES,
+  type SandboxLimits,
+  type SandboxProfile,
+  type SandboxRequest,
+} from './policy';
 import {
   encodeFrame,
   FRAME_EXIT,
@@ -14,7 +21,6 @@ import {
   MAX_REQUEST_LINE_BYTES,
   parseRequest,
   type SandboxExit,
-  type SandboxRequest,
 } from './protocol';
 
 /**
@@ -60,7 +66,14 @@ export function createBroker(options: BrokerOptions = {}): Broker {
   const docker = options.docker ?? 'docker';
   const maxRunning = options.maxRunning ?? DEFAULT_MAX_RUNNING;
   const log = options.log ?? ((entry) => process.stdout.write(`${JSON.stringify(entry)}\n`));
-  let running = 0;
+  /** Runs in flight: the builds together, and each profile with a ceiling of its own. */
+  const running = new Map<string, number>();
+  const laneOf = (profile: SandboxProfile): { lane: string; ceiling: number } => {
+    const { maxRunning: own }: SandboxLimits = SANDBOX_PROFILES[profile];
+    return own === undefined
+      ? { lane: 'builds', ceiling: maxRunning }
+      : { lane: profile, ceiling: own };
+  };
   const active = new Set<(why: string) => void>();
 
   const serve = (socket: Socket): void => {
@@ -91,8 +104,9 @@ export function createBroker(options: BrokerOptions = {}): Broker {
         refuse(request.error);
         return;
       }
-      if (running >= maxRunning) {
-        refuse('too many builds at once');
+      const { lane, ceiling } = laneOf(request.profile);
+      if ((running.get(lane) ?? 0) >= ceiling) {
+        refuse(lane === 'builds' ? 'too many builds at once' : `too many ${lane} runs at once`);
         return;
       }
       run(socket, request, head.subarray(newline + 1));
@@ -108,7 +122,10 @@ export function createBroker(options: BrokerOptions = {}): Broker {
   };
 
   const run = (socket: Socket, request: SandboxRequest, firstInput: Buffer): void => {
-    running += 1;
+    const { lane } = laneOf(request.profile);
+    running.set(lane, (running.get(lane) ?? 0) + 1);
+    const limits: SandboxLimits = SANDBOX_PROFILES[request.profile];
+    let outputBytes = 0;
     const name = `exocortex-sandbox-${randomUUID()}`;
     const startedAt = Date.now();
     let finished = false;
@@ -136,12 +153,19 @@ export function createBroker(options: BrokerOptions = {}): Broker {
 
     active.add(stop);
 
-    const seconds = options.maxSecondsOverride ?? SANDBOX_PROFILES[request.profile].maxSeconds;
+    const seconds = options.maxSecondsOverride ?? limits.maxSeconds;
     const timer = setTimeout(() => {
       stop('time limit');
     }, seconds * 1_000);
 
     const forward = (type: typeof FRAME_STDOUT | typeof FRAME_STDERR) => (chunk: Buffer) => {
+      outputBytes += chunk.length;
+      if (limits.maxOutputBytes !== undefined && outputBytes > limits.maxOutputBytes) {
+        // Stopped, not merely cut: a program that prints without end would
+        // otherwise go on until its time is up.
+        stop('output limit');
+        return;
+      }
       if (socket.destroyed) return;
       if (!socket.write(encodeFrame(type, chunk))) {
         child.stdout.pause();
@@ -200,13 +224,13 @@ export function createBroker(options: BrokerOptions = {}): Broker {
 
     child.on('close', (code) => {
       finished = true;
-      running -= 1;
+      running.set(lane, (running.get(lane) ?? 1) - 1);
       active.delete(stop);
       clearTimeout(timer);
       log({
         event: 'sandbox.run',
         profile: request.profile,
-        image: request.image,
+        image: request.profile === 'code' ? CODE_IMAGE : request.image,
         exitCode: code,
         stopped: reason,
         durationMs: Date.now() - startedAt,
@@ -219,7 +243,9 @@ export function createBroker(options: BrokerOptions = {}): Broker {
         socket.write(encodeFrame(FRAME_STDERR, Buffer.from(`${spawnError}\n`, 'utf8')));
       }
       const exit: SandboxExit =
-        spawnError === null ? { exitCode: code } : { exitCode: null, refused: spawnError };
+        spawnError === null
+          ? { exitCode: code, ...(reason === null ? {} : { stopped: reason }) }
+          : { exitCode: null, refused: spawnError };
       socket.end(encodeFrame(FRAME_EXIT, Buffer.from(JSON.stringify(exit), 'utf8')));
     });
   };

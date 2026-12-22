@@ -1074,6 +1074,16 @@
     },
     "where": "Beheer, Instellingen, sectie AI."
   },
+  "python-rechnen": {
+    "title": "Laten rekenen in plaats van schatten",
+    "summary": "Waar getallen moeten kloppen, schrijft de AI een klein Python-programma, voert het uit en werkt met het resultaat: kosten vergelijken, metingen analyseren, aannames doorrekenen.",
+    "details": {
+      "p1": "Vraag in de chat gewoon om de berekening, bijvoorbeeld: “Bereken wat beide tarieven me kosten bij 200, 500 en 1000 eenheden.” De AI schrijft het programma, leest de uitvoer, herstelt fouten en noemt aannames en berekening.",
+      "p2": "Elk programma draait in een eigen container, die daarna verdwijnt. Die heeft geen netwerk en ziet geen pagina’s, bestanden of inloggegevens. Tijd, geheugen en uitvoer zijn beperkt. Alleen de standaardbibliotheek van Python is beschikbaar. Wat het programma uitvoert, geeft de AI geen extra rechten.",
+      "p3": "Een programma zonder fouten bewijst niet dat de berekening klopt: controleer aannames en invoer. Hoe een programma is verlopen, staat in de details van de run. Je zet dit aan in de instellingen; een werkruimte kan het voor zichzelf uitzetten."
+    },
+    "where": "Beheer, Instellingen, sectie AI."
+  },
   "fremdinhalte-sperre": {
     "title": "Na externe tekst schrijft de AI niets meer",
     "summary": "Zodra een sessie tekst heeft gelezen die door iemand van buitenaf geschreven zou kunnen zijn (een pdf, een afbeelding, een webpagina), zijn schrijfbewerkingen voor de rest van de sessie geblokkeerd. Dat maakt een instructie die in een document verborgen zit machteloos.",

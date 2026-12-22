@@ -461,6 +461,14 @@
         "label": "Tarnmodus beim Abrufen",
         "help": "Erlaubt der KI, eine Seite mit einem getarnten Browser zu holen, wenn der normale Abruf nur eine Bot-Prüfseite bekommt, oder wenn sie ihn ausdrücklich verlangt. Ohne Profil und ohne Anmeldung, jeder Abruf beginnt leer. Braucht den Dienst „stealth-fetch“ auf dem Server; ein zweiter Versuch zählt wie ein eigener Abruf."
       },
+      "codeExecutionEnabled": {
+        "label": "Python ausführen",
+        "help": "Erlaubt der KI, ein selbst geschriebenes Python-Programm auszuführen, um zu rechnen und Daten auszuwerten. Jedes Programm läuft in einem eigenen, leeren Container ohne Netz und ohne Zugriff auf Seiten, Dateien oder Zugangsdaten, höchstens 30 Sekunden lang. Braucht den Container-Dienst und das Python-Image auf dem Server."
+      },
+      "codeMaxExecutionsPerRun": {
+        "label": "Programme pro Anfrage",
+        "help": "So viele Programme darf ein einzelner Lauf ausführen, Korrekturen mitgezählt."
+      },
       "externalMcpEnabled": {
         "label": "Externe MCP-Server",
         "help": "Erlaubt Arbeitsbereichen, fremde MCP-Server anzubinden, deren Werkzeuge die KI dann nutzen kann. Aus, solange es niemand einschaltet: dabei gehen Anfragen und Werkzeugargumente von diesem Server an fremde Adressen. Jedes Werkzeug ist gesperrt, bis ein Mensch es freigibt."

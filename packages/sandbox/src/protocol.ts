@@ -1,4 +1,4 @@
-import { isImageReference, isSandboxProfile, type SandboxProfile } from './policy';
+import { isImageReference, isSandboxProfile, type SandboxRequest } from './policy';
 
 /**
  * The wire between the worker and the broker, over a Unix socket.
@@ -17,13 +17,6 @@ import { isImageReference, isSandboxProfile, type SandboxProfile } from './polic
  * A frame is one type byte, a four-byte big-endian length and the payload.
  */
 
-export interface SandboxRequest {
-  profile: SandboxProfile;
-  image: string;
-  /** Run as `sh -c <script>` inside the container. */
-  script: string;
-}
-
 export interface SandboxExit {
   /** The container's exit code, or `null` when it never produced one. */
   exitCode: number | null;
@@ -33,6 +26,8 @@ export interface SandboxExit {
    * on the stderr stream, so it lands in the build log.
    */
   refused?: string;
+  /** Why the broker ended it: its time or its output limit, or the client went away. */
+  stopped?: string;
 }
 
 export const FRAME_STDOUT = 1;
@@ -108,6 +103,11 @@ export function parseRequest(line: string): SandboxRequest | { error: string } {
   }
   const record = value as Record<string, unknown>;
   const keys = Object.keys(record).toSorted();
+  if (record.profile === 'code') {
+    return keys.join(',') === 'profile'
+      ? { profile: 'code' }
+      : { error: 'request has unexpected fields' };
+  }
   if (keys.join(',') !== 'image,profile,script') {
     return { error: 'request has unexpected fields' };
   }

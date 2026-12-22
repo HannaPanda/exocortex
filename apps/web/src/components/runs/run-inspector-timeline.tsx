@@ -98,6 +98,20 @@ function turnLine(entry: Entry<'turn'>, t: Translate, format: RunFormat): EntryL
   };
 }
 
+/** How the program of an `exo_code_execute` call ran (issue #209). */
+function executionFacts(entry: Entry<'tool_call'>, t: Translate, format: RunFormat): string[] {
+  if (entry.execution === undefined) return [];
+  const { runtime, exitCode, stopped, durationMs } = entry.execution;
+  return [
+    t('toolExecution', {
+      runtime,
+      ending: stopped ?? 'exit',
+      code: exitCode ?? '–',
+      duration: format.duration(durationMs),
+    }),
+  ];
+}
+
 function toolLine(
   entry: Entry<'tool_call'>,
   t: Translate,
@@ -133,6 +147,7 @@ function toolLine(
         ? []
         : [t('toolAfterSources', { list: entry.afterSources.join(', ') })]),
       ...(entry.review === undefined ? [] : [t(`toolReview.${entry.review.verdict}`)]),
+      ...executionFacts(entry, t, format),
       ...(entry.failureCode === null || entry.failureCode === undefined
         ? []
         : [t('toolFailureCode', { code: entry.failureCode })]),

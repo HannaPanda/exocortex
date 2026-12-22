@@ -323,6 +323,18 @@ export const settingsSchema = z.object({
    */
   'ai.webStealthFetchEnabled': z.boolean().default(false),
   /**
+   * Whether the built-in AI may run Python it wrote (issue #209, ADR-144), in
+   * a container the broker starts: no network, no file of ours, half a
+   * gigabyte, thirty seconds.
+   *
+   * Off by default: it needs the broker and its pinned image on the host,
+   * and running programs a model wrote, however well boxed in, is a decision
+   * somebody makes and not something an update starts doing.
+   */
+  'ai.codeExecutionEnabled': z.boolean().default(false),
+  /** Programs one run may start. Room to correct mistakes, no room for a loop. */
+  'ai.codeMaxExecutionsPerRun': z.number().int().min(1).max(50).default(10),
+  /**
    * Voice messages (issue #211, ADR-136): whether this deployment turns
    * speech into text at all, in the browser's chat and over Telegram.
    *
@@ -1199,6 +1211,9 @@ export const SETTING_SCOPES = {
   'ai.webSearchMaxResults': 'workspace',
   /** Like `ai.webResearchEnabled`: a workspace may only switch it off. */
   'ai.webStealthFetchEnabled': 'workspace',
+  /** Whether this host runs programs at all is a fact about the host: only ever tightened. */
+  'ai.codeExecutionEnabled': 'workspace',
+  'ai.codeMaxExecutionsPerRun': 'workspace',
   /** Whether voice messages exist at all is a fact about the host (ADR-136). */
   'ai.transcriptionAllowed': 'deployment',
   /**
@@ -1423,6 +1438,8 @@ export const SETTING_CEILINGS: readonly WorkspaceSettingKey[] = [
   'ai.webResearchMaxFetchesPerRun',
   'ai.webSearchMaxResults',
   'ai.webStealthFetchEnabled',
+  'ai.codeExecutionEnabled',
+  'ai.codeMaxExecutionsPerRun',
   'memory.recallMaxChars',
   'memory.recallMaxResults',
   /*

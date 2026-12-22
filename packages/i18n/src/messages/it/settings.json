@@ -461,6 +461,14 @@
         "label": "Modalità invisibile durante il recupero",
         "help": "Consente all’IA di recuperare una pagina con un browser invisibile se il normale recupero riceve solo una pagina di verifica bot, oppure se lo richiede esplicitamente. Senza profilo e senza accesso, ogni recupero inizia vuoto. Richiede il servizio «stealth-fetch» sul server; un secondo tentativo conta come un recupero a sé stante."
       },
+      "codeExecutionEnabled": {
+        "label": "Eseguire Python",
+        "help": "Permette all’IA di eseguire un programma Python scritto da lei, per calcolare e analizzare dati. Ogni programma gira in un proprio container vuoto, senza rete e senza accesso a pagine, file o credenziali, per 30 secondi al massimo. Richiede il servizio container e l’immagine Python sul server."
+      },
+      "codeMaxExecutionsPerRun": {
+        "label": "Programmi per richiesta",
+        "help": "Quanti programmi può eseguire una singola esecuzione, correzioni comprese."
+      },
       "externalMcpEnabled": {
         "label": "Server MCP esterni",
         "help": "Consente alle aree di lavoro di collegare server MCP esterni i cui strumenti possono poi essere usati dall’IA. Disattivato finché qualcuno non lo attiva: le richieste e gli argomenti degli strumenti passano da questo server a indirizzi esterni. Ciascuno strumento rimane bloccato finché una persona non lo autorizza."

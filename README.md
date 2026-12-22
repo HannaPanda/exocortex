@@ -555,6 +555,9 @@ architecture decision behind it, so the details are one search away.
   from the run inspector, a suite is a file (`evals/regression.json` is the
   versioned regression set), and a person reviews an attempt with a verdict
   and a score (ADR-074, `docs/evals.md`)
+- Python the built-in AI writes to calculate or evaluate data, run in a
+  container without a network or any file of the deployment (ADR-144), off
+  until an admin switches it on
 - agent workflows as versioned graphs (triggers, agent steps, conditions,
   parallel branches, joins, approvals, ends) through the API and the
   `exo_workflow_*` tools: drafts are validated element by element, published

@@ -461,6 +461,14 @@
         "label": "Modo sigiloso al obtener contenido",
         "help": "Permite que la IA obtenga una página con un navegador camuflado si la obtención normal solo recibe una página de verificación antibot, o si la solicita expresamente. Sin perfil y sin inicio de sesión: cada intento empieza desde cero. Requiere el servicio «stealth-fetch» en el servidor; un segundo intento cuenta como una solicitud independiente."
       },
+      "codeExecutionEnabled": {
+        "label": "Ejecutar Python",
+        "help": "Permite a la IA ejecutar un programa de Python escrito por ella, para calcular y analizar datos. Cada programa se ejecuta en su propio contenedor vacío, sin red y sin acceso a páginas, archivos ni credenciales, durante 30 segundos como máximo. Necesita el servicio de contenedores y la imagen de Python en el servidor."
+      },
+      "codeMaxExecutionsPerRun": {
+        "label": "Programas por petición",
+        "help": "Cuántos programas puede ejecutar una sola ejecución, incluidas las correcciones."
+      },
       "externalMcpEnabled": {
         "label": "Servidores MCP externos",
         "help": "Permite a los espacios de trabajo conectar servidores MCP externos cuyas herramientas pueda usar la IA. Desactivado hasta que alguien lo active: las solicitudes y los argumentos de las herramientas van desde este servidor a direcciones externas. Cada herramienta permanece bloqueada hasta que una persona la apruebe."

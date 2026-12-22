@@ -1074,6 +1074,16 @@
     },
     "where": "Administração, Configurações, seção IA."
   },
+  "python-rechnen": {
+    "title": "Mandar calcular em vez de estimar",
+    "summary": "Quando os números precisam estar certos, a IA escreve um pequeno programa em Python, executa e trabalha com o resultado: comparar custos, analisar medições, testar hipóteses.",
+    "details": {
+      "p1": "Peça o cálculo no chat, por exemplo: “Calcule quanto os dois planos me custam com 200, 500 e 1000 unidades.” A IA escreve o programa, lê a saída, corrige erros e informa hipóteses e cálculo.",
+      "p2": "Cada programa roda em um contêiner próprio, que depois desaparece. Ele não tem rede e não vê páginas, arquivos nem credenciais. Tempo, memória e saída são limitados. Só a biblioteca padrão do Python está disponível. O que o programa imprime não dá à IA permissões adicionais.",
+      "p3": "Um programa sem erros não prova que o cálculo está certo: confira hipóteses e dados. Como um programa rodou aparece nos detalhes da execução. O recurso é ativado nas configurações; um espaço de trabalho pode desativá-lo para si."
+    },
+    "where": "Administração, Configurações, seção IA."
+  },
   "fremdinhalte-sperre": {
     "title": "Após texto externo, a IA não escreve mais nada",
     "summary": "Assim que uma execução lê um texto que pode ter sido escrito por alguém de fora (um PDF, uma imagem, uma página web), as operações de escrita são bloqueadas pelo restante da execução. Isso neutraliza qualquer instrução oculta em um documento.",

@@ -54,7 +54,9 @@ what `deploy.sh` runs and installs with sudo, so a unit that could edit it
 would reach root at the next deploy. Nothing in the four writes there at run
 time; a feature that needs to has to get its own directory outside the
 repository, never a `ReadWritePaths` back into it. Whether it ran:
-`journalctl -u exocortex-sandbox` has one JSON line per build (`sandbox.run`
+The same broker runs the Python the assistant wrote (issue #209, ADR-144), in a
+profile whose image, command and limits are the broker's alone.
+`journalctl -u exocortex-sandbox` has one JSON line per build or program (`sandbox.run`
 with profile, image, exit code and duration) and one per refusal.
 
 The two web-research back ends are outbound only and are never reached from the
@@ -735,7 +737,9 @@ socket and need no password.
     installed, both are enabled, and the broker restarts only when its code or
     a unit changed. It comes before the restart on purpose: the worker that
     restarts next can no longer reach Docker, so the broker has to be
-    listening already.
+    listening already. The image the assistant's Python runs in (issue #209,
+    ADR-144) is pulled here when it is missing, by the digest in the broker's
+    policy, because the broker itself never pulls; a failed pull is a warning.
 
     Then the Claude Code guard (issues #422, #419, see "The Claude Code
     guard" below). Each version is a directory of its own as root,

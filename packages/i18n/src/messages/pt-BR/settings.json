@@ -461,6 +461,14 @@
         "label": "Modo camuflado ao buscar",
         "help": "Permite que a IA busque uma página com um navegador camuflado quando a busca normal recebe apenas uma página de verificação de bots, ou quando ela solicita isso expressamente. Sem perfil e sem login, cada busca começa do zero. Requer o serviço “stealth-fetch” no servidor; uma segunda tentativa conta como uma busca separada."
       },
+      "codeExecutionEnabled": {
+        "label": "Executar Python",
+        "help": "Permite que a IA execute um programa em Python escrito por ela, para calcular e analisar dados. Cada programa roda em um contêiner próprio e vazio, sem rede e sem acesso a páginas, arquivos ou credenciais, por no máximo 30 segundos. Precisa do serviço de contêineres e da imagem do Python no servidor."
+      },
+      "codeMaxExecutionsPerRun": {
+        "label": "Programas por solicitação",
+        "help": "Quantos programas uma única execução pode rodar, incluindo correções."
+      },
       "externalMcpEnabled": {
         "label": "Servidores MCP externos",
         "help": "Permite que espaços de trabalho conectem servidores MCP externos, cujas ferramentas a IA pode usar. Desativado por padrão: com isso, solicitações e argumentos de ferramentas saem deste servidor para endereços externos. Cada ferramenta fica bloqueada até que alguém a autorize manualmente."

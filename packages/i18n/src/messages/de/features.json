@@ -1074,6 +1074,16 @@
     },
     "where": "Verwaltung, Einstellungen, Abschnitt KI."
   },
+  "python-rechnen": {
+    "title": "Rechnen lassen statt schätzen lassen",
+    "summary": "Wo Zahlen stimmen müssen, schreibt die KI ein kleines Python-Programm, führt es aus und arbeitet mit dem Ergebnis: Kosten vergleichen, Messwerte auswerten, Annahmen durchspielen.",
+    "details": {
+      "p1": "Bitte im Chat einfach um die Rechnung, zum Beispiel: „Berechne, was mich beide Tarife bei 200, 500 und 1000 Einheiten kosten.“ Die KI schreibt das Programm, liest die Ausgabe, behebt Fehler und nennt Annahmen und Rechenweg.",
+      "p2": "Jedes Programm läuft in einem eigenen Container, der danach verschwindet. Er hat kein Netz und sieht keine Seiten, keine Dateien und keine Zugangsdaten. Zeit, Speicher und Ausgabe sind begrenzt. Es gibt nur die Python-Standardbibliothek. Was das Programm ausgibt, gibt der KI keine zusätzlichen Rechte.",
+      "p3": "Ein Programm ohne Fehler beweist nicht, dass die Rechnung richtig ist: prüfe Annahmen und Eingaben. Wie ein Programm gelaufen ist, steht in den Einzelheiten des Laufs. Eingeschaltet wird das in den Einstellungen; ein Arbeitsbereich kann es für sich ausschalten."
+    },
+    "where": "Verwaltung, Einstellungen, Abschnitt KI."
+  },
   "fremdinhalte-sperre": {
     "title": "Nach fremdem Text schreibt die KI nichts mehr",
     "summary": "Sobald ein Lauf Text gelesen hat, den jemand von außen geschrieben haben könnte (ein PDF, ein Bild, eine Webseite), sind Schreibvorgänge für den Rest des Laufs gesperrt. Das macht eine Anweisung, die in einem Dokument versteckt ist, wirkungslos.",

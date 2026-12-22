@@ -64,6 +64,8 @@ export const TOOL_DOMAINS = [
   'projects',
   'render',
   'web',
+  /** Running Python the model wrote, in a container without a network (issue #209, ADR-144). */
+  'code',
   /**
    * Tools of external MCP servers an owner approved (issue #196, ADR-086).
    * Not part of the catalogue: the worker offers them per run, and a profile

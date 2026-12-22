@@ -1074,6 +1074,16 @@
     },
     "where": "Amministrazione, Impostazioni, sezione IA."
   },
+  "python-rechnen": {
+    "title": "Far calcolare invece di stimare",
+    "summary": "Dove i numeri devono essere giusti, l’IA scrive un piccolo programma Python, lo esegue e lavora con il risultato: confrontare costi, analizzare misure, provare ipotesi.",
+    "details": {
+      "p1": "Chiedi semplicemente il calcolo in chat, per esempio: «Calcola quanto mi costano le due tariffe con 200, 500 e 1000 unità.» L’IA scrive il programma, legge l’output, corregge gli errori e indica ipotesi e calcolo.",
+      "p2": "Ogni programma gira in un proprio container, che poi scompare. Non ha rete e non vede pagine, file né credenziali. Tempo, memoria e output sono limitati. È disponibile solo la libreria standard di Python. Ciò che il programma stampa non dà all’IA altri diritti.",
+      "p3": "Un programma senza errori non dimostra che il calcolo sia giusto: controlla ipotesi e dati. Come è andato un programma si vede nei dettagli dell’esecuzione. Si attiva nelle impostazioni; un’area di lavoro può disattivarlo per sé."
+    },
+    "where": "Amministrazione, Impostazioni, sezione IA."
+  },
   "fremdinhalte-sperre": {
     "title": "Dopo un testo estraneo, l’IA non scrive più nulla",
     "summary": "Non appena un’esecuzione legge un testo che potrebbe essere stato scritto da qualcuno all’esterno (un PDF, un’immagine, una pagina web), le operazioni di scrittura vengono bloccate per il resto dell’esecuzione. Questo rende inefficace un’istruzione nascosta in un documento.",

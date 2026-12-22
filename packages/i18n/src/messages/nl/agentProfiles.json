@@ -156,6 +156,7 @@
       "projects": "Projecten",
       "render": "Pdf-publicatie",
       "web": "Webonderzoek",
+      "code": "Python-berekeningen",
       "external": "Externe tools (MCP-servers)",
       "admin": "Beheer"
     }

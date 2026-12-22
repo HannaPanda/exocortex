@@ -104,12 +104,13 @@ function optionalOutcomeFacts(
   result: ToolCallOutcome | null,
 ): Pick<
   Extract<AiRunEventData, { kind: 'tool_call' }>['data'],
-  'ownScreenedSource' | 'openedDomain' | 'review' | 'refusal'
+  'ownScreenedSource' | 'openedDomain' | 'execution' | 'review' | 'refusal'
 > {
   if (result === null) return {};
   return {
     ...(result.ownScreenedSource === true ? { ownScreenedSource: true } : {}),
     ...(result.openedDomain === undefined ? {} : { openedDomain: result.openedDomain }),
+    ...(result.execution === undefined ? {} : { execution: result.execution }),
     ...(result.review === undefined ? {} : { review: result.review }),
     // Which text locked writing and what was left to do (issue #428): facts.
     ...(result.refusal === undefined ? {} : { refusal: result.refusal }),

@@ -19,6 +19,8 @@ describe('the build that is sent to the container', () => {
     const archive = buildInputArchive(request).toString('latin1');
     expect(archive).toContain('images.lua');
     expect(archive).toContain('function Image(image)');
-    expect(buildSandboxRequest(request).script).toContain('--lua-filter=images.lua');
+    expect(buildSandboxRequest(request)).toMatchObject({
+      script: expect.stringContaining('--lua-filter=images.lua') as string,
+    });
   });
 });

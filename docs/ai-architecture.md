@@ -1989,6 +1989,26 @@ itself, and from a datacentre address some of them answer with a CAPTCHA
 (DuckDuckGo does from this host, measured 2026-09-18). Without that field a
 throttled engine and a genuinely rare topic produce the same short list.
 
+## Running Python (issue #209, ADR-144)
+
+With `ai.codeExecutionEnabled` on, a run is offered `exo_code_execute` from its
+first turn: a Python program and, as `input`, the data it reads from stdin. The
+worker's loop answers the call itself (`apps/worker/src/code-execution.ts`): it
+asks the container broker for its profile `code` and hands the program over. The
+broker chooses everything else (`packages/sandbox/src/policy.ts`): the image
+pinned by digest, the command, no network, 512 MB, 30 seconds, 256 KB of output,
+two programs at a time. The standard library is all there is, and every program
+starts empty.
+
+The answer is output, error output and exit code, or which limit ended it. A
+non-zero exit is a failed call the model reads and corrects.
+`ai.codeMaxExecutionsPerRun` bounds how often. The output opens no foreign
+source, because nothing foreign can get into the container on its own; once the
+run has read foreign text it is fenced like that text. The run's `tool_call` row
+keeps `execution` (interpreter, exit code, limit, duration, length of the
+program), and the run inspector shows it. A missing broker or image is
+`code_unavailable`, the switch off `code_off`, the budget spent `code_budget`.
+
 ## Known limitations
 
 - **A summariser call is not in the usage report.** Neither the automatic

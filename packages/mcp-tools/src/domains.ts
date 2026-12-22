@@ -487,6 +487,13 @@ const DOMAIN_SPECS: Readonly<Record<ToolDomain, DomainSpec>> = {
       'url',
     ],
   },
+  // Never chosen by keywords or by the routing: one tool, offered from the
+  // start wherever `ai.codeExecutionEnabled` is on and the profile allows it
+  // (issue #209, ADR-144). A task seldom says that it needs a calculation.
+  code: {
+    label: 'Python ausführen: rechnen und Daten auswerten.',
+    keywords: [],
+  },
   // Never chosen by keywords: the worker offers a run the approved tools of
   // its workspace's servers whenever the run's profile allows this domain
   // (issue #196, ADR-086), up front when they are small, named or carried,

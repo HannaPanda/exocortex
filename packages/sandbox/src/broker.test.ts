@@ -7,7 +7,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { type Broker, createBroker } from './broker';
 import { spawnSandboxed } from './client';
-import { dockerRunArguments, isImageReference } from './policy';
+import { CODE_IMAGE, dockerRunArguments, isImageReference } from './policy';
 import { FRAME_EXIT, FrameDecoder, parseRequest, type SandboxExit } from './protocol';
 
 /**
@@ -41,6 +41,44 @@ describe('the container policy', () => {
     expect(flags.join(' ')).not.toMatch(
       /--privileged|--volume|-v |--mount|--publish|--cap-add|unconfined/,
     );
+  });
+
+  it('runs code only in its own image, with its own command and tighter limits', () => {
+    const args = dockerRunArguments({ name: 'n', profile: 'code' });
+    const imageAt = args.indexOf(CODE_IMAGE);
+    expect(CODE_IMAGE).toMatch(/@sha256:[0-9a-f]{64}$/);
+    expect(args.slice(imageAt + 1, imageAt + 3)).toEqual(['-I', '-c']);
+    const flags = args.slice(0, imageAt);
+    expect(flags).toEqual(
+      expect.arrayContaining([
+        '--network=none',
+        '--cap-drop=ALL',
+        '--read-only',
+        '--user=65534:65534',
+        '--pull=never',
+        '--security-opt=no-new-privileges',
+        '--entrypoint=python3',
+        '--memory=512m',
+        '--memory-swap=512m',
+        '--cpus=1',
+        '--ipc=none',
+        '--pids-limit=64',
+        '--log-driver=none',
+      ]),
+    );
+    expect(flags.filter((flag) => flag.startsWith('--tmpfs='))).toEqual([
+      '--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=64m,mode=1777',
+    ]);
+    expect(flags.filter((flag) => flag.startsWith('--pids-limit='))).toHaveLength(1);
+  });
+
+  it('takes no image and no command for code', () => {
+    expect(parseRequest('{"profile":"code"}')).toEqual({ profile: 'code' });
+    for (const extra of ['"image":"x"', '"script":"true"', '"image":"x","script":"true"']) {
+      expect(parseRequest(`{"profile":"code",${extra}}`)).toEqual({
+        error: 'request has unexpected fields',
+      });
+    }
   });
 
   it('accepts image references and refuses anything that parses as a flag', () => {
