@@ -5,6 +5,9 @@ import * as React from 'react';
 
 import { buildEditorExtensions } from '@exocortex/editor';
 
+import { DiagramDecorations } from '@/components/diagram/diagram-decorations';
+import { EditorDiagrams } from '@/components/diagram/editor-diagrams';
+
 import { useEditorWords } from './editor-words';
 
 /**
@@ -25,7 +28,7 @@ export function ReadOnlyDocument({ content, className }: { content: unknown; cla
     {
       immediatelyRender: false,
       editable: false,
-      extensions: buildEditorExtensions({ words }),
+      extensions: buildEditorExtensions({ words, additionalExtensions: [DiagramDecorations] }),
       content: content as object,
     },
     [words],
@@ -36,5 +39,10 @@ export function ReadOnlyDocument({ content, className }: { content: unknown; cla
     editor.commands.setContent(content as object, { emitUpdate: false });
   }, [content, editor]);
 
-  return <EditorContent editor={editor} className={className ?? 'exocortex-editor'} />;
+  return (
+    <>
+      <EditorContent editor={editor} className={className ?? 'exocortex-editor'} />
+      {editor === null ? null : <EditorDiagrams editor={editor} />}
+    </>
+  );
 }

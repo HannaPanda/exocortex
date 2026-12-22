@@ -40,6 +40,10 @@
       "label": "Codeblok",
       "description": "Code met syntaxisaccentuering"
     },
+    "diagram": {
+      "label": "Diagram",
+      "description": "Verloop, planning of taartdiagram uit tekst (Mermaid)"
+    },
     "horizontal-rule": {
       "label": "Scheidingslijn",
       "description": "Horizontale lijn tussen secties"
@@ -342,7 +346,17 @@
     "tidied": "Code opgeschoond",
     "alreadyTidy": "Code was al opgeschoond",
     "copy": "Code kopiëren",
-    "copied": "Code gekopieerd"
+    "copied": "Code gekopieerd",
+    "diagram": "Diagram (Mermaid)"
+  },
+  "diagram": {
+    "untitled": "Diagram",
+    "enlarge": "Diagram vergroten: {title}",
+    "showSource": "Bron tonen",
+    "hideSource": "Bron verbergen",
+    "failed": "Deze tekst is nog geen diagram.",
+    "failedAtLine": "Deze tekst is nog geen diagram. Het probleem zit in regel {line}.",
+    "tooLong": "De bron is te lang om te tekenen."
   },
   "callout": {
     "menuTitle": "Callout aanpassen",

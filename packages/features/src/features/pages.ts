@@ -235,6 +235,13 @@ export const PAGE_FEATURES: readonly RegisteredFeature[] = [
     ui: { path: '/arbeitsbereich?einstellungen=editor' },
   }),
   defineFeature({
+    id: 'diagramme',
+    area: 'seiten',
+    since: '2026-12-22',
+    references: ['#424'],
+    ui: {},
+  }),
+  defineFeature({
     id: 'code-aufraeumen',
     area: 'seiten',
     since: '2026-12-02',

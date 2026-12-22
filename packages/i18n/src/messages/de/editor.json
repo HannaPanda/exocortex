@@ -40,6 +40,10 @@
       "label": "Codeblock",
       "description": "Code mit Syntaxhervorhebung"
     },
+    "diagram": {
+      "label": "Diagramm",
+      "description": "Ablauf, Zeitplan oder Torte aus Text (Mermaid)"
+    },
     "horizontal-rule": {
       "label": "Trennlinie",
       "description": "Waagerechte Linie zwischen Abschnitten"
@@ -342,7 +346,17 @@
     "tidied": "Code aufgeräumt",
     "alreadyTidy": "Code war schon aufgeräumt",
     "copy": "Code kopieren",
-    "copied": "Code kopiert"
+    "copied": "Code kopiert",
+    "diagram": "Diagramm (Mermaid)"
+  },
+  "diagram": {
+    "untitled": "Diagramm",
+    "enlarge": "Diagramm vergrößern: {title}",
+    "showSource": "Quelltext zeigen",
+    "hideSource": "Quelltext ausblenden",
+    "failed": "Dieser Text ergibt noch kein Diagramm.",
+    "failedAtLine": "Dieser Text ergibt noch kein Diagramm. Es hakt in Zeile {line}.",
+    "tooLong": "Der Quelltext ist zu lang, um ihn zu zeichnen."
   },
   "callout": {
     "menuTitle": "Hinweis anpassen",

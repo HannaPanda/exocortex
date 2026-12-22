@@ -1727,6 +1727,13 @@ describes each of them.
   described page for itself and offers databases (`parentType`), which the
   browser asks about first because the page becomes a row. A run writes it
   where it may write a title; a public link does not show it.
+- ADR-149: a figure is a checked definition, not a program. Step 1 is live: a
+  code block with the language `mermaid` is drawn (`packages/editor/src/diagram.ts`,
+  loaded only where one is), shown as an `<img>` and never as markup in the
+  page, so nothing in it runs or loads; the document keeps the code block and
+  nothing else. Interactive figures (a closed catalogue of elements, state and
+  ADR-041 formulas, checked by the API) are decided and not built; free HTML
+  or JavaScript is not allowed.
   Full list: `docs/adr/`.
 
 ## How to extend the system

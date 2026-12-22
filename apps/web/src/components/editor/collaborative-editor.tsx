@@ -26,6 +26,8 @@ import {
 import { ErrorState, LoadingState } from '@exocortex/ui';
 
 import { DatabaseEmbedNodeView } from '@/components/database/database-embed-node-view';
+import { DiagramDecorations } from '@/components/diagram/diagram-decorations';
+import { EditorDiagrams } from '@/components/diagram/editor-diagrams';
 import { ImageLightboxArea } from '@/components/document/image-lightbox-area';
 import { ActiveBlockMarkerSync } from '@/components/editor/active-block-marker-sync';
 import { AgentEditMarkers, createAgentEditMarkers } from '@/components/editor/agent-edit-markers';
@@ -459,6 +461,7 @@ function EditorSurface({
           agentEditMarkers,
           pageAddressPaste,
           webAddressPaste,
+          DiagramDecorations,
           // A peer requirement of the drag handle: dragging selects a whole node
           // range. Without it the handle is registered but never becomes visible,
           // because the plugin cannot resolve a range to grab. The wrapper keeps
@@ -751,6 +754,7 @@ function EditorChrome({
       {/* Renders nothing: the code blocks' line numbers follow the reader's
           setting on a page they only read as well (issue #321). */}
       <CodeLineNumbersSync editor={editor} />
+      <EditorDiagrams editor={editor} />
       <SlashMenu editor={editor} keyboard={slashKeyboard} catalog={menu.items} execute={runEntry} />
       <MentionMenu
         editor={editor}

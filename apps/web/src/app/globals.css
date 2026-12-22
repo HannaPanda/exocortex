@@ -614,6 +614,26 @@
     @apply py-8;
   }
 
+  /* A diagram (issue #424): the picture stands inside its code block. While it
+     is shown alone the text keeps its place in the document and loses its
+     size, so the block, its handle and its comments stay where they are. */
+  .exocortex-editor .exocortex-diagram {
+    @apply text-sm whitespace-normal;
+  }
+
+  .exocortex-editor pre[data-diagram='source'] .exocortex-diagram:not(:empty) {
+    @apply mb-2;
+  }
+
+  .exocortex-editor pre[data-diagram='picture'] {
+    font-size: 0;
+    line-height: 0;
+  }
+
+  .exocortex-editor pre[data-diagram='picture'] .exocortex-code-line-number {
+    @apply hidden;
+  }
+
   /* Line numbers (issue #321). Each number is a widget at the start of its
      line (`code-line-numbers.ts` in packages/editor), so it stands at the
      first row of a line that wraps. It is taken out of the line and pushed

@@ -9,6 +9,7 @@ import { parseDocumentAddress } from '@exocortex/contracts';
 import {
   highlightCode,
   type HighlightNode,
+  isDiagramLanguage,
   type OutlineEntry,
   parseMarkdown,
   type ProseMirrorDocument,
@@ -32,6 +33,8 @@ import {
   TooltipTrigger,
 } from '@exocortex/ui';
 
+import { DiagramFigure } from '@/components/diagram/diagram-figure';
+import { useDiagram } from '@/components/diagram/use-diagram';
 import { OutboundLink } from '@/components/outbound-link';
 import { useDocumentHrefs } from '@/lib/document-href-context';
 
@@ -296,7 +299,6 @@ function renderHighlightNode(node: HighlightNode, key: string): React.ReactNode 
  * 4.5:1 (issue #317).
  */
 function ChatCodeBlock({ node, keyPrefix }: { node: ProseMirrorNode; keyPrefix: string }) {
-  const t = useTranslations('editor.codeBlock');
   const language = typeof node.attrs?.language === 'string' ? node.attrs.language : '';
   const text = React.useMemo(
     () => (node.content ?? []).map((child) => child.text ?? '').join(''),
@@ -307,6 +309,35 @@ function ChatCodeBlock({ node, keyPrefix }: { node: ProseMirrorNode; keyPrefix: 
   // The button sits in a strip of its own above the first line, like the bar
   // on the editor's code block, so it never covers code; it is always shown,
   // because a phone has no hover to reveal it (issue #388).
+  if (isDiagramLanguage(language)) return <ChatDiagram source={text} />;
+  return <CodeWell text={text}>{renderHighlightNodes(highlighted, keyPrefix)}</CodeWell>;
+}
+
+/**
+ * A diagram in an answer or on a shared page (issue #424): its picture, with
+ * the source behind a button. While there is no picture, because the answer is
+ * still arriving or the source is no diagram, the source is what is shown.
+ */
+function ChatDiagram({ source }: { source: string }) {
+  const state = useDiagram(source);
+  const [opened, setOpened] = React.useState(false);
+  const sourceShown = opened || state.image === null || state.error !== null;
+  return (
+    <div className="mb-1.5 flex flex-col gap-1.5 last:mb-0">
+      <div className="rounded-md border border-border bg-sunken p-3 empty:hidden">
+        <DiagramFigure
+          state={state}
+          sourceShown={sourceShown}
+          onToggleSource={() => setOpened(!opened)}
+        />
+      </div>
+      {sourceShown ? <CodeWell text={source}>{source}</CodeWell> : null}
+    </div>
+  );
+}
+
+function CodeWell({ text, children }: { text: string; children: React.ReactNode }) {
+  const t = useTranslations('editor.codeBlock');
   return (
     <div className="relative mb-1.5 last:mb-0" data-testid="chat-code-block">
       <pre
@@ -316,7 +347,7 @@ function ChatCodeBlock({ node, keyPrefix }: { node: ProseMirrorNode; keyPrefix: 
         className="overflow-x-auto rounded-md border border-border bg-sunken p-3 pt-9 font-mono text-xs pointer-coarse:pt-12"
       >
         <code>
-          <span className="exocortex-editor">{renderHighlightNodes(highlighted, keyPrefix)}</span>
+          <span className="exocortex-editor">{children}</span>
         </code>
       </pre>
       <CopyTextButton

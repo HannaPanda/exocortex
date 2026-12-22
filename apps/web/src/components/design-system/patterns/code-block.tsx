@@ -4,6 +4,9 @@ import * as React from 'react';
 
 import { highlightCode, type HighlightNode } from '@exocortex/editor';
 
+import { DiagramFigure } from '@/components/diagram/diagram-figure';
+import { useDiagram } from '@/components/diagram/use-diagram';
+
 import { DsExample, DsSection } from '../showcase';
 
 /**
@@ -70,6 +73,34 @@ const DIFF = `@@ -1,3 +1,3 @@
 -versuche: 2
 +versuche: 3`;
 
+const DIAGRAM = `flowchart LR
+  accTitle: Weg eines Antrags
+  A[Antrag] --> B{Geprüft?}
+  B -->|ja| C[Fertig]
+  B -->|nein| A
+  subgraph Archiv
+    C --> D[(Ablage)]
+  end`;
+
+const PIE = `pie title Stunden
+  "Code" : 30
+  "Doku" : 12
+  "Test" : 8`;
+
+function Diagram({ source }: { source: string }) {
+  const [sourceShown, setSourceShown] = React.useState(false);
+  return (
+    <div className="flex max-w-measure flex-col gap-2 rounded-md bg-sunken p-3">
+      <DiagramFigure
+        state={useDiagram(source)}
+        sourceShown={sourceShown}
+        onToggleSource={() => setSourceShown(!sourceShown)}
+      />
+      {sourceShown ? <Code language="mermaid" code={source} /> : null}
+    </div>
+  );
+}
+
 export function CodeBlockPattern() {
   return (
     <DsSection
@@ -104,6 +135,18 @@ export function CodeBlockPattern() {
         note="Hinzugefügt blau, entfernt orange. Das Plus und das Minus vor jeder Zeile sagen es auch ohne Farbe."
       >
         <Code language="diff" code={DIFF} />
+      </DsExample>
+
+      <DsExample
+        id="codeblock-diagramm"
+        title="Diagramm"
+        source="apps/web/src/components/diagram/diagram-figure.tsx"
+        note="Die Sprache Mermaid wird gezeichnet statt gefärbt. Die Farben kommen aus den Tokens: Kästen wie Karten, Linien gedämpft, Reihen aus den Syntaxfarben."
+      >
+        <div className="flex flex-col gap-3">
+          <Diagram source={DIAGRAM} />
+          <Diagram source={PIE} />
+        </div>
       </DsExample>
 
       <DsExample

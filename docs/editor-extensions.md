@@ -1258,6 +1258,29 @@ A new language is an import and a line in `lowlight.register`, plus an entry in
 `CODE_BLOCK_LANGUAGES` if the picker should offer it. Covered by
 `code-block.test.ts` and `e2e/tests/editor.spec.ts`.
 
+### Diagrams
+
+A code block whose language is `mermaid` is drawn (issue #424, ADR-149). The
+document holds the code block and nothing else, so Markdown, search, comments,
+versions and every page tool see its text.
+
+- `packages/editor/src/diagram.ts` turns the source into one SVG with Mermaid,
+  without a DOM. The library is imported when the first diagram is drawn. A
+  source above 20,000 characters is refused.
+- The SVG is only ever the `src` of an `<img>`. Never put it into the page as
+  markup: as an image it runs no script and loads nothing.
+- `apps/web/src/components/diagram` holds the rest. `useDiagram` waits until
+  the source stands still, keeps the last drawing that worked and complains
+  after a second. `DiagramFigure` is the picture, its larger view and the
+  button to the source. `diagramColors` reads the tokens as `#rrggbb`.
+- In an editor `DiagramDecorations` puts the picture into the code block as a
+  widget. The source is shown while the caret is in it, while there is no
+  picture and after a click on the button; otherwise its text has no size.
+- The chat, shared pages and work items draw through `ChatCodeBlock`.
+- A PDF made by the render job prints the source, not the picture.
+
+Covered by `diagram.test.ts` and `e2e/tests/diagrams.spec.ts`.
+
 ## Tidying a code block
 
 "Code aufräumen" (issue #324) is a button in the code block's bar and a

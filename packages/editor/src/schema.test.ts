@@ -139,6 +139,7 @@ describe('block catalog', () => {
       'toggle',
       'blockquote',
       'code-block',
+      'diagram',
       'horizontal-rule',
       'callout',
       'table',

@@ -1,5 +1,7 @@
 import { type Editor } from '@tiptap/core';
 
+import { DIAGRAM_LANGUAGE } from './diagram';
+
 /**
  * The block catalog: one description of every block a writer can insert or
  * convert into.
@@ -60,6 +62,7 @@ export const BLOCK_ICON_NAMES = [
   'Link',
   'Baseline',
   'MessageSquarePlus',
+  'Workflow',
 ] as const;
 
 export type BlockIconName = (typeof BLOCK_ICON_NAMES)[number];
@@ -203,6 +206,26 @@ export const coreStructureBlocks: readonly BlockCatalogEntry[] = [
     turnInto: true,
     run: (editor) => editor.chain().focus().toggleCodeBlock().run(),
     isActive: (editor) => editor.isActive('codeBlock'),
+  },
+  {
+    id: 'diagram',
+    label: 'Diagramm',
+    description: 'Mermaid: Ablauf, Zeitplan, Torte',
+    keywords: ['diagramm', 'mermaid', 'flussdiagramm', 'ablauf', 'gantt', 'mindmap', 'schaubild'],
+    group: 'basic',
+    icon: 'Workflow',
+    prompt: 'none',
+    turnInto: false,
+    run: (editor) =>
+      editor
+        .chain()
+        .focus()
+        .insertContent({
+          type: 'codeBlock',
+          attrs: { language: DIAGRAM_LANGUAGE },
+          content: [{ type: 'text', text: 'flowchart LR\n  A --> B' }],
+        })
+        .run(),
   },
   {
     id: 'horizontal-rule',

@@ -48,6 +48,7 @@
     "katex": "0.18.7",
     "lowlight": "3.3.0",
     "markdown-it": "15.0.3",
+    "mermaid": "13.0.0",
     "prosemirror-model": "1.25.11",
     "prosemirror-state": "1.4.4",
     "prosemirror-view": "1.42.3",

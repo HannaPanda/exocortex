@@ -40,6 +40,10 @@
       "label": "Bloco de código",
       "description": "Código com destaque de sintaxe"
     },
+    "diagram": {
+      "label": "Diagrama",
+      "description": "Fluxo, cronograma ou gráfico de pizza a partir de texto (Mermaid)"
+    },
     "horizontal-rule": {
       "label": "Linha divisória",
       "description": "Linha horizontal entre seções"
@@ -342,7 +346,17 @@
     "tidied": "Código organizado",
     "alreadyTidy": "O código já estava organizado",
     "copy": "Copiar código",
-    "copied": "Código copiado"
+    "copied": "Código copiado",
+    "diagram": "Diagrama (Mermaid)"
+  },
+  "diagram": {
+    "untitled": "Diagrama",
+    "enlarge": "Ampliar diagrama: {title}",
+    "showSource": "Mostrar código",
+    "hideSource": "Ocultar código",
+    "failed": "Este texto ainda não é um diagrama.",
+    "failedAtLine": "Este texto ainda não é um diagrama. O problema está na linha {line}.",
+    "tooLong": "O código é longo demais para ser desenhado."
   },
   "callout": {
     "menuTitle": "Personalizar destaque",

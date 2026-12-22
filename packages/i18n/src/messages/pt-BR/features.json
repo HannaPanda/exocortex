@@ -333,6 +333,15 @@
     },
     "where": "Em qualquer bloco de código de uma página. Configure em Configurações, Editor, ou na paleta de comandos."
   },
+  "diagramme": {
+    "title": "Diagramas a partir de texto",
+    "summary": "Você escreve um fluxo, um cronograma, um gráfico de pizza ou um mapa mental como um texto curto, e a página mostra a imagem pronta. A IA também pode desenhar um para você, no chat e em uma página.",
+    "details": {
+      "p1": "O diagrama é um bloco de código com a linguagem “Diagrama (Mermaid)”. Enquanto o cursor está nele, você vê texto e imagem juntos, e a imagem acompanha o que você digita. Fora disso, só a imagem aparece. “Mostrar código” traz o texto de volta, e um clique na imagem a amplia. Se o texto não formar um diagrama, a página indica a linha do problema.",
+      "p2": "A mesma imagem aparece no chat, nas páginas compartilhadas e na impressão pelo navegador. A exportação em Markdown contém o texto, que muitos outros programas também desenham. O PDF criado pelo eXocortex mostra por enquanto o texto no lugar da imagem."
+    },
+    "where": "No editor com /Diagrama, ou escolhendo a linguagem “Diagrama (Mermaid)” em um bloco de código. No chat, basta pedir um diagrama."
+  },
   "code-aufraeumen": {
     "title": "Limpar código",
     "summary": "O pincel no menu superior direito do bloco de código limpa o código: espaços e tabulações no final das linhas desaparecem, assim como linhas vazias no início e no fim do bloco. Strg + Z desfaz tudo em uma única etapa.",

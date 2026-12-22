@@ -52,6 +52,9 @@ async function loadFrames(section: Locator): Promise<void> {
   }
 }
 
+/** How many diagrams a section draws; each arrives a moment after the page (#424). */
+const DRAWINGS: Readonly<Record<string, number>> = { codeblock: 2 };
+
 /** Shots of whole sections: the section is the unit the styleguide documents. */
 const DESKTOP_SECTIONS = [
   // The swatches, so a token change is a visible, reviewed diff.
@@ -83,6 +86,7 @@ test.describe('styleguide screenshots, desktop', () => {
       await openStyleguide(page, DESKTOP);
       const section = page.locator(`section#${id}`);
       await loadFrames(section);
+      await expect(section.getByTestId('diagram').locator('img')).toHaveCount(DRAWINGS[id] ?? 0);
       await markShot(section);
       await expect(section).toHaveScreenshot(`desktop-${id}.png`, {
         stylePath: [HIDE_FRAMES, ISOLATE_SECTION],

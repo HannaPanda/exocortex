@@ -40,6 +40,10 @@
       "label": "Code block",
       "description": "Code with syntax highlighting"
     },
+    "diagram": {
+      "label": "Diagram",
+      "description": "Flow, schedule or pie chart from text (Mermaid)"
+    },
     "horizontal-rule": {
       "label": "Divider",
       "description": "Horizontal line between sections"
@@ -342,7 +346,17 @@
     "tidied": "Code tidied",
     "alreadyTidy": "Code was already tidy",
     "copy": "Copy code",
-    "copied": "Code copied"
+    "copied": "Code copied",
+    "diagram": "Diagram (Mermaid)"
+  },
+  "diagram": {
+    "untitled": "Diagram",
+    "enlarge": "Enlarge diagram: {title}",
+    "showSource": "Show source",
+    "hideSource": "Hide source",
+    "failed": "This text is not a diagram yet.",
+    "failedAtLine": "This text is not a diagram yet. The problem is in line {line}.",
+    "tooLong": "The source is too long to draw."
   },
   "callout": {
     "menuTitle": "Customize callout",

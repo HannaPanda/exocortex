@@ -13905,6 +13905,12 @@
       "source": "5224ed08e3390aa3",
       "output": "d832a59913ece2e4"
     },
+    "editor.blocks.diagram.description": {
+      "source": "763087d58a435e5c"
+    },
+    "editor.blocks.diagram.label": {
+      "source": "8d5cfd2bad10db00"
+    },
     "editor.blocks.embed.description": {
       "source": "bc94bbe1d61bcbe8",
       "output": "b92aecde420ea1f7"
@@ -14117,6 +14123,9 @@
       "source": "2ed99c26c545d4d1",
       "output": "49a0053f3b0d5045"
     },
+    "editor.codeBlock.diagram": {
+      "source": "97dcfac85ee2e2d6"
+    },
     "editor.codeBlock.label": {
       "source": "6659914f26c1927a",
       "output": "7545380a2996b3b3"
@@ -14208,6 +14217,27 @@
     "editor.destructiveConfirm.confirm": {
       "source": "6c2d352161df5809",
       "output": "e2d0a54968ead24e"
+    },
+    "editor.diagram.enlarge": {
+      "source": "00c6175059ca13f8"
+    },
+    "editor.diagram.failed": {
+      "source": "6fa72d0016921f45"
+    },
+    "editor.diagram.failedAtLine": {
+      "source": "e8318e0435311662"
+    },
+    "editor.diagram.hideSource": {
+      "source": "88312a3a77bb444b"
+    },
+    "editor.diagram.showSource": {
+      "source": "d24a6cc0edc467e0"
+    },
+    "editor.diagram.tooLong": {
+      "source": "c50b63f40ea8af45"
+    },
+    "editor.diagram.untitled": {
+      "source": "8d5cfd2bad10db00"
     },
     "editor.emojiMenu.empty": {
       "source": "5d1ddf840d3d63f9",
@@ -19613,6 +19643,21 @@
     "features.deep-research-connector.where": {
       "source": "468c23899d0b5824",
       "output": "3367dae0b45a74f0"
+    },
+    "features.diagramme.details.p1": {
+      "source": "a30c7b0fdfa20143"
+    },
+    "features.diagramme.details.p2": {
+      "source": "cc2c62d1b9ba0544"
+    },
+    "features.diagramme.summary": {
+      "source": "1b7a157855d1c6a4"
+    },
+    "features.diagramme.title": {
+      "source": "ee4f5aca1cbf3d15"
+    },
+    "features.diagramme.where": {
+      "source": "bdea3c309b5422b6"
     },
     "features.echtzeit.details.p1": {
       "source": "7e16353483801732",
@@ -50652,6 +50697,12 @@
       "source": "5224ed08e3390aa3",
       "output": "8f93f92ad2af456d"
     },
+    "editor.blocks.diagram.description": {
+      "source": "763087d58a435e5c"
+    },
+    "editor.blocks.diagram.label": {
+      "source": "8d5cfd2bad10db00"
+    },
     "editor.blocks.embed.description": {
       "source": "bc94bbe1d61bcbe8",
       "output": "ccf7da1645cec026"
@@ -50864,6 +50915,9 @@
       "source": "2ed99c26c545d4d1",
       "output": "1ab20b7797d20f74"
     },
+    "editor.codeBlock.diagram": {
+      "source": "97dcfac85ee2e2d6"
+    },
     "editor.codeBlock.label": {
       "source": "6659914f26c1927a",
       "output": "519e4fa1d02f0d81"
@@ -50955,6 +51009,27 @@
     "editor.destructiveConfirm.confirm": {
       "source": "6c2d352161df5809",
       "output": "c9894cf002f90bd0"
+    },
+    "editor.diagram.enlarge": {
+      "source": "00c6175059ca13f8"
+    },
+    "editor.diagram.failed": {
+      "source": "6fa72d0016921f45"
+    },
+    "editor.diagram.failedAtLine": {
+      "source": "e8318e0435311662"
+    },
+    "editor.diagram.hideSource": {
+      "source": "88312a3a77bb444b"
+    },
+    "editor.diagram.showSource": {
+      "source": "d24a6cc0edc467e0"
+    },
+    "editor.diagram.tooLong": {
+      "source": "c50b63f40ea8af45"
+    },
+    "editor.diagram.untitled": {
+      "source": "8d5cfd2bad10db00"
     },
     "editor.emojiMenu.empty": {
       "source": "5d1ddf840d3d63f9",
@@ -56360,6 +56435,21 @@
     "features.deep-research-connector.where": {
       "source": "468c23899d0b5824",
       "output": "73382ab8ce13690e"
+    },
+    "features.diagramme.details.p1": {
+      "source": "a30c7b0fdfa20143"
+    },
+    "features.diagramme.details.p2": {
+      "source": "cc2c62d1b9ba0544"
+    },
+    "features.diagramme.summary": {
+      "source": "1b7a157855d1c6a4"
+    },
+    "features.diagramme.title": {
+      "source": "ee4f5aca1cbf3d15"
+    },
+    "features.diagramme.where": {
+      "source": "bdea3c309b5422b6"
     },
     "features.echtzeit.details.p1": {
       "source": "7e16353483801732",
@@ -87380,6 +87470,12 @@
       "source": "5224ed08e3390aa3",
       "output": "08af408d8b5d12be"
     },
+    "editor.blocks.diagram.description": {
+      "source": "763087d58a435e5c"
+    },
+    "editor.blocks.diagram.label": {
+      "source": "8d5cfd2bad10db00"
+    },
     "editor.blocks.embed.description": {
       "source": "bc94bbe1d61bcbe8",
       "output": "74e291bf62fdbeb4"
@@ -87592,6 +87688,9 @@
       "source": "2ed99c26c545d4d1",
       "output": "58d4532c8310b022"
     },
+    "editor.codeBlock.diagram": {
+      "source": "97dcfac85ee2e2d6"
+    },
     "editor.codeBlock.label": {
       "source": "6659914f26c1927a",
       "output": "a75173e6f2237317"
@@ -87683,6 +87782,27 @@
     "editor.destructiveConfirm.confirm": {
       "source": "6c2d352161df5809",
       "output": "5e5d0216ce0b5b9e"
+    },
+    "editor.diagram.enlarge": {
+      "source": "00c6175059ca13f8"
+    },
+    "editor.diagram.failed": {
+      "source": "6fa72d0016921f45"
+    },
+    "editor.diagram.failedAtLine": {
+      "source": "e8318e0435311662"
+    },
+    "editor.diagram.hideSource": {
+      "source": "88312a3a77bb444b"
+    },
+    "editor.diagram.showSource": {
+      "source": "d24a6cc0edc467e0"
+    },
+    "editor.diagram.tooLong": {
+      "source": "c50b63f40ea8af45"
+    },
+    "editor.diagram.untitled": {
+      "source": "8d5cfd2bad10db00"
     },
     "editor.emojiMenu.empty": {
       "source": "5d1ddf840d3d63f9",
@@ -93082,6 +93202,21 @@
     "features.deep-research-connector.where": {
       "source": "468c23899d0b5824",
       "output": "edf055a0bed9cc06"
+    },
+    "features.diagramme.details.p1": {
+      "source": "a30c7b0fdfa20143"
+    },
+    "features.diagramme.details.p2": {
+      "source": "cc2c62d1b9ba0544"
+    },
+    "features.diagramme.summary": {
+      "source": "1b7a157855d1c6a4"
+    },
+    "features.diagramme.title": {
+      "source": "ee4f5aca1cbf3d15"
+    },
+    "features.diagramme.where": {
+      "source": "bdea3c309b5422b6"
     },
     "features.echtzeit.details.p1": {
       "source": "7e16353483801732",
@@ -124098,6 +124233,12 @@
       "source": "5224ed08e3390aa3",
       "output": "1e016c6cab75cd72"
     },
+    "editor.blocks.diagram.description": {
+      "source": "763087d58a435e5c"
+    },
+    "editor.blocks.diagram.label": {
+      "source": "8d5cfd2bad10db00"
+    },
     "editor.blocks.embed.description": {
       "source": "bc94bbe1d61bcbe8",
       "output": "58fd2db316855ff5"
@@ -124310,6 +124451,9 @@
       "source": "2ed99c26c545d4d1",
       "output": "656234f68cae601d"
     },
+    "editor.codeBlock.diagram": {
+      "source": "97dcfac85ee2e2d6"
+    },
     "editor.codeBlock.label": {
       "source": "6659914f26c1927a",
       "output": "7cc3e04d19c334a4"
@@ -124401,6 +124545,27 @@
     "editor.destructiveConfirm.confirm": {
       "source": "6c2d352161df5809",
       "output": "7efe336bd548c1eb"
+    },
+    "editor.diagram.enlarge": {
+      "source": "00c6175059ca13f8"
+    },
+    "editor.diagram.failed": {
+      "source": "6fa72d0016921f45"
+    },
+    "editor.diagram.failedAtLine": {
+      "source": "e8318e0435311662"
+    },
+    "editor.diagram.hideSource": {
+      "source": "88312a3a77bb444b"
+    },
+    "editor.diagram.showSource": {
+      "source": "d24a6cc0edc467e0"
+    },
+    "editor.diagram.tooLong": {
+      "source": "c50b63f40ea8af45"
+    },
+    "editor.diagram.untitled": {
+      "source": "8d5cfd2bad10db00"
     },
     "editor.emojiMenu.empty": {
       "source": "5d1ddf840d3d63f9",
@@ -129799,6 +129964,21 @@
     "features.deep-research-connector.where": {
       "source": "468c23899d0b5824",
       "output": "d09a9507eb173072"
+    },
+    "features.diagramme.details.p1": {
+      "source": "a30c7b0fdfa20143"
+    },
+    "features.diagramme.details.p2": {
+      "source": "cc2c62d1b9ba0544"
+    },
+    "features.diagramme.summary": {
+      "source": "1b7a157855d1c6a4"
+    },
+    "features.diagramme.title": {
+      "source": "ee4f5aca1cbf3d15"
+    },
+    "features.diagramme.where": {
+      "source": "bdea3c309b5422b6"
     },
     "features.echtzeit.details.p1": {
       "source": "7e16353483801732",
@@ -160814,6 +160994,12 @@
       "source": "5224ed08e3390aa3",
       "output": "8ce03704aaf62390"
     },
+    "editor.blocks.diagram.description": {
+      "source": "763087d58a435e5c"
+    },
+    "editor.blocks.diagram.label": {
+      "source": "8d5cfd2bad10db00"
+    },
     "editor.blocks.embed.description": {
       "source": "bc94bbe1d61bcbe8",
       "output": "4ed82db4ed312965"
@@ -161026,6 +161212,9 @@
       "source": "2ed99c26c545d4d1",
       "output": "f90a8ad5f4608539"
     },
+    "editor.codeBlock.diagram": {
+      "source": "97dcfac85ee2e2d6"
+    },
     "editor.codeBlock.label": {
       "source": "6659914f26c1927a",
       "output": "0beb1772d073cf8e"
@@ -161117,6 +161306,27 @@
     "editor.destructiveConfirm.confirm": {
       "source": "6c2d352161df5809",
       "output": "d6c44c3e95df5008"
+    },
+    "editor.diagram.enlarge": {
+      "source": "00c6175059ca13f8"
+    },
+    "editor.diagram.failed": {
+      "source": "6fa72d0016921f45"
+    },
+    "editor.diagram.failedAtLine": {
+      "source": "e8318e0435311662"
+    },
+    "editor.diagram.hideSource": {
+      "source": "88312a3a77bb444b"
+    },
+    "editor.diagram.showSource": {
+      "source": "d24a6cc0edc467e0"
+    },
+    "editor.diagram.tooLong": {
+      "source": "c50b63f40ea8af45"
+    },
+    "editor.diagram.untitled": {
+      "source": "8d5cfd2bad10db00"
     },
     "editor.emojiMenu.empty": {
       "source": "5d1ddf840d3d63f9",
@@ -166515,6 +166725,21 @@
     "features.deep-research-connector.where": {
       "source": "468c23899d0b5824",
       "output": "5b64f6729d95ec38"
+    },
+    "features.diagramme.details.p1": {
+      "source": "a30c7b0fdfa20143"
+    },
+    "features.diagramme.details.p2": {
+      "source": "cc2c62d1b9ba0544"
+    },
+    "features.diagramme.summary": {
+      "source": "1b7a157855d1c6a4"
+    },
+    "features.diagramme.title": {
+      "source": "ee4f5aca1cbf3d15"
+    },
+    "features.diagramme.where": {
+      "source": "bdea3c309b5422b6"
     },
     "features.echtzeit.details.p1": {
       "source": "7e16353483801732",
@@ -197530,6 +197755,12 @@
       "source": "5224ed08e3390aa3",
       "output": "85acb5e77c5488bc"
     },
+    "editor.blocks.diagram.description": {
+      "source": "763087d58a435e5c"
+    },
+    "editor.blocks.diagram.label": {
+      "source": "8d5cfd2bad10db00"
+    },
     "editor.blocks.embed.description": {
       "source": "bc94bbe1d61bcbe8",
       "output": "29e5e61e3dad49d9"
@@ -197742,6 +197973,9 @@
       "source": "2ed99c26c545d4d1",
       "output": "dcc3654a4a3c88f5"
     },
+    "editor.codeBlock.diagram": {
+      "source": "97dcfac85ee2e2d6"
+    },
     "editor.codeBlock.label": {
       "source": "6659914f26c1927a",
       "output": "6b9faedbffb98ff4"
@@ -197833,6 +198067,27 @@
     "editor.destructiveConfirm.confirm": {
       "source": "6c2d352161df5809",
       "output": "ae2d7e6c046a5b00"
+    },
+    "editor.diagram.enlarge": {
+      "source": "00c6175059ca13f8"
+    },
+    "editor.diagram.failed": {
+      "source": "6fa72d0016921f45"
+    },
+    "editor.diagram.failedAtLine": {
+      "source": "e8318e0435311662"
+    },
+    "editor.diagram.hideSource": {
+      "source": "88312a3a77bb444b"
+    },
+    "editor.diagram.showSource": {
+      "source": "d24a6cc0edc467e0"
+    },
+    "editor.diagram.tooLong": {
+      "source": "c50b63f40ea8af45"
+    },
+    "editor.diagram.untitled": {
+      "source": "8d5cfd2bad10db00"
     },
     "editor.emojiMenu.empty": {
       "source": "5d1ddf840d3d63f9",
@@ -203231,6 +203486,21 @@
     "features.deep-research-connector.where": {
       "source": "468c23899d0b5824",
       "output": "23e879560185dc84"
+    },
+    "features.diagramme.details.p1": {
+      "source": "a30c7b0fdfa20143"
+    },
+    "features.diagramme.details.p2": {
+      "source": "cc2c62d1b9ba0544"
+    },
+    "features.diagramme.summary": {
+      "source": "1b7a157855d1c6a4"
+    },
+    "features.diagramme.title": {
+      "source": "ee4f5aca1cbf3d15"
+    },
+    "features.diagramme.where": {
+      "source": "bdea3c309b5422b6"
     },
     "features.echtzeit.details.p1": {
       "source": "7e16353483801732",
@@ -234233,6 +234503,12 @@
       "source": "5224ed08e3390aa3",
       "output": "952cbe67cb7a1f76"
     },
+    "editor.blocks.diagram.description": {
+      "source": "763087d58a435e5c"
+    },
+    "editor.blocks.diagram.label": {
+      "source": "8d5cfd2bad10db00"
+    },
     "editor.blocks.embed.description": {
       "source": "bc94bbe1d61bcbe8",
       "output": "d4251cc016e7055d"
@@ -234445,6 +234721,9 @@
       "source": "2ed99c26c545d4d1",
       "output": "1ab20b7797d20f74"
     },
+    "editor.codeBlock.diagram": {
+      "source": "97dcfac85ee2e2d6"
+    },
     "editor.codeBlock.label": {
       "source": "6659914f26c1927a",
       "output": "45b49b8b0365496e"
@@ -234536,6 +234815,27 @@
     "editor.destructiveConfirm.confirm": {
       "source": "6c2d352161df5809",
       "output": "8b19518ff49b2e29"
+    },
+    "editor.diagram.enlarge": {
+      "source": "00c6175059ca13f8"
+    },
+    "editor.diagram.failed": {
+      "source": "6fa72d0016921f45"
+    },
+    "editor.diagram.failedAtLine": {
+      "source": "e8318e0435311662"
+    },
+    "editor.diagram.hideSource": {
+      "source": "88312a3a77bb444b"
+    },
+    "editor.diagram.showSource": {
+      "source": "d24a6cc0edc467e0"
+    },
+    "editor.diagram.tooLong": {
+      "source": "c50b63f40ea8af45"
+    },
+    "editor.diagram.untitled": {
+      "source": "8d5cfd2bad10db00"
     },
     "editor.emojiMenu.empty": {
       "source": "5d1ddf840d3d63f9",
@@ -239926,6 +240226,21 @@
     "features.deep-research-connector.where": {
       "source": "468c23899d0b5824",
       "output": "db1908b1294af91b"
+    },
+    "features.diagramme.details.p1": {
+      "source": "a30c7b0fdfa20143"
+    },
+    "features.diagramme.details.p2": {
+      "source": "cc2c62d1b9ba0544"
+    },
+    "features.diagramme.summary": {
+      "source": "1b7a157855d1c6a4"
+    },
+    "features.diagramme.title": {
+      "source": "ee4f5aca1cbf3d15"
+    },
+    "features.diagramme.where": {
+      "source": "bdea3c309b5422b6"
     },
     "features.echtzeit.details.p1": {
       "source": "7e16353483801732",

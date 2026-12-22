@@ -40,6 +40,10 @@
       "label": "Blocco di codice",
       "description": "Codice con evidenziazione della sintassi"
     },
+    "diagram": {
+      "label": "Diagramma",
+      "description": "Flusso, calendario o grafico a torta dal testo (Mermaid)"
+    },
     "horizontal-rule": {
       "label": "Separatore",
       "description": "Linea orizzontale tra le sezioni"
@@ -342,7 +346,17 @@
     "tidied": "Codice formattato",
     "alreadyTidy": "Il codice era già formattato",
     "copy": "Copia codice",
-    "copied": "Codice copiato"
+    "copied": "Codice copiato",
+    "diagram": "Diagramma (Mermaid)"
+  },
+  "diagram": {
+    "untitled": "Diagramma",
+    "enlarge": "Ingrandisci diagramma: {title}",
+    "showSource": "Mostra sorgente",
+    "hideSource": "Nascondi sorgente",
+    "failed": "Questo testo non è ancora un diagramma.",
+    "failedAtLine": "Questo testo non è ancora un diagramma. Il problema è alla riga {line}.",
+    "tooLong": "Il sorgente è troppo lungo per essere disegnato."
   },
   "callout": {
     "menuTitle": "Personalizza avviso",

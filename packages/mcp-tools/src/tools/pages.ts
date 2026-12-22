@@ -433,6 +433,7 @@ export const pageWriteTool: AnyToolDefinition = defineTool({
     'Der Seitentitel steht über der Seite und gehört nicht in den Text: keine erste ' +
     'Überschrift schreiben, die den Titel wiederholt. Eine solche Überschrift wird beim ' +
     'Schreiben entfernt. ' +
+    'Ein Codeblock mit der Sprache mermaid erscheint als Diagramm. ' +
     'Hat jemand die Seite gerade geöffnet, erscheint die Änderung dort sofort. ' +
     WHERE_THE_REVISION_COMES_FROM,
   inputSchema: pageWriteInputSchema,

@@ -44,6 +44,7 @@ import {
   TypeIcon,
   UnderlineIcon,
   VideoIcon,
+  WorkflowIcon,
 } from 'lucide-react';
 import * as React from 'react';
 
@@ -58,6 +59,7 @@ import { type BlockIconName } from '@exocortex/editor';
  */
 const BLOCK_ICONS: Readonly<Record<BlockIconName, React.ComponentType<{ className?: string }>>> = {
   Type: TypeIcon,
+  Workflow: WorkflowIcon,
   Heading1: Heading1Icon,
   Heading2: Heading2Icon,
   Heading3: Heading3Icon,

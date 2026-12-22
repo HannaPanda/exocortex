@@ -27,6 +27,7 @@ import { placeCodeBlock, planCodeBlock } from './code-block-placement';
 import { looksLikeSession, shellScript, terminalSession } from './code-grammars';
 import { codeHighlightPlugin, type HighlightSpan } from './code-highlight';
 import { codeLineNumbersPlugin } from './code-line-numbers';
+import { DIAGRAM_LANGUAGE } from './diagram';
 
 /**
  * Syntax highlighting for code blocks.
@@ -74,7 +75,7 @@ lowlight.registerAlias({ ini: ['dotenv', 'env'] });
  * The picker entries whose label is a word rather than a language's own name,
  * and therefore lives in the message catalogue (`editor.codeBlock.<key>`).
  */
-export type CodeBlockLanguageLabelKey = 'noHighlighting' | 'terminalSession';
+export type CodeBlockLanguageLabelKey = 'diagram' | 'noHighlighting' | 'terminalSession';
 
 /**
  * Languages offered in the picker, in the order they are shown.
@@ -108,6 +109,8 @@ export const CODE_BLOCK_LANGUAGES = [
   { value: 'scss', label: 'SCSS' },
   { value: 'markdown', label: 'Markdown' },
   { value: 'diff', label: 'Diff' },
+  // No grammar: its text is drawn instead of coloured (`diagram.ts`).
+  { value: DIAGRAM_LANGUAGE, labelKey: 'diagram' },
 ] as const satisfies readonly (
   { value: string; label: string } | { value: string; labelKey: CodeBlockLanguageLabelKey }
 )[];

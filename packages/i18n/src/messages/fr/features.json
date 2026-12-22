@@ -333,6 +333,15 @@
     },
     "where": "Dans chaque bloc de code d’une page. À configurer dans Paramètres, Éditeur, ou depuis la palette de commandes."
   },
+  "diagramme": {
+    "title": "Diagrammes à partir de texte",
+    "summary": "Tu écris un flux, un planning, un camembert ou une carte mentale sous forme de court texte, et la page affiche l’image terminée. L’IA peut aussi t’en dessiner un, dans le chat et sur une page.",
+    "details": {
+      "p1": "Le diagramme est un bloc de code avec le langage « Diagramme (Mermaid) ». Tant que le curseur s’y trouve, tu vois le texte et l’image ensemble, et l’image suit ta saisie. Sinon, seule l’image est affichée. « Afficher la source » fait revenir le texte, et un clic sur l’image l’agrandit. Si le texte ne forme pas un diagramme, la page indique la ligne en cause.",
+      "p2": "La même image apparaît dans le chat, sur les pages partagées et à l’impression depuis le navigateur. L’export Markdown contient le texte, que beaucoup d’autres programmes dessinent aussi. Le PDF créé par eXocortex montre pour l’instant le texte au lieu de l’image."
+    },
+    "where": "Dans l’éditeur avec /Diagramme, ou en choisissant le langage « Diagramme (Mermaid) » dans un bloc de code. Dans le chat, demande simplement un diagramme."
+  },
   "code-aufraeumen": {
     "title": "Nettoyer le code",
     "summary": "Le pinceau dans le menu en haut à droite du bloc de code nettoie le code : les espaces et tabulations en fin de ligne disparaissent, tout comme les lignes vides au début et à la fin du bloc. Strg + Z permet de tout annuler en une seule étape.",

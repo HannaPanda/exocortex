@@ -40,6 +40,10 @@
       "label": "Blok kodu",
       "description": "Kod z podświetlaniem składni"
     },
+    "diagram": {
+      "label": "Diagram",
+      "description": "Przebieg, harmonogram lub wykres kołowy z tekstu (Mermaid)"
+    },
     "horizontal-rule": {
       "label": "Linia pozioma",
       "description": "Pozioma linia między sekcjami"
@@ -342,7 +346,17 @@
     "tidied": "Uporządkowano kod",
     "alreadyTidy": "Kod był już uporządkowany",
     "copy": "Kopiuj kod",
-    "copied": "Skopiowano kod"
+    "copied": "Skopiowano kod",
+    "diagram": "Diagram (Mermaid)"
+  },
+  "diagram": {
+    "untitled": "Diagram",
+    "enlarge": "Powiększ diagram: {title}",
+    "showSource": "Pokaż źródło",
+    "hideSource": "Ukryj źródło",
+    "failed": "Ten tekst nie tworzy jeszcze diagramu.",
+    "failedAtLine": "Ten tekst nie tworzy jeszcze diagramu. Problem jest w wierszu {line}.",
+    "tooLong": "Źródło jest zbyt długie, aby je narysować."
   },
   "callout": {
     "menuTitle": "Dostosuj wyróżnienie",

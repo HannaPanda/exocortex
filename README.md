@@ -89,6 +89,8 @@ architecture decision behind it, so the details are one search away.
 - short codes typed in a page, `(/)`, `(x)`, `(i)` and the rest of Jira's,
   become symbols as the bracket closes; Strg + Z right after brings them
   back, never in code, switchable per account (issue #380)
+- diagrams from text: a code block in the language Mermaid is drawn, on a page,
+  in a chat and behind a share link (ADR-149)
 - pale line numbers beside a page's code blocks, off, on hover (default) or
   always per account; drawn by the editor, never copied, exported or stored
   (issue #321)

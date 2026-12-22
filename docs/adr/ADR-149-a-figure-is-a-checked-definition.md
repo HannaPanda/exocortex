@@ -1,6 +1,6 @@
 # ADR-149: a figure is a checked definition, not a program
 
-- Status: proposed, takes effect with the first slice of issue #424
+- Status: accepted for step 1 (Mermaid, live since 2026-12-22); steps 2 to 4 proposed
 - Date: 2026-12-22
 
 ## Context
@@ -13,9 +13,10 @@ page or a chat, work without a further model call and can be changed later
 
 **Static diagrams are Mermaid, in the code block we already have.** A code
 block with the language `mermaid` shows its drawing with the source one click
-away. It needs no new node, so versions, permissions, search, export and every
+away. The drawing is an `<img>` holding the SVG, never markup in the page: a
+browser runs and loads nothing from an image. It needs no new node, so versions, permissions, search, export and every
 page tool hold as they are. The library loads only where such a block is, in
-its strict mode.
+its strict mode. A PDF made by the render job still prints the source.
 
 **Interactive figures are a definition: a tree of elements from a closed
 catalogue, a flat state, and formulas.** `json-render` draws it with our own

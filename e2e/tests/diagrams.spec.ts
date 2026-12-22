@@ -1,0 +1,116 @@
+import { expect, type Page, test } from '@playwright/test';
+
+import { createPage, requireSeedCredentials, workspaceIdFrom } from '../support/fixtures';
+import { storageStatePath } from '../support/global-setup';
+
+test.use({ storageState: storageStatePath('johanna') });
+
+test.beforeAll(() => {
+  requireSeedCredentials();
+});
+
+/**
+ * Diagrams of issue #424: a code block in the language `mermaid` is drawn.
+ * What the drawing holds, and that nothing in it runs, is covered in
+ * `packages/editor/src/diagram.test.ts`; this is the page around it.
+ */
+const SOURCE = 'flowchart LR\n  accTitle: Weg\n  A[Antrag] --> B[Fertig]';
+
+const block = (page: Page) => page.locator('.exocortex-editor pre').first();
+const picture = (page: Page) => page.getByTestId('diagram').locator('img').first();
+const toggle = (page: Page) => page.getByTestId('diagram-source-toggle').first();
+
+async function openEditor(page: Page): Promise<void> {
+  await page.goto('/arbeitsbereich');
+  await page.waitForURL(/\/arbeitsbereich\/[a-z0-9]+/, { timeout: 60_000 });
+  await createPage(page, `Diagramm ${Date.now().toString(36)}`);
+  await page.getByTestId('editor-surface').click();
+}
+
+test('a diagram is drawn while its text is written, and stands alone afterwards', async ({
+  page,
+}) => {
+  await openEditor(page);
+  await page.keyboard.type('Vorher');
+  await page.keyboard.press('Enter');
+  await page.keyboard.type('/mermaid');
+  await expect(page.getByTestId('slash-option-diagram')).toBeVisible();
+  await page.keyboard.press('Enter');
+
+  // The caret stands in it: text and picture together.
+  await expect(picture(page)).toBeVisible({ timeout: 20_000 });
+  await expect(block(page)).toHaveAttribute('data-diagram', 'source');
+  const before = await picture(page).getAttribute('src');
+  await page.keyboard.type(' --> Neuland');
+  await expect(block(page)).toContainText('Neuland');
+  await expect(picture(page)).not.toHaveAttribute('src', before ?? '');
+  await expect(picture(page)).toHaveAttribute('src', /Neuland/);
+
+  // Elsewhere only the picture is left, and the button brings the text back.
+  await page.locator('.exocortex-editor p').first().click();
+  await expect(block(page)).toHaveAttribute('data-diagram', 'picture');
+  await toggle(page).click();
+  await expect(block(page)).toHaveAttribute('data-diagram', 'source');
+  await toggle(page).click();
+  await expect(block(page)).toHaveAttribute('data-diagram', 'picture');
+
+  await page.getByTestId('diagram').getByRole('button').first().click();
+  await expect(page.getByRole('dialog').locator('img')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+});
+
+test('a broken source keeps the last picture and names its line', async ({ page }) => {
+  await openEditor(page);
+  await page.keyboard.type('/mermaid');
+  await expect(page.getByTestId('slash-option-diagram')).toBeVisible();
+  await page.keyboard.press('Enter');
+  await expect(picture(page)).toBeVisible({ timeout: 20_000 });
+  await page.keyboard.type(' -->');
+  await expect(page.getByTestId('diagram-error')).toContainText('Zeile 2');
+  await expect(picture(page)).toBeVisible();
+  // Without a picture of this text the text stays in sight.
+  await expect(block(page)).toHaveAttribute('data-diagram', 'source');
+});
+
+test('a shared page shows the diagram, with its text behind the button', async ({ page }) => {
+  await page.goto('/arbeitsbereich');
+  await page.waitForURL(/\/arbeitsbereich\/[a-z0-9]+/, { timeout: 60_000 });
+  const created = await page.request.post(`/api/workspaces/${workspaceIdFrom(page)}/documents`, {
+    data: { title: `Diagramm geteilt ${Date.now().toString(36)}`, type: 'PAGE' },
+  });
+  expect(created.ok(), await created.text()).toBe(true);
+  const { id: documentId } = (await created.json()) as { id: string };
+  const write = await page.request.post(`/api/documents/${documentId}/content`, {
+    data: { markdown: `\`\`\`mermaid\n${SOURCE}\n\`\`\`\n`, mode: 'replace' },
+  });
+  expect(write.ok(), await write.text()).toBe(true);
+  const granted = await page.request.post(`/api/documents/${documentId}/shares`, {
+    data: { kind: 'PUBLIC_LINK', scope: 'PAGE_ONLY' },
+  });
+  expect(granted.status(), await granted.text()).toBe(201);
+  const { share } = (await granted.json()) as { share: { id: string; token: string } };
+  try {
+    await expect
+      .poll(
+        async () => {
+          await page.goto(`/freigabe/${share.token}`);
+          return picture(page)
+            .waitFor({ timeout: 5_000 })
+            .then(
+              () => true,
+              () => false,
+            );
+        },
+        { timeout: 60_000 },
+      )
+      .toBe(true);
+    await expect(picture(page)).toHaveAttribute('alt', 'Weg');
+    await expect(page.getByTestId('chat-code-block')).toHaveCount(0);
+    await toggle(page).click();
+    await expect(page.getByTestId('chat-code-block')).toContainText('A[Antrag] --> B[Fertig]');
+  } finally {
+    await page.request.delete(`/api/shares/${share.id}`);
+    await page.request.post(`/api/documents/${documentId}/archive`);
+  }
+});
