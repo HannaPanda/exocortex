@@ -100,13 +100,17 @@ handler as an unhandled rejection.
 
 ## Presence and awareness
 
-Awareness carries `{ user: { name, color }, account, device }` and is **never
+Awareness carries `{ user: { name, color, clientId }, account, device }` and is **never
 persisted**. Colours come from `presenceColor(userId)`, a deterministic pick from
 `--presence-1…6`, so a person keeps the same colour everywhere. The header shows
 avatars with initials; the editor renders remote carets via `CollaborationCaret`.
 
 `account` and `device` are fields of their own because the caret extension sets
-`user` again with exactly its two keys (issue #297). `account` is the user id,
+`user` again with exactly the keys it was configured with (issue #297). The name
+tab at a remote caret says the device type too (`caretRenderer`); it finds the
+field through `user.clientId`, and `createCaretLabelSync` rewrites a drawn tab
+when the type arrives or is switched off, because the cursor plugin keeps the
+element. `account` is the user id,
 which is how a second connection of the reader's own account (a phone beside the
 desk) is read as "you on another device" and drawn amber too. `device` is
 `desktop` or `mobile` and nothing finer, worked out in the browser by

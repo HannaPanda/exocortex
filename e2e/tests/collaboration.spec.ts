@@ -136,6 +136,14 @@ test.describe('collaborative editing', () => {
       await expect(other).toHaveAttribute('data-device', 'mobile', { timeout: 30_000 });
       await expect(other).toHaveAttribute('aria-label', /anderen Gerät, Mobil/);
 
+      // The name tab at the phone's caret in the text says it too (issue #450).
+      const nameTab = desk.page.locator('.exocortex-editor .collaboration-carets__label');
+      await phone.page.keyboard.press('Escape');
+      await phone.page.getByTestId('editor-surface').click();
+      await expect(nameTab).toHaveText(/ · Mobil$/, { timeout: 30_000 });
+      await phone.page.goto(`${phone.page.url().split('?')[0] ?? ''}?einstellungen=editor`);
+      await expect(toggle).toBeVisible({ timeout: 30_000 });
+
       // Switched off, the type leaves the page's awareness at once, without a
       // reload; the second device is still recognisably yours.
       await toggle.click();

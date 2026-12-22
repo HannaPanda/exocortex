@@ -37,7 +37,11 @@ import { useBlockPrompt } from '@/components/editor/block-prompt';
 import { CalloutMenu } from '@/components/editor/callout-menu';
 import { CodeBlockToolbar } from '@/components/editor/code-block-toolbar';
 import { CodeLineNumbersSync } from '@/components/editor/code-line-numbers-sync';
-import { renderCaret, renderCaretSelection } from '@/components/editor/collaboration-caret-render';
+import {
+  caretRenderer,
+  createCaretLabelSync,
+  renderCaretSelection,
+} from '@/components/editor/collaboration-caret-render';
 import {
   type Connection,
   useCollaborationConnection,
@@ -242,6 +246,7 @@ function EditorSurface({
 }: EditorSurfaceProps) {
   const t = useTranslations('editor.surface');
   const tNodeViews = useTranslations('editor.nodeViews');
+  const tDevice = useTranslations('shell.presenceAvatars.device');
   // The words of the node views `packages/editor` draws itself.
   const words = useEditorWords();
   // The PDF viewer runs in a React root of its own and needs the language
@@ -398,6 +403,7 @@ function EditorSurface({
   // constant otherwise, which is what that list requires.
   const placeholder = t('placeholder');
   const contentLabel = t('contentLabel');
+  const deviceWords = { desktop: tDevice('desktop'), mobile: tDevice('mobile') };
 
   const editor = useEditor(
     {
@@ -431,10 +437,16 @@ function EditorSurface({
           }),
           CollaborationCaret.configure({
             provider: connection.provider,
-            user: { name: currentUser.name, color: presenceColor(currentUser.id) },
-            render: renderCaret,
+            user: {
+              name: currentUser.name,
+              color: presenceColor(currentUser.id),
+              // Which awareness state the name tab reads the device type from.
+              clientId: connection.ydoc.clientID,
+            },
+            render: caretRenderer(connection.provider.awareness, deviceWords),
             selectionRender: renderCaretSelection,
           }),
+          createCaretLabelSync(connection.provider.awareness, deviceWords),
           // The hint in the empty line being written in, and only there
           // (issue #227). Not Tiptap's `Placeholder`: that one left the hint
           // behind in lines the caret had passed.
