@@ -43,6 +43,7 @@ const TRANSLATED_FORMULA_FUNCTIONS = [
   'floor',
   'ceil',
   'round',
+  'pow',
   'min',
   'max',
   'now',

@@ -52,6 +52,13 @@ describe('parseFormula', () => {
     expect(() => parseFormula('frobnicate(1)')).toThrow(FormulaError);
   });
 
+  it.each(['toString', 'valueOf', 'constructor', 'hasOwnProperty', '__proto__'])(
+    'does not take %s, which every object has, for a function',
+    (name) => {
+      expect(() => parseFormula(`${name}(1)`)).toThrow(FormulaError);
+    },
+  );
+
   it('refuses a bare identifier, and says how a column is written', () => {
     expect(() => parseFormula('Preis')).toThrow(/prop\("Name"\)/);
   });

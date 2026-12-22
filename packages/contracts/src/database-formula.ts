@@ -232,6 +232,7 @@ export const FORMULA_FUNCTIONS: Record<string, FormulaFunctionSpec> = {
     returns: 'number',
     hint: 'round(Zahl; Nachkommastellen)',
   },
+  pow: { params: ['number', 'number'], returns: 'number', hint: 'pow(Basis; Exponent)' },
   min: { params: ['number'], rest: 'number', returns: 'number', hint: 'min(a; b; …)' },
   max: { params: ['number'], rest: 'number', returns: 'number', hint: 'max(a; b; …)' },
   now: { params: [], returns: 'date', hint: 'now(): jetzt' },
@@ -245,6 +246,11 @@ export const FORMULA_FUNCTIONS: Record<string, FormulaFunctionSpec> = {
   month: { params: ['date'], returns: 'number', hint: 'month(Datum)' },
   day: { params: ['date'], returns: 'number', hint: 'day(Datum)' },
 };
+
+/** Asked by own name, or `toString` would be a function of the language too. */
+function formulaFunction(name: string): FormulaFunctionSpec | undefined {
+  return Object.hasOwn(FORMULA_FUNCTIONS, name) ? FORMULA_FUNCTIONS[name] : undefined;
+}
 
 // ---------------------------------------------------------------------------
 // Tokenizer
@@ -480,7 +486,7 @@ class FormulaParser {
     this.expect(')');
 
     if (name.value === 'prop') return toPropertyNode(args, name.at);
-    if (FORMULA_FUNCTIONS[name.value] === undefined) {
+    if (formulaFunction(name.value) === undefined) {
       throw new FormulaError('unknown_function', { name: name.value });
     }
     return { kind: 'call', name: name.value, args };
@@ -557,7 +563,7 @@ function checkArity(name: string, spec: FormulaFunctionSpec, count: number): voi
 }
 
 function checkCall(name: string, args: readonly FormulaValueType[]): FormulaValueType {
-  const spec = FORMULA_FUNCTIONS[name];
+  const spec = formulaFunction(name);
   if (spec === undefined) throw new FormulaError('unknown_function', { name });
   checkArity(name, spec, args.length);
 

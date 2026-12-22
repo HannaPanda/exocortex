@@ -31,6 +31,14 @@ describe('evaluateFormula', () => {
     ['round(1250, -2)', 1300],
     ['round(0.0000001, 2)', 0],
     ['format(0.1 + 0.2)', '0.3'],
+    ['pow(2, 10)', 1024],
+    ['pow(-2, 3)', -8],
+    ['pow(4, 0.5)', 2],
+    ['pow(0, 0)', 1],
+    ['pow(0, -1)', null],
+    ['pow(-8, 0.5)', null],
+    ['pow(10, 200)', null],
+    ['pow(prop("none"), 2)', null],
     ['floor(-1.5) + ceil(1.2) + abs(-3)', 3],
   ])('%s', (source, expected) => {
     expect(value(source)).toBe(expected);

@@ -20,8 +20,8 @@ const GOLD = join(dirname(fileURLToPath(import.meta.url)), '../../evals/tool-rou
  */
 export const DOMAIN_QUESTIONS = ROUTING_QUESTIONS;
 
-/** Never routed: offered from the workspace's approvals or not at all (ADR-086). */
-export const UNROUTED = new Set(['core', 'pages', 'code', 'external']);
+/** Never routed: always there, chosen by its words alone, or approved by a person (ADR-086). */
+export const UNROUTED = new Set(['core', 'pages', 'figures', 'code', 'external']);
 export const OPTIONAL_DOMAINS = Object.keys(DOMAIN_QUESTIONS);
 
 export const PRODUCT = ROUTING_PRODUCT;

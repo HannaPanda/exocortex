@@ -123,6 +123,25 @@ function roundCall([value = null, places = 0]: readonly FormulaValue[]): Formula
   return value === null || places === null ? null : round(Number(value), Number(places));
 }
 
+/**
+ * The bounds the SQL half applies as well (`powerExpression`): outside them the
+ * answer is no value, because PostgreSQL would raise an error instead of one
+ * and take the whole query with it.
+ */
+function power(base: number, exponent: number): number | null {
+  if (Math.abs(base) > 1e100 || Math.abs(exponent) > 10_000) return null;
+  if (exponent === 0) return 1;
+  if (base === 0) return exponent > 0 ? 0 : null;
+  if (Math.abs(base) < 1e-100) return null;
+  if (base < 0 && !Number.isInteger(exponent)) return null;
+  if (Math.abs(exponent * Math.log(Math.abs(base))) > 230) return null;
+  return base ** exponent;
+}
+
+function powerCall([base = null, exponent = null]: readonly FormulaValue[]): FormulaValue {
+  return base === null || exponent === null ? null : power(Number(base), Number(exponent));
+}
+
 function extreme(name: 'min' | 'max', args: readonly FormulaValue[]): FormulaValue {
   const numbers = args.filter((value) => typeof value === 'number');
   if (numbers.length === 0) return null;
@@ -148,6 +167,8 @@ function call(name: string, args: readonly FormulaValue[], scope: FormulaScope):
       return first === null || second === null ? null : String(first).includes(String(second));
     case 'round':
       return roundCall(args);
+    case 'pow':
+      return powerCall(args);
     case 'min':
     case 'max':
       return extreme(name, args);

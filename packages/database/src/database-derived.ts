@@ -599,6 +599,29 @@ function compileBinary(
   return Prisma.sql`(${left} ${Prisma.raw(operator)} ${right})`;
 }
 
+/**
+ * `pow`, which can raise in more ways than a division: an overflow, a root of
+ * a negative number, zero to a negative power. Each of them is an empty cell.
+ * The bounds are those of `power` in `formula-evaluate.ts`. The two operands
+ * are named once in a subquery the planner leaves alone (`OFFSET 0`), because
+ * every operand written out where it is used would double with each nesting.
+ */
+function powerExpression(base: Prisma.Sql, exponent: Prisma.Sql): Prisma.Sql {
+  return Prisma.sql`(
+    SELECT CASE
+      WHEN b IS NULL OR e IS NULL THEN NULL
+      WHEN abs(b) > 1e100 OR abs(e) > 10000 THEN NULL
+      WHEN e = 0 THEN 1
+      WHEN b = 0 THEN CASE WHEN e > 0 THEN 0 END
+      WHEN abs(b) < 1e-100 THEN NULL
+      WHEN b < 0 AND e <> trunc(e) THEN NULL
+      WHEN abs(e::double precision * ln(abs(b)::double precision)) > 230 THEN NULL
+      ELSE power(b::double precision, e::double precision)::numeric
+    END
+    FROM (SELECT (${base})::numeric AS b, (${exponent})::numeric AS e OFFSET 0) AS operands
+  )`;
+}
+
 /* oxlint-disable-next-line complexity -- one arm per entry of the closed FORMULA_FUNCTIONS table */
 function compileCall(name: string, args: FormulaNode[], context: FormulaContext): Prisma.Sql {
   const compiled = args.map((argument) => compileFormulaNode(argument, context));
@@ -637,6 +660,8 @@ function compileCall(name: string, args: FormulaNode[], context: FormulaContext)
       return second === undefined
         ? Prisma.sql`round(${first})`
         : Prisma.sql`round(${first}, (${second})::int)`;
+    case 'pow':
+      return powerExpression(first ?? Prisma.sql`NULL`, second ?? Prisma.sql`NULL`);
     case 'min':
       return Prisma.sql`LEAST(${list})`;
     case 'max':

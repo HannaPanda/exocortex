@@ -137,6 +137,21 @@ describe('checkFigure', () => {
     ).toBe('elements.s.props.max');
   });
 
+  it('answers instead of throwing when a name is one every object has', () => {
+    for (const name of ['toString', 'constructor', 'valueOf', '__proto__', 'hasOwnProperty']) {
+      const text = (props: Record<string, unknown>) => figure({ t: { type: 'Text', props } });
+      expect(problem(text({ text: { $expr: `${name}(1)` } })).path).toBe('elements.t.props.text');
+      expect(problem(text({ text: { $expr: `prop("${name}")` } })).path).toBe(
+        'elements.t.props.text',
+      );
+      expect(problem(text({ text: 'a', [name]: 1 })).path).toContain('elements.t.props');
+      expect(problem(figure({ t: { type: name, props: {} } })).path).toBe('elements.t.type');
+      expect(problem(figure({}, {}, [name])).path).toContain('elements.p.children');
+      const slider = { ...SLIDER, value: { $bindState: `/${name}` } };
+      expect(problem(figure({ s: { type: 'Slider', props: slider } })).path).toContain('value');
+    }
+  });
+
   it('knows its code block language', () => {
     expect(isFigureLanguage('Figure')).toBe(true);
     expect(isFigureLanguage('json')).toBe(false);

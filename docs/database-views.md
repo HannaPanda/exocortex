@@ -842,14 +842,14 @@ needs: its own database plus one hop, which is all `loadDatabaseScope` loads.
 **FORMULA** carries `{ expression }` in the language of
 `packages/contracts/src/database-formula.ts`:
 
-|            |                                                                                                                                      |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| Columns    | `prop("Name")`, by column name or by column id                                                                                       |
-| Types      | number, text, boolean, date                                                                                                          |
-| Operators  | `+ - * / %`, `== != < <= > >=`, `and`, `or`, unary `-`                                                                               |
-| Precedence | `or` < `and` < `== !=` < comparison < `+ -` < `* / %` < unary                                                                        |
-| Functions  | `if not and or empty format concat length upper lower contains abs floor ceil round min max now dateAdd dateDiffDays year month day` |
-| Separators | `;` and `,` both work                                                                                                                |
+|            |                                                                                                                                          |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Columns    | `prop("Name")`, by column name or by column id                                                                                           |
+| Types      | number, text, boolean, date                                                                                                              |
+| Operators  | `+ - * / %`, `== != < <= > >=`, `and`, `or`, unary `-`                                                                                   |
+| Precedence | `or` < `and` < `== !=` < comparison < `+ -` < `* / %` < unary                                                                            |
+| Functions  | `if not and or empty format concat length upper lower contains abs floor ceil round pow min max now dateAdd dateDiffDays year month day` |
+| Separators | `;` and `,` both work                                                                                                                    |
 
 A formula may read another formula and a rollup of the same database; a cycle
 is refused, at a depth of at most `MAX_DERIVED_DEPTH`. Division is compiled

@@ -346,6 +346,7 @@
         "floor": "floor(Zahl)",
         "ceil": "ceil(Zahl)",
         "round": "round(Zahl; Nachkommastellen)",
+        "pow": "pow(Basis; Exponent)",
         "min": "min(a; b; …)",
         "max": "max(a; b; …)",
         "now": "now(): jetzt",

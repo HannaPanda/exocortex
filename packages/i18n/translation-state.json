@@ -9283,6 +9283,9 @@
       "source": "e2a9cb41eea1f600",
       "output": "e2a9cb41eea1f600"
     },
+    "database.config.formula.functions.pow": {
+      "source": "72e6a6f2f60f7dc2"
+    },
     "database.config.formula.functions.round": {
       "source": "fbfdbd669ed7155d",
       "output": "e48c1983870618d6"
@@ -46099,6 +46102,9 @@
       "source": "e2a9cb41eea1f600",
       "output": "e2a9cb41eea1f600"
     },
+    "database.config.formula.functions.pow": {
+      "source": "72e6a6f2f60f7dc2"
+    },
     "database.config.formula.functions.round": {
       "source": "fbfdbd669ed7155d",
       "output": "80aeba937399773e"
@@ -82910,6 +82916,9 @@
       "source": "e2a9cb41eea1f600",
       "output": "e2a9cb41eea1f600"
     },
+    "database.config.formula.functions.pow": {
+      "source": "72e6a6f2f60f7dc2"
+    },
     "database.config.formula.functions.round": {
       "source": "fbfdbd669ed7155d",
       "output": "b47085e37e168ef4"
@@ -119697,6 +119706,9 @@
       "source": "e2a9cb41eea1f600",
       "output": "e2a9cb41eea1f600"
     },
+    "database.config.formula.functions.pow": {
+      "source": "72e6a6f2f60f7dc2"
+    },
     "database.config.formula.functions.round": {
       "source": "fbfdbd669ed7155d",
       "output": "58b92bcc58b9fdb7"
@@ -156481,6 +156493,9 @@
     "database.config.formula.functions.or": {
       "source": "e2a9cb41eea1f600",
       "output": "e2a9cb41eea1f600"
+    },
+    "database.config.formula.functions.pow": {
+      "source": "72e6a6f2f60f7dc2"
     },
     "database.config.formula.functions.round": {
       "source": "fbfdbd669ed7155d",
@@ -193267,6 +193282,9 @@
       "source": "e2a9cb41eea1f600",
       "output": "e2a9cb41eea1f600"
     },
+    "database.config.formula.functions.pow": {
+      "source": "72e6a6f2f60f7dc2"
+    },
     "database.config.formula.functions.round": {
       "source": "fbfdbd669ed7155d",
       "output": "4155740d3206e2ef"
@@ -230038,6 +230056,9 @@
     "database.config.formula.functions.or": {
       "source": "e2a9cb41eea1f600",
       "output": "e2a9cb41eea1f600"
+    },
+    "database.config.formula.functions.pow": {
+      "source": "72e6a6f2f60f7dc2"
     },
     "database.config.formula.functions.round": {
       "source": "fbfdbd669ed7155d",

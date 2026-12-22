@@ -346,6 +346,7 @@
         "floor": "floor(getal)",
         "ceil": "ceil(getal)",
         "round": "round(getal; decimalen)",
+        "pow": "pow(grondtal; exponent)",
         "min": "min(a; b; …)",
         "max": "max(a; b; …)",
         "now": "now(): nu",

@@ -346,6 +346,7 @@
         "floor": "floor(número)",
         "ceil": "ceil(número)",
         "round": "round(número; casas decimais)",
+        "pow": "pow(base; expoente)",
         "min": "min(a; b; …)",
         "max": "max(a; b; …)",
         "now": "now(): agora",

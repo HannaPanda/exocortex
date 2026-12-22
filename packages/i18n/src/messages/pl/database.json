@@ -346,6 +346,7 @@
         "floor": "floor(liczba)",
         "ceil": "ceil(liczba)",
         "round": "round(liczba; miejsca po przecinku)",
+        "pow": "pow(podstawa; wykładnik)",
         "min": "min(a; b; …)",
         "max": "max(a; b; …)",
         "now": "now(): teraz",

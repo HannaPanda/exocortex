@@ -31,9 +31,9 @@ export const figureCheckTool: AnyToolDefinition = defineTool({
     'tone ist "active" oder "idle". Später gezeichnet liegt oben.\n' +
     'Berechnet wird in den Eigenschaften von Text und den Formen mit {"$expr":"Formel"}: ' +
     'prop("name") liest state; + - * / %, == != < <= > >=, and, or; if(bedingung, dann, sonst), ' +
-    'not, round(x, stellen), floor, ceil, abs, min, max, concat, format, length, contains. ' +
+    'not, round(x, stellen), pow(basis, exponent), floor, ceil, abs, min, max, concat, format, length, contains. ' +
     'Beide Zweige von if haben denselben Typ. Ein Schalter wird mit if(prop("an"), 0.5, 0) zur ' +
-    'Zahl. Potenzen gibt es nicht, nur wiederholtes Malnehmen.',
+    'Zahl.',
   inputSchema: z.object({
     definition: z
       .string()
@@ -53,7 +53,9 @@ export const figureCheckTool: AnyToolDefinition = defineTool({
     });
     if (response.problem === null) {
       return {
-        text: 'Die Figur stimmt. Schreib jetzt genau diese Definition in einen Codeblock ```figure.',
+        text:
+          'Die Figur stimmt. Schreib jetzt genau diese Definition in einen Codeblock ```figure ' +
+          'in deine Antwort, dort wird sie gezeichnet. Eine Seite nur, wenn danach gefragt wurde.',
         data: { ok: true },
       };
     }
