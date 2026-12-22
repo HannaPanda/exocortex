@@ -1,4 +1,5 @@
 import { createHash, randomBytes, scryptSync } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 
 import { type NestFastifyApplication } from '@nestjs/platform-fastify';
 import { Test } from '@nestjs/testing';
@@ -371,12 +372,42 @@ describe('Home Assistant and the memory over OAuth', () => {
     expect(await find()).toBeUndefined();
   });
 
-  it('refuses an address that is not https', async () => {
-    const made = await call('POST', '/api/me/connections/memory-client', {
-      cookie: owner.cookie,
-      json: { redirectUrl: 'http://example.org/callback' },
+  it.each(['http://example.org/callback', 'foo', 'https://example.org/callback#part'])(
+    'refuses %s as an address to come back to',
+    async (redirectUrl) => {
+      const made = await call('POST', '/api/me/connections/memory-client', {
+        cookie: owner.cookie,
+        json: { redirectUrl },
+      });
+      expect(made.status).toBe(400);
+    },
+  );
+
+  it('links a client from before to the memory too, once', async () => {
+    const clientId = `old-${randomBytes(6).toString('hex')}`;
+    await prisma.oauthClient.create({
+      data: {
+        clientId,
+        redirectUris: ['https://example.org/callback'],
+        resources: { create: { resourceId: `${APP_URL}/api/mcp` } },
+      },
     });
-    expect(made.status).toBe(400);
+    const statements = readFileSync(
+      `${process.cwd()}/../../packages/database/prisma/migrations/20270124010000_link_clients_to_the_memory_resource/migration.sql`,
+      'utf8',
+    )
+      .replaceAll(/^--.*$/gm, '')
+      .split(';')
+      .filter((statement) => statement.trim() !== '');
+    for (const statement of [...statements, ...statements]) {
+      await prisma.$executeRawUnsafe(statement);
+    }
+    const links = await prisma.oauthClientResource.findMany({ where: { clientId } });
+    expect(links.map((link) => link.resourceId).toSorted()).toEqual([
+      `${APP_URL}/api/mcp`,
+      MEMORY_URL,
+    ]);
+    await prisma.oauthClient.delete({ where: { clientId } });
   });
 
   it('leaves a client that registers itself as it was', async () => {

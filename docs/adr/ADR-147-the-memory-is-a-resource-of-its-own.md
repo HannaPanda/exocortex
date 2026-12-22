@@ -48,8 +48,10 @@ MCP integration. Read in its source at 2026.11.3 and 2026.12.3:
 
 ## Consequences
 
-- A client that registers itself is linked to both resources from now on. One
-  registered before that and pointed at the memory address anew has to be added
-  again; a running connection is not affected.
+- A client that registers itself is linked to both resources. One registered
+  before that was linked by migration
+  `20270124010000_link_clients_to_the_memory_resource`; without the link, a client
+  that reads the memory endpoint's own metadata after its token expired would have
+  been refused until somebody added it again.
 - Creating the credentials is not an MCP tool, like the rest of
   `/api/me/connections`: a client must not manage its own authorization.

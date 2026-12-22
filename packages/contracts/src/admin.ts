@@ -529,8 +529,9 @@ export const createMemoryClientRequestSchema = z.object({
     .max(2048)
     // The authorization server refuses both in an address it sends a code to.
     .refine((value) => {
-      const url = new URL(value);
-      return url.username === '' && url.password === '' && !value.includes('#');
+      // Runs on a value `z.url` refused as well, so a parse failure is an answer.
+      const url = URL.parse(value);
+      return url !== null && url.username === '' && url.password === '' && !value.includes('#');
     }, 'The address must carry neither credentials nor a fragment')
     .default(HOME_ASSISTANT_REDIRECT_URL),
 });

@@ -942,13 +942,26 @@ those, plus whatever strangers registered in the last week and anything a
 burst left beyond one run's share, which the next runs take.
 
 Access tokens here are stored nowhere at all, unlike `ApiToken`: since
-better-auth 1.7 they are signed `at+jwt` tokens (RFC 9068) bound to the
-resource `https://exocortex.app/api/mcp`, verified against the public keys in
-`jwks`. That removes a table of plaintext secrets and takes revocation-by-
+better-auth 1.7 they are signed `at+jwt` tokens (RFC 9068) bound to one of two
+resources, `https://exocortex.app/api/mcp` or `https://exocortex.app/api/mcp/memory`
+(ADR-147), and verified against the public keys in `jwks`. That removes a table of plaintext secrets and takes revocation-by-
 deletion with it, so the compensations carry more weight than before: they live
-one hour, they unlock exactly one endpoint and only that one, and setting
+one hour, they unlock only the endpoints of their resource and no REST route
+(a memory token opens the memory endpoint alone; a token of the whole surface opens
+every MCP endpoint, the memory one included), and setting
 `disabled` on the client — or `disabledAt` on the account — kills every token
 it holds at once, because both are checked on each use.
+
+**A client a person made** (issue #222) is the one long-lived secret in this
+flow. `POST /api/me/connections/memory-client` creates a client id and a secret for a
+program that cannot register itself. It counts as an administrative call, so a
+token without `admin` cannot make one. The secret is answered once and stored as a
+SHA-256 hash; it is 32 random bytes. The client is linked to the memory resource
+alone, so no token for the whole surface can be issued to it, and
+`verifyMcpAccessToken` accepts its tokens only for the account that made it: a
+sign-in link sent to somebody else opens nothing. PKCE and the consent page apply as
+everywhere. Its reach is the person's: `recall` and `fetch` read every page they can
+read, and `remember` writes to the memory only.
 
 `GET /api/auth/token` is refused. The `jwt` plugin that signs the OAuth tokens
 brings it along, and it would hand a signed-in browser a JWT from the same key
