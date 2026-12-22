@@ -4,13 +4,13 @@ import { Loader2Icon, PaperclipIcon, SendIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
 
-import { AUDIO_FILE_INPUT_ACCEPT, CHAT_COMMANDS } from '@exocortex/contracts';
+import { AUDIO_FILE_INPUT_ACCEPT } from '@exocortex/contracts';
 import { Button, Textarea, Tooltip, TooltipContent, TooltipTrigger } from '@exocortex/ui';
 
 import { useSpellcheckAttributes } from '@/lib/api/preferences-queries';
 
-import { CommandHint } from './command-hint';
 import { CHAT_FILE_INPUT_ACCEPT } from './use-chat-attachments';
+import { GhostText, useComposerCommands } from './use-composer-commands';
 import { useComposerEmoji } from './use-composer-emoji';
 import { type ComposerVoice, useComposerVoice, VoiceControl, VoiceStatusLine } from './voice-input';
 import { isAudioFile, withTranscript } from './voice-recorder';
@@ -48,12 +48,13 @@ export interface ChatComposerProps {
    */
   files?: ComposerFiles;
   /**
-   * The workspace a voice message is transcribed in (issue #211, ADR-136).
-   * Present, the composer offers the microphone and takes audio files where
+   * The workspace of the chat: whose rule pages are commands here (issue
+   * #458), and where a voice message is transcribed (issue #211, ADR-136).
+   * With a workspace, the composer offers the microphone and takes audio files where
    * voice messages work for the reader; the text lands in the field, to be
-   * read and corrected before it is sent. Absent, there is no voice input.
+   * read and corrected before it is sent.
    */
-  voiceWorkspaceId?: string;
+  workspaceId: string | null;
   /**
    * Told the composer's way of taking files, for a drop target around it: a
    * file dropped on the panel then goes where a picked or pasted one goes,
@@ -95,9 +96,6 @@ const VARIANTS = {
   },
 } as const;
 
-/** Matches a still-being-typed command word: a leading slash, no whitespace yet. */
-const COMMAND_PREFIX_PATTERN = /^\/([a-z]*)$/i;
-
 /** How a message was sent: the Enter key, or the send button and what pressed it. */
 export type SendGesture = 'enter' | 'button' | 'button-touch';
 
@@ -122,7 +120,7 @@ export function ChatComposer({
   variant = 'panel',
   files,
   focusRequest = 0,
-  voiceWorkspaceId,
+  workspaceId,
   registerDrop,
 }: ChatComposerProps) {
   const t = useTranslations('ai.composer');
@@ -130,8 +128,6 @@ export function ChatComposer({
   const spellcheck = useSpellcheckAttributes();
   const [value, setValue] = React.useState('');
   const [sending, setSending] = React.useState(false);
-  const [hintIndex, setHintIndex] = React.useState(0);
-  const [hintDismissed, setHintDismissed] = React.useState(false);
   const textareaRef = React.useRef<HTMLTextAreaElement | null>(null);
   // Where the caret is, for the `:` menu (issue #269); `null` over a selection.
   const [caret, setCaret] = React.useState<number | null>(null);
@@ -144,7 +140,7 @@ export function ChatComposer({
   }, [focusRequest]);
 
   const voice = useComposerVoice({
-    workspaceId: voiceWorkspaceId ?? null,
+    workspaceId,
     onText: (text) => {
       setValue((current) => withTranscript(current, text));
       requestAnimationFrame(() => textareaRef.current?.focus());
@@ -161,24 +157,6 @@ export function ChatComposer({
     return () => registerDrop(null);
   }, [registerDrop, takeDropped]);
 
-  const prefixMatch = COMMAND_PREFIX_PATTERN.exec(value);
-  const commandQuery = prefixMatch?.[1]?.toLowerCase() ?? null;
-
-  // Reset the selection whenever the typed command word changes. Adjusted
-  // during render (React's documented reset-on-change pattern) instead of in
-  // an effect, so there is no extra committed render with a stale index.
-  const [lastCommandQuery, setLastCommandQuery] = React.useState(commandQuery);
-  if (lastCommandQuery !== commandQuery) {
-    setLastCommandQuery(commandQuery);
-    setHintIndex(0);
-    setHintDismissed(false);
-  }
-
-  const matches =
-    commandQuery === null || hintDismissed
-      ? []
-      : CHAT_COMMANDS.filter((command) => command.name.startsWith(commandQuery));
-
   const emoji = useComposerEmoji({
     value,
     caret,
@@ -191,11 +169,16 @@ export function ChatComposer({
     },
   });
 
-  const applyCommand = (name: string): void => {
-    setValue(`/${name} `);
-    setHintDismissed(true);
-    textareaRef.current?.focus();
-  };
+  const commands = useComposerCommands({
+    value,
+    workspaceId,
+    onChange: (next) => {
+      setValue(next);
+      setCaret(next.length);
+      textareaRef.current?.focus();
+      requestAnimationFrame(() => textareaRef.current?.setSelectionRange(next.length, next.length));
+    },
+  });
 
   const content = value.trim();
   const canSend = !waiting && !sending && hasSomethingToSend(content, files);
@@ -224,67 +207,42 @@ export function ChatComposer({
         {variant === 'start' ? t('startLabel') : t('label')}
       </label>
 
-      {matches.length > 0 ? (
-        <CommandHint commands={matches} activeIndex={hintIndex} onSelect={applyCommand} />
-      ) : null}
+      {commands.element}
       {emoji.element}
 
       <div className="flex items-end gap-2">
-        <Textarea
-          id={look.inputId}
-          rows={look.rows}
-          value={value}
-          placeholder={variant === 'start' ? t('startPlaceholder') : t('placeholder')}
-          data-testid={look.inputTestId}
-          // The browser's spell check, as the reader set it (issue #294).
-          {...spellcheck}
-          {...emoji.fieldProps}
-          onChange={(event) => {
-            setValue(event.target.value);
-            setCaret(caretOf(event.target));
-          }}
-          onSelect={(event) => setCaret(caretOf(event.currentTarget))}
-          onPaste={(event) => pasteFiles(event, takeFiles)}
-          ref={textareaRef}
-          onKeyDown={(event) => {
-            if (emoji.onKeyDown(event)) return;
-            if (matches.length > 0) {
-              if (event.key === 'ArrowDown') {
+        <div className="relative min-w-0 flex-1">
+          <Textarea
+            id={look.inputId}
+            rows={look.rows}
+            value={value}
+            placeholder={variant === 'start' ? t('startPlaceholder') : t('placeholder')}
+            data-testid={look.inputTestId}
+            // The browser's spell check, as the reader set it (issue #294).
+            {...spellcheck}
+            {...commands.fieldProps}
+            {...emoji.fieldProps}
+            onChange={(event) => {
+              setValue(event.target.value);
+              setCaret(caretOf(event.target));
+            }}
+            onSelect={(event) => setCaret(caretOf(event.currentTarget))}
+            onPaste={(event) => pasteFiles(event, takeFiles)}
+            ref={textareaRef}
+            onKeyDown={(event) => {
+              if (emoji.onKeyDown(event)) return;
+              if (commands.onKeyDown(event)) return;
+              if (event.key === 'Enter' && !event.shiftKey) {
+                // While a message cannot go out, Enter keeps what was typed and
+                // waits, rather than adding a line to it.
                 event.preventDefault();
-                setHintIndex((current) => (current + 1) % matches.length);
-                return;
+                void submit('enter');
               }
-              if (event.key === 'ArrowUp') {
-                event.preventDefault();
-                setHintIndex((current) => (current - 1 + matches.length) % matches.length);
-                return;
-              }
-              if (event.key === 'Tab' || (event.key === 'Enter' && !event.shiftKey)) {
-                event.preventDefault();
-                const chosen = matches[hintIndex] ?? matches[0];
-                if (chosen !== undefined) applyCommand(chosen.name);
-                return;
-              }
-              if (event.key === 'Escape') {
-                event.preventDefault();
-                // Not the sheet around the chat as well, on a phone (#301):
-                // see `use-composer-emoji.tsx` for why it takes both stops.
-                event.stopPropagation();
-                event.nativeEvent.stopImmediatePropagation();
-                setHintDismissed(true);
-                return;
-              }
-            }
-
-            if (event.key === 'Enter' && !event.shiftKey) {
-              // While a message cannot go out, Enter keeps what was typed and
-              // waits, rather than adding a line to it.
-              event.preventDefault();
-              void submit('enter');
-            }
-          }}
-          className={look.textarea}
-        />
+            }}
+            className={look.textarea}
+          />
+          <GhostText typed={value} rest={commands.ghost} />
+        </div>
         <ComposerTools
           voice={voice}
           files={takeFiles}

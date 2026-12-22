@@ -19,7 +19,7 @@ function workspace(id: string, name: string, slug: string): unknown {
 }
 
 function rule(documentId: string, title: string, mode: string, trigger: string | null): unknown {
-  return { documentId, title, mode, trigger, priority: 0 };
+  return { documentId, title, mode, trigger, priority: 0, command: null };
 }
 
 function markdown(documentId: string, text: string): unknown {

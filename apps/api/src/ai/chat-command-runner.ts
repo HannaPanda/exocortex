@@ -5,6 +5,7 @@ import {
   CHAT_COMMANDS,
   type ChatCommandName,
   type ChatCommandResult,
+  ruleCommands,
 } from '@exocortex/contracts';
 import {
   type AiReasoningLevel as AiReasoningLevelPrisma,
@@ -287,6 +288,27 @@ const pageContext: ChatCommandHandler = async (context) => {
   return answer(context, 'context', [where, what, how, sources].join(' '));
 };
 
+/** The workspace's rule pages with the command each on demand one answers to (issue #458). */
+async function rulesOf({ prisma, conversation }: ChatCommandContext) {
+  const rules = await prisma.document.findMany({
+    where: {
+      workspaceId: conversation.workspaceId,
+      archivedAt: null,
+      aiRuleMode: { not: 'OFF' },
+    },
+    orderBy: [{ aiRulePriority: 'asc' }, { title: 'asc' }, { id: 'asc' }],
+    select: { id: true, title: true, aiRuleMode: true, aiRuleTrigger: true },
+  });
+  const commands = new Map(
+    ruleCommands(
+      rules
+        .filter((rule) => rule.aiRuleMode === 'ON_DEMAND')
+        .map((rule) => ({ documentId: rule.id, title: rule.title })),
+    ).map((command) => [command.documentId, command.name]),
+  );
+  return rules.map((rule) => ({ ...rule, command: commands.get(rule.id) ?? null }));
+}
+
 /**
  * Lists the workspace's active AI rule pages.
  *
@@ -296,15 +318,7 @@ const pageContext: ChatCommandHandler = async (context) => {
  * asterisk stays a title.
  */
 const listRules: ChatCommandHandler = async (context) => {
-  const rules = await context.prisma.document.findMany({
-    where: {
-      workspaceId: context.conversation.workspaceId,
-      archivedAt: null,
-      aiRuleMode: { not: 'OFF' },
-    },
-    orderBy: [{ aiRulePriority: 'asc' }, { title: 'asc' }],
-    select: { title: true, aiRuleMode: true, aiRuleTrigger: true },
-  });
+  const rules = await rulesOf(context);
   const message =
     rules.length === 0
       ? context.t('rules.none')
@@ -316,7 +330,8 @@ const listRules: ChatCommandHandler = async (context) => {
                 : context.t('rules.onRequest');
             const trigger =
               rule.aiRuleTrigger !== null ? `: ${escapeInlineText(rule.aiRuleTrigger)}` : '';
-            return `- **${escapeInlineText(rule.title)}** (${kind})${trigger}`;
+            const command = rule.command === null ? '' : ` \`/${rule.command}\``;
+            return `- **${escapeInlineText(rule.title)}**${command} (${kind})${trigger}`;
           })
           .join('\n');
   return answer(context, 'rules', message);
@@ -359,23 +374,46 @@ const listTools: ChatCommandHandler = async (context) => {
   return answer(context, 'tools', message);
 };
 
-const help: ChatCommandHandler = (context) =>
-  Promise.resolve(
-    answer(
-      context,
-      'help',
-      CHAT_COMMANDS.map((entry) => {
-        // `/new`'s argument is a placeholder the reader fills in; the others
-        // are syntax the parser reads, the same in every language.
-        const argument =
-          entry.argument === null
-            ? ''
-            : ` <${entry.name === 'new' ? context.t('help.titleArgument') : entry.argument}>`;
-        const description = escapeInlineText(context.t(`help.descriptions.${entry.name}`));
-        return `- \`/${entry.name}${argument}\`: ${description}`;
-      }).join('\n'),
-    ),
+/** The arguments a reader fills in, in their language; the others are syntax the parser reads. */
+const PLACEHOLDER_ARGUMENTS: Partial<
+  Record<ChatCommandName, 'help.titleArgument' | 'help.commandArgument'>
+> = { new: 'help.titleArgument', help: 'help.commandArgument' };
+
+/**
+ * Every command, the built-in ones first and the rule pages after them; with a
+ * name (`/help think`) only that one.
+ */
+const help: ChatCommandHandler = async (context) => {
+  const { t, command } = context;
+  const builtIn = CHAT_COMMANDS.map((entry) => {
+    const placeholder = PLACEHOLDER_ARGUMENTS[entry.name];
+    const words = placeholder === undefined ? entry.argument : t(placeholder);
+    const argument = words === null ? '' : ` <${words}>`;
+    const description = escapeInlineText(t(`help.descriptions.${entry.name}`));
+    return { name: entry.name, line: `- \`/${entry.name}${argument}\`: ${description}` };
+  });
+  const rules = (await rulesOf(context)).flatMap((rule) =>
+    rule.command === null
+      ? []
+      : [
+          {
+            name: rule.command,
+            line: `- \`/${rule.command} <${t('help.requestArgument')}>\`: ${escapeInlineText(
+              t('help.rulePage', { title: rule.title, trigger: rule.aiRuleTrigger ?? '' }),
+            )}`,
+          },
+        ],
   );
+  const all = [...builtIn, ...rules];
+  const asked = command.argument?.replace(/^\//, '').toLowerCase() ?? null;
+  if (asked === null) return answer(context, 'help', all.map((entry) => entry.line).join('\n'));
+  const found = all.find((entry) => entry.name === asked);
+  return answer(
+    context,
+    'help',
+    found?.line ?? escapeInlineText(t('help.unknown', { name: asked })),
+  );
+};
 
 /**
  * Every slash command, by name.

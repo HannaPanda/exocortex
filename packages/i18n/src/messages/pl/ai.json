@@ -74,13 +74,15 @@
     "insertNoText": "Ta strona nie zawiera tekstu, w który można by wstawić odpowiedź.",
     "inserted": "Wstawiono",
     "insertCreated": "Utworzono jako nową stronę <link>{title}</link>.",
-    "insertFailed": "Nie udało się wstawić odpowiedzi."
+    "insertFailed": "Nie udało się wstawić odpowiedzi.",
+    "calledRule": "Reguła „{title}”"
   },
   "composer": {
     "label": "Wiadomość do AI",
     "placeholder": "Zadaj pytanie lub wpisz /help, aby wyświetlić polecenia…",
     "send": "Wyślij pytanie",
     "commandsLabel": "Polecenia",
+    "argumentsLabel": "Możliwości dla /{command}",
     "startLabel": "Rozpocznij nowy czat od pytania",
     "startPlaceholder": "Zapytaj AI o cokolwiek…",
     "attach": "Załącz plik",
@@ -127,7 +129,10 @@
     "rules": "Pokaż aktywne strony reguł",
     "tools": "Pokaż dostępne narzędzia",
     "help": "Pokaż tę listę",
-    "titleArgument": "tytuł?"
+    "titleArgument": "tytuł?",
+    "commandArgument": "polecenie?",
+    "requestArgument": "zadanie?",
+    "rulePage": "Strona reguł „{title}”. {trigger}"
   },
   "run": {
     "toolLine": {

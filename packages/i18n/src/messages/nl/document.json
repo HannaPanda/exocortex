@@ -242,6 +242,7 @@
     "triggerLabel": "Wanneer geldt deze regel?",
     "triggerPlaceholder": "bijv. Bij het schrijven van commitberichten",
     "triggerMissing": "Voor “Op verzoek” is een beschrijving vereist.",
+    "commandHint": "In de chat roep je haar ook rechtstreeks aan: /{command} en daarachter je verzoek.",
     "priorityLabel": "Volgorde (lager = eerder)",
     "type": "Type",
     "created": "Aangemaakt",

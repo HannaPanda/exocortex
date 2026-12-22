@@ -242,6 +242,7 @@
     "triggerLabel": "When does this rule apply?",
     "triggerPlaceholder": "e.g. When writing commit messages",
     "triggerMissing": "A description is required for “On request”.",
+    "commandHint": "You can also call it directly in the chat: /{command} followed by your request.",
     "priorityLabel": "Order (lower = earlier)",
     "type": "Type",
     "created": "Created",

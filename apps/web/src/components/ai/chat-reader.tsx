@@ -10,6 +10,7 @@ import { ConversationCheckpoints } from '@/components/attention/conversation-che
 import { useAiConversation } from '@/lib/api/ai-queries';
 import { useRelativeTime } from '@/lib/relative-time';
 
+import { ChatWorkspaceContext } from './called-rule';
 import { Transcript } from './transcript';
 import { useConversationTitle } from './use-conversation-title';
 
@@ -99,13 +100,15 @@ export function ChatReader({
           <EmptyState title={t('emptyTitle')} description={t('emptyDescription')} />
         ) : (
           <>
-            <Transcript
-              messages={messages}
-              runWrites={runWrites}
-              checklists={runChecklists}
-              pictures={runPictures}
-              conversationId={conversation.id}
-            />
+            <ChatWorkspaceContext value={conversation.workspaceId}>
+              <Transcript
+                messages={messages}
+                runWrites={runWrites}
+                checklists={runChecklists}
+                pictures={runPictures}
+                conversationId={conversation.id}
+              />
+            </ChatWorkspaceContext>
             <ConversationCheckpoints conversationId={conversation.id} />
           </>
         )}

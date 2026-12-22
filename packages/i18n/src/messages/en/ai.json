@@ -74,13 +74,15 @@
     "insertNoText": "This page does not have any text where the response would fit.",
     "inserted": "Inserted",
     "insertCreated": "Created as new page <link>{title}</link>.",
-    "insertFailed": "The response could not be inserted."
+    "insertFailed": "The response could not be inserted.",
+    "calledRule": "Rule “{title}”"
   },
   "composer": {
     "label": "Message to AI",
     "placeholder": "Ask a question or /help for commands …",
     "send": "Send question",
     "commandsLabel": "Commands",
+    "argumentsLabel": "Options for /{command}",
     "startLabel": "Start a new chat with a question",
     "startPlaceholder": "Ask the AI something …",
     "attach": "Attach file",
@@ -127,7 +129,10 @@
     "rules": "Show active rule pages",
     "tools": "Show available tools",
     "help": "Show this list",
-    "titleArgument": "title?"
+    "titleArgument": "title?",
+    "commandArgument": "command?",
+    "requestArgument": "request?",
+    "rulePage": "Rule page “{title}”. {trigger}"
   },
   "run": {
     "toolLine": {

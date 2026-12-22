@@ -43,6 +43,7 @@ export const AI_RUN_CONTEXT_SECTIONS = [
   'trust_rules',
   'always_rules',
   'on_demand_rules',
+  'invoked_rules',
   'open_page',
   'pinned_sources',
   'linked_pages',

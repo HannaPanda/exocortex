@@ -9,6 +9,7 @@ import {
   type DocumentIconColor,
   type DocumentLayout,
   type OverviewMode,
+  ruleCommandName,
 } from '@exocortex/contracts';
 import {
   Button,
@@ -30,7 +31,7 @@ import {
   Switch,
 } from '@exocortex/ui';
 
-import { useSetAiRule } from '@/lib/api/ai-queries';
+import { useAiRules, useSetAiRule } from '@/lib/api/ai-queries';
 import { useUpdateDocument } from '@/lib/api/document-queries';
 import { useFormatter } from '@/lib/formatter';
 
@@ -56,6 +57,31 @@ export interface PagePropertiesDialogProps {
   detail: DocumentDetail;
   open: boolean;
   onOpenChange: (open: boolean) => void;
+}
+
+/**
+ * What the page answers to in a chat (issue #458). A saved rule says its own
+ * command, which may carry a number; a draft is named from its title.
+ */
+function RuleCommandLine({
+  mode,
+  title,
+  detail,
+}: {
+  mode: AiRuleMode;
+  title: string;
+  detail: DocumentDetail;
+}) {
+  const t = useTranslations('document.propertiesDialog');
+  const rules = useAiRules(mode === 'on_demand' ? detail.workspaceId : null);
+  const saved = rules.data?.find((rule) => rule.documentId === detail.id)?.command;
+  const command = title === detail.title && saved != null ? saved : ruleCommandName(title);
+  if (mode !== 'on_demand' || command === '') return null;
+  return (
+    <p className="text-xs text-muted-foreground" data-testid="ai-rule-command">
+      {t('commandHint', { command })}
+    </p>
+  );
 }
 
 /**
@@ -300,6 +326,7 @@ export function PagePropertiesDialog({
                   onChange={(event) => setTrigger(event.target.value)}
                   placeholder={t('triggerPlaceholder')}
                 />
+                <RuleCommandLine mode={mode} title={trimmedTitle} detail={detail} />
                 {triggerInvalid ? (
                   <p id="ai-rule-trigger-error" className="text-xs text-destructive-text">
                     {t('triggerMissing')}

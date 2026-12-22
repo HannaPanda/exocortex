@@ -74,13 +74,15 @@
     "insertNoText": "Diese Seite hat keinen Text, in den die Antwort passt.",
     "inserted": "Eingefügt",
     "insertCreated": "Als neue Seite <link>{title}</link> angelegt.",
-    "insertFailed": "Die Antwort ließ sich nicht einfügen."
+    "insertFailed": "Die Antwort ließ sich nicht einfügen.",
+    "calledRule": "Regel „{title}“"
   },
   "composer": {
     "label": "Nachricht an die KI",
     "placeholder": "Frage stellen oder /help für Befehle …",
     "send": "Frage senden",
     "commandsLabel": "Befehle",
+    "argumentsLabel": "Möglichkeiten für /{command}",
     "startLabel": "Neuen Chat mit einer Frage beginnen",
     "startPlaceholder": "Frag die KI etwas …",
     "attach": "Datei anhängen",
@@ -127,7 +129,10 @@
     "rules": "Aktive Regelseiten anzeigen",
     "tools": "Verfügbare Werkzeuge anzeigen",
     "help": "Diese Liste anzeigen",
-    "titleArgument": "titel?"
+    "titleArgument": "titel?",
+    "commandArgument": "befehl?",
+    "requestArgument": "auftrag?",
+    "rulePage": "Regelseite „{title}“. {trigger}"
   },
   "run": {
     "toolLine": {

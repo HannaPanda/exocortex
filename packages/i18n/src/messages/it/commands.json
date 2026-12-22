@@ -53,6 +53,10 @@
   },
   "help": {
     "titleArgument": "titolo?",
+    "commandArgument": "comando?",
+    "requestArgument": "richiesta?",
+    "rulePage": "Pagina di regole «{title}». {trigger}",
+    "unknown": "Il comando «{name}» non esiste. /help li mostra tutti.",
     "descriptions": {
       "clear": "Svuota il contesto, la cronologia rimane leggibile",
       "new": "Avvia una nuova conversazione",

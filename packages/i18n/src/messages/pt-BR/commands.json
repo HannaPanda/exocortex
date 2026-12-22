@@ -53,6 +53,10 @@
   },
   "help": {
     "titleArgument": "título?",
+    "commandArgument": "comando?",
+    "requestArgument": "pedido?",
+    "rulePage": "Página de regras “{title}”. {trigger}",
+    "unknown": "O comando “{name}” não existe. /help mostra todos.",
     "descriptions": {
       "clear": "Limpar contexto, o histórico continua visível",
       "new": "Iniciar nova conversa",

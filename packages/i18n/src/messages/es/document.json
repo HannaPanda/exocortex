@@ -242,6 +242,7 @@
     "triggerLabel": "¿Cuándo se aplica esta regla?",
     "triggerPlaceholder": "P. ej., al escribir mensajes de commit",
     "triggerMissing": "Para «Bajo demanda» se necesita una descripción.",
+    "commandHint": "En el chat también puedes llamarla directamente: /{command} seguido de tu petición.",
     "priorityLabel": "Orden (menor = antes)",
     "type": "Tipo",
     "created": "Creado",

@@ -242,6 +242,7 @@
     "triggerLabel": "Wann gilt diese Regel?",
     "triggerPlaceholder": "z. B. Beim Schreiben von Commit-Nachrichten",
     "triggerMissing": "Für \"Auf Anfrage\" wird eine Beschreibung benötigt.",
+    "commandHint": "Im Chat rufst du sie auch direkt auf: /{command} und dahinter dein Auftrag.",
     "priorityLabel": "Reihenfolge (kleiner = früher)",
     "type": "Typ",
     "created": "Erstellt",

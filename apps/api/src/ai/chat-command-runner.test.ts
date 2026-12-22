@@ -13,7 +13,7 @@ import { parseChatCommand } from './chat-commands';
 /** A context for the listing commands, which only read rules and settings. */
 function contextFor(
   content: string,
-  rules: { title: string; aiRuleMode: string; aiRuleTrigger: string | null }[] = [],
+  rules: { id?: string; title: string; aiRuleMode: string; aiRuleTrigger: string | null }[] = [],
 ): ChatCommandContext {
   const command = parseChatCommand(content);
   if (command === null) throw new Error(`not a command: ${content}`);
@@ -67,5 +67,28 @@ describe('the listing commands answer as a Markdown list (issue #300)', () => {
       contextFor('/rules', [{ title: 'Stil *fett*', aiRuleMode: 'ALWAYS', aiRuleTrigger: null }]),
     );
     expect(message).toMatch(/^- \*\*Stil \\\*fett\\\*\*\* \(/u);
+  });
+
+  it('names the command of an on demand rule in /rules and in /help (issue #458)', async () => {
+    const rules = [
+      { id: 'r1', title: 'Rezept', aiRuleMode: 'ON_DEMAND', aiRuleTrigger: 'Beim Kochen' },
+      { id: 'r2', title: 'Stil', aiRuleMode: 'ALWAYS', aiRuleTrigger: null },
+    ];
+    const listed = await runChatCommand(contextFor('/rules', rules));
+    expect(listed.message.split('\n')).toEqual([
+      '- **Rezept** `/rezept` (auf Anfrage): Beim Kochen',
+      '- **Stil** (immer aktiv)',
+    ]);
+    const all = await runChatCommand(contextFor('/help', rules));
+    expect(all.message.split('\n').at(-1)).toBe(
+      '- `/rezept <auftrag?>`: Regelseite „Rezept“. Beim Kochen',
+    );
+  });
+
+  it('explains one command by name, with or without its slash (issue #459)', async () => {
+    const one = await runChatCommand(contextFor('/help /new'));
+    expect(one.message).toBe('- `/new <titel?>`: Neue Unterhaltung starten');
+    const none = await runChatCommand(contextFor('/help nichts'));
+    expect(none.message).toContain('gibt es nicht');
   });
 });

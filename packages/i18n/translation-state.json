@@ -4669,6 +4669,9 @@
       "source": "2fdcd83e95ee1c49",
       "output": "49f1ba48e761404a"
     },
+    "ai.commands.commandArgument": {
+      "source": "3b0201230fd4817c"
+    },
     "ai.commands.compact": {
       "source": "29e53c35cf7ce861",
       "output": "27aa86f65cac3535"
@@ -4689,6 +4692,12 @@
       "source": "c2d988a14657fc84",
       "output": "beae8c136bd3f9eb"
     },
+    "ai.commands.requestArgument": {
+      "source": "34448cbdf7ca7bbb"
+    },
+    "ai.commands.rulePage": {
+      "source": "77d3a91f51d7716b"
+    },
     "ai.commands.rules": {
       "source": "ac5984efdc1d37e0",
       "output": "f71db1a6cf397fe9"
@@ -4708,6 +4717,9 @@
     "ai.commands.vision": {
       "source": "0fb684c2b0a9ed15",
       "output": "4c955d9c880b3eb4"
+    },
+    "ai.composer.argumentsLabel": {
+      "source": "4e4546bf87845f57"
     },
     "ai.composer.attach": {
       "source": "5a1d16ebaffe1253",
@@ -5104,6 +5116,9 @@
     "ai.message.attachmentUnscreened": {
       "source": "dc59fab6e6aa94ea",
       "output": "219ad151a1eae72d"
+    },
+    "ai.message.calledRule": {
+      "source": "546f9293f0cfcece"
     },
     "ai.message.copiedMarkdown": {
       "source": "408b1a50e736227a",
@@ -8401,6 +8416,9 @@
       "source": "b6cdf93125700c82",
       "output": "f59ab8d1331b7b16"
     },
+    "commands.help.commandArgument": {
+      "source": "3b0201230fd4817c"
+    },
     "commands.help.descriptions.clear": {
       "source": "2fdcd83e95ee1c49",
       "output": "49f1ba48e761404a"
@@ -8441,9 +8459,18 @@
       "source": "0fb684c2b0a9ed15",
       "output": "f752107b9cd8b31f"
     },
+    "commands.help.requestArgument": {
+      "source": "34448cbdf7ca7bbb"
+    },
+    "commands.help.rulePage": {
+      "source": "77d3a91f51d7716b"
+    },
     "commands.help.titleArgument": {
       "source": "f0383249c8acde4b",
       "output": "3d90c4dfd8dd045b"
+    },
+    "commands.help.unknown": {
+      "source": "3dcca6659e91fd5b"
     },
     "commands.model.switched": {
       "source": "b6c698998b2ea891",
@@ -13179,6 +13206,9 @@
     "document.propertiesDialog.chooseSymbol": {
       "source": "0839139195d0c953",
       "output": "1ae4fec7b2daac35"
+    },
+    "document.propertiesDialog.commandHint": {
+      "source": "bf3900c2d8e97214"
     },
     "document.propertiesDialog.created": {
       "source": "1155fc66f4db5477",
@@ -20861,8 +20891,7 @@
       "output": "94546e8551ea175d"
     },
     "features.ki-regeln.details.p1": {
-      "source": "d3078062ee121d2a",
-      "output": "9309efa11e0d6851"
+      "source": "a2462ba98360eeb4"
     },
     "features.ki-regeln.details.p2": {
       "source": "1ba58c0e46b04912",
@@ -25967,6 +25996,9 @@
     "runInspector.context.sections.images": {
       "source": "c6e1c193a827367e",
       "output": "e9b81c54bccc5c37"
+    },
+    "runInspector.context.sections.invoked_rules": {
+      "source": "c745f45c284e662a"
     },
     "runInspector.context.sections.linked_pages": {
       "source": "0d7a5a935aac1c99",
@@ -41519,6 +41551,9 @@
       "source": "2fdcd83e95ee1c49",
       "output": "f47553dd61617150"
     },
+    "ai.commands.commandArgument": {
+      "source": "3b0201230fd4817c"
+    },
     "ai.commands.compact": {
       "source": "29e53c35cf7ce861",
       "output": "5b8903d926d9e2b9"
@@ -41539,6 +41574,12 @@
       "source": "c2d988a14657fc84",
       "output": "cb0e7a08961a5157"
     },
+    "ai.commands.requestArgument": {
+      "source": "34448cbdf7ca7bbb"
+    },
+    "ai.commands.rulePage": {
+      "source": "77d3a91f51d7716b"
+    },
     "ai.commands.rules": {
       "source": "ac5984efdc1d37e0",
       "output": "37534dd07fb1e398"
@@ -41558,6 +41599,9 @@
     "ai.commands.vision": {
       "source": "0fb684c2b0a9ed15",
       "output": "1a103e3a0eea961c"
+    },
+    "ai.composer.argumentsLabel": {
+      "source": "4e4546bf87845f57"
     },
     "ai.composer.attach": {
       "source": "5a1d16ebaffe1253",
@@ -41954,6 +41998,9 @@
     "ai.message.attachmentUnscreened": {
       "source": "dc59fab6e6aa94ea",
       "output": "54ff8ec6de551c83"
+    },
+    "ai.message.calledRule": {
+      "source": "546f9293f0cfcece"
     },
     "ai.message.copiedMarkdown": {
       "source": "408b1a50e736227a",
@@ -45251,6 +45298,9 @@
       "source": "b6cdf93125700c82",
       "output": "30d1a8cd45b235e9"
     },
+    "commands.help.commandArgument": {
+      "source": "3b0201230fd4817c"
+    },
     "commands.help.descriptions.clear": {
       "source": "2fdcd83e95ee1c49",
       "output": "6251f7ba973d8732"
@@ -45291,9 +45341,18 @@
       "source": "0fb684c2b0a9ed15",
       "output": "4e5e0fdb2298b7a6"
     },
+    "commands.help.requestArgument": {
+      "source": "34448cbdf7ca7bbb"
+    },
+    "commands.help.rulePage": {
+      "source": "77d3a91f51d7716b"
+    },
     "commands.help.titleArgument": {
       "source": "f0383249c8acde4b",
       "output": "e81129c05f3e1112"
+    },
+    "commands.help.unknown": {
+      "source": "3dcca6659e91fd5b"
     },
     "commands.model.switched": {
       "source": "b6c698998b2ea891",
@@ -50029,6 +50088,9 @@
     "document.propertiesDialog.chooseSymbol": {
       "source": "0839139195d0c953",
       "output": "ed452d0ed6fa4e17"
+    },
+    "document.propertiesDialog.commandHint": {
+      "source": "bf3900c2d8e97214"
     },
     "document.propertiesDialog.created": {
       "source": "1155fc66f4db5477",
@@ -57711,8 +57773,7 @@
       "output": "3dd256f196a96946"
     },
     "features.ki-regeln.details.p1": {
-      "source": "d3078062ee121d2a",
-      "output": "5bf6c670988d253b"
+      "source": "a2462ba98360eeb4"
     },
     "features.ki-regeln.details.p2": {
       "source": "1ba58c0e46b04912",
@@ -62813,6 +62874,9 @@
     "runInspector.context.sections.images": {
       "source": "c6e1c193a827367e",
       "output": "ea3000739cd6b2bb"
+    },
+    "runInspector.context.sections.invoked_rules": {
+      "source": "c745f45c284e662a"
     },
     "runInspector.context.sections.linked_pages": {
       "source": "0d7a5a935aac1c99",
@@ -78364,6 +78428,9 @@
       "source": "2fdcd83e95ee1c49",
       "output": "c8a14e1f71bdf798"
     },
+    "ai.commands.commandArgument": {
+      "source": "3b0201230fd4817c"
+    },
     "ai.commands.compact": {
       "source": "29e53c35cf7ce861",
       "output": "ffd892e0cce4e4a9"
@@ -78384,6 +78451,12 @@
       "source": "c2d988a14657fc84",
       "output": "7cc361703d4d9ab5"
     },
+    "ai.commands.requestArgument": {
+      "source": "34448cbdf7ca7bbb"
+    },
+    "ai.commands.rulePage": {
+      "source": "77d3a91f51d7716b"
+    },
     "ai.commands.rules": {
       "source": "ac5984efdc1d37e0",
       "output": "7d0241e7b4c6a12f"
@@ -78403,6 +78476,9 @@
     "ai.commands.vision": {
       "source": "0fb684c2b0a9ed15",
       "output": "f26ff4df70d088f8"
+    },
+    "ai.composer.argumentsLabel": {
+      "source": "4e4546bf87845f57"
     },
     "ai.composer.attach": {
       "source": "5a1d16ebaffe1253",
@@ -78799,6 +78875,9 @@
     "ai.message.attachmentUnscreened": {
       "source": "dc59fab6e6aa94ea",
       "output": "a122f25c2833bfeb"
+    },
+    "ai.message.calledRule": {
+      "source": "546f9293f0cfcece"
     },
     "ai.message.copiedMarkdown": {
       "source": "408b1a50e736227a",
@@ -82096,6 +82175,9 @@
       "source": "b6cdf93125700c82",
       "output": "2c847c1c25d59e21"
     },
+    "commands.help.commandArgument": {
+      "source": "3b0201230fd4817c"
+    },
     "commands.help.descriptions.clear": {
       "source": "2fdcd83e95ee1c49",
       "output": "a6cec4c0a416d8fa"
@@ -82136,9 +82218,18 @@
       "source": "0fb684c2b0a9ed15",
       "output": "2970450f6bdae0ea"
     },
+    "commands.help.requestArgument": {
+      "source": "34448cbdf7ca7bbb"
+    },
+    "commands.help.rulePage": {
+      "source": "77d3a91f51d7716b"
+    },
     "commands.help.titleArgument": {
       "source": "f0383249c8acde4b",
       "output": "29d031370c6eab44"
+    },
+    "commands.help.unknown": {
+      "source": "3dcca6659e91fd5b"
     },
     "commands.model.switched": {
       "source": "b6c698998b2ea891",
@@ -86861,6 +86952,9 @@
     "document.propertiesDialog.chooseSymbol": {
       "source": "0839139195d0c953",
       "output": "921e3b4346ab1550"
+    },
+    "document.propertiesDialog.commandHint": {
+      "source": "bf3900c2d8e97214"
     },
     "document.propertiesDialog.created": {
       "source": "1155fc66f4db5477",
@@ -94536,8 +94630,7 @@
       "output": "6b5c898336f7f3e4"
     },
     "features.ki-regeln.details.p1": {
-      "source": "d3078062ee121d2a",
-      "output": "6957fc707bb4f2ec"
+      "source": "a2462ba98360eeb4"
     },
     "features.ki-regeln.details.p2": {
       "source": "1ba58c0e46b04912",
@@ -99638,6 +99731,9 @@
     "runInspector.context.sections.images": {
       "source": "c6e1c193a827367e",
       "output": "56bba7ea34bbeb31"
+    },
+    "runInspector.context.sections.invoked_rules": {
+      "source": "c745f45c284e662a"
     },
     "runInspector.context.sections.linked_pages": {
       "source": "0d7a5a935aac1c99",
@@ -115185,6 +115281,9 @@
       "source": "2fdcd83e95ee1c49",
       "output": "1377cb739a064dfe"
     },
+    "ai.commands.commandArgument": {
+      "source": "3b0201230fd4817c"
+    },
     "ai.commands.compact": {
       "source": "29e53c35cf7ce861",
       "output": "74c05604452d8458"
@@ -115205,6 +115304,12 @@
       "source": "c2d988a14657fc84",
       "output": "fe96cc4021b74a20"
     },
+    "ai.commands.requestArgument": {
+      "source": "34448cbdf7ca7bbb"
+    },
+    "ai.commands.rulePage": {
+      "source": "77d3a91f51d7716b"
+    },
     "ai.commands.rules": {
       "source": "ac5984efdc1d37e0",
       "output": "4a2e1452bc4f04ea"
@@ -115224,6 +115329,9 @@
     "ai.commands.vision": {
       "source": "0fb684c2b0a9ed15",
       "output": "230cc45b0300adcf"
+    },
+    "ai.composer.argumentsLabel": {
+      "source": "4e4546bf87845f57"
     },
     "ai.composer.attach": {
       "source": "5a1d16ebaffe1253",
@@ -115620,6 +115728,9 @@
     "ai.message.attachmentUnscreened": {
       "source": "dc59fab6e6aa94ea",
       "output": "fe2e780195efe927"
+    },
+    "ai.message.calledRule": {
+      "source": "546f9293f0cfcece"
     },
     "ai.message.copiedMarkdown": {
       "source": "408b1a50e736227a",
@@ -118917,6 +119028,9 @@
       "source": "b6cdf93125700c82",
       "output": "bc0274205537c131"
     },
+    "commands.help.commandArgument": {
+      "source": "3b0201230fd4817c"
+    },
     "commands.help.descriptions.clear": {
       "source": "2fdcd83e95ee1c49",
       "output": "1377cb739a064dfe"
@@ -118957,9 +119071,18 @@
       "source": "0fb684c2b0a9ed15",
       "output": "ddcf313c3c34023d"
     },
+    "commands.help.requestArgument": {
+      "source": "34448cbdf7ca7bbb"
+    },
+    "commands.help.rulePage": {
+      "source": "77d3a91f51d7716b"
+    },
     "commands.help.titleArgument": {
       "source": "f0383249c8acde4b",
       "output": "787b96c3c82c9756"
+    },
+    "commands.help.unknown": {
+      "source": "3dcca6659e91fd5b"
     },
     "commands.model.switched": {
       "source": "b6c698998b2ea891",
@@ -123682,6 +123805,9 @@
     "document.propertiesDialog.chooseSymbol": {
       "source": "0839139195d0c953",
       "output": "cdb5b77decb814a6"
+    },
+    "document.propertiesDialog.commandHint": {
+      "source": "bf3900c2d8e97214"
     },
     "document.propertiesDialog.created": {
       "source": "1155fc66f4db5477",
@@ -131356,8 +131482,7 @@
       "output": "35a6f7b6e38c13fc"
     },
     "features.ki-regeln.details.p1": {
-      "source": "d3078062ee121d2a",
-      "output": "042c34570e324575"
+      "source": "a2462ba98360eeb4"
     },
     "features.ki-regeln.details.p2": {
       "source": "1ba58c0e46b04912",
@@ -136457,6 +136582,9 @@
     "runInspector.context.sections.images": {
       "source": "c6e1c193a827367e",
       "output": "5a9162e13a50519a"
+    },
+    "runInspector.context.sections.invoked_rules": {
+      "source": "c745f45c284e662a"
     },
     "runInspector.context.sections.linked_pages": {
       "source": "0d7a5a935aac1c99",
@@ -152004,6 +152132,9 @@
       "source": "2fdcd83e95ee1c49",
       "output": "1b41f2911af95a9a"
     },
+    "ai.commands.commandArgument": {
+      "source": "3b0201230fd4817c"
+    },
     "ai.commands.compact": {
       "source": "29e53c35cf7ce861",
       "output": "0d59431f976a7274"
@@ -152024,6 +152155,12 @@
       "source": "c2d988a14657fc84",
       "output": "5b569460212ba1e3"
     },
+    "ai.commands.requestArgument": {
+      "source": "34448cbdf7ca7bbb"
+    },
+    "ai.commands.rulePage": {
+      "source": "77d3a91f51d7716b"
+    },
     "ai.commands.rules": {
       "source": "ac5984efdc1d37e0",
       "output": "fe1a10be3ee61016"
@@ -152043,6 +152180,9 @@
     "ai.commands.vision": {
       "source": "0fb684c2b0a9ed15",
       "output": "7079ea21c56e956c"
+    },
+    "ai.composer.argumentsLabel": {
+      "source": "4e4546bf87845f57"
     },
     "ai.composer.attach": {
       "source": "5a1d16ebaffe1253",
@@ -152439,6 +152579,9 @@
     "ai.message.attachmentUnscreened": {
       "source": "dc59fab6e6aa94ea",
       "output": "fe0235fefb393379"
+    },
+    "ai.message.calledRule": {
+      "source": "546f9293f0cfcece"
     },
     "ai.message.copiedMarkdown": {
       "source": "408b1a50e736227a",
@@ -155736,6 +155879,9 @@
       "source": "b6cdf93125700c82",
       "output": "c8cede0af6281136"
     },
+    "commands.help.commandArgument": {
+      "source": "3b0201230fd4817c"
+    },
     "commands.help.descriptions.clear": {
       "source": "2fdcd83e95ee1c49",
       "output": "1b41f2911af95a9a"
@@ -155776,9 +155922,18 @@
       "source": "0fb684c2b0a9ed15",
       "output": "7079ea21c56e956c"
     },
+    "commands.help.requestArgument": {
+      "source": "34448cbdf7ca7bbb"
+    },
+    "commands.help.rulePage": {
+      "source": "77d3a91f51d7716b"
+    },
     "commands.help.titleArgument": {
       "source": "f0383249c8acde4b",
       "output": "f0383249c8acde4b"
+    },
+    "commands.help.unknown": {
+      "source": "3dcca6659e91fd5b"
     },
     "commands.model.switched": {
       "source": "b6c698998b2ea891",
@@ -160501,6 +160656,9 @@
     "document.propertiesDialog.chooseSymbol": {
       "source": "0839139195d0c953",
       "output": "b4eeaa0ad620a5c5"
+    },
+    "document.propertiesDialog.commandHint": {
+      "source": "bf3900c2d8e97214"
     },
     "document.propertiesDialog.created": {
       "source": "1155fc66f4db5477",
@@ -168175,8 +168333,7 @@
       "output": "3b86c5f6739c0be0"
     },
     "features.ki-regeln.details.p1": {
-      "source": "d3078062ee121d2a",
-      "output": "0a89ccdae6443126"
+      "source": "a2462ba98360eeb4"
     },
     "features.ki-regeln.details.p2": {
       "source": "1ba58c0e46b04912",
@@ -173276,6 +173433,9 @@
     "runInspector.context.sections.images": {
       "source": "c6e1c193a827367e",
       "output": "22d71364095ca0b5"
+    },
+    "runInspector.context.sections.invoked_rules": {
+      "source": "c745f45c284e662a"
     },
     "runInspector.context.sections.linked_pages": {
       "source": "0d7a5a935aac1c99",
@@ -188823,6 +188983,9 @@
       "source": "2fdcd83e95ee1c49",
       "output": "19982b02bc4ad178"
     },
+    "ai.commands.commandArgument": {
+      "source": "3b0201230fd4817c"
+    },
     "ai.commands.compact": {
       "source": "29e53c35cf7ce861",
       "output": "8c6edf56d4d3b489"
@@ -188843,6 +189006,12 @@
       "source": "c2d988a14657fc84",
       "output": "c08229deb5d33703"
     },
+    "ai.commands.requestArgument": {
+      "source": "34448cbdf7ca7bbb"
+    },
+    "ai.commands.rulePage": {
+      "source": "77d3a91f51d7716b"
+    },
     "ai.commands.rules": {
       "source": "ac5984efdc1d37e0",
       "output": "11a5e78c187e67f2"
@@ -188862,6 +189031,9 @@
     "ai.commands.vision": {
       "source": "0fb684c2b0a9ed15",
       "output": "e6209c9da76bd59c"
+    },
+    "ai.composer.argumentsLabel": {
+      "source": "4e4546bf87845f57"
     },
     "ai.composer.attach": {
       "source": "5a1d16ebaffe1253",
@@ -189258,6 +189430,9 @@
     "ai.message.attachmentUnscreened": {
       "source": "dc59fab6e6aa94ea",
       "output": "8b0ec0864afb799a"
+    },
+    "ai.message.calledRule": {
+      "source": "546f9293f0cfcece"
     },
     "ai.message.copiedMarkdown": {
       "source": "408b1a50e736227a",
@@ -192555,6 +192730,9 @@
       "source": "b6cdf93125700c82",
       "output": "5604e5096a53eba8"
     },
+    "commands.help.commandArgument": {
+      "source": "3b0201230fd4817c"
+    },
     "commands.help.descriptions.clear": {
       "source": "2fdcd83e95ee1c49",
       "output": "19982b02bc4ad178"
@@ -192595,9 +192773,18 @@
       "source": "0fb684c2b0a9ed15",
       "output": "e8e3f36f33e270dd"
     },
+    "commands.help.requestArgument": {
+      "source": "34448cbdf7ca7bbb"
+    },
+    "commands.help.rulePage": {
+      "source": "77d3a91f51d7716b"
+    },
     "commands.help.titleArgument": {
       "source": "f0383249c8acde4b",
       "output": "ffb84651494a7b65"
+    },
+    "commands.help.unknown": {
+      "source": "3dcca6659e91fd5b"
     },
     "commands.model.switched": {
       "source": "b6c698998b2ea891",
@@ -197320,6 +197507,9 @@
     "document.propertiesDialog.chooseSymbol": {
       "source": "0839139195d0c953",
       "output": "0db78fc8d250301f"
+    },
+    "document.propertiesDialog.commandHint": {
+      "source": "bf3900c2d8e97214"
     },
     "document.propertiesDialog.created": {
       "source": "1155fc66f4db5477",
@@ -204994,8 +205184,7 @@
       "output": "4b1acadd6da0b43f"
     },
     "features.ki-regeln.details.p1": {
-      "source": "d3078062ee121d2a",
-      "output": "ed4216a53f70664b"
+      "source": "a2462ba98360eeb4"
     },
     "features.ki-regeln.details.p2": {
       "source": "1ba58c0e46b04912",
@@ -210095,6 +210284,9 @@
     "runInspector.context.sections.images": {
       "source": "c6e1c193a827367e",
       "output": "b66dcd7a69fb573d"
+    },
+    "runInspector.context.sections.invoked_rules": {
+      "source": "c745f45c284e662a"
     },
     "runInspector.context.sections.linked_pages": {
       "source": "0d7a5a935aac1c99",
@@ -225642,6 +225834,9 @@
       "source": "2fdcd83e95ee1c49",
       "output": "79a5aff62683222d"
     },
+    "ai.commands.commandArgument": {
+      "source": "3b0201230fd4817c"
+    },
     "ai.commands.compact": {
       "source": "29e53c35cf7ce861",
       "output": "8402b088436da33c"
@@ -225662,6 +225857,12 @@
       "source": "c2d988a14657fc84",
       "output": "2da239c6d529cb35"
     },
+    "ai.commands.requestArgument": {
+      "source": "34448cbdf7ca7bbb"
+    },
+    "ai.commands.rulePage": {
+      "source": "77d3a91f51d7716b"
+    },
     "ai.commands.rules": {
       "source": "ac5984efdc1d37e0",
       "output": "9281b96a93bc0742"
@@ -225681,6 +225882,9 @@
     "ai.commands.vision": {
       "source": "0fb684c2b0a9ed15",
       "output": "5f3cc359bb05eaaf"
+    },
+    "ai.composer.argumentsLabel": {
+      "source": "4e4546bf87845f57"
     },
     "ai.composer.attach": {
       "source": "5a1d16ebaffe1253",
@@ -226077,6 +226281,9 @@
     "ai.message.attachmentUnscreened": {
       "source": "dc59fab6e6aa94ea",
       "output": "63599323799b13d6"
+    },
+    "ai.message.calledRule": {
+      "source": "546f9293f0cfcece"
     },
     "ai.message.copiedMarkdown": {
       "source": "408b1a50e736227a",
@@ -229361,6 +229568,9 @@
       "source": "b6cdf93125700c82",
       "output": "9469c6553b7543ea"
     },
+    "commands.help.commandArgument": {
+      "source": "3b0201230fd4817c"
+    },
     "commands.help.descriptions.clear": {
       "source": "2fdcd83e95ee1c49",
       "output": "1e9e70a544a22df8"
@@ -229401,9 +229611,18 @@
       "source": "0fb684c2b0a9ed15",
       "output": "80cff4ad476c1a42"
     },
+    "commands.help.requestArgument": {
+      "source": "34448cbdf7ca7bbb"
+    },
+    "commands.help.rulePage": {
+      "source": "77d3a91f51d7716b"
+    },
     "commands.help.titleArgument": {
       "source": "f0383249c8acde4b",
       "output": "e81129c05f3e1112"
+    },
+    "commands.help.unknown": {
+      "source": "3dcca6659e91fd5b"
     },
     "commands.model.switched": {
       "source": "b6c698998b2ea891",
@@ -234126,6 +234345,9 @@
     "document.propertiesDialog.chooseSymbol": {
       "source": "0839139195d0c953",
       "output": "792e71a253d2a445"
+    },
+    "document.propertiesDialog.commandHint": {
+      "source": "bf3900c2d8e97214"
     },
     "document.propertiesDialog.created": {
       "source": "1155fc66f4db5477",
@@ -241792,8 +242014,7 @@
       "output": "60152872ab85f587"
     },
     "features.ki-regeln.details.p1": {
-      "source": "d3078062ee121d2a",
-      "output": "6e1976f3462cccbf"
+      "source": "a2462ba98360eeb4"
     },
     "features.ki-regeln.details.p2": {
       "source": "1ba58c0e46b04912",
@@ -246885,6 +247106,9 @@
     "runInspector.context.sections.images": {
       "source": "c6e1c193a827367e",
       "output": "f777ee5a63ea2969"
+    },
+    "runInspector.context.sections.invoked_rules": {
+      "source": "c745f45c284e662a"
     },
     "runInspector.context.sections.linked_pages": {
       "source": "0d7a5a935aac1c99",

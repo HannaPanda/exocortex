@@ -542,7 +542,7 @@ export const CHAT_COMMANDS = [
     argument: 'none|minimal|low|medium|high|xhigh|max',
     description: 'Denkstufe wählen',
   },
-  { name: 'vision', argument: 'slug|off', description: 'Vision-Begleitmodell überschreiben' },
+  { name: 'vision', argument: 'auto|off|slug', description: 'Vision-Begleitmodell überschreiben' },
   { name: 'compact', argument: null, description: 'Bisherigen Verlauf jetzt zusammenfassen' },
   {
     name: 'context',
@@ -551,7 +551,7 @@ export const CHAT_COMMANDS = [
   },
   { name: 'rules', argument: null, description: 'Aktive Regelseiten anzeigen' },
   { name: 'tools', argument: null, description: 'Verfügbare Werkzeuge anzeigen' },
-  { name: 'help', argument: null, description: 'Diese Liste anzeigen' },
+  { name: 'help', argument: 'befehl?', description: 'Diese Liste anzeigen' },
 ] as const;
 export const chatCommandNameSchema = z.enum(
   CHAT_COMMANDS.map((command) => command.name) as [string, ...string[]],

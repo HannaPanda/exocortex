@@ -53,6 +53,10 @@
   },
   "help": {
     "titleArgument": "tytuł?",
+    "commandArgument": "polecenie?",
+    "requestArgument": "zadanie?",
+    "rulePage": "Strona reguł „{title}”. {trigger}",
+    "unknown": "Polecenie „{name}” nie istnieje. /help pokazuje wszystkie.",
     "descriptions": {
       "clear": "Wyczyść kontekst, historia pozostaje czytelna",
       "new": "Rozpocznij nową rozmowę",

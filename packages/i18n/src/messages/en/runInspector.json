@@ -68,6 +68,7 @@
       "trust_rules": "Trust rules",
       "always_rules": "Rule pages (always)",
       "on_demand_rules": "Rules on demand",
+      "invoked_rules": "Called rules",
       "open_page": "Open page",
       "pinned_sources": "Pinned sources",
       "linked_pages": "Pages from messages",

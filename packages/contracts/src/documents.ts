@@ -1120,6 +1120,11 @@ export const aiRuleSummarySchema = z.object({
   mode: aiRuleModeSchema,
   trigger: z.string().nullable(),
   priority: z.number().int(),
+  /**
+   * What calls an on demand rule in a chat, without the slash (issue #458).
+   * Null for a rule that always applies, and for a title without a letter.
+   */
+  command: z.string().nullable(),
 });
 export type AiRuleSummary = z.infer<typeof aiRuleSummarySchema>;
 

@@ -68,6 +68,7 @@
       "trust_rules": "Zasady zaufania",
       "always_rules": "Strony z zasadami (zawsze)",
       "on_demand_rules": "Zasady na żądanie",
+      "invoked_rules": "Wywołane zasady",
       "open_page": "Otwarta strona",
       "pinned_sources": "Przypięte źródła",
       "linked_pages": "Strony z wiadomości",

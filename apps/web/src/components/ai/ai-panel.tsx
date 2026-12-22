@@ -26,6 +26,7 @@ import { AiPanelFooter, AiPanelHeader, AiPanelModelBar } from './ai-panel-chrome
 import { useAiSelection, useLiveSelection } from './ai-selection';
 import { AiTranscriptArea } from './ai-transcript-area';
 import { AnswerInsertScope } from './answer-actions';
+import { ChatWorkspaceContext } from './called-rule';
 import { useStartedChat } from './chat-start';
 import {
   parseWorkspaceId,
@@ -138,19 +139,21 @@ export function AiPanel({ workspaceId: routeWorkspaceId, documentId, layout }: A
 
   if (chat.kind === 'member' || chat.kind === 'shared') {
     return (
-      <AiPanelBody
-        // A different workspace is a different panel: its own active
-        // conversation, its own model preference, its own list.
-        key={chat.workspaceId}
-        workspaceId={chat.workspaceId}
-        documentId={documentId}
-        layout={layout}
-        shared={
-          chat.kind === 'shared'
-            ? { workspaceName: chat.workspaceName, choices: chat.choices, onChoose: remember }
-            : null
-        }
-      />
+      <ChatWorkspaceContext value={chat.workspaceId}>
+        <AiPanelBody
+          // A different workspace is a different panel: its own active
+          // conversation, its own model preference, its own list.
+          key={chat.workspaceId}
+          workspaceId={chat.workspaceId}
+          documentId={documentId}
+          layout={layout}
+          shared={
+            chat.kind === 'shared'
+              ? { workspaceName: chat.workspaceName, choices: chat.choices, onChoose: remember }
+              : null
+          }
+        />
+      </ChatWorkspaceContext>
     );
   }
 

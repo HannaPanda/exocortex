@@ -703,7 +703,7 @@ Strg, Cmd, Shift or the middle button still goes to the row's own page
   Before this the panel started below the top bar and the database's menu
   stood beside it; "In den Papierkorb" there took the database and every row
   while the reader meant the row they had open. The palette offers the same
-  four as "Offene Zeile …" (`useRowPeekRowCommands`), and the page's own
+  ones as "Offene Zeile …" (`useRowPeekRowCommands`), and the page's own
   commands and menu name the database (`archiveDatabase`, the menu's label).
   Trashing a database anywhere in the browser (top bar, palette, tree) asks
   first and says how many rows go along (`shell/archive-confirm.tsx`); any

@@ -53,6 +53,10 @@
   },
   "help": {
     "titleArgument": "titel?",
+    "commandArgument": "befehl?",
+    "requestArgument": "auftrag?",
+    "rulePage": "Regelseite „{title}“. {trigger}",
+    "unknown": "Den Befehl „{name}“ gibt es nicht. /help zeigt alle.",
     "descriptions": {
       "clear": "Kontext leeren, Verlauf bleibt lesbar",
       "new": "Neue Unterhaltung starten",

@@ -53,6 +53,10 @@
   },
   "help": {
     "titleArgument": "titel?",
+    "commandArgument": "opdracht?",
+    "requestArgument": "verzoek?",
+    "rulePage": "Regelpagina „{title}”. {trigger}",
+    "unknown": "De opdracht „{name}” bestaat niet. /help toont ze allemaal.",
     "descriptions": {
       "clear": "Context wissen, geschiedenis blijft leesbaar",
       "new": "Nieuw gesprek starten",

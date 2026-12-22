@@ -66,7 +66,7 @@ export const rulesListTool: AnyToolDefinition = defineTool({
     const text = result.rules
       .map(
         (rule) =>
-          `- ${rule.title} (id: ${rule.documentId}, ${rule.mode}): ${rule.trigger ?? '(kein Auslöser)'}`,
+          `- ${rule.title} (id: ${rule.documentId}, ${rule.mode}${rule.command === null ? '' : `, im Chat als /${rule.command}`}): ${rule.trigger ?? '(kein Auslöser)'}`,
       )
       .join('\n');
     return { text, data: result };

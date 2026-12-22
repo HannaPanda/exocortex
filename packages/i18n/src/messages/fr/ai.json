@@ -74,13 +74,15 @@
     "insertNoText": "Cette page ne contient aucun texte où insérer la réponse.",
     "inserted": "Inséré",
     "insertCreated": "Créée en tant que nouvelle page <link>{title}</link>.",
-    "insertFailed": "Impossible d’insérer la réponse."
+    "insertFailed": "Impossible d’insérer la réponse.",
+    "calledRule": "Règle « {title} »"
   },
   "composer": {
     "label": "Message à l’IA",
     "placeholder": "Pose une question ou /help pour les commandes…",
     "send": "Envoyer la question",
     "commandsLabel": "Commandes",
+    "argumentsLabel": "Options pour /{command}",
     "startLabel": "Démarrer un nouveau chat avec une question",
     "startPlaceholder": "Pose une question à l’IA…",
     "attach": "Joindre un fichier",
@@ -127,7 +129,10 @@
     "rules": "Afficher les pages de règles actives",
     "tools": "Afficher les outils disponibles",
     "help": "Afficher cette liste",
-    "titleArgument": "titre ?"
+    "titleArgument": "titre ?",
+    "commandArgument": "commande?",
+    "requestArgument": "demande?",
+    "rulePage": "Page de règles « {title} ». {trigger}"
   },
   "run": {
     "toolLine": {

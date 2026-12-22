@@ -68,6 +68,7 @@
       "trust_rules": "Reglas de confianza",
       "always_rules": "Páginas de reglas (siempre)",
       "on_demand_rules": "Reglas a petición",
+      "invoked_rules": "Reglas invocadas",
       "open_page": "Página abierta",
       "pinned_sources": "Fuentes fijadas",
       "linked_pages": "Páginas de los mensajes",

@@ -19,6 +19,7 @@ import {
   type IndexDocumentJob,
   type MoveDocumentRequest,
   QUEUE_NAMES,
+  ruleCommands,
   type UpdateDocumentRequest,
   type UpdateDocumentResponse,
 } from '@exocortex/contracts';
@@ -609,9 +610,17 @@ export class DocumentsService {
         aiRuleTrigger: true,
         aiRulePriority: true,
       },
-      orderBy: [{ aiRulePriority: 'asc' }, { title: 'asc' }],
+      // The id last, so a rule's command (issue #458) is the same for every reader.
+      orderBy: [{ aiRulePriority: 'asc' }, { title: 'asc' }, { id: 'asc' }],
     });
 
+    const commands = new Map(
+      ruleCommands(
+        rows
+          .filter((row) => row.aiRuleMode === 'ON_DEMAND')
+          .map((row) => ({ documentId: row.id, title: row.title })),
+      ).map((command) => [command.documentId, command.name]),
+    );
     return {
       rules: rows.map((row) => ({
         documentId: row.id,
@@ -619,6 +628,7 @@ export class DocumentsService {
         mode: AI_RULE_MODE_TO_CONTRACT[row.aiRuleMode],
         trigger: row.aiRuleTrigger,
         priority: row.aiRulePriority,
+        command: commands.get(row.id) ?? null,
       })),
     };
   }

@@ -52,6 +52,7 @@ describe('buildServerInstructions', () => {
               mode: 'always',
               trigger: null,
               priority: 100,
+              command: null,
             },
             {
               documentId: 'rule234567',
@@ -59,6 +60,7 @@ describe('buildServerInstructions', () => {
               mode: 'on_demand',
               trigger: 'Beim Anlegen von Übersichtsseiten',
               priority: 100,
+              command: null,
             },
           ],
         },

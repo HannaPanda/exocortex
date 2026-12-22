@@ -74,13 +74,15 @@
     "insertNoText": "Deze pagina bevat geen tekst waar het antwoord in past.",
     "inserted": "Ingevoegd",
     "insertCreated": "Als nieuwe pagina <link>{title}</link> aangemaakt.",
-    "insertFailed": "Het antwoord kon niet worden ingevoegd."
+    "insertFailed": "Het antwoord kon niet worden ingevoegd.",
+    "calledRule": "Regel „{title}”"
   },
   "composer": {
     "label": "Bericht aan de AI",
     "placeholder": "Vraag stellen of /help voor commando’s …",
     "send": "Vraag verzenden",
     "commandsLabel": "Commando’s",
+    "argumentsLabel": "Mogelijkheden voor /{command}",
     "startLabel": "Een nieuwe chat starten met een vraag",
     "startPlaceholder": "Vraag de AI iets …",
     "attach": "Bestand bijvoegen",
@@ -127,7 +129,10 @@
     "rules": "Actieve regelpagina’s weergeven",
     "tools": "Beschikbare tools weergeven",
     "help": "Deze lijst weergeven",
-    "titleArgument": "titel?"
+    "titleArgument": "titel?",
+    "commandArgument": "opdracht?",
+    "requestArgument": "verzoek?",
+    "rulePage": "Regelpagina „{title}”. {trigger}"
   },
   "run": {
     "toolLine": {

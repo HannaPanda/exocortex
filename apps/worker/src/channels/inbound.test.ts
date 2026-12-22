@@ -349,6 +349,8 @@ function world(
           : null,
       ),
     },
+    // The workspace's on demand rule pages, whose titles are commands (issue #458).
+    document: { findMany: vi.fn(async () => [{ id: 'doc_rezept1', title: 'Rezept' }]) },
     workspaceMember: {
       findMany: vi.fn(async () => [
         { position: 0, createdAt: new Date(), workspace: { id: 'ws_00000001', name: 'Team' } },
@@ -913,6 +915,16 @@ describe('channel inbound: a new conversation after a pause (issue #426)', () =>
     await w.handle(row);
     expect(created(w)).toEqual([]);
     expect(row.startedAfterPauseMinutes).toBeNull();
+  });
+
+  it('hands a rule page called by its command on as a message, and explains any other word', async () => {
+    const { w } = continuing();
+    w.lastMessageAgo(5 * 60 * 1000);
+    await w.handle(w.receive({ kind: 'command', text: '/rezept Linsensuppe' }));
+    expect(posted(w)[0]?.body).toMatchObject({ content: '/rezept Linsensuppe' });
+    await w.handle(w.receive({ kind: 'command', text: '/rezepte' }));
+    expect(posted(w)).toHaveLength(1);
+    expect(w.deliveries.at(-1)?.text).toContain('/new');
   });
 
   it('keeps /new as it was: the next message starts a new conversation, without the pause line', async () => {

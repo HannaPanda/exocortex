@@ -11,6 +11,7 @@ import { Badge, Tooltip, TooltipContent, TooltipTrigger } from '@exocortex/ui';
 import { runInspectorShortHref } from '@/components/runs/run-links';
 
 import { AnswerActions } from './answer-actions';
+import { CalledRule } from './called-rule';
 import { ChatMarkdown, CopyMarkdownButton } from './chat-markdown';
 import { ChatMessagePictures } from './chat-message-pictures';
 import { ReadAloudButton, ReadAloudFailure } from './read-aloud';
@@ -77,6 +78,7 @@ function ChatMessageBody({ message, streaming, markdown }: ChatMessageProps) {
               {message.content}
             </p>
           )}
+          <CalledRule content={message.content} />
         </div>
       );
 

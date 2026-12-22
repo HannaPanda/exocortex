@@ -645,6 +645,25 @@ summaries — is its own `AiConversationMessage` row.
   like an answer, decided by the command rather than by the text
   (`commandAnswersWithList`, issue #300). Every other command confirms in one
   plain line in the notice slot.
+- **A rule page is a command too** (issue #458). Every `ON_DEMAND` rule page
+  answers to a command made from its title (`ruleCommands` in
+  `packages/contracts/src/rule-commands.ts`: lower case, dashes, a number where
+  a built-in command or an earlier rule has the name), so `/rezept Linsensuppe`
+  loads the page "Rezept" for certain instead of leaving it to the model. There
+  is no setting and no stored name: `GET .../ai-rules` answers each rule's
+  `command`, and the run resolves the word itself. The message stays an
+  ordinary message; `loadInvokedRules` (`apps/worker/src/invoked-rules.ts`)
+  reads the person's last six and puts the called pages into the prompt in full
+  as the part `invoked_rules`, or names `exo_rules_load` for one over the rule
+  budget, never a cut one. That is why it works in every client: Telegram hands
+  a word it does not know on when it names a rule (`callsRule`).
+- **The field completes what is typed** (issue #459). `command-completion.ts`
+  is the pure half: the commands a first word may become, then the values of
+  its argument (`/think`, `/vision`, `/context`, `/help`), and the grey rest
+  drawn over the field (`GhostText`, decoration: a screen reader hears the
+  marked option). Tab takes it, the right arrow only at the end of the text;
+  behind the command Enter sends unless the reader stepped to a value. The
+  line saying what the command takes stays while its argument is typed.
 
 ### Finding a conversation again — the `/chats` area
 

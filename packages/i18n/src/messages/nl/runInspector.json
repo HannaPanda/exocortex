@@ -68,6 +68,7 @@
       "trust_rules": "Vertrouwensregels",
       "always_rules": "Regelpagina’s (altijd)",
       "on_demand_rules": "Regels op aanvraag",
+      "invoked_rules": "Aangeroepen regels",
       "open_page": "Geopende pagina",
       "pinned_sources": "Vastgezette bronnen",
       "linked_pages": "Pagina’s uit de berichten",

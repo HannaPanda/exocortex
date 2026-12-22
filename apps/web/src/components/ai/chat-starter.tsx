@@ -75,7 +75,7 @@ export function ChatStarter({ workspaceId }: { workspaceId: string }) {
           start({ workspaceId, text, files: local.take(), focus: keepFocus })
         }
         files={{ onFiles: local.add, ready: local.pending.length > 0, uploading: false }}
-        voiceWorkspaceId={workspaceId}
+        workspaceId={workspaceId}
       />
     </div>
   );

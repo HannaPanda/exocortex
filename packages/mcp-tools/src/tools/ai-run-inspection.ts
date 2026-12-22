@@ -19,6 +19,7 @@ const SECTION_LABEL: Record<string, string> = {
   trust_rules: 'Vertrauensregeln',
   always_rules: 'Regelseiten (immer)',
   on_demand_rules: 'Regeln auf Anfrage',
+  invoked_rules: 'Aufgerufene Regeln',
   open_page: 'Geöffnete Seite',
   pinned_sources: 'Angeheftete Quellen',
   linked_pages: 'Seiten aus den Nachrichten',

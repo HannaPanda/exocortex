@@ -242,6 +242,7 @@
     "triggerLabel": "Kiedy obowiązuje ta reguła?",
     "triggerPlaceholder": "np. Podczas pisania wiadomości commita",
     "triggerMissing": "Dla opcji „Na żądanie” wymagany jest opis.",
+    "commandHint": "Na czacie możesz też wywołać ją bezpośrednio: /{command}, a po nim Twoje zadanie.",
     "priorityLabel": "Kolejność (mniejsza = wcześniej)",
     "type": "Typ",
     "created": "Utworzono",

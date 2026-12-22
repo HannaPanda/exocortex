@@ -302,7 +302,7 @@ export function AiPanelFooter({
         waiting={busy}
         onSubmit={onSubmit}
         focusRequest={focusRequest}
-        voiceWorkspaceId={workspaceId}
+        workspaceId={workspaceId}
         registerDrop={drop.registerDrop}
         files={{
           onFiles: attachments.add,

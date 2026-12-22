@@ -53,6 +53,10 @@
   },
   "help": {
     "titleArgument": "title?",
+    "commandArgument": "command?",
+    "requestArgument": "request?",
+    "rulePage": "Rule page “{title}”. {trigger}",
+    "unknown": "There is no command “{name}”. /help shows all of them.",
     "descriptions": {
       "clear": "Clear context, history remains readable",
       "new": "Start a new conversation",

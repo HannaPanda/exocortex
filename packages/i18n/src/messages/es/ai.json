@@ -74,13 +74,15 @@
     "insertNoText": "Esta página no tiene texto donde quepa la respuesta.",
     "inserted": "Insertada",
     "insertCreated": "Creada como página nueva <link>{title}</link>.",
-    "insertFailed": "No se pudo insertar la respuesta."
+    "insertFailed": "No se pudo insertar la respuesta.",
+    "calledRule": "Regla «{title}»"
   },
   "composer": {
     "label": "Mensaje a la IA",
     "placeholder": "Haz una pregunta o usa /help para ver comandos …",
     "send": "Enviar pregunta",
     "commandsLabel": "Comandos",
+    "argumentsLabel": "Opciones para /{command}",
     "startLabel": "Iniciar un nuevo chat con una pregunta",
     "startPlaceholder": "Pregunta algo a la IA…",
     "attach": "Adjuntar archivo",
@@ -127,7 +129,10 @@
     "rules": "Mostrar páginas de reglas activas",
     "tools": "Mostrar herramientas disponibles",
     "help": "Mostrar esta lista",
-    "titleArgument": "título?"
+    "titleArgument": "título?",
+    "commandArgument": "comando?",
+    "requestArgument": "petición?",
+    "rulePage": "Página de reglas «{title}». {trigger}"
   },
   "run": {
     "toolLine": {

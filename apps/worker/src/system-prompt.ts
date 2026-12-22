@@ -16,11 +16,14 @@ import {
 import { type Logger } from '@exocortex/logger';
 
 import { CHAT_FORMATTING_SECTION } from './answer-rules';
+import { buildInvokedRulesSection } from './invoked-rules';
 import { formatLinkedPagesSection, loadLinkedPages } from './linked-pages';
 import { closingOrigins, describeOpenCollection } from './open-collection';
 import { loadOpenPage, type OpenPage, resolveOpenPageReach, sharedPageLines } from './open-page';
+import { contextSource, type PromptSection } from './prompt-section';
 
 export type { OpenPage } from './open-page';
+export type { PromptSection } from './prompt-section';
 
 export interface BuildSystemPromptInput {
   prisma: PrismaClient;
@@ -82,33 +85,6 @@ export interface SystemPromptResult {
    * its first turn, as if it had read them through a tool (ADR-030).
    */
   foreignOrigins: UntrustedOrigin[];
-}
-
-/** One part of the system prompt and what it was built from. */
-export interface PromptSection {
-  key: AiRunContextSectionKey;
-  text: string;
-  items: number | null;
-  truncated: boolean;
-  sources: AiRunContextSource[];
-  /** See `SystemPromptResult.foreignOrigins`; absent for a part of our own text. */
-  foreignOrigins?: UntrustedOrigin[];
-}
-
-/** A recorded source with the fields a given kind does not use left empty. */
-function contextSource(
-  fields: Partial<AiRunContextSource> & Pick<AiRunContextSource, 'kind' | 'chars'>,
-): AiRunContextSource {
-  return {
-    documentId: null,
-    databaseViewId: null,
-    savedQueryId: null,
-    mode: null,
-    fullChars: null,
-    truncated: false,
-    origin: 'internal',
-    ...fields,
-  };
 }
 
 const PINNED_KIND: Record<ConversationSourceRef['kind'], AiRunContextSource['kind']> = {
@@ -613,7 +589,8 @@ async function buildLinkedPagesSection(input: {
  * priority order, then a catalogue of ON_DEMAND rules with their triggers only.
  *
  * ON_DEMAND rules are the reason the context stays small: the model sees one line
- * per rule and calls `exo_rules_load` for the body when the trigger matches.
+ * per rule and calls `exo_rules_load` for the body when the trigger matches. One
+ * the person called by its command (`/rezept …`) is there in full.
  *
  * The open page is named last, right before the workspace and date line, because
  * it is situational: workspace rules say how to behave, the page says where the
@@ -702,6 +679,12 @@ export async function buildSystemPrompt(
       ),
     });
   }
+
+  const invokedRules =
+    conversationId === null
+      ? null
+      : await buildInvokedRulesSection({ prisma, conversationId, workspaceId, maxRuleChars });
+  if (invokedRules !== null) sections.push(invokedRules);
 
   const openPageSection =
     documentId === null

@@ -242,6 +242,7 @@
     "triggerLabel": "Quand cette règle s’applique-t-elle ?",
     "triggerPlaceholder": "Par ex. lors de la rédaction de messages de commit",
     "triggerMissing": "Une description est requise pour « Sur demande ».",
+    "commandHint": "Dans le chat, tu peux aussi l’appeler directement : /{command} suivi de ta demande.",
     "priorityLabel": "Ordre de priorité (plus petit = plus tôt)",
     "type": "Type",
     "created": "Créé",

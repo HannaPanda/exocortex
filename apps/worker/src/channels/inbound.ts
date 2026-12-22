@@ -1,5 +1,11 @@
-import { type ChannelInboundJob } from '@exocortex/contracts';
-import { type ChannelBinding, recordChannelEvent } from '@exocortex/database';
+import { type ChannelInboundJob, findRuleCommand } from '@exocortex/contracts';
+import {
+  type ChannelBinding,
+  recordChannelEvent,
+  resolveChannelWorkspace,
+} from '@exocortex/database';
+
+import { loadRuleCommands } from '../invoked-rules';
 
 import { handleApprovalPress, redrawApprovalNotice, refusePress } from './inbound-approval';
 import {
@@ -109,6 +115,26 @@ async function handleCommand(
   }
 }
 
+/**
+ * `/rezept Linsensuppe` calls a rule page by its command (issue #458): an
+ * ordinary message, which the run resolves the way it does in the browser.
+ */
+async function callsRule(
+  context: InboundContext,
+  row: UpdateRow,
+  binding: ChannelBinding,
+  command: ChannelCommand,
+): Promise<boolean> {
+  if (command.name !== 'unknown') return false;
+  const workspace = await resolveChannelWorkspace(context.prisma, {
+    userId: binding.userId,
+    preferredWorkspaceId: binding.workspaceId,
+  });
+  if (workspace === null) return false;
+  const commands = await loadRuleCommands(context.prisma, workspace.id);
+  return findRuleCommand(row.text ?? '', commands) !== null;
+}
+
 /** A message from a linked chat whose account may still write. */
 async function handleLinked(
   context: InboundContext,
@@ -120,7 +146,7 @@ async function handleLinked(
     where: { id: binding.id },
     data: { lastInboundAt: context.now(), externalChatId: row.externalChatId },
   });
-  if (command !== null) {
+  if (command !== null && !(await callsRule(context, row, binding, command))) {
     await handleCommand(context, row, binding, command);
     return;
   }
