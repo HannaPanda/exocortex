@@ -37,6 +37,13 @@
     {
       "rule": "exo-public-route",
       "path": "apps/api/src/auth/auth.controller.ts",
+      "line": "memoryResource(): ReturnType<typeof mcpMemoryResourceMetadata> {",
+      "reason": "Public on purpose: the RFC 9728 discovery document of the memory endpoint (ADR-147). It takes no input and answers two addresses built from APP_URL, which a client has to read before it can sign in.",
+      "reviewed": "2026-12-22"
+    },
+    {
+      "rule": "exo-public-route",
+      "path": "apps/api/src/auth/auth.controller.ts",
       "line": "async handle(@Req() request: FastifyRequest, @Res() reply: FastifyReply): Promise<void> {",
       "reason": "Public on purpose: the Better Auth handler, which is the sign-in itself and runs its own session, CSRF and rate checks.",
       "reviewed": "2026-12-17"
