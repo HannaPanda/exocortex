@@ -71,7 +71,9 @@ test.describe('accent colour (issue #371)', () => {
     // Every dot shows its own colour, whichever one is chosen (issue #448).
     const dots = await page
       .locator('[role="option"] [data-accent]')
-      .evaluateAll<string[]>('dots => dots.map((dot) => getComputedStyle(dot).backgroundColor)');
+      .evaluateAll((elements) =>
+        elements.map((dot) => dot.ownerDocument.defaultView?.getComputedStyle(dot).backgroundColor),
+      );
     expect(new Set(dots).size).toBe(4);
     await page.getByRole('option', { name: 'Bernstein' }).click();
     await expect.poll(() => rootAccent(page)).toBe('amber');

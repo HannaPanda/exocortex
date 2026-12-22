@@ -1067,6 +1067,36 @@ describe('database rows', () => {
     expect(secondPage.rows[0]?.document.id).not.toBe(firstPage.rows[0]?.document.id);
   });
 
+  it('shows every row once across the pages when rows share a place (issue #447)', async () => {
+    const collectionId = await createCollection('Gleicher Platz');
+    for (let index = 0; index < 7; index += 1) {
+      await rows.create({
+        collectionDocumentId: collectionId,
+        userId: ownerId,
+        request: { title: `Zeile ${index}`, values: [] },
+        correlationId,
+      });
+    }
+    await prisma.document.updateMany({
+      where: { parentId: collectionId },
+      data: { orderKey: 'V' },
+    });
+
+    const seen: string[] = [];
+    let cursor: string | undefined;
+    do {
+      const page = await rows.query({
+        collectionDocumentId: collectionId,
+        userId: ownerId,
+        request: { limit: 2, cursor },
+      });
+      seen.push(...page.rows.map((row) => row.document.id));
+      cursor = page.nextCursor ?? undefined;
+    } while (cursor !== undefined);
+    expect(seen).toEqual([...seen].sort((a, b) => (a < b ? -1 : 1)));
+    expect(new Set(seen).size).toBe(7);
+  });
+
   it('rejects a filter that references a property from a different collection', async () => {
     const { collectionId } = await setupTaskDatabase();
     const otherCollectionId = await createCollection('Andere Datenbank');
