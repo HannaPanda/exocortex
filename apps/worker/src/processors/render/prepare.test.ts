@@ -5,10 +5,10 @@ import { createTar } from '../tar';
 import {
   bindAssetName,
   buildMetadataYaml,
-  captionImages,
   collectAttachmentImages,
   dropAsset,
   flattenWikiLinks,
+  layOutImages,
   takeTableOfContents,
 } from './prepare';
 
@@ -67,19 +67,38 @@ describe('bindAssetName and dropAsset', () => {
   });
 });
 
-describe('captionImages', () => {
-  it('drops size and frame and prints the caption under the image (issue #291)', () => {
+describe('layOutImages', () => {
+  it('notes size and frame for the filter and prints the caption below (#291, #416)', () => {
     expect(
-      captionImages(
+      layOutImages(
         'Vorher\n\n![Plan](/api/attachments/a1/download){size=small border=true caption="Abb. *1*"}\n\nNachher',
       ),
-    ).toBe('Vorher\n\n![Plan](/api/attachments/a1/download)\n\n_Abb. \\*1\\*_\n\nNachher');
-    expect(captionImages('![x](/a.png){size=large}')).toBe('![x](/a.png)');
+    ).toBe(
+      'Vorher\n\n![Plan](/api/attachments/a1/download "exocortex:33:1")\n\n_Abb. \\*1\\*_\n\nNachher',
+    );
+    expect(layOutImages('![x](/a.png "Alt"){size=large}')).toBe('![x](/a.png "exocortex:75:0")');
+    expect(layOutImages('![x](/a.png){border=true}')).toBe('![x](/a.png "exocortex::1")');
+    expect(layOutImages('![x](/a.png "Alt"){caption="Ja"}')).toBe('![x](/a.png "Alt")\n\n_Ja_');
   });
 
   it('leaves an image without an attribute block and other braces alone', () => {
     const markdown = '![x](/a.png)\n\nMengen {a} und ![y](/b.png){kein Block}';
-    expect(captionImages(markdown)).toBe(markdown);
+    expect(layOutImages(markdown)).toBe(markdown);
+  });
+
+  it('keeps the note until the file is bound, and drops it with the file', () => {
+    const { markdown, attachmentIds } = collectAttachmentImages(
+      layOutImages('![P](/api/attachments/a1/download){size=medium}'),
+    );
+    expect(attachmentIds).toEqual(['a1']);
+    expect(bindAssetName(markdown, 'a1', 'a1.png')).toBe('![P](assets/a1.png "exocortex:50:0")');
+    expect(dropAsset(markdown, 'a1')).toBe('_[P]_');
+  });
+
+  it('takes no title from the page for a note of its own', () => {
+    expect(
+      collectAttachmentImages('![P](/api/attachments/a1/download "exocortex:50:1 x")').markdown,
+    ).toBe('![P](assets/a1)');
   });
 });
 

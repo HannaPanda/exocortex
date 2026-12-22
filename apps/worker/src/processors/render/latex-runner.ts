@@ -2,6 +2,8 @@ import { type SandboxRequest, spawnSandboxed } from '@exocortex/sandbox';
 
 import { createTar, type TarEntry } from '../tar';
 
+import { IMAGE_FILTER } from './prepare';
+
 /**
  * The one place a LaTeX build happens (issue #44, ADR-026).
  *
@@ -80,7 +82,7 @@ function containerScript(options: { template: string | null; tableOfContents: bo
     'set -e',
     'mkdir -p /tmp/build && cd /tmp/build',
     'tar xf -',
-    `pandoc input.md --from=gfm+tex_math_dollars --metadata-file=metadata.yaml --template=${template} --pdf-engine=xelatex --resource-path=.:assets${toc} --output=output.pdf 1>&2`,
+    `pandoc input.md --from=gfm+tex_math_dollars --lua-filter=images.lua --metadata-file=metadata.yaml --template=${template} --pdf-engine=xelatex --resource-path=.:assets${toc} --output=output.pdf 1>&2`,
     'cat output.pdf',
   ].join('\n');
 }
@@ -105,6 +107,7 @@ export function buildInputArchive(request: LatexRunRequest): Buffer {
   const entries: TarEntry[] = [
     { name: 'input.md', content: Buffer.from(request.markdown, 'utf8') },
     { name: 'metadata.yaml', content: Buffer.from(request.metadataYaml, 'utf8') },
+    { name: 'images.lua', content: Buffer.from(IMAGE_FILTER, 'utf8') },
   ];
   if (request.template !== null) {
     entries.push({ name: 'template.tex', content: Buffer.from(request.template, 'utf8') });

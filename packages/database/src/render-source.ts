@@ -224,6 +224,13 @@ function orderSubtree(rows: readonly LoadedPage[], rootId: string): OrderedPage[
 }
 
 /**
+ * Which version of the worker's preparation a PDF went through
+ * (`apps/worker/src/processors/render`). Raise it when the same page comes out
+ * different, so PDFs made before count as outdated and are built again.
+ */
+const RENDER_PREPARATION_VERSION = '2';
+
+/**
  * The fingerprint two builds are compared by.
  *
  * Everything that changes the bytes of the output goes in, and nothing else.
@@ -244,7 +251,14 @@ export function renderInputHash(input: {
     .join(' ');
   return createHash('sha256')
     .update(
-      [input.renderer, input.source, input.template ?? '<builtin>', variables, input.text].join(''),
+      [
+        RENDER_PREPARATION_VERSION,
+        input.renderer,
+        input.source,
+        input.template ?? '<builtin>',
+        variables,
+        input.text,
+      ].join(''),
     )
     .digest('hex');
 }

@@ -1,9 +1,11 @@
-import { parseImageAttributes } from '@exocortex/editor';
+import { type ImageSize, parseImageAttributes } from '@exocortex/editor';
+
+import { escapeMarkdown } from './containers';
 
 /**
  * Turning eXocortex Markdown into something Pandoc can read (issue #44).
  *
- * Five small transformations, and each of them exists because leaving the text
+ * A few small transformations, and each of them exists because leaving the text
  * alone produces a visibly wrong PDF rather than an error:
  *
  * - an image points at `/api/attachments/<id>/download`, which means nothing
@@ -15,13 +17,19 @@ import { parseImageAttributes } from '@exocortex/editor';
  *   Pandoc's GFM reader has no notation for and would print as colons
  * - an image's size, frame and caption (`{size=small caption="…"}`, issue
  *   #291) are an attribute block GFM does not know and would print verbatim
+ * - toggles, columns and the other `:::` blocks are `flattenContainers`' half,
+ *   in `containers.ts`
  *
  * Everything else -- headings, lists, tables, code, footnotes, quotes -- is
  * Pandoc's job, and deliberately not touched here (ADR-026).
  */
 
-/** How an image reference in the body is written by the editor. */
-const ATTACHMENT_IMAGE = /!\[([^\]]*)\]\(\/api\/attachments\/([A-Za-z0-9_-]+)\/download[^)]*\)/g;
+/**
+ * How an image reference in the body is written by the editor, with the note
+ * `layOutImages` may have put in the place of its title.
+ */
+const ATTACHMENT_IMAGE =
+  /!\[([^\]]*)\]\(\/api\/attachments\/([A-Za-z0-9_-]+)\/download[^)]*?( "exocortex:\d*:[01]")?\)/g;
 
 /** `[[Ziel]]` or `[[Ziel|Label]]`, including the mention form `@[[Ziel]]`. */
 const WIKI_LINK = /@?\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g;
@@ -43,27 +51,50 @@ export interface PreparedMarkdown {
  */
 export function collectAttachmentImages(markdown: string): PreparedMarkdown {
   const attachmentIds: string[] = [];
-  const rewritten = markdown.replace(ATTACHMENT_IMAGE, (_match, alt: string, id: string) => {
-    if (!attachmentIds.includes(id)) attachmentIds.push(id);
-    return `![${alt}](assets/${id})`;
-  });
+  const rewritten = markdown.replace(
+    ATTACHMENT_IMAGE,
+    (_match, alt: string, id: string, layout?: string) => {
+      if (!attachmentIds.includes(id)) attachmentIds.push(id);
+      return `![${alt}](assets/${id}${layout ?? ''})`;
+    },
+  );
   return { markdown: rewritten, attachmentIds };
 }
 
 /** The end of an image reference, where an attribute block may follow. */
 const IMAGE_END = /!\[[^\]]*\]\([^)]*\)\{/g;
 
-/** Characters Pandoc's Markdown would read as syntax inside a caption. */
-const MARKDOWN_SYNTAX = /[\\`*_{}[\]<>#|~^$!]/g;
+/** The widths of the web view (`.exocortex-image` in `globals.css`), in percent of the text. */
+const IMAGE_WIDTH: Readonly<Record<ImageSize, number>> = { small: 33, medium: 50, large: 75 };
 
 /**
- * Takes the attribute block off every image and prints its caption as an
- * italic line under it (issue #291).
+ * Reads the note `layOutImages` writes and turns it into Pandoc's own `width`
+ * and a hairline around the picture.
  *
- * The size and the frame have no place in the PDF's layout yet and are
- * dropped; the caption is text the author wrote for the reader, so it stays.
+ * A filter rather than Pandoc's attribute syntax, because switching that on
+ * would have Pandoc read every `{…}` on the page as attributes. The LaTeX here
+ * is this file's; of the page it takes one number and one flag.
  */
-export function captionImages(markdown: string): string {
+export const IMAGE_FILTER = `function Image(image)
+  local width, frame = image.title:match("^exocortex:(%d*):([01])$")
+  if width == nil then return nil end
+  image.title = ""
+  if width ~= "" then image.attributes.width = width .. "%" end
+  if frame ~= "1" then return image end
+  return {
+    pandoc.RawInline("latex", "{\\\\setlength{\\\\fboxsep}{0pt}\\\\fbox{"),
+    image,
+    pandoc.RawInline("latex", "}}"),
+  }
+end
+`;
+
+/**
+ * Takes the attribute block off every image, prints its caption as an italic
+ * line under it (issue #291) and leaves size and frame in the image's title,
+ * where `IMAGE_FILTER` picks them up inside the container (issue #416).
+ */
+export function layOutImages(markdown: string): string {
   let result = '';
   let last = 0;
   for (const match of markdown.matchAll(IMAGE_END)) {
@@ -71,10 +102,17 @@ export function captionImages(markdown: string): string {
     if (brace < last) continue;
     const parsed = parseImageAttributes(markdown, brace);
     if (parsed === null) continue;
-    result += markdown.slice(last, brace);
-    const caption = parsed.change.caption;
+    const { size, border, caption } = parsed.change;
+    // Without the closing parenthesis, which the note goes in front of.
+    const image = markdown.slice(last, brace - 1);
+    result +=
+      size == null && border !== true
+        ? `${image})`
+        : `${image.replace(/\s+"[^"]*"$/, '')} "exocortex:${
+            size == null ? '' : String(IMAGE_WIDTH[size])
+          }:${border === true ? '1' : '0'}")`;
     if (typeof caption === 'string') {
-      result += `\n\n_${caption.replace(MARKDOWN_SYNTAX, '\\$&')}_`;
+      result += `\n\n_${escapeMarkdown(caption)}_`;
     }
     last = parsed.end;
   }
@@ -83,7 +121,8 @@ export function captionImages(markdown: string): string {
 
 /** Points an image at the real file name once its type is known. */
 export function bindAssetName(markdown: string, id: string, filename: string): string {
-  return markdown.split(`](assets/${id})`).join(`](assets/${filename})`);
+  // The name ends at the parenthesis or at the note about size and frame.
+  return markdown.replaceAll(new RegExp(`(\\]\\(assets/)${id}(?=[ )])`, 'g'), `$1${filename}`);
 }
 
 /**
@@ -95,7 +134,7 @@ export function bindAssetName(markdown: string, id: string, filename: string): s
  */
 export function dropAsset(markdown: string, id: string): string {
   return markdown.replace(
-    new RegExp(`!\\[([^\\]]*)\\]\\(assets/${id}\\)`, 'g'),
+    new RegExp(`!\\[([^\\]]*)\\]\\(assets/${id}(?: "[^"]*")?\\)`, 'g'),
     (_match, alt: string) => (alt.length > 0 ? `_[${alt}]_` : ''),
   );
 }

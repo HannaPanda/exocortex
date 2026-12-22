@@ -9,14 +9,15 @@ import { type ExocortexApiClient } from '@exocortex/mcp-tools';
 import { type JobContext, type RedisEventBus } from '@exocortex/queue';
 import { type ObjectStorage } from '@exocortex/storage';
 
+import { flattenContainers } from './render/containers';
 import { type LatexRunResult, runLatexPdf } from './render/latex-runner';
 import {
   bindAssetName,
   buildMetadataYaml,
-  captionImages,
   collectAttachmentImages,
   dropAsset,
   flattenWikiLinks,
+  layOutImages,
   takeTableOfContents,
 } from './render/prepare';
 
@@ -395,7 +396,7 @@ async function prepareDocument(input: {
   workspaceId: string;
   markdown: string;
 }): Promise<PreparedDocument> {
-  const collected = collectAttachmentImages(captionImages(input.markdown));
+  const collected = collectAttachmentImages(layOutImages(input.markdown));
   let markdown = collected.markdown;
   const assets: { name: string; bytes: Uint8Array }[] = [];
   const notes: string[] = [];
@@ -444,7 +445,7 @@ async function prepareDocument(input: {
 
   const toc = takeTableOfContents(flattenWikiLinks(markdown));
   return {
-    markdown: toc.markdown,
+    markdown: flattenContainers(toc.markdown),
     tableOfContents: toc.wanted,
     assets,
     notes: notes.join('\n'),

@@ -95,11 +95,35 @@ contents block (`:::toc`, issue #228): `takeTableOfContents` in
 Pandoc's default), not where the block stood, because placing it exactly would
 take raw LaTeX from the page; a template without `$toc$` prints none.
 
+**Blocks Markdown has no notation for.** `flattenContainers`
+(`containers.ts`, issue #416) turns every `:::` block into ordinary Markdown
+before Pandoc sees it:
+
+| Block                         | In the PDF                                                    |
+| ----------------------------- | ------------------------------------------------------------- |
+| toggle                        | opened: the title in bold, the content below                  |
+| columns                       | the columns one below the other, in their order               |
+| page, transclusion            | one line naming the page (the embedded text is not fetched)   |
+| database, saved search        | one line naming it; a table that changes daily is not printed |
+| file, PDF, video, audio       | one line with the file name                                   |
+| embed, bookmark               | one line with the web address, as a link                      |
+| path (breadcrumb)             | left out: it is navigation                                    |
+| table of contents             | Pandoc's own, see above                                       |
+| anything else in the notation | its words, without the colons                                 |
+
+A new block needs an entry in `PDF_CONTAINERS`; a test compares the list with
+the editor's. An image keeps its size (33, 50 or 75 percent of the text width)
+and its frame: `layOutImages` leaves both in the image's title and a small Lua
+filter of ours (`IMAGE_FILTER`) reads them inside the container. No LaTeX is
+ever built from page text.
+
 **The cache.** Asking twice for the same page, template and values hands back
 the PDF that already exists. A page or template that has changed since makes the
 old build _stale_, which the dialog shows and which `stale: true` reports.
 `force: true` builds anyway -- use it after changing `render.image`, which the
-hash cannot see.
+hash cannot see. When the worker prepares a page differently, raise
+`RENDER_PREPARATION_VERSION` in `render-source.ts`: it is part of the hash, so
+older PDFs count as stale.
 
 ## Writing a template
 
