@@ -235,7 +235,7 @@
     "note": "Begründung",
     "noteModes": {
       "none": "Keine",
-      "optional": "Freiwillig",
+      "optional": "Optional",
       "required": "Pflicht"
     }
   },
@@ -415,7 +415,7 @@
       "direct": "Agenten ändern Seiten selbst, soweit Knoten, Profil und Arbeitsbereich es erlauben."
     },
     "directWarning": "Dieser Probelauf darf Seiten wirklich ändern. Das ist kein Spielbereich: Was ein Agent schreibt, steht danach in deinen Seiten.",
-    "input": "Eingabe (JSON, freiwillig)",
+    "input": "Eingabe (JSON, optional)",
     "inputHint": "Was der Auslöser dem Lauf mitgibt, etwa die Kennung einer Seite für einen Lauf, der sonst durch eine Seitenänderung startet.",
     "cancel": "Abbrechen",
     "start": "Probelauf starten"

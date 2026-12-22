@@ -102,7 +102,9 @@
     "untitled": "Zonder titel",
     "loading": "Pagina’s laden …",
     "empty": "Geen passende locatie",
-    "databaseHint": "{place} · Database"
+    "databaseHint": "{place} · Database",
+    "rowHint": "Rij in {place}",
+    "more": "{count, plural, one {Nog één locatie past.} other {Nog # locaties passen.}} Typ meer van de titel om ze te zien."
   },
   "templatePicker": {
     "title": "Nieuwe pagina uit sjabloon",

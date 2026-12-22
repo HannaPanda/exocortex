@@ -102,7 +102,9 @@
     "untitled": "Bez tytułu",
     "loading": "Ładowanie stron…",
     "empty": "Brak pasującej lokalizacji",
-    "databaseHint": "{place} · Baza danych"
+    "databaseHint": "{place} · Baza danych",
+    "rowHint": "Wiersz w {place}",
+    "more": "{count, plural, one {Pasuje jeszcze jedno miejsce.} few {Pasują jeszcze # miejsca.} many {Pasuje jeszcze # miejsc.} other {Pasuje jeszcze # miejsca.}} Wpisz więcej z tytułu, aby je zobaczyć."
   },
   "templatePicker": {
     "title": "Nowa strona z szablonu",

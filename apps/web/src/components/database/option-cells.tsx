@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl';
 import * as React from 'react';
 
 import { type DatabaseProperty, type DatabasePropertyOption } from '@exocortex/contracts';
-import { Badge, cn, Popover, PopoverContent, PopoverTrigger } from '@exocortex/ui';
+import { Badge, Button, cn, Popover, PopoverContent, PopoverTrigger } from '@exocortex/ui';
 
 import { type PropertyCellProps } from './cells';
 import { optionBadgeClass } from './property-types';
@@ -15,6 +15,10 @@ import { ROW_HEIGHT_BOX_CLAMP } from './table-columns';
  * SELECT and MULTI_SELECT: a value that is one or several option ids, shown as
  * coloured badges. Split out of `cells.tsx` (issue #97).
  */
+
+function sameList(a: readonly string[], b: readonly string[]): boolean {
+  return a.length === b.length && a.every((entry, index) => entry === b[index]);
+}
 
 /** One option in its colour. */
 function OptionColorBadge({ option }: { option: DatabasePropertyOption }) {
@@ -97,6 +101,13 @@ export function SelectCell({ property, value, onChange, readOnly }: PropertyCell
   );
 }
 
+/**
+ * Several options at once. The menu stays open until the reader closes it
+ * (issue #454): the choice is a draft while it is open and is written once
+ * when it closes, by the button, Escape or a click outside, the way a person
+ * cell does it. So no click is lost to a write still under way, and a row the
+ * new value sorts or filters elsewhere does not leave in the middle of it.
+ */
 export function MultiSelectCell({
   property,
   value,
@@ -106,14 +117,21 @@ export function MultiSelectCell({
 }: PropertyCellProps) {
   const t = useTranslations('database.cells');
   const [open, setOpen] = React.useState(false);
-  const selected = Array.isArray(value) ? value : [];
+  const stored = Array.isArray(value) ? value : [];
+  const [draft, setDraft] = React.useState<string[]>([]);
+  const selected = open ? draft : stored;
 
-  const toggle = (optionId: string) => {
-    onChange(
-      selected.includes(optionId)
-        ? selected.filter((entry) => entry !== optionId)
-        : [...selected, optionId],
+  const toggle = (optionId: string): void =>
+    setDraft((current) =>
+      current.includes(optionId)
+        ? current.filter((entry) => entry !== optionId)
+        : [...current, optionId],
     );
+
+  const changeOpen = (next: boolean): void => {
+    if (next) setDraft(stored);
+    else if (open && !sameList(draft, stored)) onChange(draft);
+    setOpen(next);
   };
 
   // Badges wrap as boxes, not as lines, so the row height caps them by height
@@ -132,12 +150,13 @@ export function MultiSelectCell({
   }
 
   return (
-    <Popover open={open} onOpenChange={setOpen}>
+    <Popover open={open} onOpenChange={changeOpen}>
       <PopoverTrigger
         render={
           <button
             type="button"
             className="flex min-h-8 w-full items-center rounded-md px-1.5 py-1 text-left hover:bg-accent"
+            data-testid={`multi-select-cell-${property.id}`}
           >
             {selected.length > 0 ? (
               badges
@@ -147,11 +166,12 @@ export function MultiSelectCell({
           </button>
         }
       />
-      <PopoverContent align="start" className="w-56 p-1">
+      <PopoverContent align="start" className="w-56 p-1" data-testid="multi-select-menu">
         {property.options.map((option) => (
           <button
             key={option.id}
             type="button"
+            aria-pressed={selected.includes(option.id)}
             className="flex w-full items-center justify-between rounded-sm px-2 py-1.5 text-sm hover:bg-accent"
             onClick={() => toggle(option.id)}
           >
@@ -159,6 +179,15 @@ export function MultiSelectCell({
             {selected.includes(option.id) ? <CheckIcon className="size-3.5" /> : null}
           </button>
         ))}
+        <Button
+          variant="ghost"
+          size="sm"
+          className="mt-1 w-full"
+          data-testid="multi-select-done"
+          onClick={() => changeOpen(false)}
+        >
+          {t('done')}
+        </Button>
       </PopoverContent>
     </Popover>
   );

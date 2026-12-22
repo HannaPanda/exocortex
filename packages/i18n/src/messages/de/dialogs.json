@@ -102,7 +102,9 @@
     "untitled": "Unbenannt",
     "loading": "Lädt die Seiten …",
     "empty": "Kein passender Ort",
-    "databaseHint": "{place} · Datenbank"
+    "databaseHint": "{place} · Datenbank",
+    "rowHint": "Zeile in {place}",
+    "more": "{count, plural, one {Ein weiterer Ort passt.} other {# weitere Orte passen.}} Tippe mehr vom Titel, um sie zu sehen."
   },
   "templatePicker": {
     "title": "Neue Seite aus Vorlage",

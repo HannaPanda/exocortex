@@ -102,7 +102,9 @@
     "untitled": "Sem título",
     "loading": "Carregando páginas…",
     "empty": "Nenhum local correspondente",
-    "databaseHint": "{place} · Banco de dados"
+    "databaseHint": "{place} · Banco de dados",
+    "rowHint": "Linha em {place}",
+    "more": "{count, plural, one {Mais um local corresponde.} many {Mais # locais correspondem.} other {Mais # locais correspondem.}} Digite mais do título para vê-los."
   },
   "templatePicker": {
     "title": "Nova página a partir de modelo",

@@ -772,6 +772,8 @@
       "nextKeywords": "zeile nächste weiter danach unten runter seitenleiste blättern",
       "copyLink": "Link der offenen Zeile kopieren",
       "copyLinkKeywords": "zeile link adresse url kopieren teilen seitenleiste",
+      "properties": "Eigenschaften der offenen Zeile bearbeiten",
+      "propertiesKeywords": "zeile seiteneigenschaften eigenschaften symbol titel breite ki regel seitenleiste",
       "duplicate": "Offene Zeile duplizieren",
       "duplicateKeywords": "zeile duplizieren kopie kopieren verdoppeln seitenleiste",
       "move": "Offene Zeile verschieben",

@@ -189,6 +189,7 @@
     "checkbox": "Checkbox",
     "checked": "Done",
     "noSelection": "No selection",
+    "done": "Done",
     "commitHint": "Enter or Esc to save",
     "commitHintMultiline": "Ctrl/Cmd + Enter or Esc to save",
     "personSearch": "Search for person …",

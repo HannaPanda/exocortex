@@ -189,6 +189,7 @@
     "checkbox": "Casilla de verificación",
     "checked": "Completado",
     "noSelection": "Sin selección",
+    "done": "Listo",
     "commitHint": "Enter o Esc para aplicar",
     "commitHintMultiline": "Ctrl/Cmd + Enter o Esc para aplicar",
     "personSearch": "Buscar persona…",

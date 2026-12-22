@@ -146,7 +146,10 @@ export function useGuardedMove({
   const sharesIt = warning !== null && warning.shares.length > 0;
   const explain = (): string => {
     const names = { target: warning?.target.title ?? '', title };
-    if (question === 'workspace') return tWorkspace('description', { title });
+    if (question === 'workspace') {
+      const shown = tWorkspace('description', { title });
+      return warning?.target.becomesRow === true ? `${shown} ${t('becomesRow', names)}` : shown;
+    }
     if (question === 'row') return t('becomesRow', names);
     if (question === 'share') return t('shareWarning', names);
     return messageForCode(

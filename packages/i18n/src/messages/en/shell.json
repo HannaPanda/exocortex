@@ -772,6 +772,8 @@
       "nextKeywords": "row next forward after below down sidebar browse navigate",
       "copyLink": "Copy link to open row",
       "copyLinkKeywords": "row link address url copy share sidebar",
+      "properties": "Edit properties of the open row",
+      "propertiesKeywords": "row page properties settings icon title width ai rule sidebar",
       "duplicate": "Duplicate open row",
       "duplicateKeywords": "row duplicate copy clone sidebar",
       "move": "Move open row",

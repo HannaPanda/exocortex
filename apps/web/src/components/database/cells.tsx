@@ -104,7 +104,9 @@ export function PropertyCell({
     case 'SELECT':
       return <SelectCell key={cellKey} {...shared} />;
     case 'MULTI_SELECT':
-      return <MultiSelectCell key={cellKey} {...shared} />;
+      // Not keyed either: its menu stays open for a second and a third option,
+      // and a remount would close it (issue #454). It keeps a draft of its own.
+      return <MultiSelectCell {...shared} />;
     case 'FILES':
       // Not keyed on the value: an upload in flight lives in the cell, and a
       // second file arriving must not remount it away (issue #245). The cell

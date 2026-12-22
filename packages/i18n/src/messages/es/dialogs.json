@@ -102,7 +102,9 @@
     "untitled": "Sin título",
     "loading": "Cargando páginas…",
     "empty": "No hay ninguna ubicación coincidente",
-    "databaseHint": "{place} · Base de datos"
+    "databaseHint": "{place} · Base de datos",
+    "rowHint": "Fila en {place}",
+    "more": "{count, plural, one {Hay otra ubicación coincidente.} many {Hay otras # ubicaciones coincidentes.} other {Hay otras # ubicaciones coincidentes.}} Escribe más del título para verlas."
   },
   "templatePicker": {
     "title": "Nueva página a partir de plantilla",

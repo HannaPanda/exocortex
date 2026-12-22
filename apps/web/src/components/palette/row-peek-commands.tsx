@@ -8,6 +8,7 @@ import {
   FolderInputIcon,
   LinkIcon,
   PanelRightCloseIcon,
+  SlidersHorizontalIcon,
   Trash2Icon,
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -96,6 +97,7 @@ export function useRowPeekCommands({
 
 export interface RowPeekRowHandlers {
   copyLink: () => void;
+  properties: () => void;
   duplicate: () => void;
   move: () => void;
   trash: () => void;
@@ -129,6 +131,14 @@ export function useRowPeekRowCommands({
         icon: <LinkIcon className={ICON} />,
         keywords: keywordsOf(t('copyLinkKeywords')),
         run: () => latest.current.copyLink(),
+      },
+      {
+        id: 'row-peek-properties',
+        group: 'page',
+        label: t('properties'),
+        icon: <SlidersHorizontalIcon className={ICON} />,
+        keywords: keywordsOf(t('propertiesKeywords')),
+        run: () => latest.current.properties(),
       },
     ];
     if (!writable) return list;

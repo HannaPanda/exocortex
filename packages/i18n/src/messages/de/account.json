@@ -380,7 +380,7 @@
     "workspaceLabel": "Termine anlegen in",
     "workspacePlaceholder": "Arbeitsbereich wählen",
     "workspaceHint": "Jeder Kalender wird dort eine Datenbank in der obersten Ebene, mit einer Kalenderansicht.",
-    "nameLabel": "Name (freiwillig)",
+    "nameLabel": "Name (optional)",
     "namePlaceholder": "zum Beispiel Privat",
     "test": "Verbindung testen",
     "testing": "Wird getestet …",

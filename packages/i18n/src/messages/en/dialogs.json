@@ -102,7 +102,9 @@
     "untitled": "Untitled",
     "loading": "Loading pages…",
     "empty": "No matching location",
-    "databaseHint": "{place} · Database"
+    "databaseHint": "{place} · Database",
+    "rowHint": "Row in {place}",
+    "more": "{count, plural, one {One more place matches.} other {# more places match.}} Type more of the title to see them."
   },
   "templatePicker": {
     "title": "New page from template",

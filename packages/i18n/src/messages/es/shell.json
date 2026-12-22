@@ -772,6 +772,8 @@
       "nextKeywords": "fila siguiente adelante después abajo lateral barra desplazar",
       "copyLink": "Copiar enlace de la fila abierta",
       "copyLinkKeywords": "fila enlace direccion url copiar compartir barra lateral",
+      "properties": "Editar las propiedades de la fila abierta",
+      "propertiesKeywords": "fila propiedades página icono título ancho regla ia barra lateral",
       "duplicate": "Duplicar fila abierta",
       "duplicateKeywords": "fila duplicar copia copiar barra lateral",
       "move": "Mover fila abierta",

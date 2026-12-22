@@ -102,7 +102,9 @@
     "untitled": "Senza titolo",
     "loading": "Caricamento delle pagine…",
     "empty": "Nessuna posizione corrispondente",
-    "databaseHint": "{place} · Database"
+    "databaseHint": "{place} · Database",
+    "rowHint": "Riga in {place}",
+    "more": "{count, plural, one {Un’altra posizione corrisponde.} many {Altre # posizioni corrispondono.} other {Altre # posizioni corrispondono.}} Digita una parte più lunga del titolo per vederle."
   },
   "templatePicker": {
     "title": "Nuova pagina da modello",

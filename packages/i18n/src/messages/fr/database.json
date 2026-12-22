@@ -189,6 +189,7 @@
     "checkbox": "Case à cocher",
     "checked": "Terminé",
     "noSelection": "Aucune sélection",
+    "done": "Terminé",
     "commitHint": "Entrée ou Échap pour valider",
     "commitHintMultiline": "Ctrl/Cmd + Entrée ou Échap pour valider",
     "personSearch": "Rechercher une personne…",

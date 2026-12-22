@@ -102,7 +102,9 @@
     "untitled": "Sans titre",
     "loading": "Chargement des pages…",
     "empty": "Aucun emplacement correspondant",
-    "databaseHint": "{place} · Base de données"
+    "databaseHint": "{place} · Base de données",
+    "rowHint": "Ligne dans {place}",
+    "more": "{count, plural, one {Un autre emplacement correspond.} many {# autres emplacements correspondent.} other {# autres emplacements correspondent.}} Saisissez davantage du titre pour les voir."
   },
   "templatePicker": {
     "title": "Nouvelle page à partir d’un modèle",

@@ -586,8 +586,7 @@
       "output": "db6b960c64c3a0e7"
     },
     "account.calendars.nameLabel": {
-      "source": "5311a730714f60be",
-      "output": "e09b37bcc4f301f4"
+      "source": "e09b37bcc4f301f4"
     },
     "account.calendars.namePlaceholder": {
       "source": "7154c0a9e8d27cc2",
@@ -8759,8 +8758,7 @@
       "output": "112f3ccb1b36a86a"
     },
     "database.aiFill.instructionExtra": {
-      "source": "2201e65c15361482",
-      "output": "8aa2ea5803a16b5a"
+      "source": "8e31c65c5f09f18f"
     },
     "database.aiFill.instructionPlaceholder": {
       "source": "ea490f765e1561ac",
@@ -9129,6 +9127,9 @@
     "database.cells.dateRange": {
       "source": "155ecda4d82d1a84",
       "output": "c72e51fdcb01a621"
+    },
+    "database.cells.done": {
+      "source": "25d52d7e86650364"
     },
     "database.cells.empty": {
       "source": "f4e0ac08042c987a",
@@ -11382,9 +11383,15 @@
       "source": "bcf322b7cb4d2f00",
       "output": "b703d4e30767f4c1"
     },
+    "dialogs.movePage.more": {
+      "source": "098fe151e23769b8"
+    },
     "dialogs.movePage.placeholder": {
       "source": "8e52274b06ea9994",
       "output": "7d2d172030f1fe05"
+    },
+    "dialogs.movePage.rowHint": {
+      "source": "7b04ce0971d50ac3"
     },
     "dialogs.movePage.topLevel": {
       "source": "51f098354394bd37",
@@ -12362,8 +12369,7 @@
       "output": "526e0087cc3f254d"
     },
     "document.cover.promptLabelOptional": {
-      "source": "39b8c225867720ae",
-      "output": "f6cbe2f0c1f8a38b"
+      "source": "5a3c9c535f0934bb"
     },
     "document.cover.promptPlaceholder": {
       "source": "56e60b00ed8f76f8",
@@ -19406,8 +19412,7 @@
       "output": "2772841064fdece4"
     },
     "features.datenbank-eigenschaften.details.p1": {
-      "source": "231b72c3094ef885",
-      "output": "247fb7de858c1c24"
+      "source": "f5cf13a9d9cd64df"
     },
     "features.datenbank-eigenschaften.details.p2": {
       "source": "c68fb200cf6dcf2b",
@@ -21848,12 +21853,10 @@
       "output": "5684f297dfd6c011"
     },
     "features.seite-verschieben.details.p1": {
-      "source": "b43e360fa7daec51",
-      "output": "8f04ebaee6d8da4a"
+      "source": "3ed8c0c6cf39bbdc"
     },
     "features.seite-verschieben.details.p2": {
-      "source": "c63650d3b8b8774f",
-      "output": "b13602a61a970786"
+      "source": "ef6b526a06c12df2"
     },
     "features.seite-verschieben.details.p3": {
       "source": "2f325689f41e3321",
@@ -33019,6 +33022,12 @@
       "source": "b53b1072a1d96ae7",
       "output": "de2a34de61a19487"
     },
+    "shell.paletteCommands.rowPeek.properties": {
+      "source": "4b221a4eefe00fa3"
+    },
+    "shell.paletteCommands.rowPeek.propertiesKeywords": {
+      "source": "44c285c6add3da4d"
+    },
     "shell.paletteCommands.rowPeek.trash": {
       "source": "2ede4252ace85612",
       "output": "500a5e79bf2164ac"
@@ -35310,8 +35319,7 @@
       "output": "dc937b59892604f5"
     },
     "workflows.approval.noteModes.optional": {
-      "source": "6948558c819d7f93",
-      "output": "59be71333c960fd0"
+      "source": "59be71333c960fd0"
     },
     "workflows.approval.noteModes.required": {
       "source": "6a047feca62ba9be",
@@ -36738,8 +36746,7 @@
       "output": "2772a5ab61cee82f"
     },
     "workflows.test.input": {
-      "source": "402378d871eaad4c",
-      "output": "f515a9c496365e5a"
+      "source": "5459d8d1ab4bb725"
     },
     "workflows.test.inputHint": {
       "source": "9b4007265103fcbe",
@@ -37429,8 +37436,7 @@
       "output": "2823d6a019783574"
     },
     "account.calendars.nameLabel": {
-      "source": "5311a730714f60be",
-      "output": "42bb5727b2fd10b3"
+      "source": "e09b37bcc4f301f4"
     },
     "account.calendars.namePlaceholder": {
       "source": "7154c0a9e8d27cc2",
@@ -45602,8 +45608,7 @@
       "output": "07dbe28f35c9ec85"
     },
     "database.aiFill.instructionExtra": {
-      "source": "2201e65c15361482",
-      "output": "3bccbc6e24064da7"
+      "source": "8e31c65c5f09f18f"
     },
     "database.aiFill.instructionPlaceholder": {
       "source": "ea490f765e1561ac",
@@ -45972,6 +45977,9 @@
     "database.cells.dateRange": {
       "source": "155ecda4d82d1a84",
       "output": "b46eb935f1b57a0c"
+    },
+    "database.cells.done": {
+      "source": "25d52d7e86650364"
     },
     "database.cells.empty": {
       "source": "f4e0ac08042c987a",
@@ -48225,9 +48233,15 @@
       "source": "bcf322b7cb4d2f00",
       "output": "85fc1d269e371e2d"
     },
+    "dialogs.movePage.more": {
+      "source": "098fe151e23769b8"
+    },
     "dialogs.movePage.placeholder": {
       "source": "8e52274b06ea9994",
       "output": "03a53befdd2b7c09"
+    },
+    "dialogs.movePage.rowHint": {
+      "source": "7b04ce0971d50ac3"
     },
     "dialogs.movePage.topLevel": {
       "source": "51f098354394bd37",
@@ -49205,8 +49219,7 @@
       "output": "ee00b96fff266fe2"
     },
     "document.cover.promptLabelOptional": {
-      "source": "39b8c225867720ae",
-      "output": "6ad71d0a2d9a94a7"
+      "source": "5a3c9c535f0934bb"
     },
     "document.cover.promptPlaceholder": {
       "source": "56e60b00ed8f76f8",
@@ -56249,8 +56262,7 @@
       "output": "2a90952069a1247f"
     },
     "features.datenbank-eigenschaften.details.p1": {
-      "source": "231b72c3094ef885",
-      "output": "8b3d6614259e72aa"
+      "source": "f5cf13a9d9cd64df"
     },
     "features.datenbank-eigenschaften.details.p2": {
       "source": "c68fb200cf6dcf2b",
@@ -58687,12 +58699,10 @@
       "output": "b2c9ab0e42786ebc"
     },
     "features.seite-verschieben.details.p1": {
-      "source": "b43e360fa7daec51",
-      "output": "0e23b11ee140770a"
+      "source": "3ed8c0c6cf39bbdc"
     },
     "features.seite-verschieben.details.p2": {
-      "source": "c63650d3b8b8774f",
-      "output": "67cd39b836b8d5a1"
+      "source": "ef6b526a06c12df2"
     },
     "features.seite-verschieben.details.p3": {
       "source": "2f325689f41e3321",
@@ -69858,6 +69868,12 @@
       "source": "b53b1072a1d96ae7",
       "output": "10ebd831ba88ad73"
     },
+    "shell.paletteCommands.rowPeek.properties": {
+      "source": "4b221a4eefe00fa3"
+    },
+    "shell.paletteCommands.rowPeek.propertiesKeywords": {
+      "source": "44c285c6add3da4d"
+    },
     "shell.paletteCommands.rowPeek.trash": {
       "source": "2ede4252ace85612",
       "output": "ea925a10072e1cac"
@@ -72148,8 +72164,7 @@
       "output": "9e3fc69d0d9cdcd5"
     },
     "workflows.approval.noteModes.optional": {
-      "source": "6948558c819d7f93",
-      "output": "a6e63474985fa190"
+      "source": "59be71333c960fd0"
     },
     "workflows.approval.noteModes.required": {
       "source": "6a047feca62ba9be",
@@ -73576,8 +73591,7 @@
       "output": "62b98561d000a8a9"
     },
     "workflows.test.input": {
-      "source": "402378d871eaad4c",
-      "output": "bf5bb125c2cd40d6"
+      "source": "5459d8d1ab4bb725"
     },
     "workflows.test.inputHint": {
       "source": "9b4007265103fcbe",
@@ -74267,8 +74281,7 @@
       "output": "35b82de8bdbae1ad"
     },
     "account.calendars.nameLabel": {
-      "source": "5311a730714f60be",
-      "output": "c7f0e83fb963a463"
+      "source": "e09b37bcc4f301f4"
     },
     "account.calendars.namePlaceholder": {
       "source": "7154c0a9e8d27cc2",
@@ -82440,8 +82453,7 @@
       "output": "112f3ccb1b36a86a"
     },
     "database.aiFill.instructionExtra": {
-      "source": "2201e65c15361482",
-      "output": "f1d37de6e57711fd"
+      "source": "8e31c65c5f09f18f"
     },
     "database.aiFill.instructionPlaceholder": {
       "source": "ea490f765e1561ac",
@@ -82810,6 +82822,9 @@
     "database.cells.dateRange": {
       "source": "155ecda4d82d1a84",
       "output": "1fbdd164277d7d94"
+    },
+    "database.cells.done": {
+      "source": "25d52d7e86650364"
     },
     "database.cells.empty": {
       "source": "f4e0ac08042c987a",
@@ -85063,9 +85078,15 @@
       "source": "bcf322b7cb4d2f00",
       "output": "a36ed737526129d2"
     },
+    "dialogs.movePage.more": {
+      "source": "098fe151e23769b8"
+    },
     "dialogs.movePage.placeholder": {
       "source": "8e52274b06ea9994",
       "output": "ee0d1057ed03eca7"
+    },
+    "dialogs.movePage.rowHint": {
+      "source": "7b04ce0971d50ac3"
     },
     "dialogs.movePage.topLevel": {
       "source": "51f098354394bd37",
@@ -86030,8 +86051,7 @@
       "output": "526e0087cc3f254d"
     },
     "document.cover.promptLabelOptional": {
-      "source": "39b8c225867720ae",
-      "output": "345cb10f59b1b18d"
+      "source": "5a3c9c535f0934bb"
     },
     "document.cover.promptPlaceholder": {
       "source": "56e60b00ed8f76f8",
@@ -93067,8 +93087,7 @@
       "output": "c9e22124a62bfb63"
     },
     "features.datenbank-eigenschaften.details.p1": {
-      "source": "231b72c3094ef885",
-      "output": "5f197c420410cf48"
+      "source": "f5cf13a9d9cd64df"
     },
     "features.datenbank-eigenschaften.details.p2": {
       "source": "c68fb200cf6dcf2b",
@@ -95505,12 +95524,10 @@
       "output": "9e4b4e2aa431819b"
     },
     "features.seite-verschieben.details.p1": {
-      "source": "b43e360fa7daec51",
-      "output": "241dfe883bb36169"
+      "source": "3ed8c0c6cf39bbdc"
     },
     "features.seite-verschieben.details.p2": {
-      "source": "c63650d3b8b8774f",
-      "output": "04cca6f18629796e"
+      "source": "ef6b526a06c12df2"
     },
     "features.seite-verschieben.details.p3": {
       "source": "2f325689f41e3321",
@@ -106673,6 +106690,12 @@
       "source": "b53b1072a1d96ae7",
       "output": "41db0c27306349f1"
     },
+    "shell.paletteCommands.rowPeek.properties": {
+      "source": "4b221a4eefe00fa3"
+    },
+    "shell.paletteCommands.rowPeek.propertiesKeywords": {
+      "source": "44c285c6add3da4d"
+    },
     "shell.paletteCommands.rowPeek.trash": {
       "source": "2ede4252ace85612",
       "output": "66c2b79db19eb42d"
@@ -108963,8 +108986,7 @@
       "output": "290106c8a56a482a"
     },
     "workflows.approval.noteModes.optional": {
-      "source": "6948558c819d7f93",
-      "output": "84b9d6d04178de5e"
+      "source": "59be71333c960fd0"
     },
     "workflows.approval.noteModes.required": {
       "source": "6a047feca62ba9be",
@@ -110391,8 +110413,7 @@
       "output": "d68c221bbd518d24"
     },
     "workflows.test.input": {
-      "source": "402378d871eaad4c",
-      "output": "662081d64d1d6541"
+      "source": "5459d8d1ab4bb725"
     },
     "workflows.test.inputHint": {
       "source": "9b4007265103fcbe",
@@ -111082,8 +111103,7 @@
       "output": "559ec1c508ce8790"
     },
     "account.calendars.nameLabel": {
-      "source": "5311a730714f60be",
-      "output": "44a2b0eef0b9c6c4"
+      "source": "e09b37bcc4f301f4"
     },
     "account.calendars.namePlaceholder": {
       "source": "7154c0a9e8d27cc2",
@@ -119254,8 +119274,7 @@
       "output": "b865fbbd2d5d302f"
     },
     "database.aiFill.instructionExtra": {
-      "source": "2201e65c15361482",
-      "output": "32774b57926d2d66"
+      "source": "8e31c65c5f09f18f"
     },
     "database.aiFill.instructionPlaceholder": {
       "source": "ea490f765e1561ac",
@@ -119624,6 +119643,9 @@
     "database.cells.dateRange": {
       "source": "155ecda4d82d1a84",
       "output": "fe50beb2c8ea8184"
+    },
+    "database.cells.done": {
+      "source": "25d52d7e86650364"
     },
     "database.cells.empty": {
       "source": "f4e0ac08042c987a",
@@ -121877,9 +121899,15 @@
       "source": "bcf322b7cb4d2f00",
       "output": "5f9040ba5da3d947"
     },
+    "dialogs.movePage.more": {
+      "source": "098fe151e23769b8"
+    },
     "dialogs.movePage.placeholder": {
       "source": "8e52274b06ea9994",
       "output": "a35d47d5ff042d51"
+    },
+    "dialogs.movePage.rowHint": {
+      "source": "7b04ce0971d50ac3"
     },
     "dialogs.movePage.topLevel": {
       "source": "51f098354394bd37",
@@ -122844,8 +122872,7 @@
       "output": "6fb818621896d9df"
     },
     "document.cover.promptLabelOptional": {
-      "source": "39b8c225867720ae",
-      "output": "037b6b70cfef4220"
+      "source": "5a3c9c535f0934bb"
     },
     "document.cover.promptPlaceholder": {
       "source": "56e60b00ed8f76f8",
@@ -129880,8 +129907,7 @@
       "output": "b7c6c80545c5a5b2"
     },
     "features.datenbank-eigenschaften.details.p1": {
-      "source": "231b72c3094ef885",
-      "output": "dc1d5248bc9732cc"
+      "source": "f5cf13a9d9cd64df"
     },
     "features.datenbank-eigenschaften.details.p2": {
       "source": "c68fb200cf6dcf2b",
@@ -132318,12 +132344,10 @@
       "output": "4d012366346fb291"
     },
     "features.seite-verschieben.details.p1": {
-      "source": "b43e360fa7daec51",
-      "output": "6bb67ff14348ee52"
+      "source": "3ed8c0c6cf39bbdc"
     },
     "features.seite-verschieben.details.p2": {
-      "source": "c63650d3b8b8774f",
-      "output": "e7f3d1af146b58ba"
+      "source": "ef6b526a06c12df2"
     },
     "features.seite-verschieben.details.p3": {
       "source": "2f325689f41e3321",
@@ -143485,6 +143509,12 @@
       "source": "b53b1072a1d96ae7",
       "output": "d17db71c2e7bf558"
     },
+    "shell.paletteCommands.rowPeek.properties": {
+      "source": "4b221a4eefe00fa3"
+    },
+    "shell.paletteCommands.rowPeek.propertiesKeywords": {
+      "source": "44c285c6add3da4d"
+    },
     "shell.paletteCommands.rowPeek.trash": {
       "source": "2ede4252ace85612",
       "output": "349e779a3284b281"
@@ -145775,8 +145805,7 @@
       "output": "f56b9cfaeb2742d4"
     },
     "workflows.approval.noteModes.optional": {
-      "source": "6948558c819d7f93",
-      "output": "888ecfe8754dffc4"
+      "source": "59be71333c960fd0"
     },
     "workflows.approval.noteModes.required": {
       "source": "6a047feca62ba9be",
@@ -147203,8 +147232,7 @@
       "output": "d72a1ae2a50750dc"
     },
     "workflows.test.input": {
-      "source": "402378d871eaad4c",
-      "output": "3c64c970474340a0"
+      "source": "5459d8d1ab4bb725"
     },
     "workflows.test.inputHint": {
       "source": "9b4007265103fcbe",
@@ -147894,8 +147922,7 @@
       "output": "a8a537811ec9067c"
     },
     "account.calendars.nameLabel": {
-      "source": "5311a730714f60be",
-      "output": "f072d91ba95078ec"
+      "source": "e09b37bcc4f301f4"
     },
     "account.calendars.namePlaceholder": {
       "source": "7154c0a9e8d27cc2",
@@ -156066,8 +156093,7 @@
       "output": "0d4d725a6c8a9c7a"
     },
     "database.aiFill.instructionExtra": {
-      "source": "2201e65c15361482",
-      "output": "b804a716f5838a81"
+      "source": "8e31c65c5f09f18f"
     },
     "database.aiFill.instructionPlaceholder": {
       "source": "ea490f765e1561ac",
@@ -156436,6 +156462,9 @@
     "database.cells.dateRange": {
       "source": "155ecda4d82d1a84",
       "output": "0c163a3294412a2f"
+    },
+    "database.cells.done": {
+      "source": "25d52d7e86650364"
     },
     "database.cells.empty": {
       "source": "f4e0ac08042c987a",
@@ -158689,9 +158718,15 @@
       "source": "bcf322b7cb4d2f00",
       "output": "541ab159fbbcb952"
     },
+    "dialogs.movePage.more": {
+      "source": "098fe151e23769b8"
+    },
     "dialogs.movePage.placeholder": {
       "source": "8e52274b06ea9994",
       "output": "cf41a85daff96058"
+    },
+    "dialogs.movePage.rowHint": {
+      "source": "7b04ce0971d50ac3"
     },
     "dialogs.movePage.topLevel": {
       "source": "51f098354394bd37",
@@ -159656,8 +159691,7 @@
       "output": "1d6e3b45e9b1ebcb"
     },
     "document.cover.promptLabelOptional": {
-      "source": "39b8c225867720ae",
-      "output": "baee46a42fe44ad9"
+      "source": "5a3c9c535f0934bb"
     },
     "document.cover.promptPlaceholder": {
       "source": "56e60b00ed8f76f8",
@@ -166692,8 +166726,7 @@
       "output": "a8ac4785ae9e1f75"
     },
     "features.datenbank-eigenschaften.details.p1": {
-      "source": "231b72c3094ef885",
-      "output": "c3a6fc304620d200"
+      "source": "f5cf13a9d9cd64df"
     },
     "features.datenbank-eigenschaften.details.p2": {
       "source": "c68fb200cf6dcf2b",
@@ -169130,12 +169163,10 @@
       "output": "5d55df16de67476e"
     },
     "features.seite-verschieben.details.p1": {
-      "source": "b43e360fa7daec51",
-      "output": "05368eb4d67987bc"
+      "source": "3ed8c0c6cf39bbdc"
     },
     "features.seite-verschieben.details.p2": {
-      "source": "c63650d3b8b8774f",
-      "output": "19054a9c064b6cc4"
+      "source": "ef6b526a06c12df2"
     },
     "features.seite-verschieben.details.p3": {
       "source": "2f325689f41e3321",
@@ -180297,6 +180328,12 @@
       "source": "b53b1072a1d96ae7",
       "output": "90c91f4921d72275"
     },
+    "shell.paletteCommands.rowPeek.properties": {
+      "source": "4b221a4eefe00fa3"
+    },
+    "shell.paletteCommands.rowPeek.propertiesKeywords": {
+      "source": "44c285c6add3da4d"
+    },
     "shell.paletteCommands.rowPeek.trash": {
       "source": "2ede4252ace85612",
       "output": "fa64c0fadff3cb5f"
@@ -182587,8 +182624,7 @@
       "output": "ed0a2968058c5ac4"
     },
     "workflows.approval.noteModes.optional": {
-      "source": "6948558c819d7f93",
-      "output": "d89e235c662be8b4"
+      "source": "59be71333c960fd0"
     },
     "workflows.approval.noteModes.required": {
       "source": "6a047feca62ba9be",
@@ -184015,8 +184051,7 @@
       "output": "5716d715d6b9181c"
     },
     "workflows.test.input": {
-      "source": "402378d871eaad4c",
-      "output": "bc6a2a4a2a6aff34"
+      "source": "5459d8d1ab4bb725"
     },
     "workflows.test.inputHint": {
       "source": "9b4007265103fcbe",
@@ -184706,8 +184741,7 @@
       "output": "ae0f63ed98586a32"
     },
     "account.calendars.nameLabel": {
-      "source": "5311a730714f60be",
-      "output": "b8bb400ba8aad177"
+      "source": "e09b37bcc4f301f4"
     },
     "account.calendars.namePlaceholder": {
       "source": "7154c0a9e8d27cc2",
@@ -192878,8 +192912,7 @@
       "output": "a582fcc5fd59fb11"
     },
     "database.aiFill.instructionExtra": {
-      "source": "2201e65c15361482",
-      "output": "db76a4c8f8c91b57"
+      "source": "8e31c65c5f09f18f"
     },
     "database.aiFill.instructionPlaceholder": {
       "source": "ea490f765e1561ac",
@@ -193248,6 +193281,9 @@
     "database.cells.dateRange": {
       "source": "155ecda4d82d1a84",
       "output": "60dd033bd5f4d6ad"
+    },
+    "database.cells.done": {
+      "source": "25d52d7e86650364"
     },
     "database.cells.empty": {
       "source": "f4e0ac08042c987a",
@@ -195501,9 +195537,15 @@
       "source": "bcf322b7cb4d2f00",
       "output": "06c43e1125a42aa5"
     },
+    "dialogs.movePage.more": {
+      "source": "098fe151e23769b8"
+    },
     "dialogs.movePage.placeholder": {
       "source": "8e52274b06ea9994",
       "output": "f1c4eb8a5d66b482"
+    },
+    "dialogs.movePage.rowHint": {
+      "source": "7b04ce0971d50ac3"
     },
     "dialogs.movePage.topLevel": {
       "source": "51f098354394bd37",
@@ -196468,8 +196510,7 @@
       "output": "9bca8282a1b12c39"
     },
     "document.cover.promptLabelOptional": {
-      "source": "39b8c225867720ae",
-      "output": "c18e8e80bbf9faaf"
+      "source": "5a3c9c535f0934bb"
     },
     "document.cover.promptPlaceholder": {
       "source": "56e60b00ed8f76f8",
@@ -203504,8 +203545,7 @@
       "output": "feadd8c1a3bf8f21"
     },
     "features.datenbank-eigenschaften.details.p1": {
-      "source": "231b72c3094ef885",
-      "output": "ca4009b2bf33867a"
+      "source": "f5cf13a9d9cd64df"
     },
     "features.datenbank-eigenschaften.details.p2": {
       "source": "c68fb200cf6dcf2b",
@@ -205942,12 +205982,10 @@
       "output": "a64df14b9e047ecc"
     },
     "features.seite-verschieben.details.p1": {
-      "source": "b43e360fa7daec51",
-      "output": "f0ff13fa6b03c737"
+      "source": "3ed8c0c6cf39bbdc"
     },
     "features.seite-verschieben.details.p2": {
-      "source": "c63650d3b8b8774f",
-      "output": "f39bb721d5cd5bde"
+      "source": "ef6b526a06c12df2"
     },
     "features.seite-verschieben.details.p3": {
       "source": "2f325689f41e3321",
@@ -217109,6 +217147,12 @@
       "source": "b53b1072a1d96ae7",
       "output": "ba8b136228e331f6"
     },
+    "shell.paletteCommands.rowPeek.properties": {
+      "source": "4b221a4eefe00fa3"
+    },
+    "shell.paletteCommands.rowPeek.propertiesKeywords": {
+      "source": "44c285c6add3da4d"
+    },
     "shell.paletteCommands.rowPeek.trash": {
       "source": "2ede4252ace85612",
       "output": "462e0c38c6ec8fb8"
@@ -219399,8 +219443,7 @@
       "output": "b30f40d8dbcefd13"
     },
     "workflows.approval.noteModes.optional": {
-      "source": "6948558c819d7f93",
-      "output": "5bd77913ea9e6309"
+      "source": "59be71333c960fd0"
     },
     "workflows.approval.noteModes.required": {
       "source": "6a047feca62ba9be",
@@ -220827,8 +220870,7 @@
       "output": "29cb27d0f7b7c7b8"
     },
     "workflows.test.input": {
-      "source": "402378d871eaad4c",
-      "output": "06f9c8ba3a6e32c8"
+      "source": "5459d8d1ab4bb725"
     },
     "workflows.test.inputHint": {
       "source": "9b4007265103fcbe",
@@ -221518,8 +221560,7 @@
       "output": "edfa2a9f5cb6ccfe"
     },
     "account.calendars.nameLabel": {
-      "source": "5311a730714f60be",
-      "output": "9f2ea33b5a142e4a"
+      "source": "e09b37bcc4f301f4"
     },
     "account.calendars.namePlaceholder": {
       "source": "7154c0a9e8d27cc2",
@@ -229677,8 +229718,7 @@
       "output": "324815baa1d79ff1"
     },
     "database.aiFill.instructionExtra": {
-      "source": "2201e65c15361482",
-      "output": "268712741b7b7e18"
+      "source": "8e31c65c5f09f18f"
     },
     "database.aiFill.instructionPlaceholder": {
       "source": "ea490f765e1561ac",
@@ -230047,6 +230087,9 @@
     "database.cells.dateRange": {
       "source": "155ecda4d82d1a84",
       "output": "4bd47781a02d4734"
+    },
+    "database.cells.done": {
+      "source": "25d52d7e86650364"
     },
     "database.cells.empty": {
       "source": "f4e0ac08042c987a",
@@ -232300,9 +232343,15 @@
       "source": "bcf322b7cb4d2f00",
       "output": "bc1fec27d8c0ea0b"
     },
+    "dialogs.movePage.more": {
+      "source": "098fe151e23769b8"
+    },
     "dialogs.movePage.placeholder": {
       "source": "8e52274b06ea9994",
       "output": "22e0a3edc362644d"
+    },
+    "dialogs.movePage.rowHint": {
+      "source": "7b04ce0971d50ac3"
     },
     "dialogs.movePage.topLevel": {
       "source": "51f098354394bd37",
@@ -233267,8 +233316,7 @@
       "output": "46332f9d834ef8dd"
     },
     "document.cover.promptLabelOptional": {
-      "source": "39b8c225867720ae",
-      "output": "3c26d4a09e8d695b"
+      "source": "5a3c9c535f0934bb"
     },
     "document.cover.promptPlaceholder": {
       "source": "56e60b00ed8f76f8",
@@ -240295,8 +240343,7 @@
       "output": "7c3793b5fc9042bd"
     },
     "features.datenbank-eigenschaften.details.p1": {
-      "source": "231b72c3094ef885",
-      "output": "0d6d564e2285afe7"
+      "source": "f5cf13a9d9cd64df"
     },
     "features.datenbank-eigenschaften.details.p2": {
       "source": "c68fb200cf6dcf2b",
@@ -242733,12 +242780,10 @@
       "output": "bf6986ea23665ce7"
     },
     "features.seite-verschieben.details.p1": {
-      "source": "b43e360fa7daec51",
-      "output": "9888e3f24d3e8878"
+      "source": "3ed8c0c6cf39bbdc"
     },
     "features.seite-verschieben.details.p2": {
-      "source": "c63650d3b8b8774f",
-      "output": "cf949b85e5a82ad3"
+      "source": "ef6b526a06c12df2"
     },
     "features.seite-verschieben.details.p3": {
       "source": "2f325689f41e3321",
@@ -253865,6 +253910,12 @@
       "source": "b53b1072a1d96ae7",
       "output": "0e0e51daa2c3912a"
     },
+    "shell.paletteCommands.rowPeek.properties": {
+      "source": "4b221a4eefe00fa3"
+    },
+    "shell.paletteCommands.rowPeek.propertiesKeywords": {
+      "source": "44c285c6add3da4d"
+    },
     "shell.paletteCommands.rowPeek.trash": {
       "source": "2ede4252ace85612",
       "output": "74448776f5b9cb4f"
@@ -256150,8 +256201,7 @@
       "output": "e368a5cc450f3e97"
     },
     "workflows.approval.noteModes.optional": {
-      "source": "6948558c819d7f93",
-      "output": "a6e63474985fa190"
+      "source": "59be71333c960fd0"
     },
     "workflows.approval.noteModes.required": {
       "source": "6a047feca62ba9be",
@@ -257578,8 +257628,7 @@
       "output": "640a0c238f30360c"
     },
     "workflows.test.input": {
-      "source": "402378d871eaad4c",
-      "output": "bf5bb125c2cd40d6"
+      "source": "5459d8d1ab4bb725"
     },
     "workflows.test.inputHint": {
       "source": "9b4007265103fcbe",

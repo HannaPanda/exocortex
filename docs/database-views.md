@@ -696,7 +696,8 @@ Strg, Cmd, Shift or the middle button still goes to the row's own page
   (`palette/row-peek-commands.tsx`).
 - **Its own menu, over the whole height (issue #330).** The panel lies over
   the whole `DocumentView`, the top bar included, so the three dots at the
-  top right while a row is open are the row's (`row-peek-menu.tsx`): copy
+  top right while a row is open are the row's (`row-peek-menu.tsx`): its
+  page properties, the dialog of the whole page (issue #456), copy
   link, duplicate (the copy then opens in the panel), move and "Zeile in den
   Papierkorb", through the same batch row routes as the table's handle menu.
   Before this the panel started below the top bar and the database's menu
@@ -953,6 +954,8 @@ created or last changed a row, read-only.
   Backspace in the empty search takes out the last person, Escape or a click
   outside commits. It keeps a draft while open and writes once when it closes,
   so a refetch does not close it and one decision is one write.
+  A MULTI_SELECT cell keeps the same contract (issue #454): neither is keyed on
+  its value in `cells.tsx`, because a remount would close the open menu.
 - **Only members are added.** `PATCH .../values` (and the batch route) refuse
   an id the cell does not already hold unless it is a member of the
   workspace (`database_person_not_member`); an id it holds may stay. That keeps
