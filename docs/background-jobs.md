@@ -972,6 +972,19 @@ nothing was written for it, so the next run picks it up again. Ordinary
 indexing embeds a page as it goes, so this sweep exists only for pages that
 predate the feature or that were written while it was off.
 
+#### Watching the vectors
+
+There is no dashboard for this; each number has one place:
+
+| Question                               | Where                                                                                                                                                             |
+| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| How far is an index?                   | Verwaltung, KI-Modelle, or `exo_embedding_indexes`: pages still missing per model                                                                                 |
+| Is the sweep stuck?                    | `docker exec exocortex-redis redis-cli zcard bull:embedding-backfill:failed`, and the same with `completed`                                                       |
+| How often did full text answer alone?  | `journalctl -u exocortex-api --since today \| grep -c "answering from full-text only"`; each line carries the reason, a timeout included                          |
+| Which pages could not be embedded?     | `journalctl -u exocortex-worker --since today \| grep "Could not embed a document"`                                                                               |
+| CPU and memory of the local server     | `docker stats --no-stream exocortex-embeddings`; `docker inspect -f '{{.State.OOMKilled}} {{.RestartCount}}' exocortex-embeddings` says whether 2 GB were too few |
+| How long does a question take, really? | `node scripts/embedding-benchmark.mjs --url http://127.0.0.1:11434 --load`: p50, p95 at 1, 5 and 10 at once, quiet and while indexing                             |
+
 ### `backfill-attachment-search-text`: the pages whose attachments were never indexed
 
 Every ten minutes, a batch of up to 200 pages whose `document_search_index`
