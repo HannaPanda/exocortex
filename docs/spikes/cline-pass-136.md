@@ -219,8 +219,6 @@ not say); hard-coding the unofficial limits was a non-goal and was not done.
   Ionstream, StepFun, DigitalOcean and Morph at 96 to 354 tokens/s. A model row
   for it with the same routing override, or mapping the equivalent to the row
   that has one, would keep fallbacks on the fast route.
-- **The refusal status is not counted.** `ops_event` says that a fallback
-  happened, not whether Cline said 429 or 500. #147 needs exactly that signal.
 - **Background calls are invisible to the usage report** (ADR-123 names them).
   Cline's dashboard therefore shows more than eXocortex does; the open
   comparison of 2026-12-12 in #392 is unchanged.
