@@ -1246,6 +1246,58 @@ describe('semantic search', () => {
     }
   }, 60_000);
 
+  it('passes over a workspace that refuses the provider, whose pages are newer (issue #154)', async () => {
+    semanticModel = null;
+    const documentId = await indexedPage('Wartet dahinter', 'Ein Text von vorher.');
+    const closed = await prisma.workspace.create({
+      data: {
+        name: 'Ohne Anbieter',
+        slug: `closed-${documentId}`,
+        settings: { create: { key: 'ai.providerOpenrouterAllowed', value: false } },
+        documents: {
+          create: { title: 'Neuer', orderKey: 'a0', createdById: userId, updatedById: userId },
+        },
+      },
+      include: { documents: true },
+    });
+    const closedPage = closed.documents[0]!.id;
+    await prisma.$executeRaw`
+      INSERT INTO "document_search_index" ("documentId", "workspaceId", "title", "plainText", "updatedAt")
+      VALUES (${closedPage}, ${closed.id}, 'Neuer', 'Text', now() + interval '1 day')
+    `;
+
+    semanticModel = TEST_EMBEDDING_MODEL;
+    try {
+      const processor = createMaintenanceProcessor({
+        openRouterBaseUrl: OPENROUTER_TEST_BASE_URL,
+        appUrl: APP_TEST_URL,
+        prisma,
+        queues,
+        storage: recordingStorage(),
+        bus,
+        search,
+        embeddingBackfillBatchSize: 1,
+        settings: stubSettings({
+          'search.semanticEnabled': true,
+          'search.embeddingModelSlug': TEST_EMBEDDING_MODEL,
+        }),
+      });
+      await processor(
+        contextFor<'maintenance'>({
+          correlationId: 'backfill-154',
+          task: 'backfill-embeddings',
+          workspaceId: null,
+          documentId: null,
+        }).context,
+      );
+      expect(await prisma.documentEmbedding.count({ where: { documentId } })).toBe(1);
+      expect(await prisma.documentEmbedding.count({ where: { documentId: closedPage } })).toBe(0);
+    } finally {
+      semanticModel = null;
+      await prisma.workspace.delete({ where: { id: closed.id } });
+    }
+  }, 60_000);
+
   it('settles a page of figures the model refuses at full length, and asks no more (issue #329)', async () => {
     semanticModel = null;
     // About 24000 characters of amounts and dates, which the old character

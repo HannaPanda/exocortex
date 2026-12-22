@@ -389,7 +389,7 @@ describes each of them.
   rank, and falls back to full-text alone whenever the embedding call fails.
   `packages/database` reaches the model through a port, never by importing
   `@exocortex/ai`. One input is cut to an estimated token budget
-  (`fitInput`), never to a character count, and a refusal for length is
+  (`EmbeddingClient.prepare`), never to a character count, and a refusal for length is
   answered once with the byte bound that cannot be refused (#329).
 - ADR-021: the memory keeps distilled facts above its session notes. A fact is
   an ordinary page plus a `MemoryFact` sidecar row; a nightly job judges notes

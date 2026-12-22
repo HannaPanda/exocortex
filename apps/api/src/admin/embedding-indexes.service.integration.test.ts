@@ -101,6 +101,32 @@ describe('EmbeddingIndexesService', () => {
     expect(of(RETIRED)).toMatchObject({ role: 'retired', model: null, missingPages: null });
   });
 
+  it('leaves out pages the provider may not see, but not for a local model', async () => {
+    const missing = async (key: string) =>
+      (await service.list()).indexes.find((index) => index.key === key)!.missingPages!;
+    const page = await prisma.document.create({
+      data: {
+        workspaceId,
+        title: 'Drei',
+        orderKey: generateOrderKey(null, null),
+        createdById: userId,
+        updatedById: userId,
+      },
+    });
+    const before = { active: await missing(ACTIVE), shadow: await missing(SHADOW_KEY) };
+    await prisma.$executeRaw`
+      INSERT INTO "document_search_index" ("documentId", "workspaceId", "title", "plainText", "updatedAt")
+      VALUES (${page.id}, ${workspaceId}, 'Drei', 'Text', now())
+    `;
+    expect(await missing(ACTIVE)).toBe(before.active + 1);
+    await prisma.workspaceSetting.create({
+      data: { workspaceId, key: 'ai.providerOpenrouterAllowed', value: false },
+    });
+    expect(await missing(ACTIVE)).toBe(before.active);
+    expect(await missing(SHADOW_KEY)).toBe(before.shadow + 1);
+    await prisma.document.delete({ where: { id: page.id } });
+  });
+
   it('refuses to delete the two that are kept, also while search is off', async () => {
     settings = { ...settings, 'search.semanticEnabled': false };
     for (const key of [ACTIVE, SHADOW_KEY]) {

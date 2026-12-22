@@ -39,10 +39,22 @@ export async function countEmbeddingIndexes(prisma: PrismaClient): Promise<Embed
   `;
 }
 
-/** Pages owed a vector that have none under this key. */
+/** Keeps a query over `index` to the pages outside these workspaces. */
+export function outsideWorkspaces(workspaceIds: readonly string[]): Prisma.Sql {
+  return workspaceIds.length === 0
+    ? Prisma.empty
+    : Prisma.sql`AND index."workspaceId" NOT IN (${Prisma.join([...workspaceIds])})`;
+}
+
+/**
+ * Pages owed a vector that have none under this key. `refusing` are the
+ * workspaces whose pages the model's provider may not see: they never get
+ * one, so counting them would leave an index incomplete for ever.
+ */
 export async function countPagesWithoutEmbedding(
   prisma: PrismaClient,
   key: string,
+  refusing: readonly string[],
 ): Promise<number> {
   const [row] = await prisma.$queryRaw<{ count: number }[]>`
     SELECT count(*)::int AS "count"
@@ -54,6 +66,7 @@ export async function countPagesWithoutEmbedding(
           AND embedding."model" = ${key}
       )
       AND ${OWED_AN_EMBEDDING}
+      ${outsideWorkspaces(refusing)}
   `;
   return row?.count ?? 0;
 }

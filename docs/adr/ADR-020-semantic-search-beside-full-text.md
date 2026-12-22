@@ -87,6 +87,14 @@ no-op once they all have vectors, and a no-op while the setting is off.
 - Every search with the feature on costs one embedding call for the query. That
   is the price of the second half, and it is why the setting exists.
 
+## Addendum: superseded in part by ADR-146 (2026-12-22)
+
+Two consequences above no longer hold. A write leaves the rows of another
+model alone, and only an administrator deletes a retired index. The column has
+no fixed width: 1536, 768, 512 and 256 dimensions each have an index of their
+own. `EmbeddingClient.fitInput`, named below, is `EmbeddingClient.prepare`
+now, which also words a question and a page for the model.
+
 ## Addendum: the budget is counted in tokens (issue #329, 2026-11-28)
 
 The first version cut every input at 24000 characters, a figure estimated for

@@ -161,7 +161,7 @@ describe('two embedding models side by side', () => {
     const late = await page('Törnplan', 'Wetter Wind Welle');
     localWorks = true;
     expect(await rowsOf(late)).toEqual([{ model: HOSTED, dims: 1536 }]);
-    expect(await countPagesWithoutEmbedding(prisma, LOCAL_KEY)).toBeGreaterThan(0);
+    expect(await countPagesWithoutEmbedding(prisma, LOCAL_KEY, [])).toBeGreaterThan(0);
     // Nothing recorded the miss but the absent row, which is what the backfill reads.
     await search.writeEmbeddings(
       [

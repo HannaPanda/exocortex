@@ -169,6 +169,16 @@ export const aiModelCatalogQuerySchema = z.object({
 export type AiModelCatalogQuery = z.infer<typeof aiModelCatalogQuerySchema>;
 
 /**
+ * Embedding models for the deployment's own server (ADR-146), offered whether
+ * or not it runs one: the setting may be prepared first.
+ */
+export const LOCAL_EMBEDDING_MODELS: readonly string[] = [
+  'local/embeddinggemma-2:270m',
+  'local/embeddinggemma-2:270m@512',
+  'local/embeddinggemma-2:270m@256',
+];
+
+/**
  * Embedding models that answer a request for 1536 dimensions with exactly
  * 1536, which is what `document_embedding.embedding` holds (issue #171).
  *
@@ -180,16 +190,6 @@ export type AiModelCatalogQuery = z.infer<typeof aiModelCatalogQuerySchema>;
  * length, and the `:batch` variants, which `/embeddings` does not serve. A
  * model added here has to have been measured the same way.
  */
-/**
- * Embedding models for the deployment's own server (ADR-146), offered whether
- * or not it runs one: the setting may be prepared first.
- */
-export const LOCAL_EMBEDDING_MODELS: readonly string[] = [
-  'local/embeddinggemma-2:270m',
-  'local/embeddinggemma-2:270m@512',
-  'local/embeddinggemma-2:270m@256',
-];
-
 export const EMBEDDING_MODELS_FITTING_COLUMN: readonly string[] = [
   'google/gemini-embedding-001',
   'google/gemini-embedding-2',

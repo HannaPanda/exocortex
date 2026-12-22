@@ -1,11 +1,13 @@
 import { Inject, Injectable } from '@nestjs/common';
 
+import { workspacesRefusingProvider } from '@exocortex/auth';
 import { type ApiEnv } from '@exocortex/config';
 import {
   type EmbeddingIndex,
   type EmbeddingIndexDeleteResponse,
   type EmbeddingIndexListResponse,
   type EmbeddingIndexRole,
+  isLocalEmbeddingModel,
   parseEmbeddingModel,
 } from '@exocortex/contracts';
 import {
@@ -36,10 +38,11 @@ export class EmbeddingIndexesService {
   ) {}
 
   async list(): Promise<EmbeddingIndexListResponse> {
-    const [settings, named, counts] = await Promise.all([
+    const [settings, named, counts, refusing] = await Promise.all([
       this.settings.get(),
       this.named(),
       countEmbeddingIndexes(this.prisma),
+      workspacesRefusingProvider(this.prisma, 'openrouter'),
     ]);
     const byKey = new Map(counts.map((entry) => [entry.key, entry]));
     const indexes: EmbeddingIndex[] = [];
@@ -52,7 +55,11 @@ export class EmbeddingIndexesService {
         dimensions,
         pages: stored?.pages ?? 0,
         passages: stored?.passages ?? 0,
-        missingPages: await countPagesWithoutEmbedding(this.prisma, key),
+        missingPages: await countPagesWithoutEmbedding(
+          this.prisma,
+          key,
+          isLocalEmbeddingModel(model) ? [] : refusing,
+        ),
         lastWrittenAt: stored?.lastWrittenAt?.toISOString() ?? null,
       });
     }

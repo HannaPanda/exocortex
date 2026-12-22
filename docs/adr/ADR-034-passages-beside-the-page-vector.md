@@ -108,7 +108,7 @@ that nobody is editing.
 ## Addendum (issue #329, 2026-11-28)
 
 A passage goes through the same token budget as the page vector
-(`EmbeddingClient.fitInput`, see the addendum to
+(`EmbeddingClient.prepare`, see the addendum to
 [ADR-020](ADR-020-semantic-search-beside-full-text.md)) instead of being
 trusted for its length. At 2000 characters it fits for every kind of text
 measured, a passage of CJK or of mathematical symbols included; the budget is

@@ -202,6 +202,22 @@ export async function workspaceAllowsProvider(
   return providerRefusedBy(allowlist, provider) === null;
 }
 
+/**
+ * The workspaces whose content `provider` may not see, for a query over the
+ * whole deployment that has to leave their pages out.
+ */
+export async function workspacesRefusingProvider(
+  prisma: PrismaClient,
+  provider: string,
+): Promise<string[]> {
+  const workspaces = await prisma.workspace.findMany({ select: { id: true } });
+  const refusing: string[] = [];
+  for (const { id } of workspaces) {
+    if (!(await workspaceAllowsProvider(prisma, id, provider))) refusing.push(id);
+  }
+  return refusing;
+}
+
 /** The decision and, when it chose one, the connection row it chose. */
 export interface StoredAiConnectionResolution {
   resolution: InferenceResolution;

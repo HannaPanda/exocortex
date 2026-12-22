@@ -34,24 +34,24 @@ export interface LocalEmbeddingProviderOptions {
 
 export class LocalEmbeddingProvider implements EmbeddingProvider {
   public readonly id = 'local';
-  /** The lists of this process, one after another. Questions do not wait here. */
+  /**
+   * The small requests of this process, one after another. Two lists take
+   * turns, so an edited page does not wait behind a long one, and a question
+   * does not wait here at all.
+   */
   private queue: Promise<unknown> = Promise.resolve();
 
   constructor(private readonly options: LocalEmbeddingProviderOptions) {}
 
   async embed(request: EmbeddingRequest): Promise<EmbeddingResult> {
-    if (request.purpose === 'query') return this.embedAll(request, QUERY_TIMEOUT_MS);
-    const next = this.queue.then(() => this.embedAll(request, DOCUMENT_TIMEOUT_MS));
-    this.queue = next.catch(() => undefined);
-    return next;
-  }
-
-  private async embedAll(request: EmbeddingRequest, timeoutMs: number): Promise<EmbeddingResult> {
     const vectors: number[][] = [];
     let totalTokens = 0;
     for (let start = 0; start < request.input.length; start += TEXTS_PER_REQUEST) {
       const texts = request.input.slice(start, start + TEXTS_PER_REQUEST);
-      const answer = await this.ask(request, texts, timeoutMs);
+      const answer =
+        request.purpose === 'query'
+          ? await this.ask(request, texts, QUERY_TIMEOUT_MS)
+          : await this.inTurn(() => this.ask(request, texts, DOCUMENT_TIMEOUT_MS));
       if (answer.embeddings.length !== texts.length) {
         throw invalid(
           `${String(answer.embeddings.length)} embeddings for ${String(texts.length)} inputs`,
@@ -61,6 +61,12 @@ export class LocalEmbeddingProvider implements EmbeddingProvider {
       totalTokens += answer.prompt_eval_count ?? 0;
     }
     return { vectors, model: request.model, totalTokens, costMicroUsd: 0 };
+  }
+
+  private inTurn<T>(work: () => Promise<T>): Promise<T> {
+    const next = this.queue.then(work);
+    this.queue = next.catch(() => undefined);
+    return next;
   }
 
   private async ask(

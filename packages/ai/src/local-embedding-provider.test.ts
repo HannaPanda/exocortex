@@ -56,6 +56,22 @@ describe('LocalEmbeddingProvider (issue #153)', () => {
     await list;
   });
 
+  it('lets two lists take turns, one request at a time', async () => {
+    let running = 0;
+    const { provider, bodies } = server(async (body) => {
+      running += 1;
+      expect(running).toBe(1);
+      await Promise.resolve();
+      running -= 1;
+      return vectors(body);
+    });
+    await Promise.all([
+      provider.embed({ ...request, input: Array.from({ length: 12 }, () => 'lang') }),
+      provider.embed({ ...request, input: ['kurz'] }),
+    ]);
+    expect(bodies.map((body) => body.input[0])).toEqual(['lang', 'kurz', 'lang', 'lang']);
+  });
+
   it.each([
     ['too few vectors', () => Response.json({ embeddings: [] })],
     ['another length', () => Response.json({ embeddings: [[1, 2]] })],

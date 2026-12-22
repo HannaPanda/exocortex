@@ -938,7 +938,7 @@ acts. A scoped maintenance job (`workspaceId`) sweeps one workspace.
 ### `backfill-embeddings`: the semantic index catches up
 
 A no-op while `search.semanticEnabled` is off (ADR-020). With it on, every two
-minutes it takes the 25 newest pages that have no vector under the configured
+minutes it takes the newest pages, 32 at a time, that have no vector under the configured
 model, embeds them through the same `HybridSearchAdapter` the indexing worker
 writes through, and stops being work at all once they all have one. Newest
 first, because a deployment that has just switched the feature on is waiting
@@ -954,6 +954,12 @@ split: the first half of its time belongs to the index search answers from, the
 other half to the one being built, so neither waits for the other. How many
 pages each still misses is on Verwaltung, KI-Modelle and in
 `exo_embedding_indexes`.
+
+A model of this host's own (ADR-146) gets one page per batch. A batch is stored
+as a whole and the run's clock is read between two, so more would hold the
+maintenance queue for minutes; one very long page still takes its time. Pages
+of a workspace that does not allow the hosted provider are left out of its
+sweep and of the count of missing pages.
 
 One page the model refuses is logged and skipped, not retried in a loop:
 nothing was written for it, so the next run picks it up again. Ordinary

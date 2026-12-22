@@ -1,5 +1,7 @@
+import { workspacesRefusingProvider } from '@exocortex/auth';
 import {
   ATTACHMENT_SEARCH_TEXT_MAX_CHARS,
+  isLocalEmbeddingModel,
   parseEmbeddingModel,
   QUEUE_NAMES,
   semanticSearchOptions,
@@ -7,6 +9,7 @@ import {
 import {
   CHUNK_THRESHOLD_CHARS,
   embeddingSpaceOf,
+  outsideWorkspaces,
   OWED_AN_EMBEDDING,
   Prisma,
 } from '@exocortex/database';
@@ -19,6 +22,13 @@ import { type MaintenanceContext, type MaintenanceTask } from './context';
  * that the shared maintenance queue is never held for a noticeable time.
  */
 const EMBEDDING_BACKFILL_RUN_MS = 30_000;
+
+/**
+ * Pages per batch for a model this host computes itself. A batch is stored as
+ * a whole and the clock is read between two of them, so a hosted model's
+ * thirty pages would hold the queue for minutes on a CPU.
+ */
+const LOCAL_BACKFILL_BATCH_SIZE = 1;
 
 /** Drops index rows whose page no longer exists. */
 export const vacuumSearchIndex: MaintenanceTask = async ({ prisma, logger }) => {
@@ -307,6 +317,11 @@ async function backfillIndex(
 ): Promise<void> {
   const { prisma, search, payload, logger, reportProgress } = context;
   const { model: indexKey } = embeddingSpaceOf(model);
+  const local = isLocalEmbeddingModel(model);
+  const batchSize = local ? LOCAL_BACKFILL_BATCH_SIZE : context.embeddingBackfillBatchSize;
+  // Their pages are never written, so a batch made of them would settle
+  // nothing and end every run before a page that is owed one.
+  const refusing = local ? [] : await workspacesRefusingProvider(prisma, 'openrouter');
 
   // Pages the vector index has never seen under the model that is
   // currently configured, plus the long ones that have a whole-document
@@ -358,8 +373,9 @@ async function backfillIndex(
         -- would fill every batch and stop the sweep before any real page.
         AND ${OWED_AN_EMBEDDING}
         ${scope}
+        ${outsideWorkspaces(refusing)}
       ORDER BY index."updatedAt" DESC
-      LIMIT ${context.embeddingBackfillBatchSize}
+      LIMIT ${batchSize}
     `);
 
   /**

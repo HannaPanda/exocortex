@@ -305,7 +305,7 @@ misaligning page A with page B's vector.
 
 - `OpenRouterEmbeddingProvider` — `POST {baseUrl}/embeddings`, OpenAI-shaped,
   the same key and account as everything else. `dimensions` is sent so a model
-  with a longer natural output can shorten to the 1536 the column holds.
+  with a longer natural output can shorten to the 1536 of a hosted index.
 - `MockEmbeddingProvider` — hashes vocabulary into a normalised vector. Not
   semantics, but it makes the whole pipeline exercisable offline and in tests,
   the same reasoning as `MockImageGenerator`.
@@ -326,7 +326,7 @@ beginning whose estimated cost stays within `EMBEDDING_TOKEN_BUDGET` (8000 of
 the model's 8191). The estimate prices the pieces `cl100k` cuts text into, so a
 table of figures is cut at about 14000 characters and prose at about 22000;
 `EMBEDDING_MAX_CHARS` (24000) is only the first, cheap cut before it. The
-bridge hands it to the adapter as `EmbeddingClient.fitInput`, which the page
+bridge hands it to the adapter as `EmbeddingClient.prepare`, which the page
 vector, every passage and the search query go through, and the adapter hashes
 what comes back. A refusal for length that gets past the estimate is raised as
 `ai_embedding_input_too_long`, and the bridge answers it once by cutting every
