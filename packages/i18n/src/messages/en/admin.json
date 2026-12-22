@@ -35,7 +35,16 @@
     "apiTokens": "API tokens",
     "opsNotices": "Operational notices",
     "opsNoticesEmpty": "No operational notices yet. Information administrators received about background disruptions will appear here.",
-    "opsNoticesFailed": "Could not load operational notices."
+    "opsNoticesFailed": "Could not load operational notices.",
+    "fallbackReasons": "Answers the subscription handed on in the last 30 days: {reasons}.",
+    "fallbackReason": {
+      "rate_limit": "{count, number} for too many requests",
+      "quota": "{count, number} for a used-up quota",
+      "timeout": "{count, number} for a timeout",
+      "server_error": "{count, number} for a server error",
+      "no_answer": "{count, number} without any reply",
+      "unknown": "{count, number} without a known reason"
+    }
   },
   "agentSessions": {
     "loading": "Loading agent sessions …",

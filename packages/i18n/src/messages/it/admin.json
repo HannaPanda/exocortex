@@ -35,7 +35,16 @@
     "apiTokens": "Token API",
     "opsNotices": "Avvisi operativi",
     "opsNoticesEmpty": "Ancora nessun avviso operativo. Qui compare ciò che i tuoi admin hanno rilevato riguardo a problemi in background.",
-    "opsNoticesFailed": "Impossibile caricare gli avvisi operativi."
+    "opsNoticesFailed": "Impossibile caricare gli avvisi operativi.",
+    "fallbackReasons": "Risposte che l’abbonamento ha ceduto negli ultimi 30 giorni: {reasons}.",
+    "fallbackReason": {
+      "rate_limit": "{count, number} per troppe richieste",
+      "quota": "{count, number} per quota esaurita",
+      "timeout": "{count, number} per tempo scaduto",
+      "server_error": "{count, number} per un errore del server",
+      "no_answer": "{count, number} senza alcuna risposta",
+      "unknown": "{count, number} senza motivo noto"
+    }
   },
   "agentSessions": {
     "loading": "Caricamento delle sessioni degli agenti in corso…",

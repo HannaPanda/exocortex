@@ -19,6 +19,7 @@ export interface OpsRecorder {
     to: string;
     model: string;
     fallbackModel: string;
+    status: number | null;
     costMicroUsd: number | null;
   }): void;
   /** A memory capture or consolidation job could not finish (issue #385). */
@@ -36,9 +37,10 @@ export function createOpsRecorder(
     kind: 'SUBSCRIPTION_FALLBACK' | 'MODEL_NOT_COVERED' | 'MODEL_UNAVAILABLE' | 'MEMORY_JOB_FAILED',
     model: string | null,
     costMicroUsd: number | null = null,
+    refusalStatus: number | null = null,
   ): Promise<void> =>
     prisma.opsEvent
-      .create({ data: { kind, model, costMicroUsd } })
+      .create({ data: { kind, model, costMicroUsd, refusalStatus } })
       .then(() => undefined)
       .catch((error: unknown) => onError(`record ${kind}`, error));
 
@@ -78,8 +80,9 @@ export function createOpsRecorder(
     modelAnswered: ({ model }) => {
       void unmark(model).catch((error: unknown) => onError('clear an unreachable model', error));
     },
-    fellBack: ({ model, costMicroUsd }) =>
-      void record('SUBSCRIPTION_FALLBACK', model, costMicroUsd),
+    // 0 says the subscription never answered; NULL is left to older rows.
+    fellBack: ({ model, costMicroUsd, status }) =>
+      void record('SUBSCRIPTION_FALLBACK', model, costMicroUsd, status ?? 0),
     memoryJobFailed: ({ model }) => void record('MEMORY_JOB_FAILED', model),
   };
 }

@@ -51,9 +51,19 @@ function OpsNotices() {
   const format = useFormatter();
   const notices = useAdminOpsNotices();
   const list = notices.data?.notices ?? [];
+  const reasons = notices.data?.fallbackReasons ?? [];
   return (
     <section className="flex flex-col gap-3" data-testid="admin-ops-notices">
       <SectionRule>{t('opsNotices')}</SectionRule>
+      {reasons.length === 0 ? null : (
+        <p className="text-sm text-muted-foreground" data-testid="admin-fallback-reasons">
+          {t('fallbackReasons', {
+            reasons: format.list(
+              reasons.map(({ reason, count }) => t(`fallbackReason.${reason}`, { count })),
+            ),
+          })}
+        </p>
+      )}
       {notices.isError ? (
         <p className="text-sm text-muted-foreground">{t('opsNoticesFailed')}</p>
       ) : notices.isPending ? null : list.length === 0 ? (

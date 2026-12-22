@@ -35,7 +35,16 @@
     "apiTokens": "API-tokens",
     "opsNotices": "Systeemmeldingen",
     "opsNoticesEmpty": "Nog geen systeemmeldingen. Hier zie je wat de admins over storingen op de achtergrond hebben vernomen.",
-    "opsNoticesFailed": "De systeemmeldingen konden niet worden geladen."
+    "opsNoticesFailed": "De systeemmeldingen konden niet worden geladen.",
+    "fallbackReasons": "Antwoorden die het abonnement de afgelopen 30 dagen heeft doorgegeven: {reasons}.",
+    "fallbackReason": {
+      "rate_limit": "{count, number} wegens te veel verzoeken",
+      "quota": "{count, number} wegens een opgebruikt quotum",
+      "timeout": "{count, number} wegens een time-out",
+      "server_error": "{count, number} wegens een serverfout",
+      "no_answer": "{count, number} zonder enig antwoord",
+      "unknown": "{count, number} zonder bekende reden"
+    }
   },
   "agentSessions": {
     "loading": "Agentsessies worden geladen …",

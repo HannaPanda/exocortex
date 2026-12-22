@@ -17,7 +17,8 @@ const opsNoticesTool = defineTool({
     'Texterkennung für PDFs, Antworten, die statt über das Abo über OpenRouter liefen ' +
     '(Tageszusammenfassung mit geschätzten Kosten), ein Modell, das das Abo nicht abdeckt, ein ' +
     'Modell ohne erreichbaren Anbieter und gescheiterte Gedächtnis-Jobs. Nur Art, Anzahl, Betrag ' +
-    'und Modellname, nie Inhalte. Braucht globale Administratorrechte.',
+    'und Modellname, nie Inhalte. Dazu, warum das Abo in den letzten 30 Tagen Antworten abgegeben ' +
+    'hat (Drosselung, Kontingent, Zeitlimit, Serverfehler, keine Antwort). Braucht globale Administratorrechte.',
   inputSchema: z.object({
     limit: z.number().int().min(1).max(200).optional().describe('höchstens so viele, Standard 50'),
   }),
@@ -31,13 +32,21 @@ const opsNoticesTool = defineTool({
       query: { limit: input.limit },
       responseSchema: opsNoticeListResponseSchema,
     });
+    const reasons =
+      result.fallbackReasons.length === 0
+        ? []
+        : [
+            `Vom Abo abgegeben, letzte 30 Tage: ${result.fallbackReasons
+              .map(({ reason, count }) => `${reason} ${String(count)}`)
+              .join(', ')}`,
+          ];
     if (result.notices.length === 0) {
-      return { text: 'Noch keine Betriebsmeldungen.', data: result };
+      return { text: ['Noch keine Betriebsmeldungen.', ...reasons].join('\n'), data: result };
     }
     const lines = result.notices.map(
       (notice) => `- ${notice.sentAt} [${notice.kind}] ${notice.title}: ${notice.body}`,
     );
-    return { text: lines.join('\n'), data: result };
+    return { text: [...reasons, ...lines].join('\n'), data: result };
   },
 });
 

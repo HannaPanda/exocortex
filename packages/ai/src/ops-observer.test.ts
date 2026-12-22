@@ -22,8 +22,10 @@ function observer() {
     modelNotCovered: ({ model }) => void seen.push(`notCovered ${model}`),
     modelUnavailable: ({ model }) => void seen.push(`unavailable ${model}`),
     modelAnswered: ({ model }) => void seen.push(`answered ${model}`),
-    fellBack: ({ model, fallbackModel, costMicroUsd }) =>
-      void seen.push(`fellBack ${model} ${fallbackModel} ${String(costMicroUsd)}`),
+    fellBack: ({ model, fallbackModel, status, costMicroUsd }) =>
+      void seen.push(
+        `fellBack ${model} ${fallbackModel} ${String(status)} ${String(costMicroUsd)}`,
+      ),
   };
   return { ops, seen };
 }
@@ -171,6 +173,24 @@ describe('the provider observer (issue #385)', () => {
       ops,
     });
     for await (const event of fallback.stream({ ...request, model: 'cline-pass/x' })) void event;
-    expect(seen).toEqual(['fellBack cline-pass/x deepseek/deepseek-v4.1-flash 4200']);
+    expect(seen).toEqual(['fellBack cline-pass/x deepseek/deepseek-v4.1-flash 502 4200']);
+
+    // A request that never got an answer has no status to report.
+    const unreachable: AiProvider = {
+      ...primary,
+      generate: () => Promise.reject(new TypeError('fetch failed')),
+    };
+    const answering: AiProvider = {
+      ...secondary,
+      generate: () =>
+        Promise.resolve({ text: 'Hallo', usage, finishReason: 'stop', toolCalls: [] }),
+    };
+    seen.length = 0;
+    await withFallback(unreachable, answering, {
+      logger,
+      modelFor: () => 'deepseek/deepseek-v4.1-flash',
+      ops,
+    }).generate({ ...request, model: 'cline-pass/x' });
+    expect(seen).toEqual(['fellBack cline-pass/x deepseek/deepseek-v4.1-flash null 4200']);
   });
 });

@@ -77,6 +77,7 @@ export function withFallback(
   const counted = (
     request: AiGenerateRequest,
     next: AiGenerateRequest,
+    status: number | null,
     costMicroUsd: number | null,
   ) => {
     try {
@@ -85,6 +86,7 @@ export function withFallback(
         to: secondary.id,
         model: request.model ?? '',
         fallbackModel: next.model ?? '',
+        status,
         costMicroUsd,
       });
     } catch {
@@ -101,10 +103,11 @@ export function withFallback(
         return await primary.generate(request);
       } catch (error: unknown) {
         const status = refusalStatus(error);
-        const next = status === undefined ? null : rerouted(request, status);
+        if (status === undefined) throw error;
+        const next = rerouted(request, status);
         if (next === null) throw error;
         const result = await secondary.generate(next);
-        counted(request, next, result.usage.providerCostMicroUsd);
+        counted(request, next, status, result.usage.providerCostMicroUsd);
         return result;
       }
     },
@@ -114,6 +117,7 @@ export function withFallback(
       const held: AiStreamEvent[] = [];
       let first: IteratorResult<AiStreamEvent> | null = null;
       let next: AiGenerateRequest | null = null;
+      let refusedWith: number | null = null;
 
       // Read up to the first event that is not `start`, deciding before
       // anything reaches the caller. Nothing is yielded inside the `try`, so
@@ -129,17 +133,22 @@ export function withFallback(
           first = result;
         }
         if (!first.done && first.value.type === 'error' && isFallbackStatus(first.value.status)) {
-          next = rerouted(request, first.value.status ?? null);
+          refusedWith = first.value.status ?? null;
+          next = rerouted(request, refusedWith);
         }
       } catch (error: unknown) {
         const status = refusalStatus(error);
-        next = status === undefined ? null : rerouted(request, status);
+        if (status === undefined) throw error;
+        refusedWith = status;
+        next = rerouted(request, status);
         if (next === null) throw error;
       }
 
       if (next !== null) {
         await iterator.return?.();
-        yield* relayCounted(secondary.stream(next), (cost) => counted(request, next, cost));
+        yield* relayCounted(secondary.stream(next), (cost) =>
+          counted(request, next, refusedWith, cost),
+        );
         return;
       }
       yield* held;

@@ -35,7 +35,16 @@
     "apiTokens": "API-Token",
     "opsNotices": "Betriebsmeldungen",
     "opsNoticesEmpty": "Noch keine Betriebsmeldungen. Hier steht, was die Admins über Störungen im Hintergrund erfahren haben.",
-    "opsNoticesFailed": "Die Betriebsmeldungen konnten nicht geladen werden."
+    "opsNoticesFailed": "Die Betriebsmeldungen konnten nicht geladen werden.",
+    "fallbackReasons": "Antworten, die das Abo in den letzten 30 Tagen abgegeben hat: {reasons}.",
+    "fallbackReason": {
+      "rate_limit": "{count, number} wegen zu vieler Anfragen",
+      "quota": "{count, number} wegen aufgebrauchtem Kontingent",
+      "timeout": "{count, number} wegen Zeitüberschreitung",
+      "server_error": "{count, number} wegen eines Serverfehlers",
+      "no_answer": "{count, number} ohne jede Antwort",
+      "unknown": "{count, number} ohne bekannten Grund"
+    }
   },
   "agentSessions": {
     "loading": "Agenten-Sitzungen werden geladen …",

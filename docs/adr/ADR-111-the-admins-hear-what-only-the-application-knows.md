@@ -57,6 +57,11 @@ the admins' existing devices, for the reason ADR-110 gave. `GET
 only, and the admin overview lists them. Events and notices are kept 90 days
 (`prune-operations`).
 
+Since issue #147 a fallback also keeps why it was needed
+(`ops_event.refusalStatus`: the HTTP status, 0 for no answer at all). The same
+route sums the last 30 days by reason (`fallbackReasons`), so "too many requests
+at once" and "the quota is used up" can be told apart without the log.
+
 ## Consequences
 
 - A fallback now costs one insert, and the evening summary says how many

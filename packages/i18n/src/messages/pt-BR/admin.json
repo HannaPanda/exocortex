@@ -35,7 +35,16 @@
     "apiTokens": "Tokens de API",
     "opsNotices": "Avisos de operação",
     "opsNoticesEmpty": "Nenhum aviso de operação ainda. Aqui você vê o que a administração descobriu sobre falhas em segundo plano.",
-    "opsNoticesFailed": "Não foi possível carregar os avisos de operação."
+    "opsNoticesFailed": "Não foi possível carregar os avisos de operação.",
+    "fallbackReasons": "Respostas que a assinatura repassou nos últimos 30 dias: {reasons}.",
+    "fallbackReason": {
+      "rate_limit": "{count, number} por excesso de solicitações",
+      "quota": "{count, number} por cota esgotada",
+      "timeout": "{count, number} por tempo limite",
+      "server_error": "{count, number} por erro do servidor",
+      "no_answer": "{count, number} sem nenhuma resposta",
+      "unknown": "{count, number} sem motivo conhecido"
+    }
   },
   "agentSessions": {
     "loading": "Carregando sessões de agentes…",

@@ -1,6 +1,10 @@
 import { Inject, Injectable } from '@nestjs/common';
 
 import {
+  FALLBACK_REASON_DAYS,
+  type FallbackReason,
+  fallbackReasonOf,
+  fallbackReasons,
   type OpsNoticeListQuery,
   type OpsNoticeListResponse,
   opsNoticeMessageSchema,
@@ -26,9 +30,15 @@ export class OpsNoticesService {
     query: OpsNoticeListQuery,
     headers: ReaderLocaleHeaders,
   ): Promise<OpsNoticeListResponse> {
-    const [locale, rows] = await Promise.all([
+    const since = new Date(Date.now() - FALLBACK_REASON_DAYS * 24 * 60 * 60 * 1000);
+    const [locale, rows, refusals] = await Promise.all([
       readerLocale(this.prisma, userId, headers),
       this.prisma.opsNotice.findMany({ orderBy: { sentAt: 'desc' }, take: query.limit }),
+      this.prisma.opsEvent.groupBy({
+        by: ['refusalStatus'],
+        where: { kind: 'SUBSCRIPTION_FALLBACK', occurredAt: { gte: since } },
+        _count: { _all: true },
+      }),
     ]);
     const t = serverTranslator(locale, 'push');
     const notices: OpsNoticeListResponse['notices'] = [];
@@ -53,6 +63,17 @@ export class OpsNoticesService {
         ...opsNoticeWords(t, facts, locale),
       });
     }
-    return { notices };
+    const counts = new Map<FallbackReason, number>();
+    for (const row of refusals) {
+      const reason = fallbackReasonOf(row.refusalStatus);
+      counts.set(reason, (counts.get(reason) ?? 0) + row._count._all);
+    }
+    return {
+      notices,
+      fallbackReasons: fallbackReasons.flatMap((reason) => {
+        const count = counts.get(reason);
+        return count === undefined ? [] : [{ reason, count }];
+      }),
+    };
   }
 }

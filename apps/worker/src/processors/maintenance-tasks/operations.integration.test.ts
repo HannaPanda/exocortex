@@ -118,10 +118,18 @@ describe('operational notices (issue #385)', () => {
         to: 'openrouter',
         model: 'cline-pass/x',
         fallbackModel: 'x',
+        status: cost === null ? null : 429,
         costMicroUsd: cost,
       });
     }
     await settle();
+
+    const stored = await prisma.opsEvent.findMany({
+      where: { kind: 'SUBSCRIPTION_FALLBACK', model: 'cline-pass/x' },
+    });
+    expect(
+      stored.map((event) => event.refusalStatus).toSorted((a, b) => (a ?? -1) - (b ?? -1)),
+    ).toEqual([0, 429, 429]);
 
     const enqueue = vi.fn(async () => undefined);
     await sendOperationsDigest(context(enqueue));

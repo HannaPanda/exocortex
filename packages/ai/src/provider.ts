@@ -222,6 +222,8 @@ export interface AiOpsObserver {
     to: string;
     model: string;
     fallbackModel: string;
+    /** The HTTP status the subscription refused with; null when it never answered. */
+    status: number | null;
     /** What the answering provider charged, in micro-USD, when it said. */
     costMicroUsd: number | null;
   }): void;

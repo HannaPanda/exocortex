@@ -35,7 +35,16 @@
     "apiTokens": "Tokeny API",
     "opsNotices": "Komunikaty operacyjne",
     "opsNoticesEmpty": "Brak komunikatów operacyjnych. Tutaj pojawią się informacje o problemach w tle, które dotarły do administratorów.",
-    "opsNoticesFailed": "Nie udało się załadować komunikatów operacyjnych."
+    "opsNoticesFailed": "Nie udało się załadować komunikatów operacyjnych.",
+    "fallbackReasons": "Odpowiedzi przekazane przez subskrypcję w ciągu ostatnich 30 dni: {reasons}.",
+    "fallbackReason": {
+      "rate_limit": "{count, number} z powodu zbyt wielu żądań",
+      "quota": "{count, number} z powodu wyczerpanego limitu",
+      "timeout": "{count, number} z powodu przekroczenia czasu",
+      "server_error": "{count, number} z powodu błędu serwera",
+      "no_answer": "{count, number} bez żadnej odpowiedzi",
+      "unknown": "{count, number} bez znanego powodu"
+    }
   },
   "agentSessions": {
     "loading": "Trwa ładowanie sesji agentów…",

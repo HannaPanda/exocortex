@@ -1848,9 +1848,9 @@ model AttachmentSearchPassage {
 /// through raw SQL in `semantic-search.ts`, because Prisma has no vector type.
 /// `textHash` is what keeps re-indexing an unchanged page free.
 model DocumentEmbedding {
-  id             String                       @id @default(cuid(2))
+  id             String                 @id @default(cuid(2))
   documentId     String
-  document       Document                     @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  document       Document               @relation(fields: [documentId], references: [id], onDelete: Cascade)
   /// `NULL` for the vector of the whole page. A passage of a long page carries
   /// `chunk:0000`, `chunk:0001` and so on (issue #36, see `chunkBlockId`).
   blockId        String?
@@ -1868,7 +1868,7 @@ model DocumentEmbedding {
   /// `NULL`s, which is why the empty array is a different value.
   headingBlockId String?
   headingPath    Json?
-  createdAt      DateTime                     @default(now())
+  createdAt      DateTime               @default(now())
 
   @@unique([documentId, blockId, model])
   @@index([documentId])
@@ -6241,13 +6241,16 @@ model ExtractionOutage {
 /// summary and an immediate notice can be decided from rows. Kinds, models
 /// and amounts only: never a page, a prompt or an answer.
 model OpsEvent {
-  id           String       @id @default(cuid(2))
-  kind         OpsEventKind
+  id            String       @id @default(cuid(2))
+  kind          OpsEventKind
   /// The model slug the event is about, when there is one.
-  model        String?
+  model         String?
   /// What OpenRouter charged for a fallback answer, when it said.
-  costMicroUsd Int?
-  occurredAt   DateTime     @default(now())
+  costMicroUsd  Int?
+  /// Why a fallback was needed (issue #147): the HTTP status the subscription
+  /// refused with, 0 when it never answered, null before 2026-12-22.
+  refusalStatus Int?
+  occurredAt    DateTime     @default(now())
 
   @@index([kind, occurredAt])
   @@map("ops_event")

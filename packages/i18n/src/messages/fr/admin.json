@@ -35,7 +35,16 @@
     "apiTokens": "Tokens API",
     "opsNotices": "Avis d’exploitation",
     "opsNoticesEmpty": "Aucun avis d’exploitation pour l’instant. C’est ici qu’apparaît ce que les admins ont appris sur les incidents en arrière-plan.",
-    "opsNoticesFailed": "Impossible de charger les avis d’exploitation."
+    "opsNoticesFailed": "Impossible de charger les avis d’exploitation.",
+    "fallbackReasons": "Réponses que l’abonnement a cédées ces 30 derniers jours : {reasons}.",
+    "fallbackReason": {
+      "rate_limit": "{count, number} pour trop de requêtes",
+      "quota": "{count, number} pour quota épuisé",
+      "timeout": "{count, number} pour délai dépassé",
+      "server_error": "{count, number} pour une erreur du serveur",
+      "no_answer": "{count, number} sans aucune réponse",
+      "unknown": "{count, number} sans raison connue"
+    }
   },
   "agentSessions": {
     "loading": "Chargement des sessions d’agent…",

@@ -47,7 +47,39 @@ export const opsNoticeListQuerySchema = z.object({
 });
 export type OpsNoticeListQuery = z.infer<typeof opsNoticeListQuerySchema>;
 
+/** How many days `fallbackReasons` looks back. */
+export const FALLBACK_REASON_DAYS = 30;
+
+/**
+ * Why a subscription handed a turn on (issue #147), as far as it said: too many
+ * requests at once, a used-up quota, a timeout, a fault of its own, or no
+ * answer at all. `unknown` are the turns counted before the status was kept.
+ */
+export const fallbackReasons = [
+  'rate_limit',
+  'quota',
+  'timeout',
+  'server_error',
+  'no_answer',
+  'unknown',
+] as const;
+export const fallbackReasonSchema = z.enum(fallbackReasons);
+export type FallbackReason = z.infer<typeof fallbackReasonSchema>;
+
+/** The reason behind a stored `ops_event.refusalStatus`; 0 is "never answered". */
+export function fallbackReasonOf(status: number | null): FallbackReason {
+  if (status === 0) return 'no_answer';
+  if (status === 402) return 'quota';
+  if (status === 408) return 'timeout';
+  if (status === 429) return 'rate_limit';
+  return status !== null && status >= 500 ? 'server_error' : 'unknown';
+}
+
 export const opsNoticeListResponseSchema = z.object({
   notices: z.array(opsNoticeSchema),
+  /** The turns a subscription refused in the last 30 days, by reason; empty when none. */
+  fallbackReasons: z.array(
+    z.object({ reason: fallbackReasonSchema, count: z.number().int().positive() }),
+  ),
 });
 export type OpsNoticeListResponse = z.infer<typeof opsNoticeListResponseSchema>;

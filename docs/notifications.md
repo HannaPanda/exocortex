@@ -148,7 +148,8 @@ and open `/admin/ki-modelle`; `SUBSCRIPTION_FALLBACK` (answers OpenRouter
 served instead of the subscription, with their cost) and `MEMORY_JOB` (failed
 memory jobs) come from the evening summary `send-operations-digest`, only when
 there was any. Every notice, the PDF engine's included, is also an
-`ops_notice` row, which the admin overview lists and `exo_ops_notices` reads;
+`ops_notice` row, which the admin overview lists and `exo_ops_notices` reads,
+both with the reasons the subscription refused for in the last 30 days;
 `notifyAdmins` in `apps/worker/src/processors/maintenance-tasks/admin-notice.ts`
 is the one sender.
 
