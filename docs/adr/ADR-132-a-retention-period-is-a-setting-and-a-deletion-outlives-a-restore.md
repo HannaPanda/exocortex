@@ -120,3 +120,10 @@ and corrected text stay, and every reader already refuses a row with
 
 `retention.deletedFileDays` now is how long a file stays in the trash; 0 keeps
 it until somebody deletes it.
+
+- **Every taker claims the row with `deletedAt: null`**, the sweeps and the
+  delete route alike, and touches objects only after winning, so a file that
+  goes into the trash while a sweep runs keeps its objects.
+- **A run deletes no chat file.** It has no trash and is gone at once, so its
+  deletion by a run's service token is refused (`run_person_only`). What can be
+  built again, a rendered PDF or a project build, a run may still delete.

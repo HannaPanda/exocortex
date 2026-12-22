@@ -104,8 +104,10 @@ function runInSandbox(socketPath: string, code: string, input: string): Promise<
       clearTimeout(timer);
       const errors = Buffer.concat(stderr).toString('utf8');
       if (end.refused !== undefined) reject(new Error(end.refused));
-      else if (exitCode === DOCKER_START_FAILED && stdout.length === 0) reject(new Error(errors));
-      else {
+      else if (exitCode === DOCKER_START_FAILED && stdout.length === 0) {
+        // Without its words: a program can end the same way and write anything.
+        reject(new Error('docker could not start the container'));
+      } else {
         resolve({
           stdout: Buffer.concat(stdout).toString('utf8'),
           stderr: errors,
@@ -227,6 +229,8 @@ export function createCodeExecution(input: {
             : fenceUntrustedContent({ origin, label: 'exo_code_execute', text }),
         isError: result.exitCode !== 0 || result.stopped !== null,
         refused: false,
+        // Kept with the stored answer, so the chat's next run reads it as what it is.
+        ...(origin === undefined ? {} : { untrustedOrigin: origin }),
         execution,
       };
     },

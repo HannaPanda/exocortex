@@ -82,16 +82,25 @@ export async function excerptAttachmentTrust(
   if (pageIds.length === 0) return excerpts.map(() => null);
 
   // Every file with text, not only the ones the projection holds right now:
-  // a deleted or re-extracted file can still be in a projection that has not
-  // been rebuilt yet, and counting one too many only costs a refused write.
+  // a re-extracted file can still be in a projection that has not been rebuilt
+  // yet, and counting one too many only costs a refused write. A file in the
+  // trash keeps its text (issue #413) and counts until the projection was
+  // rebuilt after it went there, and for an hour in any case, because a
+  // rebuild under way at that moment may still have read it.
   const files = await prisma.$queryRaw<FileRow[]>(Prisma.sql`
     SELECT
-      "id", "documentId", "createdById", "textCorrectedById",
-      ("correctedText" IS NOT NULL) AS "corrected",
-      "screening"::text AS "screening", "fetchedFromUrl"
-    FROM "attachment"
-    WHERE "documentId" = ANY(${pageIds}::text[])
-      AND COALESCE("correctedText", "extractedText") IS NOT NULL
+      a."id", a."documentId", a."createdById", a."textCorrectedById",
+      (a."correctedText" IS NOT NULL) AS "corrected",
+      a."screening"::text AS "screening", a."fetchedFromUrl"
+    FROM "attachment" a
+    LEFT JOIN "document_search_index" i ON i."documentId" = a."documentId"
+    WHERE a."documentId" = ANY(${pageIds}::text[])
+      AND COALESCE(a."correctedText", a."extractedText") IS NOT NULL
+      AND (
+        a."deletedAt" IS NULL
+        OR a."deletedAt" > (now() AT TIME ZONE 'UTC') - INTERVAL '1 hour'
+        OR i."updatedAt" < a."deletedAt"
+      )
   `);
   if (files.length === 0) return excerpts.map(() => null);
 

@@ -140,10 +140,22 @@ export class DeletedFilesService {
         where: { id: attachmentId },
         select: { documentId: true, propertyId: true, isCover: true, textStatus: true },
       });
+    // Back into the cell only for somebody who may edit the row; for anybody
+    // else, or without the column, it comes back as a file of the page.
+    const mayEdit = page !== null && canEditDocument(role, page).allowed;
     const target =
-      documentId === null || propertyId === null
+      documentId === null || propertyId === null || !mayEdit
         ? null
         : await resolveFilesTarget(this.prisma, { rowId: documentId, propertyId });
+    const toCell =
+      target === null || documentId === null || propertyId === null
+        ? null
+        : {
+            cell: { ...target, rowId: documentId, propertyId },
+            attachmentId,
+            workspaceId: attachment.workspaceId,
+            correlationId: input.correlationId,
+          };
 
     const cover = await this.prisma.$transaction(async (tx) => {
       const back = await tx.attachment.updateMany({
@@ -157,7 +169,7 @@ export class DeletedFilesService {
           // Both marks tell a sweep "collect me once nothing names me". A file
           // that finds no place of that kind is a file of the page now.
           isCover: false,
-          ...(target === null ? { propertyId: null } : {}),
+          ...(toCell === null ? { propertyId: null } : {}),
         },
       });
       if (back.count === 0) throw notInTrash();
@@ -170,6 +182,9 @@ export class DeletedFilesService {
         correlationId: input.correlationId,
         metadata: { filename: attachment.filename },
       });
+      // With the restore, not after it: a live cell file no cell names is what
+      // the daily sweep deletes.
+      if (toCell !== null) await this.cells.appendToCell(tx, toCell);
       if (!isCover || documentId === null) return false;
       const covered = await tx.document.updateMany({
         where: { id: documentId, coverAttachmentId: null, coverPreset: null, archivedAt: null },
@@ -182,16 +197,21 @@ export class DeletedFilesService {
 
     let place: RestoredFilePlace = 'none';
     if (cover) place = 'cover';
-    else if (target !== null && documentId !== null && propertyId !== null) {
-      await this.cells.putIntoCell({
-        cell: { ...target, rowId: documentId, propertyId },
-        attachmentId,
-        workspaceId: attachment.workspaceId,
-        correlationId: input.correlationId,
-      });
+    else if (toCell !== null) {
+      await this.cells.announceCell(toCell);
       place = 'cell';
     } else if (documentId !== null && page !== null) {
-      place = await this.showOnPage({ ...input, documentId, attachment, role, page });
+      try {
+        place = await this.showOnPage({ ...input, documentId, attachment, role, page });
+      } catch (error) {
+        // The file is back either way; it only has no block, and the answer says so.
+        this.logger.warn('A restored file could not be shown on its page', {
+          attachmentId,
+          documentId,
+          reason: error instanceof Error ? error.message : String(error),
+          correlationId: input.correlationId,
+        });
+      }
     }
 
     if (textStatus === 'PENDING') {

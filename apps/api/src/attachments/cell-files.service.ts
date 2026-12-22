@@ -4,6 +4,7 @@ import { assertPolicy, canEditDocument, WorkspaceAccessService } from '@exocorte
 import {
   appendPropertyFile,
   type FilesTarget,
+  type Prisma,
   type PrismaClient,
   resolveFilesTarget,
 } from '@exocortex/database';
@@ -83,20 +84,35 @@ export class CellFilesService {
     workspaceId: string;
     correlationId: string;
   }): Promise<void> {
+    await this.prisma.$transaction((tx) => this.appendToCell(tx, input));
+    await this.announceCell(input);
+  }
+
+  /** The same inside a caller's transaction; `announceCell` once it is committed. */
+  async appendToCell(
+    tx: Prisma.TransactionClient,
+    input: { cell: CellTarget; attachmentId: string; workspaceId: string; correlationId: string },
+  ): Promise<void> {
     const { cell } = input;
-    await this.prisma.$transaction(async (tx) => {
-      await appendPropertyFile(tx, {
-        rowId: cell.rowId,
-        propertyId: cell.propertyId,
-        attachmentId: input.attachmentId,
-      });
-      await this.outbox.writeEvent(tx, {
-        workspaceId: input.workspaceId,
-        type: 'database.row.updated',
-        payload: { documentId: cell.collectionDocumentId, rowId: cell.rowId },
-        correlationId: input.correlationId,
-      });
+    await appendPropertyFile(tx, {
+      rowId: cell.rowId,
+      propertyId: cell.propertyId,
+      attachmentId: input.attachmentId,
     });
+    await this.outbox.writeEvent(tx, {
+      workspaceId: input.workspaceId,
+      type: 'database.row.updated',
+      payload: { documentId: cell.collectionDocumentId, rowId: cell.rowId },
+      correlationId: input.correlationId,
+    });
+  }
+
+  async announceCell(input: {
+    cell: CellTarget;
+    workspaceId: string;
+    correlationId: string;
+  }): Promise<void> {
+    const { cell } = input;
     await this.realtime.emit('database.row.updated', input.workspaceId, input.correlationId, {
       documentId: cell.collectionDocumentId,
       rowId: cell.rowId,

@@ -2596,6 +2596,138 @@ describe('maintenance', () => {
     ).toBeNull();
   }, 60_000);
 
+  it('leaves a file alone that went into the trash while it was collecting (issue #413)', async () => {
+    const createdAt = new Date(Date.now() - 48 * 60 * 60 * 1000);
+    const keys = ['a', 'b'].map((name) => `test/race-${Date.now().toString(36)}/${name}.png`);
+    const [first, second] = await Promise.all(
+      keys.map((storageKey) =>
+        prisma.attachment.create({
+          data: {
+            workspaceId,
+            filename: 'titel.png',
+            mimeType: 'image/png',
+            byteSize: 3,
+            storageKey,
+            isCover: true,
+            extractedText: 'Text',
+            createdById: userId,
+            createdAt,
+          },
+        }),
+      ),
+    );
+    const trashed: string[] = [];
+    const deleted: string[] = [];
+    const storage = {
+      deleteObject: async ({ key }: { key: string }) => {
+        deleted.push(key);
+        // Somebody deletes the other one while this one's object goes.
+        const other = key === keys[0] ? second! : first!;
+        if (trashed.length > 0) return;
+        trashed.push(other.id);
+        await prisma.attachment.update({
+          where: { id: other.id },
+          data: { deletedAt: new Date(), restorable: true, deletedById: userId },
+        });
+      },
+    } as unknown as ObjectStorage;
+    await createMaintenanceProcessor({
+      openRouterBaseUrl: OPENROUTER_TEST_BASE_URL,
+      appUrl: APP_TEST_URL,
+      search,
+      prisma,
+      queues,
+      storage,
+      bus,
+      settings: stubSettings(),
+    })(
+      contextFor<'maintenance'>({
+        correlationId: 'test-race',
+        task: 'collect-orphaned-covers',
+        workspaceId,
+        documentId: null,
+      }).context,
+    );
+    expect(deleted).toHaveLength(1);
+    expect(await prisma.attachment.findUniqueOrThrow({ where: { id: trashed[0]! } })).toMatchObject(
+      { restorable: true, extractedText: 'Text' },
+    );
+  }, 60_000);
+
+  it('leaves a cell file alone that its cell names again while it was collecting', async () => {
+    const createdAt = new Date(Date.now() - 48 * 60 * 60 * 1000);
+    const page = (type: 'PAGE' | 'COLLECTION', parentId: string | null) =>
+      prisma.document.create({
+        data: {
+          workspaceId,
+          title: 'Zelle',
+          type,
+          parentId,
+          orderKey: 'zz',
+          createdById: userId,
+          updatedById: userId,
+        },
+      });
+    const database = await page('COLLECTION', null);
+    const row = await page('PAGE', database.id);
+    const property = await prisma.databaseProperty.create({
+      data: { documentId: database.id, name: 'Dateien', type: 'FILES', orderKey: 'a0' },
+    });
+    const files = await Promise.all(
+      ['a', 'b'].map((name) =>
+        prisma.attachment.create({
+          data: {
+            workspaceId,
+            documentId: row.id,
+            propertyId: property.id,
+            filename: 'zelle.png',
+            mimeType: 'image/png',
+            byteSize: 3,
+            storageKey: `test/cell-${Date.now().toString(36)}/${name}.png`,
+            extractedText: 'Text',
+            createdById: userId,
+            createdAt,
+          },
+        }),
+      ),
+    );
+    const deleted: string[] = [];
+    let named: string | null = null;
+    const storage = {
+      deleteObject: async ({ key }: { key: string }) => {
+        deleted.push(key);
+        if (named !== null) return;
+        // Somebody puts the other one back into the cell while this one goes.
+        named = files.find((file) => file.storageKey !== key)!.id;
+        await prisma.documentPropertyValue.create({
+          data: { documentId: row.id, propertyId: property.id, jsonValue: [named] },
+        });
+      },
+    } as unknown as ObjectStorage;
+    await createMaintenanceProcessor({
+      openRouterBaseUrl: OPENROUTER_TEST_BASE_URL,
+      appUrl: APP_TEST_URL,
+      search,
+      prisma,
+      queues,
+      storage,
+      bus,
+      settings: stubSettings(),
+    })(
+      contextFor<'maintenance'>({
+        correlationId: 'test-cell-race',
+        task: 'collect-orphaned-covers',
+        workspaceId,
+        documentId: null,
+      }).context,
+    );
+    expect(deleted).toHaveLength(1);
+    expect(await prisma.attachment.findUniqueOrThrow({ where: { id: named! } })).toMatchObject({
+      deletedAt: null,
+      extractedText: 'Text',
+    });
+  }, 60_000);
+
   it('collects a chat picture nobody sent within a day, and keeps sent and fresh ones', async () => {
     const keyPrefix = `test/chat-${Date.now().toString(36)}`;
     const conversation = await prisma.aiConversation.create({

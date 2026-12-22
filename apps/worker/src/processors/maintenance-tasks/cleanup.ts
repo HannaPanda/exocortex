@@ -43,7 +43,7 @@ const UNREFERENCED_PROPERTY_FILE_GRACE_MS = DAY_MS;
  * same table.
  */
 export const collectOrphanedCovers: MaintenanceTask = async (context) => {
-  const { prisma, storage, payload, logger, reportProgress } = context;
+  const { prisma, payload, logger, reportProgress } = context;
   await collectUnsentChatAttachments(context);
   await collectUnreferencedPropertyFiles(context);
   await reportProgress(10, 'pruningCovers');
@@ -63,43 +63,67 @@ export const collectOrphanedCovers: MaintenanceTask = async (context) => {
 
   let removed = 0;
   for (const orphan of orphans) {
-    // Same order as the attachment delete route: mark the row first, then
-    // the object. A failed object delete leaves a row already marked
-    // deleted, which is the harmless direction.
-    await prisma.attachment.update({
-      where: { id: orphan.id },
-      data: { deletedAt: new Date(), ...DELETED_ATTACHMENT_TEXT },
-    });
-    // The downscaled copy goes with it; it is derived from a file that is
-    // about to stop existing.
-    const keys = [orphan.storageKey, orphan.previewKey].filter(
-      (key): key is string => key !== null,
-    );
-    let failed = false;
-    for (const key of keys) {
-      try {
-        await storage.deleteObject({ key });
-      } catch (error) {
-        failed = true;
-        logger.error('Failed to delete an orphaned cover object', error, {
-          attachmentId: orphan.id,
-          storageKey: key,
-        });
-      }
-    }
-    if (!failed) removed += 1;
+    if (await collectFile(context, orphan, { isCover: true, coverOf: { none: {} } })) removed += 1;
   }
   await reportProgress(100, 'done');
   logger.info('Orphaned covers collected', { removed, candidates: orphans.length });
 };
 
 /**
- * Deletes chat files whose message was never sent (issue #223). Row first,
- * then the objects, like the attachment delete route: a failed object delete
- * leaves a row already marked deleted, which is the harmless direction.
+ * Takes one file no longer named by anything: row first, then the objects,
+ * like the attachment delete route, so a failed object delete leaves a row
+ * already marked deleted, the harmless direction. The row is claimed with the
+ * condition it was found by: a file somebody put into the trash since then
+ * (issue #413) keeps its objects and stays restorable, and one used again
+ * stays where it is.
  */
+async function collectFile(
+  context: MaintenanceContext,
+  file: { id: string; storageKey: string; previewKey: string | null },
+  stillUnnamed: Prisma.AttachmentWhereInput,
+  /** For a cell's file: the age it was listed by, to ask its column again. */
+  unnamedBefore?: Date,
+): Promise<boolean> {
+  const claimed = await context.prisma.$transaction(async (tx) => {
+    // Held first, so a restore that writes the file back into its cell is
+    // either finished and seen below, or waits and finds the file gone.
+    await tx.$queryRaw`SELECT 1 FROM "attachment" WHERE "id" = ${file.id} FOR UPDATE`;
+    if (unnamedBefore !== undefined) {
+      const still = await findUnreferencedPropertyFiles(tx, {
+        before: unnamedBefore,
+        workspaceId: null,
+        limit: 1,
+        id: file.id,
+      });
+      if (still.length === 0) return 0;
+    }
+    const taken = await tx.attachment.updateMany({
+      where: { ...stillUnnamed, id: file.id, deletedAt: null },
+      data: { deletedAt: new Date(), ...DELETED_ATTACHMENT_TEXT },
+    });
+    return taken.count;
+  });
+  if (claimed === 0) return false;
+  let removed = true;
+  for (const key of [file.storageKey, file.previewKey]) {
+    if (key === null) continue;
+    try {
+      await context.storage.deleteObject({ key });
+    } catch (error) {
+      removed = false;
+      context.logger.error('Failed to delete the object of a collected file', error, {
+        attachmentId: file.id,
+        storageKey: key,
+      });
+    }
+  }
+  return removed;
+}
+
+/**
+ * Deletes chat files whose message was never sent (issue #223). */
 async function collectUnsentChatAttachments(context: MaintenanceContext): Promise<void> {
-  const { prisma, storage, payload, logger } = context;
+  const { prisma, payload, logger } = context;
   const unsent = await prisma.attachment.findMany({
     where: {
       conversationId: { not: null },
@@ -117,24 +141,7 @@ async function collectUnsentChatAttachments(context: MaintenanceContext): Promis
 
   let removed = 0;
   for (const file of unsent) {
-    await prisma.attachment.update({
-      where: { id: file.id },
-      data: { deletedAt: new Date(), ...DELETED_ATTACHMENT_TEXT },
-    });
-    let failed = false;
-    for (const key of [file.storageKey, file.previewKey]) {
-      if (key === null) continue;
-      try {
-        await storage.deleteObject({ key });
-      } catch (error) {
-        failed = true;
-        logger.error('Failed to delete an unsent chat attachment object', error, {
-          attachmentId: file.id,
-          storageKey: key,
-        });
-      }
-    }
-    if (!failed) removed += 1;
+    if (await collectFile(context, file, { conversationMessageId: null })) removed += 1;
   }
   logger.info('Unsent chat attachments collected', { removed, candidates: unsent.length });
 }
@@ -142,37 +149,19 @@ async function collectUnsentChatAttachments(context: MaintenanceContext): Promis
 /**
  * Deletes files uploaded into a database cell that no value of their column
  * names any more (issue #245): removed from the cell, left by a deleted
- * column, or uploaded by a request whose value write never happened. Row
- * first, then the objects, like the attachment delete route.
- */
+ * column, or uploaded by a request whose value write never happened. */
 async function collectUnreferencedPropertyFiles(context: MaintenanceContext): Promise<void> {
-  const { prisma, storage, payload, logger } = context;
+  const { prisma, payload, logger } = context;
+  const before = new Date(Date.now() - UNREFERENCED_PROPERTY_FILE_GRACE_MS);
   const unnamed = await findUnreferencedPropertyFiles(prisma, {
-    before: new Date(Date.now() - UNREFERENCED_PROPERTY_FILE_GRACE_MS),
+    before,
     workspaceId: payload.workspaceId,
     limit: 500,
   });
 
   let removed = 0;
   for (const file of unnamed) {
-    await prisma.attachment.update({
-      where: { id: file.id },
-      data: { deletedAt: new Date(), ...DELETED_ATTACHMENT_TEXT },
-    });
-    let failed = false;
-    for (const key of [file.storageKey, file.previewKey]) {
-      if (key === null) continue;
-      try {
-        await storage.deleteObject({ key });
-      } catch (error) {
-        failed = true;
-        logger.error('Failed to delete an unreferenced property file object', error, {
-          attachmentId: file.id,
-          storageKey: key,
-        });
-      }
-    }
-    if (!failed) removed += 1;
+    if (await collectFile(context, file, {}, before)) removed += 1;
   }
   logger.info('Unreferenced property files collected', { removed, candidates: unnamed.length });
 }

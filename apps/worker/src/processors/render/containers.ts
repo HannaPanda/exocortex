@@ -78,9 +78,13 @@ const CONTAINER_OPEN = /^([\s>]*):{3,}([a-z][a-z0-9-]*)(?:[ \t]+(.*))?$/;
 const CONTAINER_CLOSE = /^([\s>]*):{3,}\s*$/;
 const FENCE = /^[\s>]*(?:(?:[-*+]|\d+[.)])\s+)*(`{3,}|~{3,})(.*)$/;
 /** The `^id` the serializer may put behind a block. */
-const BLOCK_ID = /(?:^|\s+)\^[A-Za-z0-9_-]+$/;
-/** In a table cell the whole block stands on the row's one line. */
-const CONTAINER_IN_ROW = /:{3,}([a-z][a-z0-9-]*)(?:[ \t]+((?:(?!:::).)*?))?[ \t]+:{3,}(?=\s)/g;
+const BLOCK_ID = /(?:^|(?<!\s)\s+)\^[A-Za-z0-9_-]+$/;
+/**
+ * In a table cell the whole block stands on the row's one line. Only for a row
+ * whose runs of blanks are one blank each: on longer runs it takes cubic time.
+ */
+const CONTAINER_IN_ROW =
+  /(?<!:):{3,}([a-z][a-z0-9-]*)(?:[ \t]+((?:(?!:::).)*?))?[ \t]+:{3,}(?=\s)/g;
 
 function open(name: string, params: string): string | null {
   const text = params.trim().replace(BLOCK_ID, '').trim();
@@ -88,6 +92,15 @@ function open(name: string, params: string): string | null {
   // Written by hand, or by a later version: its words are kept, the colons not.
   if (container === undefined) return text.length === 0 ? null : escapeMarkdown(text);
   return container(text);
+}
+
+function flattenRow(row: string): string {
+  if (!row.includes(':::')) return row;
+  return row
+    .replace(/[ \t]{2,}/g, ' ')
+    .replace(CONTAINER_IN_ROW, (_match, name: string, params: string | undefined) =>
+      (open(name, params ?? '') ?? '').replaceAll('\\\\|', '\\|'),
+    );
 }
 
 /** Replaces every container in the text. Fenced code is left as it is. */
@@ -122,13 +135,7 @@ export function flattenContainers(markdown: string): string {
       lines.push((closed[1] ?? '').trimEnd());
       continue;
     }
-    lines.push(
-      /^[\s>]*\|/.test(line)
-        ? line.replace(CONTAINER_IN_ROW, (_match, name: string, params: string | undefined) =>
-            (open(name, params ?? '') ?? '').replaceAll('\\\\|', '\\|'),
-          )
-        : line,
-    );
+    lines.push(/^[\s>]*\|/.test(line) ? flattenRow(line) : line);
   }
   return lines.join('\n');
 }

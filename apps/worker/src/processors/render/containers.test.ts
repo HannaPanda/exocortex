@@ -70,4 +70,16 @@ describe('flattenContainers', () => {
     const inList = '- Punkt\n\n  ````\n  ```\n  :::toc\n  ````\n';
     expect(flattenContainers(inList)).toBe(inList);
   });
+
+  it('stays fast on a row somebody filled with blanks or colons', () => {
+    const rows = [
+      `| :::a${' '.repeat(50_000)}x |`,
+      `| ${':'.repeat(50_000)} |`,
+      `| ${':::a b '.repeat(10_000)} |`,
+      `:::toggle a${' '.repeat(50_000)}b`,
+    ];
+    const started = performance.now();
+    for (const row of rows) flattenContainers(row);
+    expect(performance.now() - started).toBeLessThan(2_000);
+  });
 });

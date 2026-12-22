@@ -261,11 +261,13 @@ export class AttachmentsController {
   @HttpCode(204)
   async remove(
     @CurrentSession() session: VerifiedSession,
+    @Req() request: AuthenticatedRequest,
     @Param('attachmentId') attachmentId: string,
   ): Promise<void> {
     await this.attachments.delete({
       attachmentId,
       userId: session.userId,
+      byRun: request.exocortexCredential === 'service_token',
       correlationId: currentCorrelationId(),
     });
   }

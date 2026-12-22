@@ -13,6 +13,8 @@ export interface DeleteAttachmentInput {
   attachmentId: string;
   userId: string;
   correlationId: string;
+  /** Set by the route: a run's own token may not take what cannot come back. */
+  byRun?: boolean;
   /** Past the trash: the file goes with what it belonged to. */
   forGood?: boolean;
 }
@@ -48,15 +50,24 @@ export async function deleteAttachment(
   if (context.attachment.deletedAt !== null) return;
   const forGood = input.forGood === true || context.attachment.conversationId !== null;
 
-  await deps.prisma.$transaction(async (tx) => {
-    await tx.attachment.update({
-      where: { id: input.attachmentId },
+  if (forGood && input.byRun === true) {
+    throw new AppError(
+      'run_person_only',
+      'A file without a trash is gone at once, so a person deletes it and a run does not',
+    );
+  }
+
+  const taken = await deps.prisma.$transaction(async (tx) => {
+    const claimed = await tx.attachment.updateMany({
+      // Not a file a sweep or another delete has taken since it was read.
+      where: { id: input.attachmentId, deletedAt: null },
       // Its text goes with its bytes (issue #150): nothing reads a deleted
       // file's text, and it would be the last copy of its content.
       data: forGood
         ? { deletedAt: new Date(), ...DELETED_ATTACHMENT_TEXT }
         : { deletedAt: new Date(), restorable: true, deletedById: input.userId },
     });
+    if (claimed.count === 0) return false;
     // A page must not keep a cover nobody can load.
     await tx.document.updateMany({
       where: { coverAttachmentId: input.attachmentId },
@@ -71,7 +82,9 @@ export async function deleteAttachment(
       correlationId: input.correlationId,
       metadata: { filename: context.attachment.filename, trashed: !forGood },
     });
+    return true;
   });
+  if (!taken) return;
 
   // Both objects, or the downscaled copy outlives the file it was made from.
   const keys = [context.attachment.storageKey, context.attachment.previewKey].filter(

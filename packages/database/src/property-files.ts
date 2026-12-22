@@ -81,10 +81,11 @@ export async function appendPropertyFile(
  * may still name a file of another row (a row copied before issue #316 named
  * the source's files), and a file must not vanish while a cell still shows
  * it. A row copied since holds copies of its own (`CellFileCopyService`).
+ * `id` asks about one file, which is how the sweep asks again before it takes it.
  */
 export async function findUnreferencedPropertyFiles(
-  prisma: PrismaClient,
-  input: { before: Date; workspaceId: string | null; limit: number },
+  prisma: Pick<PrismaClient, '$queryRaw'>,
+  input: { before: Date; workspaceId: string | null; limit: number; id?: string },
 ): Promise<{ id: string; storageKey: string; previewKey: string | null }[]> {
   return prisma.$queryRaw<{ id: string; storageKey: string; previewKey: string | null }[]>`
     SELECT a."id", a."storageKey", a."previewKey"
@@ -93,6 +94,7 @@ export async function findUnreferencedPropertyFiles(
       AND a."deletedAt" IS NULL
       AND a."createdAt" < ${input.before}
       AND (${input.workspaceId}::text IS NULL OR a."workspaceId" = ${input.workspaceId})
+      AND (${input.id ?? null}::text IS NULL OR a."id" = ${input.id ?? null})
       AND NOT EXISTS (
         SELECT 1
         FROM "document_property_value" v

@@ -126,4 +126,34 @@ describe('excerptAttachmentTrust (issue #356)', () => {
     ]);
     expect(trust).toEqual({ trusted: true, reason: 'own_screened' });
   });
+
+  it('counts a file in the trash only until the page was indexed without it', async () => {
+    const snippet = 'Rechnung Nr. <mark>4711</mark>';
+    const ask = async () =>
+      (
+        await excerptAttachmentTrust(prisma, ownerId, [{ documentId: foreignFilePage, snippet }])
+      )[0];
+    const HOUR = 60 * 60 * 1000;
+    const trashedAt = async (deletedAt: Date | null) =>
+      prisma.attachment.updateMany({
+        where: { documentId: foreignFilePage },
+        data: { deletedAt, restorable: deletedAt !== null },
+      });
+    const before = await ask();
+    expect(before).not.toBeNull();
+
+    // Indexed long after the file went: its words cannot be in there.
+    await prisma.documentSearchIndex.create({
+      data: { documentId: foreignFilePage, workspaceId, title: 'x', plainText: PAGE_TEXT },
+    });
+    await trashedAt(new Date(Date.now() - 3 * HOUR));
+    expect(await ask()).toBeNull();
+    // Just now, or never indexed since: they still can.
+    await trashedAt(new Date());
+    expect(await ask()).toEqual(before);
+    await trashedAt(new Date(Date.now() - 3 * HOUR));
+    await prisma.$executeRaw`UPDATE "document_search_index" SET "updatedAt" = "updatedAt" - INTERVAL '5 hours' WHERE "documentId" = ${foreignFilePage}`;
+    expect(await ask()).toEqual(before);
+    await trashedAt(null);
+  });
 });

@@ -81,6 +81,7 @@ beforeAll(async () => {
       documentId: string;
       request: { markdown: string; mode: string };
     }): Promise<void> => {
+      if (writeFails) throw new Error('page is not writable');
       appended.push({ documentId: input.documentId, ...input.request });
     },
   } as unknown as DocumentContentService;
@@ -141,10 +142,12 @@ afterAll(async () => {
 });
 
 beforeEach(() => {
+  writeFails = false;
   deletedKeys.length = 0;
   appended.length = 0;
 });
 
+let writeFails = false;
 let counter = 0;
 
 async function page(shows: readonly string[] = [], type: 'PAGE' | 'COLLECTION' = 'PAGE') {
@@ -326,6 +329,33 @@ describe('the trash for files', () => {
     expect((await row(id)).propertyId).toBeNull();
   });
 
+  it('writes no cell of a row nobody may edit, and leaves the file to no sweep', async () => {
+    const databaseId = await page([], 'COLLECTION');
+    const rowId = await page();
+    const property = await prisma.databaseProperty.create({
+      data: { documentId: databaseId, name: 'Dateien', type: 'FILES', orderKey: 'a0' },
+    });
+    const { id } = await file({ documentId: rowId, propertyId: property.id });
+    await attachments.delete(act(id));
+    await prisma.document.update({
+      where: { id: rowId },
+      data: { parentId: databaseId, archivedAt: new Date() },
+    });
+
+    expect((await trash.restore(act(id))).place).toBe('none');
+    expect(await prisma.documentPropertyValue.count({ where: { documentId: rowId } })).toBe(0);
+    expect(await row(id)).toMatchObject({ deletedAt: null, propertyId: null });
+  });
+
+  it('brings a file back even when its page cannot be written', async () => {
+    const pageId = await page();
+    const { id } = await file({ documentId: pageId });
+    await attachments.delete(act(id));
+    writeFails = true;
+    expect((await trash.restore(act(id))).place).toBe('none');
+    expect((await row(id)).deletedAt).toBeNull();
+  });
+
   it('takes a cover off its page and puts it back while the page has no other', async () => {
     const pageId = await page();
     const { id } = await file({ documentId: pageId, isCover: true });
@@ -376,5 +406,22 @@ describe('the trash for files', () => {
     expect(deletedKeys).toEqual([storageKey, previewKey]);
     expect(await row(id)).toMatchObject({ restorable: false, extractedText: null });
     await expect(trash.restore(act(id))).rejects.toMatchObject({ code: 'not_found' });
+  });
+
+  it('lets a run delete nothing that has no trash', async () => {
+    const conversation = await prisma.aiConversation.create({
+      data: { workspaceId, createdById: ownerId, title: 'Chat' },
+    });
+    const { id } = await file({ conversationId: conversation.id });
+    await expect(attachments.delete({ ...act(id), byRun: true })).rejects.toMatchObject({
+      code: 'run_person_only',
+    });
+    expect((await row(id)).deletedAt).toBeNull();
+    await attachments.delete(act(id));
+    expect(await row(id)).toMatchObject({ restorable: false, extractedText: null });
+
+    const onPage = await file({ documentId: await page() });
+    await attachments.delete({ ...act(onPage.id), byRun: true });
+    expect((await row(onPage.id)).restorable).toBe(true);
   });
 });

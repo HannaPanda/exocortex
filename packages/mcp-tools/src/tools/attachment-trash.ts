@@ -30,7 +30,8 @@ const attachmentDeleteTool: AnyToolDefinition = defineTool({
     'abrufbar, auch nicht auf anderen Seiten, die sie zeigen; exo_attachment_restore holt sie ' +
     'mitsamt ihrem Text zurück. Der Block auf der Seite bleibt stehen und zeigt eine fehlende ' +
     'Datei, bis du ihn entfernst (exo_page_patch). Im Papierkorb zählt die Datei weiter zum ' +
-    'Speicherplatz. Dateien eines Chats haben keinen Papierkorb und sind sofort weg.',
+    'Speicherplatz. Dateien eines Chats haben keinen Papierkorb und sind sofort weg; ' +
+    'die löscht nur die Person oder ihr eigener Zugang, nie ein Lauf der eingebauten KI.',
   inputSchema: z.object({ attachmentId: idSchema }),
   surfaces: ['mcp', 'ai'],
   domain: 'attachments',

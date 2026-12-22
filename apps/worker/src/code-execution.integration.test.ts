@@ -107,6 +107,17 @@ print("daten", sorted(os.listdir("/tmp")))
     // The refused name lookup alone takes the resolver five seconds.
   }, 40_000);
 
+  it('gives its output the origin of what the run had read', async () => {
+    const result = await execution().execute({
+      args: { code: 'print(1)' },
+      untrustedOrigins: ['web'],
+      correlationId: 'test',
+    });
+    expect(result.untrustedOrigin).toBe('web');
+    expect(result.text).toContain('FREMDINHALT');
+    expect((await run('print(1)')).untrustedOrigin).toBeUndefined();
+  });
+
   it('stops a program that takes too much memory', async () => {
     const result = await run('x = []\nwhile True: x.append(bytearray(50_000_000))');
     expect(result.isError).toBe(true);
