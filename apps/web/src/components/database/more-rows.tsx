@@ -98,9 +98,18 @@ function MoreRowsLine({ query, text }: { query: DatabaseRowsQuery; text: string 
  * The next page is up to five hundred rows, and drawing them in one go would
  * hold the page still while somebody scrolls. So while the list grows, the old
  * one stays until React has the longer one ready in between frames. Everything
- * else -- an edit, a move, a removed row -- is shown at once.
+ * else -- the first page, another view, an edit, a move -- is shown at once.
  */
 export function useGrowingRows(loaded: DatabaseRow[]): DatabaseRow[] {
   const drawn = React.useDeferredValue(loaded);
-  return drawn.length < loaded.length ? drawn : loaded;
+  return onlyGrew(drawn, loaded) ? drawn : loaded;
+}
+
+/** Whether `next` is `drawn` untouched, with more rows behind it. */
+export function onlyGrew(drawn: readonly DatabaseRow[], next: readonly DatabaseRow[]): boolean {
+  return (
+    drawn.length > 0 &&
+    drawn.length < next.length &&
+    drawn.every((row, index) => row === next[index])
+  );
 }
