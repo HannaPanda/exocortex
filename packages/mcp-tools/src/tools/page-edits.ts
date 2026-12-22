@@ -102,12 +102,16 @@ const LISTS_AND_DELETION =
   'löschen.';
 
 /** Turns the shared response into the sentence all three answer with. */
-function writtenText(documentId: string, result: DocumentGranularWriteResponse): string {
+function writtenText(
+  documentId: string,
+  result: DocumentGranularWriteResponse,
+  label = 'Neue Blöcke',
+): string {
   const live = result.appliedToLiveSession
     ? ' Die Seite war geöffnet; die Änderung ist dort sofort sichtbar.'
     : '';
   const warnings = result.warnings.length > 0 ? ` Warnungen: ${result.warnings.join('; ')}` : '';
-  const blocks = result.blockIds.length === 0 ? '' : ` Neue Blöcke: ${result.blockIds.join(', ')}.`;
+  const blocks = result.blockIds.length === 0 ? '' : ` ${label}: ${result.blockIds.join(', ')}.`;
   return (
     `Seite ${documentId} an Ort und Stelle geändert (Snapshot ${result.snapshotId} zum ` +
     `Zurückrollen).${blocks}${live}${warnings}`
@@ -184,7 +188,10 @@ export const pagePatchTool: AnyToolDefinition = defineTool({
       responseSchema: documentGranularWriteResponseSchema,
     });
     const count = result.replacements === 1 ? '' : ` ${result.replacements} Fundstellen ersetzt.`;
-    return { text: `${writtenText(documentId, result)}${count}`, data: result };
+    return {
+      text: `${writtenText(documentId, result, 'Betroffene Blöcke')}${count}`,
+      data: result,
+    };
   },
 });
 

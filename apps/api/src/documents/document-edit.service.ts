@@ -81,7 +81,7 @@ function isBlank(markdown: string): boolean {
 /** The parsed Markdown, with the identifiers of the blocks it is a rewrite of. */
 function keepIds(step: PatchEdit, content: ProseMirrorDocument): ProseMirrorDocument {
   if (step.rewrites === undefined) return content;
-  return { ...content, content: keepBlockIds(step.rewrites, content.content ?? []) };
+  return keepBlockIds(step.rewrites, content, step.markdown);
 }
 
 /** A block write as the one ranged edit it is. */

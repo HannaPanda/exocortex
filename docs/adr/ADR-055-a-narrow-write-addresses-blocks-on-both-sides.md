@@ -153,8 +153,11 @@ changed lost their target.
 
 A patch therefore hands the blocks it rewrites along (`PatchEdit.rewrites`), and
 `keepBlockIds` gives the parsed blocks the identifiers of the blocks they still
-are: unchanged ones by what they say, in order, and what lies between them by
-position and type. Only the patch does this. A block or section `replace` puts
+are: unchanged ones by what they say, wherever they now stand, and a reworded
+one by its place between two of them, if as many blocks stand there as before.
+Where that does not settle it the block gets a new identifier, because a comment
+that lost its block says so and one on the wrong block does not. An identifier
+the author wrote into the Markdown (`^id`) wins. Only the patch does this. A block or section `replace` puts
 new content in the place of old, and a comment on the old paragraph is not a
 comment on the new one.
 

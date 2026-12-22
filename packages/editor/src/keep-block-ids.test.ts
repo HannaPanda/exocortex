@@ -36,7 +36,7 @@ function patch(state: Uint8Array, oldText: string, newText: string, replaceAll =
   let next = state;
   for (const step of resolved.value) {
     const parsed = parseMarkdown(step.markdown).document;
-    const content = { ...parsed, content: keepBlockIds(step.rewrites ?? [], parsed.content ?? []) };
+    const content = keepBlockIds(step.rewrites ?? [], parsed, step.markdown);
     next = applyBlockRangeEditToState(next, content, step.edit).yjsState;
   }
   return { page, after: yjsStateToProseMirrorJson(next) };
@@ -86,6 +86,59 @@ describe('the identifiers of a patched block (issue #452)', () => {
     const { page, after } = patch(stateOf(...lines), 'zwei', 'zwo');
     expect(serializeMarkdown(after)).toContain('zwo');
     expect(allIds(after).sort()).toEqual(allIds(page).sort());
+  });
+
+  it('stay with headings and links, which a stored page spells with defaults', () => {
+    const sections = patch(
+      stateOf('## A', '', 'text a', '', '## B', '', 'text b'),
+      '## A\n\ntext a\n\n',
+      '',
+    );
+    expect(idsByText(sections.after).get('heading:B')).toEqual(
+      idsByText(sections.page).get('heading:B'),
+    );
+
+    const links = patch(
+      stateOf('- [eins](https://a.example)', '- [zwei](https://b.example)', '- [[Drei]]'),
+      '- [eins](https://a.example)\n',
+      '- neu\n- [null](https://n.example)\n',
+    );
+    const [was, now] = [idsByText(links.page), idsByText(links.after)];
+    expect(now.get('listItem:zwei')).toEqual(was.get('listItem:zwei'));
+    expect(allIds(links.page)).toEqual(
+      expect.arrayContaining(
+        ((links.after.content ?? [])[0]?.content ?? [])
+          .slice(-2)
+          .map((item) => item.attrs?.blockId),
+      ),
+    );
+  });
+
+  it('go along when a list is written back in another order', () => {
+    const { page, after } = patch(
+      stateOf('- eins', '- zwei', '- drei'),
+      '- eins\n- zwei\n- drei',
+      '- drei\n- eins\n- zwei',
+    );
+    const [was, now] = [idsByText(page), idsByText(after)];
+    for (const key of ['listItem:eins', 'listItem:zwei', 'listItem:drei']) {
+      expect(now.get(key), key).toEqual(was.get(key));
+    }
+  });
+
+  it('are new where nothing says which block a reworded one was', () => {
+    const { page, after } = patch(stateOf('- a', '- b', '- c'), '- a\n- b', '- x');
+    expect(idsByText(page).get('listItem:c')).toEqual(idsByText(after).get('listItem:c'));
+    expect(allIds(page)).not.toContain(idsByText(after).get('listItem:x')?.[0]);
+  });
+
+  it('give way to one the author wrote', () => {
+    const { page, after } = patch(LIST, '- drei', '- drei ^meinanker01');
+    expect(allIds(after)).toContain('meinanker01');
+    // An identifier moved by hand is not handed out a second time.
+    const taken = idsByText(page).get('paragraph:eins')?.[0] ?? '';
+    const moved = patch(LIST, '- drei', `- drei ^${taken}`);
+    expect(new Set(allIds(moved.after)).size).toBe(allIds(moved.after).length);
   });
 
   it('are not used twice when a block moved out of the range meanwhile', () => {

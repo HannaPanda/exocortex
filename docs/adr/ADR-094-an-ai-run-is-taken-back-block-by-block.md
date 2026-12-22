@@ -36,9 +36,9 @@ the write's own transaction from the snapshot it just took and the content it
 just stored (`journalWrittenBlocks`, `written-blocks.ts`). Fingerprints, never
 content: the snapshot is where the content is, as ADR-022 decided.
 
-**Blocks that only mean something together are one change.** A narrow write
-that rewords a paragraph usually removes the block and inserts a new one with a
-new identifier. Putting the old one back while somebody has since reworded the
+**Blocks that only mean something together are one change.** A block or
+section write that rewords a paragraph removes the block and inserts a new one
+with a new identifier (a patch keeps it since issue #452). Putting the old one back while somebody has since reworded the
 new one would leave both standing. So each write groups its changed blocks into
 stretches between blocks it left alone, the groups of one run join through the
 blocks they share, and a group goes back whole or not at all.

@@ -1,5 +1,7 @@
 import { BLOCK_ID_ATTRIBUTE, createBlockId, isValidBlockId } from './block-id';
 import { type ProseMirrorDocument, type ProseMirrorNode } from './contract';
+import { blockIdOf, blockPlainText } from './document-diff';
+import { getExocortexSchema } from './schema';
 
 /**
  * Identifiers across a rewrite through Markdown (issue #452).
@@ -9,89 +11,145 @@ import { type ProseMirrorDocument, type ProseMirrorNode } from './contract';
  * for a list that is every item: links, transclusions and comments pointing at
  * an item nobody changed lost their target. These functions give the rewritten
  * blocks the identifiers of the blocks they are.
+ *
+ * Where that cannot be told, a block keeps its new identifier. A comment that
+ * lost its block says so; one attached to the wrong block does not.
  */
 
 /**
  * What a block says, as a string: no identifiers, and neither the order of its
- * attributes nor an absent one spelled as `null`, which differ between a page
- * read from its Yjs state and the same page read from Markdown.
+ * attributes nor an absent one spelled as `null`. Taken from a node that went
+ * through the schema, because a page read from its Yjs state carries defaults
+ * (a heading's `collapsed`, a link's `rel`) that the Markdown parser leaves out.
  */
 function signatureOf(node: ProseMirrorNode): string {
-  return JSON.stringify(node, (key, value: unknown) => {
+  return JSON.stringify(getExocortexSchema().nodeFromJSON(node).toJSON(), (key, value: unknown) => {
     if (key === BLOCK_ID_ATTRIBUTE || value === null) return undefined;
     if (typeof value !== 'object' || Array.isArray(value)) return value;
     return Object.fromEntries(Object.entries(value).sort(([a], [b]) => (a < b ? -1 : 1)));
   });
 }
 
+/** Type and words alone, for a block whose attributes Markdown cannot carry. */
+function wordingOf(node: ProseMirrorNode): string | null {
+  const text = blockPlainText(node).trim();
+  return text.length === 0 ? null : `${node.type}:${text}`;
+}
+
 function withId(node: ProseMirrorNode, id: string): ProseMirrorNode {
   return { ...node, attrs: { ...node.attrs, [BLOCK_ID_ATTRIBUTE]: id } };
 }
 
-/** Whether two blocks are the same one, given that they stand in the same place. */
-function adopt(before: ProseMirrorNode, after: ProseMirrorNode): ProseMirrorNode {
-  const id: unknown = before.attrs?.[BLOCK_ID_ATTRIBUTE];
-  const node = isValidBlockId(id) ? withId(after, id) : after;
-  if (after.content === undefined) return node;
-  return { ...node, content: keepBlockIds(before.content ?? [], after.content) };
+/**
+ * For every block of `after`, the index of the block in `before` it still is.
+ *
+ * In four steps, each only for what the one before left over: the unchanged
+ * blocks at both ends; unchanged blocks anywhere, so a reordered list keeps
+ * its identifiers; blocks with the same words; and last, between two matched
+ * neighbours, the blocks that were reworded. That last step goes by position,
+ * so it is only taken when as many blocks stand there as before.
+ */
+function matchBlocks(
+  before: readonly ProseMirrorNode[],
+  after: readonly ProseMirrorNode[],
+): (number | null)[] {
+  const matches: (number | null)[] = after.map(() => null);
+  const taken = new Set<number>();
+  const match = (index: number, old: number): void => {
+    matches[index] = old;
+    taken.add(old);
+  };
+
+  const matchByKey = (was: readonly (string | null)[], now: readonly (string | null)[]): void => {
+    const free = new Map<string, number[]>();
+    was.forEach((key, old) => {
+      if (key === null || taken.has(old)) return;
+      free.set(key, [...(free.get(key) ?? []), old]);
+    });
+    now.forEach((key, index) => {
+      if (key === null || matches[index] !== null) return;
+      const old = free.get(key)?.shift();
+      if (old !== undefined) match(index, old);
+    });
+  };
+
+  const was = before.map(signatureOf);
+  const now = after.map(signatureOf);
+  const shorter = Math.min(was.length, now.length);
+  let head = 0;
+  while (head < shorter && was[head] === now[head]) {
+    match(head, head);
+    head += 1;
+  }
+  for (let tail = 1; tail <= shorter - head; tail += 1) {
+    if (was[was.length - tail] !== now[now.length - tail]) break;
+    match(now.length - tail, was.length - tail);
+  }
+  matchByKey(was, now);
+  matchByKey(before.map(wordingOf), after.map(wordingOf));
+
+  for (let start = 0; start < after.length; start += 1) {
+    if (matches[start] !== null) continue;
+    let end = start;
+    while (end < after.length && matches[end] === null) end += 1;
+    const from = start === 0 ? 0 : (matches[start - 1] as number) + 1;
+    const to = end === after.length ? before.length : (matches[end] as number);
+    if (to - from === end - start) {
+      for (let offset = 0; offset < end - start; offset += 1) {
+        const old = from + offset;
+        if (!taken.has(old) && before[old]?.type === after[start + offset]?.type) {
+          match(start + offset, old);
+        }
+      }
+    }
+    start = end;
+  }
+  return matches;
+}
+
+/** The identifiers the author wrote into the Markdown themselves, as `^id`. */
+function writtenIds(document: ProseMirrorDocument, markdown: string): Set<string> {
+  const named = new Set([...markdown.matchAll(/\^([a-z0-9]{8,32})/g)].map((found) => found[1]));
+  const ids = new Set<string>();
+  const visit = (node: ProseMirrorNode): void => {
+    const id = blockIdOf(node);
+    if (id !== null && named.has(id)) ids.add(id);
+    for (const child of node.content ?? []) visit(child);
+  };
+  for (const node of document.content ?? []) visit(node);
+  return ids;
 }
 
 /**
- * `after` with the identifiers of the blocks in `before` it still consists of.
- *
- * An unchanged block is recognized by what it says, in order, so blocks added
- * or removed beside it do not shift its identifier onto a neighbour. What is
- * left between two unchanged blocks is matched by position and type: that is
- * the block whose text was replaced. Every identifier is used at most once,
- * and a block without a counterpart keeps the new one it was read with.
+ * `document`, read back from `markdown`, with the identifiers of the blocks in
+ * `before` it still consists of. Each one is used at most once, and one the
+ * author wrote into the Markdown always wins.
  */
 export function keepBlockIds(
   before: readonly ProseMirrorNode[],
-  after: readonly ProseMirrorNode[],
-): ProseMirrorNode[] {
-  const was = before.map(signatureOf);
-  const now = after.map(signatureOf);
-  const kept: ProseMirrorNode[] = [];
-
-  /** Pairs two stretches in which nothing matched exactly. */
-  const pairByPosition = (from: number, to: number, start: number, end: number): void => {
-    for (let index = start; index < end; index += 1) {
-      const node = after[index] as ProseMirrorNode;
-      const at = from + index - start;
-      const old = at < to ? before[at] : undefined;
-      kept.push(old !== undefined && old.type === node.type ? adopt(old, node) : node);
-    }
+  document: ProseMirrorDocument,
+  markdown: string,
+): ProseMirrorDocument {
+  const written = writtenIds(document, markdown);
+  const keep = (
+    old: readonly ProseMirrorNode[],
+    nodes: readonly ProseMirrorNode[],
+  ): ProseMirrorNode[] => {
+    const matches = matchBlocks(old, nodes);
+    return nodes.map((node, index) => {
+      const at = matches[index] ?? null;
+      if (at === null) return node;
+      const was = old[at] as ProseMirrorNode;
+      const id: unknown = was.attrs?.[BLOCK_ID_ATTRIBUTE];
+      const own = blockIdOf(node);
+      const keepsOwn = !isValidBlockId(id) || written.has(id) || (own !== null && written.has(own));
+      const named = keepsOwn ? node : withId(node, id);
+      return named.content === undefined
+        ? named
+        : { ...named, content: keep(was.content ?? [], named.content) };
+    });
   };
-
-  // From both ends first: a patch changes one place, and the usual list is
-  // matched completely without searching it.
-  let head = 0;
-  while (head < was.length && head < now.length && was[head] === now[head]) head += 1;
-  let tail = 0;
-  while (
-    tail < was.length - head &&
-    tail < now.length - head &&
-    was[was.length - 1 - tail] === now[now.length - 1 - tail]
-  ) {
-    tail += 1;
-  }
-
-  pairByPosition(0, head, 0, head);
-  let oldAt = head;
-  let newAt = head;
-  const oldEnd = was.length - tail;
-  const newEnd = now.length - tail;
-  for (let index = head; index < newEnd; index += 1) {
-    const found = was.indexOf(now[index] as string, oldAt);
-    if (found === -1 || found >= oldEnd) continue;
-    pairByPosition(oldAt, found, newAt, index);
-    pairByPosition(found, found + 1, index, index + 1);
-    oldAt = found + 1;
-    newAt = index + 1;
-  }
-  pairByPosition(oldAt, oldEnd, newAt, newEnd);
-  pairByPosition(oldEnd, was.length, newEnd, now.length);
-  return kept;
+  return { ...document, content: keep(before, document.content ?? []) };
 }
 
 /**

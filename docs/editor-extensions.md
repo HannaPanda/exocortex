@@ -707,8 +707,9 @@ person who wants the done tasks at the bottom again sorts again.
 Agents have no tool of their own for it, and need none: sorting is
 reordering a list's items, which `exo_page_section_write` or
 `exo_page_patch` does by writing the list back in the new order. Everything
-outside the list keeps its identifiers (ADR-055); the rewritten items get new
-ones, which is the one difference from the person's sort. Covered by
+outside the list keeps its identifiers (ADR-055). A patch keeps the items' own
+as well (issue #452), like the person's sort; a section write gives the
+rewritten items new ones. Covered by
 `packages/editor/src/list-sort.test.ts` and `e2e/tests/block-menu.spec.ts`.
 
 ## The hint in the empty line
