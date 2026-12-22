@@ -38,6 +38,10 @@ describe('speakableText', () => {
 
   it('answers nothing for text without a word', () => {
     expect(speakableText('```\nnur code\n```\n---\n🙂')).toBe('');
+    // Code in one line opens no block, and a block ends at its own marker.
+    expect(speakableText('Vorher.\n```a = 1```\nDanach.')).toContain('Danach.');
+    expect(speakableText('~~~\n```\nx\n~~~\nDanach.')).toBe('Danach.');
+    expect(speakableText('````md\n```\nx\n```\n````\nDanach.')).toBe('Danach.');
   });
 
   it('reads an address by its host only', () => {
@@ -84,8 +88,8 @@ describe('the consent', () => {
   const own: SpeechTerms = { provider: 'elevenlabs', model: 'm', account: 'USER' };
   const server: SpeechTerms = { ...own, account: 'SYSTEM' };
 
-  it('to the server’s account covers one’s own, never the other way round', () => {
-    expect(speechConsentCovers(server, own)).toBe(true);
+  it('covers the account it named and no other', () => {
+    expect(speechConsentCovers(server, own)).toBe(false);
     expect(speechConsentCovers(own, server)).toBe(false);
     expect(speechConsentCovers(own, own)).toBe(true);
     expect(speechConsentCovers(null, own)).toBe(false);

@@ -65,13 +65,13 @@ export type SpeechTerms = z.infer<typeof speechTermsSchema>;
 export const speechConsentSchema = speechTermsSchema.extend({ grantedAt: isoDateTimeSchema });
 export type SpeechConsent = z.infer<typeof speechConsentSchema>;
 
-/** A consent to the server's account covers one's own as well, never the other way round. */
+/** Exactly what was agreed to: another model or another account is asked about again. */
 export function speechConsentCovers(consent: SpeechTerms | null, terms: SpeechTerms): boolean {
   return (
     consent !== null &&
     consent.provider === terms.provider &&
     consent.model === terms.model &&
-    (consent.account === terms.account || consent.account === 'SYSTEM')
+    consent.account === terms.account
   );
 }
 

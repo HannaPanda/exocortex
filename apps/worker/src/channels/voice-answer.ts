@@ -1,4 +1,4 @@
-import { type SpeechEngine, SpeechEngineError } from '@exocortex/ai';
+import { speakWithVoice, type SpeechEngine, SpeechEngineError } from '@exocortex/ai';
 import {
   AiConnectionSecretUnreadableError,
   loadSpeechGate,
@@ -8,6 +8,7 @@ import {
 import {
   type Settings,
   speakableText,
+  SPEECH_DEFAULT_VOICE,
   SPEECH_PART_MAX_CHARS,
   SPEECH_TELEGRAM_MAX_CHARS,
   splitSpeech,
@@ -97,8 +98,14 @@ async function makeSound(
   let characters = 0;
   try {
     for (const text of parts) {
+      const sound = await speakWithVoice(
+        engine,
+        { text, ...voice, signal },
+        SPEECH_DEFAULT_VOICE.id,
+      );
+      // A refused call spoke nothing and costs nothing; one that broke off did.
       characters += text.length;
-      chunks.push(...(await collect(await engine.speak({ text, ...voice, signal }))));
+      chunks.push(...(await collect(sound)));
     }
   } catch (error: unknown) {
     const failure = error instanceof SpeechEngineError ? error.failure : 'broken_off';

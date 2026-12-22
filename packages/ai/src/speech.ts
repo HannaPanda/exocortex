@@ -39,6 +39,25 @@ export interface SpeechEngine {
   voices(): Promise<SpeechVoice[]>;
 }
 
+/**
+ * Speaks with the voice a person chose, and with the default one when the
+ * paying account no longer has it: a voice belongs to an account, and the
+ * account that pays can change without the person choosing again.
+ */
+export async function speakWithVoice(
+  engine: SpeechEngine,
+  input: Parameters<SpeechEngine['speak']>[0],
+  defaultVoiceId: string,
+): Promise<ReadableStream<Uint8Array>> {
+  try {
+    return await engine.speak(input);
+  } catch (error: unknown) {
+    const gone = error instanceof SpeechEngineError && error.failure === 'voice_not_found';
+    if (!gone || input.voiceId === defaultVoiceId) throw error;
+    return engine.speak({ ...input, voiceId: defaultVoiceId });
+  }
+}
+
 const BASE_URL = 'https://api.elevenlabs.io';
 /** How long the engine may take to begin, and for one voice list. */
 const FIRST_BYTE_TIMEOUT_MS = 20_000;

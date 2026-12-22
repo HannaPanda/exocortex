@@ -240,7 +240,11 @@ describe('who pays', () => {
     await ownConnection(anna);
     await service.voices(anna);
     expect(keysUsed).toEqual([SERVER_KEY, OWN_KEY]);
-    expect((await service.status(anna, null)).terms?.account).toBe('USER');
+    // Another account than the one agreed to: asked again before a word goes out.
+    expect(await service.status(anna, null)).toMatchObject({
+      terms: { account: 'USER' },
+      blockedBy: 'consent_required',
+    });
 
     await prisma.aiProviderConnection.updateMany({
       where: { scope: 'USER', provider: 'elevenlabs' },

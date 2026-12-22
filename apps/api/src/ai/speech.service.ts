@@ -3,7 +3,12 @@ import { type ReadableStream as NodeReadableStream } from 'node:stream/web';
 
 import { Inject, Injectable } from '@nestjs/common';
 
-import { createSpeechEngine, type SpeechEngine, SpeechEngineError } from '@exocortex/ai';
+import {
+  createSpeechEngine,
+  speakWithVoice,
+  type SpeechEngine,
+  SpeechEngineError,
+} from '@exocortex/ai';
 import {
   AiConnectionSecretUnreadableError,
   assertPolicy,
@@ -352,12 +357,12 @@ export class SpeechService {
 
     let stream: ReadableStream<Uint8Array>;
     try {
-      stream = await engine.speak({
-        text,
-        voiceId: input.request.voiceId ?? gate.voice.id,
-        model,
-        signal: abort.signal,
-      });
+      const { voiceId } = input.request;
+      const call = { text, voiceId: voiceId ?? gate.voice.id, model, signal: abort.signal };
+      // A voice named in the request is meant; only the stored choice gives way.
+      stream = await (voiceId === undefined
+        ? speakWithVoice(engine, call, SPEECH_DEFAULT_VOICE.id)
+        : engine.speak(call));
     } catch (error: unknown) {
       record('refused');
       throw this.refusal(error);

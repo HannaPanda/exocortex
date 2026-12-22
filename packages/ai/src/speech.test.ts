@@ -1,7 +1,13 @@
 import { describe, expect, it, vi } from 'vitest';
 
 import { checkProviderKey } from './provider-check';
-import { ElevenLabsEngine, elevenLabsFailure, SpeechEngineError } from './speech';
+import {
+  ElevenLabsEngine,
+  elevenLabsFailure,
+  speakWithVoice,
+  SpeechEngineError,
+  type SpeechFailure,
+} from './speech';
 
 const KEY = 'elevenlabs-key-for-tests';
 
@@ -70,6 +76,37 @@ describe('ElevenLabsEngine', () => {
       { id: 'b', name: 'Bob', language: null },
     ]);
     expect(test.fetchImpl.mock.calls[1]?.[0]).toContain('next_page_token=n%2F1');
+  });
+});
+
+describe('speakWithVoice', () => {
+  const input = { text: 'x', voiceId: 'mine', model: 'm', signal: new AbortController().signal };
+  const engine = (missing: readonly string[], failure: SpeechFailure = 'voice_not_found') => {
+    const asked: string[] = [];
+    const speak = (call: { voiceId: string }) => {
+      asked.push(call.voiceId);
+      return missing.includes(call.voiceId)
+        ? Promise.reject(new SpeechEngineError(failure, 404))
+        : Promise.resolve(new ReadableStream<Uint8Array>());
+    };
+    return { asked, engine: { provider: 'x', speak, voices: () => Promise.resolve([]) } };
+  };
+
+  it('takes the default voice when the paying account lacks the chosen one', async () => {
+    const lacking = engine(['mine']);
+    await speakWithVoice(lacking.engine, input, 'default');
+    expect(lacking.asked).toEqual(['mine', 'default']);
+  });
+
+  it('asks once for anything else', async () => {
+    const refused = engine(['mine'], 'quota');
+    await expect(speakWithVoice(refused.engine, input, 'default')).rejects.toThrow('quota');
+    expect(refused.asked).toEqual(['mine']);
+    const gone = engine(['default']);
+    await expect(
+      speakWithVoice(gone.engine, { ...input, voiceId: 'default' }, 'default'),
+    ).rejects.toThrow('voice_not_found');
+    expect(gone.asked).toEqual(['default']);
   });
 });
 

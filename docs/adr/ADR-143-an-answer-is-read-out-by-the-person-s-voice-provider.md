@@ -53,7 +53,10 @@ Whoever manages that account can read there what was read out.
 
 - Two people on the server key share one character budget and one history. The
   consent says so before the first call.
-- Changing `ai.speechModel` asks everybody again.
+- Changing `ai.speechModel` asks everybody again, and so does an own key added
+  after consenting to the server's.
+- A voice belongs to an account. When the paying account lacks the chosen one,
+  the default voice reads instead.
 - Stopping in the middle of a part still pays for that part.
 - Another engine means a new `SpeechEngine` and a new provider, not a new
   route.

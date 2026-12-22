@@ -5,7 +5,8 @@
  * because that is the pause the layout gave it on screen.
  */
 
-const FENCE = /^\s{0,3}(?:```|~~~)/u;
+/** A line of backticks with more of them later on is inline code, not a fence. */
+const FENCE = /^\s{0,3}(?:(`{3,})[^`]*|(~{3,}).*)$/u;
 const TABLE_RULE = /^[\s:|-]+$/u;
 const ENDS_A_SENTENCE = /[.!?:;…]["'“”»)]*$/u;
 
@@ -36,19 +37,25 @@ function sentence(text: string): string {
 export function speakableText(markdown: string): string {
   const out: string[] = [];
   let paragraph: string[] = [];
-  let inCode = false;
+  /** The marker that opened the code block being skipped; its like closes it. */
+  let code: string | null = null;
   const flush = (): void => {
     const text = inline(paragraph.join(' '));
     if (text.length > 0) out.push(text);
     paragraph = [];
   };
   for (const raw of markdown.split(/\r?\n/u)) {
-    if (FENCE.test(raw)) {
-      flush();
-      inCode = !inCode;
+    if (code !== null) {
+      const closing = raw.trim();
+      if (closing.startsWith(code) && closing.replaceAll(code.charAt(0), '') === '') code = null;
       continue;
     }
-    if (inCode) continue;
+    const fence = FENCE.exec(raw);
+    if (fence !== null) {
+      flush();
+      code = fence[1] ?? fence[2] ?? '```';
+      continue;
+    }
     const line = raw.replace(/^(?:\s{0,3}>\s?)+/u, '').replace(/^\s*\[![A-Za-z]+\]\s*/u, '');
     if (line.trim().length === 0 || /^\s*(?:[-*_]\s*){3,}$/u.test(line)) {
       flush();
