@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { expect, type Locator, test } from '@playwright/test';
@@ -140,7 +141,16 @@ test.describe('styleguide screenshots, desktop', () => {
     // offset, which a section growing further up would change (issue #205).
     const button = page.getByRole('button', { name: /^Erinnern am:/ });
     await markShot(page.locator('main#exocortex-main > section').filter({ has: button }));
-    await page.addStyleTag({ path: ISOLATE_SECTION });
+    // Not `addStyleTag`: it fails for any content security error the console
+    // shows meanwhile, and the page's socket finds no API here to connect to.
+    await page.locator('head').evaluate(
+      (head, css) => {
+        const style = head.ownerDocument.createElement('style');
+        style.textContent = css;
+        head.append(style);
+      },
+      readFileSync(ISOLATE_SECTION, 'utf8'),
+    );
     await button.click();
     const popover = page.locator('[data-slot="popover-content"]');
     await expect(popover.getByRole('grid')).toBeVisible();
