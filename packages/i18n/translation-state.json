@@ -20549,8 +20549,7 @@
       "output": "1727b5f1efb7fc34"
     },
     "features.grosse-suche.details.p1": {
-      "source": "13f77dd34e363dee",
-      "output": "833c1a64bd57d3ac"
+      "source": "c6f1cc199498e35f"
     },
     "features.grosse-suche.details.p2": {
       "source": "05548f62c4cc1069",
@@ -22414,8 +22413,7 @@
       "output": "da80f191b809ca8a"
     },
     "features.such-kurzantwort.details.p1": {
-      "source": "bfd26cb011136530",
-      "output": "36ceb329c0680135"
+      "source": "f67ea15cadf22615"
     },
     "features.such-kurzantwort.details.p2": {
       "source": "276efa7714b4d3f8",
@@ -27202,6 +27200,9 @@
     "search.preview.open": {
       "source": "bc385a30b5378841",
       "output": "ed077f3d8125d60d"
+    },
+    "search.preview.paletteIdle": {
+      "source": "2e5eef14098e626d"
     },
     "search.results.columnPage": {
       "source": "e45a825b2f9a31d0",
@@ -34089,6 +34090,9 @@
     "ui.commandPalette.placeholder": {
       "source": "650a7d652b6e151f",
       "output": "168007be12e73f66"
+    },
+    "ui.commandPalette.preview": {
+      "source": "26950d4ee0104930"
     },
     "ui.commandPalette.title": {
       "source": "2be914313d54c762",
@@ -57431,8 +57435,7 @@
       "output": "6d89f5e33a1d8a85"
     },
     "features.grosse-suche.details.p1": {
-      "source": "13f77dd34e363dee",
-      "output": "c980a450bf4ded2f"
+      "source": "c6f1cc199498e35f"
     },
     "features.grosse-suche.details.p2": {
       "source": "05548f62c4cc1069",
@@ -59292,8 +59295,7 @@
       "output": "8ae3dc037e41c8d8"
     },
     "features.such-kurzantwort.details.p1": {
-      "source": "bfd26cb011136530",
-      "output": "c9a815988755bf76"
+      "source": "f67ea15cadf22615"
     },
     "features.such-kurzantwort.details.p2": {
       "source": "276efa7714b4d3f8",
@@ -64080,6 +64082,9 @@
     "search.preview.open": {
       "source": "bc385a30b5378841",
       "output": "a01a5fce396edb61"
+    },
+    "search.preview.paletteIdle": {
+      "source": "2e5eef14098e626d"
     },
     "search.results.columnPage": {
       "source": "e45a825b2f9a31d0",
@@ -70966,6 +70971,9 @@
     "ui.commandPalette.placeholder": {
       "source": "650a7d652b6e151f",
       "output": "f480046f822b50dd"
+    },
+    "ui.commandPalette.preview": {
+      "source": "26950d4ee0104930"
     },
     "ui.commandPalette.title": {
       "source": "2be914313d54c762",
@@ -94288,8 +94296,7 @@
       "output": "1f96320789a375ec"
     },
     "features.grosse-suche.details.p1": {
-      "source": "13f77dd34e363dee",
-      "output": "5ff529f39029e7cb"
+      "source": "c6f1cc199498e35f"
     },
     "features.grosse-suche.details.p2": {
       "source": "05548f62c4cc1069",
@@ -96149,8 +96156,7 @@
       "output": "d11415ab2d1e4dd1"
     },
     "features.such-kurzantwort.details.p1": {
-      "source": "bfd26cb011136530",
-      "output": "31d7cbc67893e957"
+      "source": "f67ea15cadf22615"
     },
     "features.such-kurzantwort.details.p2": {
       "source": "276efa7714b4d3f8",
@@ -100937,6 +100943,9 @@
     "search.preview.open": {
       "source": "bc385a30b5378841",
       "output": "9fb440435a046647"
+    },
+    "search.preview.paletteIdle": {
+      "source": "2e5eef14098e626d"
     },
     "search.results.columnPage": {
       "source": "e45a825b2f9a31d0",
@@ -107820,6 +107829,9 @@
     "ui.commandPalette.placeholder": {
       "source": "650a7d652b6e151f",
       "output": "3bbcb53075a5d7c9"
+    },
+    "ui.commandPalette.preview": {
+      "source": "26950d4ee0104930"
     },
     "ui.commandPalette.title": {
       "source": "2be914313d54c762",
@@ -131140,8 +131152,7 @@
       "output": "0c5ae0c161293904"
     },
     "features.grosse-suche.details.p1": {
-      "source": "13f77dd34e363dee",
-      "output": "39322653ac45b38e"
+      "source": "c6f1cc199498e35f"
     },
     "features.grosse-suche.details.p2": {
       "source": "05548f62c4cc1069",
@@ -133000,8 +133011,7 @@
       "output": "b86a2c52eaca65ab"
     },
     "features.such-kurzantwort.details.p1": {
-      "source": "bfd26cb011136530",
-      "output": "41b31a1617434f70"
+      "source": "f67ea15cadf22615"
     },
     "features.such-kurzantwort.details.p2": {
       "source": "276efa7714b4d3f8",
@@ -137788,6 +137798,9 @@
     "search.preview.open": {
       "source": "bc385a30b5378841",
       "output": "12abcf9ee7d648df"
+    },
+    "search.preview.paletteIdle": {
+      "source": "2e5eef14098e626d"
     },
     "search.results.columnPage": {
       "source": "e45a825b2f9a31d0",
@@ -144671,6 +144684,9 @@
     "ui.commandPalette.placeholder": {
       "source": "650a7d652b6e151f",
       "output": "3b50d26231c7e0ad"
+    },
+    "ui.commandPalette.preview": {
+      "source": "26950d4ee0104930"
     },
     "ui.commandPalette.title": {
       "source": "2be914313d54c762",
@@ -167991,8 +168007,7 @@
       "output": "f27897f6d46b04ef"
     },
     "features.grosse-suche.details.p1": {
-      "source": "13f77dd34e363dee",
-      "output": "1e8780c72478b389"
+      "source": "c6f1cc199498e35f"
     },
     "features.grosse-suche.details.p2": {
       "source": "05548f62c4cc1069",
@@ -169851,8 +169866,7 @@
       "output": "3f09c0a63d14aa9b"
     },
     "features.such-kurzantwort.details.p1": {
-      "source": "bfd26cb011136530",
-      "output": "6e86fb412e81b5f4"
+      "source": "f67ea15cadf22615"
     },
     "features.such-kurzantwort.details.p2": {
       "source": "276efa7714b4d3f8",
@@ -174639,6 +174653,9 @@
     "search.preview.open": {
       "source": "bc385a30b5378841",
       "output": "5b1e5c22784e131f"
+    },
+    "search.preview.paletteIdle": {
+      "source": "2e5eef14098e626d"
     },
     "search.results.columnPage": {
       "source": "e45a825b2f9a31d0",
@@ -181522,6 +181539,9 @@
     "ui.commandPalette.placeholder": {
       "source": "650a7d652b6e151f",
       "output": "a22d79936a77b05d"
+    },
+    "ui.commandPalette.preview": {
+      "source": "26950d4ee0104930"
     },
     "ui.commandPalette.title": {
       "source": "2be914313d54c762",
@@ -204842,8 +204862,7 @@
       "output": "4d0dad6eefd61fbb"
     },
     "features.grosse-suche.details.p1": {
-      "source": "13f77dd34e363dee",
-      "output": "c5e62156d17590e4"
+      "source": "c6f1cc199498e35f"
     },
     "features.grosse-suche.details.p2": {
       "source": "05548f62c4cc1069",
@@ -206702,8 +206721,7 @@
       "output": "5b227e0469645a16"
     },
     "features.such-kurzantwort.details.p1": {
-      "source": "bfd26cb011136530",
-      "output": "2c2efa20c331d66b"
+      "source": "f67ea15cadf22615"
     },
     "features.such-kurzantwort.details.p2": {
       "source": "276efa7714b4d3f8",
@@ -211490,6 +211508,9 @@
     "search.preview.open": {
       "source": "bc385a30b5378841",
       "output": "9488448fb288dbe9"
+    },
+    "search.preview.paletteIdle": {
+      "source": "2e5eef14098e626d"
     },
     "search.results.columnPage": {
       "source": "e45a825b2f9a31d0",
@@ -218373,6 +218394,9 @@
     "ui.commandPalette.placeholder": {
       "source": "650a7d652b6e151f",
       "output": "6bcc7070a460dea1"
+    },
+    "ui.commandPalette.preview": {
+      "source": "26950d4ee0104930"
     },
     "ui.commandPalette.title": {
       "source": "2be914313d54c762",
@@ -241672,8 +241696,7 @@
       "output": "db12bb1363df5a75"
     },
     "features.grosse-suche.details.p1": {
-      "source": "13f77dd34e363dee",
-      "output": "593498f639118178"
+      "source": "c6f1cc199498e35f"
     },
     "features.grosse-suche.details.p2": {
       "source": "05548f62c4cc1069",
@@ -243532,8 +243555,7 @@
       "output": "8e2cbb4443ee4839"
     },
     "features.such-kurzantwort.details.p1": {
-      "source": "bfd26cb011136530",
-      "output": "427ceb0d7efb5a84"
+      "source": "f67ea15cadf22615"
     },
     "features.such-kurzantwort.details.p2": {
       "source": "276efa7714b4d3f8",
@@ -248312,6 +248334,9 @@
     "search.preview.open": {
       "source": "bc385a30b5378841",
       "output": "a01a5fce396edb61"
+    },
+    "search.preview.paletteIdle": {
+      "source": "2e5eef14098e626d"
     },
     "search.results.columnPage": {
       "source": "e45a825b2f9a31d0",
@@ -255163,6 +255188,9 @@
     "ui.commandPalette.placeholder": {
       "source": "650a7d652b6e151f",
       "output": "a54c18e59bff45e4"
+    },
+    "ui.commandPalette.preview": {
+      "source": "26950d4ee0104930"
     },
     "ui.commandPalette.title": {
       "source": "2be914313d54c762",

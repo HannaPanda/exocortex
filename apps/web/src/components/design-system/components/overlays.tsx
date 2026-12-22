@@ -326,6 +326,15 @@ export function DialogsSection() {
           }}
           placeholder={inLayout ? 'Welche Breite?' : 'Seite suchen …'}
           emptyLabel="Keine Treffer"
+          aside={
+            inLayout
+              ? undefined
+              : (active) => (
+                  <p className="p-4 text-sm text-muted-foreground">
+                    Vorschau zu „{active?.label ?? 'nichts'}“, nur auf breiten Bildschirmen.
+                  </p>
+                )
+          }
         />
       </DsExample>
 

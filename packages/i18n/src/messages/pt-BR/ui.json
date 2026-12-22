@@ -16,7 +16,8 @@
     "description": "Buscar páginas e executar comandos",
     "placeholder": "Buscar ou digitar um comando…",
     "empty": "Nenhum resultado",
-    "trail": "Caminho percorrido"
+    "trail": "Caminho percorrido",
+    "preview": "Prévia da linha marcada"
   },
   "datePicker": {
     "placeholder": "Selecionar data",

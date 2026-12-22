@@ -156,7 +156,8 @@
     "copyLink": "Copia link",
     "loading": "Caricamento della pagina in corso",
     "failed": "Pagina non caricata",
-    "notAPage": "L’anteprima non mostra database e progetti. Aprila per guardarci dentro."
+    "notAPage": "L’anteprima non mostra database e progetti. Aprila per guardarci dentro.",
+    "paletteIdle": "Scegli una pagina con i tasti freccia o il mouse per vederla qui."
   },
   "answer": {
     "label": "Risposta breve dell’IA",

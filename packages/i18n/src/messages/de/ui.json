@@ -16,7 +16,8 @@
     "description": "Seiten suchen und Befehle ausführen",
     "placeholder": "Suchen oder Befehl eingeben …",
     "empty": "Keine Treffer",
-    "trail": "Gewählter Weg"
+    "trail": "Gewählter Weg",
+    "preview": "Vorschau zur markierten Zeile"
   },
   "datePicker": {
     "placeholder": "Datum wählen",

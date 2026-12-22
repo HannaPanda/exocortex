@@ -114,7 +114,11 @@ every page view.
   (`apps/web/src/components/shell/smart-views.tsx`).
 - `Strg+K` lists them by name and offers the search area; with words typed,
   its last rows open the search area or the chat search with them as `?q=`
-  (#298).
+  (#298). On a desk the palette itself shows the page behind the marked row
+  beside the list, and the short AI answer above it when switched on (#460):
+  `palette-search-view.tsx` puts the same `SearchPreview` and `SearchAnswer`
+  into the `aside` and `banner` of `CommandPalette`, and both switches are the
+  search area's own (`search-preferences.ts`). The filters stay in the area.
 - A pages/chats switch (`search-scope-switch.tsx`) sits above an unsaved
   search and on `/chats`; it carries the words across and builds neither
   search twice (#298).

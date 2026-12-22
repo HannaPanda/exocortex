@@ -156,7 +156,8 @@
     "copyLink": "Kopiuj link",
     "loading": "Wczytywanie strony",
     "failed": "Nie udało się wczytać strony",
-    "notAPage": "Podgląd nie obsługuje baz danych ani projektów. Otwórz je, aby zajrzeć do środka."
+    "notAPage": "Podgląd nie obsługuje baz danych ani projektów. Otwórz je, aby zajrzeć do środka.",
+    "paletteIdle": "Wybierz stronę strzałkami lub myszą, aby zobaczyć ją tutaj."
   },
   "answer": {
     "label": "Szybka odpowiedź SI",

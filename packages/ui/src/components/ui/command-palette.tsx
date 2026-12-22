@@ -63,6 +63,15 @@ export interface CommandPaletteProps {
   placeholder?: string;
   emptyLabel?: string;
   footer?: React.ReactNode;
+  /** Controls at the end of the footer, such as a switch for `aside`. */
+  footerEnd?: React.ReactNode;
+  /** Something said about the whole question, between the field and the rows. */
+  banner?: React.ReactNode;
+  /**
+   * A pane beside the rows showing what the active one stands for (issue
+   * #460). It makes the palette wide, and it is drawn from `lg` up only.
+   */
+  aside?: (active: CommandItem | undefined) => React.ReactNode;
   /**
    * Called once the palette has finished closing and handed focus back. An
    * action that moves focus itself (a title field, a popover) has to wait for
@@ -97,6 +106,9 @@ export function CommandPalette({
   placeholder,
   emptyLabel,
   footer,
+  footerEnd,
+  banner,
+  aside,
   onClosed,
   trail = [],
   onBack,
@@ -148,7 +160,10 @@ export function CommandPalette({
 
   const moveTo = (index: number): void => {
     const item = flat[index];
-    if (item !== undefined) setActiveId(item.id);
+    if (item === undefined) return;
+    setActiveId(item.id);
+    // The focus stays in the field, so nothing else brings the row into view.
+    document.getElementById(`${listId}-${item.id}`)?.scrollIntoView({ block: 'nearest' });
   };
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>): void => {
@@ -186,7 +201,10 @@ export function CommandPalette({
       }}
     >
       <DialogContent
-        className="top-24 max-w-xl translate-y-0 gap-0 overflow-hidden p-0"
+        className={cn(
+          'top-24 flex max-h-[calc(100dvh-7rem)] max-w-xl translate-y-0 flex-col gap-0 overflow-hidden p-0',
+          aside !== undefined && 'lg:max-w-5xl',
+        )}
         showCloseButton={false}
         finalFocus={finalFocus}
         data-command-palette=""
@@ -194,7 +212,7 @@ export function CommandPalette({
         <DialogTitle className="exocortex-sr-only">{t('title')}</DialogTitle>
         <DialogDescription className="exocortex-sr-only">{t('description')}</DialogDescription>
 
-        <div className="flex items-center gap-2 border-b border-border px-3">
+        <div className="flex shrink-0 items-center gap-2 border-b border-border px-3">
           <SearchIcon className="size-4 shrink-0 text-muted-foreground" aria-hidden />
           {trail.length > 0 ? (
             <nav aria-label={t('trail')} className="flex max-w-[60%] shrink-0 items-center gap-1">
@@ -237,73 +255,110 @@ export function CommandPalette({
           />
         </div>
 
-        <ul id={listId} role="listbox" className="max-h-80 overflow-y-auto p-1">
-          {flat.length === 0 ? (
-            <li className="px-3 py-6 text-center text-sm text-muted-foreground">
-              {emptyLabel ?? t('empty')}
-            </li>
-          ) : (
-            groups.map(([group, groupItems]) => (
-              <li key={group} role="presentation">
-                <p className="px-2 pt-2 pb-1 text-micro font-medium tracking-wide text-muted-foreground uppercase">
-                  {group}
-                </p>
-                <ul role="presentation">
-                  {groupItems.map((item) => {
-                    const index = flat.indexOf(item);
-                    const active = index === activeIndex;
-                    return (
-                      // The option is the row's own element, the anchor when
-                      // it has one: an anchor inside an option is a control
-                      // inside a control (issue #151), which a screen reader
-                      // can land on apart from the option it belongs to.
-                      <li key={item.id} role="presentation">
-                        <CommandItemBody
-                          link={item.link}
-                          id={`${listId}-${item.id}`}
-                          role="option"
-                          aria-selected={active}
-                          onMouseEnter={() => setActiveId(item.id)}
-                          // An item with an anchor is navigated by the anchor
-                          // itself; a second `onSelect` here would push the route
-                          // a second time and undo the modifier the click carried.
-                          onClick={item.link === undefined ? () => item.onSelect() : undefined}
-                          className={cn(
-                            'flex min-w-0 items-center gap-2 rounded-sm px-2 py-1.5 text-sm no-underline',
-                            item.link === undefined ? 'cursor-default' : 'cursor-pointer',
-                            // The palette is driven by arrow keys, so the active row
-                            // has to be findable at a glance, not merely tinted.
-                            active
-                              ? 'bg-accent-strong font-medium text-foreground'
-                              : 'text-muted-foreground',
-                          )}
-                        >
-                          {item.icon}
-                          <span className="min-w-0 flex-1 truncate">{item.label}</span>
-                          {item.hint !== undefined ? (
-                            <span className="shrink-0 truncate text-xs text-muted-foreground">
-                              {item.hint}
-                            </span>
-                          ) : null}
-                          {item.submenu === true ? (
-                            <ChevronRightIcon
-                              className="size-4 shrink-0 text-muted-foreground"
-                              aria-hidden
-                            />
-                          ) : null}
-                        </CommandItemBody>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </li>
-            ))
+        {banner === undefined ? null : (
+          <div className="max-h-[30dvh] shrink-0 overflow-y-auto border-b border-border p-2 empty:hidden">
+            {banner}
+          </div>
+        )}
+
+        <div
+          className={cn(
+            'flex min-h-0 flex-col',
+            aside !== undefined &&
+              'lg:grid lg:h-[min(60dvh,34rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:grid-rows-[minmax(0,1fr)]',
           )}
-        </ul>
+        >
+          <ul
+            id={listId}
+            role="listbox"
+            className={cn(
+              'min-h-0 overflow-y-auto p-1',
+              aside === undefined ? 'max-h-80' : 'max-h-80 lg:max-h-none',
+            )}
+          >
+            {flat.length === 0 ? (
+              <li className="px-3 py-6 text-center text-sm text-muted-foreground">
+                {emptyLabel ?? t('empty')}
+              </li>
+            ) : (
+              groups.map(([group, groupItems]) => (
+                <li key={group} role="presentation">
+                  <p className="px-2 pt-2 pb-1 text-micro font-medium tracking-wide text-muted-foreground uppercase">
+                    {group}
+                  </p>
+                  <ul role="presentation">
+                    {groupItems.map((item) => {
+                      const index = flat.indexOf(item);
+                      const active = index === activeIndex;
+                      return (
+                        // The option is the row's own element, the anchor when
+                        // it has one: an anchor inside an option is a control
+                        // inside a control (issue #151), which a screen reader
+                        // can land on apart from the option it belongs to.
+                        <li key={item.id} role="presentation">
+                          <CommandItemBody
+                            link={item.link}
+                            id={`${listId}-${item.id}`}
+                            role="option"
+                            aria-selected={active}
+                            // Not `mouseenter`: rows scrolled under a resting
+                            // pointer by the arrow keys must not take over.
+                            onMouseMove={(event) => {
+                              if (event.movementX !== 0 || event.movementY !== 0)
+                                setActiveId(item.id);
+                            }}
+                            // An item with an anchor is navigated by the anchor
+                            // itself; a second `onSelect` here would push the route
+                            // a second time and undo the modifier the click carried.
+                            onClick={item.link === undefined ? () => item.onSelect() : undefined}
+                            className={cn(
+                              'flex min-w-0 items-center gap-2 rounded-sm px-2 py-1.5 text-sm no-underline',
+                              item.link === undefined ? 'cursor-default' : 'cursor-pointer',
+                              // The palette is driven by arrow keys, so the active row
+                              // has to be findable at a glance, not merely tinted.
+                              active
+                                ? 'bg-accent-strong font-medium text-foreground'
+                                : 'text-muted-foreground',
+                            )}
+                          >
+                            {item.icon}
+                            <span className="min-w-0 flex-1 truncate">{item.label}</span>
+                            {item.hint !== undefined ? (
+                              <span className="shrink-0 truncate text-xs text-muted-foreground">
+                                {item.hint}
+                              </span>
+                            ) : null}
+                            {item.submenu === true ? (
+                              <ChevronRightIcon
+                                className="size-4 shrink-0 text-muted-foreground"
+                                aria-hidden
+                              />
+                            ) : null}
+                          </CommandItemBody>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </li>
+              ))
+            )}
+          </ul>
+
+          {aside === undefined ? null : (
+            <aside
+              aria-label={t('preview')}
+              data-testid="command-palette-aside"
+              className="hidden min-h-0 flex-col overflow-hidden border-l border-border lg:flex"
+            >
+              {aside(activeItem)}
+            </aside>
+          )}
+        </div>
 
         {footer !== undefined ? (
-          <div className="border-t border-border px-3 py-2 text-xs text-muted-foreground">
+          <div className="flex shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-border px-3 py-2 text-xs text-muted-foreground">
             {footer}
+            {footerEnd}
           </div>
         ) : null}
       </DialogContent>

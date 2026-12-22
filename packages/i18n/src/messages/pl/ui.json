@@ -16,7 +16,8 @@
     "description": "Szukaj stron i wykonuj polecenia",
     "placeholder": "Szukaj lub wpisz polecenie …",
     "empty": "Brak wyników",
-    "trail": "Wybrana ścieżka"
+    "trail": "Wybrana ścieżka",
+    "preview": "Podgląd zaznaczonego wiersza"
   },
   "datePicker": {
     "placeholder": "Wybierz datę",

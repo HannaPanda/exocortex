@@ -156,7 +156,8 @@
     "copyLink": "Copiar link",
     "loading": "Carregando página",
     "failed": "Não foi possível carregar a página",
-    "notAPage": "A pré-visualização não exibe bancos de dados nem projetos. Abra-os para ver o conteúdo."
+    "notAPage": "A pré-visualização não exibe bancos de dados nem projetos. Abra-os para ver o conteúdo.",
+    "paletteIdle": "Escolha uma página com as setas ou o mouse para vê-la aqui."
   },
   "answer": {
     "label": "Resposta rápida da IA",

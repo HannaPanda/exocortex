@@ -49,12 +49,12 @@ import {
   useSavedQueryPreview,
   useUpdateSavedQuery,
 } from '@/lib/api/saved-query-queries';
-import { usePersistentState } from '@/lib/use-persistent-state';
 
 import { SavedQueryBuilder } from './saved-query-builder';
 import { SavedQueryResults } from './saved-query-results';
 import { SearchAnswer } from './search-answer';
 import { useSearchMemory } from './search-memory';
+import { useSearchAnswerSwitch, useSearchPreviewSwitch } from './search-preferences';
 import { SearchPreview } from './search-preview';
 import { chatsSearchHref, pagesSearchHref, SearchScopeSwitch } from './search-scope-switch';
 
@@ -72,19 +72,6 @@ import { chatsSearchHref, pagesSearchHref, SearchScopeSwitch } from './search-sc
  * after a save. That is also what makes "Änderungen speichern" honest: what is
  * on screen is exactly what will be stored.
  */
-
-/** The preview switch as stored: anything but `false` keeps it on. */
-function parsePreviewPreference(raw: string): boolean {
-  return JSON.parse(raw) !== false;
-}
-
-/**
- * The short AI answer's switch as stored (issue #298): off unless somebody
- * switched it on, because every answer is a paid model call.
- */
-function parseAnswerPreference(raw: string): boolean {
-  return JSON.parse(raw) === true;
-}
 
 /** Wider with the preview beside the list, which needs the room on a desk. */
 function pageWidth(previewOn: boolean): string {
@@ -116,16 +103,8 @@ export function SavedQueryPage({ workspaceId, savedQueryId }: SavedQueryPageProp
       : EMPTY_SAVED_QUERY_DEFINITION,
   );
   const [display, setDisplay] = React.useState<SavedQueryDisplay>(DEFAULT_SAVED_QUERY_DISPLAY);
-  const [previewOn, setPreviewOn] = usePersistentState(
-    'exocortex.search.preview',
-    true,
-    parsePreviewPreference,
-  );
-  const [answerOn, setAnswerOn] = usePersistentState(
-    'exocortex.search.aiAnswer',
-    false,
-    parseAnswerPreference,
-  );
+  const [previewOn, setPreviewOn] = useSearchPreviewSwitch();
+  const [answerOn, setAnswerOn] = useSearchAnswerSwitch();
   const { lastOpenedId, markOpened } = useSearchMemory({
     workspaceId,
     savedQueryId,

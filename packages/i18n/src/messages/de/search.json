@@ -156,7 +156,8 @@
     "copyLink": "Link kopieren",
     "loading": "Seite wird geladen",
     "failed": "Seite nicht geladen",
-    "notAPage": "Datenbanken und Projekte zeigt die Vorschau nicht. Öffne sie, um hineinzusehen."
+    "notAPage": "Datenbanken und Projekte zeigt die Vorschau nicht. Öffne sie, um hineinzusehen.",
+    "paletteIdle": "Wähle eine Seite mit den Pfeiltasten oder der Maus, um sie hier zu sehen."
   },
   "answer": {
     "label": "KI-Kurzantwort",

@@ -16,7 +16,8 @@
     "description": "Pagina’s zoeken en opdrachten uitvoeren",
     "placeholder": "Zoeken of opdracht invoeren …",
     "empty": "Geen resultaten",
-    "trail": "Gekozen pad"
+    "trail": "Gekozen pad",
+    "preview": "Voorbeeld van de gemarkeerde regel"
   },
   "datePicker": {
     "placeholder": "Datum kiezen",

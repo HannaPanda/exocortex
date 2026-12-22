@@ -156,7 +156,8 @@
     "copyLink": "Copy link",
     "loading": "Loading page",
     "failed": "Page not loaded",
-    "notAPage": "The preview does not show databases and projects. Open them to look inside."
+    "notAPage": "The preview does not show databases and projects. Open them to look inside.",
+    "paletteIdle": "Pick a page with the arrow keys or the mouse to see it here."
   },
   "answer": {
     "label": "AI quick answer",

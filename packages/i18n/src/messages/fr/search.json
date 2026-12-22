@@ -156,7 +156,8 @@
     "copyLink": "Copier le lien",
     "loading": "Chargement de la page",
     "failed": "Page non chargée",
-    "notAPage": "L’aperçu n’affiche pas les bases de données ni les projets. Ouvre-les pour voir leur contenu."
+    "notAPage": "L’aperçu n’affiche pas les bases de données ni les projets. Ouvre-les pour voir leur contenu.",
+    "paletteIdle": "Choisis une page avec les touches fléchées ou la souris pour la voir ici."
   },
   "answer": {
     "label": "Réponse rapide de l’IA",

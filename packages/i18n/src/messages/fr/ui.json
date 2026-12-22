@@ -16,7 +16,8 @@
     "description": "Rechercher des pages et exécuter des commandes",
     "placeholder": "Rechercher ou saisir une commande …",
     "empty": "Aucun résultat",
-    "trail": "Chemin sélectionné"
+    "trail": "Chemin sélectionné",
+    "preview": "Aperçu de la ligne sélectionnée"
   },
   "datePicker": {
     "placeholder": "Choisir une date",

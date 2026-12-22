@@ -26,6 +26,8 @@ import { useSearch } from '@/lib/api/search-queries';
 import { useWorkspaceOverview } from '@/lib/api/workspace-queries';
 import { documentHref, searchHitHref } from '@/lib/document-href';
 
+import { usePaletteSearchView } from './palette-search-view';
+import { type SearchPreviewHit } from './search-preview';
 import { chatsSearchHref, pagesSearchHref } from './search-scope-switch';
 
 export interface SearchCommandProps {
@@ -101,6 +103,25 @@ function searchAreaItems(
     ),
     chats,
   ];
+}
+
+/** The pages behind the rows, by row id: hits, and the recent pages of an empty field. */
+function previewsOf(
+  workspaceId: string | null,
+  results: readonly SearchResult[],
+  recent: readonly Omit<SearchPreviewHit, 'workspaceId' | 'documentId' | 'snippet'>[] &
+    readonly { id: string }[],
+): ReadonlyMap<string, SearchPreviewHit> {
+  const previews = new Map<string, SearchPreviewHit>(results.map((hit) => [hit.documentId, hit]));
+  for (const page of recent) {
+    previews.set(`recent-${page.id}`, {
+      ...page,
+      documentId: page.id,
+      workspaceId: workspaceId ?? '',
+      snippet: '',
+    });
+  }
+  return previews;
 }
 
 /**
@@ -350,6 +371,22 @@ export function SearchCommand({ workspaceId, open, onOpenChange, commands }: Sea
     workspaceId,
   ]);
 
+  const recentPages = overview.data?.recentlyEdited;
+  const view = usePaletteSearchView({
+    workspaceId,
+    query,
+    inMenu: menu !== undefined,
+    previews: React.useMemo(
+      () => previewsOf(workspaceId, search.data?.results ?? [], recentPages ?? []),
+      [recentPages, search.data, workspaceId],
+    ),
+    close: () => onOpenChange(false),
+    closeThen: (run) => {
+      setPendingRun(() => run);
+      onOpenChange(false);
+    },
+  });
+
   return (
     <CommandPalette
       open={open}
@@ -376,6 +413,9 @@ export function SearchCommand({ workspaceId, open, onOpenChange, commands }: Sea
             ? t('minimumLength')
             : t('empty')
       }
+      banner={view.banner}
+      aside={view.aside}
+      footerEnd={view.switches}
       footer={
         // A count, a duration and an engine name: a readout, so it gets the
         // instrument face. The fallback sentence is prose and stays sans.

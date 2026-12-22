@@ -36,7 +36,16 @@ function useSettledText(text: string): string | null {
  * never as Markdown, because it is made of what the pages say. "Im Chat
  * weiterfragen" hands the words to the AI panel the way the start page does.
  */
-export function SearchAnswer({ workspaceId, text }: { workspaceId: string; text: string }) {
+export function SearchAnswer({
+  workspaceId,
+  text,
+  leave = (go) => go(),
+}: {
+  workspaceId: string;
+  text: string;
+  /** Lets a dialog close and give the focus back before the chat takes it. */
+  leave?: (go: () => void) => void;
+}) {
   const trimmed = text.trim();
   const settled = useSettledText(trimmed);
   const question = settled !== null && settled.length >= MIN_QUESTION_LENGTH ? settled : null;
@@ -93,9 +102,10 @@ export function SearchAnswer({ workspaceId, text }: { workspaceId: string; text:
           size="sm"
           data-testid="search-answer-chat"
           disabled={answer.data === undefined && question === null}
-          onClick={() =>
-            start({ workspaceId, text: answer.data?.query ?? question ?? trimmed, focus: true })
-          }
+          onClick={() => {
+            const asked = answer.data?.query ?? question ?? trimmed;
+            leave(() => start({ workspaceId, text: asked, focus: true }));
+          }}
         >
           <MessageSquareIcon aria-hidden />
           {t('continueInChat')}

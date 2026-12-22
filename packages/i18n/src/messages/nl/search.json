@@ -156,7 +156,8 @@
     "copyLink": "Link kopiëren",
     "loading": "Pagina wordt geladen",
     "failed": "Pagina niet geladen",
-    "notAPage": "Databases en projecten worden niet getoond in het voorbeeld. Open ze om ze te bekijken."
+    "notAPage": "Databases en projecten worden niet getoond in het voorbeeld. Open ze om ze te bekijken.",
+    "paletteIdle": "Kies een pagina met de pijltoetsen of de muis om haar hier te zien."
   },
   "answer": {
     "label": "Kort AI-antwoord",

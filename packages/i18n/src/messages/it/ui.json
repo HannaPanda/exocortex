@@ -16,7 +16,8 @@
     "description": "Cerca pagine ed esegui comandi",
     "placeholder": "Cerca o inserisci un comando…",
     "empty": "Nessun risultato",
-    "trail": "Percorso selezionato"
+    "trail": "Percorso selezionato",
+    "preview": "Anteprima della riga selezionata"
   },
   "datePicker": {
     "placeholder": "Seleziona data",

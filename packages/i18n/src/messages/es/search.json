@@ -156,7 +156,8 @@
     "copyLink": "Copiar enlace",
     "loading": "Cargando página",
     "failed": "No se pudo cargar la página",
-    "notAPage": "La vista previa no muestra bases de datos ni proyectos. Ábrelos para ver el contenido."
+    "notAPage": "La vista previa no muestra bases de datos ni proyectos. Ábrelos para ver el contenido.",
+    "paletteIdle": "Elige una página con las teclas de flecha o el ratón para verla aquí."
   },
   "answer": {
     "label": "Respuesta rápida de IA",

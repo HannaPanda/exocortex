@@ -13,6 +13,12 @@ import { CopyPageLinkStatus, useCopyPageLink } from '@/components/shell/copy-pag
 import { useDocumentFragment } from '@/lib/api/transclusion-queries';
 import { searchHitHref } from '@/lib/document-href';
 
+/** What a preview needs of a hit; a search result and a recent page both have it. */
+export type SearchPreviewHit = Pick<
+  SavedQueryHit,
+  'documentId' | 'workspaceId' | 'type' | 'title' | 'icon' | 'iconColor' | 'snippet' | 'attachment'
+>;
+
 /**
  * The whole page behind a hit, beside the list (issue #298).
  *
@@ -21,7 +27,7 @@ import { searchHitHref } from '@/lib/document-href';
  * preview opens no collaboration session, cannot be typed into, and asks no
  * database for its rows. It runs as the reader, like the list beside it.
  */
-export function SearchPreview({ hit }: { hit: SavedQueryHit | null }) {
+export function SearchPreview({ hit }: { hit: SearchPreviewHit | null }) {
   const t = useTranslations('search.preview');
   if (hit === null) {
     return <p className="p-4 text-sm text-muted-foreground">{t('idle')}</p>;
@@ -29,7 +35,7 @@ export function SearchPreview({ hit }: { hit: SavedQueryHit | null }) {
   return <HitPreview key={hit.documentId} hit={hit} />;
 }
 
-function HitPreview({ hit }: { hit: SavedQueryHit }) {
+function HitPreview({ hit }: { hit: SearchPreviewHit }) {
   const t = useTranslations('search.preview');
   const isPage = hit.type === 'PAGE';
   const fragment = useDocumentFragment(isPage ? hit.documentId : null, null);
