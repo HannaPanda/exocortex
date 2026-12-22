@@ -43,6 +43,14 @@ export const PLATFORM_FEATURES: readonly RegisteredFeature[] = [
     ui: {},
   }),
   defineFeature({
+    id: 'rechtliche-links',
+    area: 'verwaltung',
+    since: '2026-12-22',
+    references: ['#149'],
+    ui: { path: '/arbeitsbereich?einstellungen=admin' },
+    settings: ['legal.imprintUrl', 'legal.privacyUrl', 'legal.termsUrl'],
+  }),
+  defineFeature({
     id: 'home-assistant',
     area: 'agenten',
     since: '2026-12-22',

@@ -491,7 +491,8 @@
         "agents": "agente sesión buzón",
         "attachments": "adjuntos archivos subir subida tamaño límite almacenamiento",
         "retention": "conservación plazo plazos eliminar plazo de eliminación rgpd protección de datos retención papelera registro sesiones",
-        "apps": "apps app android teléfono móvil smartphone usos compartidos depuración emulador desarrollo claves llaves"
+        "apps": "apps app android teléfono móvil smartphone usos compartidos depuración emulador desarrollo claves llaves",
+        "legal": "aviso legal privacidad rgpd condiciones de uso términos enlaces"
       },
       "menu": "Ajustes",
       "menuKeywords": "ajustes configuración opciones preferencias",
@@ -953,5 +954,12 @@
       "wholePage": "Toda la página",
       "untitled": "Sin título"
     }
+  },
+  "legal": {
+    "label": "Información legal",
+    "imprint": "Aviso legal",
+    "privacy": "Privacidad",
+    "terms": "Condiciones de uso",
+    "keywords": "aviso legal titular privacidad protección de datos rgpd condiciones de uso términos"
   }
 }

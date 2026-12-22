@@ -1782,6 +1782,15 @@
     },
     "where": "La page de consentement apparaît lors de la connexion."
   },
+  "rechtliche-links": {
+    "title": "Ajouter les mentions légales et la confidentialité",
+    "summary": "La personne qui exploite une installation peut ajouter des liens vers les mentions légales, la politique de confidentialité et les conditions d’utilisation. Ils sont visibles sans connexion.",
+    "details": {
+      "p1": "Dans l’administration, sous « Mentions légales », tu saisis jusqu’à trois adresses. Ce peut être une page de ton site ou une page d’eXocortex que tu as partagée par lien.",
+      "p2": "Les liens apparaissent sur la page de connexion, sous les pages partagées, en bas de l’aide et dans les réglages. La palette de commandes les ouvre aussi. eXocortex ne fournit pas de textes juridiques tout prêts, car ils dépendent de l’exploitation."
+    },
+    "where": "Réglages, Administration, groupe « Mentions légales »."
+  },
   "home-assistant": {
     "title": "Relier Home Assistant à la mémoire",
     "summary": "L’assistant vocal de Home Assistant peut chercher dans eXocortex et retenir de nouvelles choses : « Qu’avions-nous noté sur le routeur ? » ou « Retiens que le filtre a été changé en mars. »",

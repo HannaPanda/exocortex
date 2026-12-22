@@ -285,7 +285,8 @@
     "agents": "Agents",
     "attachments": "Bijlagen",
     "retention": "Bewaartermijn",
-    "apps": "Apps"
+    "apps": "Apps",
+    "legal": "Juridisch"
   },
   "keys": {
     "ai": {
@@ -900,6 +901,20 @@
       "debugAttestationAllowed": {
         "label": "Ontwikkeling: debugversie van de app toestaan voor goedkeuringen",
         "help": "Alleen voor ontwikkelen en testen. Indien ingeschakeld, mag de debugversie van de Android-app een sleutel voor goedkeuringen registreren zonder hardwarebevestiging, bijvoorbeeld vanuit de emulator. De releaseversie vereist altijd de hardwaresleutel. Schakel je dit uit, dan verliezen alle sleutels van de debugversie direct hun geldigheid. Dit kun je alleen hier in de browser wijzigen, nooit met een token."
+      }
+    },
+    "legal": {
+      "imprintUrl": {
+        "label": "Colofon",
+        "help": "Adres van je colofon. Vul een https-adres in of een pad van deze installatie, bijvoorbeeld een gedeelde pagina („/freigabe/…”). De link staat dan op de aanmeldpagina, onder gedeelde pagina’s, in de hulp en in de instellingen. Leeg betekent: geen link."
+      },
+      "privacyUrl": {
+        "label": "Privacyverklaring",
+        "help": "Adres van je privacyverklaring, net als bij het colofon. De tekst moet passen bij hoe jij de installatie beheert. eXocortex levert er bewust geen mee."
+      },
+      "termsUrl": {
+        "label": "Gebruiksvoorwaarden",
+        "help": "Adres van je gebruiksvoorwaarden, als je die hebt. De licentie van de software vervangt ze niet."
       }
     }
   },

@@ -343,6 +343,84 @@ A page or a file deleted on its own comes back with the restore and is not
 deleted again. Whether six months is also the legal backup retention is a
 decision pending (#150).
 
+## What a browser stores (issue #149)
+
+Read out of the code on 2026-12-22. Everything is set by this deployment itself;
+there is no third-party cookie, no analytics and no advertising. Fonts and
+scripts come from the deployment, and the content security policy in
+`apps/web/next.config.ts` allows no foreign ones.
+
+### Cookies
+
+| Name                                                               | Purpose                                                  | Lives                               | Set when                     |
+| ------------------------------------------------------------------ | -------------------------------------------------------- | ----------------------------------- | ---------------------------- |
+| `exocortex.session_token` (with the prefix `__Secure-` over HTTPS) | The sign-in. `httpOnly`, `sameSite=lax`                  | 30 days, renewed daily while in use | Signing in                   |
+| `exocortex.locale`                                                 | The interface language                                   | One year                            | Choosing a language          |
+| `exocortex.tz`                                                     | The time zone the server writes times in                 | One year                            | Any page, signed out as well |
+| `exocortex.motion`, `exocortex.accent`                             | Less motion, accent colour, without a flash on page load | One year                            | Choosing them                |
+
+### Local storage, session storage, IndexedDB
+
+| Keys                                                                                                          | Purpose                                                   | Contains page content                                  |
+| ------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------ |
+| `exocortex:<documentId>` (IndexedDB)                                                                          | A page's own copy, so that typing survives a lost network | **Yes**, the pages opened for editing on this device   |
+| `exocortex.cover.draft.*`                                                                                     | The unsent wish for a cover picture                       | What the person typed                                  |
+| `exocortex.search.*` (session storage)                                                                        | The last search, for the way back                         | The words searched for                                 |
+| `exocortex.largeUpload.*`                                                                                     | Continuing an interrupted upload                          | The file's name and size, and the upload's own address |
+| `exocortex.ai.*`, `exocortex.workspace.last`                                                                  | The chat, model and workspace last used                   | Ids only                                               |
+| `exocortex.sidebar`, `.context`, `.outline.pinned`, `.rowPeek`, `.rowHeader.*`, `.tree.*`, `.shared.expanded` | Which panels are open and how wide                        | No                                                     |
+| `exocortex.symbols.recent.*`, `.knowledgeMap.screensaver`                                                     | Symbols used last, the map's screensaver                  | No                                                     |
+| `exocortex.debug.connection`                                                                                  | A log of the connection on this device, for a fault       | No: ids, times and error messages                      |
+
+Deleting an account reaches none of this: it is on the person's device and goes
+with the browser's own "clear site data".
+
+**Is a consent banner needed?** Technically nothing here serves anything but the
+function a person uses, and nothing leaves for a third party, which is why none is
+built. `exocortex.tz` is the one that is set without a choice, on the first page;
+it makes the server write times correctly. Whether that is enough is a legal
+question for whoever runs the deployment. A new cookie or key is entered here in
+the commit that adds it, and one that measures or advertises needs consent
+**before** it is set.
+
+## Who receives data
+
+What goes to which model provider is the table under "Chats, memory and AI". The
+other recipients, each of them only where the operator or a person configured it:
+
+| Recipient                                        | What it gets                                                                         | Configured in                                            |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------ | -------------------------------------------------------- |
+| Hosting of the server                            | Everything stored                                                                    | The operator's choice                                    |
+| S3-compatible object storage                     | Every file, picture and export archive; the reader's IP address on a direct download | `S3_*` in the environment                                |
+| Backup target                                    | Encrypted snapshots                                                                  | `deploy/`, see "Backups"                                 |
+| SMTP relay                                       | Address, name and text of every mail                                                 | `SMTP_*` in the environment                              |
+| Push service of the browser (Google, Mozilla, …) | An encrypted message and its time                                                    | Each person, per device                                  |
+| Telegram                                         | What is sent to and from the linked chat                                             | `TELEGRAM_*`, and each person who links a chat           |
+| CalDAV server                                    | Appointments, both ways                                                              | Each person, per calendar                                |
+| Web search and page fetching                     | Search words and addresses; the pages asked for see the server                       | `ai.webResearchEnabled`                                  |
+| External MCP servers                             | The arguments of each approved tool call                                             | A workspace's owner                                      |
+| Webhook hosts                                    | What the automation rule sends                                                       | `automations.webhookAllowedHosts`, empty refuses         |
+| Trace collector                                  | Ids, durations and outcomes, never content                                           | `OTEL_*`; off without it                                 |
+| MCP clients and apps a person connects           | What that person may read                                                            | Each person, under "Verbundene Anwendungen" and "Geräte" |
+
+For each recipient the operator has to know the contract (data processing
+agreement), the sub-processors and the country. The repository cannot: it is
+different for every deployment. **A change that adds a recipient adds a row here in
+the same commit**, and the operator's privacy notice is checked against it.
+
+An OAuth consent (`/verbinden`) is a permission for one application and no consent
+in the sense of data protection.
+
+## The operator's legal pages
+
+Imprint, privacy notice and terms are the operator's own texts. Three settings name
+where they are: `legal.imprintUrl`, `legal.privacyUrl`, `legal.termsUrl` (group
+"Rechtliches"; an https address or a path such as `/freigabe/…`, empty by default).
+The links are shown signed out below the sign-in, below every shared page, and
+inside in the help, the settings and the command palette. `GET /api/legal-links`
+answers them without a session. No text is shipped: one that does not match the
+operation would be worse than none.
+
 ## Retention periods
 
 Issue #150 stage 3, ADR-132. Every period is a deployment-wide setting in

@@ -1782,6 +1782,15 @@
     },
     "where": "De toestemmingspagina verschijnt bij het verbinden."
   },
+  "rechtliche-links": {
+    "title": "Colofon en privacyverklaring koppelen",
+    "summary": "Wie een installatie beheert, kan een colofon, een privacyverklaring en gebruiksvoorwaarden koppelen. De links zijn ook zonder aanmelden zichtbaar.",
+    "details": {
+      "p1": "In het beheer vul je onder „Juridisch” maximaal drie adressen in. Dat kan een pagina van je website zijn of een pagina uit eXocortex die je via een link hebt gedeeld.",
+      "p2": "De links staan op de aanmeldpagina, onder gedeelde pagina’s, onderaan de hulp en in de instellingen. Ook het opdrachtenpalet opent ze. eXocortex levert geen kant-en-klare juridische teksten, omdat die van het beheer afhangen."
+    },
+    "where": "Instellingen, Beheer, groep „Juridisch”."
+  },
   "home-assistant": {
     "title": "Home Assistant met het geheugen verbinden",
     "summary": "De spraakassistent van Home Assistant kan dingen opzoeken in eXocortex en nieuwe onthouden: „Wat hadden we over de router genoteerd?” of „Onthoud dat het filter in maart is vervangen.”",

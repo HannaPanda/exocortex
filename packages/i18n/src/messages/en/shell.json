@@ -491,7 +491,8 @@
         "agents": "agents session inbox",
         "attachments": "attachments files upload uploaded size limit storage",
         "retention": "retention period periods delete deletion period gdpr privacy trash log sessions",
-        "apps": "apps app android phone mobile shares debug emulator development keys"
+        "apps": "apps app android phone mobile shares debug emulator development keys",
+        "legal": "legal imprint privacy terms of use gdpr links"
       },
       "menu": "Settings",
       "menuKeywords": "settings options configuration preferences",
@@ -953,5 +954,12 @@
       "wholePage": "The entire page",
       "untitled": "Untitled"
     }
+  },
+  "legal": {
+    "label": "Legal",
+    "imprint": "Imprint",
+    "privacy": "Privacy",
+    "terms": "Terms of use",
+    "keywords": "imprint provider privacy privacy policy gdpr terms of use legal"
   }
 }

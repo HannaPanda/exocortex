@@ -80,6 +80,11 @@ const EXEMPT = [
     reason: 'Who the current cookie belongs to. An MCP caller knows who it is from its own token.',
   },
   {
+    route: 'GET /api/legal-links',
+    reason:
+      "The addresses of the operator's imprint, privacy notice and terms (issue #149), shown to a person before they sign in and in the footers. They are three deployment settings an administrator sets, exempt like the rest of `/api/admin/settings*`, and there is nothing an agent does with them.",
+  },
+  {
     route: 'POST /api/features/seen',
     reason:
       "Moves one person's marker in the feature registry to the newest entry (issue #80). Reading the list is a tool (`exo_features`); marking it read is a statement about a human's attention, and an agent that called it would silently clear somebody else's badge. The read side has full parity.",

@@ -20,7 +20,7 @@ counts for nothing here, and the gate goes red until it is rendered or
 deleted. It used to count, which is how a project build history and two
 reorder routes shipped with no way to them in the browser.
 
-419 routes are reachable from at least one client; 225 from all three.
+420 routes are reachable from at least one client; 225 from all three.
 
 | Route | UI | AI | MCP | Tools |
 | --- | :-: | :-: | :-: | --- |
@@ -139,6 +139,7 @@ reorder routes shipped with no way to them in the browser.
 | `GET /api/eval-runs/:x` | ✓ | ✓ | ✓ | `exo_eval_run_get` |
 | `GET /api/features` | ✓ | ✓ | ✓ | `exo_features` |
 | `GET /api/large-uploads/:x` | ✓ | ✓ | ✓ | `exo_attachment_large_upload_get` |
+| `GET /api/legal-links` | ✓ | · | · | — |
 | `GET /api/mcp/clients/:x` | ✓ | · | · | — |
 | `GET /api/me/account-deletion/preview` | ✓ | ✓ | ✓ | `exo_account_deletion_preview` |
 | `GET /api/me/ai-connections` | ✓ | ✓ | ✓ | `exo_ai_connections` |
@@ -446,7 +447,7 @@ reorder routes shipped with no way to them in the browser.
 
 ## Routes the browser reaches and agents do not
 
-122 of them. Each is covered by a documented exemption; the reasons
+123 of them. Each is covered by a documented exemption; the reasons
 are in `scripts/check-mcp-catalog.mjs`, next to the route.
 
 - `DELETE /api/admin/ai-models/:x`
@@ -477,6 +478,7 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 - `GET /api/ai/runs/:x` (reachable from MCP)
 - `GET /api/ai/runs/:x/inspection` (reachable from MCP)
 - `GET /api/app-auth/authorization`
+- `GET /api/legal-links`
 - `GET /api/mcp/clients/:x`
 - `GET /api/me/api-tokens`
 - `GET /api/me/app-devices`
@@ -650,4 +652,4 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 
 ---
 
-Counted against 81 documented route exemptions.
+Counted against 82 documented route exemptions.

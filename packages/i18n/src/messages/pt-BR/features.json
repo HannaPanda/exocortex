@@ -1782,6 +1782,15 @@
     },
     "where": "A página de consentimento aparece durante a conexão."
   },
+  "rechtliche-links": {
+    "title": "Vincular aviso legal e privacidade",
+    "summary": "Quem opera uma instalação pode vincular o aviso legal, o aviso de privacidade e os termos de uso. Os links aparecem também sem login.",
+    "details": {
+      "p1": "Na administração, em “Informações legais”, você informa até três endereços. Pode ser uma página do seu site ou uma página do eXocortex que você compartilhou por link.",
+      "p2": "Os links aparecem na página de login, abaixo das páginas compartilhadas, no fim da ajuda e nas configurações. A paleta de comandos também os abre. O eXocortex não traz textos jurídicos prontos, porque eles dependem da operação."
+    },
+    "where": "Configurações, Administração, grupo “Informações legais”."
+  },
   "home-assistant": {
     "title": "Conectar o Home Assistant à memória",
     "summary": "O assistente de voz do Home Assistant pode pesquisar no eXocortex e guardar coisas novas: “O que anotamos sobre o roteador?” ou “Lembre que o filtro foi trocado em março.”",

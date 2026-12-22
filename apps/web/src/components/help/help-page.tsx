@@ -24,6 +24,7 @@ import {
   TabsTrigger,
 } from '@exocortex/ui';
 
+import { LegalLinks } from '@/components/legal/legal-links';
 import { useFeatures, useMarkFeaturesSeen } from '@/lib/api/feature-queries';
 
 /**
@@ -327,6 +328,7 @@ export function HelpPage() {
           </div>
         </Tabs>
       )}
+      <LegalLinks className="mt-12 border-t border-border pt-4" />
     </AppPage>
   );
 }

@@ -572,6 +572,17 @@ and is written also when every period is 0. Which values are right is a legal
 decision; `docs/privacy-data-lifecycle.md` lists the open ones and what no
 setting reaches (backups, the host's logs, AI providers).
 
+### Legal links: imprint, privacy notice, terms (issue #149)
+
+Under Einstellungen → Rechtliches (`?gruppe=legal`) sit `legal.imprintUrl`,
+`legal.privacyUrl` and `legal.termsUrl`, deployment-wide and empty by default.
+Each takes an https address or a path on this deployment, so a page shared by
+link works. What is set is shown below the sign-in, below shared pages, in the
+help, in the settings and in the command palette, and `GET /api/legal-links`
+answers it without a session. The texts are the operator's; what they have to
+cover is listed in `docs/privacy-data-lifecycle.md` ("What a browser stores",
+"Who receives data").
+
 ### Apps: the development switch for signed decisions (issue #438, ADR-140)
 
 Under Einstellungen → Apps (`?gruppe=apps`) sits one switch,

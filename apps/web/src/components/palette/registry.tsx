@@ -16,6 +16,7 @@ import { useChatScrollCommands } from './chat-scroll-commands';
 import { usePaletteContributions } from './contributions';
 import { useCreateCommands } from './create-commands';
 import { useFavoriteCommands } from './favorite-commands';
+import { useLegalCommands } from './legal-commands';
 import { useMotionCommands } from './motion-commands';
 import { navigationCommands } from './navigation-commands';
 import { useOutlinePreferenceCommands } from './outline-preference-commands';
@@ -74,6 +75,7 @@ export function usePaletteCommands({
   const outline = useOutlinePreferenceCommands();
   const timeFormat = useTimeFormatCommands();
   const timeZone = useTimeZoneCommands();
+  const legal = useLegalCommands();
   const motion = useMotionCommands();
   const accent = useAccentCommands();
   const sharedWithMe = useSharedWithMeCommands(open);
@@ -97,6 +99,7 @@ export function usePaletteCommands({
       ...create,
       ...shell,
       ...navigation,
+      ...legal,
       ...workspaceCommands(context, workspaces.data ?? [], tWorkspace),
       ...favorites,
       ...sharedWithMe,
@@ -120,6 +123,7 @@ export function usePaletteCommands({
     documentId,
     favorites,
     groupLabel,
+    legal,
     motion,
     accent,
     outline,

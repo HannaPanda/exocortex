@@ -491,7 +491,8 @@
         "agents": "agentes sessão caixa de entrada",
         "attachments": "anexos arquivos upload enviar tamanho limite armazenamento",
         "retention": "retenção prazo prazos excluir prazo de exclusão lgpd privacidade retention lixeira registro sessões",
-        "apps": "apps app android telefone celular compartilhamentos debug emulador desenvolvimento chaves"
+        "apps": "apps app android telefone celular compartilhamentos debug emulador desenvolvimento chaves",
+        "legal": "informações legais aviso legal privacidade lgpd termos de uso links"
       },
       "menu": "Configurações",
       "menuKeywords": "configurações settings opções configuração",
@@ -953,5 +954,12 @@
       "wholePage": "A página inteira",
       "untitled": "Sem título"
     }
+  },
+  "legal": {
+    "label": "Informações legais",
+    "imprint": "Aviso legal",
+    "privacy": "Privacidade",
+    "terms": "Termos de uso",
+    "keywords": "aviso legal responsável privacidade proteção de dados lgpd termos de uso"
   }
 }

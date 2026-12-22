@@ -285,7 +285,8 @@
     "agents": "Agents",
     "attachments": "Attachments",
     "retention": "Retention",
-    "apps": "Apps"
+    "apps": "Apps",
+    "legal": "Legal"
   },
   "keys": {
     "ai": {
@@ -900,6 +901,20 @@
       "debugAttestationAllowed": {
         "label": "Development: Allow debug version of the app for approvals",
         "help": "Only for development and testing. When enabled, the debug version of the Android app may store a key for approvals without hardware attestation, for example from an emulator. The release version always requires the hardware key. If you turn this off, all keys from the debug version immediately lose their validity. You can only change this here in the browser, never with a token."
+      }
+    },
+    "legal": {
+      "imprintUrl": {
+        "label": "Imprint",
+        "help": "Address of your imprint. Enter an https address or a path on this installation, for example a shared page (“/freigabe/…”). The link then appears on the sign-in page, below shared pages, in the help and in the settings. Empty means no link."
+      },
+      "privacyUrl": {
+        "label": "Privacy notice",
+        "help": "Address of your privacy notice, as for the imprint. The text has to match how you run the installation. eXocortex deliberately ships none."
+      },
+      "termsUrl": {
+        "label": "Terms of use",
+        "help": "Address of your terms of use, if you have any. The software licence does not replace them."
       }
     }
   },

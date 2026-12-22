@@ -491,7 +491,8 @@
         "agents": "agenci sesja skrzynka",
         "attachments": "załączniki pliki upload przesyłanie rozmiar limit pamięć",
         "retention": "przechowywanie okres okresy usuwanie retencja rodo ochrona danych kosz dziennik sesje",
-        "apps": "aplikacje aplikacja app android telefon komórka udostępnienia zatwierdzenia debugowanie emulator programowanie klucze"
+        "apps": "aplikacje aplikacja app android telefon komórka udostępnienia zatwierdzenia debugowanie emulator programowanie klucze",
+        "legal": "informacje prawne nota prawna prywatność rodo warunki korzystania regulamin linki"
       },
       "menu": "Ustawienia",
       "menuKeywords": "ustawienia settings opcje konfiguracja",
@@ -953,5 +954,12 @@
       "wholePage": "Cała strona",
       "untitled": "Bez tytułu"
     }
+  },
+  "legal": {
+    "label": "Informacje prawne",
+    "imprint": "Nota prawna",
+    "privacy": "Prywatność",
+    "terms": "Warunki korzystania",
+    "keywords": "nota prawna operator prywatność ochrona danych rodo warunki korzystania regulamin"
   }
 }

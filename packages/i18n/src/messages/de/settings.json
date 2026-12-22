@@ -285,7 +285,8 @@
     "agents": "Agenten",
     "attachments": "Anhänge",
     "retention": "Aufbewahrung",
-    "apps": "Apps"
+    "apps": "Apps",
+    "legal": "Rechtliches"
   },
   "keys": {
     "ai": {
@@ -900,6 +901,20 @@
       "debugAttestationAllowed": {
         "label": "Entwicklung: Debug-Version der App für Freigaben zulassen",
         "help": "Nur zum Entwickeln und Testen. An, darf die Debug-Version der Android-App einen Schlüssel für Freigaben ohne Hardware-Bestätigung hinterlegen, zum Beispiel aus dem Emulator. Die Release-Version braucht immer den Hardware-Schlüssel. Schaltest du das aus, verlieren alle Schlüssel der Debug-Version sofort ihre Gültigkeit. Ändern kannst du das nur hier im Browser, nie mit einem Token."
+      }
+    },
+    "legal": {
+      "imprintUrl": {
+        "label": "Impressum",
+        "help": "Adresse deines Impressums. Trag eine https-Adresse ein oder einen Pfad dieser Installation, zum Beispiel eine freigegebene Seite („/freigabe/…“). Der Link steht dann auf der Anmeldeseite, unter geteilten Seiten, in der Hilfe und in den Einstellungen. Leer heißt: kein Link."
+      },
+      "privacyUrl": {
+        "label": "Datenschutzhinweise",
+        "help": "Adresse deiner Datenschutzhinweise, wie beim Impressum. Der Text muss zu deinem Betrieb passen. eXocortex bringt absichtlich keinen fertigen mit."
+      },
+      "termsUrl": {
+        "label": "Nutzungsbedingungen",
+        "help": "Adresse deiner Nutzungsbedingungen, falls du welche hast. Die Lizenz der Software ist kein Ersatz dafür."
       }
     }
   },

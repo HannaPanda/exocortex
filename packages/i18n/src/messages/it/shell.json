@@ -491,7 +491,8 @@
         "agents": "agenti sessione casella di posta",
         "attachments": "allegati file upload caricare carica dimensione limite spazio archiviazione memoria",
         "retention": "conservazione termine termini cancellare scadenza gdpr privacy retention cestino registro sessioni",
-        "apps": "apps app android telefono cellulare condivisioni debug emulatore sviluppo chiavi"
+        "apps": "apps app android telefono cellulare condivisioni debug emulatore sviluppo chiavi",
+        "legal": "note legali privacy gdpr condizioni d’uso termini link"
       },
       "menu": "Impostazioni",
       "menuKeywords": "impostazioni settings opzioni configurazione",
@@ -953,5 +954,12 @@
       "wholePage": "L’intera pagina",
       "untitled": "Senza titolo"
     }
+  },
+  "legal": {
+    "label": "Informazioni legali",
+    "imprint": "Note legali",
+    "privacy": "Privacy",
+    "terms": "Condizioni d’uso",
+    "keywords": "note legali gestore privacy protezione dei dati gdpr condizioni d’uso termini"
   }
 }

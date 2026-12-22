@@ -285,7 +285,8 @@
     "agents": "Agents",
     "attachments": "Pièces jointes",
     "retention": "Rétention",
-    "apps": "Apps"
+    "apps": "Apps",
+    "legal": "Mentions légales"
   },
   "keys": {
     "ai": {
@@ -900,6 +901,20 @@
       "debugAttestationAllowed": {
         "label": "Développement : autoriser la version debug de l’application pour les approbations",
         "help": "Réservé au développement et aux tests. Si activé, la version debug de l’application Android peut enregistrer une clé pour les approbations sans attestation matérielle, par exemple depuis l’émulateur. La version release requiert toujours la clé matérielle. Si tu désactives cette option, toutes les clés de la version debug perdent immédiatement leur validité. Tu ne peux modifier cela qu’ici dans le navigateur, jamais avec un token."
+      }
+    },
+    "legal": {
+      "imprintUrl": {
+        "label": "Mentions légales",
+        "help": "Adresse de tes mentions légales. Saisis une adresse https ou un chemin de cette installation, par exemple une page partagée (« /freigabe/… »). Le lien apparaît alors sur la page de connexion, sous les pages partagées, dans l’aide et dans les réglages. Vide : pas de lien."
+      },
+      "privacyUrl": {
+        "label": "Protection des données",
+        "help": "Adresse de ta politique de confidentialité, comme pour les mentions légales. Le texte doit correspondre à ton exploitation. eXocortex n’en fournit volontairement aucun."
+      },
+      "termsUrl": {
+        "label": "Conditions d’utilisation",
+        "help": "Adresse de tes conditions d’utilisation, si tu en as. La licence du logiciel ne les remplace pas."
       }
     }
   },

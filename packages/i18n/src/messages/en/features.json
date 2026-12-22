@@ -1782,6 +1782,15 @@
     },
     "where": "The approval page appears upon connecting."
   },
+  "rechtliche-links": {
+    "title": "Link the imprint and privacy notice",
+    "summary": "Whoever runs an installation can link an imprint, a privacy notice and terms of use. The links are visible without signing in.",
+    "details": {
+      "p1": "In the administration, under “Legal”, you enter up to three addresses. Each can be a page of your website or a page from eXocortex that you shared by link.",
+      "p2": "The links appear on the sign-in page, below shared pages, at the bottom of the help and in the settings. The command palette opens them too. eXocortex ships no ready-made legal texts, because they depend on how it is run."
+    },
+    "where": "Settings, Administration, group “Legal”."
+  },
   "home-assistant": {
     "title": "Connect Home Assistant to the memory",
     "summary": "The voice assistant of Home Assistant can look things up in eXocortex and remember new ones: “What did we note about the router?” or “Remember that the filter was changed in March.”",

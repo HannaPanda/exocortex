@@ -21550,6 +21550,21 @@
     "features.python-rechnen.where": {
       "source": "1196095f393aadcb"
     },
+    "features.rechtliche-links.details.p1": {
+      "source": "de72d53d049747f2"
+    },
+    "features.rechtliche-links.details.p2": {
+      "source": "1599f32600b440d1"
+    },
+    "features.rechtliche-links.summary": {
+      "source": "08db7c8e68f95d83"
+    },
+    "features.rechtliche-links.title": {
+      "source": "145927b12f3ceb93"
+    },
+    "features.rechtliche-links.where": {
+      "source": "138978d4d7cf3334"
+    },
     "features.rechtschreibpruefung.details.p1": {
       "source": "1abf1d367d51bae4",
       "output": "5272e2cc0cc1a1d7"
@@ -28283,6 +28298,9 @@
       "source": "215ed630221b9c58",
       "output": "7fdb3ccec0e0d236"
     },
+    "settings.groups.legal": {
+      "source": "0da5374b4c42aec7"
+    },
     "settings.groups.mcp": {
       "source": "53f13ae99ed53bd3",
       "output": "53f13ae99ed53bd3"
@@ -28986,6 +29004,24 @@
     "settings.keys.entities.recallProfileEnabled.label": {
       "source": "97e618275a848bdd",
       "output": "4d80aac81f80f469"
+    },
+    "settings.keys.legal.imprintUrl.help": {
+      "source": "3b1d8c43a500f278"
+    },
+    "settings.keys.legal.imprintUrl.label": {
+      "source": "b8a6051923e6a649"
+    },
+    "settings.keys.legal.privacyUrl.help": {
+      "source": "ea7aae2dfd5a5ae1"
+    },
+    "settings.keys.legal.privacyUrl.label": {
+      "source": "816bf1582023c4f5"
+    },
+    "settings.keys.legal.termsUrl.help": {
+      "source": "9a7c7f7d1a376870"
+    },
+    "settings.keys.legal.termsUrl.label": {
+      "source": "df6700c4be0c1e18"
     },
     "settings.keys.mcp.enabled.help": {
       "source": "20def155bb6539a0",
@@ -31086,6 +31122,21 @@
       "source": "79dc859a536346fe",
       "output": "69f2e5f981095e84"
     },
+    "shell.legal.imprint": {
+      "source": "b8a6051923e6a649"
+    },
+    "shell.legal.keywords": {
+      "source": "7041b3a86e37878e"
+    },
+    "shell.legal.label": {
+      "source": "0da5374b4c42aec7"
+    },
+    "shell.legal.privacy": {
+      "source": "f624fcf0dcbb39c0"
+    },
+    "shell.legal.terms": {
+      "source": "df6700c4be0c1e18"
+    },
     "shell.metadata.description": {
       "source": "8321b8879ee0fc17",
       "output": "d83bcfb1612f860a"
@@ -32809,6 +32860,9 @@
     "shell.paletteCommands.settings.groups.entities": {
       "source": "f1472f525c053e1d",
       "output": "4da7e6fa0a33bfb4"
+    },
+    "shell.paletteCommands.settings.groups.legal": {
+      "source": "d331b564a1d08e20"
     },
     "shell.paletteCommands.settings.groups.mcp": {
       "source": "6915c8aadc3ee018",
@@ -58053,6 +58107,21 @@
     "features.python-rechnen.where": {
       "source": "1196095f393aadcb"
     },
+    "features.rechtliche-links.details.p1": {
+      "source": "de72d53d049747f2"
+    },
+    "features.rechtliche-links.details.p2": {
+      "source": "1599f32600b440d1"
+    },
+    "features.rechtliche-links.summary": {
+      "source": "08db7c8e68f95d83"
+    },
+    "features.rechtliche-links.title": {
+      "source": "145927b12f3ceb93"
+    },
+    "features.rechtliche-links.where": {
+      "source": "138978d4d7cf3334"
+    },
     "features.rechtschreibpruefung.details.p1": {
       "source": "1abf1d367d51bae4",
       "output": "639ba06206c5435d"
@@ -64786,6 +64855,9 @@
       "source": "215ed630221b9c58",
       "output": "a3346c788a2a24be"
     },
+    "settings.groups.legal": {
+      "source": "0da5374b4c42aec7"
+    },
     "settings.groups.mcp": {
       "source": "53f13ae99ed53bd3",
       "output": "53f13ae99ed53bd3"
@@ -65489,6 +65561,24 @@
     "settings.keys.entities.recallProfileEnabled.label": {
       "source": "97e618275a848bdd",
       "output": "0ecdf1d11f4278bc"
+    },
+    "settings.keys.legal.imprintUrl.help": {
+      "source": "3b1d8c43a500f278"
+    },
+    "settings.keys.legal.imprintUrl.label": {
+      "source": "b8a6051923e6a649"
+    },
+    "settings.keys.legal.privacyUrl.help": {
+      "source": "ea7aae2dfd5a5ae1"
+    },
+    "settings.keys.legal.privacyUrl.label": {
+      "source": "816bf1582023c4f5"
+    },
+    "settings.keys.legal.termsUrl.help": {
+      "source": "9a7c7f7d1a376870"
+    },
+    "settings.keys.legal.termsUrl.label": {
+      "source": "df6700c4be0c1e18"
     },
     "settings.keys.mcp.enabled.help": {
       "source": "20def155bb6539a0",
@@ -67589,6 +67679,21 @@
       "source": "79dc859a536346fe",
       "output": "a0c7baca4f35fb71"
     },
+    "shell.legal.imprint": {
+      "source": "b8a6051923e6a649"
+    },
+    "shell.legal.keywords": {
+      "source": "7041b3a86e37878e"
+    },
+    "shell.legal.label": {
+      "source": "0da5374b4c42aec7"
+    },
+    "shell.legal.privacy": {
+      "source": "f624fcf0dcbb39c0"
+    },
+    "shell.legal.terms": {
+      "source": "df6700c4be0c1e18"
+    },
     "shell.metadata.description": {
       "source": "8321b8879ee0fc17",
       "output": "c48301998b72476a"
@@ -69312,6 +69417,9 @@
     "shell.paletteCommands.settings.groups.entities": {
       "source": "f1472f525c053e1d",
       "output": "52a3dbf66513546d"
+    },
+    "shell.paletteCommands.settings.groups.legal": {
+      "source": "d331b564a1d08e20"
     },
     "shell.paletteCommands.settings.groups.mcp": {
       "source": "6915c8aadc3ee018",
@@ -94535,6 +94643,21 @@
     "features.python-rechnen.where": {
       "source": "1196095f393aadcb"
     },
+    "features.rechtliche-links.details.p1": {
+      "source": "de72d53d049747f2"
+    },
+    "features.rechtliche-links.details.p2": {
+      "source": "1599f32600b440d1"
+    },
+    "features.rechtliche-links.summary": {
+      "source": "08db7c8e68f95d83"
+    },
+    "features.rechtliche-links.title": {
+      "source": "145927b12f3ceb93"
+    },
+    "features.rechtliche-links.where": {
+      "source": "138978d4d7cf3334"
+    },
     "features.rechtschreibpruefung.details.p1": {
       "source": "1abf1d367d51bae4",
       "output": "4407755bffee930a"
@@ -101268,6 +101391,9 @@
       "source": "215ed630221b9c58",
       "output": "bc4ba6ceee475507"
     },
+    "settings.groups.legal": {
+      "source": "0da5374b4c42aec7"
+    },
     "settings.groups.mcp": {
       "source": "53f13ae99ed53bd3",
       "output": "53f13ae99ed53bd3"
@@ -101970,6 +102096,24 @@
     "settings.keys.entities.recallProfileEnabled.label": {
       "source": "97e618275a848bdd",
       "output": "e202ec6cbcc2cda9"
+    },
+    "settings.keys.legal.imprintUrl.help": {
+      "source": "3b1d8c43a500f278"
+    },
+    "settings.keys.legal.imprintUrl.label": {
+      "source": "b8a6051923e6a649"
+    },
+    "settings.keys.legal.privacyUrl.help": {
+      "source": "ea7aae2dfd5a5ae1"
+    },
+    "settings.keys.legal.privacyUrl.label": {
+      "source": "816bf1582023c4f5"
+    },
+    "settings.keys.legal.termsUrl.help": {
+      "source": "9a7c7f7d1a376870"
+    },
+    "settings.keys.legal.termsUrl.label": {
+      "source": "df6700c4be0c1e18"
     },
     "settings.keys.mcp.enabled.help": {
       "source": "20def155bb6539a0",
@@ -104068,6 +104212,21 @@
       "source": "79dc859a536346fe",
       "output": "18f06a45d2be0c79"
     },
+    "shell.legal.imprint": {
+      "source": "b8a6051923e6a649"
+    },
+    "shell.legal.keywords": {
+      "source": "7041b3a86e37878e"
+    },
+    "shell.legal.label": {
+      "source": "0da5374b4c42aec7"
+    },
+    "shell.legal.privacy": {
+      "source": "f624fcf0dcbb39c0"
+    },
+    "shell.legal.terms": {
+      "source": "df6700c4be0c1e18"
+    },
     "shell.metadata.description": {
       "source": "8321b8879ee0fc17",
       "output": "d768e6948fd9041a"
@@ -105791,6 +105950,9 @@
     "shell.paletteCommands.settings.groups.entities": {
       "source": "f1472f525c053e1d",
       "output": "b6efe1d16e343504"
+    },
+    "shell.paletteCommands.settings.groups.legal": {
+      "source": "d331b564a1d08e20"
     },
     "shell.paletteCommands.settings.groups.mcp": {
       "source": "6915c8aadc3ee018",
@@ -131012,6 +131174,21 @@
     "features.python-rechnen.where": {
       "source": "1196095f393aadcb"
     },
+    "features.rechtliche-links.details.p1": {
+      "source": "de72d53d049747f2"
+    },
+    "features.rechtliche-links.details.p2": {
+      "source": "1599f32600b440d1"
+    },
+    "features.rechtliche-links.summary": {
+      "source": "08db7c8e68f95d83"
+    },
+    "features.rechtliche-links.title": {
+      "source": "145927b12f3ceb93"
+    },
+    "features.rechtliche-links.where": {
+      "source": "138978d4d7cf3334"
+    },
     "features.rechtschreibpruefung.details.p1": {
       "source": "1abf1d367d51bae4",
       "output": "9b75870e48203706"
@@ -137744,6 +137921,9 @@
       "source": "215ed630221b9c58",
       "output": "2fdf94e2f33027e0"
     },
+    "settings.groups.legal": {
+      "source": "0da5374b4c42aec7"
+    },
     "settings.groups.mcp": {
       "source": "53f13ae99ed53bd3",
       "output": "53f13ae99ed53bd3"
@@ -138446,6 +138626,24 @@
     "settings.keys.entities.recallProfileEnabled.label": {
       "source": "97e618275a848bdd",
       "output": "656b16b189ef334c"
+    },
+    "settings.keys.legal.imprintUrl.help": {
+      "source": "3b1d8c43a500f278"
+    },
+    "settings.keys.legal.imprintUrl.label": {
+      "source": "b8a6051923e6a649"
+    },
+    "settings.keys.legal.privacyUrl.help": {
+      "source": "ea7aae2dfd5a5ae1"
+    },
+    "settings.keys.legal.privacyUrl.label": {
+      "source": "816bf1582023c4f5"
+    },
+    "settings.keys.legal.termsUrl.help": {
+      "source": "9a7c7f7d1a376870"
+    },
+    "settings.keys.legal.termsUrl.label": {
+      "source": "df6700c4be0c1e18"
     },
     "settings.keys.mcp.enabled.help": {
       "source": "20def155bb6539a0",
@@ -140544,6 +140742,21 @@
       "source": "79dc859a536346fe",
       "output": "f7c06cc04383716f"
     },
+    "shell.legal.imprint": {
+      "source": "b8a6051923e6a649"
+    },
+    "shell.legal.keywords": {
+      "source": "7041b3a86e37878e"
+    },
+    "shell.legal.label": {
+      "source": "0da5374b4c42aec7"
+    },
+    "shell.legal.privacy": {
+      "source": "f624fcf0dcbb39c0"
+    },
+    "shell.legal.terms": {
+      "source": "df6700c4be0c1e18"
+    },
     "shell.metadata.description": {
       "source": "8321b8879ee0fc17",
       "output": "60f7064a0666afb4"
@@ -142267,6 +142480,9 @@
     "shell.paletteCommands.settings.groups.entities": {
       "source": "f1472f525c053e1d",
       "output": "fad15bda8a264279"
+    },
+    "shell.paletteCommands.settings.groups.legal": {
+      "source": "d331b564a1d08e20"
     },
     "shell.paletteCommands.settings.groups.mcp": {
       "source": "6915c8aadc3ee018",
@@ -167488,6 +167704,21 @@
     "features.python-rechnen.where": {
       "source": "1196095f393aadcb"
     },
+    "features.rechtliche-links.details.p1": {
+      "source": "de72d53d049747f2"
+    },
+    "features.rechtliche-links.details.p2": {
+      "source": "1599f32600b440d1"
+    },
+    "features.rechtliche-links.summary": {
+      "source": "08db7c8e68f95d83"
+    },
+    "features.rechtliche-links.title": {
+      "source": "145927b12f3ceb93"
+    },
+    "features.rechtliche-links.where": {
+      "source": "138978d4d7cf3334"
+    },
     "features.rechtschreibpruefung.details.p1": {
       "source": "1abf1d367d51bae4",
       "output": "ac834f8b92ec25e9"
@@ -174220,6 +174451,9 @@
       "source": "215ed630221b9c58",
       "output": "02062c946e54489d"
     },
+    "settings.groups.legal": {
+      "source": "0da5374b4c42aec7"
+    },
     "settings.groups.mcp": {
       "source": "53f13ae99ed53bd3",
       "output": "53f13ae99ed53bd3"
@@ -174922,6 +175156,24 @@
     "settings.keys.entities.recallProfileEnabled.label": {
       "source": "97e618275a848bdd",
       "output": "a3365a3358d0bbba"
+    },
+    "settings.keys.legal.imprintUrl.help": {
+      "source": "3b1d8c43a500f278"
+    },
+    "settings.keys.legal.imprintUrl.label": {
+      "source": "b8a6051923e6a649"
+    },
+    "settings.keys.legal.privacyUrl.help": {
+      "source": "ea7aae2dfd5a5ae1"
+    },
+    "settings.keys.legal.privacyUrl.label": {
+      "source": "816bf1582023c4f5"
+    },
+    "settings.keys.legal.termsUrl.help": {
+      "source": "9a7c7f7d1a376870"
+    },
+    "settings.keys.legal.termsUrl.label": {
+      "source": "df6700c4be0c1e18"
     },
     "settings.keys.mcp.enabled.help": {
       "source": "20def155bb6539a0",
@@ -177020,6 +177272,21 @@
       "source": "79dc859a536346fe",
       "output": "7b9832efe8ea38ec"
     },
+    "shell.legal.imprint": {
+      "source": "b8a6051923e6a649"
+    },
+    "shell.legal.keywords": {
+      "source": "7041b3a86e37878e"
+    },
+    "shell.legal.label": {
+      "source": "0da5374b4c42aec7"
+    },
+    "shell.legal.privacy": {
+      "source": "f624fcf0dcbb39c0"
+    },
+    "shell.legal.terms": {
+      "source": "df6700c4be0c1e18"
+    },
     "shell.metadata.description": {
       "source": "8321b8879ee0fc17",
       "output": "f8e44c117f49beeb"
@@ -178743,6 +179010,9 @@
     "shell.paletteCommands.settings.groups.entities": {
       "source": "f1472f525c053e1d",
       "output": "de2276de41e9e147"
+    },
+    "shell.paletteCommands.settings.groups.legal": {
+      "source": "d331b564a1d08e20"
     },
     "shell.paletteCommands.settings.groups.mcp": {
       "source": "6915c8aadc3ee018",
@@ -203964,6 +204234,21 @@
     "features.python-rechnen.where": {
       "source": "1196095f393aadcb"
     },
+    "features.rechtliche-links.details.p1": {
+      "source": "de72d53d049747f2"
+    },
+    "features.rechtliche-links.details.p2": {
+      "source": "1599f32600b440d1"
+    },
+    "features.rechtliche-links.summary": {
+      "source": "08db7c8e68f95d83"
+    },
+    "features.rechtliche-links.title": {
+      "source": "145927b12f3ceb93"
+    },
+    "features.rechtliche-links.where": {
+      "source": "138978d4d7cf3334"
+    },
     "features.rechtschreibpruefung.details.p1": {
       "source": "1abf1d367d51bae4",
       "output": "3be865f19a5a0ff3"
@@ -210696,6 +210981,9 @@
       "source": "215ed630221b9c58",
       "output": "5955dc3db3b2dab5"
     },
+    "settings.groups.legal": {
+      "source": "0da5374b4c42aec7"
+    },
     "settings.groups.mcp": {
       "source": "53f13ae99ed53bd3",
       "output": "53f13ae99ed53bd3"
@@ -211398,6 +211686,24 @@
     "settings.keys.entities.recallProfileEnabled.label": {
       "source": "97e618275a848bdd",
       "output": "f9012a2dc1b1cd99"
+    },
+    "settings.keys.legal.imprintUrl.help": {
+      "source": "3b1d8c43a500f278"
+    },
+    "settings.keys.legal.imprintUrl.label": {
+      "source": "b8a6051923e6a649"
+    },
+    "settings.keys.legal.privacyUrl.help": {
+      "source": "ea7aae2dfd5a5ae1"
+    },
+    "settings.keys.legal.privacyUrl.label": {
+      "source": "816bf1582023c4f5"
+    },
+    "settings.keys.legal.termsUrl.help": {
+      "source": "9a7c7f7d1a376870"
+    },
+    "settings.keys.legal.termsUrl.label": {
+      "source": "df6700c4be0c1e18"
     },
     "settings.keys.mcp.enabled.help": {
       "source": "20def155bb6539a0",
@@ -213496,6 +213802,21 @@
       "source": "79dc859a536346fe",
       "output": "50df05f377fe12c5"
     },
+    "shell.legal.imprint": {
+      "source": "b8a6051923e6a649"
+    },
+    "shell.legal.keywords": {
+      "source": "7041b3a86e37878e"
+    },
+    "shell.legal.label": {
+      "source": "0da5374b4c42aec7"
+    },
+    "shell.legal.privacy": {
+      "source": "f624fcf0dcbb39c0"
+    },
+    "shell.legal.terms": {
+      "source": "df6700c4be0c1e18"
+    },
     "shell.metadata.description": {
       "source": "8321b8879ee0fc17",
       "output": "d6058b59e5b5d4d4"
@@ -215219,6 +215540,9 @@
     "shell.paletteCommands.settings.groups.entities": {
       "source": "f1472f525c053e1d",
       "output": "66afb4b0a324b9b2"
+    },
+    "shell.paletteCommands.settings.groups.legal": {
+      "source": "d331b564a1d08e20"
     },
     "shell.paletteCommands.settings.groups.mcp": {
       "source": "6915c8aadc3ee018",
@@ -240419,6 +240743,21 @@
     "features.python-rechnen.where": {
       "source": "1196095f393aadcb"
     },
+    "features.rechtliche-links.details.p1": {
+      "source": "de72d53d049747f2"
+    },
+    "features.rechtliche-links.details.p2": {
+      "source": "1599f32600b440d1"
+    },
+    "features.rechtliche-links.summary": {
+      "source": "08db7c8e68f95d83"
+    },
+    "features.rechtliche-links.title": {
+      "source": "145927b12f3ceb93"
+    },
+    "features.rechtliche-links.where": {
+      "source": "138978d4d7cf3334"
+    },
     "features.rechtschreibpruefung.details.p1": {
       "source": "1abf1d367d51bae4",
       "output": "486dea22c1a12267"
@@ -247122,6 +247461,9 @@
       "source": "215ed630221b9c58",
       "output": "a3346c788a2a24be"
     },
+    "settings.groups.legal": {
+      "source": "0da5374b4c42aec7"
+    },
     "settings.groups.mcp": {
       "source": "53f13ae99ed53bd3",
       "output": "53f13ae99ed53bd3"
@@ -247818,6 +248160,24 @@
     "settings.keys.entities.recallProfileEnabled.label": {
       "source": "97e618275a848bdd",
       "output": "b8080e6636069aa8"
+    },
+    "settings.keys.legal.imprintUrl.help": {
+      "source": "3b1d8c43a500f278"
+    },
+    "settings.keys.legal.imprintUrl.label": {
+      "source": "b8a6051923e6a649"
+    },
+    "settings.keys.legal.privacyUrl.help": {
+      "source": "ea7aae2dfd5a5ae1"
+    },
+    "settings.keys.legal.privacyUrl.label": {
+      "source": "816bf1582023c4f5"
+    },
+    "settings.keys.legal.termsUrl.help": {
+      "source": "9a7c7f7d1a376870"
+    },
+    "settings.keys.legal.termsUrl.label": {
+      "source": "df6700c4be0c1e18"
     },
     "settings.keys.mcp.enabled.help": {
       "source": "20def155bb6539a0",
@@ -249916,6 +250276,21 @@
       "source": "79dc859a536346fe",
       "output": "e04317bd80e0fb30"
     },
+    "shell.legal.imprint": {
+      "source": "b8a6051923e6a649"
+    },
+    "shell.legal.keywords": {
+      "source": "7041b3a86e37878e"
+    },
+    "shell.legal.label": {
+      "source": "0da5374b4c42aec7"
+    },
+    "shell.legal.privacy": {
+      "source": "f624fcf0dcbb39c0"
+    },
+    "shell.legal.terms": {
+      "source": "df6700c4be0c1e18"
+    },
     "shell.metadata.description": {
       "source": "8321b8879ee0fc17",
       "output": "c07f035492470673"
@@ -251639,6 +252014,9 @@
     "shell.paletteCommands.settings.groups.entities": {
       "source": "f1472f525c053e1d",
       "output": "dc4389a803db79f9"
+    },
+    "shell.paletteCommands.settings.groups.legal": {
+      "source": "d331b564a1d08e20"
     },
     "shell.paletteCommands.settings.groups.mcp": {
       "source": "6915c8aadc3ee018",

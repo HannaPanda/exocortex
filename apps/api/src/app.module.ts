@@ -33,6 +33,7 @@ import { HealthModule } from './health/health.module';
 import { InboxModule } from './inbox/inbox.module';
 import { InvitationsModule } from './invitations/invitations.module';
 import { KnowledgeMapModule } from './knowledge-map/knowledge-map.module';
+import { LegalModule } from './legal/legal.module';
 import { McpModule } from './mcp/mcp.module';
 import { MeModule } from './me/me.module';
 import { MemoryModule } from './memory/memory.module';
@@ -101,6 +102,7 @@ import { WorkspacesModule } from './workspaces/workspaces.module';
     InboxModule,
     InvitationsModule,
     HealthModule,
+    LegalModule,
     MeModule,
     MemoryModule,
     EntitiesModule,

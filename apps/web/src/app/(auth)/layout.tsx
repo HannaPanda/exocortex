@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server';
 import { ExocortexWordmark } from '@exocortex/ui';
 
 import { AuthLanguagePicker } from '@/components/auth/auth-language-picker';
+import { LegalLinks } from '@/components/legal/legal-links';
 
 /**
  * Centered layout for all authentication screens.
@@ -20,6 +21,7 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
       <div className="flex max-w-sm flex-col items-center gap-3">
         <p className="text-center text-xs text-muted-foreground">{t('selfHosted')}</p>
         <AuthLanguagePicker />
+        <LegalLinks className="justify-center" />
       </div>
     </div>
   );

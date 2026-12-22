@@ -1782,6 +1782,15 @@
     },
     "where": "Die Zustimmungsseite erscheint beim Verbinden."
   },
+  "rechtliche-links": {
+    "title": "Impressum und Datenschutz verlinken",
+    "summary": "Wer eine Installation betreibt, kann Impressum, Datenschutzhinweise und Nutzungsbedingungen verlinken. Die Links sind auch ohne Anmeldung zu sehen.",
+    "details": {
+      "p1": "In der Verwaltung trägst du unter „Rechtliches“ bis zu drei Adressen ein. Das kann eine Seite deiner Website sein oder eine Seite aus eXocortex, die du per Link freigegeben hast.",
+      "p2": "Die Links stehen auf der Anmeldeseite, unter geteilten Seiten, unten in der Hilfe und in den Einstellungen. Auch die Befehlspalette öffnet sie. Fertige Rechtstexte liefert eXocortex nicht mit, weil sie vom Betrieb abhängen."
+    },
+    "where": "Einstellungen, Verwaltung, Gruppe „Rechtliches“."
+  },
   "home-assistant": {
     "title": "Home Assistant mit dem Gedächtnis verbinden",
     "summary": "Der Sprachassistent von Home Assistant kann in eXocortex nachschlagen und sich Neues merken: „Was hatten wir zum Router festgehalten?“ oder „Merk dir, dass der Filter im März gewechselt wurde.“",

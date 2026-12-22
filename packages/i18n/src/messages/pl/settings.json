@@ -285,7 +285,8 @@
     "agents": "Agenci",
     "attachments": "Załączniki",
     "retention": "Przechowywanie",
-    "apps": "Aplikacje"
+    "apps": "Aplikacje",
+    "legal": "Informacje prawne"
   },
   "keys": {
     "ai": {
@@ -900,6 +901,20 @@
       "debugAttestationAllowed": {
         "label": "Programowanie: zezwalaj na wersję debugowania aplikacji do zatwierdzeń",
         "help": "Tylko do programowania i testowania. Gdy włączone, wersja debugowania aplikacji na Androida może zapisać klucz do zatwierdzeń bez potwierdzenia sprzętowego, na przykład z emulatora. Wersja wydania (release) zawsze wymaga klucza sprzętowego. Jeśli to wyłączysz, wszystkie klucze wersji debugowania natychmiast stracą ważność. Możesz to zmienić tylko tutaj w przeglądarce, nigdy za pomocą tokenu."
+      }
+    },
+    "legal": {
+      "imprintUrl": {
+        "label": "Nota prawna",
+        "help": "Adres noty prawnej. Wpisz adres https lub ścieżkę w tej instalacji, na przykład udostępnioną stronę („/freigabe/…”). Link pojawi się na stronie logowania, pod udostępnionymi stronami, w pomocy i w ustawieniach. Puste pole oznacza brak linku."
+      },
+      "privacyUrl": {
+        "label": "Informacja o prywatności",
+        "help": "Adres informacji o prywatności, tak jak przy nocie prawnej. Tekst musi pasować do sposobu prowadzenia instalacji. eXocortex celowo nie dostarcza gotowego."
+      },
+      "termsUrl": {
+        "label": "Warunki korzystania",
+        "help": "Adres warunków korzystania, jeśli istnieją. Licencja oprogramowania ich nie zastępuje."
       }
     }
   },

@@ -8,6 +8,7 @@ import * as React from 'react';
 import { type Workspace } from '@exocortex/contracts';
 import { cn, DialogDescription, DialogTitle, Input, SectionRule } from '@exocortex/ui';
 
+import { LegalLinks } from '@/components/legal/legal-links';
 import { isPlainClick } from '@/lib/plain-click';
 
 import { type SettingsSectionId } from './sections';
@@ -145,6 +146,7 @@ export function SettingsNav({
             </div>
           ))
         )}
+        {searching ? null : <LegalLinks className="mt-4 px-2" />}
       </div>
     </nav>
   );

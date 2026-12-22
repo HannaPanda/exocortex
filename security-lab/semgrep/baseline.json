@@ -124,6 +124,12 @@
     },
     {
       "rule": "exo-public-route",
+      "path": "apps/api/src/legal/legal.controller.ts",
+      "reason": "Public on purpose: the operator's imprint, privacy notice and terms have to be reachable before anybody signs in (issue #149). It takes no input and answers three addresses an administrator set to be shown, no other setting.",
+      "reviewed": "2026-12-22"
+    },
+    {
+      "rule": "exo-public-route",
       "path": "apps/api/src/mcp/mcp.controller.ts",
       "line": "async handleCompact(@Req() request: FastifyRequest, @Res() reply: FastifyReply): Promise<void> {",
       "reason": "Public on purpose: MCP over HTTP authenticates with a bearer token in McpService (ADR-018), never with a cookie, so SessionGuard has to step aside; every request without a valid bearer is refused there.",

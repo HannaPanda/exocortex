@@ -1782,6 +1782,15 @@
     },
     "where": "Strona zgody pojawia się podczas łączenia."
   },
+  "rechtliche-links": {
+    "title": "Linki do noty prawnej i prywatności",
+    "summary": "Osoba prowadząca instalację może dodać linki do noty prawnej, informacji o prywatności i warunków korzystania. Widać je także bez logowania.",
+    "details": {
+      "p1": "W administracji, w grupie „Informacje prawne”, wpisujesz do trzech adresów. Może to być strona twojej witryny albo strona z eXocortex udostępniona linkiem.",
+      "p2": "Linki są na stronie logowania, pod udostępnionymi stronami, na dole pomocy i w ustawieniach. Otwiera je też paleta poleceń. eXocortex nie dostarcza gotowych tekstów prawnych, bo zależą one od sposobu prowadzenia."
+    },
+    "where": "Ustawienia, Administracja, grupa „Informacje prawne”."
+  },
   "home-assistant": {
     "title": "Połączenie Home Assistant z pamięcią",
     "summary": "Asystent głosowy Home Assistant może szukać w eXocortex i zapamiętywać nowe rzeczy: „Co zanotowaliśmy o routerze?” albo „Zapamiętaj, że filtr wymieniono w marcu.”",

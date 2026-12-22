@@ -491,7 +491,8 @@
         "agents": "agenten sitzung postfach",
         "attachments": "anhänge dateien upload hochladen größe grenze speicher",
         "retention": "aufbewahrung frist fristen löschen löschfrist dsgvo datenschutz retention papierkorb protokoll sitzungen",
-        "apps": "apps app android telefon handy freigaben debug emulator entwicklung schlüssel"
+        "apps": "apps app android telefon handy freigaben debug emulator entwicklung schlüssel",
+        "legal": "rechtliches impressum datenschutz nutzungsbedingungen agb dsgvo links"
       },
       "menu": "Einstellungen",
       "menuKeywords": "einstellungen settings optionen konfiguration",
@@ -953,5 +954,12 @@
       "wholePage": "Die ganze Seite",
       "untitled": "Ohne Titel"
     }
+  },
+  "legal": {
+    "label": "Rechtliches",
+    "imprint": "Impressum",
+    "privacy": "Datenschutz",
+    "terms": "Nutzungsbedingungen",
+    "keywords": "impressum anbieter datenschutz datenschutzerklärung dsgvo nutzungsbedingungen agb rechtliches"
   }
 }

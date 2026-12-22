@@ -285,7 +285,8 @@
     "agents": "Agentes",
     "attachments": "Archivos adjuntos",
     "retention": "Retención",
-    "apps": "Apps"
+    "apps": "Apps",
+    "legal": "Aviso legal"
   },
   "keys": {
     "ai": {
@@ -900,6 +901,20 @@
       "debugAttestationAllowed": {
         "label": "Desarrollo: permitir versión de depuración de la app para aprobaciones",
         "help": "Solo para desarrollo y pruebas. Si se activa, la versión de depuración de la app de Android puede registrar una clave para aprobaciones sin atestación de hardware, por ejemplo desde el emulador. La versión final siempre necesita la clave de hardware. Si desactivas esto, todas las claves de la versión de depuración dejarán de ser válidas de inmediato. Solo puedes cambiar esto aquí en el navegador, nunca con un token."
+      }
+    },
+    "legal": {
+      "imprintUrl": {
+        "label": "Aviso legal",
+        "help": "Dirección de tu aviso legal. Introduce una dirección https o una ruta de esta instalación, por ejemplo una página compartida («/freigabe/…»). El enlace aparece entonces en la página de inicio de sesión, debajo de las páginas compartidas, en la ayuda y en los ajustes. Vacío significa: sin enlace."
+      },
+      "privacyUrl": {
+        "label": "Política de privacidad",
+        "help": "Dirección de tu política de privacidad, igual que el aviso legal. El texto debe corresponder a cómo gestionas la instalación. eXocortex no incluye ninguno a propósito."
+      },
+      "termsUrl": {
+        "label": "Condiciones de uso",
+        "help": "Dirección de tus condiciones de uso, si las tienes. La licencia del software no las sustituye."
       }
     }
   },

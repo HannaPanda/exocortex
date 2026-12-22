@@ -10,6 +10,7 @@ import { EmptyState, ExocortexWordmark, LoadingState } from '@exocortex/ui';
 
 import { ReadingMarkdown } from '@/components/ai/chat-markdown';
 import { ImageLightboxArea } from '@/components/document/image-lightbox-area';
+import { LegalLinks } from '@/components/legal/legal-links';
 import { apiRequest } from '@/lib/api/client';
 
 /**
@@ -127,6 +128,7 @@ export function PublicSharePage({ token }: { token: string }) {
             </Link>
           ),
         })}
+        <LegalLinks className="mt-2" />
       </footer>
     </div>
   );

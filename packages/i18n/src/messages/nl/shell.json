@@ -491,7 +491,8 @@
         "agents": "agenten sessie postvak",
         "attachments": "bijlagen bestanden upload uploaden grootte limiet opslag",
         "retention": "bewaring bewaartermijn termijnen verwijderen verwijderingstermijn avg privacy retention prullenbak logboek sessies",
-        "apps": "apps app android telefoon mobiel delingen debug emulator ontwikkeling sleutels"
+        "apps": "apps app android telefoon mobiel delingen debug emulator ontwikkeling sleutels",
+        "legal": "juridisch colofon privacy avg gebruiksvoorwaarden links"
       },
       "menu": "Instellingen",
       "menuKeywords": "instellingen settings opties configuratie",
@@ -953,5 +954,12 @@
       "wholePage": "De hele pagina",
       "untitled": "Zonder titel"
     }
+  },
+  "legal": {
+    "label": "Juridisch",
+    "imprint": "Colofon",
+    "privacy": "Privacy",
+    "terms": "Gebruiksvoorwaarden",
+    "keywords": "colofon aanbieder privacy gegevensbescherming avg gebruiksvoorwaarden juridisch"
   }
 }

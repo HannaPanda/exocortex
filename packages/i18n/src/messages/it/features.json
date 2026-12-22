@@ -1782,6 +1782,15 @@
     },
     "where": "La pagina di consenso compare durante la connessione."
   },
+  "rechtliche-links": {
+    "title": "Collegare note legali e privacy",
+    "summary": "Chi gestisce un’installazione può collegare note legali, informativa sulla privacy e condizioni d’uso. I link sono visibili anche senza accesso.",
+    "details": {
+      "p1": "Nell’amministrazione, in «Note legali», inserisci fino a tre indirizzi. Può essere una pagina del tuo sito o una pagina di eXocortex che hai condiviso tramite link.",
+      "p2": "I link compaiono nella pagina di accesso, sotto le pagine condivise, in fondo alla guida e nelle impostazioni. Anche la tavolozza dei comandi li apre. eXocortex non fornisce testi legali pronti, perché dipendono dalla gestione."
+    },
+    "where": "Impostazioni, Amministrazione, gruppo «Note legali»."
+  },
   "home-assistant": {
     "title": "Collegare Home Assistant alla memoria",
     "summary": "L’assistente vocale di Home Assistant può cercare in eXocortex e ricordare cose nuove: «Che cosa avevamo annotato sul router?» oppure «Ricorda che il filtro è stato cambiato a marzo.»",

@@ -491,7 +491,8 @@
         "agents": "agents session boîte de réception",
         "attachments": "pièces jointes fichiers upload téléverser taille limite stockage",
         "retention": "conservation délai délais supprimer délai de suppression rgpd confidentialité rétention corbeille journal sessions",
-        "apps": "apps app android téléphone mobile partages débogage émulateur développement clé clés"
+        "apps": "apps app android téléphone mobile partages débogage émulateur développement clé clés",
+        "legal": "mentions légales confidentialité rgpd conditions d’utilisation cgu liens"
       },
       "menu": "Paramètres",
       "menuKeywords": "paramètres réglages options configuration",
@@ -953,5 +954,12 @@
       "wholePage": "Toute la page",
       "untitled": "Sans titre"
     }
+  },
+  "legal": {
+    "label": "Informations légales",
+    "imprint": "Mentions légales",
+    "privacy": "Confidentialité",
+    "terms": "Conditions d’utilisation",
+    "keywords": "mentions légales éditeur confidentialité protection des données rgpd conditions d’utilisation cgu"
   }
 }

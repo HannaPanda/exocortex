@@ -10,6 +10,7 @@ import {
 } from './ai-trust';
 import { isContainerImageReference } from './container-image';
 import { parseEmbeddingModel } from './embedding-model';
+import { legalLinkSettingSchema } from './legal';
 import { providerRoutingSchema } from './provider-routing';
 import { isUsableTimeZone } from './zoned-time';
 
@@ -1097,6 +1098,13 @@ export const settingsSchema = z.object({
    * (`SETTING_BROWSER_ONLY`); off again takes every debug key.
    */
   'apps.debugAttestationAllowed': z.boolean().default(false),
+  /**
+   * The operator's own legal pages (issue #149): an https address, a path on
+   * this deployment, or empty for no link. Shown to everybody, signed in or not.
+   */
+  'legal.imprintUrl': legalLinkSettingSchema.default(''),
+  'legal.privacyUrl': legalLinkSettingSchema.default(''),
+  'legal.termsUrl': legalLinkSettingSchema.default(''),
 });
 
 export type Settings = z.infer<typeof settingsSchema>;
@@ -1394,6 +1402,10 @@ export const SETTING_SCOPES = {
   'retention.deletedFileDays': 'deployment',
   /** Which builds of the app may hold a key is a fact about the installation (ADR-140). */
   'apps.debugAttestationAllowed': 'deployment',
+  /** One operator runs the deployment, so there is one set of legal pages. */
+  'legal.imprintUrl': 'deployment',
+  'legal.privacyUrl': 'deployment',
+  'legal.termsUrl': 'deployment',
 } satisfies Record<SettingKey, SettingScope>;
 
 /** A key a workspace may override. Derived from `SETTING_SCOPES`, not repeated. */
