@@ -132,7 +132,12 @@ test.describe('styleguide screenshots, desktop', () => {
     // arrives. A fixed clock outside the month shown keeps it still.
     await page.clock.setFixedTime(new Date('2026-09-24T12:00:00+02:00'));
     await openStyleguide(page, DESKTOP);
-    await page.getByRole('button', { name: /^Erinnern am:/ }).click();
+    // Alone on the page: the calendar is placed at its button's sub-pixel
+    // offset, which a section growing further up would change (issue #205).
+    const button = page.getByRole('button', { name: /^Erinnern am:/ });
+    await markShot(page.locator('main#exocortex-main > section').filter({ has: button }));
+    await page.addStyleTag({ path: ISOLATE_SECTION });
+    await button.click();
     const popover = page.locator('[data-slot="popover-content"]');
     await expect(popover.getByRole('grid')).toBeVisible();
     await expect(popover).toHaveScreenshot('desktop-date-picker.png');
