@@ -168,6 +168,8 @@ export async function loadDatabaseScope(
   const ownRows = await prisma.databaseProperty.findMany({
     where: { documentId: collectionDocumentId },
     select: DERIVED_PROPERTY_SELECT,
+    // A row answers its values in this order, so it has to be the columns' own.
+    orderBy: [{ orderKey: 'asc' }, { id: 'asc' }],
   });
   const own = applyPending(ownRows.map(toPropertyRef), pending);
 
