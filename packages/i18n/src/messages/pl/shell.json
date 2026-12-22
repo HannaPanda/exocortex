@@ -539,7 +539,7 @@
       },
       "connections": {
         "label": "Otwórz połączenia",
-        "keywords": "połączenie konektor wtyczka plugin integracja mcp token api klucz claude chatgpt token dostępu oauth aplikacja rozłącz hermes codex skonfiguruj app android telefon smartfon urządzenie wyloguj"
+        "keywords": "połączenie konektor wtyczka plugin integracja mcp token api klucz claude chatgpt token dostępu oauth aplikacja rozłącz hermes codex home assistant skonfiguruj app android telefon smartfon urządzenie wyloguj"
       },
       "data": {
         "label": "Moje dane: eksport lub usunięcie konta",

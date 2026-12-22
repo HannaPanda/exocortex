@@ -539,7 +539,7 @@
       },
       "connections": {
         "label": "Ouvrir les connexions",
-        "keywords": "connexion connecteur plugin intégration mcp token api clé claude chatgpt jeton oauth application déconnecter hermes codex configurer app android téléphone smartphone appareil déconnexion"
+        "keywords": "connexion connecteur plugin intégration mcp token api clé claude chatgpt jeton oauth application déconnecter hermes codex home assistant configurer app android téléphone smartphone appareil déconnexion"
       },
       "data": {
         "label": "Mes données : exporter ou supprimer le compte",
