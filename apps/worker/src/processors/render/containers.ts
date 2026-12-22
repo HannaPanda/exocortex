@@ -73,6 +73,9 @@ export const PDF_CONTAINERS: Readonly<Record<string, OpenContainer>> = {
   },
 };
 
+/** By name, without what every object inherits: `:::constructor` is an unknown block. */
+const CONTAINERS = new Map(Object.entries(PDF_CONTAINERS));
+
 /** Indentation and quote marks, so a block in a list or a quote stays in it. */
 const CONTAINER_OPEN = /^([\s>]*):{3,}([a-z][a-z0-9-]*)(?:[ \t]+(.*))?$/;
 const CONTAINER_CLOSE = /^([\s>]*):{3,}\s*$/;
@@ -88,7 +91,7 @@ const CONTAINER_IN_ROW =
 
 function open(name: string, params: string): string | null {
   const text = params.trim().replace(BLOCK_ID, '').trim();
-  const container = PDF_CONTAINERS[name];
+  const container = CONTAINERS.get(name);
   // Written by hand, or by a later version: its words are kept, the colons not.
   if (container === undefined) return text.length === 0 ? null : escapeMarkdown(text);
   return container(text);

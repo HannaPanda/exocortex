@@ -83,3 +83,11 @@ describe('flattenContainers', () => {
     expect(performance.now() - started).toBeLessThan(2_000);
   });
 });
+
+describe('a block whose name every object knows', () => {
+  it('is an unknown block, and its words are escaped like any other', () => {
+    const text = flattenContainers(':::constructor *eins*\n:::');
+    expect(text).toContain('\\*eins\\*');
+    expect(text).not.toContain(':::');
+  });
+});

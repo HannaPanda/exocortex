@@ -392,12 +392,6 @@
       "reviewed": "2026-12-17"
     },
     {
-      "rule": "raw-html-join",
-      "path": "packages/database/src/render-source.ts",
-      "reason": "Joins the inputs of a render into the string that is hashed for the build cache; nothing is rendered from it.",
-      "reviewed": "2026-12-17"
-    },
-    {
       "rule": "exo-prisma-raw-interpolated",
       "path": "packages/database/src/saved-query.ts",
       "reason": "The column is one of the two literals updatedAt and createdAt in the loop above it.",
