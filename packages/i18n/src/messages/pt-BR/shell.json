@@ -736,7 +736,12 @@
       "calendarColor": "Colorir calendário por",
       "calendarColorPlaceholder": "Por qual coluna?",
       "calendarColorKeywords": "calendário cor colorir colorido seleção opção status tipo categoria compromissos entradas",
-      "calendarColorNone": "Sem cor"
+      "calendarColorNone": "Sem cor",
+      "boardColumn": "Configurar coluna do quadro",
+      "boardColumnPlaceholder": "Qual coluna?",
+      "boardColumnSettingPlaceholder": "O que deve mudar?",
+      "boardColumnKeywords": "quadro coluna ocultar mostrar ordenar limitar máximo número mover reordenar esquerda direita",
+      "boardColumnShow": "Mostrar coluna"
     },
     "rowSelection": {
       "selectAll": "Selecionar todas as linhas",

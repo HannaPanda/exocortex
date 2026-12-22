@@ -16,11 +16,10 @@ export interface BoardLayout {
   hidden: ShownColumn[];
   settings: DatabaseView['config']['boardColumns'];
   actions: BoardColumnActions | null;
-  expanded: ReadonlySet<string>;
   /** Shows every card of a limited column, or its first ones again; not stored. */
   toggleExpanded: (columnId: string) => void;
-  /** Shows every card of a column, for one just put behind its limit. */
-  reveal: (columnId: string) => void;
+  /** Keeps a card just moved or made in sight, whatever its column's limit. */
+  follow: (rowId: string) => void;
 }
 
 /** The board's columns as its view sets them, and what changes that (issue #453). */
@@ -42,10 +41,11 @@ export function useBoardLayout({
   const updateColumns = useUpdateDatabaseBoardColumns(documentId, view.id);
   const updateOption = useUpdateDatabasePropertyOption(documentId);
   const [expanded, setExpanded] = React.useState<ReadonlySet<string>>(new Set());
+  const [followed, setFollowed] = React.useState<ReadonlySet<string>>(new Set());
   const settings = view.config.boardColumns;
   const { shown, hidden } = React.useMemo(
-    () => layOutColumns(columns, settings, properties, expanded),
-    [columns, expanded, properties, settings],
+    () => layOutColumns(columns, settings, properties, expanded, followed),
+    [columns, expanded, followed, properties, settings],
   );
   const actions: BoardColumnActions | null = readOnly
     ? null
@@ -73,13 +73,19 @@ export function useBoardLayout({
     hidden,
     settings,
     actions,
-    expanded,
-    reveal: (columnId) => setExpanded((current) => new Set(current).add(columnId)),
-    toggleExpanded: (columnId) =>
-      setExpanded((current) => {
-        const next = new Set(current);
-        if (!next.delete(columnId)) next.add(columnId);
-        return next;
-      }),
+    follow: (rowId) => setFollowed((current) => new Set(current).add(rowId)),
+    toggleExpanded: (columnId) => {
+      const column = shown.find((entry) => entry.id === columnId);
+      if (column === undefined) return;
+      const next = new Set(expanded);
+      if (column.rows.length < column.total) {
+        next.add(columnId);
+      } else {
+        next.delete(columnId);
+        const here = new Set(column.rows.map((row) => row.document.id));
+        setFollowed((current) => new Set([...current].filter((id) => !here.has(id))));
+      }
+      setExpanded(next);
+    },
   };
 }

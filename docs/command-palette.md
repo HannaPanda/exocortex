@@ -37,6 +37,7 @@ apps/web/src/components/palette/
   palette-requests.tsx     usePaletteRequest: asking a control elsewhere to act
   page-commands.tsx        the open page's actions (body and top-bar menu), layout and move menus
   database-commands.tsx    the open database's rows and views, reminders on its date columns
+  board-commands.tsx       the settings of a board's columns, for database-commands.tsx
 ```
 
 A command is a `PaletteCommand`:

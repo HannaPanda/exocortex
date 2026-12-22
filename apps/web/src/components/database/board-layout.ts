@@ -70,12 +70,17 @@ function sortCards(
     .map(({ row }) => row);
 }
 
-/** The columns as the board draws them, and the ones it leaves out. */
+/**
+ * The columns as the board draws them, and the ones it leaves out. A limit
+ * steps back while it would hide a `followed` card: one just moved or made,
+ * which must not vanish from under the person's hand.
+ */
 export function layOutColumns(
   columns: readonly CardColumn[],
   settings: DatabaseBoardColumns,
   properties: readonly DatabaseProperty[],
   expanded: ReadonlySet<string>,
+  followed: ReadonlySet<string> = new Set(),
 ): { shown: ShownColumn[]; hidden: ShownColumn[] } {
   const laidOut = columns.map((column): ShownColumn => {
     const { sort, limit } = settings[column.id] ?? {};
@@ -85,9 +90,13 @@ export function layOutColumns(
       sort !== undefined &&
       (sort.propertyId === DATABASE_TITLE_COLUMN_KEY || property !== undefined);
     const rows = sorted ? sortCards(column.rows, sort, property) : column.rows;
+    const whole =
+      limit === undefined ||
+      expanded.has(column.id) ||
+      rows.slice(limit).some((row) => followed.has(row.document.id));
     return {
       id: column.id,
-      rows: limit === undefined || expanded.has(column.id) ? rows : rows.slice(0, limit),
+      rows: whole ? rows : rows.slice(0, limit),
       total: rows.length,
       sorted,
     };

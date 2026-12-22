@@ -736,7 +736,12 @@
       "calendarColor": "Colorear calendario por",
       "calendarColorPlaceholder": "¿Por qué columna?",
       "calendarColorKeywords": "calendario color colorear coloreado selección opción estado tipo categoría citas eventos entradas",
-      "calendarColorNone": "Sin color"
+      "calendarColorNone": "Sin color",
+      "boardColumn": "Configurar columna del tablero",
+      "boardColumnPlaceholder": "¿Qué columna?",
+      "boardColumnSettingPlaceholder": "¿Qué debe cambiar?",
+      "boardColumnKeywords": "tablero columna ocultar mostrar ordenar limitar máximo número mover reordenar izquierda derecha",
+      "boardColumnShow": "Mostrar columna"
     },
     "rowSelection": {
       "selectAll": "Seleccionar todas las filas",

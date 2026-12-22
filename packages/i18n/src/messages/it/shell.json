@@ -736,7 +736,12 @@
       "calendarColor": "Colora calendario in base a",
       "calendarColorPlaceholder": "In base a quale colonna?",
       "calendarColorKeywords": "calendario colore colorare colora opzione selezione stato tipo categoria eventi voci",
-      "calendarColorNone": "Nessun colore"
+      "calendarColorNone": "Nessun colore",
+      "boardColumn": "Imposta colonna della bacheca",
+      "boardColumnPlaceholder": "Quale colonna?",
+      "boardColumnSettingPlaceholder": "Che cosa deve cambiare?",
+      "boardColumnKeywords": "bacheca colonna nascondere mostrare ordinare limitare massimo numero spostare riordinare sinistra destra",
+      "boardColumnShow": "Mostra colonna"
     },
     "rowSelection": {
       "selectAll": "Seleziona tutte le righe",

@@ -36,6 +36,7 @@ import {
   useSetDatabaseDateReminder,
 } from '@/lib/api/date-reminder-queries';
 
+import { useBoardColumnCommand } from './board-commands';
 import { useLatest, usePaletteContribution } from './contributions';
 import { keywordsOf, type PaletteCommand } from './palette-command';
 
@@ -48,7 +49,8 @@ const NONE: readonly PaletteCommand[] = [];
  * "Neue Ansicht → Board", "Ansicht wechseln → <name>", and on a table view
  * "Spaltenbreiten an Inhalt anpassen" (issue #333) and the row icons in the
  * name column switched on or off (issue #348), on a calendar the column it
- * is coloured by (issue #408).
+ * is coloured by (issue #408), on a board what each column is set to
+ * (issue #453).
  *
  * Only for the database that is the page. An embedded one is a block inside
  * somebody's text, and a page with three of them would offer three "Neue
@@ -102,6 +104,11 @@ export function useDatabaseCommands({
     updateView,
     description,
   });
+  const boardColumn = useBoardColumnCommand(
+    documentId,
+    views?.find((view) => view.id === activeViewId),
+    properties,
+  );
   const descriptionWritten = description.description !== null;
   const descriptionHidden = description.hidden;
 
@@ -247,6 +254,7 @@ export function useDatabaseCommands({
           }),
       });
     }
+    if (boardColumn !== null) list.push(boardColumn);
     // "Kalender färben nach → Art" (issue #408): the calendar's colour column,
     // the second setting of its view menu besides the date column.
     const colorColumns = properties.filter((property) => isCalendarColorType(property.type));
@@ -287,6 +295,7 @@ export function useDatabaseCommands({
     return list;
   }, [
     activeViewId,
+    boardColumn,
     dateColumns,
     reminders.data,
     descriptionHidden,

@@ -184,3 +184,34 @@ test('moves a column, which moves the option', async ({ page, baseURL }) => {
     .poll(() => columnOrder(page, board))
     .toEqual(['Offen', 'In Arbeit', 'Erledigt', '-']);
 });
+
+test('keeps a card moved behind the limit in sight', async ({ page, baseURL }) => {
+  const board = await openBoard(page, baseURL as string, 6);
+  await openMenu(page, board, 'Offen');
+  await page.getByTestId('board-column-limit').click();
+  await page.getByRole('menuitemcheckbox', { name: '5 Karten' }).click();
+  await page.keyboard.press('Escape');
+  await page.keyboard.press('Escape');
+  const open = column(page, board, 'Offen');
+  await expect(titles(open)).toHaveCount(5);
+  // "Fertige Karte" is the database's last row, so it lands seventh.
+  await column(page, board, 'Erledigt')
+    .getByRole('button', { name: 'Aktionen für diese Karte' })
+    .click();
+  await page.getByRole('menuitem', { name: 'Verschieben nach „Offen“' }).click();
+  await expect(titles(open)).toHaveCount(7);
+  await expect(titles(open).last()).toHaveText('Fertige Karte');
+  await open.getByRole('button', { name: 'Weniger anzeigen' }).click();
+  await expect(titles(open)).toHaveCount(5);
+});
+
+test('hides a column from the command palette', async ({ page, baseURL }) => {
+  const board = await openBoard(page, baseURL as string, 1);
+  await page.keyboard.press('Control+k');
+  await page.keyboard.type('Spalte ausblenden');
+  await page.getByRole('option', { name: 'Board-Spalte einstellen' }).click();
+  await page.getByRole('option', { name: 'In Arbeit' }).click();
+  await page.getByRole('option', { name: 'Spalte ausblenden' }).click();
+  await expect(column(page, board, 'In Arbeit')).toHaveCount(0);
+  await expect(page.getByTestId('board-hidden-columns')).toContainText('In Arbeit');
+});

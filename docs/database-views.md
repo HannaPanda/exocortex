@@ -631,8 +631,9 @@ out of every view.
   inside that column, puts empty values last in both directions as the server
   does, and orders a choice by the order of its options.
 - **A limit hides, it does not drop.** The header says "5 von 23" and a button
-  shows the rest until the view is left. A card created in a limited column or
-  let go below its last card opens the column, so it never vanishes.
+  shows the rest until the view is left. The limit steps
+  back while it would hide a card just moved or created, so that one never
+  vanishes; "Weniger anzeigen" puts it back.
 - **A hidden column** is listed at the end of the board with its count, and
   stays a target of "Verschieben nach …".
 - **The order of the columns is the order of the options**, not a setting of

@@ -736,7 +736,12 @@
       "calendarColor": "Colorer le calendrier par",
       "calendarColorPlaceholder": "Par quelle colonne ?",
       "calendarColorKeywords": "calendrier couleur colorer coloré sélection option statut type catégorie rendez-vous entrées",
-      "calendarColorNone": "Aucune couleur"
+      "calendarColorNone": "Aucune couleur",
+      "boardColumn": "Régler une colonne du tableau",
+      "boardColumnPlaceholder": "Quelle colonne ?",
+      "boardColumnSettingPlaceholder": "Que faut-il changer ?",
+      "boardColumnKeywords": "tableau colonne masquer afficher trier limiter maximum nombre déplacer réordonner gauche droite",
+      "boardColumnShow": "Afficher la colonne"
     },
     "rowSelection": {
       "selectAll": "Sélectionner toutes les lignes",

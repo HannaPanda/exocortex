@@ -178,10 +178,7 @@ function BoardColumns({
       sorted && move === null && from?.columnId === slot.columnId && from.index !== slot.index,
     );
     if (move !== null) moves.move(move);
-    // Let go below the last card shown, it would vanish behind the limit.
-    if (slot.index >= (layout.settings[slot.columnId]?.limit ?? Infinity)) {
-      layout.reveal(slot.columnId);
-    }
+    layout.follow(rowId);
     setAnnouncement(t('dropped', { title: titleOf(rowId), place: placeText(rowId, slot) }));
   };
   const announceStep = (change: CarryChange, rowId: string, slot: CardSlot): void => {
@@ -212,14 +209,23 @@ function BoardColumns({
   );
   // One object for the board's lifetime, so that a card is drawn again only
   // when something it shows has changed (issue #447).
-  const latest = useLatest({ moveCard, moves, actionsFor, cardProps, gripProps });
+  const latest = useLatest({
+    follow: layout.follow,
+    moveCard,
+    moves,
+    actionsFor,
+    cardProps,
+    gripProps,
+  });
   const handlers = React.useMemo<BoardCardHandlers>(
     () => ({
       place: (rowId, slot) => latest.current.moveCard(rowId, slot),
       // Only the value, as before: the card keeps its place in the
       // database's order.
-      moveTo: (rowId, columnId) =>
-        latest.current.moves.move({ rowId, propertyId: groupProperty.id, columnId, place: null }),
+      moveTo: (rowId, columnId) => {
+        latest.current.moves.move({ rowId, propertyId: groupProperty.id, columnId, place: null });
+        latest.current.follow(rowId);
+      },
       act: (row, run) => run(latest.current.actionsFor(row)),
       cardProps: (rowId) => latest.current.cardProps(rowId),
       gripProps: (rowId) => latest.current.gripProps(rowId),
@@ -323,7 +329,7 @@ function BoardColumns({
                     documentId={documentId}
                     groupPropertyId={groupProperty.id}
                     columnId={column.id}
-                    onCreated={() => layout.reveal(column.id)}
+                    onCreated={layout.follow}
                   />
                 )}
               </div>
@@ -469,7 +475,7 @@ function useCardActions({
 /** The cards behind a column's limit, shown and put away again (issue #453). */
 function MoreCardsButton({ column, layout }: { column: ShownColumn; layout: BoardLayout }) {
   const t = useTranslations('database.board');
-  const expanded = layout.expanded.has(column.id);
+  const expanded = column.rows.length === column.total;
   const limit = layout.settings[column.id]?.limit;
   if (limit === undefined || column.total <= limit) return null;
   return (
@@ -547,7 +553,7 @@ function NewCardButton({
   documentId: string;
   groupPropertyId: string;
   columnId: string;
-  onCreated: () => void;
+  onCreated: (rowId: string) => void;
 }) {
   const t = useTranslations('database.board');
   const tRows = useTranslations('database.rows');
@@ -569,7 +575,7 @@ function NewCardButton({
           })
           // A new card opens beside the board, its name selected (issue #239).
           .then((created) => {
-            onCreated();
+            onCreated(created.document.id);
             peek?.open(created.document.id, { selectTitle: true });
           })
       }

@@ -736,7 +736,12 @@
       "calendarColor": "Kalender kleuren op basis van",
       "calendarColorPlaceholder": "Op basis van welke kolom?",
       "calendarColorKeywords": "kalender kleur kleuren gekleurd inkleuren selectie optie status soort categorie afspraken items",
-      "calendarColorNone": "Geen kleur"
+      "calendarColorNone": "Geen kleur",
+      "boardColumn": "Bordkolom instellen",
+      "boardColumnPlaceholder": "Welke kolom?",
+      "boardColumnSettingPlaceholder": "Wat moet er veranderen?",
+      "boardColumnKeywords": "bord kolom verbergen tonen sorteren beperken maximum aantal verplaatsen herordenen links rechts",
+      "boardColumnShow": "Kolom tonen"
     },
     "rowSelection": {
       "selectAll": "Alle rijen selecteren",

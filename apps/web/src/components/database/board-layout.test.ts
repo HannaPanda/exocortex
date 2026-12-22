@@ -85,6 +85,19 @@ describe('layOutColumns', () => {
     expect(layOut(settings, ['open']).open).toHaveLength(3);
   });
 
+  it('steps back from the limit while it would hide a card just moved', () => {
+    const open = (followed: string) =>
+      layOutColumns(
+        cardColumns(ROWS, PROPERTIES[0]!),
+        { open: { limit: 2 } },
+        PROPERTIES,
+        new Set(),
+        new Set([followed]),
+      ).shown[0]?.rows.length;
+    expect(open('Aufgabe 3')).toBe(3);
+    expect(open('Aufgabe 2')).toBe(2);
+  });
+
   it('takes hidden columns out, the one without a value too', () => {
     expect(layOut({ done: { hidden: true }, [NO_VALUE_COLUMN]: { hidden: true } })).toMatchObject({
       shown: ['open'],

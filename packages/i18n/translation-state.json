@@ -31889,6 +31889,21 @@
       "source": "0116521338e49f9c",
       "output": "81ff77afd99abbed"
     },
+    "shell.paletteCommands.database.boardColumn": {
+      "source": "2ed0e482e8c7371a"
+    },
+    "shell.paletteCommands.database.boardColumnKeywords": {
+      "source": "a442288d0bec08ed"
+    },
+    "shell.paletteCommands.database.boardColumnPlaceholder": {
+      "source": "59128adce081c782"
+    },
+    "shell.paletteCommands.database.boardColumnSettingPlaceholder": {
+      "source": "3f03df3256179ca6"
+    },
+    "shell.paletteCommands.database.boardColumnShow": {
+      "source": "80eddac1af0ce09e"
+    },
     "shell.paletteCommands.database.calendarColor": {
       "source": "7e8ecec99b8d4b11",
       "output": "1e806df15f989fbc"
@@ -68617,6 +68632,21 @@
       "source": "0116521338e49f9c",
       "output": "fc9983784ce33215"
     },
+    "shell.paletteCommands.database.boardColumn": {
+      "source": "2ed0e482e8c7371a"
+    },
+    "shell.paletteCommands.database.boardColumnKeywords": {
+      "source": "a442288d0bec08ed"
+    },
+    "shell.paletteCommands.database.boardColumnPlaceholder": {
+      "source": "59128adce081c782"
+    },
+    "shell.paletteCommands.database.boardColumnSettingPlaceholder": {
+      "source": "3f03df3256179ca6"
+    },
+    "shell.paletteCommands.database.boardColumnShow": {
+      "source": "80eddac1af0ce09e"
+    },
     "shell.paletteCommands.database.calendarColor": {
       "source": "7e8ecec99b8d4b11",
       "output": "73e0a608cf3130f3"
@@ -105321,6 +105351,21 @@
       "source": "0116521338e49f9c",
       "output": "940b0026f20055c4"
     },
+    "shell.paletteCommands.database.boardColumn": {
+      "source": "2ed0e482e8c7371a"
+    },
+    "shell.paletteCommands.database.boardColumnKeywords": {
+      "source": "a442288d0bec08ed"
+    },
+    "shell.paletteCommands.database.boardColumnPlaceholder": {
+      "source": "59128adce081c782"
+    },
+    "shell.paletteCommands.database.boardColumnSettingPlaceholder": {
+      "source": "3f03df3256179ca6"
+    },
+    "shell.paletteCommands.database.boardColumnShow": {
+      "source": "80eddac1af0ce09e"
+    },
     "shell.paletteCommands.database.calendarColor": {
       "source": "7e8ecec99b8d4b11",
       "output": "35e1055f6c55db98"
@@ -142021,6 +142066,21 @@
     "shell.paletteCommands.create.workflowKeywords": {
       "source": "0116521338e49f9c",
       "output": "694cff7f8bbcff06"
+    },
+    "shell.paletteCommands.database.boardColumn": {
+      "source": "2ed0e482e8c7371a"
+    },
+    "shell.paletteCommands.database.boardColumnKeywords": {
+      "source": "a442288d0bec08ed"
+    },
+    "shell.paletteCommands.database.boardColumnPlaceholder": {
+      "source": "59128adce081c782"
+    },
+    "shell.paletteCommands.database.boardColumnSettingPlaceholder": {
+      "source": "3f03df3256179ca6"
+    },
+    "shell.paletteCommands.database.boardColumnShow": {
+      "source": "80eddac1af0ce09e"
     },
     "shell.paletteCommands.database.calendarColor": {
       "source": "7e8ecec99b8d4b11",
@@ -178723,6 +178783,21 @@
       "source": "0116521338e49f9c",
       "output": "fd28f670eaaeb502"
     },
+    "shell.paletteCommands.database.boardColumn": {
+      "source": "2ed0e482e8c7371a"
+    },
+    "shell.paletteCommands.database.boardColumnKeywords": {
+      "source": "a442288d0bec08ed"
+    },
+    "shell.paletteCommands.database.boardColumnPlaceholder": {
+      "source": "59128adce081c782"
+    },
+    "shell.paletteCommands.database.boardColumnSettingPlaceholder": {
+      "source": "3f03df3256179ca6"
+    },
+    "shell.paletteCommands.database.boardColumnShow": {
+      "source": "80eddac1af0ce09e"
+    },
     "shell.paletteCommands.database.calendarColor": {
       "source": "7e8ecec99b8d4b11",
       "output": "691cd4b00bf18d0d"
@@ -215424,6 +215499,21 @@
       "source": "0116521338e49f9c",
       "output": "9651c4df9445d8b1"
     },
+    "shell.paletteCommands.database.boardColumn": {
+      "source": "2ed0e482e8c7371a"
+    },
+    "shell.paletteCommands.database.boardColumnKeywords": {
+      "source": "a442288d0bec08ed"
+    },
+    "shell.paletteCommands.database.boardColumnPlaceholder": {
+      "source": "59128adce081c782"
+    },
+    "shell.paletteCommands.database.boardColumnSettingPlaceholder": {
+      "source": "3f03df3256179ca6"
+    },
+    "shell.paletteCommands.database.boardColumnShow": {
+      "source": "80eddac1af0ce09e"
+    },
     "shell.paletteCommands.database.calendarColor": {
       "source": "7e8ecec99b8d4b11",
       "output": "cdcf9ea5329e76fd"
@@ -252068,6 +252158,21 @@
     "shell.paletteCommands.create.workflowKeywords": {
       "source": "0116521338e49f9c",
       "output": "efdc2f4b4439354a"
+    },
+    "shell.paletteCommands.database.boardColumn": {
+      "source": "2ed0e482e8c7371a"
+    },
+    "shell.paletteCommands.database.boardColumnKeywords": {
+      "source": "a442288d0bec08ed"
+    },
+    "shell.paletteCommands.database.boardColumnPlaceholder": {
+      "source": "59128adce081c782"
+    },
+    "shell.paletteCommands.database.boardColumnSettingPlaceholder": {
+      "source": "3f03df3256179ca6"
+    },
+    "shell.paletteCommands.database.boardColumnShow": {
+      "source": "80eddac1af0ce09e"
     },
     "shell.paletteCommands.database.calendarColor": {
       "source": "7e8ecec99b8d4b11",

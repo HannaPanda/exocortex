@@ -279,7 +279,9 @@ test('changes only the column in a sorted view', async ({ page, baseURL }) => {
   await carryTo(page, 'Zwei', { x: first!.x + 40, y: first!.y + 4 });
   await expect(page.getByTestId('board-drop-line')).toHaveCount(0);
   await page.mouse.up();
-  await expect(page.getByTestId('board-notice')).toContainText('Diese Ansicht ist sortiert');
+  await expect(page.getByTestId('board-notice')).toContainText(
+    'bestimmt eine Sortierung den Platz',
+  );
   await expectCards(open, ['Drei', 'Eins', 'Zwei']);
 });
 
