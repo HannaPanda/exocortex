@@ -1924,11 +1924,11 @@ that nginx rule is added.
   download ticket (`exo_attachment_download_ticket`), so nothing has to cross
   a tool call as Base64. The _address_ needs no tool either: it is
   `/api/attachments/<id>/download` for every attachment, forever.
-- **No share-links API yet.** Nothing to wrap in a tool until those REST
-  endpoints exist. (Comments used to stand here too; they exist since issue #18
-  and are in the table above.)
-
-  The comment tools are the catalogue's answer to a problem `exo_page_write`
+- **The protocol revision 2026-07-28 is not served.** The endpoints speak
+  2025-06-18 and 2025-03-26, and a newer client falls back to them. What the
+  revision, elicitation, tasks, skills and file uploads would bring, and in which
+  order, is decided in `docs/spikes/mcp-2026-07-28-412.md` (issue #412).
+- **Commenting is not editing.** The comment tools are the catalogue's answer to a problem `exo_page_write`
   cannot solve: an assistant asked to review a page has, until now, had only
   one way to say something — by changing the page. `exo_comment_create` lets it
   say the same thing next to the text instead, and leaves the decision with
