@@ -324,19 +324,6 @@ describe('taking one AI run back', () => {
     expect(await textOf(documentId)).toBe(text);
   });
 
-  it('takes back a patch that only reordered paragraphs', async () => {
-    const documentId = await createPage('Reihenfolge', 'Eins\n\nZwei\n\nDrei');
-    const before = await textOf(documentId);
-    const runId = await createRun();
-    await asRun(runId, () =>
-      patch(documentId, requesterId, 'Eins\n\nZwei\n\nDrei', 'Drei\n\nEins\n\nZwei'),
-    );
-    expect(await textOf(documentId)).not.toBe(before);
-
-    await runChanges.revert({ runId, userId: requesterId, correlationId });
-    expect(await textOf(documentId)).toBe(before);
-  });
-
   it('leaves a block alone that somebody reworded in place since', async () => {
     const documentId = await createPage('Gemüse', 'Lauch\n\nKohl');
     const runId = await createRun();

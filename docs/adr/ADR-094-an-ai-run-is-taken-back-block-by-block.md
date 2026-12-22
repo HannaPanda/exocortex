@@ -83,7 +83,12 @@ decorations for a while.
   what a person wrote afterwards; the price is that a group is held back as soon
   as one of its blocks moved, even when the move was harmless.
 - A block restore puts content back, not order: a block the run only moved
-  stays where it is. Renames, moves and pages a run created were at first
+  stays where it is. Since issue #452 that includes a patch that only reorders
+  paragraphs: the blocks keep their identifiers, so the run's change list does
+  not name it and the undo leaves the new order; the snapshot before the write
+  has the old one. Giving moved blocks new identifiers would make the move two
+  changes in two groups, and the undo could put an old copy beside one somebody
+  has edited since. Renames, moves and pages a run created were at first
   named but not undone; the amendment below takes them back too.
 - Rows written before the column existed carry `NULL` and their pages are
   reported as "not recorded"; the page's history still has the snapshot.

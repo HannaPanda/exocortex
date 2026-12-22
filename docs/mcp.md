@@ -470,7 +470,7 @@ tools do the same work through the addresses the page already has
 A patch changes words, so the blocks it touches stay the same blocks
 ([issue #452](https://github.com/HannaPanda/exocortex/issues/452)): a list item, a
 table row or a callout around the text keeps its identifier, and so do all its
-neighbours; the items of a list also in another order. A block the new text adds gets a new one, and
+neighbours, also in another order. A block the new text adds gets a new one, and
 so does a reworded block when the number of blocks beside it changed too.
 
 Lists and deletion follow one rule each
