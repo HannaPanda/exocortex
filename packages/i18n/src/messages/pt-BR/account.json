@@ -250,7 +250,7 @@
       },
       "INVITATION": {
         "label": "Convites para espaços de trabalho",
-        "description": "Alguém convida você para um espaço de trabalho. Informa a pessoa e o espaço de trabalho; você pode aceitar ou recusar em „Aguardando você“."
+        "description": "Alguém convida você para um espaço de trabalho. Informa a pessoa e o espaço de trabalho; você pode aceitar ou recusar pelo link no e-mail."
       },
       "ATTENTION": {
         "label": "Perguntas e aprovações",

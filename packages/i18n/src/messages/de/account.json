@@ -250,7 +250,7 @@
       },
       "INVITATION": {
         "label": "Einladungen in Arbeitsbereiche",
-        "description": "Jemand lädt dich in einen Arbeitsbereich ein. Nennt die Person und den Arbeitsbereich; annehmen oder ablehnen kannst du unter „Wartet auf dich“."
+        "description": "Jemand lädt dich in einen Arbeitsbereich ein. Nennt die Person und den Arbeitsbereich; annehmen oder ablehnen kannst du über den Link in der Mail."
       },
       "ATTENTION": {
         "label": "Rückfragen und Freigaben",

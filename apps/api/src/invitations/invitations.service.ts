@@ -23,6 +23,7 @@ import {
   QUEUE_NAMES,
 } from '@exocortex/contracts';
 import {
+  type Prisma,
   type PrismaClient,
   type UserRole as UserRolePrisma,
   type WorkspaceRole as WorkspaceRolePrisma,
@@ -124,6 +125,28 @@ function invitationMailLocale(
 
 /** An invitation nobody has answered or withdrawn. Its expiry is asked separately. */
 export const STILL_OPEN = { acceptedAt: null, revokedAt: null, declinedAt: null } as const;
+
+/**
+ * The open invitations a new one, or one sent again, takes back: those of the
+ * same address into the same workspace. One into another workspace is somebody
+ * else's and stays (issue #442). A global admin also takes back what only a
+ * global admin grants, an account without a workspace or a global role, so a
+ * mistaken one ends when the right one goes out.
+ */
+function superseded(input: {
+  email: string;
+  workspaceId: string | null;
+  byGlobalAdmin: boolean;
+}): Prisma.InvitationWhereInput {
+  return {
+    ...STILL_OPEN,
+    email: input.email,
+    OR: [
+      { workspaceId: input.workspaceId },
+      ...(input.byGlobalAdmin ? [{ workspaceId: null }, { role: 'ADMIN' as const }] : []),
+    ],
+  };
+}
 
 /** Addresses are compared and stored lowercased, so one person cannot hold two invitations. */
 export function normalizeEmail(email: string): string {
@@ -243,6 +266,7 @@ export class InvitationsService {
       workspaceId: input.request.workspaceId ?? null,
       workspaceRole: input.request.workspaceId === undefined ? null : input.request.workspaceRole,
       globalRole: input.request.role === 'admin' ? 'ADMIN' : 'USER',
+      byGlobalAdmin: true,
       expiresInDays: input.request.expiresInDays,
       locale: input.request.locale ?? null,
       actorUserId: input.actorUserId,
@@ -274,6 +298,7 @@ export class InvitationsService {
       workspaceId: input.workspaceId,
       workspaceRole: input.request.workspaceRole,
       globalRole: 'USER',
+      byGlobalAdmin: false,
       expiresInDays: input.request.expiresInDays,
       locale: input.request.locale ?? null,
       actorUserId: input.actorUserId,
@@ -323,9 +348,12 @@ export class InvitationsService {
       await tx.invitation.updateMany({
         where: {
           id: { not: existing.id },
-          email: existing.email,
-          workspaceId: existing.workspaceId,
-          ...STILL_OPEN,
+          ...superseded({
+            email: existing.email,
+            workspaceId: existing.workspaceId,
+            // The admin list resends without naming a workspace.
+            byGlobalAdmin: input.workspaceId === undefined,
+          }),
         },
         data: { revokedAt: new Date() },
       });
@@ -640,6 +668,7 @@ export class InvitationsService {
     globalRole: UserRolePrisma;
     expiresInDays: number;
     locale: Locale | null;
+    byGlobalAdmin: boolean;
     actorUserId: string;
     correlationId: string;
   }): Promise<CreatedInvitation> {
@@ -662,14 +691,9 @@ export class InvitationsService {
     const created = await this.prisma.$transaction(async (tx) => {
       // One live link per address and workspace. An earlier invitation is
       // withdrawn rather than left alongside the new one, so nobody has to work
-      // out which of two mails is the real one. One into another workspace is
-      // somebody else's and stays (issue #442).
+      // out which of two mails is the real one.
       await tx.invitation.updateMany({
-        where: {
-          email,
-          workspaceId: input.workspaceId,
-          ...STILL_OPEN,
-        },
+        where: superseded({ ...input, email }),
         data: { revokedAt: new Date() },
       });
 

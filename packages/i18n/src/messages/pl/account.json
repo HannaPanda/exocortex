@@ -250,7 +250,7 @@
       },
       "INVITATION": {
         "label": "Zaproszenia do obszarów roboczych",
-        "description": "Ktoś zaprasza cię do obszaru roboczego. Podaje osobę i obszar roboczy; przyjąć lub odrzucić możesz w sekcji „Czeka na ciebie”."
+        "description": "Ktoś zaprasza cię do obszaru roboczego. Podaje osobę i obszar roboczy; przyjąć lub odrzucić możesz przez link w wiadomości."
       },
       "ATTENTION": {
         "label": "Pytania i zatwierdzenia",

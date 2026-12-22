@@ -250,7 +250,7 @@
       },
       "INVITATION": {
         "label": "Uitnodigingen voor werkruimtes",
-        "description": "Iemand nodigt je uit voor een werkruimte. Vermeldt de persoon en de werkruimte; accepteren of weigeren kan onder „Wacht op jou”."
+        "description": "Iemand nodigt je uit voor een werkruimte. Vermeldt de persoon en de werkruimte; accepteren of weigeren kan via de link in de mail."
       },
       "ATTENTION": {
         "label": "Vragen en goedkeuringen",

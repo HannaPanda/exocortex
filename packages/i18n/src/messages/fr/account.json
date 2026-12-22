@@ -250,7 +250,7 @@
       },
       "INVITATION": {
         "label": "Invitations à des espaces de travail",
-        "description": "Quelqu’un t’invite dans un espace de travail. Indique la personne et l’espace de travail ; tu peux accepter ou refuser sous « En attente »."
+        "description": "Quelqu’un t’invite dans un espace de travail. Indique la personne et l’espace de travail ; tu peux accepter ou refuser avec le lien dans l’e-mail."
       },
       "ATTENTION": {
         "label": "Questions et approbations",

@@ -10,6 +10,7 @@ import { type Mailer } from '@exocortex/mail';
 import { type QueueRegistry } from '@exocortex/queue';
 
 import { type AuthService } from '../auth/auth.service';
+import { runWithRequestContext } from '../common/correlation';
 import { OutboxService } from '../common/outbox.service';
 import { type RealtimeService } from '../realtime/realtime.service';
 
@@ -244,6 +245,44 @@ describe('issuing an invitation', () => {
     // And the old link is dead, not merely marked.
     const oldToken = decodeURIComponent(first.url.split('/einladung/')[1] as string);
     await expect(service.preview(oldToken)).rejects.toMatchObject({ code: 'invitation_invalid' });
+  });
+
+  it('takes back what only a global admin may grant when an admin invites again', async () => {
+    const email = addressFor('mistaken-admin');
+    const asAdmin = (role: 'admin' | 'user', into?: string) =>
+      service.createAsAdmin({
+        request: {
+          email,
+          workspaceRole: 'MEMBER',
+          role,
+          expiresInDays: 7,
+          ...(into === undefined ? {} : { workspaceId: into }),
+        },
+        actorUserId: adminId,
+        correlationId,
+      });
+    const open = async (id: string) =>
+      (await prisma.invitation.findUniqueOrThrow({ where: { id } })).revokedAt === null;
+
+    const mistaken = await asAdmin('admin');
+    const intoWorkspace = await asAdmin('user', workspaceId);
+    expect(await open(mistaken.invitation.id)).toBe(false);
+
+    // The other way round it is the workspace's own invitation and stays, and
+    // a workspace owner's takes nothing back that an admin granted.
+    const second = await asAdmin('admin');
+    expect(await open(intoWorkspace.invitation.id)).toBe(true);
+    await service.createForWorkspace({
+      workspaceId,
+      request: { email, workspaceRole: 'GUEST', role: 'user', expiresInDays: 7 },
+      actorUserId: ownerId,
+      correlationId,
+    });
+    expect(await open(second.invitation.id)).toBe(true);
+
+    // Sending an ordinary one again as an admin takes it back as well.
+    await service.resend({ invitationId: intoWorkspace.invitation.id, actorUserId: adminId });
+    expect(await open(second.invitation.id)).toBe(false);
   });
 
   it('refuses an address that already has an account', async () => {
@@ -768,6 +807,20 @@ describe('inviting an account that exists', () => {
     const open = (await received.list(guestId)).map((entry) => entry.id).sort();
     expect(open).toEqual([elsewhere.invitation.id, second.invitation.id].sort());
     expect(open).not.toContain(first.invitation.id);
+  });
+
+  it('names no workspace to a credential confined to one, or to some pages', async () => {
+    await invite();
+    expect(await received.list(guestId)).toHaveLength(1);
+    for (const context of [
+      { confinedWorkspaceId: otherWorkspaceId },
+      { confinedWorkspaceId: workspaceId },
+      { pageScopes: { tokenId: 'token', declared: true, scopes: [] } },
+    ]) {
+      expect(
+        await runWithRequestContext({ correlationId, ...context }, () => received.list(guestId)),
+      ).toEqual([]);
+    }
   });
 
   it('reaches the devices that listen, in the account’s language', async () => {

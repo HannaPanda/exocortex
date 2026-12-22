@@ -250,7 +250,7 @@
       },
       "INVITATION": {
         "label": "Invitations to workspaces",
-        "description": "Someone invites you to a workspace. Mentions the person and the workspace; you can accept or decline under “Waiting for you”."
+        "description": "Someone invites you to a workspace. Mentions the person and the workspace; you can accept or decline through the link in the mail."
       },
       "ATTENTION": {
         "label": "Questions and approvals",

@@ -250,7 +250,7 @@
       },
       "INVITATION": {
         "label": "Invitaciones a espacios de trabajo",
-        "description": "Alguien te invita a un espacio de trabajo. Indica la persona y el espacio de trabajo; puedes aceptar o rechazar en «Pendiente»."
+        "description": "Alguien te invita a un espacio de trabajo. Indica la persona y el espacio de trabajo; puedes aceptar o rechazar con el enlace del correo."
       },
       "ATTENTION": {
         "label": "Consultas y aprobaciones",

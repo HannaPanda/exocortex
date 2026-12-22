@@ -22,7 +22,8 @@ to whoever held the link, and the inviter holds it.
    account's devices is not awaited.
 2. **Membership needs the person's yes, and the link from the mail.** The
    invited account sees the open invitations to its address
-   (`GET /api/me/invitations`) on `/wartet` and answers on the page the link in
+   (`GET /api/me/invitations`, empty for a credential confined to pages or to
+   one workspace) on `/wartet` and answers on the page the link in
    the mail opens (`POST /api/me/invitations/accept` and `/decline`, the token in
    the body). The address of the account is not enough: an account may have been
    created with a link its inviter handed over, so it proves no mailbox. Only a
@@ -36,7 +37,10 @@ to whoever held the link, and the inviter holds it.
    workspace, is still refused for an existing account; only a global admin can
    issue it, and an admin sees the account list.
 5. **One open invitation per address and workspace.** Before, a new one withdrew
-   those of every other workspace too. Sending an older one again withdraws the
+   those of every other workspace too. When a global admin issues or resends
+   one, the address's open ones without a workspace or with a global role go as
+   well: only a global admin grants those, so a mistaken one ends when the
+   right one goes out. Sending an older one again withdraws the
    newer, a member gets none, and joining ends whatever is still open.
 
 After joining, the person's connections are replaced (ADR-029), because one

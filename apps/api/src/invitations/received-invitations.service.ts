@@ -7,7 +7,7 @@ import { type Logger } from '@exocortex/logger';
 
 import { type ExocortexCredential } from '../auth/session.guard';
 import { AppError } from '../common/app-error';
-import { currentPageScopeRestriction } from '../common/correlation';
+import { currentConfinedWorkspace, currentPageScopeRestriction } from '../common/correlation';
 import { LOGGER } from '../common/logger.provider';
 import { OutboxService } from '../common/outbox.service';
 import { PRISMA } from '../platform/platform-tokens';
@@ -31,9 +31,10 @@ export class ReceivedInvitationsService {
 
   /** The open invitations addressed to this account, newest first. */
   async list(userId: string): Promise<ReceivedInvitation[]> {
-    // Every workspace's name is on this list; a token confined to some pages
-    // reads none of them (ADR-044).
-    if (currentPageScopeRestriction() !== null) return [];
+    // Every row names a workspace the person is not in. A token confined to
+    // some pages (ADR-044) and a run confined to its workspace (ADR-071) read
+    // none of them.
+    if (currentPageScopeRestriction() !== null || currentConfinedWorkspace() !== null) return [];
     const rows = await this.prisma.invitation.findMany({
       where: await this.openFor(userId),
       orderBy: { createdAt: 'desc' },
