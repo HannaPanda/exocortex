@@ -72,7 +72,7 @@ describe('splitSpeech', () => {
   it('cuts a text without a break, and never inside a character', () => {
     const parts = splitSpeech('😀'.repeat(50), 9, 9);
     expect(parts.join('')).toBe('😀'.repeat(50));
-    expect(parts.every((part) => part.isWellFormed())).toBe(true);
+    expect(parts.some((part) => /\p{Surrogate}/u.test(part))).toBe(false);
   });
 
   it('answers nothing for nothing', () => {
