@@ -133,6 +133,8 @@ export interface MarkdownToken {
   attrs: [string, string | number][] | null;
   children: MarkdownToken[] | null;
   attrGet(name: string): string | number | null;
+  /** What one of our own rules left for the handlers. */
+  meta?: unknown;
 }
 
 // --------------------------------------------------------------------------

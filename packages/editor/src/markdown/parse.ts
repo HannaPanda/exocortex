@@ -100,6 +100,15 @@ function createMarkdownIt(): MarkdownItInstance {
   });
   applyExocortexInlineRules(md);
   applyExocortexBlockRules(md);
+  // Before inline markup is read, so a heading with emphasis or a link in it
+  // takes nothing from the text below: afterwards the two are one list of
+  // tokens, and the source no longer says how long the heading was in them.
+  md.core.ruler.before('inline', 'exocortex_callout_header', (state) => {
+    state.tokens.forEach((token, index) => {
+      if (token.type !== 'blockquote_open') return;
+      token.meta = { callout: takeCalloutHeader(state.tokens, index) };
+    });
+  });
   return md;
 }
 
@@ -227,7 +236,8 @@ function openBlockquote(
   index: number,
   builder: DocumentBuilder,
 ): void {
-  const callout = detectCallout(tokens, index);
+  const meta = tokens[index]?.meta as { callout: CalloutDetection | null } | null | undefined;
+  const callout = meta?.callout ?? null;
   if (callout === null) {
     builder.openNode('blockquote');
     return;
@@ -506,10 +516,10 @@ interface CalloutDetection {
 }
 
 /**
- * Detects the Exocortex callout header inside a blockquote and removes it from
- * the token stream so it does not appear in the content.
+ * Detects the Exocortex callout header inside a blockquote and removes its line
+ * from the paragraph, whose inline markup is not read yet.
  */
-function detectCallout(
+function takeCalloutHeader(
   tokens: readonly MarkdownItToken[],
   blockquoteIndex: number,
 ): CalloutDetection | null {
@@ -534,23 +544,23 @@ function detectCallout(
   // the older `[!warning] Achtung` alike.
   const { emoji, title, color } = calloutAttributesFromHeader(match[1] ?? '', header);
 
-  const consumed = match[0].length;
-  const emptyParagraph = stripLeadingText(inlineToken, consumed);
+  inlineToken.content = inlineToken.content.slice(match[0].length).trimStart();
 
   return {
     emoji,
     title,
     color,
     blockId: blockIdMatch === null ? null : (blockIdMatch[1] as string),
-    emptyParagraph,
+    emptyParagraph: inlineToken.content.length === 0,
   };
 }
 
 /**
- * Removes `length` characters from the beginning of an inline token, including
- * its already parsed children. Returns `true` when nothing is left.
+ * Removes `length` characters of plain text from the beginning of an inline
+ * token, including its already parsed children. Only for a start that holds no
+ * markup, like a task marker: markup is in the source and not in the children.
  */
-function stripLeadingText(token: MarkdownItToken, length: number): boolean {
+function stripLeadingText(token: MarkdownItToken, length: number): void {
   token.content = token.content.slice(length);
   const children = token.children ?? [];
   let remaining = length;
@@ -574,7 +584,6 @@ function stripLeadingText(token: MarkdownItToken, length: number): boolean {
     children.shift();
   }
   token.children = children;
-  return children.length === 0;
 }
 
 function findFirstHeadingText(document: ProseMirrorDocument): string | null {

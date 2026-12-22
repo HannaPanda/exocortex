@@ -184,6 +184,27 @@ describe('Markdown', () => {
     expect(serializeMarkdown(parseMarkdown(markdown).document)).toBe(markdown);
   });
 
+  it.each([
+    'Ein *Titel*',
+    'Ein **Titel**',
+    '[Link](https://example.org/abc)',
+    '`code` da',
+    'A \\* B',
+    'Q&amp;A',
+    '[[Seite]] da',
+    '*Nur*',
+    '![Bild](https://example.org/a.png)',
+    'offen *bis',
+  ])('takes nothing from the text below a heading with markup: %s', (title) => {
+    const { document } = parseMarkdown(`> [!info] ℹ️ ${title}\n> Der *ganze* Text\n> bleibt.\n`);
+    const box = document.content![0]!;
+    expect(box.attrs).toMatchObject({ title });
+    expect(box.content).toHaveLength(1);
+    expect(box.content![0]!.content!.map((node) => node.text).join('')).toMatch(
+      /^Der ganze Text\sbleibt\.$/,
+    );
+  });
+
   it('keeps the block id behind the heading', () => {
     const { document } = parseMarkdown('> [!info] ℹ️ Titel ^abc123def456\n> Text\n');
     expect(document.content?.[0]?.attrs).toMatchObject({ title: 'Titel', blockId: 'abc123def456' });
