@@ -6612,6 +6612,7 @@ Ein Absatz mit [[Zielseite]] mittendrin und einer @[[Zielseite]].
     );
     await materialize(sourceId, 'test-links-7');
     await prisma.document.update({ where: { id: target.id }, data: { title: 'Doch nicht' } });
+    await drainOutboxBacklog();
     await prisma.outboxEvent.create({
       data: {
         workspaceId,
