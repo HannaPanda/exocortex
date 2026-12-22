@@ -2,7 +2,13 @@ import { createLocalJWKSet, type JSONWebKeySet, type JWK, jwtVerify } from 'jose
 
 import { type PrismaClient } from '@exocortex/database';
 
-import { authIssuer, mcpResourceIdentifier, type VerifiedSession } from './auth';
+import {
+  authIssuer,
+  mcpMemoryResourceIdentifier,
+  mcpResourceIdentifier,
+  type VerifiedSession,
+} from './auth';
+import { isMemoryOnlyClient } from './provisioned-oauth-client';
 
 /**
  * Verification of the access tokens the `@better-auth/mcp` plugin issues.
@@ -24,8 +30,8 @@ import { authIssuer, mcpResourceIdentifier, type VerifiedSession } from './auth'
  * was issued for still exists. Both are how a connector is revoked without
  * hunting down every token it holds, so both have to happen on use.
  *
- * What this token is *not*: a session. It authenticates exactly one endpoint,
- * `/api/mcp`. `SessionGuard` never looks at it, so an OAuth token cannot be
+ * What this token is *not*: a session. It authenticates the MCP endpoints only
+ * (`/api/mcp` and below; a memory token only `/api/mcp/memory`). `SessionGuard` never looks at it, so an OAuth token cannot be
  * pointed at the REST API to do things the MCP catalogue does not offer.
  */
 
@@ -48,6 +54,20 @@ export interface VerifyMcpAccessTokenOptions {
   accessToken: string;
   /** Public origin of the application, e.g. `https://exocortex.app`. */
   appUrl: string;
+  /** The endpoint the token was presented at; `mcp` unless it is the memory one. */
+  endpoint?: McpEndpoint;
+}
+
+/**
+ * Which resource an endpoint answers for. The memory endpoint also takes a
+ * token of the whole surface, which may do everything a memory token may; the
+ * other way round a memory token opens nothing else (ADR-147).
+ */
+export type McpEndpoint = 'mcp' | 'memory';
+
+function audiencesOf(endpoint: McpEndpoint, appUrl: string): string[] {
+  const whole = mcpResourceIdentifier(appUrl);
+  return endpoint === 'memory' ? [whole, mcpMemoryResourceIdentifier(appUrl)] : [whole];
 }
 
 /** The `typ` header RFC 9068 gives an OAuth 2.0 JWT access token. */
@@ -105,6 +125,7 @@ export async function readMcpAccessTokenClaims(
   jwks: JSONWebKeySet,
   accessToken: string,
   appUrl: string,
+  endpoint: McpEndpoint = 'mcp',
 ): Promise<McpAccessTokenClaims | 'invalid' | 'expired'> {
   if (jwks.keys.length === 0) return 'invalid';
 
@@ -112,7 +133,7 @@ export async function readMcpAccessTokenClaims(
   try {
     ({ payload } = await jwtVerify(accessToken, createLocalJWKSet(jwks), {
       issuer: authIssuer(appUrl),
-      audience: mcpResourceIdentifier(appUrl),
+      audience: audiencesOf(endpoint, appUrl),
       typ: ACCESS_TOKEN_TYPE,
     }));
   } catch (error) {
@@ -138,9 +159,14 @@ export async function readMcpAccessTokenClaims(
 export async function verifyMcpAccessToken(
   options: VerifyMcpAccessTokenOptions,
 ): Promise<McpTokenVerification> {
-  const { prisma, accessToken, appUrl } = options;
+  const { prisma, accessToken, appUrl, endpoint } = options;
 
-  const claims = await readMcpAccessTokenClaims(await readLocalJwks(prisma), accessToken, appUrl);
+  const claims = await readMcpAccessTokenClaims(
+    await readLocalJwks(prisma),
+    accessToken,
+    appUrl,
+    endpoint,
+  );
   if (claims === 'invalid') return { valid: false, reason: 'unknown' };
   if (claims === 'expired') return { valid: false, reason: 'expired' };
 
@@ -148,10 +174,19 @@ export async function verifyMcpAccessToken(
   // every token it holds, so the check has to happen on use, not only on issue.
   const client = await prisma.oauthClient.findUnique({
     where: { clientId: claims.clientId },
-    select: { disabled: true },
+    select: { disabled: true, userId: true, resources: { select: { resourceId: true } } },
   });
   if (client === null || client.disabled === true) {
     return { valid: false, reason: 'client_disabled' };
+  }
+  // Credentials a person made for their own program are theirs alone: somebody
+  // else saying yes on the consent page would hand their access to the maker.
+  if (
+    client.userId !== null &&
+    client.userId !== claims.subject &&
+    isMemoryOnlyClient(client.resources, appUrl)
+  ) {
+    return { valid: false, reason: 'orphaned' };
   }
 
   // A client-credentials grant would put the client id in `sub` and authorize

@@ -4,8 +4,9 @@ import { Controller, Delete, Get, Inject, Param, Post, Req, Res } from '@nestjs/
 import { ApiExcludeController } from '@nestjs/swagger';
 import { type FastifyReply, type FastifyRequest } from 'fastify';
 
+import { type McpEndpoint } from '@exocortex/auth';
 import { type ApiEnv } from '@exocortex/config';
-import { agentSessionExternalIdSchema } from '@exocortex/contracts';
+import { agentSessionExternalIdSchema, type ConnectedAppAccess } from '@exocortex/contracts';
 import { type Logger } from '@exocortex/logger';
 import {
   COMPACT_ENDPOINT_EXECUTABLE,
@@ -138,6 +139,7 @@ export class McpController {
     redirectUrls: string[];
     disabled: boolean;
     registeredAt: string;
+    access: ConnectedAppAccess;
   }> {
     return this.mcp.describeClient(clientId);
   }
@@ -278,9 +280,9 @@ export class McpController {
 
     let caller: McpCaller;
     try {
-      caller = await this.mcp.authenticate(headers);
+      caller = await this.mcp.authenticate(headers, endpointOf(surface));
     } catch (error) {
-      this.unauthorized(reply, error);
+      this.unauthorized(reply, error, endpointOf(surface));
       return;
     }
 
@@ -319,9 +321,9 @@ export class McpController {
 
     let caller: McpCaller;
     try {
-      caller = await this.mcp.authenticate(headers);
+      caller = await this.mcp.authenticate(headers, endpointOf(surface));
     } catch (error) {
-      this.unauthorized(reply, error);
+      this.unauthorized(reply, error, endpointOf(surface));
       return;
     }
 
@@ -440,8 +442,11 @@ export class McpController {
    * finds the authorization server and starts the flow (RFC 9728). Without the
    * header ChatGPT reports a dead endpoint instead of asking to sign in.
    */
-  private unauthorized(reply: FastifyReply, error: unknown): void {
-    const challenge = `Bearer resource_metadata="${this.env.APP_URL}/.well-known/oauth-protected-resource"`;
+  private unauthorized(reply: FastifyReply, error: unknown, endpoint: McpEndpoint = 'mcp'): void {
+    // The memory endpoint is a resource of its own (ADR-147) and names its own
+    // document, at the path RFC 9728 gives a resource that has one.
+    const path = endpoint === 'memory' ? '/api/mcp/memory' : '';
+    const challenge = `Bearer resource_metadata="${this.env.APP_URL}/.well-known/oauth-protected-resource${path}"`;
     const status = error instanceof AppError ? error.status : 401;
     const message = error instanceof AppError ? error.message : 'Authentication is required';
     void reply
@@ -454,6 +459,11 @@ export class McpController {
         error: { code: -32_000, message: `Unauthorized: ${message}` },
       });
   }
+}
+
+/** Which protected resource a surface belongs to (ADR-147). */
+function endpointOf(surface: ToolSurface): McpEndpoint {
+  return surface === 'memory' ? 'memory' : 'mcp';
 }
 
 /**

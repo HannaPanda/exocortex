@@ -2,7 +2,8 @@ import { All, Controller, Get, Inject, Req, Res } from '@nestjs/common';
 import { ApiExcludeEndpoint, ApiOkResponse, ApiTags } from '@nestjs/swagger';
 import { type FastifyReply, type FastifyRequest } from 'fastify';
 
-import { type VerifiedSession } from '@exocortex/auth';
+import { mcpMemoryResourceMetadata, type VerifiedSession } from '@exocortex/auth';
+import { type ApiEnv } from '@exocortex/config';
 import {
   type CurrentSessionResponse,
   currentSessionResponseSchema,
@@ -12,6 +13,7 @@ import {
 import { type PrismaClient } from '@exocortex/database';
 
 import { AppError } from '../common/app-error';
+import { API_ENV } from '../common/logger.provider';
 import { openApiResponseSchema } from '../common/zod';
 import { PRISMA } from '../platform/platform.module';
 
@@ -72,7 +74,18 @@ export class AuthController {
 @ApiTags('auth')
 @Controller('.well-known')
 export class WellKnownController {
-  constructor(private readonly authService: AuthService) {}
+  constructor(
+    private readonly authService: AuthService,
+    @Inject(API_ENV) private readonly env: ApiEnv,
+  ) {}
+
+  /** The memory endpoint's own document (ADR-147); the plugin has one resource only. */
+  @Public()
+  @Get('oauth-protected-resource/api/mcp/memory')
+  @ApiExcludeEndpoint()
+  memoryResource(): ReturnType<typeof mcpMemoryResourceMetadata> {
+    return mcpMemoryResourceMetadata(this.env.APP_URL);
+  }
 
   @Public()
   @All('*')

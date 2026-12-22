@@ -676,6 +676,9 @@
       "source": "430d4f88b043670d",
       "output": "d5cd6523532495bf"
     },
+    "account.connectedApps.accessMemory": {
+      "source": "8dc20c430a1fce59"
+    },
     "account.connectedApps.cancel": {
       "source": "f7ff1178af202f6f",
       "output": "19766ed6ccb2f4a3"
@@ -751,6 +754,9 @@
     "account.connectedApps.statusIdle": {
       "source": "7a8a9b76046572a6",
       "output": "ab0171ca0494d441"
+    },
+    "account.connectedApps.statusWaiting": {
+      "source": "d414c854b94e8460"
     },
     "account.connectedApps.title": {
       "source": "ab025716500495a7",
@@ -1151,6 +1157,54 @@
     "account.foreignContent.where": {
       "source": "f489adf4ba5787d4",
       "output": "f489adf4ba5787d4"
+    },
+    "account.homeAssistant.copyLabel": {
+      "source": "e59aa5787d206a8d"
+    },
+    "account.homeAssistant.create": {
+      "source": "e69e85037491c04b"
+    },
+    "account.homeAssistant.created": {
+      "source": "9f93e569d4cbc850"
+    },
+    "account.homeAssistant.creating": {
+      "source": "07f24078a691fae9"
+    },
+    "account.homeAssistant.idLabel": {
+      "source": "2fb2cd9295fab1a7"
+    },
+    "account.homeAssistant.intro": {
+      "source": "3e0582d37fef4ab7"
+    },
+    "account.homeAssistant.reach": {
+      "source": "43d6bf3c9f20c4b4"
+    },
+    "account.homeAssistant.redirectHint": {
+      "source": "270e5b5d57934d9c"
+    },
+    "account.homeAssistant.redirectLabel": {
+      "source": "2794920626965408"
+    },
+    "account.homeAssistant.secretLabel": {
+      "source": "606421696ac0c151"
+    },
+    "account.homeAssistant.step1": {
+      "source": "c90b3aa4854d30c0"
+    },
+    "account.homeAssistant.step2": {
+      "source": "d322131766aecca9"
+    },
+    "account.homeAssistant.step3": {
+      "source": "b22b249411d18baa"
+    },
+    "account.homeAssistant.step4": {
+      "source": "ab258951d61ffd0c"
+    },
+    "account.homeAssistant.title": {
+      "source": "2a366abb0cd47f51"
+    },
+    "account.homeAssistant.urlLabel": {
+      "source": "e653c97d1f669c61"
     },
     "account.notifications.failed": {
       "source": "d76e42d66303099c",
@@ -6793,6 +6847,9 @@
     "auth.consent.warning": {
       "source": "a64f9a81b7354922",
       "output": "f38bc9619952b67f"
+    },
+    "auth.consent.warningMemory": {
+      "source": "2d3766e6cf92eebe"
     },
     "auth.forgotPassword.backToSignIn": {
       "source": "24e1219492b4bbd4",
@@ -20295,6 +20352,21 @@
     "features.hinweisbox.where": {
       "source": "e6fa2bf5c44440df",
       "output": "c5211cec34e15b48"
+    },
+    "features.home-assistant.details.p1": {
+      "source": "e3a8a068d4cfa66a"
+    },
+    "features.home-assistant.details.p2": {
+      "source": "87542b6c204653ce"
+    },
+    "features.home-assistant.summary": {
+      "source": "39401e17e9d1b280"
+    },
+    "features.home-assistant.title": {
+      "source": "7c1e1d04caa0b22c"
+    },
+    "features.home-assistant.where": {
+      "source": "6b21036f6c899ca7"
     },
     "features.inhaltsverzeichnis.details.p1": {
       "source": "f74090d8c1bb1eee",
@@ -37112,6 +37184,9 @@
       "source": "430d4f88b043670d",
       "output": "6cf14a8a7ac60fe1"
     },
+    "account.connectedApps.accessMemory": {
+      "source": "8dc20c430a1fce59"
+    },
     "account.connectedApps.cancel": {
       "source": "f7ff1178af202f6f",
       "output": "bb9dbb406dcbd524"
@@ -37187,6 +37262,9 @@
     "account.connectedApps.statusIdle": {
       "source": "7a8a9b76046572a6",
       "output": "059c89444ff713fa"
+    },
+    "account.connectedApps.statusWaiting": {
+      "source": "d414c854b94e8460"
     },
     "account.connectedApps.title": {
       "source": "ab025716500495a7",
@@ -37587,6 +37665,54 @@
     "account.foreignContent.where": {
       "source": "f489adf4ba5787d4",
       "output": "ab9089e0359bdab7"
+    },
+    "account.homeAssistant.copyLabel": {
+      "source": "e59aa5787d206a8d"
+    },
+    "account.homeAssistant.create": {
+      "source": "e69e85037491c04b"
+    },
+    "account.homeAssistant.created": {
+      "source": "9f93e569d4cbc850"
+    },
+    "account.homeAssistant.creating": {
+      "source": "07f24078a691fae9"
+    },
+    "account.homeAssistant.idLabel": {
+      "source": "2fb2cd9295fab1a7"
+    },
+    "account.homeAssistant.intro": {
+      "source": "3e0582d37fef4ab7"
+    },
+    "account.homeAssistant.reach": {
+      "source": "43d6bf3c9f20c4b4"
+    },
+    "account.homeAssistant.redirectHint": {
+      "source": "270e5b5d57934d9c"
+    },
+    "account.homeAssistant.redirectLabel": {
+      "source": "2794920626965408"
+    },
+    "account.homeAssistant.secretLabel": {
+      "source": "606421696ac0c151"
+    },
+    "account.homeAssistant.step1": {
+      "source": "c90b3aa4854d30c0"
+    },
+    "account.homeAssistant.step2": {
+      "source": "d322131766aecca9"
+    },
+    "account.homeAssistant.step3": {
+      "source": "b22b249411d18baa"
+    },
+    "account.homeAssistant.step4": {
+      "source": "ab258951d61ffd0c"
+    },
+    "account.homeAssistant.title": {
+      "source": "2a366abb0cd47f51"
+    },
+    "account.homeAssistant.urlLabel": {
+      "source": "e653c97d1f669c61"
     },
     "account.notifications.failed": {
       "source": "d76e42d66303099c",
@@ -43229,6 +43355,9 @@
     "auth.consent.warning": {
       "source": "a64f9a81b7354922",
       "output": "6c64263e4430f298"
+    },
+    "auth.consent.warningMemory": {
+      "source": "2d3766e6cf92eebe"
     },
     "auth.forgotPassword.backToSignIn": {
       "source": "24e1219492b4bbd4",
@@ -56731,6 +56860,21 @@
     "features.hinweisbox.where": {
       "source": "e6fa2bf5c44440df",
       "output": "74bf75d69e499834"
+    },
+    "features.home-assistant.details.p1": {
+      "source": "e3a8a068d4cfa66a"
+    },
+    "features.home-assistant.details.p2": {
+      "source": "87542b6c204653ce"
+    },
+    "features.home-assistant.summary": {
+      "source": "39401e17e9d1b280"
+    },
+    "features.home-assistant.title": {
+      "source": "7c1e1d04caa0b22c"
+    },
+    "features.home-assistant.where": {
+      "source": "6b21036f6c899ca7"
     },
     "features.inhaltsverzeichnis.details.p1": {
       "source": "f74090d8c1bb1eee",
@@ -73543,6 +73687,9 @@
       "source": "430d4f88b043670d",
       "output": "9bf92ca66d806cf6"
     },
+    "account.connectedApps.accessMemory": {
+      "source": "8dc20c430a1fce59"
+    },
     "account.connectedApps.cancel": {
       "source": "f7ff1178af202f6f",
       "output": "46ad3916f6a09798"
@@ -73618,6 +73765,9 @@
     "account.connectedApps.statusIdle": {
       "source": "7a8a9b76046572a6",
       "output": "92daa72502dbbfde"
+    },
+    "account.connectedApps.statusWaiting": {
+      "source": "d414c854b94e8460"
     },
     "account.connectedApps.title": {
       "source": "ab025716500495a7",
@@ -74018,6 +74168,54 @@
     "account.foreignContent.where": {
       "source": "f489adf4ba5787d4",
       "output": "0a6f4cdb52ff59e5"
+    },
+    "account.homeAssistant.copyLabel": {
+      "source": "e59aa5787d206a8d"
+    },
+    "account.homeAssistant.create": {
+      "source": "e69e85037491c04b"
+    },
+    "account.homeAssistant.created": {
+      "source": "9f93e569d4cbc850"
+    },
+    "account.homeAssistant.creating": {
+      "source": "07f24078a691fae9"
+    },
+    "account.homeAssistant.idLabel": {
+      "source": "2fb2cd9295fab1a7"
+    },
+    "account.homeAssistant.intro": {
+      "source": "3e0582d37fef4ab7"
+    },
+    "account.homeAssistant.reach": {
+      "source": "43d6bf3c9f20c4b4"
+    },
+    "account.homeAssistant.redirectHint": {
+      "source": "270e5b5d57934d9c"
+    },
+    "account.homeAssistant.redirectLabel": {
+      "source": "2794920626965408"
+    },
+    "account.homeAssistant.secretLabel": {
+      "source": "606421696ac0c151"
+    },
+    "account.homeAssistant.step1": {
+      "source": "c90b3aa4854d30c0"
+    },
+    "account.homeAssistant.step2": {
+      "source": "d322131766aecca9"
+    },
+    "account.homeAssistant.step3": {
+      "source": "b22b249411d18baa"
+    },
+    "account.homeAssistant.step4": {
+      "source": "ab258951d61ffd0c"
+    },
+    "account.homeAssistant.title": {
+      "source": "2a366abb0cd47f51"
+    },
+    "account.homeAssistant.urlLabel": {
+      "source": "e653c97d1f669c61"
     },
     "account.notifications.failed": {
       "source": "d76e42d66303099c",
@@ -79660,6 +79858,9 @@
     "auth.consent.warning": {
       "source": "a64f9a81b7354922",
       "output": "184cb6e09cf5e50e"
+    },
+    "auth.consent.warningMemory": {
+      "source": "2d3766e6cf92eebe"
     },
     "auth.forgotPassword.backToSignIn": {
       "source": "24e1219492b4bbd4",
@@ -93142,6 +93343,21 @@
     "features.hinweisbox.where": {
       "source": "e6fa2bf5c44440df",
       "output": "a33cbe52e7c80ab4"
+    },
+    "features.home-assistant.details.p1": {
+      "source": "e3a8a068d4cfa66a"
+    },
+    "features.home-assistant.details.p2": {
+      "source": "87542b6c204653ce"
+    },
+    "features.home-assistant.summary": {
+      "source": "39401e17e9d1b280"
+    },
+    "features.home-assistant.title": {
+      "source": "7c1e1d04caa0b22c"
+    },
+    "features.home-assistant.where": {
+      "source": "6b21036f6c899ca7"
     },
     "features.inhaltsverzeichnis.details.p1": {
       "source": "f74090d8c1bb1eee",
@@ -109951,6 +110167,9 @@
       "source": "430d4f88b043670d",
       "output": "de7889200788a6a3"
     },
+    "account.connectedApps.accessMemory": {
+      "source": "8dc20c430a1fce59"
+    },
     "account.connectedApps.cancel": {
       "source": "f7ff1178af202f6f",
       "output": "18c9d912a21072dd"
@@ -110026,6 +110245,9 @@
     "account.connectedApps.statusIdle": {
       "source": "7a8a9b76046572a6",
       "output": "bf1e2255028be641"
+    },
+    "account.connectedApps.statusWaiting": {
+      "source": "d414c854b94e8460"
     },
     "account.connectedApps.title": {
       "source": "ab025716500495a7",
@@ -110426,6 +110648,54 @@
     "account.foreignContent.where": {
       "source": "f489adf4ba5787d4",
       "output": "f489adf4ba5787d4"
+    },
+    "account.homeAssistant.copyLabel": {
+      "source": "e59aa5787d206a8d"
+    },
+    "account.homeAssistant.create": {
+      "source": "e69e85037491c04b"
+    },
+    "account.homeAssistant.created": {
+      "source": "9f93e569d4cbc850"
+    },
+    "account.homeAssistant.creating": {
+      "source": "07f24078a691fae9"
+    },
+    "account.homeAssistant.idLabel": {
+      "source": "2fb2cd9295fab1a7"
+    },
+    "account.homeAssistant.intro": {
+      "source": "3e0582d37fef4ab7"
+    },
+    "account.homeAssistant.reach": {
+      "source": "43d6bf3c9f20c4b4"
+    },
+    "account.homeAssistant.redirectHint": {
+      "source": "270e5b5d57934d9c"
+    },
+    "account.homeAssistant.redirectLabel": {
+      "source": "2794920626965408"
+    },
+    "account.homeAssistant.secretLabel": {
+      "source": "606421696ac0c151"
+    },
+    "account.homeAssistant.step1": {
+      "source": "c90b3aa4854d30c0"
+    },
+    "account.homeAssistant.step2": {
+      "source": "d322131766aecca9"
+    },
+    "account.homeAssistant.step3": {
+      "source": "b22b249411d18baa"
+    },
+    "account.homeAssistant.step4": {
+      "source": "ab258951d61ffd0c"
+    },
+    "account.homeAssistant.title": {
+      "source": "2a366abb0cd47f51"
+    },
+    "account.homeAssistant.urlLabel": {
+      "source": "e653c97d1f669c61"
     },
     "account.notifications.failed": {
       "source": "d76e42d66303099c",
@@ -116067,6 +116337,9 @@
     "auth.consent.warning": {
       "source": "a64f9a81b7354922",
       "output": "655d78fc6d3acc8c"
+    },
+    "auth.consent.warningMemory": {
+      "source": "2d3766e6cf92eebe"
     },
     "auth.forgotPassword.backToSignIn": {
       "source": "24e1219492b4bbd4",
@@ -129548,6 +129821,21 @@
     "features.hinweisbox.where": {
       "source": "e6fa2bf5c44440df",
       "output": "9223045634085061"
+    },
+    "features.home-assistant.details.p1": {
+      "source": "e3a8a068d4cfa66a"
+    },
+    "features.home-assistant.details.p2": {
+      "source": "87542b6c204653ce"
+    },
+    "features.home-assistant.summary": {
+      "source": "39401e17e9d1b280"
+    },
+    "features.home-assistant.title": {
+      "source": "7c1e1d04caa0b22c"
+    },
+    "features.home-assistant.where": {
+      "source": "6b21036f6c899ca7"
     },
     "features.inhaltsverzeichnis.details.p1": {
       "source": "f74090d8c1bb1eee",
@@ -146356,6 +146644,9 @@
       "source": "430d4f88b043670d",
       "output": "ca1341ec094ebfa7"
     },
+    "account.connectedApps.accessMemory": {
+      "source": "8dc20c430a1fce59"
+    },
     "account.connectedApps.cancel": {
       "source": "f7ff1178af202f6f",
       "output": "c6a8d25fe37a7cc5"
@@ -146431,6 +146722,9 @@
     "account.connectedApps.statusIdle": {
       "source": "7a8a9b76046572a6",
       "output": "4a36690353147158"
+    },
+    "account.connectedApps.statusWaiting": {
+      "source": "d414c854b94e8460"
     },
     "account.connectedApps.title": {
       "source": "ab025716500495a7",
@@ -146831,6 +147125,54 @@
     "account.foreignContent.where": {
       "source": "f489adf4ba5787d4",
       "output": "f489adf4ba5787d4"
+    },
+    "account.homeAssistant.copyLabel": {
+      "source": "e59aa5787d206a8d"
+    },
+    "account.homeAssistant.create": {
+      "source": "e69e85037491c04b"
+    },
+    "account.homeAssistant.created": {
+      "source": "9f93e569d4cbc850"
+    },
+    "account.homeAssistant.creating": {
+      "source": "07f24078a691fae9"
+    },
+    "account.homeAssistant.idLabel": {
+      "source": "2fb2cd9295fab1a7"
+    },
+    "account.homeAssistant.intro": {
+      "source": "3e0582d37fef4ab7"
+    },
+    "account.homeAssistant.reach": {
+      "source": "43d6bf3c9f20c4b4"
+    },
+    "account.homeAssistant.redirectHint": {
+      "source": "270e5b5d57934d9c"
+    },
+    "account.homeAssistant.redirectLabel": {
+      "source": "2794920626965408"
+    },
+    "account.homeAssistant.secretLabel": {
+      "source": "606421696ac0c151"
+    },
+    "account.homeAssistant.step1": {
+      "source": "c90b3aa4854d30c0"
+    },
+    "account.homeAssistant.step2": {
+      "source": "d322131766aecca9"
+    },
+    "account.homeAssistant.step3": {
+      "source": "b22b249411d18baa"
+    },
+    "account.homeAssistant.step4": {
+      "source": "ab258951d61ffd0c"
+    },
+    "account.homeAssistant.title": {
+      "source": "2a366abb0cd47f51"
+    },
+    "account.homeAssistant.urlLabel": {
+      "source": "e653c97d1f669c61"
     },
     "account.notifications.failed": {
       "source": "d76e42d66303099c",
@@ -152472,6 +152814,9 @@
     "auth.consent.warning": {
       "source": "a64f9a81b7354922",
       "output": "a2e183e673515e27"
+    },
+    "auth.consent.warningMemory": {
+      "source": "2d3766e6cf92eebe"
     },
     "auth.forgotPassword.backToSignIn": {
       "source": "24e1219492b4bbd4",
@@ -165953,6 +166298,21 @@
     "features.hinweisbox.where": {
       "source": "e6fa2bf5c44440df",
       "output": "73783637d9bcd1e3"
+    },
+    "features.home-assistant.details.p1": {
+      "source": "e3a8a068d4cfa66a"
+    },
+    "features.home-assistant.details.p2": {
+      "source": "87542b6c204653ce"
+    },
+    "features.home-assistant.summary": {
+      "source": "39401e17e9d1b280"
+    },
+    "features.home-assistant.title": {
+      "source": "7c1e1d04caa0b22c"
+    },
+    "features.home-assistant.where": {
+      "source": "6b21036f6c899ca7"
     },
     "features.inhaltsverzeichnis.details.p1": {
       "source": "f74090d8c1bb1eee",
@@ -182761,6 +183121,9 @@
       "source": "430d4f88b043670d",
       "output": "279737515c94e1d6"
     },
+    "account.connectedApps.accessMemory": {
+      "source": "8dc20c430a1fce59"
+    },
     "account.connectedApps.cancel": {
       "source": "f7ff1178af202f6f",
       "output": "49285f0029725b67"
@@ -182836,6 +183199,9 @@
     "account.connectedApps.statusIdle": {
       "source": "7a8a9b76046572a6",
       "output": "3cd7ad2c0ef324ad"
+    },
+    "account.connectedApps.statusWaiting": {
+      "source": "d414c854b94e8460"
     },
     "account.connectedApps.title": {
       "source": "ab025716500495a7",
@@ -183236,6 +183602,54 @@
     "account.foreignContent.where": {
       "source": "f489adf4ba5787d4",
       "output": "17a603accfc288de"
+    },
+    "account.homeAssistant.copyLabel": {
+      "source": "e59aa5787d206a8d"
+    },
+    "account.homeAssistant.create": {
+      "source": "e69e85037491c04b"
+    },
+    "account.homeAssistant.created": {
+      "source": "9f93e569d4cbc850"
+    },
+    "account.homeAssistant.creating": {
+      "source": "07f24078a691fae9"
+    },
+    "account.homeAssistant.idLabel": {
+      "source": "2fb2cd9295fab1a7"
+    },
+    "account.homeAssistant.intro": {
+      "source": "3e0582d37fef4ab7"
+    },
+    "account.homeAssistant.reach": {
+      "source": "43d6bf3c9f20c4b4"
+    },
+    "account.homeAssistant.redirectHint": {
+      "source": "270e5b5d57934d9c"
+    },
+    "account.homeAssistant.redirectLabel": {
+      "source": "2794920626965408"
+    },
+    "account.homeAssistant.secretLabel": {
+      "source": "606421696ac0c151"
+    },
+    "account.homeAssistant.step1": {
+      "source": "c90b3aa4854d30c0"
+    },
+    "account.homeAssistant.step2": {
+      "source": "d322131766aecca9"
+    },
+    "account.homeAssistant.step3": {
+      "source": "b22b249411d18baa"
+    },
+    "account.homeAssistant.step4": {
+      "source": "ab258951d61ffd0c"
+    },
+    "account.homeAssistant.title": {
+      "source": "2a366abb0cd47f51"
+    },
+    "account.homeAssistant.urlLabel": {
+      "source": "e653c97d1f669c61"
     },
     "account.notifications.failed": {
       "source": "d76e42d66303099c",
@@ -188877,6 +189291,9 @@
     "auth.consent.warning": {
       "source": "a64f9a81b7354922",
       "output": "037c47fa4ae89c41"
+    },
+    "auth.consent.warningMemory": {
+      "source": "2d3766e6cf92eebe"
     },
     "auth.forgotPassword.backToSignIn": {
       "source": "24e1219492b4bbd4",
@@ -202358,6 +202775,21 @@
     "features.hinweisbox.where": {
       "source": "e6fa2bf5c44440df",
       "output": "6af9ee07a6567af2"
+    },
+    "features.home-assistant.details.p1": {
+      "source": "e3a8a068d4cfa66a"
+    },
+    "features.home-assistant.details.p2": {
+      "source": "87542b6c204653ce"
+    },
+    "features.home-assistant.summary": {
+      "source": "39401e17e9d1b280"
+    },
+    "features.home-assistant.title": {
+      "source": "7c1e1d04caa0b22c"
+    },
+    "features.home-assistant.where": {
+      "source": "6b21036f6c899ca7"
     },
     "features.inhaltsverzeichnis.details.p1": {
       "source": "f74090d8c1bb1eee",
@@ -219166,6 +219598,9 @@
       "source": "430d4f88b043670d",
       "output": "0cd1163e3357aacc"
     },
+    "account.connectedApps.accessMemory": {
+      "source": "8dc20c430a1fce59"
+    },
     "account.connectedApps.cancel": {
       "source": "f7ff1178af202f6f",
       "output": "bb9dbb406dcbd524"
@@ -219241,6 +219676,9 @@
     "account.connectedApps.statusIdle": {
       "source": "7a8a9b76046572a6",
       "output": "0eb3de691bb5a0fe"
+    },
+    "account.connectedApps.statusWaiting": {
+      "source": "d414c854b94e8460"
     },
     "account.connectedApps.title": {
       "source": "ab025716500495a7",
@@ -219641,6 +220079,54 @@
     "account.foreignContent.where": {
       "source": "f489adf4ba5787d4",
       "output": "94eb6d788f9aaf0f"
+    },
+    "account.homeAssistant.copyLabel": {
+      "source": "e59aa5787d206a8d"
+    },
+    "account.homeAssistant.create": {
+      "source": "e69e85037491c04b"
+    },
+    "account.homeAssistant.created": {
+      "source": "9f93e569d4cbc850"
+    },
+    "account.homeAssistant.creating": {
+      "source": "07f24078a691fae9"
+    },
+    "account.homeAssistant.idLabel": {
+      "source": "2fb2cd9295fab1a7"
+    },
+    "account.homeAssistant.intro": {
+      "source": "3e0582d37fef4ab7"
+    },
+    "account.homeAssistant.reach": {
+      "source": "43d6bf3c9f20c4b4"
+    },
+    "account.homeAssistant.redirectHint": {
+      "source": "270e5b5d57934d9c"
+    },
+    "account.homeAssistant.redirectLabel": {
+      "source": "2794920626965408"
+    },
+    "account.homeAssistant.secretLabel": {
+      "source": "606421696ac0c151"
+    },
+    "account.homeAssistant.step1": {
+      "source": "c90b3aa4854d30c0"
+    },
+    "account.homeAssistant.step2": {
+      "source": "d322131766aecca9"
+    },
+    "account.homeAssistant.step3": {
+      "source": "b22b249411d18baa"
+    },
+    "account.homeAssistant.step4": {
+      "source": "ab258951d61ffd0c"
+    },
+    "account.homeAssistant.title": {
+      "source": "2a366abb0cd47f51"
+    },
+    "account.homeAssistant.urlLabel": {
+      "source": "e653c97d1f669c61"
     },
     "account.notifications.failed": {
       "source": "d76e42d66303099c",
@@ -225269,6 +225755,9 @@
     "auth.consent.warning": {
       "source": "a64f9a81b7354922",
       "output": "5c641ded133f10bd"
+    },
+    "auth.consent.warningMemory": {
+      "source": "2d3766e6cf92eebe"
     },
     "auth.forgotPassword.backToSignIn": {
       "source": "24e1219492b4bbd4",
@@ -238742,6 +239231,21 @@
     "features.hinweisbox.where": {
       "source": "e6fa2bf5c44440df",
       "output": "124bf3c6be19bdb7"
+    },
+    "features.home-assistant.details.p1": {
+      "source": "e3a8a068d4cfa66a"
+    },
+    "features.home-assistant.details.p2": {
+      "source": "87542b6c204653ce"
+    },
+    "features.home-assistant.summary": {
+      "source": "39401e17e9d1b280"
+    },
+    "features.home-assistant.title": {
+      "source": "7c1e1d04caa0b22c"
+    },
+    "features.home-assistant.where": {
+      "source": "6b21036f6c899ca7"
     },
     "features.inhaltsverzeichnis.details.p1": {
       "source": "f74090d8c1bb1eee",

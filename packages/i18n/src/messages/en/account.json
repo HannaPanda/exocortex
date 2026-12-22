@@ -8,6 +8,7 @@
     "emptyDescription": "As soon as you connect a connector such as ChatGPT, it will appear here and can also be disconnected here.",
     "caption": "List of connected applications",
     "columnApp": "Application",
+    "accessMemory": "Reads what you can read, writes only to the memory",
     "columnConnectedAt": "Connected since",
     "columnLastAuthorized": "Last logged in",
     "columnStatus": "Status",
@@ -16,6 +17,7 @@
     "statusDisabled": "Disabled",
     "statusActive": "Active",
     "statusIdle": "Idle",
+    "statusWaiting": "Not signed in yet",
     "disconnect": "Disconnect",
     "disconnectTitle": "Disconnect connection?",
     "disconnectDescription": "“{name}” will lose access immediately. Existing sessions will end, and the application will no longer be able to refresh itself. To reconnect it, you must add it again in its own program and grant your consent again.",
@@ -621,5 +623,23 @@
     "markLapsed": "Your mark no longer applies: the content has changed since then.",
     "markSafe": "Mark safe",
     "revoke": "Revoke"
+  },
+  "homeAssistant": {
+    "title": "Home Assistant",
+    "intro": "Your voice assistant can look things up in eXocortex and remember new ones. You need Home Assistant 2026.12 or later.",
+    "reach": "The connection may read every page you can read yourself, even if it contains credentials. It can only write to the memory.",
+    "redirectLabel": "Redirect address",
+    "redirectHint": "Almost always right. Change it only if Home Assistant names a different address.",
+    "create": "Create credentials",
+    "creating": "Creating …",
+    "created": "You see the client secret only now. Copy all three values before you close the settings.",
+    "urlLabel": "MCP address",
+    "idLabel": "Client ID",
+    "secretLabel": "Client secret",
+    "copyLabel": "Copy {label}",
+    "step1": "In Home Assistant, open “Settings”, “Devices & services” and add the “Model Context Protocol” integration. Enter the MCP address there.",
+    "step2": "Enter the client ID and client secret when Home Assistant asks for them.",
+    "step3": "Allow access on the eXocortex page that opens.",
+    "step4": "Select eXocortex as a tool in the settings of your voice assistant."
   }
 }

@@ -4,6 +4,7 @@ import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
 
+import { type ConnectedAppAccess } from '@exocortex/contracts';
 import { Alert, AlertDescription, Button, Card, CardContent } from '@exocortex/ui';
 
 import { apiRequest } from '@/lib/api/client';
@@ -15,6 +16,7 @@ interface OAuthClient {
   redirectUrls: string[];
   disabled: boolean;
   registeredAt: string;
+  access: ConnectedAppAccess;
 }
 
 interface ConsentResponse {
@@ -122,7 +124,9 @@ export function OAuthConsentForm() {
         {client !== null ? (
           <>
             <Alert>
-              <AlertDescription>{t('warning')}</AlertDescription>
+              <AlertDescription>
+                {t(client.access === 'memory' ? 'warningMemory' : 'warning')}
+              </AlertDescription>
             </Alert>
 
             {scopes.length > 0 ? (

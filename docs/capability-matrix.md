@@ -20,7 +20,7 @@ counts for nothing here, and the gate goes red until it is rendered or
 deleted. It used to count, which is how a project build history and two
 reorder routes shipped with no way to them in the browser.
 
-418 routes are reachable from at least one client; 225 from all three.
+419 routes are reachable from at least one client; 225 from all three.
 
 | Route | UI | AI | MCP | Tools |
 | --- | :-: | :-: | :-: | --- |
@@ -364,6 +364,7 @@ reorder routes shipped with no way to them in the browser.
 | `POST /api/me/calendars/:x/sync` | ✓ | ✓ | ✓ | `exo_calendar_account_sync` |
 | `POST /api/me/calendars/test` | ✓ | · | ✓ | `exo_calendar_account_test` |
 | `POST /api/me/channels/telegram/pairing-code` | · | · | ✓ | `exo_telegram_pairing_code` |
+| `POST /api/me/connections/memory-client` | ✓ | · | · | — |
 | `POST /api/me/data-exports` | ✓ | ✓ | ✓ | `exo_account_export_start` |
 | `POST /api/me/favorites/:x` | ✓ | ✓ | ✓ | `exo_favorite_add` |
 | `POST /api/me/favorites/:x/reorder` | ✓ | ✓ | ✓ | `exo_favorite_reorder` |
@@ -445,7 +446,7 @@ reorder routes shipped with no way to them in the browser.
 
 ## Routes the browser reaches and agents do not
 
-121 of them. Each is covered by a documented exemption; the reasons
+122 of them. Each is covered by a documented exemption; the reasons
 are in `scripts/check-mcp-catalog.mjs`, next to the route.
 
 - `DELETE /api/admin/ai-models/:x`
@@ -543,6 +544,7 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 - `POST /api/me/api-tokens`
 - `POST /api/me/calendars` (reachable from MCP)
 - `POST /api/me/calendars/test` (reachable from MCP)
+- `POST /api/me/connections/memory-client`
 - `POST /api/me/foreign-content/marks`
 - `POST /api/me/invitations/accept`
 - `POST /api/me/invitations/decline`

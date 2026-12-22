@@ -1782,6 +1782,15 @@
     },
     "where": "La page de consentement apparaît lors de la connexion."
   },
+  "home-assistant": {
+    "title": "Relier Home Assistant à la mémoire",
+    "summary": "L’assistant vocal de Home Assistant peut chercher dans eXocortex et retenir de nouvelles choses : « Qu’avions-nous noté sur le routeur ? » ou « Retiens que le filtre a été changé en mars. »",
+    "details": {
+      "p1": "Dans les réglages, sous « Connexions », tu crées des identifiants pour Home Assistant et tu les y saisis. eXocortex te demande ensuite une fois si tu autorises l’accès. Il faut Home Assistant 2026.12 ou une version plus récente.",
+      "p2": "La connexion a trois outils : chercher, lire une page et retenir quelque chose. Elle peut lire toutes les pages que tu peux lire. Elle n’enregistre du nouveau que dans la mémoire et ne modifie ni ne supprime d’autres pages. Tu peux la couper à tout moment sous « Applications connectées »."
+    },
+    "where": "Réglages, Connexions, section « Home Assistant »."
+  },
   "werkzeuge-nachschlagen": {
     "title": "Rechercher les outils manquants",
     "summary": "Via l’adresse allégée, ChatGPT ne voit que les outils du quotidien. Il trouve le reste grâce à une recherche par mots-clés et y accède par deux canaux : l’un en lecture seule, l’autre en écriture. Ce qui supprime, ne peut pas être annulé ou concerne les accès reste exclu.",

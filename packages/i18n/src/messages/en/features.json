@@ -1782,6 +1782,15 @@
     },
     "where": "The approval page appears upon connecting."
   },
+  "home-assistant": {
+    "title": "Connect Home Assistant to the memory",
+    "summary": "The voice assistant of Home Assistant can look things up in eXocortex and remember new ones: “What did we note about the router?” or “Remember that the filter was changed in March.”",
+    "details": {
+      "p1": "In the settings under “Connections” you create credentials for Home Assistant and enter them there. eXocortex then asks you once whether you allow access. Home Assistant 2026.12 or later is required.",
+      "p2": "The connection has three tools: search, read a page and remember something. It can read every page you can read. It stores new things only in the memory and does not change or delete other pages. You can disconnect it at any time under “Connected applications”."
+    },
+    "where": "Settings, Connections, section “Home Assistant”."
+  },
   "werkzeuge-nachschlagen": {
     "title": "Look up missing tools",
     "summary": "ChatGPT only sees everyday tools via the lean address. It finds the rest using a keyword search and calls them via two paths: one read-only, one for writing. Anything that deletes, cannot be undone, or concerns access remains excluded.",

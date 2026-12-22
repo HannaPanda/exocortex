@@ -1,7 +1,7 @@
 import { exportJWK, generateKeyPair, type JSONWebKeySet, type JWK, SignJWT } from 'jose';
 import { beforeAll, describe, expect, it } from 'vitest';
 
-import { authIssuer, mcpResourceIdentifier } from './auth';
+import { authIssuer, mcpMemoryResourceIdentifier, mcpResourceIdentifier } from './auth';
 import { readMcpAccessTokenClaims } from './mcp-oauth';
 
 /**
@@ -85,6 +85,18 @@ describe('readMcpAccessTokenClaims', () => {
     // resource on this host being replayed against /api/mcp.
     const elsewhere = await token({ audience: 'https://exocortex.test/api/something-else' });
     expect(await readMcpAccessTokenClaims(jwks, elsewhere, APP_URL)).toBe('invalid');
+  });
+
+  it('takes a memory token at the memory endpoint and nowhere else', async () => {
+    const memory = await token({ audience: mcpMemoryResourceIdentifier(APP_URL) });
+    expect(await readMcpAccessTokenClaims(jwks, memory, APP_URL)).toBe('invalid');
+    expect(await readMcpAccessTokenClaims(jwks, memory, APP_URL, 'memory')).toMatchObject({
+      subject: 'user-1',
+    });
+    // A token of the whole surface may do all a memory token may.
+    expect(await readMcpAccessTokenClaims(jwks, await token(), APP_URL, 'memory')).toMatchObject({
+      subject: 'user-1',
+    });
   });
 
   it('refuses a token from another issuer', async () => {

@@ -8,6 +8,7 @@
     "emptyDescription": "Zodra je een connector zoals ChatGPT verbindt, verschijnt deze hier en kan hier ook weer worden ontkoppeld.",
     "caption": "Lijst van verbonden toepassingen",
     "columnApp": "Toepassing",
+    "accessMemory": "Leest wat jij kunt lezen, schrijft alleen in het geheugen",
     "columnConnectedAt": "Verbonden sinds",
     "columnLastAuthorized": "Laatst aangemeld",
     "columnStatus": "Status",
@@ -16,6 +17,7 @@
     "statusDisabled": "Uitgeschakeld",
     "statusActive": "Actief",
     "statusIdle": "Inactief",
+    "statusWaiting": "Nog niet aangemeld",
     "disconnect": "Ontkoppelen",
     "disconnectTitle": "Verbinding verbreken?",
     "disconnectDescription": "‘{name}’ verliest direct de toegang. Lopende aanmeldingen eindigen en de toepassing kan zichzelf niet meer vernieuwen. Om opnieuw te verbinden, moet je deze in het eigen programma opnieuw toevoegen en opnieuw je toestemming geven.",
@@ -621,5 +623,23 @@
     "markLapsed": "Je markering geldt niet meer: de inhoud is sindsdien gewijzigd.",
     "markSafe": "Is veilig",
     "revoke": "Intrekken"
+  },
+  "homeAssistant": {
+    "title": "Home Assistant",
+    "intro": "Je spraakassistent kan dingen opzoeken in eXocortex en nieuwe onthouden. Je hebt Home Assistant 2026.12 of nieuwer nodig.",
+    "reach": "De verbinding mag alle pagina’s lezen die jij kunt lezen, ook als er inloggegevens op staan. Schrijven kan ze alleen in het geheugen.",
+    "redirectLabel": "Omleidingsadres",
+    "redirectHint": "Klopt bijna altijd. Wijzig het alleen als Home Assistant een ander adres noemt.",
+    "create": "Toegangsgegevens maken",
+    "creating": "Wordt gemaakt …",
+    "created": "Je ziet het clientgeheim alleen nu. Kopieer alle drie de gegevens voordat je de instellingen sluit.",
+    "urlLabel": "MCP-adres",
+    "idLabel": "Client-ID",
+    "secretLabel": "Clientgeheim",
+    "copyLabel": "{label} kopiëren",
+    "step1": "Open in Home Assistant „Instellingen”, „Apparaten & diensten” en voeg de integratie „Model Context Protocol” toe. Vul daar het MCP-adres in.",
+    "step2": "Vul client-ID en clientgeheim in wanneer Home Assistant erom vraagt.",
+    "step3": "Sta de toegang toe op de pagina van eXocortex die opent.",
+    "step4": "Kies eXocortex als hulpmiddel in de instellingen van je spraakassistent."
   }
 }

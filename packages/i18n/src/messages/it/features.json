@@ -1782,6 +1782,15 @@
     },
     "where": "La pagina di consenso compare durante la connessione."
   },
+  "home-assistant": {
+    "title": "Collegare Home Assistant alla memoria",
+    "summary": "L’assistente vocale di Home Assistant può cercare in eXocortex e ricordare cose nuove: «Che cosa avevamo annotato sul router?» oppure «Ricorda che il filtro è stato cambiato a marzo.»",
+    "details": {
+      "p1": "Nelle impostazioni, in «Connessioni», crei le credenziali per Home Assistant e le inserisci lì. Poi eXocortex ti chiede una volta se consenti l’accesso. Serve Home Assistant 2026.12 o successivo.",
+      "p2": "La connessione ha tre strumenti: cercare, leggere una pagina e ricordare qualcosa. Può leggere tutte le pagine che puoi leggere tu. Salva cose nuove solo nella memoria e non modifica né elimina altre pagine. Puoi scollegarla in ogni momento in «Applicazioni collegate»."
+    },
+    "where": "Impostazioni, Connessioni, sezione «Home Assistant»."
+  },
   "werkzeuge-nachschlagen": {
     "title": "Cercare gli strumenti mancanti",
     "summary": "Tramite l’indirizzo ridotto, ChatGPT vede solo gli strumenti quotidiani. Trova il resto con una ricerca per parole chiave e lo richiama attraverso due vie: una di sola lettura, una di scrittura. Tutto ciò che elimina, non può essere annullato o riguarda gli accessi resta escluso.",

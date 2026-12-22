@@ -1,16 +1,20 @@
-import { Controller, Delete, Get, Param } from '@nestjs/common';
-import { ApiOkResponse, ApiTags } from '@nestjs/swagger';
+import { Body, Controller, Delete, Get, Param, Post } from '@nestjs/common';
+import { ApiCreatedResponse, ApiOkResponse, ApiTags } from '@nestjs/swagger';
 
 import { type VerifiedSession } from '@exocortex/auth';
 import {
   type ConnectedAppListResponse,
   connectedAppListResponseSchema,
+  type CreateMemoryClientRequest,
+  createMemoryClientRequestSchema,
+  type CreateMemoryClientResponse,
+  createMemoryClientResponseSchema,
   type DisconnectAppResponse,
   disconnectAppResponseSchema,
 } from '@exocortex/contracts';
 
 import { CurrentSession } from '../auth/session.guard';
-import { openApiResponseSchema } from '../common/zod';
+import { openApiResponseSchema, zodPipe } from '../common/zod';
 
 import { ConnectionsService } from './connections.service';
 
@@ -28,6 +32,16 @@ export class ConnectionsController {
   @ApiOkResponse({ schema: openApiResponseSchema(connectedAppListResponseSchema) })
   async list(@CurrentSession() session: VerifiedSession): Promise<ConnectedAppListResponse> {
     return this.connections.list(session.userId);
+  }
+
+  /** Credentials for Home Assistant, which cannot register itself (issue #222). */
+  @Post('memory-client')
+  @ApiCreatedResponse({ schema: openApiResponseSchema(createMemoryClientResponseSchema) })
+  async createMemoryClient(
+    @CurrentSession() session: VerifiedSession,
+    @Body(zodPipe(createMemoryClientRequestSchema)) body: CreateMemoryClientRequest,
+  ): Promise<CreateMemoryClientResponse> {
+    return this.connections.createMemoryClient(session.userId, body.redirectUrl);
   }
 
   @Delete(':clientId')

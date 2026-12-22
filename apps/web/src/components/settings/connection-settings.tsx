@@ -8,6 +8,7 @@ import { ApiTokenPanel } from './api-token-panel';
 import { AppDevicesPanel } from './app-devices-panel';
 import { ConnectedAppsPanel } from './connected-apps-panel';
 import { ConnectionSetupPanel } from './connection-setup-panel';
+import { HomeAssistantPanel } from './home-assistant-panel';
 
 /**
  * Everything about letting a program into this account, in the order a person
@@ -32,6 +33,8 @@ export function ConnectionSettings() {
       <ApiTokenPanel onTokenCreated={setFreshSecret} />
       <Separator />
       <ConnectionSetupPanel freshSecret={freshSecret} onForgetSecret={() => setFreshSecret(null)} />
+      <Separator />
+      <HomeAssistantPanel />
     </div>
   );
 }

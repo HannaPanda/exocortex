@@ -55,6 +55,34 @@ export function mcpResourceIdentifier(appUrl: string): string {
 }
 
 /**
+ * The memory surface as a resource of its own (issue #222, ADR-147).
+ *
+ * Two things follow from the second name. A client that insists on finding the
+ * exact address it was given in the metadata (Home Assistant does) finds it;
+ * and a token bound to this resource opens the three memory tools and nothing
+ * else, because every other MCP endpoint asks for the resource above.
+ */
+export function mcpMemoryResourceIdentifier(appUrl: string): string {
+  return `${mcpResourceIdentifier(appUrl)}/memory`;
+}
+
+/**
+ * The RFC 9728 document of the memory resource. The plugin serves the one of
+ * its single `resource` and none for a second, so the API answers this one.
+ */
+export function mcpMemoryResourceMetadata(appUrl: string): {
+  resource: string;
+  authorization_servers: string[];
+  bearer_methods_supported: string[];
+} {
+  return {
+    resource: mcpMemoryResourceIdentifier(appUrl),
+    authorization_servers: [authIssuer(appUrl)],
+    bearer_methods_supported: ['header'],
+  };
+}
+
+/**
  * The two headers a mail's language may come from. A callback Better Auth
  * runs outside a request (a server-side call) has none, and German follows.
  */
@@ -144,7 +172,15 @@ function createMcpPlugin(appUrl: string) {
         name: 'eXocortex MCP',
         allowedScopes: [...MCP_SCOPES],
       },
+      {
+        identifier: mcpMemoryResourceIdentifier(appUrl),
+        name: 'eXocortex memory',
+        allowedScopes: [...MCP_SCOPES],
+      },
     ],
+    // A client that registers itself may ask for either: the plugin adds
+    // `resource` to this list, and the memory one unlocks strictly less.
+    clientRegistrationDefaultResources: [mcpMemoryResourceIdentifier(appUrl)],
     scopes: [...MCP_SCOPES],
     loginPage: OAUTH_LOGIN_PATH,
     consentPage: OAUTH_CONSENT_PATH,

@@ -1782,6 +1782,15 @@
     },
     "where": "De toestemmingspagina verschijnt bij het verbinden."
   },
+  "home-assistant": {
+    "title": "Home Assistant met het geheugen verbinden",
+    "summary": "De spraakassistent van Home Assistant kan dingen opzoeken in eXocortex en nieuwe onthouden: „Wat hadden we over de router genoteerd?” of „Onthoud dat het filter in maart is vervangen.”",
+    "details": {
+      "p1": "In de instellingen onder „Verbindingen” maak je toegangsgegevens voor Home Assistant en vul je die daar in. Daarna vraagt eXocortex je één keer of je de toegang toestaat. Home Assistant 2026.12 of nieuwer is nodig.",
+      "p2": "De verbinding heeft drie hulpmiddelen: zoeken, een pagina lezen en iets onthouden. Ze kan alle pagina’s lezen die jij kunt lezen. Nieuwe dingen bewaart ze alleen in het geheugen, andere pagina’s wijzigt of verwijdert ze niet. Je kunt haar altijd verbreken onder „Verbonden toepassingen”."
+    },
+    "where": "Instellingen, Verbindingen, onderdeel „Home Assistant”."
+  },
   "werkzeuge-nachschlagen": {
     "title": "Ontbrekende gereedschappen opzoeken",
     "summary": "ChatGPT ziet via het beknopte adres alleen de alledaagse gereedschappen. De rest vindt het met een zoekopdracht op trefwoord en roept het op via twee routes: één alleen voor lezen, één voor schrijven. Wat verwijdert, niet ongedaan kan worden gemaakt of over toegangsrechten gaat, blijft daarbij buiten beschouwing.",

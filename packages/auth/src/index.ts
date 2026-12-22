@@ -16,6 +16,7 @@ export * from './invitation-token';
 export * from './mcp-oauth';
 export * from './oauth-client-registration';
 export * from './policies';
+export * from './provisioned-oauth-client';
 export * from './run-guidance';
 export * from './service-token';
 export * from './share-token';

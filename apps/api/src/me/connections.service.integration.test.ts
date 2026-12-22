@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-import { loadDotEnv } from '@exocortex/config';
+import { type ApiEnv, loadDotEnv } from '@exocortex/config';
 import { createPrismaClient, type PrismaClient } from '@exocortex/database';
 
 import { ConnectionsService } from './connections.service';
@@ -76,7 +76,7 @@ async function grant(
 
 beforeAll(async () => {
   prisma = createPrismaClient({ databaseUrl: process.env.DATABASE_URL });
-  service = new ConnectionsService(prisma);
+  service = new ConnectionsService(prisma, { APP_URL: 'http://localhost:3210' } as ApiEnv);
 
   suffix = Date.now().toString(36);
   const [user, other] = await Promise.all([

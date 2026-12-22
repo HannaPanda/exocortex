@@ -1782,6 +1782,15 @@
     },
     "where": "Die Zustimmungsseite erscheint beim Verbinden."
   },
+  "home-assistant": {
+    "title": "Home Assistant mit dem Gedächtnis verbinden",
+    "summary": "Der Sprachassistent von Home Assistant kann in eXocortex nachschlagen und sich Neues merken: „Was hatten wir zum Router festgehalten?“ oder „Merk dir, dass der Filter im März gewechselt wurde.“",
+    "details": {
+      "p1": "In den Einstellungen unter „Verbindungen“ erstellst du Zugangsdaten für Home Assistant und trägst sie dort ein. Danach fragt eXocortex dich einmal, ob du den Zugriff erlaubst. Nötig ist Home Assistant ab Version 2026.12.",
+      "p2": "Die Verbindung kennt drei Werkzeuge: suchen, eine Seite lesen und etwas merken. Lesen kann sie alle Seiten, die du lesen kannst. Neues legt sie nur im Gedächtnis ab, andere Seiten ändert oder löscht sie nicht. Trennen kannst du sie jederzeit unter „Verbundene Anwendungen“."
+    },
+    "where": "Einstellungen, Verbindungen, Abschnitt „Home Assistant“."
+  },
   "werkzeuge-nachschlagen": {
     "title": "Fehlende Werkzeuge nachschlagen",
     "summary": "ChatGPT sieht über die schmale Adresse nur die alltäglichen Werkzeuge. Den Rest findet es mit einer Stichwortsuche und ruft ihn über zwei Wege auf: einen nur zum Lesen, einen zum Schreiben. Was löscht, sich nicht zurücknehmen lässt oder Zugänge betrifft, bleibt dabei außen vor.",

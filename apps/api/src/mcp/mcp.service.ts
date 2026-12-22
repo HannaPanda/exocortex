@@ -3,13 +3,16 @@ import { Inject, Injectable } from '@nestjs/common';
 import {
   API_TOKEN_PREFIX,
   hashApiToken,
+  isMemoryOnlyClient,
   issueServiceToken,
+  type McpEndpoint,
   readBearerToken,
   tokenHasScope,
   type VerifiedSession,
   verifyMcpAccessToken,
 } from '@exocortex/auth';
 import { type ApiEnv } from '@exocortex/config';
+import { type ConnectedAppAccess } from '@exocortex/contracts';
 import { type PrismaClient } from '@exocortex/database';
 import { type Logger } from '@exocortex/logger';
 import {
@@ -105,7 +108,10 @@ export class McpService {
    * page a signed-in person happens to open. A bearer token has to be handed
    * over on purpose.
    */
-  async authenticate(headers: Record<string, string | string[] | undefined>): Promise<McpCaller> {
+  async authenticate(
+    headers: Record<string, string | string[] | undefined>,
+    endpoint: McpEndpoint = 'mcp',
+  ): Promise<McpCaller> {
     const bearer = readBearerToken(headers);
     if (bearer === null) {
       throw AppError.unauthenticated('MCP requires a bearer token');
@@ -114,7 +120,7 @@ export class McpService {
     if (bearer.startsWith(API_TOKEN_PREFIX)) {
       return this.authenticateApiToken(bearer);
     }
-    return this.authenticateOAuthToken(bearer);
+    return this.authenticateOAuthToken(bearer, endpoint);
   }
 
   private async authenticateApiToken(token: string): Promise<McpCaller> {
@@ -172,11 +178,12 @@ export class McpService {
     };
   }
 
-  private async authenticateOAuthToken(token: string): Promise<McpCaller> {
+  private async authenticateOAuthToken(token: string, endpoint: McpEndpoint): Promise<McpCaller> {
     const result = await verifyMcpAccessToken({
       prisma: this.prisma,
       accessToken: token,
       appUrl: this.env.APP_URL,
+      endpoint,
     });
     if (!result.valid) {
       if (result.reason === 'expired') {
@@ -307,10 +314,18 @@ export class McpService {
     redirectUrls: string[];
     disabled: boolean;
     registeredAt: string;
+    access: ConnectedAppAccess;
   }> {
     const client = await this.prisma.oauthClient.findUnique({
       where: { clientId },
-      select: { clientId: true, name: true, redirectUris: true, disabled: true, createdAt: true },
+      select: {
+        clientId: true,
+        name: true,
+        redirectUris: true,
+        disabled: true,
+        createdAt: true,
+        resources: { select: { resourceId: true } },
+      },
     });
     if (client === null) {
       throw AppError.notFound('The OAuth client');
@@ -323,6 +338,9 @@ export class McpService {
       redirectUrls: client.redirectUris,
       disabled: client.disabled ?? false,
       registeredAt: (client.createdAt ?? new Date()).toISOString(),
+      // Decides which sentence the consent page says: this one is not a claim
+      // of the client but what the server will issue tokens for.
+      access: isMemoryOnlyClient(client.resources, this.env.APP_URL) ? 'memory' : 'full',
     };
   }
 }

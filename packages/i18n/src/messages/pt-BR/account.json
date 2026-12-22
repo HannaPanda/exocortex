@@ -8,6 +8,7 @@
     "emptyDescription": "Assim que você conectar um conector como o ChatGPT, ele aparecerá aqui e também poderá ser desconectado por aqui.",
     "caption": "Lista de aplicativos conectados",
     "columnApp": "Aplicativo",
+    "accessMemory": "Lê o que você pode ler, só escreve na memória",
     "columnConnectedAt": "Conectado desde",
     "columnLastAuthorized": "Último login",
     "columnStatus": "Status",
@@ -16,6 +17,7 @@
     "statusDisabled": "Desativado",
     "statusActive": "Ativo",
     "statusIdle": "Inativo",
+    "statusWaiting": "Ainda não conectado",
     "disconnect": "Desconectar",
     "disconnectTitle": "Desconectar?",
     "disconnectDescription": "“{name}” perderá o acesso imediatamente. Sessões ativas serão encerradas e o aplicativo não poderá mais se renovar sozinho. Para reconectá-lo, você precisará adicioná-lo de novo no próprio programa e conceder seu consentimento mais uma vez.",
@@ -621,5 +623,23 @@
     "markLapsed": "Sua marcação não é mais válida: o conteúdo mudou desde então.",
     "markSafe": "É seguro",
     "revoke": "Revogar"
+  },
+  "homeAssistant": {
+    "title": "Home Assistant",
+    "intro": "Seu assistente de voz pode pesquisar no eXocortex e guardar coisas novas. Você precisa do Home Assistant 2026.12 ou mais recente.",
+    "reach": "A conexão pode ler todas as páginas que você pode ler, mesmo que contenham credenciais. Ela só pode escrever na memória.",
+    "redirectLabel": "Endereço de redirecionamento",
+    "redirectHint": "Quase sempre está certo. Mude só se o Home Assistant indicar outro endereço.",
+    "create": "Criar credenciais",
+    "creating": "Criando …",
+    "created": "O segredo do cliente só aparece agora. Copie os três dados antes de fechar as configurações.",
+    "urlLabel": "Endereço MCP",
+    "idLabel": "ID do cliente",
+    "secretLabel": "Segredo do cliente",
+    "copyLabel": "Copiar: {label}",
+    "step1": "No Home Assistant, abra “Configurações”, “Dispositivos e serviços” e adicione a integração “Model Context Protocol”. Informe ali o endereço MCP.",
+    "step2": "Informe o ID do cliente e o segredo do cliente quando o Home Assistant pedir.",
+    "step3": "Permita o acesso na página do eXocortex que se abre.",
+    "step4": "Selecione o eXocortex como ferramenta nas configurações do seu assistente de voz."
   }
 }

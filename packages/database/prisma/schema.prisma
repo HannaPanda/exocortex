@@ -459,9 +459,8 @@ model OauthClient {
 }
 
 /// A protected resource tokens can be issued for (RFC 8707). This deployment
-/// has exactly one, `<APP_URL>/api/mcp`, seeded by the plugin from its
-/// `resource` option; the row exists so per-resource policy has somewhere to
-/// live, not because there is a second one to tell apart.
+/// has two, `<APP_URL>/api/mcp` and `<APP_URL>/api/mcp/memory` (ADR-147),
+/// seeded by the plugin from its `resources` option when the API starts.
 model OauthResource {
   id                            String    @id @default(cuid(2))
   identifier                    String    @unique
@@ -484,10 +483,10 @@ model OauthResource {
   @@map("oauth_resource")
 }
 
-/// Which client may ask for which resource. Only authoritative when the plugin
-/// runs with `enforcePerClientResources`, which it does not here; the rows are
-/// still written, because registration links every new client to the one
-/// resource this server has.
+/// Which client may ask for which resource. Authoritative: the plugin refuses a
+/// token for a resource the client is not linked to (`enforcePerClientResources`
+/// defaults to true). A client that registers itself is linked to both; one a
+/// person makes credentials for is linked to the memory alone (ADR-147).
 model OauthClientResource {
   id         String        @id @default(cuid(2))
   clientId   String

@@ -8,6 +8,7 @@
     "emptyDescription": "Non appena colleghi un connettore come ChatGPT, comparirà qui e da qui potrà anche essere disconnesso.",
     "caption": "Elenco delle applicazioni collegate",
     "columnApp": "Applicazione",
+    "accessMemory": "Legge ciò che puoi leggere tu, scrive solo nella memoria",
     "columnConnectedAt": "Collegata dal",
     "columnLastAuthorized": "Ultimo accesso",
     "columnStatus": "Stato",
@@ -16,6 +17,7 @@
     "statusDisabled": "Disattivata",
     "statusActive": "Attiva",
     "statusIdle": "Inattiva",
+    "statusWaiting": "Accesso non ancora effettuato",
     "disconnect": "Disconnetti",
     "disconnectTitle": "Disconnettere la connessione?",
     "disconnectDescription": "“{name}” perderà immediatamente l’accesso. Le sessioni esistenti termineranno e l’applicazione non potrà più rinnovarsi da sola. Per ricollegarla, dovrai aggiungerla nuovamente dal programma stesso e autorizzarla di nuovo.",
@@ -621,5 +623,23 @@
     "markLapsed": "Il tuo contrassegno non è più valido: il contenuto è cambiato da allora.",
     "markSafe": "È sicuro",
     "revoke": "Revoca"
+  },
+  "homeAssistant": {
+    "title": "Home Assistant",
+    "intro": "Il tuo assistente vocale può cercare in eXocortex e ricordare cose nuove. Ti serve Home Assistant 2026.12 o successivo.",
+    "reach": "La connessione può leggere tutte le pagine che puoi leggere tu, anche se contengono credenziali. Può scrivere solo nella memoria.",
+    "redirectLabel": "Indirizzo di reindirizzamento",
+    "redirectHint": "Quasi sempre corretto. Cambialo solo se Home Assistant indica un altro indirizzo.",
+    "create": "Crea credenziali",
+    "creating": "Creazione …",
+    "created": "Vedi il segreto client solo ora. Copia tutti e tre i valori prima di chiudere le impostazioni.",
+    "urlLabel": "Indirizzo MCP",
+    "idLabel": "ID client",
+    "secretLabel": "Segreto client",
+    "copyLabel": "Copia: {label}",
+    "step1": "In Home Assistant apri «Impostazioni», «Dispositivi e servizi» e aggiungi l’integrazione «Model Context Protocol». Inserisci lì l’indirizzo MCP.",
+    "step2": "Inserisci ID client e segreto client quando Home Assistant li chiede.",
+    "step3": "Consenti l’accesso nella pagina di eXocortex che si apre.",
+    "step4": "Seleziona eXocortex come strumento nelle impostazioni del tuo assistente vocale."
   }
 }

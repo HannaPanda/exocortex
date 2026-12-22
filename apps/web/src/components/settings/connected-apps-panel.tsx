@@ -113,6 +113,11 @@ export function ConnectedAppsPanel() {
                     {host !== null ? (
                       <span className="block text-xs text-muted-foreground">{host}</span>
                     ) : null}
+                    {app.access === 'memory' ? (
+                      <span className="block text-xs text-muted-foreground">
+                        {t('accessMemory')}
+                      </span>
+                    ) : null}
                   </TableCell>
                   <TableCell label={t('columnConnectedAt')}>
                     {format.dateTime(new Date(app.connectedAt), DATE_TIME)}
@@ -131,7 +136,9 @@ export function ConnectedAppsPanel() {
                       // an access token is a signed JWT nobody keeps a copy of.
                       <Badge variant="default">{t('statusActive')}</Badge>
                     ) : (
-                      <Badge variant="muted">{t('statusIdle')}</Badge>
+                      <Badge variant="muted">
+                        {app.lastAuthorizedAt === null ? t('statusWaiting') : t('statusIdle')}
+                      </Badge>
                     )}
                   </TableCell>
                   <TableCell cell="actions" className="text-right">

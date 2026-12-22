@@ -1448,7 +1448,8 @@ look for them:
   `/api/auth/.well-known/oauth-authorization-server`, which is a real route
 
 The protected-resource document names `https://exocortex.app/api/mcp` as the
-resource, and every access token is audience-bound to it (RFC 8707). A token
+resource, and every access token is audience-bound to it (RFC 8707) or to the
+memory endpoint, which is a resource of its own (see below). A token
 minted here is therefore useless anywhere else, and a token minted elsewhere is
 useless here.
 
@@ -1475,6 +1476,37 @@ authorization through, so the API adds `prompt=consent` to every authorization
 request before the plugin sees it — in the query string and in the form body
 alike (`forceConsentPrompt` in `apps/api/src/auth/auth.service.ts`). If a
 consent screen ever appears that you did not set off, the answer is "Ablehnen".
+
+### Connecting Home Assistant
+
+Home Assistant reaches the memory endpoint from its integration "Model Context
+Protocol" (issue #222, ADR-147). It needs version 2026.12 or later: earlier ones
+send no PKCE, which this server requires.
+
+1. In eXocortex, open Einstellungen, Verbindungen, "Home Assistant" and create
+   the credentials. The secret is shown once. Change the redirect address only
+   if Home Assistant names another than `https://my.home-assistant.io/redirect/oauth`.
+2. In Home Assistant, open Settings, Devices & services, add the integration
+   "Model Context Protocol" and enter `https://exocortex.app/api/mcp/memory`.
+3. Enter the client id and the secret when it asks, and allow the access on
+   `/verbinden`.
+4. In the settings of the conversation agent, select eXocortex as a tool.
+
+The connection has `recall`, `remember` and `fetch`. It reads every page the
+person can read, in every workspace, and writes only to the memory. Its token is
+refused by every other endpoint, and the credentials work only for the account
+that made them. The connection is listed and ended under "Verbundene
+Anwendungen".
+
+What the agent does with it is decided by its instructions. An example:
+
+```text
+Du hast ein Gedächtnis. Rufe recall auf, bevor du eine Frage zu früheren
+Absprachen, Geräten oder Einrichtungen beantwortest. Rufe remember auf, wenn ich
+sage, dass du dir etwas merken sollst, oder wenn ich etwas nenne, das auch in
+Monaten noch stimmt. Schreibe einen kurzen Satz, nie das ganze Gespräch. Lies
+keine Passwörter oder Schlüssel vor.
+```
 
 ### Compiling context
 

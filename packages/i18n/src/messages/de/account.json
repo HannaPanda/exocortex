@@ -8,6 +8,7 @@
     "emptyDescription": "Sobald du einen Connector wie ChatGPT verbindest, steht er hier und kann hier auch wieder getrennt werden.",
     "caption": "Liste der verbundenen Anwendungen",
     "columnApp": "Anwendung",
+    "accessMemory": "Liest wie du, schreibt nur ins Gedächtnis",
     "columnConnectedAt": "Verbunden seit",
     "columnLastAuthorized": "Zuletzt angemeldet",
     "columnStatus": "Status",
@@ -16,6 +17,7 @@
     "statusDisabled": "Abgeschaltet",
     "statusActive": "Aktiv",
     "statusIdle": "Ruht",
+    "statusWaiting": "Noch nicht angemeldet",
     "disconnect": "Trennen",
     "disconnectTitle": "Verbindung trennen?",
     "disconnectDescription": "„{name}“ verliert sofort den Zugriff. Bestehende Anmeldungen enden, und die Anwendung kann sich nicht mehr selbst erneuern. Um sie wieder zu verbinden, musst du sie in ihrem eigenen Programm erneut hinzufügen und deine Zustimmung erneut geben.",
@@ -621,5 +623,23 @@
     "markLapsed": "Deine Markierung gilt nicht mehr: Der Inhalt hat sich seitdem geändert.",
     "markSafe": "Ist sicher",
     "revoke": "Zurücknehmen"
+  },
+  "homeAssistant": {
+    "title": "Home Assistant",
+    "intro": "Dein Sprachassistent kann in eXocortex nachschlagen und sich Neues merken. Du brauchst Home Assistant ab Version 2026.12.",
+    "reach": "Lesen darf die Verbindung alle Seiten, die du selbst lesen kannst, auch wenn dort Zugangsdaten stehen. Schreiben kann sie nur ins Gedächtnis.",
+    "redirectLabel": "Rücksprungadresse",
+    "redirectHint": "Passt fast immer. Ändere sie nur, wenn Home Assistant eine andere Adresse nennt.",
+    "create": "Zugangsdaten erstellen",
+    "creating": "Wird erstellt …",
+    "created": "Das Client-Secret siehst du nur jetzt. Kopier alle drei Angaben, bevor du die Einstellungen schließt.",
+    "urlLabel": "MCP-Adresse",
+    "idLabel": "Client-ID",
+    "secretLabel": "Client-Secret",
+    "copyLabel": "{label} kopieren",
+    "step1": "Öffne in Home Assistant „Einstellungen“, „Geräte & Dienste“ und füge die Integration „Model Context Protocol“ hinzu. Trag dort die MCP-Adresse ein.",
+    "step2": "Trag Client-ID und Client-Secret ein, wenn Home Assistant danach fragt.",
+    "step3": "Erlaube den Zugriff auf der Seite von eXocortex, die sich öffnet.",
+    "step4": "Wähl eXocortex in den Einstellungen deines Sprachassistenten als Werkzeug aus."
   }
 }

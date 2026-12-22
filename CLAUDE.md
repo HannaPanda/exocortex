@@ -1712,6 +1712,13 @@ describes each of them.
   model and never read; changing over is exchanging the two settings. No write
   deletes another model's rows: a retired index goes by hand
   (`/api/admin/embedding-indexes`), the active and the second one never.
+- ADR-147: the memory endpoint is a protected resource of its own. A token for
+  `/api/mcp/memory` opens nothing else, while that endpoint also takes a token
+  of the whole surface. Home Assistant cannot register itself, so a person makes
+  client id and secret (`POST /api/me/connections/memory-client`, secret shown
+  once); that client is linked to the memory resource only and serves only the
+  account that made it. PKCE has no exception. It reads what the person reads,
+  and the consent page says so.
   Full list: `docs/adr/`.
 
 ## How to extend the system

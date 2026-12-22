@@ -43,6 +43,13 @@ export const PLATFORM_FEATURES: readonly RegisteredFeature[] = [
     ui: {},
   }),
   defineFeature({
+    id: 'home-assistant',
+    area: 'agenten',
+    since: '2026-12-22',
+    references: ['#222', 'ADR-147'],
+    ui: { path: '/arbeitsbereich?einstellungen=connections' },
+  }),
+  defineFeature({
     id: 'deep-research-connector',
     area: 'agenten',
     since: '2026-08-11',

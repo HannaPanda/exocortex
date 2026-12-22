@@ -32,6 +32,8 @@ import {
   type CreateAiModelRequest,
   type CreateApiTokenRequest,
   type CreateApiTokenResponse,
+  type CreateMemoryClientRequest,
+  type CreateMemoryClientResponse,
   type DisconnectAppResponse,
   type OpsNoticeListResponse,
   type SettingsResponse,
@@ -412,6 +414,19 @@ export function useConnectedApps(): UseQueryResult<ConnectedApp[]> {
       const response = await apiRequest<ConnectedAppListResponse>('/api/me/connections');
       return response.applications;
     },
+  });
+}
+
+/** Credentials for a program that cannot register itself; the secret comes once. */
+export function useCreateMemoryClient() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (body: CreateMemoryClientRequest) =>
+      apiRequest<CreateMemoryClientResponse>('/api/me/connections/memory-client', {
+        method: 'POST',
+        body,
+      }),
+    onSuccess: () => void client.invalidateQueries({ queryKey: adminQueryKeys.connections }),
   });
 }
 

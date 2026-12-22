@@ -480,6 +480,13 @@ export type CreateApiTokenResponse = z.infer<typeof createApiTokenResponseSchema
  * person can recognise the connector they set up, or fail to recognise one they
  * did not.
  */
+/**
+ * What a connected client can reach: every MCP tool as the person, or the
+ * three tools of the memory (ADR-147).
+ */
+export const connectedAppAccessSchema = z.enum(['full', 'memory']);
+export type ConnectedAppAccess = z.infer<typeof connectedAppAccessSchema>;
+
 export const connectedAppSchema = z.object({
   clientId: z.string(),
   name: z.string(),
@@ -503,6 +510,7 @@ export const connectedAppSchema = z.object({
    */
   activeGrantCount: z.number().int().nonnegative(),
   disabled: z.boolean(),
+  access: connectedAppAccessSchema,
 });
 export type ConnectedApp = z.infer<typeof connectedAppSchema>;
 
@@ -510,6 +518,32 @@ export const connectedAppListResponseSchema = z.object({
   applications: z.array(connectedAppSchema),
 });
 export type ConnectedAppListResponse = z.infer<typeof connectedAppListResponseSchema>;
+
+/** Where Home Assistant takes the answer, unless its own address is entered. */
+export const HOME_ASSISTANT_REDIRECT_URL = 'https://my.home-assistant.io/redirect/oauth';
+
+/** The credentials Home Assistant asks for before it can connect (issue #222). */
+export const createMemoryClientRequestSchema = z.object({
+  redirectUrl: z
+    .url({ protocol: /^https$/ })
+    .max(2048)
+    // The authorization server refuses both in an address it sends a code to.
+    .refine((value) => {
+      const url = new URL(value);
+      return url.username === '' && url.password === '' && !value.includes('#');
+    }, 'The address must carry neither credentials nor a fragment')
+    .default(HOME_ASSISTANT_REDIRECT_URL),
+});
+export type CreateMemoryClientRequest = z.infer<typeof createMemoryClientRequestSchema>;
+
+export const createMemoryClientResponseSchema = z.object({
+  /** The MCP address the credentials are for. */
+  url: z.string(),
+  clientId: z.string(),
+  /** Returned once, never again. */
+  clientSecret: z.string(),
+});
+export type CreateMemoryClientResponse = z.infer<typeof createMemoryClientResponseSchema>;
 
 export const disconnectAppResponseSchema = z.object({
   disconnected: z.literal(true),

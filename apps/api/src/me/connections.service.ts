@@ -1,13 +1,21 @@
 import { Inject, Injectable } from '@nestjs/common';
 
 import {
+  isMemoryOnlyClient,
+  mcpMemoryResourceIdentifier,
+  provisionMemoryClient,
+} from '@exocortex/auth';
+import { type ApiEnv } from '@exocortex/config';
+import {
   type ConnectedApp,
   type ConnectedAppListResponse,
+  type CreateMemoryClientResponse,
   type DisconnectAppResponse,
 } from '@exocortex/contracts';
 import { type PrismaClient } from '@exocortex/database';
 
 import { AppError } from '../common/app-error';
+import { API_ENV } from '../common/logger.provider';
 import { PRISMA } from '../platform/platform-tokens';
 
 interface ClientRow {
@@ -16,7 +24,11 @@ interface ClientRow {
   redirectUris: string[];
   disabled: boolean | null;
   createdAt: Date | null;
+  resources: { resourceId: string }[];
 }
+
+/** The name a provisioned client carries on the consent page and in the list. */
+const HOME_ASSISTANT_CLIENT_NAME = 'Home Assistant';
 
 interface GrantRow {
   clientId: string;
@@ -45,7 +57,33 @@ interface GrantRow {
  */
 @Injectable()
 export class ConnectionsService {
-  constructor(@Inject(PRISMA) private readonly prisma: PrismaClient) {}
+  constructor(
+    @Inject(PRISMA) private readonly prisma: PrismaClient,
+    @Inject(API_ENV) private readonly env: ApiEnv,
+  ) {}
+
+  /**
+   * Client id and secret for a program that cannot register itself (issue
+   * #222, ADR-147). They open nothing alone: the person still has to say yes
+   * on `/verbinden`, and the client is linked to the memory resource only.
+   */
+  async createMemoryClient(
+    userId: string,
+    redirectUrl: string,
+  ): Promise<CreateMemoryClientResponse> {
+    const client = provisionMemoryClient({
+      userId,
+      name: HOME_ASSISTANT_CLIENT_NAME,
+      redirectUrl,
+      appUrl: this.env.APP_URL,
+    });
+    await this.prisma.oauthClient.create({ data: client.data });
+    return {
+      url: mcpMemoryResourceIdentifier(this.env.APP_URL),
+      clientId: client.clientId,
+      clientSecret: client.clientSecret,
+    };
+  }
 
   async list(userId: string): Promise<ConnectedAppListResponse> {
     const clientSelect = {
@@ -54,9 +92,10 @@ export class ConnectionsService {
       redirectUris: true,
       disabled: true,
       createdAt: true,
+      resources: { select: { resourceId: true } },
     } as const;
 
-    const [consents, grants] = await Promise.all([
+    const [consents, grants, owned] = await Promise.all([
       this.prisma.oauthConsent.findMany({
         where: { userId },
         select: { clientId: true, createdAt: true, client: { select: clientSelect } },
@@ -71,6 +110,10 @@ export class ConnectionsService {
           revoked: true,
           client: { select: clientSelect },
         },
+      }),
+      this.prisma.oauthClient.findMany({
+        where: { userId, OR: [{ disabled: false }, { disabled: null }] },
+        select: clientSelect,
       }),
     ]);
 
@@ -98,6 +141,14 @@ export class ConnectionsService {
       grantsByClient.set(grant.clientId, list);
     }
 
+    // Credentials made here but not used yet: the person has to see them, or
+    // nobody could take them back.
+    for (const client of owned) {
+      if (clients.has(client.clientId)) continue;
+      if (!isMemoryOnlyClient(client.resources, this.env.APP_URL)) continue;
+      remember(client, client.createdAt ?? new Date());
+    }
+
     const now = new Date();
     const result: ConnectedApp[] = [...clients.values()].map((client) => {
       const clientGrants = grantsByClient.get(client.clientId) ?? [];
@@ -117,6 +168,7 @@ export class ConnectionsService {
           (grant) => grant.revoked === null && grant.expiresAt > now,
         ).length,
         disabled: client.disabled ?? false,
+        access: isMemoryOnlyClient(client.resources, this.env.APP_URL) ? 'memory' : 'full',
       };
     });
 
@@ -142,13 +194,16 @@ export class ConnectionsService {
    *    When someone else is still using the same registration, the row stays
    *    on: revoking one person's access must not break another's.
    *
+   * A client whose credentials a person made here is theirs: only they switch
+   * it off, and they do so whoever else signed in with it.
+   *
    * Idempotent, like token revocation: disconnecting an already-disconnected
    * client succeeds instead of erroring, so a double click is harmless.
    */
   async disconnect(userId: string, clientId: string): Promise<DisconnectAppResponse> {
     const client = await this.prisma.oauthClient.findUnique({
       where: { clientId },
-      select: { clientId: true },
+      select: { clientId: true, userId: true, resources: { select: { resourceId: true } } },
     });
     if (client === null) throw AppError.notFound('The connected application');
 
@@ -163,7 +218,11 @@ export class ConnectionsService {
 
     const otherConsents = await this.prisma.oauthConsent.count({ where: { clientId } });
     const otherGrants = await this.prisma.oauthRefreshToken.count({ where: { clientId } });
-    const clientDisabled = otherConsents === 0 && otherGrants === 0;
+    const provisioned =
+      client.userId !== null && isMemoryOnlyClient(client.resources, this.env.APP_URL);
+    const clientDisabled = provisioned
+      ? client.userId === userId
+      : otherConsents === 0 && otherGrants === 0;
     if (clientDisabled) {
       await this.prisma.oauthClient.update({ where: { clientId }, data: { disabled: true } });
     }

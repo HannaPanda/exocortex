@@ -1782,6 +1782,15 @@
     },
     "where": "Strona zgody pojawia się podczas łączenia."
   },
+  "home-assistant": {
+    "title": "Połączenie Home Assistant z pamięcią",
+    "summary": "Asystent głosowy Home Assistant może szukać w eXocortex i zapamiętywać nowe rzeczy: „Co zanotowaliśmy o routerze?” albo „Zapamiętaj, że filtr wymieniono w marcu.”",
+    "details": {
+      "p1": "W ustawieniach w sekcji „Połączenia” tworzysz dane dostępowe dla Home Assistant i wpisujesz je tam. Potem eXocortex pyta raz, czy zezwalasz na dostęp. Wymagany jest Home Assistant 2026.12 lub nowszy.",
+      "p2": "Połączenie ma trzy narzędzia: szukanie, czytanie strony i zapamiętywanie. Może czytać wszystkie strony, które możesz czytać. Nowe rzeczy zapisuje tylko w pamięci, innych stron nie zmienia ani nie usuwa. Możesz je w każdej chwili odłączyć w sekcji „Połączone aplikacje”."
+    },
+    "where": "Ustawienia, Połączenia, sekcja „Home Assistant”."
+  },
   "werkzeuge-nachschlagen": {
     "title": "Wyszukiwanie brakujących narzędzi",
     "summary": "ChatGPT widzi pod ograniczonym adresem tylko narzędzia codziennego użytku. Resztę znajduje za pomocą wyszukiwania słów kluczowych i wywołuje na dwa sposoby: jeden tylko do odczytu, drugi do zapisu. Wszystko, co usuwa, czego nie da się cofnąć lub co dotyczy uprawnień dostępu, pozostaje wykluczone.",
