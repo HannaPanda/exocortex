@@ -192,6 +192,13 @@ export class DeletedFilesService {
       });
       if (covered.count === 0) return false;
       await tx.attachment.update({ where: { id: attachmentId }, data: { isCover: true } });
+      // Whoever has the page open sees its cover come back.
+      await this.outbox.writeEvent(tx, {
+        workspaceId: attachment.workspaceId,
+        type: 'document.updated',
+        payload: { documentId },
+        correlationId: input.correlationId,
+      });
       return true;
     });
 

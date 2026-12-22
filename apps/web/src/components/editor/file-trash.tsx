@@ -1,11 +1,12 @@
 'use client';
 
-import { useQueryClient } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { type Node as PmNode } from '@tiptap/pm/model';
 import { type Editor } from '@tiptap/react';
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
 
+import { type AttachmentTextInfoResponse } from '@exocortex/contracts';
 import {
   Alert,
   AlertDescription,
@@ -80,6 +81,20 @@ export function useFileTrashDialog(
     setFile(next);
   }, []);
 
+  // A block the slash menu made holds only an address, and shows the name it
+  // asked the server for; the question has to name the same file.
+  const { data: storedName } = useQuery({
+    queryKey: ['attachment-name', file?.attachmentId],
+    enabled: file !== null && file.name === '',
+    queryFn: async () => {
+      const info = await apiRequest<AttachmentTextInfoResponse>(
+        `/api/attachments/${file?.attachmentId ?? ''}/text/info`,
+      );
+      return info.filename;
+    },
+  });
+  const name = file?.name ? file.name : (storedName ?? t('unnamed'));
+
   const trash = async (): Promise<void> => {
     if (file === null) return;
     setPending(true);
@@ -108,9 +123,7 @@ export function useFileTrashDialog(
       <DialogContent data-testid="file-trash">
         <DialogHeader>
           <DialogTitle>{t('title')}</DialogTitle>
-          <DialogDescription>
-            {t('description', { name: file?.name ? file.name : t('unnamed') })}
-          </DialogDescription>
+          <DialogDescription>{t('description', { name })}</DialogDescription>
         </DialogHeader>
         {error === null ? null : (
           <Alert variant="destructive">

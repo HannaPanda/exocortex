@@ -571,12 +571,30 @@ describe('using a template', () => {
     const rows = await prisma.attachment.findMany({ where: { id: { in: [...copies.values()] } } });
     expect(rows.every((row) => row.documentId === made.document.id)).toBe(true);
     expect(rows.every((row) => storage.objects.has(row.storageKey))).toBe(true);
+    // Only the cover goes once the page takes another; the rest are its files.
+    expect(rows.filter((row) => row.isCover).map((row) => row.id)).toEqual([copies.get(cover.id)]);
     expect(rows.find((row) => row.id === copies.get(linked.id))?.extractedText).toBe(
       'Vertragstext',
     );
     // The template itself is untouched.
     expect(await filesNamedBy(templateId)).toEqual([picture.id, linked.id]);
     expect(made.warnings).toEqual([]);
+  });
+
+  it('leaves a copy whose page was never made to the sweep of unused files (issue #414)', async () => {
+    const { picture } = await templateWithFiles('Abgebrochen');
+    const plan = await pageFiles.plan({
+      attachmentIds: [picture.id],
+      coverAttachmentId: null,
+      workspaceId,
+      userId: ownerId,
+    });
+    const copies = await pageFiles.copy(plan, { workspaceId, userId: ownerId, correlationId });
+    const row = await prisma.attachment.findUniqueOrThrow({
+      where: { id: copies.ids.get(picture.id)! },
+    });
+    expect(row).toMatchObject({ documentId: null, isCover: true });
+    await pageFiles.discard(copies);
   });
 
   it('never copies a file the person cannot read, and says so (issue #414)', async () => {
@@ -655,6 +673,9 @@ describe('using a template', () => {
     const named = await filesNamedBy(old);
     const page = await prisma.document.findUniqueOrThrow({ where: { id: old } });
     const own = await prisma.attachment.findMany({ where: { documentId: old } });
+    expect(own.filter((file) => file.isCover).map((file) => file.id)).toEqual([
+      page.coverAttachmentId,
+    ]);
     expect(own.map((file) => file.id).sort()).toEqual([...named, page.coverAttachmentId!].sort());
     expect(await prisma.documentSnapshot.count({ where: { documentId: old } })).toBe(1);
     expect(await repair(old, true)).toBeNull();

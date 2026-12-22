@@ -63,8 +63,10 @@ export class AttachmentCopyService {
 
   /**
    * One file as a new attachment. `documentId` null makes one on no page yet;
-   * whoever asks for that puts it on its page or discards it. An `unread` copy
-   * is for the caller to hand to `read` once it has its page.
+   * whoever asks for that puts it on its page or discards it. Until then it
+   * carries the cover mark, which is what the hourly sweep of unused files
+   * goes by: a process that ends in between leaves nothing for good. An
+   * `unread` copy is for the caller to hand to `read` once it has its page.
    */
   async copyOne(input: {
     source: AttachmentCopySource;
@@ -102,6 +104,7 @@ export class AttachmentCopyService {
       data: {
         workspaceId: input.workspaceId,
         documentId: input.documentId,
+        isCover: input.documentId === null,
         filename: source.filename,
         mimeType: source.mimeType,
         byteSize: source.byteSize,

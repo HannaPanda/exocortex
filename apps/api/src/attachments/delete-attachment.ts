@@ -68,11 +68,24 @@ export async function deleteAttachment(
         : { deletedAt: new Date(), restorable: true, deletedById: input.userId },
     });
     if (claimed.count === 0) return false;
-    // A page must not keep a cover nobody can load.
+    // A page must not keep a cover nobody can load, and neither must whoever
+    // has it open.
+    const covered = await tx.document.findMany({
+      where: { coverAttachmentId: input.attachmentId },
+      select: { id: true, workspaceId: true },
+    });
     await tx.document.updateMany({
       where: { coverAttachmentId: input.attachmentId },
       data: { coverAttachmentId: null },
     });
+    for (const page of covered) {
+      await deps.outbox.writeEvent(tx, {
+        workspaceId: page.workspaceId,
+        type: 'document.updated',
+        payload: { documentId: page.id },
+        correlationId: input.correlationId,
+      });
+    }
     await deps.outbox.writeAudit(tx, {
       workspaceId: context.attachment.workspaceId,
       actorId: input.userId,

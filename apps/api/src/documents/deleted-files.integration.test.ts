@@ -363,10 +363,21 @@ describe('the trash for files', () => {
     const cover = async () =>
       (await prisma.document.findUniqueOrThrow({ where: { id: pageId } })).coverAttachmentId;
 
+    // Everybody who has the page open hears of both.
+    const announced = () =>
+      prisma.outboxEvent.count({
+        where: {
+          type: 'document.updated',
+          payload: { path: ['documentId'], equals: pageId },
+        },
+      });
+
     await attachments.delete(act(id));
     expect(await cover()).toBeNull();
+    expect(await announced()).toBe(1);
     expect((await trash.restore(act(id))).place).toBe('cover');
     expect(await cover()).toBe(id);
+    expect(await announced()).toBe(2);
 
     await attachments.delete(act(id));
     const other = await file({ documentId: pageId, isCover: true });

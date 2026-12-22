@@ -18,6 +18,8 @@ import {
 /** What a copied page needs copies of, and how much room they take. */
 export interface PageFilePlan {
   sources: AttachmentCopySource[];
+  /** The file that is only the page's cover and stands nowhere in its text. */
+  coverOnlyId: string | null;
   /** Files the page shows that stay references: gone, or not this person's to copy. */
   left: number;
   bytes: number;
@@ -26,6 +28,8 @@ export interface PageFilePlan {
 export interface PageFileCopies {
   /** The source's id to the copy's. */
   ids: ReadonlyMap<string, string>;
+  /** The copy that is only a cover, so it goes when the page takes another. */
+  coverOnlyId: string | null;
   copies: readonly AttachmentCopyResult[];
 }
 
@@ -65,7 +69,7 @@ export class PageFileCopyService {
         ...(input.coverAttachmentId === null ? [] : [input.coverAttachmentId]),
       ]),
     ];
-    if (ids.length === 0) return { sources: [], left: 0, bytes: 0 };
+    if (ids.length === 0) return { sources: [], coverOnlyId: null, left: 0, bytes: 0 };
     const rows = await this.prisma.attachment.findMany({
       where: {
         id: { in: ids },
@@ -87,6 +91,10 @@ export class PageFileCopyService {
     }
     return {
       sources,
+      coverOnlyId:
+        input.coverAttachmentId !== null && !input.attachmentIds.includes(input.coverAttachmentId)
+          ? input.coverAttachmentId
+          : null,
       left: ids.length - sources.length,
       bytes: sources.reduce((sum, row) => sum + row.byteSize + (row.previewByteSize ?? 0), 0),
     };
@@ -113,10 +121,14 @@ export class PageFileCopyService {
         copies.push(copy);
       }
     } catch (error) {
-      await this.discard({ ids, copies });
+      await this.discard({ copies });
       throw error;
     }
-    return { ids, copies };
+    return {
+      ids,
+      copies,
+      coverOnlyId: plan.coverOnlyId === null ? null : (ids.get(plan.coverOnlyId) ?? null),
+    };
   }
 
   /** Puts the copies on the page that names them, and has their text read and indexed there. */
@@ -127,8 +139,14 @@ export class PageFileCopyService {
     if (copies.copies.length === 0) return [];
     await this.prisma.attachment.updateMany({
       where: { id: { in: copies.copies.map((copy) => copy.id) }, documentId: null },
-      data: { documentId: input.documentId },
+      data: { documentId: input.documentId, isCover: false },
     });
+    if (copies.coverOnlyId !== null) {
+      await this.prisma.attachment.updateMany({
+        where: { id: copies.coverOnlyId, documentId: input.documentId },
+        data: { isCover: true },
+      });
+    }
     for (const copy of copies.copies) {
       if (copy.unread) await this.files.read(copy.id, input);
     }
@@ -149,7 +167,7 @@ export class PageFileCopyService {
   }
 
   /** Never hides why the page was not made; what it cannot remove it names. */
-  async discard(copies: PageFileCopies): Promise<void> {
+  async discard(copies: Pick<PageFileCopies, 'copies'>): Promise<void> {
     const ids = copies.copies.map((copy) => copy.id);
     await this.files.discard(ids).catch((error: unknown) => {
       this.logger.error('Could not remove the copies of a page that was not made', error, {

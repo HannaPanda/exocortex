@@ -7,7 +7,7 @@ import {
   yjsStateToProseMirrorJson,
 } from '@exocortex/editor';
 
-import { type PageFileCopyService } from './page-file-copy.service';
+import { type PageFileCopyService, type PageFilePlan } from './page-file-copy.service';
 
 export interface SharedFileFinding {
   documentId: string;
@@ -46,11 +46,10 @@ export async function repairSharedFiles(
   });
   if (page === null || page.content === null) return null;
   const { content, workspaceId } = page;
-  const named = [
-    ...copyDocumentForNewPage(yjsStateToProseMirrorJson(new Uint8Array(content.yjsState)))
-      .attachmentIds,
-    ...(page.coverAttachmentId === null ? [] : [page.coverAttachmentId]),
-  ];
+  const { attachmentIds: inText } = copyDocumentForNewPage(
+    yjsStateToProseMirrorJson(new Uint8Array(content.yjsState)),
+  );
+  const named = [...inText, ...(page.coverAttachmentId === null ? [] : [page.coverAttachmentId])];
   if (named.length === 0) return null;
   const foreign = (
     await prisma.attachment.findMany({
@@ -67,7 +66,7 @@ export async function repairSharedFiles(
   if (foreign.length === 0) return null;
 
   let ids = foreign;
-  let plan = { sources: [], left: 0, bytes: 0 } as Awaited<ReturnType<typeof pageFiles.plan>>;
+  let plan: PageFilePlan = { sources: [], coverOnlyId: null, left: 0, bytes: 0 };
   for (const userId of new Set([page.createdById, page.updatedById])) {
     plan = await pageFiles.plan({
       attachmentIds: ids,
@@ -76,6 +75,9 @@ export async function repairSharedFiles(
       userId,
     });
     ids = plan.sources.map((source) => source.id);
+  }
+  if (page.coverAttachmentId !== null && !inText.includes(page.coverAttachmentId)) {
+    plan = { ...plan, coverOnlyId: page.coverAttachmentId };
   }
   const finding: SharedFileFinding = {
     documentId: input.documentId,
