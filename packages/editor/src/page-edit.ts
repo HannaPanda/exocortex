@@ -243,6 +243,12 @@ export interface PatchEdit {
   markdown: string;
   /** How many occurrences of `oldText` this one edit carries. */
   replacements: number;
+  /**
+   * The blocks this edit rewrites, when they stay the same blocks: a patch
+   * changes words, so what it reads back keeps their identifiers (issue #452).
+   * Absent where new content takes the place of old.
+   */
+  rewrites?: readonly ProseMirrorNode[];
 }
 
 /**
@@ -317,6 +323,8 @@ export function resolvePatchEdits(
       },
       markdown: region,
       replacements: group.matches.length,
+      // One span per top-level block, so the indexes are the page's own.
+      rewrites: (document.content ?? []).slice(group.first, group.last + 1),
     };
   });
 

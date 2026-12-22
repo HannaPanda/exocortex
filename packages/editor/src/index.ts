@@ -29,6 +29,7 @@ export * from './fixtures';
 export * from './foreign-media';
 export * from './image';
 export * from './inline-styling';
+export * from './keep-block-ids';
 export * from './line-placeholder';
 export * from './link-target';
 export * from './list-continuation';

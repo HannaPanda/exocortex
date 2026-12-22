@@ -3024,6 +3024,28 @@ describe('editing part of a page', () => {
     expect(await markdownOf(documentId)).toContain('Korrigierte Zeile.');
   });
 
+  it('keeps the identifiers of every item when one of them is patched (issue #452)', async () => {
+    const { documentId } = await seed('- eins\n- zwei\n- drei');
+    const listOf = async (): Promise<unknown[]> => {
+      const content = await prisma.documentContent.findUniqueOrThrow({ where: { documentId } });
+      const [list] = yjsStateToProseMirrorJson(content.yjsState).content ?? [];
+      return [list?.attrs?.blockId, ...(list?.content ?? []).map((item) => item.attrs?.blockId)];
+    };
+    const before = await listOf();
+    expect(before).toHaveLength(4);
+
+    await editService.patch({
+      documentId,
+      userId: ownerId,
+      request: { oldText: 'zwei', newText: 'zwo', replaceAll: false },
+      correlationId,
+      source: 'api',
+    });
+
+    expect(await markdownOf(documentId)).toContain('zwo');
+    expect(await listOf()).toEqual(before);
+  });
+
   it('writes nothing when the text occurs twice', async () => {
     const { documentId } = await seed('Doppelt.\n\nDoppelt.');
     const before = await markdownOf(documentId);

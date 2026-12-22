@@ -144,6 +144,16 @@ async function patch(documentId: string, userId: string, oldText: string, newTex
   });
 }
 
+async function blockIdsOf(documentId: string): Promise<string[]> {
+  const row = await prisma.documentContent.findUniqueOrThrow({
+    where: { documentId },
+    select: { yjsState: true },
+  });
+  return (yjsStateToProseMirrorJson(row.yjsState).content ?? []).map((node) =>
+    String(node.attrs?.blockId),
+  );
+}
+
 async function textOf(documentId: string): Promise<string> {
   const row = await prisma.documentContent.findUniqueOrThrow({
     where: { documentId },
@@ -272,25 +282,31 @@ describe('taking one AI run back', () => {
       await patch(documentId, requesterId, 'Birne', 'Kirsche');
       await patch(documentId, requesterId, 'Pflaume', 'Pflaumen');
     });
-    // Somebody else edits one of the run's blocks afterwards.
-    await patch(documentId, otherId, 'Pflaumen', 'Zwetschgen');
+    // Somebody else swaps one of the run's blocks for one of their own.
+    const [, , plums] = await blockIdsOf(documentId);
+    await edits.writeBlock({
+      documentId,
+      userId: otherId,
+      request: { blockId: plums ?? '', markdown: 'Zwetschgen', mode: 'replace' },
+      correlationId,
+      source: 'api',
+    });
 
     const before = await runChanges.changes(runId, requesterId);
     expect(before.canRevert).toBe(true);
     expect(before.pages).toHaveLength(1);
     expect(before.changedSince).toBe(1);
     expect(before.revertible).toBeGreaterThanOrEqual(1);
-    // The run replaced "Pflaume"; the replacement was reworded since, so the
-    // whole change is named and left alone rather than the old block put back
-    // beside the new one.
+    // The run reworded "Pflaume" and its paragraph is gone since, so the change
+    // is named and left alone rather than the old block put back beside the
+    // new one. The run's own text is not what the undo holds back.
     const named = before.pages[0]?.blocks.filter((block) => block.state === 'changed_since');
-    expect(named?.map((block) => block.excerpt)).toContain('Pflaume');
+    expect(named?.map((block) => block.excerpt)).toEqual([null]);
     // The person's rewrite has an identifier of its own; it is what the
     // undo holds back, so it is what the preview shows, not the run's text.
     expect(named?.flatMap((block) => block.standing.map((entry) => entry.excerpt))).toEqual([
       'Zwetschgen',
     ]);
-    expect(named?.map((block) => block.excerpt)).not.toContain('Pflaumen');
 
     const result = await runChanges.revert({ runId, userId: requesterId, correlationId });
     expect(result.restored).toHaveLength(1);
@@ -306,6 +322,23 @@ describe('taking one AI run back', () => {
     const again = await runChanges.revert({ runId, userId: requesterId, correlationId });
     expect(again.restored).toHaveLength(0);
     expect(await textOf(documentId)).toBe(text);
+  });
+
+  it('leaves a block alone that somebody reworded in place since', async () => {
+    const documentId = await createPage('Gemüse', 'Lauch\n\nKohl');
+    const runId = await createRun();
+    await asRun(runId, () => patch(documentId, requesterId, 'Kohl', 'Kohlrabi'));
+    // A patch keeps the paragraph's identifier (issue #452), as typing does.
+    await patch(documentId, otherId, 'Kohlrabi', 'Mangold');
+
+    const before = await runChanges.changes(runId, requesterId);
+    expect(before.pages[0]?.blocks).toMatchObject([
+      { state: 'changed_since', excerpt: 'Mangold', standing: [] },
+    ]);
+
+    const result = await runChanges.revert({ runId, userId: requesterId, correlationId });
+    expect(result.restored).toHaveLength(0);
+    expect(await textOf(documentId)).toContain('Mangold');
   });
 
   it('removes a block the run added and puts back one it removed', async () => {

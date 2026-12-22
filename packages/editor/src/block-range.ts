@@ -3,6 +3,7 @@ import * as Y from 'yjs';
 
 import { BLOCK_ID_ATTRIBUTE } from './block-id';
 import { type ProseMirrorDocument } from './contract';
+import { withoutTakenBlockIds } from './keep-block-ids';
 import { serializePlainText } from './plain-text';
 import { getExocortexSchema, validateProseMirrorDocument } from './schema';
 import {
@@ -368,6 +369,21 @@ function refuseDatabaseInTableCell(
   );
 }
 
+/** Every identifier on the page except those inside the blocks being replaced. */
+function idsOutside(doc: Y.Doc, replaced: ReadonlySet<unknown>): Set<string> {
+  const ids = new Set<string>();
+  const visit = (parent: YParent): void => {
+    for (const node of parent.toArray()) {
+      if (!(node instanceof Y.XmlElement) || replaced.has(node)) continue;
+      const id = blockIdOf(node);
+      if (id !== null) ids.add(id);
+      visit(node);
+    }
+  };
+  visit(doc.getXmlFragment(YJS_DOCUMENT_FIELD));
+  return ids;
+}
+
 /** The ids of the nodes an edit put on the page, for the response. */
 function idsOf(nodes: readonly (Y.XmlElement | Y.XmlText)[]): string[] {
   return nodes
@@ -422,7 +438,11 @@ export function applyBlockRangeEditToYDoc(
   };
   refuseDatabaseInTableCell(insertion, document, edit);
 
-  const source = prosemirrorJSONToYDoc(getExocortexSchema(), document, YJS_DOCUMENT_FIELD);
+  const replaced = new Set(
+    insertion.parent.toArray().slice(insertion.index, insertion.index + insertion.deleteCount),
+  );
+  const content = withoutTakenBlockIds(document, idsOutside(target, replaced));
+  const source = prosemirrorJSONToYDoc(getExocortexSchema(), content, YJS_DOCUMENT_FIELD);
   try {
     const top = source.getXmlFragment(YJS_DOCUMENT_FIELD).toArray();
     // The items of the incoming list rather than the list: they join the one

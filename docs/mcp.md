@@ -467,6 +467,11 @@ tools do the same work through the addresses the page already has
 2. `exo_page_block_update` for one block, `exo_page_section_write` for
    everything under a heading, `exo_page_patch` for a piece of text.
 
+A patch changes words, so the blocks it touches stay the same blocks
+([issue #452](https://github.com/HannaPanda/exocortex/issues/452)): a list item, a
+table row or a callout around the text keeps its identifier, and so do all its
+neighbours. Only a block the new text adds gets a new one.
+
 Lists and deletion follow one rule each
 ([issue #247](https://github.com/HannaPanda/exocortex/issues/247)). List items
 sent with `append` or `prepend` to a list, or to one of its items (its own id or

@@ -16,6 +16,7 @@ import {
   bindPageLinkIdentities,
   BlockRangeError,
   EXOCORTEX_SCHEMA_VERSION,
+  keepBlockIds,
   type PageEditResult,
   parseMarkdown,
   type PatchEdit,
@@ -75,6 +76,12 @@ const EMPTY_FRAGMENT: ProseMirrorDocument = { type: 'doc', content: [] };
 /** Markdown that says nothing: what a deletion is spelled as (issue #247). */
 function isBlank(markdown: string): boolean {
   return markdown.trim().length === 0;
+}
+
+/** The parsed Markdown, with the identifiers of the blocks it is a rewrite of. */
+function keepIds(step: PatchEdit, content: ProseMirrorDocument): ProseMirrorDocument {
+  if (step.rewrites === undefined) return content;
+  return { ...content, content: keepBlockIds(step.rewrites, content.content ?? []) };
 }
 
 /** A block write as the one ranged edit it is. */
@@ -320,7 +327,7 @@ export class DocumentEditService {
       }
       const content = isBlank(step.markdown)
         ? EMPTY_FRAGMENT
-        : this.parse(step.markdown, identities, input);
+        : keepIds(step, this.parse(step.markdown, identities, input));
       warnings.push(...foreignMediaWarnings(content, this.env.APP_URL));
       try {
         applied = applyBlockRangeEditToState(state, content, step.edit);

@@ -142,3 +142,22 @@ cell. Like the list rules it is decided in `applyBlockRangeEditToYDoc`, so the
 collaboration server makes the same decision; the finished page is still
 validated, and `validateProseMirrorDocument` refuses a database in a cell on
 its own (`packages/editor/src/table-cell-blocks.ts`).
+
+## Addendum (2026-12-22, issue #452): a patch keeps the identifiers it reads back
+
+"Everything outside the range is not touched" was true and still not enough. A
+patch addresses top-level blocks, so for a text inside a list the range is the
+whole list, and it went through Markdown, which carries no identifiers: every
+item got a new one, and links, transclusions and comments at an item nobody
+changed lost their target.
+
+A patch therefore hands the blocks it rewrites along (`PatchEdit.rewrites`), and
+`keepBlockIds` gives the parsed blocks the identifiers of the blocks they still
+are: unchanged ones by what they say, in order, and what lies between them by
+position and type. Only the patch does this. A block or section `replace` puts
+new content in the place of old, and a comment on the old paragraph is not a
+comment on the new one.
+
+Kept identifiers are decided on the stored page and applied to the living one
+too, so `applyBlockRangeEditToYDoc` gives a block a new identifier when the page
+already uses its own outside the range.
