@@ -220,6 +220,8 @@ export const TOKEN_GROUPS: readonly TokenGroup[] = [
       '--ease-in-out-sine': 'Die Ausnahme für Rückkehr: sanft los, sanft an (Fokus-Modus)',
       '--duration-fast': 'Standard für jeden Übergang',
       '--duration-settle': 'Ausklingen eines Signals, das gefeuert hat',
+      '--duration-recede': 'Fokus-Modus: die Leisten verschwinden beim Schreiben',
+      '--duration-return': 'Fokus-Modus: die Leisten kommen zurück',
     },
   },
   {

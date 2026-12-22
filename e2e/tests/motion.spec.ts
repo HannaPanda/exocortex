@@ -152,7 +152,10 @@ test.describe('motion (issue #299)', () => {
 
       const before = await sentence.boundingBox();
       await page.keyboard.type(' Weiter');
-      await expect.poll(opacity, { timeout: 5_000 }).toBe('0');
+      // Five seconds, so after one of them most of it is still there (issue #449).
+      await page.waitForTimeout(1_000);
+      expect(Number(await opacity())).toBeGreaterThan(0.6);
+      await expect.poll(opacity, { timeout: 10_000 }).toBe('0');
       // Nothing moved: the line being written stays where it was.
       const after = await sentence.boundingBox();
       expect(after?.y).toBe(before?.y);
@@ -167,7 +170,7 @@ test.describe('motion (issue #299)', () => {
       await page.waitForTimeout(1_000);
       expect(await opacity()).toBe('0');
 
-      // A deliberate movement brings it back, softly: over duration-settle
+      // A deliberate movement brings it back, softly: over duration-return
       // on the gentle in-out curve rather than the quint ease-out.
       await page.mouse.move(x + 200, y + 120, { steps: 12 });
       await expect.poll(opacity, { timeout: 5_000 }).toBe('1');

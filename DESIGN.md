@@ -117,6 +117,8 @@ motion:
   ease-in-out-sine: 'cubic-bezier(0.37, 0, 0.63, 1)'
   duration-fast: '120ms'
   duration-settle: '480ms'
+  duration-recede: '5000ms'
+  duration-return: '1500ms'
 components:
   button-primary:
     backgroundColor: '{colors.primary}'
@@ -608,7 +610,8 @@ start it with a jump, and nothing pressed asked for that speed.
 Tailwind's `--default-transition-*` variables so no component has to opt in. It
 is short on purpose: "fast" is a claim the product makes about itself.
 `duration-settle` 480ms is the decay of a signal that has fired, long enough to
-catch in peripheral vision and short enough not to linger.
+catch in peripheral vision and short enough not to linger. `duration-recede`
+5000ms and `duration-return` 1500ms belong to the focus mode alone (below).
 
 How much of this a person sees is their own choice (issue #299), the
 account's "Animationen" under Einstellungen → Darstellung, written onto the
@@ -638,12 +641,13 @@ does while it connects.
 The focus mode is the person's second choice there (`typingFocus`, off by
 default): from the first key that writes into the page editor, the chrome
 marked `data-recede` (the navigation, the top bar, the context panel) fades
-out over `duration-settle`. A deliberate pointer movement (48px within one
+out over `duration-recede`, five seconds, so slowly that nobody watches it go
+(issue #449, after 480ms had read as a blink). A deliberate pointer movement (48px within one
 movement, travel adding up only while no pause of 250ms breaks it, issue
-#355), a press or leaving the window brings it back, over `duration-settle`
-again but on `ease-in-out-sine`, so the chrome starts back as gently as it
-arrives instead of three quarters of it reappearing in the first hundred
-milliseconds. A twitch of a palm on the trackpad changes nothing. Only
+#355), a press or leaving the window brings it back over the
+shorter `duration-return`, because that person is about to use it. Both ways run
+on `ease-in-out-sine`, so the chrome starts as gently as it arrives, and a fade
+turned around halfway takes only the share of the time it has come. A twitch of a palm on the trackpad changes nothing. Only
 opacity changes, so the line being written never moves; a region under the
 pointer stays, and a region taking the keyboard focus shows itself over
 `duration-fast`, because a person tabbing into it needs it now. It reports a
