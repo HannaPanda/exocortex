@@ -42,7 +42,8 @@ The signal scale can be redrawn per person (issue #371): `[data-accent='red']`,
 `--signal-line`, and `AccentSync` puts the account's choice on `<html>`. A
 component therefore never assumes the signal is amber: it uses the tokens, and
 the brand amber is written only in `logo.tsx`. `DESIGN.md` §2, "Accent colours",
-has the measurements.
+has the measurements. The amber scale stands in `:root, [data-accent='amber']`,
+so an element that names amber shows it under any chosen accent (issue #448).
 
 | Token                         | Value                           | Use                                         |
 | ----------------------------- | ------------------------------- | ------------------------------------------- |

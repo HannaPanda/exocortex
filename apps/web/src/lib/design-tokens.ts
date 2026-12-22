@@ -19,7 +19,7 @@ export interface CustomProperty {
 export interface ParsedBlock {
   properties: CustomProperty[];
   /**
-   * Names declared more than once in the block. The later declaration wins in
+   * Names declared more than once in these blocks. The later declaration wins in
    * CSS, silently, which is how `--shadow-md` stood where `--shadow-lg` belonged
    * for a week (0ebed50). A non-empty list is always a defect.
    */
@@ -31,28 +31,38 @@ function stripComments(css: string): string {
 }
 
 /**
- * The body of the first block opened by `header` (for example `:root` or
- * `@theme inline`), without its braces. Nested braces are balanced, so a block
- * that contains another block is returned whole.
+ * The bodies of every top-level block opened by `header` (for example `:root`
+ * or `@theme inline`), without their braces, in order. A block opened by a list
+ * of selectors counts for each of them: the signal scale stands in
+ * `:root, [data-accent='amber']`. Nested braces are balanced, so a block that
+ * contains another block is returned whole.
  */
-function blockBody(css: string, header: string): string | null {
-  const start = css.indexOf(`${header} {`);
-  if (start === -1) return null;
-  const open = css.indexOf('{', start);
-  let depth = 1;
-  let cursor = open + 1;
-  while (cursor < css.length && depth > 0) {
-    if (css[cursor] === '{') depth += 1;
-    else if (css[cursor] === '}') depth -= 1;
-    cursor += 1;
+function blockBodies(css: string, header: string): string[] {
+  const bodies: string[] = [];
+  let preludeStart = 0;
+  let open = css.indexOf('{');
+  while (open !== -1) {
+    // What stands between the last block or statement and this brace.
+    const prelude = css.slice(preludeStart, open).split(';').at(-1) ?? '';
+    let depth = 1;
+    let cursor = open + 1;
+    while (cursor < css.length && depth > 0) {
+      if (css[cursor] === '{') depth += 1;
+      else if (css[cursor] === '}') depth -= 1;
+      cursor += 1;
+    }
+    if (depth > 0) return bodies;
+    const headers = prelude.split(',').map((part) => part.replace(/\s+/g, ' ').trim());
+    if (headers.includes(header)) bodies.push(css.slice(open + 1, cursor - 1));
+    preludeStart = cursor;
+    open = css.indexOf('{', cursor);
   }
-  return depth === 0 ? css.slice(open + 1, cursor - 1) : null;
+  return bodies;
 }
 
-/** Every `--name: value;` declared directly in the block opened by `header`. */
+/** Every `--name: value;` declared directly in the blocks opened by `header`. */
 export function parseCustomProperties(css: string, header: string): ParsedBlock {
-  const body = blockBody(stripComments(css), header);
-  if (body === null) return { properties: [], duplicates: [] };
+  const body = blockBodies(stripComments(css), header).join('\n');
 
   const byName = new Map<string, string>();
   const duplicates: string[] = [];

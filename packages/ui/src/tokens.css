@@ -110,38 +110,14 @@
      black sheet. */
   --overlay: oklch(0.16 0.02 234 / 0.78);
 
-  /* The single signal colour. */
-  --primary: oklch(0.796 0.155 72); /* #F9AA33, the brand amber */
+  /* What stands on --primary, whatever hue that has. The signal scale itself
+     is the block after this one, because a person may choose another. */
   --primary-foreground: oklch(0.255 0.04 234);
-  /* The same amber lifted for use as text and icon colour on the slate. */
-  --primary-text: oklch(0.86 0.145 74);
-
-  /* The structural step of the amber scale. Haarlinien, leader dots, tree indent
-     guides, section rules: everything that draws the shape of a screen rather
-     than an element you can act on. It is warm but dark enough (1.9:1 on --card)
-     that it is felt and not seen, which is what keeps it inside the one-signal
-     rule. Never text, never an icon, never a fill -- those are --primary's job,
-     and a line that starts carrying meaning has stopped being structure. */
-  --signal-line: oklch(0.585 0.065 72);
 
   /* Neutral chip / secondary control. Deliberately colourless: a second tinted
      control would compete with the amber signal. */
   --secondary: oklch(0.478 0.03 234);
   --secondary-foreground: oklch(0.933 0.003 248);
-
-  /* Hover surfaces carry a faint warm tint, so that "warm" reads as
-     "interactive" everywhere in the product, not only on the primary action.
-     It has to clear --background, the lightest surface a hoverable row ever
-     sits on: a table row on the open page. */
-  --accent-solid: oklch(0.445 0.045 72);
-  --accent-foreground: oklch(0.96 0.01 80);
-
-  /* Selection is a state of its own, not a stronger hover. Where you are (the
-     open page, the highlighted command, the active tab) has to be readable from
-     across the room, so this sits a clear step above both the page and the
-     hover tint, and carries more chroma with it. Selected elements always add
-     weight or an amber icon as well; the surface is never the only signal. */
-  --accent-strong: oklch(0.505 0.08 72);
 
   --muted: oklch(0.478 0.03 234);
   --muted-foreground: oklch(0.832 0.013 240);
@@ -168,7 +144,6 @@
      on. */
   --border-strong: oklch(0.725 0.022 234);
   --input: oklch(0.725 0.022 234);
-  --ring: oklch(0.796 0.155 72);
 
   /*
    * Four radii, and the step between them is the point: a radius says how big
@@ -338,11 +313,48 @@
 }
 
 /*
+ * The signal scale in the brand amber: the default, and a named accent like the
+ * other three (issue #448). `:root` alone was not enough: a dot that says
+ * `data-accent='amber'` under a blue interface inherited the blue.
+ */
+:root,
+[data-accent='amber'] {
+  /* The single signal colour. */
+  --primary: oklch(0.796 0.155 72); /* #F9AA33, the brand amber */
+  /* The same amber lifted for use as text and icon colour on the slate. */
+  --primary-text: oklch(0.86 0.145 74);
+
+  /* The structural step of the amber scale. Haarlinien, leader dots, tree indent
+     guides, section rules: everything that draws the shape of a screen rather
+     than an element you can act on. It is warm but dark enough (1.9:1 on --card)
+     that it is felt and not seen, which is what keeps it inside the one-signal
+     rule. Never text, never an icon, never a fill -- those are --primary's job,
+     and a line that starts carrying meaning has stopped being structure. */
+  --signal-line: oklch(0.585 0.065 72);
+
+  /* Hover surfaces carry a faint warm tint, so that "warm" reads as
+     "interactive" everywhere in the product, not only on the primary action.
+     It has to clear --background, the lightest surface a hoverable row ever
+     sits on: a table row on the open page. */
+  --accent-solid: oklch(0.445 0.045 72);
+  --accent-foreground: oklch(0.96 0.01 80);
+
+  /* Selection is a state of its own, not a stronger hover. Where you are (the
+     open page, the highlighted command, the active tab) has to be readable from
+     across the room, so this sits a clear step above both the page and the
+     hover tint, and carries more chroma with it. Selected elements always add
+     weight or an amber icon as well; the surface is never the only signal. */
+  --accent-strong: oklch(0.505 0.08 72);
+
+  --ring: oklch(0.796 0.155 72);
+}
+
+/*
  * Accent colours (issue #371): the signal scale in another hue, for a person
  * who chose one under Settings, Appearance. `<html data-accent>` carries the
  * account's choice; the attribute works on any element, which is how
- * /design-system shows every accent side by side. Amber has no block: it is
- * the :root above, the brand and the default.
+ * /design-system shows every accent side by side. Amber, the brand and the
+ * default, is the block above.
  *
  * Only the signal scale moves. The slate, the ink, the status colours, the
  * presence and content colours stay, and the logo keeps its brand amber
