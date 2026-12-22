@@ -11,6 +11,8 @@ import {
 import { type ExocortexApiClient } from '../client.js';
 import { type AnyToolDefinition, defineTool } from '../tool.js';
 
+import { oneLine } from './page-render.js';
+
 /** How many sibling sections a filing hint names before it stops. */
 const MAX_HINTED_SECTIONS = 8;
 
@@ -22,7 +24,9 @@ export const pageSuggestParentTool: AnyToolDefinition = defineTool({
   description:
     'Schlägt vor, unter welche Seite eine neue oder bestehende Seite gehört. Antwortet mit ' +
     'Kandidaten samt Pfad und Begründung: genannt werden die bereits vorhandenen Seiten, die ' +
-    'inhaltlich am nächsten liegen und dort hängen. ' +
+    'inhaltlich am nächsten liegen und dort hängen, und was die Seite über sich selbst sagt ' +
+    '(Beschreibung). Ist ein Kandidat eine Datenbank, wird die Seite dort zu einer Zeile: eine ' +
+    'neue legst du dann mit exo_database_row_create an, nicht mit exo_page_create. ' +
     'Ruf das Werkzeug VOR exo_page_create auf, wenn du nicht sicher weißt, wohin die Seite ' +
     'gehört, und übernimm die parentId des besten Vorschlags. Für eine Seite, die es schon ' +
     'gibt, reicht documentId; für eine geplante Seite title und (hilfreich) summary. ' +
@@ -53,11 +57,16 @@ export const pageSuggestParentTool: AnyToolDefinition = defineTool({
           ? 'oberste Ebene'
           : suggestion.path.map((entry) => entry.title).join(' > ');
       const matches = suggestion.matches.map((match) => match.title).join(', ');
-      return (
+      const isDatabase = suggestion.parentType === 'COLLECTION';
+      return [
         `${index + 1}. ${suggestion.title} (parentId: ${suggestion.parentId ?? 'null'}, ` +
-        `in: ${location}, ${suggestion.childCount} Unterseite(n))\n` +
-        `   Dort liegen bereits: ${matches}`
-      );
+          `in: ${location}, ${suggestion.childCount} ${isDatabase ? 'Zeile(n)' : 'Unterseite(n)'})`,
+        ...(isDatabase ? ['   Datenbank: die Seite wird dort zu einer Zeile.'] : []),
+        ...(suggestion.description == null
+          ? []
+          : [`   Beschreibung: ${oneLine(suggestion.description)}`]),
+        ...(matches === '' ? [] : [`   Dort liegen bereits: ${matches}`]),
+      ].join('\n');
     });
     return {
       text: [

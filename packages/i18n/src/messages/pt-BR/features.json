@@ -435,11 +435,21 @@
     },
     "where": "Gerenciar modelos no espaço de trabalho; usar ao criar uma página."
   },
+  "seitenbeschreibung": {
+    "title": "Uma descrição para cada página",
+    "summary": "Uma página pode dizer para que serve, por exemplo “Aqui eu reúno receitas”. O texto aparece em tom claro abaixo do título e na árvore de páginas quando você passa o mouse sobre o nome.",
+    "details": {
+      "p1": "Passe o mouse sobre o topo de uma página e clique em “Adicionar descrição”. Um clique no texto o abre de novo para edição. Na paleta de comandos (Ctrl+K) há “Adicionar descrição”, “Editar”, “Ocultar” e “Mostrar”. Se você esvaziar o campo, a descrição some.",
+      "p2": "A busca também lê a descrição, e a sugestão de lugar também. Por isso, uma página vazia com uma descrição adequada é sugerida antes de ter algo dentro. Uma página compartilhada publicamente não mostra a descrição.",
+      "p3": "Um agente a lê com exo_page_read e exo_page_tree e a define com exo_page_description_set, também em um banco de dados. Uma nova caixa de entrada já vem com uma descrição que você pode mudar."
+    },
+    "where": "Abaixo do título de uma página, na árvore de páginas e na paleta de comandos."
+  },
   "ablage-vorschlag": {
     "title": "Sugestão de onde arquivar uma página",
     "summary": "Em vez de adivinhar onde uma nova página deve ficar, você pergunta: o eXocortex busca na árvore e indica as páginas-mãe apropriadas, junto com o que já está lá. Essa também é a trava contra o erro mais comum: guardar uma página um nível acima do devido.",
     "details": {
-      "p1": "A sugestão vem do que já existe: o título e o resumo são comparados com a árvore, retornando vários candidatos com o caminho e com as páginas que já estão alocadas ali. Essas páginas vizinhas são o verdadeiro valor, pois você vê por elas se está no lugar certo, em vez de confiar apenas em um título.",
+      "p1": "A sugestão vem do que já existe: título e texto são comparados com as páginas do espaço de trabalho e suas descrições. Você recebe vários candidatos com caminho, descrição e as páginas que já estão lá. Se um banco de dados combina, ele também é citado; antes de mover, aparece o aviso de que a página vira uma linha lá.",
       "p2": "Você usa isso em duas direções: ao criar uma nova página e pelo menu de uma página existente, caso suspeite que ela esteja no lugar errado. O segundo caso é o mais comum, pois o local incorreto quase sempre só fica evidente depois. Depois, a mudança de local é feita normalmente, arrastando ou pelo menu da página.",
       "p3": "O erro contra o qual isso foi construído é sempre o mesmo: a página vai parar direto sob a área principal, embora logo abaixo já exista a subárea à qual ela pertence. Para os agentes, a mesma trava está incorporada: exo_page_create avisa se uma página for criada um nível acima do ideal."
     },
@@ -766,7 +776,7 @@
     "details": {
       "p1": "No menu do cabeçalho da coluna, selecione „Adicionar descrição“ e escreva uma ou duas frases, como o que deve constar em „Resumo“. Um pequeno ícone de informação ao lado do nome indica que há uma descrição. Se você esvaziar o campo, ela é removida.",
       "p2": "Você descreve o banco de dados no menu ⋯ ao lado das visualizações com „Adicionar descrição“. O texto fica visível acima das abas, na página do banco de dados e onde quer que ele esteja incorporado. No mesmo menu, você pode ocultá-lo e exibi-lo novamente; mesmo oculto, ele continua salvo. Na paleta de comandos (Strg+K), essas ações se chamam „Editar descrição do banco de dados“ e „ocultar“ ou „exibir“.",
-      "p3": "Um agente lê ambas as descrições com exo_database_schema. Ele define a descrição de uma coluna com exo_database_property_create ou exo_database_property_update (description), e a do banco de dados com exo_database_description_set, que também serve para ocultá-la e exibi-la. Assim, ele sabe o que uma coluna significa antes de preenchê-la."
+      "p3": "Um agente lê ambas as descrições com exo_database_schema. Ele define a descrição de uma coluna com exo_database_property_create ou exo_database_property_update (description), e a do banco de dados com exo_page_description_set, que também serve para ocultá-la e exibi-la. Assim, ele sabe o que uma coluna significa antes de preenchê-la."
     },
     "where": "Coluna: no menu do cabeçalho da coluna. Banco de dados: no menu ⋯ ao lado das visualizações."
   },

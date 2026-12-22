@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { CHUNK_THRESHOLD_CHARS, isChunkBlockId, type PassageAnchor } from './chunking';
-import { type SearchHit } from './search';
+import { projectedText, type SearchHit } from './search';
 import { embeddingInputFor, embeddingTargetsFor, embeddingTextHash, fuse } from './semantic-search';
 
 function hit(documentId: string, rank: number): SearchHit {
@@ -120,6 +120,30 @@ describe('embeddingTargetsFor', () => {
     ).toHaveLength(1);
     // And a page that is not a row keeps its title vector.
     expect(embeddingTargetsFor(page(''), fit, 'm')).toHaveLength(1);
+  });
+
+  it('puts the description into the vector of the page and into no passage (issue #451)', () => {
+    const description = 'Hier sammle ich Kochrezepte';
+    const text = 'Suppe. '.repeat(CHUNK_THRESHOLD_CHARS / 5);
+    const described = embeddingTargetsFor(
+      { ...page(projectedText(text, description)), description },
+      fit,
+      'm',
+    );
+    const plain = embeddingTargetsFor(page(text), fit, 'm');
+
+    expect(described[0]?.text).toMatch(/^Kalender\s+Hier sammle ich Kochrezepte/u);
+    expect(described.slice(1).map((target) => target.hash)).toEqual(
+      plain.slice(1).map((target) => target.hash),
+    );
+    // An empty page that says what it is for has something to compare.
+    const empty = embeddingTargetsFor(
+      { ...page(projectedText('', description)), description },
+      fit,
+      'm',
+    );
+    expect(empty).toHaveLength(1);
+    expect(empty[0]?.text.match(/Kochrezepte/gu)).toHaveLength(1);
   });
 
   it('gives a short page exactly the one vector it had before', () => {

@@ -8,6 +8,7 @@ import {
 
 import { Prisma, type PrismaClient } from './client';
 import { validFileMarks } from './foreign-marks';
+import { projectedText } from './search';
 
 /**
  * Whether the excerpts shown beside pages hold text out of their attached
@@ -125,9 +126,15 @@ export async function excerptAttachmentTrust(
 
   const contents = await prisma.documentContent.findMany({
     where: { documentId: { in: [...trustByPage.keys()] } },
-    select: { documentId: true, plainText: true },
+    select: { documentId: true, plainText: true, document: { select: { description: true } } },
   });
-  const pageText = new Map(contents.map((row) => [row.documentId, row.plainText ?? '']));
+  // The description is the page's own words too (issue #451).
+  const pageText = new Map(
+    contents.map((row) => [
+      row.documentId,
+      projectedText(row.plainText ?? '', row.document.description),
+    ]),
+  );
 
   return excerpts.map((excerpt) => {
     const trusts = trustByPage.get(excerpt.documentId);

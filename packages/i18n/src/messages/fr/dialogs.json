@@ -65,7 +65,7 @@
   },
   "suggestParent": {
     "title": "Suggérer un emplacement adapté",
-    "description": "Recherche pour « {title} » : les pages dont le contenu est le plus proche. L’emplacement suggéré est celui où la plupart se trouvent déjà.",
+    "description": "Recherche pour « {title} » : pages similaires et descriptions qui correspondent. L’endroit le plus adapté est proposé.",
     "shareWarning": "« {target} » est partagé avec l’extérieur, ainsi que tout ce qui s’y trouve. Si « {title} » est déplacée là-bas, elle sera également partagée :",
     "sharePublicLink": "Lien public (accessible à toute personne ayant l’adresse)",
     "shareGrantee": "Partagé avec {email}",
@@ -75,18 +75,22 @@
     "loading": "Recherche de suggestions",
     "loadError": "Impossible de charger les suggestions",
     "emptyTitle": "Aucune suggestion",
-    "emptyDescription": "Aucune page n’est assez proche de celle-ci par son contenu. Déplace-la manuellement dans l’arborescence des pages.",
+    "emptyDescription": "Il n’y a ni page similaire ni description correspondante. Déplace-la à la main dans l’arborescence.",
     "close": "Fermer",
     "topLevel": "premier niveau",
     "location": "{location} · {count, plural, one {# sous-page} many {# sous-pages} other {# sous-pages}}",
     "matches": "S’y trouvent déjà : {titles}",
     "currentPlace": "Se trouve ici",
-    "moveHere": "Déplacer ici"
+    "moveHere": "Déplacer ici",
+    "locationDatabase": "{location} · Base de données, {count, plural, one {# ligne} many {# lignes} other {# lignes}}",
+    "becomesRow": "« {title} » devient une ligne de la base de données « {target} ». Son texte est conservé, les colonnes sont d’abord vides.",
+    "moveAsRow": "Déplacer comme ligne"
   },
   "guardedMove": {
     "title": "Déplacer vers un espace partagé ?",
     "failedTitle": "Page non déplacée",
-    "workspaceTitle": "Déplacer vers un autre espace de travail ?"
+    "workspaceTitle": "Déplacer vers un autre espace de travail ?",
+    "rowTitle": "Déplacer dans une base de données ?"
   },
   "movePage": {
     "trail": "Déplacer",
@@ -97,7 +101,8 @@
     "current": "emplacement actuel",
     "untitled": "Sans titre",
     "loading": "Chargement des pages…",
-    "empty": "Aucun emplacement correspondant"
+    "empty": "Aucun emplacement correspondant",
+    "databaseHint": "{place} · Base de données"
   },
   "templatePicker": {
     "title": "Nouvelle page à partir d’un modèle",

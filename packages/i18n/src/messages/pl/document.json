@@ -498,5 +498,14 @@
     "undone": "Cofnięto przywrócenie.",
     "restoreError": "Przywracanie nie powiodło się: {message}",
     "readOnlyHint": "Możesz tylko czytać tę stronę. Nadal możesz przeglądać i porównywać wersje."
+  },
+  "description": {
+    "add": "Dodaj opis",
+    "edit": "Edytuj opis",
+    "hide": "Ukryj opis",
+    "show": "Pokaż opis",
+    "label": "Opis",
+    "placeholder": "Do czego to służy i co tu należy?",
+    "editHint": "Zapisuje po wyjściu lub naciśnięciu Ctrl+Enter, Esc anuluje."
   }
 }

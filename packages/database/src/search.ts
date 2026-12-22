@@ -21,7 +21,15 @@ export interface IndexDocumentInput {
   documentId: string;
   workspaceId: string;
   title: string;
+  /** The page's text, its files' text and, last, its description (`projectedText`). */
   plainText: string;
+  /**
+   * What the page is for (issue #451), as `plainText` ends with it. The
+   * semantic half needs to tell the two apart: the description belongs to the
+   * vector of the whole page and into no passage, because a passage is a
+   * stretch of the page's own text.
+   */
+  description?: string | null;
   archivedAt: Date | null;
   /**
    * The headings of `plainText`, so the passages cut out of it can say which
@@ -57,6 +65,23 @@ export interface IndexDocumentInput {
    * missing from it loses its passages; absent leaves them as they are.
    */
   attachmentPassages?: readonly AttachmentPassageSource[];
+}
+
+/** The projected text of a page: its own and its files', then its description. */
+export function projectedText(text: string, description: string | null | undefined): string {
+  if (description == null || description.length === 0) return text;
+  return text.length === 0 ? description : `${text}\n\n${description}`;
+}
+
+/** `projectedText` taken apart again: the text without the description behind it. */
+export function textWithoutDescription(
+  projected: string,
+  description: string | null | undefined,
+): string {
+  if (description == null || description.length === 0) return projected;
+  if (projected === description) return '';
+  const suffix = `\n\n${description}`;
+  return projected.endsWith(suffix) ? projected.slice(0, -suffix.length) : projected;
 }
 
 /**

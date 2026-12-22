@@ -65,7 +65,7 @@
   },
   "suggestParent": {
     "title": "Sugerir ubicación adecuada",
-    "description": "Búsqueda para «{title}»: las páginas con contenido más cercano. Se sugiere dónde se encuentra la mayoría de ellas.",
+    "description": "Búsqueda para «{title}»: páginas parecidas y descripciones que encajan. Se propone el lugar más adecuado.",
     "shareWarning": "«{target}» está compartida con el exterior, junto con todo su contenido. Si «{title}» acaba allí, también quedará compartida:",
     "sharePublicLink": "Enlace público (cualquiera con la dirección puede leerlo)",
     "shareGrantee": "Compartida con {email}",
@@ -75,18 +75,22 @@
     "loading": "Buscando sugerencias",
     "loadError": "No se han podido cargar las sugerencias",
     "emptyTitle": "Sin sugerencias",
-    "emptyDescription": "No hay páginas cuyo contenido sea lo bastante similar a esta. Muévela manualmente en el árbol de páginas.",
+    "emptyDescription": "No hay ninguna página parecida ni una descripción que encaje. Muévela a mano en el árbol de páginas.",
     "close": "Cerrar",
     "topLevel": "nivel superior",
     "location": "{location} · {count, plural, one {# subpágina} many {# subpáginas} other {# subpáginas}}",
     "matches": "Ya se encuentran allí: {titles}",
     "currentPlace": "Está aquí",
-    "moveHere": "Mover aquí"
+    "moveHere": "Mover aquí",
+    "locationDatabase": "{location} · Base de datos, {count, plural, one {# fila} many {# filas} other {# filas}}",
+    "becomesRow": "«{title}» se convierte en una fila de la base de datos «{target}». El texto se conserva y las columnas empiezan vacías.",
+    "moveAsRow": "Mover como fila"
   },
   "guardedMove": {
     "title": "¿Mover a un espacio compartido?",
     "failedTitle": "No se ha movido la página",
-    "workspaceTitle": "¿Mover a otro espacio de trabajo?"
+    "workspaceTitle": "¿Mover a otro espacio de trabajo?",
+    "rowTitle": "¿Mover a una base de datos?"
   },
   "movePage": {
     "trail": "Mover",
@@ -97,7 +101,8 @@
     "current": "ubicación actual",
     "untitled": "Sin título",
     "loading": "Cargando páginas…",
-    "empty": "No hay ninguna ubicación coincidente"
+    "empty": "No hay ninguna ubicación coincidente",
+    "databaseHint": "{place} · Base de datos"
   },
   "templatePicker": {
     "title": "Nueva página a partir de plantilla",

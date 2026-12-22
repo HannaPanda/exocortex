@@ -702,7 +702,12 @@
       "siblingsKeywords": "pagina adiacente livello accanto salta passa percorso",
       "siblingsPlaceholder": "Quale pagina su questo livello?",
       "siblingsEmpty": "Non c’è nient’altro su questo livello.",
-      "siblingsRows": "{count, plural, one {L’unica riga del database} many {Tutte le # righe del database} other {Tutte le # righe del database}}"
+      "siblingsRows": "{count, plural, one {L’unica riga del database} many {Tutte le # righe del database} other {Tutte le # righe del database}}",
+      "addDescription": "Aggiungi descrizione",
+      "editDescription": "Modifica descrizione",
+      "hideDescription": "Nascondi descrizione",
+      "showDescription": "Mostra descrizione",
+      "descriptionKeywords": "descrizione testo spiegazione sottotitolo scopo aggiungi modifica mostra nascondi"
     },
     "database": {
       "newRow": "Nuova riga",

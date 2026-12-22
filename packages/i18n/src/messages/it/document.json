@@ -498,5 +498,14 @@
     "undone": "Ripristino annullato.",
     "restoreError": "Ripristino non riuscito: {message}",
     "readOnlyHint": "Puoi solo leggere questa pagina. Puoi comunque visualizzarla e confrontarla."
+  },
+  "description": {
+    "add": "Aggiungi descrizione",
+    "edit": "Modifica descrizione",
+    "hide": "Nascondi descrizione",
+    "show": "Mostra descrizione",
+    "label": "Descrizione",
+    "placeholder": "A cosa serve e che cosa va qui?",
+    "editHint": "Salva quando esci o con Ctrl+Invio, Esc per annullare."
   }
 }

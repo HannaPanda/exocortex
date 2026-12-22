@@ -65,7 +65,7 @@
   },
   "suggestParent": {
     "title": "Suggerisci una posizione adatta",
-    "description": "Ricerca per “{title}”: le pagine con i contenuti più affini. Viene suggerita la posizione in cui si trova già la maggior parte di esse.",
+    "description": "Ricerca per «{title}»: pagine simili e descrizioni adatte. Viene proposto il posto più adatto.",
     "shareWarning": "“{target}” è condivisa all’esterno, insieme a tutti i contenuti sottostanti. Se “{title}” finisce lì, verrà condivisa a sua volta:",
     "sharePublicLink": "Link pubblico (chiunque abbia l’indirizzo può leggere)",
     "shareGrantee": "Condivisa con {email}",
@@ -75,18 +75,22 @@
     "loading": "Ricerca suggerimenti in corso",
     "loadError": "Impossibile caricare i suggerimenti",
     "emptyTitle": "Nessun suggerimento",
-    "emptyDescription": "Non ci sono pagine con contenuti sufficientemente affini a questa. Spostala a mano nella struttura delle pagine.",
+    "emptyDescription": "Non c’è nessuna pagina simile e nessuna descrizione adatta. Spostala a mano nell’albero delle pagine.",
     "close": "Chiudi",
     "topLevel": "livello principale",
     "location": "{location} · {count, plural, one {# sottopagina} many {# di sottopagine} other {# sottopagine}}",
     "matches": "Lì si trovano già: {titles}",
     "currentPlace": "Si trova qui",
-    "moveHere": "Sposta qui"
+    "moveHere": "Sposta qui",
+    "locationDatabase": "{location} · Database, {count, plural, one {# riga} many {# righe} other {# righe}}",
+    "becomesRow": "«{title}» diventa una riga del database «{target}». Il testo resta, le colonne all’inizio sono vuote.",
+    "moveAsRow": "Sposta come riga"
   },
   "guardedMove": {
     "title": "Spostare in uno spazio condiviso?",
     "failedTitle": "Pagina non spostata",
-    "workspaceTitle": "Spostare in un’altra area di lavoro?"
+    "workspaceTitle": "Spostare in un’altra area di lavoro?",
+    "rowTitle": "Spostare in un database?"
   },
   "movePage": {
     "trail": "Sposta",
@@ -97,7 +101,8 @@
     "current": "posizione attuale",
     "untitled": "Senza titolo",
     "loading": "Caricamento delle pagine…",
-    "empty": "Nessuna posizione corrispondente"
+    "empty": "Nessuna posizione corrispondente",
+    "databaseHint": "{place} · Database"
   },
   "templatePicker": {
     "title": "Nuova pagina da modello",

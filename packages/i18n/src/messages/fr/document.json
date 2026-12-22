@@ -498,5 +498,14 @@
     "undone": "Restauration annulée.",
     "restoreError": "La restauration a échoué : {message}",
     "readOnlyHint": "Tu as cette page en lecture seule. Tu peux tout de même la consulter et la comparer."
+  },
+  "description": {
+    "add": "Ajouter une description",
+    "edit": "Modifier la description",
+    "hide": "Masquer la description",
+    "show": "Afficher la description",
+    "label": "Description",
+    "placeholder": "À quoi sert cet endroit, et qu’est-ce qui y a sa place ?",
+    "editHint": "Enregistre en quittant ou avec Ctrl+Entrée, Échap pour annuler."
   }
 }

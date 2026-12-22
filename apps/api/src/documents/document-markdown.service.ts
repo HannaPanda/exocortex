@@ -110,6 +110,7 @@ export class DocumentMarkdownService {
         where: { id: documentId },
         select: {
           title: true,
+          description: true,
           icon: true,
           iconColor: true,
           type: true,
@@ -184,6 +185,7 @@ export class DocumentMarkdownService {
       filename: filenameFor(document.title),
       view: budgeted.view,
       chars: budgeted.chars,
+      description: document.description,
       map: budgeted.map,
       markdown: budgeted.markdown,
       // Both lists are cut for a caller who is here through a share (issue

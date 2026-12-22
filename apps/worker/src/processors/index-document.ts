@@ -3,6 +3,7 @@ import {
   type AttachmentPassageSource,
   type PassageAnchor,
   type PrismaClient,
+  projectedText,
   type SearchAdapter,
   type SearchBlockMapUnit,
   type StoredSearchBlockMap,
@@ -45,6 +46,7 @@ export function createIndexDocumentProcessor(dependencies: IndexingDependencies)
         id: true,
         workspaceId: true,
         title: true,
+        description: true,
         archivedAt: true,
         parent: { select: { type: true } },
         content: { select: { plainText: true, proseMirrorJson: true } },
@@ -71,12 +73,14 @@ export function createIndexDocumentProcessor(dependencies: IndexingDependencies)
     const pageText = document.content?.plainText ?? '';
     const attachments = collectAttachmentText(document.attachments);
     const attachmentText = attachments.text;
-    const plainText = attachmentText.length === 0 ? pageText : `${pageText}\n\n${attachmentText}`;
+    const text = attachmentText.length === 0 ? pageText : `${pageText}\n\n${attachmentText}`;
+    const plainText = projectedText(text, document.description);
     const blockMap = blockMapOf({
       proseMirrorJson: document.content?.proseMirrorJson,
       pageText,
       plainText,
       attachments,
+      descriptionLength: document.description?.length ?? 0,
     });
     if (blockMap.textDiffers) {
       logger.warn('Stored plain text differs from its JSON; page text left unlocated', {
@@ -95,6 +99,7 @@ export function createIndexDocumentProcessor(dependencies: IndexingDependencies)
         workspaceId: document.workspaceId,
         title: document.title,
         plainText,
+        description: document.description,
         archivedAt: document.archivedAt,
         ...(blockMap.map === undefined ? {} : { blockMap: blockMap.map }),
         isDatabaseRow: document.parent?.type === 'COLLECTION',
@@ -196,6 +201,7 @@ function blockMapOf(input: {
   pageText: string;
   plainText: string;
   attachments: { text: string; segments: readonly AttachmentTextSegment[] };
+  descriptionLength: number;
 }): { map: StoredSearchBlockMap | undefined; textDiffers: boolean } {
   const document = asProseMirrorDocument(input.proseMirrorJson);
   if (document === null && input.pageText.length > 0) return { map: undefined, textDiffers: false };
@@ -222,6 +228,17 @@ function blockMapOf(input: {
       attachment: index,
     });
   });
+
+  // The description stands behind everything else and in no block (issue
+  // #451); without a unit of its own a hit in it would name the last block.
+  if (input.descriptionLength > 0) {
+    units.push({
+      offset: input.plainText.length - input.descriptionLength,
+      blockId: null,
+      heading: null,
+      attachment: null,
+    });
+  }
 
   return {
     map: toStoredBlockMap({

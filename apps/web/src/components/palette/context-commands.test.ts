@@ -40,6 +40,7 @@ const handlers = (): { current: PageBodyHandlers } => ({
     setLayout: vi.fn(),
     setCoverPreset: vi.fn(),
     setOverview: vi.fn(),
+    setDescriptionHidden: vi.fn(),
     openProperties: vi.fn(),
     createChild: vi.fn(),
     copyLink: vi.fn(),

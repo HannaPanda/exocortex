@@ -1,7 +1,7 @@
 'use client';
 
 import { useQueryClient } from '@tanstack/react-query';
-import { FolderTreeIcon } from 'lucide-react';
+import { FolderTreeIcon, TableIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
 
@@ -76,6 +76,8 @@ export function SuggestParentDialog({
   const [warning, setWarning] = React.useState<{
     target: { parentId: string; title: string };
     shares: DocumentShare[];
+    /** The target is a database, so the page becomes one of its rows (ADR-011). */
+    becomesRow: boolean;
   } | null>(null);
   const [checking, setChecking] = React.useState(false);
 
@@ -103,13 +105,15 @@ export function SuggestParentDialog({
           ),
         staleTime: 0,
       });
-      if (inherited.inherited.length === 0) {
+      const becomesRow = suggestion.parentType === 'COLLECTION';
+      if (inherited.inherited.length === 0 && !becomesRow) {
         move(suggestion.parentId);
         return;
       }
       setWarning({
         target: { parentId: suggestion.parentId, title: suggestion.title },
         shares: inherited.inherited,
+        becomesRow,
       });
     } finally {
       setChecking(false);
@@ -142,25 +146,34 @@ export function SuggestParentDialog({
         {warning !== null ? (
           <Alert data-testid="suggest-parent-share-warning">
             <AlertDescription>
-              {t('shareWarning', { target: warning.target.title, title: node?.title ?? '' })}
-              <ul className="mt-2 list-disc pl-4">
-                {warning.shares.map((share) => (
-                  <li key={share.id}>
-                    {share.kind === 'PUBLIC_LINK'
-                      ? t('sharePublicLink')
-                      : share.grantee === null
-                        ? t('shareGranteeUnknown')
-                        : t('shareGrantee', { email: share.grantee.email })}
-                  </li>
-                ))}
-              </ul>
+              {warning.becomesRow ? (
+                <p data-testid="suggest-parent-row-notice">
+                  {t('becomesRow', { target: warning.target.title, title: node?.title ?? '' })}
+                </p>
+              ) : null}
+              {warning.shares.length > 0 ? (
+                <>
+                  {t('shareWarning', { target: warning.target.title, title: node?.title ?? '' })}
+                  <ul className="mt-2 list-disc pl-4">
+                    {warning.shares.map((share) => (
+                      <li key={share.id}>
+                        {share.kind === 'PUBLIC_LINK'
+                          ? t('sharePublicLink')
+                          : share.grantee === null
+                            ? t('shareGranteeUnknown')
+                            : t('shareGrantee', { email: share.grantee.email })}
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              ) : null}
               <span className="mt-2 flex gap-2">
                 <Button size="sm" variant="ghost" onClick={() => setWarning(null)}>
                   {t('cancel')}
                 </Button>
                 <Button
                   size="sm"
-                  variant="destructive"
+                  variant={warning.shares.length > 0 ? 'destructive' : 'default'}
                   data-testid="suggest-parent-share-confirm"
                   onClick={() => {
                     const target = warning.target.parentId;
@@ -168,7 +181,7 @@ export function SuggestParentDialog({
                     move(target);
                   }}
                 >
-                  {t('moveAnyway')}
+                  {t(warning.shares.length > 0 ? 'moveAnyway' : 'moveAsRow')}
                 </Button>
               </span>
             </AlertDescription>
@@ -220,6 +233,8 @@ function SuggestionRow({
   onMove: () => void;
 }) {
   const t = useTranslations('dialogs.suggestParent');
+  const isDatabase = suggestion.parentType === 'COLLECTION';
+  const PlaceIcon = isDatabase ? TableIcon : FolderTreeIcon;
   const location =
     suggestion.path.length === 0
       ? t('topLevel')
@@ -227,12 +242,20 @@ function SuggestionRow({
 
   return (
     <li className="flex items-start gap-3 rounded-md px-2 py-2 hover:bg-accent/60">
-      <FolderTreeIcon className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden />
+      <PlaceIcon className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden />
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
         <span className="truncate text-sm font-medium">{suggestion.title}</span>
         <span className="truncate text-xs text-muted-foreground">
-          {t('location', { location, count: suggestion.childCount })}
+          {t(isDatabase ? 'locationDatabase' : 'location', {
+            location,
+            count: suggestion.childCount,
+          })}
         </span>
+        {suggestion.description == null ? null : (
+          <span className="line-clamp-2 text-xs" data-testid="suggest-parent-description">
+            {suggestion.description}
+          </span>
+        )}
         {suggestion.matches.length > 0 ? (
           <span className="line-clamp-2 text-xs text-muted-foreground">
             {t('matches', {

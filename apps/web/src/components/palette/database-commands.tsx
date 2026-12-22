@@ -22,8 +22,8 @@ import {
 
 import { isCalendarColorType } from '@/components/database/calendar/entries';
 import { findViewTable, fitAllColumnWidths } from '@/components/database/column-fit';
-import { type DatabaseDescriptionState } from '@/components/database/database-description';
 import { showRowIconsOf } from '@/components/database/table-columns';
+import { type PageDescriptionState } from '@/components/document/page-description';
 import {
   useCreateDatabaseRow,
   useCreateDatabaseView,
@@ -71,7 +71,7 @@ export function useDatabaseCommands({
   readOnly: boolean;
   enabled: boolean;
   /** The database's description (issue #341): edit it, fold it away or back. */
-  description: DatabaseDescriptionState;
+  description: PageDescriptionState;
   /** The database's columns: a DATE one can remind (issue #372). */
   properties?: readonly DatabaseProperty[];
 }): void {

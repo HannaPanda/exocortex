@@ -62,6 +62,9 @@ describe('guidedPageWrite (issue #431)', () => {
       subtreeRootIds: [],
       snapshotId: null,
     });
+    expect(guidedPageWrite('PATCH', '/api/documents/d1', { description: null })).toMatchObject({
+      documentIds: ['d1'],
+    });
     expect(guidedPageWrite('PATCH', '/api/documents/d1', { layout: 'wide' })).toBeNull();
     expect(guidedPageWrite('PATCH', '/api/documents/d1', undefined)).toBeNull();
   });

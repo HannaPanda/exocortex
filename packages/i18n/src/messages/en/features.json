@@ -435,11 +435,21 @@
     },
     "where": "Manage templates in the workspace, use them when creating a page."
   },
+  "seitenbeschreibung": {
+    "title": "A description for every page",
+    "summary": "A page can say what it is for, for example “This is where I collect recipes”. The text stands pale under the title and appears in the page tree when you hover over the name.",
+    "details": {
+      "p1": "Hover over the head of a page and click “Add description”. Clicking the text opens it for editing again. The command palette (Ctrl+K) has “Add description”, “Edit”, “Hide” and “Show”. Empty the field and the description is gone.",
+      "p2": "Search reads the description too, and so does “Suggest a fitting place”. An empty page with a matching description is therefore suggested before anything lies under it. A publicly shared page does not show its description.",
+      "p3": "An agent reads it with exo_page_read and exo_page_tree and sets it with exo_page_description_set, for a database too. A new inbox already comes with a description you can change."
+    },
+    "where": "Under the title of a page, in the page tree and in the command palette."
+  },
   "ablage-vorschlag": {
     "title": "Suggested location for a page",
     "summary": "Instead of guessing where a new page belongs, you ask for a suggestion: eXocortex searches the tree and recommends suitable parent pages along with what is already there. This also acts as a safeguard against the most common mistake: filing a page one level too high.",
     "details": {
-      "p1": "The suggestion is derived from what is already there: title and summary are matched against the tree, returning several candidates with their paths and the pages already residing there. These neighboring pages are the real value, because they let you see whether you hit the right spot instead of trusting just a title.",
+      "p1": "The suggestion comes from what is already there: title and text are compared with the pages of the workspace and their descriptions. You get several candidates with their path, their description and the pages already lying there. If a database fits, it is named too; before moving, you are told that the page becomes a row there.",
       "p2": "You use it in two ways: when creating a new page, and via the menu of an existing page if you suspect it is misplaced. The second case is more common, as misplacement usually only becomes obvious in hindsight. Moving the page afterwards is done normally, by dragging or through the page menu.",
       "p3": "The mistake this is built to prevent is always the same: the page ends up directly under the top-level section, even though the sub-section where it belongs has long existed beneath it. The same safeguard is built in for agents: exo_page_create warns if a page is created one level too high."
     },
@@ -766,7 +776,7 @@
     "details": {
       "p1": "In the column header menu, choose “Add description” and write a sentence or two, such as what belongs in “Summary”. A small info icon next to the name shows that a description exists. If you clear the field, it is removed.",
       "p2": "You describe the database in the ⋯ menu next to the views using “Add description”. The text then appears above the tabs, on the database page, and anywhere it is embedded. You can hide and show it again in the same menu; it stays saved while hidden. In the command palette (Strg+K), the two steps are called “Edit database description” and “Hide” or “Show”.",
-      "p3": "An agent reads both descriptions with exo_database_schema. It sets a column’s description with exo_database_property_create or exo_database_property_update (description), and the database description with exo_database_description_set, which also hides and shows it. That way, it knows what a column means before filling it."
+      "p3": "An agent reads both descriptions with exo_database_schema. It sets a column’s description with exo_database_property_create or exo_database_property_update (description), and the database description with exo_page_description_set, which also hides and shows it. That way, it knows what a column means before filling it."
     },
     "where": "Column: in the column header menu. Database: in the ⋯ menu next to the views."
   },

@@ -3,6 +3,8 @@
 import {
   BotIcon,
   DownloadIcon,
+  EyeIcon,
+  EyeOffIcon,
   FileArchiveIcon,
   FilePlusIcon,
   FileTextIcon,
@@ -25,6 +27,7 @@ import {
   SmileIcon,
   SparklesIcon,
   TableIcon,
+  TextIcon,
   TrashIcon,
   UploadIcon,
 } from 'lucide-react';
@@ -64,6 +67,7 @@ export interface PageBodyHandlers {
   /** A cover from the gallery (issue #335). */
   setCoverPreset: (preset: DocumentCoverPreset) => void;
   setOverview: (on: boolean) => void;
+  setDescriptionHidden: (hidden: boolean) => void;
   openProperties: () => void;
   createChild: (type: 'PAGE' | 'COLLECTION') => void;
   copyLink: () => void;
@@ -87,6 +91,34 @@ function command(
 /** The same, under "Erstellen": it makes something new beneath the page. */
 function creating(pageCommand: PaletteCommand): PaletteCommand {
   return { ...pageCommand, group: 'create' };
+}
+
+/** What the page is for (issue #451): write it, fold it away or back. */
+function descriptionCommands(
+  detail: DocumentDetail,
+  handlers: React.RefObject<PageBodyHandlers>,
+  t: PageT,
+): PaletteCommand[] {
+  const written = detail.description != null;
+  const hidden = detail.descriptionHidden === true;
+  const edit = command(
+    'edit-description',
+    t(written ? 'editDescription' : 'addDescription'),
+    t('descriptionKeywords'),
+    <TextIcon className={ICON} />,
+    () => handlers.current.ask('edit-description'),
+  );
+  if (!written) return [edit];
+  return [
+    edit,
+    command(
+      'toggle-description',
+      t(hidden ? 'showDescription' : 'hideDescription'),
+      t('descriptionKeywords'),
+      hidden ? <EyeIcon className={ICON} /> : <EyeOffIcon className={ICON} />,
+      () => handlers.current.setDescriptionHidden(!hidden),
+    ),
+  ];
 }
 
 /**
@@ -133,6 +165,8 @@ export function pageBodyCommands(
     command('rename', t('rename'), t('renameKeywords'), <PencilIcon className={ICON} />, () =>
       h().ask('rename'),
     ),
+    // A database offers its own two beside its views (issue #341).
+    ...(detail.type === 'COLLECTION' ? [] : descriptionCommands(detail, handlers, t)),
     command('icon', t('changeIcon'), t('changeIconKeywords'), <SmileIcon className={ICON} />, () =>
       h().ask('change-icon'),
     ),

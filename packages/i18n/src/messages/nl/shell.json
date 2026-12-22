@@ -702,7 +702,12 @@
       "siblingsKeywords": "buurpagina zusterelement niveau ernaast daarnaast springen wisselen pad",
       "siblingsPlaceholder": "Welke pagina op dit niveau?",
       "siblingsEmpty": "Er bevindt zich verder niets op dit niveau.",
-      "siblingsRows": "{count, plural, one {De # rij van de database} other {Alle # rijen van de database}}"
+      "siblingsRows": "{count, plural, one {De # rij van de database} other {Alle # rijen van de database}}",
+      "addDescription": "Beschrijving toevoegen",
+      "editDescription": "Beschrijving bewerken",
+      "hideDescription": "Beschrijving verbergen",
+      "showDescription": "Beschrijving tonen",
+      "descriptionKeywords": "beschrijving tekst uitleg ondertitel doel toevoegen bewerken tonen verbergen"
     },
     "database": {
       "newRow": "Nieuwe rij",

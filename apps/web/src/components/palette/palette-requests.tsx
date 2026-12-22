@@ -16,6 +16,7 @@ import * as React from 'react';
 export type PaletteRequest =
   | 'rename'
   | 'change-icon'
+  | 'edit-description'
   | 'upload-cover'
   | 'generate-cover'
   | 'cover-from-url'

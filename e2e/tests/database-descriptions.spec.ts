@@ -102,22 +102,22 @@ test.describe('describing a column and a database (issue #341)', () => {
     const headers = { origin };
     await expect(page.getByTestId('database-shell')).toBeVisible({ timeout: 15_000 });
     // A database nobody described shows nothing.
-    await expect(page.getByTestId('database-description')).toHaveCount(0);
+    await expect(page.getByTestId('page-description')).toHaveCount(0);
 
     await page.getByTestId('view-actions').click();
-    await page.getByTestId('database-description-edit').click();
-    await page.getByTestId('database-description-input').fill('Alle Dokumente');
+    await page.getByTestId('page-description-edit').click();
+    await page.getByTestId('page-description-input').fill('Alle Dokumente');
     await page.keyboard.press('Control+Enter');
-    await expect(page.getByTestId('database-description')).toHaveText('Alle Dokumente', {
+    await expect(page.getByTestId('page-description')).toHaveText('Alle Dokumente', {
       timeout: 15_000,
     });
 
     await page.getByTestId('view-actions').click();
-    await page.getByTestId('database-description-toggle').click();
-    await expect(page.getByTestId('database-description')).toHaveCount(0, { timeout: 15_000 });
+    await page.getByTestId('page-description-toggle').click();
+    await expect(page.getByTestId('page-description')).toHaveCount(0, { timeout: 15_000 });
     await page.reload();
     await expect(page.getByTestId('database-shell')).toBeVisible({ timeout: 15_000 });
-    await expect(page.getByTestId('database-description')).toHaveCount(0);
+    await expect(page.getByTestId('page-description')).toHaveCount(0);
 
     const tokenResponse = await page.request.post('/api/me/api-tokens', {
       data: {
@@ -137,14 +137,14 @@ test.describe('describing a column and a database (issue #341)', () => {
         await callTool(page.request, secret, 'exo_database_schema', { documentId: databaseId }),
       ).toContain('Beschreibung (ausgeblendet): Alle Dokumente');
       expect(
-        await callTool(page.request, secret, 'exo_database_description_set', {
+        await callTool(page.request, secret, 'exo_page_description_set', {
           documentId: databaseId,
           description: 'Alle Dokumente aus dem Archiv',
           hidden: false,
         }),
       ).toContain('Beschreibung: Alle Dokumente aus dem Archiv');
       await page.reload();
-      await expect(page.getByTestId('database-description')).toHaveText(
+      await expect(page.getByTestId('page-description')).toHaveText(
         'Alle Dokumente aus dem Archiv',
         { timeout: 15_000 },
       );
@@ -152,5 +152,69 @@ test.describe('describing a column and a database (issue #341)', () => {
       await page.request.delete(`/api/documents/${databaseId}`, { headers });
       await page.request.delete(`/api/me/api-tokens/${token.id}`, { headers });
     }
+  });
+
+  test('a page says what it is for, and a new page is filed there (issue #451)', async ({
+    page,
+    baseURL,
+  }) => {
+    test.setTimeout(120_000);
+    const headers = { origin: baseURL ?? '' };
+    const mark = Date.now().toString(36);
+    await page.goto('/arbeitsbereich');
+    await page.waitForURL(/\/arbeitsbereich\/[a-z0-9]+/, { timeout: 60_000 });
+    const workspaceId = /arbeitsbereich\/([a-z0-9]+)/.exec(page.url())?.[1] ?? '';
+    const create = async (title: string): Promise<string> => {
+      const response = await page.request.post(`/api/workspaces/${workspaceId}/documents`, {
+        headers,
+        data: { title, parentId: null, type: 'PAGE' },
+      });
+      expect(response.ok(), await response.text()).toBe(true);
+      return ((await response.json()) as { id: string }).id;
+    };
+    const shelf = await create(`Sammlung ${mark}`);
+    const purpose = `Hier sammle ich Quarkspeisen${mark}`;
+
+    await page.goto(`/arbeitsbereich/${workspaceId}/seite/${shelf}`);
+    await expect(page.getByTestId('document-title')).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByTestId('page-description')).toHaveCount(0);
+    await page.getByTestId('document-title').hover();
+    await page.getByTestId('add-description').click();
+    await page.getByTestId('page-description-input').fill(purpose);
+    await page.keyboard.press('Control+Enter');
+    await expect(page.getByTestId('page-description')).toHaveText(purpose, { timeout: 15_000 });
+
+    // The tree shows it to the pointer and names it to a screen reader.
+    await page.getByTestId(`tree-link-${shelf}`).hover();
+    await expect(page.locator('[data-slot="tooltip-content"]')).toContainText(purpose);
+    await expect(page.locator(`[data-tree-item="${shelf}"]`)).toHaveAttribute(
+      'aria-description',
+      purpose,
+    );
+
+    // Clicking the text opens the editor, and Escape leaves it as it was.
+    await page.getByTestId('page-description').click();
+    await page.getByTestId('page-description-input').fill('Verworfen');
+    await page.keyboard.press('Escape');
+    await expect(page.getByTestId('page-description')).toHaveText(purpose);
+
+    const suggested = async (): Promise<{ parentId: string | null; description?: string }[]> => {
+      const response = await page.request.post(
+        `/api/workspaces/${workspaceId}/documents/suggest-parent`,
+        { headers, data: { title: `Quarkspeisen${mark}` } },
+      );
+      return ((await response.json()) as { suggestions: { parentId: string | null }[] })
+        .suggestions;
+    };
+    await expect
+      .poll(
+        async () => (await suggested()).find((entry) => entry.parentId === shelf)?.description,
+        {
+          timeout: 30_000,
+        },
+      )
+      .toBe(purpose);
+
+    await page.request.post(`/api/documents/${shelf}/archive`, { headers });
   });
 });

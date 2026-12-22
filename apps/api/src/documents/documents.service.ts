@@ -16,6 +16,7 @@ import {
   type DocumentDeletionPreview,
   type DocumentDetail,
   type DocumentSummary,
+  type IndexDocumentJob,
   type MoveDocumentRequest,
   QUEUE_NAMES,
   type UpdateDocumentRequest,
@@ -144,8 +145,7 @@ export class DocumentsService {
           aiRuleMode: true,
           aiRuleTrigger: true,
           aiRulePriority: true,
-          databaseDescription: true,
-          databaseDescriptionHidden: true,
+          descriptionHidden: true,
           createdBy: { select: { name: true } },
           updatedBy: { select: { name: true } },
         },
@@ -204,8 +204,7 @@ export class DocumentsService {
       updatedByName: row.updatedBy.name,
       parentType,
       rowCount,
-      databaseDescription: row.type === 'COLLECTION' ? row.databaseDescription : null,
-      databaseDescriptionHidden: row.type === 'COLLECTION' && row.databaseDescriptionHidden,
+      descriptionHidden: row.descriptionHidden,
       // A share cannot be passed on (issue #83, ADR-044), and handing a page
       // outward is the ADMIN bar rather than the writing one.
       canShare:
@@ -229,6 +228,8 @@ export class DocumentsService {
      * transaction rather than a silent duplicate.
      */
     isInbox?: boolean;
+    /** What the new page is for (issue #451); the inbox starts out with one. */
+    description?: string;
     /**
      * The Yjs state the new page starts out with, instead of an empty one
      * (issue #79, ADR-039). Only a page that does not exist yet can be given
@@ -277,6 +278,7 @@ export class DocumentsService {
           parentId,
           type: input.request.type,
           title: input.request.title,
+          description: input.description ?? null,
           icon: input.request.icon ?? null,
           iconColor: input.request.iconColor ?? null,
           // A database is unusable in the reading measure, so it defaults to
@@ -353,13 +355,6 @@ export class DocumentsService {
     assertPolicy(canEditDocument(context.role, context.document));
     const unchanged = await this.unchangedSummary(input.documentId, input.request);
     if (unchanged !== null) return unchanged;
-    if (
-      context.document.type !== 'COLLECTION' &&
-      (input.request.databaseDescription !== undefined ||
-        input.request.databaseDescriptionHidden !== undefined)
-    ) {
-      throw AppError.validation('Only a database has a database description');
-    }
 
     if (input.request.aiRuleMode === 'on_demand') {
       const effectiveTrigger =
@@ -440,11 +435,11 @@ export class DocumentsService {
     await this.realtime.emit('document.updated', context.workspaceId, input.correlationId, {
       document: summary,
     });
-    if (input.request.title !== undefined) {
+    if (input.request.title !== undefined || input.request.description !== undefined) {
       await this.enqueueIndexing(
         input.documentId,
         context.workspaceId,
-        'title_changed',
+        input.request.title === undefined ? 'description_changed' : 'title_changed',
         input.correlationId,
       );
     }
@@ -526,17 +521,12 @@ export class DocumentsService {
       ...(request.overviewMode === undefined
         ? {}
         : { overviewMode: OVERVIEW_MODE_TO_DB[request.overviewMode] }),
-      ...(request.databaseDescription === undefined
+      ...(request.description === undefined
         ? {}
-        : {
-            databaseDescription:
-              request.databaseDescription === null || request.databaseDescription === ''
-                ? null
-                : request.databaseDescription,
-          }),
-      ...(request.databaseDescriptionHidden === undefined
+        : { description: request.description === '' ? null : request.description }),
+      ...(request.descriptionHidden === undefined
         ? {}
-        : { databaseDescriptionHidden: request.databaseDescriptionHidden }),
+        : { descriptionHidden: request.descriptionHidden }),
       updatedById: userId,
     };
   }
@@ -591,7 +581,7 @@ export class DocumentsService {
   async enqueueIndexing(
     documentId: string,
     workspaceId: string,
-    reason: 'materialized' | 'title_changed' | 'archived' | 'restored' | 'deleted' | 'manual',
+    reason: IndexDocumentJob['reason'],
     correlationId: string,
   ): Promise<void> {
     await this.queues.enqueue(QUEUE_NAMES.searchIndexing, {

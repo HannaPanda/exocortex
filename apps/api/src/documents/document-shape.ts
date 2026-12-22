@@ -21,6 +21,8 @@ export interface DocumentRow {
   parentId: string | null;
   type: 'PAGE' | 'COLLECTION' | 'PROJECT';
   title: string;
+  /** What the page is for (issue #451); absent where a query does not read it. */
+  description?: string | null;
   icon: string | null;
   /** Validated by the contract, so the column is a plain string here. */
   iconColor: string | null;
@@ -56,6 +58,7 @@ export const DOCUMENT_SELECT = {
   parentId: true,
   type: true,
   title: true,
+  description: true,
   icon: true,
   iconColor: true,
   layout: true,
@@ -135,6 +138,7 @@ export function toSummary(row: DocumentRow): DocumentSummary {
     parentId: row.parentId,
     type: row.type,
     title: row.title,
+    ...(row.description === undefined ? {} : { description: row.description }),
     icon: row.icon,
     iconColor: toIconColor(row.iconColor),
     layout: LAYOUT_TO_CONTRACT[row.layout],

@@ -65,7 +65,7 @@ const ROW_TRASH_ROUTE = /^\/api\/documents\/[^/]+\/rows\/trash$/u;
 
 /**
  * The pages a write would change in a way that reaches later runs when a page
- * acts on them: its text, its title, its place, whether it is in force (its
+ * acts on them: its text, its title or description, its place, whether it is in force (its
  * own and that of every page under it), or a row's values. `null` for every
  * other request, a new page under such a page included, because that is an
  * ordinary page. Whether a named page acts on later runs is the caller's
@@ -85,7 +85,12 @@ export function guidedPageWrite(
   if (row !== undefined) return pages([decoded(row)]);
   if (ROW_VALUES_ROUTE.test(path)) return pages(stringsOf(fieldOf(body, 'rowIds')));
   const page = DOCUMENT_ROUTE.exec(path)?.[1];
-  if (page === undefined || fieldOf(body, 'title') === undefined) return null;
+  if (page === undefined) return null;
+  // The description stands under the title and says what the page is for
+  // (issue #451), so it counts as the title does.
+  if (fieldOf(body, 'title') === undefined && fieldOf(body, 'description') === undefined) {
+    return null;
+  }
   return pages([decoded(page)]);
 }
 

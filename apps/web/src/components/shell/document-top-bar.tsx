@@ -15,6 +15,7 @@ import {
   SlidersHorizontalIcon,
   StarIcon,
   StarOffIcon,
+  TextIcon,
   TrashIcon,
   UploadIcon,
 } from 'lucide-react';
@@ -38,6 +39,7 @@ import {
 import { useFavoriteToggleCommand } from '@/components/palette/favorite-commands';
 import { useOverviewPinCommand } from '@/components/palette/overview-commands';
 import { usePageMenuCommands } from '@/components/palette/page-commands';
+import { useAskPalette } from '@/components/palette/palette-requests';
 import {
   useArchiveDocument,
   useDocumentTree,
@@ -223,6 +225,7 @@ export function DocumentTopBar({
           canShare={detail.canShare}
           archived={archived}
           onOpenProperties={onOpenProperties}
+          descriptionItem={<EditDescriptionItem detail={detail} archived={archived} />}
           onOpenTemplateSettings={() => setTemplateSettings(true)}
           onOpenShare={() => setSharing(true)}
           onOpenHistory={history.open}
@@ -277,6 +280,24 @@ export function DocumentTopBar({
  * its own right. It takes callbacks and nothing else, so it holds no state and
  * knows nothing about workspaces.
  */
+/**
+ * "Beschreibung bearbeiten" (issue #451), on a page that can be written. A
+ * database has it in the menu beside its views.
+ */
+function EditDescriptionItem({ detail, archived }: { detail: DocumentDetail; archived: boolean }) {
+  const t = useTranslations('document.description');
+  const askPalette = useAskPalette();
+  if (archived || detail.access === 'read' || detail.type === 'COLLECTION') return null;
+  return (
+    <DropdownMenuItem
+      data-testid="edit-page-description"
+      onClick={() => askPalette('edit-description')}
+    >
+      <TextIcon /> {t(detail.description == null ? 'add' : 'edit')}
+    </DropdownMenuItem>
+  );
+}
+
 function PageActionsMenu({
   documentId,
   title,
@@ -284,6 +305,7 @@ function PageActionsMenu({
   canShare,
   archived,
   onOpenProperties,
+  descriptionItem,
   onOpenTemplateSettings,
   onOpenShare,
   onOpenHistory,
@@ -307,6 +329,7 @@ function PageActionsMenu({
   canShare: boolean;
   archived: boolean;
   onOpenProperties: () => void;
+  descriptionItem: React.ReactNode;
   onOpenTemplateSettings: () => void;
   onOpenShare: () => void;
   onOpenHistory: () => void;
@@ -363,6 +386,7 @@ function PageActionsMenu({
         <DropdownMenuItem data-testid="open-page-properties" onClick={onOpenProperties}>
           <SlidersHorizontalIcon /> {t('properties')}
         </DropdownMenuItem>
+        {descriptionItem}
         <DropdownMenuItem data-testid="open-template-settings" onClick={onOpenTemplateSettings}>
           <LayoutTemplateIcon /> {t('template')}
         </DropdownMenuItem>

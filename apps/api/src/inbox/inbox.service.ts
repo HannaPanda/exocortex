@@ -26,9 +26,10 @@ const INBOX_TITLE = 'Eingang';
 /** Lucide, like every other drawn page icon. */
 const INBOX_ICON = 'lucide:inbox';
 
-const INBOX_INTRO =
+/** The description a new inbox starts out with; anybody may rewrite it (issue #451). */
+const INBOX_DESCRIPTION =
   'Hier landet, was schnell erfasst wurde: Gedanken, Textschnipsel, Links. ' +
-  'Einträge bleiben gewöhnliche Seiten und werden von hier aus einsortiert.\n';
+  'Einträge bleiben gewöhnliche Seiten und werden von hier aus einsortiert.';
 
 /**
  * The inbox, and the capture that fills it (issue #71, ADR-036).
@@ -222,14 +223,7 @@ export class InboxService {
         },
         correlationId: input.correlationId,
         isInbox: true,
-      });
-      await this.content.write({
-        documentId: inbox.id,
-        userId: input.userId,
-        request: { markdown: INBOX_INTRO, mode: 'replace' },
-        correlationId: input.correlationId,
-        source: 'api',
-        growth: 'exempt',
+        description: INBOX_DESCRIPTION,
       });
       return { parent: inbox, created: true };
     } catch (error) {

@@ -116,6 +116,7 @@ export const indexDocumentJobSchema = jobBase.extend({
   reason: z.enum([
     'materialized',
     'title_changed',
+    'description_changed',
     'archived',
     'restored',
     'deleted',

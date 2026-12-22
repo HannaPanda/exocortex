@@ -1719,6 +1719,14 @@ describes each of them.
   once); that client is linked to the memory resource only and serves only the
   account that made it. PKCE has no exception. It reads what the person reads,
   and the consent page says so.
+- ADR-148: a page says what it is for, in one field the search reads.
+  `Document.description` serves pages, databases and projects (its columns keep
+  the old `databaseDescription` names behind `@map`). It is the last stretch of
+  the search projection with a unit of its own in no block, leads the vector of
+  the whole page and goes into no passage. "Passenden Ort vorschlagen" ranks a
+  described page for itself and offers databases (`parentType`), which the
+  browser asks about first because the page becomes a row. A run writes it
+  where it may write a title; a public link does not show it.
   Full list: `docs/adr/`.
 
 ## How to extend the system

@@ -435,11 +435,21 @@
     },
     "where": "Gérer les modèles dans l’espace de travail, les utiliser lors de la création d’une page."
   },
+  "seitenbeschreibung": {
+    "title": "Une description pour chaque page",
+    "summary": "Une page peut dire à quoi elle sert, par exemple « Je rassemble ici mes recettes de cuisine ». Le texte apparaît en teinte pâle sous le titre, et dans l’arborescence quand tu passes la souris sur le nom.",
+    "details": {
+      "p1": "Passe la souris sur l’en-tête d’une page et clique sur « Ajouter une description ». Un clic sur le texte le rouvre pour le modifier. La palette de commandes (Ctrl+K) propose « Ajouter une description », « Modifier », « Masquer » et « Afficher ». Si tu vides le champ, la description disparaît.",
+      "p2": "La recherche lit aussi la description, et la suggestion d’emplacement également. Une page vide avec une description adaptée est donc proposée avant même de contenir quoi que ce soit. Une page partagée publiquement n’affiche pas sa description.",
+      "p3": "Un agent la lit avec exo_page_read et exo_page_tree et l’écrit avec exo_page_description_set, aussi pour une base de données. Une nouvelle boîte de réception a déjà une description que tu peux changer."
+    },
+    "where": "Sous le titre d’une page, dans l’arborescence et dans la palette de commandes."
+  },
   "ablage-vorschlag": {
     "title": "Suggestion d’emplacement pour une page",
     "summary": "Au lieu de deviner où ranger une nouvelle page, demande-le : eXocortex parcourt l’arborescence et indique les pages parentes adaptées ainsi que ce qui s’y trouve déjà. Cela évite aussi l’erreur la plus fréquente : ranger une page un niveau trop haut.",
     "details": {
-      "p1": "La suggestion part de ce qui existe déjà : le titre et le résumé sont confrontés à l’arborescence, et plusieurs propositions reviennent avec leur chemin et les pages qui s’y trouvent déjà. Ces pages voisines constituent la véritable valeur ajoutée, car elles te permettent de vérifier que tu es au bon endroit au lieu de te fier à un simple titre.",
+      "p1": "La suggestion part de ce qui existe déjà : le titre et le texte sont comparés aux pages de l’espace de travail et à leurs descriptions. Tu reçois plusieurs candidats avec leur chemin, leur description et les pages qui s’y trouvent déjà. Si une base de données convient, elle est citée aussi ; avant le déplacement, il est indiqué que la page y devient une ligne.",
       "p2": "Tu l’utilises dans deux directions : à la création d’une nouvelle page, et depuis le menu d’une page existante si tu soupçonnes qu’elle est mal rangée. Ce second cas est le plus fréquent, car un mauvais classement ne se remarque souvent qu’après coup. Le déplacement se fait ensuite normalement, par glisser-déposer ou via le menu de la page.",
       "p3": "L’erreur que cette fonction prévient est toujours la même : la page atterrit directement sous la section principale, alors que la sous-section à laquelle elle appartient existe déjà en dessous. Le même garde-fou est intégré pour les agents : exo_page_create avertit lorsqu’une création a lieu un niveau trop haut."
     },
@@ -766,7 +776,7 @@
     "details": {
       "p1": "Dans le menu de l’en-tête de colonne, choisis « Ajouter une description » et écris une ou deux phrases, par exemple ce que doit contenir « Résumé ». Une petite icône d’information à côté du nom indique qu’une description existe. Si tu vides le champ, elle disparaît.",
       "p2": "Tu peux décrire la base de données dans le menu ⋯ à côté des vues avec « Ajouter une description ». Le texte s’affiche alors au-dessus des onglets, sur la page de la base de données et partout où elle est intégrée. Dans ce même menu, tu peux la masquer et la réafficher ; une fois masquée, elle reste enregistrée. Dans la palette de commandes (Strg+K), les deux actions s’appellent « Modifier la description de la base de données » et « Masquer » ou « Afficher ».",
-      "p3": "Un agent lit les deux descriptions avec exo_database_schema. Il définit celle d’une colonne avec exo_database_property_create ou exo_database_property_update (description), et celle de la base de données avec exo_database_description_set, qui permet aussi de la masquer et de l’afficher. De cette façon, il sait ce que signifie une colonne avant de la remplir."
+      "p3": "Un agent lit les deux descriptions avec exo_database_schema. Il définit celle d’une colonne avec exo_database_property_create ou exo_database_property_update (description), et celle de la base de données avec exo_page_description_set, qui permet aussi de la masquer et de l’afficher. De cette façon, il sait ce que signifie une colonne avant de la remplir."
     },
     "where": "Colonne : dans le menu de l’en-tête de colonne. Base de données : dans le menu ⋯ à côté des vues."
   },

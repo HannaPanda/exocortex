@@ -11,9 +11,16 @@ import { rowCollectionIdOf } from '@/components/database/row-header-layout';
 import { RowPropertiesHeader } from '@/components/database/row-properties-header';
 import { hasPageCover } from '@/components/document/cover-gallery';
 import { PageCover, PageCoverAddButton } from '@/components/document/page-cover';
+import {
+  PageDescription,
+  PageDescriptionAddButton,
+  type PageDescriptionState,
+  usePageDescription,
+} from '@/components/document/page-description';
 import { PageIconAddButton, PageIconButton } from '@/components/document/page-icon-picker';
 import { PageOverview } from '@/components/document/page-overview';
 import { CollaborativeEditor } from '@/components/editor/collaborative-editor';
+import { usePaletteRequest } from '@/components/palette/palette-requests';
 import { refreshDatabaseRows } from '@/lib/api/database-rows-refresh';
 import { useUpdateDocument } from '@/lib/api/document-queries';
 import { useDocumentHrefs } from '@/lib/document-href-context';
@@ -49,6 +56,15 @@ export function PageHead({
   const queryClient = useQueryClient();
   // A row's name is also a cell of the table beside it (issue #239).
   const collectionId = rowCollectionIdOf(detail);
+  const description = usePageDescription(workspaceId, detail.id);
+  // A database shows its description above its views, wherever it is embedded
+  // (issue #341), so its page does not show it a second time.
+  const describes = detail.type !== 'COLLECTION';
+  usePaletteRequest(
+    'edit-description',
+    description.startEditing,
+    describes && !readOnly && titleAnswersPalette,
+  );
   return (
     <>
       <PageDecorations
@@ -56,6 +72,7 @@ export function PageHead({
         documentId={detail.id}
         detail={detail}
         readOnly={readOnly}
+        description={describes ? description : null}
       />
       {detail.icon === null ? null : (
         <PageIconButton workspaceId={workspaceId} document={detail} readOnly={readOnly} />
@@ -76,6 +93,9 @@ export function PageHead({
             });
         }}
       />
+      {describes ? (
+        <PageDescription state={description} editable={!readOnly} className="-mt-3 mb-5" />
+      ) : null}
     </>
   );
 }
@@ -219,11 +239,14 @@ function PageDecorations({
   documentId,
   detail,
   readOnly,
+  description,
 }: {
   workspaceId: string;
   documentId: string;
   detail: DocumentDetail;
   readOnly: boolean;
+  /** `null` where the page does not show its description under the title. */
+  description: PageDescriptionState | null;
 }) {
   if (readOnly) return null;
   if (detail.icon !== null && hasPageCover(detail)) return null;
@@ -234,6 +257,11 @@ function PageDecorations({
       ) : null}
       {hasPageCover(detail) ? null : (
         <PageCoverAddButton workspaceId={workspaceId} documentId={documentId} />
+      )}
+      {description === null ||
+      description.editing ||
+      (description.description !== null && !description.hidden) ? null : (
+        <PageDescriptionAddButton state={description} />
       )}
     </div>
   );

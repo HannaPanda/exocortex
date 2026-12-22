@@ -702,7 +702,12 @@
       "siblingsKeywords": "página vizinha irmã nível ao lado pular alternar caminho",
       "siblingsPlaceholder": "Qual página neste nível?",
       "siblingsEmpty": "Não há mais nada neste nível.",
-      "siblingsRows": "{count, plural, one {A # linha do banco de dados} many {Todas as # linhas do banco de dados} other {Todas as # linhas do banco de dados}}"
+      "siblingsRows": "{count, plural, one {A # linha do banco de dados} many {Todas as # linhas do banco de dados} other {Todas as # linhas do banco de dados}}",
+      "addDescription": "Adicionar descrição",
+      "editDescription": "Editar descrição",
+      "hideDescription": "Ocultar descrição",
+      "showDescription": "Mostrar descrição",
+      "descriptionKeywords": "descrição texto explicação subtítulo finalidade adicionar editar mostrar ocultar"
     },
     "database": {
       "newRow": "Nova linha",

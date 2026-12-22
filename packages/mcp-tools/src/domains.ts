@@ -209,7 +209,7 @@ const DOMAIN_SPECS: Readonly<Record<ToolDomain, DomainSpec>> = {
     ],
   },
   appearance: {
-    label: 'Titelbild, Layout, KI-Regel einer Seite, Übersichtsseiten.',
+    label: 'Titelbild, Layout, Beschreibung und KI-Regel einer Seite, Übersichtsseiten.',
     keywords: [
       'titelbild',
       'cover',
@@ -219,6 +219,7 @@ const DOMAIN_SPECS: Readonly<Record<ToolDomain, DomainSpec>> = {
       'overview',
       'ki-regel',
       'seitenbreite',
+      'beschreibung',
       'darstellung',
     ],
   },

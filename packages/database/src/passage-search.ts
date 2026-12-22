@@ -301,7 +301,12 @@ export class PostgresPassageSearch implements PassageSearchPort {
         AND index."archivedAt" IS NULL
         AND (
           (embedding."blockId" IS NOT NULL AND strpos(content."plainText", embedding."chunkText") > 0)
-          OR (embedding."blockId" IS NULL AND length(index."plainText") <= ${CHUNK_THRESHOLD_CHARS})
+          OR (
+            embedding."blockId" IS NULL
+            -- A description behind the text makes no passages (issue #451).
+            AND length(index."plainText") - COALESCE(length(document."databaseDescription") + 2, 0)
+              <= ${CHUNK_THRESHOLD_CHARS}
+          )
         )
       ORDER BY ${distance(literal)}
       LIMIT ${query.passageLimit}

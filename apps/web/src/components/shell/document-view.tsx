@@ -87,6 +87,8 @@ export function DocumentView({ workspaceId, documentId }: DocumentViewProps) {
         documentId,
         request: { overviewMode: on ? 'auto' : 'off' },
       }),
+    setDescriptionHidden: (descriptionHidden) =>
+      void updateDocument.mutateAsync({ documentId, request: { descriptionHidden } }),
     openProperties: () => setPropertiesOpen(true),
     createChild: (type) => {
       void createDocument

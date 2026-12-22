@@ -435,11 +435,21 @@
     },
     "where": "Sjablonen beheren in de werkruimte, gebruiken bij het aanmaken van een pagina."
   },
+  "seitenbeschreibung": {
+    "title": "Een beschrijving voor elke pagina",
+    "summary": "Een pagina kan zeggen waar ze voor is, bijvoorbeeld “Hier verzamel ik recepten”. De tekst staat licht onder de titel en verschijnt in de paginaboom als je met de muis over de naam gaat.",
+    "details": {
+      "p1": "Ga met de muis over de kop van een pagina en klik op “Beschrijving toevoegen”. Een klik op de tekst opent hem weer om te bewerken. In het opdrachtenpalet (Ctrl+K) staan “Beschrijving toevoegen”, “bewerken”, “verbergen” en “tonen”. Maak je het veld leeg, dan is de beschrijving weg.",
+      "p2": "Het zoeken leest de beschrijving mee, en het voorstel voor een plek ook. Een lege pagina met een passende beschrijving wordt daarom voorgesteld voordat er iets onder ligt. Een openbaar gedeelde pagina toont de beschrijving niet.",
+      "p3": "Een agent leest haar met exo_page_read en exo_page_tree en stelt haar in met exo_page_description_set, ook bij een database. Een nieuwe inbox heeft al een beschrijving die je kunt wijzigen."
+    },
+    "where": "Onder de titel van een pagina, in de paginaboom en in het opdrachtenpalet."
+  },
   "ablage-vorschlag": {
     "title": "Suggestie voor waar een pagina thuishoort",
     "summary": "In plaats van te raden waar een nieuwe pagina thuishoort, vraag je erom: eXocortex doorzoekt de boomstructuur en noemt de passende bovenliggende pagina’s inclusief wat daar al staat. Dat is ook de rem op de meest gemaakte fout: een pagina één niveau te hoog opslaan.",
     "details": {
-      "p1": "De suggestie komt voort uit wat er al is: de titel en samenvatting worden vergeleken met de boomstructuur, en je krijgt meerdere kandidaten terug met pad en met de pagina’s die daar al staan. Die buren vormen de echte meerwaarde, omdat je daaraan ziet of je goed zit, in plaats van blind op een titel te vertrouwen.",
+      "p1": "Het voorstel komt uit wat er al is: titel en tekst worden vergeleken met de pagina’s van de werkruimte en hun beschrijvingen. Je krijgt meerdere kandidaten met pad, beschrijving en de pagina’s die er al liggen. Past een database, dan wordt die ook genoemd; vóór het verplaatsen staat er dat de pagina daar een rij wordt.",
       "p2": "Je gebruikt het in twee richtingen: bij het aanmaken van een nieuwe pagina, en via het menu van een bestaande pagina als je het vermoeden hebt dat die verkeerd staat. Dat tweede geval komt vaker voor, want een verkeerde plek valt meestal pas achteraf op. Verplaatsen doe je daarna gewoon zoals altijd, via slepen of via het paginamenu.",
       "p3": "De fout waarvoor dit is gebouwd, is altijd dezelfde: de pagina belandt direct onder het hoofdgedeelte, terwijl het subgedeelte waar hij thuishoort er allang onder staat. Voor agents is dezelfde rem ingebouwd: exo_page_create waarschuwt wanneer er een niveau te hoog wordt aangemaakt."
     },
@@ -766,7 +776,7 @@
     "details": {
       "p1": "Kies in het menu van de kolomkop „Beschrijving toevoegen” en schrijf een of twee zinnen, bijvoorbeeld wat er in „Samenvatting” moet staan. Een klein info-icoontje naast de naam laat zien dat er een beschrijving is. Maak je het veld leeg, dan is deze weer verdwenen.",
       "p2": "De database beschrijf je via het menu ⋯ naast de weergaven met „Beschrijving toevoegen”. De tekst staat dan boven de tabbladen, op de pagina van de database en overal waar deze is ingebed. In hetzelfde menu verberg je hem weer of maak je hem zichtbaar; verborgen blijft de tekst bewaard. In het opdrachtpalet (Strg+K) heten deze stappen „Databasebeschrijving bewerken” en „verbergen” resp. „weergeven”.",
-      "p3": "Een agent leest beide beschrijvingen met exo_database_schema. Die van een kolom stelt deze in met exo_database_property_create of exo_database_property_update (description), en die van de database met exo_database_description_set, waarmee deze ook wordt in- of uitgeschakeld. Zo weet de agent wat een kolom betekent voordat deze wordt gevuld."
+      "p3": "Een agent leest beide beschrijvingen met exo_database_schema. Die van een kolom stelt deze in met exo_database_property_create of exo_database_property_update (description), en die van de database met exo_page_description_set, waarmee deze ook wordt in- of uitgeschakeld. Zo weet de agent wat een kolom betekent voordat deze wordt gevuld."
     },
     "where": "Kolom: in het menu van de kolomkop. Database: in het menu ⋯ naast de weergaven."
   },

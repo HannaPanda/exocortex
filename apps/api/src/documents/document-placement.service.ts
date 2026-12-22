@@ -28,10 +28,19 @@ const MAX_QUERY_CHARS = 1_000;
  */
 const CONTAINER_WEIGHT = 0.5;
 
+/**
+ * What a hit still argues for the place it hangs in when it says itself what
+ * it is for (issue #451). Slightly less than for itself, so an empty page
+ * "Rezepte -- hier sammle ich Kochrezepte" wins over the level it stands on,
+ * while three described neighbours still win for the section they share.
+ */
+const DESCRIBED_PARENT_WEIGHT = 0.75;
+
 interface DocumentRow {
   id: string;
   parentId: string | null;
   title: string;
+  description: string | null;
   type: 'PAGE' | 'COLLECTION' | 'PROJECT';
 }
 
@@ -51,6 +60,11 @@ interface DocumentRow {
  * written, nothing is moved, and the matches that produced each candidate
  * travel with it so a reader can disagree with the argument rather than only
  * with the conclusion.
+ *
+ * A page that says what it is for (issue #451) argues for itself, even with
+ * nothing under it: the search reads the description, so such a page turns up
+ * among the neighbours. A database is a place too, and the answer says that it
+ * is one, because a page moved there becomes a row (ADR-011).
  */
 @Injectable()
 export class DocumentPlacementService {
@@ -81,7 +95,7 @@ export class DocumentPlacementService {
       }),
       this.prisma.document.findMany({
         where: { workspaceId, archivedAt: null },
-        select: { id: true, parentId: true, title: true, type: true },
+        select: { id: true, parentId: true, title: true, description: true, type: true },
       }),
     ]);
     // Suggesting a home for a page is a reading of the whole tree, so a
@@ -104,7 +118,11 @@ export class DocumentPlacementService {
     }
 
     const excluded = this.excludedIds(rows, request.documentId);
-    const candidates = this.rank(hits, byId, excluded);
+    // Only a page can become a row; a database or a project is never offered
+    // a database.
+    const filed = request.documentId === undefined ? undefined : byId.get(request.documentId);
+    const asRow = filed === undefined || filed.type === 'PAGE';
+    const candidates = this.rank(hits, byId, excluded, asRow);
 
     const limit = request.limit ?? DEFAULT_LIMIT;
     const suggestions = [...candidates.values()]
@@ -180,8 +198,12 @@ export class DocumentPlacementService {
     hits: readonly { documentId: string; rank: number }[],
     byId: Map<string, DocumentRow>,
     excluded: Set<string>,
+    asRow: boolean,
   ): Map<string | null, Candidate> {
     const candidates = new Map<string | null, Candidate>();
+    const holdsPages = new Set([...byId.values()].map((row) => row.parentId));
+    const takesPages = (row: DocumentRow): boolean =>
+      row.type === 'PAGE' || (row.type === 'COLLECTION' && asRow);
     const add = (
       parentId: string | null,
       weight: number,
@@ -203,19 +225,19 @@ export class DocumentPlacementService {
       if (row === undefined || excluded.has(row.id)) return;
       const weight = 1 / (1 + position);
 
-      // A database row is not a filing place: its parent is a COLLECTION, and
-      // a page filed under one would become a row with no properties (ADR-011).
       const parent = row.parentId === null ? null : byId.get(row.parentId);
       if (parent === undefined) return;
-      if (parent === null || parent.type === 'PAGE') {
-        add(row.parentId, weight, hit, row);
+      // What a row of a database says about itself is about the row, not about
+      // what else belongs under it.
+      const described = row.description !== null && parent?.type !== 'COLLECTION';
+      if (parent === null || takesPages(parent)) {
+        add(row.parentId, described ? weight * DESCRIBED_PARENT_WEIGHT : weight, hit, row);
       }
 
-      // The neighbour itself, when it is a page that already holds pages.
-      if (row.type === 'PAGE' && !excluded.has(row.id)) {
-        const holdsPages = [...byId.values()].some((other) => other.parentId === row.id);
-        if (holdsPages) add(row.id, weight * CONTAINER_WEIGHT, hit, row);
-      }
+      // The neighbour itself, when it says what it is for or already holds pages.
+      if (!takesPages(row)) return;
+      if (described) add(row.id, weight, hit, row);
+      else if (holdsPages.has(row.id)) add(row.id, weight * CONTAINER_WEIGHT, hit, row);
     });
 
     return candidates;
@@ -239,7 +261,13 @@ export class DocumentPlacementService {
             })),
       score: Number(candidate.score.toFixed(4)),
       childCount: childCounts.get(candidate.parentId) ?? 0,
-      matches: candidate.matches.slice(0, 5),
+      parentType: row?.type ?? null,
+      description: row?.description ?? null,
+      // A place that says what it is for gives its own reason; it is not one
+      // of the pages lying there.
+      matches: candidate.matches
+        .filter((match) => row?.description == null || match.documentId !== row.id)
+        .slice(0, 5),
     };
   }
 }

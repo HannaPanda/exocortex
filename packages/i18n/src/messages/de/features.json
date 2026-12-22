@@ -435,11 +435,21 @@
     },
     "where": "Vorlagen verwalten im Arbeitsbereich, benutzen beim Anlegen einer Seite."
   },
+  "seitenbeschreibung": {
+    "title": "Beschreibung für jede Seite",
+    "summary": "Eine Seite kann sagen, wofür sie da ist, zum Beispiel „Hier sammle ich Kochrezepte“. Der Text steht blass unter dem Titel und erscheint im Seitenbaum, wenn du mit der Maus über den Namen fährst.",
+    "details": {
+      "p1": "Fahr mit der Maus über den Kopf einer Seite und klick auf „Beschreibung hinzufügen“. Ein Klick auf den Text öffnet ihn später wieder zum Bearbeiten. In der Befehlspalette (Strg+K) gibt es „Beschreibung hinzufügen“, „bearbeiten“, „ausblenden“ und „anzeigen“. Leerst du das Feld, ist die Beschreibung weg.",
+      "p2": "Die Suche liest die Beschreibung mit, und „Passenden Ort vorschlagen“ auch. Eine leere Seite mit einer passenden Beschreibung wird deshalb vorgeschlagen, bevor etwas darunter liegt. Auf einer öffentlich geteilten Seite steht die Beschreibung nicht.",
+      "p3": "Ein Agent liest sie mit exo_page_read und exo_page_tree und setzt sie mit exo_page_description_set, auch bei einer Datenbank. Ein neuer Eingang bringt schon eine Beschreibung mit, die du ändern kannst."
+    },
+    "where": "Unter dem Titel einer Seite, im Seitenbaum und in der Befehlspalette."
+  },
   "ablage-vorschlag": {
     "title": "Vorschlag, wohin eine Seite gehört",
     "summary": "Statt zu raten, wo eine neue Seite hingehört, fragst du danach: eXocortex durchsucht den Baum und nennt die passenden Elternseiten samt dem, was dort schon liegt. Das ist auch die Bremse gegen den häufigsten Fehler, eine Seite eine Ebene zu hoch abzulegen.",
     "details": {
-      "p1": "Der Vorschlag kommt aus dem, was schon da ist: Titel und Zusammenfassung werden gegen den Baum gehalten, und zurück kommen mehrere Kandidaten mit Pfad und mit den Seiten, die dort bereits liegen. Diese Nachbarn sind der eigentliche Wert, weil du an ihnen siehst, ob du das Richtige triffst, statt einem Titel zu vertrauen.",
+      "p1": "Der Vorschlag kommt aus dem, was schon da ist: Titel und Text werden mit den Seiten des Arbeitsbereichs und ihren Beschreibungen verglichen. Zurück kommen mehrere Kandidaten mit Pfad, Beschreibung und den Seiten, die dort bereits liegen. Passt eine Datenbank, wird auch sie genannt; vor dem Verschieben steht dann da, dass die Seite dort zu einer Zeile wird.",
       "p2": "Du benutzt es in zwei Richtungen: beim Anlegen für eine neue Seite, und über das Menü einer vorhandenen Seite, wenn du den Verdacht hast, dass sie falsch liegt. Der zweite Fall ist der häufigere, denn falsch abgelegt wird meistens erst im Nachhinein sichtbar. Verschoben wird danach ganz normal, per Ziehen oder über das Seitenmenü.",
       "p3": "Der Fehler, gegen den das gebaut ist, ist immer derselbe: die Seite landet direkt unter dem Oberbereich, obwohl darunter längst der Unterbereich liegt, in den sie gehört. Für Agenten ist dieselbe Bremse eingebaut, exo_page_create warnt, wenn eine Ebene zu hoch angelegt wird."
     },
@@ -766,7 +776,7 @@
     "details": {
       "p1": "Im Menü des Spaltenkopfs wählst du „Beschreibung hinzufügen“ und schreibst ein, zwei Sätze, etwa was in „Zusammenfassung“ stehen soll. Ein kleines Info-Zeichen neben dem Namen zeigt, dass es eine Beschreibung gibt. Leerst du das Feld, ist sie wieder weg.",
       "p2": "Die Datenbank beschreibst du im Menü ⋯ neben den Ansichten mit „Beschreibung hinzufügen“. Der Text steht dann über den Reitern, auf der Seite der Datenbank und überall, wo sie eingebettet ist. Im selben Menü blendest du ihn aus und wieder ein; ausgeblendet bleibt er gespeichert. In der Befehlspalette (Strg+K) heißen die beiden Schritte „Datenbankbeschreibung bearbeiten“ und „ausblenden“ bzw. „anzeigen“.",
-      "p3": "Ein Agent liest beide Beschreibungen mit exo_database_schema. Die einer Spalte setzt er mit exo_database_property_create oder exo_database_property_update (description), die der Datenbank mit exo_database_description_set, das sie auch aus- und einblendet. So weiß er, was eine Spalte meint, bevor er sie füllt."
+      "p3": "Ein Agent liest beide Beschreibungen mit exo_database_schema. Die einer Spalte setzt er mit exo_database_property_create oder exo_database_property_update (description), die der Datenbank mit exo_page_description_set, das sie auch aus- und einblendet. So weiß er, was eine Spalte meint, bevor er sie füllt."
     },
     "where": "Spalte: im Menü des Spaltenkopfs. Datenbank: im Menü ⋯ neben den Ansichten."
   },

@@ -498,5 +498,14 @@
     "undone": "Restore undone.",
     "restoreError": "Failed to restore: {message}",
     "readOnlyHint": "You can only view this page. You can still view and compare versions."
+  },
+  "description": {
+    "add": "Add description",
+    "edit": "Edit description",
+    "hide": "Hide description",
+    "show": "Show description",
+    "label": "Description",
+    "placeholder": "What is this for, and what belongs here?",
+    "editHint": "Saves when leaving or with Ctrl+Enter, Esc cancels."
   }
 }

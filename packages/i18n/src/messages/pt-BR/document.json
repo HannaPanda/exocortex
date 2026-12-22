@@ -498,5 +498,14 @@
     "undone": "Restauração desfeita.",
     "restoreError": "Falha ao restaurar: {message}",
     "readOnlyHint": "Você só pode ler esta página. Ainda é possível visualizar e comparar."
+  },
+  "description": {
+    "add": "Adicionar descrição",
+    "edit": "Editar descrição",
+    "hide": "Ocultar descrição",
+    "show": "Mostrar descrição",
+    "label": "Descrição",
+    "placeholder": "Para que serve isto e o que deve ficar aqui?",
+    "editHint": "Salva ao sair ou com Ctrl+Enter; Esc cancela."
   }
 }

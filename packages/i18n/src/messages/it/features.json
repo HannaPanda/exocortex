@@ -435,11 +435,21 @@
     },
     "where": "Gestisci i modelli nell’area di lavoro, usali durante la creazione di una pagina."
   },
+  "seitenbeschreibung": {
+    "title": "Una descrizione per ogni pagina",
+    "summary": "Una pagina può dire a cosa serve, per esempio «Qui raccolgo ricette di cucina». Il testo appare in tono chiaro sotto il titolo e nell’albero delle pagine quando passi il mouse sul nome.",
+    "details": {
+      "p1": "Passa il mouse sull’intestazione di una pagina e fai clic su «Aggiungi descrizione». Un clic sul testo lo riapre per modificarlo. Nella palette dei comandi (Ctrl+K) ci sono «Aggiungi descrizione», «Modifica», «Nascondi» e «Mostra». Se svuoti il campo, la descrizione scompare.",
+      "p2": "Anche la ricerca legge la descrizione, e così il suggerimento del posto. Per questo una pagina vuota con una descrizione adatta viene proposta prima che contenga qualcosa. Una pagina condivisa pubblicamente non mostra la descrizione.",
+      "p3": "Un agente la legge con exo_page_read ed exo_page_tree e la imposta con exo_page_description_set, anche per un database. Una nuova posta in arrivo ha già una descrizione che puoi cambiare."
+    },
+    "where": "Sotto il titolo di una pagina, nell’albero delle pagine e nella palette dei comandi."
+  },
   "ablage-vorschlag": {
     "title": "Suggerimento su dove collocare una pagina",
     "summary": "Invece di tirare a indovinare dove vada collocata una nuova pagina, chiedilo: eXocortex scansiona la struttura e indica le pagine genitore adatte insieme a quanto già presente lì. È anche un freno contro l’errore più comune: salvare una pagina un livello troppo in alto.",
     "details": {
-      "p1": "Il suggerimento nasce da ciò che è già presente: titolo e sommario vengono confrontati con la struttura ad albero, e vengono restituiti diversi candidati con il percorso e le pagine che già vi si trovano. Queste pagine vicine sono il vero valore aggiunto, perché ti mostrano se stai scegliendo il posto giusto, invece di fidarti solo di un titolo.",
+      "p1": "Il suggerimento nasce da ciò che c’è già: titolo e testo vengono confrontati con le pagine dell’area di lavoro e le loro descrizioni. Ricevi più candidati con percorso, descrizione e pagine che si trovano già lì. Se un database è adatto, viene indicato anche quello; prima dello spostamento è scritto che la pagina lì diventa una riga.",
       "p2": "Lo usi in due direzioni: durante la creazione di una nuova pagina e tramite il menu di una pagina esistente, se sospetti che si trovi nel posto sbagliato. Il secondo caso è il più frequente, perché una collocazione errata diventa evidente quasi sempre solo a posteriori. Lo spostamento avviene poi normalmente, trascinando o tramite il menu della pagina.",
       "p3": "L’errore per cui è stato creato è sempre lo stesso: la pagina finisce direttamente sotto la sezione principale, anche se sotto esiste già da tempo la sottosezione corretta a cui appartiene. Lo stesso freno è integrato per gli agenti: exo_page_create avvisa se si tenta di creare una pagina a un livello troppo alto."
     },
@@ -766,7 +776,7 @@
     "details": {
       "p1": "Nel menu dell’intestazione della colonna scegli «Aggiungi descrizione» e scrivi una o due frasi, ad esempio cosa dovrebbe contenere «Riepilogo». Una piccola icona informativa accanto al nome indica che è presente una descrizione. Se svuoti il campo, la descrizione viene rimossa.",
       "p2": "Puoi descrivere il database tramite il menu ⋯ accanto alle viste con „Aggiungi descrizione”. Il testo apparirà sopra le schede, nella pagina del database e ovunque sia incorporato. Nello stesso menu puoi nasconderlo e visualizzarlo di nuovo; anche da nascosto rimane salvato. Nella tavolozza dei comandi (Strg+K) i due passaggi si chiamano „Modifica descrizione del database” e „Nascondi” o „Mostra”.",
-      "p3": "Un agente legge entrambe le descrizioni con exo_database_schema. Imposta quella di una colonna con exo_database_property_create o exo_database_property_update (description), e quella del database con exo_database_description_set, che permette anche di nasconderla e mostrarla. In questo modo sa cosa significa una colonna prima di compilarla."
+      "p3": "Un agente legge entrambe le descrizioni con exo_database_schema. Imposta quella di una colonna con exo_database_property_create o exo_database_property_update (description), e quella del database con exo_page_description_set, che permette anche di nasconderla e mostrarla. In questo modo sa cosa significa una colonna prima di compilarla."
     },
     "where": "Colonna: nel menu dell’intestazione di colonna. Database: nel menu ⋯ accanto alle viste."
   },

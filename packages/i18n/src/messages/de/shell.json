@@ -702,7 +702,12 @@
       "siblingsKeywords": "nachbarseite geschwister ebene daneben nebenan springen wechseln pfad",
       "siblingsPlaceholder": "Welche Seite auf dieser Ebene?",
       "siblingsEmpty": "Auf dieser Ebene liegt sonst nichts.",
-      "siblingsRows": "{count, plural, one {Die # Zeile der Datenbank} other {Alle # Zeilen der Datenbank}}"
+      "siblingsRows": "{count, plural, one {Die # Zeile der Datenbank} other {Alle # Zeilen der Datenbank}}",
+      "addDescription": "Beschreibung hinzufügen",
+      "editDescription": "Beschreibung bearbeiten",
+      "hideDescription": "Beschreibung ausblenden",
+      "showDescription": "Beschreibung anzeigen",
+      "descriptionKeywords": "beschreibung text erklärung untertitel zweck wofür hinzufügen bearbeiten ein aus blenden"
     },
     "database": {
       "newRow": "Neue Zeile",

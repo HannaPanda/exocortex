@@ -57,8 +57,8 @@ export type AiRuleMode = z.infer<typeof aiRuleModeSchema>;
 export const overviewModeSchema = z.enum(['off', 'auto']);
 export type OverviewMode = z.infer<typeof overviewModeSchema>;
 
-/** The longest description a database may carry under its title (issue #341). */
-export const DATABASE_DESCRIPTION_MAX = 2000;
+/** The longest description a page may carry under its title (issues #341, #451). */
+export const DOCUMENT_DESCRIPTION_MAX = 2000;
 
 const updateDocumentFieldsSchema = z.object({
   title: documentTitleSchema.optional(),
@@ -79,31 +79,17 @@ const updateDocumentFieldsSchema = z.object({
   aiRulePriority: z.number().int().optional(),
   overviewMode: overviewModeSchema.optional(),
   /**
-   * COLLECTION only (issue #341): what the database is for. Empty or null
-   * removes it; any other page refuses the field.
+   * What the page or database is for (issues #341, #451). Empty or null
+   * removes it.
    */
-  databaseDescription: z.string().trim().max(DATABASE_DESCRIPTION_MAX).nullable().optional(),
-  /** COLLECTION only: folds a written description away, or shows it again. */
-  databaseDescriptionHidden: z.boolean().optional(),
+  description: z.string().trim().max(DOCUMENT_DESCRIPTION_MAX).nullable().optional(),
+  /** Folds a written description away on the page, or shows it again. */
+  descriptionHidden: z.boolean().optional(),
 });
 export const updateDocumentRequestSchema = updateDocumentFieldsSchema
-  .refine(
-    (value) =>
-      value.title !== undefined ||
-      value.icon !== undefined ||
-      value.iconColor !== undefined ||
-      value.layout !== undefined ||
-      value.coverAttachmentId !== undefined ||
-      value.coverPosition !== undefined ||
-      value.coverPreset !== undefined ||
-      value.aiRuleMode !== undefined ||
-      value.aiRuleTrigger !== undefined ||
-      value.aiRulePriority !== undefined ||
-      value.overviewMode !== undefined ||
-      value.databaseDescription !== undefined ||
-      value.databaseDescriptionHidden !== undefined,
-    { message: 'At least one field must be provided' },
-  )
+  .refine((value) => Object.values(value).some((field) => field !== undefined), {
+    message: 'At least one field must be provided',
+  })
   .refine(
     (value) =>
       value.coverAttachmentId === undefined ||
@@ -135,6 +121,8 @@ export const documentSummarySchema = z.object({
   parentId: idSchema.nullable(),
   type: documentTypeSchema,
   title: z.string(),
+  /** What the page is for (issue #451), `null` when nobody wrote it; absent where not read. */
+  description: z.string().nullable().optional(),
   icon: z.string().nullable(),
   iconColor: z.enum(DOCUMENT_ICON_COLORS).nullable(),
   layout: documentLayoutSchema,
@@ -549,13 +537,8 @@ export const documentDetailSchema = documentSummarySchema.extend({
    * (ADR-011: a row is a `PAGE` whose parent is a `COLLECTION`).
    */
   parentType: documentTypeSchema.nullable(),
-  /**
-   * COLLECTION only (issue #341): what the database is for, null when nobody
-   * wrote it and on every other page. Absent from an older answer.
-   */
-  databaseDescription: z.string().nullable().optional(),
-  /** COLLECTION only: whether the written description is folded away. */
-  databaseDescriptionHidden: z.boolean().optional(),
+  /** Whether the written description is folded away on the page. */
+  descriptionHidden: z.boolean().optional(),
   /**
    * Number of active (non-archived) rows, when this document is itself a
    * database (`type: 'COLLECTION'`); `null` for a plain page, for which the
@@ -617,6 +600,8 @@ export const markdownExportResponseSchema = z.object({
   view: z.enum(['content', 'map']),
   /** Characters of Markdown the page holds, shown or not. */
   chars: z.number().int().nonnegative(),
+  /** What the page is for (issue #451); not part of its Markdown. */
+  description: z.string().nullable().optional(),
   /** The parts of the page, on `view: 'map'`. `null` otherwise. */
   map: documentMapSchema.nullable(),
   markdown: z.string(),
@@ -1183,6 +1168,13 @@ export const parentSuggestionSchema = z.object({
   score: z.number(),
   /** How many active pages already sit under the candidate. */
   childCount: z.number().int().nonnegative(),
+  /**
+   * `COLLECTION` for a database: a page moved there becomes one of its rows
+   * (ADR-011), which a caller has to say before moving it. `null` at the root.
+   */
+  parentType: documentTypeSchema.nullable().optional(),
+  /** What the candidate says it is for (issue #451), when it says so. */
+  description: z.string().nullable().optional(),
   /**
    * The neighbouring pages that put this candidate on the list. The reason is
    * shipped with the suggestion because "Creative & Media" alone is an

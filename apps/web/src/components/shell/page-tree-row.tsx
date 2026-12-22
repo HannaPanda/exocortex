@@ -143,6 +143,7 @@ export function PageTreeRow({
     <li
       role="treeitem"
       aria-label={node.title}
+      aria-description={node.description ?? undefined}
       aria-selected={isActive}
       aria-expanded={hasChildren ? isOpen : undefined}
       data-tree-item={node.id}
@@ -281,7 +282,7 @@ export function PageTreeRow({
                 className="flex min-w-0 flex-1 items-center py-1 pointer-coarse:after:absolute pointer-coarse:after:inset-0"
                 data-testid={`tree-link-${node.id}`}
               >
-                <TruncatedText text={node.title} side="right" />
+                <TruncatedText text={node.title} description={node.description} side="right" />
               </Link>
 
               <RowCount node={node} />

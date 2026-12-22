@@ -128,8 +128,6 @@ describe('EXOCORTEX_TOOLS', () => {
       // person's value; each value stays editable and a retry is a new batch.
       'exo_database_ai_fill_retry',
       'exo_database_ai_fill_start',
-      // Replaces the database's description; the old text is not kept.
-      'exo_database_description_set',
       'exo_database_option_delete',
       'exo_database_option_update',
       'exo_database_property_delete',
@@ -152,6 +150,8 @@ describe('EXOCORTEX_TOOLS', () => {
       'exo_invitation_revoke',
       'exo_page_archive',
       'exo_page_delete',
+      // Replaces the description; the old text is not kept.
+      'exo_page_description_set',
       'exo_page_rename',
       // A partial restore (issue #77) overwrites blocks somebody authored, and
       // takes out the ones the snapshot never had. The state before it is

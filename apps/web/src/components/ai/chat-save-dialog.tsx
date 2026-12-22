@@ -153,7 +153,10 @@ function ParentChoice({
   const options: { id: string | null; label: string; hint: string }[] = [
     { id: null, label: t('rootLabel'), hint: t('rootHint') },
     ...suggestions
-      .filter((suggestion) => suggestion.parentId !== null)
+      // A transcript is a page to read, not a row of a table (issue #451).
+      .filter(
+        (suggestion) => suggestion.parentId !== null && suggestion.parentType !== 'COLLECTION',
+      )
       .map((suggestion) => ({
         id: suggestion.parentId,
         label: suggestion.title,

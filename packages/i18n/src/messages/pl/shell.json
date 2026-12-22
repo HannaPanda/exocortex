@@ -702,7 +702,12 @@
       "siblingsKeywords": "sąsiednia strona rodzeństwo poziom obok przejdź zmień ścieżka",
       "siblingsPlaceholder": "Która strona na tym poziomie?",
       "siblingsEmpty": "Na tym poziomie nie ma nic innego.",
-      "siblingsRows": "{count, plural, one {Ta # pozycja z bazy danych} few {Wszystkie # pozycje z bazy danych} many {Wszystkie # pozycji z bazy danych} other {Wszystkie # pozycji z bazy danych}}"
+      "siblingsRows": "{count, plural, one {Ta # pozycja z bazy danych} few {Wszystkie # pozycje z bazy danych} many {Wszystkie # pozycji z bazy danych} other {Wszystkie # pozycji z bazy danych}}",
+      "addDescription": "Dodaj opis",
+      "editDescription": "Edytuj opis",
+      "hideDescription": "Ukryj opis",
+      "showDescription": "Pokaż opis",
+      "descriptionKeywords": "opis tekst wyjaśnienie podtytuł cel dodaj edytuj pokaż ukryj"
     },
     "database": {
       "newRow": "Nowy wiersz",

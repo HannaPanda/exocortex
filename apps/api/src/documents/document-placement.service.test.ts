@@ -15,7 +15,15 @@ import { DocumentPlacementService } from './document-placement.service';
  * the pages closest to it all sit there.
  */
 
-const ROWS = [
+interface Row {
+  id: string;
+  parentId: string | null;
+  title: string;
+  type: 'PAGE' | 'COLLECTION' | 'PROJECT';
+  description?: string;
+}
+
+const ROWS: Row[] = [
   { id: 'aitools123', parentId: null, title: 'AI & Tools', type: 'PAGE' as const },
   { id: 'creative12', parentId: 'aitools123', title: 'Creative & Media', type: 'PAGE' as const },
   { id: 'agents1234', parentId: 'aitools123', title: 'KI & Agenten', type: 'PAGE' as const },
@@ -58,7 +66,7 @@ function serviceWith(hits: SearchHit[], rows = ROWS): DocumentPlacementService {
 
   const prisma = {
     document: {
-      findMany: async () => rows,
+      findMany: async () => rows.map((row) => ({ description: null, ...row })),
       findFirst: async () => null,
     },
   } as unknown as PrismaClient;
@@ -140,5 +148,62 @@ describe('DocumentPlacementService', () => {
 
     expect(result.suggestions).toEqual([]);
     expect(result.adapter).toBe('hybrid');
+  });
+
+  it('offers an empty page that says the subject belongs there', async () => {
+    const rows: Row[] = [
+      ...ROWS,
+      {
+        id: 'rezepte123',
+        parentId: null,
+        title: 'Küche',
+        type: 'PAGE',
+        description: 'Hier sammle ich Kochrezepte',
+      },
+    ];
+    const service = serviceWith([hit('rezepte123', 0.6)], rows);
+
+    const result = await service.suggestParent('ws1234567', 'user1234', { title: 'Kürbissuppe' });
+
+    expect(result.suggestions[0]).toMatchObject({
+      parentId: 'rezepte123',
+      parentType: 'PAGE',
+      description: 'Hier sammle ich Kochrezepte',
+      childCount: 0,
+      matches: [],
+    });
+  });
+
+  it('still prefers the shared section over one described page in it', async () => {
+    const rows = ROWS.map((row) =>
+      row.parentId === 'creative12' ? { ...row, description: `Über ${row.title}` } : row,
+    );
+    const service = serviceWith(
+      [hit('fish123456', 0.7), hit('heygen1234', 0.6), hit('minimax123', 0.5)],
+      rows,
+    );
+
+    const result = await service.suggestParent('ws1234567', 'user1234', { title: 'Musik-KI' });
+
+    expect(result.suggestions[0]?.parentId).toBe('creative12');
+  });
+
+  it('offers a database as a database, and only to a page', async () => {
+    const rows: Row[] = [
+      ...ROWS,
+      { id: 'recipes123', parentId: null, title: 'Rezepte', type: 'COLLECTION' },
+      { id: 'soup123456', parentId: 'recipes123', title: 'Linsensuppe', type: 'PAGE' },
+      { id: 'otherdb123', parentId: null, title: 'Zutaten', type: 'COLLECTION' },
+    ];
+    const service = serviceWith([hit('soup123456', 0.8)], rows);
+
+    const page = await service.suggestParent('ws1234567', 'user1234', { title: 'Kürbissuppe' });
+    expect(page.suggestions[0]).toMatchObject({ parentId: 'recipes123', parentType: 'COLLECTION' });
+
+    const database = await service.suggestParent('ws1234567', 'user1234', {
+      documentId: 'otherdb123',
+      title: 'Zutaten',
+    });
+    expect(database.suggestions).toEqual([]);
   });
 });

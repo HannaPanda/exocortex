@@ -32,6 +32,28 @@ export interface MoveTarget {
    * API allows only where the caller may write in both.
    */
   workspaceId?: string;
+  /** The target is a database: the page becomes one of its rows (issue #451). */
+  becomesRow?: boolean;
+}
+
+/** What the dialog asks, or that the move was refused. */
+type MoveQuestion = 'failed' | 'workspace' | 'row' | 'share';
+
+const MOVE_TITLES = {
+  failed: 'failedTitle',
+  workspace: 'workspaceTitle',
+  row: 'rowTitle',
+  share: 'title',
+} as const satisfies Record<MoveQuestion, string>;
+
+function questionOf(
+  target: MoveTarget | undefined,
+  failed: boolean,
+  workspaceId: string,
+): MoveQuestion {
+  if (failed || target === undefined) return 'failed';
+  if (target.workspaceId !== undefined && target.workspaceId !== workspaceId) return 'workspace';
+  return target.becomesRow === true ? 'row' : 'share';
 }
 
 /**
@@ -108,8 +130,9 @@ export function useGuardedMove({
         staleTime: 0,
       })
       .then((inherited) => {
-        if (inherited.inherited.length === 0 && !isForeign(target)) move(target);
-        else setWarning({ target, shares: inherited.inherited });
+        if (inherited.inherited.length === 0 && !isForeign(target) && target.becomesRow !== true) {
+          move(target);
+        } else setWarning({ target, shares: inherited.inherited });
       })
       .catch(() => setFailed(true));
   };
@@ -118,6 +141,20 @@ export function useGuardedMove({
     setWarning(null);
     setFailed(false);
   };
+
+  const question = questionOf(warning?.target, failed, workspaceId);
+  const sharesIt = warning !== null && warning.shares.length > 0;
+  const explain = (): string => {
+    const names = { target: warning?.target.title ?? '', title };
+    if (question === 'workspace') return tWorkspace('description', { title });
+    if (question === 'row') return t('becomesRow', names);
+    if (question === 'share') return t('shareWarning', names);
+    return messageForCode(
+      moveDocument.error instanceof ApiError ? moveDocument.error.code : undefined,
+    );
+  };
+  const plainLabel = question === 'workspace' ? tWorkspace('submit') : t('moveAsRow');
+  const confirmLabel = sharesIt ? t('moveAnyway') : plainLabel;
 
   const dialog = (
     <Dialog
@@ -128,26 +165,12 @@ export function useGuardedMove({
     >
       <DialogContent data-testid="guarded-move-dialog">
         <DialogHeader>
-          <DialogTitle>
-            {failed
-              ? tMove('failedTitle')
-              : warning !== null && isForeign(warning.target)
-                ? tMove('workspaceTitle')
-                : tMove('title')}
-          </DialogTitle>
-          <DialogDescription>
-            {warning !== null && isForeign(warning.target)
-              ? tWorkspace('description', { title })
-              : warning !== null
-                ? t('shareWarning', { target: warning.target.title, title })
-                : messageForCode(
-                    moveDocument.error instanceof ApiError ? moveDocument.error.code : undefined,
-                  )}
-          </DialogDescription>
+          <DialogTitle>{tMove(MOVE_TITLES[question])}</DialogTitle>
+          <DialogDescription>{explain()}</DialogDescription>
         </DialogHeader>
         {warning !== null && warning.shares.length > 0 ? (
           <Alert>
-            {isForeign(warning.target) ? (
+            {question === 'workspace' || question === 'row' ? (
               <AlertDescription>
                 {t('shareWarning', { target: warning.target.title, title })}
               </AlertDescription>
@@ -173,7 +196,7 @@ export function useGuardedMove({
           </Button>
           {warning !== null ? (
             <Button
-              variant="destructive"
+              variant={question === 'row' && !sharesIt ? 'default' : 'destructive'}
               data-testid="guarded-move-confirm"
               onClick={() => {
                 const target = warning.target;
@@ -181,9 +204,7 @@ export function useGuardedMove({
                 move(target);
               }}
             >
-              {isForeign(warning.target) && warning.shares.length === 0
-                ? tWorkspace('submit')
-                : t('moveAnyway')}
+              {confirmLabel}
             </Button>
           ) : null}
         </DialogFooter>

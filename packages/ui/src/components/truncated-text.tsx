@@ -21,16 +21,20 @@ import { Tooltip, TooltipContent, TooltipTrigger } from './ui/tooltip';
  */
 export function TruncatedText({
   text,
+  description,
   className,
   side = 'top',
 }: {
   text: string;
+  /** More about the text, shown under it whether or not the text was cut. */
+  description?: string | null | undefined;
   className?: string;
   side?: 'top' | 'right' | 'bottom' | 'left';
 }) {
   const ref = React.useRef<HTMLSpanElement | null>(null);
   const [overflowing, setOverflowing] = React.useState(false);
   const [open, setOpen] = React.useState(false);
+  const hasDescription = description != null && description !== '';
 
   const measure = React.useCallback((): void => {
     const element = ref.current;
@@ -50,7 +54,7 @@ export function TruncatedText({
   }, [measure]);
 
   return (
-    <Tooltip open={open && overflowing} onOpenChange={setOpen}>
+    <Tooltip open={open && (overflowing || hasDescription)} onOpenChange={setOpen}>
       <TooltipTrigger
         render={
           <span
@@ -67,7 +71,14 @@ export function TruncatedText({
           hint about the control, it is the half of the text the row is
           hiding, and on a phone there is no other way to read it. */}
       <TooltipContent side={side} onTouch="show" className="max-w-80 text-wrap break-words">
-        {text}
+        {hasDescription ? (
+          <>
+            {overflowing ? <span className="block font-medium">{text}</span> : null}
+            <span className="line-clamp-8 whitespace-pre-line">{description}</span>
+          </>
+        ) : (
+          text
+        )}
       </TooltipContent>
     </Tooltip>
   );

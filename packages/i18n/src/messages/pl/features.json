@@ -435,11 +435,21 @@
     },
     "where": "Zarządzanie szablonami w obszarze roboczym, użycie podczas tworzenia strony."
   },
+  "seitenbeschreibung": {
+    "title": "Opis dla każdej strony",
+    "summary": "Strona może powiedzieć, do czego służy, na przykład „Tu zbieram przepisy kulinarne”. Tekst stoi bladym kolorem pod tytułem i pojawia się w drzewie stron po najechaniu na nazwę.",
+    "details": {
+      "p1": "Najedź na nagłówek strony i kliknij „Dodaj opis”. Kliknięcie tekstu otwiera go ponownie do edycji. W palecie poleceń (Ctrl+K) są „Dodaj opis”, „Edytuj”, „Ukryj” i „Pokaż”. Po wyczyszczeniu pola opis znika.",
+      "p2": "Wyszukiwanie też czyta opis, podobnie jak propozycja miejsca. Dlatego pusta strona z pasującym opisem jest proponowana, zanim cokolwiek pod nią leży. Strona udostępniona publicznie nie pokazuje opisu.",
+      "p3": "Agent czyta go przez exo_page_read i exo_page_tree, a ustawia przez exo_page_description_set, także dla bazy danych. Nowa skrzynka odbiorcza ma już opis, który możesz zmienić."
+    },
+    "where": "Pod tytułem strony, w drzewie stron i w palecie poleceń."
+  },
   "ablage-vorschlag": {
     "title": "Propozycja miejsca dla strony",
     "summary": "Zamiast zgadywać, gdzie powinna trafić nowa strona, pytasz o radę: eXocortex przeszukuje drzewo i wskazuje pasujące strony nadrzędne wraz z tym, co już się tam znajduje. To także zabezpieczenie przed najczęstszym błędem: umieszczeniem strony o jeden poziom za wysoko.",
     "details": {
-      "p1": "Propozycja wynika z tego, co już istnieje: tytuł i podsumowanie są porównywane z drzewem, a w odpowiedzi pojawia się kilku kandydatów wraz ze ścieżką i stronami, które już tam leżą. To właśnie to sąsiedztwo stanowi największą wartość, bo na jego podstawie widać, czy trafiasz we właściwe miejsce, zamiast ufać samemu tytułowi.",
+      "p1": "Propozycja bierze się z tego, co już jest: tytuł i tekst są porównywane ze stronami obszaru roboczego i ich opisami. Dostajesz kilku kandydatów ze ścieżką, opisem i stronami, które już tam leżą. Jeśli pasuje baza danych, też zostanie wymieniona; przed przeniesieniem widać, że strona stanie się tam wierszem.",
       "p2": "Używasz tego w dwóch sytuacjach: podczas tworzenia nowej strony oraz z menu istniejącej strony, gdy masz podejrzenie, że leży w złym miejscu. Ten drugi przypadek zdarza się częściej, bo błędne umieszczenie zazwyczaj widać dopiero po czasie. Przenoszenie odbywa się potem zupełnie zwyczajnie: przeciąganiem lub z poziomu menu strony.",
       "p3": "Błąd, przed którym to rozwiązanie chroni, jest zawsze taki sam: strona trafia bezpośrednio pod sekcję główną, mimo że poniżej od dawna istnieje już podsekcja, do której powinna należeć. Dla agentów wbudowano to samo zabezpieczenie – exo_page_create ostrzega, gdy strona jest tworzona o poziom za wysoko."
     },
@@ -766,7 +776,7 @@
     "details": {
       "p1": "W menu nagłówka kolumny wybierasz „Dodaj opis” i wpisujesz jedno lub dwa zdania, na przykład co powinno znaleźć się w polu „Podsumowanie”. Mała ikona informacji obok nazwy wskazuje, że kolumna ma opis. Jeśli wyczyścisz to pole, opis zniknie.",
       "p2": "Opis bazy danych dodasz w menu ⋯ obok widoków, wybierając „Dodaj opis”. Tekst pojawia się wtedy nad zakładkami, na stronie bazy danych i wszędzie tam, gdzie jest osadzona. W tym samym menu możesz go ukryć i ponownie pokazać; po ukryciu opis pozostaje zapisany. W palecie poleceń (Strg+K) te czynności to odpowiednio „Edytuj opis bazy danych” oraz „Ukryj” lub „Pokaż”.",
-      "p3": "Agent odczytuje oba opisy za pomocą exo_database_schema. Opis kolumny ustawia przez exo_database_property_create lub exo_database_property_update (description), a opis bazy danych przez exo_database_description_set, który pozwala go także ukrywać i pokazywać. Dzięki temu wie, co oznacza dana kolumna, zanim ją uzupełni."
+      "p3": "Agent odczytuje oba opisy za pomocą exo_database_schema. Opis kolumny ustawia przez exo_database_property_create lub exo_database_property_update (description), a opis bazy danych przez exo_page_description_set, który pozwala go także ukrywać i pokazywać. Dzięki temu wie, co oznacza dana kolumna, zanim ją uzupełni."
     },
     "where": "Kolumna: w menu nagłówka kolumny. Baza danych: w menu ⋯ obok widoków."
   },

@@ -498,5 +498,14 @@
     "undone": "Herstel ongedaan gemaakt.",
     "restoreError": "Herstellen mislukt: {message}",
     "readOnlyHint": "Je kunt deze pagina alleen lezen. Bekijken en vergelijken kan nog steeds."
+  },
+  "description": {
+    "add": "Beschrijving toevoegen",
+    "edit": "Beschrijving bewerken",
+    "hide": "Beschrijving verbergen",
+    "show": "Beschrijving tonen",
+    "label": "Beschrijving",
+    "placeholder": "Waar is dit voor en wat hoort hier?",
+    "editHint": "Slaat op bij verlaten of met Ctrl+Enter, Esc annuleert."
   }
 }

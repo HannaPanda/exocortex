@@ -498,5 +498,14 @@
     "undone": "Wiederherstellung zurückgenommen.",
     "restoreError": "Wiederherstellen ist fehlgeschlagen: {message}",
     "readOnlyHint": "Du kannst diese Seite nur lesen. Ansehen und vergleichen geht trotzdem."
+  },
+  "description": {
+    "add": "Beschreibung hinzufügen",
+    "edit": "Beschreibung bearbeiten",
+    "hide": "Beschreibung ausblenden",
+    "show": "Beschreibung anzeigen",
+    "label": "Beschreibung",
+    "placeholder": "Wofür ist das hier da, und was gehört hierher?",
+    "editHint": "Speichert beim Verlassen oder mit Strg+Enter, Esc bricht ab."
   }
 }

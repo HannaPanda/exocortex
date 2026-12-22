@@ -6,6 +6,7 @@ import * as React from 'react';
 import { type DatabaseView, type OverviewPinTarget } from '@exocortex/contracts';
 import { EmptyState, ErrorState, LoadingState } from '@exocortex/ui';
 
+import { PageDescription, usePageDescription } from '@/components/document/page-description';
 import { useDatabaseCommands } from '@/components/palette/database-commands';
 import { useOverviewPinCommand } from '@/components/palette/overview-commands';
 import {
@@ -19,7 +20,6 @@ import { usePageRealtime } from '@/lib/realtime/realtime-provider';
 import { BoardView } from './board-view';
 import { CalendarView } from './calendar-view';
 import { DATABASE_FRAME_ATTRIBUTE } from './column-fit';
-import { DatabaseDescription, useDatabaseDescription } from './database-description';
 import { FilterSortBar } from './filter-sort-bar';
 import { GalleryView } from './gallery-view';
 import { TableView } from './table-view';
@@ -75,7 +75,7 @@ export function DatabaseShell({
   usePageRealtime(documentId, inSharedView);
   const properties = useDatabaseProperties(documentId);
   const views = useDatabaseViews(documentId);
-  const description = useDatabaseDescription(workspaceId, documentId);
+  const description = usePageDescription(workspaceId, documentId);
   const [uncontrolledActiveViewId, setUncontrolledActiveViewId] = React.useState<
     string | undefined
   >(undefined);
@@ -274,12 +274,12 @@ function ShellHeader({
   activeViewId: string;
   onSelect: (viewId: string) => void;
   readOnly: boolean;
-  description: ReturnType<typeof useDatabaseDescription>;
+  description: ReturnType<typeof usePageDescription>;
   inSharedView: boolean;
 }) {
   return (
     <>
-      <DatabaseDescription state={description} />
+      <PageDescription state={description} className="px-3 pt-2" />
       <ViewTabs
         documentId={documentId}
         views={views}

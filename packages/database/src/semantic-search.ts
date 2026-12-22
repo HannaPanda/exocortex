@@ -20,6 +20,7 @@ import {
   type SearchAdapter,
   type SearchHit,
   type SearchQuery,
+  textWithoutDescription,
 } from './search';
 import { isLocated } from './search-block-map';
 
@@ -203,7 +204,16 @@ export function embeddingTargetsFor(
   /** The key the vectors are stored under, which is part of every hash. */
   model: string,
 ): EmbeddingTarget[] {
-  const whole = embeddingInputFor(input, prepare);
+  const pageText = textWithoutDescription(input.plainText, input.description);
+  // The description leads the whole page's vector, so a long page that says
+  // what it is for is not cut off before it says so (issue #451).
+  const whole = embeddingInputFor(
+    {
+      title: input.title,
+      plainText: [input.description ?? '', pageText].filter((part) => part.length > 0).join('\n\n'),
+    },
+    prepare,
+  );
   // Nothing to embed. An empty page keeps its old vector rather than getting a
   // meaningless one: it is about to be filled in.
   if (whole.length === 0) return [];
@@ -222,7 +232,7 @@ export function embeddingTargetsFor(
       hash: embeddingTextHash(`${model}:${whole}`),
     },
   ];
-  for (const chunk of chunkPlainText(input.plainText, { anchors: input.headingAnchors })) {
+  for (const chunk of chunkPlainText(pageText, { anchors: input.headingAnchors })) {
     // A passage is a fifth of what one input may hold, but a passage of
     // symbols or a script outside ASCII costs more per character, and it goes
     // through the same budget as the page rather than trusting its length.

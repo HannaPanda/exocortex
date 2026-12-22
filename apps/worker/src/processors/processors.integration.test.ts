@@ -41,6 +41,7 @@ import {
   applyModelRouteSnapshot,
   createPrismaClient,
   currentFileFingerprints,
+  excerptAttachmentTrust,
   generateOrderKey,
   HybridSearchAdapter,
   PostgresSearchAdapter,
@@ -718,6 +719,46 @@ describe('search indexing', () => {
       includeArchived: false,
     });
     expect(first.find((result) => result.documentId === documentId)?.blockId).toBe(itemIds[1]);
+  }, 60_000);
+
+  it('finds a page by its description, in no block and as its own words (issue #451)', async () => {
+    const documentId = await createDocument(TWO_LISTS_MARKDOWN);
+    await prisma.document.update({
+      where: { id: documentId },
+      data: { description: 'Hier liegt alles zur Quittenernte' },
+    });
+    await prisma.attachment.create({
+      data: {
+        workspaceId,
+        documentId,
+        filename: 'fremd.pdf',
+        mimeType: 'application/pdf',
+        byteSize: 10,
+        storageKey: `test/description-${Date.now().toString(36)}`,
+        createdById: userId,
+        textStatus: 'READY',
+        extractedText: 'Text aus einer Datei',
+        fetchedFromUrl: true,
+      },
+    });
+    await materializeAndIndex(documentId);
+
+    const results = await keywordSearch.search({
+      workspaceId,
+      query: 'Quittenernte',
+      limit: 10,
+      includeArchived: false,
+    });
+    const found = results.find((result) => result.documentId === documentId);
+
+    expect(found?.snippet).toContain('<mark>Quittenernte</mark>');
+    expect(found).toMatchObject({ blockId: null, section: null, attachment: null });
+    // Beside a foreign file, the description is still the page's own text.
+    expect(
+      await excerptAttachmentTrust(prisma, userId, [
+        { documentId, snippet: 'Hier liegt alles zur Quittenernte' },
+      ]),
+    ).toEqual([null]);
   }, 60_000);
 
   /**

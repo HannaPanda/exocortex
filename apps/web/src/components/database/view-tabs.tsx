@@ -30,6 +30,10 @@ import {
   DropdownMenuTrigger,
 } from '@exocortex/ui';
 
+import {
+  PageDescriptionMenuItems,
+  type PageDescriptionState,
+} from '@/components/document/page-description';
 import { useDestructiveConfirmDialog } from '@/components/editor/destructive-confirm';
 import { OverviewPinMenuItem } from '@/components/shell/overview-pin-menu';
 import {
@@ -38,10 +42,6 @@ import {
   useReorderDatabaseView,
 } from '@/lib/api/database-queries';
 
-import {
-  DatabaseDescriptionMenuItems,
-  type DatabaseDescriptionState,
-} from './database-description';
 import { type MoveDirection } from './table-columns';
 
 /**
@@ -69,7 +69,7 @@ interface ViewTabsProps {
   onSelect: (viewId: string) => void;
   readOnly: boolean;
   /** The database's own description (issue #341), offered in the ⋯ menu. */
-  description: DatabaseDescriptionState;
+  description: PageDescriptionState;
   /**
    * The workspace whose start page the active view can be pinned to (issue
    * #432). Pinning is the reader's own, so it is offered read-only too.
@@ -228,7 +228,7 @@ export function ViewTabs({
             }
           />
           <DropdownMenuContent align="start">
-            {readOnly ? null : <DatabaseDescriptionMenuItems state={description} />}
+            {readOnly ? null : <PageDescriptionMenuItems state={description} />}
             {pinWorkspaceId === undefined ? null : (
               <OverviewPinMenuItem
                 workspaceId={pinWorkspaceId}

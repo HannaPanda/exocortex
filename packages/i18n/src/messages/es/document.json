@@ -498,5 +498,14 @@
     "undone": "Restauración deshecha.",
     "restoreError": "Error al restaurar: {message}",
     "readOnlyHint": "Solo puedes leer esta página. Aun así, puedes verla y compararla."
+  },
+  "description": {
+    "add": "Añadir descripción",
+    "edit": "Editar descripción",
+    "hide": "Ocultar descripción",
+    "show": "Mostrar descripción",
+    "label": "Descripción",
+    "placeholder": "¿Para qué sirve esto y qué va aquí?",
+    "editHint": "Se guarda al salir o con Ctrl+Intro; Esc para cancelar."
   }
 }

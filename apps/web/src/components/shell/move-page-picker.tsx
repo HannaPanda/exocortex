@@ -158,7 +158,11 @@ export function useMovePagePicker({
           label: suggestion.parentId === null ? t('topLevel') : suggestion.title,
           icon: <SparklesIcon className={ICON} />,
         },
-        { parentId: suggestion.parentId, title: suggestion.title },
+        {
+          parentId: suggestion.parentId,
+          title: suggestion.title,
+          becomesRow: suggestion.parentType === 'COLLECTION',
+        },
         suggestionHint(suggestion, t),
       );
     }
@@ -232,6 +236,9 @@ function suggestionHint(
   suggestion: ParentSuggestion,
   t: ReturnType<typeof useTranslations<'dialogs.movePage'>>,
 ): string {
-  if (suggestion.path.length === 0) return t('topLevel');
-  return suggestion.path.map((entry) => entry.title).join(' › ');
+  const place =
+    suggestion.path.length === 0
+      ? t('topLevel')
+      : suggestion.path.map((entry) => entry.title).join(' › ');
+  return suggestion.parentType === 'COLLECTION' ? t('databaseHint', { place }) : place;
 }

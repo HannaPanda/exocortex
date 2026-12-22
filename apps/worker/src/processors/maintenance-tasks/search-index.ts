@@ -343,6 +343,7 @@ async function backfillIndex(
       workspaceId: string;
       title: string;
       plainText: string;
+      description: string | null;
       archivedAt: Date | null;
     }[]
   > =>
@@ -352,8 +353,10 @@ async function backfillIndex(
         index."workspaceId" AS "workspaceId",
         index."title"       AS "title",
         index."plainText"   AS "plainText",
+        document."databaseDescription" AS "description",
         index."archivedAt"  AS "archivedAt"
       FROM "document_search_index" AS index
+      JOIN "document" AS document ON document."id" = index."documentId"
       LEFT JOIN "document_embedding" AS embedding
         ON embedding."documentId" = index."documentId"
        AND embedding."blockId" IS NULL
@@ -361,7 +364,9 @@ async function backfillIndex(
       WHERE (
           embedding."id" IS NULL
           OR (
-            length(index."plainText") > ${CHUNK_THRESHOLD_CHARS}
+            -- A description is not cut into passages (issue #451).
+            length(index."plainText") - COALESCE(length(document."databaseDescription") + 2, 0)
+              > ${CHUNK_THRESHOLD_CHARS}
             AND NOT EXISTS (
               SELECT 1 FROM "document_embedding" AS passage
               WHERE passage."documentId" = index."documentId"

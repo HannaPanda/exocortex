@@ -65,7 +65,7 @@
   },
   "suggestParent": {
     "title": "Sugerir local adequado",
-    "description": "Buscando para “{title}”: as páginas mais próximas em conteúdo. A sugestão é onde a maioria delas já se encontra.",
+    "description": "Busca para “{title}”: páginas parecidas e descrições que combinam. É sugerido o lugar mais adequado.",
     "shareWarning": "“{target}” está compartilhada publicamente, junto com tudo abaixo dela. Se “{title}” for parar lá, também será compartilhada:",
     "sharePublicLink": "Link público (qualquer pessoa com o endereço pode ler)",
     "shareGrantee": "Compartilhado com {email}",
@@ -75,18 +75,22 @@
     "loading": "Buscando sugestões",
     "loadError": "Não foi possível carregar as sugestões",
     "emptyTitle": "Nenhuma sugestão",
-    "emptyDescription": "Não há páginas com conteúdo próximo o suficiente desta. Mova-a manualmente na árvore de páginas.",
+    "emptyDescription": "Não há página parecida nem descrição que combine. Mova-a manualmente na árvore de páginas.",
     "close": "Fechar",
     "topLevel": "nível superior",
     "location": "{location} · {count, plural, one {# subpágina} many {# subpáginas} other {# subpáginas}}",
     "matches": "Já estão lá: {titles}",
     "currentPlace": "Está aqui",
-    "moveHere": "Para cá"
+    "moveHere": "Para cá",
+    "locationDatabase": "{location} · Banco de dados, {count, plural, one {# linha} many {# linhas} other {# linhas}}",
+    "becomesRow": "“{title}” se torna uma linha do banco de dados “{target}”. O texto permanece, as colunas começam vazias.",
+    "moveAsRow": "Mover como linha"
   },
   "guardedMove": {
     "title": "Mover para um espaço compartilhado?",
     "failedTitle": "Página não movida",
-    "workspaceTitle": "Mover para outro espaço de trabalho?"
+    "workspaceTitle": "Mover para outro espaço de trabalho?",
+    "rowTitle": "Mover para um banco de dados?"
   },
   "movePage": {
     "trail": "Mover",
@@ -97,7 +101,8 @@
     "current": "local atual",
     "untitled": "Sem título",
     "loading": "Carregando páginas…",
-    "empty": "Nenhum local correspondente"
+    "empty": "Nenhum local correspondente",
+    "databaseHint": "{place} · Banco de dados"
   },
   "templatePicker": {
     "title": "Nova página a partir de modelo",

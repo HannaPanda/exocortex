@@ -65,7 +65,7 @@
   },
   "suggestParent": {
     "title": "Passenden Ort vorschlagen",
-    "description": "Für „{title}“ gesucht: die Seiten, die inhaltlich am nächsten liegen. Vorgeschlagen wird, wo die meisten davon bereits hängen.",
+    "description": "Für „{title}“ gesucht: ähnliche Seiten und Beschreibungen, die dazu passen. Vorgeschlagen wird, wo es am besten hineinpasst.",
     "shareWarning": "„{target}“ ist nach außen freigegeben, mitsamt allem darunter. Wenn „{title}“ dort landet, ist sie damit auch freigegeben:",
     "sharePublicLink": "Öffentlicher Link (jeder mit der Adresse liest mit)",
     "shareGrantee": "Freigegeben an {email}",
@@ -75,18 +75,22 @@
     "loading": "Vorschläge werden gesucht",
     "loadError": "Vorschläge nicht geladen",
     "emptyTitle": "Kein Vorschlag",
-    "emptyDescription": "Es gibt keine Seiten, die dieser hier inhaltlich nahe genug sind. Verschieb sie im Seitenbaum von Hand.",
+    "emptyDescription": "Es gibt keine ähnliche Seite und keine passende Beschreibung. Verschieb sie im Seitenbaum von Hand.",
     "close": "Schließen",
     "topLevel": "oberste Ebene",
     "location": "{location} · {count, plural, one {# Unterseite} other {# Unterseiten}}",
     "matches": "Dort liegen bereits: {titles}",
     "currentPlace": "Liegt hier",
-    "moveHere": "Hierhin"
+    "moveHere": "Hierhin",
+    "locationDatabase": "{location} · Datenbank, {count, plural, one {# Zeile} other {# Zeilen}}",
+    "becomesRow": "„{title}“ wird eine Zeile der Datenbank „{target}“. Der Text bleibt, die Spalten sind erst einmal leer.",
+    "moveAsRow": "Als Zeile verschieben"
   },
   "guardedMove": {
     "title": "In einen freigegebenen Bereich verschieben?",
     "failedTitle": "Seite nicht verschoben",
-    "workspaceTitle": "In anderen Arbeitsbereich verschieben?"
+    "workspaceTitle": "In anderen Arbeitsbereich verschieben?",
+    "rowTitle": "In eine Datenbank verschieben?"
   },
   "movePage": {
     "trail": "Verschieben",
@@ -97,7 +101,8 @@
     "current": "aktueller Ort",
     "untitled": "Unbenannt",
     "loading": "Lädt die Seiten …",
-    "empty": "Kein passender Ort"
+    "empty": "Kein passender Ort",
+    "databaseHint": "{place} · Datenbank"
   },
   "templatePicker": {
     "title": "Neue Seite aus Vorlage",

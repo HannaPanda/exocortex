@@ -40,6 +40,7 @@ import {
   pageIconSuggestTool,
   pageSetCoverTool,
 } from './page-cover.js';
+import { pageDescriptionSetTool } from './page-description.js';
 import {
   HOW_TO_LINK_A_SECTION,
   HOW_TO_PLACE_A_TABLE_OF_CONTENTS,
@@ -264,6 +265,7 @@ export const pageReadTool: AnyToolDefinition = defineTool({
       ...(result.path.length === 0
         ? []
         : [`Pfad: ${result.path.map((entry) => entry.title).join(' > ')}`]),
+      ...(result.description == null ? [] : [`Beschreibung: ${result.description}`]),
       result.children.length === 0
         ? 'Unterseiten: keine'
         : `Unterseiten (${result.children.length}):\n` +
@@ -671,6 +673,7 @@ export const PAGE_TOOLS: readonly AnyToolDefinition[] = [
   pageWriteTool,
   ...PAGE_EDIT_TOOLS,
   pageRenameTool,
+  pageDescriptionSetTool,
   pageMoveTool,
   pageArchiveTool,
   pageRestoreTool,

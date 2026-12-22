@@ -65,7 +65,7 @@
   },
   "suggestParent": {
     "title": "Zaproponuj odpowiednie miejsce",
-    "description": "Dla „{title}” wyszukiwane są strony o najbardziej zbliżonej treści. Proponowane jest miejsce, w którym znajduje się już większość z nich.",
+    "description": "Wyszukano dla „{title}”: podobne strony i pasujące opisy. Proponowane jest miejsce, które pasuje najlepiej.",
     "shareWarning": "Strona „{target}” jest udostępniona na zewnątrz wraz ze wszystkimi elementami podrzędnymi. Jeśli trafi tam „{title}”, również zostanie udostępniona:",
     "sharePublicLink": "Link publiczny (każdy z adresem ma dostęp do odczytu)",
     "shareGrantee": "Udostępniono użytkownikowi {email}",
@@ -75,18 +75,22 @@
     "loading": "Wyszukiwanie propozycji",
     "loadError": "Nie udało się załadować propozycji",
     "emptyTitle": "Brak propozycji",
-    "emptyDescription": "Brak stron o treści wystarczająco zbliżonej do tej. Przenieś ją ręcznie w drzewie stron.",
+    "emptyDescription": "Nie ma podobnej strony ani pasującego opisu. Przenieś ją ręcznie w drzewie stron.",
     "close": "Zamknij",
     "topLevel": "najwyższy poziom",
     "location": "{location} · {count, plural, one {# podstrona} few {# podstrony} many {# podstron} other {# podstrony}}",
     "matches": "Już się tam znajdują: {titles}",
     "currentPlace": "Znajduje się tutaj",
-    "moveHere": "Tutaj"
+    "moveHere": "Tutaj",
+    "locationDatabase": "{location} · Baza danych, {count, plural, one {# wiersz} few {# wiersze} many {# wierszy} other {# wiersza}}",
+    "becomesRow": "„{title}” stanie się wierszem bazy danych „{target}”. Tekst zostaje, kolumny są na początku puste.",
+    "moveAsRow": "Przenieś jako wiersz"
   },
   "guardedMove": {
     "title": "Przenieść do udostępnionego obszaru?",
     "failedTitle": "Strona nie została przeniesiona",
-    "workspaceTitle": "Przenieść do innego obszaru roboczego?"
+    "workspaceTitle": "Przenieść do innego obszaru roboczego?",
+    "rowTitle": "Przenieść do bazy danych?"
   },
   "movePage": {
     "trail": "Przenieś",
@@ -97,7 +101,8 @@
     "current": "bieżąca lokalizacja",
     "untitled": "Bez tytułu",
     "loading": "Ładowanie stron…",
-    "empty": "Brak pasującej lokalizacji"
+    "empty": "Brak pasującej lokalizacji",
+    "databaseHint": "{place} · Baza danych"
   },
   "templatePicker": {
     "title": "Nowa strona z szablonu",

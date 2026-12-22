@@ -65,7 +65,7 @@
   },
   "suggestParent": {
     "title": "Suggest matching location",
-    "description": "Looking for pages closest in content to “{title}”. Suggesting where most of them already belong.",
+    "description": "Searched for “{title}”: similar pages and descriptions that match. Suggested is where it fits best.",
     "shareWarning": "“{target}” is shared externally, along with everything under it. If “{title}” ends up there, it will also be shared:",
     "sharePublicLink": "Public link (anyone with the address can read)",
     "shareGrantee": "Shared with {email}",
@@ -75,18 +75,22 @@
     "loading": "Finding suggestions",
     "loadError": "Could not load suggestions",
     "emptyTitle": "No suggestions",
-    "emptyDescription": "There are no pages close enough in content to this one. Move it manually in the page tree.",
+    "emptyDescription": "There is no similar page and no matching description. Move it by hand in the page tree.",
     "close": "Close",
     "topLevel": "Top level",
     "location": "{location} · {count, plural, one {# subpage} other {# subpages}}",
     "matches": "Already there: {titles}",
     "currentPlace": "Located here",
-    "moveHere": "Move here"
+    "moveHere": "Move here",
+    "locationDatabase": "{location} · Database, {count, plural, one {# row} other {# rows}}",
+    "becomesRow": "“{title}” becomes a row of the database “{target}”. Its text stays, the columns start out empty.",
+    "moveAsRow": "Move as a row"
   },
   "guardedMove": {
     "title": "Move to a shared space?",
     "failedTitle": "Page not moved",
-    "workspaceTitle": "Move to another workspace?"
+    "workspaceTitle": "Move to another workspace?",
+    "rowTitle": "Move into a database?"
   },
   "movePage": {
     "trail": "Move",
@@ -97,7 +101,8 @@
     "current": "current location",
     "untitled": "Untitled",
     "loading": "Loading pages…",
-    "empty": "No matching location"
+    "empty": "No matching location",
+    "databaseHint": "{place} · Database"
   },
   "templatePicker": {
     "title": "New page from template",

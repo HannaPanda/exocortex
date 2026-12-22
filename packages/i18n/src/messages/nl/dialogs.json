@@ -65,7 +65,7 @@
   },
   "suggestParent": {
     "title": "Geschikte plek voorstellen",
-    "description": "Gezocht voor „{title}”: de pagina’s die qua inhoud het dichtst in de buurt liggen. Er wordt voorgesteld waar de meeste daarvan al staan.",
+    "description": "Gezocht voor “{title}”: vergelijkbare pagina’s en beschrijvingen die erbij passen. Voorgesteld wordt waar het het best past.",
     "shareWarning": "„{target}” is extern gedeeld, inclusief alles eronder. Als „{title}” daar terechtkomt, wordt deze ook gedeeld:",
     "sharePublicLink": "Openbare link (iedereen met het adres kan meelezen)",
     "shareGrantee": "Gedeeld met {email}",
@@ -75,18 +75,22 @@
     "loading": "Suggesties worden gezocht",
     "loadError": "Suggesties niet geladen",
     "emptyTitle": "Geen suggestie",
-    "emptyDescription": "Er zijn geen pagina’s die qua inhoud dicht genoeg in de buurt liggen. Verplaats de pagina handmatig in de paginaboom.",
+    "emptyDescription": "Er is geen vergelijkbare pagina en geen passende beschrijving. Verplaats de pagina met de hand in de paginaboom.",
     "close": "Sluiten",
     "topLevel": "bovenste niveau",
     "location": "{location} · {count, plural, one {# subpagina} other {# subpagina’s}}",
     "matches": "Daar staan al: {titles}",
     "currentPlace": "Staat hier",
-    "moveHere": "Hierheen"
+    "moveHere": "Hierheen",
+    "locationDatabase": "{location} · Database, {count, plural, one {# rij} other {# rijen}}",
+    "becomesRow": "“{title}” wordt een rij van de database “{target}”. De tekst blijft, de kolommen zijn eerst leeg.",
+    "moveAsRow": "Als rij verplaatsen"
   },
   "guardedMove": {
     "title": "Naar een gedeelde ruimte verplaatsen?",
     "failedTitle": "Pagina niet verplaatst",
-    "workspaceTitle": "Naar andere werkruimte verplaatsen?"
+    "workspaceTitle": "Naar andere werkruimte verplaatsen?",
+    "rowTitle": "Naar een database verplaatsen?"
   },
   "movePage": {
     "trail": "Verplaatsen",
@@ -97,7 +101,8 @@
     "current": "huidige locatie",
     "untitled": "Zonder titel",
     "loading": "Pagina’s laden …",
-    "empty": "Geen passende locatie"
+    "empty": "Geen passende locatie",
+    "databaseHint": "{place} · Database"
   },
   "templatePicker": {
     "title": "Nieuwe pagina uit sjabloon",

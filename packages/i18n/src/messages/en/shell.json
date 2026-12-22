@@ -702,7 +702,12 @@
       "siblingsKeywords": "sibling neighbor level adjacent next jump switch path",
       "siblingsPlaceholder": "Which page on this level?",
       "siblingsEmpty": "Nothing else on this level.",
-      "siblingsRows": "{count, plural, one {The # row of the database} other {All # rows of the database}}"
+      "siblingsRows": "{count, plural, one {The # row of the database} other {All # rows of the database}}",
+      "addDescription": "Add description",
+      "editDescription": "Edit description",
+      "hideDescription": "Hide description",
+      "showDescription": "Show description",
+      "descriptionKeywords": "description text explanation subtitle purpose add edit show hide"
     },
     "database": {
       "newRow": "New row",

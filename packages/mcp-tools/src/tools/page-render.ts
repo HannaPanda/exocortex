@@ -8,6 +8,17 @@ import { type DocumentSummary, type DocumentTreeNode } from '@exocortex/contract
  * anything to do with what the tools around it ask the API for.
  */
 
+/** How much of a page's description a line about it carries. */
+const MAX_DESCRIPTION_CHARS = 160;
+
+/** A description on one line, cut where a list would stop being a list. */
+export function oneLine(text: string): string {
+  const line = text.replace(/\s+/gu, ' ').trim();
+  return line.length <= MAX_DESCRIPTION_CHARS
+    ? line
+    : `${line.slice(0, MAX_DESCRIPTION_CHARS - 1).trimEnd()}…`;
+}
+
 export function formatDocumentSummary(
   document: DocumentSummary & { rowCount?: number | undefined },
 ): string {
@@ -18,7 +29,9 @@ export function formatDocumentSummary(
   // A database whose rows were left out says how many there are, so "no
   // children" is not mistaken for "empty".
   const rows = document.rowCount === undefined ? '' : `, ${document.rowCount} Zeile(n)`;
-  return `${document.title} (id: ${document.id}, type: ${document.type}${overview}${rows})`;
+  // What the page says it is for (issue #451): the reason to file under it.
+  const description = document.description == null ? '' : ` -- ${oneLine(document.description)}`;
+  return `${document.title} (id: ${document.id}, type: ${document.type}${overview}${rows})${description}`;
 }
 
 /**
