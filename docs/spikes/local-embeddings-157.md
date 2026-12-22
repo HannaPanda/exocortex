@@ -40,6 +40,29 @@ apart here; the seven questions between the two models are. 128 is clearly worse
 a paraphrase with no shared word ("Eine neue Kollegin dazuholen" for
 invitations).
 
+### English and code
+
+`v1-en.json` asks the same 60 things in English, against the same catalogue in
+English. `v1-code.json` asks 30 questions, German and English, about source files
+of this repository with their comments removed, cut at 1200 characters.
+
+| Model, dimensions            | English: first / five / ten | Code: first / five / ten |
+| ---------------------------- | --------------------------- | ------------------------ |
+| text-embedding-3-small, 1536 | 70 / 97 / 98 %              | 30 / 60 / 80 %           |
+| EmbeddingGemma 2 270m, 768   | 67 / 93 / 98 %              | 30 / 63 / 80 %           |
+| EmbeddingGemma 2 270m, 512   | 67 / 92 / 98 %              | 37 / 60 / 90 %           |
+| EmbeddingGemma 2 270m, 256   | 63 / 88 / 98 %              | 43 / 67 / 80 %           |
+| EmbeddingGemma 2 270m, 128   | not offered                 | 23 / 43 / 50 %           |
+
+The gap between the models is a German one. In English it is one or two
+questions of 60, on code there is none that 30 questions could show. Both are
+poor on bare code; a page that holds code is found by the words around it.
+
+On code the hosted model's passage floor of 0.35 is too high: the median
+similarity of a question to its file is 0.346, so about half of the right files
+lie below it. The floor stays, because it is what keeps unrelated German and
+English passages out, and full text finds identifiers anyway.
+
 ## Similarity floors
 
 | Cosine similarity               | 768 dimensions | 256 dimensions |
@@ -70,15 +93,46 @@ same product, so its pairs lie closer than those of a mixed workspace.
   deployment (5,374 pages, 7,794 vectors) takes about six hours at the latter.
 - A question: 0.42 s (p50) and 0.56 s (p95) beside builds, 0.10 to 0.18 s on a
   quieter host. The hosted model: 0.33 s and 0.40 s.
-- About 900 MB of memory with the model loaded.
-- One vector is 6 KB at 1536 dimensions, 3 KB at 768 and 1 KB at 256.
+- 750 to 900 MB of memory with the model loaded.
+- One vector is 6 KB at 1536 dimensions, 3 KB at 768 and 1 KB at 256. The HNSW
+  index takes as much again: 61 MB for the 7,831 vectors of this deployment, and
+  31, 20 and 10 MB for as many at 768, 512 and 256 (random vectors, pgvector in a
+  container of its own).
+
+### Several questions at once
+
+15 seconds each, on a quiet host. "Indexing" means that pages are sent one after
+the other at the same time.
+
+| Questions at once | Hosted, p50 / p95 | Local, p50 / p95 | Local while indexing, p50 / p95 |
+| ----------------- | ----------------- | ---------------- | ------------------------------- |
+| 1                 | 0.34 / 0.40 s     | 0.12 / 0.21 s    | 2.0 / 3.1 s                     |
+| 5                 | 0.35 / 0.43 s     | 0.72 / 0.98 s    | 2.4 / 3.0 s                     |
+| 10                | 0.35 / 0.48 s     | 1.40 / 1.62 s    | 3.4 / 4.4 s                     |
+
+The local server answers about seven questions a second and works on one request
+at a time, whatever `OLLAMA_NUM_PARALLEL` says (its log: `n_slots = 1`). With four
+pages per request a question beside indexing waited 8 to 10 seconds and most of
+them passed the five seconds after which a search answers from full text alone.
+Since then every page is a request of its own, and none did.
+
+## Cost
+
+The index of this deployment is about four million tokens. At 0.02 dollars per
+million that is eight cents once, and changed pages cost a fraction of it per
+month. A workspace a hundred times as large would pay eight dollars once. The
+local model needs 2 GB of memory and up to four CPUs while it indexes. If a host
+has to grow for that, the local model is the more expensive one.
 
 ## Not measured
 
-- English texts and code
 - the search as a whole, full text included
-- several questions at once, and a question while a page is being computed
+- a host with 8 GB, and the local model beside Docling reading a PDF
 - the index of the running deployment
+
+## When to change over
+
+When page text must not leave the host, or a later model closes the gap in German.
 
 Before changing over: build the local index beside the active one and ask both
 the questions that matter to the people who search.
