@@ -147,8 +147,8 @@ services:
       # One model, kept in memory: loading it again costs a question seconds.
       OLLAMA_MAX_LOADED_MODELS: '1'
       OLLAMA_KEEP_ALIVE: '-1'
-      # A question gets through while a page is being computed.
-      OLLAMA_NUM_PARALLEL: '2'
+      # Vectors are computed one request at a time whatever OLLAMA_NUM_PARALLEL
+      # says; the callers keep each request to one text instead (issue #156).
     volumes:
       - exocortex-embeddings:/root/.ollama
     # Measured at about 900 MB with one model.

@@ -14,11 +14,13 @@ import { AiProviderError } from './provider';
  * Ollama's `/api/embed`, which takes a list, a length and answers in order.
  *
  * A CPU answers a question in a tenth of a second and a page in several, and
- * it does one thing at a time. So a long list goes out in small requests, one
- * after the other, which leaves the server room for a question in between;
- * and a question gives up early, because full text has already answered it.
+ * it does one thing at a time, whatever it is told about parallel requests. So
+ * every text is a request of its own, one after the other: a question then
+ * waits for one text and not for four, which took longer than it is willing
+ * to wait (issue #156). It gives up early, because full text has already
+ * answered it.
  */
-const TEXTS_PER_REQUEST = 4;
+const TEXTS_PER_REQUEST = 1;
 const DOCUMENT_TIMEOUT_MS = 180_000;
 
 const responseSchema = z.object({

@@ -56,7 +56,7 @@ export interface EmbeddingRequest {
    */
   dimensions?: number;
   correlationId: string;
-  /** A question somebody waits for, or pages being indexed. Only a local server cares. */
+  /** A question somebody waits for, or pages being indexed: decides how long is waited. */
   purpose?: 'query' | 'document';
   signal?: AbortSignal;
 }

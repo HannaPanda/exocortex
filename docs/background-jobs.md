@@ -961,7 +961,9 @@ pages each still misses is on Verwaltung, KI-Modelle and in
 
 A model of this host's own (ADR-146) gets one page per batch. A batch is stored
 as a whole and the run's clock is read between two, so more would run
-on for minutes; one very long page still takes its time. Pages
+on for minutes; one very long page still takes its time. Each
+text is a request of its own, because the server computes one request at a
+time and a search waiting behind it gives up after five seconds. Pages
 of a workspace that does not allow the hosted provider are left out of its
 sweep and of the count of missing pages.
 

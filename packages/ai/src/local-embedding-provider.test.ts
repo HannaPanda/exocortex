@@ -27,17 +27,17 @@ const vectors = (body: Body, value = 2) =>
 const request = { model: 'embeddinggemma-2:270m', dimensions: 256, correlationId: 'c' };
 
 describe('LocalEmbeddingProvider (issue #153)', () => {
-  it('sends small lists in order and hands over unit vectors', async () => {
+  it('sends one text at a time in order and hands over unit vectors', async () => {
     const { bodies, provider } = server((body) => vectors(body));
     const result = await provider.embed({
       ...request,
-      input: Array.from({ length: 9 }, (_, index) => `Text ${String(index)}`),
+      input: Array.from({ length: 3 }, (_, index) => `Text ${String(index)}`),
     });
-    expect(bodies.map((body) => body.input.length)).toEqual([4, 4, 1]);
+    expect(bodies.map((body) => body.input.length)).toEqual([1, 1, 1]);
     expect(bodies[0]).toMatchObject({ truncate: false, dimensions: 256 });
-    expect(result.vectors).toHaveLength(9);
+    expect(result.vectors).toHaveLength(3);
     expect(Math.hypot(...result.vectors[0]!)).toBeCloseTo(1);
-    expect(result.totalTokens).toBe(9);
+    expect(result.totalTokens).toBe(3);
   });
 
   it('lets a question pass a list that is still being worked through', async () => {
@@ -66,7 +66,7 @@ describe('LocalEmbeddingProvider (issue #153)', () => {
       return vectors(body);
     });
     await Promise.all([
-      provider.embed({ ...request, input: Array.from({ length: 12 }, () => 'lang') }),
+      provider.embed({ ...request, input: Array.from({ length: 3 }, () => 'lang') }),
       provider.embed({ ...request, input: ['kurz'] }),
     ]);
     expect(bodies.map((body) => body.input[0])).toEqual(['lang', 'kurz', 'lang', 'lang']);
