@@ -92,8 +92,8 @@ export const databaseRowsDuplicateTool: AnyToolDefinition = defineTool({
   description:
     'Dupliziert Zeilen einer Datenbank: jede Kopie steht direkt unter ihrer Zeile, mit ' +
     'demselben Titel, Symbol, Titelbild, Text und denselben Werten, aber ohne Verbindung zum ' +
-    'Original. Die Dateien einer Dateien-Spalte werden als eigene Dateien der Kopie mitkopiert ' +
-    '(samt gelesenem Text); copiedFiles nennt je Datei die neue Kennung. ' +
+    'Original. Alle Dateien (Dateien-Spalten, Text, Titelbild) werden als eigene Dateien der Kopie ' +
+    'mitkopiert, samt gelesenem Text; copiedFiles nennt je Datei die neue Kennung. ' +
     SELECTION,
   inputSchema: rowsInputSchema,
   surfaces: ['mcp', 'ai'],
@@ -115,13 +115,13 @@ export const databaseRowsDuplicateTool: AnyToolDefinition = defineTool({
   },
 });
 
-/** The copied files of FILES cells, one line each: old id to new id. */
+/** The copied files, one line each: old id to new id. */
 export function copiedFilesText(
   files: readonly { rowId: string; sourceAttachmentId: string; attachmentId: string }[],
 ): string {
   if (files.length === 0) return '';
   const lines = files.map(
-    (file) => `- ${file.sourceAttachmentId} -> ${file.attachmentId} (Zeile ${file.rowId})`,
+    (file) => `- ${file.sourceAttachmentId} -> ${file.attachmentId} (auf ${file.rowId})`,
   );
   return `\n${files.length} Datei(en) mitkopiert:\n${lines.join('\n')}`;
 }

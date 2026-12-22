@@ -12,8 +12,11 @@ import { yjsStateToProseMirrorJson } from '@exocortex/editor';
 import { createLogger, type Logger } from '@exocortex/logger';
 import { QueueRegistry, testQueuePrefix } from '@exocortex/queue';
 
+import { AttachmentCopyService } from '../attachments/attachment-copy.service';
 import { CellFileCopyService } from '../attachments/cell-file-copy.service';
 import { MemoryStorage, seedCellFile } from '../attachments/memory-storage.test-support';
+import { PageFileCopyService } from '../attachments/page-file-copy.service';
+import { repairSharedFiles } from '../attachments/shared-file-repair';
 import { AppError } from '../common/app-error';
 import { OutboxService } from '../common/outbox.service';
 import { type CollaborationBridgeService } from '../documents/collaboration-bridge.service';
@@ -50,6 +53,7 @@ let queues: QueueRegistry;
 let documents: DocumentsService;
 let content: DocumentContentService;
 let templates: TemplatesService;
+let pageFiles: PageFileCopyService;
 let workspaceId: string;
 let ownerId: string;
 
@@ -104,13 +108,16 @@ beforeAll(async () => {
     new PageLinkIdentityService(prisma),
     settingsStub(),
   );
+  const files = new AttachmentCopyService(prisma, storage, queues, logger);
+  pageFiles = new PageFileCopyService(prisma, queues, logger, access, files);
   templates = new TemplatesService(
     prisma,
     logger,
     access,
     documents,
     settings,
-    new CellFileCopyService(prisma, storage, queues, logger, settingsStub()),
+    new CellFileCopyService(prisma, queues, logger, settingsStub(), files),
+    pageFiles,
   );
 
   const suffix = Date.now().toString(36);
@@ -491,6 +498,166 @@ describe('using a template', () => {
       limit: 100,
     });
     expect(unnamed.map((file) => file.id)).toEqual([pdf.id]);
+  });
+
+  /** A template showing one picture, linking one file, and wearing one as its cover. */
+  async function templateWithFiles(title: string) {
+    const templateId = await createPage(title);
+    const seed = (filename: string, mimeType: string, text = {}) =>
+      seedCellFile(prisma, storage, {
+        workspaceId,
+        rowId: templateId,
+        propertyId: null,
+        createdById: ownerId,
+        filename,
+        mimeType,
+        body: Buffer.from(`bytes of ${filename}`),
+        extension: filename.split('.').pop()!,
+        text,
+      });
+    const picture = await seed('bild.png', 'image/png');
+    const linked = await seed('vertrag.pdf', 'application/pdf', {
+      textStatus: 'READY',
+      extractedText: 'Vertragstext',
+      screening: 'CLEAN',
+    });
+    const cover = await seed('titel.png', 'image/png');
+    await content.write({
+      documentId: templateId,
+      userId: ownerId,
+      request: {
+        markdown:
+          `![Bild](/api/attachments/${picture.id}/download)\n\n` +
+          `Siehe [Vertrag](/api/attachments/${linked.id}/download).`,
+        mode: 'replace',
+      },
+      correlationId,
+      source: 'api',
+      growth: 'guarded',
+    });
+    await prisma.document.update({
+      where: { id: templateId },
+      data: { coverAttachmentId: cover.id },
+    });
+    return { templateId, picture, linked, cover };
+  }
+
+  async function filesNamedBy(documentId: string): Promise<string[]> {
+    const { yjsState } = await prisma.documentContent.findUniqueOrThrow({ where: { documentId } });
+    const json = JSON.stringify(yjsStateToProseMirrorJson(new Uint8Array(yjsState)));
+    return [...json.matchAll(/attachments\/([^/]+)\/download/g)].map(([, id]) => id!);
+  }
+
+  it('gives the page its own files for text, links and cover (issue #414)', async () => {
+    const { templateId, picture, linked, cover } = await templateWithFiles('Mit Bildern');
+    await templates.create({ workspaceId, userId: ownerId, request: { documentId: templateId } });
+    const made = await templates.instantiate({
+      documentId: templateId,
+      userId: ownerId,
+      request: {},
+      correlationId,
+    });
+
+    const copies = new Map(
+      made.copiedFiles.map((file) => [file.sourceAttachmentId, file.attachmentId]),
+    );
+    expect([...copies.keys()].sort()).toEqual([picture.id, linked.id, cover.id].sort());
+    expect(await filesNamedBy(made.document.id)).toEqual([
+      copies.get(picture.id),
+      copies.get(linked.id),
+    ]);
+    const page = await prisma.document.findUniqueOrThrow({ where: { id: made.document.id } });
+    expect(page.coverAttachmentId).toBe(copies.get(cover.id));
+    const rows = await prisma.attachment.findMany({ where: { id: { in: [...copies.values()] } } });
+    expect(rows.every((row) => row.documentId === made.document.id)).toBe(true);
+    expect(rows.every((row) => storage.objects.has(row.storageKey))).toBe(true);
+    expect(rows.find((row) => row.id === copies.get(linked.id))?.extractedText).toBe(
+      'Vertragstext',
+    );
+    // The template itself is untouched.
+    expect(await filesNamedBy(templateId)).toEqual([picture.id, linked.id]);
+    expect(made.warnings).toEqual([]);
+  });
+
+  it('never copies a file the person cannot read, and says so (issue #414)', async () => {
+    const { templateId } = await templateWithFiles('Mit fremdem Bild');
+    const stranger = await prisma.user.create({
+      data: {
+        email: `tpl-foreign-${Date.now().toString(36)}@exocortex.test`,
+        name: 'Fremd',
+        emailVerified: true,
+      },
+    });
+    const elsewhere = await prisma.workspace.create({
+      data: {
+        name: 'Fremd',
+        slug: `tpl-foreign-${Date.now().toString(36)}`,
+        members: { create: { userId: stranger.id, role: 'OWNER' } },
+      },
+    });
+    try {
+      const foreign = await seedCellFile(prisma, storage, {
+        workspaceId: elsewhere.id,
+        rowId: null,
+        propertyId: null,
+        createdById: stranger.id,
+        filename: 'fremd.png',
+        mimeType: 'image/png',
+        body: Buffer.from('foreign'),
+        extension: 'png',
+      });
+      await content.write({
+        documentId: templateId,
+        userId: ownerId,
+        request: {
+          markdown: `![Fremd](/api/attachments/${foreign.id}/download)`,
+          mode: 'replace',
+        },
+        correlationId,
+        source: 'api',
+        growth: 'guarded',
+      });
+      await templates.create({ workspaceId, userId: ownerId, request: { documentId: templateId } });
+      const made = await templates.instantiate({
+        documentId: templateId,
+        userId: ownerId,
+        request: {},
+        correlationId,
+      });
+      expect(made.copiedFiles.map((file) => file.sourceAttachmentId)).not.toContain(foreign.id);
+      expect(await filesNamedBy(made.document.id)).toEqual([foreign.id]);
+      expect(made.warnings).toHaveLength(1);
+    } finally {
+      await prisma.workspace.delete({ where: { id: elsewhere.id } });
+      await prisma.user.delete({ where: { id: stranger.id } });
+    }
+  });
+
+  it('repairs a copy made before, once, and only when asked to (issue #414)', async () => {
+    const { templateId, picture, linked, cover } = await templateWithFiles('Alte Vorlage');
+    const old = await createPage('Alte Kopie');
+    const { yjsState } = await prisma.documentContent.findUniqueOrThrow({
+      where: { documentId: templateId },
+    });
+    await prisma.documentContent.update({ where: { documentId: old }, data: { yjsState } });
+    await prisma.document.update({
+      where: { id: old },
+      data: { coverAttachmentId: cover.id },
+    });
+    const repair = (documentId: string, apply: boolean) =>
+      repairSharedFiles({ prisma, pageFiles }, { documentId, apply });
+
+    expect(await repair(templateId, true)).toBeNull();
+    expect(await repair(old, false)).toMatchObject({ files: 3, left: 0, repaired: false });
+    expect(await filesNamedBy(old)).toEqual([picture.id, linked.id]);
+
+    expect(await repair(old, true)).toMatchObject({ files: 3, repaired: true });
+    const named = await filesNamedBy(old);
+    const page = await prisma.document.findUniqueOrThrow({ where: { id: old } });
+    const own = await prisma.attachment.findMany({ where: { documentId: old } });
+    expect(own.map((file) => file.id).sort()).toEqual([...named, page.coverAttachmentId!].sort());
+    expect(await prisma.documentSnapshot.count({ where: { documentId: old } })).toBe(1);
+    expect(await repair(old, true)).toBeNull();
   });
 
   it('refuses a template nobody marked', async () => {

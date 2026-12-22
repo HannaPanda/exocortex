@@ -1,21 +1,15 @@
-import { randomUUID } from 'node:crypto';
-
 import { Inject, Injectable } from '@nestjs/common';
 
 import { type CopiedCellFile, QUEUE_NAMES } from '@exocortex/contracts';
-import { attachmentTextJobOptions, type PrismaClient } from '@exocortex/database';
+import { type PrismaClient } from '@exocortex/database';
 import { type Logger } from '@exocortex/logger';
 import { QueueRegistry } from '@exocortex/queue';
-import {
-  buildAttachmentKey,
-  buildAttachmentPreviewKey,
-  type ObjectStorage,
-} from '@exocortex/storage';
 
 import { LOGGER } from '../common/logger.provider';
-import { OBJECT_STORAGE, PRISMA, QUEUES } from '../platform/platform.module';
+import { PRISMA, QUEUES } from '../platform/platform.module';
 import { SettingsService } from '../platform/settings.service';
 
+import { AttachmentCopyService } from './attachment-copy.service';
 import { assertStorageRoom } from './storage-quota';
 
 /** A stored value as `documentPropertyValue.findMany` returns it. */
@@ -47,11 +41,6 @@ export function copiedValue<T>(
   return value.jsonValue ?? undefined;
 }
 
-/** The extension at the end of a server-built key (`buildAttachmentKey`). */
-function keyExtension(key: string): string {
-  return /\.([a-z0-9]{1,10})$/.exec(key)?.[1] ?? 'bin';
-}
-
 /**
  * Copies the files of a row's FILES cells onto a new row (issue #316).
  *
@@ -64,27 +53,16 @@ function keyExtension(key: string): string {
  * `propertyId`, and a new object the storage copies server-side, so the bytes
  * never pass through the API.
  *
- * What hangs on the file and still describes the same bytes comes along:
- * the extracted text with its page starts, the correction, the screening and
- * the preview. Re-reading every copied PDF would send it through the
- * extraction engine again for the text it already has.
- *
- * The uploader stays the source's uploader. Trust in a file's text (ADR-096)
- * is trust in the person whose words it is, and copying a row does not make
- * those words the copier's: the copy is trusted for exactly the reader the
- * original is trusted for, and for nobody else. Taking the copier as
- * uploader would let anybody turn a colleague's screened file into their own
- * by duplicating a row; asking the screening again would change nothing about
- * whose text it is.
+ * How one file is copied, and what of it comes along, is `AttachmentCopyService`.
  */
 @Injectable()
 export class CellFileCopyService {
   constructor(
     @Inject(PRISMA) private readonly prisma: PrismaClient,
-    @Inject(OBJECT_STORAGE) private readonly storage: ObjectStorage,
     @Inject(QUEUES) private readonly queues: QueueRegistry,
     @Inject(LOGGER) private readonly logger: Logger,
     private readonly settings: SettingsService,
+    private readonly files: AttachmentCopyService,
   ) {}
 
   /**
@@ -93,10 +71,15 @@ export class CellFileCopyService {
    * Asked by duplicating and by a template before the new page exists, so a
    * refusal leaves nothing half made. Counts every file marked as a cell's on
    * those rows; one a cell has already dropped and the sweep not yet
-   * collected counts too, which errs on the side of the limit.
+   * collected counts too, which errs on the side of the limit. `otherBytes`
+   * is what the same request copies besides (`PageFileCopyService`), so both
+   * are weighed together.
    */
-  async assertRoomForRows(workspaceId: string, rowIds: readonly string[]): Promise<void> {
-    if (rowIds.length === 0) return;
+  async assertRoomForRows(
+    workspaceId: string,
+    rowIds: readonly string[],
+    otherBytes = 0,
+  ): Promise<void> {
     const sum = await this.prisma.attachment.aggregate({
       where: {
         workspaceId,
@@ -107,7 +90,7 @@ export class CellFileCopyService {
       },
       _sum: { byteSize: true, previewByteSize: true },
     });
-    const bytes = (sum._sum.byteSize ?? 0) + (sum._sum.previewByteSize ?? 0);
+    const bytes = otherBytes + (sum._sum.byteSize ?? 0) + (sum._sum.previewByteSize ?? 0);
     if (bytes > 0) await assertStorageRoom(this.prisma, this.settings, workspaceId, bytes);
   }
 
@@ -184,15 +167,16 @@ export class CellFileCopyService {
       for (const id of cell.ids) {
         const source = sources.get(id);
         if (source === undefined) continue;
-        const copy = await this.copyOne({
+        const copy = await this.files.copyOne({
           source,
           propertyId: cell.propertyId,
-          targetRowId: input.targetRowId,
+          documentId: input.targetRowId,
           workspaceId: input.workspaceId,
           userId: input.userId,
           correlationId: input.correlationId,
         });
         if (copy.hasText) anyText = true;
+        if (copy.unread) await this.files.read(copy.id, input);
         copies.push(copy.id);
         result.copiedFiles.push({
           rowId: input.targetRowId,
@@ -222,141 +206,5 @@ export class CellFileCopyService {
       correlationId: input.correlationId,
     });
     return result;
-  }
-
-  private async copyOne(input: {
-    source: Awaited<ReturnType<PrismaClient['attachment']['findMany']>>[number];
-    propertyId: string;
-    targetRowId: string;
-    workspaceId: string;
-    userId: string;
-    correlationId: string;
-  }): Promise<{ id: string; hasText: boolean }> {
-    const { source } = input;
-    // A file still being read gets its own reading: the job running for the
-    // source writes only the source's row.
-    const stillReading = source.textStatus === 'PENDING';
-    const text = stillReading
-      ? { textStatus: 'PENDING' as const }
-      : {
-          extractedText: source.extractedText,
-          textStatus: source.textStatus,
-          textExtractedAt: source.textExtractedAt,
-          textExtractionError: source.textExtractionError,
-          textErrorCode: source.textErrorCode,
-          textMetadata: source.textMetadata ?? undefined,
-          textTruncated: source.textTruncated,
-          textPageStarts: source.textPageStarts,
-          correctedText: source.correctedText,
-          textCorrectedAt: source.textCorrectedAt,
-          textCorrectedById: source.textCorrectedById,
-          screening: source.screening,
-          screenedAt: source.screenedAt,
-          screenModel: source.screenModel,
-          screenScore: source.screenScore,
-        };
-
-    const row = await this.prisma.attachment.create({
-      data: {
-        workspaceId: input.workspaceId,
-        documentId: input.targetRowId,
-        filename: source.filename,
-        mimeType: source.mimeType,
-        byteSize: source.byteSize,
-        storageKey: `pending:${randomUUID()}`,
-        checksum: source.checksum,
-        createdById: source.createdById,
-        fetchedFromUrl: source.fetchedFromUrl,
-        propertyId: input.propertyId,
-        imageDescription: source.imageDescription,
-        imageDescribedAt: source.imageDescribedAt,
-        imageDescriptionModel: source.imageDescriptionModel,
-        ...text,
-      },
-      select: { id: true },
-    });
-
-    const storageKey = buildAttachmentKey({
-      workspaceId: input.workspaceId,
-      attachmentId: row.id,
-      extension: keyExtension(source.storageKey),
-    });
-    const metadata = {
-      workspaceId: input.workspaceId,
-      uploadedBy: source.createdById,
-      copiedBy: input.userId,
-      copiedFrom: source.id,
-    };
-    try {
-      await this.storage.copyObject({
-        sourceKey: source.storageKey,
-        key: storageKey,
-        contentType: source.mimeType,
-        filename: source.filename,
-        metadata,
-      });
-    } catch (error) {
-      // Never leave a row pointing at an object that does not exist.
-      await this.prisma.attachment.delete({ where: { id: row.id } });
-      throw error;
-    }
-
-    const preview = await this.copyPreview({ source, storageKey, metadata, attachmentId: row.id });
-    await this.prisma.attachment.update({
-      where: { id: row.id },
-      data: { storageKey, ...preview },
-    });
-
-    if (stillReading) {
-      await this.queues.enqueue(
-        QUEUE_NAMES.attachmentText,
-        {
-          correlationId: input.correlationId,
-          attachmentId: row.id,
-          workspaceId: input.workspaceId,
-          reason: 'upload',
-        },
-        await attachmentTextJobOptions(this.prisma, row.id, 'upload'),
-      );
-    }
-    return { id: row.id, hasText: !stillReading && source.textStatus === 'READY' };
-  }
-
-  /**
-   * The downscaled copy, best effort like the one an upload makes: without it
-   * a reader is served the original, which is what an absent preview means.
-   */
-  private async copyPreview(input: {
-    source: {
-      previewKey: string | null;
-      previewMimeType: string | null;
-      previewByteSize: number | null;
-      filename: string;
-    };
-    storageKey: string;
-    metadata: Record<string, string>;
-    attachmentId: string;
-  }): Promise<{ previewKey?: string; previewMimeType?: string; previewByteSize?: number }> {
-    const { previewKey, previewMimeType, previewByteSize } = input.source;
-    if (previewKey === null || previewMimeType === null || previewByteSize === null) return {};
-    const key = buildAttachmentPreviewKey({
-      storageKey: input.storageKey,
-      extension: keyExtension(previewKey),
-    });
-    try {
-      await this.storage.copyObject({
-        sourceKey: previewKey,
-        key,
-        contentType: previewMimeType,
-        filename: input.source.filename,
-        metadata: input.metadata,
-      });
-    } catch (error) {
-      this.logger.error('Could not copy image preview, serving the original', error, {
-        attachmentId: input.attachmentId,
-      });
-      return {};
-    }
-    return { previewKey: key, previewMimeType, previewByteSize };
   }
 }

@@ -119,3 +119,19 @@ the storage itself and with the text already read from it; the response's
 `copiedFiles` names the new ids. Pictures and files in the page text and the
 cover stay references to the template's attachments, as before, and the
 response still warns about them.
+
+## Addendum (issue #414): the copy owns its files
+
+A page made from a template, and a duplicated row, get copies of every file
+their text, links and cover show, not only those of FILES cells. The reference
+kept before meant that deleting the template emptied its copies, and that a
+person who was given only the copy could not open its pictures. The copy is the
+one of ADR-098 (`AttachmentCopyService`): the object copied inside the bucket,
+text and screening along, the uploader unchanged.
+
+Only a file the copying person may download is copied. A page can name any id,
+so without that check a copy would hand over a file nobody shared. What is left
+out stays a reference and is named in `warnings`. Links to pages and embedded
+databases are references as before. `documents:repair-shared-files` gives older
+copies their own files; it asks the same question of the page's author and of
+its last editor.

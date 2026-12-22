@@ -32,7 +32,10 @@ of the page it is.
    substituted there.
 2. The content is read as canonical Yjs state, turned into ProseMirror JSON and
    run through `copyDocumentForNewPage` (in `@exocortex/editor`), which
-   regenerates every block id and leaves every outward reference alone.
+   regenerates every block id and leaves every outward reference alone. The
+   files its text and cover show are copied first (`PageFileCopyService`, issue
+   #414), as attachments on no page yet, and `renameAttachments` points the copy
+   at them; they go onto the page once it exists.
 3. `DocumentsService.create` makes the page with that state as
    `initialYjsState`, which is only sound for a page that does not exist yet.
 4. The cover is set with a second `documents.update`, because that is the one
@@ -45,9 +48,15 @@ of the page it is.
    the uploader unchanged (ADR-096). The response lists them in `copiedFiles`.
 6. `useCount` goes up and `lastUsedAt` moves.
 
-The response names what could not be copied exactly: pictures and files in the
-page text (and the cover) still belong to the template, and an embedded
-database is now shown twice. Only the files of FILES cells are copies.
+The response names what could not be copied exactly: a file that is gone, or that
+the person may not download themselves, stays a reference, and an embedded
+database is now shown twice. Every other file is the new page's own, and the
+storage limit is asked for all of them before anything is made.
+
+Pages made before issue #414 still point at their template's files.
+`pnpm --filter @exocortex/api documents:repair-shared-files` finds them (a dry
+run) and `-- --apply` gives them their own, right after a deploy and only while
+nobody has them open.
 
 ## Adding a placeholder
 

@@ -11,8 +11,10 @@ import { createLogger, type Logger } from '@exocortex/logger';
 import { QueueRegistry, testQueuePrefix } from '@exocortex/queue';
 import { type ObjectStorage } from '@exocortex/storage';
 
+import { AttachmentCopyService } from '../attachments/attachment-copy.service';
 import { CellFileCopyService } from '../attachments/cell-file-copy.service';
 import { MemoryStorage, seedCellFile } from '../attachments/memory-storage.test-support';
+import { PageFileCopyService } from '../attachments/page-file-copy.service';
 import { storageUsedBytes } from '../attachments/storage-quota';
 import { OutboxService } from '../common/outbox.service';
 import { DocumentMoveService } from '../documents/document-move.service';
@@ -76,17 +78,25 @@ beforeAll(async () => {
   );
   properties = new DatabasePropertiesService(prisma, access, outbox, realtime);
   rows = new DatabaseRowsService(prisma, access, documents, outbox, realtime);
+  const files = new AttachmentCopyService(prisma, storage, queues, logger);
   actions = new DatabaseRowActionsService(
     prisma,
     rows,
     documents,
     outbox,
-    new CellFileCopyService(prisma, storage, queues, logger, {
-      // The storage limit is the one setting a copy asks (issue #272, step 1c).
-      forWorkspace: async () => ({
-        settings: { 'attachments.workspaceStorageLimitBytes': storageLimitBytes },
-      }),
-    } as unknown as SettingsService),
+    new CellFileCopyService(
+      prisma,
+      queues,
+      logger,
+      {
+        // The storage limit is the one setting a copy asks (issue #272, step 1c).
+        forWorkspace: async () => ({
+          settings: { 'attachments.workspaceStorageLimitBytes': storageLimitBytes },
+        }),
+      } as unknown as SettingsService,
+      files,
+    ),
+    new PageFileCopyService(prisma, queues, logger, access, files),
   );
 
   const suffix = Date.now().toString(36);
@@ -407,6 +417,47 @@ describe('duplicate', () => {
       limit: 100,
     });
     expect(unnamed.map((file) => file.id)).toEqual([read.id]);
+  });
+
+  it('gives each copy its own cover, and measures it against the limit first (issue #414)', async () => {
+    const db = await database();
+    const source = await row(db.id, 'Mit Titelbild');
+    const body = Buffer.from('cover bytes');
+    const cover = await seedCellFile(prisma, storage, {
+      workspaceId,
+      rowId: source,
+      propertyId: null,
+      createdById: ownerId,
+      filename: 'titel.png',
+      mimeType: 'image/png',
+      body,
+      extension: 'png',
+    });
+    await prisma.document.update({
+      where: { id: source },
+      data: { coverAttachmentId: cover.id },
+    });
+    const duplicate = () =>
+      actions.duplicate({
+        collectionDocumentId: db.id,
+        userId: ownerId,
+        request: { rowIds: [source] },
+        correlationId,
+      });
+
+    storageLimitBytes = (await storageUsedBytes(prisma, workspaceId)) + body.byteLength - 1;
+    try {
+      await expect(duplicate()).rejects.toMatchObject({ code: 'storage_limit_reached' });
+    } finally {
+      storageLimitBytes = 0;
+    }
+    expect(await prisma.document.count({ where: { parentId: db.id } })).toBe(1);
+
+    const { copiedFiles } = await duplicate();
+    expect(copiedFiles).toMatchObject([{ propertyId: null, sourceAttachmentId: cover.id }]);
+    const copy = await prisma.document.findUniqueOrThrow({ where: { id: copiedFiles[0]!.rowId } });
+    expect(copy.coverAttachmentId).toBe(copiedFiles[0]!.attachmentId);
+    expect(copy.coverAttachmentId).not.toBe(cover.id);
   });
 
   it('refuses copies whose cell files would pass the storage limit, before any row (#272)', async () => {

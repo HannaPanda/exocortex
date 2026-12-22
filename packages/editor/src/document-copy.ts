@@ -16,10 +16,11 @@ import { type ProseMirrorDocument, type ProseMirrorNode } from './contract';
  * and the addresses are new.
  *
  * What a copy *does* keep is every reference outwards -- links, mentions,
- * embedded databases, attachments. Those name something that exists once and
- * is not being copied, and rewriting them would be inventing content the
- * template did not contain. Two of them are worth saying out loud afterwards,
- * which is what the collected ids are for.
+ * embedded databases. Those name something that exists once and is not being
+ * copied, and rewriting them would be inventing content the template did not
+ * contain. The files are the exception (issue #414): the ids collected here are
+ * what the caller copies, and `renameAttachments` then points the page at its
+ * own.
  */
 
 const ADDRESSABLE = new Set<string>(ADDRESSABLE_BLOCK_TYPES);
@@ -29,7 +30,7 @@ const ATTACHMENT_URL_PATTERN = /\/api\/attachments\/([A-Za-z0-9_-]+)\/download/g
 
 export interface DocumentCopy {
   document: ProseMirrorDocument;
-  /** Attachments the copy points at. They keep belonging to the original page. */
+  /** Attachments the copy points at, in its blocks and in its links. */
   attachmentIds: string[];
   /** Databases the copy embeds. Both pages then show the same one. */
   embeddedDatabaseIds: string[];
@@ -39,7 +40,18 @@ export function copyDocumentForNewPage(source: ProseMirrorDocument): DocumentCop
   const attachmentIds = new Set<string>();
   const embeddedDatabaseIds = new Set<string>();
 
+  const collect = (attrs: Record<string, unknown>): void => {
+    for (const value of Object.values(attrs)) {
+      if (typeof value !== 'string') continue;
+      for (const match of value.matchAll(ATTACHMENT_URL_PATTERN)) {
+        const id = match[1];
+        if (id !== undefined) attachmentIds.add(id);
+      }
+    }
+  };
+
   const copyNode = (node: ProseMirrorNode): ProseMirrorNode => {
+    for (const mark of node.marks ?? []) collect(mark.attrs ?? {});
     const attrs = node.attrs === undefined ? undefined : { ...node.attrs };
 
     if (attrs !== undefined) {
@@ -47,13 +59,7 @@ export function copyDocumentForNewPage(source: ProseMirrorDocument): DocumentCop
       if (node.type === 'databaseEmbed' && typeof attrs.documentId === 'string') {
         if (attrs.documentId.length > 0) embeddedDatabaseIds.add(attrs.documentId);
       }
-      for (const value of Object.values(attrs)) {
-        if (typeof value !== 'string') continue;
-        for (const match of value.matchAll(ATTACHMENT_URL_PATTERN)) {
-          const id = match[1];
-          if (id !== undefined) attachmentIds.add(id);
-        }
-      }
+      collect(attrs);
     } else if (ADDRESSABLE.has(node.type)) {
       // A block that arrived without attributes still needs an address.
       return {
@@ -77,6 +83,46 @@ export function copyDocumentForNewPage(source: ProseMirrorDocument): DocumentCop
     attachmentIds: [...attachmentIds],
     embeddedDatabaseIds: [...embeddedDatabaseIds],
   };
+}
+
+/**
+ * The page with every attachment named in `ids` replaced by its counterpart,
+ * wherever its address stands: a picture, a file block, a link. Everything
+ * else, block ids included, stays as it is.
+ */
+export function renameAttachments(
+  document: ProseMirrorDocument,
+  ids: ReadonlyMap<string, string>,
+): ProseMirrorDocument {
+  if (ids.size === 0) return document;
+  const attrsOf = (attrs: Record<string, unknown>): Record<string, unknown> =>
+    Object.fromEntries(
+      Object.entries(attrs).map(([name, value]) => [
+        name,
+        typeof value === 'string' ? renameAttachmentsInText(value, ids) : value,
+      ]),
+    );
+  const rename = (node: ProseMirrorNode): ProseMirrorNode => ({
+    ...node,
+    ...(node.attrs === undefined ? {} : { attrs: attrsOf(node.attrs) }),
+    ...(node.marks === undefined
+      ? {}
+      : {
+          marks: node.marks.map((mark) =>
+            mark.attrs === undefined ? mark : { ...mark, attrs: attrsOf(mark.attrs) },
+          ),
+        }),
+    ...(node.content === undefined ? {} : { content: node.content.map(rename) }),
+  });
+  return rename(document) as ProseMirrorDocument;
+}
+
+/** The same on one string that may hold attachment addresses. */
+export function renameAttachmentsInText(text: string, ids: ReadonlyMap<string, string>): string {
+  return text.replace(ATTACHMENT_URL_PATTERN, (address, id: string) => {
+    const renamed = ids.get(id);
+    return renamed === undefined ? address : address.replace(id, renamed);
+  });
 }
 
 /**

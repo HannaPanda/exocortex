@@ -516,6 +516,10 @@ describes each of them.
   Markdown, block ids are regenerated while every reference outwards is kept,
   row properties travel only within one database, and `renderTitlePattern` is
   the one function both the API and the browser build the new title with.
+  The copy owns its files (issue #414): those its text, links and cover show
+  are copied before the page exists (`PageFileCopyService`), only the ones the
+  person may download, and measured against the storage limit first; the same
+  for a duplicated row.
 - ADR-040: the feature registry is written by hand and counted by a gate. What
   a person can do here is a German sentence in the `features` message
   namespace, keyed by an entry in `packages/features`, not a route

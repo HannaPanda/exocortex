@@ -23,11 +23,13 @@ import { type PrismaClient } from '@exocortex/database';
 import {
   copyDocumentForNewPage,
   proseMirrorJsonToYjsState,
+  renameAttachments,
   yjsStateToProseMirrorJson,
 } from '@exocortex/editor';
 import { type Logger } from '@exocortex/logger';
 
 import { CellFileCopyService, copiedValue } from '../attachments/cell-file-copy.service';
+import { PageFileCopyService } from '../attachments/page-file-copy.service';
 import { AppError } from '../common/app-error';
 import { LOGGER } from '../common/logger.provider';
 import {
@@ -87,6 +89,7 @@ export class TemplatesService {
     private readonly documents: DocumentsService,
     private readonly settings: SettingsService,
     private readonly cellFiles: CellFileCopyService,
+    private readonly pageFiles: PageFileCopyService,
   ) {}
 
   /**
@@ -257,52 +260,79 @@ export class TemplatesService {
     if (content === null) throw AppError.notFound('Document content');
 
     const copy = copyDocumentForNewPage(yjsStateToProseMirrorJson(content.yjsState));
-    if (copy.attachmentIds.length > 0) {
+    const coverId = template.document.coverAttachmentId;
+    const plan = await this.pageFiles.plan({
+      attachmentIds: copy.attachmentIds,
+      coverAttachmentId: coverId,
+      workspaceId: context.workspaceId,
+      userId: input.userId,
+    });
+    if (plan.left > 0) {
       warnings.push(
-        'Die Kopie verweist auf die Dateien der Vorlage. Wird die Vorlage gelöscht, fehlen sie.',
+        'Einzelne Dateien der Vorlage fehlen oder sind für dich nicht lesbar und wurden nicht kopiert.',
       );
     }
     if (copy.embeddedDatabaseIds.length > 0) {
       warnings.push('Eingebettete Datenbanken zeigen in der Kopie auf dieselbe Datenbank.');
     }
 
-    // A row made from a template copies its cell files (issue #316); whether
-    // they fit the workspace's storage limit is asked before the page exists
-    // (issue #272, step 1c), on the same condition `copyProperties` copies.
-    if (parent?.type === 'COLLECTION' && template.document.parentId === parent.id) {
-      await this.cellFiles.assertRoomForRows(context.workspaceId, [input.documentId]);
-    }
-
-    const iconColor = toIconColor(template.document.iconColor);
-    const created = await this.documents.create({
+    // The copy owns its files (issue #414), a row also those of its cells
+    // (issue #316). Whether they fit the workspace's storage limit is asked
+    // before anything exists (issue #272, step 1c); the cells on the same
+    // condition `copyProperties` copies.
+    const copiesCells = parent?.type === 'COLLECTION' && template.document.parentId === parent.id;
+    await this.cellFiles.assertRoomForRows(
+      context.workspaceId,
+      copiesCells ? [input.documentId] : [],
+      plan.bytes,
+    );
+    const pageFiles = await this.pageFiles.copy(plan, {
       workspaceId: context.workspaceId,
       userId: input.userId,
-      request: {
-        type: 'PAGE',
-        title,
-        parentId,
-        ...(template.document.icon === null ? {} : { icon: template.document.icon }),
-        ...(iconColor === null ? {} : { iconColor }),
-        ...(input.request.afterSiblingId === undefined
-          ? {}
-          : { afterSiblingId: input.request.afterSiblingId }),
-        ...(input.request.beforeSiblingId === undefined
-          ? {}
-          : { beforeSiblingId: input.request.beforeSiblingId }),
-      },
       correlationId: input.correlationId,
-      initialYjsState: proseMirrorJsonToYjsState(copy.document),
+    });
+
+    const iconColor = toIconColor(template.document.iconColor);
+    const created = await this.documents
+      .create({
+        workspaceId: context.workspaceId,
+        userId: input.userId,
+        request: {
+          type: 'PAGE',
+          title,
+          parentId,
+          ...(template.document.icon === null ? {} : { icon: template.document.icon }),
+          ...(iconColor === null ? {} : { iconColor }),
+          ...(input.request.afterSiblingId === undefined
+            ? {}
+            : { afterSiblingId: input.request.afterSiblingId }),
+          ...(input.request.beforeSiblingId === undefined
+            ? {}
+            : { beforeSiblingId: input.request.beforeSiblingId }),
+        },
+        correlationId: input.correlationId,
+        initialYjsState: proseMirrorJsonToYjsState(renameAttachments(copy.document, pageFiles.ids)),
+      })
+      .catch(async (error: unknown) => {
+        await this.pageFiles.discard(pageFiles);
+        throw error;
+      });
+    const pageCopies = await this.pageFiles.attach(pageFiles, {
+      documentId: created.id,
+      workspaceId: context.workspaceId,
+      correlationId: input.correlationId,
     });
 
     // The cover is a second request because it is a reference to an
     // attachment, and `documents.update` is the one place that checks whether
     // the attachment may be used as one.
-    if (template.document.coverAttachmentId !== null) {
+    const coverCopy = coverId === null ? undefined : pageFiles.ids.get(coverId);
+    if (coverCopy !== undefined) {
       await this.documents.update({
         documentId: created.id,
         userId: input.userId,
         request: {
-          coverAttachmentId: template.document.coverAttachmentId,
+          coverAttachmentId: coverCopy,
           coverPosition: template.document.coverPosition,
         },
         correlationId: input.correlationId,
@@ -311,7 +341,7 @@ export class TemplatesService {
 
     // A gallery cover is only a name, so it carries over as one (issue #335).
     const coverPreset = toCoverPreset(template.document.coverPreset);
-    if (template.document.coverAttachmentId === null && coverPreset !== null) {
+    if (coverId === null && coverPreset !== null) {
       await this.documents.update({
         documentId: created.id,
         userId: input.userId,
@@ -320,7 +350,7 @@ export class TemplatesService {
       });
     }
 
-    const { copiedProperties, copiedFiles } = await this.copyProperties({
+    const { copiedProperties, copiedFiles: cellCopies } = await this.copyProperties({
       templateId: input.documentId,
       templateParentId: template.document.parentId,
       newDocumentId: created.id,
@@ -331,6 +361,7 @@ export class TemplatesService {
       correlationId: input.correlationId,
     });
 
+    const copiedFiles = [...pageCopies, ...cellCopies];
     await this.prisma.documentTemplate.update({
       where: { documentId: input.documentId },
       data: { useCount: { increment: 1 }, lastUsedAt: new Date() },

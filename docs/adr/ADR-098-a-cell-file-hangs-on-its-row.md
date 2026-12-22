@@ -106,5 +106,6 @@ deleting the template for good took the files along at once.
   print them.
 - The sweep still asks "any value of the column", which keeps a value written
   before this addendum from losing its files.
-- Files shown in a copied page's text, and the cover, are still references to
-  the source's attachments, as ADR-039 decided for every outward reference.
+- Files shown in a copied page's text, and the cover, were references to the
+  source's attachments at first. Since issue #414 they are copies too (addendum
+  to ADR-039).

@@ -3,6 +3,7 @@ import { Module } from '@nestjs/common';
 import { OutboxService } from '../common/outbox.service';
 import { RealtimeModule } from '../realtime/realtime.module';
 
+import { AttachmentCopyService } from './attachment-copy.service';
 import { AttachmentsController } from './attachments.controller';
 import { AttachmentsService } from './attachments.service';
 import { CellFileCopyService } from './cell-file-copy.service';
@@ -13,6 +14,7 @@ import { DownloadTicketsService } from './download-tickets.service';
 import { ImageEditService } from './image-edit.service';
 import { LargeUploadsController } from './large-uploads.controller';
 import { LargeUploadsService } from './large-uploads.service';
+import { PageFileCopyService } from './page-file-copy.service';
 import { UploadTicketsController } from './upload-tickets.controller';
 import { UploadTicketsService } from './upload-tickets.service';
 
@@ -29,15 +31,17 @@ import { UploadTicketsService } from './upload-tickets.service';
     AttachmentsService,
     ImageEditService,
     CellFilesService,
+    AttachmentCopyService,
     CellFileCopyService,
+    PageFileCopyService,
     UploadTicketsService,
     DownloadTicketsService,
     LargeUploadsService,
     DirectDownloadsService,
     OutboxService,
   ],
-  // The copy is for the services that copy a row: templates and duplicating
-  // rows (issue #316).
-  exports: [AttachmentsService, CellFileCopyService],
+  // The copies are for the services that copy a page: templates and
+  // duplicating rows (issues #316 and #414).
+  exports: [AttachmentsService, CellFileCopyService, PageFileCopyService],
 })
 export class AttachmentsModule {}

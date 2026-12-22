@@ -2,6 +2,7 @@ import { prosemirrorJSONToYDoc, yDocToProsemirrorJSON } from 'y-prosemirror';
 import * as Y from 'yjs';
 
 import { EXOCORTEX_SCHEMA_VERSION, type ProseMirrorDocument } from './contract';
+import { renameAttachmentsInText } from './document-copy';
 import { type Frontmatter } from './markdown/frontmatter';
 import { parseMarkdown } from './markdown/parse';
 import { serializeMarkdown, type SerializeMarkdownOptions } from './markdown/serialize';
@@ -263,6 +264,62 @@ export function trimStrayParagraphs(state: Uint8Array): TrimStrayParagraphsResul
       if (leading > 0) fragment.delete(0, leading);
     });
     return { leading, trailing, yjsState: Y.encodeStateAsUpdate(doc) };
+  } finally {
+    doc.destroy();
+  }
+}
+
+/**
+ * Points a stored page at other attachments (issue #414): `ids` maps the
+ * attachment named now to the one to name instead. Changes the one attribute or
+ * link in place, so identity and history of everything else stay. Null when the
+ * page names none of them.
+ */
+export function renameAttachmentsInState(
+  state: Uint8Array,
+  ids: ReadonlyMap<string, string>,
+): Uint8Array | null {
+  const doc = yjsStateToDocument(state);
+  let changed = false;
+  const renamed = (value: unknown): string | null => {
+    if (typeof value !== 'string') return null;
+    const next = renameAttachmentsInText(value, ids);
+    return next === value ? null : next;
+  };
+  const inText = (text: Y.XmlText): void => {
+    let index = 0;
+    for (const part of text.toDelta() as {
+      insert: unknown;
+      attributes?: Record<string, unknown>;
+    }[]) {
+      const length = typeof part.insert === 'string' ? part.insert.length : 1;
+      for (const [mark, attrs] of Object.entries(part.attributes ?? {})) {
+        if (attrs === null || typeof attrs !== 'object') continue;
+        const href = renamed((attrs as { href?: unknown }).href);
+        if (href === null) continue;
+        text.format(index, length, { [mark]: { ...attrs, href } });
+        changed = true;
+      }
+      index += length;
+    }
+  };
+  const walk = (nodes: readonly unknown[]): void => {
+    for (const node of nodes) {
+      if (node instanceof Y.XmlText) inText(node);
+      else if (node instanceof Y.XmlElement) {
+        for (const [name, value] of Object.entries(node.getAttributes())) {
+          const next = renamed(value);
+          if (next === null) continue;
+          node.setAttribute(name, next);
+          changed = true;
+        }
+        walk(node.toArray());
+      }
+    }
+  };
+  try {
+    doc.transact(() => walk(doc.getXmlFragment(YJS_DOCUMENT_FIELD).toArray()));
+    return changed ? Y.encodeStateAsUpdate(doc) : null;
   } finally {
     doc.destroy();
   }

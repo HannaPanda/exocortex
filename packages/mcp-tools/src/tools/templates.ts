@@ -161,8 +161,8 @@ export const templateUseTool: AnyToolDefinition = defineTool({
   name: 'exo_template_use',
   description:
     'Legt eine neue Seite aus einer Vorlage an: Inhalt, Symbol, Titelbild und, innerhalb ' +
-    'derselben Datenbank, die Eigenschaften werden kopiert; Dateien einer Dateien-Spalte als ' +
-    'eigene Dateien der neuen Zeile (copiedFiles nennt die neuen Kennungen). Danach gibt es keine Verbindung ' +
+    'derselben Datenbank, die Eigenschaften werden kopiert; alle Dateien als eigene Dateien der ' +
+    'neuen Seite (copiedFiles nennt die neuen Kennungen). Danach gibt es keine Verbindung ' +
     'mehr zur Vorlage, die neue Seite ist eine gewöhnliche Seite. Ohne parentId landet sie am ' +
     'hinterlegten Zielort der Vorlage, sonst auf oberster Ebene.',
   inputSchema: z

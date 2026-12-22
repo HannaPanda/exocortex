@@ -11,18 +11,33 @@ import {
 import { type PrismaClient } from '@exocortex/database';
 import {
   copyDocumentForNewPage,
+  type ProseMirrorDocument,
   proseMirrorJsonToYjsState,
+  renameAttachments,
   yjsStateToProseMirrorJson,
 } from '@exocortex/editor';
 
 import { CellFileCopyService, copiedValue } from '../attachments/cell-file-copy.service';
+import { PageFileCopyService, type PageFilePlan } from '../attachments/page-file-copy.service';
 import { AppError } from '../common/app-error';
 import { OutboxService } from '../common/outbox.service';
-import { DOCUMENT_SELECT, toCoverPreset, toIconColor } from '../documents/document-shape';
+import {
+  DOCUMENT_SELECT,
+  type DocumentRow,
+  toCoverPreset,
+  toIconColor,
+} from '../documents/document-shape';
 import { DocumentsService } from '../documents/documents.service';
 import { PRISMA } from '../platform/platform.module';
 
 import { DatabaseRowsService } from './database-rows.service';
+
+/** A row read once: measured with the others, then copied. */
+interface RowToCopy {
+  row: DocumentRow;
+  document: ProseMirrorDocument;
+  plan: PageFilePlan;
+}
 
 /**
  * What the row handle and the selection bar of a table do besides writing
@@ -43,6 +58,7 @@ export class DatabaseRowActionsService {
     private readonly documents: DocumentsService,
     private readonly outbox: OutboxService,
     private readonly cellFiles: CellFileCopyService,
+    private readonly pageFiles: PageFileCopyService,
   ) {}
 
   /**
@@ -80,10 +96,9 @@ export class DatabaseRowActionsService {
 
   /**
    * A copy of each row directly below it: same title, icon, cover, text and
-   * values, new block ids and no link back. The files of its FILES cells are
-   * copies of its own (issue #316), so emptying the source's cell leaves the
-   * copy's alone; files the page text shows stay the source's, as they do in
-   * a page made from a template.
+   * values, new block ids and no link back. Its files are copies of its own,
+   * those of its FILES cells (issue #316) as well as those its text and cover
+   * show (issue #414), so nothing that happens to the source empties it.
    */
   async duplicate(input: {
     collectionDocumentId: string;
@@ -102,14 +117,23 @@ export class DatabaseRowActionsService {
         assertPolicy(canReadDocument(context.role, context.document, context.workspaceId)),
     });
 
-    // Every copy's cell files against the storage limit before the first
-    // row is made (issue #272, step 1c), so a refusal leaves no half batch.
-    await this.cellFiles.assertRoomForRows(collection.workspaceId, rowIds);
+    const sources = new Map<string, RowToCopy>();
+    for (const rowId of rowIds) {
+      sources.set(rowId, await this.readRow(rowId, collection.workspaceId, input.userId));
+    }
+    // Every copy's files against the storage limit before the first row is
+    // made (issue #272, step 1c), so a refusal leaves no half batch.
+    await this.cellFiles.assertRoomForRows(
+      collection.workspaceId,
+      rowIds,
+      [...sources.values()].reduce((sum, { plan }) => sum + plan.bytes, 0),
+    );
 
     const copies: string[] = [];
     const copiedFiles: CopiedCellFile[] = [];
-    for (const rowId of rowIds) {
+    for (const [rowId, source] of sources) {
       const copy = await this.duplicateOne({
+        source,
         collectionDocumentId: input.collectionDocumentId,
         workspaceId: collection.workspaceId,
         rowId,
@@ -127,55 +151,76 @@ export class DatabaseRowActionsService {
     };
   }
 
+  private async readRow(rowId: string, workspaceId: string, userId: string): Promise<RowToCopy> {
+    const [row, content] = await Promise.all([
+      this.prisma.document.findUniqueOrThrow({ where: { id: rowId }, select: DOCUMENT_SELECT }),
+      this.prisma.documentContent.findUnique({
+        where: { documentId: rowId },
+        select: { yjsState: true },
+      }),
+    ]);
+    if (content === null) throw AppError.notFound('Document content');
+    const copy = copyDocumentForNewPage(yjsStateToProseMirrorJson(content.yjsState));
+    const plan = await this.pageFiles.plan({
+      attachmentIds: copy.attachmentIds,
+      coverAttachmentId: row.coverAttachmentId,
+      workspaceId,
+      userId,
+    });
+    return { row, document: copy.document, plan };
+  }
+
   private async duplicateOne(input: {
+    source: RowToCopy;
     collectionDocumentId: string;
     workspaceId: string;
     rowId: string;
     userId: string;
     correlationId: string;
   }): Promise<{ id: string; copiedFiles: CopiedCellFile[] }> {
-    const [source, content, values] = await Promise.all([
-      this.prisma.document.findUniqueOrThrow({
-        where: { id: input.rowId },
-        select: DOCUMENT_SELECT,
-      }),
-      this.prisma.documentContent.findUnique({
-        where: { documentId: input.rowId },
-        select: { yjsState: true },
-      }),
-      // Never a UNIQUE_ID value: the copy got its own number from the
-      // database when it was created (issue #339).
-      this.prisma.documentPropertyValue.findMany({
-        where: { documentId: input.rowId, property: { type: { not: 'UNIQUE_ID' } } },
-      }),
-    ]);
-    if (content === null) throw AppError.notFound('Document content');
-
-    const copy = copyDocumentForNewPage(yjsStateToProseMirrorJson(content.yjsState));
+    const { row: source, document, plan } = input.source;
+    // Never a UNIQUE_ID value: the copy got its own number from the database
+    // when it was created (issue #339).
+    const values = await this.prisma.documentPropertyValue.findMany({
+      where: { documentId: input.rowId, property: { type: { not: 'UNIQUE_ID' } } },
+    });
+    const pageFiles = await this.pageFiles.copy(plan, input);
     const iconColor = toIconColor(source.iconColor);
-    const created = await this.documents.create({
+    const created = await this.documents
+      .create({
+        workspaceId: input.workspaceId,
+        userId: input.userId,
+        request: {
+          type: 'PAGE',
+          title: source.title,
+          parentId: input.collectionDocumentId,
+          afterSiblingId: input.rowId,
+          ...(source.icon === null ? {} : { icon: source.icon }),
+          ...(iconColor === null ? {} : { iconColor }),
+        },
+        correlationId: input.correlationId,
+        initialYjsState: proseMirrorJsonToYjsState(renameAttachments(document, pageFiles.ids)),
+      })
+      .catch(async (error: unknown) => {
+        await this.pageFiles.discard(pageFiles);
+        throw error;
+      });
+    const pageCopies = await this.pageFiles.attach(pageFiles, {
+      documentId: created.id,
       workspaceId: input.workspaceId,
-      userId: input.userId,
-      request: {
-        type: 'PAGE',
-        title: source.title,
-        parentId: input.collectionDocumentId,
-        afterSiblingId: input.rowId,
-        ...(source.icon === null ? {} : { icon: source.icon }),
-        ...(iconColor === null ? {} : { iconColor }),
-      },
       correlationId: input.correlationId,
-      initialYjsState: proseMirrorJsonToYjsState(copy.document),
     });
 
     // The cover is a second request for the reason the template copy gives:
     // `documents.update` is the one place that checks an attachment may be one.
-    if (source.coverAttachmentId !== null) {
+    const coverCopy =
+      source.coverAttachmentId === null ? undefined : pageFiles.ids.get(source.coverAttachmentId);
+    if (coverCopy !== undefined) {
       await this.documents.update({
         documentId: created.id,
         userId: input.userId,
         request: {
-          coverAttachmentId: source.coverAttachmentId,
+          coverAttachmentId: coverCopy,
           coverPosition: source.coverPosition,
         },
         correlationId: input.correlationId,
@@ -228,6 +273,6 @@ export class DatabaseRowActionsService {
         });
       });
     }
-    return { id: created.id, copiedFiles: files.copiedFiles };
+    return { id: created.id, copiedFiles: [...pageCopies, ...files.copiedFiles] };
   }
 }

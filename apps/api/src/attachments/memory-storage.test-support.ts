@@ -152,8 +152,8 @@ export async function seedCellFile(
   storage: MemoryStorage,
   input: {
     workspaceId: string;
-    rowId: string;
-    propertyId: string;
+    rowId: string | null;
+    propertyId: string | null;
     createdById: string;
     filename: string;
     mimeType: string;

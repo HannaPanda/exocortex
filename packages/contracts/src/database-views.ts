@@ -730,16 +730,16 @@ export const databaseRowFileSchema = z.object({
 export type DatabaseRowFile = z.infer<typeof databaseRowFileSchema>;
 
 /**
- * A file of a FILES cell that a copied row got as its own (issue #316): a row
- * made from a template or duplicated holds copies, never the source's files,
- * so removing a file from the source cannot empty the copy's cell.
+ * A file that a page made from a template or a duplicated row got as its own
+ * (issues #316 and #414): it holds copies, never the source's files, so
+ * nothing that happens to the source empties it.
  */
 export const copiedCellFileSchema = z.object({
-  /** The new row the copy hangs on. */
+  /** The new page or row the copy hangs on. */
   rowId: idSchema,
-  /** The FILES column, the same on the source and on the copy. */
-  propertyId: idSchema,
-  /** The file in the source row's cell. */
+  /** The FILES column, the same on both; null for a file of the page text or the cover. */
+  propertyId: idSchema.nullable(),
+  /** The source's file. */
   sourceAttachmentId: idSchema,
   /** The copy, now in the new row's cell. */
   attachmentId: idSchema,
