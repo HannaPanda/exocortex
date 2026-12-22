@@ -5,6 +5,7 @@ import { type ProseMirrorDocument, type ProseMirrorNode } from './contract';
 import { keepBlockIds } from './keep-block-ids';
 import { parseMarkdown, serializeMarkdown } from './markdown';
 import { resolvePatchEdits } from './page-edit';
+import { writtenTopLevelBlocks } from './written-blocks';
 import { proseMirrorJsonToYjsState, yjsStateToProseMirrorJson } from './yjs';
 
 /** Each addressable block's identifier under the text it holds itself. */
@@ -124,6 +125,15 @@ describe('the identifiers of a patched block (issue #452)', () => {
     for (const key of ['listItem:eins', 'listItem:zwei', 'listItem:drei']) {
       expect(now.get(key), key).toEqual(was.get(key));
     }
+  });
+
+  it('are new for a top-level block that changed places, so an undo sees the move', () => {
+    const { page, after } = patch(stateOf('A', '', 'B', '', 'C'), 'A\n\nB\n\nC', 'C\n\nA\n\nB');
+    const [was, now] = [idsByText(page), idsByText(after)];
+    expect(now.get('paragraph:A')).toEqual(was.get('paragraph:A'));
+    expect(now.get('paragraph:B')).toEqual(was.get('paragraph:B'));
+    expect(now.get('paragraph:C')).not.toEqual(was.get('paragraph:C'));
+    expect(writtenTopLevelBlocks(page, after).length).toBeGreaterThan(0);
   });
 
   it('are new where nothing says which block a reworded one was', () => {

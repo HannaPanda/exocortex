@@ -107,6 +107,33 @@ function matchBlocks(
   return matches;
 }
 
+/**
+ * The matches without the blocks that changed places, keeping as many as
+ * possible: the longest run of matches that stands in the old order.
+ */
+function inOldOrder(matches: readonly (number | null)[]): (number | null)[] {
+  const best: { length: number; previous: number }[] = [];
+  let last = -1;
+  matches.forEach((old, index) => {
+    best.push({ length: old === null ? 0 : 1, previous: -1 });
+    if (old === null) return;
+    const own = best[index] as { length: number; previous: number };
+    for (let earlier = 0; earlier < index; earlier += 1) {
+      const at = matches[earlier] ?? null;
+      const length = best[earlier]?.length ?? 0;
+      if (at === null || at >= old || length < own.length) continue;
+      own.length = length + 1;
+      own.previous = earlier;
+    }
+    if (last === -1 || own.length > (best[last]?.length ?? 0)) last = index;
+  });
+  const kept: (number | null)[] = matches.map(() => null);
+  for (let index = last; index !== -1; index = best[index]?.previous ?? -1) {
+    kept[index] = matches[index] ?? null;
+  }
+  return kept;
+}
+
 /** The identifiers the author wrote into the Markdown themselves, as `^id`. */
 function writtenIds(document: ProseMirrorDocument, markdown: string): Set<string> {
   const named = new Set([...markdown.matchAll(/\^([a-z0-9]{8,32})/g)].map((found) => found[1]));
@@ -124,6 +151,11 @@ function writtenIds(document: ProseMirrorDocument, markdown: string): Set<string
  * `document`, read back from `markdown`, with the identifiers of the blocks in
  * `before` it still consists of. Each one is used at most once, and one the
  * author wrote into the Markdown always wins.
+ *
+ * A top-level block that changed places gets a new one. The journal records a
+ * write by those blocks and not by their order (ADR-094), so under its old
+ * identifier the move would be invisible, and an AI run that only reordered
+ * paragraphs could not be taken back.
  */
 export function keepBlockIds(
   before: readonly ProseMirrorNode[],
@@ -135,7 +167,8 @@ export function keepBlockIds(
     old: readonly ProseMirrorNode[],
     nodes: readonly ProseMirrorNode[],
   ): ProseMirrorNode[] => {
-    const matches = matchBlocks(old, nodes);
+    const found = matchBlocks(old, nodes);
+    const matches = old === before ? inOldOrder(found) : found;
     return nodes.map((node, index) => {
       const at = matches[index] ?? null;
       if (at === null) return node;
