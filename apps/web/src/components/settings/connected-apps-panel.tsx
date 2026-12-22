@@ -33,6 +33,8 @@ import { ApiError } from '@/lib/api/client';
 import { messageForCode } from '@/lib/api/error-messages';
 import { useFormatter } from '@/lib/formatter';
 
+import { AskPersonHint, AskPersonSwitch } from './ask-person-switch';
+
 const DATE_TIME = { dateStyle: 'medium', timeStyle: 'short' } as const;
 
 /** The host of the first redirect URL, which is the one recognisable part of a claimed identity. */
@@ -92,70 +94,81 @@ export function ConnectedAppsPanel() {
           className="rounded-lg border border-dashed border-border"
         />
       ) : (
-        <Table narrow="list">
-          <TableCaption className="sr-only">{t('caption')}</TableCaption>
-          <TableHeader>
-            <TableRow>
-              <TableHead>{t('columnApp')}</TableHead>
-              <TableHead>{t('columnConnectedAt')}</TableHead>
-              <TableHead>{t('columnLastAuthorized')}</TableHead>
-              <TableHead>{t('columnStatus')}</TableHead>
-              <TableHead className="text-right">{t('columnActions')}</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {appsQuery.data.map((app) => {
-              const host = hostOf(app);
-              return (
-                <TableRow key={app.clientId}>
-                  <TableCell cell="title">
-                    <span className="font-medium">{app.name}</span>
-                    {host !== null ? (
-                      <span className="block text-xs text-muted-foreground">{host}</span>
-                    ) : null}
-                    {app.access === 'memory' ? (
-                      <span className="block text-xs text-muted-foreground">
-                        {t('accessMemory')}
-                      </span>
-                    ) : null}
-                  </TableCell>
-                  <TableCell label={t('columnConnectedAt')}>
-                    {format.dateTime(new Date(app.connectedAt), DATE_TIME)}
-                  </TableCell>
-                  <TableCell label={t('columnLastAuthorized')}>
-                    {app.lastAuthorizedAt !== null
-                      ? format.dateTime(new Date(app.lastAuthorizedAt), DATE_TIME)
-                      : t('never')}
-                  </TableCell>
-                  <TableCell label={t('columnStatus')}>
-                    {app.disabled ? (
-                      <Badge variant="muted">{t('statusDisabled')}</Badge>
-                    ) : app.activeGrantCount > 0 ? (
-                      // The client can still fetch itself a new access token.
-                      // Whether it is holding one right now is not knowable:
-                      // an access token is a signed JWT nobody keeps a copy of.
-                      <Badge variant="default">{t('statusActive')}</Badge>
-                    ) : (
-                      <Badge variant="muted">
-                        {app.lastAuthorizedAt === null ? t('statusWaiting') : t('statusIdle')}
-                      </Badge>
-                    )}
-                  </TableCell>
-                  <TableCell cell="actions" className="text-right">
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      disabled={disconnect.isPending}
-                      onClick={() => setTarget(app)}
-                    >
-                      {t('disconnect')}
-                    </Button>
-                  </TableCell>
-                </TableRow>
-              );
-            })}
-          </TableBody>
-        </Table>
+        <>
+          <AskPersonHint />
+          <Table narrow="list">
+            <TableCaption className="sr-only">{t('caption')}</TableCaption>
+            <TableHeader>
+              <TableRow>
+                <TableHead>{t('columnApp')}</TableHead>
+                <TableHead>{t('columnConnectedAt')}</TableHead>
+                <TableHead>{t('columnLastAuthorized')}</TableHead>
+                <TableHead>{t('columnAskPerson')}</TableHead>
+                <TableHead>{t('columnStatus')}</TableHead>
+                <TableHead className="text-right">{t('columnActions')}</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {appsQuery.data.map((app) => {
+                const host = hostOf(app);
+                return (
+                  <TableRow key={app.clientId}>
+                    <TableCell cell="title">
+                      <span className="font-medium">{app.name}</span>
+                      {host !== null ? (
+                        <span className="block text-xs text-muted-foreground">{host}</span>
+                      ) : null}
+                      {app.access === 'memory' ? (
+                        <span className="block text-xs text-muted-foreground">
+                          {t('accessMemory')}
+                        </span>
+                      ) : null}
+                    </TableCell>
+                    <TableCell label={t('columnConnectedAt')}>
+                      {format.dateTime(new Date(app.connectedAt), DATE_TIME)}
+                    </TableCell>
+                    <TableCell label={t('columnLastAuthorized')}>
+                      {app.lastAuthorizedAt !== null
+                        ? format.dateTime(new Date(app.lastAuthorizedAt), DATE_TIME)
+                        : t('never')}
+                    </TableCell>
+                    <TableCell label={t('columnAskPerson')}>
+                      <AskPersonSwitch
+                        target={{ kind: 'app', clientId: app.clientId }}
+                        name={app.name}
+                        checked={app.disabled ? null : app.askPerson}
+                      />
+                    </TableCell>
+                    <TableCell label={t('columnStatus')}>
+                      {app.disabled ? (
+                        <Badge variant="muted">{t('statusDisabled')}</Badge>
+                      ) : app.activeGrantCount > 0 ? (
+                        // The client can still fetch itself a new access token.
+                        // Whether it is holding one right now is not knowable:
+                        // an access token is a signed JWT nobody keeps a copy of.
+                        <Badge variant="default">{t('statusActive')}</Badge>
+                      ) : (
+                        <Badge variant="muted">
+                          {app.lastAuthorizedAt === null ? t('statusWaiting') : t('statusIdle')}
+                        </Badge>
+                      )}
+                    </TableCell>
+                    <TableCell cell="actions" className="text-right">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        disabled={disconnect.isPending}
+                        onClick={() => setTarget(app)}
+                      >
+                        {t('disconnect')}
+                      </Button>
+                    </TableCell>
+                  </TableRow>
+                );
+              })}
+            </TableBody>
+          </Table>
+        </>
       )}
 
       <Dialog open={target !== null} onOpenChange={(open) => !open && setTarget(null)}>

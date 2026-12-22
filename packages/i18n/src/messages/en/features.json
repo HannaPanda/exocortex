@@ -1873,7 +1873,8 @@
     "details": {
       "p1": "A token is the credential a program uses to log in without knowing your password. When creating it, you specify what it is allowed to do: read-only, write as well, or administer. An empty selection permits nothing—that is the safe starting point.",
       "p2": "A read-only token for an evaluation can therefore break nothing, and you do not have to hand over the entire account just because a script needs a list. The token value is displayed exactly once, never again afterwards, so copy it to the right place immediately.",
-      "p3": "Below the list are ready-to-use connection commands for common clients, with the address and token prefilled. You copy one line and you are connected, instead of hunting down a configuration file. A token can be revoked at any time."
+      "p3": "Below the list are ready-to-use connection commands for common clients, with the address and token prefilled. You copy one line and you are connected, instead of hunting down a configuration file. A token can be revoked at any time.",
+      "p4": "For programs that can show windows of their own, such as Claude Code in the terminal, there is the switch “Asks first”. When it is on, the program asks you before the AI deletes something for good. Connections without a token have the same switch under “Connected applications”."
     },
     "where": "Settings, Connections."
   },

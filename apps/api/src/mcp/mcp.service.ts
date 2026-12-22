@@ -60,6 +60,8 @@ export interface McpCaller {
    * service token instead and its limit is the tool list it was served.
    */
   loopbackToken: string;
+  /** Whether the person wants to be asked in this client (issue #445). */
+  askPerson: boolean;
   /** For logs: the OAuth client, or the API token's id. */
   credentialId: string;
 }
@@ -129,6 +131,7 @@ export class McpService {
       select: {
         id: true,
         scopes: true,
+        askPerson: true,
         expiresAt: true,
         revokedAt: true,
         user: { select: { id: true, email: true, name: true, emailVerified: true } },
@@ -174,6 +177,7 @@ export class McpService {
       },
       kind: 'api_token',
       loopbackToken: token,
+      askPerson: apiToken.askPerson,
       credentialId: apiToken.id,
     };
   }
@@ -203,6 +207,15 @@ export class McpService {
       throw AppError.internal('MCP over OAuth is not configured on this deployment');
     }
 
+    const asked = await this.prisma.oauthConsent.findFirst({
+      where: {
+        userId: result.token.session.userId,
+        clientId: result.token.clientId,
+        askPerson: true,
+      },
+      select: { id: true },
+    });
+
     const loopback = issueServiceToken({
       secret: this.env.SERVICE_TOKEN_SECRET,
       userId: result.token.session.userId,
@@ -214,6 +227,7 @@ export class McpService {
       session: result.token.session,
       kind: 'oauth',
       loopbackToken: loopback.token,
+      askPerson: asked !== null,
       credentialId: result.token.clientId,
     };
   }
@@ -294,6 +308,7 @@ export class McpService {
       confirm: (await this.settings.getKey('mcp.writeConfirmationRequired'))
         ? 'all'
         : 'irreversible',
+      askPerson: caller.askPerson,
       principal: caller.session.userId,
       // Every call this connection runs is counted (issue #402, ADR-125), in
       // memory and without waiting: the tally is written every few seconds.

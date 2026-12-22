@@ -11,6 +11,7 @@
     "accessMemory": "Legge ciò che puoi leggere tu, scrive solo nella memoria",
     "columnConnectedAt": "Collegata dal",
     "columnLastAuthorized": "Ultimo accesso",
+    "columnAskPerson": "Chiede prima",
     "columnStatus": "Stato",
     "columnActions": "Azioni",
     "never": "mai",
@@ -75,6 +76,7 @@
     "columnPrefix": "Prefisso",
     "columnScopes": "Permessi",
     "columnPages": "Pagine",
+    "columnAskPerson": "Chiede prima",
     "columnLastUsed": "Ultimo utilizzo",
     "columnExpires": "Scadenza",
     "columnStatus": "Stato",
@@ -641,5 +643,10 @@
     "step2": "Inserisci ID client e segreto client quando Home Assistant li chiede.",
     "step3": "Consenti l’accesso nella pagina di eXocortex che si apre.",
     "step4": "Seleziona eXocortex come strumento nelle impostazioni del tuo assistente vocale."
+  },
+  "askPerson": {
+    "label": "Chiedere prima di qualcosa di irreversibile: {name}",
+    "notNeeded": "non serve",
+    "hint": "«Chiede prima» significa: prima di eliminare qualcosa definitivamente, il programma te lo chiede in una finestra propria. Se rifiuti o la chiudi, non succede nulla. Senza l’interruttore l’IA conferma da sola queste chiamate ripetendole. Può farlo solo un programma che offre queste finestre, per esempio Claude Code nel terminale. Lascialo spento dove non c’è nessuno: un agente non sorvegliato non potrebbe più eliminare nulla definitivamente."
   }
 }

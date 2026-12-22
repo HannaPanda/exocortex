@@ -1873,7 +1873,8 @@
     "details": {
       "p1": "Un jeton est la pièce d’identité avec laquelle un programme s’authentifie sans connaître ton mot de passe. Lors de sa création, tu indiques ce qu’il a le droit de faire : seulement lire, écrire aussi, ou administrer. Une sélection vide n’autorise rien, c’est l’état initial sécurisé.",
       "p2": "Un jeton en lecture seule pour une analyse ne peut donc rien endommager, et tu n’as pas besoin de confier l’ensemble du compte simplement pour qu’un script récupère une liste. La valeur du jeton n’est affichée qu’une seule fois, plus jamais après : copie-la donc tout de suite au bon endroit.",
-      "p3": "Sous la liste figurent les commandes de connexion prêtes à l’emploi pour les clients courants, avec l’adresse et le jeton déjà insérés. Tu copies une ligne et te voilà connecté, sans avoir à chercher comment monter un fichier de configuration. Un jeton peut être révoqué à tout moment."
+      "p3": "Sous la liste figurent les commandes de connexion prêtes à l’emploi pour les clients courants, avec l’adresse et le jeton déjà insérés. Tu copies une ligne et te voilà connecté, sans avoir à chercher comment monter un fichier de configuration. Un jeton peut être révoqué à tout moment.",
+      "p4": "Pour les programmes capables d’afficher leurs propres fenêtres, comme Claude Code dans le terminal, il y a l’option « Demande avant ». Quand elle est activée, le programme te pose la question avant que l’IA ne supprime quelque chose définitivement. Les connexions sans jeton ont la même option dans la liste des applications connectées."
     },
     "where": "Paramètres, Connexions."
   },

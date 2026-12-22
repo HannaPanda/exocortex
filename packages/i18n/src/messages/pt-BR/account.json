@@ -11,6 +11,7 @@
     "accessMemory": "Lê o que você pode ler, só escreve na memória",
     "columnConnectedAt": "Conectado desde",
     "columnLastAuthorized": "Último login",
+    "columnAskPerson": "Pergunta antes",
     "columnStatus": "Status",
     "columnActions": "Ações",
     "never": "nunca",
@@ -75,6 +76,7 @@
     "columnPrefix": "Prefixo",
     "columnScopes": "Permissões",
     "columnPages": "Páginas",
+    "columnAskPerson": "Pergunta antes",
     "columnLastUsed": "Último uso",
     "columnExpires": "Expira em",
     "columnStatus": "Status",
@@ -641,5 +643,10 @@
     "step2": "Informe o ID do cliente e o segredo do cliente quando o Home Assistant pedir.",
     "step3": "Permita o acesso na página do eXocortex que se abre.",
     "step4": "Selecione o eXocortex como ferramenta nas configurações do seu assistente de voz."
+  },
+  "askPerson": {
+    "label": "Perguntar antes de algo irreversível: {name}",
+    "notNeeded": "não precisa",
+    "hint": "“Pergunta antes” significa: antes de excluir algo definitivamente, o programa pergunta a você em uma janela própria. Se você recusar ou fechar, nada acontece. Sem a chave, a IA confirma essas chamadas sozinha, repetindo-as. Só um programa que oferece essas janelas consegue, por exemplo o Claude Code no terminal. Deixe a chave desligada onde ninguém acompanha: um agente sem supervisão não poderia mais excluir nada definitivamente."
   }
 }

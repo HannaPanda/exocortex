@@ -1873,7 +1873,8 @@
     "details": {
       "p1": "Ein Token ist der Ausweis, mit dem ein Programm sich anmeldet, ohne dein Passwort zu kennen. Beim Anlegen sagst du, was es darf: nur lesen, auch schreiben, oder verwalten. Eine leere Auswahl erlaubt nichts, das ist der sichere Ausgangszustand.",
       "p2": "Ein Nur-Lese-Token für eine Auswertung kann also nichts kaputt machen, und du musst nicht das ganze Konto hergeben, nur weil ein Skript eine Liste braucht. Der Tokenwert wird genau einmal angezeigt, danach nie wieder, also gleich an den richtigen Ort kopieren.",
-      "p3": "Unter der Liste stehen die fertigen Anbindungsbefehle für die gängigen Clients, mit eingesetzter Adresse und eingesetztem Token. Du kopierst eine Zeile und bist verbunden, statt eine Konfigurationsdatei zusammenzusuchen. Ein Token lässt sich jederzeit zurückziehen."
+      "p3": "Unter der Liste stehen die fertigen Anbindungsbefehle für die gängigen Clients, mit eingesetzter Adresse und eingesetztem Token. Du kopierst eine Zeile und bist verbunden, statt eine Konfigurationsdatei zusammenzusuchen. Ein Token lässt sich jederzeit zurückziehen.",
+      "p4": "Für Programme, die eigene Fenster zeigen können, etwa Claude Code im Terminal, gibt es den Schalter „Fragt nach“. Ist er an, fragt dich das Programm, bevor die KI etwas endgültig löscht. Bei Verbindungen ohne Token steht derselbe Schalter unter „Verbundene Anwendungen“."
     },
     "where": "Einstellungen, Verbindungen."
   },

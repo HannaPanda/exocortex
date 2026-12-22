@@ -1873,7 +1873,8 @@
     "details": {
       "p1": "Un token è il documento d’identità con cui un programma accede senza conoscere la tua password. Quando lo crei, stabilisci cosa può fare: solo leggere, anche scrivere, oppure amministrare. Una selezione vuota non concede nulla: è lo stato iniziale sicuro.",
       "p2": "Un token di sola lettura per un’analisi non può quindi danneggiare nulla, e non devi cedere l’intero account solo perché a uno script serve un elenco. Il valore del token viene mostrato una sola volta, poi mai più, quindi copialo subito nel posto giusto.",
-      "p3": "Sotto l’elenco trovi i comandi di connessione già pronti per i client più comuni, con indirizzo e token già inseriti. Basta copiare una riga e la connessione è stabilita, senza dover cercare file di configurazione. Un token può essere revocato in qualsiasi momento."
+      "p3": "Sotto l’elenco trovi i comandi di connessione già pronti per i client più comuni, con indirizzo e token già inseriti. Basta copiare una riga e la connessione è stabilita, senza dover cercare file di configurazione. Un token può essere revocato in qualsiasi momento.",
+      "p4": "Per i programmi che possono mostrare finestre proprie, come Claude Code nel terminale, c’è l’interruttore «Chiede prima». Se è attivo, il programma te lo chiede prima che l’IA elimini qualcosa definitivamente. Le connessioni senza token hanno lo stesso interruttore nell’elenco delle applicazioni collegate."
     },
     "where": "Impostazioni, Connessioni."
   },

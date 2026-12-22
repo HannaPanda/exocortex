@@ -98,7 +98,12 @@ export class ConnectionsService {
     const [consents, grants, owned] = await Promise.all([
       this.prisma.oauthConsent.findMany({
         where: { userId },
-        select: { clientId: true, createdAt: true, client: { select: clientSelect } },
+        select: {
+          clientId: true,
+          createdAt: true,
+          askPerson: true,
+          client: { select: clientSelect },
+        },
       }),
       this.prisma.oauthRefreshToken.findMany({
         where: { userId },
@@ -131,7 +136,12 @@ export class ConnectionsService {
       if (known === undefined || since < known) connectedAt.set(client.clientId, since);
     }
 
+    const askPerson = new Map<string, boolean>();
     for (const consent of consents) {
+      askPerson.set(
+        consent.clientId,
+        consent.askPerson || (askPerson.get(consent.clientId) ?? false),
+      );
       remember(consent.client, consent.createdAt);
     }
     for (const grant of grants) {
@@ -158,6 +168,7 @@ export class ConnectionsService {
         const touched = grant.rotatedAt ?? grant.createdAt;
         return latest === null || touched > latest ? touched : latest;
       }, null);
+      const access = isMemoryOnlyClient(client.resources, this.env.APP_URL) ? 'memory' : 'full';
       return {
         clientId: client.clientId,
         name: client.name ?? client.clientId,
@@ -168,12 +179,28 @@ export class ConnectionsService {
           (grant) => grant.revoked === null && grant.expiresAt > now,
         ).length,
         disabled: client.disabled ?? false,
-        access: isMemoryOnlyClient(client.resources, this.env.APP_URL) ? 'memory' : 'full',
+        // The memory's three tools hold nothing that cannot be undone.
+        askPerson: access === 'memory' ? null : (askPerson.get(client.clientId) ?? null),
+        access,
       };
     });
 
     result.sort((a, b) => b.connectedAt.localeCompare(a.connectedAt));
     return { applications: result };
+  }
+
+  /** Kept on the consent, so a client that is let in again starts without it. */
+  async setAskPerson(
+    userId: string,
+    clientId: string,
+    askPerson: boolean,
+  ): Promise<{ askPerson: boolean }> {
+    const { count } = await this.prisma.oauthConsent.updateMany({
+      where: { userId, clientId },
+      data: { askPerson },
+    });
+    if (count === 0) throw AppError.notFound('The connected application');
+    return { askPerson };
   }
 
   /**

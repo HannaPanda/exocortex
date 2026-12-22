@@ -83,6 +83,7 @@ function caller(token: string): McpCaller {
     },
     kind: 'api_token',
     loopbackToken: token,
+    askPerson: false,
     credentialId: token,
   };
 }

@@ -1873,7 +1873,8 @@
     "details": {
       "p1": "Een token is het identiteitsbewijs waarmee een programma zich aanmeldt zonder je wachtwoord te kennen. Bij het aanmaken geef je aan wat het mag: alleen lezen, ook schrijven, of beheren. Een lege selectie staat niets toe; dat is de veilige uitgangspositie.",
       "p2": "Een alleen-lezen-token voor een analyse kan dus niets kapotmaken, en je hoeft niet je hele account af te staan alleen omdat een script een lijst nodig heeft. De tokenwaarde wordt precies één keer getoond en daarna nooit meer, dus kopieer deze meteen naar de juiste plek.",
-      "p3": "Onder de lijst staan de kant-en-klare verbindingscommando’s voor gangbare clients, met al ingevuld adres en token. Je kopieert één regel en bent verbonden, in plaats van een configuratiebestand bij elkaar te moeten zoeken. Een token kan op elk moment worden ingetrokken."
+      "p3": "Onder de lijst staan de kant-en-klare verbindingscommando’s voor gangbare clients, met al ingevuld adres en token. Je kopieert één regel en bent verbonden, in plaats van een configuratiebestand bij elkaar te moeten zoeken. Een token kan op elk moment worden ingetrokken.",
+      "p4": "Voor programma's die eigen vensters kunnen tonen, zoals Claude Code in de terminal, is er de schakelaar “Vraagt eerst”. Staat die aan, dan vraagt het programma het je voordat de AI iets definitief verwijdert. Verbindingen zonder token hebben dezelfde schakelaar in de lijst met verbonden toepassingen."
     },
     "where": "Instellingen, Verbindingen."
   },

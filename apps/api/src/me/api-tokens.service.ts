@@ -55,6 +55,7 @@ interface ApiTokenRow {
   expiresAt: Date | null;
   revokedAt: Date | null;
   createdAt: Date;
+  askPerson: boolean;
 }
 
 const TOKEN_SELECT = {
@@ -62,6 +63,7 @@ const TOKEN_SELECT = {
   name: true,
   prefix: true,
   scopes: true,
+  askPerson: true,
   pageScoped: true,
   pageScopes: {
     select: {
@@ -95,6 +97,7 @@ function toContract(row: ApiTokenRow): ApiToken {
     // list, and that is the truth rather than a gap: it now reaches nothing.
     // The list is not what makes it confined -- `pageScoped` is (issue #83).
     pageScopes,
+    askPerson: row.askPerson,
     lastUsedAt: row.lastUsedAt === null ? null : row.lastUsedAt.toISOString(),
     expiresAt: row.expiresAt === null ? null : row.expiresAt.toISOString(),
     revokedAt: row.revokedAt === null ? null : row.revokedAt.toISOString(),
@@ -269,6 +272,20 @@ export class ApiTokensService {
         await this.access.requireBranchInConfinement(entry.documentId);
       }
     }
+  }
+
+  /** One's own token only; an ended one has no client left to ask. */
+  async setAskPerson(
+    userId: string,
+    tokenId: string,
+    askPerson: boolean,
+  ): Promise<{ askPerson: boolean }> {
+    const { count } = await this.prisma.apiToken.updateMany({
+      where: { id: tokenId, userId, revokedAt: null },
+      data: { askPerson },
+    });
+    if (count === 0) throw AppError.notFound('API token');
+    return { askPerson };
   }
 
   /** Idempotent: revoking an already-revoked token is a no-op success. */

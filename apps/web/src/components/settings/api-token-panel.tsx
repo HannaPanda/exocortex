@@ -47,6 +47,7 @@ import { useWorkspaces } from '@/lib/api/workspace-queries';
 import { connectionSnippets } from '@/lib/connection-snippets';
 import { useFormatter } from '@/lib/formatter';
 
+import { AskPersonHint, AskPersonSwitch } from './ask-person-switch';
 import { CopyBlock } from './copy-block';
 
 const DATE_TIME = { dateStyle: 'medium', timeStyle: 'short' } as const;
@@ -70,6 +71,11 @@ type ScopeOption = (typeof SCOPE_OPTIONS)[number];
 /** A granted scope this page has a name for; anything else is shown raw. */
 function isKnownScope(scope: string): scope is ScopeOption {
   return (SCOPE_OPTIONS as readonly string[]).includes(scope);
+}
+
+/** Only these reach a call that nothing undoes, so only they can be asked about one. */
+function mayDestroy(token: ApiToken): boolean {
+  return token.scopes.includes('write') || token.scopes.includes('admin');
 }
 
 /** The "no page limit" choice, which is what a token has had until issue #83. */
@@ -194,89 +200,100 @@ export function ApiTokenPanel({ onTokenCreated }: ApiTokenPanelProps = {}) {
       ) : tokensQuery.isError ? (
         <ErrorState title={t('loadError')} onRetry={() => void tokensQuery.refetch()} />
       ) : (
-        <Table narrow="list">
-          <TableCaption className="sr-only">{t('caption')}</TableCaption>
-          <TableHeader>
-            <TableRow>
-              <TableHead>{t('columnName')}</TableHead>
-              <TableHead>{t('columnPrefix')}</TableHead>
-              <TableHead>{t('columnScopes')}</TableHead>
-              <TableHead>{t('columnPages')}</TableHead>
-              <TableHead>{t('columnLastUsed')}</TableHead>
-              <TableHead>{t('columnExpires')}</TableHead>
-              <TableHead>{t('columnStatus')}</TableHead>
-              <TableHead className="text-right">{t('columnActions')}</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {tokensQuery.data.map((token) => {
-              const revoked = token.revokedAt !== null;
-              return (
-                <TableRow key={token.id}>
-                  <TableCell cell="title">{token.name}</TableCell>
-                  <TableCell label={t('columnPrefix')} className="font-mono text-xs">
-                    {token.prefix}
-                  </TableCell>
-                  <TableCell label={t('columnScopes')}>
-                    {token.scopes.length > 0 ? (
-                      <span className="flex flex-wrap gap-1">
-                        {token.scopes.map((granted) => (
-                          <Badge key={granted} variant="muted">
-                            {isKnownScope(granted) ? t(`scopeLabels.${granted}`) : granted}
-                          </Badge>
-                        ))}
-                      </span>
-                    ) : (
-                      // Issued before scopes existed. The API refuses it, so say so
-                      // instead of showing an empty cell that looks like a glitch.
-                      <Badge variant="destructive">{t('noScopes')}</Badge>
-                    )}
-                  </TableCell>
-                  <TableCell label={t('columnPages')} className="text-xs">
-                    {token.pageScopes.length === 0 ? (
-                      <span className="text-muted-foreground">{t('allPages')}</span>
-                    ) : (
-                      <span className="flex flex-col gap-0.5">
-                        {token.pageScopes.map((entry) => (
-                          <span key={entry.documentId}>
-                            {entry.scope === 'SUBTREE'
-                              ? t('withSubpages', { title: entry.documentTitle })
-                              : entry.documentTitle}
-                          </span>
-                        ))}
-                      </span>
-                    )}
-                  </TableCell>
-                  <TableCell label={t('columnLastUsed')}>
-                    {token.lastUsedAt !== null
-                      ? format.dateTime(new Date(token.lastUsedAt), DATE_TIME)
-                      : t('never')}
-                  </TableCell>
-                  <TableCell label={t('columnExpires')}>
-                    {token.expiresAt !== null
-                      ? format.dateTime(new Date(token.expiresAt), DATE_TIME)
-                      : t('never')}
-                  </TableCell>
-                  <TableCell label={t('columnStatus')}>
-                    <Badge variant={revoked ? 'muted' : 'default'}>
-                      {revoked ? t('statusRevoked') : t('statusActive')}
-                    </Badge>
-                  </TableCell>
-                  <TableCell cell="actions" className="text-right">
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      disabled={revoked}
-                      onClick={() => setRevokeTarget(token)}
-                    >
-                      {t('revoke')}
-                    </Button>
-                  </TableCell>
-                </TableRow>
-              );
-            })}
-          </TableBody>
-        </Table>
+        <>
+          <AskPersonHint />
+          <Table narrow="list">
+            <TableCaption className="sr-only">{t('caption')}</TableCaption>
+            <TableHeader>
+              <TableRow>
+                <TableHead>{t('columnName')}</TableHead>
+                <TableHead>{t('columnPrefix')}</TableHead>
+                <TableHead>{t('columnScopes')}</TableHead>
+                <TableHead>{t('columnAskPerson')}</TableHead>
+                <TableHead>{t('columnPages')}</TableHead>
+                <TableHead>{t('columnLastUsed')}</TableHead>
+                <TableHead>{t('columnExpires')}</TableHead>
+                <TableHead>{t('columnStatus')}</TableHead>
+                <TableHead className="text-right">{t('columnActions')}</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {tokensQuery.data.map((token) => {
+                const revoked = token.revokedAt !== null;
+                return (
+                  <TableRow key={token.id}>
+                    <TableCell cell="title">{token.name}</TableCell>
+                    <TableCell label={t('columnPrefix')} className="font-mono text-xs">
+                      {token.prefix}
+                    </TableCell>
+                    <TableCell label={t('columnScopes')}>
+                      {token.scopes.length > 0 ? (
+                        <span className="flex flex-wrap gap-1">
+                          {token.scopes.map((granted) => (
+                            <Badge key={granted} variant="muted">
+                              {isKnownScope(granted) ? t(`scopeLabels.${granted}`) : granted}
+                            </Badge>
+                          ))}
+                        </span>
+                      ) : (
+                        // Issued before scopes existed. The API refuses it, so say so
+                        // instead of showing an empty cell that looks like a glitch.
+                        <Badge variant="destructive">{t('noScopes')}</Badge>
+                      )}
+                    </TableCell>
+                    <TableCell label={t('columnAskPerson')}>
+                      <AskPersonSwitch
+                        target={{ kind: 'token', tokenId: token.id }}
+                        name={token.name}
+                        checked={!revoked && mayDestroy(token) ? token.askPerson : null}
+                      />
+                    </TableCell>
+                    <TableCell label={t('columnPages')} className="text-xs">
+                      {token.pageScopes.length === 0 ? (
+                        <span className="text-muted-foreground">{t('allPages')}</span>
+                      ) : (
+                        <span className="flex flex-col gap-0.5">
+                          {token.pageScopes.map((entry) => (
+                            <span key={entry.documentId}>
+                              {entry.scope === 'SUBTREE'
+                                ? t('withSubpages', { title: entry.documentTitle })
+                                : entry.documentTitle}
+                            </span>
+                          ))}
+                        </span>
+                      )}
+                    </TableCell>
+                    <TableCell label={t('columnLastUsed')}>
+                      {token.lastUsedAt !== null
+                        ? format.dateTime(new Date(token.lastUsedAt), DATE_TIME)
+                        : t('never')}
+                    </TableCell>
+                    <TableCell label={t('columnExpires')}>
+                      {token.expiresAt !== null
+                        ? format.dateTime(new Date(token.expiresAt), DATE_TIME)
+                        : t('never')}
+                    </TableCell>
+                    <TableCell label={t('columnStatus')}>
+                      <Badge variant={revoked ? 'muted' : 'default'}>
+                        {revoked ? t('statusRevoked') : t('statusActive')}
+                      </Badge>
+                    </TableCell>
+                    <TableCell cell="actions" className="text-right">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        disabled={revoked}
+                        onClick={() => setRevokeTarget(token)}
+                      >
+                        {t('revoke')}
+                      </Button>
+                    </TableCell>
+                  </TableRow>
+                );
+              })}
+            </TableBody>
+          </Table>
+        </>
       )}
 
       <div className="flex flex-col gap-3 rounded-lg border border-border p-4">

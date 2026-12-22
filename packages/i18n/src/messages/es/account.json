@@ -11,6 +11,7 @@
     "accessMemory": "Lee lo que tú puedes leer, solo escribe en la memoria",
     "columnConnectedAt": "Conectada desde",
     "columnLastAuthorized": "Último inicio de sesión",
+    "columnAskPerson": "Pregunta antes",
     "columnStatus": "Estado",
     "columnActions": "Acciones",
     "never": "nunca",
@@ -75,6 +76,7 @@
     "columnPrefix": "Prefijo",
     "columnScopes": "Permisos",
     "columnPages": "Páginas",
+    "columnAskPerson": "Pregunta antes",
     "columnLastUsed": "Último uso",
     "columnExpires": "Caduca",
     "columnStatus": "Estado",
@@ -641,5 +643,10 @@
     "step2": "Introduce el ID de cliente y el secreto de cliente cuando Home Assistant los pida.",
     "step3": "Permite el acceso en la página de eXocortex que se abre.",
     "step4": "Selecciona eXocortex como herramienta en los ajustes de tu asistente de voz."
+  },
+  "askPerson": {
+    "label": "Preguntar antes de algo irreversible: {name}",
+    "notNeeded": "no hace falta",
+    "hint": "«Pregunta antes» significa: antes de borrar algo definitivamente, el programa te pregunta en una ventana propia. Si lo rechazas o la cierras, no pasa nada. Sin este interruptor, la IA confirma esas llamadas ella misma repitiéndolas. Solo puede hacerlo un programa que ofrezca esas ventanas, por ejemplo Claude Code en la terminal. Déjalo desactivado donde no haya nadie: un agente sin supervisión ya no podría borrar nada definitivamente."
   }
 }

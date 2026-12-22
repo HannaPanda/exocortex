@@ -1,8 +1,12 @@
-import { Body, Controller, Delete, Get, Param, Post } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Patch, Post, Req } from '@nestjs/common';
 import { ApiCreatedResponse, ApiOkResponse, ApiTags } from '@nestjs/swagger';
 
 import { type VerifiedSession } from '@exocortex/auth';
 import {
+  type AskPersonRequest,
+  askPersonRequestSchema,
+  type AskPersonResponse,
+  askPersonResponseSchema,
   type ConnectedAppListResponse,
   connectedAppListResponseSchema,
   type CreateMemoryClientRequest,
@@ -13,9 +17,10 @@ import {
   disconnectAppResponseSchema,
 } from '@exocortex/contracts';
 
-import { CurrentSession } from '../auth/session.guard';
+import { type AuthenticatedRequest, CurrentSession } from '../auth/session.guard';
 import { openApiResponseSchema, zodPipe } from '../common/zod';
 
+import { assertAskPersonFromBrowser } from './ask-person';
 import { ConnectionsService } from './connections.service';
 
 /**
@@ -42,6 +47,19 @@ export class ConnectionsController {
     @Body(zodPipe(createMemoryClientRequestSchema)) body: CreateMemoryClientRequest,
   ): Promise<CreateMemoryClientResponse> {
     return this.connections.createMemoryClient(session.userId, body.redirectUrl);
+  }
+
+  /** Whether this client asks its person first (issue #445). */
+  @Patch(':clientId/ask-person')
+  @ApiOkResponse({ schema: openApiResponseSchema(askPersonResponseSchema) })
+  async setAskPerson(
+    @CurrentSession() session: VerifiedSession,
+    @Param('clientId') clientId: string,
+    @Body(zodPipe(askPersonRequestSchema)) body: AskPersonRequest,
+    @Req() request: AuthenticatedRequest,
+  ): Promise<AskPersonResponse> {
+    assertAskPersonFromBrowser(request);
+    return this.connections.setAskPerson(session.userId, clientId, body.askPerson);
   }
 
   @Delete(':clientId')

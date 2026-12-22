@@ -11,6 +11,7 @@
     "accessMemory": "Leest wat jij kunt lezen, schrijft alleen in het geheugen",
     "columnConnectedAt": "Verbonden sinds",
     "columnLastAuthorized": "Laatst aangemeld",
+    "columnAskPerson": "Vraagt eerst",
     "columnStatus": "Status",
     "columnActions": "Acties",
     "never": "nooit",
@@ -75,6 +76,7 @@
     "columnPrefix": "Prefix",
     "columnScopes": "Rechten",
     "columnPages": "Pagina’s",
+    "columnAskPerson": "Vraagt eerst",
     "columnLastUsed": "Laatst gebruikt",
     "columnExpires": "Verloopt",
     "columnStatus": "Status",
@@ -641,5 +643,10 @@
     "step2": "Vul client-ID en clientgeheim in wanneer Home Assistant erom vraagt.",
     "step3": "Sta de toegang toe op de pagina van eXocortex die opent.",
     "step4": "Kies eXocortex als hulpmiddel in de instellingen van je spraakassistent."
+  },
+  "askPerson": {
+    "label": "Vragen voor iets onherroepelijks: {name}",
+    "notNeeded": "niet nodig",
+    "hint": "“Vraagt eerst” betekent: voordat iets definitief wordt verwijderd, vraagt het programma het je in een eigen venster. Weiger je of sluit je het, dan gebeurt er niets. Zonder de schakelaar bevestigt de AI zulke aanroepen zelf door ze te herhalen. Dat kan alleen een programma dat zulke vensters heeft, bijvoorbeeld Claude Code in de terminal. Laat de schakelaar uit waar niemand meekijkt: een agent zonder toezicht zou dan niets meer definitief kunnen verwijderen."
   }
 }

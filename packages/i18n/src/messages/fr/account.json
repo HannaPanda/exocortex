@@ -11,6 +11,7 @@
     "accessMemory": "Lit ce que tu peux lire, n’écrit que dans la mémoire",
     "columnConnectedAt": "Connectée depuis le",
     "columnLastAuthorized": "Dernière connexion",
+    "columnAskPerson": "Demande avant",
     "columnStatus": "Statut",
     "columnActions": "Actions",
     "never": "jamais",
@@ -75,6 +76,7 @@
     "columnPrefix": "Préfixe",
     "columnScopes": "Droits",
     "columnPages": "Pages",
+    "columnAskPerson": "Demande avant",
     "columnLastUsed": "Dernière utilisation",
     "columnExpires": "Expiration",
     "columnStatus": "Statut",
@@ -641,5 +643,10 @@
     "step2": "Saisis l’ID client et le secret client quand Home Assistant les demande.",
     "step3": "Autorise l’accès sur la page d’eXocortex qui s’ouvre.",
     "step4": "Sélectionne eXocortex comme outil dans les réglages de ton assistant vocal."
+  },
+  "askPerson": {
+    "label": "Demander avant toute action irréversible : {name}",
+    "notNeeded": "inutile",
+    "hint": "« Demande avant » signifie : avant une suppression définitive, le programme te pose la question dans une fenêtre à part. Si tu refuses ou la fermes, rien ne se passe. Sans cette option, l’IA confirme elle-même ces appels en les répétant. Seul un programme qui propose de telles fenêtres peut le faire, par exemple Claude Code dans le terminal. Laisse l’option désactivée là où personne ne regarde : un agent sans surveillance ne pourrait plus rien supprimer définitivement."
   }
 }

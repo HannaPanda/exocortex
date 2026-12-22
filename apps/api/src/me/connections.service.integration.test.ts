@@ -209,4 +209,24 @@ describe('ConnectionsService.disconnect', () => {
       code: 'not_found',
     });
   });
+
+  it('keeps "asks me first" per account, and forgets it with the consent', async () => {
+    const shared = await application('ask', 'Terminal');
+    await consent(shared, userId);
+    await consent(shared, otherUserId);
+    const askPersonOf = async (id: string) =>
+      (await service.list(id)).applications.find((entry) => entry.clientId === shared)?.askPerson;
+
+    expect(await askPersonOf(userId)).toBe(false);
+    await service.setAskPerson(userId, shared, true);
+    expect(await askPersonOf(userId)).toBe(true);
+    expect(await askPersonOf(otherUserId)).toBe(false);
+
+    await service.disconnect(userId, shared);
+    await expect(service.setAskPerson(userId, shared, true)).rejects.toMatchObject({
+      code: 'not_found',
+    });
+    await consent(shared, userId);
+    expect(await askPersonOf(userId)).toBe(false);
+  });
 });

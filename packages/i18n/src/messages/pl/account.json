@@ -11,6 +11,7 @@
     "accessMemory": "Czyta to, co możesz czytać, zapisuje tylko w pamięci",
     "columnConnectedAt": "Połączono od",
     "columnLastAuthorized": "Ostatnie logowanie",
+    "columnAskPerson": "Pyta najpierw",
     "columnStatus": "Status",
     "columnActions": "Działania",
     "never": "nigdy",
@@ -75,6 +76,7 @@
     "columnPrefix": "Prefiks",
     "columnScopes": "Uprawnienia",
     "columnPages": "Strony",
+    "columnAskPerson": "Pyta najpierw",
     "columnLastUsed": "Ostatnio użyty",
     "columnExpires": "Wygasa",
     "columnStatus": "Status",
@@ -641,5 +643,10 @@
     "step2": "Wpisz ID klienta i sekret klienta, gdy Home Assistant o nie zapyta.",
     "step3": "Zezwól na dostęp na stronie eXocortex, która się otworzy.",
     "step4": "Wybierz eXocortex jako narzędzie w ustawieniach asystenta głosowego."
+  },
+  "askPerson": {
+    "label": "Pytaj przed nieodwracalną operacją: {name}",
+    "notNeeded": "niepotrzebne",
+    "hint": "„Pyta najpierw” oznacza: zanim coś zostanie trwale usunięte, program zapyta cię w osobnym oknie. Jeśli odmówisz lub je zamkniesz, nic się nie stanie. Bez przełącznika AI sama potwierdza takie wywołania, powtarzając je. Potrafi to tylko program, który oferuje takie okna, na przykład Claude Code w terminalu. Zostaw przełącznik wyłączony tam, gdzie nikt nie patrzy: agent bez nadzoru nie mógłby już niczego trwale usunąć."
   }
 }

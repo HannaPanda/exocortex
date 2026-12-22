@@ -20,7 +20,7 @@ counts for nothing here, and the gate goes red until it is rendered or
 deleted. It used to count, which is how a project build history and two
 reorder routes shipped with no way to them in the browser.
 
-421 routes are reachable from at least one client; 225 from all three.
+423 routes are reachable from at least one client; 225 from all three.
 
 | Route | UI | AI | MCP | Tools |
 | --- | :-: | :-: | :-: | --- |
@@ -258,8 +258,10 @@ reorder routes shipped with no way to them in the browser.
 | `PATCH /api/me/ai-connections/:x` | ✓ | · | ✓ | `exo_ai_connection_update` |
 | `PATCH /api/me/ai-connections/routes/:x` | ✓ | ✓ | ✓ | `exo_ai_connection_route_set` |
 | `PATCH /api/me/ai-privacy` | ✓ | · | ✓ | `exo_ai_privacy_set` |
+| `PATCH /api/me/api-tokens/:x/ask-person` | ✓ | · | · | — |
 | `PATCH /api/me/calendars/:x` | ✓ | · | ✓ | `exo_calendar_account_update` |
 | `PATCH /api/me/channels/telegram` | · | · | ✓ | `exo_telegram_pause_set`, `exo_telegram_workspace_set` |
+| `PATCH /api/me/connections/:x/ask-person` | ✓ | · | · | — |
 | `PATCH /api/me/knowledge-map-appearance` | · | ✓ | ✓ | `exo_knowledge_map_appearance_set` |
 | `PATCH /api/me/notification-preferences` | ✓ | ✓ | ✓ | `exo_notification_preference_set` |
 | `PATCH /api/me/preferences` | ✓ | ✓ | ✓ | `exo_me_preferences_set` |
@@ -448,7 +450,7 @@ reorder routes shipped with no way to them in the browser.
 
 ## Routes the browser reaches and agents do not
 
-123 of them. Each is covered by a documented exemption; the reasons
+125 of them. Each is covered by a documented exemption; the reasons
 are in `scripts/check-mcp-catalog.mjs`, next to the route.
 
 - `DELETE /api/admin/ai-models/:x`
@@ -502,7 +504,9 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 - `PATCH /api/eval-cases/:x` (reachable from MCP)
 - `PATCH /api/me/ai-connections/:x` (reachable from MCP)
 - `PATCH /api/me/ai-privacy` (reachable from MCP)
+- `PATCH /api/me/api-tokens/:x/ask-person`
 - `PATCH /api/me/calendars/:x` (reachable from MCP)
+- `PATCH /api/me/connections/:x/ask-person`
 - `PATCH /api/shares/:x` (reachable from MCP)
 - `PATCH /api/templates/:x` (reachable from MCP)
 - `PATCH /api/workspaces/:x/mcp-servers/:x`

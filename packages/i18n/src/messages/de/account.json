@@ -11,6 +11,7 @@
     "accessMemory": "Liest wie du, schreibt nur ins Gedächtnis",
     "columnConnectedAt": "Verbunden seit",
     "columnLastAuthorized": "Zuletzt angemeldet",
+    "columnAskPerson": "Fragt nach",
     "columnStatus": "Status",
     "columnActions": "Aktionen",
     "never": "nie",
@@ -75,6 +76,7 @@
     "columnPrefix": "Präfix",
     "columnScopes": "Rechte",
     "columnPages": "Seiten",
+    "columnAskPerson": "Fragt nach",
     "columnLastUsed": "Zuletzt benutzt",
     "columnExpires": "Läuft ab",
     "columnStatus": "Status",
@@ -641,5 +643,10 @@
     "step2": "Trag Client-ID und Client-Secret ein, wenn Home Assistant danach fragt.",
     "step3": "Erlaube den Zugriff auf der Seite von eXocortex, die sich öffnet.",
     "step4": "Wähl eXocortex in den Einstellungen deines Sprachassistenten als Werkzeug aus."
+  },
+  "askPerson": {
+    "label": "Vor Unwiderruflichem fragen: {name}",
+    "notNeeded": "nicht nötig",
+    "hint": "„Fragt nach“ heißt: Bevor etwas endgültig gelöscht wird, fragt dich das Programm in einem eigenen Fenster. Lehnst du ab oder schließt es, passiert nichts. Ohne den Schalter bestätigt die KI solche Aufrufe selbst, indem sie sie wiederholt. Das kann nur ein Programm, das solche Fenster anbietet, zum Beispiel Claude Code im Terminal. Lass den Schalter aus, wenn dort niemand sitzt: Ein Agent ohne Aufsicht könnte sonst nichts mehr endgültig löschen."
   }
 }

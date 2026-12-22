@@ -1,4 +1,4 @@
-import { createHash } from 'node:crypto';
+import { createHash, randomBytes } from 'node:crypto';
 
 const DEFAULT_TTL_MS = 300_000;
 
@@ -19,18 +19,27 @@ export function stableStringify(value: unknown): string {
   return JSON.stringify(value);
 }
 
-function deriveKey(input: {
-  toolName: string;
-  target: string;
-  payload: unknown;
-  principal?: string;
-}): string {
+function deriveKey(input: GatedCall): string {
   const material = `${input.principal ?? ''}\n${input.toolName}\n${input.target}\n${stableStringify(input.payload)}`;
   return createHash('sha256').update(material).digest('hex');
 }
 
 interface PendingEntry {
   expiresAt: number;
+}
+
+/** A question put to a person, waiting for its one answer (issue #445). */
+interface OpenQuestion {
+  key: string;
+  expiresAt: number;
+}
+
+/** The call a confirmation is about. */
+interface GatedCall {
+  toolName: string;
+  target: string;
+  payload: unknown;
+  principal?: string | undefined;
 }
 
 /**
@@ -46,6 +55,7 @@ interface PendingEntry {
 export class WriteConfirmationGate {
   private readonly ttlMs: number;
   private readonly pending = new Map<string, PendingEntry>();
+  private readonly questions = new Map<string, OpenQuestion>();
 
   constructor(options?: { ttlMs?: number }) {
     this.ttlMs = options?.ttlMs ?? DEFAULT_TTL_MS;
@@ -93,12 +103,38 @@ export class WriteConfirmationGate {
     };
   }
 
-  /** Drops expired entries. Called on every `check`. */
+  /**
+   * Remembers a question about one call and names it (issue #445). The name is
+   * random and says nothing, so there is nothing in it to tamper with: what
+   * was asked stays here.
+   */
+  openQuestion(call: GatedCall): string {
+    this.prune();
+    const name = randomBytes(32).toString('base64url');
+    this.questions.set(name, { key: deriveKey(call), expiresAt: Date.now() + this.ttlMs });
+    return name;
+  }
+
+  /**
+   * Whether this name stands for a question about exactly this call. Used up
+   * either way, so an answer counts once and a wrong one ends the question.
+   */
+  settleQuestion(name: string, call: GatedCall): boolean {
+    this.prune();
+    const question = this.questions.get(name);
+    this.questions.delete(name);
+    return question !== undefined && question.key === deriveKey(call);
+  }
+
+  /** Drops expired entries. Called on every use. */
   prune(now: number = Date.now()): void {
     for (const [key, entry] of this.pending.entries()) {
       if (entry.expiresAt <= now) {
         this.pending.delete(key);
       }
+    }
+    for (const [name, question] of this.questions.entries()) {
+      if (question.expiresAt <= now) this.questions.delete(name);
     }
   }
 }

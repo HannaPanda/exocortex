@@ -63,6 +63,7 @@ export function createRequestHandler(options: {
     // snapshot undoes are confirmed either way, and a deployment that wants the
     // old behaviour -- ask twice before every write -- sets it to true.
     confirm: options.env.EXOCORTEX_REQUIRE_WRITE_CONFIRMATION ? 'all' : 'irreversible',
+    askPerson: options.env.EXOCORTEX_ASK_PERSON,
     logger: options.logger,
     ...(options.onToolCall === undefined ? {} : { onToolCall: options.onToolCall }),
   });

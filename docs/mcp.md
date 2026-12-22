@@ -1842,6 +1842,18 @@ a client cannot fabricate a confirmation for an operation it did not first
 request, and cannot swap the payload between the announcement and the
 confirmation.
 
+**The person may be asked instead of the model** (issue #445,
+[ADR-151](adr/ADR-151-the-client-asks-the-person-where-one-is-sitting.md)). With the
+switch "Fragt nach" on a token or a connected app (settings, Verbindungen; off by
+default, `PATCH /api/me/api-tokens/:tokenId/ask-person` and
+`/api/me/connections/:clientId/ask-person`, browser only), a client of revision
+2026-07-28 that declares `elicitation` on the call gets `input_required` instead of
+the prompt, shows it and sends the call again with the answer. `accept` runs it,
+`decline` and `cancel` end it (`declined_by_person`), a late or foreign answer runs
+nothing (`question_expired`). For stdio the switch is `EXOCORTEX_ASK_PERSON=true`.
+Leave it off for an unattended agent: `claude -p` declares the capability and answers
+`cancel` by itself.
+
 Over HTTP the gate lives in the API process and its key includes the user id,
 so the announcement and the confirmation, two unrelated HTTP requests, pair up
 per person and never across people. `mcp.writeConfirmationRequired` is read on
@@ -1974,7 +1986,7 @@ that nginx rule is added.
   download ticket (`exo_attachment_download_ticket`), so nothing has to cross
   a tool call as Base64. The _address_ needs no tool either: it is
   `/api/attachments/<id>/download` for every attachment, forever.
-- **No elicitation, tasks, skills or file uploads over MCP.** The revision that
+- **No tasks, skills or file uploads over MCP.** The revision that
   carries them is served; these parts of it are not announced. What each would
   bring, and in which order, is decided in `docs/spikes/mcp-2026-07-28-412.md`
   (issue #412).

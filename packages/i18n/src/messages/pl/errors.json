@@ -208,6 +208,7 @@
     "channel_code_limit": "W ciągu ostatniej godziny wygenerowano już zbyt wiele kodów. Spróbuj ponownie później.",
     "channel_workspace_invalid": "Do tego obszaru roboczego nie mogą trafiać rozmowy z Telegrama.",
     "channel_approval_buttons_browser_only": "Zatwierdzenia za pomocą przycisku w Telegramie możesz włączać i wyłączać tylko osobiście po zalogowaniu w przeglądarce – nigdy za pomocą tokenu ani przez agenta.",
+    "ask_person_browser_only": "To, czy program najpierw pyta, ustawiasz tylko ty w przeglądarce.",
     "app_authorization_browser_only": "Aplikację możesz autoryzować tylko osobiście po zalogowaniu w przeglądarce, nigdy za pomocą tokena ani przez agenta.",
     "transcription_from_run": "Wiadomości głosowe wysyła tylko człowiek, nigdy wbudowana SI.",
     "transcription_consent_browser_only": "Zgodę na wiadomości głosowe wyrażasz tylko osobiście po zalogowaniu w przeglądarce, nigdy za pomocą tokena ani przez agenta.",

@@ -27,6 +27,7 @@ import {
   type AiUsageResponse,
   type ApiToken,
   type ApiTokenListResponse,
+  type AskPersonResponse,
   type ConnectedApp,
   type ConnectedAppListResponse,
   type CreateAiModelRequest,
@@ -427,6 +428,31 @@ export function useCreateMemoryClient() {
         body,
       }),
     onSuccess: () => void client.invalidateQueries({ queryKey: adminQueryKeys.connections }),
+  });
+}
+
+/** A credential an MCP client signs in with. */
+export type AskPersonTarget =
+  { kind: 'token'; tokenId: string } | { kind: 'app'; clientId: string };
+
+/** Whether a client asks its person before a call nothing undoes (issue #445). */
+export function useSetAskPerson() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: ({ askPerson, ...target }: AskPersonTarget & { askPerson: boolean }) =>
+      target.kind === 'token'
+        ? apiRequest<AskPersonResponse>(`/api/me/api-tokens/${target.tokenId}/ask-person`, {
+            method: 'PATCH',
+            body: { askPerson },
+          })
+        : apiRequest<AskPersonResponse>(
+            `/api/me/connections/${encodeURIComponent(target.clientId)}/ask-person`,
+            { method: 'PATCH', body: { askPerson } },
+          ),
+    onSuccess: (_answer, target) =>
+      client.invalidateQueries({
+        queryKey: target.kind === 'token' ? adminQueryKeys.apiTokens : adminQueryKeys.connections,
+      }),
   });
 }
 

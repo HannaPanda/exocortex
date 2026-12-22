@@ -1873,7 +1873,8 @@
     "details": {
       "p1": "Token to przepustka, za pomocą której program loguje się bez znajomości twojego hasła. Podczas tworzenia określasz, na co pozwala: tylko na odczyt, także na zapis, czy na administrację. Pusty wybór nie zezwala na nic – to bezpieczny stan wyjściowy.",
       "p2": "Token tylko do odczytu użyty do analizy nie może więc niczego uszkodzić, a ty nie musisz udostępniać całego konta tylko dlatego, że skrypt potrzebuje listy. Wartość tokena wyświetla się dokładnie raz i nigdy więcej, dlatego należy od razu skopiować ją we właściwe miejsce.",
-      "p3": "Pod listą znajdują się gotowe polecenia połączenia dla popularnych klientów, z wstawionym adresem i tokenem. Kopiujesz jedną linijkę i masz połączenie, zamiast składać plik konfiguracyjny. Token można w każdej chwili unieważnić."
+      "p3": "Pod listą znajdują się gotowe polecenia połączenia dla popularnych klientów, z wstawionym adresem i tokenem. Kopiujesz jedną linijkę i masz połączenie, zamiast składać plik konfiguracyjny. Token można w każdej chwili unieważnić.",
+      "p4": "Dla programów, które potrafią pokazać własne okna, na przykład Claude Code w terminalu, jest przełącznik „Pyta najpierw”. Gdy jest włączony, program pyta cię, zanim AI coś trwale usunie. Połączenia bez tokenu mają ten sam przełącznik na liście połączonych aplikacji."
     },
     "where": "Ustawienia, Połączenia."
   },

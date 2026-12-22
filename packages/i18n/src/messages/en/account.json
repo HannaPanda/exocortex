@@ -11,6 +11,7 @@
     "accessMemory": "Reads what you can read, writes only to the memory",
     "columnConnectedAt": "Connected since",
     "columnLastAuthorized": "Last logged in",
+    "columnAskPerson": "Asks first",
     "columnStatus": "Status",
     "columnActions": "Actions",
     "never": "never",
@@ -75,6 +76,7 @@
     "columnPrefix": "Prefix",
     "columnScopes": "Permissions",
     "columnPages": "Pages",
+    "columnAskPerson": "Asks first",
     "columnLastUsed": "Last used",
     "columnExpires": "Expires",
     "columnStatus": "Status",
@@ -641,5 +643,10 @@
     "step2": "Enter the client ID and client secret when Home Assistant asks for them.",
     "step3": "Allow access on the eXocortex page that opens.",
     "step4": "Select eXocortex as a tool in the settings of your voice assistant."
+  },
+  "askPerson": {
+    "label": "Ask before anything irreversible: {name}",
+    "notNeeded": "not needed",
+    "hint": "“Asks first” means: before something is deleted for good, the program asks you in a window of its own. If you decline or close it, nothing happens. Without the switch the AI confirms such calls itself by repeating them. Only a program that offers such windows can do this, for example Claude Code in the terminal. Leave the switch off where nobody is watching: an unattended agent could then no longer delete anything for good."
   }
 }

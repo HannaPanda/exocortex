@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Param, Post, Req } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Patch, Post, Req } from '@nestjs/common';
 import { ApiBody, ApiCreatedResponse, ApiOkResponse, ApiTags } from '@nestjs/swagger';
 import { z } from 'zod';
 
@@ -6,6 +6,10 @@ import { type VerifiedSession } from '@exocortex/auth';
 import {
   type ApiTokenListResponse,
   apiTokenListResponseSchema,
+  type AskPersonRequest,
+  askPersonRequestSchema,
+  type AskPersonResponse,
+  askPersonResponseSchema,
   type CreateApiTokenRequest,
   createApiTokenRequestSchema,
   type CreateApiTokenResponse,
@@ -16,6 +20,7 @@ import { type AuthenticatedRequest, CurrentSession } from '../auth/session.guard
 import { openApiResponseSchema, openApiSchema, zodPipe } from '../common/zod';
 
 import { ApiTokensService } from './api-tokens.service';
+import { assertAskPersonFromBrowser } from './ask-person';
 
 const revokeResponseSchema = z.object({ revoked: z.literal(true) });
 type RevokeResponse = z.infer<typeof revokeResponseSchema>;
@@ -48,6 +53,20 @@ export class ApiTokensController {
         ? {}
         : { tokenId: request.exocortexApiTokenId }),
     });
+  }
+
+  /** Whether MCP clients with this token ask their person first (issue #445). */
+  @Patch(':tokenId/ask-person')
+  @ApiBody({ schema: openApiSchema(askPersonRequestSchema) })
+  @ApiOkResponse({ schema: openApiResponseSchema(askPersonResponseSchema) })
+  async setAskPerson(
+    @CurrentSession() session: VerifiedSession,
+    @Param('tokenId') tokenId: string,
+    @Body(zodPipe(askPersonRequestSchema)) body: AskPersonRequest,
+    @Req() request: AuthenticatedRequest,
+  ): Promise<AskPersonResponse> {
+    assertAskPersonFromBrowser(request);
+    return this.tokens.setAskPerson(session.userId, tokenId, body.askPerson);
   }
 
   @Delete(':tokenId')

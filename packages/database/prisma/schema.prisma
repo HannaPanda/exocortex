@@ -584,6 +584,8 @@ model OauthConsent {
   resources               String[]    @default([])
   requestedUserInfoClaims String[]    @default([])
   scopes                  String[]
+  /// As on `ApiToken`: whether this client asks its person (issue #445).
+  askPerson               Boolean     @default(false)
   createdAt               DateTime    @default(now())
   updatedAt               DateTime    @updatedAt
 
@@ -651,6 +653,10 @@ model ApiToken {
   /// every page it was given reaches nothing at all.
   pageScoped      Boolean                    @default(false)
   pageScopes      ApiTokenPageScope[]
+  /// Whether an MCP client with this token asks its person before a call no
+  /// snapshot undoes (issue #445, ADR-151). Off: a client nobody sits at
+  /// says it can ask as well, and then answers "cancel" by itself.
+  askPerson       Boolean                    @default(false)
   /// Upload tickets this token minted (ADR-064); they end with it.
   uploadTickets   AttachmentUploadTicket[]
   /// Download tickets this token minted (issue #204); they end with it too.

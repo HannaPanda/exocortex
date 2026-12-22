@@ -533,6 +533,8 @@ export const API_ERROR_CODES = [
    * the person does that, signed in at the browser (issue #211, ADR-137).
    */
   'channel_approval_buttons_browser_only',
+  /** Whether a client asks its person is the person's switch, at the browser (issue #445). */
+  'ask_person_browser_only',
   /**
    * A native app's sign-in was approved with something other than a browser
    * session (issue #434, ADR-138). Only the person, signed in at the browser,
@@ -951,6 +953,7 @@ export const API_ERROR_STATUS: Record<ApiErrorCode, number> = {
   channel_code_limit: 429,
   channel_workspace_invalid: 422,
   channel_approval_buttons_browser_only: 403,
+  ask_person_browser_only: 403,
   app_authorization_browser_only: 403,
   transcription_from_run: 403,
   transcription_consent_browser_only: 403,

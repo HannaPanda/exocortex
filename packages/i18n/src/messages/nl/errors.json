@@ -208,6 +208,7 @@
     "channel_code_limit": "Je hebt het afgelopen uur al veel codes gegenereerd. Probeer het later nog eens.",
     "channel_workspace_invalid": "Gesprekken vanuit Telegram kunnen niet naar deze werkruimte gaan.",
     "channel_approval_buttons_browser_only": "Goedkeuringen via een knop in Telegram schakel je alleen zelf in of uit, ingelogd in de browser, nooit met een token of via een agent.",
+    "ask_person_browser_only": "Of een programma eerst vraagt, stel je alleen zelf in de browser in.",
     "app_authorization_browser_only": "Een app laat je alleen zelf binnen, ingelogd in de browser, nooit met een token of via een agent.",
     "transcription_from_run": "Spraakberichten worden alleen door een persoon verzonden, nooit door de ingebouwde AI.",
     "transcription_consent_browser_only": "Toestemming voor spraakberichten geef je alleen zelf, ingelogd in de browser, nooit met een token of via een agent.",

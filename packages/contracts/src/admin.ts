@@ -434,6 +434,8 @@ export const apiTokenSchema = z.object({
    * up carrying page ids.
    */
   pageScopes: z.array(apiTokenPageScopeSchema),
+  /** Whether an MCP client with this token asks its person first (issue #445). */
+  askPerson: z.boolean(),
   lastUsedAt: isoDateTimeSchema.nullable(),
   expiresAt: isoDateTimeSchema.nullable(),
   revokedAt: isoDateTimeSchema.nullable(),
@@ -461,6 +463,16 @@ export const createApiTokenRequestSchema = z.object({
   expiresInDays: z.number().int().min(1).max(3_650).nullable().default(null),
 });
 export type CreateApiTokenRequest = z.infer<typeof createApiTokenRequestSchema>;
+
+/**
+ * Whether an MCP client asks its person before a call no snapshot undoes
+ * (issue #445, ADR-151). The same switch on a token and on a connected app.
+ */
+export const askPersonRequestSchema = z.object({ askPerson: z.boolean() });
+export type AskPersonRequest = z.infer<typeof askPersonRequestSchema>;
+
+export const askPersonResponseSchema = z.object({ askPerson: z.boolean() });
+export type AskPersonResponse = z.infer<typeof askPersonResponseSchema>;
 
 export const createApiTokenResponseSchema = z.object({
   token: apiTokenSchema,
@@ -510,6 +522,11 @@ export const connectedAppSchema = z.object({
    */
   activeGrantCount: z.number().int().nonnegative(),
   disabled: z.boolean(),
+  /**
+   * Whether this client asks its person first (issue #445). `null` when there
+   * is nothing to switch: it was never agreed to, or reaches only the memory.
+   */
+  askPerson: z.boolean().nullable(),
   access: connectedAppAccessSchema,
 });
 export type ConnectedApp = z.infer<typeof connectedAppSchema>;

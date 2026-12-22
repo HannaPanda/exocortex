@@ -29,6 +29,16 @@ export const mcpEnvSchema = z.object({
     .union([z.boolean(), z.enum(['true', 'false', '1', '0'])])
     .transform((v) => v === true || v === 'true' || v === '1')
     .default(false),
+  /**
+   * Has the client ask its person before a call no snapshot undoes, instead of
+   * the model repeating it (issue #445). The stdio counterpart of the switch on
+   * a connection. Leave it off for an agent nobody watches: such a client says
+   * it can ask and then answers "cancel" by itself.
+   */
+  EXOCORTEX_ASK_PERSON: z
+    .union([z.boolean(), z.enum(['true', 'false', '1', '0'])])
+    .transform((v) => v === true || v === 'true' || v === '1')
+    .default(false),
   EXOCORTEX_LOG_FILE: z.string().trim().optional(),
 });
 export type McpEnv = z.infer<typeof mcpEnvSchema>;

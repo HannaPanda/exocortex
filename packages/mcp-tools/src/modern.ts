@@ -182,7 +182,8 @@ export function toModernResult(
   const ttlMs = Object.hasOwn(TTL_MS, method) ? TTL_MS[method] : undefined;
   return {
     ...body,
-    resultType: 'complete',
+    // The one result that is a question carries its own type (issue #445).
+    resultType: body.resultType === 'input_required' ? 'input_required' : 'complete',
     // Private, always: every list here depends on whose token asked.
     ...(ttlMs === undefined ? {} : { ttlMs, cacheScope: 'private' }),
     _meta: { ...(isRecord(body._meta) ? body._meta : {}), [META.serverInfo]: serverInfo },

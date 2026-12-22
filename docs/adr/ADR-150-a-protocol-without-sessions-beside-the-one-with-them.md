@@ -60,7 +60,6 @@ A page has `ttlMs: 0`.
   changes for them.
 - The official client is a development dependency of `apps/api` and `apps/mcp`.
   The same tests run it in both modes, over HTTP and over stdio.
-- Elicitation (#445) and tasks (#446) can build on this. Neither is announced
-  today.
+- Elicitation (#445, ADR-151) and tasks (#446) build on this.
 - Client ID metadata documents, the new way to register an OAuth client, are not
   part of this. Dynamic registration stays.

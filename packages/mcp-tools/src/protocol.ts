@@ -3,6 +3,9 @@ import { createHash } from 'node:crypto';
 import { type ToolUsageCall } from '@exocortex/contracts';
 
 import { announceAgentSession, clientLabelFrom } from './agent-session.js';
+import { needsConfirmation, personQuestion } from './ask-person.js';
+import { createToolCallAnswerer } from './tool-call.js';
+export { toMcpResult } from './tool-call.js';
 import { describeApiError, type ExocortexApiClient, ExocortexApiError } from './client.js';
 import { type WriteConfirmationGate } from './confirm.js';
 import { buildServerInstructions } from './instructions.js';
@@ -73,6 +76,12 @@ export interface McpRequestHandlerOptions {
    * See `ToolDefinition.irreversible`.
    */
   confirm?: 'irreversible' | 'all';
+  /**
+   * Whether a call the gate covers is put to the person through their client,
+   * where that client can ask (issue #445, ADR-151). Off by default: a client
+   * nobody sits at says it can ask too, and answers "cancel" by itself.
+   */
+  askPerson?: boolean;
   /**
    * Mixed into the gate's key so two callers can never confirm each other's
    * pending write. Irrelevant for stdio, where the gate lives in a subprocess
@@ -201,23 +210,6 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
-export function toMcpResult(result: ToolResult): Record<string, unknown> {
-  return {
-    content: [
-      { type: 'text', text: result.text },
-      // MCP's own content type for a picture (issue #204): a client that
-      // speaks to a multimodal model hands it over as an image, not as text.
-      ...(result.images ?? []).map((image) => ({
-        type: 'image',
-        data: image.data,
-        mimeType: image.mimeType,
-      })),
-    ],
-    structuredContent: result.data,
-    isError: result.isError ?? false,
-  };
-}
-
 /**
  * Builds the MCP method dispatcher. Returns `null` for notifications (a
  * request without an `id`), which get no response at all — writing nothing is
@@ -241,7 +233,7 @@ export function createMcpRequestHandler(options: McpRequestHandlerOptions): McpR
             : { searchText: options.discovery.searchText }),
           // The same function a direct `tools/call` ends in, so an indirect
           // call is validated, gated and journalled exactly like one.
-          dispatch: (tool, rawInput, via) => callTool(tool, rawInput, via),
+          dispatch: (tool, rawInput, via) => callTool(tool, rawInput, { via }),
         });
   const listed: readonly AnyToolDefinition[] = [...tools, ...discovery.listed];
   // An alias is resolved like a listed tool and simply not announced.
@@ -288,10 +280,9 @@ export function createMcpRequestHandler(options: McpRequestHandlerOptions): McpR
   async function callTool(
     tool: AnyToolDefinition,
     rawInput: unknown,
-    via?: string,
+    { via, confirmed = false }: { via?: string; confirmed?: boolean } = {},
   ): Promise<ToolResult> {
-    const gated = tool.mutating && (confirm === 'all' || tool.irreversible);
-    if (gated && gate !== undefined) {
+    if (gate !== undefined && !confirmed && needsConfirmation(tool, confirm)) {
       const target = tool.targetOf(rawInput);
       if (target !== null) {
         const check = gate.check({ toolName: tool.name, target, payload: rawInput, principal });
@@ -383,6 +374,12 @@ export function createMcpRequestHandler(options: McpRequestHandlerOptions): McpR
     return isModernRequest(request) ? handleModern(request) : handleShared(request);
   }
 
+  const answerToolCall = createToolCallAnswerer({
+    byName,
+    callTool,
+    heldForPerson: personQuestion(options, confirm),
+  });
+
   /** The methods of the handshake revisions, most of which both eras have. */
   async function handleShared(request: JsonRpcRequest): Promise<JsonRpcResponse | null> {
     const hasId = typeof request.id === 'string' || typeof request.id === 'number';
@@ -436,16 +433,8 @@ export function createMcpRequestHandler(options: McpRequestHandlerOptions): McpR
       case 'tools/list':
         return respond({ tools: listing });
 
-      case 'tools/call': {
-        const params = isRecord(request.params) ? request.params : {};
-        const name = typeof params.name === 'string' ? params.name : '';
-        const tool = byName.get(name);
-        if (tool === undefined) {
-          return respondError(JSON_RPC_ERROR_CODES.invalidParams, `Unknown tool: ${name}`);
-        }
-        const result = await callTool(tool, params.arguments ?? {});
-        return respond(toMcpResult(result));
-      }
+      case 'tools/call':
+        return answerToolCall(request);
 
       default:
         // Answered rather than refused even where this connection offers none:

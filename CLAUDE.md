@@ -1748,6 +1748,13 @@ describes each of them.
   own, authorized per message; a stream this server ends is dropped, never
   answered, so the client comes back. Lists are `private` with a TTL. The official
   client is a dev dependency and runs the same tests in both eras.
+- ADR-151: before a call nothing undoes, an MCP client asks its person instead of
+  the model repeating the call, where that person switched it on for the
+  credential (`askPerson` on `ApiToken` and `OauthConsent`, off by default,
+  browser only; `EXOCORTEX_ASK_PERSON` for stdio) and the very call declares
+  `elicitation`. A decline and a dismissed dialog end the call, never the repeat.
+  The question is a random name kept in `WriteConfirmationGate`, bound to tool,
+  arguments and account, five minutes, one answer. It is no authorization.
   Full list: `docs/adr/`.
 
 ## How to extend the system
