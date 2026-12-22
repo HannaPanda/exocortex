@@ -15,6 +15,7 @@ import { Button, EmptyState, ErrorState, LoadingState } from '@exocortex/ui';
 import { useCreateDatabaseRow, useDatabaseRows } from '@/lib/api/database-queries';
 
 import { PropertyValueDisplay } from './cells';
+import { MoreRows } from './more-rows';
 import { RowPeekLink, useRowPeek, useRowPeekOrder } from './row-peek';
 
 interface GalleryViewProps {
@@ -54,25 +55,24 @@ export function GalleryView({
 }: GalleryViewProps) {
   const t = useTranslations('database.gallery');
   const tRows = useTranslations('database.rows');
-  const rowsQuery = useDatabaseRows(documentId, { viewId: view.id, limit: 100 });
+  const rowsQuery = useDatabaseRows(documentId, view.id);
   const createRow = useCreateDatabaseRow(documentId);
   const peek = useRowPeek();
   // The panel steps through the cards in the gallery's order (issue #332).
   const rowOrder = React.useMemo(
-    () => (rowsQuery.data?.rows ?? []).map((row) => row.document.id),
-    [rowsQuery.data],
+    () => rowsQuery.rows.map((row) => row.document.id),
+    [rowsQuery.rows],
   );
   useRowPeekOrder(rowOrder);
 
   if (rowsQuery.isPending) return <LoadingState variant="skeleton" rows={4} label={t('loading')} />;
-  if (rowsQuery.isError)
-    return <ErrorState title={t('loadFailed')} onRetry={() => void rowsQuery.refetch()} />;
+  if (rowsQuery.isError) return <ErrorState title={t('loadFailed')} onRetry={rowsQuery.refetch} />;
 
   const coverProperty = properties.find((property) => property.id === view.config.coverPropertyId);
   const otherProperties = properties
     .filter((property) => property.id !== coverProperty?.id)
     .slice(0, 3);
-  const rows = rowsQuery.data.rows;
+  const { rows } = rowsQuery;
 
   return (
     <div className="min-h-0 flex-1 overflow-auto p-3">
@@ -126,6 +126,8 @@ export function GalleryView({
           );
         })}
       </div>
+
+      <MoreRows query={rowsQuery} />
 
       {rows.length === 0 ? (
         <EmptyState title={t('emptyTitle')} description={t('emptyDescription')} />

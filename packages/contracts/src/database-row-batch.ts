@@ -13,8 +13,8 @@ import { idSchema } from './primitives';
  * in a table, or an agent tidying up a list.
  *
  * Each of these is one request rather than one per row, so the server checks
- * every row before it changes any of them. A hundred is what a table shows at
- * once, and a selection cannot be larger than what is on screen.
+ * every row before it changes any of them. A hundred is one page of rows; the
+ * browser sends a larger selection as several requests (issue #447).
  */
 export const DATABASE_ROW_BATCH_MAX = 100;
 

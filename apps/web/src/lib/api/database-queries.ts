@@ -1,12 +1,14 @@
 'use client';
 
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import * as React from 'react';
 
 import {
   type CreateDatabasePropertyOptionRequest,
   type CreateDatabasePropertyRequest,
   type CreateDatabaseRowRequest,
   type CreateDatabaseViewRequest,
+  DATABASE_ROW_BATCH_MAX,
   type DatabaseProperty,
   type DatabasePropertyOption,
   type DatabaseRow,
@@ -306,16 +308,92 @@ export function useDeleteDatabaseView(documentId: string) {
 // Rows
 // ---------------------------------------------------------------------------
 
-export function useDatabaseRows(documentId: string | undefined, request: QueryDatabaseRowsRequest) {
-  return useQuery({
-    queryKey: [...databaseQueryKeys.rows(documentId ?? 'none', request.viewId), request],
-    queryFn: () =>
+/** The most rows one request answers with (`paginationSchema`). */
+const ROWS_PAGE_SIZE = 100;
+
+const NO_ROWS: DatabaseRow[] = [];
+
+/** A view's rows as far as they are loaded, and the way to the rest. */
+export interface DatabaseRowsQuery {
+  rows: DatabaseRow[];
+  isPending: boolean;
+  /** The rows could not be read at all; a failed further page is `loadMoreFailed`. */
+  isError: boolean;
+  refetch: () => void;
+  /** Rows exist that `rows` does not hold yet. */
+  hasMore: boolean;
+  isLoadingMore: boolean;
+  loadMoreFailed: boolean;
+  /** Whether loading may go on by itself: something is left, nothing runs, nothing failed. */
+  canLoadMore: boolean;
+  loadMore: () => void;
+}
+
+/**
+ * The rows of a view, a hundred at a time (issue #447): the first hundred are
+ * there at once, `loadMore` appends the next. After a change every loaded page
+ * is read again in order, each from the place the one before it ended.
+ *
+ * The cursor counts rows, so a row created or trashed between two pages can
+ * shift one across the boundary; one that arrives twice is shown once.
+ */
+export function useDatabaseRows(
+  documentId: string | undefined,
+  viewId: string | undefined,
+): DatabaseRowsQuery {
+  const query = useInfiniteQuery({
+    queryKey: [...databaseQueryKeys.rows(documentId ?? 'none', viewId), 'pages'],
+    initialPageParam: undefined as string | undefined,
+    queryFn: ({ pageParam }) =>
       apiRequest<QueryDatabaseRowsResponse>(`/api/documents/${documentId ?? ''}/rows/query`, {
         method: 'POST',
-        body: request,
+        body: { viewId, limit: ROWS_PAGE_SIZE, cursor: pageParam },
       }),
+    getNextPageParam: (lastPage) => lastPage.nextCursor ?? undefined,
     enabled: documentId !== undefined,
   });
+  const { data, fetchNextPage, refetch } = query;
+  const rows = React.useMemo(() => {
+    if (data === undefined) return NO_ROWS;
+    const byId = new Map<string, DatabaseRow>();
+    for (const row of data.pages.flatMap((page) => page.rows)) {
+      if (!byId.has(row.document.id)) byId.set(row.document.id, row);
+    }
+    return [...byId.values()];
+  }, [data]);
+  const loadMore = React.useCallback(() => void fetchNextPage(), [fetchNextPage]);
+  return {
+    rows,
+    isPending: query.isPending,
+    isError: query.isError && !query.isFetchNextPageError,
+    refetch: React.useCallback(() => void refetch(), [refetch]),
+    hasMore: query.hasNextPage,
+    isLoadingMore: query.isFetchingNextPage,
+    loadMoreFailed: query.isFetchNextPageError,
+    // Not while a refetch runs either: asking for the next page would end it.
+    canLoadMore: query.hasNextPage && !query.isFetching && !query.isFetchNextPageError,
+    loadMore,
+  };
+}
+
+/**
+ * Where a view that needs every row stops reading on by itself. Beyond it the
+ * view says that rows are missing and offers the next ones.
+ */
+const ALL_ROWS_MAX = 2000;
+
+/** Every row of a view, for a board: its columns are only right when complete. */
+export function useAllDatabaseRows(
+  documentId: string | undefined,
+  viewId: string | undefined,
+): DatabaseRowsQuery {
+  const query = useDatabaseRows(documentId, viewId);
+  const { canLoadMore, loadMore } = query;
+  const goOn = canLoadMore && query.rows.length < ALL_ROWS_MAX;
+  React.useEffect(() => {
+    if (goOn) loadMore();
+  }, [goOn, loadMore]);
+  return query;
 }
 
 /**
@@ -432,16 +510,35 @@ function invalidateAfterRowBatch(
   void client.invalidateQueries({ queryKey: queryKeys.document(documentId) });
 }
 
-/** The same values for every selected row, in one request. */
+/**
+ * One request per hundred rows, one after another (issue #447): a view shows
+ * more rows than the batch routes take at once. Each request is checked as a
+ * whole; when a later one is refused, the rows of the earlier ones stay
+ * changed, which is why the callers read the rows again either way.
+ */
+async function inRowBatches<T>(
+  rowIds: readonly string[],
+  send: (rowIds: string[]) => Promise<T>,
+): Promise<T[]> {
+  const answers: T[] = [];
+  for (let start = 0; start < rowIds.length; start += DATABASE_ROW_BATCH_MAX) {
+    answers.push(await send(rowIds.slice(start, start + DATABASE_ROW_BATCH_MAX)));
+  }
+  return answers;
+}
+
+/** The same values for every selected row. */
 export function useUpdateDatabaseRows(documentId: string) {
   const client = useQueryClient();
   return useMutation({
     mutationFn: (request: UpdateDatabaseRowsRequest) =>
-      apiRequest<DatabaseRowsResponse>(`/api/documents/${documentId}/rows/values`, {
-        method: 'PATCH',
-        body: request,
-      }),
-    onSuccess: () => invalidateAfterRowBatch(client, documentId, false),
+      inRowBatches(request.rowIds, (rowIds) =>
+        apiRequest<DatabaseRowsResponse>(`/api/documents/${documentId}/rows/values`, {
+          method: 'PATCH',
+          body: { ...request, rowIds },
+        }),
+      ),
+    onSettled: () => invalidateAfterRowBatch(client, documentId, false),
   });
 }
 
@@ -449,12 +546,16 @@ export function useUpdateDatabaseRows(documentId: string) {
 export function useDuplicateDatabaseRows(documentId: string) {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: (rowIds: string[]) =>
-      apiRequest<DuplicateDatabaseRowsResponse>(`/api/documents/${documentId}/rows/duplicate`, {
-        method: 'POST',
-        body: { rowIds },
-      }),
-    onSuccess: () => invalidateAfterRowBatch(client, documentId, true),
+    mutationFn: async (rowIds: string[]) => {
+      const answers = await inRowBatches(rowIds, (batch) =>
+        apiRequest<DuplicateDatabaseRowsResponse>(`/api/documents/${documentId}/rows/duplicate`, {
+          method: 'POST',
+          body: { rowIds: batch },
+        }),
+      );
+      return { rows: answers.flatMap((answer) => answer.rows) };
+    },
+    onSettled: () => invalidateAfterRowBatch(client, documentId, true),
   });
 }
 
@@ -463,11 +564,13 @@ export function useTrashDatabaseRows(documentId: string) {
   const client = useQueryClient();
   return useMutation({
     mutationFn: (rowIds: string[]) =>
-      apiRequest<TrashDatabaseRowsResponse>(`/api/documents/${documentId}/rows/trash`, {
-        method: 'POST',
-        body: { rowIds },
-      }),
-    onSuccess: () => invalidateAfterRowBatch(client, documentId, true),
+      inRowBatches(rowIds, (batch) =>
+        apiRequest<TrashDatabaseRowsResponse>(`/api/documents/${documentId}/rows/trash`, {
+          method: 'POST',
+          body: { rowIds: batch },
+        }),
+      ),
+    onSettled: () => invalidateAfterRowBatch(client, documentId, true),
   });
 }
 

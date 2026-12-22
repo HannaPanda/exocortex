@@ -264,11 +264,18 @@ function sortKeyFor(property: DatabasePropertyRef, scope: DatabaseQueryScope): P
   return valueRef;
 }
 
+/**
+ * The rows' own order. The id decides between two rows with the same place,
+ * because the answer is cut into pages: an order that leaves a tie open could
+ * show one of the two on both pages and the other on none (issue #447).
+ */
+const ROW_ORDER = Prisma.sql`document."orderKey" ASC, document.id ASC`;
+
 export function compileSorts(
   sorts: readonly DatabaseSort[],
   scope: DatabaseQueryScope,
 ): Prisma.Sql {
-  if (sorts.length === 0) return Prisma.sql`document."orderKey" ASC`;
+  if (sorts.length === 0) return ROW_ORDER;
 
   const parts = sorts.map((sort) => {
     // The row's name has no property: it is the row document's own title
@@ -280,8 +287,8 @@ export function compileSorts(
     const direction = sort.direction === 'desc' ? Prisma.sql`DESC` : Prisma.sql`ASC`;
     return Prisma.sql`${valueRef} ${direction} NULLS LAST`;
   });
-  // Stable tiebreaker so equal sort keys keep a deterministic order.
-  parts.push(Prisma.sql`document."orderKey" ASC`);
+  // Equal sort keys keep the rows' own order.
+  parts.push(ROW_ORDER);
   return Prisma.join(parts, ', ');
 }
 

@@ -324,12 +324,15 @@ order until the drop: moving the captured grip's node would end the drag.
    `databaseViewTypeSchema` in contracts.
 2. Add a renderer in `apps/web/src/components/database/`, taking the same
    props shape the other four use (`workspaceId`, `documentId`, `view`,
-   `properties`, `readOnly`) and reading rows via `useDatabaseRows(documentId,
-{ viewId: view.id, limit: 100 })` — **100 is the API's pagination
-   ceiling** (`paginationSchema` in `packages/contracts/src/primitives.ts`);
-   requesting more throws `validation_failed`. A view that cannot be honest
-   about showing only the first hundred rows narrows the query instead and
-   follows `nextCursor`, the way `useDatabaseCalendarRows` does.
+   `properties`, `readOnly`) and reading rows via `useDatabaseRows(documentId, view.id)`. **100 rows is the
+   API's pagination ceiling** (`paginationSchema` in
+   `packages/contracts/src/primitives.ts`), so a view holds the loaded pages and
+   ends with `<MoreRows query={…}>`, which loads the next page before the reader
+   reaches the end and says so while rows are missing (issue #447). A view whose
+   shape is wrong until it is complete reads everything: a board through
+   `useAllDatabaseRows` (on its own up to 2000 rows, then by a button), a calendar
+   by narrowing the query to its window (`useDatabaseCalendarRows`). No view may
+   stop at the first hundred without a word.
 3. Wire it into `database-shell.tsx`'s per-type dispatch and into
    `view-tabs.tsx`'s `VIEW_TYPE_LABELS`/`VIEW_TYPE_ICONS`/`VIEW_TYPES` so the
    "+" menu can create one.
@@ -543,7 +546,9 @@ own, so the grid lines of #305 and the pinned cell's tint are unchanged.
 - **Three batch routes, each one request.** `PATCH /api/documents/:id/rows/values`
   (`updateMany` in `DatabaseRowsService`), `POST .../rows/trash` and
   `POST .../rows/duplicate` (`DatabaseRowActionsService`), at most
-  `DATABASE_ROW_BATCH_MAX` (100) rows. Every row is checked before any changes:
+  `DATABASE_ROW_BATCH_MAX` (100) rows; the browser sends a larger selection as
+  several requests, one after another, and "select all" means the rows loaded so
+  far, which its label says (issue #447). Every row is checked before any changes:
   that it is a live row of this database (`database_rows_not_found` names the
   ones that are not) and that the caller may edit it -- for a copy, read it and
   create in the database -- each on its own access context, because a share can

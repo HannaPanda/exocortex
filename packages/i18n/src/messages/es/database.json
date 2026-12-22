@@ -38,7 +38,13 @@
     "CALENDAR": "Calendario"
   },
   "rows": {
-    "untitled": "Sin título"
+    "untitled": "Sin título",
+    "more": "{count, plural, one {# fila cargada} other {# filas cargadas}}, hay más.",
+    "moreFailed": "{count, plural, one {# fila cargada} other {# filas cargadas}}, no se pudieron cargar las demás.",
+    "boardMore": "{count, plural, one {# tarjeta cargada} other {# tarjetas cargadas}}, hay más.",
+    "boardMoreFailed": "{count, plural, one {# tarjeta cargada} other {# tarjetas cargadas}}, no se pudieron cargar las demás.",
+    "loadMore": "Cargar más",
+    "retry": "Reintentar"
   },
   "shell": {
     "loading": "Cargando base de datos",
@@ -137,7 +143,8 @@
     "newRow": "Nueva fila",
     "emptyTitle": "Aún no hay filas",
     "emptyDescription": "Crea la primera fila para esta base de datos.",
-    "selectAll": "Seleccionar todas las filas"
+    "selectAll": "Seleccionar todas las filas",
+    "selectAllLoaded": "Seleccionar todas las filas cargadas"
   },
   "board": {
     "notGroupedTitle": "Aún sin agrupar",

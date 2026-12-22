@@ -21,8 +21,8 @@ import {
 } from '@exocortex/ui';
 
 import {
+  useAllDatabaseRows,
   useCreateDatabaseRow,
-  useDatabaseRows,
   useDuplicateDatabaseRows,
   useTrashDatabaseRows,
   useUpdateDatabaseView,
@@ -38,6 +38,7 @@ import {
   placesIn,
   slotOfCard,
 } from './board-cards';
+import { BoardMoreRows } from './more-rows';
 import { optionBadgeClass } from './property-types';
 import { useRowPeek, useRowPeekOrder } from './row-peek';
 import { useBoardMoves } from './use-board-moves';
@@ -116,7 +117,6 @@ export function BoardView({ workspaceId, documentId, view, properties, readOnly 
 }
 
 /** Stable, so the moves laid over the rows are not rebuilt while they load. */
-const NO_ROWS: DatabaseRow[] = [];
 
 function BoardColumns({
   workspaceId,
@@ -128,8 +128,8 @@ function BoardColumns({
 }: BoardViewProps & { groupProperty: DatabaseProperty }) {
   const t = useTranslations('database.board');
   const hintId = React.useId();
-  const rowsQuery = useDatabaseRows(documentId, { viewId: view.id, limit: 100 });
-  const moves = useBoardMoves(documentId, rowsQuery.data?.rows ?? NO_ROWS);
+  const rowsQuery = useAllDatabaseRows(documentId, view.id);
+  const moves = useBoardMoves(documentId, rowsQuery.rows);
   const { rows } = moves;
   const columns = React.useMemo(() => cardColumns(rows, groupProperty), [groupProperty, rows]);
   // The panel steps through the cards column by column, top to bottom, the
@@ -180,8 +180,7 @@ function BoardColumns({
   const actionsFor = useCardActions({ workspaceId, documentId });
 
   if (rowsQuery.isPending) return <LoadingState variant="skeleton" rows={4} label={t('loading')} />;
-  if (rowsQuery.isError)
-    return <ErrorState title={t('loadFailed')} onRetry={() => void rowsQuery.refetch()} />;
+  if (rowsQuery.isError) return <ErrorState title={t('loadFailed')} onRetry={rowsQuery.refetch} />;
 
   const otherProperties = properties
     .filter((property) => property.id !== groupProperty.id)
@@ -205,6 +204,7 @@ function BoardColumns({
           setSortNotice(false);
         }}
       />
+      <BoardMoreRows query={rowsQuery} />
       <div
         ref={boardRef}
         data-testid="board"

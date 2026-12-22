@@ -38,7 +38,13 @@
     "CALENDAR": "Calendar"
   },
   "rows": {
-    "untitled": "Untitled"
+    "untitled": "Untitled",
+    "more": "{count, plural, one {# row} other {# rows}} loaded, there are more.",
+    "moreFailed": "{count, plural, one {# row} other {# rows}} loaded, the others could not be loaded.",
+    "boardMore": "{count, plural, one {# card} other {# cards}} loaded, there are more.",
+    "boardMoreFailed": "{count, plural, one {# card} other {# cards}} loaded, the others could not be loaded.",
+    "loadMore": "Load more",
+    "retry": "Try again"
   },
   "shell": {
     "loading": "Loading database",
@@ -137,7 +143,8 @@
     "newRow": "New row",
     "emptyTitle": "No rows yet",
     "emptyDescription": "Create the first row for this database.",
-    "selectAll": "Select all rows"
+    "selectAll": "Select all rows",
+    "selectAllLoaded": "Select all loaded rows"
   },
   "board": {
     "notGroupedTitle": "Not grouped yet",

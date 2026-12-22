@@ -192,7 +192,7 @@ describe('compileFilterGroup with the overlaps operator', () => {
 describe('compileSorts', () => {
   it('falls back to orderKey when there are no sorts', () => {
     const sql = compileSorts([], scope);
-    expect(sql.sql).toBe('document."orderKey" ASC');
+    expect(sql.sql).toBe('document."orderKey" ASC, document.id ASC');
   });
 
   it('rejects a sort on a propertyId outside the map', () => {
@@ -232,6 +232,6 @@ describe('compileSorts', () => {
     const sorts: DatabaseSort[] = [{ propertyId: NUMBER.id, direction: 'desc' }];
     const sql = compileSorts(sorts, scope);
     expect(sql.sql).toContain('DESC NULLS LAST');
-    expect(sql.sql.trim().endsWith('document."orderKey" ASC')).toBe(true);
+    expect(sql.sql.trim().endsWith('document."orderKey" ASC, document.id ASC')).toBe(true);
   });
 });

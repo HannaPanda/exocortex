@@ -38,7 +38,13 @@
     "CALENDAR": "Calendário"
   },
   "rows": {
-    "untitled": "Sem título"
+    "untitled": "Sem título",
+    "more": "{count, plural, one {# linha carregada} other {# linhas carregadas}}, há mais.",
+    "moreFailed": "{count, plural, one {# linha carregada} other {# linhas carregadas}}, não foi possível carregar as demais.",
+    "boardMore": "{count, plural, one {# cartão carregado} other {# cartões carregados}}, há mais.",
+    "boardMoreFailed": "{count, plural, one {# cartão carregado} other {# cartões carregados}}, não foi possível carregar os demais.",
+    "loadMore": "Carregar mais",
+    "retry": "Tentar novamente"
   },
   "shell": {
     "loading": "Carregando banco de dados",
@@ -137,7 +143,8 @@
     "newRow": "Nova linha",
     "emptyTitle": "Nenhuma linha ainda",
     "emptyDescription": "Crie a primeira linha para este banco de dados.",
-    "selectAll": "Selecionar todas as linhas"
+    "selectAll": "Selecionar todas as linhas",
+    "selectAllLoaded": "Selecionar todas as linhas carregadas"
   },
   "board": {
     "notGroupedTitle": "Ainda não agrupado",

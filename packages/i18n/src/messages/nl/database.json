@@ -38,7 +38,13 @@
     "CALENDAR": "Kalender"
   },
   "rows": {
-    "untitled": "Naamloos"
+    "untitled": "Naamloos",
+    "more": "{count, plural, one {# rij} other {# rijen}} geladen, er zijn er meer.",
+    "moreFailed": "{count, plural, one {# rij} other {# rijen}} geladen, de andere konden niet worden geladen.",
+    "boardMore": "{count, plural, one {# kaart} other {# kaarten}} geladen, er zijn er meer.",
+    "boardMoreFailed": "{count, plural, one {# kaart} other {# kaarten}} geladen, de andere konden niet worden geladen.",
+    "loadMore": "Meer laden",
+    "retry": "Opnieuw proberen"
   },
   "shell": {
     "loading": "Database wordt geladen",
@@ -137,7 +143,8 @@
     "newRow": "Nieuwe rij",
     "emptyTitle": "Nog geen rijen",
     "emptyDescription": "Maak de eerste rij voor deze database aan.",
-    "selectAll": "Alle rijen selecteren"
+    "selectAll": "Alle rijen selecteren",
+    "selectAllLoaded": "Alle geladen rijen selecteren"
   },
   "board": {
     "notGroupedTitle": "Nog niet gegroepeerd",

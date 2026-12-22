@@ -38,7 +38,13 @@
     "CALENDAR": "Kalendarz"
   },
   "rows": {
-    "untitled": "Bez tytułu"
+    "untitled": "Bez tytułu",
+    "more": "Wczytano {count, plural, one {# wiersz} few {# wiersze} many {# wierszy} other {# wiersza}}, jest ich więcej.",
+    "moreFailed": "Wczytano {count, plural, one {# wiersz} few {# wiersze} many {# wierszy} other {# wiersza}}, pozostałych nie udało się wczytać.",
+    "boardMore": "Wczytano {count, plural, one {# kartę} few {# karty} many {# kart} other {# karty}}, jest ich więcej.",
+    "boardMoreFailed": "Wczytano {count, plural, one {# kartę} few {# karty} many {# kart} other {# karty}}, pozostałych nie udało się wczytać.",
+    "loadMore": "Wczytaj więcej",
+    "retry": "Spróbuj ponownie"
   },
   "shell": {
     "loading": "Ładowanie bazy danych",
@@ -137,7 +143,8 @@
     "newRow": "Nowy wiersz",
     "emptyTitle": "Nie ma jeszcze wierszy",
     "emptyDescription": "Dodaj pierwszy wiersz do tej bazy danych.",
-    "selectAll": "Zaznacz wszystkie wiersze"
+    "selectAll": "Zaznacz wszystkie wiersze",
+    "selectAllLoaded": "Zaznacz wszystkie wczytane wiersze"
   },
   "board": {
     "notGroupedTitle": "Jeszcze niepogrupowane",

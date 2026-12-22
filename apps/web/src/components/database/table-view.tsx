@@ -52,6 +52,7 @@ import {
   TABLE_VIEW_ATTRIBUTE,
 } from './column-fit';
 import { type ColumnSortControls, TitleColumnHeader } from './column-sort';
+import { MoreRows } from './more-rows';
 import { PropertyMenu } from './property-menu';
 import { RowHandle, type RowHandleActions } from './row-handle';
 import { PEEK_TRIGGER_ATTRIBUTE, useRowPeek, useRowPeekOrder } from './row-peek';
@@ -77,8 +78,6 @@ interface TableViewProps {
    */
   paletteEnabled?: boolean;
 }
-
-const NO_ROWS: readonly DatabaseRow[] = [];
 
 /**
  * Minimum width of the trailing column. It carries "+ Eigenschaft" and, being
@@ -131,7 +130,7 @@ export function TableView({
 }: TableViewProps) {
   const t = useTranslations('database.table');
   const tRows = useTranslations('database.rows');
-  const rowsQuery = useDatabaseRows(documentId, { viewId: view.id, limit: 100 });
+  const rowsQuery = useDatabaseRows(documentId, view.id);
   const createRow = useCreateDatabaseRow(documentId);
   const updateValues = useUpdateDatabaseRowValues(documentId);
 
@@ -142,8 +141,8 @@ export function TableView({
   const peek = useRowPeek();
   // The panel steps through the rows as this table lists them (issue #332).
   const rowOrder = React.useMemo(
-    () => (rowsQuery.data?.rows ?? NO_ROWS).map((row) => row.document.id),
-    [rowsQuery.data],
+    () => rowsQuery.rows.map((row) => row.document.id),
+    [rowsQuery.rows],
   );
   useRowPeekOrder(rowOrder);
   const openRow = React.useCallback(
@@ -160,7 +159,7 @@ export function TableView({
     workspaceId,
     documentId,
     viewId: view.id,
-    rows: rowsQuery.data?.rows ?? NO_ROWS,
+    rows: rowsQuery.rows,
     properties,
     readOnly,
     paletteEnabled,
@@ -194,10 +193,10 @@ export function TableView({
 
   if (rowsQuery.isPending) return <LoadingState variant="skeleton" rows={4} label={t('loading')} />;
   if (rowsQuery.isError) {
-    return <ErrorState title={t('loadFailed')} onRetry={() => void rowsQuery.refetch()} />;
+    return <ErrorState title={t('loadFailed')} onRetry={rowsQuery.refetch} />;
   }
 
-  const rows = rowsQuery.data.rows;
+  const { rows } = rowsQuery;
   const totalWidth =
     widthOf(DATABASE_TITLE_COLUMN_KEY) +
     columns.reduce((sum, property) => sum + widthOf(property.id), 0) +
@@ -250,7 +249,7 @@ export function TableView({
                   {readOnly ? null : (
                     <Checkbox
                       checked={rowActions.allSelected}
-                      aria-label={t('selectAll')}
+                      aria-label={t(rowsQuery.hasMore ? 'selectAllLoaded' : 'selectAll')}
                       data-testid="select-all-rows"
                       className={cn(
                         'shrink-0',
@@ -419,6 +418,7 @@ export function TableView({
             ))}
           </TableBody>
         </Table>
+        <MoreRows query={rowsQuery} />
 
         {readOnly ? null : (
           <Button

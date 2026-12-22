@@ -38,7 +38,13 @@
     "CALENDAR": "Calendario"
   },
   "rows": {
-    "untitled": "Senza titolo"
+    "untitled": "Senza titolo",
+    "more": "{count, plural, one {# riga caricata} other {# righe caricate}}, ce ne sono altre.",
+    "moreFailed": "{count, plural, one {# riga caricata} other {# righe caricate}}, non è stato possibile caricare le altre.",
+    "boardMore": "{count, plural, one {# scheda caricata} other {# schede caricate}}, ce ne sono altre.",
+    "boardMoreFailed": "{count, plural, one {# scheda caricata} other {# schede caricate}}, non è stato possibile caricare le altre.",
+    "loadMore": "Carica altre",
+    "retry": "Riprova"
   },
   "shell": {
     "loading": "Caricamento del database",
@@ -137,7 +143,8 @@
     "newRow": "Nuova riga",
     "emptyTitle": "Ancora nessuna riga",
     "emptyDescription": "Crea la prima riga per questo database.",
-    "selectAll": "Seleziona tutte le righe"
+    "selectAll": "Seleziona tutte le righe",
+    "selectAllLoaded": "Seleziona tutte le righe caricate"
   },
   "board": {
     "notGroupedTitle": "Non ancora raggruppato",

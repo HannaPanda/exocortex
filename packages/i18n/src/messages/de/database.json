@@ -38,7 +38,13 @@
     "CALENDAR": "Kalender"
   },
   "rows": {
-    "untitled": "Unbenannt"
+    "untitled": "Unbenannt",
+    "more": "{count, plural, one {# Zeile} other {# Zeilen}} geladen, es gibt weitere.",
+    "moreFailed": "{count, plural, one {# Zeile} other {# Zeilen}} geladen, die weiteren konnten nicht geladen werden.",
+    "boardMore": "{count, plural, one {# Karte} other {# Karten}} geladen, es gibt weitere.",
+    "boardMoreFailed": "{count, plural, one {# Karte} other {# Karten}} geladen, die weiteren konnten nicht geladen werden.",
+    "loadMore": "Weitere laden",
+    "retry": "Erneut versuchen"
   },
   "shell": {
     "loading": "Datenbank wird geladen",
@@ -137,7 +143,8 @@
     "newRow": "Neue Zeile",
     "emptyTitle": "Noch keine Zeilen",
     "emptyDescription": "Lege die erste Zeile für diese Datenbank an.",
-    "selectAll": "Alle Zeilen auswählen"
+    "selectAll": "Alle Zeilen auswählen",
+    "selectAllLoaded": "Alle geladenen Zeilen auswählen"
   },
   "board": {
     "notGroupedTitle": "Noch nicht gruppiert",
