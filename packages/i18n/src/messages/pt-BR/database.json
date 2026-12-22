@@ -39,10 +39,10 @@
   },
   "rows": {
     "untitled": "Sem título",
-    "more": "{count, plural, one {# linha carregada} other {# linhas carregadas}}, há mais.",
-    "moreFailed": "{count, plural, one {# linha carregada} other {# linhas carregadas}}, não foi possível carregar as demais.",
-    "boardMore": "{count, plural, one {# cartão carregado} other {# cartões carregados}}, há mais.",
-    "boardMoreFailed": "{count, plural, one {# cartão carregado} other {# cartões carregados}}, não foi possível carregar os demais.",
+    "more": "{count, plural, one {# linha carregada} many {# linhas carregadas} other {# linhas carregadas}}, há mais.",
+    "moreFailed": "{count, plural, one {# linha carregada} many {# linhas carregadas} other {# linhas carregadas}}, não foi possível carregar as demais.",
+    "boardMore": "{count, plural, one {# cartão carregado} many {# cartões carregados} other {# cartões carregados}}, há mais.",
+    "boardMoreFailed": "{count, plural, one {# cartão carregado} many {# cartões carregados} other {# cartões carregados}}, não foi possível carregar os demais.",
     "loadMore": "Carregar mais",
     "retry": "Tentar novamente"
   },

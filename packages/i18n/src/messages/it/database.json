@@ -39,10 +39,10 @@
   },
   "rows": {
     "untitled": "Senza titolo",
-    "more": "{count, plural, one {# riga caricata} other {# righe caricate}}, ce ne sono altre.",
-    "moreFailed": "{count, plural, one {# riga caricata} other {# righe caricate}}, non è stato possibile caricare le altre.",
-    "boardMore": "{count, plural, one {# scheda caricata} other {# schede caricate}}, ce ne sono altre.",
-    "boardMoreFailed": "{count, plural, one {# scheda caricata} other {# schede caricate}}, non è stato possibile caricare le altre.",
+    "more": "{count, plural, one {# riga caricata} many {# righe caricate} other {# righe caricate}}, ce ne sono altre.",
+    "moreFailed": "{count, plural, one {# riga caricata} many {# righe caricate} other {# righe caricate}}, non è stato possibile caricare le altre.",
+    "boardMore": "{count, plural, one {# scheda caricata} many {# schede caricate} other {# schede caricate}}, ce ne sono altre.",
+    "boardMoreFailed": "{count, plural, one {# scheda caricata} many {# schede caricate} other {# schede caricate}}, non è stato possibile caricare le altre.",
     "loadMore": "Carica altre",
     "retry": "Riprova"
   },
