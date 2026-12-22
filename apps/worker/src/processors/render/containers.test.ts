@@ -58,6 +58,26 @@ describe('flattenContainers', () => {
     expect(flattenContainers('> :::page Ziel\n> :::')).toBe('>\n> *Seite:* Ziel\n>\n>');
   });
 
+  it.each([
+    ['> [!info] ℹ️ Wichtig ^abcdefghijkl\n> Text', '> **Wichtig**\n>\n> Text'],
+    ['> [!note] 💡\n> Text', '>\n>\n> Text'],
+    ['> [!note] A *b* $c$\n> Text', '> **A \\*b\\* \\$c\\$**\n>\n> Text'],
+    ['> [!a] 💡 A\n> > [!b] 🚨 B\n> > Text', '> **A**\n>\n> > **B**\n> >\n> > Text'],
+    ['- Eins\n\n  > [!pink] 🌸 T\n  > Text', '- Eins\n\n  > **T**\n  >\n  > Text'],
+    ['- > [!pink] 🌸 T\n  > Text', '- > **T**\n  >\n  > Text'],
+    ['| > [!info] Titel > Text | B |', '| Titel > Text | B |'],
+    ['```\n> [!info] Code\n```', '```\n> [!info] Code\n```'],
+    ['> Zitat [!info] mittendrin', '> Zitat [!info] mittendrin'],
+  ])('prints the heading of a callout, not its mark: %j', (markdown, expected) => {
+    expect(flattenContainers(markdown)).toBe(expected);
+  });
+
+  it('stays fast on a line somebody filled with quote marks', () => {
+    const started = Date.now();
+    flattenContainers(`${'> '.repeat(50_000)}x [!info] A`);
+    expect(Date.now() - started).toBeLessThan(500);
+  });
+
   it('replaces a block inside a table cell', () => {
     expect(flattenContainers('| A | :::page Mein Ziel ::: | :::toggle Titel Text ::: |')).toBe(
       '| A | *Seite:* Mein Ziel | **Titel Text** |',

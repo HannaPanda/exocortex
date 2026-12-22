@@ -1,6 +1,6 @@
 /**
  * The blocks Markdown has no notation for, turned into something a PDF can
- * show (issue #416).
+ * show (issue #416): the `:::` containers, and the heading line of a callout.
  *
  * The serializer writes them as containers (`:::toggle Titel` … `:::`), which
  * Pandoc's GFM reader prints as lines of colons. Here each becomes ordinary
@@ -9,6 +9,8 @@
  * page has no use for is left out. Text from the page stays text; nothing here
  * writes LaTeX (ADR-026).
  */
+
+import { calloutAttributesFromHeader } from '@exocortex/editor';
 
 /** Characters Pandoc's Markdown would read as syntax. */
 const MARKDOWN_SYNTAX = /[\\`*_{}[\]<>#|~^$!]/g;
@@ -97,9 +99,37 @@ function open(name: string, params: string): string | null {
   return container(text);
 }
 
+/** The mark of `> [!info] ℹ️ Titel`, and what may stand before it: quotes and list marks. */
+const CALLOUT_MARK = /^\[!([A-Za-z]+)\](.*)$/;
+const QUOTES_AND_LIST_MARKS = /^[\s>*+\-\d.)]*$/;
+
+function readCallout(line: string): { prefix: string; keyword: string; text: string } | null {
+  const start = line.indexOf('[!');
+  if (start === -1) return null;
+  const prefix = line.slice(0, start);
+  const mark = CALLOUT_MARK.exec(line.slice(start));
+  if (mark === null || !prefix.trimEnd().endsWith('>') || !QUOTES_AND_LIST_MARKS.test(prefix)) {
+    return null;
+  }
+  return { prefix, keyword: mark[1] ?? '', text: mark[2] ?? '' };
+}
+
+/**
+ * A callout prints as the quote it is written as, with its heading in bold.
+ * The symbol is left out: the fonts of a PDF hold few of them.
+ */
+function calloutHeading(keyword: string, text: string): string {
+  const { title } = calloutAttributesFromHeader(keyword, text.trim().replace(BLOCK_ID, ''));
+  return title === null ? '' : `**${escapeMarkdown(title)}**`;
+}
+
+/** In a table cell only the mark goes: where its heading ends is not written there. */
+const CALLOUT_IN_ROW = /(?<=\| )> \[![A-Za-z]+\] /g;
+
 function flattenRow(row: string): string {
-  if (!row.includes(':::')) return row;
-  return row
+  const plain = row.replace(CALLOUT_IN_ROW, '');
+  if (!plain.includes(':::')) return plain;
+  return plain
     .replace(/[ \t]{2,}/g, ' ')
     .replace(CONTAINER_IN_ROW, (_match, name: string, params: string | undefined) =>
       (open(name, params ?? '') ?? '').replaceAll('\\\\|', '\\|'),
@@ -120,6 +150,14 @@ export function flattenContainers(markdown: string): string {
     }
     if (fence !== null || fenceMatch !== null) {
       lines.push(line);
+      continue;
+    }
+    const callout = readCallout(line);
+    if (callout !== null) {
+      const { prefix, keyword, text } = callout;
+      // Its own paragraph: the text below starts on the next line.
+      lines.push(`${prefix}${calloutHeading(keyword, text)}`.trimEnd());
+      lines.push(prefix.replace(/[^\s>]/g, ' ').trimEnd());
       continue;
     }
     const opened = CONTAINER_OPEN.exec(line);

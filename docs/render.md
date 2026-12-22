@@ -96,13 +96,14 @@ Pandoc's default), not where the block stood, because placing it exactly would
 take raw LaTeX from the page; a template without `$toc$` prints none.
 
 **Blocks Markdown has no notation for.** `flattenContainers`
-(`containers.ts`, issue #416) turns every `:::` block into ordinary Markdown
-before Pandoc sees it:
+(`containers.ts`, issue #416) turns every `:::` block, and the heading line of a
+callout, into ordinary Markdown before Pandoc sees it:
 
 | Block                         | In the PDF                                                    |
 | ----------------------------- | ------------------------------------------------------------- |
 | toggle                        | opened: the title in bold, the content below                  |
 | columns                       | the columns one below the other, in their order               |
+| callout                       | a quote, its heading in bold, without symbol and colour       |
 | page, transclusion            | one line naming the page (the embedded text is not fetched)   |
 | database, saved search        | one line naming it; a table that changes daily is not printed |
 | file, PDF, video, audio       | one line with the file name                                   |
