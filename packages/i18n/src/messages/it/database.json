@@ -157,10 +157,25 @@
     "grabbed": "«{title}» afferrata. {place}.",
     "cancelled": "Spostamento annullato. «{title}» rimane dove si trovava.",
     "dropped": "«{title}» rilasciata. {place}.",
-    "sortedHint": "Questa vista è ordinata, quindi l’ordinamento determina la posizione nella colonna. Rimuovi l’ordinamento per ordinare le schede manualmente.",
+    "sortedHint": "Qui un ordinamento decide il posto nella colonna. Rimuovilo per ordinare le schede a mano.",
     "moveFailed": "Impossibile spostare «{title}»: {reason}",
     "placeFailed": "«{title}» si trova nella nuova colonna, ma non nella posizione scelta: {reason}",
-    "dismiss": "Chiudi avviso"
+    "dismiss": "Chiudi avviso",
+    "columnMenu": "Imposta la colonna “{column}”",
+    "columnSort": "Ordina per",
+    "columnSortNone": "Come la vista",
+    "columnSorted": "Ordinamento proprio",
+    "columnLimit": "Mostra al massimo",
+    "columnLimitNone": "Tutte le schede",
+    "columnLimitCount": "{count, plural, one {# scheda} many {# di schede} other {# schede}}",
+    "columnLeft": "Sposta a sinistra",
+    "columnRight": "Sposta a destra",
+    "columnHide": "Nascondi colonna",
+    "columnShow": "Mostra la colonna “{column}”",
+    "hiddenColumns": "Nascoste",
+    "shownOf": "{shown} di {total}",
+    "showAll": "Mostra tutte ({total})",
+    "showFewer": "Mostra meno"
   },
   "gallery": {
     "loading": "Caricamento schede",
@@ -279,7 +294,9 @@
     "aiMarker": "Colonna con istruzione IA",
     "aiSetUp": "Imposta istruzione IA",
     "aiEdit": "Modifica istruzione IA",
-    "aiFill": "Compila colonna con l’IA"
+    "aiFill": "Compila colonna con l’IA",
+    "optionUp": "Sposta “{option}” in su",
+    "optionDown": "Sposta “{option}” in giù"
   },
   "config": {
     "relation": {

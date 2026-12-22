@@ -759,6 +759,15 @@
     },
     "where": "The tab bar above a database."
   },
+  "board-spalten": {
+    "title": "Set up board columns",
+    "summary": "Every column of a board can be hidden, sorted on its own, limited to a number of cards and moved to another place.",
+    "details": {
+      "p1": "Click the three dots at the top of a board column. “Open” can be sorted by due date, earliest first, while “Done” shows only the last 5 cards. Below a limited column, “Show all” brings up the rest until you leave the view. Hidden columns are listed at the end of the board and come back with one click.",
+      "p2": "“Move left” and “Move right” change the order of the options, so it also applies in selection lists and other boards. In a table you arrange the same options in the column menu, where you manage options."
+    },
+    "where": "The three dots at the top of a board column."
+  },
   "datenbank-eigenschaften": {
     "title": "Columns: text, number, select, date, person, files",
     "summary": "A database can have columns of type text, number, select, multi-select, date, checkbox, address, email, phone, person, and files. In addition, there are four self-filling columns: created at, updated at, created by, updated by. A date can be a date range. Relation, Rollup, and formula are listed alongside as separate entries.",

@@ -8,7 +8,10 @@ import {
   WorkspaceAccessService,
 } from '@exocortex/auth';
 import {
+  BOARD_SORTABLE_PROPERTY_TYPES,
   type CreateDatabaseViewRequest,
+  DATABASE_NO_VALUE_COLUMN_KEY,
+  type DatabaseBoardColumns,
   databaseFilterGroupSchema,
   databaseSortSchema,
   type DatabaseView,
@@ -133,6 +136,10 @@ export class DatabaseViewsService {
       await this.assertColorProperty(view.documentId, colorPropertyId);
     }
 
+    if (input.request.config?.boardColumns !== undefined) {
+      await this.assertBoardColumns(view.documentId, input.request.config.boardColumns);
+    }
+
     const existingConfig = databaseViewConfigSchema.parse(view.config);
     const nextConfig =
       input.request.config === undefined
@@ -233,6 +240,50 @@ export class DatabaseViewsService {
       'colorPropertyId must name a SELECT or MULTI_SELECT column of this database',
       { candidates: properties },
     );
+  }
+
+  /**
+   * A board's column settings (issue #453) name options of this database's
+   * choice columns, and an order a column that can be ordered by. A label
+   * instead of an id would be stored and do nothing, so it is refused with
+   * the options that exist.
+   */
+  private async assertBoardColumns(
+    collectionDocumentId: string,
+    columns: DatabaseBoardColumns,
+  ): Promise<void> {
+    const properties = await this.prisma.databaseProperty.findMany({
+      where: { documentId: collectionDocumentId },
+      select: {
+        id: true,
+        name: true,
+        type: true,
+        options: { select: { id: true, label: true }, orderBy: { orderKey: 'asc' } },
+      },
+      orderBy: [{ orderKey: 'asc' }, { id: 'asc' }],
+    });
+    const options = properties
+      .filter((property) => property.type === 'SELECT')
+      .flatMap((property) => property.options);
+    const known = new Set([DATABASE_NO_VALUE_COLUMN_KEY, ...options.map((option) => option.id)]);
+    if (Object.keys(columns).some((key) => !known.has(key))) {
+      throw AppError.validation(
+        `boardColumns is keyed by the option id of a SELECT column, or "${DATABASE_NO_VALUE_COLUMN_KEY}"`,
+        { candidates: options },
+      );
+    }
+    const sortable = properties
+      .filter((property) =>
+        (BOARD_SORTABLE_PROPERTY_TYPES as readonly string[]).includes(property.type),
+      )
+      .map(({ id, name }) => ({ id, name }));
+    const sortKeys = new Set(['title', ...sortable.map((property) => property.id)]);
+    if (Object.values(columns).some(({ sort }) => sort && !sortKeys.has(sort.propertyId))) {
+      throw AppError.validation(
+        'A board column is sorted by "title" or by a column whose values have an order',
+        { candidates: sortable },
+      );
+    }
   }
 
   private async loadViewOrThrow(viewId: string): Promise<ViewRow> {

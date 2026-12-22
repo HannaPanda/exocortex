@@ -1,8 +1,10 @@
 'use client';
 
 import {
+  ArrowDownIcon,
   ArrowLeftIcon,
   ArrowRightIcon,
+  ArrowUpIcon,
   BellIcon,
   InfoIcon,
   MoreVerticalIcon,
@@ -481,12 +483,14 @@ function OptionsManager({
   const createOption = useCreateDatabasePropertyOption(documentId);
   const updateOption = useUpdateDatabasePropertyOption(documentId);
   const deleteOption = useDeleteDatabasePropertyOption(documentId);
+  const place = (optionId: string, afterOptionId: string | null): void =>
+    updateOption.mutate({ propertyId: property.id, optionId, request: { afterOptionId } });
 
   return (
     <div className="flex flex-col gap-2">
       <p className="text-xs font-medium text-muted-foreground">{t('options')}</p>
       <ul className="flex flex-col gap-1">
-        {property.options.map((option) => (
+        {property.options.map((option, index) => (
           <li key={option.id} className="flex items-center gap-1">
             <Badge
               variant="outline"
@@ -494,6 +498,24 @@ function OptionsManager({
             >
               {option.label}
             </Badge>
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              aria-label={t('optionUp', { option: option.label })}
+              disabled={index === 0 || updateOption.isPending}
+              onClick={() => place(option.id, property.options[index - 2]?.id ?? null)}
+            >
+              <ArrowUpIcon className="size-3.5" />
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              aria-label={t('optionDown', { option: option.label })}
+              disabled={index === property.options.length - 1 || updateOption.isPending}
+              onClick={() => place(option.id, property.options[index + 1]?.id ?? null)}
+            >
+              <ArrowDownIcon className="size-3.5" />
+            </Button>
             <DropdownMenu>
               <DropdownMenuTrigger
                 render={

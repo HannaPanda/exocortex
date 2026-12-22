@@ -157,10 +157,25 @@
     "grabbed": "«{title}» seleccionada. {place}.",
     "cancelled": "Movimiento cancelado. «{title}» permanece donde estaba.",
     "dropped": "«{title}» soltada. {place}.",
-    "sortedHint": "Esta vista está ordenada, por lo que la ordenación determina la posición en la columna. Quita la ordenación para organizar las tarjetas a mano.",
+    "sortedHint": "Aquí una ordenación decide el lugar en la columna. Quítala para ordenar las tarjetas a mano.",
     "moveFailed": "No se ha movido «{title}»: {reason}",
     "placeFailed": "«{title}» está en la nueva columna, pero no en la posición elegida: {reason}",
-    "dismiss": "Cerrar aviso"
+    "dismiss": "Cerrar aviso",
+    "columnMenu": "Configurar la columna «{column}»",
+    "columnSort": "Ordenar por",
+    "columnSortNone": "Como la vista",
+    "columnSorted": "Orden propio",
+    "columnLimit": "Mostrar como máximo",
+    "columnLimitNone": "Todas las tarjetas",
+    "columnLimitCount": "{count, plural, one {# tarjeta} many {# de tarjetas} other {# tarjetas}}",
+    "columnLeft": "Mover a la izquierda",
+    "columnRight": "Mover a la derecha",
+    "columnHide": "Ocultar columna",
+    "columnShow": "Mostrar la columna «{column}»",
+    "hiddenColumns": "Ocultas",
+    "shownOf": "{shown} de {total}",
+    "showAll": "Mostrar las {total}",
+    "showFewer": "Mostrar menos"
   },
   "gallery": {
     "loading": "Cargando tarjetas",
@@ -279,7 +294,9 @@
     "aiMarker": "Columna con instrucción de IA",
     "aiSetUp": "Configurar instrucción de IA",
     "aiEdit": "Editar instrucción de IA",
-    "aiFill": "Rellenar columna con IA"
+    "aiFill": "Rellenar columna con IA",
+    "optionUp": "Subir «{option}»",
+    "optionDown": "Bajar «{option}»"
   },
   "config": {
     "relation": {

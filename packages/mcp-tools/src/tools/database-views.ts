@@ -134,7 +134,9 @@ export const databaseViewUpdateTool: AnyToolDefinition = defineTool({
     'Namen, false blendet es in dieser Ansicht aus. config.colorPropertyId (Kalender) färbt ' +
     'jeden Eintrag in der Optionsfarbe einer Auswahlspalte (SELECT oder MULTI_SELECT dieser ' +
     'Datenbank, sonst Ablehnung mit den passenden Spalten); null schaltet die Farbe ab, leere ' +
-    'Zellen und mehrere Werte bleiben neutral. Was angekommen ist, ' +
+    'Zellen und mehrere Werte bleiben neutral. config.boardColumns (Board) ersetzt die ' +
+    'Einstellungen aller Board-Spalten: Schlüssel ist die Options-id, "__no_value__" für Karten ' +
+    'ohne Wert, Inhalt {hidden, limit, sort:{propertyId,direction}}, alles optional. Was angekommen ist, ' +
     'zeigt exo_database_view_get im selben Format.',
   inputSchema: databaseViewUpdateInputSchema,
   surfaces: ['mcp', 'ai'],

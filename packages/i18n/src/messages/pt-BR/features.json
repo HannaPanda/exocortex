@@ -759,6 +759,15 @@
     },
     "where": "A barra de abas acima de um banco de dados."
   },
+  "board-spalten": {
+    "title": "Configurar as colunas do quadro",
+    "summary": "Cada coluna de um quadro pode ser ocultada, ordenada à parte, limitada a um número de cartões e movida.",
+    "details": {
+      "p1": "Clique nos três pontos no topo de uma coluna. “Aberto” pode ficar em ordem crescente de prazo, enquanto “Concluído” mostra só os últimos 5 cartões. Abaixo de uma coluna limitada, “Mostrar todos” exibe o resto até você sair da visualização. As colunas ocultas ficam listadas no fim do quadro e voltam com um clique.",
+      "p2": "“Mover para a esquerda” e “Mover para a direita” mudam a ordem das opções, que por isso vale também nas listas de seleção e em outros quadros. Na tabela, você organiza as mesmas opções no menu da coluna, onde se gerenciam as opções."
+    },
+    "where": "Os três pontos no topo de uma coluna do quadro."
+  },
   "datenbank-eigenschaften": {
     "title": "Colunas: texto, número, seleção, data, pessoa, arquivos",
     "summary": "Um banco de dados recebe colunas do tipo texto, número, seleção, seleção múltipla, data, caixa de seleção, endereço, e-mail, telefone, pessoa e arquivos. Além disso, há quatro colunas que se preenchem sozinhas: criado em, modificado em, criado por, modificado por. Uma data pode ser um período. Relação, Rollup e fórmula constam como opções próprias ao lado.",

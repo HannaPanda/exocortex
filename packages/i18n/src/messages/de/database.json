@@ -157,10 +157,25 @@
     "grabbed": "„{title}“ aufgenommen. {place}.",
     "cancelled": "Verschieben abgebrochen. „{title}“ bleibt, wo die Karte war.",
     "dropped": "„{title}“ abgelegt. {place}.",
-    "sortedHint": "Diese Ansicht ist sortiert, deshalb bestimmt die Sortierung den Platz in der Spalte. Entferne die Sortierung, um Karten von Hand zu ordnen.",
+    "sortedHint": "Hier bestimmt eine Sortierung den Platz in der Spalte. Entferne die Sortierung, um Karten von Hand zu ordnen.",
     "moveFailed": "„{title}“ wurde nicht verschoben: {reason}",
     "placeFailed": "„{title}“ liegt in der neuen Spalte, aber nicht an der gewählten Stelle: {reason}",
-    "dismiss": "Meldung schließen"
+    "dismiss": "Meldung schließen",
+    "columnMenu": "Spalte „{column}“ einstellen",
+    "columnSort": "Sortieren nach",
+    "columnSortNone": "Wie die Ansicht",
+    "columnSorted": "Eigene Sortierung",
+    "columnLimit": "Höchstens anzeigen",
+    "columnLimitNone": "Alle Karten",
+    "columnLimitCount": "{count, plural, one {# Karte} other {# Karten}}",
+    "columnLeft": "Nach links",
+    "columnRight": "Nach rechts",
+    "columnHide": "Spalte ausblenden",
+    "columnShow": "Spalte „{column}“ einblenden",
+    "hiddenColumns": "Ausgeblendet",
+    "shownOf": "{shown} von {total}",
+    "showAll": "Alle {total} anzeigen",
+    "showFewer": "Weniger anzeigen"
   },
   "gallery": {
     "loading": "Karten werden geladen",
@@ -279,7 +294,9 @@
     "aiMarker": "Spalte mit KI-Anweisung",
     "aiSetUp": "KI-Anweisung einrichten",
     "aiEdit": "KI-Anweisung bearbeiten",
-    "aiFill": "Spalte mit KI ausfüllen"
+    "aiFill": "Spalte mit KI ausfüllen",
+    "optionUp": "„{option}“ nach oben",
+    "optionDown": "„{option}“ nach unten"
   },
   "config": {
     "relation": {

@@ -759,6 +759,15 @@
     },
     "where": "Die Reiterleiste über einer Datenbank."
   },
+  "board-spalten": {
+    "title": "Board-Spalten einstellen",
+    "summary": "Jede Spalte eines Boards lässt sich ausblenden, für sich sortieren, auf eine Höchstzahl von Karten begrenzen und an eine andere Stelle rücken.",
+    "details": {
+      "p1": "Klicke im Kopf einer Board-Spalte auf die drei Punkte. „Offen“ kann zum Beispiel aufsteigend nach Fälligkeit stehen, während „Fertig“ nur die letzten 5 Karten zeigt. Unter einer begrenzten Spalte zeigt „Alle anzeigen“ den Rest, bis du die Ansicht verlässt. Ausgeblendete Spalten stehen am Ende des Boards und kommen mit einem Klick zurück.",
+      "p2": "„Nach links“ und „Nach rechts“ ändern die Reihenfolge der Optionen, sie gilt deshalb auch in Auswahllisten und anderen Boards. In der Tabelle ordnest du dieselben Optionen über „Optionen verwalten“ im Spaltenmenü."
+    },
+    "where": "Die drei Punkte im Kopf einer Board-Spalte."
+  },
   "datenbank-eigenschaften": {
     "title": "Spalten: Text, Zahl, Auswahl, Datum, Person, Dateien",
     "summary": "Eine Datenbank bekommt Spalten vom Typ Text, Zahl, Auswahl, Mehrfachauswahl, Datum, Kontrollkästchen, Adresse, E-Mail, Telefon, Person und Dateien. Dazu kommen vier Spalten, die sich selbst füllen: angelegt am, geändert am, angelegt von, geändert von. Ein Datum darf ein Zeitraum sein. Verknüpfung, Rollup und Formel stehen als eigener Eintrag daneben.",

@@ -759,6 +759,15 @@
     },
     "where": "Pasek zakładek nad bazą danych."
   },
+  "board-spalten": {
+    "title": "Ustawianie kolumn tablicy",
+    "summary": "Każdą kolumnę tablicy można ukryć, osobno posortować, ograniczyć do liczby kart i przesunąć.",
+    "details": {
+      "p1": "Kliknij trzy kropki w nagłówku kolumny. „Otwarte” może być posortowane rosnąco według terminu, a „Gotowe” pokazywać tylko 5 ostatnich kart. Pod ograniczoną kolumną „Pokaż wszystkie” odsłania resztę, dopóki nie opuścisz widoku. Ukryte kolumny są wymienione na końcu tablicy i wracają jednym kliknięciem.",
+      "p2": "„W lewo” i „W prawo” zmieniają kolejność opcji, więc obowiązuje ona także na listach wyboru i na innych tablicach. W tabeli te same opcje porządkujesz w menu kolumny, tam gdzie zarządza się opcjami."
+    },
+    "where": "Trzy kropki w nagłówku kolumny tablicy."
+  },
   "datenbank-eigenschaften": {
     "title": "Kolumny: tekst, liczba, wybór, data, osoba, pliki",
     "summary": "Baza danych może mieć kolumny typu tekst, liczba, wybór, wybór wielokrotny, data, pole wyboru, adres, e-mail, telefon, osoba i pliki. Do tego dochodzą cztery kolumny wypełniające się automatycznie: utworzono, zmodyfikowano, utworzone przez, zmodyfikowane przez. Data może być przedziałem czasu. Powiązanie, Rollup i formuła występują obok jako osobne pozycje.",

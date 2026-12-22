@@ -759,6 +759,15 @@
     },
     "where": "La barra delle schede sopra un database."
   },
+  "board-spalten": {
+    "title": "Impostare le colonne della bacheca",
+    "summary": "Ogni colonna di una bacheca si può nascondere, ordinare a parte, limitare a un numero di schede e spostare.",
+    "details": {
+      "p1": "Fai clic sui tre puntini in testa a una colonna. “Aperto” può essere ordinato per scadenza crescente, mentre “Fatto” mostra solo le ultime 5 schede. Sotto una colonna limitata, “Mostra tutte” fa vedere il resto finché non lasci la vista. Le colonne nascoste sono elencate alla fine della bacheca e tornano con un clic.",
+      "p2": "“Sposta a sinistra” e “Sposta a destra” cambiano l’ordine delle opzioni, che quindi vale anche negli elenchi di scelta e nelle altre bacheche. Nella tabella ordini le stesse opzioni nel menu della colonna, dove si gestiscono le opzioni."
+    },
+    "where": "I tre puntini in testa a una colonna della bacheca."
+  },
   "datenbank-eigenschaften": {
     "title": "Colonne: testo, numero, selezione, data, persona, file",
     "summary": "Un database riceve colonne di tipo testo, numero, selezione, selezione multipla, data, casella di controllo, indirizzo, e-mail, telefono, persona e file. A queste si aggiungono quattro colonne che si compilano da sole: data di creazione, data di modifica, creato da, modificato da. Una data può essere un intervallo. Relazione, Rollup e Formula figurano come voci separate a parte.",

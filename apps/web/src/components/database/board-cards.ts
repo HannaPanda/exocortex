@@ -1,4 +1,8 @@
-import { type DatabaseProperty, type DatabaseRow } from '@exocortex/contracts';
+import {
+  DATABASE_NO_VALUE_COLUMN_KEY,
+  type DatabaseProperty,
+  type DatabaseRow,
+} from '@exocortex/contracts';
 
 /**
  * Where the cards of a board are and where one of them may go (issue #433).
@@ -6,7 +10,7 @@ import { type DatabaseProperty, type DatabaseRow } from '@exocortex/contracts';
  */
 
 /** The column of the cards without a value. No option id looks like this. */
-export const NO_VALUE_COLUMN = '__no_value__';
+export const NO_VALUE_COLUMN = DATABASE_NO_VALUE_COLUMN_KEY;
 
 export interface CardColumn {
   /** The option's id, or `NO_VALUE_COLUMN`. */

@@ -157,10 +157,25 @@
     "grabbed": "“{title}” pego. {place}.",
     "cancelled": "Movimentação cancelada. “{title}” permanece onde estava.",
     "dropped": "“{title}” solto. {place}.",
-    "sortedHint": "Esta visualização está ordenada, portanto a ordenação determina a posição na coluna. Remova a ordenação para organizar os cartões manualmente.",
+    "sortedHint": "Aqui uma ordenação decide o lugar na coluna. Remova-a para organizar os cartões à mão.",
     "moveFailed": "“{title}” não foi movido: {reason}",
     "placeFailed": "“{title}” está na nova coluna, mas não na posição selecionada: {reason}",
-    "dismiss": "Fechar mensagem"
+    "dismiss": "Fechar mensagem",
+    "columnMenu": "Configurar a coluna “{column}”",
+    "columnSort": "Ordenar por",
+    "columnSortNone": "Como na visualização",
+    "columnSorted": "Ordenação própria",
+    "columnLimit": "Mostrar no máximo",
+    "columnLimitNone": "Todos os cartões",
+    "columnLimitCount": "{count, plural, one {# cartão} many {# de cartões} other {# cartões}}",
+    "columnLeft": "Mover para a esquerda",
+    "columnRight": "Mover para a direita",
+    "columnHide": "Ocultar coluna",
+    "columnShow": "Mostrar a coluna “{column}”",
+    "hiddenColumns": "Ocultas",
+    "shownOf": "{shown} de {total}",
+    "showAll": "Mostrar todos ({total})",
+    "showFewer": "Mostrar menos"
   },
   "gallery": {
     "loading": "Carregando cartões",
@@ -279,7 +294,9 @@
     "aiMarker": "Coluna com instrução de IA",
     "aiSetUp": "Configurar instrução de IA",
     "aiEdit": "Editar instrução de IA",
-    "aiFill": "Preencher coluna com IA"
+    "aiFill": "Preencher coluna com IA",
+    "optionUp": "Mover “{option}” para cima",
+    "optionDown": "Mover “{option}” para baixo"
   },
   "config": {
     "relation": {

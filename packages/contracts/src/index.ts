@@ -36,6 +36,7 @@ export * from './comments';
 export * from './container-image';
 export * from './context';
 export * from './database-ai-fill';
+export * from './database-board';
 export * from './database-formula';
 export * from './database-relations';
 export * from './database-reminders';

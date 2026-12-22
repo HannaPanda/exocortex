@@ -8968,6 +8968,39 @@
       "source": "cb4be4eae1f558c5",
       "output": "b8c95ff4612679c1"
     },
+    "database.board.columnHide": {
+      "source": "5b2492af94ef2c1b"
+    },
+    "database.board.columnLeft": {
+      "source": "fb428940e9aa5441"
+    },
+    "database.board.columnLimit": {
+      "source": "95a64e4817140066"
+    },
+    "database.board.columnLimitCount": {
+      "source": "be4392d16cd4d9ad"
+    },
+    "database.board.columnLimitNone": {
+      "source": "96848597b76240c5"
+    },
+    "database.board.columnMenu": {
+      "source": "565ee04d8d290487"
+    },
+    "database.board.columnRight": {
+      "source": "a27cdfd043939fcc"
+    },
+    "database.board.columnShow": {
+      "source": "8a4072f5ab8c0abe"
+    },
+    "database.board.columnSort": {
+      "source": "188ca34adc8e4a15"
+    },
+    "database.board.columnSortNone": {
+      "source": "3f86e3edb03c8351"
+    },
+    "database.board.columnSorted": {
+      "source": "87e0b08c767b7039"
+    },
     "database.board.dismiss": {
       "source": "91b884fe922674f8",
       "output": "e8722f00fcd535bc"
@@ -8987,6 +9020,9 @@
     "database.board.gripHint": {
       "source": "ad195436fc866760",
       "output": "5d967aafcb3c6440"
+    },
+    "database.board.hiddenColumns": {
+      "source": "51101450d9a438ad"
     },
     "database.board.loadFailed": {
       "source": "5122e8d57601e05d",
@@ -9044,9 +9080,17 @@
       "source": "aea8a669dce5060b",
       "output": "8aec86eaa7d9781c"
     },
+    "database.board.showAll": {
+      "source": "58379565f9cceb1e"
+    },
+    "database.board.showFewer": {
+      "source": "2f11e0e6d3c3c536"
+    },
+    "database.board.shownOf": {
+      "source": "eb9ba0e06ae86d8c"
+    },
     "database.board.sortedHint": {
-      "source": "891e50562b8327af",
-      "output": "99b4fb6d8eeaf7d6"
+      "source": "4f4a4372bb9a88d8"
     },
     "database.cells.checkbox": {
       "source": "d8624ded712e9b2e",
@@ -9943,6 +9987,12 @@
     "database.propertyMenu.newOption": {
       "source": "faa63f7d62bd364c",
       "output": "2ef459c3d0a3dbcb"
+    },
+    "database.propertyMenu.optionDown": {
+      "source": "7c1b2c4130ac22ea"
+    },
+    "database.propertyMenu.optionUp": {
+      "source": "0afb474e98c2c017"
     },
     "database.propertyMenu.options": {
       "source": "f1daae3521fedae5",
@@ -18909,6 +18959,21 @@
     "features.bloecke.where": {
       "source": "711ef1b97501061e",
       "output": "533c4c907d9f5015"
+    },
+    "features.board-spalten.details.p1": {
+      "source": "8df46ea490987dac"
+    },
+    "features.board-spalten.details.p2": {
+      "source": "15be20063db72c26"
+    },
+    "features.board-spalten.summary": {
+      "source": "20d3f8c4915624f6"
+    },
+    "features.board-spalten.title": {
+      "source": "4debc9db15604fee"
+    },
+    "features.board-spalten.where": {
+      "source": "2c3ae764052af51b"
     },
     "features.chat-am-antwortanfang.details.p1": {
       "source": "b5eb1d6cd66127c5",
@@ -45635,6 +45700,39 @@
       "source": "cb4be4eae1f558c5",
       "output": "8d2e9c5fe3d8fdcb"
     },
+    "database.board.columnHide": {
+      "source": "5b2492af94ef2c1b"
+    },
+    "database.board.columnLeft": {
+      "source": "fb428940e9aa5441"
+    },
+    "database.board.columnLimit": {
+      "source": "95a64e4817140066"
+    },
+    "database.board.columnLimitCount": {
+      "source": "be4392d16cd4d9ad"
+    },
+    "database.board.columnLimitNone": {
+      "source": "96848597b76240c5"
+    },
+    "database.board.columnMenu": {
+      "source": "565ee04d8d290487"
+    },
+    "database.board.columnRight": {
+      "source": "a27cdfd043939fcc"
+    },
+    "database.board.columnShow": {
+      "source": "8a4072f5ab8c0abe"
+    },
+    "database.board.columnSort": {
+      "source": "188ca34adc8e4a15"
+    },
+    "database.board.columnSortNone": {
+      "source": "3f86e3edb03c8351"
+    },
+    "database.board.columnSorted": {
+      "source": "87e0b08c767b7039"
+    },
     "database.board.dismiss": {
       "source": "91b884fe922674f8",
       "output": "a49387ee3efba412"
@@ -45654,6 +45752,9 @@
     "database.board.gripHint": {
       "source": "ad195436fc866760",
       "output": "bd1b95b9cfdf21be"
+    },
+    "database.board.hiddenColumns": {
+      "source": "51101450d9a438ad"
     },
     "database.board.loadFailed": {
       "source": "5122e8d57601e05d",
@@ -45711,9 +45812,17 @@
       "source": "aea8a669dce5060b",
       "output": "327c5b43cb4da935"
     },
+    "database.board.showAll": {
+      "source": "58379565f9cceb1e"
+    },
+    "database.board.showFewer": {
+      "source": "2f11e0e6d3c3c536"
+    },
+    "database.board.shownOf": {
+      "source": "eb9ba0e06ae86d8c"
+    },
     "database.board.sortedHint": {
-      "source": "891e50562b8327af",
-      "output": "edb32327d9ceb18a"
+      "source": "4f4a4372bb9a88d8"
     },
     "database.cells.checkbox": {
       "source": "d8624ded712e9b2e",
@@ -46610,6 +46719,12 @@
     "database.propertyMenu.newOption": {
       "source": "faa63f7d62bd364c",
       "output": "4672c113ca36c7ea"
+    },
+    "database.propertyMenu.optionDown": {
+      "source": "7c1b2c4130ac22ea"
+    },
+    "database.propertyMenu.optionUp": {
+      "source": "0afb474e98c2c017"
     },
     "database.propertyMenu.options": {
       "source": "f1daae3521fedae5",
@@ -55576,6 +55691,21 @@
     "features.bloecke.where": {
       "source": "711ef1b97501061e",
       "output": "b5253645dd4c8d83"
+    },
+    "features.board-spalten.details.p1": {
+      "source": "8df46ea490987dac"
+    },
+    "features.board-spalten.details.p2": {
+      "source": "15be20063db72c26"
+    },
+    "features.board-spalten.summary": {
+      "source": "20d3f8c4915624f6"
+    },
+    "features.board-spalten.title": {
+      "source": "4debc9db15604fee"
+    },
+    "features.board-spalten.where": {
+      "source": "2c3ae764052af51b"
     },
     "features.chat-am-antwortanfang.details.p1": {
       "source": "b5eb1d6cd66127c5",
@@ -82297,6 +82427,39 @@
       "source": "cb4be4eae1f558c5",
       "output": "ae10ad362fa62d2b"
     },
+    "database.board.columnHide": {
+      "source": "5b2492af94ef2c1b"
+    },
+    "database.board.columnLeft": {
+      "source": "fb428940e9aa5441"
+    },
+    "database.board.columnLimit": {
+      "source": "95a64e4817140066"
+    },
+    "database.board.columnLimitCount": {
+      "source": "be4392d16cd4d9ad"
+    },
+    "database.board.columnLimitNone": {
+      "source": "96848597b76240c5"
+    },
+    "database.board.columnMenu": {
+      "source": "565ee04d8d290487"
+    },
+    "database.board.columnRight": {
+      "source": "a27cdfd043939fcc"
+    },
+    "database.board.columnShow": {
+      "source": "8a4072f5ab8c0abe"
+    },
+    "database.board.columnSort": {
+      "source": "188ca34adc8e4a15"
+    },
+    "database.board.columnSortNone": {
+      "source": "3f86e3edb03c8351"
+    },
+    "database.board.columnSorted": {
+      "source": "87e0b08c767b7039"
+    },
     "database.board.dismiss": {
       "source": "91b884fe922674f8",
       "output": "462e0444d2523522"
@@ -82316,6 +82479,9 @@
     "database.board.gripHint": {
       "source": "ad195436fc866760",
       "output": "40b102e715327a69"
+    },
+    "database.board.hiddenColumns": {
+      "source": "51101450d9a438ad"
     },
     "database.board.loadFailed": {
       "source": "5122e8d57601e05d",
@@ -82373,9 +82539,17 @@
       "source": "aea8a669dce5060b",
       "output": "a98a725e30030c22"
     },
+    "database.board.showAll": {
+      "source": "58379565f9cceb1e"
+    },
+    "database.board.showFewer": {
+      "source": "2f11e0e6d3c3c536"
+    },
+    "database.board.shownOf": {
+      "source": "eb9ba0e06ae86d8c"
+    },
     "database.board.sortedHint": {
-      "source": "891e50562b8327af",
-      "output": "e239306684752e26"
+      "source": "4f4a4372bb9a88d8"
     },
     "database.cells.checkbox": {
       "source": "d8624ded712e9b2e",
@@ -83272,6 +83446,12 @@
     "database.propertyMenu.newOption": {
       "source": "faa63f7d62bd364c",
       "output": "934e0fe576a8c71b"
+    },
+    "database.propertyMenu.optionDown": {
+      "source": "7c1b2c4130ac22ea"
+    },
+    "database.propertyMenu.optionUp": {
+      "source": "0afb474e98c2c017"
     },
     "database.propertyMenu.options": {
       "source": "f1daae3521fedae5",
@@ -92218,6 +92398,21 @@
     "features.bloecke.where": {
       "source": "711ef1b97501061e",
       "output": "f43bf3333533ede5"
+    },
+    "features.board-spalten.details.p1": {
+      "source": "8df46ea490987dac"
+    },
+    "features.board-spalten.details.p2": {
+      "source": "15be20063db72c26"
+    },
+    "features.board-spalten.summary": {
+      "source": "20d3f8c4915624f6"
+    },
+    "features.board-spalten.title": {
+      "source": "4debc9db15604fee"
+    },
+    "features.board-spalten.where": {
+      "source": "2c3ae764052af51b"
     },
     "features.chat-am-antwortanfang.details.p1": {
       "source": "b5eb1d6cd66127c5",
@@ -118935,6 +119130,39 @@
       "source": "cb4be4eae1f558c5",
       "output": "a2a697d937827548"
     },
+    "database.board.columnHide": {
+      "source": "5b2492af94ef2c1b"
+    },
+    "database.board.columnLeft": {
+      "source": "fb428940e9aa5441"
+    },
+    "database.board.columnLimit": {
+      "source": "95a64e4817140066"
+    },
+    "database.board.columnLimitCount": {
+      "source": "be4392d16cd4d9ad"
+    },
+    "database.board.columnLimitNone": {
+      "source": "96848597b76240c5"
+    },
+    "database.board.columnMenu": {
+      "source": "565ee04d8d290487"
+    },
+    "database.board.columnRight": {
+      "source": "a27cdfd043939fcc"
+    },
+    "database.board.columnShow": {
+      "source": "8a4072f5ab8c0abe"
+    },
+    "database.board.columnSort": {
+      "source": "188ca34adc8e4a15"
+    },
+    "database.board.columnSortNone": {
+      "source": "3f86e3edb03c8351"
+    },
+    "database.board.columnSorted": {
+      "source": "87e0b08c767b7039"
+    },
     "database.board.dismiss": {
       "source": "91b884fe922674f8",
       "output": "892129a2f0d9b29e"
@@ -118954,6 +119182,9 @@
     "database.board.gripHint": {
       "source": "ad195436fc866760",
       "output": "db34ffc4bacc3182"
+    },
+    "database.board.hiddenColumns": {
+      "source": "51101450d9a438ad"
     },
     "database.board.loadFailed": {
       "source": "5122e8d57601e05d",
@@ -119011,9 +119242,17 @@
       "source": "aea8a669dce5060b",
       "output": "27689ebec365c397"
     },
+    "database.board.showAll": {
+      "source": "58379565f9cceb1e"
+    },
+    "database.board.showFewer": {
+      "source": "2f11e0e6d3c3c536"
+    },
+    "database.board.shownOf": {
+      "source": "eb9ba0e06ae86d8c"
+    },
     "database.board.sortedHint": {
-      "source": "891e50562b8327af",
-      "output": "82433bb25fc235cf"
+      "source": "4f4a4372bb9a88d8"
     },
     "database.cells.checkbox": {
       "source": "d8624ded712e9b2e",
@@ -119910,6 +120149,12 @@
     "database.propertyMenu.newOption": {
       "source": "faa63f7d62bd364c",
       "output": "30b4498029735d96"
+    },
+    "database.propertyMenu.optionDown": {
+      "source": "7c1b2c4130ac22ea"
+    },
+    "database.propertyMenu.optionUp": {
+      "source": "0afb474e98c2c017"
     },
     "database.propertyMenu.options": {
       "source": "f1daae3521fedae5",
@@ -128855,6 +129100,21 @@
     "features.bloecke.where": {
       "source": "711ef1b97501061e",
       "output": "589afcdebd6bba58"
+    },
+    "features.board-spalten.details.p1": {
+      "source": "8df46ea490987dac"
+    },
+    "features.board-spalten.details.p2": {
+      "source": "15be20063db72c26"
+    },
+    "features.board-spalten.summary": {
+      "source": "20d3f8c4915624f6"
+    },
+    "features.board-spalten.title": {
+      "source": "4debc9db15604fee"
+    },
+    "features.board-spalten.where": {
+      "source": "2c3ae764052af51b"
     },
     "features.chat-am-antwortanfang.details.p1": {
       "source": "b5eb1d6cd66127c5",
@@ -155571,6 +155831,39 @@
       "source": "cb4be4eae1f558c5",
       "output": "fdb791d42a19c57d"
     },
+    "database.board.columnHide": {
+      "source": "5b2492af94ef2c1b"
+    },
+    "database.board.columnLeft": {
+      "source": "fb428940e9aa5441"
+    },
+    "database.board.columnLimit": {
+      "source": "95a64e4817140066"
+    },
+    "database.board.columnLimitCount": {
+      "source": "be4392d16cd4d9ad"
+    },
+    "database.board.columnLimitNone": {
+      "source": "96848597b76240c5"
+    },
+    "database.board.columnMenu": {
+      "source": "565ee04d8d290487"
+    },
+    "database.board.columnRight": {
+      "source": "a27cdfd043939fcc"
+    },
+    "database.board.columnShow": {
+      "source": "8a4072f5ab8c0abe"
+    },
+    "database.board.columnSort": {
+      "source": "188ca34adc8e4a15"
+    },
+    "database.board.columnSortNone": {
+      "source": "3f86e3edb03c8351"
+    },
+    "database.board.columnSorted": {
+      "source": "87e0b08c767b7039"
+    },
     "database.board.dismiss": {
       "source": "91b884fe922674f8",
       "output": "c7f0efbc268249d8"
@@ -155590,6 +155883,9 @@
     "database.board.gripHint": {
       "source": "ad195436fc866760",
       "output": "bd98be4ae9fe3e6d"
+    },
+    "database.board.hiddenColumns": {
+      "source": "51101450d9a438ad"
     },
     "database.board.loadFailed": {
       "source": "5122e8d57601e05d",
@@ -155647,9 +155943,17 @@
       "source": "aea8a669dce5060b",
       "output": "0f57504095e6e39c"
     },
+    "database.board.showAll": {
+      "source": "58379565f9cceb1e"
+    },
+    "database.board.showFewer": {
+      "source": "2f11e0e6d3c3c536"
+    },
+    "database.board.shownOf": {
+      "source": "eb9ba0e06ae86d8c"
+    },
     "database.board.sortedHint": {
-      "source": "891e50562b8327af",
-      "output": "8405613e76fc6ae2"
+      "source": "4f4a4372bb9a88d8"
     },
     "database.cells.checkbox": {
       "source": "d8624ded712e9b2e",
@@ -156546,6 +156850,12 @@
     "database.propertyMenu.newOption": {
       "source": "faa63f7d62bd364c",
       "output": "e26190cab21fca85"
+    },
+    "database.propertyMenu.optionDown": {
+      "source": "7c1b2c4130ac22ea"
+    },
+    "database.propertyMenu.optionUp": {
+      "source": "0afb474e98c2c017"
     },
     "database.propertyMenu.options": {
       "source": "f1daae3521fedae5",
@@ -165491,6 +165801,21 @@
     "features.bloecke.where": {
       "source": "711ef1b97501061e",
       "output": "1345b353d6b37164"
+    },
+    "features.board-spalten.details.p1": {
+      "source": "8df46ea490987dac"
+    },
+    "features.board-spalten.details.p2": {
+      "source": "15be20063db72c26"
+    },
+    "features.board-spalten.summary": {
+      "source": "20d3f8c4915624f6"
+    },
+    "features.board-spalten.title": {
+      "source": "4debc9db15604fee"
+    },
+    "features.board-spalten.where": {
+      "source": "2c3ae764052af51b"
     },
     "features.chat-am-antwortanfang.details.p1": {
       "source": "b5eb1d6cd66127c5",
@@ -192207,6 +192532,39 @@
       "source": "cb4be4eae1f558c5",
       "output": "a4ed96fbf874332b"
     },
+    "database.board.columnHide": {
+      "source": "5b2492af94ef2c1b"
+    },
+    "database.board.columnLeft": {
+      "source": "fb428940e9aa5441"
+    },
+    "database.board.columnLimit": {
+      "source": "95a64e4817140066"
+    },
+    "database.board.columnLimitCount": {
+      "source": "be4392d16cd4d9ad"
+    },
+    "database.board.columnLimitNone": {
+      "source": "96848597b76240c5"
+    },
+    "database.board.columnMenu": {
+      "source": "565ee04d8d290487"
+    },
+    "database.board.columnRight": {
+      "source": "a27cdfd043939fcc"
+    },
+    "database.board.columnShow": {
+      "source": "8a4072f5ab8c0abe"
+    },
+    "database.board.columnSort": {
+      "source": "188ca34adc8e4a15"
+    },
+    "database.board.columnSortNone": {
+      "source": "3f86e3edb03c8351"
+    },
+    "database.board.columnSorted": {
+      "source": "87e0b08c767b7039"
+    },
     "database.board.dismiss": {
       "source": "91b884fe922674f8",
       "output": "aaa819b02b7efafa"
@@ -192226,6 +192584,9 @@
     "database.board.gripHint": {
       "source": "ad195436fc866760",
       "output": "a3ab9f387f7eb8ad"
+    },
+    "database.board.hiddenColumns": {
+      "source": "51101450d9a438ad"
     },
     "database.board.loadFailed": {
       "source": "5122e8d57601e05d",
@@ -192283,9 +192644,17 @@
       "source": "aea8a669dce5060b",
       "output": "a669595c8bc30185"
     },
+    "database.board.showAll": {
+      "source": "58379565f9cceb1e"
+    },
+    "database.board.showFewer": {
+      "source": "2f11e0e6d3c3c536"
+    },
+    "database.board.shownOf": {
+      "source": "eb9ba0e06ae86d8c"
+    },
     "database.board.sortedHint": {
-      "source": "891e50562b8327af",
-      "output": "c2ef39a9238cf991"
+      "source": "4f4a4372bb9a88d8"
     },
     "database.cells.checkbox": {
       "source": "d8624ded712e9b2e",
@@ -193182,6 +193551,12 @@
     "database.propertyMenu.newOption": {
       "source": "faa63f7d62bd364c",
       "output": "7bec4e3d1fa3a816"
+    },
+    "database.propertyMenu.optionDown": {
+      "source": "7c1b2c4130ac22ea"
+    },
+    "database.propertyMenu.optionUp": {
+      "source": "0afb474e98c2c017"
     },
     "database.propertyMenu.options": {
       "source": "f1daae3521fedae5",
@@ -202127,6 +202502,21 @@
     "features.bloecke.where": {
       "source": "711ef1b97501061e",
       "output": "6757bd85d1265e60"
+    },
+    "features.board-spalten.details.p1": {
+      "source": "8df46ea490987dac"
+    },
+    "features.board-spalten.details.p2": {
+      "source": "15be20063db72c26"
+    },
+    "features.board-spalten.summary": {
+      "source": "20d3f8c4915624f6"
+    },
+    "features.board-spalten.title": {
+      "source": "4debc9db15604fee"
+    },
+    "features.board-spalten.where": {
+      "source": "2c3ae764052af51b"
     },
     "features.chat-am-antwortanfang.details.p1": {
       "source": "b5eb1d6cd66127c5",
@@ -228830,6 +229220,39 @@
       "source": "cb4be4eae1f558c5",
       "output": "778fe5a250766acf"
     },
+    "database.board.columnHide": {
+      "source": "5b2492af94ef2c1b"
+    },
+    "database.board.columnLeft": {
+      "source": "fb428940e9aa5441"
+    },
+    "database.board.columnLimit": {
+      "source": "95a64e4817140066"
+    },
+    "database.board.columnLimitCount": {
+      "source": "be4392d16cd4d9ad"
+    },
+    "database.board.columnLimitNone": {
+      "source": "96848597b76240c5"
+    },
+    "database.board.columnMenu": {
+      "source": "565ee04d8d290487"
+    },
+    "database.board.columnRight": {
+      "source": "a27cdfd043939fcc"
+    },
+    "database.board.columnShow": {
+      "source": "8a4072f5ab8c0abe"
+    },
+    "database.board.columnSort": {
+      "source": "188ca34adc8e4a15"
+    },
+    "database.board.columnSortNone": {
+      "source": "3f86e3edb03c8351"
+    },
+    "database.board.columnSorted": {
+      "source": "87e0b08c767b7039"
+    },
     "database.board.dismiss": {
       "source": "91b884fe922674f8",
       "output": "4fe1891878a80065"
@@ -228849,6 +229272,9 @@
     "database.board.gripHint": {
       "source": "ad195436fc866760",
       "output": "2b0ec997d6ab871d"
+    },
+    "database.board.hiddenColumns": {
+      "source": "51101450d9a438ad"
     },
     "database.board.loadFailed": {
       "source": "5122e8d57601e05d",
@@ -228906,9 +229332,17 @@
       "source": "aea8a669dce5060b",
       "output": "63dd95eb2846b796"
     },
+    "database.board.showAll": {
+      "source": "58379565f9cceb1e"
+    },
+    "database.board.showFewer": {
+      "source": "2f11e0e6d3c3c536"
+    },
+    "database.board.shownOf": {
+      "source": "eb9ba0e06ae86d8c"
+    },
     "database.board.sortedHint": {
-      "source": "891e50562b8327af",
-      "output": "a278c30ed177bfcb"
+      "source": "4f4a4372bb9a88d8"
     },
     "database.cells.checkbox": {
       "source": "d8624ded712e9b2e",
@@ -229805,6 +230239,12 @@
     "database.propertyMenu.newOption": {
       "source": "faa63f7d62bd364c",
       "output": "c93889809dedd019"
+    },
+    "database.propertyMenu.optionDown": {
+      "source": "7c1b2c4130ac22ea"
+    },
+    "database.propertyMenu.optionUp": {
+      "source": "0afb474e98c2c017"
     },
     "database.propertyMenu.options": {
       "source": "f1daae3521fedae5",
@@ -238742,6 +239182,21 @@
     "features.bloecke.where": {
       "source": "711ef1b97501061e",
       "output": "9854726a6ca4db64"
+    },
+    "features.board-spalten.details.p1": {
+      "source": "8df46ea490987dac"
+    },
+    "features.board-spalten.details.p2": {
+      "source": "15be20063db72c26"
+    },
+    "features.board-spalten.summary": {
+      "source": "20d3f8c4915624f6"
+    },
+    "features.board-spalten.title": {
+      "source": "4debc9db15604fee"
+    },
+    "features.board-spalten.where": {
+      "source": "2c3ae764052af51b"
     },
     "features.chat-am-antwortanfang.details.p1": {
       "source": "b5eb1d6cd66127c5",

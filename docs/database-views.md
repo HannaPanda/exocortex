@@ -615,6 +615,34 @@ does the same with `exo_database_row_update` and `exo_page_move`.
 A reader without write access gets no grip and cannot drag. The board on the
 start page (issue #432) is the same component and behaves the same.
 
+## The columns of a board
+
+A view's `config.boardColumns` (issue #453) holds what each column of a board
+is set to, keyed by option id, or by `__no_value__` for the cards without a
+value: `hidden`, `limit` (the most cards shown at first) and `sort`
+(`{ propertyId, direction }`, "title" included). A missing key means the
+defaults. A write replaces the whole map; the API refuses a key that is no
+option of a choice column and a sort by a column whose values have no order,
+and names what would do. Deleting an option or a column takes what named it
+out of every view.
+
+- **Applied in the browser** (`board-layout.ts`, pure and unit-tested), over
+  the rows the board has loaded anyway. A column's own order beats the view's
+  inside that column, puts empty values last in both directions as the server
+  does, and orders a choice by the order of its options.
+- **A limit hides, it does not drop.** The header says "5 von 23" and a button
+  shows the rest until the view is left. A card created in a limited column or
+  let go below its last card opens the column, so it never vanishes.
+- **A hidden column** is listed at the end of the board with its count, and
+  stays a target of "Verschieben nach …".
+- **The order of the columns is the order of the options**, not a setting of
+  the view, so it is the same in every list: `PATCH .../options/:optionId` with
+  `afterOptionId` (`null` for the first place), from the column's menu, from
+  "Optionen verwalten" and from `exo_database_option_update`. The cards without
+  a value always stand last.
+- **Height.** The columns are one grid row, as tall as the board or as its
+  longest column, whichever is more.
+
 ## A row beside its database: the side panel
 
 Issue #239, Notion's "side peek". The arrow beside a row's name, "Öffnen" in

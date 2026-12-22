@@ -346,15 +346,18 @@ export const databaseOptionCreateTool: AnyToolDefinition = defineTool({
 const databaseOptionUpdateInputSchema = z
   .object({ documentId: idSchema, propertyId: idSchema, optionId: idSchema })
   .extend(updateDatabasePropertyOptionRequestSchema.shape)
-  .refine((value) => value.label !== undefined || value.color !== undefined, {
-    message: 'At least one of "label" or "color" must be provided',
-  });
+  .refine(
+    (value) =>
+      value.label !== undefined || value.color !== undefined || value.afterOptionId !== undefined,
+    { message: 'At least one of "label", "color" or "afterOptionId" must be provided' },
+  );
 
 export const databaseOptionUpdateTool: AnyToolDefinition = defineTool({
   name: 'exo_database_option_update',
   description:
-    'Benennt eine Option einer Auswahl-Spalte um oder färbt sie neu. Zeilen, die die Option ' +
-    'gesetzt haben, behalten sie: die Option bleibt dieselbe, nur ihre Beschriftung ändert sich.',
+    'Benennt eine Option einer Auswahl-Spalte um, färbt sie neu oder ordnet sie um: ' +
+    'afterOptionId ist die Option, hinter die sie rutscht, null heißt ganz nach vorne. Diese ' +
+    'Reihenfolge ist auch die der Board-Spalten. Zeilen mit der Option behalten sie.',
   inputSchema: databaseOptionUpdateInputSchema,
   surfaces: ['mcp', 'ai'],
   domain: 'databaseStructure',

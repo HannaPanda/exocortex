@@ -6,6 +6,7 @@ import { type ApiEnv } from '@exocortex/config';
 import {
   CONFIGURED_PROPERTY_TYPES,
   DATABASE_TITLE_COLUMN_KEY,
+  type DatabaseBoardColumns,
   type DatabasePropertyType,
   IMPLEMENTED_PROPERTY_TYPES,
 } from '@exocortex/contracts';
@@ -349,6 +350,83 @@ describe('database properties', () => {
     await properties.deleteOption({ optionId: option.id, userId: ownerId, correlationId });
     const [reloaded] = await properties.list(collectionId, ownerId);
     expect(reloaded?.options).toEqual([]);
+  });
+
+  it('orders options and keeps board settings to options and columns that exist', async () => {
+    const collectionId = await createCollection('Board');
+    const property = await properties.create({
+      collectionDocumentId: collectionId,
+      userId: ownerId,
+      request: {
+        type: 'SELECT',
+        name: 'Status',
+        options: [
+          { label: 'Offen', color: 'gray' },
+          { label: 'Erledigt', color: 'green' },
+          { label: 'In Arbeit', color: 'blue' },
+        ],
+      },
+      correlationId,
+    });
+    const due = await properties.create({
+      collectionDocumentId: collectionId,
+      userId: ownerId,
+      request: { type: 'DATE', name: 'Fällig' },
+      correlationId,
+    });
+    const files = await properties.create({
+      collectionDocumentId: collectionId,
+      userId: ownerId,
+      request: { type: 'FILES', name: 'Dateien' },
+      correlationId,
+    });
+    const [open, done, doing] = property.options.map((option) => option.id) as [
+      string,
+      string,
+      string,
+    ];
+    const place = async (optionId: string, afterOptionId: string | null): Promise<string[]> => {
+      await properties.updateOption({
+        optionId,
+        userId: ownerId,
+        request: { afterOptionId },
+        correlationId,
+      });
+      const list = await properties.list(collectionId, ownerId);
+      return list.find((entry) => entry.id === property.id)!.options.map((entry) => entry.label);
+    };
+    expect(await place(doing, open)).toEqual(['Offen', 'In Arbeit', 'Erledigt']);
+    expect(await place(done, null)).toEqual(['Erledigt', 'Offen', 'In Arbeit']);
+    expect(await place(done, doing)).toEqual(['Offen', 'In Arbeit', 'Erledigt']);
+    // An option of another column is no neighbour.
+    await expect(place(done, due.id)).rejects.toMatchObject({ code: 'not_found' });
+
+    const view = await views.create({
+      collectionDocumentId: collectionId,
+      userId: ownerId,
+      request: { type: 'BOARD', name: 'Board' },
+      correlationId,
+    });
+    const setColumns = (boardColumns: DatabaseBoardColumns) =>
+      views.update({
+        viewId: view.id,
+        userId: ownerId,
+        request: { config: { boardColumns } },
+        correlationId,
+      });
+    await expect(setColumns({ Offen: { hidden: true } })).rejects.toMatchObject({
+      details: { candidates: [{ label: 'Offen' }, { label: 'In Arbeit' }, { label: 'Erledigt' }] },
+    });
+    await expect(
+      setColumns({ [open]: { sort: { propertyId: files.id, direction: 'asc' } } }),
+    ).rejects.toMatchObject({ details: { candidates: [{ name: 'Status' }, { name: 'Fällig' }] } });
+
+    const sort = { propertyId: due.id, direction: 'desc' as const };
+    await setColumns({ [done]: { limit: 5, sort }, [doing]: { hidden: true }, __no_value__: {} });
+    await properties.deleteOption({ optionId: doing, userId: ownerId, correlationId });
+    await properties.delete({ propertyId: due.id, userId: ownerId, correlationId });
+    const [stored] = await views.list(collectionId, ownerId);
+    expect(stored?.config.boardColumns).toEqual({ [done]: { limit: 5 }, __no_value__: {} });
   });
 
   it('audits and cascades a property deletion', async () => {

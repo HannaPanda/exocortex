@@ -157,10 +157,25 @@
     "grabbed": "« {title} » saisie. {place}.",
     "cancelled": "Déplacement annulé. « {title} » reste à son emplacement d’origine.",
     "dropped": "« {title} » déposée. {place}.",
-    "sortedHint": "Cette vue est triée, le tri détermine donc la place dans la colonne. Supprime le tri pour organiser les cartes manuellement.",
+    "sortedHint": "Ici, un tri décide de la place dans la colonne. Retire-le pour ranger les cartes à la main.",
     "moveFailed": "« {title} » n’a pas été déplacée : {reason}",
     "placeFailed": "« {title} » se trouve dans la nouvelle colonne, mais pas à l’emplacement choisi : {reason}",
-    "dismiss": "Fermer le message"
+    "dismiss": "Fermer le message",
+    "columnMenu": "Régler la colonne « {column} »",
+    "columnSort": "Trier par",
+    "columnSortNone": "Comme la vue",
+    "columnSorted": "Tri propre",
+    "columnLimit": "Afficher au plus",
+    "columnLimitNone": "Toutes les cartes",
+    "columnLimitCount": "{count, plural, one {# carte} many {# de cartes} other {# cartes}}",
+    "columnLeft": "Vers la gauche",
+    "columnRight": "Vers la droite",
+    "columnHide": "Masquer la colonne",
+    "columnShow": "Afficher la colonne « {column} »",
+    "hiddenColumns": "Masquées",
+    "shownOf": "{shown} sur {total}",
+    "showAll": "Tout afficher ({total})",
+    "showFewer": "Afficher moins"
   },
   "gallery": {
     "loading": "Chargement des cartes",
@@ -279,7 +294,9 @@
     "aiMarker": "Colonne avec instruction IA",
     "aiSetUp": "Configurer l’instruction IA",
     "aiEdit": "Modifier l’instruction IA",
-    "aiFill": "Remplir la colonne avec l’IA"
+    "aiFill": "Remplir la colonne avec l’IA",
+    "optionUp": "Monter « {option} »",
+    "optionDown": "Descendre « {option} »"
   },
   "config": {
     "relation": {

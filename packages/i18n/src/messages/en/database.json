@@ -157,10 +157,25 @@
     "grabbed": "Picked up “{title}”. {place}.",
     "cancelled": "Move cancelled. “{title}” stays where it was.",
     "dropped": "Dropped “{title}”. {place}.",
-    "sortedHint": "This view is sorted, so the sort order determines the position in the column. Remove sorting to rearrange cards manually.",
+    "sortedHint": "A sort order decides the position in this column. Remove it to arrange cards by hand.",
     "moveFailed": "“{title}” wasn’t moved: {reason}",
     "placeFailed": "“{title}” is in the new column, but not at the selected spot: {reason}",
-    "dismiss": "Dismiss message"
+    "dismiss": "Dismiss message",
+    "columnMenu": "Set up column “{column}”",
+    "columnSort": "Sort by",
+    "columnSortNone": "Same as the view",
+    "columnSorted": "Sorted on its own",
+    "columnLimit": "Show at most",
+    "columnLimitNone": "All cards",
+    "columnLimitCount": "{count, plural, one {# card} other {# cards}}",
+    "columnLeft": "Move left",
+    "columnRight": "Move right",
+    "columnHide": "Hide column",
+    "columnShow": "Show column “{column}”",
+    "hiddenColumns": "Hidden",
+    "shownOf": "{shown} of {total}",
+    "showAll": "Show all {total}",
+    "showFewer": "Show fewer"
   },
   "gallery": {
     "loading": "Loading cards",
@@ -279,7 +294,9 @@
     "aiMarker": "Column with AI instruction",
     "aiSetUp": "Set up AI instruction",
     "aiEdit": "Edit AI instruction",
-    "aiFill": "Fill column with AI"
+    "aiFill": "Fill column with AI",
+    "optionUp": "Move “{option}” up",
+    "optionDown": "Move “{option}” down"
   },
   "config": {
     "relation": {

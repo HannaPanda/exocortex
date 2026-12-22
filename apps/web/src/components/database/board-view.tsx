@@ -7,7 +7,6 @@ import { createPortal } from 'react-dom';
 
 import { type DatabaseProperty, type DatabaseRow, type DatabaseView } from '@exocortex/contracts';
 import {
-  Badge,
   Button,
   cn,
   EmptyState,
@@ -39,9 +38,11 @@ import {
   placesIn,
   slotOfCard,
 } from './board-cards';
+import { BoardColumnHeader, HiddenBoardColumns } from './board-column-header';
+import { type ShownColumn } from './board-layout';
 import { BoardMoreRows, useGrowingRows } from './more-rows';
-import { optionBadgeClass } from './property-types';
 import { useRowPeek, useRowPeekOrder } from './row-peek';
+import { type BoardLayout, useBoardLayout } from './use-board-layout';
 import { useBoardMoves } from './use-board-moves';
 import { BOARD_COLUMN_ATTRIBUTE, type CarryChange, useCardDrag } from './use-card-drag';
 
@@ -131,7 +132,16 @@ function BoardColumns({
   const loaded = useGrowingRows(rowsQuery.rows);
   const moves = useBoardMoves(documentId, loaded);
   const { rows } = moves;
-  const columns = React.useMemo(() => cardColumns(rows, groupProperty), [groupProperty, rows]);
+  const allColumns = React.useMemo(() => cardColumns(rows, groupProperty), [groupProperty, rows]);
+  const layout = useBoardLayout({
+    documentId,
+    view,
+    properties,
+    groupProperty,
+    columns: allColumns,
+    readOnly,
+  });
+  const columns = layout.shown;
   // The panel steps through the cards column by column, top to bottom, the
   // way the board is read (issue #332).
   const rowOrder = React.useMemo(
@@ -141,7 +151,9 @@ function BoardColumns({
   useRowPeekOrder(rowOrder);
   // A sorted view has no order of its own to drag into; cards only change
   // columns there.
-  const sorted = view.sorts.length > 0;
+  const viewSorted = view.sorts.length > 0;
+  const isSorted = (columnId: string): boolean =>
+    viewSorted || columns.some((column) => column.id === columnId && column.sorted);
   const [announcement, setAnnouncement] = React.useState('');
   const [sortNotice, setSortNotice] = React.useState(false);
 
@@ -150,7 +162,7 @@ function BoardColumns({
   const labelOf = (columnId: string): string =>
     groupProperty.options.find((option) => option.id === columnId)?.label ?? t('noValue');
   const placeText = (rowId: string, slot: CardSlot): string =>
-    sorted
+    isSorted(slot.columnId)
       ? t('placeSorted', { column: labelOf(slot.columnId) })
       : t('place', {
           column: labelOf(slot.columnId),
@@ -160,11 +172,16 @@ function BoardColumns({
 
   const moveCard = (rowId: string, slot: CardSlot): void => {
     const from = slotOfCard(columns, rowId);
+    const sorted = isSorted(slot.columnId);
     const move = moveToSlot(rows, groupProperty, rowId, slot, sorted);
     setSortNotice(
       sorted && move === null && from?.columnId === slot.columnId && from.index !== slot.index,
     );
     if (move !== null) moves.move(move);
+    // Let go below the last card shown, it would vanish behind the limit.
+    if (slot.index >= (layout.settings[slot.columnId]?.limit ?? Infinity)) {
+      layout.reveal(slot.columnId);
+    }
     setAnnouncement(t('dropped', { title: titleOf(rowId), place: placeText(rowId, slot) }));
   };
   const announceStep = (change: CarryChange, rowId: string, slot: CardSlot): void => {
@@ -178,8 +195,9 @@ function BoardColumns({
     onKeyboard: announceStep,
   });
   const actionsFor = useCardActions({ workspaceId, documentId });
-  // By the ids alone: a move makes new columns, and the same targets.
-  const columnIds = columns.map((column) => column.id).join(' ');
+  // By the ids alone: a move makes new columns, and the same targets. The
+  // hidden columns are among them, because a card can still be sent there.
+  const columnIds = allColumns.map((column) => column.id).join(' ');
   const targets = React.useMemo(
     () =>
       columnIds.split(' ').map((id) => ({
@@ -236,7 +254,9 @@ function BoardColumns({
         ref={boardRef}
         data-testid="board"
         className={cn(
-          'flex min-h-0 flex-1 gap-3 overflow-x-auto p-3',
+          // One grid row as tall as the board or as its longest column, whichever
+          // is more, so every column reaches below its last card (issue #453).
+          'grid min-h-0 flex-1 auto-cols-[16rem] grid-flow-col justify-start gap-3 overflow-x-auto p-3',
           carry?.by === 'pointer' && 'cursor-grabbing select-none',
         )}
       >
@@ -245,6 +265,7 @@ function BoardColumns({
           const others = column.rows.filter((row) => row.document.id !== carry?.rowId);
           // Between cards a line says where it lands; with no card to stand
           // beside, or no order to choose, the column itself is the answer.
+          const sorted = viewSorted || column.sorted;
           const line = targeted && !sorted && others.length > 0 ? slot.index : null;
           return (
             <div
@@ -253,13 +274,16 @@ function BoardColumns({
               data-testid={`board-column-${column.id}`}
               data-drop-target={targeted ? '' : undefined}
               className={cn(
-                'flex w-64 shrink-0 flex-col gap-2 rounded-lg bg-surface p-2',
+                'flex flex-col gap-2 rounded-lg bg-surface p-2',
                 targeted && line === null && 'bg-accent ring-1 ring-primary ring-inset',
               )}
             >
-              <ColumnHeader
+              <BoardColumnHeader
+                column={column}
                 option={groupProperty.options.find((option) => option.id === column.id)}
-                count={column.rows.length}
+                settings={layout.settings[column.id] ?? {}}
+                properties={properties}
+                actions={layout.actions}
               />
               <div className="flex flex-col gap-1.5">
                 {column.rows.map((row, index) => {
@@ -293,17 +317,24 @@ function BoardColumns({
                     />
                   );
                 })}
+                <MoreCardsButton column={column} layout={layout} />
                 {readOnly ? null : (
                   <NewCardButton
                     documentId={documentId}
                     groupPropertyId={groupProperty.id}
                     columnId={column.id}
+                    onCreated={() => layout.reveal(column.id)}
                   />
                 )}
               </div>
             </div>
           );
         })}
+        <HiddenBoardColumns
+          columns={layout.hidden}
+          options={groupProperty.options}
+          actions={layout.actions}
+        />
       </div>
       {readOnly ? null : (
         <p id={hintId} hidden>
@@ -435,25 +466,23 @@ function useCardActions({
   });
 }
 
-function ColumnHeader({
-  option,
-  count,
-}: {
-  option: DatabaseProperty['options'][number] | undefined;
-  count: number;
-}) {
+/** The cards behind a column's limit, shown and put away again (issue #453). */
+function MoreCardsButton({ column, layout }: { column: ShownColumn; layout: BoardLayout }) {
   const t = useTranslations('database.board');
+  const expanded = layout.expanded.has(column.id);
+  const limit = layout.settings[column.id]?.limit;
+  if (limit === undefined || column.total <= limit) return null;
   return (
-    <div className="flex items-center justify-between px-1">
-      {option === undefined ? (
-        <span className="text-xs font-medium text-muted-foreground">{t('noValue')}</span>
-      ) : (
-        <Badge variant="outline" className={optionBadgeClass(option.color)}>
-          {option.label}
-        </Badge>
-      )}
-      <span className="text-xs text-muted-foreground">{count}</span>
-    </div>
+    <Button
+      variant="ghost"
+      size="sm"
+      className="justify-start text-muted-foreground"
+      aria-expanded={expanded}
+      data-testid={`board-column-more-${column.id}`}
+      onClick={() => layout.toggleExpanded(column.id)}
+    >
+      {expanded ? t('showFewer') : t('showAll', { total: column.total })}
+    </Button>
   );
 }
 
@@ -513,10 +542,12 @@ function NewCardButton({
   documentId,
   groupPropertyId,
   columnId,
+  onCreated,
 }: {
   documentId: string;
   groupPropertyId: string;
   columnId: string;
+  onCreated: () => void;
 }) {
   const t = useTranslations('database.board');
   const tRows = useTranslations('database.rows');
@@ -537,7 +568,10 @@ function NewCardButton({
                 : [{ propertyId: groupPropertyId, value: columnId }],
           })
           // A new card opens beside the board, its name selected (issue #239).
-          .then((created) => peek?.open(created.document.id, { selectTitle: true }))
+          .then((created) => {
+            onCreated();
+            peek?.open(created.document.id, { selectTitle: true });
+          })
       }
     >
       <PlusIcon /> {t('newCard')}

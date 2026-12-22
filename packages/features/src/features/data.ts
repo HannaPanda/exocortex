@@ -82,6 +82,13 @@ export const DATA_FEATURES: readonly RegisteredFeature[] = [
     ],
   }),
   defineFeature({
+    id: 'board-spalten',
+    area: 'datenbanken',
+    since: '2026-12-22',
+    references: ['#453'],
+    ui: {},
+  }),
+  defineFeature({
     id: 'datenbank-sortieren',
     area: 'datenbanken',
     since: '2026-11-28',

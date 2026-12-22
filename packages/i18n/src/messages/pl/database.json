@@ -157,10 +157,25 @@
     "grabbed": "Podniesiono kartę „{title}”. {place}.",
     "cancelled": "Przenoszenie anulowane. Karta „{title}” pozostaje na swoim miejscu.",
     "dropped": "Upuszczono kartę „{title}”. {place}.",
-    "sortedHint": "Ten widok jest posortowany, dlatego sortowanie decyduje o miejscu w kolumnie. Usuń sortowanie, aby układać karty ręcznie.",
+    "sortedHint": "Tutaj o miejscu w kolumnie decyduje sortowanie. Usuń je, aby układać karty ręcznie.",
     "moveFailed": "Nie przeniesiono karty „{title}”: {reason}",
     "placeFailed": "Element „{title}” znajduje się w nowej kolumnie, ale nie w wybranym miejscu: {reason}",
-    "dismiss": "Zamknij komunikat"
+    "dismiss": "Zamknij komunikat",
+    "columnMenu": "Ustaw kolumnę „{column}”",
+    "columnSort": "Sortuj według",
+    "columnSortNone": "Jak w widoku",
+    "columnSorted": "Własne sortowanie",
+    "columnLimit": "Pokaż najwyżej",
+    "columnLimitNone": "Wszystkie karty",
+    "columnLimitCount": "{count, plural, one {# karta} few {# karty} many {# kart} other {# karty}}",
+    "columnLeft": "W lewo",
+    "columnRight": "W prawo",
+    "columnHide": "Ukryj kolumnę",
+    "columnShow": "Pokaż kolumnę „{column}”",
+    "hiddenColumns": "Ukryte",
+    "shownOf": "{shown} z {total}",
+    "showAll": "Pokaż wszystkie ({total})",
+    "showFewer": "Pokaż mniej"
   },
   "gallery": {
     "loading": "Ładowanie kart",
@@ -279,7 +294,9 @@
     "aiMarker": "Kolumna z instrukcją AI",
     "aiSetUp": "Skonfiguruj instrukcję AI",
     "aiEdit": "Edytuj instrukcję AI",
-    "aiFill": "Wypełnij kolumnę z użyciem AI"
+    "aiFill": "Wypełnij kolumnę z użyciem AI",
+    "optionUp": "Przesuń „{option}” w górę",
+    "optionDown": "Przesuń „{option}” w dół"
   },
   "config": {
     "relation": {

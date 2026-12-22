@@ -759,6 +759,15 @@
     },
     "where": "La barre d’onglets au-dessus d’une base de données."
   },
+  "board-spalten": {
+    "title": "Régler les colonnes du tableau",
+    "summary": "Chaque colonne d’un tableau peut être masquée, triée à part, limitée à un nombre de cartes et déplacée.",
+    "details": {
+      "p1": "Clique sur les trois points en tête d’une colonne. « Ouvert » peut être trié par échéance croissante, tandis que « Terminé » ne montre que les 5 dernières cartes. Sous une colonne limitée, « Tout afficher » montre le reste jusqu’à ce que tu quittes la vue. Les colonnes masquées figurent à la fin du tableau et reviennent en un clic.",
+      "p2": "« Vers la gauche » et « Vers la droite » changent l’ordre des options, qui vaut donc aussi dans les listes de choix et les autres tableaux. Dans la vue en table, tu ranges les mêmes options dans le menu de la colonne, là où se gèrent les options."
+    },
+    "where": "Les trois points en tête d’une colonne du tableau."
+  },
   "datenbank-eigenschaften": {
     "title": "Colonnes : texte, nombre, sélection, date, personne, fichiers",
     "summary": "Une base de données reçoit des colonnes de type texte, nombre, sélection, sélection multiple, date, case à cocher, adresse, e-mail, téléphone, personne et fichiers. S’y ajoutent quatre colonnes automatiques : créé le, modifié le, créé par, modifié par. Une date peut être une période. Relation, Rollup et Formule s’y ajoutent comme éléments distincts.",

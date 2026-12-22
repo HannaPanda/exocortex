@@ -759,6 +759,15 @@
     },
     "where": "La barra de pestañas encima de una base de datos."
   },
+  "board-spalten": {
+    "title": "Configurar las columnas del tablero",
+    "summary": "Cada columna de un tablero se puede ocultar, ordenar por su cuenta, limitar a un número de tarjetas y mover a otro lugar.",
+    "details": {
+      "p1": "Haz clic en los tres puntos de la cabecera de una columna. «Abierto» puede ir por fecha de vencimiento ascendente, mientras que «Hecho» muestra solo las últimas 5 tarjetas. Bajo una columna limitada, «Mostrar todas» enseña el resto hasta que salgas de la vista. Las columnas ocultas aparecen al final del tablero y vuelven con un clic.",
+      "p2": "«Mover a la izquierda» y «Mover a la derecha» cambian el orden de las opciones, que por eso vale también en las listas de selección y en otros tableros. En la tabla ordenas las mismas opciones en el menú de la columna, donde se gestionan las opciones."
+    },
+    "where": "Los tres puntos en la cabecera de una columna del tablero."
+  },
   "datenbank-eigenschaften": {
     "title": "Columnas: texto, número, selección, fecha, persona, archivos",
     "summary": "Una base de datos admite columnas de tipo texto, número, selección, selección múltiple, fecha, casilla de verificación, dirección, correo electrónico, teléfono, persona y archivos. A ello se suman cuatro columnas que se rellenan solas: creada el, modificada el, creada por, modificada por. Una fecha puede ser un intervalo. Relación, Rollup y fórmula figuran como una opción aparte.",

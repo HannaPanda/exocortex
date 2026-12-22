@@ -8,23 +8,17 @@ import {
 } from '@exocortex/auth';
 import {
   CONFIGURED_PROPERTY_TYPES,
-  configWithoutColorProperty,
   type CreateDatabasePropertyOptionRequest,
   type CreateDatabasePropertyRequest,
   databaseDatePropertyConfigSchema,
-  databaseFilterGroupSchema,
   type DatabaseOptionColor,
   type DatabaseProperty,
   type DatabasePropertyOption,
   type DatabasePropertyType,
-  databaseSortSchema,
-  filtersMentionProperty,
-  filtersWithoutProperty,
   parseDatePropertyConfig,
   parseFormulaConfig,
   renameFormulaProperty,
   type ReorderDatabasePropertyRequest,
-  sortsWithoutProperty,
   type UpdateDatabasePropertyOptionRequest,
   type UpdateDatabasePropertyRequest,
 } from '@exocortex/contracts';
@@ -49,6 +43,11 @@ import {
   PENDING_PROPERTY_ID,
   toDerivedRef,
 } from './derived-properties';
+import {
+  dropOptionFromViews,
+  dropPropertyFromViews,
+  placeOption,
+} from './property-options-and-views';
 import {
   numberExistingRows,
   parseUniqueIdConfigRequest,
@@ -443,7 +442,7 @@ export class DatabasePropertiesService {
         correlationId: input.correlationId,
         metadata: { collectionDocumentId: property.documentId, name: property.name },
       });
-      const changed = await this.dropPropertyFromViews(tx, property.documentId, input.propertyId);
+      const changed = await dropPropertyFromViews(tx, property.documentId, input.propertyId);
       await tx.databaseProperty.delete({ where: { id: input.propertyId } });
       return changed;
     });
@@ -462,46 +461,6 @@ export class DatabasePropertiesService {
       });
     }
     return { deleted: true };
-  }
-
-  /**
-   * Takes a deleted column out of every view's sorts, filters and calendar
-   * colour (#408), in the transaction that deletes it (issue #296). The query
-   * engine refuses a rule naming a property the database no longer has, so a
-   * rule left behind would stop the view from rendering at all. A stored blob that does not parse is
-   * left alone: the read path refuses it on its own, and rewriting it here
-   * would replace something nobody can see with a guess.
-   */
-  private async dropPropertyFromViews(
-    tx: Prisma.TransactionClient,
-    collectionDocumentId: string,
-    propertyId: string,
-  ): Promise<boolean> {
-    const views = await tx.databaseView.findMany({
-      where: { documentId: collectionDocumentId },
-      select: { id: true, filters: true, sorts: true, config: true },
-    });
-    let changed = false;
-    for (const view of views) {
-      const sorts = databaseSortSchema.array().safeParse(view.sorts);
-      const filters = databaseFilterGroupSchema.safeParse(view.filters);
-      const data: Prisma.DatabaseViewUpdateInput = {};
-      if (sorts.success && sorts.data.some((sort) => sort.propertyId === propertyId))
-        data.sorts = sortsWithoutProperty(sorts.data, propertyId) as Prisma.InputJsonValue;
-      // A hand-written recursive interface has no index signature, so it is
-      // not structurally Prisma's JSON type; the value was parsed just above.
-      if (filters.success && filtersMentionProperty(filters.data, propertyId))
-        data.filters = filtersWithoutProperty(
-          filters.data,
-          propertyId,
-        ) as unknown as Prisma.InputJsonValue;
-      const config = configWithoutColorProperty(view.config, propertyId);
-      if (config !== null) data.config = config as Prisma.InputJsonObject;
-      if (Object.keys(data).length === 0) continue;
-      await tx.databaseView.update({ where: { id: view.id }, data });
-      changed = true;
-    }
-    return changed;
   }
 
   async createOption(input: {
@@ -554,12 +513,18 @@ export class DatabasePropertiesService {
     const context = await this.requireCollection(option.property.documentId, input.userId);
     assertPolicy(canManageDatabaseSchema(context.role, context.document));
 
-    const updated = await this.prisma.databasePropertyOption.update({
-      where: { id: input.optionId },
-      data: {
-        ...(input.request.label === undefined ? {} : { label: input.request.label }),
-        ...(input.request.color === undefined ? {} : { color: input.request.color }),
-      },
+    const { afterOptionId } = input.request;
+    const updated = await this.prisma.$transaction(async (tx) => {
+      if (afterOptionId !== undefined) {
+        await placeOption(tx, option.propertyId, input.optionId, afterOptionId);
+      }
+      return tx.databasePropertyOption.update({
+        where: { id: input.optionId },
+        data: {
+          ...(input.request.label === undefined ? {} : { label: input.request.label }),
+          ...(input.request.color === undefined ? {} : { color: input.request.color }),
+        },
+      });
     });
 
     await this.realtime.emit(
@@ -591,6 +556,7 @@ export class DatabasePropertiesService {
     // back with it would now be refused as an unknown option.
     await this.prisma.$transaction(async (tx) => {
       await tx.databasePropertyOption.delete({ where: { id: input.optionId } });
+      await dropOptionFromViews(tx, option.property.documentId, input.optionId);
       await tx.$executeRaw`
         UPDATE "document_property_value"
         SET "textValue" = NULL, "updatedAt" = now()

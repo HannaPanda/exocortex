@@ -17,6 +17,7 @@ import {
   type CreateDatabaseViewRequest,
   DATABASE_ROW_BATCH_MAX,
   DATABASE_ROWS_PAGE_MAX,
+  type DatabaseBoardColumns,
   type DatabaseProperty,
   type DatabasePropertyOption,
   type DatabaseRow,
@@ -285,6 +286,45 @@ export function useUpdateDatabaseViewColumnWidths(documentId: string, viewId: st
       ),
     );
     mutation.mutate(columnWidths);
+  };
+}
+
+/**
+ * A board's column settings (issue #453), optimistic and in order like the
+ * column widths. It takes a function, so that two changes in a row each start
+ * from what the one before left.
+ */
+export function useUpdateDatabaseBoardColumns(documentId: string, viewId: string) {
+  const client = useQueryClient();
+  const viewsKey = databaseQueryKeys.views(documentId);
+  const mutationKey = ['database', documentId, 'view-board-columns', viewId];
+  const mutation = useMutation({
+    mutationKey,
+    scope: { id: `database-view-board-columns-${viewId}` },
+    mutationFn: (boardColumns: DatabaseBoardColumns) =>
+      apiRequest<DatabaseView>(`/api/documents/${documentId}/views/${viewId}`, {
+        method: 'PATCH',
+        body: { config: { boardColumns } },
+      }),
+    onSettled: () => {
+      if (client.isMutating({ mutationKey }) > 1) return;
+      void client.invalidateQueries({ queryKey: viewsKey });
+    },
+  });
+
+  return (change: (current: DatabaseBoardColumns) => DatabaseBoardColumns) => {
+    void client.cancelQueries({ queryKey: viewsKey });
+    const view = client
+      .getQueryData<DatabaseView[]>(viewsKey)
+      ?.find((entry) => entry.id === viewId);
+    if (view === undefined) return;
+    const boardColumns = change(view.config.boardColumns);
+    client.setQueryData<DatabaseView[]>(viewsKey, (views) =>
+      views?.map((entry) =>
+        entry.id === viewId ? { ...entry, config: { ...entry.config, boardColumns } } : entry,
+      ),
+    );
+    mutation.mutate(boardColumns);
   };
 }
 

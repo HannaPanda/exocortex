@@ -2,6 +2,7 @@ import { z } from 'zod';
 
 import { foreignTextSchema } from './ai-trust';
 import { databasePropertyAiSchema } from './database-ai-fill';
+import { databaseBoardColumnsSchema } from './database-board';
 import { databaseNameOrIdSchema } from './database-value-resolution';
 import { documentSummarySchema } from './documents';
 import { documentTitleSchema, idSchema, isoDateTimeSchema, paginationSchema } from './primitives';
@@ -140,6 +141,8 @@ export const MAX_INITIAL_PROPERTY_OPTIONS = 100;
 export const updateDatabasePropertyOptionRequestSchema = z.object({
   label: z.string().trim().min(1).max(100).optional(),
   color: databaseOptionColorSchema.optional(),
+  /** The option this one goes behind, or null for the first place (issue #453). */
+  afterOptionId: idSchema.nullable().optional(),
 });
 export type UpdateDatabasePropertyOptionRequest = z.infer<
   typeof updateDatabasePropertyOptionRequestSchema
@@ -546,6 +549,8 @@ const databaseViewConfigFields = {
    * default icon is never drawn there. On unless a view switches it off.
    */
   showRowIcons: z.boolean(),
+  /** BOARD only: hidden columns, their limit and their own order (issue #453). */
+  boardColumns: databaseBoardColumnsSchema,
 } as const;
 
 /** Read shape: defaults fill in what a view stored before a field existed. */
@@ -559,6 +564,7 @@ export const databaseViewConfigSchema = z.object({
   columnWidths: databaseViewConfigFields.columnWidths.default({}),
   rowHeight: databaseViewConfigFields.rowHeight.default('short'),
   showRowIcons: databaseViewConfigFields.showRowIcons.default(true),
+  boardColumns: databaseViewConfigFields.boardColumns.default({}),
 });
 export type DatabaseViewConfig = z.infer<typeof databaseViewConfigSchema>;
 
@@ -579,6 +585,7 @@ export const databaseViewConfigUpdateSchema = z.object({
   columnWidths: databaseViewConfigFields.columnWidths.optional(),
   rowHeight: databaseViewConfigFields.rowHeight.optional(),
   showRowIcons: databaseViewConfigFields.showRowIcons.optional(),
+  boardColumns: databaseViewConfigFields.boardColumns.optional(),
 });
 
 export const databaseViewSchema = z.object({

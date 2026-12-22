@@ -759,6 +759,15 @@
     },
     "where": "De tabbladenbalk boven een database."
   },
+  "board-spalten": {
+    "title": "Bordkolommen instellen",
+    "summary": "Elke kolom van een bord kun je verbergen, apart sorteren, beperken tot een aantal kaarten en verplaatsen.",
+    "details": {
+      "p1": "Klik op de drie puntjes boven een bordkolom. ‘Open’ kan oplopend op vervaldatum staan, terwijl ‘Klaar’ alleen de laatste 5 kaarten toont. Onder een beperkte kolom laat ‘Alle tonen’ de rest zien tot je de weergave verlaat. Verborgen kolommen staan aan het einde van het bord en komen met één klik terug.",
+      "p2": "‘Naar links’ en ‘Naar rechts’ veranderen de volgorde van de opties, die daarom ook geldt in keuzelijsten en andere borden. In de tabel orden je dezelfde opties in het kolommenu, waar je opties beheert."
+    },
+    "where": "De drie puntjes boven een bordkolom."
+  },
   "datenbank-eigenschaften": {
     "title": "Kolommen: tekst, getal, selectie, datum, persoon, bestanden",
     "summary": "Een database krijgt kolommen van het type tekst, getal, selectie, meervoudige selectie, datum, selectievakje, adres, e-mail, telefoon, persoon en bestanden. Daarnaast zijn er vier kolommen die zichzelf vullen: aangemaakt op, gewijzigd op, aangemaakt door, gewijzigd door. Een datum mag een periode zijn. Koppeling, Rollup en formule staan er als afzonderlijk item naast.",

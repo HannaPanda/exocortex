@@ -157,10 +157,25 @@
     "grabbed": "„{title}” opgepakt. {place}.",
     "cancelled": "Verplaatsen geannuleerd. „{title}” blijft waar de kaart was.",
     "dropped": "„{title}” neergezet. {place}.",
-    "sortedHint": "Deze weergave is gesorteerd, daarom bepaalt de sortering de positie in de kolom. Verwijder de sortering om kaarten handmatig te ordenen.",
+    "sortedHint": "Hier bepaalt een sortering de plaats in de kolom. Verwijder die om kaarten met de hand te ordenen.",
     "moveFailed": "„{title}” is niet verplaatst: {reason}",
     "placeFailed": "„{title}” staat in de nieuwe kolom, maar niet op de gekozen plek: {reason}",
-    "dismiss": "Melding sluiten"
+    "dismiss": "Melding sluiten",
+    "columnMenu": "Kolom ‘{column}’ instellen",
+    "columnSort": "Sorteren op",
+    "columnSortNone": "Zoals de weergave",
+    "columnSorted": "Eigen sortering",
+    "columnLimit": "Hoogstens tonen",
+    "columnLimitNone": "Alle kaarten",
+    "columnLimitCount": "{count, plural, one {# kaart} other {# kaarten}}",
+    "columnLeft": "Naar links",
+    "columnRight": "Naar rechts",
+    "columnHide": "Kolom verbergen",
+    "columnShow": "Kolom ‘{column}’ tonen",
+    "hiddenColumns": "Verborgen",
+    "shownOf": "{shown} van {total}",
+    "showAll": "Alle {total} tonen",
+    "showFewer": "Minder tonen"
   },
   "gallery": {
     "loading": "Kaarten worden geladen",
@@ -279,7 +294,9 @@
     "aiMarker": "Kolom met AI-instructie",
     "aiSetUp": "AI-instructie instellen",
     "aiEdit": "AI-instructie bewerken",
-    "aiFill": "Kolom invullen met AI"
+    "aiFill": "Kolom invullen met AI",
+    "optionUp": "‘{option}’ omhoog",
+    "optionDown": "‘{option}’ omlaag"
   },
   "config": {
     "relation": {

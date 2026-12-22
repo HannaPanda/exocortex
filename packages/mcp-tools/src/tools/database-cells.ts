@@ -205,6 +205,8 @@ export function describeViewLine(view: DatabaseView): string {
   if (view.groupByPropertyId !== null) parts.push(`gruppiert nach: ${view.groupByPropertyId}`);
   const hidden = view.config.visibleProperties.filter((entry) => !entry.visible).length;
   if (hidden > 0) parts.push(`ausgeblendete Spalten: ${hidden}`);
+  const boardColumns = Object.keys(view.config.boardColumns).length;
+  if (boardColumns > 0) parts.push(`eingestellte Board-Spalten: ${boardColumns}`);
   return `- ${view.name} (${parts.join(', ')})`;
 }
 
