@@ -383,6 +383,7 @@
     },
     "byModel": "Per modello",
     "byConnection": "Per connessione",
+    "byWorkspace": "Per area di lavoro",
     "modelTable": {
       "caption": "La frequenza d’uso di ciascun modello, quanto costa, quanto è affidabile e quanto velocemente risponde.",
       "model": "Modello",
@@ -414,6 +415,27 @@
         "unknown": "Non registrato"
       },
       "personalHidden": "In forma aggregata e anonima: le connessioni personali e la relativa quota sono visibili solo a chi ne è titolare."
+    },
+    "workspaceTable": {
+      "caption": "Quale area di lavoro ha consumato quanto e per cosa, e con quale chiave è stato pagato.",
+      "workspace": "Area di lavoro",
+      "runs": "Esecuzioni",
+      "tokens": "Token in/out",
+      "cost": "Costi",
+      "estimated": "stimati",
+      "deployment": "Chiave dell’installazione",
+      "ownKey": "Chiave propria",
+      "personal": "Con connessioni personali",
+      "personalHidden": "Riepilogo senza area di lavoro: ciò che una persona paga da sé lo vede solo lei.",
+      "kind": {
+        "chat": "Esecuzioni IA",
+        "image": "Immagini di copertina",
+        "fill": "Colonne IA",
+        "suggestion": "Suggerimenti",
+        "extraction": "Lettura PDF",
+        "transcription": "Messaggi vocali",
+        "speech": "Lettura ad alta voce"
+      }
     },
     "noRunsTitle": "Nessuna esecuzione in questo periodo",
     "noRunsDescription": "Non appena l’IA viene utilizzata, qui troverai quanto è costato ciascun modello.",

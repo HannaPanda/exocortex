@@ -672,6 +672,14 @@ ADR-090), and the per-model table lists a model's pictures and its runs as two
 rows (`kind`: `image` / `chat`). The range defaults to thirty days and may
 not exceed a year.
 
+**Which workspace** (issue #262) is the table "Nach Arbeitsbereich": one line
+per workspace and kind, the costliest workspace first, with what the
+deployment's key paid (`deploymentRuns`, `deploymentMicroUsd`) beside what the
+workspace's own key paid (`cost.ownKey*`). A run whose payer was never recorded
+is in the total and in neither. What people paid with their own connections
+leaves its workspace and is one line without one, because a personal workspace
+names its owner.
+
 **Who paid** (issue #406, stage 4) is a table of its own, "Nach Verbindung":
 one line per connection of the deployment and per workspace connection, named
 with its workspace, and one line for every person's own connection together,

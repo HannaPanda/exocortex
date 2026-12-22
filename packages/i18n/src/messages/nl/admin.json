@@ -383,6 +383,7 @@
     },
     "byModel": "Per model",
     "byConnection": "Per verbinding",
+    "byWorkspace": "Per werkruimte",
     "modelTable": {
       "caption": "Welk model hoe vaak, wat het kost, hoe betrouwbaar en hoe snel het antwoordt.",
       "model": "Model",
@@ -414,6 +415,27 @@
         "unknown": "Niet geregistreerd"
       },
       "personalHidden": "Samengevat en anoniem: eigen verbindingen en het bijbehorende quotum zijn alleen zichtbaar voor de eigenaar."
+    },
+    "workspaceTable": {
+      "caption": "Welke werkruimte hoeveel waarvoor heeft verbruikt en met wiens sleutel dat is betaald.",
+      "workspace": "Werkruimte",
+      "runs": "Runs",
+      "tokens": "Tokens in/uit",
+      "cost": "Kosten",
+      "estimated": "geschat",
+      "deployment": "Sleutel van de installatie",
+      "ownKey": "Eigen sleutel",
+      "personal": "Met eigen verbindingen van personen",
+      "personalHidden": "Samengevoegd en zonder werkruimte: wat iemand zelf betaalt, ziet alleen die persoon.",
+      "kind": {
+        "chat": "AI-runs",
+        "image": "Omslagafbeeldingen",
+        "fill": "AI-kolommen",
+        "suggestion": "Suggesties",
+        "extraction": "PDF uitlezen",
+        "transcription": "Spraakberichten",
+        "speech": "Voorlezen"
+      }
     },
     "noRunsTitle": "Geen runs in deze periode",
     "noRunsDescription": "Zodra de AI wordt gebruikt, zie je hier welk model wat heeft gekost.",

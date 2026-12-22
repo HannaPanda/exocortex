@@ -383,6 +383,7 @@
     },
     "byModel": "Nach Modell",
     "byConnection": "Nach Verbindung",
+    "byWorkspace": "Nach Arbeitsbereich",
     "modelTable": {
       "caption": "Welches Modell wie oft, was es kostet, wie zuverlässig und wie schnell es antwortet.",
       "model": "Modell",
@@ -414,6 +415,27 @@
         "unknown": "Nicht erfasst"
       },
       "personalHidden": "Zusammengefasst und ohne Namen: eigene Verbindungen und ihr Kontingent sieht nur, wem sie gehören."
+    },
+    "workspaceTable": {
+      "caption": "Welcher Arbeitsbereich wofür wie viel verbraucht hat und mit wessen Schlüssel es bezahlt wurde.",
+      "workspace": "Arbeitsbereich",
+      "runs": "Läufe",
+      "tokens": "Tokens rein/raus",
+      "cost": "Kosten",
+      "estimated": "geschätzt",
+      "deployment": "Schlüssel der Installation",
+      "ownKey": "Eigener Schlüssel",
+      "personal": "Mit eigenen Verbindungen von Personen",
+      "personalHidden": "Zusammengefasst und ohne Arbeitsbereich: was jemand selbst bezahlt, sieht nur diese Person.",
+      "kind": {
+        "chat": "KI-Läufe",
+        "image": "Titelbilder",
+        "fill": "KI-Spalten",
+        "suggestion": "Vorschläge",
+        "extraction": "PDF-Auslesen",
+        "transcription": "Sprachnachrichten",
+        "speech": "Vorlesen"
+      }
     },
     "noRunsTitle": "Keine Läufe in diesem Zeitraum",
     "noRunsDescription": "Sobald die KI benutzt wird, steht hier, welches Modell was gekostet hat.",

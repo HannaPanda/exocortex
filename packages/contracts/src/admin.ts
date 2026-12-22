@@ -184,6 +184,16 @@ export const aiUsageStatusCountsSchema = z.record(
 );
 export type AiUsageStatusCounts = z.infer<typeof aiUsageStatusCountsSchema>;
 
+export const aiUsageKindSchema = z.enum([
+  'chat',
+  'image',
+  'fill',
+  'suggestion',
+  'extraction',
+  'transcription',
+  'speech',
+]);
+
 export const aiUsageModelRowSchema = z.object({
   model: z.string(),
   provider: z.string(),
@@ -195,9 +205,7 @@ export const aiUsageModelRowSchema = z.object({
    * (issue #211, ADR-136), or answers read out (issue #436, ADR-143). A
    * model that did several has a row of each.
    */
-  kind: z
-    .enum(['chat', 'image', 'fill', 'suggestion', 'extraction', 'transcription', 'speech'])
-    .default('chat'),
+  kind: aiUsageKindSchema.default('chat'),
   /** The registry's display name, or null for a model the registry no longer holds. */
   displayName: z.string().nullable(),
   runs: z.number().int().nonnegative(),
@@ -230,6 +238,22 @@ export const aiUsageConnectionRowSchema = z.object({
   cost: aiUsageCostSchema,
 });
 export type AiUsageConnectionRow = z.infer<typeof aiUsageConnectionRowSchema>;
+
+export const aiUsageWorkspaceRowSchema = z.object({
+  /** Null for the one line of everything people paid with their own connections. */
+  workspaceId: z.string().nullable(),
+  workspaceName: z.string().nullable(),
+  /** What the runs were; null on the line without a workspace. */
+  kind: aiUsageKindSchema.nullable(),
+  runs: z.number().int().nonnegative(),
+  tokens: aiUsageTokensSchema,
+  /** `ownKeyRuns` and `ownKeyMicroUsd` are the workspace's own key here. */
+  cost: aiUsageCostSchema,
+  /** What the deployment's key paid. The rest is a run whose payer is unknown. */
+  deploymentRuns: z.number().int().nonnegative(),
+  deploymentMicroUsd: z.number().int().nonnegative(),
+});
+export type AiUsageWorkspaceRow = z.infer<typeof aiUsageWorkspaceRowSchema>;
 
 export const aiUsageErrorRowSchema = z.object({
   /** Null groups the runs that ended badly without naming a code. */
@@ -276,6 +300,13 @@ export const aiUsageResponseSchema = z.object({
    * line with `scope` null.
    */
   byConnection: z.array(aiUsageConnectionRowSchema),
+  /**
+   * The same figures by workspace and kind (issue #262), the costliest
+   * workspace first. Runs a person paid for themselves are left out of their
+   * workspace and folded into one nameless line, for the reason above: a
+   * personal workspace names its owner.
+   */
+  byWorkspace: z.array(aiUsageWorkspaceRowSchema),
   byErrorCode: z.array(aiUsageErrorRowSchema),
   daily: z.array(aiUsageDaySchema),
 });

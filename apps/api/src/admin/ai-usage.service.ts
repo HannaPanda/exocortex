@@ -11,6 +11,7 @@ import {
   type AiUsageResponse,
   type AiUsageStatusCounts,
   type AiUsageTokens,
+  type AiUsageWorkspaceRow,
 } from '@exocortex/contracts';
 import { type PrismaClient } from '@exocortex/database';
 
@@ -135,16 +136,25 @@ export class AiUsageService {
   async usage(query: AiUsageQuery): Promise<AiUsageResponse> {
     const { from, to } = this.resolveRange(query);
 
-    const [totals, statusRows, modelRows, connectionRows, errorRows, dailyRows, percentiles] =
-      await Promise.all([
-        this.totals(from, to),
-        this.byStatus(from, to),
-        this.byModel(from, to),
-        this.byConnection(from, to),
-        this.byErrorCode(from, to),
-        this.daily(from, to),
-        this.durationPercentiles(from, to),
-      ]);
+    const [
+      totals,
+      statusRows,
+      modelRows,
+      connectionRows,
+      workspaceRows,
+      errorRows,
+      dailyRows,
+      percentiles,
+    ] = await Promise.all([
+      this.totals(from, to),
+      this.byStatus(from, to),
+      this.byModel(from, to),
+      this.byConnection(from, to),
+      this.byWorkspace(from, to),
+      this.byErrorCode(from, to),
+      this.daily(from, to),
+      this.durationPercentiles(from, to),
+    ]);
 
     const byStatus = emptyStatusCounts();
     for (const row of statusRows) byStatus[AI_RUN_STATUS_TO_CONTRACT[row.status]] = toInt(row.runs);
@@ -163,6 +173,7 @@ export class AiUsageService {
       prunedRuns: toInt(totals.prunedRuns),
       byModel: modelRows.map(toModelRow),
       byConnection: connectionRows.map(toConnectionRow),
+      byWorkspace: workspaceRows.map(toWorkspaceRow),
       byErrorCode: errorRows.map((row): AiUsageErrorRow => ({
         errorCode: row.errorCode,
         runs: toInt(row.runs),
@@ -351,6 +362,66 @@ export class AiUsageService {
   }
 
   /**
+   * Which workspace caused what, and who paid (issue #262).
+   *
+   * Runs paid with a person's own connection leave their workspace and form
+   * one line without one: a personal workspace names its owner, and what a
+   * person spends on their own key is theirs alone (ADR-129).
+   */
+  private async byWorkspace(from: Date, to: Date): Promise<WorkspaceAggregateRow[]> {
+    return this.prisma.$queryRaw<WorkspaceAggregateRow[]>`
+      WITH "counted" AS (
+        SELECT
+          r.*,
+          CASE WHEN r."billingScope" IS DISTINCT FROM 'USER' THEN r."workspaceId" END AS "place",
+          CASE WHEN r."billingScope" IS DISTINCT FROM 'USER'
+            THEN LOWER(r."kind"::text) END AS "what",
+          COALESCE(r."providerCostMicroUsd", r."estimatedCostMicroUsd", 0) AS "costMicroUsd"
+        FROM "ai_run" r
+        WHERE r."createdAt" >= ${from} AND r."createdAt" < ${to}
+      )
+      SELECT
+        c."place" AS "workspaceId",
+        MAX(w."name") AS "workspaceName",
+        c."what" AS "kind",
+        COUNT(*) AS "runs",
+        COALESCE(SUM(c."inputTokens"), 0) AS "inputTokens",
+        COALESCE(SUM(c."outputTokens"), 0) AS "outputTokens",
+        COALESCE(SUM(c."cachedInputTokens"), 0) AS "cachedInputTokens",
+        COALESCE(SUM(c."reasoningTokens"), 0) AS "reasoningTokens",
+        COUNT(c."reasoningTokens") AS "reasoningRuns",
+        COALESCE(SUM(c."outputTokens") FILTER (WHERE c."reasoningTokens" IS NOT NULL), 0)
+          AS "reasoningOfOutput",
+        COALESCE(SUM(c."providerCostMicroUsd"), 0) AS "measuredMicroUsd",
+        COALESCE(SUM(c."estimatedCostMicroUsd"), 0) AS "estimatedMicroUsd",
+        COUNT(c."providerCostMicroUsd") AS "measuredRuns",
+        COUNT(c."estimatedCostMicroUsd") AS "estimatedRuns",
+        COUNT(*) FILTER (
+          WHERE c."inputTokens" IS NOT NULL
+            AND c."providerCostMicroUsd" IS NULL
+            AND c."estimatedCostMicroUsd" IS NULL
+        ) AS "unpricedRuns",
+        COUNT(*) FILTER (WHERE c."billingScope" IN ('USER', 'WORKSPACE')) AS "ownKeyRuns",
+        COALESCE(SUM(c."costMicroUsd") FILTER (
+          WHERE c."billingScope" IN ('USER', 'WORKSPACE')
+        ), 0) AS "ownKeyMicroUsd",
+        COUNT(*) FILTER (WHERE c."billingScope" = 'SYSTEM') AS "deploymentRuns",
+        COALESCE(SUM(c."costMicroUsd") FILTER (WHERE c."billingScope" = 'SYSTEM'), 0)
+          AS "deploymentMicroUsd",
+        COALESCE(SUM(c."toolIterations"), 0) AS "toolIterations"
+      FROM "counted" c
+      LEFT JOIN "workspace" w ON w."id" = c."place"
+      GROUP BY c."place", c."what"
+      ORDER BY
+        c."place" IS NULL,
+        SUM(SUM(c."costMicroUsd")) OVER (PARTITION BY c."place") DESC,
+        c."place",
+        SUM(c."costMicroUsd") DESC,
+        COUNT(*) DESC
+    `;
+  }
+
+  /**
    * How often each error code came up.
    *
    * Only `FAILED` and `TIMED_OUT` rows: a cancelled run carries an error code
@@ -429,6 +500,27 @@ function toConnectionRow(row: ConnectionAggregateRow): AiUsageConnectionRow {
     runs: toInt(row.runs),
     tokens: toTokens(row),
     cost: toCost(row),
+  };
+}
+
+interface WorkspaceAggregateRow extends AggregateRow {
+  workspaceId: string | null;
+  workspaceName: string | null;
+  kind: AiUsageWorkspaceRow['kind'];
+  deploymentRuns: bigint;
+  deploymentMicroUsd: bigint | null;
+}
+
+function toWorkspaceRow(row: WorkspaceAggregateRow): AiUsageWorkspaceRow {
+  return {
+    workspaceId: row.workspaceId,
+    workspaceName: row.workspaceName,
+    kind: row.kind,
+    runs: toInt(row.runs),
+    tokens: toTokens(row),
+    cost: toCost(row),
+    deploymentRuns: toInt(row.deploymentRuns),
+    deploymentMicroUsd: toInt(row.deploymentMicroUsd),
   };
 }
 

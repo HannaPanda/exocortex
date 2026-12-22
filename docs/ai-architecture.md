@@ -241,7 +241,9 @@ and they were left out.
 **Usage by connection.** The admin report (`GET /api/admin/ai-usage`,
 `exo_ai_usage`) adds `byConnection`: the deployment's and the workspaces'
 connections by name, every person's own connections as one line without a
-name, an id or a person. A person reads their own usage per connection, and
+name, an id or a person; and `byWorkspace` (issue #262), by workspace and
+kind with the deployment's and the workspace's share, personal connections
+again one line and without a workspace. A person reads their own usage per connection, and
 what a workspace or the deployment paid for their runs, at
 `GET /api/me/ai-usage` (`exo_ai_usage_mine`, both surfaces) and in
 Einstellungen → KI-Anbieter. Quotas are the provider's own answer to the free

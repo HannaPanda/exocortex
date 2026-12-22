@@ -32,6 +32,8 @@ import { useAdminAiUsage } from '@/lib/api/admin-queries';
 import { useFormatter } from '@/lib/formatter';
 import { formatMicroUsd } from '@/lib/money';
 
+import { UsageByWorkspace } from './usage-workspaces';
+
 type Formatter = ReturnType<typeof useFormatter>;
 type Translator = ReturnType<typeof useTranslations<'admin.usage'>>;
 
@@ -545,6 +547,13 @@ export function UsageReport() {
           <ModelTable usage={usage} />
         )}
       </section>
+
+      {usage.byWorkspace.length === 0 ? null : (
+        <section className="space-y-2">
+          <SectionRule>{t('byWorkspace')}</SectionRule>
+          <UsageByWorkspace rows={usage.byWorkspace} />
+        </section>
+      )}
 
       {usage.byConnection.length === 0 ? null : (
         <section className="space-y-2">

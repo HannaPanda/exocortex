@@ -383,6 +383,7 @@
     },
     "byModel": "Według modelu",
     "byConnection": "Według połączenia",
+    "byWorkspace": "Według obszaru roboczego",
     "modelTable": {
       "caption": "Który model, jak często, ile kosztuje, jak niezawodnie i jak szybko odpowiada.",
       "model": "Model",
@@ -414,6 +415,27 @@
         "unknown": "Nie zarejestrowano"
       },
       "personalHidden": "Zbiorczo i bez nazw: własne połączenia i ich limit widzi tylko ich właściciel."
+    },
+    "workspaceTable": {
+      "caption": "Który obszar roboczy ile i na co zużył oraz czyim kluczem za to zapłacono.",
+      "workspace": "Obszar roboczy",
+      "runs": "Uruchomienia",
+      "tokens": "Tokeny wej./wyj.",
+      "cost": "Koszt",
+      "estimated": "szacunkowo",
+      "deployment": "Klucz instalacji",
+      "ownKey": "Własny klucz",
+      "personal": "Z własnymi połączeniami osób",
+      "personalHidden": "Łącznie i bez obszaru roboczego: to, za co ktoś płaci sam, widzi tylko ta osoba.",
+      "kind": {
+        "chat": "Uruchomienia AI",
+        "image": "Obrazy okładek",
+        "fill": "Kolumny AI",
+        "suggestion": "Sugestie",
+        "extraction": "Odczyt PDF",
+        "transcription": "Wiadomości głosowe",
+        "speech": "Czytanie na głos"
+      }
     },
     "noRunsTitle": "Brak uruchomień w tym okresie",
     "noRunsDescription": "Gdy tylko AI zostanie użyte, pojawi się tutaj informacja, ile kosztował dany model.",

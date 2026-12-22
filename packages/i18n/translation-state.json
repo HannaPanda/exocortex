@@ -3171,6 +3171,9 @@
       "source": "c6d6b3a95ea13e9f",
       "output": "2fbd410f0979fdc3"
     },
+    "admin.usage.byWorkspace": {
+      "source": "84dc5c802cce07b0"
+    },
     "admin.usage.cachedShare": {
       "source": "b807e8746c546138",
       "output": "fb671e3f9e7f4dce"
@@ -3470,6 +3473,57 @@
     "admin.usage.toolIterations": {
       "source": "b75e72d44fab3070",
       "output": "44c41266628dd7e5"
+    },
+    "admin.usage.workspaceTable.caption": {
+      "source": "e2beeafff8c22c10"
+    },
+    "admin.usage.workspaceTable.cost": {
+      "source": "a8ddeee9f3d73108"
+    },
+    "admin.usage.workspaceTable.deployment": {
+      "source": "275ebb45cfb973d2"
+    },
+    "admin.usage.workspaceTable.estimated": {
+      "source": "8494f0b6db020805"
+    },
+    "admin.usage.workspaceTable.kind.chat": {
+      "source": "9448e3a9821691b6"
+    },
+    "admin.usage.workspaceTable.kind.extraction": {
+      "source": "774b33009ec6bcb8"
+    },
+    "admin.usage.workspaceTable.kind.fill": {
+      "source": "e5f375b3eb64a4f6"
+    },
+    "admin.usage.workspaceTable.kind.image": {
+      "source": "cb38fdcf29e8ecb7"
+    },
+    "admin.usage.workspaceTable.kind.speech": {
+      "source": "aa20c7e73b466bc4"
+    },
+    "admin.usage.workspaceTable.kind.suggestion": {
+      "source": "4238ec18355e579f"
+    },
+    "admin.usage.workspaceTable.kind.transcription": {
+      "source": "01f50135fc18e8c5"
+    },
+    "admin.usage.workspaceTable.ownKey": {
+      "source": "45efb73619f00c5e"
+    },
+    "admin.usage.workspaceTable.personal": {
+      "source": "73c8e0c3f14ce1bf"
+    },
+    "admin.usage.workspaceTable.personalHidden": {
+      "source": "d309f6f2e271fc13"
+    },
+    "admin.usage.workspaceTable.runs": {
+      "source": "3960fc83a23a77cb"
+    },
+    "admin.usage.workspaceTable.tokens": {
+      "source": "548b01939299eb30"
+    },
+    "admin.usage.workspaceTable.workspace": {
+      "source": "6a85b5763fef3b14"
     },
     "admin.users.activate": {
       "source": "cfc694292805b702",
@@ -39432,6 +39486,9 @@
       "source": "c6d6b3a95ea13e9f",
       "output": "1f74dd228add87b5"
     },
+    "admin.usage.byWorkspace": {
+      "source": "84dc5c802cce07b0"
+    },
     "admin.usage.cachedShare": {
       "source": "b807e8746c546138",
       "output": "13a911768448c097"
@@ -39731,6 +39788,57 @@
     "admin.usage.toolIterations": {
       "source": "b75e72d44fab3070",
       "output": "8cb67589cb3bdef2"
+    },
+    "admin.usage.workspaceTable.caption": {
+      "source": "e2beeafff8c22c10"
+    },
+    "admin.usage.workspaceTable.cost": {
+      "source": "a8ddeee9f3d73108"
+    },
+    "admin.usage.workspaceTable.deployment": {
+      "source": "275ebb45cfb973d2"
+    },
+    "admin.usage.workspaceTable.estimated": {
+      "source": "8494f0b6db020805"
+    },
+    "admin.usage.workspaceTable.kind.chat": {
+      "source": "9448e3a9821691b6"
+    },
+    "admin.usage.workspaceTable.kind.extraction": {
+      "source": "774b33009ec6bcb8"
+    },
+    "admin.usage.workspaceTable.kind.fill": {
+      "source": "e5f375b3eb64a4f6"
+    },
+    "admin.usage.workspaceTable.kind.image": {
+      "source": "cb38fdcf29e8ecb7"
+    },
+    "admin.usage.workspaceTable.kind.speech": {
+      "source": "aa20c7e73b466bc4"
+    },
+    "admin.usage.workspaceTable.kind.suggestion": {
+      "source": "4238ec18355e579f"
+    },
+    "admin.usage.workspaceTable.kind.transcription": {
+      "source": "01f50135fc18e8c5"
+    },
+    "admin.usage.workspaceTable.ownKey": {
+      "source": "45efb73619f00c5e"
+    },
+    "admin.usage.workspaceTable.personal": {
+      "source": "73c8e0c3f14ce1bf"
+    },
+    "admin.usage.workspaceTable.personalHidden": {
+      "source": "d309f6f2e271fc13"
+    },
+    "admin.usage.workspaceTable.runs": {
+      "source": "3960fc83a23a77cb"
+    },
+    "admin.usage.workspaceTable.tokens": {
+      "source": "548b01939299eb30"
+    },
+    "admin.usage.workspaceTable.workspace": {
+      "source": "6a85b5763fef3b14"
     },
     "admin.users.activate": {
       "source": "cfc694292805b702",
@@ -75688,6 +75796,9 @@
       "source": "c6d6b3a95ea13e9f",
       "output": "d8f0c7309c85771d"
     },
+    "admin.usage.byWorkspace": {
+      "source": "84dc5c802cce07b0"
+    },
     "admin.usage.cachedShare": {
       "source": "b807e8746c546138",
       "output": "cc5f115315a7eea7"
@@ -75987,6 +76098,57 @@
     "admin.usage.toolIterations": {
       "source": "b75e72d44fab3070",
       "output": "f186c7dd96236a01"
+    },
+    "admin.usage.workspaceTable.caption": {
+      "source": "e2beeafff8c22c10"
+    },
+    "admin.usage.workspaceTable.cost": {
+      "source": "a8ddeee9f3d73108"
+    },
+    "admin.usage.workspaceTable.deployment": {
+      "source": "275ebb45cfb973d2"
+    },
+    "admin.usage.workspaceTable.estimated": {
+      "source": "8494f0b6db020805"
+    },
+    "admin.usage.workspaceTable.kind.chat": {
+      "source": "9448e3a9821691b6"
+    },
+    "admin.usage.workspaceTable.kind.extraction": {
+      "source": "774b33009ec6bcb8"
+    },
+    "admin.usage.workspaceTable.kind.fill": {
+      "source": "e5f375b3eb64a4f6"
+    },
+    "admin.usage.workspaceTable.kind.image": {
+      "source": "cb38fdcf29e8ecb7"
+    },
+    "admin.usage.workspaceTable.kind.speech": {
+      "source": "aa20c7e73b466bc4"
+    },
+    "admin.usage.workspaceTable.kind.suggestion": {
+      "source": "4238ec18355e579f"
+    },
+    "admin.usage.workspaceTable.kind.transcription": {
+      "source": "01f50135fc18e8c5"
+    },
+    "admin.usage.workspaceTable.ownKey": {
+      "source": "45efb73619f00c5e"
+    },
+    "admin.usage.workspaceTable.personal": {
+      "source": "73c8e0c3f14ce1bf"
+    },
+    "admin.usage.workspaceTable.personalHidden": {
+      "source": "d309f6f2e271fc13"
+    },
+    "admin.usage.workspaceTable.runs": {
+      "source": "3960fc83a23a77cb"
+    },
+    "admin.usage.workspaceTable.tokens": {
+      "source": "548b01939299eb30"
+    },
+    "admin.usage.workspaceTable.workspace": {
+      "source": "6a85b5763fef3b14"
     },
     "admin.users.activate": {
       "source": "cfc694292805b702",
@@ -111920,6 +112082,9 @@
       "source": "c6d6b3a95ea13e9f",
       "output": "754cc270c01755e8"
     },
+    "admin.usage.byWorkspace": {
+      "source": "84dc5c802cce07b0"
+    },
     "admin.usage.cachedShare": {
       "source": "b807e8746c546138",
       "output": "f5fa588a9f990810"
@@ -112219,6 +112384,57 @@
     "admin.usage.toolIterations": {
       "source": "b75e72d44fab3070",
       "output": "31b5ceaaefe5321f"
+    },
+    "admin.usage.workspaceTable.caption": {
+      "source": "e2beeafff8c22c10"
+    },
+    "admin.usage.workspaceTable.cost": {
+      "source": "a8ddeee9f3d73108"
+    },
+    "admin.usage.workspaceTable.deployment": {
+      "source": "275ebb45cfb973d2"
+    },
+    "admin.usage.workspaceTable.estimated": {
+      "source": "8494f0b6db020805"
+    },
+    "admin.usage.workspaceTable.kind.chat": {
+      "source": "9448e3a9821691b6"
+    },
+    "admin.usage.workspaceTable.kind.extraction": {
+      "source": "774b33009ec6bcb8"
+    },
+    "admin.usage.workspaceTable.kind.fill": {
+      "source": "e5f375b3eb64a4f6"
+    },
+    "admin.usage.workspaceTable.kind.image": {
+      "source": "cb38fdcf29e8ecb7"
+    },
+    "admin.usage.workspaceTable.kind.speech": {
+      "source": "aa20c7e73b466bc4"
+    },
+    "admin.usage.workspaceTable.kind.suggestion": {
+      "source": "4238ec18355e579f"
+    },
+    "admin.usage.workspaceTable.kind.transcription": {
+      "source": "01f50135fc18e8c5"
+    },
+    "admin.usage.workspaceTable.ownKey": {
+      "source": "45efb73619f00c5e"
+    },
+    "admin.usage.workspaceTable.personal": {
+      "source": "73c8e0c3f14ce1bf"
+    },
+    "admin.usage.workspaceTable.personalHidden": {
+      "source": "d309f6f2e271fc13"
+    },
+    "admin.usage.workspaceTable.runs": {
+      "source": "3960fc83a23a77cb"
+    },
+    "admin.usage.workspaceTable.tokens": {
+      "source": "548b01939299eb30"
+    },
+    "admin.usage.workspaceTable.workspace": {
+      "source": "6a85b5763fef3b14"
     },
     "admin.users.activate": {
       "source": "cfc694292805b702",
@@ -148150,6 +148366,9 @@
       "source": "c6d6b3a95ea13e9f",
       "output": "139a598170bcb10e"
     },
+    "admin.usage.byWorkspace": {
+      "source": "84dc5c802cce07b0"
+    },
     "admin.usage.cachedShare": {
       "source": "b807e8746c546138",
       "output": "e92d38582bd8eff6"
@@ -148449,6 +148668,57 @@
     "admin.usage.toolIterations": {
       "source": "b75e72d44fab3070",
       "output": "3840260a043d5dec"
+    },
+    "admin.usage.workspaceTable.caption": {
+      "source": "e2beeafff8c22c10"
+    },
+    "admin.usage.workspaceTable.cost": {
+      "source": "a8ddeee9f3d73108"
+    },
+    "admin.usage.workspaceTable.deployment": {
+      "source": "275ebb45cfb973d2"
+    },
+    "admin.usage.workspaceTable.estimated": {
+      "source": "8494f0b6db020805"
+    },
+    "admin.usage.workspaceTable.kind.chat": {
+      "source": "9448e3a9821691b6"
+    },
+    "admin.usage.workspaceTable.kind.extraction": {
+      "source": "774b33009ec6bcb8"
+    },
+    "admin.usage.workspaceTable.kind.fill": {
+      "source": "e5f375b3eb64a4f6"
+    },
+    "admin.usage.workspaceTable.kind.image": {
+      "source": "cb38fdcf29e8ecb7"
+    },
+    "admin.usage.workspaceTable.kind.speech": {
+      "source": "aa20c7e73b466bc4"
+    },
+    "admin.usage.workspaceTable.kind.suggestion": {
+      "source": "4238ec18355e579f"
+    },
+    "admin.usage.workspaceTable.kind.transcription": {
+      "source": "01f50135fc18e8c5"
+    },
+    "admin.usage.workspaceTable.ownKey": {
+      "source": "45efb73619f00c5e"
+    },
+    "admin.usage.workspaceTable.personal": {
+      "source": "73c8e0c3f14ce1bf"
+    },
+    "admin.usage.workspaceTable.personalHidden": {
+      "source": "d309f6f2e271fc13"
+    },
+    "admin.usage.workspaceTable.runs": {
+      "source": "3960fc83a23a77cb"
+    },
+    "admin.usage.workspaceTable.tokens": {
+      "source": "548b01939299eb30"
+    },
+    "admin.usage.workspaceTable.workspace": {
+      "source": "6a85b5763fef3b14"
     },
     "admin.users.activate": {
       "source": "cfc694292805b702",
@@ -184380,6 +184650,9 @@
       "source": "c6d6b3a95ea13e9f",
       "output": "c2469bd460066f40"
     },
+    "admin.usage.byWorkspace": {
+      "source": "84dc5c802cce07b0"
+    },
     "admin.usage.cachedShare": {
       "source": "b807e8746c546138",
       "output": "24d9528ebc2ecd9b"
@@ -184679,6 +184952,57 @@
     "admin.usage.toolIterations": {
       "source": "b75e72d44fab3070",
       "output": "620034a3a5c66f15"
+    },
+    "admin.usage.workspaceTable.caption": {
+      "source": "e2beeafff8c22c10"
+    },
+    "admin.usage.workspaceTable.cost": {
+      "source": "a8ddeee9f3d73108"
+    },
+    "admin.usage.workspaceTable.deployment": {
+      "source": "275ebb45cfb973d2"
+    },
+    "admin.usage.workspaceTable.estimated": {
+      "source": "8494f0b6db020805"
+    },
+    "admin.usage.workspaceTable.kind.chat": {
+      "source": "9448e3a9821691b6"
+    },
+    "admin.usage.workspaceTable.kind.extraction": {
+      "source": "774b33009ec6bcb8"
+    },
+    "admin.usage.workspaceTable.kind.fill": {
+      "source": "e5f375b3eb64a4f6"
+    },
+    "admin.usage.workspaceTable.kind.image": {
+      "source": "cb38fdcf29e8ecb7"
+    },
+    "admin.usage.workspaceTable.kind.speech": {
+      "source": "aa20c7e73b466bc4"
+    },
+    "admin.usage.workspaceTable.kind.suggestion": {
+      "source": "4238ec18355e579f"
+    },
+    "admin.usage.workspaceTable.kind.transcription": {
+      "source": "01f50135fc18e8c5"
+    },
+    "admin.usage.workspaceTable.ownKey": {
+      "source": "45efb73619f00c5e"
+    },
+    "admin.usage.workspaceTable.personal": {
+      "source": "73c8e0c3f14ce1bf"
+    },
+    "admin.usage.workspaceTable.personalHidden": {
+      "source": "d309f6f2e271fc13"
+    },
+    "admin.usage.workspaceTable.runs": {
+      "source": "3960fc83a23a77cb"
+    },
+    "admin.usage.workspaceTable.tokens": {
+      "source": "548b01939299eb30"
+    },
+    "admin.usage.workspaceTable.workspace": {
+      "source": "6a85b5763fef3b14"
     },
     "admin.users.activate": {
       "source": "cfc694292805b702",
@@ -220610,6 +220934,9 @@
       "source": "c6d6b3a95ea13e9f",
       "output": "1f74dd228add87b5"
     },
+    "admin.usage.byWorkspace": {
+      "source": "84dc5c802cce07b0"
+    },
     "admin.usage.cachedShare": {
       "source": "b807e8746c546138",
       "output": "686fe5140c4f8ef4"
@@ -220909,6 +221236,57 @@
     "admin.usage.toolIterations": {
       "source": "b75e72d44fab3070",
       "output": "54c10f5aed10c4c1"
+    },
+    "admin.usage.workspaceTable.caption": {
+      "source": "e2beeafff8c22c10"
+    },
+    "admin.usage.workspaceTable.cost": {
+      "source": "a8ddeee9f3d73108"
+    },
+    "admin.usage.workspaceTable.deployment": {
+      "source": "275ebb45cfb973d2"
+    },
+    "admin.usage.workspaceTable.estimated": {
+      "source": "8494f0b6db020805"
+    },
+    "admin.usage.workspaceTable.kind.chat": {
+      "source": "9448e3a9821691b6"
+    },
+    "admin.usage.workspaceTable.kind.extraction": {
+      "source": "774b33009ec6bcb8"
+    },
+    "admin.usage.workspaceTable.kind.fill": {
+      "source": "e5f375b3eb64a4f6"
+    },
+    "admin.usage.workspaceTable.kind.image": {
+      "source": "cb38fdcf29e8ecb7"
+    },
+    "admin.usage.workspaceTable.kind.speech": {
+      "source": "aa20c7e73b466bc4"
+    },
+    "admin.usage.workspaceTable.kind.suggestion": {
+      "source": "4238ec18355e579f"
+    },
+    "admin.usage.workspaceTable.kind.transcription": {
+      "source": "01f50135fc18e8c5"
+    },
+    "admin.usage.workspaceTable.ownKey": {
+      "source": "45efb73619f00c5e"
+    },
+    "admin.usage.workspaceTable.personal": {
+      "source": "73c8e0c3f14ce1bf"
+    },
+    "admin.usage.workspaceTable.personalHidden": {
+      "source": "d309f6f2e271fc13"
+    },
+    "admin.usage.workspaceTable.runs": {
+      "source": "3960fc83a23a77cb"
+    },
+    "admin.usage.workspaceTable.tokens": {
+      "source": "548b01939299eb30"
+    },
+    "admin.usage.workspaceTable.workspace": {
+      "source": "6a85b5763fef3b14"
     },
     "admin.users.activate": {
       "source": "cfc694292805b702",

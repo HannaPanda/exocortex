@@ -257,6 +257,57 @@ describe('the usage report with page covers', () => {
     expect(usage.cost.ownKeyMicroUsd).toBe(38_700);
   });
 
+  it('says which workspace caused what, and hides what a person paid for themselves', async () => {
+    const personal = await prisma.aiRun.create({
+      data: {
+        workspaceId,
+        createdById: userId,
+        provider: 'openrouter',
+        model: 'mock/own',
+        messages: [],
+        status: 'COMPLETED',
+        createdAt: new Date(2001, 0, 1, 13, 0, 0),
+        inputTokens: 7,
+        outputTokens: 3,
+        providerCostMicroUsd: 500,
+        billingScope: 'USER',
+      },
+    });
+    const deployment = await prisma.aiRun.create({
+      data: {
+        workspaceId,
+        createdById: userId,
+        provider: 'openrouter',
+        model: 'mock/draws-and-chats',
+        messages: [],
+        status: 'COMPLETED',
+        createdAt: new Date(2001, 0, 1, 14, 0, 0),
+        estimatedCostMicroUsd: 250,
+        billingScope: 'SYSTEM',
+      },
+    });
+    const { byWorkspace } = await service.usage({
+      from: COVER_FROM.toISOString(),
+      to: COVER_TO.toISOString(),
+    });
+    await prisma.aiRun.deleteMany({ where: { id: { in: [personal.id, deployment.id] } } });
+
+    expect(byWorkspace.map((row) => [row.workspaceId, row.kind, row.runs])).toEqual([
+      [workspaceId, 'image', 1],
+      [workspaceId, 'chat', 2],
+      [null, null, 1],
+    ]);
+    const [image, chat, own] = byWorkspace;
+    expect(image).toMatchObject({ deploymentRuns: 0, cost: { ownKeyMicroUsd: 38_700 } });
+    // The run whose payer was never recorded is in the total and in neither half.
+    expect(chat).toMatchObject({
+      deploymentRuns: 1,
+      deploymentMicroUsd: 250,
+      cost: { measuredMicroUsd: 1_000, estimatedMicroUsd: 250, ownKeyRuns: 0 },
+    });
+    expect(own).toMatchObject({ workspaceName: null, cost: { measuredMicroUsd: 500 } });
+  });
+
   it('keeps the pictures of a model apart from its conversations', async () => {
     const usage = await service.usage({
       from: COVER_FROM.toISOString(),

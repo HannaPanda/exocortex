@@ -6,6 +6,7 @@ import {
   type AiUsageCost,
   type AiUsageResponse,
   aiUsageResponseSchema,
+  type AiUsageWorkspaceRow,
   idSchema,
 } from '@exocortex/contracts';
 
@@ -168,6 +169,34 @@ function renderReasoning(tokens: AiUsageResponse['tokens'], runs: number): strin
   );
 }
 
+const KIND_WORDS: Record<NonNullable<AiUsageWorkspaceRow['kind']>, string> = {
+  chat: 'KI-Läufe',
+  image: 'Titelbilder',
+  fill: 'KI-Spalten',
+  suggestion: 'Vorschläge',
+  extraction: 'PDF-Auslesen',
+  transcription: 'Sprachnachrichten',
+  speech: 'Vorlesen',
+};
+
+/** Which workspace caused what, and whose key paid (issue #262). */
+function renderWorkspaces(rows: readonly AiUsageWorkspaceRow[]): string {
+  const lines = rows.map((row) => {
+    const figures =
+      `${String(row.runs)} Läufe, ${renderCost(row.cost)}, ` +
+      `Tokens ${String(row.tokens.input)} hinein, ${String(row.tokens.output)} hinaus`;
+    if (row.workspaceId === null || row.kind === null) {
+      return `- eigene Verbindungen von Personen (ohne Arbeitsbereich, nicht einzeln sichtbar): ${figures}`;
+    }
+    return (
+      `- ${row.workspaceName ?? row.workspaceId} (${row.workspaceId}), ${KIND_WORDS[row.kind]}: ${figures}; ` +
+      `Schlüssel der Installation ${formatMicroUsd(row.deploymentMicroUsd)} in ${String(row.deploymentRuns)} Läufen, ` +
+      `eigener Schlüssel ${formatMicroUsd(row.cost.ownKeyMicroUsd)} in ${String(row.cost.ownKeyRuns)} Läufen`
+    );
+  });
+  return ['Nach Arbeitsbereich:', ...lines].join('\n');
+}
+
 function renderUsage(usage: AiUsageResponse): string {
   const sections: string[] = [
     [
@@ -242,6 +271,8 @@ function renderUsage(usage: AiUsageResponse): string {
     );
   }
 
+  if (usage.byWorkspace.length > 0) sections.push(renderWorkspaces(usage.byWorkspace));
+
   if (usage.byErrorCode.length > 0) {
     sections.push(
       ['Fehler:']
@@ -280,7 +311,8 @@ export const aiUsageTool: AnyToolDefinition = defineTool({
     'eingeschlossen: Läufe nach Status, ' +
     'Erfolgsquote, Kosten (gemeldet und geschätzt getrennt), Tokens rein/raus samt ' +
     'Cache-Anteil und dem vom Anbieter gemeldeten Reasoning in der Ausgabe, Dauer als ' +
-    'Median und 95. Perzentil, Aufschlüsselung nach Modell und nach der Verbindung, die bezahlt ' +
+    'Median und 95. Perzentil, Aufschlüsselung nach Modell, nach Arbeitsbereich (je Art, mit dem ' +
+    'Anteil des eigenen und des Installationsschlüssels) und nach der Verbindung, die bezahlt ' +
     'hat (Installation, Arbeitsbereich; die eigenen Verbindungen von Personen nur als eine ' +
     'Summe ohne Namen), und die Fehlercodes mit ihrer Häufigkeit. Ohne Angabe die letzten ' +
     '30 Tage. Braucht Administratorrechte. Die eigene Nutzung je eigener Verbindung liefert ' +
