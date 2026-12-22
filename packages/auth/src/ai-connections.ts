@@ -210,12 +210,19 @@ export async function workspacesRefusingProvider(
   prisma: PrismaClient,
   provider: string,
 ): Promise<string[]> {
-  const workspaces = await prisma.workspace.findMany({ select: { id: true } });
-  const refusing: string[] = [];
-  for (const { id } of workspaces) {
-    if (!(await workspaceAllowsProvider(prisma, id, provider))) refusing.push(id);
-  }
-  return refusing;
+  const select = { key: true, value: true } as const;
+  const where = { key: { in: [...PROVIDER_ALLOW_KEYS] } };
+  const [rows, workspaces] = await Promise.all([
+    prisma.setting.findMany({ where, select }),
+    prisma.workspace.findMany({ select: { id: true, settings: { where, select } } }),
+  ]);
+  return workspaces
+    .filter(({ settings: workspaceRows }) => {
+      const { settings } = resolveSettings({ rows, workspaceRows });
+      const allowlist = providerAllowlistOf({ person: null, workspace: settings });
+      return providerRefusedBy(allowlist, provider) !== null;
+    })
+    .map(({ id }) => id);
 }
 
 /** The decision and, when it chose one, the connection row it chose. */

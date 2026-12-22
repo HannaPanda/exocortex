@@ -335,6 +335,8 @@ async function backfillIndex(
     payload.workspaceId === null
       ? Prisma.empty
       : Prisma.sql`AND index."workspaceId" = ${payload.workspaceId}`;
+  // Pages this run could not settle; the next run asks about them again.
+  const unsettled: string[] = [];
   const readBatch = async (): Promise<
     {
       documentId: string;
@@ -374,6 +376,7 @@ async function backfillIndex(
         AND ${OWED_AN_EMBEDDING}
         ${scope}
         ${outsideWorkspaces(refusing)}
+        ${unsettled.length === 0 ? Prisma.empty : Prisma.sql`AND index."documentId" NOT IN (${Prisma.join(unsettled)})`}
       ORDER BY index."updatedAt" DESC
       LIMIT ${batchSize}
     `);
@@ -406,12 +409,12 @@ async function backfillIndex(
         // The batch is owed work that writing does not settle -- a page of
         // nothing but blank lines is long enough to be cut up and has no
         // passage to cut. The same batch would come back for the rest of the
-        // run, so the run ends here instead of spinning on it.
-        logger.warn('A batch of embeddings settled nothing, ending the run', {
+        // run and hide every older page, so the run goes on without it.
+        logger.warn('A batch of embeddings settled nothing, passing over it', {
           batch: pending.length,
           documentId: pending[0]?.documentId,
         });
-        break;
+        unsettled.push(...pending.map((page) => page.documentId));
       }
     } catch (error) {
       // A batch the model refuses (a rate limit, an exhausted account)

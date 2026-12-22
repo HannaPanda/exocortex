@@ -1298,6 +1298,49 @@ describe('semantic search', () => {
     }
   }, 60_000);
 
+  it('reaches the older pages behind one that has nothing to embed (issue #153)', async () => {
+    semanticModel = TEST_EMBEDDING_MODEL;
+    const blank = await indexedPage('Nur Leerzeichen', 'Text');
+    semanticModel = null;
+    const documentId = await indexedPage('Hinter der leeren', 'Ein Text von vorher.');
+    // Long enough to be owed passages, and nothing to cut into any.
+    await prisma.$executeRaw`
+      UPDATE "document_search_index"
+      SET "plainText" = repeat(E'\\n', 5000), "updatedAt" = now() + interval '1 day'
+      WHERE "documentId" = ${blank}
+    `;
+
+    semanticModel = TEST_EMBEDDING_MODEL;
+    try {
+      const processor = createMaintenanceProcessor({
+        openRouterBaseUrl: OPENROUTER_TEST_BASE_URL,
+        appUrl: APP_TEST_URL,
+        prisma,
+        queues,
+        storage: recordingStorage(),
+        bus,
+        search,
+        embeddingBackfillBatchSize: 1,
+        settings: stubSettings({
+          'search.semanticEnabled': true,
+          'search.embeddingModelSlug': TEST_EMBEDDING_MODEL,
+        }),
+      });
+      await processor(
+        contextFor<'maintenance'>({
+          correlationId: 'backfill-153',
+          task: 'backfill-embeddings',
+          workspaceId: null,
+          documentId: null,
+        }).context,
+      );
+      expect(await prisma.documentEmbedding.count({ where: { documentId } })).toBe(1);
+    } finally {
+      semanticModel = null;
+      await prisma.document.delete({ where: { id: blank } });
+    }
+  }, 60_000);
+
   it('settles a page of figures the model refuses at full length, and asks no more (issue #329)', async () => {
     semanticModel = null;
     // About 24000 characters of amounts and dates, which the old character
