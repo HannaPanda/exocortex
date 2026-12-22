@@ -93,3 +93,30 @@ anything by being deployed.
 - Outside the application's reach, as before: the backups themselves until
   they age out (about six months), the host's journald and nginx logs, and
   what an AI provider already received.
+
+## Addendum (issue #413): a deleted file goes into the trash
+
+Since #264 anybody who may write on a page may delete its files, and deleting
+took the objects at once. Now `DELETE /api/attachments/:id` only marks the
+row: `deletedAt`, `restorable` and `deletedById`. Objects, preview, extracted
+and corrected text stay, and every reader already refuses a row with
+`deletedAt`.
+
+- **`restorable` is what the trash means**, not `deletedAt` alone, because
+  every row deleted before this has lost its objects. The nightly job and a
+  permanent deletion take it off before they touch an object, and restoring is
+  one conditional update on it, so a file whose bytes are about to go never
+  comes back. A check constraint keeps it to deleted rows.
+- **Whoever may delete a file may see it in the trash, restore it and delete it
+  for good.** One rule, `canDeleteAttachment`; all three are audited.
+- **Restoring ends with a place.** Back into the cell it was in (otherwise the
+  daily sweep would collect it), back as the cover while the page has no other,
+  where the page still shows it, or as a block at the end of the page. The
+  answer names which.
+- **What belongs to something goes with it.** A chat's file, a build's or
+  render job's artifact, a refused cover, the sweeps, an account's deletion and
+  a page deleted for good remove objects at once.
+- **It counts as storage** until it is gone, in the quota and in the report.
+
+`retention.deletedFileDays` now is how long a file stays in the trash; 0 keeps
+it until somebody deletes it.

@@ -223,7 +223,8 @@
     "sortNumeric": "Par nombre, croissant",
     "sortNumericDesc": "Par nombre, décroissant",
     "sortDate": "Par date, de la plus ancienne à la plus récente",
-    "sortDateDesc": "Par date, de la plus récente à la plus ancienne"
+    "sortDateDesc": "Par date, de la plus récente à la plus ancienne",
+    "trashFile": "Mettre le fichier à la corbeille"
   },
   "blockRemoval": {
     "title": {
@@ -604,5 +605,13 @@
     "label": "Aller à un endroit de la page",
     "toEnd": "En bas de la page",
     "toStart": "En haut de la page"
+  },
+  "fileTrash": {
+    "title": "Mettre le fichier à la corbeille ?",
+    "description": "« {name} » disparaît de cette page et de toutes les autres qui l’affichent. Vous pouvez le restaurer depuis la corbeille.",
+    "unnamed": "Ce fichier",
+    "confirm": "Mettre à la corbeille",
+    "cancel": "Annuler",
+    "failed": "Impossible de supprimer le fichier."
   }
 }

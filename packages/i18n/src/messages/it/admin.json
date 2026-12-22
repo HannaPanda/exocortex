@@ -447,7 +447,7 @@
     "deploymentLimitNote": "{count, plural, one {Vale per l’unica area di lavoro, a meno che non ne abbia una propria più restrittiva} many {Vale per tutte le # aree di lavoro, a meno che qualcuna non ne abbia una propria più restrittiva} other {Vale per tutte le # aree di lavoro, a meno che qualcuna non ne abbia una propria più restrittiva}}",
     "editDeploymentLimit": "Imposta limite per tutte",
     "byWorkspace": "Per area di lavoro",
-    "explanation": "Viene conteggiato ogni file non eliminato, anche sulle pagine nel cestino, poiché rimane nello spazio di archiviazione. eXocortex crea anteprime per le immagini grandi; sono elencate separatamente perché nessuno le ha caricate, ma occupano spazio. Un caricamento di grandi dimensioni ancora in corso a blocchi viene conteggiato solo al termine. Un caricamento che farebbe superare il limite a un’area di lavoro viene rifiutato; quanto già archiviato rimane.",
+    "explanation": "Viene conteggiato ogni file ancora presente nello spazio di archiviazione, compresi i file eliminati nel cestino e i file sulle pagine nel cestino. eXocortex crea anteprime per le immagini grandi; sono elencate separatamente perché nessuno le ha caricate, ma occupano spazio. Un caricamento di grandi dimensioni ancora in corso a blocchi viene conteggiato solo al termine. Un caricamento che farebbe superare il limite a un’area di lavoro viene rifiutato; quanto già archiviato rimane.",
     "caption": "Spazio utilizzato per area di lavoro, dal più grande al più piccolo",
     "workspace": "Area di lavoro",
     "files": "File",

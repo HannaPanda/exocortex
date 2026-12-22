@@ -223,7 +223,8 @@
     "sortNumeric": "Op nummer, laagste eerst",
     "sortNumericDesc": "Op nummer, hoogste eerst",
     "sortDate": "Op datum, oudste eerst",
-    "sortDateDesc": "Op datum, nieuwste eerst"
+    "sortDateDesc": "Op datum, nieuwste eerst",
+    "trashFile": "Bestand naar de prullenbak"
   },
   "blockRemoval": {
     "title": {
@@ -604,5 +605,13 @@
     "label": "Springen op deze pagina",
     "toEnd": "Naar het einde van de pagina",
     "toStart": "Naar het begin van de pagina"
+  },
+  "fileTrash": {
+    "title": "Bestand naar de prullenbak verplaatsen?",
+    "description": "„{name}” verdwijnt van deze pagina en van elke andere die het toont. Vanuit de prullenbak kan het worden hersteld.",
+    "unnamed": "Dit bestand",
+    "confirm": "Naar de prullenbak",
+    "cancel": "Annuleren",
+    "failed": "Het bestand kon niet worden verwijderd."
   }
 }

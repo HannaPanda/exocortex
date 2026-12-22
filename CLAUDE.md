@@ -1463,7 +1463,12 @@ describes each of them.
   and the id, and the time) in the transaction that deletes the user; every
   snapshot carries it as `deletion-register.tsv.gpg`, merged with the host's
   plain copy, and `pnpm account-deletions:reapply <file>` re-runs the ADR-131
-  job for every account a restored dump brought back.
+  job for every account a restored dump brought back. Addendum
+  (issue #413): deleting a file marks it `restorable` and keeps objects and
+  text for `retention.deletedFileDays`; that flag, never `deletedAt` alone,
+  says it can come back, and it is taken off before an object goes. Whoever may
+  delete a file may restore or purge it; it counts as storage meanwhile, and
+  chat files, artifacts and sweeps skip the trash.
 - ADR-133: the security lab is a closed copy, and its PR suite runs in CI.
   Containers, not host processes: the built artefacts mounted read-only and
   in parts (never the root, so no `.env`), the four processes in the

@@ -25,6 +25,7 @@ export const queryKeys = {
   workspaceCredentials: (workspaceId: string) => ['workspace', workspaceId, 'credentials'] as const,
   externalMcpServers: (workspaceId: string) => ['workspace', workspaceId, 'mcp-servers'] as const,
   trash: (workspaceId: string) => ['workspace', workspaceId, 'trash'] as const,
+  deletedFiles: (workspaceId: string) => ['workspace', workspaceId, 'deleted-files'] as const,
   document: (documentId: string) => ['document', documentId] as const,
   search: (workspaceId: string, query: string) =>
     ['workspace', workspaceId, 'search', query] as const,

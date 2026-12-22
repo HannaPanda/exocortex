@@ -223,7 +223,8 @@
     "sortNumeric": "In base al numero, dal più piccolo",
     "sortNumericDesc": "In base al numero, dal più grande",
     "sortDate": "In base alla data, dalla meno recente",
-    "sortDateDesc": "In base alla data, dalla più recente"
+    "sortDateDesc": "In base alla data, dalla più recente",
+    "trashFile": "Sposta il file nel cestino"
   },
   "blockRemoval": {
     "title": {
@@ -604,5 +605,13 @@
     "label": "Salta in questa pagina",
     "toEnd": "A fine pagina",
     "toStart": "A inizio pagina"
+  },
+  "fileTrash": {
+    "title": "Spostare il file nel cestino?",
+    "description": "“{name}” scompare da questa pagina e da ogni altra che lo mostra. Dal cestino può essere ripristinato.",
+    "unnamed": "Questo file",
+    "confirm": "Sposta nel cestino",
+    "cancel": "Annulla",
+    "failed": "Impossibile eliminare il file."
   }
 }

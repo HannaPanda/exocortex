@@ -2856,8 +2856,8 @@
       "output": "97d0b1171f3eefcd"
     },
     "admin.storage.explanation": {
-      "source": "9ca5c6daff1506c4",
-      "output": "8f7f6e88ce589a4a"
+      "source": "2ee29cc93237db65",
+      "output": "5d6b032139e7517f"
     },
     "admin.storage.files": {
       "source": "09cce161bf4c3e55",
@@ -11587,6 +11587,58 @@
       "source": "beabb9931e03f9de",
       "output": "5f8e83f3db55dd67"
     },
+    "dialogs.trash.files.confirmDescription": {
+      "source": "8ff014b75441909c",
+      "output": "f770be29929653f2"
+    },
+    "dialogs.trash.files.deletedAt": {
+      "source": "7e08390ee7dc6654",
+      "output": "c7b2937c5554a153"
+    },
+    "dialogs.trash.files.deletedBy": {
+      "source": "cd019275803b48e9",
+      "output": "77567cd0f1b17d7c"
+    },
+    "dialogs.trash.files.loadError": {
+      "source": "b5c7169b3d3fea17",
+      "output": "de606c0f059caeaa"
+    },
+    "dialogs.trash.files.noPage": {
+      "source": "e2bc9a1dd89c2d08",
+      "output": "b2140747e4e1537c"
+    },
+    "dialogs.trash.files.onPage": {
+      "source": "0ed83cc71cc4577d",
+      "output": "941b15e30726bd31"
+    },
+    "dialogs.trash.files.purge": {
+      "source": "71524d6d3c621feb",
+      "output": "2a12912f35fc7460"
+    },
+    "dialogs.trash.files.restore": {
+      "source": "7eb2a160b6339bbb",
+      "output": "21239adb4a162523"
+    },
+    "dialogs.trash.files.restoreFailed": {
+      "source": "4eb4927e6a97d7ae",
+      "output": "49e57c72f23f8e17"
+    },
+    "dialogs.trash.files.restored": {
+      "source": "7c54672c1ff93029",
+      "output": "aac6f919d7815f8d"
+    },
+    "dialogs.trash.files.summary": {
+      "source": "87104638ef0aade2",
+      "output": "b79efe485be3733d"
+    },
+    "dialogs.trash.files.title": {
+      "source": "09cce161bf4c3e55",
+      "output": "abc7e9892806b047"
+    },
+    "dialogs.trash.files.truncated": {
+      "source": "c93a41b8110572c9",
+      "output": "edf42717c733edea"
+    },
     "dialogs.trash.loadError": {
       "source": "3c8369c92bf61326",
       "output": "f06efaebad10b947"
@@ -13443,6 +13495,10 @@
       "source": "5b100c521addd168",
       "output": "e99949b178b02ca8"
     },
+    "editor.blockActions.trashFile": {
+      "source": "287fb90cd6aa5265",
+      "output": "e0055f7d41d898c8"
+    },
     "editor.blockActions.turnInto": {
       "source": "cc84e9758e0b5f58",
       "output": "788bef32c529ff05"
@@ -13902,6 +13958,30 @@
     "editor.emojiMenu.suggestions": {
       "source": "750c322a8a670e33",
       "output": "774fd8a2ae887434"
+    },
+    "editor.fileTrash.cancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "19766ed6ccb2f4a3"
+    },
+    "editor.fileTrash.confirm": {
+      "source": "eca8b731e7cd38c6",
+      "output": "b250a454877d44a6"
+    },
+    "editor.fileTrash.description": {
+      "source": "1a21a383400cd373",
+      "output": "090ca3298311bfd8"
+    },
+    "editor.fileTrash.failed": {
+      "source": "9de6a9cdb5e56e45",
+      "output": "e6bbdd3fb6500ca0"
+    },
+    "editor.fileTrash.title": {
+      "source": "8e44398894563225",
+      "output": "a53a19eb0f2aa810"
+    },
+    "editor.fileTrash.unnamed": {
+      "source": "c6882fb200699e0e",
+      "output": "eb43df97d62bac4b"
     },
     "editor.image.alt": {
       "source": "15a0115c0177cf92",
@@ -18052,8 +18132,8 @@
       "output": "0d991d6eb3aec835"
     },
     "features.aufbewahrungsfristen.summary": {
-      "source": "0b747d86255ce0d8",
-      "output": "36e5ded8ab334b9c"
+      "source": "f33583120e94b4b3",
+      "output": "68592eb1fc59daca"
     },
     "features.aufbewahrungsfristen.title": {
       "source": "ca636be3e2aebf7c",
@@ -21076,20 +21156,24 @@
       "output": "93c8e00aaab323dc"
     },
     "features.papierkorb.details.p3": {
-      "source": "dd701acc565f7602",
-      "output": "d5d75864cf26bb3e"
+      "source": "8f8883a67be36a4b",
+      "output": "7e39e9ddfd1e7655"
+    },
+    "features.papierkorb.details.p4": {
+      "source": "9419c4a4fc1ce7b0",
+      "output": "b05395e612ab1a7c"
     },
     "features.papierkorb.summary": {
-      "source": "caf4747277e73e6e",
-      "output": "0ff8e73f911bf395"
+      "source": "a6c59070fccd5f77",
+      "output": "d3fb6d300d2e85bf"
     },
     "features.papierkorb.title": {
       "source": "76cad43f95314f63",
       "output": "c560122ac4706dcb"
     },
     "features.papierkorb.where": {
-      "source": "cc534180774983ff",
-      "output": "ec640e6ce3dd7c1c"
+      "source": "084ae01a0c9981fe",
+      "output": "4e0341408f200218"
     },
     "features.pdf-treffer-auf-der-seite-oeffnen.details.p1": {
       "source": "d38fd0bd286af0a8",
@@ -21648,8 +21732,8 @@
       "output": "672150ba8ee11ae0"
     },
     "features.speicher-je-arbeitsbereich.details.p2": {
-      "source": "e06d20baef19032c",
-      "output": "1572a3da0a860576"
+      "source": "58c41d300134b00c",
+      "output": "6758a94fcfff0103"
     },
     "features.speicher-je-arbeitsbereich.details.p3": {
       "source": "269b0fee8c99ad98",
@@ -28532,8 +28616,8 @@
       "output": "daef493fa3c7aebd"
     },
     "settings.keys.attachments.workspaceStorageLimitBytes.help": {
-      "source": "31802d630c008a09",
-      "output": "deef514910a03a45"
+      "source": "f33c956c1ade9a4f",
+      "output": "3ede8769abd93de9"
     },
     "settings.keys.attachments.workspaceStorageLimitBytes.label": {
       "source": "c9d6cadc7c0f386c",
@@ -29012,12 +29096,12 @@
       "output": "02e853b948f24155"
     },
     "settings.keys.retention.deletedFileDays.help": {
-      "source": "607e713d84eb1df4",
-      "output": "b80a2ca5830a6f87"
+      "source": "99f01be0e32c86c5",
+      "output": "f4cd759bc48ce597"
     },
     "settings.keys.retention.deletedFileDays.label": {
-      "source": "eec55a442bb2f2ea",
-      "output": "feb5f70fc051f263"
+      "source": "cd0e020d06379515",
+      "output": "d52ea05da5013d42"
     },
     "settings.keys.retention.deletionReceiptDays.help": {
       "source": "0b1ca2929cfae869",
@@ -32792,8 +32876,8 @@
       "output": "f2de9b05d6ae7bed"
     },
     "shell.paletteCommands.trashKeywords": {
-      "source": "d3008fc851072093",
-      "output": "a7a7f9be847b7fb2"
+      "source": "716ab48321963813",
+      "output": "028b4e7c2810c7c2"
     },
     "shell.paletteCommands.undoLastRun": {
       "source": "f446a2cb4262727c",
@@ -39033,8 +39117,8 @@
       "output": "ef183e1ae0161661"
     },
     "admin.storage.explanation": {
-      "source": "9ca5c6daff1506c4",
-      "output": "4a62a3d75f8c9311"
+      "source": "2ee29cc93237db65",
+      "output": "9c6ba107fee851d7"
     },
     "admin.storage.files": {
       "source": "09cce161bf4c3e55",
@@ -47764,6 +47848,58 @@
       "source": "beabb9931e03f9de",
       "output": "fc28f8f9aeb43b13"
     },
+    "dialogs.trash.files.confirmDescription": {
+      "source": "8ff014b75441909c",
+      "output": "00efdcde5def472a"
+    },
+    "dialogs.trash.files.deletedAt": {
+      "source": "7e08390ee7dc6654",
+      "output": "ef2095d0f958781a"
+    },
+    "dialogs.trash.files.deletedBy": {
+      "source": "cd019275803b48e9",
+      "output": "e9c219b44f84a4fa"
+    },
+    "dialogs.trash.files.loadError": {
+      "source": "b5c7169b3d3fea17",
+      "output": "18e2c2f51011f0d5"
+    },
+    "dialogs.trash.files.noPage": {
+      "source": "e2bc9a1dd89c2d08",
+      "output": "f64490d966622f15"
+    },
+    "dialogs.trash.files.onPage": {
+      "source": "0ed83cc71cc4577d",
+      "output": "4badc692bec97c18"
+    },
+    "dialogs.trash.files.purge": {
+      "source": "71524d6d3c621feb",
+      "output": "d67e391ef8dc762b"
+    },
+    "dialogs.trash.files.restore": {
+      "source": "7eb2a160b6339bbb",
+      "output": "3b1184847987b798"
+    },
+    "dialogs.trash.files.restoreFailed": {
+      "source": "4eb4927e6a97d7ae",
+      "output": "55a5214baa49dddb"
+    },
+    "dialogs.trash.files.restored": {
+      "source": "7c54672c1ff93029",
+      "output": "0e48ee4710a755dc"
+    },
+    "dialogs.trash.files.summary": {
+      "source": "87104638ef0aade2",
+      "output": "404a68b23829a3ec"
+    },
+    "dialogs.trash.files.title": {
+      "source": "09cce161bf4c3e55",
+      "output": "f7b3eac1cf97193d"
+    },
+    "dialogs.trash.files.truncated": {
+      "source": "c93a41b8110572c9",
+      "output": "67cc41f385927a00"
+    },
     "dialogs.trash.loadError": {
       "source": "3c8369c92bf61326",
       "output": "cc18fa62c59d64cb"
@@ -49620,6 +49756,10 @@
       "source": "5b100c521addd168",
       "output": "0c1ae0cc35b3ad5b"
     },
+    "editor.blockActions.trashFile": {
+      "source": "287fb90cd6aa5265",
+      "output": "e788b12669e285d5"
+    },
     "editor.blockActions.turnInto": {
       "source": "cc84e9758e0b5f58",
       "output": "da63a039c3cb4b76"
@@ -50079,6 +50219,30 @@
     "editor.emojiMenu.suggestions": {
       "source": "750c322a8a670e33",
       "output": "c92b9e5f8bf34e2b"
+    },
+    "editor.fileTrash.cancel": {
+      "source": "f7ff1178af202f6f",
+      "output": "bb9dbb406dcbd524"
+    },
+    "editor.fileTrash.confirm": {
+      "source": "eca8b731e7cd38c6",
+      "output": "b9a042ebc7a2c4fc"
+    },
+    "editor.fileTrash.description": {
+      "source": "1a21a383400cd373",
+      "output": "60fc28c8c7db0a8d"
+    },
+    "editor.fileTrash.failed": {
+      "source": "9de6a9cdb5e56e45",
+      "output": "9f44ce0b7596d64b"
+    },
+    "editor.fileTrash.title": {
+      "source": "8e44398894563225",
+      "output": "b51c34ca5b0f26f4"
+    },
+    "editor.fileTrash.unnamed": {
+      "source": "c6882fb200699e0e",
+      "output": "72b1480c422dcc42"
     },
     "editor.image.alt": {
       "source": "15a0115c0177cf92",
@@ -54229,8 +54393,8 @@
       "output": "87df4cb5ad2495d6"
     },
     "features.aufbewahrungsfristen.summary": {
-      "source": "0b747d86255ce0d8",
-      "output": "4d5df45d67d8845f"
+      "source": "f33583120e94b4b3",
+      "output": "2c13946c85427d8e"
     },
     "features.aufbewahrungsfristen.title": {
       "source": "ca636be3e2aebf7c",
@@ -57253,20 +57417,20 @@
       "output": "9fec2be1ffb720cc"
     },
     "features.papierkorb.details.p3": {
-      "source": "dd701acc565f7602",
-      "output": "96d53c2997225008"
+      "source": "8f8883a67be36a4b"
+    },
+    "features.papierkorb.details.p4": {
+      "source": "9419c4a4fc1ce7b0"
     },
     "features.papierkorb.summary": {
-      "source": "caf4747277e73e6e",
-      "output": "1a04b69a9e73cb0c"
+      "source": "a6c59070fccd5f77"
     },
     "features.papierkorb.title": {
       "source": "76cad43f95314f63",
       "output": "c5181f94537ec943"
     },
     "features.papierkorb.where": {
-      "source": "cc534180774983ff",
-      "output": "3efe40271cecb9a4"
+      "source": "084ae01a0c9981fe"
     },
     "features.pdf-treffer-auf-der-seite-oeffnen.details.p1": {
       "source": "d38fd0bd286af0a8",
@@ -57825,8 +57989,8 @@
       "output": "06647b00208394ed"
     },
     "features.speicher-je-arbeitsbereich.details.p2": {
-      "source": "e06d20baef19032c",
-      "output": "05a6ebef1394400d"
+      "source": "58c41d300134b00c",
+      "output": "0f5d7200915b367d"
     },
     "features.speicher-je-arbeitsbereich.details.p3": {
       "source": "269b0fee8c99ad98",
@@ -64709,8 +64873,8 @@
       "output": "778eb62fdd8ab58f"
     },
     "settings.keys.attachments.workspaceStorageLimitBytes.help": {
-      "source": "31802d630c008a09",
-      "output": "f24b8c7226496d21"
+      "source": "f33c956c1ade9a4f",
+      "output": "d7350edaf763a26f"
     },
     "settings.keys.attachments.workspaceStorageLimitBytes.label": {
       "source": "c9d6cadc7c0f386c",
@@ -65189,12 +65353,12 @@
       "output": "a37562c3a8fbdbe2"
     },
     "settings.keys.retention.deletedFileDays.help": {
-      "source": "607e713d84eb1df4",
-      "output": "b50e2b0c74d30431"
+      "source": "99f01be0e32c86c5",
+      "output": "d1488bdc78c25570"
     },
     "settings.keys.retention.deletedFileDays.label": {
-      "source": "eec55a442bb2f2ea",
-      "output": "324c2594090a0d98"
+      "source": "cd0e020d06379515",
+      "output": "24354fe7eb122087"
     },
     "settings.keys.retention.deletionReceiptDays.help": {
       "source": "0b1ca2929cfae869",
@@ -68969,8 +69133,7 @@
       "output": "bde7ffa73a9a686e"
     },
     "shell.paletteCommands.trashKeywords": {
-      "source": "d3008fc851072093",
-      "output": "a0f4402a0b2a99ec"
+      "source": "716ab48321963813"
     },
     "shell.paletteCommands.undoLastRun": {
       "source": "f446a2cb4262727c",
@@ -75210,8 +75373,8 @@
       "output": "9960362935b3f438"
     },
     "admin.storage.explanation": {
-      "source": "9ca5c6daff1506c4",
-      "output": "64e58b5cd6c886d6"
+      "source": "2ee29cc93237db65",
+      "output": "491fb4e36f63deed"
     },
     "admin.storage.files": {
       "source": "09cce161bf4c3e55",
@@ -83941,6 +84104,45 @@
       "source": "beabb9931e03f9de",
       "output": "7ded44228b3a0c26"
     },
+    "dialogs.trash.files.confirmDescription": {
+      "source": "8ff014b75441909c"
+    },
+    "dialogs.trash.files.deletedAt": {
+      "source": "7e08390ee7dc6654"
+    },
+    "dialogs.trash.files.deletedBy": {
+      "source": "cd019275803b48e9"
+    },
+    "dialogs.trash.files.loadError": {
+      "source": "b5c7169b3d3fea17"
+    },
+    "dialogs.trash.files.noPage": {
+      "source": "e2bc9a1dd89c2d08"
+    },
+    "dialogs.trash.files.onPage": {
+      "source": "0ed83cc71cc4577d"
+    },
+    "dialogs.trash.files.purge": {
+      "source": "71524d6d3c621feb"
+    },
+    "dialogs.trash.files.restore": {
+      "source": "7eb2a160b6339bbb"
+    },
+    "dialogs.trash.files.restoreFailed": {
+      "source": "4eb4927e6a97d7ae"
+    },
+    "dialogs.trash.files.restored": {
+      "source": "7c54672c1ff93029"
+    },
+    "dialogs.trash.files.summary": {
+      "source": "87104638ef0aade2"
+    },
+    "dialogs.trash.files.title": {
+      "source": "09cce161bf4c3e55"
+    },
+    "dialogs.trash.files.truncated": {
+      "source": "c93a41b8110572c9"
+    },
     "dialogs.trash.loadError": {
       "source": "3c8369c92bf61326",
       "output": "1019dff61f4ebaab"
@@ -85797,6 +85999,9 @@
       "source": "5b100c521addd168",
       "output": "5aa1742b876d8052"
     },
+    "editor.blockActions.trashFile": {
+      "source": "287fb90cd6aa5265"
+    },
     "editor.blockActions.turnInto": {
       "source": "cc84e9758e0b5f58",
       "output": "d23fb3aa0a0aeac1"
@@ -86256,6 +86461,24 @@
     "editor.emojiMenu.suggestions": {
       "source": "750c322a8a670e33",
       "output": "d89fe205fc80f0d9"
+    },
+    "editor.fileTrash.cancel": {
+      "source": "f7ff1178af202f6f"
+    },
+    "editor.fileTrash.confirm": {
+      "source": "eca8b731e7cd38c6"
+    },
+    "editor.fileTrash.description": {
+      "source": "1a21a383400cd373"
+    },
+    "editor.fileTrash.failed": {
+      "source": "9de6a9cdb5e56e45"
+    },
+    "editor.fileTrash.title": {
+      "source": "8e44398894563225"
+    },
+    "editor.fileTrash.unnamed": {
+      "source": "c6882fb200699e0e"
     },
     "editor.image.alt": {
       "source": "15a0115c0177cf92",
@@ -90406,8 +90629,8 @@
       "output": "845d07c695ced5da"
     },
     "features.aufbewahrungsfristen.summary": {
-      "source": "0b747d86255ce0d8",
-      "output": "dcc436bc688608ad"
+      "source": "f33583120e94b4b3",
+      "output": "f1812d923d1ac764"
     },
     "features.aufbewahrungsfristen.title": {
       "source": "ca636be3e2aebf7c",
@@ -93430,20 +93653,20 @@
       "output": "9235b9dd233ee231"
     },
     "features.papierkorb.details.p3": {
-      "source": "dd701acc565f7602",
-      "output": "6a060912ba41ff84"
+      "source": "8f8883a67be36a4b"
+    },
+    "features.papierkorb.details.p4": {
+      "source": "9419c4a4fc1ce7b0"
     },
     "features.papierkorb.summary": {
-      "source": "caf4747277e73e6e",
-      "output": "98350a204db25d0e"
+      "source": "a6c59070fccd5f77"
     },
     "features.papierkorb.title": {
       "source": "76cad43f95314f63",
       "output": "b4f03b3716f57122"
     },
     "features.papierkorb.where": {
-      "source": "cc534180774983ff",
-      "output": "f4da9b19765df688"
+      "source": "084ae01a0c9981fe"
     },
     "features.pdf-treffer-auf-der-seite-oeffnen.details.p1": {
       "source": "d38fd0bd286af0a8",
@@ -94002,8 +94225,8 @@
       "output": "062aca5d0ff0694a"
     },
     "features.speicher-je-arbeitsbereich.details.p2": {
-      "source": "e06d20baef19032c",
-      "output": "7a2645af7a9be51d"
+      "source": "58c41d300134b00c",
+      "output": "ca69394cfbee8016"
     },
     "features.speicher-je-arbeitsbereich.details.p3": {
       "source": "269b0fee8c99ad98",
@@ -100886,8 +101109,7 @@
       "output": "599e01b2e09a9d17"
     },
     "settings.keys.attachments.workspaceStorageLimitBytes.help": {
-      "source": "31802d630c008a09",
-      "output": "f8c4deaf217e012b"
+      "source": "f33c956c1ade9a4f"
     },
     "settings.keys.attachments.workspaceStorageLimitBytes.label": {
       "source": "c9d6cadc7c0f386c",
@@ -101366,12 +101588,10 @@
       "output": "b7727c434309b0d0"
     },
     "settings.keys.retention.deletedFileDays.help": {
-      "source": "607e713d84eb1df4",
-      "output": "a9b7754474bd920c"
+      "source": "99f01be0e32c86c5"
     },
     "settings.keys.retention.deletedFileDays.label": {
-      "source": "eec55a442bb2f2ea",
-      "output": "1c7fb05d7799a4bb"
+      "source": "cd0e020d06379515"
     },
     "settings.keys.retention.deletionReceiptDays.help": {
       "source": "0b1ca2929cfae869",
@@ -105146,8 +105366,7 @@
       "output": "f182029ec0d0f999"
     },
     "shell.paletteCommands.trashKeywords": {
-      "source": "d3008fc851072093",
-      "output": "919b41455ffb2a20"
+      "source": "716ab48321963813"
     },
     "shell.paletteCommands.undoLastRun": {
       "source": "f446a2cb4262727c",
@@ -111387,8 +111606,7 @@
       "output": "40ac2fd2ab40f7fa"
     },
     "admin.storage.explanation": {
-      "source": "9ca5c6daff1506c4",
-      "output": "f4e6728fe0f5dd3f"
+      "source": "2ee29cc93237db65"
     },
     "admin.storage.files": {
       "source": "09cce161bf4c3e55",
@@ -120118,6 +120336,45 @@
       "source": "beabb9931e03f9de",
       "output": "bd2e58ec13b49fd9"
     },
+    "dialogs.trash.files.confirmDescription": {
+      "source": "8ff014b75441909c"
+    },
+    "dialogs.trash.files.deletedAt": {
+      "source": "7e08390ee7dc6654"
+    },
+    "dialogs.trash.files.deletedBy": {
+      "source": "cd019275803b48e9"
+    },
+    "dialogs.trash.files.loadError": {
+      "source": "b5c7169b3d3fea17"
+    },
+    "dialogs.trash.files.noPage": {
+      "source": "e2bc9a1dd89c2d08"
+    },
+    "dialogs.trash.files.onPage": {
+      "source": "0ed83cc71cc4577d"
+    },
+    "dialogs.trash.files.purge": {
+      "source": "71524d6d3c621feb"
+    },
+    "dialogs.trash.files.restore": {
+      "source": "7eb2a160b6339bbb"
+    },
+    "dialogs.trash.files.restoreFailed": {
+      "source": "4eb4927e6a97d7ae"
+    },
+    "dialogs.trash.files.restored": {
+      "source": "7c54672c1ff93029"
+    },
+    "dialogs.trash.files.summary": {
+      "source": "87104638ef0aade2"
+    },
+    "dialogs.trash.files.title": {
+      "source": "09cce161bf4c3e55"
+    },
+    "dialogs.trash.files.truncated": {
+      "source": "c93a41b8110572c9"
+    },
     "dialogs.trash.loadError": {
       "source": "3c8369c92bf61326",
       "output": "c73645ace0caadee"
@@ -121974,6 +122231,9 @@
       "source": "5b100c521addd168",
       "output": "7514c0cf6f4d3f1a"
     },
+    "editor.blockActions.trashFile": {
+      "source": "287fb90cd6aa5265"
+    },
     "editor.blockActions.turnInto": {
       "source": "cc84e9758e0b5f58",
       "output": "7713564936d728f3"
@@ -122433,6 +122693,24 @@
     "editor.emojiMenu.suggestions": {
       "source": "750c322a8a670e33",
       "output": "1d05372fa7e1d17a"
+    },
+    "editor.fileTrash.cancel": {
+      "source": "f7ff1178af202f6f"
+    },
+    "editor.fileTrash.confirm": {
+      "source": "eca8b731e7cd38c6"
+    },
+    "editor.fileTrash.description": {
+      "source": "1a21a383400cd373"
+    },
+    "editor.fileTrash.failed": {
+      "source": "9de6a9cdb5e56e45"
+    },
+    "editor.fileTrash.title": {
+      "source": "8e44398894563225"
+    },
+    "editor.fileTrash.unnamed": {
+      "source": "c6882fb200699e0e"
     },
     "editor.image.alt": {
       "source": "15a0115c0177cf92",
@@ -126583,8 +126861,7 @@
       "output": "111b1f3da767558f"
     },
     "features.aufbewahrungsfristen.summary": {
-      "source": "0b747d86255ce0d8",
-      "output": "f88e6261ac2ab317"
+      "source": "f33583120e94b4b3"
     },
     "features.aufbewahrungsfristen.title": {
       "source": "ca636be3e2aebf7c",
@@ -129607,20 +129884,20 @@
       "output": "0d9420f9e4726c22"
     },
     "features.papierkorb.details.p3": {
-      "source": "dd701acc565f7602",
-      "output": "0aeb8a809e8494ac"
+      "source": "8f8883a67be36a4b"
+    },
+    "features.papierkorb.details.p4": {
+      "source": "9419c4a4fc1ce7b0"
     },
     "features.papierkorb.summary": {
-      "source": "caf4747277e73e6e",
-      "output": "3c20718222f311ea"
+      "source": "a6c59070fccd5f77"
     },
     "features.papierkorb.title": {
       "source": "76cad43f95314f63",
       "output": "9a3a36d5fa150f4a"
     },
     "features.papierkorb.where": {
-      "source": "cc534180774983ff",
-      "output": "91a5a68142e8b1eb"
+      "source": "084ae01a0c9981fe"
     },
     "features.pdf-treffer-auf-der-seite-oeffnen.details.p1": {
       "source": "d38fd0bd286af0a8",
@@ -130179,8 +130456,7 @@
       "output": "3df7d700711feefa"
     },
     "features.speicher-je-arbeitsbereich.details.p2": {
-      "source": "e06d20baef19032c",
-      "output": "746881a8c7954859"
+      "source": "58c41d300134b00c"
     },
     "features.speicher-je-arbeitsbereich.details.p3": {
       "source": "269b0fee8c99ad98",
@@ -137063,8 +137339,7 @@
       "output": "49fb0a77cedb8283"
     },
     "settings.keys.attachments.workspaceStorageLimitBytes.help": {
-      "source": "31802d630c008a09",
-      "output": "4e306b563e415cf8"
+      "source": "f33c956c1ade9a4f"
     },
     "settings.keys.attachments.workspaceStorageLimitBytes.label": {
       "source": "c9d6cadc7c0f386c",
@@ -137543,12 +137818,10 @@
       "output": "7f0e6551cd602962"
     },
     "settings.keys.retention.deletedFileDays.help": {
-      "source": "607e713d84eb1df4",
-      "output": "b471ad229d1bd191"
+      "source": "99f01be0e32c86c5"
     },
     "settings.keys.retention.deletedFileDays.label": {
-      "source": "eec55a442bb2f2ea",
-      "output": "7004b4dec8a11252"
+      "source": "cd0e020d06379515"
     },
     "settings.keys.retention.deletionReceiptDays.help": {
       "source": "0b1ca2929cfae869",
@@ -141323,8 +141596,7 @@
       "output": "0c7c574befa99d7a"
     },
     "shell.paletteCommands.trashKeywords": {
-      "source": "d3008fc851072093",
-      "output": "6c7865087bfdd7a3"
+      "source": "716ab48321963813"
     },
     "shell.paletteCommands.undoLastRun": {
       "source": "f446a2cb4262727c",
@@ -147564,8 +147836,7 @@
       "output": "a21f13d223cc6577"
     },
     "admin.storage.explanation": {
-      "source": "9ca5c6daff1506c4",
-      "output": "491b13a0c4244ed9"
+      "source": "2ee29cc93237db65"
     },
     "admin.storage.files": {
       "source": "09cce161bf4c3e55",
@@ -156295,6 +156566,45 @@
       "source": "beabb9931e03f9de",
       "output": "49fce0f0569cb609"
     },
+    "dialogs.trash.files.confirmDescription": {
+      "source": "8ff014b75441909c"
+    },
+    "dialogs.trash.files.deletedAt": {
+      "source": "7e08390ee7dc6654"
+    },
+    "dialogs.trash.files.deletedBy": {
+      "source": "cd019275803b48e9"
+    },
+    "dialogs.trash.files.loadError": {
+      "source": "b5c7169b3d3fea17"
+    },
+    "dialogs.trash.files.noPage": {
+      "source": "e2bc9a1dd89c2d08"
+    },
+    "dialogs.trash.files.onPage": {
+      "source": "0ed83cc71cc4577d"
+    },
+    "dialogs.trash.files.purge": {
+      "source": "71524d6d3c621feb"
+    },
+    "dialogs.trash.files.restore": {
+      "source": "7eb2a160b6339bbb"
+    },
+    "dialogs.trash.files.restoreFailed": {
+      "source": "4eb4927e6a97d7ae"
+    },
+    "dialogs.trash.files.restored": {
+      "source": "7c54672c1ff93029"
+    },
+    "dialogs.trash.files.summary": {
+      "source": "87104638ef0aade2"
+    },
+    "dialogs.trash.files.title": {
+      "source": "09cce161bf4c3e55"
+    },
+    "dialogs.trash.files.truncated": {
+      "source": "c93a41b8110572c9"
+    },
     "dialogs.trash.loadError": {
       "source": "3c8369c92bf61326",
       "output": "5e5291a49eae3505"
@@ -158151,6 +158461,9 @@
       "source": "5b100c521addd168",
       "output": "ef41268c4d209b21"
     },
+    "editor.blockActions.trashFile": {
+      "source": "287fb90cd6aa5265"
+    },
     "editor.blockActions.turnInto": {
       "source": "cc84e9758e0b5f58",
       "output": "17dbff1e2dab331d"
@@ -158610,6 +158923,24 @@
     "editor.emojiMenu.suggestions": {
       "source": "750c322a8a670e33",
       "output": "389e330602f26dc5"
+    },
+    "editor.fileTrash.cancel": {
+      "source": "f7ff1178af202f6f"
+    },
+    "editor.fileTrash.confirm": {
+      "source": "eca8b731e7cd38c6"
+    },
+    "editor.fileTrash.description": {
+      "source": "1a21a383400cd373"
+    },
+    "editor.fileTrash.failed": {
+      "source": "9de6a9cdb5e56e45"
+    },
+    "editor.fileTrash.title": {
+      "source": "8e44398894563225"
+    },
+    "editor.fileTrash.unnamed": {
+      "source": "c6882fb200699e0e"
     },
     "editor.image.alt": {
       "source": "15a0115c0177cf92",
@@ -162760,8 +163091,7 @@
       "output": "3ebe165560cb341e"
     },
     "features.aufbewahrungsfristen.summary": {
-      "source": "0b747d86255ce0d8",
-      "output": "3b55a3dc7f2c64bd"
+      "source": "f33583120e94b4b3"
     },
     "features.aufbewahrungsfristen.title": {
       "source": "ca636be3e2aebf7c",
@@ -165784,20 +166114,20 @@
       "output": "3f1df965ded32e7b"
     },
     "features.papierkorb.details.p3": {
-      "source": "dd701acc565f7602",
-      "output": "d337863b3c1ba0c6"
+      "source": "8f8883a67be36a4b"
+    },
+    "features.papierkorb.details.p4": {
+      "source": "9419c4a4fc1ce7b0"
     },
     "features.papierkorb.summary": {
-      "source": "caf4747277e73e6e",
-      "output": "69f1207ecf5df447"
+      "source": "a6c59070fccd5f77"
     },
     "features.papierkorb.title": {
       "source": "76cad43f95314f63",
       "output": "5dd579052e94975e"
     },
     "features.papierkorb.where": {
-      "source": "cc534180774983ff",
-      "output": "dc16f39aec483caa"
+      "source": "084ae01a0c9981fe"
     },
     "features.pdf-treffer-auf-der-seite-oeffnen.details.p1": {
       "source": "d38fd0bd286af0a8",
@@ -166356,8 +166686,7 @@
       "output": "ac8391ee2da55f8d"
     },
     "features.speicher-je-arbeitsbereich.details.p2": {
-      "source": "e06d20baef19032c",
-      "output": "065e52e5aa0713db"
+      "source": "58c41d300134b00c"
     },
     "features.speicher-je-arbeitsbereich.details.p3": {
       "source": "269b0fee8c99ad98",
@@ -173240,8 +173569,7 @@
       "output": "e275b37f875ff15b"
     },
     "settings.keys.attachments.workspaceStorageLimitBytes.help": {
-      "source": "31802d630c008a09",
-      "output": "36e12bd4815910e6"
+      "source": "f33c956c1ade9a4f"
     },
     "settings.keys.attachments.workspaceStorageLimitBytes.label": {
       "source": "c9d6cadc7c0f386c",
@@ -173720,12 +174048,10 @@
       "output": "4cbac94946814885"
     },
     "settings.keys.retention.deletedFileDays.help": {
-      "source": "607e713d84eb1df4",
-      "output": "de8d23fa1a2f13c2"
+      "source": "99f01be0e32c86c5"
     },
     "settings.keys.retention.deletedFileDays.label": {
-      "source": "eec55a442bb2f2ea",
-      "output": "7ca2e7c1b6d915f2"
+      "source": "cd0e020d06379515"
     },
     "settings.keys.retention.deletionReceiptDays.help": {
       "source": "0b1ca2929cfae869",
@@ -177500,8 +177826,7 @@
       "output": "13b04cde659f13ea"
     },
     "shell.paletteCommands.trashKeywords": {
-      "source": "d3008fc851072093",
-      "output": "937ac76d208faa3c"
+      "source": "716ab48321963813"
     },
     "shell.paletteCommands.undoLastRun": {
       "source": "f446a2cb4262727c",
@@ -183741,8 +184066,7 @@
       "output": "ed8b7efe94ea6123"
     },
     "admin.storage.explanation": {
-      "source": "9ca5c6daff1506c4",
-      "output": "7163dc045e48cd20"
+      "source": "2ee29cc93237db65"
     },
     "admin.storage.files": {
       "source": "09cce161bf4c3e55",
@@ -192472,6 +192796,45 @@
       "source": "beabb9931e03f9de",
       "output": "7383123a07a36bf6"
     },
+    "dialogs.trash.files.confirmDescription": {
+      "source": "8ff014b75441909c"
+    },
+    "dialogs.trash.files.deletedAt": {
+      "source": "7e08390ee7dc6654"
+    },
+    "dialogs.trash.files.deletedBy": {
+      "source": "cd019275803b48e9"
+    },
+    "dialogs.trash.files.loadError": {
+      "source": "b5c7169b3d3fea17"
+    },
+    "dialogs.trash.files.noPage": {
+      "source": "e2bc9a1dd89c2d08"
+    },
+    "dialogs.trash.files.onPage": {
+      "source": "0ed83cc71cc4577d"
+    },
+    "dialogs.trash.files.purge": {
+      "source": "71524d6d3c621feb"
+    },
+    "dialogs.trash.files.restore": {
+      "source": "7eb2a160b6339bbb"
+    },
+    "dialogs.trash.files.restoreFailed": {
+      "source": "4eb4927e6a97d7ae"
+    },
+    "dialogs.trash.files.restored": {
+      "source": "7c54672c1ff93029"
+    },
+    "dialogs.trash.files.summary": {
+      "source": "87104638ef0aade2"
+    },
+    "dialogs.trash.files.title": {
+      "source": "09cce161bf4c3e55"
+    },
+    "dialogs.trash.files.truncated": {
+      "source": "c93a41b8110572c9"
+    },
     "dialogs.trash.loadError": {
       "source": "3c8369c92bf61326",
       "output": "cf63fccc39e7a94f"
@@ -194328,6 +194691,9 @@
       "source": "5b100c521addd168",
       "output": "a7eb9e379e80849b"
     },
+    "editor.blockActions.trashFile": {
+      "source": "287fb90cd6aa5265"
+    },
     "editor.blockActions.turnInto": {
       "source": "cc84e9758e0b5f58",
       "output": "f70f6bcd8e6a9dab"
@@ -194787,6 +195153,24 @@
     "editor.emojiMenu.suggestions": {
       "source": "750c322a8a670e33",
       "output": "62f8c230e78c16f5"
+    },
+    "editor.fileTrash.cancel": {
+      "source": "f7ff1178af202f6f"
+    },
+    "editor.fileTrash.confirm": {
+      "source": "eca8b731e7cd38c6"
+    },
+    "editor.fileTrash.description": {
+      "source": "1a21a383400cd373"
+    },
+    "editor.fileTrash.failed": {
+      "source": "9de6a9cdb5e56e45"
+    },
+    "editor.fileTrash.title": {
+      "source": "8e44398894563225"
+    },
+    "editor.fileTrash.unnamed": {
+      "source": "c6882fb200699e0e"
     },
     "editor.image.alt": {
       "source": "15a0115c0177cf92",
@@ -198937,8 +199321,7 @@
       "output": "389652d679a1a8d2"
     },
     "features.aufbewahrungsfristen.summary": {
-      "source": "0b747d86255ce0d8",
-      "output": "df57f2eb16367810"
+      "source": "f33583120e94b4b3"
     },
     "features.aufbewahrungsfristen.title": {
       "source": "ca636be3e2aebf7c",
@@ -201961,20 +202344,20 @@
       "output": "8a0a1f557c08da23"
     },
     "features.papierkorb.details.p3": {
-      "source": "dd701acc565f7602",
-      "output": "4f55a121d67bfd0f"
+      "source": "8f8883a67be36a4b"
+    },
+    "features.papierkorb.details.p4": {
+      "source": "9419c4a4fc1ce7b0"
     },
     "features.papierkorb.summary": {
-      "source": "caf4747277e73e6e",
-      "output": "ca3aeece7c91dff5"
+      "source": "a6c59070fccd5f77"
     },
     "features.papierkorb.title": {
       "source": "76cad43f95314f63",
       "output": "86259fa31f11ed5b"
     },
     "features.papierkorb.where": {
-      "source": "cc534180774983ff",
-      "output": "5628b451aec2cf24"
+      "source": "084ae01a0c9981fe"
     },
     "features.pdf-treffer-auf-der-seite-oeffnen.details.p1": {
       "source": "d38fd0bd286af0a8",
@@ -202533,8 +202916,7 @@
       "output": "fd4c5ed2d42d0a83"
     },
     "features.speicher-je-arbeitsbereich.details.p2": {
-      "source": "e06d20baef19032c",
-      "output": "11468a964fa38ab4"
+      "source": "58c41d300134b00c"
     },
     "features.speicher-je-arbeitsbereich.details.p3": {
       "source": "269b0fee8c99ad98",
@@ -209417,8 +209799,7 @@
       "output": "885ee44a806671b7"
     },
     "settings.keys.attachments.workspaceStorageLimitBytes.help": {
-      "source": "31802d630c008a09",
-      "output": "4f9e9f1ff6dd640d"
+      "source": "f33c956c1ade9a4f"
     },
     "settings.keys.attachments.workspaceStorageLimitBytes.label": {
       "source": "c9d6cadc7c0f386c",
@@ -209897,12 +210278,10 @@
       "output": "369db8cc737882f2"
     },
     "settings.keys.retention.deletedFileDays.help": {
-      "source": "607e713d84eb1df4",
-      "output": "20840568cbcec366"
+      "source": "99f01be0e32c86c5"
     },
     "settings.keys.retention.deletedFileDays.label": {
-      "source": "eec55a442bb2f2ea",
-      "output": "afde8317436f54bc"
+      "source": "cd0e020d06379515"
     },
     "settings.keys.retention.deletionReceiptDays.help": {
       "source": "0b1ca2929cfae869",
@@ -213677,8 +214056,7 @@
       "output": "a9c92240cfeffbe4"
     },
     "shell.paletteCommands.trashKeywords": {
-      "source": "d3008fc851072093",
-      "output": "36f826ce6d570770"
+      "source": "716ab48321963813"
     },
     "shell.paletteCommands.undoLastRun": {
       "source": "f446a2cb4262727c",
@@ -219918,8 +220296,7 @@
       "output": "52fdac9c308aac9c"
     },
     "admin.storage.explanation": {
-      "source": "9ca5c6daff1506c4",
-      "output": "954fbdc0b034d51c"
+      "source": "2ee29cc93237db65"
     },
     "admin.storage.files": {
       "source": "09cce161bf4c3e55",
@@ -228636,6 +229013,45 @@
       "source": "beabb9931e03f9de",
       "output": "0dff72bafaeb231e"
     },
+    "dialogs.trash.files.confirmDescription": {
+      "source": "8ff014b75441909c"
+    },
+    "dialogs.trash.files.deletedAt": {
+      "source": "7e08390ee7dc6654"
+    },
+    "dialogs.trash.files.deletedBy": {
+      "source": "cd019275803b48e9"
+    },
+    "dialogs.trash.files.loadError": {
+      "source": "b5c7169b3d3fea17"
+    },
+    "dialogs.trash.files.noPage": {
+      "source": "e2bc9a1dd89c2d08"
+    },
+    "dialogs.trash.files.onPage": {
+      "source": "0ed83cc71cc4577d"
+    },
+    "dialogs.trash.files.purge": {
+      "source": "71524d6d3c621feb"
+    },
+    "dialogs.trash.files.restore": {
+      "source": "7eb2a160b6339bbb"
+    },
+    "dialogs.trash.files.restoreFailed": {
+      "source": "4eb4927e6a97d7ae"
+    },
+    "dialogs.trash.files.restored": {
+      "source": "7c54672c1ff93029"
+    },
+    "dialogs.trash.files.summary": {
+      "source": "87104638ef0aade2"
+    },
+    "dialogs.trash.files.title": {
+      "source": "09cce161bf4c3e55"
+    },
+    "dialogs.trash.files.truncated": {
+      "source": "c93a41b8110572c9"
+    },
     "dialogs.trash.loadError": {
       "source": "3c8369c92bf61326",
       "output": "3224c18801c0dad2"
@@ -230492,6 +230908,9 @@
       "source": "5b100c521addd168",
       "output": "cdd19a346239f6e3"
     },
+    "editor.blockActions.trashFile": {
+      "source": "287fb90cd6aa5265"
+    },
     "editor.blockActions.turnInto": {
       "source": "cc84e9758e0b5f58",
       "output": "fc3d5340f61e343e"
@@ -230951,6 +231370,24 @@
     "editor.emojiMenu.suggestions": {
       "source": "750c322a8a670e33",
       "output": "0527f6cf6ffde893"
+    },
+    "editor.fileTrash.cancel": {
+      "source": "f7ff1178af202f6f"
+    },
+    "editor.fileTrash.confirm": {
+      "source": "eca8b731e7cd38c6"
+    },
+    "editor.fileTrash.description": {
+      "source": "1a21a383400cd373"
+    },
+    "editor.fileTrash.failed": {
+      "source": "9de6a9cdb5e56e45"
+    },
+    "editor.fileTrash.title": {
+      "source": "8e44398894563225"
+    },
+    "editor.fileTrash.unnamed": {
+      "source": "c6882fb200699e0e"
     },
     "editor.image.alt": {
       "source": "15a0115c0177cf92",
@@ -235093,8 +235530,7 @@
       "output": "958c984d18b27261"
     },
     "features.aufbewahrungsfristen.summary": {
-      "source": "0b747d86255ce0d8",
-      "output": "4632e9ab979a0d6a"
+      "source": "f33583120e94b4b3"
     },
     "features.aufbewahrungsfristen.title": {
       "source": "ca636be3e2aebf7c",
@@ -238117,20 +238553,20 @@
       "output": "135c91793f8d9638"
     },
     "features.papierkorb.details.p3": {
-      "source": "dd701acc565f7602",
-      "output": "6281b890dc1e080b"
+      "source": "8f8883a67be36a4b"
+    },
+    "features.papierkorb.details.p4": {
+      "source": "9419c4a4fc1ce7b0"
     },
     "features.papierkorb.summary": {
-      "source": "caf4747277e73e6e",
-      "output": "dbd5ba7eee99811e"
+      "source": "a6c59070fccd5f77"
     },
     "features.papierkorb.title": {
       "source": "76cad43f95314f63",
       "output": "917913d2e9ac1b65"
     },
     "features.papierkorb.where": {
-      "source": "cc534180774983ff",
-      "output": "59365eb34de1e0f2"
+      "source": "084ae01a0c9981fe"
     },
     "features.pdf-treffer-auf-der-seite-oeffnen.details.p1": {
       "source": "d38fd0bd286af0a8",
@@ -238689,8 +239125,7 @@
       "output": "587c85239fb59d0c"
     },
     "features.speicher-je-arbeitsbereich.details.p2": {
-      "source": "e06d20baef19032c",
-      "output": "fbbf8f395fa4d983"
+      "source": "58c41d300134b00c"
     },
     "features.speicher-je-arbeitsbereich.details.p3": {
       "source": "269b0fee8c99ad98",
@@ -245538,8 +245973,7 @@
       "output": "18ae35641659be38"
     },
     "settings.keys.attachments.workspaceStorageLimitBytes.help": {
-      "source": "31802d630c008a09",
-      "output": "7d05747d35f5d266"
+      "source": "f33c956c1ade9a4f"
     },
     "settings.keys.attachments.workspaceStorageLimitBytes.label": {
       "source": "c9d6cadc7c0f386c",
@@ -246018,12 +246452,10 @@
       "output": "d4fea0d782441d69"
     },
     "settings.keys.retention.deletedFileDays.help": {
-      "source": "607e713d84eb1df4",
-      "output": "fd62c1b7f07083ac"
+      "source": "99f01be0e32c86c5"
     },
     "settings.keys.retention.deletedFileDays.label": {
-      "source": "eec55a442bb2f2ea",
-      "output": "5cd98e216f820fd9"
+      "source": "cd0e020d06379515"
     },
     "settings.keys.retention.deletionReceiptDays.help": {
       "source": "0b1ca2929cfae869",
@@ -249798,8 +250230,7 @@
       "output": "79528b9239de3f44"
     },
     "shell.paletteCommands.trashKeywords": {
-      "source": "d3008fc851072093",
-      "output": "f04824fd0d1f89bc"
+      "source": "716ab48321963813"
     },
     "shell.paletteCommands.undoLastRun": {
       "source": "f446a2cb4262727c",

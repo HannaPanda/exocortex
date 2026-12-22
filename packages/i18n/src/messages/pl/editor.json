@@ -223,7 +223,8 @@
     "sortNumeric": "Numerycznie, od najmniejszych",
     "sortNumericDesc": "Numerycznie, od największych",
     "sortDate": "Według daty, od najstarszych",
-    "sortDateDesc": "Według daty, od najnowszych"
+    "sortDateDesc": "Według daty, od najnowszych",
+    "trashFile": "Przenieś plik do kosza"
   },
   "blockRemoval": {
     "title": {
@@ -604,5 +605,13 @@
     "label": "Przejdź na tej stronie",
     "toEnd": "Na koniec strony",
     "toStart": "Na początek strony"
+  },
+  "fileTrash": {
+    "title": "Przenieść plik do kosza?",
+    "description": "„{name}” zniknie z tej strony i z każdej innej, która go pokazuje. Można go przywrócić z kosza.",
+    "unnamed": "Ten plik",
+    "confirm": "Do kosza",
+    "cancel": "Anuluj",
+    "failed": "Nie udało się usunąć pliku."
   }
 }

@@ -103,6 +103,7 @@ export class DocumentCoverService {
         attachmentId: attachment.id,
         userId: input.userId,
         correlationId: input.correlationId,
+        forGood: true,
       });
       throw AppError.validation('A cover image must be an image file');
     }

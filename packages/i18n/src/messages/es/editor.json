@@ -223,7 +223,8 @@
     "sortNumeric": "Numérico, menor a mayor",
     "sortNumericDesc": "Numérico, mayor a menor",
     "sortDate": "Por fecha, más antiguos primero",
-    "sortDateDesc": "Por fecha, más recientes primero"
+    "sortDateDesc": "Por fecha, más recientes primero",
+    "trashFile": "Mover archivo a la papelera"
   },
   "blockRemoval": {
     "title": {
@@ -604,5 +605,13 @@
     "label": "Saltar en esta página",
     "toEnd": "Al final de la página",
     "toStart": "Al principio de la página"
+  },
+  "fileTrash": {
+    "title": "¿Mover archivo a la papelera?",
+    "description": "«{name}» desaparecerá de esta página y de cualquier otra que lo muestre. Puedes restaurarlo desde la papelera.",
+    "unnamed": "Este archivo",
+    "confirm": "Mover a la papelera",
+    "cancel": "Cancelar",
+    "failed": "No se ha podido eliminar el archivo."
   }
 }

@@ -457,13 +457,14 @@
   },
   "papierkorb": {
     "title": "Prullenbak",
-    "summary": "Een pagina belandt in de prullenbak in plaats van meteen te verdwijnen, en kan van daaruit worden hersteld. Alleen wat uitdrukkelijk definitief wordt verwijderd, verdwijnt voorgoed.",
+    "summary": "Een pagina of een bestand gaat naar de prullenbak in plaats van meteen te verdwijnen en kan daaruit worden teruggehaald. Bestanden verdwijnen na de ingestelde termijn, pagina’s pas wanneer iemand ze definitief verwijdert of er een termijn voor is ingesteld.",
     "details": {
       "p1": "„Naar prullenbak verplaatsen” haalt een pagina uit de navigatie, samen met alles wat eronder hangt. Dat is bewust zo: onder een pagina in de prullenbak mag geen bewerkbare pagina achterblijven. Wil je alleen die ene pagina kwijt, verplaats de subpagina’s dan eerst naar elders.",
       "p2": "De prullenbak onderaan in de navigatie toont de inhoud als een boomstructuur, ingesprongen zoals de pagina’s ten opzichte van elkaar stonden. Daaraan zie je wat er allemaal mee is gegaan, en herstel je een hele tak met één klik.",
-      "p3": "Niets verloopt vanzelf. Definitief verwijderen is een aparte stap met een eigen bevestigingsvraag, en daarbij verdwijnen inhoud, versies, reacties en bijlagen echt; dit is de enige bewerking hier die door geen enkele momentopname meer wordt opgevangen. „Alles selecteren” markeert de hele prullenbak tegelijk. Verwijderen gebeurt in één aanroep, bij meer dan honderd pagina’s op het hoogste niveau in rondes van honderd, en elke ronde geldt helemaal of helemaal niet, zodat een onderbreking halverwege geen halve pagina achterlaat."
+      "p3": "Definitief verwijderen is een aparte stap met een eigen bevestigingsvraag, en daarbij verdwijnen inhoud, versies, reacties en bijlagen echt; dit is de enige bewerking hier die door geen enkele momentopname meer wordt opgevangen. „Alles selecteren” markeert de hele prullenbak tegelijk. Verwijderen gebeurt in één aanroep, bij meer dan honderd pagina’s op het hoogste niveau in rondes van honderd, en elke ronde geldt helemaal of helemaal niet, zodat een onderbreking halverwege geen halve pagina achterlaat.",
+      "p4": "Een los bestand verwijder je in het menu van zijn blok met „Bestand naar de prullenbak”. Daarna toont geen enkele pagina het meer. In de prullenbak staat het onder „Bestanden”, met de pagina waar het bij hoorde en de persoon die het heeft verwijderd. Bij het herstellen komt het terug met zijn uitgelezen tekst: op de oude plek, in zijn databasekolom of aan het einde van de pagina. Tot het definitief weg is, telt het mee voor de opslagruimte."
     },
-    "where": "De prullenbak onderaan in de navigatie."
+    "where": "De prullenbak onderaan in de navigatie. Een bestand verwijder je via de greep links naast zijn blok."
   },
   "arbeitsbereiche": {
     "title": "Meerdere werkruimten",
@@ -1823,7 +1824,7 @@
   },
   "aufbewahrungsfristen": {
     "title": "Bewaartermijnen",
-    "summary": "Onder Beheer, Instellingen, Bewaartermijnen bepaal je hoe lang eXocortex verlopen aanmeldingen, ingetrokken toegangen, het auditlogboek, verwijderbewijzen, voltooide gebeurtenissen, het verloop van AI-runs, inactieve chats, oude paginastanden, de prullenbak en vermeldingen van verwijderde bestanden bewaart. Zonder termijn blijft alles zoals voorheen.",
+    "summary": "Onder Beheer, Instellingen, Bewaartermijnen bepaal je hoe lang eXocortex verlopen aanmeldingen, ingetrokken toegangen, het auditlogboek, verwijderbewijzen, voltooide gebeurtenissen, het verloop van AI-runs, inactieve chats, oude paginastanden, de prullenbak en verwijderde bestanden bewaart. Zonder termijn blijft alles zoals voorheen.",
     "details": {
       "p1": "Elk type gegevens heeft zijn eigen termijn in dagen, en „Onbeperkt” is overal de standaard. Een nachtelijke achtergrondtaak verwijdert wat ouder is, in kleine porties en zodanig dat een tweede run niets meer vindt. In het logboek schrijft deze alleen getallen.",
       "p2": "Sommige zaken blijven altijd bewaard: de meest recente stand van elke pagina, handmatig opgeslagen versies, alles wat nog onderhanden is en het verwijderregister. Een AI-chat wordt net zoals met de hand verwijderd; de bijbehorende runs blijven zonder tekst in het gebruiksoverzicht staan. Een pagina in de prullenbak verdwijnt met subpagina’s en bestanden, en het auditlogboek maakt hier melding van.",
@@ -2115,7 +2116,7 @@
     "summary": "Beheerders zien hoeveel ruimte elke werkruimte met zijn bestanden in beslag neemt, de grootste eerst, inclusief eigenaars. Dit vormt de basis om kosten te verdelen of een limiet per werkruimte in te stellen.",
     "details": {
       "p1": "Voor elke werkruimte vind je het aantal en de grootte van de bijbehorende bestanden, samen met de voorvertoningen die eXocortex voor grote afbeeldingen aanmaakt, en het gecombineerde totaal. Dit totaal is wat de werkruimte daadwerkelijk in de opslag inneemt.",
-      "p2": "Elk bestand dat niet is verwijderd telt mee, ook op pagina’s in de prullenbak, omdat deze bestanden nog steeds in de opslag staan. Een verwijderd bestand verdwijnt meteen uit de opslag en telt dan ook niet meer mee. Een grote upload die nog in delen wordt verstuurd, telt pas mee zodra deze voltooid is.",
+      "p2": "Elk bestand dat nog in de opslag staat telt mee, ook verwijderde bestanden in de prullenbak en bestanden op pagina’s in de prullenbak. Er komt pas ruimte vrij wanneer een bestand definitief is verwijderd. Een grote upload die nog in delen wordt verstuurd, telt pas mee zodra deze voltooid is.",
       "p3": "Agents met beheerdersrechten kunnen dezelfde cijfers via een tool uitlezen."
     },
     "where": "Beheer, Opslag."

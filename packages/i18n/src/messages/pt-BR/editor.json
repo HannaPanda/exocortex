@@ -223,7 +223,8 @@
     "sortNumeric": "Por número, do menor para o maior",
     "sortNumericDesc": "Por número, do maior para o menor",
     "sortDate": "Por data, da mais antiga para a mais recente",
-    "sortDateDesc": "Por data, da mais recente para a mais antiga"
+    "sortDateDesc": "Por data, da mais recente para a mais antiga",
+    "trashFile": "Mover arquivo para a lixeira"
   },
   "blockRemoval": {
     "title": {
@@ -604,5 +605,13 @@
     "label": "Pular nesta página",
     "toEnd": "Para o fim da página",
     "toStart": "Para o início da página"
+  },
+  "fileTrash": {
+    "title": "Mover o arquivo para a lixeira?",
+    "description": "“{name}” desaparece desta página e de todas as outras que o mostram. Na lixeira, ele pode ser restaurado.",
+    "unnamed": "Este arquivo",
+    "confirm": "Mover para a lixeira",
+    "cancel": "Cancelar",
+    "failed": "Não foi possível excluir o arquivo."
   }
 }

@@ -26,7 +26,22 @@
     "deletionLinks": "{count, plural, =1 {Wskazuje na to odnośnik z innej strony, który będzie potem wyświetlany jako nierozwiązany.} one {Wskazuje na to # odnośnik z innej strony, który będzie potem wyświetlany jako nierozwiązany.} few {Wskazują na to # odnośniki z innych stron, które będą potem wyświetlane jako nierozwiązane.} many {Wskazuje na to # odnośników z innych stron, które będą potem wyświetlane jako nierozwiązane.} other {Wskazuje na to # odnośnika z innych stron, które będą potem wyświetlane jako nierozwiązane.}}",
     "deletionIrreversible": "Tego nie można cofnąć, nawet przy użyciu wcześniejszej wersji.",
     "deleteFailed": "Usuwanie nie powiodło się.",
-    "cancel": "Anuluj"
+    "cancel": "Anuluj",
+    "files": {
+      "title": "Pliki",
+      "summary": "{count, plural, one {# plik} few {# pliki} many {# plików} other {# pliku}}, razem {size}. {days, plural, =0 {Pozostają, dopóki ktoś ich nie przywróci lub nie usunie trwale.} =1 {Znikają na stałe jeden dzień po usunięciu.} one {Znikają na stałe # dzień po usunięciu.} few {Znikają na stałe # dni po usunięciu.} many {Znikają na stałe # dni po usunięciu.} other {Znikają na stałe # dnia po usunięciu.}} Do tego czasu zajmują miejsce w pamięci.",
+      "deletedAt": "usunięto {date}",
+      "deletedBy": "przez: {name}",
+      "onPage": "Strona „{title}”",
+      "noPage": "bez strony",
+      "restore": "Przywróć plik „{name}”",
+      "purge": "Usuń trwale plik „{name}”",
+      "truncated": "W koszu jest więcej plików. Pojawią się tutaj, gdy znikną nowsze.",
+      "loadError": "Nie można odczytać usuniętych plików",
+      "restoreFailed": "Przywracanie nie powiodło się.",
+      "restored": "Przywrócono „{name}”. {place, select, shown {Strona znów pokazuje plik w dawnym miejscu.} cell {Plik jest znów w swojej kolumnie bazy danych.} cover {Plik jest znów okładką strony.} appended {Plik znajduje się teraz na końcu strony.} other {Żadna strona go nie pokazuje.}}",
+      "confirmDescription": "Plik „{name}” zostanie usunięty razem z podglądem i odczytanym tekstem. Tego nie można cofnąć, nawet za pomocą wersji."
+    }
   },
   "capture": {
     "title": "Przechwyć",

@@ -170,6 +170,7 @@ model User {
   typedContents               DocumentContent[]          @relation("DocumentContentTypedBy")
   createdAttachments          Attachment[]
   correctedAttachmentTexts    Attachment[]               @relation("AttachmentTextCorrectedBy")
+  trashedAttachments          Attachment[]               @relation("AttachmentDeletedBy")
   databasePropertyAiWrites    DatabasePropertyAi[]       @relation("DatabasePropertyAiUpdatedBy")
   databaseDateReminders       DatabaseDateReminder[]
   auditEntries                AuditLog[]
@@ -2397,6 +2398,14 @@ model Attachment {
   createdBy   User      @relation(fields: [createdById], references: [id])
   createdAt   DateTime  @default(now())
   deletedAt   DateTime?
+  /// The deleted file is in the trash (issue #413): its objects and its text
+  /// are still there and it can come back. False on a deleted row means both
+  /// are gone. Only true together with `deletedAt` (check constraint
+  /// `attachment_restorable_is_deleted`).
+  restorable  Boolean   @default(false)
+  /// Who put it into the trash; null for a sweep or a deleted account.
+  deletedById String?
+  deletedBy   User?     @relation("AttachmentDeletedBy", fields: [deletedById], references: [id], onDelete: SetNull)
 
   /// Set by the cover upload route: this file was uploaded to be a page cover
   /// and nothing else points at it. That is what lets maintenance delete it
@@ -2528,6 +2537,8 @@ model Attachment {
   searchPassages AttachmentSearchPassage[]
 
   @@index([workspaceId, createdAt])
+  @@index([workspaceId, restorable])
+  @@index([deletedById])
   @@index([documentId])
   @@index([propertyId])
   @@index([generatedByRunId])

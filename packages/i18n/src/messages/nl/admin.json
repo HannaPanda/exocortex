@@ -447,7 +447,7 @@
     "deploymentLimitNote": "{count, plural, one {Geldt voor de ene werkruimte, tenzij deze een strengere eigen limiet heeft} other {Geldt voor alle # werkruimtes, tenzij een werkruimte een strengere eigen limiet heeft}}",
     "editDeploymentLimit": "Limiet voor iedereen instellen",
     "byWorkspace": "Per werkruimte",
-    "explanation": "Elk bestand dat niet is verwijderd telt mee, ook op pagina’s in de prullenbak, omdat het nog in de opslag staat. Voorbeelden maakt eXocortex aan voor grote afbeeldingen; deze staan apart omdat niemand ze heeft geüpload, maar nemen wel ruimte in. Een grote upload die nog in delen onderweg is, telt pas mee als deze klaar is. Een upload die een werkruimte over de limiet zou brengen, wordt geweigerd; wat al is opgeslagen, blijft behouden.",
+    "explanation": "Elk bestand dat nog in de opslag staat telt mee, dus ook verwijderde bestanden in de prullenbak en bestanden op pagina’s in de prullenbak. Voorbeelden maakt eXocortex aan voor grote afbeeldingen; deze staan apart omdat niemand ze heeft geüpload, maar nemen wel ruimte in. Een grote upload die nog in delen onderweg is, telt pas mee als deze klaar is. Een upload die een werkruimte over de limiet zou brengen, wordt geweigerd; wat al is opgeslagen, blijft behouden.",
     "caption": "Opslaggebruik per werkruimte, grootste eerst",
     "workspace": "Werkruimte",
     "files": "Bestanden",

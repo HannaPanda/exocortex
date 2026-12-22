@@ -447,7 +447,7 @@
     "deploymentLimitNote": "{count, plural, one {Aplica-se a este único espaço de trabalho, a menos que ele tenha um limite próprio mais restrito} many {Aplica-se a todos os # espaços de trabalho, a menos que algum tenha um limite próprio mais restrito} other {Aplica-se a todos os # espaços de trabalho, a menos que algum tenha um limite próprio mais restrito}}",
     "editDeploymentLimit": "Definir limite para todos",
     "byWorkspace": "Por espaço de trabalho",
-    "explanation": "Todo arquivo não excluído é contabilizado, inclusive em páginas na lixeira, pois continua ocupando espaço de armazenamento. O eXocortex cria miniaturas para imagens grandes; elas são listadas à parte porque ninguém as enviou, mas ocupam espaço. Um upload grande enviado em partes só conta quando concluído. Qualquer upload que exceda o limite de um espaço de trabalho é rejeitado; o que já está salvo permanece intacto.",
+    "explanation": "Todo arquivo que ainda está no armazenamento é contabilizado, inclusive arquivos excluídos na lixeira e arquivos em páginas na lixeira. O eXocortex cria miniaturas para imagens grandes; elas são listadas à parte porque ninguém as enviou, mas ocupam espaço. Um upload grande enviado em partes só conta quando concluído. Qualquer upload que exceda o limite de um espaço de trabalho é rejeitado; o que já está salvo permanece intacto.",
     "caption": "Uso de armazenamento por espaço de trabalho, do maior para o menor",
     "workspace": "Espaço de trabalho",
     "files": "Arquivos",

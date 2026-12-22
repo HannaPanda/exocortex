@@ -26,7 +26,22 @@
     "deletionLinks": "{count, plural, =1 {Um link de outra página aponta para cá e passará a constar como não resolvido.} one {# link de outra página aponta para cá e passará a constar como não resolvido.} many {# links de outras páginas apontam para cá e passarão a constar como não resolvidos.} other {# links de outras páginas apontam para cá e passarão a constar como não resolvidos.}}",
     "deletionIrreversible": "Isso não pode ser desfeito, nem mesmo por meio de uma versão anterior.",
     "deleteFailed": "Falha ao excluir.",
-    "cancel": "Cancelar"
+    "cancel": "Cancelar",
+    "files": {
+      "title": "Arquivos",
+      "summary": "{count, plural, one {# arquivo} many {# arquivos} other {# arquivos}}, {size} no total. {days, plural, =0 {Eles ficam até que alguém os restaure ou exclua definitivamente.} =1 {Eles desaparecem definitivamente um dia após a exclusão.} one {Eles desaparecem definitivamente # dias após a exclusão.} many {Eles desaparecem definitivamente # dias após a exclusão.} other {Eles desaparecem definitivamente # dias após a exclusão.}} Até lá, contam para o espaço de armazenamento.",
+      "deletedAt": "excluído em {date}",
+      "deletedBy": "por {name}",
+      "onPage": "Página “{title}”",
+      "noPage": "sem página",
+      "restore": "Restaurar o arquivo “{name}”",
+      "purge": "Excluir definitivamente o arquivo “{name}”",
+      "truncated": "Há mais arquivos na lixeira. Eles aparecem aqui assim que os mais recentes saírem.",
+      "loadError": "Não foi possível ler os arquivos excluídos",
+      "restoreFailed": "Falha ao restaurar.",
+      "restored": "“{name}” foi restaurado. {place, select, shown {A página o mostra novamente no lugar antigo.} cell {Ele está novamente na sua coluna do banco de dados.} cover {Ele é novamente a imagem de capa da página.} appended {Ele está agora no fim da página.} other {Nenhuma página o mostra.}}",
+      "confirmDescription": "“{name}” será excluído com a prévia e o texto extraído. Isso não pode ser desfeito, nem mesmo por uma versão."
+    }
   },
   "capture": {
     "title": "Capturar",

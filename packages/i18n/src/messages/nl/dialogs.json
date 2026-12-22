@@ -26,7 +26,22 @@
     "deletionLinks": "{count, plural, =1 {Eén verwijzing van een andere pagina wijst hiernaar en wordt daarna als onopgelost weergegeven.} one {# verwijzing van een andere pagina wijst hiernaar en wordt daarna als onopgelost weergegeven.} other {# verwijzingen van andere pagina’s wijzen hiernaar en worden daarna als onopgelost weergegeven.}}",
     "deletionIrreversible": "Dit kan niet ongedaan worden gemaakt, ook niet via een eerdere versie.",
     "deleteFailed": "Verwijderen mislukt.",
-    "cancel": "Annuleren"
+    "cancel": "Annuleren",
+    "files": {
+      "title": "Bestanden",
+      "summary": "{count, plural, one {# bestand} other {# bestanden}}, samen {size}. {days, plural, =0 {Ze blijven tot iemand ze herstelt of definitief verwijdert.} =1 {Eén dag na het verwijderen verdwijnen ze definitief.} one {# dagen na het verwijderen verdwijnen ze definitief.} other {# dagen na het verwijderen verdwijnen ze definitief.}} Tot die tijd tellen ze mee voor de opslagruimte.",
+      "deletedAt": "verwijderd op {date}",
+      "deletedBy": "door {name}",
+      "onPage": "Pagina „{title}”",
+      "noPage": "zonder pagina",
+      "restore": "Bestand „{name}” herstellen",
+      "purge": "Bestand „{name}” definitief verwijderen",
+      "truncated": "Er liggen nog meer bestanden in de prullenbak. Ze verschijnen hier zodra nieuwere weg zijn.",
+      "loadError": "Verwijderde bestanden niet leesbaar",
+      "restoreFailed": "Herstellen mislukt.",
+      "restored": "„{name}” is hersteld. {place, select, shown {De pagina toont het weer op de oude plek.} cell {Het staat weer in zijn databasekolom.} cover {Het is weer de omslagafbeelding van de pagina.} appended {Het staat nu aan het einde van de pagina.} other {Geen enkele pagina toont het.}}",
+      "confirmDescription": "„{name}” wordt verwijderd, samen met het voorbeeld en de uitgelezen tekst. Dit kan niet ongedaan worden gemaakt, ook niet via een versie."
+    }
   },
   "capture": {
     "title": "Vastleggen",

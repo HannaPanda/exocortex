@@ -26,7 +26,22 @@
     "deletionLinks": "{count, plural, =1 {Un collegamento da un’altra pagina punta qui e verrà mostrato come non risolto.} one {# collegamento da un’altra pagina punta qui e verrà mostrato come non risolto.} many {# di collegamenti da altre pagine puntano qui e verranno mostrati come non risolti.} other {# collegamenti da altre pagine puntano qui e verranno mostrati come non risolti.}}",
     "deletionIrreversible": "Questa operazione non può essere annullata, neanche ripristinando una versione precedente.",
     "deleteFailed": "Eliminazione non riuscita.",
-    "cancel": "Annulla"
+    "cancel": "Annulla",
+    "files": {
+      "title": "File",
+      "summary": "{count, plural, one {# file} many {# file} other {# file}}, {size} in totale. {days, plural, =0 {Restano finché qualcuno non li ripristina o li elimina definitivamente.} =1 {Scompaiono definitivamente un giorno dopo l’eliminazione.} one {Scompaiono definitivamente # giorni dopo l’eliminazione.} many {Scompaiono definitivamente # giorni dopo l’eliminazione.} other {Scompaiono definitivamente # giorni dopo l’eliminazione.}} Fino ad allora contano nello spazio di archiviazione.",
+      "deletedAt": "eliminato il {date}",
+      "deletedBy": "da {name}",
+      "onPage": "Pagina “{title}”",
+      "noPage": "senza pagina",
+      "restore": "Ripristina il file “{name}”",
+      "purge": "Elimina definitivamente il file “{name}”",
+      "truncated": "Nel cestino ci sono altri file. Compaiono qui non appena quelli più recenti non ci sono più.",
+      "loadError": "Impossibile leggere i file eliminati",
+      "restoreFailed": "Ripristino non riuscito.",
+      "restored": "“{name}” è stato ripristinato. {place, select, shown {La pagina lo mostra di nuovo nella posizione precedente.} cell {È di nuovo nella sua colonna del database.} cover {È di nuovo l’immagine di copertina della pagina.} appended {Ora si trova alla fine della pagina.} other {Nessuna pagina lo mostra.}}",
+      "confirmDescription": "“{name}” viene eliminato insieme all’anteprima e al testo estratto. L’operazione non può essere annullata, nemmeno tramite una versione."
+    }
   },
   "capture": {
     "title": "Cattura",

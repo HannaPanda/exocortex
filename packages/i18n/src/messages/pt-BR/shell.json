@@ -239,7 +239,7 @@
     "contextHint": "Ctrl + .",
     "contextKeywords": "ia comentários painel referências",
     "openTrash": "Abrir lixeira",
-    "trashKeywords": "excluído arquivo restaurar",
+    "trashKeywords": "excluído arquivo restaurar arquivos anexos",
     "newChat": "Iniciar nova conversa",
     "newChatKeywords": "chat conversa bate-papo ia assistente pergunta novo nova",
     "undoLastRun": "Desfazer última execução de IA",

@@ -26,7 +26,22 @@
     "deletionLinks": "{count, plural, =1 {A link from another page points to it and will then be shown as unresolved.} one {# link from another page points to it and will then be shown as unresolved.} other {# links from other pages point to it and will then be shown as unresolved.}}",
     "deletionIrreversible": "This cannot be undone, not even via version history.",
     "deleteFailed": "Deletion failed.",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "files": {
+      "title": "Files",
+      "summary": "{count, plural, one {# file} other {# files}}, {size} in total. {days, plural, =0 {They stay until someone restores or permanently deletes them.} =1 {One day after deletion, they disappear permanently.} one {# day after deletion, they disappear permanently.} other {# days after deletion, they disappear permanently.}} Until then, they count towards your storage space.",
+      "deletedAt": "deleted on {date}",
+      "deletedBy": "by {name}",
+      "onPage": "page “{title}”",
+      "noPage": "without page",
+      "restore": "Restore file “{name}”",
+      "purge": "Permanently delete file “{name}”",
+      "truncated": "There are more files in the trash. They will appear here once newer ones are gone.",
+      "loadError": "Could not load deleted files",
+      "restoreFailed": "Restoring failed.",
+      "restored": "“{name}” has been restored. {place, select, shown {The page shows it at its original spot again.} cell {It is back in its database column.} cover {It is the page’s cover image again.} appended {It is now at the end of the page.} other {No page is displaying it.}}",
+      "confirmDescription": "“{name}” will be deleted along with its preview and extracted text. This cannot be undone, not even via version history."
+    }
   },
   "capture": {
     "title": "Capture",

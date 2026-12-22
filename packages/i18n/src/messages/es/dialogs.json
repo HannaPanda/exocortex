@@ -26,7 +26,22 @@
     "deletionLinks": "{count, plural, =1 {Un enlace de otra página apunta aquí y se mostrará sin resolver.} one {# enlace de otra página apunta aquí y se mostrará sin resolver.} many {# enlaces de otras páginas apuntan aquí y se mostrarán sin resolver.} other {# enlaces de otras páginas apuntan aquí y se mostrarán sin resolver.}}",
     "deletionIrreversible": "Esta acción no se puede deshacer, ni siquiera mediante una versión anterior.",
     "deleteFailed": "Error al eliminar.",
-    "cancel": "Cancelar"
+    "cancel": "Cancelar",
+    "files": {
+      "title": "Archivos",
+      "summary": "{count, plural, one {# archivo} many {# archivos} other {# archivos}}, en total {size}. {days, plural, =0 {Permanecen aquí hasta que alguien los restaure o los elimine definitivamente.} =1 {Desaparecen definitivamente un día después de eliminarse.} one {Desaparecen definitivamente # día después de eliminarse.} many {Desaparecen definitivamente # días después de eliminarse.} other {Desaparecen definitivamente # días después de eliminarse.}} Hasta entonces, cuentan para el espacio de almacenamiento.",
+      "deletedAt": "eliminado el {date}",
+      "deletedBy": "por {name}",
+      "onPage": "Página «{title}»",
+      "noPage": "sin página",
+      "restore": "Restaurar el archivo «{name}»",
+      "purge": "Eliminar definitivamente el archivo «{name}»",
+      "truncated": "Hay más archivos en la papelera. Aparecerán aquí en cuanto desaparezcan los más recientes.",
+      "loadError": "No se han podido leer los archivos eliminados",
+      "restoreFailed": "No se ha podido restaurar.",
+      "restored": "«{name}» se ha restaurado. {place, select, shown {La página vuelve a mostrarlo en su posición original.} cell {Vuelve a estar en su columna de la base de datos.} cover {Vuelve a ser la imagen de portada de la página.} appended {Ahora está al final de la página.} other {Ninguna página lo muestra.}}",
+      "confirmDescription": "«{name}» se eliminará junto con su vista previa y el texto extraído. Esta acción no se puede deshacer, ni siquiera mediante una versión anterior."
+    }
   },
   "capture": {
     "title": "Capturar",

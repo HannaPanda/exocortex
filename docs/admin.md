@@ -529,7 +529,7 @@ weekly versions are `prune-snapshots`' (04:00).
 | `retention.inactiveChatDays`    | Every person's AI chats whose last message is older, archived or not, deleted as the owner deletes one: files and messages go, runs stay as usage rows without text. A chat with a run still going waits.   |
 | `retention.weeklySnapshotDays`  | Page versions in the weekly tier. Values below `activity.snapshotRetentionDailyDays` act as that value. A page's newest version, `MANUAL` versions and versions an agent's write journal needs always stay. |
 | `retention.trashDays`           | Pages in the trash with their sub-pages and files, as "Endgültig löschen", audited without an actor. Memory workspaces keep `memory.retentionDays`.                                                         |
-| `retention.deletedFileDays`     | The rows of deleted files (name, size, type). Their bytes and text went at the deletion.                                                                                                                    |
+| `retention.deletedFileDays`     | Files in the trash (issue #413): after the period objects, text and row go. Until then a file can be restored and counts against the storage limit.                                                         |
 
 Each kind deletes in batches of 500, at most 40 per night, so a first night
 with a long backlog spreads over several. The log line `Retention applied`

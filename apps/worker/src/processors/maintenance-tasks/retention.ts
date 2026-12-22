@@ -417,9 +417,10 @@ function subtree(
 }
 
 /**
- * Rows of files deleted before the cutoff. Their bytes and text went when
- * they were deleted; the objects are asked to go once more (a delete that
- * failed then left them behind), and only then does the row go.
+ * Files deleted before the cutoff: out of the trash (issue #413) or, when
+ * they never were in it, the rows left of them. Each is claimed first, by
+ * taking `restorable` off, so nobody restores a file whose objects are about to
+ * go; then the objects, and only when they are gone the row.
  */
 export async function pruneDeletedFiles({
   prisma,
@@ -429,10 +430,20 @@ export async function pruneDeletedFiles({
   let skipped = 0;
   const deletedFiles = await inBatches(
     async (take) => {
-      const rows = await prisma.attachment.findMany({
+      const due = await prisma.attachment.findMany({
         where: { deletedAt: { lt: cutoff } },
-        select: { id: true, storageKey: true, previewKey: true },
+        select: { id: true },
         take,
+      });
+      // `deletedAt` again: a file restored since the read above is none of ours.
+      const claimed = { id: { in: due.map((row) => row.id) }, deletedAt: { lt: cutoff } };
+      await prisma.attachment.updateMany({
+        where: claimed,
+        data: { restorable: false, ...DELETED_ATTACHMENT_TEXT },
+      });
+      const rows = await prisma.attachment.findMany({
+        where: { ...claimed, restorable: false },
+        select: { id: true, storageKey: true, previewKey: true },
       });
       const gone: string[] = [];
       for (const row of rows) {
@@ -449,7 +460,8 @@ export async function pruneDeletedFiles({
 }
 
 /**
- * A deleted file keeps no text (issue #150 stage 2). The routes and the job
+ * A file deleted for good keeps no text (issue #150 stage 2); one in the
+ * trash keeps it until it leaves (issue #413). The routes and the job
  * already empty it when a file is deleted; this is the net under them, and
  * it runs whatever the retention says because it is that rule, not a period.
  */
@@ -457,6 +469,7 @@ async function clearDeletedFileText(prisma: PrismaClient): Promise<number> {
   const cleared = await prisma.attachment.updateMany({
     where: {
       deletedAt: { not: null },
+      restorable: false,
       OR: [
         { extractedText: { not: null } },
         { correctedText: { not: null } },

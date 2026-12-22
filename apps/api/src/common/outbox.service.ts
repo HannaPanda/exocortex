@@ -39,6 +39,9 @@ export const AUDIT_ACTIONS = [
   'document.shared',
   'document.share_revoked',
   'attachment.deleted',
+  /** Out of the trash again, or gone for good (issue #413). */
+  'attachment.restored',
+  'attachment.purged',
   'workspace.renamed',
   'workspace.member_role_changed',
   'workspace.member_removed',

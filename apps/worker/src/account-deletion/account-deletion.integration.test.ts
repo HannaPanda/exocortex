@@ -103,6 +103,7 @@ async function file(input: {
   conversationId?: string;
   authorId: string;
   deleted?: boolean;
+  restorable?: boolean;
 }): Promise<{ id: string; key: string }> {
   const key = `test/${unique('object')}`;
   stored.set(key, Buffer.from('bytes'));
@@ -118,6 +119,7 @@ async function file(input: {
       createdById: input.authorId,
       extractedText: 'what the file said',
       deletedAt: input.deleted === true ? new Date() : null,
+      restorable: input.restorable ?? false,
     },
   });
   return { id: row.id, key };
@@ -159,6 +161,7 @@ describe('deleting an account with content in its own and a shared workspace', (
   let commentId: string;
   let sharedFile: { id: string; key: string };
   let deletedFile: { id: string; key: string };
+  let trashedFile: { id: string; key: string };
   let ownFile: { id: string; key: string };
   let chatFile: { id: string; key: string };
   let foreignFile: { id: string; key: string };
@@ -216,6 +219,13 @@ describe('deleting an account with content in its own and a shared workspace', (
       documentId: sharedPageId,
       authorId: personId,
       deleted: true,
+    });
+    trashedFile = await file({
+      workspaceId: sharedWorkspaceId,
+      documentId: sharedPageId,
+      authorId: personId,
+      deleted: true,
+      restorable: true,
     });
     shareId = (
       await prisma.documentShare.create({
@@ -323,6 +333,12 @@ describe('deleting an account with content in its own and a shared workspace', (
   it('empties the text of a file that was already deleted', async () => {
     const row = await prisma.attachment.findUniqueOrThrow({ where: { id: deletedFile.id } });
     expect(row.extractedText).toBeNull();
+  });
+
+  it('leaves a file in the trash of a shared workspace restorable', async () => {
+    const row = await prisma.attachment.findUniqueOrThrow({ where: { id: trashedFile.id } });
+    expect(row).toMatchObject({ restorable: true, extractedText: 'what the file said' });
+    expect(stored.has(trashedFile.key)).toBe(true);
   });
 
   it('leaves the other members their own pages untouched', async () => {

@@ -447,7 +447,7 @@
     "deploymentLimitNote": "{count, plural, one {Applies to the one workspace, unless it has a stricter one of its own} other {Applies to all # workspaces, unless one has a stricter one of its own}}",
     "editDeploymentLimit": "Set limit for all",
     "byWorkspace": "By workspace",
-    "explanation": "Every file that is not deleted counts, even on pages in the trash, because it still resides in storage. eXocortex creates thumbnails for large images; they are listed separately because no one uploaded them, but they do take up space. A large upload that is still in chunks only counts once it is finished. An upload that would push a workspace over its limit is rejected; what is already stored stays.",
+    "explanation": "Every file still in storage is counted, including deleted files in the trash and files on pages in the trash. eXocortex creates preview images for large images; they are listed separately because no one uploaded them, but they still take up space. A large upload that is still in progress in chunks only counts once it is finished. An upload that would push a workspace over its limit is rejected; what is already stored remains.",
     "caption": "Storage usage per workspace, largest first",
     "workspace": "Workspace",
     "files": "Files",

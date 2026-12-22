@@ -839,7 +839,7 @@
       },
       "workspaceStorageLimitBytes": {
         "label": "Speichergrenze je Arbeitsbereich",
-        "help": "Wie viel Platz ein Arbeitsbereich mit seinen Dateien und Vorschaubildern höchstens belegen darf, auch auf Seiten im Papierkorb. Ein Upload darüber wird abgelehnt, was schon gespeichert ist, bleibt. Die Grenze der Installation gilt für jeden Arbeitsbereich als Obergrenze; eine eigene Grenze für einen Arbeitsbereich kann nur strenger sein und wird nur von einem Admin gesetzt. Den Verbrauch zeigt Verwaltung, Speicher."
+        "help": "Wie viel Platz ein Arbeitsbereich mit seinen Dateien und Vorschaubildern höchstens belegen darf. Was im Papierkorb liegt, zählt mit. Ein Upload darüber wird abgelehnt, was schon gespeichert ist, bleibt. Die Grenze der Installation gilt für jeden Arbeitsbereich als Obergrenze; eine eigene Grenze für einen Arbeitsbereich kann nur strenger sein und wird nur von einem Admin gesetzt. Den Verbrauch zeigt Verwaltung, Speicher."
       }
     },
     "retention": {
@@ -880,8 +880,8 @@
         "help": "So lange bleibt eine Seite im Papierkorb, bevor sie mit Unterseiten und Dateien endgültig gelöscht wird, wie mit „Endgültig löschen“. Das Prüfprotokoll vermerkt es. Gedächtnis-Arbeitsbereiche haben ihre eigene Frist unter Gedächtnis."
       },
       "deletedFileDays": {
-        "label": "Einträge gelöschter Dateien entfernen nach (Tage)",
-        "help": "Eine gelöschte Datei verliert ihren Inhalt und ihren gelesenen Text sofort. Übrig bleibt ein Eintrag mit Dateiname, Größe und Typ, der so lange stehen bleibt, bis die Seite endgültig gelöscht wird. Mit einer Frist verschwindet auch er nach so vielen Tagen."
+        "label": "Gelöschte Dateien endgültig löschen nach (Tage)",
+        "help": "So lange bleibt eine gelöschte Datei im Papierkorb und lässt sich wiederherstellen. Danach verschwindet sie endgültig, samt Vorschau und ausgelesenem Text. Bis dahin zählt sie zum Speicherplatz."
       }
     },
     "apps": {

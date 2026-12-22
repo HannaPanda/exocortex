@@ -223,7 +223,8 @@
     "sortNumeric": "Nach Zahl, kleinste zuerst",
     "sortNumericDesc": "Nach Zahl, größte zuerst",
     "sortDate": "Nach Datum, älteste zuerst",
-    "sortDateDesc": "Nach Datum, neueste zuerst"
+    "sortDateDesc": "Nach Datum, neueste zuerst",
+    "trashFile": "Datei in den Papierkorb"
   },
   "blockRemoval": {
     "title": {
@@ -604,5 +605,13 @@
     "label": "Springen auf dieser Seite",
     "toEnd": "Zum Seitenende",
     "toStart": "Zum Seitenanfang"
+  },
+  "fileTrash": {
+    "title": "Datei in den Papierkorb legen?",
+    "description": "„{name}“ verschwindet von dieser Seite und von jeder anderen, die sie zeigt. Im Papierkorb lässt sie sich wiederherstellen.",
+    "unnamed": "Diese Datei",
+    "confirm": "In den Papierkorb",
+    "cancel": "Abbrechen",
+    "failed": "Die Datei ließ sich nicht löschen."
   }
 }

@@ -26,7 +26,22 @@
     "deletionLinks": "{count, plural, =1 {Un lien d’une autre page pointe vers elle et apparaîtra ensuite comme non résolu.} one {# lien d’une autre page pointe vers elle et apparaîtra ensuite comme non résolu.} many {# de liens d’autres pages pointent vers elle et apparaîtront ensuite comme non résolus.} other {# liens d’autres pages pointent vers elle et apparaîtront ensuite comme non résolus.}}",
     "deletionIrreversible": "Cette action est irréversible, même à partir d’une version antérieure.",
     "deleteFailed": "Échec de la suppression.",
-    "cancel": "Annuler"
+    "cancel": "Annuler",
+    "files": {
+      "title": "Fichiers",
+      "summary": "{count, plural, one {# fichier} many {# fichiers} other {# fichiers}}, {size} au total. {days, plural, =0 {Ils restent jusqu’à ce que quelqu’un les restaure ou les supprime définitivement.} =1 {Ils disparaissent définitivement un jour après leur suppression.} one {Ils disparaissent définitivement # jours après leur suppression.} many {Ils disparaissent définitivement # jours après leur suppression.} other {Ils disparaissent définitivement # jours après leur suppression.}} D’ici là, ils comptent dans l’espace de stockage.",
+      "deletedAt": "supprimé le {date}",
+      "deletedBy": "par {name}",
+      "onPage": "Page « {title} »",
+      "noPage": "sans page",
+      "restore": "Restaurer le fichier « {name} »",
+      "purge": "Supprimer définitivement le fichier « {name} »",
+      "truncated": "D’autres fichiers se trouvent dans la corbeille. Ils s’affichent ici dès que les plus récents sont partis.",
+      "loadError": "Impossible de lire les fichiers supprimés",
+      "restoreFailed": "La restauration a échoué.",
+      "restored": "« {name} » est restauré. {place, select, shown {La page l’affiche de nouveau à son ancien emplacement.} cell {Il est de nouveau dans sa colonne de base de données.} cover {Il est de nouveau l’image de couverture de la page.} appended {Il se trouve maintenant à la fin de la page.} other {Aucune page ne l’affiche.}}",
+      "confirmDescription": "« {name} » est supprimé avec son aperçu et son texte extrait. Cette action est irréversible, même à l’aide d’une version."
+    }
   },
   "capture": {
     "title": "Capturer",

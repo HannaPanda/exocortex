@@ -1081,16 +1081,16 @@ again; if the person became the only OWNER of a shared workspace meanwhile, the
 row becomes `BLOCKED` with the workspaces in `errorDetail` and nothing is
 deleted. Then, skipping every step already recorded in `completedSteps`:
 
-| Step              | What it does                                                                                                                                                             |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `lock`            | the request's lock once more: disabled, sessions and OAuth rows gone, API tokens revoked                                                                                 |
-| `exports`         | personal data export archives from the storage, then their rows                                                                                                          |
-| `conversations`   | the person's chats: the objects of their pictures and files, the file rows, the chats                                                                                    |
-| `sole_workspaces` | every workspace the person is the only member of: the objects of all its files (deleted ones too), then the workspace row, from which everything under it cascades       |
-| `queues`          | `memory-capture` and `push` jobs naming the account and `mail` jobs to its address, waiting or failed; the MCP tool-list keys (`createQueuePurge`)                       |
-| `pseudonymise`    | shares granted to the person deleted; pages, comments, files, saved searches and shares the person authored reassigned to the placeholder; text of deleted files emptied |
-| `audit`           | the address out of the audit log's invitation entries; invitation and verification rows for it deleted                                                                   |
-| `account`         | the `user` row, and in the same transaction the account's hash into `account_deletion_register` (ADR-132); what still names the user cascades                            |
+| Step              | What it does                                                                                                                                                                                                                           |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `lock`            | the request's lock once more: disabled, sessions and OAuth rows gone, API tokens revoked                                                                                                                                               |
+| `exports`         | personal data export archives from the storage, then their rows                                                                                                                                                                        |
+| `conversations`   | the person's chats: the objects of their pictures and files, the file rows, the chats                                                                                                                                                  |
+| `sole_workspaces` | every workspace the person is the only member of: the objects of all its files (deleted ones too), then the workspace row, from which everything under it cascades                                                                     |
+| `queues`          | `memory-capture` and `push` jobs naming the account and `mail` jobs to its address, waiting or failed; the MCP tool-list keys (`createQueuePurge`)                                                                                     |
+| `pseudonymise`    | shares granted to the person deleted; pages, comments, files, saved searches and shares the person authored reassigned to the placeholder; text of files deleted for good emptied (one in a shared workspace's trash stays restorable) |
+| `audit`           | the address out of the audit log's invitation entries; invitation and verification rows for it deleted                                                                                                                                 |
+| `account`         | the `user` row, and in the same transaction the account's hash into `account_deletion_register` (ADR-132); what still names the user cascades                                                                                          |
 
 Each step is idempotent and recorded on the row as it finishes, with its
 counts added to `counts`; objects always go before the rows that name them, so
@@ -1126,7 +1126,7 @@ by default: with the defaults the task deletes nothing and logs
 | `retention.aiRunEventDays`      | `pruneAiRunEvents`      | `ai_run_event` rows of finished runs; the runs stay                                                                                              |
 | `retention.inactiveChatDays`    | `pruneInactiveChats`    | chats without a message for the period, 50 a night: objects, messages, chat; runs detached and emptied as on a manual delete                     |
 | `retention.trashDays`           | `pruneTrash`            | trees whose every page is in the trash longer, 50 a night, outside memory workspaces: objects, files, pages, an audit entry, outbox and realtime |
-| `retention.deletedFileDays`     | `pruneDeletedFiles`     | `attachment` rows deleted longer ago, after asking the storage once more to drop their objects                                                   |
+| `retention.deletedFileDays`     | `pruneDeletedFiles`     | Files deleted longer ago: claimed out of the trash first, then their objects, then the row                                                       |
 | `retention.deletionReceiptDays` | `pruneDeletionReceipts` | `account_deletion` rows `DONE` or `CANCELLED` longer ago; never the register                                                                     |
 | `retention.auditLogDays`        | `pruneAuditLog`         | `audit_log` entries older than the period; last, so the night's own entries are not judged                                                       |
 
@@ -1134,9 +1134,9 @@ Every function selects up to 500 ids and deletes them, at most 40 times per
 night, so a long backlog spreads over several nights; a second run finds
 nothing older left. Objects go before their rows, and a chat or tree whose
 objects fail is counted as skipped and waits for the next night. Before the
-kinds, the task empties any text a deleted file still holds: the stage 2 rule
-that a deleted file keeps no text, checked every night whatever the periods
-say. The weekly versions of a page end in `prune-snapshots`
+kinds, the task empties any text a file deleted for good still holds: the
+stage 2 rule, checked every night whatever the periods say. A file in the trash
+(`restorable`, issue #413) keeps its text until it leaves. The weekly versions of a page end in `prune-snapshots`
 (`retention.weeklySnapshotDays`): versions in the weekly tier older than the
 larger of that and `activity.snapshotRetentionDailyDays` go, except the page's
 newest version, `MANUAL` ones and journalled ones.

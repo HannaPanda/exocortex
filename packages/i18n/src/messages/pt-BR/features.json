@@ -457,13 +457,14 @@
   },
   "papierkorb": {
     "title": "Lixeira",
-    "summary": "Uma página é enviada para a lixeira em vez de desaparecer na hora, e pode ser recuperada de lá. Só é excluído definitivamente o que for explicitamente apagado para sempre.",
+    "summary": "Uma página ou um arquivo vai para a lixeira em vez de desaparecer imediatamente e pode ser recuperado de lá. Os arquivos desaparecem após o prazo definido; as páginas, só quando alguém as exclui definitivamente ou quando há um prazo definido para isso.",
     "details": {
       "p1": "“Mover para a lixeira” remove uma página da navegação, junto com tudo o que estiver abaixo dela. Isso é intencional: nenhuma página editável deve sobrar abaixo de uma página na lixeira. Se você quiser se livrar apenas daquela página, mova as subpáginas para outro lugar antes.",
       "p2": "A lixeira na parte inferior da navegação exibe o conteúdo em árvore, recuado conforme a hierarquia original das páginas. Assim, você vê o que foi junto e recupera um ramo inteiro com um clique.",
-      "p3": "Nada expira por conta própria. A exclusão definitiva é uma etapa separada com sua própria confirmação, e nela o conteúdo, os históricos de versão, os comentários e os anexos desaparecem de verdade; esse é o único procedimento por aqui que nenhum snapshot consegue recuperar. „Selecionar tudo“ marca a lixeira inteira de uma só vez. A exclusão ocorre em uma única chamada — com mais de cem páginas no nível superior, em rodadas de cem —, e cada rodada se aplica por inteiro ou nada feito, para que uma interrupção no meio do caminho não deixe meia página para trás."
+      "p3": "A exclusão definitiva é uma etapa separada com sua própria confirmação, e nela o conteúdo, os históricos de versão, os comentários e os anexos desaparecem de verdade; esse é o único procedimento por aqui que nenhum snapshot consegue recuperar. „Selecionar tudo“ marca a lixeira inteira de uma só vez. A exclusão ocorre em uma única chamada — com mais de cem páginas no nível superior, em rodadas de cem —, e cada rodada se aplica por inteiro ou nada feito, para que uma interrupção no meio do caminho não deixe meia página para trás.",
+      "p4": "Um arquivo individual é excluído no menu do seu bloco com “Mover arquivo para a lixeira”. Depois disso, nenhuma página o mostra mais. Na lixeira, ele fica em “Arquivos”, com a página à qual pertencia e a pessoa que o excluiu. Ao ser restaurado, ele volta com o texto extraído: ao lugar antigo, à sua coluna do banco de dados ou ao fim da página. Até desaparecer definitivamente, conta para o espaço de armazenamento."
     },
-    "where": "A lixeira na parte inferior da navegação."
+    "where": "A lixeira na parte inferior da navegação. Um arquivo é excluído pela alça à esquerda do seu bloco."
   },
   "arbeitsbereiche": {
     "title": "Vários espaços de trabalho",
@@ -1823,7 +1824,7 @@
   },
   "aufbewahrungsfristen": {
     "title": "Prazos de retenção",
-    "summary": "Em Administração, Configurações, Retenção você define por quanto tempo o eXocortex retém sessões expiradas, acessos revogados, o registro de auditoria, comprovantes de exclusão, eventos concluídos, o histórico de execuções de IA, chats inativos, versões antigas de páginas, a lixeira e entradas de arquivos excluídos. Sem um prazo definido, tudo permanece como antes.",
+    "summary": "Em Administração, Configurações, Retenção você define por quanto tempo o eXocortex retém sessões expiradas, acessos revogados, o registro de auditoria, comprovantes de exclusão, eventos concluídos, o histórico de execuções de IA, chats inativos, versões antigas de páginas, a lixeira e os arquivos excluídos. Sem um prazo definido, tudo permanece como antes.",
     "details": {
       "p1": "Cada tipo de dado tem seu próprio prazo em dias, e „Ilimitado“ é o padrão em todos os casos. Uma tarefa em segundo plano executada à noite exclui o que for mais antigo, em pequenas porções e de forma que uma segunda execução não encontre mais nada. No log, ela registra apenas números.",
       "p2": "Algumas coisas sempre permanecem: a versão mais recente de cada página, versões salvas manualmente, tudo o que ainda estiver em andamento e o registro de exclusões. Um chat de IA é excluído como se fosse feito manualmente; suas execuções permanecem sem texto na visão geral de uso. Uma página na lixeira é removida com suas subpáginas e arquivos, e o registro de auditoria anota isso.",
@@ -2115,7 +2116,7 @@
     "summary": "Administradores veem quanto espaço cada espaço de trabalho ocupa no armazenamento com seus arquivos, do maior para o menor, com os proprietários. Essa é a base para ratear custos ou definir um limite por espaço de trabalho.",
     "details": {
       "p1": "Para cada espaço de trabalho constam a quantidade e o tamanho dos seus arquivos, além das imagens de prévia que o eXocortex gera para imagens grandes, e a soma de ambos. A soma é o que o espaço de trabalho realmente ocupa no armazenamento.",
-      "p2": "É contado todo arquivo que não estiver excluído, inclusive em páginas na lixeira, pois os arquivos delas ainda permanecem no armazenamento. Um arquivo excluído desaparece imediatamente do armazenamento e, com isso, também da contagem. Um upload grande que ainda esteja sendo enviado em partes só conta quando for concluído.",
+      "p2": "É contado todo arquivo que ainda está no armazenamento, inclusive arquivos excluídos na lixeira e arquivos em páginas na lixeira. O espaço só é liberado quando um arquivo é excluído definitivamente. Um upload grande que ainda esteja sendo enviado em partes só conta quando for concluído.",
       "p3": "Agentes com permissões de administrador leem os mesmos números por meio de uma ferramenta."
     },
     "where": "Administração, Armazenamento."

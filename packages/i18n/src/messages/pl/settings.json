@@ -839,7 +839,7 @@
       },
       "workspaceStorageLimitBytes": {
         "label": "Limit pamięci na obszar roboczy",
-        "help": "Maksymalna ilość miejsca, jaką obszar roboczy może zająć wraz ze swoimi plikami i miniaturami, wliczając strony w koszu. Przesyłanie plików powyżej tego limitu zostanie odrzucone; to, co już zapisano, pozostanie nienaruszone. Limit instalacji stanowi górną granicę dla każdego obszaru roboczego; własny limit obszaru roboczego może być jedynie bardziej rygorystyczny i może go ustawić tylko administrator. Zużycie pamięci można sprawdzić w sekcji Administracja, Pamięć."
+        "help": "Maksymalna ilość miejsca, jaką obszar roboczy może zająć wraz ze swoimi plikami i miniaturami. Zawartość kosza też się liczy. Przesyłanie plików powyżej tego limitu zostanie odrzucone; to, co już zapisano, pozostanie nienaruszone. Limit instalacji stanowi górną granicę dla każdego obszaru roboczego; własny limit obszaru roboczego może być jedynie bardziej rygorystyczny i może go ustawić tylko administrator. Zużycie pamięci można sprawdzić w sekcji Administracja, Pamięć."
       }
     },
     "retention": {
@@ -880,8 +880,8 @@
         "help": "Tyle czasu strona pozostaje w koszu, zanim zostanie trwale usunięta wraz z podstronami i plikami, tak jak przy opcji „Usuń trwale”. Zostaje to odnotowane w dzienniku audytu. Obszary robocze pamięci mają swój własny okres w sekcji Pamięć."
       },
       "deletedFileDays": {
-        "label": "Usuwanie wpisów usuniętych plików po (dni)",
-        "help": "Usunięty plik natychmiast traci swoją zawartość i odczytany tekst. Pozostaje wpis z nazwą pliku, rozmiarem i typem, który utrzymuje się do momentu trwałego usunięcia strony. Po ustawieniu limitu znika on również po podanej liczbie dni."
+        "label": "Trwałe usuwanie usuniętych plików po (dni)",
+        "help": "Tak długo usunięty plik pozostaje w koszu i można go przywrócić. Potem znika na stałe, razem z podglądem i odczytanym tekstem. Do tego czasu zajmuje miejsce w pamięci."
       }
     },
     "apps": {

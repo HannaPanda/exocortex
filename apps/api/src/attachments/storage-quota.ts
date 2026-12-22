@@ -40,10 +40,16 @@ export async function storageLimitOf(
   return limit === 0 ? null : limit;
 }
 
+/**
+ * The rows whose objects still lie in the storage: every live file, and a
+ * deleted one while it is in the trash (issue #413).
+ */
+export const OCCUPIES_STORAGE = { OR: [{ deletedAt: null }, { restorable: true }] };
+
 /** Files plus previews the workspace occupies, the admin page's figure. */
 export async function storageUsedBytes(prisma: PrismaClient, workspaceId: string): Promise<number> {
   const sum = await prisma.attachment.aggregate({
-    where: { workspaceId, deletedAt: null },
+    where: { workspaceId, ...OCCUPIES_STORAGE },
     _sum: { byteSize: true, previewByteSize: true },
   });
   return (sum._sum.byteSize ?? 0) + (sum._sum.previewByteSize ?? 0);
@@ -64,7 +70,7 @@ export async function assertStorageRoom(
     'storage_limit_reached',
     `This workspace's storage is full: ${describe(usedBytes)} of its ${describe(limitBytes)} ` +
       `limit are in use, and this needs ${describe(bytes)} more. Delete files it no longer ` +
-      'needs (files on pages in the trash still count) or ask an administrator to raise ' +
+      'needs for good (files in the trash still count) or ask an administrator to raise ' +
       'the limit.',
     { limitBytes, usedBytes, requestedBytes: bytes },
   );

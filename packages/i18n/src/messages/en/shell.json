@@ -239,7 +239,7 @@
     "contextHint": "Ctrl + .",
     "contextKeywords": "ai comments panel references",
     "openTrash": "Open trash",
-    "trashKeywords": "deleted archive restore trash",
+    "trashKeywords": "deleted archive restore files attachments",
     "newChat": "Start new chat",
     "newChatKeywords": "chat conversation ai assistant question new",
     "undoLastRun": "Undo last AI run",

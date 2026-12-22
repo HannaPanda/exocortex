@@ -42,6 +42,6 @@ import { UploadTicketsService } from './upload-tickets.service';
   ],
   // The copies are for the services that copy a page: templates and
   // duplicating rows (issues #316 and #414).
-  exports: [AttachmentsService, CellFileCopyService, PageFileCopyService],
+  exports: [AttachmentsService, CellFileCopyService, PageFileCopyService, CellFilesService],
 })
 export class AttachmentsModule {}

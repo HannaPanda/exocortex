@@ -46,7 +46,6 @@ import { CommentMarkers, createCommentMarkers } from '@/components/editor/commen
 import {
   type AskDatabaseEmbed,
   DatabaseEmbedPromptContext,
-  type DatabaseEmbedSelection,
 } from '@/components/editor/database-embed-context';
 import {
   DestructiveConfirmProvider,
@@ -59,6 +58,7 @@ import {
   createEmojiShortcodeKeyboard,
   EmojiShortcodeMenu,
 } from '@/components/editor/emoji-shortcode-menu';
+import { FileTrashProvider, useFileTrashDialog } from '@/components/editor/file-trash';
 import { type FollowLink, FollowLinkContext } from '@/components/editor/follow-link-context';
 import { ImageEditProvider, useImageEditDialog } from '@/components/editor/image-edit-dialog';
 import { ImageMenu } from '@/components/editor/image-menu';
@@ -72,11 +72,7 @@ import {
 } from '@/components/editor/mention-menu';
 import { liveViewRenderers } from '@/components/editor/node-view-controls';
 import { PageJumps } from '@/components/editor/page-jumps';
-import {
-  type AskPageLink,
-  PageLinkPromptContext,
-  type PageLinkSelection,
-} from '@/components/editor/page-link-context';
+import { type AskPageLink, PageLinkPromptContext } from '@/components/editor/page-link-context';
 import { PageLinkNodeView } from '@/components/editor/page-link-node-view';
 import { PageOutline } from '@/components/editor/page-outline/page-outline';
 import { SelectionToolbar } from '@/components/editor/selection-toolbar';
@@ -90,6 +86,7 @@ import { SpellcheckSync } from '@/components/editor/spellcheck-sync';
 import { type SuggestionKeyboard } from '@/components/editor/suggestion-menu';
 import { TableToolbar } from '@/components/editor/table-toolbar';
 import { TransclusionNodeView } from '@/components/editor/transclusion-node-view';
+import { usePickerBridges } from '@/components/editor/use-picker-bridges';
 import { createWikiLinkMarkers, WikiLinkMarkers } from '@/components/editor/wiki-link-markers';
 import { useLatest } from '@/components/palette/contributions';
 import { SavedQueryNodeView } from '@/components/search/saved-query-node-view';
@@ -113,11 +110,7 @@ import { BlockNodeRange } from './node-range';
 import { PageAddressPaste } from './page-address-paste';
 import { PaletteFileUpload } from './palette-file-upload';
 import { ReadingPointKeeper } from './reading-point';
-import {
-  type AskSavedQueryEmbed,
-  SavedQueryEmbedPromptContext,
-  type SavedQueryEmbedSelection,
-} from './saved-query-embed-context';
+import { type AskSavedQueryEmbed, SavedQueryEmbedPromptContext } from './saved-query-embed-context';
 import { Spellcheck } from './spellcheck';
 import { SymbolShortcuts } from './symbol-shortcuts';
 import { WebAddressPaste } from './web-address-paste';
@@ -676,34 +669,9 @@ function EditorChrome({
   // It belongs here, not in the toolbars: they unmount when the text loses focus.
   const destructive = useDestructiveConfirmDialog();
   const imageEdit = useImageEditDialog(editor);
+  const fileTrash = useFileTrashDialog(editor, workspaceId);
 
-  // Lets the database embed node view reopen this same picker ("Datenbank
-  // wechseln") through the ref `EditorSurface` handed down; see
-  // `database-embed-context.tsx`.
-  React.useEffect(() => {
-    askDatabaseEmbedRef.current = async () => {
-      const raw = await prompt.ask('database');
-      return raw === null ? null : (JSON.parse(raw) as DatabaseEmbedSelection);
-    };
-  }, [askDatabaseEmbedRef, prompt]);
-
-  // And for the query block, so "Suche wechseln" reaches the same picker.
-  React.useEffect(() => {
-    askSavedQueryEmbedRef.current = async () => {
-      const raw = await prompt.ask('saved-query');
-      return raw === null ? null : (JSON.parse(raw) as SavedQueryEmbedSelection);
-    };
-  }, [askSavedQueryEmbedRef, prompt]);
-
-  // The same bridge for the page picker, so the `pageLink` node view can
-  // re-target a link that is already placed ("Seite ändern") instead of the
-  // block having to be deleted and made again; see `page-link-context.tsx`.
-  React.useEffect(() => {
-    askPageLinkRef.current = async (currentTitle: string) => {
-      const raw = await prompt.ask('page', currentTitle);
-      return raw === null ? null : (JSON.parse(raw) as PageLinkSelection);
-    };
-  }, [askPageLinkRef, prompt]);
+  usePickerBridges(prompt.ask, { askDatabaseEmbedRef, askSavedQueryEmbedRef, askPageLinkRef });
 
   // Same bridge for following a link, read by the click handler in
   // `editorProps` and by the `pageLink` node view; see `follow-link-context.tsx`.
@@ -738,19 +706,23 @@ function EditorChrome({
     <FollowLinkContext.Provider value={followLinkRef}>
       {editable ? (
         <DestructiveConfirmProvider value={destructive.confirm}>
-          <SelectionToolbar
-            editor={editor}
-            catalog={catalog}
-            documentId={documentId}
-            workspaceId={workspaceId}
-          />
+          <FileTrashProvider value={fileTrash.open}>
+            <SelectionToolbar
+              editor={editor}
+              catalog={catalog}
+              documentId={documentId}
+              workspaceId={workspaceId}
+            />
+          </FileTrashProvider>
           <CodeBlockToolbar editor={editor} />
           <CalloutMenu editor={editor} />
           <TableToolbar editor={editor} />
           <ImageEditProvider value={imageEdit.open}>
             <ImageMenu editor={editor} />
           </ImageEditProvider>
-          <BlockHandle editor={editor} catalog={catalog} />
+          <FileTrashProvider value={fileTrash.open}>
+            <BlockHandle editor={editor} catalog={catalog} />
+          </FileTrashProvider>
           {/* Renders nothing: it hands the reader's choice to the line beside
               the caret's block (#238). */}
           <ActiveBlockMarkerSync editor={editor} />
@@ -758,6 +730,7 @@ function EditorChrome({
           {menu.element}
           {destructive.element}
           {imageEdit.element}
+          {fileTrash.element}
         </DestructiveConfirmProvider>
       ) : null}
       {/* Outside the editable branch: on a page this reader may not change,

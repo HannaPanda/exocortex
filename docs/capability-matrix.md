@@ -20,7 +20,7 @@ counts for nothing here, and the gate goes red until it is rendered or
 deleted. It used to count, which is how a project build history and two
 reorder routes shipped with no way to them in the browser.
 
-413 routes are reachable from at least one client; 222 from all three.
+416 routes are reachable from at least one client; 225 from all three.
 
 | Route | UI | AI | MCP | Tools |
 | --- | :-: | :-: | :-: | --- |
@@ -30,7 +30,8 @@ reorder routes shipped with no way to them in the browser.
 | `DELETE /api/ai/conversations/:x` | ✓ | · | · | — |
 | `DELETE /api/ai/conversations/:x/permanent` | ✓ | · | · | — |
 | `DELETE /api/ai/conversations/:x/sources/:x` | ✓ | · | · | — |
-| `DELETE /api/attachments/:x` | ✓ | · | · | — |
+| `DELETE /api/attachments/:x` | ✓ | ✓ | ✓ | `exo_attachment_delete` |
+| `DELETE /api/attachments/:x/permanently` | ✓ | · | ✓ | `exo_attachment_purge` |
 | `DELETE /api/automations/:x` | ✓ | · | ✓ | `exo_automation_delete` |
 | `DELETE /api/changesets/:x` | · | ✓ | ✓ | `exo_changeset_discard` |
 | `DELETE /api/changesets/:x/changes/:x` | · | ✓ | ✓ | `exo_changeset_remove_change` |
@@ -225,6 +226,7 @@ reorder routes shipped with no way to them in the browser.
 | `GET /api/workspaces/:x/shares` | ✓ | ✓ | ✓ | `exo_share_workspace_list` |
 | `GET /api/workspaces/:x/templates` | ✓ | ✓ | ✓ | `exo_template_list` |
 | `GET /api/workspaces/:x/trash` | ✓ | ✓ | ✓ | `exo_page_trash` |
+| `GET /api/workspaces/:x/trash/files` | ✓ | ✓ | ✓ | `exo_attachment_trash` |
 | `GET /api/workspaces/:x/work-items` | ✓ | ✓ | ✓ | `exo_work_item_list` |
 | `GET /api/workspaces/:x/workflows` | ✓ | ✓ | ✓ | `exo_workflow_list` |
 | `PATCH /api/admin/ai-models/:x` | ✓ | · | · | — |
@@ -303,6 +305,7 @@ reorder routes shipped with no way to them in the browser.
 | `POST /api/attachments/:x/copy` | ✓ | ✓ | ✓ | `exo_attachment_copy` |
 | `POST /api/attachments/:x/download-tickets` | · | · | ✓ | `exo_attachment_download_ticket` |
 | `POST /api/attachments/:x/edit` | ✓ | ✓ | ✓ | `exo_attachment_edit_image` |
+| `POST /api/attachments/:x/restore` | ✓ | ✓ | ✓ | `exo_attachment_restore` |
 | `POST /api/attachments/:x/text/reextract` | ✓ | ✓ | ✓ | `exo_attachment_reextract_text` |
 | `POST /api/attention/:x/resolve` | ✓ | ✓ | ✓ | `exo_attention_resolve` |
 | `POST /api/attention/:x/withdraw` | · | ✓ | ✓ | `exo_attention_withdraw` |
@@ -448,7 +451,7 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 - `DELETE /api/ai/conversations/:x`
 - `DELETE /api/ai/conversations/:x/permanent`
 - `DELETE /api/ai/conversations/:x/sources/:x`
-- `DELETE /api/attachments/:x`
+- `DELETE /api/attachments/:x/permanently` (reachable from MCP)
 - `DELETE /api/automations/:x` (reachable from MCP)
 - `DELETE /api/eval-cases/:x` (reachable from MCP)
 - `DELETE /api/eval-runs/:x` (reachable from MCP)
@@ -584,6 +587,7 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 - `exo_attachment_download_url` — mcp: A signed storage address a script or player fetches a file from (issue #272, ADR-126). The built-in AI has no disk and no HTTP client, and an address in its answer would be kept in the conversation with its signature. A person saves a file through the page's own link, which redirects to the same kind of address.
 - `exo_attachment_large_upload_complete` — mcp: Joins the parts a script uploaded after `exo_attachment_large_upload_start` (issue #272). The built-in AI can never have sent any, so on its surface there is nothing to complete.
 - `exo_attachment_large_upload_start` — mcp: Starts a large upload whose parts a script PUTs to signed addresses (issue #272). Same reason as the upload ticket: the built-in AI has no file of its own and no shell, so the part addresses could not be used by anything on that surface. Reading, listing and cancelling an upload are on both surfaces.
+- `exo_attachment_purge` — mcp: Takes a file out of the trash for good, and nothing brings it back (issue #413). The same decision as `exo_page_delete`: it stays with the surfaces that ask twice.
 - `exo_attachment_upload_ticket` — mcp: Hands out an address a script POSTs a local file to (ADR-064). The built-in AI runs in the worker with no files of its own and no shell to run a script in, so on that surface the address could not be used by anything. What it would upload, it can already write with `exo_attachment_upload`.
 - `exo_attachment_upload_ticket_get` — mcp: Reads the state of a ticket from `exo_attachment_upload_ticket`, and only the caller's own. Same reason: the built-in AI can never hold one.
 - `exo_automation_create` — mcp: An owner or admin decides this at the browser or with their own token over MCP (issue #425, ADR-025 addendum). A run of the built-in AI reads text other members wrote, which ADR-030 does not fence, so a run started by an owner must not hold the owner's rights over standing automations (ADR-024): a rule keeps acting, mailing and spending long after the run that wrote it, and triggering one acts as its owner. Listing rules and their run log stays on both surfaces.
@@ -641,4 +645,4 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 
 ---
 
-Counted against 82 documented route exemptions.
+Counted against 81 documented route exemptions.

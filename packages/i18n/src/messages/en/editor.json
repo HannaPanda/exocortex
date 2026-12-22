@@ -223,7 +223,8 @@
     "sortNumeric": "By number, lowest first",
     "sortNumericDesc": "By number, highest first",
     "sortDate": "By date, oldest first",
-    "sortDateDesc": "By date, newest first"
+    "sortDateDesc": "By date, newest first",
+    "trashFile": "Move file to trash"
   },
   "blockRemoval": {
     "title": {
@@ -604,5 +605,13 @@
     "label": "Jump on this page",
     "toEnd": "To bottom of page",
     "toStart": "To top of page"
+  },
+  "fileTrash": {
+    "title": "Move file to trash?",
+    "description": "“{name}” will disappear from this page and from any other page that shows it. You can restore it from the trash.",
+    "unnamed": "This file",
+    "confirm": "Move to trash",
+    "cancel": "Cancel",
+    "failed": "The file could not be deleted."
   }
 }

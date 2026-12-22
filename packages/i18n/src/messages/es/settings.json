@@ -839,7 +839,7 @@
       },
       "workspaceStorageLimitBytes": {
         "label": "Límite de almacenamiento por espacio de trabajo",
-        "help": "Cuánto espacio puede ocupar como máximo un espacio de trabajo con sus archivos y miniaturas, incluidas las páginas de la papelera. Las subidas que lo superen se rechazarán; lo que ya esté guardado se mantendrá. El límite de la instalación se aplica como tope a cada espacio de trabajo; un límite específico para un espacio de trabajo solo puede ser más estricto y únicamente lo establece un admin. Puedes consultar el consumo en Administración, Almacenamiento."
+        "help": "Espacio máximo que puede ocupar un espacio de trabajo con sus archivos e imágenes de vista previa. Lo que esté en la papelera también cuenta. Las subidas que superen este límite se rechazarán; lo que ya esté guardado se conservará. El límite de la instalación se aplica como tope para cada espacio de trabajo; un límite específico para un espacio de trabajo solo puede ser más restrictivo y únicamente lo puede definir quien administre. Puedes consultar el consumo en Administración, Almacenamiento."
       }
     },
     "retention": {
@@ -880,8 +880,8 @@
         "help": "Tiempo que permanece una página en la papelera antes de eliminarse definitivamente con sus subpáginas y archivos, igual que con «Eliminar definitivamente». Queda registrado en el registro de auditoría. Los espacios de trabajo de memoria tienen su propio plazo en Memoria."
       },
       "deletedFileDays": {
-        "label": "Eliminar registros de archivos borrados tras (días)",
-        "help": "Un archivo borrado pierde de inmediato su contenido y su texto extraído. Queda un registro con el nombre del archivo, el tamaño y el tipo, que permanece hasta que la página se elimina definitivamente. Con un plazo, también desaparece tras esa cantidad de días."
+        "label": "Eliminar archivos de forma permanente tras (días)",
+        "help": "Tiempo que un archivo eliminado permanece en la papelera y puede restaurarse. Después desaparece definitivamente, junto con su vista previa y el texto extraído. Hasta ese momento, se contabiliza en el espacio de almacenamiento."
       }
     },
     "apps": {

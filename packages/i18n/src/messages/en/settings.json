@@ -839,7 +839,7 @@
       },
       "workspaceStorageLimitBytes": {
         "label": "Storage limit per workspace",
-        "help": "The maximum amount of space a workspace can use for its files and thumbnails, including on pages in the trash. Any upload beyond this limit is rejected, while what is already stored remains. The installation limit serves as an upper bound for every workspace; an individual workspace limit can only be stricter and is set exclusively by an admin. You can see the usage under Administration, Storage."
+        "help": "Maximum storage space a workspace may occupy with its files and preview images. Items in the trash also count. Any upload exceeding this limit is rejected; existing files remain stored. The installation’s limit serves as an upper bound for every workspace; a custom limit for a workspace can only be stricter and can only be set by an admin. Usage is shown under Administration, Storage."
       }
     },
     "retention": {
@@ -880,8 +880,8 @@
         "help": "How long a page remains in the trash before it and its subpages and files are permanently deleted, just like using “Delete permanently”. The audit log records this. Memory workspaces have their own retention period under Memory."
       },
       "deletedFileDays": {
-        "label": "Remove deleted file records after (days)",
-        "help": "A deleted file loses its contents and extracted text immediately. A record with the file name, size, and type remains until the page is permanently deleted. With a limit, it also disappears after this many days."
+        "label": "Permanently delete deleted files after (days)",
+        "help": "How long a deleted file remains in the trash and can be restored. After that, it is permanently deleted, including its preview and extracted text. Until then, it counts toward the storage space."
       }
     },
     "apps": {

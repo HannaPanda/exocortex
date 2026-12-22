@@ -55,6 +55,8 @@ const PINNED = [
   'exo_attachment_large_upload_list',
   'exo_attachment_read_image',
   'exo_attachment_read_text',
+  'exo_attachment_restore',
+  'exo_attachment_trash',
   'exo_attachment_upload',
   'exo_attention_get',
   'exo_attention_list',

@@ -33,9 +33,16 @@ import { DocumentIcon } from '@/components/document/document-icon';
 import { ApiError } from '@/lib/api/client';
 import { useRestoreDocument } from '@/lib/api/document-queries';
 import { messageForCode } from '@/lib/api/error-messages';
-import { useDeleteDocuments, useDeletionPreviews, useTrash } from '@/lib/api/trash-queries';
+import {
+  useDeletedFiles,
+  useDeleteDocuments,
+  useDeletionPreviews,
+  useTrash,
+} from '@/lib/api/trash-queries';
 import { useWorkspaceDetail } from '@/lib/api/workspace-queries';
 import { useFormatter } from '@/lib/formatter';
+
+import { TrashFiles } from './trash-files';
 
 interface TrashSheetProps {
   workspaceId: string;
@@ -71,6 +78,21 @@ function describeDeletion(
     .join(' ');
 }
 
+/** What stands in for the list while there is none: loading, unreadable, empty. */
+function TrashState({
+  trash,
+  files,
+}: {
+  trash: ReturnType<typeof useTrash>;
+  files: ReturnType<typeof useDeletedFiles>;
+}) {
+  const t = useTranslations('dialogs.trash');
+  if (trash.isPending) return <LoadingState label={t('loading')} />;
+  if (trash.isError) return <ErrorState title={t('loadError')} />;
+  if (trash.data.totalCount > 0 || files.data?.files.length !== 0) return null;
+  return <EmptyState title={t('emptyTitle')} description={t('emptyDescription')} />;
+}
+
 /**
  * The trash, as a place you can decide in (issues #31 and #32).
  *
@@ -89,6 +111,7 @@ export function TrashSheet({ workspaceId, open, onOpenChange }: TrashSheetProps)
   const t = useTranslations('dialogs.trash');
   const format = useFormatter();
   const trash = useTrash(workspaceId, open);
+  const files = useDeletedFiles(workspaceId, open);
   const workspace = useWorkspaceDetail(workspaceId);
   const restore = useRestoreDocument(workspaceId);
   const previews = useDeletionPreviews(workspaceId);
@@ -285,11 +308,7 @@ export function TrashSheet({ workspaceId, open, onOpenChange }: TrashSheetProps)
         </SheetHeader>
 
         <div className="flex min-h-0 flex-1 flex-col overflow-y-auto p-2">
-          {trash.isPending ? <LoadingState label={t('loading')} /> : null}
-          {trash.isError ? <ErrorState title={t('loadError')} /> : null}
-          {trash.data !== undefined && trash.data.totalCount === 0 ? (
-            <EmptyState title={t('emptyTitle')} description={t('emptyDescription')} />
-          ) : null}
+          <TrashState trash={trash} files={files} />
 
           {canDelete && entries.length > 0 ? (
             <div className="flex justify-end px-2 pb-1">
@@ -310,6 +329,8 @@ export function TrashSheet({ workspaceId, open, onOpenChange }: TrashSheetProps)
               <ul>{dayEntries.map((entry) => renderEntry(entry, 0))}</ul>
             </section>
           ))}
+
+          <TrashFiles workspaceId={workspaceId} files={files} onLeave={() => changeOpen(false)} />
         </div>
 
         {canDelete && selectionRoots.length > 0 ? (

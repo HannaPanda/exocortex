@@ -457,13 +457,14 @@
   },
   "papierkorb": {
     "title": "Papelera",
-    "summary": "Una página se envía a la papelera en lugar de desaparecer de inmediato, y se puede recuperar desde allí. Solo se elimina de forma definitiva lo que se borre expresamente de ese modo.",
+    "summary": "Una página o un archivo se coloca en la papelera en lugar de desaparecer de inmediato y se puede recuperar desde allí. Los archivos desaparecen al cabo del plazo configurado; las páginas, solo cuando alguien las elimina definitivamente o se ha configurado un plazo para ello.",
     "details": {
       "p1": "«Mover a la papelera» quita una página de la navegación junto con todo lo que dependa de ella. Es intencionado: debajo de una página en la papelera no debe quedar ninguna página editable. Si solo quieres deshacerte de esa página, mueve antes las subpáginas a otro lugar.",
       "p2": "La papelera en la parte inferior de la navegación muestra el contenido en forma de árbol, con la misma sangría que tenían las páginas entre sí. Así ves qué se ha ido con ella y puedes recuperar una rama entera con un solo clic.",
-      "p3": "Nada caduca por sí solo. La eliminación definitiva es un paso aparte con su propia confirmación, y en ese proceso el contenido, las versiones, los comentarios y los archivos adjuntos desaparecen de verdad; esta es la única acción aquí que ninguna instantánea puede recuperar. «Seleccionar todo» marca toda la papelera a la vez. La eliminación se realiza en una sola llamada, o en rondas de cien si hay más de cien páginas de nivel superior, y cada ronda se aplica por completo o no se aplica, para que una cancelación a mitad de camino no deje media página atrás."
+      "p3": "La eliminación definitiva es un paso aparte con su propia confirmación, y en ese proceso el contenido, las versiones, los comentarios y los archivos adjuntos desaparecen de verdad; esta es la única acción aquí que ninguna instantánea puede recuperar. «Seleccionar todo» marca toda la papelera a la vez. La eliminación se realiza en una sola llamada, o en rondas de cien si hay más de cien páginas de nivel superior, y cada ronda se aplica por completo o no se aplica, para que una cancelación a mitad de camino no deje media página atrás.",
+      "p4": "Un solo archivo se elimina en el menú de su bloque con «Mover archivo a la papelera». Después, ninguna página lo muestra. En la papelera aparece en «Archivos», con la página a la que pertenecía y la persona que lo eliminó. Al restaurarlo vuelve con su texto extraído: a su lugar anterior, a su columna de la base de datos o al final de la página. Hasta que desaparece definitivamente, cuenta para el espacio de almacenamiento."
     },
-    "where": "La papelera en la parte inferior de la navegación."
+    "where": "La papelera en la parte inferior de la navegación. Un archivo se elimina con el controlador situado a la izquierda de su bloque."
   },
   "arbeitsbereiche": {
     "title": "Varios espacios de trabajo",
@@ -1823,7 +1824,7 @@
   },
   "aufbewahrungsfristen": {
     "title": "Plazos de conservación",
-    "summary": "En Administración, Ajustes, Conservación defines cuánto tiempo conserva eXocortex las sesiones caducadas, los accesos revocados, el registro de auditoría, los justificantes de eliminación, los eventos completados, el historial de ejecuciones de IA, los chats inactivos, las versiones antiguas de páginas, la papelera y las entradas de archivos eliminados. Sin un plazo establecido, todo permanece como hasta ahora.",
+    "summary": "En Administración, Ajustes, Conservación defines cuánto tiempo conserva eXocortex los inicios de sesión caducados, los accesos revocados, el registro de auditoría, los comprobantes de eliminación, los eventos completados, el historial de ejecuciones de IA, los chats inactivos, las versiones antiguas de páginas, la papelera y los archivos eliminados. Si no hay plazo, todo se mantiene como hasta ahora.",
     "details": {
       "p1": "Cada tipo de datos tiene su propio plazo en días, y «Ilimitado» es el valor predeterminado en todas partes. Una tarea nocturna en segundo plano elimina lo que supere esa antigüedad, en pequeños bloques y de modo que una segunda ejecución ya no encuentre nada. En el registro solo anota cifras.",
       "p2": "Algunas cosas se conservan siempre: la versión más reciente de cada página, las versiones guardadas manualmente, todo lo que aún esté en curso y el registro de eliminaciones. Un chat de IA se elimina igual que si se hiciera a mano; sus ejecuciones permanecen sin texto en el resumen de uso. Una página en la papelera se elimina con sus subpáginas y archivos, y el registro de auditoría deja constancia de ello.",
@@ -2115,7 +2116,7 @@
     "summary": "Quienes administran pueden ver cuánto espacio ocupa cada espacio de trabajo con sus archivos en el almacenamiento, de mayor a menor, junto con sus propietarios. Es la base para repartir costes o definir un límite por espacio de trabajo.",
     "details": {
       "p1": "Para cada espacio de trabajo se muestra la cantidad y el tamaño de sus archivos, además de las miniaturas que eXocortex crea para las imágenes grandes, y la suma de ambos. Esa suma es lo que el espacio de trabajo ocupa realmente en el almacenamiento.",
-      "p2": "Se cuenta cada archivo que no esté eliminado, incluso en páginas de la papelera, ya que sus archivos siguen en el almacenamiento. Un archivo eliminado desaparece de inmediato del almacenamiento y, por tanto, del recuento. Una subida grande que aún esté transfiriéndose por partes solo se contabiliza una vez completada.",
+      "p2": "Se cuenta cada archivo que aún esté en el almacenamiento, incluidos los archivos eliminados en la papelera y los archivos en páginas dentro de la papelera. El espacio solo se libera cuando un archivo se elimina de forma definitiva. Una subida grande que todavía se esté transfiriendo por partes solo cuenta cuando se completa.",
       "p3": "Los agentes con permisos de administración leen las mismas cifras a través de una herramienta."
     },
     "where": "Administración, Almacenamiento."

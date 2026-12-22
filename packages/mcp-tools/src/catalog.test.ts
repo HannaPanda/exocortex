@@ -111,8 +111,11 @@ describe('EXOCORTEX_TOOLS', () => {
       // The stored key goes with it (issue #406).
       'exo_ai_connection_delete',
       'exo_attachment_correct_text',
+      // Into the trash and out of it for good (issue #413), below.
+      'exo_attachment_delete',
       // Cancelling a large upload drops the parts already sent (issue #272).
       'exo_attachment_large_upload_abort',
+      'exo_attachment_purge',
       'exo_attachment_reextract_text',
       'exo_automation_delete',
       // The stored password goes with it (issue #379).
@@ -209,6 +212,7 @@ describe('EXOCORTEX_TOOLS', () => {
       .sort();
     expect(irreversible).toEqual([
       'exo_agent_profile_delete',
+      'exo_attachment_purge',
       'exo_automation_delete',
       'exo_comment_delete',
       'exo_database_option_delete',

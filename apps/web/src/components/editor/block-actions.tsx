@@ -13,6 +13,7 @@ import {
   CalendarArrowUpIcon,
   ChevronRightIcon,
   CopyIcon,
+  FileXIcon,
   LinkIcon,
   ListChecksIcon,
   Trash2Icon,
@@ -42,6 +43,7 @@ import {
 
 import { type BlockTarget, currentRangeOf, deleteBlockRange } from './block-target';
 import { ColorItems } from './color-menu';
+import { trashableFileOf, useOpenFileTrash } from './file-trash';
 import { TurnIntoItems } from './turn-into-menu';
 
 const SORT_ICONS: Record<ListSortOrder, typeof ArrowDownAZIcon> = {
@@ -144,6 +146,11 @@ export function BlockActionItems({
       .insertContentAt(block.pos + block.node.nodeSize, block.node.toJSON())
       .run();
   };
+
+  /** Read while the menu renders, like the list above: only a block with a file has it. */
+  const openFileTrash = useOpenFileTrash();
+  const fileBlock = resolve();
+  const file = fileBlock === null ? null : trashableFileOf(fileBlock.node);
 
   const removeBlock = useRemoveBlock(editor);
   const remove = (): void => {
@@ -271,6 +278,15 @@ export function BlockActionItems({
         <Trash2Icon /> {t('delete')}
         <DropdownMenuShortcut>{t('deleteShortcut')}</DropdownMenuShortcut>
       </DropdownMenuItem>
+      {file !== null && fileBlock !== null && openFileTrash !== null ? (
+        <DropdownMenuItem
+          variant="destructive"
+          data-testid="block-trash-file"
+          onClick={() => openFileTrash({ ...file, block: fileBlock })}
+        >
+          <FileXIcon /> {t('trashFile')}
+        </DropdownMenuItem>
+      ) : null}
     </>
   );
 }

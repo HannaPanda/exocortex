@@ -839,7 +839,7 @@
       },
       "workspaceStorageLimitBytes": {
         "label": "Limite de armazenamento por espaço de trabalho",
-        "help": "O espaço máximo que um espaço de trabalho pode ocupar com seus arquivos e miniaturas, inclusive em páginas na lixeira. Uploads que excederem o limite serão recusados; o que já estiver salvo é mantido. O limite da instalação serve como teto para cada espaço de trabalho; um limite próprio para um espaço de trabalho só pode ser mais restrito e só é definido por uma pessoa administradora. O consumo é exibido em Administração, Armazenamento."
+        "help": "O espaço máximo que um espaço de trabalho pode ocupar com seus arquivos e miniaturas. O que está na lixeira também conta. Uploads que excederem o limite serão recusados; o que já estiver salvo é mantido. O limite da instalação serve como teto para cada espaço de trabalho; um limite próprio para um espaço de trabalho só pode ser mais restrito e só é definido por uma pessoa administradora. O consumo é exibido em Administração, Armazenamento."
       }
     },
     "retention": {
@@ -880,8 +880,8 @@
         "help": "Tempo pelo qual uma página permanece na lixeira antes de ser excluída permanentemente com subpáginas e arquivos, como em „Excluir permanentemente“. O registro de auditoria registra a ação. Espaços de trabalho de memória têm seu próprio prazo em Memória."
       },
       "deletedFileDays": {
-        "label": "Remover registros de arquivos excluídos após (dias)",
-        "help": "Um arquivo excluído perde seu conteúdo e texto extraído imediatamente. Resta um registro com nome do arquivo, tamanho e tipo, que permanece até que a página seja excluída permanentemente. Com um prazo definido, esse registro também desaparece após esse número de dias."
+        "label": "Excluir definitivamente os arquivos excluídos após (dias)",
+        "help": "Por esse tempo, um arquivo excluído fica na lixeira e pode ser restaurado. Depois, ele desaparece definitivamente, com a prévia e o texto extraído. Até lá, conta para o espaço de armazenamento."
       }
     },
     "apps": {

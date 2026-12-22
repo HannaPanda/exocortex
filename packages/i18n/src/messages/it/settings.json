@@ -839,7 +839,7 @@
       },
       "workspaceStorageLimitBytes": {
         "label": "Limite di archiviazione per area di lavoro",
-        "help": "Lo spazio massimo che un’area di lavoro può occupare con i suoi file e le miniature, comprese le pagine nel cestino. I caricamenti oltre questo limite vengono rifiutati; i file già salvati rimangono. Il limite dell’installazione funge da tetto massimo per ogni area di lavoro; un limite specifico per un’area di lavoro può solo essere più restrittivo e può essere impostato solo da chi amministra. Il consumo è visibile in amministrazione, Spazio di archiviazione."
+        "help": "Lo spazio massimo che un’area di lavoro può occupare con i suoi file e le miniature. Conta anche ciò che si trova nel cestino. I caricamenti oltre questo limite vengono rifiutati; i file già salvati rimangono. Il limite dell’installazione funge da tetto massimo per ogni area di lavoro; un limite specifico per un’area di lavoro può solo essere più restrittivo e può essere impostato solo da chi amministra. Il consumo è visibile in amministrazione, Spazio di archiviazione."
       }
     },
     "retention": {
@@ -880,8 +880,8 @@
         "help": "Per quanto tempo una pagina resta nel cestino prima di essere eliminata definitivamente insieme a sottopagine e file, come con «Elimina definitivamente». Viene registrato nel registro di controllo. Le aree di lavoro della memoria hanno un proprio termine sotto Memoria."
       },
       "deletedFileDays": {
-        "label": "Rimuovi le voci dei file eliminati dopo (giorni)",
-        "help": "Un file eliminato perde subito il proprio contenuto e il testo estratto. Rimane una voce con nome del file, dimensione e tipo, che persiste fino all’eliminazione definitiva della pagina. Impostando un termine, sparirà anch’essa dopo questo numero di giorni."
+        "label": "Elimina definitivamente i file eliminati dopo (giorni)",
+        "help": "Per questo periodo un file eliminato resta nel cestino e può essere ripristinato. Poi scompare definitivamente, insieme all’anteprima e al testo estratto. Fino ad allora conta nello spazio di archiviazione."
       }
     },
     "apps": {

@@ -3,8 +3,10 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import {
+  type DeletedFilesResponse,
   type DeleteDocumentsResponse,
   type DocumentDeletionPreviewsResponse,
+  type RestoreFileResponse,
   type TrashResponse,
 } from '@exocortex/contracts';
 
@@ -99,6 +101,44 @@ export function useDeleteDocuments(workspaceId: string | undefined) {
         // References to the deleted pages are unresolved now, wherever they sit.
         void client.invalidateQueries({ queryKey: queryKeys.pageLinks(workspaceId) });
       }
+    },
+  });
+}
+
+/** The files in the trash (issue #413), newest first. */
+export function useDeletedFiles(workspaceId: string, enabled: boolean) {
+  return useQuery({
+    queryKey: queryKeys.deletedFiles(workspaceId),
+    queryFn: () => apiRequest<DeletedFilesResponse>(`/api/workspaces/${workspaceId}/trash/files`),
+    enabled,
+  });
+}
+
+export function useRestoreFile(workspaceId: string) {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (attachmentId: string) =>
+      apiRequest<RestoreFileResponse>(`/api/attachments/${attachmentId}/restore`, {
+        method: 'POST',
+      }),
+    onSettled: (result) => {
+      void client.invalidateQueries({ queryKey: queryKeys.deletedFiles(workspaceId) });
+      const documentId = result?.attachment.documentId;
+      if (documentId !== undefined && documentId !== null) {
+        void client.invalidateQueries({ queryKey: queryKeys.document(documentId) });
+      }
+    },
+  });
+}
+
+/** Out of the trash for good. */
+export function usePurgeFile(workspaceId: string) {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (attachmentId: string) =>
+      apiRequest(`/api/attachments/${attachmentId}/permanently`, { method: 'DELETE' }),
+    onSettled: () => {
+      void client.invalidateQueries({ queryKey: queryKeys.deletedFiles(workspaceId) });
     },
   });
 }

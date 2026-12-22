@@ -7,6 +7,7 @@ import {
 } from '@exocortex/contracts';
 import { type PrismaClient } from '@exocortex/database';
 
+import { OCCUPIES_STORAGE } from '../attachments/storage-quota';
 import { AppError } from '../common/app-error';
 import { PRISMA } from '../platform/platform-tokens';
 import { SettingsService } from '../platform/settings.service';
@@ -52,7 +53,7 @@ export class StorageUsageService {
       }),
       this.prisma.attachment.groupBy({
         by: ['workspaceId'],
-        where: { deletedAt: null },
+        where: OCCUPIES_STORAGE,
         // `previewKey` counts the rows that have one: a count over a column
         // skips its nulls.
         _count: { _all: true, previewKey: true },

@@ -506,6 +506,7 @@ export class ProjectBuildsService {
         attachmentId,
         userId,
         correlationId: currentCorrelationId(),
+        forGood: true,
       });
     }
 

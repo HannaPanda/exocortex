@@ -160,7 +160,8 @@ const STEPS: Record<AccountDeletionStep, (context: StepContext) => Promise<Count
   /**
    * What stays in shared workspaces gets the placeholder as its author:
    * pages, comments, files, saved searches and the shares the person granted.
-   * Shares granted *to* the person go. A deleted file keeps no text.
+   * Shares granted *to* the person go. A file deleted for good keeps no text;
+   * one in the trash of a shared workspace is that workspace's content still.
    */
   async pseudonymise({ prisma, userId, now }) {
     await ensurePlaceholder(prisma, now);
@@ -180,7 +181,7 @@ const STEPS: Record<AccountDeletionStep, (context: StepContext) => Promise<Count
         data: { createdById: to },
       });
       const deletedFiles = await tx.attachment.updateMany({
-        where: { createdById: userId, deletedAt: { not: null } },
+        where: { createdById: userId, deletedAt: { not: null }, restorable: false },
         data: DELETED_ATTACHMENT_TEXT,
       });
       const files = await tx.attachment.updateMany({

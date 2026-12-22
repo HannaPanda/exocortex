@@ -104,6 +104,48 @@ export const attachmentSchema = z.object({
 });
 export type Attachment = z.infer<typeof attachmentSchema>;
 
+/** A file in the trash (issue #413). */
+export const deletedFileSchema = attachmentSchema.extend({
+  /** The page it hung on, or null for a file that hung on none. */
+  documentTitle: z.string().nullable(),
+  deletedAt: isoDateTimeSchema,
+  deletedBy: z.object({ id: idSchema, name: z.string() }).nullable(),
+});
+export type DeletedFile = z.infer<typeof deletedFileSchema>;
+
+export const deletedFilesRequestSchema = z.object({
+  /** Only the files of this page. Names the page's own grant as the way in. */
+  documentId: idSchema.optional(),
+});
+export type DeletedFilesRequest = z.infer<typeof deletedFilesRequestSchema>;
+
+/** Answer of `GET /api/workspaces/:workspaceId/trash/files`, newest first. */
+export const deletedFilesResponseSchema = z.object({
+  files: z.array(deletedFileSchema),
+  /** True when there are more than one answer carries. */
+  truncated: z.boolean(),
+  /** What the listed files take up; they count against the storage limit. */
+  totalBytes: z.number().nonnegative(),
+  /** Days until a file leaves the trash for good; 0 keeps it until somebody deletes it. */
+  retentionDays: z.number().int().nonnegative(),
+});
+export type DeletedFilesResponse = z.infer<typeof deletedFilesResponseSchema>;
+
+/**
+ * Where a restored file can be seen: `shown` where the page still named it,
+ * `cell` in its database column, `cover` as the page's cover, `appended` at the
+ * end of the page because nothing named it any more, `none` when it hangs on no
+ * page or on one that could not be written.
+ */
+export const restoredFilePlaceSchema = z.enum(['shown', 'cell', 'cover', 'appended', 'none']);
+export type RestoredFilePlace = z.infer<typeof restoredFilePlaceSchema>;
+
+export const restoreFileResponseSchema = z.object({
+  attachment: attachmentSchema,
+  place: restoredFilePlaceSchema,
+});
+export type RestoreFileResponse = z.infer<typeof restoreFileResponseSchema>;
+
 /**
  * The address a file is embedded from, and the only one that works on a page.
  *

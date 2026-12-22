@@ -1057,9 +1057,8 @@ export const settingsSchema = z.object({
    */
   'retention.trashDays': z.number().int().min(0).max(3_650).default(0),
   /**
-   * Days the row of a deleted file is kept. Its bytes and its text go at the
-   * moment it is deleted; what the row still holds is the file name, size and
-   * type, which a page's history and the audit log can name.
+   * Days a deleted file stays in the trash (issue #413), where it can be
+   * restored. After that its objects, its text and its row go together.
    */
   'retention.deletedFileDays': z.number().int().min(0).max(3_650).default(0),
   /**

@@ -447,7 +447,7 @@
     "deploymentLimitNote": "{count, plural, one {Dotyczy tego jednego obszaru roboczego, chyba że ma własny, bardziej rygorystyczny} few {Dotyczy wszystkich # obszarów roboczych, chyba że któryś ma własny, bardziej rygorystyczny} many {Dotyczy wszystkich # obszarów roboczych, chyba że któryś ma własny, bardziej rygorystyczny} other {Dotyczy wszystkich # obszaru roboczego, chyba że któryś ma własny, bardziej rygorystyczny}}",
     "editDeploymentLimit": "Ustaw limit dla wszystkich",
     "byWorkspace": "Według obszaru roboczego",
-    "explanation": "Liczony jest każdy plik, który nie został usunięty – w tym na stronach w koszu, ponieważ wciąż zajmuje pamięć. Miniatury eXocortex tworzy dla dużych obrazów; są one wykazywane osobno, ponieważ nikt ich nie przesłał, ale zajmują miejsce. Duży przesyłany plik wysyłany w częściach jest liczony dopiero po ukończeniu. Przesłanie pliku, które przekroczyłoby limit obszaru roboczego, zostanie odrzucone; to, co już zapisano, pozostaje zachowane.",
+    "explanation": "Liczony jest każdy plik, który wciąż zajmuje pamięć, także usunięte pliki w koszu i pliki na stronach w koszu. Miniatury eXocortex tworzy dla dużych obrazów; są one wykazywane osobno, ponieważ nikt ich nie przesłał, ale zajmują miejsce. Duży przesyłany plik wysyłany w częściach jest liczony dopiero po ukończeniu. Przesłanie pliku, które przekroczyłoby limit obszaru roboczego, zostanie odrzucone; to, co już zapisano, pozostaje zachowane.",
     "caption": "Użycie pamięci masowej według obszaru roboczego, od największego",
     "workspace": "Obszar roboczy",
     "files": "Pliki",

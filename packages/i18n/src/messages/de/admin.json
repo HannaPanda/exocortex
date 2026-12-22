@@ -447,7 +447,7 @@
     "deploymentLimitNote": "{count, plural, one {Gilt für den einen Arbeitsbereich, außer er hat eine strengere eigene} other {Gilt für alle # Arbeitsbereiche, außer einer hat eine strengere eigene}}",
     "editDeploymentLimit": "Grenze für alle festlegen",
     "byWorkspace": "Nach Arbeitsbereich",
-    "explanation": "Gezählt wird jede Datei, die nicht gelöscht ist, auch auf Seiten im Papierkorb, denn sie liegt noch im Speicher. Vorschaubilder legt eXocortex für große Bilder an; sie stehen getrennt, weil sie niemand hochgeladen hat, belegen aber Platz. Ein großer Upload, der noch in Teilen unterwegs ist, zählt erst, wenn er fertig ist. Ein Upload, der einen Arbeitsbereich über seine Grenze brächte, wird abgelehnt; was schon gespeichert ist, bleibt.",
+    "explanation": "Gezählt wird jede Datei, die noch im Speicher liegt, also auch gelöschte Dateien im Papierkorb und Dateien auf Seiten im Papierkorb. Vorschaubilder legt eXocortex für große Bilder an; sie stehen getrennt, weil sie niemand hochgeladen hat, belegen aber Platz. Ein großer Upload, der noch in Teilen unterwegs ist, zählt erst, wenn er fertig ist. Ein Upload, der einen Arbeitsbereich über seine Grenze brächte, wird abgelehnt; was schon gespeichert ist, bleibt.",
     "caption": "Speicherverbrauch je Arbeitsbereich, größter zuerst",
     "workspace": "Arbeitsbereich",
     "files": "Dateien",

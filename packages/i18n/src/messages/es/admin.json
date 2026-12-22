@@ -447,7 +447,7 @@
     "deploymentLimitNote": "{count, plural, one {Se aplica al único espacio de trabajo, a menos que tenga uno propio más estricto} many {Se aplica a los # espacios de trabajo, a menos que alguno tenga uno propio más estricto} other {Se aplica a los # espacios de trabajo, a menos que alguno tenga uno propio más estricto}}",
     "editDeploymentLimit": "Definir límite para todos",
     "byWorkspace": "Por espacio de trabajo",
-    "explanation": "Se cuenta cada archivo que no esté eliminado, incluso en páginas de la papelera, ya que sigue en el almacenamiento. eXocortex crea miniaturas para imágenes grandes; se muestran por separado porque nadie las ha subido, pero ocupan espacio. Una subida grande que aún esté en curso por partes solo cuenta cuando finaliza. Si una subida hiciera que un espacio de trabajo supere su límite, se rechazará; lo que ya esté guardado se mantiene.",
+    "explanation": "Se cuenta cada archivo que aún está en el almacenamiento, es decir, también los archivos eliminados en la papelera y los archivos de páginas en la papelera. eXocortex crea miniaturas para imágenes grandes; se muestran por separado porque nadie las ha subido, pero ocupan espacio. Una subida grande que aún esté en curso por partes solo cuenta cuando finaliza. Si una subida hiciera que un espacio de trabajo supere su límite, se rechazará; lo que ya esté guardado se conserva.",
     "caption": "Uso de almacenamiento por espacio de trabajo, el mayor primero",
     "workspace": "Espacio de trabajo",
     "files": "Archivos",

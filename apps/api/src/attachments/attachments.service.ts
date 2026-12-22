@@ -5,7 +5,6 @@ import { Inject, Injectable } from '@nestjs/common';
 
 import {
   assertPolicy,
-  canDeleteAttachment,
   canDownloadAttachment,
   canEditAttachmentText,
   WorkspaceAccessService,
@@ -27,12 +26,7 @@ import {
   type UploadAttachmentFromUrlRequest,
   type UploadAttachmentResponse,
 } from '@exocortex/contracts';
-import {
-  attachmentTextJobOptions,
-  DELETED_ATTACHMENT_TEXT,
-  type PrismaClient,
-  validFileMarks,
-} from '@exocortex/database';
+import { attachmentTextJobOptions, type PrismaClient, validFileMarks } from '@exocortex/database';
 import { type Logger } from '@exocortex/logger';
 import { QueueRegistry } from '@exocortex/queue';
 import {
@@ -61,6 +55,7 @@ import {
   shapeTextRead,
 } from './attachment-text-projection';
 import { CellFilesService } from './cell-files.service';
+import { deleteAttachment, type DeleteAttachmentInput } from './delete-attachment';
 import {
   openStoredFile,
   type RangeRequest,
@@ -582,60 +577,19 @@ export class AttachmentsService {
     }
   }
 
-  /** Soft-deletes the row, removes the object and writes an audit entry. */
-  async delete(input: {
-    attachmentId: string;
-    userId: string;
-    correlationId: string;
-  }): Promise<void> {
-    const context = await this.access.findAttachmentContext(input.attachmentId, input.userId);
-    if (context === null) {
-      throw new AppError(
-        'attachment_access_denied',
-        'Attachment does not exist or is not visible to this user',
-      );
-    }
-    assertPolicy(canDeleteAttachment(context.role, context.attachment, input.userId, context.page));
-
-    await this.prisma.$transaction(async (tx) => {
-      await tx.attachment.update({
-        where: { id: input.attachmentId },
-        // Its text goes with its bytes (issue #150): nothing reads a deleted
-        // file's text, and it would be the last copy of its content.
-        data: { deletedAt: new Date(), ...DELETED_ATTACHMENT_TEXT },
-      });
-      await this.outbox.writeAudit(tx, {
-        workspaceId: context.attachment.workspaceId,
-        actorId: input.userId,
-        action: 'attachment.deleted',
-        targetType: 'attachment',
-        targetId: input.attachmentId,
-        correlationId: input.correlationId,
-        metadata: { filename: context.attachment.filename },
-      });
-    });
-
-    // Both objects, or the downscaled copy outlives the file it was made from.
-    const keys = [context.attachment.storageKey, context.attachment.previewKey].filter(
-      (key): key is string => key !== null,
+  /** Into the trash, or with `forGood` gone at once; see `deleteAttachment`. */
+  async delete(input: DeleteAttachmentInput): Promise<void> {
+    await deleteAttachment(
+      {
+        prisma: this.prisma,
+        storage: this.storage,
+        logger: this.logger,
+        queues: this.queues,
+        access: this.access,
+        outbox: this.outbox,
+      },
+      input,
     );
-    for (const key of keys) {
-      try {
-        await this.storage.deleteObject({ key });
-      } catch (error) {
-        // The row is already marked deleted; log and let maintenance retry.
-        this.logger.error('Failed to delete stored object', error, {
-          attachmentId: input.attachmentId,
-          storageKey: key,
-          correlationId: input.correlationId,
-        });
-      }
-    }
-
-    // Its text leaves the page's search projection and passages (issue #387).
-    if (context.attachment.textStatus === 'READY') {
-      await reindexPageOfAttachment(this.queues, context.attachment, input.correlationId);
-    }
   }
 
   /**

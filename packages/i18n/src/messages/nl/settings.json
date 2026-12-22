@@ -839,7 +839,7 @@
       },
       "workspaceStorageLimitBytes": {
         "label": "Opslaglimiet per werkruimte",
-        "help": "Hoeveel ruimte een werkruimte met zijn bestanden en voorvertoningen maximaal mag innemen, ook op pagina’s in de prullenbak. Een upload daarboven wordt geweigerd; wat al is opgeslagen, blijft behouden. De limiet van de installatie geldt voor elke werkruimte als bovengrens; een eigen limiet voor een werkruimte kan alleen strenger zijn en wordt alleen door een beheerder ingesteld. Het verbruik wordt weergegeven onder Beheer, Opslag."
+        "help": "Hoeveel ruimte een werkruimte met zijn bestanden en voorvertoningen maximaal mag innemen. Wat in de prullenbak ligt, telt mee. Een upload daarboven wordt geweigerd; wat al is opgeslagen, blijft behouden. De limiet van de installatie geldt voor elke werkruimte als bovengrens; een eigen limiet voor een werkruimte kan alleen strenger zijn en wordt alleen door een beheerder ingesteld. Het verbruik wordt weergegeven onder Beheer, Opslag."
       }
     },
     "retention": {
@@ -880,8 +880,8 @@
         "help": "Zo lang blijft een pagina in de prullenbak staan voordat deze met subpagina’s en bestanden definitief wordt verwijderd, net als bij „Definitief verwijderen”. Het auditlogboek legt dit vast. Geheugen-werkruimtes hebben hun eigen termijn onder Geheugen."
       },
       "deletedFileDays": {
-        "label": "Vermeldingen van verwijderde bestanden wissen na (dagen)",
-        "help": "Een verwijderd bestand verliest direct zijn inhoud en uitgelezen tekst. Er blijft een vermelding over met bestandsnaam, grootte en type, die blijft staan totdat de pagina definitief wordt verwijderd. Met een termijn verdwijnt ook deze vermelding na dit aantal dagen."
+        "label": "Verwijderde bestanden definitief wissen na (dagen)",
+        "help": "Zo lang blijft een verwijderd bestand in de prullenbak en kan het worden hersteld. Daarna verdwijnt het definitief, samen met het voorbeeld en de uitgelezen tekst. Tot die tijd telt het mee voor de opslagruimte."
       }
     },
     "apps": {

@@ -839,7 +839,7 @@
       },
       "workspaceStorageLimitBytes": {
         "label": "Limite de stockage par espace de travail",
-        "help": "Espace maximal qu’un espace de travail peut occuper avec ses fichiers et ses aperçus, y compris sur les pages dans la corbeille. Tout téléversement au-delà est refusé ; ce qui est déjà enregistré est conservé. La limite de l’installation sert de plafond pour chaque espace de travail ; une limite propre à un espace de travail ne peut être que plus stricte et ne peut être définie que par une personne administratrice. L’utilisation est affichée sous Administration, Stockage."
+        "help": "Espace maximal qu’un espace de travail peut occuper avec ses fichiers et ses aperçus. Le contenu de la corbeille compte aussi. Tout téléversement au-delà est refusé ; ce qui est déjà enregistré est conservé. La limite de l’installation sert de plafond pour chaque espace de travail ; une limite propre à un espace de travail ne peut être que plus stricte et ne peut être définie que par une personne administratrice. L’utilisation est affichée sous Administration, Stockage."
       }
     },
     "retention": {
@@ -880,8 +880,8 @@
         "help": "Durée pendant laquelle une page reste dans la corbeille avant d’être définitivement supprimée avec ses sous-pages et ses fichiers, tout comme avec « Supprimer définitivement ». Le journal d’audit l’enregistre. Les espaces de travail de mémoire ont leur propre délai sous Mémoire."
       },
       "deletedFileDays": {
-        "label": "Supprimer les entrées de fichiers effacés après (jours)",
-        "help": "Un fichier supprimé perd immédiatement son contenu et son texte extrait. Il ne reste qu’une entrée mentionnant le nom, la taille et le type de fichier, qui subsiste jusqu’à ce que la page soit définitivement supprimée. Avec un délai, cette entrée disparaît également après ce nombre de jours."
+        "label": "Supprimer définitivement les fichiers supprimés après (jours)",
+        "help": "Durée pendant laquelle un fichier supprimé reste dans la corbeille et peut être restauré. Ensuite, il disparaît définitivement, avec son aperçu et son texte extrait. D’ici là, il compte dans l’espace de stockage."
       }
     },
     "apps": {

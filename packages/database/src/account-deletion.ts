@@ -126,10 +126,11 @@ export async function classifyAccountWorkspaces(
 }
 
 /**
- * What a deleted file keeps of its text: nothing (issue #150, found in stage
- * 1). Its objects are deleted with it, so the extracted, corrected and
+ * What a file deleted for good keeps of its text: nothing (issue #150, found
+ * in stage 1). Its objects are deleted with it, so the extracted, corrected and
  * described text would otherwise be the last copy of its content. Spread into
- * every update that sets `deletedAt` on an attachment.
+ * every update that deletes an attachment's objects; one that only goes into
+ * the trash (`restorable`, issue #413) keeps text and objects alike.
  */
 export const DELETED_ATTACHMENT_TEXT: {
   extractedText: null;

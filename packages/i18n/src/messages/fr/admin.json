@@ -447,7 +447,7 @@
     "deploymentLimitNote": "{count, plural, one {S’applique à l’unique espace de travail, sauf s’il en a défini une plus stricte} many {S’applique aux # espaces de travail, sauf si l’un d’eux en a défini une plus stricte} other {S’applique aux # espaces de travail, sauf si l’un d’eux en a défini une plus stricte}}",
     "editDeploymentLimit": "Définir la limite pour tous",
     "byWorkspace": "Par espace de travail",
-    "explanation": "Chaque fichier non supprimé est comptabilisé, même sur les pages dans la corbeille, car il occupe toujours de l’espace de stockage. eXocortex génère des aperçus pour les grandes images ; ils sont listés séparément car personne ne les a téléversés, mais ils occupent de la place. Un téléversement volumineux en cours par morceaux n’est pris en compte qu’une fois terminé. Tout téléversement qui dépasserait la limite d’un espace de travail est refusé ; ce qui est déjà stocké est conservé.",
+    "explanation": "Chaque fichier encore présent dans le stockage est pris en compte, y compris les fichiers supprimés dans la corbeille et les fichiers sur des pages dans la corbeille. eXocortex génère des vignettes pour les images volumineuses ; elles sont comptabilisées à part car personne ne les a téléversées, mais elles occupent de l’espace. Un téléversement volumineux en cours de transfert par morceaux n’est comptabilisé qu’une fois terminé. Tout téléversement qui ferait dépasser la limite d’un espace de travail est refusé ; ce qui est déjà enregistré est conservé.",
     "caption": "Espace utilisé par espace de travail, du plus grand au plus petit",
     "workspace": "Espace de travail",
     "files": "Fichiers",

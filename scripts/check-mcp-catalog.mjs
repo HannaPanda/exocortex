@@ -402,11 +402,6 @@ const EXEMPT = [
       'Takes a snapshot by hand. Every write through `exo_page_write` already takes one first, so a tool never needs to ask.',
   },
   {
-    route: 'DELETE /api/attachments/:x',
-    reason:
-      'Deleting an attachment is only reachable from the block that shows it; removing the block from the page is what `exo_page_write` does.',
-  },
-  {
     route: 'POST /api/memory/capture',
     reason:
       'The SessionEnd hook posts a whole transcript here to be condensed (ADR-019). `remember` is the deliberate half and is a tool; capture is machinery.',

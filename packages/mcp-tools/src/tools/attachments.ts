@@ -34,6 +34,7 @@ import { type AnyToolDefinition, defineTool } from '../tool.js';
 import { attachmentDownloadTicketTool, attachmentDownloadUrlTool } from './attachment-downloads.js';
 import { attachmentEditImageTool } from './attachment-edit.js';
 import { describeCorrection } from './attachment-text-notes.js';
+import { ATTACHMENT_TRASH_TOOLS } from './attachment-trash.js';
 import { attachmentEmbedUrlsTool } from './web-images.js';
 
 /**
@@ -717,4 +718,5 @@ export const ATTACHMENT_TOOLS: readonly AnyToolDefinition[] = [
   attachmentDownloadUrlTool,
   attachmentReextractTextTool,
   attachmentCorrectTextTool,
+  ...ATTACHMENT_TRASH_TOOLS,
 ];

@@ -343,6 +343,11 @@ const SURFACE_EXEMPT = [
     reason:
       "The one operation no snapshot brings back. The built-in AI's loop has no confirmation gate -- it is governed by `ai.mutatingToolsEnabled`, one decision for every write there is -- so this stays with the surfaces that ask twice (`packages/mcp-tools/src/confirm.ts`).",
   },
+  {
+    tool: 'exo_attachment_purge',
+    reason:
+      'Takes a file out of the trash for good, and nothing brings it back (issue #413). The same decision as `exo_page_delete`: it stays with the surfaces that ask twice.',
+  },
   { tool: 'exo_share_create', reason: OWNER_TOOL_ACCESS },
   { tool: 'exo_share_update', reason: OWNER_TOOL_ACCESS },
   { tool: 'exo_share_revoke', reason: OWNER_TOOL_ACCESS },

@@ -26,7 +26,22 @@
     "deletionLinks": "{count, plural, =1 {Ein Verweis einer anderen Seite zeigt darauf und wird danach als unaufgelöst angezeigt.} other {# Verweise anderer Seiten zeigen darauf und werden danach als unaufgelöst angezeigt.}}",
     "deletionIrreversible": "Das lässt sich nicht rückgängig machen, auch nicht über einen Versionsstand.",
     "deleteFailed": "Löschen fehlgeschlagen.",
-    "cancel": "Abbrechen"
+    "cancel": "Abbrechen",
+    "files": {
+      "title": "Dateien",
+      "summary": "{count, plural, one {# Datei} other {# Dateien}}, zusammen {size}. {days, plural, =0 {Sie bleiben, bis jemand sie wiederherstellt oder endgültig löscht.} =1 {Einen Tag nach dem Löschen verschwinden sie endgültig.} other {# Tage nach dem Löschen verschwinden sie endgültig.}} Bis dahin zählen sie zum Speicherplatz.",
+      "deletedAt": "gelöscht am {date}",
+      "deletedBy": "von {name}",
+      "onPage": "Seite „{title}“",
+      "noPage": "ohne Seite",
+      "restore": "Datei „{name}“ wiederherstellen",
+      "purge": "Datei „{name}“ endgültig löschen",
+      "truncated": "Es liegen noch mehr Dateien im Papierkorb. Sie erscheinen hier, sobald neuere weg sind.",
+      "loadError": "Gelöschte Dateien nicht lesbar",
+      "restoreFailed": "Wiederherstellen fehlgeschlagen.",
+      "restored": "„{name}“ ist wiederhergestellt. {place, select, shown {Die Seite zeigt sie wieder an ihrer alten Stelle.} cell {Sie steht wieder in ihrer Datenbankspalte.} cover {Sie ist wieder das Titelbild der Seite.} appended {Sie steht jetzt am Ende der Seite.} other {Keine Seite zeigt sie an.}}",
+      "confirmDescription": "„{name}“ wird samt Vorschau und ausgelesenem Text gelöscht. Das lässt sich nicht rückgängig machen, auch nicht über einen Versionsstand."
+    }
   },
   "capture": {
     "title": "Erfassen",

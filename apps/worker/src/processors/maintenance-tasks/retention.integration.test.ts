@@ -88,7 +88,13 @@ async function page(title: string, archivedAt: Date | null, parentId: string | n
   return row.id;
 }
 
-async function file(input: { documentId?: string; conversationId?: string; deletedAt?: Date }) {
+async function file(input: {
+  documentId?: string;
+  conversationId?: string;
+  deletedAt?: Date;
+  /** In the trash with everything it had (issue #413). */
+  restorable?: boolean;
+}) {
   const key = `retention-test/${unique('object')}`;
   stored.set(key, Buffer.from('bytes'));
   const row = await prisma.attachment.create({
@@ -102,6 +108,8 @@ async function file(input: { documentId?: string; conversationId?: string; delet
       storageKey: key,
       createdById: userId,
       deletedAt: input.deletedAt ?? null,
+      restorable: input.restorable ?? false,
+      extractedText: 'what the file said',
     },
   });
   return { id: row.id, key };
@@ -141,6 +149,8 @@ async function surviving() {
     oldTrashObject: stored.has(old.trashFileKey as string),
     youngTrash: await has(prisma.document.count({ where: { id: young.trash } })),
     livePage: await has(prisma.document.count({ where: { id: young.page } })),
+    oldDeletedFileObject: stored.has(old.deletedFileKey as string),
+    youngDeletedFileObject: stored.has(young.deletedFileKey as string),
     oldDeletedFile: await has(prisma.attachment.count({ where: { id: old.deletedFile } })),
     youngDeletedFile: await has(prisma.attachment.count({ where: { id: young.deletedFile } })),
     liveFile: await has(prisma.attachment.count({ where: { id: young.liveFile } })),
@@ -341,8 +351,12 @@ beforeAll(async () => {
   old.trashFileKey = (await file({ documentId: old.trashChild })).key;
   young.trash = await page('Frischer Papierkorb', ago(1));
 
-  old.deletedFile = (await file({ documentId: young.page, deletedAt: ago(10) })).id;
-  young.deletedFile = (await file({ documentId: young.page, deletedAt: ago(1) })).id;
+  const trashed = await file({ documentId: young.page, deletedAt: ago(10), restorable: true });
+  old.deletedFile = trashed.id;
+  old.deletedFileKey = trashed.key;
+  const recent = await file({ documentId: young.page, deletedAt: ago(1), restorable: true });
+  young.deletedFile = recent.id;
+  young.deletedFileKey = recent.key;
   young.liveFile = (await file({ documentId: young.page })).id;
 });
 
@@ -402,6 +416,8 @@ describe('apply-retention (issue #150 stage 3)', () => {
       oldTrashObject: false,
       youngTrash: true,
       livePage: true,
+      oldDeletedFileObject: false,
+      youngDeletedFileObject: true,
       oldDeletedFile: false,
       youngDeletedFile: true,
       liveFile: true,

@@ -457,13 +457,14 @@
   },
   "papierkorb": {
     "title": "Corbeille",
-    "summary": "Une page est placée dans la corbeille au lieu de disparaître immédiatement, et peut en être restaurée. Seul ce qui est explicitement supprimé de manière définitive l’est pour de bon.",
+    "summary": "Une page ou un fichier est placé dans la corbeille au lieu de disparaître aussitôt, et peut en être récupéré. Les fichiers disparaissent après le délai défini, les pages seulement lorsque quelqu’un les supprime définitivement ou qu’un délai est défini pour cela.",
     "details": {
       "p1": "« Mettre à la corbeille » retire une page de la navigation, ainsi que tout ce qui en dépend en dessous. C’est intentionnel : aucune page modifiable ne doit subsister sous une page mise à la corbeille. Si tu veux seulement te débarrasser de cette page-là, déplace d’abord ses sous-pages ailleurs.",
       "p2": "La corbeille en bas de la navigation affiche le contenu sous forme d’arborescence, indentée comme les pages l’étaient entre elles. Tu vois ainsi tout ce qui a suivi, et tu peux restaurer une branche entière en un seul clic.",
-      "p3": "Rien ne se fait tout seul. La suppression définitive est une étape distincte avec sa propre confirmation, et lors de celle-ci, le contenu, les versions, les commentaires et les pièces jointes disparaissent pour de bon ; c’est la seule opération ici qu’aucun instantané ne peut rattraper. « Tout sélectionner » sélectionne toute la corbeille d’un coup. La suppression se fait en un seul appel, ou par lots de cent pour plus de cent pages de premier niveau, et chaque lot s’applique entièrement ou pas du tout, afin qu’une interruption en cours de route ne laisse pas de demi-page."
+      "p3": "La suppression définitive est une étape distincte avec sa propre confirmation, et lors de celle-ci, le contenu, les versions, les commentaires et les pièces jointes disparaissent pour de bon ; c’est la seule opération ici qu’aucun instantané ne peut rattraper. « Tout sélectionner » sélectionne toute la corbeille d’un coup. La suppression se fait en un seul appel, ou par lots de cent pour plus de cent pages de premier niveau, et chaque lot s’applique entièrement ou pas du tout, afin qu’une interruption en cours de route ne laisse pas de demi-page.",
+      "p4": "Un fichier seul se supprime dans le menu de son bloc avec « Mettre le fichier à la corbeille ». Ensuite, aucune page ne l’affiche plus. Dans la corbeille, il figure sous « Fichiers », avec la page à laquelle il appartenait et la personne qui l’a supprimé. Une fois restauré, il revient avec son texte extrait : à son ancien emplacement, dans sa colonne de base de données ou à la fin de la page. Jusqu’à sa disparition définitive, il compte dans l’espace de stockage."
     },
-    "where": "La corbeille en bas de la navigation."
+    "where": "La corbeille en bas de la navigation. Un fichier se supprime avec la poignée à gauche de son bloc."
   },
   "arbeitsbereiche": {
     "title": "Plusieurs espaces de travail",
@@ -1823,7 +1824,7 @@
   },
   "aufbewahrungsfristen": {
     "title": "Délais de conservation",
-    "summary": "Sous Administration, Paramètres, Conservation, tu détermines combien de temps eXocortex conserve les sessions expirées, les accès révoqués, le journal d’audit, les preuves de suppression, les événements terminés, le déroulement des exécutions d’IA, les discussions inactives, les anciennes versions de page, la corbeille et les entrées de fichiers supprimés. Sans délai configuré, tout reste comme avant.",
+    "summary": "Sous Administration, Paramètres, Conservation, tu définis combien de temps eXocortex conserve les connexions expirées, les accès révoqués, le journal d’audit, les preuves de suppression, les événements terminés, l’historique des exécutions d’IA, les discussions inactives, les anciennes versions de pages, la corbeille et les fichiers supprimés. Sans délai configuré, tout reste conservé indéfiniment.",
     "details": {
       "p1": "Chaque type de données a son propre délai en jours, et « Illimité » est la valeur par défaut partout. Une tâche de fond nocturne supprime par petits lots ce qui est plus ancien, de sorte qu’un second passage ne trouve plus rien. Elle n’inscrit que des chiffres dans le journal.",
       "p2": "Certains éléments restent toujours : la version la plus récente de chaque page, les versions enregistrées manuellement, tout ce qui est encore en cours de traitement, ainsi que le registre des suppressions. Une discussion d’IA est supprimée comme si elle l’était à la main ; ses exécutions restent dans l’aperçu d’utilisation sans leur texte. Une page dans la corbeille disparaît avec ses sous-pages et ses fichiers, et le journal d’audit le consigne.",
@@ -2115,7 +2116,7 @@
     "summary": "Les admins voient l’espace que chaque espace de travail occupe avec ses fichiers dans le stockage, du plus volumineux au plus petit, avec leurs propriétaires. C’est la base pour répartir les coûts ou définir une limite par espace de travail.",
     "details": {
       "p1": "Pour chaque espace de travail s’affichent le nombre et la taille de ses fichiers, ainsi que les miniatures créées par eXocortex pour les grandes images, et la somme des deux. Cette somme correspond à ce que l’espace de travail occupe réellement dans le stockage.",
-      "p2": "Chaque fichier non supprimé est comptabilisé, y compris sur les pages placées dans la corbeille, car leurs fichiers se trouvent encore dans le stockage. Un fichier supprimé disparaît immédiatement du stockage et donc du décompte. Un téléversement volumineux en cours de transfert par morceaux n’est pris en compte qu’une fois terminé.",
+      "p2": "Chaque fichier encore présent dans le stockage est comptabilisé, y compris les fichiers supprimés se trouvant dans la corbeille et les fichiers rattachés à des pages dans la corbeille. L’espace ne se libère qu’une fois le fichier définitivement supprimé. Un téléversement volumineux encore en cours de transfert par morceaux n’est pris en compte qu’une fois terminé.",
       "p3": "Les agents disposant de droits d’administration lisent ces mêmes chiffres via un outil."
     },
     "where": "Administration, Stockage."

@@ -308,6 +308,7 @@ export class RenderJobsService {
         attachmentId: row.attachmentId,
         userId,
         correlationId: currentCorrelationId(),
+        forGood: true,
       });
     }
 

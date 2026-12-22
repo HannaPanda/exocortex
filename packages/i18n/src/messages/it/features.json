@@ -457,13 +457,14 @@
   },
   "papierkorb": {
     "title": "Cestino",
-    "summary": "Una pagina viene spostata nel cestino anziché scomparire subito, e da lì può essere recuperata. Viene eliminato definitivamente solo ciò che viene confermato in modo esplicito.",
+    "summary": "Una pagina o un file viene messo nel cestino invece di scomparire subito e può essere recuperato da lì. I file scompaiono allo scadere del termine impostato, le pagine solo quando qualcuno le elimina definitivamente o se è impostato un termine apposito.",
     "details": {
       "p1": "«Sposta nel cestino» rimuove una pagina dalla navigazione, insieme a tutto ciò che contiene sotto di sé. È intenzionale: sotto una pagina nel cestino non deve rimanere alcuna pagina modificabile. Se vuoi eliminare solo quella pagina, sposta prima le sottopagine altrove.",
       "p2": "Il cestino in fondo alla navigazione mostra il contenuto sotto forma di albero, rientrato esattamente in base alla gerarchia originaria delle pagine. In questo modo vedi cosa è stato spostato insieme e recuperi un intero ramo con un solo clic.",
-      "p3": "Nulla avviene automaticamente. L’eliminazione definitiva è un passaggio a sé stante con un’apposita richiesta di conferma, e in questo modo contenuti, versioni, commenti e allegati scompaiono per davvero; è l’unica operazione in eXocortex che nessuno snapshot può più recuperare. „Seleziona tutto” seleziona l’intero cestino in una volta sola. L’eliminazione avviene in una sola chiamata, oppure, in presenza di più di cento pagine di livello principale, a scaglioni di cento; ogni tornata viene eseguita completamente o per niente, in modo che un’interruzione a metà non lasci alcuna pagina a metà."
+      "p3": "L’eliminazione definitiva è un passaggio a sé stante con un’apposita richiesta di conferma, e in questo modo contenuti, versioni, commenti e allegati scompaiono per davvero; è l’unica operazione in eXocortex che nessuno snapshot può più recuperare. „Seleziona tutto” seleziona l’intero cestino in una volta sola. L’eliminazione avviene in una sola chiamata, oppure, in presenza di più di cento pagine di livello principale, a scaglioni di cento; ogni tornata viene eseguita completamente o per niente, in modo che un’interruzione a metà non lasci alcuna pagina a metà.",
+      "p4": "Un singolo file si elimina dal menu del suo blocco con “Sposta il file nel cestino”. Dopo, nessuna pagina lo mostra più. Nel cestino si trova sotto “File”, con la pagina a cui apparteneva e la persona che lo ha eliminato. Quando viene ripristinato torna con il testo estratto: nella posizione precedente, nella sua colonna del database o alla fine della pagina. Finché non scompare definitivamente, conta nello spazio di archiviazione."
     },
-    "where": "Il cestino in fondo alla navigazione."
+    "where": "Il cestino in fondo alla navigazione. Un file si elimina con la maniglia a sinistra del suo blocco."
   },
   "arbeitsbereiche": {
     "title": "Più aree di lavoro",
@@ -1823,7 +1824,7 @@
   },
   "aufbewahrungsfristen": {
     "title": "Periodi di conservazione",
-    "summary": "In Amministrazione, Impostazioni, Conservazione stabilisci per quanto tempo eXocortex conserva gli accessi scaduti, le autorizzazioni revocate, il registro di controllo, le prove di eliminazione, gli eventi completati, la cronologia delle esecuzioni IA, le chat inattive, le vecchie versioni delle pagine, il cestino e le voci dei file eliminati. Senza un periodo specificato, tutto rimane come prima.",
+    "summary": "In Amministrazione, Impostazioni, Conservazione stabilisci per quanto tempo eXocortex conserva gli accessi scaduti, le autorizzazioni revocate, il registro di controllo, le prove di eliminazione, gli eventi completati, la cronologia delle esecuzioni IA, le chat inattive, le vecchie versioni delle pagine, il cestino e i file eliminati. Senza un periodo specificato, tutto rimane come prima.",
     "details": {
       "p1": "Ogni tipo di dati ha il proprio periodo espresso in giorni, e «Illimitato» è il valore predefinito ovunque. Un processo in background notturno elimina ciò che è più vecchio, a piccole porzioni e in modo tale che una seconda esecuzione non trovi più nulla. Nel registro scrive solo numeri.",
       "p2": "Alcune cose rimangono sempre: la versione più recente di ogni pagina, le versioni salvate manualmente, tutto ciò che è ancora in lavorazione e il registro di eliminazione. Una chat IA viene eliminata come se lo facessi a mano; le sue esecuzioni rimangono senza testo nel riepilogo di utilizzo. Una pagina nel cestino viene rimossa insieme a sottopagine e file, e il registro di controllo ne prende nota.",
@@ -2115,7 +2116,7 @@
     "summary": "Chi amministra può vedere quanto spazio occupa ogni area di lavoro con i suoi file nello storage, in ordine decrescente, con i relativi proprietari. Questo serve come base per ripartire i costi o stabilire un limite per area di lavoro.",
     "details": {
       "p1": "Per ogni area di lavoro trovi il numero e le dimensioni dei relativi file, oltre alle anteprime generate da eXocortex per le immagini grandi e la somma di entrambi. La somma rappresenta lo spazio che l’area di lavoro occupa effettivamente nello storage.",
-      "p2": "Viene conteggiato ogni file non eliminato, inclusi quelli nelle pagine nel cestino, poiché rimangono nello storage. Un file eliminato scompare subito dallo storage e quindi anche dal conteggio. Un caricamento di grandi dimensioni ancora in corso viene conteggiato solo al termine.",
+      "p2": "Viene conteggiato ogni file ancora presente nello spazio di archiviazione, compresi i file eliminati nel cestino e i file sulle pagine nel cestino. Lo spazio si libera solo quando un file viene eliminato definitivamente. Un caricamento di grandi dimensioni ancora in corso viene conteggiato solo al termine.",
       "p3": "Gli agenti con privilegi di amministrazione possono leggere gli stessi dati tramite uno strumento."
     },
     "where": "Amministrazione, Archiviazione."
