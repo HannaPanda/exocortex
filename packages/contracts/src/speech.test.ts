@@ -38,6 +38,12 @@ describe('speakableText', () => {
 
   it('answers nothing for text without a word', () => {
     expect(speakableText('```\nnur code\n```\n---\n🙂')).toBe('');
+    // In a quote, under a list item, and as the item itself.
+    expect(speakableText('> ```\n> geheim\n> ```\n> Zitat')).toBe('Zitat');
+    expect(speakableText('- Punkt\n    - Tiefer\n      ```sh\n      geheim\n      ```\nEnde')).toBe(
+      'Punkt.\nTiefer.\nEnde',
+    );
+    expect(speakableText('1. ```\n   geheim\n   ```\nEnde')).toBe('Ende');
     // Code in one line opens no block, and a block ends at its own marker.
     expect(speakableText('Vorher.\n```a = 1```\nDanach.')).toContain('Danach.');
     expect(speakableText('~~~\n```\nx\n~~~\nDanach.')).toBe('Danach.');

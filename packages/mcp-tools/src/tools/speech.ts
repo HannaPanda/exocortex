@@ -94,6 +94,8 @@ const speechVoicesTool = defineTool({
     'Listet die Stimmen, mit denen Antworten vorgelesen werden können: Kennung, Name und ' +
     'Sprache. Sie kommen aus dem ElevenLabs-Konto, das für die Person zahlt.',
   inputSchema: z.object({}),
+  // Names of voices from ElevenLabs' shared library are a stranger's words.
+  untrustedOutput: 'external-mcp',
   surfaces: ['mcp', 'ai'],
   domain: 'chats',
   mutating: false,

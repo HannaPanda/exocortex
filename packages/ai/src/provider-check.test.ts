@@ -79,6 +79,19 @@ describe('checkProviderKey (issue #406)', () => {
     });
   });
 
+  it('takes an ElevenLabs key that may only speak for the good key it is', async () => {
+    const answer = (status: string) =>
+      fetchDouble(() => Response.json({ detail: { status } }, { status: 401 })).fetchImpl;
+    const check = (fetchImpl: ReturnType<typeof answer>) =>
+      checkProviderKey({ provider: 'elevenlabs', apiKey: 'k', fetchImpl });
+    expect(await check(answer('missing_permissions'))).toEqual({
+      ok: true,
+      problem: null,
+      quota: null,
+    });
+    expect(await check(answer('invalid_api_key'))).toMatchObject({ problem: 'invalid_key' });
+  });
+
   it('makes no request for a provider without a free check', async () => {
     const { fetchImpl } = fetchDouble(() => Response.json({}));
     expect(await checkProviderKey({ provider: 'cline', apiKey: 'k', fetchImpl })).toEqual({

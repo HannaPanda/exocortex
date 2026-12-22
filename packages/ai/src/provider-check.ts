@@ -1,3 +1,5 @@
+import { z } from 'zod';
+
 import { type AiConnectionQuota, type AiConnectionTestResponse } from '@exocortex/contracts';
 
 /**
@@ -98,6 +100,17 @@ const QUOTAS: ReadonlyMap<string, (body: unknown) => AiConnectionQuota | null> =
   ['elevenlabs', elevenLabsQuota],
 ]);
 
+/**
+ * ElevenLabs lets a key do one thing only. One limited to speaking is a good
+ * key that may not read the account, so its quota stays unknown.
+ */
+async function lacksPermission(response: Response): Promise<boolean> {
+  const answer = z
+    .object({ detail: z.object({ status: z.string() }) })
+    .safeParse(await response.json().catch(() => null));
+  return answer.success && answer.data.detail.status === 'missing_permissions';
+}
+
 export async function checkProviderKey(input: {
   provider: string;
   apiKey: string;
@@ -126,6 +139,9 @@ export async function checkProviderKey(input: {
   }
 
   if (response.status === 401 || response.status === 403) {
+    if (input.provider === 'elevenlabs' && (await lacksPermission(response))) {
+      return { ok: true, problem: null, quota: null };
+    }
     return { ok: false, problem: 'invalid_key', quota: null };
   }
   if (response.status === 402) return { ok: false, problem: 'no_credits', quota: null };

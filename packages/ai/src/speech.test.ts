@@ -54,6 +54,7 @@ describe('ElevenLabsEngine', () => {
 
   it.each([
     [401, null, 'key_refused'],
+    [401, { detail: { status: 'missing_permissions' } }, 'failed'],
     [402, null, 'quota'],
     [404, { detail: { code: 'voice_not_found' } }, 'voice_not_found'],
     [429, null, 'rate_limited'],

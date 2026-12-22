@@ -169,7 +169,9 @@ from the same request class every other token is judged by
   signed-in apps themselves, standing decisions), the account's credentials
   and keys (`/api/me/ai-connections`, `/api/me/calendars`,
   `/api/me/channels`, a workspace's `credentials`), account deletion, data
-  export, the transcription consent, the consent and choices for reading out, push devices and messages to oneself,
+  export, the transcription consent, changing the consent or the choices for
+  reading out (`GET /api/me/speech` is a read like any other: the app has to
+  know whether to offer it), push devices and messages to oneself,
   every route that mints a further credential (upload and download tickets,
   a signed storage address, `?direct=1` on a file download, a collaboration
   ticket), and every share route, reads included: a page's `shares` and

@@ -78,10 +78,14 @@ export function elevenLabsFailure(status: number, body: unknown): SpeechFailure 
   const codes = [field(detail, 'status'), field(detail, 'code')];
   if (codes.includes('quota_exceeded') || status === 402) return 'quota';
   if (codes.includes('voice_not_found')) return 'voice_not_found';
+  // A key limited to speaking may not list voices, and is no worse for it.
+  if (codes.includes('missing_permissions')) return 'failed';
   if (status === 401 || status === 403) return 'key_refused';
   if (status === 429) return 'rate_limited';
   return 'failed';
 }
+
+const MAX_VOICE_NAME = 80;
 
 export class ElevenLabsEngine implements SpeechEngine {
   readonly provider = 'elevenlabs';
@@ -152,7 +156,8 @@ export class ElevenLabsEngine implements SpeechEngine {
         const language = field(field(row, 'labels'), 'language');
         voices.push({
           id,
-          name: name.trim(),
+          // Anybody may have written it: accounts hold voices of a public library.
+          name: name.replace(/\s+/gu, ' ').trim().slice(0, MAX_VOICE_NAME),
           language: typeof language === 'string' ? language : null,
         });
       }

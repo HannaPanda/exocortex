@@ -661,6 +661,14 @@ export function createChannelDeliveryProcessor(dependencies: ChannelDeliveryDepe
     while (sent < parts.length) {
       const part = parts[sent]!;
       if (!('text' in part)) {
+        // Counted before it is made: a job that stops in between leaves the
+        // voice message out rather than paying for it and sending it twice.
+        if ('voiceOf' in part) {
+          await prisma.channelDelivery.update({
+            where: { id: delivery.id },
+            data: { partsSent: sent + 1 },
+          });
+        }
         const result = await sendExtra(part, telegram, delivery, chatId, payload.correlationId);
         if (!result.ok && result.retry) {
           await deferOrGiveUp(delivery, result, payload.correlationId);

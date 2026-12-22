@@ -55,6 +55,13 @@ afterAll(async () => {
   await prisma.$disconnect();
 });
 
+/** What a connection of this provider may be released for. */
+function purposesOf(provider: string): (typeof INFERENCE_PURPOSES)[number][] {
+  return INFERENCE_PURPOSES.filter(
+    (purpose) => (purpose === 'speech') === (provider === 'elevenlabs'),
+  );
+}
+
 describe('what the migration put in place', () => {
   it("names the deployment's two keys by their environment variables", async () => {
     const rows = await prisma.aiProviderConnection.findMany({
@@ -83,11 +90,32 @@ describe('what the migration put in place', () => {
         status: 'ACTIVE',
       },
     ]);
-    for (const row of rows) expect(row.purposes).toEqual([...INFERENCE_PURPOSES]);
+    // Reading out is ElevenLabs' alone (ADR-143).
+    for (const row of rows) expect(row.purposes).toEqual(purposesOf(row.provider));
   });
 });
 
 describe('the check constraints', () => {
+  it('keeps speech to ElevenLabs and ElevenLabs to speech', async () => {
+    for (const [provider, purpose] of [
+      ['openrouter', 'speech'],
+      ['elevenlabs', 'chat'],
+    ] as const) {
+      await expect(
+        prisma.aiProviderConnection.create({
+          data: {
+            scope: 'USER',
+            ownerUserId: userId,
+            provider,
+            label: 'Falsch',
+            purposes: [purpose],
+            ...secretColumns,
+          },
+        }),
+      ).rejects.toThrow();
+    }
+  });
+
   const refused: [string, Record<string, unknown>][] = [
     ['a personal connection without its person', { scope: 'USER', ...secretColumns }],
     [
@@ -171,7 +199,7 @@ describe('the check constraints', () => {
           ownerUserId: userId,
           provider,
           label: 'Alle',
-          purposes: [...INFERENCE_PURPOSES],
+          purposes: purposesOf(provider),
           ...secretColumns,
         },
       });

@@ -5,8 +5,20 @@
  * because that is the pause the layout gave it on screen.
  */
 
-/** A line of backticks with more of them later on is inline code, not a fence. */
-const FENCE = /^\s{0,3}(?:(`{3,})[^`]*|(~{3,}).*)$/u;
+const QUOTE_MARKS = /^(?:\s{0,3}>\s?)+/u;
+const FENCE = /^(?:`{3,}|~{3,})/u;
+
+/**
+ * The marker a code block opens with, wherever the block stands: in a quote,
+ * indented under a list item, or as the item itself. A line of backticks with
+ * more of them later on is inline code.
+ */
+function fenceOf(line: string): string | null {
+  const text = line.trimStart().replace(/^(?:[-*+]|\d{1,9}[.)])\s+/u, '');
+  const marker = FENCE.exec(text)?.[0];
+  if (marker === undefined) return null;
+  return marker.startsWith('`') && text.slice(marker.length).includes('`') ? null : marker;
+}
 const TABLE_RULE = /^[\s:|-]+$/u;
 const ENDS_A_SENTENCE = /[.!?:;…]["'“”»)]*$/u;
 
@@ -45,18 +57,19 @@ export function speakableText(markdown: string): string {
     paragraph = [];
   };
   for (const raw of markdown.split(/\r?\n/u)) {
+    const unquoted = raw.replace(QUOTE_MARKS, '');
     if (code !== null) {
-      const closing = raw.trim();
+      const closing = unquoted.trim();
       if (closing.startsWith(code) && closing.replaceAll(code.charAt(0), '') === '') code = null;
       continue;
     }
-    const fence = FENCE.exec(raw);
+    const fence = fenceOf(unquoted);
     if (fence !== null) {
       flush();
-      code = fence[1] ?? fence[2] ?? '```';
+      code = fence;
       continue;
     }
-    const line = raw.replace(/^(?:\s{0,3}>\s?)+/u, '').replace(/^\s*\[![A-Za-z]+\]\s*/u, '');
+    const line = unquoted.replace(/^\s*\[![A-Za-z]+\]\s*/u, '');
     if (line.trim().length === 0 || /^[-*_]{3,}$/u.test(line.replace(/\s/gu, ''))) {
       flush();
       continue;
