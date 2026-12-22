@@ -32,7 +32,7 @@
       },
       "providers": {
         "label": "AI providers",
-        "intro": "Your own AI keys for OpenRouter, Synthetic, or Cline. Your chats with models from these providers then run through your key and your quota, and no one else can use it."
+        "intro": "Your own AI keys for OpenRouter, Synthetic, or Cline, and for ElevenLabs to read aloud. Anything using your key counts against your quota, and no one else can use it."
       },
       "notifications": {
         "label": "Notifications",
@@ -154,6 +154,30 @@
       "grant": "Give consent",
       "revoke": "Revoke consent",
       "workspaceHint": "Whether a workspace’s AI access pays for your voice messages is configured by its owners and admins. With your own AI access under “AI providers”, it also works without that."
+    },
+    "speech": {
+      "heading": "Read aloud",
+      "loading": "Loading read aloud …",
+      "loadError": "Could not load the read-aloud status.",
+      "offHere": "Read aloud is turned off on this server.",
+      "noKey": "An ElevenLabs key is missing to read aloud. Set up your own connection under “AI providers”, or ask administration for a server key.",
+      "providerNotAllowed": "You haven’t allowed ElevenLabs under “AI providers”. Because of this, nothing will be read aloud.",
+      "connectionRefused": "Your ElevenLabs connection is turned off, or there are multiple ones. Keep exactly one turned on under “AI providers”.",
+      "intro": "Beneath every finished response in chat, there is a speaker icon to read it aloud. Before that works, you consent once here.",
+      "noConsent": "No consent given",
+      "consentSince": "Consented on {date}",
+      "consentOutdated": "Your consent applied to model {model} or another account; this has changed",
+      "grant": "Consent",
+      "revoke": "Revoke consent",
+      "voiceLabel": "Voice",
+      "voiceDefault": "{name} (default)",
+      "telegramLabel": "Responses in Telegram also as a voice message",
+      "telegram": {
+        "off": "Never",
+        "on_voice": "When I spoke myself",
+        "always": "Always"
+      },
+      "telegramHint": "The text is always sent. The voice message follows afterward and only reads the beginning of long responses."
     }
   },
   "editor": {
@@ -457,6 +481,10 @@
         "label": "Cline may see content",
         "help": "Whether requests containing content from this workspace may be sent to Cline. Off means: such a request will be rejected and not forwarded to another provider; search will then operate using word matching only without semantic search if Cline prepares text for search. A workspace can only disable a provider, never enable it against the installation’s settings. Everyone can additionally restrict their own providers."
       },
+      "providerElevenlabsAllowed": {
+        "label": "ElevenLabs may see content",
+        "help": "Whether responses from this workspace may be sent to ElevenLabs to be read aloud. Off means: nothing is read aloud here. A workspace can only turn a provider off, never turn it on against the installation settings. Each person can further restrict their own providers."
+      },
       "transcriptionAllowed": {
         "label": "Allow voice messages",
         "help": "Enables voice messages for this installation: in chat in the browser and via Telegram. Off means off everywhere, even with personal AI access. When on, they can still only be used once a workspace turns them on or the person has their own access, and each person gives consent before their first voice message."
@@ -472,6 +500,14 @@
       "transcriptionProviderRouting": {
         "label": "Provider routing for voice messages",
         "help": "Overrides general provider routing for voice messages. By default: no storage and no training at the provider (data_collection “deny”, only endpoints without data storage). Relaxing this requires fresh consent, and the consent text will no longer state “without storage”."
+      },
+      "speechAllowed": {
+        "label": "Allow read aloud",
+        "help": "Enables reading AI responses aloud for this installation: in chat, in the app, and in Telegram. Text is sent to ElevenLabs for this. It requires a key (the server’s key under “AI models” or the person’s own connection), and each person gives their own consent."
+      },
+      "speechModel": {
+        "label": "Read-aloud model",
+        "help": "The model at ElevenLabs that reads aloud, for example eleven_flash_v2_5 (fast, half character price) or eleven_multilingual_v2. A different model requires renewed consent from each person."
       }
     },
     "memory": {

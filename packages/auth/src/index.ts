@@ -19,5 +19,6 @@ export * from './policies';
 export * from './run-guidance';
 export * from './service-token';
 export * from './share-token';
+export * from './speech-gate';
 export * from './transcription-gate';
 export * from './upload-ticket';

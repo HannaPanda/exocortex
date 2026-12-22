@@ -27,6 +27,7 @@
     "questionOpen": "Une question ou une approbation t’attend. Réponds-y dans le navigateur : {url}",
     "emptyAnswer": "L’exécution est terminée, mais n’a produit aucune réponse. Dans le navigateur : {url}",
     "overflow": "La réponse est encore plus longue. Lis la suite dans le navigateur : {url}",
+    "voiceRest": "La suite se trouve dans le texte.",
     "notice": {
       "runDone": "Ta réponse est prête",
       "runFailed": "Une exécution n’a pas pu se terminer",

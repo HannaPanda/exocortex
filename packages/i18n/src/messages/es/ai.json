@@ -453,5 +453,22 @@
     "grant": "Aceptar",
     "cancel": "Cancelar",
     "changed": "Mientras tanto ha cambiado el destino del audio. Cierra la ventana y léelo de nuevo."
+  },
+  "speech": {
+    "read": "Leer respuesta en voz alta",
+    "stop": "Detener lectura",
+    "failed": "Se ha interrumpido la lectura en voz alta. Inténtalo de nuevo."
+  },
+  "speechConsent": {
+    "title": "Activar lectura en voz alta",
+    "intro": "Antes de leer la primera respuesta en voz alta, consulta brevemente qué ocurre con el texto.",
+    "where": "El texto de la respuesta se envía a ElevenLabs, modelo {model}.",
+    "accountServer": "Se procesa a través de la cuenta de ElevenLabs de este servidor. ElevenLabs puede conservar allí el texto y el audio en el historial, y quien administre esa cuenta podrá consultarlos.",
+    "accountOwn": "Se procesa a través de tu propia cuenta de ElevenLabs. ElevenLabs puede conservar allí el texto y el audio en el historial.",
+    "notStored": "eXocortex no almacena el audio. Solo cuenta cuántos caracteres se han leído en voz alta.",
+    "renew": "El consentimiento es válido para este modelo y esta cuenta. Si alguno cambia, te lo volveremos a pedir. Puedes revocarlo en cualquier momento en los ajustes, en «Chat de IA».",
+    "grant": "Aceptar",
+    "cancel": "Cancelar",
+    "changed": "El destino del texto ha cambiado mientras tanto. Cierra la ventana y revísalo de nuevo."
   }
 }

@@ -82,7 +82,7 @@ describe('the lists of allowed providers', () => {
       rows: [],
       workspaceRows: [{ key: PROVIDER_ALLOW_SETTINGS.cline, value: false }],
     }).settings;
-    expect(workspaceProviderAllowlist(off)).toEqual(['openrouter', 'synthetic']);
+    expect(workspaceProviderAllowlist(off)).toEqual(['openrouter', 'synthetic', 'elevenlabs']);
   });
 
   it('never let a workspace allow what the deployment switched off (ADR-023)', () => {
@@ -90,7 +90,7 @@ describe('the lists of allowed providers', () => {
       rows: [{ key: PROVIDER_ALLOW_SETTINGS.openrouter, value: false }],
       workspaceRows: [{ key: PROVIDER_ALLOW_SETTINGS.openrouter, value: true }],
     });
-    expect(workspaceProviderAllowlist(settings)).toEqual(['cline', 'synthetic']);
+    expect(workspaceProviderAllowlist(settings)).toEqual(['cline', 'synthetic', 'elevenlabs']);
   });
 
   it('have a switch for every connection provider', () => {

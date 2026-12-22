@@ -478,6 +478,9 @@ architecture decision behind it, so the details are one search away.
   20 MB arrive as the chat's own attachments, exactly as in the browser, a
   picture the run draws comes back as a photo, and a voice note is heard once
   the person consented (ADR-136); forwards, videos and groups are refused
+- finished AI answers read out in the chat, for the app, and as a voice message
+  on Telegram behind the text (ADR-143): through ElevenLabs, on the person's own
+  key or one the server's administrator stored, after the person consented
 - approvals answered by a button under their Telegram notice (ADR-137), off
   until the person switches it on at the browser: a one-time, expiring button
   that answers through the browser's own service as the person, never for a

@@ -121,6 +121,7 @@
     "openrouter": "OpenRouter",
     "cline": "Cline (abonnement)",
     "synthetic": "Synthétique (propre connexion uniquement)",
+    "elevenlabs": "ElevenLabs (lecture vocale uniquement)",
     "mock": "Fournisseur de test (hors ligne)"
   },
   "catalog": {
@@ -396,7 +397,8 @@
       "kindFill": "Colonnes IA",
       "kindSuggestion": "Suggestions",
       "kindExtraction": "Extraction de PDF",
-      "kindTranscription": "Messages vocaux"
+      "kindTranscription": "Messages vocaux",
+      "kindSpeech": "Lecture vocale, {characters} caractères"
     },
     "connectionTable": {
       "caption": "Qui a payé : la connexion de l’installation, celle d’un espace de travail ou la connexion personnelle d’un utilisateur.",
@@ -532,5 +534,20 @@
     "noCallsDescription": "Dès qu’un outil est appelé, par l’IA ou via MCP, il apparaîtra ici.",
     "allUsedTitle": "Chaque outil a été appelé",
     "allUsedDescription": "Sur la période sélectionnée, chaque outil du catalogue de cette interface compte au moins un appel."
+  },
+  "speechKey": {
+    "heading": "Clé du serveur pour la lecture vocale",
+    "intro": "Avec une clé ElevenLabs, tous les membres peuvent faire lire les réponses à voix haute dès qu’ils y ont consenti. Les personnes disposant de leur propre connexion ElevenLabs utilisent la leur. La lecture vocale s’active dans « Paramètres ».",
+    "loading": "Chargement de la clé…",
+    "loadError": "Impossible de charger l’état de la clé.",
+    "stored": "Une clé est enregistrée, elle se termine par …{hint} (état au {date}).",
+    "none": "Aucune clé n’est enregistrée.",
+    "unavailable": "Cette installation ne peut pas enregistrer de clés : il lui manque la clé de chiffrement.",
+    "keyLabel": "Clé ElevenLabs",
+    "replaceLabel": "Nouvelle clé ElevenLabs",
+    "save": "Enregistrer",
+    "remove": "Supprimer",
+    "removeTitle": "Supprimer la clé du serveur ?",
+    "removeDescription": "Après cela, eXocortex ne lira les réponses qu’aux membres disposant de leur propre connexion ElevenLabs."
   }
 }

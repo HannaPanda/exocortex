@@ -275,7 +275,7 @@ describe('which providers may see what', () => {
     const read = await privacy.read(bert, shared);
     expect(read.workspace).toEqual({
       workspaceId: shared,
-      allowedProviders: ['openrouter', 'synthetic'],
+      allowedProviders: ['openrouter', 'synthetic', 'elevenlabs'],
     });
     // Bert is no member of Anna's own workspace: no answer about it.
     const foreign = await privacy.read(bert, annasOwn).then(
@@ -289,6 +289,7 @@ describe('which providers may see what', () => {
     const read = await privacy.read(anna, undefined);
     expect(read.providers.map((entry) => entry.provider).toSorted()).toEqual([
       'cline',
+      'elevenlabs',
       'openrouter',
       'synthetic',
     ]);

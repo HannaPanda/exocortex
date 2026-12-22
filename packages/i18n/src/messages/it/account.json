@@ -478,7 +478,8 @@
     "providerHints": {
       "openrouter": "Una chiave di openrouter.ai. Copre i costi delle tue chat con i modelli di OpenRouter.",
       "synthetic": "Una chiave del tuo abbonamento Synthetic. I modelli Synthetic compariranno nel menu dei modelli non appena la connessione sarà attiva.",
-      "cline": "Una chiave di Cline Pass. Cline Pass termina a gennaio 2027."
+      "cline": "Una chiave di Cline Pass. Cline Pass termina a gennaio 2027.",
+      "elevenlabs": "Una chiave da elevenlabs.io. Legge le risposte ad alta voce e non viene usata per nient’altro. Voce e consenso si trovano sotto «Chat IA»."
     },
     "keyLabel": "Chiave",
     "add": "Aggiungi",
@@ -494,6 +495,7 @@
     "quota": {
       "usd": "USD",
       "requests": "Richieste",
+      "characters": "Caratteri",
       "limit": "Limite {value} {unit}",
       "used": "usati {value} {unit}",
       "remaining": "rimanenti {value} {unit}",

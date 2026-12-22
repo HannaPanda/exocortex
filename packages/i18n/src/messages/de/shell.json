@@ -819,7 +819,12 @@
     "voice": {
       "label": "Sprachnachrichten einrichten",
       "hint": "KI-Chat-Einstellungen",
-      "keywords": "sprachnachricht sprachnachrichten sprache mikrofon diktieren aufnehmen audio einwilligung transkription umschreiben telegram"
+      "keywords": "sprachnachricht sprachnachrichten sprache mikrofon diktieren aufnehmen audio einwilligung transkription umschreiben telegram",
+      "speechLabel": "Vorlesen einrichten",
+      "speechKeywords": "vorlesen stimme sprachausgabe audio anhören hören lautsprecher elevenlabs tts einwilligung telegram",
+      "readLatest": "Letzte KI-Antwort vorlesen",
+      "stopReading": "Vorlesen beenden",
+      "readKeywords": "vorlesen anhören hören lautsprecher stimme sprachausgabe audio antwort stopp aufhören"
     }
   },
   "documentTopBar": {

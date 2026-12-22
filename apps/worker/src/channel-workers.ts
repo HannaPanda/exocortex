@@ -1,3 +1,5 @@
+import { createSpeechEngine } from '@exocortex/ai';
+import { parseCredentialKey } from '@exocortex/auth';
 import { type WorkerEnv } from '@exocortex/config';
 import { QUEUE_NAMES } from '@exocortex/contracts';
 import { type Logger } from '@exocortex/logger';
@@ -11,6 +13,15 @@ import { type QueueWorker } from './queue-workers';
 import { type WorkerRuntime } from './runtime';
 import { transcribe, transcriptionGateFor } from './transcription/transcribe';
 import { transcriptionDependencies } from './transcription/workers';
+
+/** Null when this worker cannot read stored keys; an answer is then words only (ADR-143). */
+function speechEncryptionKey(env: WorkerEnv): Buffer | null {
+  try {
+    return parseCredentialKey(env.CREDENTIAL_ENCRYPTION_KEY);
+  } catch {
+    return null;
+  }
+}
 
 /**
  * The messaging channels (issue #211, ADR-134): what arrives, and what goes
@@ -66,6 +77,11 @@ export function startChannelWorkers(
         appUrl: env.APP_URL,
         logger,
         storage,
+        voice: {
+          readSettings: (workspaceId) => runtime.readSettings(workspaceId),
+          engineFor: (apiKey) => createSpeechEngine({ providerId: env.AI_PROVIDER, apiKey }),
+          encryptionKey: speechEncryptionKey(env),
+        },
         approvalButtonTtlMs: env.TELEGRAM_APPROVAL_BUTTON_TTL_SECONDS * 1000,
       }),
     }),

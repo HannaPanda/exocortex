@@ -478,7 +478,8 @@
     "providerHints": {
       "openrouter": "Klucz z openrouter.ai. Opłaca twoje czaty z modelami OpenRouter.",
       "synthetic": "Klucz z twojej subskrypcji Synthetic. Modele Synthetic pojawią się w menu modeli, gdy tylko połączenie będzie aktywne.",
-      "cline": "Klucz z Cline Pass. Cline Pass wygasa w styczniu 2027 roku."
+      "cline": "Klucz z Cline Pass. Cline Pass wygasa w styczniu 2027 roku.",
+      "elevenlabs": "Klucz z elevenlabs.io. Służy do odczytywania odpowiedzi na głos i nie jest używany do niczego innego. Głos i zgody znajdziesz w sekcji „Czat SI”."
     },
     "keyLabel": "Klucz",
     "add": "Dodaj",
@@ -494,6 +495,7 @@
     "quota": {
       "usd": "USD",
       "requests": "zapytań",
+      "characters": "Znaków",
       "limit": "Limit {value} {unit}",
       "used": "wykorzystano {value} {unit}",
       "remaining": "pozostało {value} {unit}",

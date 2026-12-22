@@ -25,6 +25,12 @@ import { RunInspectionService } from './run-inspection.service';
 import { RunEventStreamsService } from './run-stream/run-event-streams.service';
 import { SearchAnswerController } from './search-answer.controller';
 import { SearchAnswerService } from './search-answer.service';
+import {
+  OwnSpeechController,
+  SpeechController,
+  SpeechServerKeyController,
+} from './speech.controller';
+import { createDefaultSpeechEngine, SPEECH_ENGINE_FACTORY, SpeechService } from './speech.service';
 import { OwnTranscriptionController, TranscriptionController } from './transcription.controller';
 import { TranscriptionService } from './transcription.service';
 
@@ -46,6 +52,9 @@ import { TranscriptionService } from './transcription.service';
     SearchAnswerController,
     TranscriptionController,
     OwnTranscriptionController,
+    SpeechController,
+    OwnSpeechController,
+    SpeechServerKeyController,
   ],
   providers: [
     AiService,
@@ -62,6 +71,8 @@ import { TranscriptionService } from './transcription.service';
     ImageGenerationService,
     SearchAnswerService,
     TranscriptionService,
+    SpeechService,
+    { provide: SPEECH_ENGINE_FACTORY, useValue: createDefaultSpeechEngine },
   ],
   exports: [
     AiService,

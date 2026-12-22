@@ -121,6 +121,7 @@
     "openrouter": "OpenRouter",
     "cline": "Cline (abbonamento)",
     "synthetic": "Synthetic (solo connessione personalizzata)",
+    "elevenlabs": "ElevenLabs (solo lettura ad alta voce)",
     "mock": "Provider di test (offline)"
   },
   "catalog": {
@@ -396,7 +397,8 @@
       "kindFill": "Colonne IA",
       "kindSuggestion": "Suggerimenti",
       "kindExtraction": "Estrazione da PDF",
-      "kindTranscription": "Messaggi vocali"
+      "kindTranscription": "Messaggi vocali",
+      "kindSpeech": "Lettura ad alta voce, {characters} caratteri"
     },
     "connectionTable": {
       "caption": "Chi ha pagato: la connessione dell’installazione, quella di un’area di lavoro o quella personale di qualcuno.",
@@ -532,5 +534,20 @@
     "noCallsDescription": "Non appena uno strumento viene chiamato, dall’IA o tramite MCP, comparirà qui.",
     "allUsedTitle": "Ogni strumento è stato chiamato",
     "allUsedDescription": "Nel periodo selezionato, ogni strumento nel catalogo di questa interfaccia ha registrato almeno una chiamata."
+  },
+  "speechKey": {
+    "heading": "Chiave del server per la lettura ad alta voce",
+    "intro": "Con una chiave di ElevenLabs, tutti i membri possono farsi leggere le risposte ad alta voce, previo proprio consenso. Chi dispone di una propria connessione a ElevenLabs utilizzerà la propria. La lettura ad alta voce si attiva nelle «Impostazioni».",
+    "loading": "Caricamento della chiave in corso…",
+    "loadError": "Impossibile caricare lo stato della chiave.",
+    "stored": "È memorizzata una chiave, termina con …{hint} (aggiornata al {date}).",
+    "none": "Nessuna chiave memorizzata.",
+    "unavailable": "Questa installazione non può memorizzare chiavi: manca la chiave di cifratura.",
+    "keyLabel": "Chiave ElevenLabs",
+    "replaceLabel": "Nuova chiave ElevenLabs",
+    "save": "Salva",
+    "remove": "Rimuovi",
+    "removeTitle": "Rimuovere la chiave del server?",
+    "removeDescription": "In seguito, eXocortex leggerà ad alta voce solo per i membri che dispongono di una propria connessione a ElevenLabs."
   }
 }

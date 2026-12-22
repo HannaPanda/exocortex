@@ -192,10 +192,11 @@ export const aiUsageModelRowSchema = z.object({
    * pictures drawn for page covers, database cells filled, or short
    * suggestions such as page symbols (issue #351), or PDFs read by the hosted
    * extraction engine (issue #384), or voice messages turned into text
-   * (issue #211, ADR-136). A model that did several has a row of each.
+   * (issue #211, ADR-136), or answers read out (issue #436, ADR-143). A
+   * model that did several has a row of each.
    */
   kind: z
-    .enum(['chat', 'image', 'fill', 'suggestion', 'extraction', 'transcription'])
+    .enum(['chat', 'image', 'fill', 'suggestion', 'extraction', 'transcription', 'speech'])
     .default('chat'),
   /** The registry's display name, or null for a model the registry no longer holds. */
   displayName: z.string().nullable(),
@@ -206,6 +207,8 @@ export const aiUsageModelRowSchema = z.object({
   cost: aiUsageCostSchema,
   /** Milliseconds, over the runs that recorded a duration. Null when none did. */
   medianDurationMs: z.number().int().nonnegative().nullable(),
+  /** The characters read out, for `speech`; null for every other kind. */
+  characters: z.number().int().nonnegative().nullable().default(null),
   toolIterations: z.number().int().nonnegative(),
 });
 export type AiUsageModelRow = z.infer<typeof aiUsageModelRowSchema>;

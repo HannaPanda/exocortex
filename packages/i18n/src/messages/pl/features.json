@@ -2216,6 +2216,18 @@
       "p4": "eXocortex nie zachowuje dźwięku: jest usuwany po przepisaniu, nawet jeśli wystąpi błąd, najpóźniej po kilku minutach. Każda wiadomość głosowa liczy się w raporcie użycia jako osobne uruchomienie z czasem trwania i ceną. Agenci widzą za pomocą exo_transcription_status i exo_transcription_get, czy wiadomości głosowe działają i jak zakończyły się ostatnie, ale nigdy to, co zostało powiedziane."
     }
   },
+  "vorlesen": {
+    "title": "Odczytywanie odpowiedzi na głos",
+    "summary": "Posłuchaj gotowej odpowiedzi AI: na czacie za pomocą głośnika pod spodem, w Telegramie jako wiadomość głosowa po tekście. Głos pochodzi z ElevenLabs i wybierasz go samodzielnie.",
+    "where": "Pod każdą gotową odpowiedzią na czacie AI. Głos, zgoda i Telegram znajdują się w Ustawieniach, Czat AI, sekcja Czytanie na głos.",
+    "details": {
+      "p1": "Do czytania na głos potrzebny jest klucz z ElevenLabs. Albo administracja zapisała klucz dla całego serwera w sekcji „Modele AI”, albo tworzysz własne połączenie w sekcji „Dostawcy AI”. Jeśli masz oba, używane jest twoje własne.",
+      "p2": "Przed pierwszym odczytaniem wyrażasz jednorazową zgodę w przeglądarce. Zgoda określa model i konto, przez które przesyłany jest tekst. Jeśli któreś z nich się zmieni, eXocortex zapyta ponownie. Ani token, ani agent, ani wbudowana AI nie mogą wyrazić zgody za ciebie.",
+      "p3": "Odczytywany jest tekst z pominięciem bloków kodu i formatowania. Długie odpowiedzi są dzielone na części: pierwsza jest krótka, aby odtwarzanie ruszyło szybko, a po zatrzymaniu kolejne fragmenty nie są już pobierane.",
+      "p4": "W Telegramie zawsze najpierw pojawia się tekst. Wiadomość głosowa jest wysyłana po nagraniu twojego głosu, zawsze lub nigdy – w zależności od twoich ustawień. Odczytuje ona w przybliżeniu pierwsze 5000 znaków.",
+      "p5": "eXocortex nie zapisuje dźwięku. Raport użycia zlicza liczbę odczytanych znaków. Agenci mogą sprawdzić za pomocą exo_speech_status, czy czytanie na głos działa i dlaczego ewentualnie nie."
+    }
+  },
   "telegram-benachrichtigungen": {
     "title": "Powiadomienia na twoim czacie Telegrama",
     "summary": "Gdy twój czat na Telegramie jest połączony, bot powiadomi cię tam, jeśli czeka na ciebie pytanie lub zatwierdzenie albo gdy agent lub jeden z twoich skryptów celowo do ciebie napisze. Opcjonalnie także wtedy, gdy gotowa jest odpowiedź na czacie AI lub zbliża się termin z kalendarza. Każde powiadomienie zawiera tylko tytuł i link do otwarcia w przeglądarce.",

@@ -66,9 +66,9 @@ function request(overrides: Partial<InferenceResolutionRequest> = {}): Inference
 }
 
 describe('the lists stay in step', () => {
-  it('names every registry provider but the offline mock', () => {
+  it('names every registry provider but the offline mock, and ElevenLabs, which runs no model of the registry', () => {
     expect([...AI_CONNECTION_PROVIDERS].toSorted()).toEqual(
-      AI_MODEL_PROVIDERS.filter((provider) => provider !== 'mock').toSorted(),
+      [...AI_MODEL_PROVIDERS.filter((provider) => provider !== 'mock'), 'elevenlabs'].toSorted(),
     );
     for (const provider of AI_CONNECTION_PROVIDERS) {
       const ref = SYSTEM_CREDENTIAL_REFS[provider];
@@ -88,7 +88,10 @@ describe('the lists stay in step', () => {
       expect(INFERENCE_POLICIES[purpose].length).toBeGreaterThan(0);
       const background = (BACKGROUND_INFERENCE_PURPOSES as readonly string[]).includes(purpose);
       if (background) expect(INFERENCE_POLICIES[purpose]).toEqual(['SYSTEM']);
-      else expect(INFERENCE_POLICIES[purpose]).toEqual(['USER', 'WORKSPACE', 'SYSTEM']);
+      // A workspace holds no key for reading out (ADR-143).
+      else if (purpose === 'speech') {
+        expect(INFERENCE_POLICIES[purpose]).toEqual(['USER', 'SYSTEM']);
+      } else expect(INFERENCE_POLICIES[purpose]).toEqual(['USER', 'WORKSPACE', 'SYSTEM']);
     }
     expect(USER_CONNECTION_PURPOSES).toEqual([
       'chat',

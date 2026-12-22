@@ -478,7 +478,8 @@
     "providerHints": {
       "openrouter": "Uma chave de openrouter.ai. Ela paga suas conversas com modelos do OpenRouter.",
       "synthetic": "Uma chave da sua assinatura Synthetic. Os modelos Synthetic aparecerão no menu de modelos assim que a conexão estiver ativa.",
-      "cline": "Uma chave do Cline Pass. O Cline Pass termina em janeiro de 2027."
+      "cline": "Uma chave do Cline Pass. O Cline Pass termina em janeiro de 2027.",
+      "elevenlabs": "Uma chave de elevenlabs.io. Ela lê respostas em voz alta para você e não é usada para mais nada. A voz e o consentimento ficam em „Chat de IA“."
     },
     "keyLabel": "Chave",
     "add": "Criar",
@@ -494,6 +495,7 @@
     "quota": {
       "usd": "USD",
       "requests": "Solicitações",
+      "characters": "Caracteres",
       "limit": "Limite {value} {unit}",
       "used": "usado {value} {unit}",
       "remaining": "restante {value} {unit}",

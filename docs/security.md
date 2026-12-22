@@ -56,6 +56,7 @@ authorization mechanism.
 | A chat's run is only its requester's                                                      | `requireRunReader` on every route taking a run id; `recipientUserId` on the run's text events, split by `splitRunEvent` in the gateway (ADR-108)                                                                                                                                                                                                                                                                                       | `response-contracts.integration.test.ts` → the run routes; `run-event-privacy.test.ts`                                                                                                                                                                                       |
 | A calendar password is never read back                                                    | `calendar_account` secret columns under `calendarSecretPurpose` (owner, address, login); no response schema carries it; guarded fetch for the address (ADR-109)                                                                                                                                                                                                                                                                        | `calendar-accounts.service.integration.test.ts`; `credentials.test.ts`                                                                                                                                                                                                       |
 | An AI credential pays only for its owner's calls                                          | `ai_provider_connection` check constraints (one owner per scope; a `SYSTEM` row names only its provider's variable); `resolveInferenceConnection` takes no role, reads a foreign id as missing and never falls back past a present connection; secrets bound by `aiConnectionSecretPurpose` (ADR-129)                                                                                                                                  | `inference-connections.test.ts`; `ai-provider-connections.integration.test.ts`; `ai-key.integration.test.ts`; `ai-connections.service.integration.test.ts` (a person's key: never another person's, never from a run, a deleted or switched-off one refuses the waiting run) |
+| An answer is read out only for somebody who may read it, with their consent               | `loadSpeechGate` before every part, `requireRunReader` on the run, consent bound to provider, model and paying account (ADR-143)                                                                                                                                                                                                                                                                                                       | `speech.service.integration.test.ts`, `voice-answer.test.ts`                                                                                                                                                                                                                 |
 | An answer carries its contract and nothing beyond it                                      | the `@ApiOkResponse` zod contract of each route, rendered closed (`io: 'output'`); `SECRET_KEY` names in the audit                                                                                                                                                                                                                                                                                                                     | `response-contracts.integration.test.ts` (issue #220, see "Response surfaces" below)                                                                                                                                                                                         |
 | A realtime event reaches only who may hear it                                             | `AUDIENCE` per event type; `OUTBOX_ONLY_EVENT_TYPES` refused by the gateway; the bus parses every event, so undeclared fields are dropped                                                                                                                                                                                                                                                                                              | `realtime-events.test.ts` (issue #220, see "Response surfaces" below)                                                                                                                                                                                                        |
 | Better Auth answers with its contract and nothing beyond it                               | `AUTH_ANSWERS` in the audit; `/api/auth/token` refused                                                                                                                                                                                                                                                                                                                                                                                 | `response-contracts.integration.test.ts` → "Better Auth"                                                                                                                                                                                                                     |
@@ -862,6 +863,28 @@ provider, so it is gated three times and kept nowhere.
   backup skips `transcriptions/`. Telegram's audio never touches the storage.
   The `transcription` row and the `ai_run` hold a length and an outcome,
   never the audio or the words; the words are only the person's message.
+
+## Reading answers out
+
+Issue #436, ADR-143. An answer's text leaves the host for ElevenLabs, which
+keeps it in the history of the account that paid.
+
+- **Off by default, and consented per account.** `ai.speechAllowed` is off.
+  A consent names provider, model and whether the person's own or the server's
+  account pays; if one of them changes, nothing is sent until the person
+  agrees again. `PUT` and `DELETE /api/me/speech/consent` refuse every token
+  (`speech_consent_browser_only`).
+- **The keys go one way.** Both are AES-256-GCM ciphertext bound to scope,
+  owner and provider. A check constraint keeps the provider and the purpose
+  `speech` together, so this key never pays for a model and no other key
+  speaks. Only a global admin sets the server key, never a run.
+- **Whose answer.** A run is read out only to somebody `requireRunReader`
+  admits, and only when it is finished; everything else is `not_found`.
+- **A run cannot speak.** `POST /api/ai/speech` and every changing route refuse
+  its service token (`speech_from_run`).
+- **Nothing is kept here.** The sound passes through; the `ai_run` row holds a
+  number of characters. A provider's refusal is reduced to a code before it is
+  logged or answered.
 
 ## The MCP endpoint and its OAuth server
 

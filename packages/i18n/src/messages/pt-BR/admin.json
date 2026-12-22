@@ -121,6 +121,7 @@
     "openrouter": "OpenRouter",
     "cline": "Cline (assinatura)",
     "synthetic": "Sintético (apenas conexão própria)",
+    "elevenlabs": "ElevenLabs (somente leitura em voz alta)",
     "mock": "Provedor de teste (offline)"
   },
   "catalog": {
@@ -396,7 +397,8 @@
       "kindFill": "Colunas de IA",
       "kindSuggestion": "Sugestões",
       "kindExtraction": "Extração de PDF",
-      "kindTranscription": "Mensagens de voz"
+      "kindTranscription": "Mensagens de voz",
+      "kindSpeech": "Leitura em voz alta, {characters} caracteres"
     },
     "connectionTable": {
       "caption": "Quem pagou: a conexão da instalação, a de um espaço de trabalho ou a própria de uma pessoa.",
@@ -532,5 +534,20 @@
     "noCallsDescription": "Assim que uma ferramenta for chamada, pela IA ou via MCP, ela aparecerá aqui.",
     "allUsedTitle": "Todas as ferramentas foram chamadas",
     "allUsedDescription": "No período selecionado, cada ferramenta do catálogo desta interface teve pelo menos uma chamada."
+  },
+  "speechKey": {
+    "heading": "Chave do servidor para leitura em voz alta",
+    "intro": "Com uma chave da ElevenLabs, todas as pessoas participantes podem ouvir as respostas em voz alta assim que concordarem individualmente. Quem tem uma conexão própria com a ElevenLabs usa a sua. A leitura em voz alta é ativada em “Configurações”.",
+    "loading": "Carregando chave…",
+    "loadError": "Não foi possível carregar o status da chave.",
+    "stored": "Uma chave está salva, terminando em …{hint} (atualizada em {date}).",
+    "none": "Nenhuma chave salva.",
+    "unavailable": "Esta instalação não pode salvar chaves: falta a chave de criptografia.",
+    "keyLabel": "Chave da ElevenLabs",
+    "replaceLabel": "Nova chave da ElevenLabs",
+    "save": "Salvar",
+    "remove": "Remover",
+    "removeTitle": "Remover chave do servidor?",
+    "removeDescription": "Depois disso, o eXocortex só lerá em voz alta para membros que tenham uma conexão própria com a ElevenLabs."
   }
 }

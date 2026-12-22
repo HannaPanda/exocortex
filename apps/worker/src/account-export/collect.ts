@@ -19,6 +19,7 @@ import {
   type PageEntry,
   preferencesRecord,
   pushDeviceRecord,
+  readingOutRecord,
   receivedShareRecord,
   sessionRecord,
   type ShareRow,
@@ -91,6 +92,7 @@ export async function collectAccountData(
     pages,
     featuresSeen,
     sharedPages,
+    speechProfile,
     voiceConsent,
     foreignMarks,
   ] = await Promise.all([
@@ -181,6 +183,8 @@ export async function collectAccountData(
     }),
     prisma.userFeatureSeen.findUnique({ where: { userId }, select: { seenUpTo: true } }),
     sharedReach(prisma, userId, readable),
+    // Consent to and choices for reading answers out (ADR-143).
+    prisma.speechProfile.findUnique({ where: { userId } }),
     // What the person consented to for voice messages (ADR-136); the voice
     // messages themselves keep nothing a person said.
     prisma.transcriptionConsent.findUnique({
@@ -242,6 +246,7 @@ export async function collectAccountData(
             ? null
             : { ...voiceConsent, grantedAt: voiceConsent.grantedAt.toISOString() },
       },
+      'reading-out': readingOutRecord(speechProfile),
     },
     pages: [
       ...pages.map((row) =>

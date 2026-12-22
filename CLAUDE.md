@@ -1393,7 +1393,8 @@ describes each of them.
   `ai_provider_connection` (replacing `workspace_credential`) holds one row
   per connection with scope `USER`, `WORKSPACE` or `SYSTEM` and exactly the
   owner that scope names (check constraints); a `SYSTEM` row names its
-  provider's environment variable and nothing else, the others hold a secret
+  provider's environment variable and nothing else (ElevenLabs excepted,
+  ADR-143), the others hold a secret
   bound to scope, owner and provider. `resolveInferenceConnection`
   (contracts) chooses from principal, workspace, purpose and provider, takes
   no role and no secret, and moves to the next scope of the purpose's policy
@@ -1662,6 +1663,18 @@ describes each of them.
   foreign or closed invitation is `not_found`, an existing role stays, and a
   global role is never granted this way. One open invitation per address and
   workspace.
+- ADR-143: an answer is read out on a key its person may use, and the sound is
+  not kept. ElevenLabs is a connection released for the purpose `speech` only
+  (`USER` → `SYSTEM`, never a workspace's); its `SYSTEM` row is the one that
+  holds a stored, encrypted secret, set by an admin at `/api/admin/speech-key`.
+  `ai.speechAllowed` defaults off, and the person's consent, browser only,
+  names provider, model and the paying account, because ElevenLabs keeps the
+  text in that account's history. `loadSpeechGate` is asked before every part.
+  `POST /api/ai/speech` streams a finished run's answer
+  (`requireRunReader`) or a text part by part, without a queue; Telegram
+  sends the voice message behind the text, once, about 5000 characters. A run
+  never speaks (`speech_from_run`), an app token may. Each call is an `ai_run`
+  of kind `SPEECH` with `characters` and no words.
   Full list: `docs/adr/`.
 
 ## How to extend the system

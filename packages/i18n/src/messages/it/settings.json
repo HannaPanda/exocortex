@@ -32,7 +32,7 @@
       },
       "providers": {
         "label": "Fornitori di IA",
-        "intro": "Le tue chiavi personali per OpenRouter, Synthetic o Cline. Le tue chat con i modelli di questi fornitori utilizzeranno la tua chiave e il tuo piano tariffario, e nessun altro potrà usarla."
+        "intro": "Le tue chiavi IA personali per OpenRouter, Synthetic o Cline, e per ElevenLabs per la lettura ad alta voce. Ciò che passa attraverso la tua chiave viene conteggiato sul tuo piano e nessun altro può usarla."
       },
       "notifications": {
         "label": "Notifiche",
@@ -154,6 +154,30 @@
       "grant": "Presta consenso",
       "revoke": "Revoca consenso",
       "workspaceHint": "I proprietari e gli amministratori di un’area di lavoro decidono se l’accesso AI dell’area copre i tuoi messaggi vocali. Con un accesso AI personale configurato in „Provider AI“ puoi usarli comunque."
+    },
+    "speech": {
+      "heading": "Lettura ad alta voce",
+      "loading": "Caricamento della lettura ad alta voce in corso…",
+      "loadError": "Impossibile caricare lo stato della lettura ad alta voce.",
+      "offHere": "La lettura ad alta voce è disattivata su questo server.",
+      "noKey": "Per la lettura ad alta voce manca una chiave di ElevenLabs. Aggiungi una connessione personale sotto «Fornitori IA», oppure chiedi all’amministrazione una chiave per il server.",
+      "providerNotAllowed": "Non hai autorizzato ElevenLabs sotto «Fornitori IA». Per questo motivo non verrà letto nulla ad alta voce.",
+      "connectionRefused": "La tua connessione a ElevenLabs è disattivata, oppure ce ne sono diverse. Lasciane attiva esattamente una sotto «Fornitori IA».",
+      "intro": "Sotto ogni risposta completata nella chat c’è un altoparlante per leggerla ad alta voce. Prima di poterlo usare, dai qui il tuo consenso una volta sola.",
+      "noConsent": "Consenso non prestato",
+      "consentSince": "Consenso prestato il {date}",
+      "consentOutdated": "Il tuo consenso era valido per il modello {model} o per un altro account; questo è cambiato",
+      "grant": "Presta il consenso",
+      "revoke": "Revoca il consenso",
+      "voiceLabel": "Voce",
+      "voiceDefault": "{name} (predefinita)",
+      "telegramLabel": "Risposte su Telegram anche come messaggio vocale",
+      "telegram": {
+        "off": "Mai",
+        "on_voice": "Se ho inviato un messaggio vocale",
+        "always": "Sempre"
+      },
+      "telegramHint": "Il testo arriva sempre. Il messaggio vocale segue dopo e, in caso di risposte lunghe, legge solo l’inizio."
     }
   },
   "editor": {
@@ -457,6 +481,10 @@
         "label": "Cline può vedere i contenuti",
         "help": "Stabilisce se le richieste contenenti dati di questa area di lavoro possono essere inviate a Cline. Se disattivata: queste richieste verranno rifiutate e non inoltrate a un altro provider; se Cline elabora i testi per la ricerca, quest’ultima funzionerà solo basandosi sulle parole senza ricerca semantica. Un’area di lavoro può solo disattivare un provider, mai attivarlo contro le impostazioni dell’installazione. Ciascuna persona può limitare ulteriormente i propri provider."
       },
+      "providerElevenlabsAllowed": {
+        "label": "ElevenLabs può visualizzare i contenuti",
+        "help": "Indica se le risposte di questa area di lavoro possono essere inviate a ElevenLabs per la lettura ad alta voce. Se disattivato: qui non verrà letto nulla. Un’area di lavoro può solo disattivare un fornitore, mai attivarlo contro le impostazioni dell’installazione. Ogni persona può inoltre limitare i propri fornitori."
+      },
       "transcriptionAllowed": {
         "label": "Consenti messaggi vocali",
         "help": "Attiva i messaggi vocali per questa installazione: nella chat del browser e tramite Telegram. Se disattivata, la funzione è disattivata ovunque, anche con un accesso AI personale. Se attivata, è utilizzabile solo quando un’area di lavoro la abilita o la persona dispone di un accesso personale; ciascuna persona deve dare il proprio consenso prima del primo messaggio vocale."
@@ -472,6 +500,14 @@
       "transcriptionProviderRouting": {
         "label": "Routing dei provider per i messaggi vocali",
         "help": "Ha priorità sul routing generale dei provider per i messaggi vocali. Di fabbrica: nessuna memorizzazione né addestramento presso il provider (data_collection „deny“, solo endpoint senza conservazione dei dati). Chi riduce queste restrizioni richiede un nuovo consenso, e il relativo testo non indicherà più „senza memorizzazione“."
+      },
+      "speechAllowed": {
+        "label": "Consenti la lettura ad alta voce",
+        "help": "Attiva la lettura ad alta voce delle risposte dell’IA per questa installazione: nella chat, nell’app e su Telegram. A tale scopo, il testo viene inviato a ElevenLabs. È necessaria una chiave (quella del server sotto «Modelli IA» o una connessione personale dell’utente) e ogni persona deve dare il proprio consenso."
+      },
+      "speechModel": {
+        "label": "Modello per la lettura ad alta voce",
+        "help": "Il modello di ElevenLabs che legge ad alta voce, ad esempio eleven_flash_v2_5 (veloce, costo per carattere dimezzato) o eleven_multilingual_v2. Un modello diverso richiede un nuovo consenso da parte di ciascuna persona."
       }
     },
     "memory": {

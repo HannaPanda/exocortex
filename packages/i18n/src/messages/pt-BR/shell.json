@@ -819,7 +819,12 @@
     "voice": {
       "label": "Configurar mensagens de voz",
       "hint": "Configurações do chat de IA",
-      "keywords": "mensagem de voz mensagens de voz voz microfone ditar gravar áudio consentimento transcrição transcrever telegram"
+      "keywords": "mensagem de voz mensagens de voz voz microfone ditar gravar áudio consentimento transcrição transcrever telegram",
+      "speechLabel": "Configurar a leitura em voz alta",
+      "speechKeywords": "ler em voz alta leitura voz síntese de voz áudio ouvir escutar alto-falante elevenlabs tts consentimento telegram",
+      "readLatest": "Ler a última resposta da IA em voz alta",
+      "stopReading": "Parar a leitura",
+      "readKeywords": "ler em voz alta ouvir escutar alto-falante voz síntese de voz áudio resposta parar"
     }
   },
   "documentTopBar": {

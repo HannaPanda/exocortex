@@ -1,5 +1,11 @@
 import { ModelTable } from '@/components/admin/model-table';
+import { SpeechServerKeySection } from '@/components/admin/speech-server-key';
 
 export default function AdminAiModelsPage() {
-  return <ModelTable />;
+  return (
+    <div className="flex flex-col gap-10">
+      <ModelTable />
+      <SpeechServerKeySection />
+    </div>
+  );
 }

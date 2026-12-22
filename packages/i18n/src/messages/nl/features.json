@@ -2216,6 +2216,18 @@
       "p4": "eXocortex bewaart de audio niet: deze wordt na het omzetten verwijderd, zelfs als er iets misgaat, uiterlijk na enkele minuten. Elk spraakbericht telt in het gebruiksrapport als een afzonderlijke run met duur en kosten. Agents zien met exo_transcription_status en exo_transcription_get of spraakberichten werken en hoe de laatste zijn verlopen, maar nooit wat er gezegd is."
     }
   },
+  "vorlesen": {
+    "title": "Antwoorden laten voorlezen",
+    "summary": "Laat een voltooid AI-antwoord voorlezen: in de chat met de luidspreker eronder, in Telegram als spraakbericht na de tekst. De stem komt van ElevenLabs en je kiest hem zelf uit.",
+    "where": "Onder elk voltooid antwoord in de AI-chat. Stem, toestemming en Telegram vind je in de instellingen, AI-chat, sectie Voorlezen.",
+    "details": {
+      "p1": "Om voor te lezen is een sleutel van ElevenLabs nodig. Ofwel heeft het beheer onder „AI-modellen” er een voor de hele server ingesteld, ofwel maak je onder „AI-providers” een eigen verbinding aan. Heb je beide, dan betaalt je eigen verbinding.",
+      "p2": "Voor het eerste voorlezen geef je eenmalig toestemming in de browser. De toestemming vermeldt het model en het account waarover de tekst loopt. Als een van beide verandert, vraagt eXocortex opnieuw om toestemming. Noch een token, noch een agent, noch de ingebouwde AI kan namens jou toestemming geven.",
+      "p3": "De tekst wordt voorgelezen zonder codeblokken en zonder opmaak. Lange antwoorden komen in delen: het eerste deel is kort, zodat het snel begint, en als je stopt, wordt er geen volgend deel opgehaald.",
+      "p4": "In Telegram komt altijd eerst de tekst. Het spraakbericht volgt als je zelf hebt gesproken, altijd of nooit, net zoals je het instelt. Het leest ongeveer de eerste 5000 tekens voor.",
+      "p5": "eXocortex slaat de audio niet op. Het gebruiksrapport telt hoeveel tekens er zijn voorgelezen. Agenten zien met exo_speech_status of voorlezen werkt en waarom niet."
+    }
+  },
   "telegram-benachrichtigungen": {
     "title": "Meldingen in je Telegram-chat",
     "summary": "Als je Telegram-chat gekoppeld is, geeft de bot je daar een seintje wanneer een vraag of goedkeuring op je wacht, of wanneer een agent of een van je scripts je bewust een bericht stuurt. Naar wens ook wanneer een antwoord in de AI-chat klaar is of er een afspraak aankomt. Elk bericht bevat alleen een titel en de link naar de browser.",

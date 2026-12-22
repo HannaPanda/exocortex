@@ -29,6 +29,7 @@ export * from './public-address';
 export * from './registry';
 export * from './route-planner';
 export * from './searxng';
+export * from './speech';
 export * from './stealth-fetch';
 export * from './steel';
 export * from './token-estimate';

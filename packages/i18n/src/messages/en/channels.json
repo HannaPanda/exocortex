@@ -27,6 +27,7 @@
     "questionOpen": "A question or approval is waiting for you. Answer it in the browser: {url}",
     "emptyAnswer": "The run finished, but did not write a reply. In the browser: {url}",
     "overflow": "The reply is even longer. Read the rest in the browser: {url}",
+    "voiceRest": "The rest is in the text.",
     "notice": {
       "runDone": "Your reply is ready",
       "runFailed": "A run did not finish",

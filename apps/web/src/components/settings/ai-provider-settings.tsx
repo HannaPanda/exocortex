@@ -9,6 +9,7 @@ import {
   type AiConnectionTestResponse,
   type MyAiUsageConnectionRow,
   type ProviderDataProcessing,
+  SPEECH_PROVIDER,
   USER_CONNECTION_PROVIDERS,
   type UserConnectionProvider,
 } from '@exocortex/contracts';
@@ -84,6 +85,8 @@ export function AiProviderSettings() {
     return <LoadingState label={t('loading')} variant="skeleton" rows={2} />;
   }
   const { connections, routes, available } = query.data;
+  // One that only speaks answers no chat (ADR-143).
+  const chatConnections = connections.filter(({ provider }) => provider !== SPEECH_PROVIDER);
   const chatRoute = routes.find((route) => route.purpose === 'chat')?.connectionIds ?? [];
 
   return (
@@ -121,10 +124,10 @@ export function AiProviderSettings() {
           <UsageElsewhere usage={usage.data} connections={connections} />
         )}
       </section>
-      {connections.length === 0 ? null : (
+      {chatConnections.length === 0 ? null : (
         <>
           <Separator />
-          <ChatOrder connections={connections} route={chatRoute} />
+          <ChatOrder connections={chatConnections} route={chatRoute} />
         </>
       )}
       <Separator />

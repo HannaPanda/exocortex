@@ -478,7 +478,8 @@
     "providerHints": {
       "openrouter": "A key from openrouter.ai. It pays for your chats with OpenRouter models.",
       "synthetic": "A key from your Synthetic subscription. Synthetic models appear in the model menu as soon as the connection is active.",
-      "cline": "A key from Cline Pass. Cline Pass ends in January 2027."
+      "cline": "A key from Cline Pass. Cline Pass ends in January 2027.",
+      "elevenlabs": "A key from elevenlabs.io. It reads responses aloud to you and is used for nothing else. Voice and consent settings are under “AI chat”."
     },
     "keyLabel": "Key",
     "add": "Add",
@@ -494,6 +495,7 @@
     "quota": {
       "usd": "USD",
       "requests": "requests",
+      "characters": "characters",
       "limit": "Limit {value} {unit}",
       "used": "used {value} {unit}",
       "remaining": "remaining {value} {unit}",

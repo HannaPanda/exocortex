@@ -9,6 +9,7 @@
 /** Telegram's own Bot API, unless the environment names another (`TELEGRAM_API_BASE_URL`). */
 export const TELEGRAM_API_BASE = 'https://api.telegram.org';
 const TIMEOUT_MS = 15_000;
+const FILE_METHODS = { photo: 'sendPhoto', document: 'sendDocument', voice: 'sendVoice' } as const;
 /** Sending a picture uploads it; that takes longer than a sentence. */
 const FILE_TIMEOUT_MS = 60_000;
 
@@ -68,11 +69,11 @@ export interface TelegramClient {
   /**
    * Sends a picture (`photo`) or any file (`document`) as a multipart
    * upload, without a caption: the words of a run's answer travel as its
-   * own messages.
+   * own messages. `voice` is an MP3 Telegram plays as a voice message.
    */
   sendFile(input: {
     chatId: string;
-    as: 'photo' | 'document';
+    as: 'photo' | 'document' | 'voice';
     bytes: Uint8Array;
     filename: string;
     mimeType: string;
@@ -376,10 +377,11 @@ export function createTelegramClient(options: {
       form.append(as, new Blob([new Uint8Array(bytes)], { type: mimeType }), filename);
       let response: Response;
       try {
-        response = await doFetch(
-          `${baseUrl}/bot${options.token}/${as === 'photo' ? 'sendPhoto' : 'sendDocument'}`,
-          { method: 'POST', body: form, signal: AbortSignal.timeout(FILE_TIMEOUT_MS) },
-        );
+        response = await doFetch(`${baseUrl}/bot${options.token}/${FILE_METHODS[as]}`, {
+          method: 'POST',
+          body: form,
+          signal: AbortSignal.timeout(FILE_TIMEOUT_MS),
+        });
       } catch {
         return { ok: false, retry: true, retryAfterMs: null, reason: 'network' };
       }

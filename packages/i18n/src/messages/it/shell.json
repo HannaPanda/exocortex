@@ -819,7 +819,12 @@
     "voice": {
       "label": "Configura i messaggi vocali",
       "hint": "Impostazioni chat IA",
-      "keywords": "messaggio vocale messaggi vocali voce microfono dettare registrare audio consenso trascrizione trascrivere telegram"
+      "keywords": "messaggio vocale messaggi vocali voce microfono dettare registrare audio consenso trascrizione trascrivere telegram",
+      "speechLabel": "Configura sintesi vocale",
+      "speechKeywords": "leggere a voce alta voce sintesi vocale audio ascoltare altoparlante elevenlabs tts consenso telegram",
+      "readLatest": "Leggi l’ultima risposta dell’IA",
+      "stopReading": "Interrompi lettura",
+      "readKeywords": "leggere a voce alta ascoltare altoparlante voce sintesi vocale audio risposta stop interrompere"
     }
   },
   "documentTopBar": {

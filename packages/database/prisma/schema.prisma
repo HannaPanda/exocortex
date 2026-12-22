@@ -247,6 +247,7 @@ model User {
   favorites                   DocumentFavorite[]         @relation("DocumentFavoriteOwner")
   accountExports              AccountExport[]            @relation("AccountExportOwner")
   transcriptionConsent        TranscriptionConsent?      @relation("TranscriptionConsentOwner")
+  speechProfile               SpeechProfile?             @relation("SpeechProfileOwner")
   transcriptions              Transcription[]            @relation("TranscriptionOwner")
   foreignContentMarks         ForeignContentMark[]       @relation("ForeignContentMarkOwner")
   overviewPins                OverviewPin[]              @relation("OverviewPinOwner")
@@ -1071,13 +1072,14 @@ model AiProviderConnection {
   /// The workspace a `WORKSPACE` connection belongs to; null for every other scope.
   workspaceId      String?
   workspace        Workspace?                 @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
-  /// An `AI_CONNECTION_PROVIDERS` id (`openrouter`, `cline`, `synthetic`); a
+  /// An `AI_CONNECTION_PROVIDERS` id (`openrouter`, `cline`, `synthetic`, `elevenlabs`); a
   /// check constraint holds the list, so a new provider is a migration.
   provider         String
   /// What the owner calls it, shown in lists. Never part of a decision.
   label            String
   /// `SYSTEM` only: the environment variable holding the key, one per
-  /// provider (`SYSTEM_CREDENTIAL_REFS`).
+  /// provider (`SYSTEM_CREDENTIAL_REFS`). The server's ElevenLabs key has
+  /// none: an admin hands it in and it is encrypted here (ADR-143).
   credentialRef    String?
   /// AES-256-GCM output, all three parts base64 (packages/auth/src/credential-cipher.ts).
   secretCiphertext String?
@@ -3077,6 +3079,9 @@ enum AiRunKind {
   /// when the call is over like a picture. Holds the length, never the
   /// audio and never the text.
   TRANSCRIPTION
+  /// One piece of an answer read out (issue #436, ADR-143). Holds how many
+  /// characters, never the text and never the sound.
+  SPEECH
 }
 
 model AiRun {
@@ -3208,6 +3213,9 @@ model AiRun {
   /// #392). A part of the output, never added to it. Null when any turn's
   /// provider did not say, and on every row from before it was kept.
   reasoningTokens       Int?
+  /// The characters read out, for a run of kind `SPEECH` (issue #436); null
+  /// for every other kind.
+  characters            Int?
   /// Cost exactly as the provider reported it. Null means it reported none,
   /// which is not the same as free -- see `estimatedCostMicroUsd`.
   providerCostMicroUsd  Int?
@@ -6900,6 +6908,34 @@ model TranscriptionConsent {
   grantedAt   DateTime @default(now())
 
   @@map("transcription_consent")
+}
+
+/// When a person's answers on Telegram are voice messages too (issue #436).
+enum SpeechTelegram {
+  OFF
+  /// Only an answer to a voice message.
+  ON_VOICE
+  ALWAYS
+}
+
+/// Reading answers out (issue #436, ADR-143): what a person consented to
+/// (provider, model, and whose account the text goes to: `USER` or `SYSTEM`),
+/// the voice they chose and when Telegram speaks. The four consent columns
+/// are set and cleared together, at the browser only; the choices stay when
+/// the consent goes.
+model SpeechProfile {
+  userId          String             @id
+  user            User               @relation("SpeechProfileOwner", fields: [userId], references: [id], onDelete: Cascade)
+  consentProvider String?
+  consentModel    String?
+  consentAccount  AiConnectionScope?
+  consentAt       DateTime?
+  voiceId         String?
+  voiceName       String?
+  telegram        SpeechTelegram     @default(ON_VOICE)
+  updatedAt       DateTime           @updatedAt
+
+  @@map("speech_profile")
 }
 
 enum TranscriptionSource {

@@ -453,5 +453,22 @@
     "grant": "Einwilligen",
     "cancel": "Abbrechen",
     "changed": "Inzwischen hat sich geändert, wohin der Ton geht. Schließ das Fenster und lies es noch einmal."
+  },
+  "speech": {
+    "read": "Antwort vorlesen",
+    "stop": "Vorlesen beenden",
+    "failed": "Das Vorlesen ist abgebrochen. Versuch es noch einmal."
+  },
+  "speechConsent": {
+    "title": "Vorlesen einschalten",
+    "intro": "Bevor die erste Antwort vorgelesen wird, lies kurz, was mit dem Text passiert.",
+    "where": "Der Text der Antwort geht an ElevenLabs, Modell {model}.",
+    "accountServer": "Er läuft über das ElevenLabs-Konto dieses Servers. ElevenLabs kann Text und Ton dort im Verlauf aufbewahren, und wer dieses Konto verwaltet, kann sie dann nachlesen.",
+    "accountOwn": "Er läuft über dein eigenes ElevenLabs-Konto. ElevenLabs kann Text und Ton dort im Verlauf aufbewahren.",
+    "notStored": "eXocortex speichert den Ton nicht. Es zählt nur, wie viele Zeichen vorgelesen wurden.",
+    "renew": "Die Einwilligung gilt für dieses Modell und dieses Konto. Ändert sich eines davon, fragen wir neu. Widerrufen kannst du jederzeit in den Einstellungen unter „KI-Chat“.",
+    "grant": "Einwilligen",
+    "cancel": "Abbrechen",
+    "changed": "Inzwischen hat sich geändert, wohin der Text geht. Schließ das Fenster und lies es noch einmal."
   }
 }

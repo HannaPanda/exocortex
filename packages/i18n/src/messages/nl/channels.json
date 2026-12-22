@@ -27,6 +27,7 @@
     "questionOpen": "Er wacht een vraag of goedkeuring op je. Beantwoord deze in de browser: {url}",
     "emptyAnswer": "De run is klaar, maar heeft geen antwoord geschreven. In de browser: {url}",
     "overflow": "Het antwoord is nog langer. De rest lees je in de browser: {url}",
+    "voiceRest": "De rest staat in de tekst.",
     "notice": {
       "runDone": "Je antwoord is klaar",
       "runFailed": "Een run is niet voltooid",

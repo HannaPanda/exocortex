@@ -13,6 +13,7 @@ import { runInspectorShortHref } from '@/components/runs/run-links';
 import { AnswerActions } from './answer-actions';
 import { ChatMarkdown, CopyMarkdownButton } from './chat-markdown';
 import { ChatMessagePictures } from './chat-message-pictures';
+import { ReadAloudButton, ReadAloudFailure } from './read-aloud';
 import { QUESTION_ATTRIBUTE } from './use-transcript-follow';
 
 export interface ChatMessageProps {
@@ -95,10 +96,14 @@ function ChatMessageBody({ message, streaming, markdown }: ChatMessageProps) {
             {message.content.length > 0 ? (
               <AnswerActions markdown={message.content} finished={!streaming}>
                 <CopyMarkdownButton markdown={message.content} />
+                {message.runId === null || streaming ? null : (
+                  <ReadAloudButton runId={message.runId} />
+                )}
                 {/* The run behind the answer (issue #145), once it is one. */}
                 {message.runId === null || streaming ? null : <RunLink runId={message.runId} />}
               </AnswerActions>
             ) : null}
+            {message.runId === null ? null : <ReadAloudFailure runId={message.runId} />}
           </div>
         </div>
       );

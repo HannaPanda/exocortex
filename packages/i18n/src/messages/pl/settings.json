@@ -32,7 +32,7 @@
       },
       "providers": {
         "label": "Dostawcy AI",
-        "intro": "Twoje własne klucze AI dla OpenRouter, Synthetic lub Cline. Twoje czaty z modelami tych dostawców będą wtedy korzystać z twojego klucza i twojego limitu, a nikt inny nie będzie mógł z niego korzystać."
+        "intro": "Twoje własne klucze AI dla OpenRouter, Synthetic lub Cline oraz dla ElevenLabs do czytania na głos. To, co działa z użyciem twojego klucza, obciąża twój limit i nikt inny nie może z niego korzystać."
       },
       "notifications": {
         "label": "Powiadomienia",
@@ -154,6 +154,30 @@
       "grant": "Wyraź zgodę",
       "revoke": "Wycofaj zgodę",
       "workspaceHint": "O tym, czy dostęp AI danego obszaru roboczego pokrywa koszty twoich wiadomości głosowych, decydują jego właściciele i administratorzy. Z własnym dostępem do AI w sekcji „Dostawcy AI” zadziała to również bez tego."
+    },
+    "speech": {
+      "heading": "Czytanie na głos",
+      "loading": "Ładowanie czytania na głos…",
+      "loadError": "Nie udało się załadować stanu czytania na głos.",
+      "offHere": "Na tym serwerze czytanie na głos jest wyłączone.",
+      "noKey": "Do czytania na głos brakuje klucza ElevenLabs. Dodaj własne połączenie w sekcji „Dostawcy AI” lub poproś administrację o klucz dla serwera.",
+      "providerNotAllowed": "ElevenLabs nie ma twojej zgody w sekcji „Dostawcy AI”. Z tego powodu nic nie będzie czytane na głos.",
+      "connectionRefused": "Twoje połączenie z ElevenLabs jest wyłączone albo jest ich kilka. Pozostaw dokładnie jedno włączone w sekcji „Dostawcy AI”.",
+      "intro": "Pod każdą gotową odpowiedzią na czacie znajduje się głośnik, który czyta ją na głos. Zanim to zadziała, musisz tutaj jednorazowo wyrazić zgodę.",
+      "noConsent": "Brak zgody",
+      "consentSince": "Zgoda wyrażona {date}",
+      "consentOutdated": "Twoja zgoda dotyczyła modelu {model} lub innego konta; uległo to zmianie",
+      "grant": "Wyraź zgodę",
+      "revoke": "Wycofaj zgodę",
+      "voiceLabel": "Głos",
+      "voiceDefault": "{name} (domyślny)",
+      "telegramLabel": "Odpowiedzi na Telegramie również jako wiadomości głosowe",
+      "telegram": {
+        "off": "Nigdy",
+        "on_voice": "Gdy wiadomość ode mnie była głosowa",
+        "always": "Zawsze"
+      },
+      "telegramHint": "Tekst pojawia się zawsze. Wiadomość głosowa przychodzi po nim i przy długich odpowiedziach odczytuje tylko początek."
     }
   },
   "editor": {
@@ -457,6 +481,10 @@
         "label": "Cline może widzieć zawartość",
         "help": "Określa, czy zapytania z zawartością tego obszaru roboczego mogą trafiać do Cline. Wyłączenie oznacza: takie zapytanie zostanie odrzucone i nie zostanie przekazane do innego dostawcy; wyszukiwanie działa wtedy bez wyszukiwania semantycznego, wyłącznie na słowach, jeśli to Cline przetwarza teksty na potrzeby wyszukiwania. Obszar roboczy może dostawcę tylko wyłączyć, nigdy włączyć wbrew ustawieniom instalacji. Każda osoba może dodatkowo ograniczyć swoich własnych dostawców."
       },
+      "providerElevenlabsAllowed": {
+        "label": "ElevenLabs może widzieć treści",
+        "help": "Czy odpowiedzi z tego obszaru roboczego mogą być przesyłane do ElevenLabs w celu odczytania na głos. Wyłączenie oznacza: nic nie będzie tutaj czytane na głos. Obszar roboczy może dostawcę jedynie wyłączyć, nigdy włączyć wbrew ustawieniom instalacji. Każda osoba może dodatkowo ograniczyć swoich własnych dostawców."
+      },
       "transcriptionAllowed": {
         "label": "Zezwalaj na wiadomości głosowe",
         "help": "Włącza wiadomości głosowe dla tej instalacji: na czacie w przeglądarce i przez Telegram. Wyłączenie oznacza całkowity brak dostępu, nawet z własnym dostępem do AI. Po włączeniu funkcja jest dostępna tylko wtedy, gdy włączy ją obszar roboczy lub użytkownik ma własny dostęp, a każda osoba musi wyrazić zgodę przed pierwszą wiadomością głosową."
@@ -472,6 +500,14 @@
       "transcriptionProviderRouting": {
         "label": "Routing dostawców dla wiadomości głosowych",
         "help": "Nadpisuje ogólny routing dostawców dla wiadomości głosowych. Domyślnie: brak przechowywania danych i brak trenowania u dostawcy (data_collection „deny”, tylko punkty końcowe bez zapisywania danych). Złagodzenie tych zasad wymaga nowej zgody, a tekst zgody nie będzie już zawierać sformułowania „bez przechowywania”."
+      },
+      "speechAllowed": {
+        "label": "Zezwalaj na czytanie na głos",
+        "help": "Włącza czytanie odpowiedzi AI na głos dla tej instalacji: na czacie, w aplikacji i na Telegramie. Tekst trafia w tym celu do ElevenLabs. Wymaga to klucza (klucza serwera w sekcji „Modele AI” lub własnego połączenia danej osoby), a każda osoba wyraża zgodę samodzielnie."
+      },
+      "speechModel": {
+        "label": "Model do czytania na głos",
+        "help": "Model w ElevenLabs, który czyta na głos, na przykład eleven_flash_v2_5 (szybki, połowa ceny za znak) lub eleven_multilingual_v2. Zmiana modelu wymaga ponownego wyrażenia zgody przez każdą osobę."
       }
     },
     "memory": {

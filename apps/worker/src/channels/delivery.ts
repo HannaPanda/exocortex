@@ -12,6 +12,7 @@ import { type ObjectStorage } from '@exocortex/storage';
 import { issueApprovalButtons } from './approval-buttons';
 import { type CallNotice, callNotice } from './call-notice';
 import { noticeHtml } from './notices';
+import { sendPicture } from './picture-part';
 import { type ChannelTranslator, channelTranslator, conversationUrl, localeOf } from './replies';
 import {
   type TelegramClient,
@@ -25,6 +26,7 @@ import {
   telegramHtmlToPlainText,
 } from './telegram-html';
 import { htmlPartsForDelivery, partsForDelivery } from './text';
+import { sendVoiceAnswer, type VoiceAnswerDependencies, wantsVoiceAnswer } from './voice-answer';
 
 /**
  * Sends one message on a channel (issue #211, ADR-134, ADR-135).
@@ -39,7 +41,9 @@ import { htmlPartsForDelivery, partsForDelivery } from './text';
  * (`telegram-html.ts`); a part Telegram cannot read goes again once as plain
  * text. The bot's own sentences stay plain text. A picture the run drew into
  * its chat (ADR-106) follows the words as a photo, read from the storage when
- * it is sent and only while it is still that run's picture in that chat.
+ * it is sent and only while it is still that run's picture in that chat. For
+ * a person who chose it, the answer comes last as a voice message too
+ * (`voice-answer.ts`, ADR-143).
  *
  * Retries are the row's: Telegram's `retry_after` or a growing backoff, at
  * most `MAX_ATTEMPTS` tries, and a long answer continues from the first part
@@ -72,6 +76,8 @@ export interface ChannelDeliveryDependencies {
   logger: Logger;
   /** Where a drawn picture's bytes are read from; without it pictures stay in the browser. */
   storage?: ObjectStorage | null;
+  /** Reads answers out (ADR-143); without it an answer is words only. */
+  voice?: VoiceAnswerDependencies | null;
   /** How long an approval button answers (ADR-137); a day unless the environment shortens it. */
   approvalButtonTtlMs?: number;
   now?: () => Date;
@@ -81,14 +87,13 @@ type Part =
   /** `keyboard`: buttons under the words, for a notice about an approval (ADR-137). */
   | { text: string; html: boolean; keyboard?: TelegramInlineKeyboard }
   /** A picture the run drew into its chat, by attachment id (phase C). */
-  | { picture: string };
+  | { picture: string }
+  /** The answer read out, after everything else (ADR-143). */
+  | { voiceOf: string };
 
 /** The most pictures one answer sends; a run that drew more has them in the browser. */
 export const MAX_ANSWER_PICTURES = 4;
 
-/** What Telegram shows as a photo; anything else, or anything larger, goes as a file. */
-const PHOTO_TYPES = new Set(['image/jpeg', 'image/png']);
-const PHOTO_MAX_BYTES = 10 * 1024 * 1024;
 /** What a drawn picture can be (`generatedImageFilename`). */
 const PICTURE_TYPES = ['image/png', 'image/jpeg', 'image/webp'];
 
@@ -99,8 +104,7 @@ const ENDED = new Set(['COMPLETED', 'FAILED', 'TIMED_OUT']);
 
 /** What the person reads for a run they asked over the channel, built from the run as it stands. */
 async function runAnswer(
-  prisma: PrismaClient,
-  appUrl: string,
+  { prisma, appUrl, voice: voiceDependencies }: ChannelDeliveryDependencies,
   delivery: ChannelDelivery,
   userId: string,
 ): Promise<Built> {
@@ -144,6 +148,10 @@ async function runAnswer(
     conversationId: run.conversationId,
     userId,
   });
+  const voice =
+    (voiceDependencies ?? null) !== null &&
+    run.status === 'COMPLETED' &&
+    (await wantsVoiceAnswer(prisma, { userId, runId: delivery.runId }));
   return {
     parts: [
       ...htmlPartsForDelivery(blocks.join('\n\n'), overflow).map((text) => ({
@@ -151,6 +159,7 @@ async function runAnswer(
         html: true,
       })),
       ...pictures.map((picture) => ({ picture })),
+      ...(voice ? [{ voiceOf: delivery.runId }] : []),
     ],
   };
 }
@@ -451,50 +460,6 @@ function selfNotice(
   };
 }
 
-/**
- * Sends one drawn picture, read again now: still the run's, still in a chat
- * of the person this delivery is for, still stored. A JPEG or PNG goes as a
- * photo, anything else as a file, so Telegram never recompresses what it
- * cannot show.
- */
-async function sendPicture(
-  dependencies: ChannelDeliveryDependencies,
-  telegram: TelegramClient,
-  input: { chatId: string; attachmentId: string; runId: string | null; userId: string | null },
-): Promise<TelegramSendResult> {
-  const storage = dependencies.storage ?? null;
-  if (storage === null || input.runId === null || input.userId === null) {
-    return { ok: false, retry: false, reason: 'picture_unavailable' };
-  }
-  const row = await dependencies.prisma.attachment.findFirst({
-    where: {
-      id: input.attachmentId,
-      generatedByRunId: input.runId,
-      createdById: input.userId,
-      conversationId: { not: null },
-      deletedAt: null,
-    },
-    select: { storageKey: true, byteSize: true, mimeType: true, filename: true },
-  });
-  if (row === null || row.storageKey.startsWith('pending:')) {
-    return { ok: false, retry: false, reason: 'picture_gone' };
-  }
-  let bytes: Buffer;
-  try {
-    bytes = await storage.readObjectHead({ key: row.storageKey, byteCount: Number(row.byteSize) });
-  } catch {
-    return { ok: false, retry: true, retryAfterMs: null, reason: 'picture_unreadable' };
-  }
-  const asPhoto = PHOTO_TYPES.has(row.mimeType) && bytes.byteLength <= PHOTO_MAX_BYTES;
-  return telegram.sendFile({
-    chatId: input.chatId,
-    as: asPhoto ? 'photo' : 'document',
-    bytes,
-    filename: row.filename,
-    mimeType: row.mimeType,
-  });
-}
-
 async function build(
   dependencies: ChannelDeliveryDependencies,
   delivery: ChannelDelivery,
@@ -511,7 +476,7 @@ async function build(
     case 'run_failed':
       return recipient.userId === null
         ? { drop: 'run_unreadable' }
-        : runAnswer(prisma, appUrl, delivery, recipient.userId);
+        : runAnswer(dependencies, delivery, recipient.userId);
     case 'notice_run':
       return recipient.userId === null
         ? { drop: 'run_unreadable' }
@@ -629,6 +594,36 @@ export function createChannelDeliveryProcessor(dependencies: ChannelDeliveryDepe
     });
   }
 
+  /** What follows the words: a picture the run drew, or the answer read out. */
+  async function sendExtra(
+    part: { picture: string } | { voiceOf: string },
+    telegram: TelegramClient,
+    delivery: ChannelDelivery,
+    chatId: string,
+    correlationId: string,
+  ): Promise<TelegramSendResult> {
+    const { runId, userId } = delivery;
+    if ('picture' in part) {
+      return sendPicture(dependencies, telegram, {
+        chatId,
+        attachmentId: part.picture,
+        runId,
+        userId,
+      });
+    }
+    const voice = dependencies.voice ?? null;
+    const skipped =
+      voice === null || userId === null
+        ? 'unavailable'
+        : await sendVoiceAnswer({ prisma, logger, ...voice }, telegram, {
+            chatId,
+            runId: part.voiceOf,
+            userId,
+            correlationId,
+          });
+    return skipped === null ? { ok: true } : { ok: false, retry: false, reason: skipped };
+  }
+
   return async ({ payload }: { payload: ChannelDeliveryJob }): Promise<void> => {
     const delivery = await prisma.channelDelivery.findUnique({ where: { id: payload.deliveryId } });
     if (delivery === null || delivery.status !== 'PENDING') return;
@@ -656,7 +651,7 @@ export function createChannelDeliveryProcessor(dependencies: ChannelDeliveryDepe
       await end(delivery.id, 'DROPPED', built.drop);
       return;
     }
-    const parts = built.parts.filter((part) => 'picture' in part || part.text.trim().length > 0);
+    const parts = built.parts.filter((part) => !('text' in part) || part.text.trim().length > 0);
     if (parts.length === 0) {
       await end(delivery.id, 'DROPPED', 'empty');
       return;
@@ -665,32 +660,27 @@ export function createChannelDeliveryProcessor(dependencies: ChannelDeliveryDepe
     let sent = delivery.partsSent;
     while (sent < parts.length) {
       const part = parts[sent]!;
-      if ('picture' in part) {
-        const result = await sendPicture(dependencies, telegram, {
-          chatId,
-          attachmentId: part.picture,
-          runId: delivery.runId,
-          userId: delivery.userId,
-        });
-        if (result.ok || !result.retry) {
-          // A picture that cannot go (gone, refused by Telegram) is left to
-          // the browser; the words already arrived, and a retry would not
-          // change Telegram's mind.
-          if (!result.ok) {
-            logger.warn('Channel delivery picture skipped', {
-              deliveryId: delivery.id,
-              reason: result.reason,
-            });
-          }
-          sent += 1;
-          await prisma.channelDelivery.update({
-            where: { id: delivery.id },
-            data: { partsSent: sent },
-          });
-          continue;
+      if (!('text' in part)) {
+        const result = await sendExtra(part, telegram, delivery, chatId, payload.correlationId);
+        if (!result.ok && result.retry) {
+          await deferOrGiveUp(delivery, result, payload.correlationId);
+          return;
         }
-        await deferOrGiveUp(delivery, result, payload.correlationId);
-        return;
+        // A picture or a voice message that cannot go is left out: the words
+        // already arrived, and a retry would not change Telegram's mind.
+        if (!result.ok) {
+          logger.warn('Channel delivery part skipped', {
+            deliveryId: delivery.id,
+            part: 'picture' in part ? 'picture' : 'voice',
+            reason: result.reason,
+          });
+        }
+        sent += 1;
+        await prisma.channelDelivery.update({
+          where: { id: delivery.id },
+          data: { partsSent: sent },
+        });
+        continue;
       }
       let result = await telegram.sendMessage({
         chatId,

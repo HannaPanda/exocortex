@@ -819,7 +819,12 @@
     "voice": {
       "label": "Spraakberichten instellen",
       "hint": "AI-chatinstellingen",
-      "keywords": "spraakbericht spraakberichten spraak microfoon dicteren opnemen audio toestemming transcriptie uitschrijven telegram"
+      "keywords": "spraakbericht spraakberichten spraak microfoon dicteren opnemen audio toestemming transcriptie uitschrijven telegram",
+      "speechLabel": "Voorlezen instellen",
+      "speechKeywords": "voorlezen stem spraakuitvoer audio beluisteren luisteren luidspreker elevenlabs tts toestemming telegram",
+      "readLatest": "Laatste AI-antwoord voorlezen",
+      "stopReading": "Voorlezen stoppen",
+      "readKeywords": "voorlezen beluisteren luisteren luidspreker stem spraakuitvoer audio antwoord stop stoppen"
     }
   },
   "documentTopBar": {

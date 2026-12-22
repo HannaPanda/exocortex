@@ -819,7 +819,12 @@
     "voice": {
       "label": "Set up voice messages",
       "hint": "AI chat settings",
-      "keywords": "voice message voice messages voice microphone dictate record audio consent transcription transcribe telegram"
+      "keywords": "voice message voice messages voice microphone dictate record audio consent transcription transcribe telegram",
+      "speechLabel": "Set up read aloud",
+      "speechKeywords": "read aloud voice speech audio listen speaker elevenlabs tts consent telegram",
+      "readLatest": "Read latest AI response aloud",
+      "stopReading": "Stop reading aloud",
+      "readKeywords": "read aloud listen speaker voice speech audio response stop quit"
     }
   },
   "documentTopBar": {

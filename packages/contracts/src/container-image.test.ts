@@ -5,7 +5,8 @@ import {
   isContainerImageReference,
   isContainerImageSettingKey,
 } from './container-image';
-import { resolveSettings, settingsSchema, updateSettingsRequestSchema } from './settings';
+import { resolveSettings, settingsSchema } from './settings';
+import { updateSettingsRequestSchema } from './settings-requests';
 
 describe('isContainerImageReference', () => {
   it.each([

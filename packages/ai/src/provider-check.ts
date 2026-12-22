@@ -6,7 +6,8 @@ import { type AiConnectionQuota, type AiConnectionTestResponse } from '@exocorte
  * Each provider has one check that costs nothing and says whether the key is
  * accepted: OpenRouter's `GET /key` (what the key may still spend) and
  * Synthetic's `GET /v2/quotas` (the subscription's count, which by the
- * provider's own word does not count against it). Cline has none that is
+ * provider's own word does not count against it) and ElevenLabs'
+ * `GET /v1/user/subscription` (the characters of the month). Cline has none that is
  * known to be free, so it answers `not_testable` instead of making a paid
  * request. The addresses are fixed here, never taken from a request: a key
  * only ever travels to the host that issued it.
@@ -19,6 +20,7 @@ import { type AiConnectionQuota, type AiConnectionTestResponse } from '@exocorte
 const CHECK_URLS: Readonly<Record<string, string>> = {
   openrouter: 'https://openrouter.ai/api/v1/key',
   synthetic: 'https://api.synthetic.new/v2/quotas',
+  elevenlabs: 'https://api.elevenlabs.io/v1/user/subscription',
 };
 
 const CHECK_TIMEOUT_MS = 10_000;
@@ -74,6 +76,28 @@ function syntheticQuota(body: unknown): AiConnectionQuota | null {
   };
 }
 
+/** ElevenLabs: `{ character_count, character_limit, next_character_count_reset_unix }`. */
+function elevenLabsQuota(body: unknown): AiConnectionQuota | null {
+  const subscription = record(body);
+  if (subscription === null) return null;
+  const limit = numberOrNull(subscription.character_limit);
+  const used = numberOrNull(subscription.character_count);
+  const reset = numberOrNull(subscription.next_character_count_reset_unix);
+  return {
+    unit: 'characters',
+    limit: limit === null ? null : Math.max(0, limit),
+    used: used === null ? null : Math.max(0, used),
+    remaining: limit === null || used === null ? null : limit - used,
+    renewsAt: reset === null ? null : new Date(reset * 1000).toISOString(),
+  };
+}
+
+const QUOTAS: Readonly<Record<string, (body: unknown) => AiConnectionQuota | null>> = {
+  openrouter: openRouterQuota,
+  synthetic: syntheticQuota,
+  elevenlabs: elevenLabsQuota,
+};
+
 export async function checkProviderKey(input: {
   provider: string;
   apiKey: string;
@@ -87,7 +111,12 @@ export async function checkProviderKey(input: {
   try {
     response = await fetchImpl(url, {
       method: 'GET',
-      headers: { Authorization: `Bearer ${input.apiKey}`, Accept: 'application/json' },
+      headers: {
+        ...(input.provider === 'elevenlabs'
+          ? { 'xi-api-key': input.apiKey }
+          : { Authorization: `Bearer ${input.apiKey}` }),
+        Accept: 'application/json',
+      },
       // Nothing is followed: a key goes to the address above or nowhere.
       redirect: 'error',
       signal: AbortSignal.timeout(CHECK_TIMEOUT_MS),
@@ -109,6 +138,6 @@ export async function checkProviderKey(input: {
   } catch {
     return { ok: false, problem: 'unreachable', quota: null };
   }
-  const quota = input.provider === 'openrouter' ? openRouterQuota(body) : syntheticQuota(body);
+  const quota = QUOTAS[input.provider]?.(body) ?? null;
   return { ok: true, problem: null, quota };
 }

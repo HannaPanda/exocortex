@@ -32,12 +32,16 @@ function propertyNames(schema: unknown, into: Set<string> = new Set()): Set<stri
 /** A chat, a messenger account or a bot, by any spelling a tool could take it in. */
 const CHAT_ADDRESS = /chat_?id|external_?(chat|user)|telegram|messenger|bot_?token/i;
 
+/** `off`, `on_voice` or `always`: when the person's own link speaks, never where to (ADR-143). */
+const NOT_AN_ADDRESS = new Set(['exo_speech_set.telegram']);
+
 describe('the messenger and the tool catalogue', () => {
   it('has no tool that takes a chat, a messenger account or a bot as an argument', () => {
     const offenders = EXOCORTEX_TOOLS.flatMap((tool) =>
       [...propertyNames(tool.jsonSchema)]
         .filter((name) => CHAT_ADDRESS.test(name))
-        .map((name) => `${tool.name}.${name}`),
+        .map((name) => `${tool.name}.${name}`)
+        .filter((argument) => !NOT_AN_ADDRESS.has(argument)),
     );
     expect(offenders).toEqual([]);
   });

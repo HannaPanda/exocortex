@@ -27,6 +27,7 @@
     "questionOpen": "Es wartet eine Rückfrage oder Freigabe auf dich. Beantworte sie im Browser: {url}",
     "emptyAnswer": "Der Lauf ist fertig, hat aber keine Antwort geschrieben. Im Browser: {url}",
     "overflow": "Die Antwort ist noch länger. Den Rest liest du im Browser: {url}",
+    "voiceRest": "Der Rest steht im Text.",
     "notice": {
       "runDone": "Deine Antwort ist fertig",
       "runFailed": "Ein Lauf ist nicht fertig geworden",

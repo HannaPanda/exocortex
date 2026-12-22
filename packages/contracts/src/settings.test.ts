@@ -11,12 +11,14 @@ import {
   SETTING_VALUE_RANKS,
   SETTING_ZERO_MEANS,
   type SettingKey,
-  settingsResponseSchema,
   settingsSchema,
-  updateSettingsRequestSchema,
-  updateWorkspaceSettingsRequestSchema,
   WORKSPACE_SETTING_KEYS,
 } from './settings';
+import {
+  settingsResponseSchema,
+  updateSettingsRequestSchema,
+  updateWorkspaceSettingsRequestSchema,
+} from './settings-requests';
 
 describe('resolveSettings', () => {
   it('returns the full default configuration for empty input', () => {

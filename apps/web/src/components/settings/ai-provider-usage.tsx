@@ -30,6 +30,7 @@ const PROVIDER_NAMES: Readonly<Record<string, string>> = {
   openrouter: 'OpenRouter',
   synthetic: 'Synthetic',
   cline: 'Cline',
+  elevenlabs: 'ElevenLabs',
 };
 
 export function providerName(provider: string): string {

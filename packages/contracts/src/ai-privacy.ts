@@ -33,6 +33,7 @@ export const PROVIDER_ALLOW_SETTINGS = {
   openrouter: 'ai.providerOpenrouterAllowed',
   synthetic: 'ai.providerSyntheticAllowed',
   cline: 'ai.providerClineAllowed',
+  elevenlabs: 'ai.providerElevenlabsAllowed',
 } as const satisfies Record<AiConnectionProvider, SettingKey>;
 
 export type ProviderAllowSettingKey = (typeof PROVIDER_ALLOW_SETTINGS)[AiConnectionProvider];
@@ -104,6 +105,13 @@ export const AI_PROVIDER_DATA_PROCESSING: Readonly<
     processingCountry: null,
     promptRetention: 'depends_on_routed_provider',
     training: 'depends_on_routed_provider',
+    readOn: null,
+  },
+  /* What the consent says (issue #436) is measured; its terms were not read and recorded. */
+  elevenlabs: {
+    processingCountry: null,
+    promptRetention: null,
+    training: null,
     readOn: null,
   },
   /* Cline Pass ends in January 2027 (issue #405); its terms were not recorded. */

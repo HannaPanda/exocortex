@@ -121,6 +121,7 @@
     "openrouter": "OpenRouter",
     "cline": "Cline (Abo)",
     "synthetic": "Synthetic (nur eigene Verbindung)",
+    "elevenlabs": "ElevenLabs (nur Vorlesen)",
     "mock": "Testanbieter (offline)"
   },
   "catalog": {
@@ -396,7 +397,8 @@
       "kindFill": "KI-Spalten",
       "kindSuggestion": "Vorschläge",
       "kindExtraction": "PDF-Auslesen",
-      "kindTranscription": "Sprachnachrichten"
+      "kindTranscription": "Sprachnachrichten",
+      "kindSpeech": "Vorlesen, {characters} Zeichen"
     },
     "connectionTable": {
       "caption": "Wer bezahlt hat: die Verbindung der Installation, die eines Arbeitsbereichs oder die eigene einer Person.",
@@ -532,5 +534,20 @@
     "noCallsDescription": "Sobald ein Werkzeug aufgerufen wird, von der KI oder über MCP, steht es hier.",
     "allUsedTitle": "Jedes Werkzeug wurde aufgerufen",
     "allUsedDescription": "Im gewählten Zeitraum hat jedes Werkzeug im Katalog dieser Oberfläche mindestens einen Aufruf."
+  },
+  "speechKey": {
+    "heading": "Server-Schlüssel zum Vorlesen",
+    "intro": "Mit einem Schlüssel von ElevenLabs können sich alle Mitglieder Antworten vorlesen lassen, sobald sie selbst eingewilligt haben. Wer eine eigene ElevenLabs-Verbindung hat, nutzt die eigene. Eingeschaltet wird das Vorlesen unter „Einstellungen“.",
+    "loading": "Schlüssel wird geladen …",
+    "loadError": "Der Stand des Schlüssels ließ sich nicht laden.",
+    "stored": "Ein Schlüssel ist gespeichert, er endet auf …{hint} (Stand {date}).",
+    "none": "Es ist kein Schlüssel gespeichert.",
+    "unavailable": "Diese Installation kann keine Schlüssel speichern: ihr fehlt der Schlüssel zum Verschlüsseln.",
+    "keyLabel": "ElevenLabs-Schlüssel",
+    "replaceLabel": "Neuer ElevenLabs-Schlüssel",
+    "save": "Speichern",
+    "remove": "Entfernen",
+    "removeTitle": "Server-Schlüssel entfernen?",
+    "removeDescription": "Danach liest eXocortex nur noch Mitgliedern vor, die eine eigene ElevenLabs-Verbindung haben."
   }
 }

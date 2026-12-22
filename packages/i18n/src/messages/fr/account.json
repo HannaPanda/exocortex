@@ -478,7 +478,8 @@
     "providerHints": {
       "openrouter": "Une clé issue d’openrouter.ai. Elle sert à régler tes discussions avec les modèles OpenRouter.",
       "synthetic": "Une clé de ton abonnement Synthetic. Les modèles Synthetic apparaîtront dans le menu des modèles dès que la connexion sera active.",
-      "cline": "Une clé issue de Cline Pass. Cline Pass se termine en janvier 2027."
+      "cline": "Une clé issue de Cline Pass. Cline Pass se termine en janvier 2027.",
+      "elevenlabs": "Une clé d’elevenlabs.io. Elle lit les réponses à voix haute et ne sert à rien d’autre. La voix et le consentement se trouvent sous « Chat IA »."
     },
     "keyLabel": "Clé",
     "add": "Créer",
@@ -494,6 +495,7 @@
     "quota": {
       "usd": "USD",
       "requests": "requêtes",
+      "characters": "Caractères",
       "limit": "Limite {value} {unit}",
       "used": "utilisé {value} {unit}",
       "remaining": "restant {value} {unit}",

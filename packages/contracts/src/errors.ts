@@ -551,6 +551,22 @@ export const API_ERROR_CODES = [
   'transcription_consent_browser_only',
   /** The consent named other terms than the ones in force: read them again and consent to those. */
   'transcription_terms_changed',
+  /** Reading out was asked by a run of the built-in AI, which has nobody listening (issue #436). */
+  'speech_from_run',
+  /** Consent to reading out was given or withdrawn with a token (ADR-143). */
+  'speech_consent_browser_only',
+  /** The consent named other terms than the ones in force. */
+  'speech_terms_changed',
+  /** Nothing is read out now; `details.blockedBy` says why (`SPEECH_BLOCKS`). */
+  'speech_blocked',
+  /** The answer holds nothing to read out (code only, or empty). */
+  'speech_empty',
+  /** The voice does not exist in the paying account. */
+  'speech_voice_not_found',
+  /** ElevenLabs refused the paying key, or its characters are used up. */
+  'speech_key_refused',
+  /** ElevenLabs answered with an error, or not in time. */
+  'speech_provider_failed',
   /**
    * The worker's service token (a run of the built-in AI) asked for a
    * person's request: a write of the admin class, a share, an invitation,
@@ -939,6 +955,14 @@ export const API_ERROR_STATUS: Record<ApiErrorCode, number> = {
   transcription_from_run: 403,
   transcription_consent_browser_only: 403,
   transcription_terms_changed: 409,
+  speech_from_run: 403,
+  speech_consent_browser_only: 403,
+  speech_terms_changed: 409,
+  speech_blocked: 409,
+  speech_empty: 422,
+  speech_voice_not_found: 404,
+  speech_key_refused: 402,
+  speech_provider_failed: 502,
   run_person_only: 403,
   changeset_human_only: 403,
   autonomy_guides_runs: 403,

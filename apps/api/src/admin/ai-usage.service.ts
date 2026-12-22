@@ -290,6 +290,7 @@ export class AiUsageService {
           COALESCE(r."providerCostMicroUsd", r."estimatedCostMicroUsd", 0)
         ) FILTER (WHERE r."billingScope" IN ('USER', 'WORKSPACE')), 0) AS "ownKeyMicroUsd",
         COALESCE(SUM(r."toolIterations"), 0) AS "toolIterations",
+        SUM(r."characters") AS "characters",
         PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY r."durationMs") AS "medianDurationMs"
       FROM "ai_run" r
       LEFT JOIN "ai_model" m ON m."slug" = r."model"
@@ -405,6 +406,7 @@ interface ModelAggregateRow extends AggregateRow {
   completedRuns: bigint;
   failedRuns: bigint;
   medianDurationMs: number | null;
+  characters: bigint | null;
 }
 
 interface ConnectionAggregateRow extends AggregateRow {
@@ -449,6 +451,7 @@ function toModelRow(row: ModelAggregateRow): AiUsageModelRow {
     tokens: toTokens(row),
     cost: toCost(row),
     medianDurationMs: toNullableInt(row.medianDurationMs),
+    characters: row.characters === null ? null : toInt(row.characters),
     toolIterations: toInt(row.toolIterations),
   };
 }

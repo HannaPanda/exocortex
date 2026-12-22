@@ -309,6 +309,9 @@ function ModelTable({ usage }: { usage: AiUsageResponse }) {
                   {row.kind === 'suggestion' ? ` · ${t('kindSuggestion')}` : null}
                   {row.kind === 'extraction' ? ` · ${t('kindExtraction')}` : null}
                   {row.kind === 'transcription' ? ` · ${t('kindTranscription')}` : null}
+                  {row.kind === 'speech'
+                    ? ` · ${t('kindSpeech', { characters: format.number(row.characters ?? 0) })}`
+                    : null}
                 </div>
               </TableCell>
               <TableCell label={t('runs')} className="text-right tabular-nums">

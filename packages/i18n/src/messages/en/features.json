@@ -2216,6 +2216,18 @@
       "p4": "eXocortex does not keep the audio: it is deleted after transcription, even if something goes wrong, within a few minutes at the latest. Every voice message counts as its own run in the usage report, showing duration and cost. Using exo_transcription_status and exo_transcription_get, agents can see whether voice messages work and how recent ones turned out, but never what was said."
     }
   },
+  "vorlesen": {
+    "title": "Listen to responses",
+    "summary": "Have completed AI responses read aloud to you: in chat via the speaker icon below, in Telegram as a voice message following the text. The voice is powered by ElevenLabs, and you choose it yourself.",
+    "where": "Below every completed response in the AI chat. Voice, consent, and Telegram options are in Settings, AI chat, under Read aloud.",
+    "details": {
+      "p1": "Reading aloud requires an ElevenLabs key. Either the administration has stored one for the entire server under “AI models”, or you set up your own connection under “AI providers”. If you have both, your own is billed.",
+      "p2": "Before reading aloud for the first time, you grant consent once in your browser. Consent specifies the model and the account through which the text is processed. If either changes, eXocortex asks again. Neither a token, an agent, nor the built-in AI can grant consent on your behalf.",
+      "p3": "Text is read aloud without code blocks and formatting. Long responses arrive in chunks: the first is short so it starts quickly, and if you stop, no further chunks are fetched.",
+      "p4": "In Telegram, the text always arrives first. The voice message follows if you spoke yourself, always, or never, depending on your settings. It reads approximately the first 5,000 characters.",
+      "p5": "eXocortex does not store the audio. The usage report counts how many characters were read aloud. Agents can check with exo_speech_status whether reading aloud is available and why not."
+    }
+  },
   "telegram-benachrichtigungen": {
     "title": "Notifications in your Telegram chat",
     "summary": "If your Telegram chat is linked, the bot will notify you there when a question or approval is waiting on you, or when an agent or one of your scripts intentionally messages you. Optionally also when an AI chat response is ready or an event is coming up. Each notification only mentions a title and a link to the browser.",

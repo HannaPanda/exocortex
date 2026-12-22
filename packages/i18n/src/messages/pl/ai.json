@@ -453,5 +453,22 @@
     "grant": "Wyrażam zgodę",
     "cancel": "Anuluj",
     "changed": "W międzyczasie zmieniło się miejsce docelowe przetwarzania dźwięku. Zamknij to okno i przeczytaj informację jeszcze raz."
+  },
+  "speech": {
+    "read": "Przeczytaj odpowiedź na głos",
+    "stop": "Zatrzymaj czytanie na głos",
+    "failed": "Czytanie na głos zostało przerwane. Spróbuj ponownie."
+  },
+  "speechConsent": {
+    "title": "Włącz czytanie na głos",
+    "intro": "Zanim pierwsza odpowiedź zostanie przeczytana na głos, przeczytaj krótko, co dzieje się z tekstem.",
+    "where": "Tekst odpowiedzi trafia do ElevenLabs, model {model}.",
+    "accountServer": "Przechodzi przez konto ElevenLabs tego serwera. ElevenLabs może przechowywać tam tekst i dźwięk w historii, a osoba zarządzająca tym kontem może mieć do nich wgląd.",
+    "accountOwn": "Przechodzi przez twoje własne konto ElevenLabs. ElevenLabs może przechowywać tam tekst i dźwięk w historii.",
+    "notStored": "eXocortex nie zapisuje dźwięku. Zlicza jedynie, ile znaków zostało przeczytanych na głos.",
+    "renew": "Zgoda dotyczy tego modelu i tego konta. Jeśli którekolwiek z nich się zmieni, zapytamy ponownie. Zgodę możesz wycofać w każdej chwili w ustawieniach w sekcji „Czat AI”.",
+    "grant": "Wyraź zgodę",
+    "cancel": "Anuluj",
+    "changed": "W międzyczasie zmieniło się miejsce docelowe tekstu. Zamknij to okno i przeczytaj informację ponownie."
   }
 }

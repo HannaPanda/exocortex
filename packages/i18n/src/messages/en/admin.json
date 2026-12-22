@@ -121,6 +121,7 @@
     "openrouter": "OpenRouter",
     "cline": "Cline (subscription)",
     "synthetic": "Synthetic (custom connection only)",
+    "elevenlabs": "ElevenLabs (read aloud only)",
     "mock": "Test provider (offline)"
   },
   "catalog": {
@@ -396,7 +397,8 @@
       "kindFill": "AI columns",
       "kindSuggestion": "Suggestions",
       "kindExtraction": "PDF extraction",
-      "kindTranscription": "Voice messages"
+      "kindTranscription": "Voice messages",
+      "kindSpeech": "Read aloud, {characters} characters"
     },
     "connectionTable": {
       "caption": "Who paid: the installation’s connection, a workspace’s connection, or a person’s own connection.",
@@ -532,5 +534,20 @@
     "noCallsDescription": "As soon as a tool is called, by AI or via MCP, it will appear here.",
     "allUsedTitle": "Every tool was called",
     "allUsedDescription": "In the selected time period, every tool in this interface’s catalogue has at least one call."
+  },
+  "speechKey": {
+    "heading": "Server key for reading aloud",
+    "intro": "With an ElevenLabs key, all members can have replies read aloud to them once they have opted in. Anyone with their own ElevenLabs connection uses their own. Reading aloud is enabled under “Settings”.",
+    "loading": "Loading key…",
+    "loadError": "Could not load the status of the key.",
+    "stored": "A key is saved; it ends in …{hint} (as of {date}).",
+    "none": "No key is saved.",
+    "unavailable": "This installation cannot save keys: it is missing the encryption key.",
+    "keyLabel": "ElevenLabs key",
+    "replaceLabel": "New ElevenLabs key",
+    "save": "Save",
+    "remove": "Remove",
+    "removeTitle": "Remove server key?",
+    "removeDescription": "After this, eXocortex will only read aloud to members who have their own ElevenLabs connection."
   }
 }

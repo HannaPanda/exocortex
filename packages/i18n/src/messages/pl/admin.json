@@ -121,6 +121,7 @@
     "openrouter": "OpenRouter",
     "cline": "Cline (subskrypcja)",
     "synthetic": "Syntetyczne (tylko własne połączenie)",
+    "elevenlabs": "ElevenLabs (tylko czytanie na głos)",
     "mock": "Dostawca testowy (offline)"
   },
   "catalog": {
@@ -396,7 +397,8 @@
       "kindFill": "Kolumny AI",
       "kindSuggestion": "Sugestie",
       "kindExtraction": "Ekstrakcja PDF",
-      "kindTranscription": "Wiadomości głosowe"
+      "kindTranscription": "Wiadomości głosowe",
+      "kindSpeech": "Czytanie na głos, {characters} znaków"
     },
     "connectionTable": {
       "caption": "Kto zapłacił: połączenie instalacji, obszaru roboczego czy własne danej osoby.",
@@ -532,5 +534,20 @@
     "noCallsDescription": "Gdy tylko narzędzie zostanie wywołane przez SI lub przez MCP, pojawi się tutaj.",
     "allUsedTitle": "Każde narzędzie zostało wywołane",
     "allUsedDescription": "W wybranym okresie każde narzędzie w katalogu tego interfejsu ma co najmniej jedno wywołanie."
+  },
+  "speechKey": {
+    "heading": "Klucz serwera do czytania na głos",
+    "intro": "Dzięki kluczowi od ElevenLabs wszyscy członkowie mogą odsłuchiwać odpowiedzi, gdy wyrażą na to zgodę. Osoby z własnym połączeniem z ElevenLabs korzystają z własnego. Czytanie na głos włącza się w sekcji „Ustawienia”.",
+    "loading": "Wczytywanie klucza…",
+    "loadError": "Nie udało się wczytać stanu klucza.",
+    "stored": "Klucz jest zapisany, kończy się na …{hint} (stan z {date}).",
+    "none": "Brak zapisanego klucza.",
+    "unavailable": "Ta instalacja nie może zapisywać kluczy: brakuje jej klucza do szyfrowania.",
+    "keyLabel": "Klucz ElevenLabs",
+    "replaceLabel": "Nowy klucz ElevenLabs",
+    "save": "Zapisz",
+    "remove": "Usuń",
+    "removeTitle": "Usunąć klucz serwera?",
+    "removeDescription": "Po usunięciu eXocortex będzie czytać na głos tylko tym członkom, którzy mają własne połączenie z ElevenLabs."
   }
 }

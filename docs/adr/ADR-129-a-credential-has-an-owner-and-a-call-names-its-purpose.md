@@ -349,3 +349,9 @@ subscription model (`AiModel.provider = 'cline'`) resolves to the deployment's
   more.
 - Deleting a person deletes their connections (`ON DELETE CASCADE`); deleting
   a workspace deletes its own.
+
+## Addendum (2026-12-22, ADR-143)
+
+The `SYSTEM` row of the provider `elevenlabs` holds a stored, encrypted secret
+set by an admin instead of naming an environment variable. Every other
+`SYSTEM` row keeps the rule above.

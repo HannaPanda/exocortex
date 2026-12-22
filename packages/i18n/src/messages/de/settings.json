@@ -32,7 +32,7 @@
       },
       "providers": {
         "label": "KI-Anbieter",
-        "intro": "Deine eigenen KI-Schlüssel für OpenRouter, Synthetic oder Cline. Deine Chats mit Modellen dieser Anbieter laufen dann über deinen Schlüssel und dein Kontingent, und niemand sonst kann ihn benutzen."
+        "intro": "Deine eigenen KI-Schlüssel für OpenRouter, Synthetic oder Cline, und für ElevenLabs zum Vorlesen. Was über deinen Schlüssel läuft, zählt auf dein Kontingent, und niemand sonst kann ihn benutzen."
       },
       "notifications": {
         "label": "Benachrichtigungen",
@@ -154,6 +154,30 @@
       "grant": "Einwilligen",
       "revoke": "Einwilligung widerrufen",
       "workspaceHint": "Ob der KI-Zugang eines Arbeitsbereichs deine Sprachnachrichten bezahlt, stellen seine Eigentümer und Admins ein. Mit einem eigenen KI-Zugang unter „KI-Anbieter“ geht es auch ohne."
+    },
+    "speech": {
+      "heading": "Vorlesen",
+      "loading": "Vorlesen wird geladen …",
+      "loadError": "Der Stand des Vorlesens ließ sich nicht laden.",
+      "offHere": "Auf diesem Server ist das Vorlesen ausgeschaltet.",
+      "noKey": "Zum Vorlesen fehlt ein Schlüssel von ElevenLabs. Leg unter „KI-Anbieter“ eine eigene Verbindung an, oder bitte die Verwaltung um einen Schlüssel für den Server.",
+      "providerNotAllowed": "Du hast ElevenLabs unter „KI-Anbieter“ nicht erlaubt. Deshalb wird nichts vorgelesen.",
+      "connectionRefused": "Deine ElevenLabs-Verbindung ist abgeschaltet, oder es gibt mehrere. Lass unter „KI-Anbieter“ genau eine eingeschaltet.",
+      "intro": "Unter jeder fertigen Antwort im Chat steht ein Lautsprecher, der sie vorliest. Bevor das geht, willigst du hier einmal ein.",
+      "noConsent": "Nicht eingewilligt",
+      "consentSince": "Eingewilligt am {date}",
+      "consentOutdated": "Deine Einwilligung galt für das Modell {model} oder ein anderes Konto; das hat sich geändert",
+      "grant": "Einwilligen",
+      "revoke": "Einwilligung widerrufen",
+      "voiceLabel": "Stimme",
+      "voiceDefault": "{name} (Standard)",
+      "telegramLabel": "Antworten in Telegram auch als Sprachnachricht",
+      "telegram": {
+        "off": "Nie",
+        "on_voice": "Wenn ich selbst gesprochen habe",
+        "always": "Immer"
+      },
+      "telegramHint": "Der Text kommt immer. Die Sprachnachricht folgt danach und liest bei langen Antworten nur den Anfang vor."
     }
   },
   "editor": {
@@ -457,6 +481,10 @@
         "label": "Cline darf Inhalte sehen",
         "help": "Ob Anfragen mit Inhalten dieses Arbeitsbereichs an Cline gehen dürfen. Aus heißt: eine solche Anfrage wird abgelehnt und nicht an einen anderen Anbieter weitergegeben; die Suche arbeitet dann ohne Bedeutungssuche nur mit Wörtern, wenn Cline die Texte für die Suche aufbereitet. Ein Arbeitsbereich kann einen Anbieter nur ausschalten, nie gegen die Installation einschalten. Jede Person kann ihre eigenen Anbieter zusätzlich einschränken."
       },
+      "providerElevenlabsAllowed": {
+        "label": "ElevenLabs darf Inhalte sehen",
+        "help": "Ob Antworten aus diesem Arbeitsbereich zum Vorlesen an ElevenLabs gehen dürfen. Aus heißt: hier wird nichts vorgelesen. Ein Arbeitsbereich kann einen Anbieter nur ausschalten, nie gegen die Installation einschalten. Jede Person kann ihre eigenen Anbieter zusätzlich einschränken."
+      },
       "transcriptionAllowed": {
         "label": "Sprachnachrichten erlauben",
         "help": "Schaltet Sprachnachrichten für diese Installation ein: im Chat im Browser und über Telegram. Aus heißt überall aus, auch mit eigenem KI-Zugang. An, sind sie trotzdem erst nutzbar, wenn ein Arbeitsbereich sie einschaltet oder die Person einen eigenen Zugang hat, und jede Person willigt vor der ersten Sprachnachricht ein."
@@ -472,6 +500,14 @@
       "transcriptionProviderRouting": {
         "label": "Anbieter-Routing für Sprachnachrichten",
         "help": "Wird für Sprachnachrichten über das allgemeine Anbieter-Routing gelegt. Ab Werk: keine Speicherung und kein Training beim Anbieter (data_collection „deny“, nur Endpunkte ohne Datenspeicherung). Wer das lockert, verlangt eine neue Einwilligung, und der Einwilligungstext sagt dann nicht mehr „ohne Speicherung“."
+      },
+      "speechAllowed": {
+        "label": "Vorlesen erlauben",
+        "help": "Schaltet das Vorlesen von KI-Antworten für diese Installation ein: im Chat, in der App und in Telegram. Der Text geht dafür an ElevenLabs. Dazu braucht es einen Schlüssel (den des Servers unter „KI-Modelle“ oder eine eigene Verbindung der Person), und jede Person willigt selbst ein."
+      },
+      "speechModel": {
+        "label": "Modell zum Vorlesen",
+        "help": "Das Modell bei ElevenLabs, das vorliest, zum Beispiel eleven_flash_v2_5 (schnell, halber Zeichenpreis) oder eleven_multilingual_v2. Ein anderes Modell verlangt von jeder Person eine neue Einwilligung."
       }
     },
     "memory": {

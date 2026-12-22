@@ -20,7 +20,7 @@ counts for nothing here, and the gate goes red until it is rendered or
 deleted. It used to count, which is how a project build history and two
 reorder routes shipped with no way to them in the browser.
 
-408 routes are reachable from at least one client; 222 from all three.
+413 routes are reachable from at least one client; 222 from all three.
 
 | Route | UI | AI | MCP | Tools |
 | --- | :-: | :-: | :-: | --- |
@@ -79,6 +79,7 @@ reorder routes shipped with no way to them in the browser.
 | `GET /api/admin/ops-notices` | ✓ | ✓ | ✓ | `exo_ops_notices` |
 | `GET /api/admin/overview` | ✓ | · | · | — |
 | `GET /api/admin/settings` | ✓ | · | · | — |
+| `GET /api/admin/speech-key` | · | ✓ | ✓ | `exo_speech_server_key` |
 | `GET /api/admin/storage` | ✓ | ✓ | ✓ | `exo_storage_usage` |
 | `GET /api/admin/tool-routing` | · | ✓ | ✓ | `exo_tool_routing` |
 | `GET /api/admin/tool-usage` | ✓ | ✓ | ✓ | `exo_tool_usage` |
@@ -158,6 +159,8 @@ reorder routes shipped with no way to them in the browser.
 | `GET /api/me/preferences` | ✓ | ✓ | ✓ | `exo_me_preferences` |
 | `GET /api/me/push/devices` | ✓ | ✓ | ✓ | `exo_push_devices` |
 | `GET /api/me/shares` | ✓ | ✓ | ✓ | `exo_shared_with_me` |
+| `GET /api/me/speech` | · | ✓ | ✓ | `exo_speech_status` |
+| `GET /api/me/speech/voices` | · | ✓ | ✓ | `exo_speech_voices` |
 | `GET /api/me/transcription` | · | ✓ | ✓ | `exo_transcription_status` |
 | `GET /api/memory/facts` | ✓ | ✓ | ✓ | `exo_memory_facts` |
 | `GET /api/memory/messages` | · | ✓ | ✓ | `exo_agent_messages` |
@@ -256,6 +259,7 @@ reorder routes shipped with no way to them in the browser.
 | `PATCH /api/me/notification-preferences` | ✓ | ✓ | ✓ | `exo_notification_preference_set` |
 | `PATCH /api/me/preferences` | ✓ | ✓ | ✓ | `exo_me_preferences_set` |
 | `PATCH /api/me/push/devices/:x` | ✓ | ✓ | ✓ | `exo_push_device_update` |
+| `PATCH /api/me/speech` | · | · | ✓ | `exo_speech_set` |
 | `PATCH /api/projects/:x` | ✓ | ✓ | ✓ | `exo_project_update` |
 | `PATCH /api/render/templates/:x` | ✓ | ✓ | ✓ | `exo_render_template_update` |
 | `PATCH /api/saved-queries/:x` | ✓ | ✓ | ✓ | `exo_saved_query_update` |
@@ -293,6 +297,7 @@ reorder routes shipped with no way to them in the browser.
 | `POST /api/ai/runs/:x/cancel` | ✓ | · | ✓ | `exo_ai_run_cancel` |
 | `POST /api/ai/runs/:x/eval-case` | ✓ | · | ✓ | `exo_eval_case_from_run` |
 | `POST /api/ai/runs/:x/revert` | ✓ | · | · | — |
+| `POST /api/ai/speech` | ✓ | · | · | — |
 | `POST /api/ai/transcriptions` | ✓ | · | · | — |
 | `POST /api/app-auth/authorization` | ✓ | · | · | — |
 | `POST /api/attachments/:x/copy` | ✓ | ✓ | ✓ | `exo_attachment_copy` |
@@ -435,7 +440,7 @@ reorder routes shipped with no way to them in the browser.
 
 ## Routes the browser reaches and agents do not
 
-120 of them. Each is covered by a documented exemption; the reasons
+121 of them. Each is covered by a documented exemption; the reasons
 are in `scripts/check-mcp-catalog.mjs`, next to the route.
 
 - `DELETE /api/admin/ai-models/:x`
@@ -512,6 +517,7 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 - `POST /api/ai/runs/:x/cancel` (reachable from MCP)
 - `POST /api/ai/runs/:x/eval-case` (reachable from MCP)
 - `POST /api/ai/runs/:x/revert`
+- `POST /api/ai/speech`
 - `POST /api/ai/transcriptions`
 - `POST /api/app-auth/authorization`
 - `POST /api/auth/oauth2/consent`
@@ -611,6 +617,7 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 - `exo_share_create` — mcp: An owner or admin decides this at the browser or with their own token over MCP (issue #425, ADR-025 addendum). A run of the built-in AI reads text other members wrote, which ADR-030 does not fence, so a run started by an owner must not hold the owner's rights over who may reach a page or a workspace: a share, a public link or an invitation would hand the workspace to whoever the text named, and withdrawing one would lock somebody out. Listing shares and invitations stays on both surfaces.
 - `exo_share_revoke` — mcp: An owner or admin decides this at the browser or with their own token over MCP (issue #425, ADR-025 addendum). A run of the built-in AI reads text other members wrote, which ADR-030 does not fence, so a run started by an owner must not hold the owner's rights over who may reach a page or a workspace: a share, a public link or an invitation would hand the workspace to whoever the text named, and withdrawing one would lock somebody out. Listing shares and invitations stays on both surfaces.
 - `exo_share_update` — mcp: An owner or admin decides this at the browser or with their own token over MCP (issue #425, ADR-025 addendum). A run of the built-in AI reads text other members wrote, which ADR-030 does not fence, so a run started by an owner must not hold the owner's rights over who may reach a page or a workspace: a share, a public link or an invitation would hand the workspace to whoever the text named, and withdrawing one would lock somebody out. Listing shares and invitations stays on both surfaces.
+- `exo_speech_set` — mcp: When Telegram answers with a voice message and with which voice (issue #436, ADR-143) is the person's choice, and `always` spends the paying account's characters on every answer. A run of the built-in AI reads text other people wrote, and one sentence must not be able to switch that on; the API refuses it from a run's service token as well (`speech_from_run`). A person sets it in the browser or with their own token over MCP; reading it (`exo_speech_status`) is on both surfaces.
 - `exo_storage_limit_set` — mcp: An owner or admin decides this at the browser or with their own token over MCP (issue #425, ADR-025 addendum). A run of the built-in AI reads text other members wrote, which ADR-030 does not fence, so a run started by an owner must not hold the owner's rights over the deployment's limits: the storage limit and the switch that decides who chooses a run's tools are an admin's settings, and a run that could set them would set its own conditions. Reading both stays on both surfaces.
 - `exo_telegram_pairing_code` — mcp: A messenger link (issue #211, ADR-134) decides which outside chat may start runs as the person and receive their answers. A run of the built-in AI reads text other people wrote, and one sentence on such a page must not be able to make a code, move the person's Telegram conversations to another workspace or cut the link behind their back; the API refuses these routes from a run's service token as well (`channel_from_run`). A person does it in the browser or with their own token over MCP; reading the link (`exo_telegram_status`) is on both surfaces.
 - `exo_telegram_pause_set` — mcp: How long a pause ends a Telegram conversation (issue #426) is a setting of the person's messenger link, like its workspace, and every change of that link stays the person's (ADR-134). A run of the built-in AI reads text other people wrote, and one sentence on such a page must not be able to keep a conversation, with whatever foreign text it read, open for a week behind the person's back, or end every one at once; the API refuses the route from a run's service token as well (`channel_from_run`). A person does it in the browser or with their own token over MCP; reading it (`exo_telegram_status`, `link.newConversationAfterMinutes`) is on both surfaces.
@@ -634,4 +641,4 @@ are in `scripts/check-mcp-catalog.mjs`, next to the route.
 
 ---
 
-Counted against 78 documented route exemptions.
+Counted against 82 documented route exemptions.

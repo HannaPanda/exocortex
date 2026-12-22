@@ -121,6 +121,7 @@
     "openrouter": "OpenRouter",
     "cline": "Cline (suscripción)",
     "synthetic": "Synthetic (solo conexión propia)",
+    "elevenlabs": "ElevenLabs (solo lectura en voz alta)",
     "mock": "Proveedor de prueba (sin conexión)"
   },
   "catalog": {
@@ -396,7 +397,8 @@
       "kindFill": "Columnas de IA",
       "kindSuggestion": "Sugerencias",
       "kindExtraction": "Extracción de PDF",
-      "kindTranscription": "Mensajes de voz"
+      "kindTranscription": "Mensajes de voz",
+      "kindSpeech": "Lectura en voz alta, {characters} caracteres"
     },
     "connectionTable": {
       "caption": "Quién ha pagado: la conexión de la instalación, la de un espacio de trabajo o la propia de una persona.",
@@ -532,5 +534,20 @@
     "noCallsDescription": "En cuanto se llame a una herramienta, ya sea por la IA o mediante MCP, aparecerá aquí.",
     "allUsedTitle": "Se han llamado todas las herramientas",
     "allUsedDescription": "En el periodo seleccionado, cada herramienta del catálogo de esta interfaz tiene al menos una llamada."
+  },
+  "speechKey": {
+    "heading": "Clave del servidor para lectura en voz alta",
+    "intro": "Con una clave de ElevenLabs, todos los miembros pueden escuchar las respuestas en voz alta una vez que hayan dado su consentimiento. Quien tenga su propia conexión de ElevenLabs usará la suya. La lectura en voz alta se activa en «Ajustes».",
+    "loading": "Cargando clave…",
+    "loadError": "No se ha podido cargar el estado de la clave.",
+    "stored": "Hay una clave guardada que termina en …{hint} (a fecha de {date}).",
+    "none": "No hay ninguna clave guardada.",
+    "unavailable": "Esta instalación no puede guardar claves: falta la clave de cifrado.",
+    "keyLabel": "Clave de ElevenLabs",
+    "replaceLabel": "Nueva clave de ElevenLabs",
+    "save": "Guardar",
+    "remove": "Eliminar",
+    "removeTitle": "¿Eliminar la clave del servidor?",
+    "removeDescription": "A partir de entonces, eXocortex solo leerá en voz alta para los miembros que dispongan de su propia conexión de ElevenLabs."
   }
 }

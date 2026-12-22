@@ -41,6 +41,7 @@ import {
   useUserPreferences,
 } from '@/lib/api/preferences-queries';
 
+import { SpeechSettingsSection } from './speech-settings';
 import { VoiceSettingsSection } from './voice-settings';
 
 function isChatScrollMode(value: unknown): value is ChatScrollMode {
@@ -105,6 +106,7 @@ export function ChatSettings() {
       {query.isPending || query.isError ? null : <ChatDoneSection onFailed={setFailed} />}
       {query.isPending || query.isError ? null : <ChatModelsSection onFailed={setFailed} />}
       <VoiceSettingsSection />
+      <SpeechSettingsSection />
     </div>
   );
 }

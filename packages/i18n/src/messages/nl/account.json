@@ -478,7 +478,8 @@
     "providerHints": {
       "openrouter": "Een sleutel van openrouter.ai. Hiermee betaal je je chats met OpenRouter-modellen.",
       "synthetic": "Een sleutel van je Synthetic-abonnement. De Synthetic-modellen verschijnen in het modellenmenu zodra de verbinding actief is.",
-      "cline": "Een sleutel van Cline Pass. Cline Pass stopt in januari 2027."
+      "cline": "Een sleutel van Cline Pass. Cline Pass stopt in januari 2027.",
+      "elevenlabs": "Een sleutel van elevenlabs.io. Hiermee worden antwoorden aan je voorgelezen en hij wordt voor niets anders gebruikt. Stem en toestemming vind je onder „AI-chat”."
     },
     "keyLabel": "Sleutel",
     "add": "Aanmaken",
@@ -494,6 +495,7 @@
     "quota": {
       "usd": "USD",
       "requests": "Verzoeken",
+      "characters": "Tekens",
       "limit": "Limiet {value} {unit}",
       "used": "verbruikt {value} {unit}",
       "remaining": "resterend {value} {unit}",

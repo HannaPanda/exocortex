@@ -453,5 +453,22 @@
     "grant": "Toestemmen",
     "cancel": "Annuleren",
     "changed": "Inmiddels is gewijzigd waar de audio naartoe gaat. Sluit het venster en lees het opnieuw."
+  },
+  "speech": {
+    "read": "Antwoord voorlezen",
+    "stop": "Voorlezen stoppen",
+    "failed": "Het voorlezen is afgebroken. Probeer het nog eens."
+  },
+  "speechConsent": {
+    "title": "Voorlezen inschakelen",
+    "intro": "Lees voordat het eerste antwoord wordt voorgelezen kort wat er met de tekst gebeurt.",
+    "where": "De tekst van het antwoord gaat naar ElevenLabs, model {model}.",
+    "accountServer": "Dit verloopt via het ElevenLabs-account van deze server. ElevenLabs kan tekst en audio daar in de geschiedenis bewaren, en wie dit account beheert, kan ze teruglezen.",
+    "accountOwn": "Dit verloopt via je eigen ElevenLabs-account. ElevenLabs kan tekst en audio daar in de geschiedenis bewaren.",
+    "notStored": "eXocortex slaat de audio niet op. Er wordt alleen geteld hoeveel tekens er zijn voorgelezen.",
+    "renew": "De toestemming geldt voor dit model en dit account. Als een van beide verandert, vragen we het opnieuw. Je kunt je toestemming altijd intrekken in de instellingen onder „AI-chat”.",
+    "grant": "Toestemmen",
+    "cancel": "Annuleren",
+    "changed": "Inmiddels is veranderd waar de tekst naartoe gaat. Sluit het venster en lees het opnieuw."
   }
 }

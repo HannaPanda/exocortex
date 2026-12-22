@@ -160,6 +160,8 @@ from the same request class every other token is judged by
   `PATCH` and `DELETE /api/ai/conversations/:id` (rename, archive),
   `POST /api/ai/conversations/:id/attachments`,
   `POST /api/ai/conversations/:id/messages`, `POST /api/ai/runs/:id/cancel`,
+  `POST /api/ai/speech` (reading an answer out, ADR-143; the consent for it is
+  given in the browser),
   and the app's own device (issue #438, see "Deciding in the app" below):
   `POST /api/app-device/key/challenge`, `PUT /api/app-device/key`,
   `POST /api/app-device/decision-challenges`, `POST /api/app-device/decisions`;
@@ -167,7 +169,7 @@ from the same request class every other token is judged by
   signed-in apps themselves, standing decisions), the account's credentials
   and keys (`/api/me/ai-connections`, `/api/me/calendars`,
   `/api/me/channels`, a workspace's `credentials`), account deletion, data
-  export, the transcription consent, push devices and messages to oneself,
+  export, the transcription consent, the consent and choices for reading out, push devices and messages to oneself,
   every route that mints a further credential (upload and download tickets,
   a signed storage address, `?direct=1` on a file download, a collaboration
   ticket), and every share route, reads included: a page's `shares` and

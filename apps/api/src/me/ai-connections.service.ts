@@ -18,6 +18,7 @@ import {
   type AiConnectionRouteResponse,
   aiConnectionSecretPurpose,
   type AiConnectionTestResponse,
+  connectionPurposesFor,
   type CreateAiConnectionRequest,
   type DeleteAiConnectionResponse,
   PERSONAL_ROUTE_PURPOSES,
@@ -25,7 +26,6 @@ import {
   type SetAiConnectionRouteRequest,
   type TestAiConnectionRequest,
   type UpdateAiConnectionRequest,
-  USER_CONNECTION_PURPOSES,
 } from '@exocortex/contracts';
 import { type PrismaClient } from '@exocortex/database';
 import { type Logger } from '@exocortex/logger';
@@ -43,6 +43,7 @@ const PROVIDER_NAMES: Readonly<Record<string, string>> = {
   openrouter: 'OpenRouter',
   synthetic: 'Synthetic',
   cline: 'Cline',
+  elevenlabs: 'ElevenLabs',
 };
 
 const CONNECTION_SELECT = {
@@ -222,7 +223,7 @@ export class AiConnectionsService {
         provider: request.provider,
         label: request.label ?? PROVIDER_NAMES[request.provider] ?? request.provider,
         ...columns,
-        purposes: [...USER_CONNECTION_PURPOSES],
+        purposes: [...connectionPurposesFor(request.provider)],
         createdById: actor.userId,
       },
       select: CONNECTION_SELECT,
@@ -344,13 +345,19 @@ export class AiConnectionsService {
       throw new AppError('ai_connection_route_invalid', 'The order names a connection twice');
     }
     const own = await this.prisma.aiProviderConnection.findMany({
-      where: { scope: 'USER', ownerUserId: userId, id: { in: [...ids] } },
+      where: {
+        scope: 'USER',
+        ownerUserId: userId,
+        id: { in: [...ids] },
+        // One that only speaks answers no chat.
+        purposes: { has: purpose },
+      },
       select: { id: true },
     });
     if (own.length !== ids.length) {
       throw new AppError(
         'ai_connection_route_invalid',
-        'The order names a connection that is not one of your own',
+        'The order names a connection that is not one of your own, or cannot serve this purpose',
       );
     }
     const row = await this.prisma.aiConnectionRoute.upsert({

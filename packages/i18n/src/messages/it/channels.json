@@ -27,6 +27,7 @@
     "questionOpen": "C’è una domanda o un’approvazione che ti aspetta. Rispondi nel browser: {url}",
     "emptyAnswer": "L’esecuzione è terminata, ma non ha prodotto alcuna risposta. Nel browser: {url}",
     "overflow": "La risposta è ancora più lunga. Puoi leggere il resto nel browser: {url}",
+    "voiceRest": "Il resto è nel testo.",
     "notice": {
       "runDone": "La tua risposta è pronta",
       "runFailed": "Un’esecuzione non è andata a buon fine",

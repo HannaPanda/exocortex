@@ -819,7 +819,12 @@
     "voice": {
       "label": "Skonfiguruj wiadomości głosowe",
       "hint": "Ustawienia czatu AI",
-      "keywords": "wiadomość głosowa wiadomości głosowe głos mikrofon dyktowanie nagrywanie audio zgoda transkrypcja przepisywanie telegram"
+      "keywords": "wiadomość głosowa wiadomości głosowe głos mikrofon dyktowanie nagrywanie audio zgoda transkrypcja przepisywanie telegram",
+      "speechLabel": "Skonfiguruj czytanie na głos",
+      "speechKeywords": "czytanie na głos głos synteza mowy audio odsłuchaj słuchaj głośnik elevenlabs tts zgoda telegram",
+      "readLatest": "Przeczytaj na głos ostatnią odpowiedź AI",
+      "stopReading": "Zatrzymaj czytanie na głos",
+      "readKeywords": "czytaj na głos czytanie odsłuchaj słuchaj głośnik głos synteza mowy audio odpowiedź stop zatrzymaj"
     }
   },
   "documentTopBar": {

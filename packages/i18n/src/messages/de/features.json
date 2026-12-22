@@ -2216,6 +2216,18 @@
       "p4": "Den Ton behält eXocortex nicht: Er wird nach dem Umschreiben gelöscht, auch wenn es schiefgeht, spätestens nach wenigen Minuten. Jede Sprachnachricht zählt im Nutzungsbericht als eigener Lauf mit Dauer und Preis. Agenten sehen mit exo_transcription_status und exo_transcription_get, ob Sprachnachrichten gehen und wie die letzten ausgingen, nie aber, was gesagt wurde."
     }
   },
+  "vorlesen": {
+    "title": "Antworten vorlesen lassen",
+    "summary": "Lass dir eine fertige KI-Antwort vorlesen: im Chat mit dem Lautsprecher darunter, in Telegram als Sprachnachricht nach dem Text. Die Stimme kommt von ElevenLabs, und du suchst sie dir selbst aus.",
+    "where": "Unter jeder fertigen Antwort im KI-Chat. Stimme, Einwilligung und Telegram stehen in den Einstellungen, KI-Chat, Abschnitt Vorlesen.",
+    "details": {
+      "p1": "Zum Vorlesen braucht es einen Schlüssel von ElevenLabs. Entweder hat die Verwaltung unter „KI-Modelle“ einen für den ganzen Server hinterlegt, oder du legst unter „KI-Anbieter“ eine eigene Verbindung an. Hast du beides, zahlt deine eigene.",
+      "p2": "Vor dem ersten Vorlesen willigst du einmal im Browser ein. Die Einwilligung nennt das Modell und das Konto, über das der Text läuft. Ändert sich eines davon, fragt eXocortex neu. Weder ein Token noch ein Agent noch die eingebaute KI kann für dich einwilligen.",
+      "p3": "Vorgelesen wird der Text ohne Codeblöcke und ohne Formatierung. Lange Antworten kommen in Stücken: Das erste ist kurz, damit es schnell losgeht, und wenn du stoppst, wird kein weiteres geholt.",
+      "p4": "In Telegram kommt immer zuerst der Text. Die Sprachnachricht folgt, wenn du selbst gesprochen hast, immer oder nie, so wie du es einstellst. Sie liest etwa die ersten 5000 Zeichen vor.",
+      "p5": "eXocortex speichert den Ton nicht. Der Nutzungsbericht zählt, wie viele Zeichen vorgelesen wurden. Agenten sehen mit exo_speech_status, ob das Vorlesen geht und warum nicht."
+    }
+  },
   "telegram-benachrichtigungen": {
     "title": "Benachrichtigungen in deinem Telegram-Chat",
     "summary": "Ist dein Telegram-Chat verknüpft, sagt dir der Bot dort Bescheid, wenn eine Rückfrage oder Freigabe auf dich wartet oder ein Agent oder eines deiner Skripte dir absichtlich schreibt. Auf Wunsch auch, wenn eine Antwort im KI-Chat fertig ist oder ein Termin ansteht. Jede Meldung nennt nur einen Titel und den Link in den Browser.",

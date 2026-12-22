@@ -27,6 +27,7 @@
     "questionOpen": "Czeka na ciebie pytanie lub zatwierdzenie. Odpowiedz w przeglądarce: {url}",
     "emptyAnswer": "Przetwarzanie zakończone, ale nie wygenerowano żadnej odpowiedzi. W przeglądarce: {url}",
     "overflow": "Odpowiedź jest dłuższa. Resztę przeczytasz w przeglądarce: {url}",
+    "voiceRest": "Reszta znajduje się w tekście.",
     "notice": {
       "runDone": "Twoja odpowiedź jest gotowa",
       "runFailed": "Uruchomienie nie powiodło się",

@@ -27,6 +27,7 @@
     "questionOpen": "Há uma dúvida ou aprovação aguardando por você. Responda no navegador: {url}",
     "emptyAnswer": "A execução terminou, mas não gerou resposta. No navegador: {url}",
     "overflow": "A resposta é ainda mais longa. Leia o restante no navegador: {url}",
+    "voiceRest": "O restante está no texto.",
     "notice": {
       "runDone": "Sua resposta está pronta",
       "runFailed": "Uma execução não foi concluída",

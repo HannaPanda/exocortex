@@ -194,6 +194,26 @@ const EXEMPT = [
       'Consent to voice messages, given and withdrawn by the person signed in at the browser (issue #211, ADR-136). The service refuses every bearer token for it (`transcription_consent_browser_only`), an agent’s and a run’s alike, because a voice leaving the host for a provider is not a decision any credential makes on somebody’s behalf. Reading the consent and what it covers is `exo_transcription_status` on both surfaces.',
   },
   {
+    route: 'POST /api/ai/speech',
+    reason:
+      "Reads an answer out as sound for the person listening in the browser or the app (issue #436, ADR-143). The API refuses a run's service token (`speech_from_run`): an agent has the text, and nobody hears a tool. Whether it works and why not is `exo_speech_status` on both surfaces.",
+  },
+  {
+    route: '* /api/me/speech/consent',
+    reason:
+      'Consent to answers being read out, given and withdrawn by the person signed in at the browser (issue #436, ADR-143). The service refuses every bearer token for it (`speech_consent_browser_only`): text leaving the host for a provider is not a decision any credential makes on somebody’s behalf. Reading the consent is `exo_speech_status` on both surfaces.',
+  },
+  {
+    route: 'PUT /api/admin/speech-key',
+    reason:
+      "The server's ElevenLabs key (issue #436, ADR-143), typed by an admin at the browser or sent by a script with an admin's own token, never through a model: in a chat it would sit in the conversation, the run's context and the provider's logs. The API refuses it from a run's service token as well. That there is a key is `exo_speech_server_key` on both surfaces.",
+  },
+  {
+    route: 'DELETE /api/admin/speech-key',
+    reason:
+      "Removing the server's ElevenLabs key (issue #436, ADR-143) takes reading out away from every member at once, and only the admin who has the key can bring it back, so it stays where it is entered. That there is a key is `exo_speech_server_key` on both surfaces.",
+  },
+  {
     route: 'POST /api/me/invitations/*',
     reason:
       'Accepting or declining an invitation into a workspace is the invited person’s consent, given signed in at the browser with the token from the mail (issue #442). The service refuses every bearer token for it (`invitation_browser_only`), an agent’s and a run’s alike: no credential makes somebody a member. Reading the open ones is `exo_invitation_list` with `received`.',

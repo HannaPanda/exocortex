@@ -42,7 +42,7 @@ export type AiConnectionStatus = (typeof AI_CONNECTION_STATUSES)[number];
  * entry in `SYSTEM_CREDENTIAL_REFS`, so the deployment can never hold one, and
  * a model served by it reaches nobody who did not bring a key of their own.
  */
-export const AI_CONNECTION_PROVIDERS = ['openrouter', 'cline', 'synthetic'] as const;
+export const AI_CONNECTION_PROVIDERS = ['openrouter', 'cline', 'synthetic', 'elevenlabs'] as const;
 export type AiConnectionProvider = (typeof AI_CONNECTION_PROVIDERS)[number];
 
 export function isAiConnectionProvider(value: string): value is AiConnectionProvider {
@@ -76,7 +76,12 @@ export const SYSTEM_CONNECTION_IDS: Readonly<Partial<Record<AiConnectionProvider
  * the order a form offers them. Cline stays only while Cline Pass exists
  * (until January 2027, issue #405).
  */
-export const USER_CONNECTION_PROVIDERS = ['openrouter', 'synthetic', 'cline'] as const;
+export const USER_CONNECTION_PROVIDERS = [
+  'openrouter',
+  'synthetic',
+  'cline',
+  'elevenlabs',
+] as const;
 export type UserConnectionProvider = (typeof USER_CONNECTION_PROVIDERS)[number];
 
 /**
@@ -138,6 +143,13 @@ export const INFERENCE_PURPOSES = [
    * messages on (`transcriptionInferencePolicy`).
    */
   'transcription',
+  /**
+   * An answer read out (issue #436, ADR-143). The one purpose ElevenLabs
+   * serves, and nobody else serves it (`connectionPurposesFor`). Paid by the
+   * person's own key or by the one the deployment stores for everybody; a
+   * workspace holds none.
+   */
+  'speech',
 ] as const;
 export type InferencePurpose = (typeof INFERENCE_PURPOSES)[number];
 
@@ -191,6 +203,7 @@ export const INFERENCE_POLICIES: Readonly<Record<InferencePurpose, readonly AiCo
     embedding: ['SYSTEM'],
     extraction: ['SYSTEM'],
     transcription: ['USER', 'WORKSPACE', 'SYSTEM'],
+    speech: ['USER', 'SYSTEM'],
   };
 
 /**
@@ -279,8 +292,13 @@ export const WORKSPACE_CONNECTION_PURPOSES: readonly InferencePurpose[] = INFERE
  * released the connections that already existed for the same list.
  */
 export const USER_CONNECTION_PURPOSES: readonly InferencePurpose[] = INFERENCE_PURPOSES.filter(
-  (purpose) => INFERENCE_POLICIES[purpose].includes('USER'),
+  (purpose) => INFERENCE_POLICIES[purpose].includes('USER') && purpose !== 'speech',
 );
+
+/** What a person's new connection is released for: ElevenLabs speaks and does nothing else. */
+export function connectionPurposesFor(provider: string): readonly InferencePurpose[] {
+  return provider === 'elevenlabs' ? ['speech'] : USER_CONNECTION_PURPOSES;
+}
 
 /**
  * The purposes a person orders their own connections for (issue #406, stage

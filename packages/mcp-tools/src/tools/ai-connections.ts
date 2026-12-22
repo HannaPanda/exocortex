@@ -41,6 +41,7 @@ const PROVIDER_NAMES: Record<string, string> = {
   openrouter: 'OpenRouter',
   synthetic: 'Synthetic',
   cline: 'Cline',
+  elevenlabs: 'ElevenLabs',
 };
 
 const STATUS_WORDS: Record<string, string> = {
@@ -76,7 +77,7 @@ function describeTest(result: AiConnectionTestResponse): string {
   }
   const quota = result.quota;
   if (quota === null) return 'Der Schlüssel wird angenommen.';
-  const unit = quota.unit === 'usd' ? 'USD' : 'Anfragen';
+  const unit = { usd: 'USD', requests: 'Anfragen', characters: 'Zeichen' }[quota.unit];
   const parts = [
     quota.limit === null ? null : `Grenze ${quota.limit} ${unit}`,
     quota.used === null ? null : `verbraucht ${quota.used} ${unit}`,
@@ -91,7 +92,7 @@ function describeTest(result: AiConnectionTestResponse): string {
 export const aiConnectionsTool: AnyToolDefinition = defineTool({
   name: 'exo_ai_connections',
   description:
-    'Listet die eigenen KI-Anbieter-Verbindungen dieses Kontos (OpenRouter, Synthetic, Cline): ' +
+    'Listet die eigenen KI-Anbieter-Verbindungen dieses Kontos (OpenRouter, Synthetic, Cline, ElevenLabs nur zum Vorlesen): ' +
     'Name, Anbieter, Zustand, die letzten vier Zeichen des Schlüssels und wann sie zuletzt bezahlt ' +
     'hat, dazu die Reihenfolge für den Chat (die erste passende Verbindung antwortet, die ' +
     'folgenden springen ein, wenn sie vor der Antwort ablehnt). Ein Schlüssel steht nie darin. ' +
@@ -155,7 +156,7 @@ export const aiConnectionTestTool: AnyToolDefinition = defineTool({
 export const aiConnectionCreateTool: AnyToolDefinition = defineTool({
   name: 'exo_ai_connection_create',
   description:
-    'Legt eine eigene KI-Verbindung an: Anbieter (openrouter, synthetic, cline), Schlüssel und ' +
+    'Legt eine eigene KI-Verbindung an: Anbieter (openrouter, synthetic, cline, elevenlabs nur zum Vorlesen), Schlüssel und ' +
     'optional ein Name. Der Schlüssel wird verschlüsselt gespeichert und lässt sich danach nicht ' +
     'mehr lesen. Die Verbindung bezahlt ab dann die eigenen Chats mit Modellen dieses Anbieters, ' +
     'nie die von jemand anderem. Vorher mit exo_ai_connection_test prüfen.',
@@ -375,7 +376,7 @@ function describePrivacy(privacy: AiPrivacyResponse): string {
 export const aiPrivacyTool: AnyToolDefinition = defineTool({
   name: 'exo_ai_privacy',
   description:
-    'Sagt, welche KI-Anbieter (OpenRouter, Synthetic, Cline) die eigenen Aufträge sehen dürfen ' +
+    'Sagt, welche KI-Anbieter (OpenRouter, Synthetic, Cline, ElevenLabs) die eigenen Aufträge sehen dürfen ' +
     'und, mit workspaceId, welche die Inhalte dieses Arbeitsbereichs sehen dürfen. Beide Listen ' +
     'gelten zusammen; eine Anfrage an einen nicht erlaubten Anbieter wird abgelehnt und nie an ' +
     'einen anderen weitergegeben. Dazu je Anbieter, was er laut eigenen Angaben mit den Daten ' +
@@ -407,7 +408,7 @@ export const aiPrivacySetTool: AnyToolDefinition = defineTool({
   name: 'exo_ai_privacy_set',
   description:
     'Legt fest, welche KI-Anbieter die eigenen Aufträge sehen dürfen: eine Liste aus ' +
-    'openrouter, synthetic und cline, oder null für alle (wie ohne Einstellung). Gilt für jede ' +
+    'openrouter, synthetic, cline und elevenlabs, oder null für alle (wie ohne Einstellung). Gilt für jede ' +
     'Anfrage, die für dich läuft, zusammen mit der Liste des Arbeitsbereichs.',
   inputSchema: setAiPrivacyRequestSchema,
   surfaces: ['mcp'],

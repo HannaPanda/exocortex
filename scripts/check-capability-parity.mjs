@@ -129,6 +129,11 @@ const SURFACE_EXEMPT = [
       "Which AI providers may see a person's work (issue #406, stage 4, ADR-129) is that person's decision. A run of the built-in AI reads text other people wrote, and one paragraph could otherwise widen the list to a provider the person had refused, or narrow it behind their back; the API refuses the route from a run's service token as well (`ai_privacy_from_run`). A person sets it in the browser or with their own token over MCP; reading it (`exo_ai_privacy`) is on both surfaces, so a refused run can say why.",
   },
   {
+    tool: 'exo_speech_set',
+    reason:
+      "When Telegram answers with a voice message and with which voice (issue #436, ADR-143) is the person's choice, and `always` spends the paying account's characters on every answer. A run of the built-in AI reads text other people wrote, and one sentence must not be able to switch that on; the API refuses it from a run's service token as well (`speech_from_run`). A person sets it in the browser or with their own token over MCP; reading it (`exo_speech_status`) is on both surfaces.",
+  },
+  {
     tool: 'exo_telegram_pairing_code',
     reason:
       "A messenger link (issue #211, ADR-134) decides which outside chat may start runs as the person and receive their answers. A run of the built-in AI reads text other people wrote, and one sentence on such a page must not be able to make a code, move the person's Telegram conversations to another workspace or cut the link behind their back; the API refuses these routes from a run's service token as well (`channel_from_run`). A person does it in the browser or with their own token over MCP; reading the link (`exo_telegram_status`) is on both surfaces.",

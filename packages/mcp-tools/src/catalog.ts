@@ -58,6 +58,7 @@ import { RULES_TOOLS } from './tools/rules.js';
 import { SAVED_QUERY_TOOLS } from './tools/saved-queries.js';
 import { SEARCH_TOOLS } from './tools/search.js';
 import { SHARE_TOOLS } from './tools/shares.js';
+import { SPEECH_TOOLS } from './tools/speech.js';
 import { STORAGE_USAGE_TOOLS } from './tools/storage-usage.js';
 import { TEMPLATE_TOOLS } from './tools/templates.js';
 import { TOOL_ROUTING_TOOLS } from './tools/tool-routing.js';
@@ -140,6 +141,7 @@ const CATALOGUED_TOOLS: readonly AnyToolDefinition[] = [
   ...CALENDAR_ACCOUNT_TOOLS,
   ...CHANNEL_TOOLS,
   ...TRANSCRIPTION_TOOLS,
+  ...SPEECH_TOOLS,
   ...AI_CONNECTION_TOOLS,
   ...PREFERENCE_TOOLS,
   ...ACCOUNT_EXPORT_TOOLS,

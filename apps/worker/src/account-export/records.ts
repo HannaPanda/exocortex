@@ -18,6 +18,8 @@
  *     `withheld`, so a missing title reads as a decision rather than a gap.
  */
 
+import { type SpeechProfile } from '@exocortex/database';
+
 /** A value JSON can hold, which is what every record is made of. */
 export type JsonValue =
   string | number | boolean | null | JsonValue[] | { [key: string]: JsonValue };
@@ -636,5 +638,23 @@ export function pageRecord(page: PageEntry, outcome: PageOutcome): JsonRecord {
     inTrash: page.archived,
     access: page.access,
     ...('path' in outcome ? { file: outcome.path } : { skipped: outcome.skipped }),
+  };
+}
+
+/** Reading answers out (ADR-143): the consent and the choices, or that there are none. */
+export function readingOutRecord(row: SpeechProfile | null): JsonRecord {
+  return {
+    consent:
+      row === null || row.consentAt === null
+        ? null
+        : {
+            provider: row.consentProvider,
+            model: row.consentModel,
+            account: row.consentAccount?.toLowerCase() ?? null,
+            grantedAt: row.consentAt.toISOString(),
+          },
+    voiceId: row?.voiceId ?? null,
+    voiceName: row?.voiceName ?? null,
+    telegram: row?.telegram.toLowerCase() ?? null,
   };
 }

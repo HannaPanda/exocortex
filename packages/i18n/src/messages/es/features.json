@@ -2216,6 +2216,18 @@
       "p4": "eXocortex no conserva el audio: se elimina tras la transcripción, incluso si algo falla, como muy tarde al cabo de unos minutos. Cada nota de voz cuenta en el informe de uso como una ejecución independiente con su duración y precio. Los agentes pueden ver con exo_transcription_status y exo_transcription_get si las notas de voz funcionan y cómo terminaron las últimas, pero nunca lo que se dijo."
     }
   },
+  "vorlesen": {
+    "title": "Escuchar respuestas en voz alta",
+    "summary": "Escucha una respuesta de la IA ya lista: en el chat con el altavoz que hay debajo, en Telegram como mensaje de voz tras el texto. La voz procede de ElevenLabs y puedes elegirla tú.",
+    "where": "Debajo de cada respuesta lista en el chat de IA. La voz, el consentimiento y Telegram se encuentran en Ajustes, Chat de IA, sección Lectura en voz alta.",
+    "details": {
+      "p1": "Para la lectura en voz alta se necesita una clave de ElevenLabs. O bien la administración ha configurado una para todo el servidor en «Modelos de IA», o bien añades tu propia conexión en «Proveedores de IA». Si dispones de ambas, se usará la tuya.",
+      "p2": "Antes de la primera lectura en voz alta, debes dar tu consentimiento una vez en el navegador. En el consentimiento se indica el modelo y la cuenta a través de la cual se procesa el texto. Si alguno de estos datos cambia, eXocortex te lo volverá a pedir. Ni un token, ni un agente, ni la IA integrada pueden dar el consentimiento por ti.",
+      "p3": "El texto se lee en voz alta sin bloques de código y sin formato. Las respuestas largas se dividen en fragmentos: el primero es corto para empezar rápido y, si te detienes, no se solicita ninguno más.",
+      "p4": "En Telegram siempre llega primero el texto. El mensaje de voz le sigue si has hablado tú, siempre o nunca, según lo configures. Lee aproximadamente los primeros 5000 caracteres.",
+      "p5": "eXocortex no guarda el audio. El informe de uso cuenta cuántos caracteres se han leído en voz alta. Los agentes pueden consultar con exo_speech_status si la lectura en voz alta funciona y por qué no."
+    }
+  },
   "telegram-benachrichtigungen": {
     "title": "Notificaciones en tu chat de Telegram",
     "summary": "Si tu chat de Telegram está vinculado, el bot te avisará allí cuando una consulta o aprobación esté esperándote o cuando un agente o uno de tus scripts te escriba a propósito. Si lo deseas, también cuando esté lista una respuesta en el chat de IA o cuando se acerque un evento. Cada aviso solo incluye un título y el enlace al navegador.",

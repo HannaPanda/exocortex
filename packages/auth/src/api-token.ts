@@ -408,6 +408,9 @@ const APP_TOKEN_WRITES: readonly [string, RegExp][] = [
   ['POST', /^\/api\/ai\/conversations\/[^/]+\/attachments$/u],
   ['POST', /^\/api\/ai\/conversations\/[^/]+\/messages$/u],
   ['POST', /^\/api\/ai\/runs\/[^/]+\/cancel$/u],
+  // Reading an answer out (issue #436, ADR-143): changes nothing here, spends
+  // the characters of the key the person consented to.
+  ['POST', /^\/api\/ai\/speech$/u],
   // The app's own device (issue #438, ADR-140): a challenge for the key it
   // is about to generate, the key's attestation, and a decision's challenge
   // and its signature. Each route answers the app's own device only, and a

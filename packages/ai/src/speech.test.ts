@@ -1,0 +1,98 @@
+import { describe, expect, it, vi } from 'vitest';
+
+import { checkProviderKey } from './provider-check';
+import { ElevenLabsEngine, elevenLabsFailure, SpeechEngineError } from './speech';
+
+const KEY = 'elevenlabs-key-for-tests';
+
+function engine(...answers: Response[]) {
+  const fetchImpl = vi.fn(async (_url: string, _init: RequestInit) => {
+    const answer = answers.shift();
+    if (answer === undefined) throw new Error('unexpected call');
+    return answer;
+  });
+  return { fetchImpl, engine: new ElevenLabsEngine(KEY, fetchImpl) };
+}
+
+const speakInput = {
+  text: 'Hallo',
+  voiceId: 'JBFqnCBsd6RMkjVDRZzb',
+  model: 'eleven_flash_v2_5',
+  signal: new AbortController().signal,
+};
+
+describe('ElevenLabsEngine', () => {
+  it('sends the key as a header only, follows nothing and hands the sound on', async () => {
+    const test = engine(new Response('mp3', { headers: { 'content-type': 'audio/mpeg' } }));
+    const stream = await test.engine.speak(speakInput);
+    expect(await new Response(stream).text()).toBe('mp3');
+    const [url, init] = test.fetchImpl.mock.calls[0]!;
+    expect(url).toBe(
+      'https://api.elevenlabs.io/v1/text-to-speech/JBFqnCBsd6RMkjVDRZzb/stream?output_format=mp3_44100_128',
+    );
+    expect(url).not.toContain(KEY);
+    expect(init.headers).toMatchObject({ 'xi-api-key': KEY });
+    expect(init.redirect).toBe('error');
+    expect(JSON.parse(String(init.body))).toEqual({ text: 'Hallo', model_id: 'eleven_flash_v2_5' });
+  });
+
+  it('names a refusal by kind and never quotes the provider', async () => {
+    const test = engine(
+      Response.json({ detail: { status: 'quota_exceeded', message: 'Hallo' } }, { status: 401 }),
+    );
+    const error = await test.engine.speak(speakInput).catch((thrown: unknown) => thrown);
+    expect(error).toBeInstanceOf(SpeechEngineError);
+    expect(error).toMatchObject({ failure: 'quota', status: 401 });
+    expect((error as Error).message).not.toContain('Hallo');
+  });
+
+  it.each([
+    [401, null, 'key_refused'],
+    [402, null, 'quota'],
+    [404, { detail: { code: 'voice_not_found' } }, 'voice_not_found'],
+    [429, null, 'rate_limited'],
+    [500, 'broken', 'failed'],
+  ])('reads %i as %s', (status, body, failure) => {
+    expect(elevenLabsFailure(status, body)).toBe(failure);
+  });
+
+  it('reads the voices page by page', async () => {
+    const test = engine(
+      Response.json({
+        voices: [{ voice_id: 'a', name: ' Ada ', labels: { language: 'de' } }, { name: 'ohne' }],
+        has_more: true,
+        next_page_token: 'n/1',
+      }),
+      Response.json({ voices: [{ voice_id: 'b', name: 'Bob' }], has_more: false }),
+    );
+    expect(await test.engine.voices()).toEqual([
+      { id: 'a', name: 'Ada', language: 'de' },
+      { id: 'b', name: 'Bob', language: null },
+    ]);
+    expect(test.fetchImpl.mock.calls[1]?.[0]).toContain('next_page_token=n%2F1');
+  });
+});
+
+describe('checking an ElevenLabs key', () => {
+  it('asks for the subscription with the key as its own header', async () => {
+    const fetchImpl = vi.fn(async (_url: unknown, _init?: RequestInit) =>
+      Response.json({
+        character_count: 100,
+        character_limit: 1000,
+        next_character_count_reset_unix: 1_800_000_000,
+      }),
+    );
+    const result = await checkProviderKey({
+      provider: 'elevenlabs',
+      apiKey: KEY,
+      fetchImpl: fetchImpl as unknown as typeof fetch,
+    });
+    expect(result).toMatchObject({
+      ok: true,
+      quota: { unit: 'characters', limit: 1000, used: 100, remaining: 900 },
+    });
+    const headers = fetchImpl.mock.calls[0]?.[1]?.headers;
+    expect(headers).toMatchObject({ 'xi-api-key': KEY });
+    expect(headers).not.toHaveProperty('Authorization');
+  });
+});

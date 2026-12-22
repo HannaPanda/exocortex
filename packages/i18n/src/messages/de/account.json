@@ -478,7 +478,8 @@
     "providerHints": {
       "openrouter": "Ein Schlüssel von openrouter.ai. Er bezahlt deine Chats mit OpenRouter-Modellen.",
       "synthetic": "Ein Schlüssel deines Synthetic-Abos. Die Synthetic-Modelle erscheinen im Modellmenü, sobald die Verbindung aktiv ist.",
-      "cline": "Ein Schlüssel von Cline Pass. Cline Pass endet im Januar 2027."
+      "cline": "Ein Schlüssel von Cline Pass. Cline Pass endet im Januar 2027.",
+      "elevenlabs": "Ein Schlüssel von elevenlabs.io. Er liest dir Antworten vor und wird für nichts anderes benutzt. Stimme und Einwilligung stehen unter „KI-Chat“."
     },
     "keyLabel": "Schlüssel",
     "add": "Anlegen",
@@ -494,6 +495,7 @@
     "quota": {
       "usd": "USD",
       "requests": "Anfragen",
+      "characters": "Zeichen",
       "limit": "Grenze {value} {unit}",
       "used": "verbraucht {value} {unit}",
       "remaining": "übrig {value} {unit}",

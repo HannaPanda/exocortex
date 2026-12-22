@@ -22,6 +22,7 @@ import {
   useAnswerInsertContext,
   usePageInsertTargets,
 } from './page-insert';
+import { ReadLatestAnswerCommand } from './read-aloud';
 
 const INSERTED_FEEDBACK_MS = 2000;
 
@@ -282,6 +283,15 @@ export function AnswerInsertScope({
   return (
     <AnswerInsertProvider value={value}>
       <LatestAnswerCommand markdown={running ? null : latestAnswer(messages)} />
+      <ReadLatestAnswerCommand
+        runId={
+          running
+            ? null
+            : (messages.findLast(
+                ({ role, content }) => role === 'assistant' && content.trim() !== '',
+              )?.runId ?? null)
+        }
+      />
       {children}
     </AnswerInsertProvider>
   );

@@ -2216,6 +2216,18 @@
       "p4": "O eXocortex não mantém o áudio: ele é excluído após a transcrição, mesmo que algo dê errado, no máximo após alguns minutos. Cada mensagem de voz conta no relatório de uso como uma execução própria, com duração e preço. Agentes conseguem ver com exo_transcription_status e exo_transcription_get se as mensagens de voz funcionam e como as últimas terminaram, mas nunca o que foi dito."
     }
   },
+  "vorlesen": {
+    "title": "Ouvir as respostas em voz alta",
+    "summary": "Ouça uma resposta pronta da IA: no chat, com o alto-falante abaixo dela; no Telegram, como mensagem de voz depois do texto. A voz vem da ElevenLabs, e você mesmo a escolhe.",
+    "where": "Abaixo de cada resposta pronta no chat de IA. A voz, o consentimento e o Telegram ficam em Configurações, Chat de IA, seção Leitura em voz alta.",
+    "details": {
+      "p1": "A leitura em voz alta precisa de uma chave da ElevenLabs. Ou a administração cadastrou uma para todo o servidor em “Modelos de IA”, ou você cria uma conexão própria em “Provedores de IA”. Se houver as duas, a sua é a que paga.",
+      "p2": "Antes da primeira leitura, você dá o seu consentimento uma vez no navegador. Ele indica o modelo e a conta pela qual o texto passa. Se um deles mudar, o eXocortex pergunta de novo. Nem um token, nem um agente, nem a IA integrada pode consentir por você.",
+      "p3": "O texto é lido sem blocos de código e sem formatação. Respostas longas chegam em partes: a primeira é curta, para começar logo, e se você parar, nenhuma outra é buscada.",
+      "p4": "No Telegram, o texto sempre chega primeiro. A mensagem de voz vem depois: quando você mesmo falou, sempre ou nunca, conforme a sua configuração. Ela lê aproximadamente os primeiros 5000 caracteres.",
+      "p5": "O eXocortex não armazena o áudio. O relatório de uso conta quantos caracteres foram lidos. Com exo_speech_status, os agentes veem se a leitura funciona e, se não, por quê."
+    }
+  },
   "telegram-benachrichtigungen": {
     "title": "Notificações no seu chat do Telegram",
     "summary": "Se o seu chat do Telegram estiver vinculado, o bot avisa você por lá quando uma pergunta ou aprovação estiver esperando por você ou quando um agente ou um dos seus scripts escrever intencionalmente para você. Se quiser, também quando uma resposta no chat de IA estiver pronta ou um compromisso estiver próximo. Cada aviso traz apenas um título e o link para o navegador.",

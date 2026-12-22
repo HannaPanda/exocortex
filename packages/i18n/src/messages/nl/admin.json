@@ -121,6 +121,7 @@
     "openrouter": "OpenRouter",
     "cline": "Cline (abonnement)",
     "synthetic": "Synthetic (alleen eigen verbinding)",
+    "elevenlabs": "ElevenLabs (alleen voorlezen)",
     "mock": "Testprovider (offline)"
   },
   "catalog": {
@@ -396,7 +397,8 @@
       "kindFill": "AI-kolommen",
       "kindSuggestion": "Suggesties",
       "kindExtraction": "Pdf-extractie",
-      "kindTranscription": "Spraakberichten"
+      "kindTranscription": "Spraakberichten",
+      "kindSpeech": "Voorlezen, {characters} tekens"
     },
     "connectionTable": {
       "caption": "Wie er betaald heeft: de verbinding van de installatie, die van een werkruimte of de eigen verbinding van een persoon.",
@@ -532,5 +534,20 @@
     "noCallsDescription": "Zodra een tool wordt aangeroepen, door de AI of via MCP, verschijnt deze hier.",
     "allUsedTitle": "Elke tool is aangeroepen",
     "allUsedDescription": "In de geselecteerde periode is elke tool in de catalogus van deze interface minstens één keer aangeroepen."
+  },
+  "speechKey": {
+    "heading": "Serversleutel voor voorlezen",
+    "intro": "Met een sleutel van ElevenLabs kunnen alle leden antwoorden laten voorlezen, zodra ze daar zelf mee hebben ingestemd. Wie een eigen ElevenLabs-verbinding heeft, gebruikt die van zichzelf. Voorlezen wordt ingeschakeld onder „Instellingen”.",
+    "loading": "Sleutel wordt geladen …",
+    "loadError": "De status van de sleutel kon niet worden geladen.",
+    "stored": "Er is een sleutel opgeslagen, deze eindigt op …{hint} (status op {date}).",
+    "none": "Er is geen sleutel opgeslagen.",
+    "unavailable": "Deze installatie kan geen sleutels opslaan: de sleutel voor versleuteling ontbreekt.",
+    "keyLabel": "ElevenLabs-sleutel",
+    "replaceLabel": "Nieuwe ElevenLabs-sleutel",
+    "save": "Opslaan",
+    "remove": "Verwijderen",
+    "removeTitle": "Serversleutel verwijderen?",
+    "removeDescription": "Daarna leest eXocortex alleen nog voor aan leden die een eigen ElevenLabs-verbinding hebben."
   }
 }

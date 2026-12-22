@@ -453,5 +453,22 @@
     "grant": "I consent",
     "cancel": "Cancel",
     "changed": "Where the audio goes has changed in the meantime. Close this dialog and review it again."
+  },
+  "speech": {
+    "read": "Read answer aloud",
+    "stop": "Stop reading aloud",
+    "failed": "Reading aloud was interrupted. Try again."
+  },
+  "speechConsent": {
+    "title": "Turn on reading aloud",
+    "intro": "Before the first answer is read aloud, take a quick look at what happens with the text.",
+    "where": "The text of the answer is sent to ElevenLabs, model {model}.",
+    "accountServer": "It runs via this server’s ElevenLabs account. ElevenLabs can keep the text and audio in the history there, and whoever manages this account can read it.",
+    "accountOwn": "It runs via your own ElevenLabs account. ElevenLabs can keep the text and audio in the history there.",
+    "notStored": "eXocortex does not save the audio. It only counts how many characters were read aloud.",
+    "renew": "Your consent applies to this model and this account. If either changes, we will ask again. You can revoke it at any time in the settings under “AI Chat”.",
+    "grant": "Agree",
+    "cancel": "Cancel",
+    "changed": "Where the text is sent has changed in the meantime. Close the window and review it again."
   }
 }

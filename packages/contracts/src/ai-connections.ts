@@ -141,10 +141,10 @@ export type AiConnectionTestProblem = z.infer<typeof aiConnectionTestProblemSche
  * What the provider says about the account behind a key, as it said it.
  * Numbers are never invented: a field the provider did not name is null.
  * `requests` counts requests of a subscription (Synthetic), `usd` dollars of
- * credit (OpenRouter).
+ * credit (OpenRouter), `characters` the characters of a month (ElevenLabs).
  */
 export const aiConnectionQuotaSchema = z.object({
-  unit: z.enum(['requests', 'usd']),
+  unit: z.enum(['requests', 'usd', 'characters']),
   limit: z.number().nonnegative().nullable(),
   used: z.number().nonnegative().nullable(),
   remaining: z.number().nullable(),
