@@ -26,12 +26,12 @@ const OAUTH_AUTHORIZE_PATH = '/api/auth/oauth2/authorize';
  * accepted as the way on, so the parameter can never send anybody elsewhere.
  */
 const APP_CONSENT_PREFIX = '/app-verbinden?';
-const INVITATION_PATH = /^\/einladung\/[\w%-]+$/;
+const INVITATION_PREFIX = '/einladung/';
 
 function oauthContinuation(params: URLSearchParams): string | null {
   const next = params.get('weiter');
   if (next !== null) {
-    return INVITATION_PATH.test(next) || next.startsWith(APP_CONSENT_PREFIX) ? next : null;
+    return next.startsWith(INVITATION_PREFIX) || next.startsWith(APP_CONSENT_PREFIX) ? next : null;
   }
   if (params.get('client_id') === null || params.get('redirect_uri') === null) return null;
   return `${OAUTH_AUTHORIZE_PATH}?${params.toString()}`;
