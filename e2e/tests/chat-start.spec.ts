@@ -80,7 +80,7 @@ test('shows the answer to /help as a list, one command per item (issue #300)', a
   const items = answer.getByRole('listitem');
   expect(await items.count()).toBeGreaterThan(5);
   // The name is set apart from its description, not run into it.
-  await expect(answer.locator('li code').filter({ hasText: /^\/help$/u })).toHaveCount(1);
+  await expect(answer.locator('li code').filter({ hasText: /^\/help <.+>$/u })).toHaveCount(1);
 });
 
 test.describe('on a phone', () => {
