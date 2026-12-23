@@ -104,19 +104,6 @@ async function collectFile(
     return taken.count;
   });
   if (claimed === 0) return false;
-  // Its text or description leaves the page's search text with it.
-  const place = await context.prisma.attachment.findUnique({
-    where: { id: file.id },
-    select: { documentId: true, workspaceId: true },
-  });
-  if (place !== null && place.documentId !== null) {
-    await context.queues.enqueue(QUEUE_NAMES.searchIndexing, {
-      correlationId: context.payload.correlationId,
-      documentId: place.documentId,
-      workspaceId: place.workspaceId,
-      reason: 'attachment_text',
-    });
-  }
   let removed = true;
   for (const key of [file.storageKey, file.previewKey]) {
     if (key === null) continue;
@@ -130,7 +117,33 @@ async function collectFile(
       });
     }
   }
+  await reindexPageOf(context, file.id);
   return removed;
+}
+
+/**
+ * A collected file's text or description leaves its page's search text. Last,
+ * and never a reason to fail: the row is claimed already, so nothing would come
+ * back for the objects.
+ */
+async function reindexPageOf(context: MaintenanceContext, attachmentId: string): Promise<void> {
+  try {
+    const place = await context.prisma.attachment.findUnique({
+      where: { id: attachmentId },
+      select: { documentId: true, workspaceId: true },
+    });
+    if (place === null || place.documentId === null) return;
+    await context.queues.enqueue(QUEUE_NAMES.searchIndexing, {
+      correlationId: context.payload.correlationId,
+      documentId: place.documentId,
+      workspaceId: place.workspaceId,
+      reason: 'attachment_text',
+    });
+  } catch (error) {
+    context.logger.error('Failed to re-index the page of a collected file', error, {
+      attachmentId,
+    });
+  }
 }
 
 /**

@@ -1039,14 +1039,16 @@ Every two minutes (issue #463, ADR-155), and nothing where no workspace has
 `search.describePictures` on. Two halves:
 
 1. up to ten pictures on pages without a description in the workspace's
-   language, newest first, go to `attachment-text` with reason `describe`, at
+   language, those never asked about first, newest first, go to `attachment-text` with reason `describe`, at
    the lowest priority of that queue: nobody waits for one. Taking a picture
    moves its `imageDescribeRetryAt` an hour ahead, so a slow queue does not get
    the same ten again. The job describes, screens (ADR-096) and re-indexes. It
    never throws: a picture the provider refuses is asked about again a day
    later, three times in all (`imageDescribeAttempts`); an outage, a missing key
    or an empty account counts against no picture and pauses them for half an
-   hour.
+   hour. From the third different picture refused in a row on, a refusal does not
+   count either and pauses them too, because then it is hardly the pictures; each
+   is asked about once a day until one is described.
 2. up to a hundred pages whose search text and descriptions disagree are
    re-indexed. What the text holds is read from its block map. This is how
    switching the setting off takes effect, and it catches a picture that was
