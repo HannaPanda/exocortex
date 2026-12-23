@@ -1,4 +1,4 @@
-import { AI_RUN_PICKUP_GRACE_MS, deriveAiRunTimeouts } from '@exocortex/contracts';
+import { AI_RUN_PICKUP_GRACE_MS, deriveAiRunTimeouts, QUEUE_NAMES } from '@exocortex/contracts';
 import {
   DELETED_ATTACHMENT_TEXT,
   findUnreferencedPropertyFiles,
@@ -104,6 +104,19 @@ async function collectFile(
     return taken.count;
   });
   if (claimed === 0) return false;
+  // Its text or description leaves the page's search text with it.
+  const place = await context.prisma.attachment.findUnique({
+    where: { id: file.id },
+    select: { documentId: true, workspaceId: true },
+  });
+  if (place !== null && place.documentId !== null) {
+    await context.queues.enqueue(QUEUE_NAMES.searchIndexing, {
+      correlationId: context.payload.correlationId,
+      documentId: place.documentId,
+      workspaceId: place.workspaceId,
+      reason: 'attachment_text',
+    });
+  }
   let removed = true;
   for (const key of [file.storageKey, file.previewKey]) {
     if (key === null) continue;

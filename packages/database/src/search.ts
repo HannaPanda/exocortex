@@ -343,7 +343,11 @@ function keywordSearchSql(query: SearchQuery): Prisma.Sql {
 const liveAttachmentSql = Prisma.sql`(
   file."deletedAt" IS NULL
   AND file."documentId" = passage."documentId"
-  AND file."textStatus" = 'READY'
+  AND (
+    file."textStatus" = 'READY'
+    -- A picture has its description instead of a text (ADR-155).
+    OR (file."imageDescription" IS NOT NULL AND NOT file."isCover")
+  )
 )`;
 
 /**

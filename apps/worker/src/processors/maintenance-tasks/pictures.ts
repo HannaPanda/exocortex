@@ -110,7 +110,8 @@ async function reindexWhereDifferent(
     JOIN "document_search_index" i ON i."documentId" = a."documentId"
     JOIN "document" d ON d."id" = a."documentId"
     WHERE a."workspaceId" = ANY(${workspaceIds}::text[])
-      AND a."imageDescription" IS NOT NULL
+      -- One deleted for good has lost its description, not its place in the text.
+      AND (a."imageDescription" IS NOT NULL OR a."deletedAt" IS NOT NULL)
       AND a."mimeType" = ANY(${PICTURE_TYPES})
       AND i."blockMap" IS NOT NULL
       AND (

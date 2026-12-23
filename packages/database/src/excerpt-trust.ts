@@ -100,6 +100,9 @@ export async function excerptAttachmentTrust(
         COALESCE(a."correctedText", a."extractedText") IS NOT NULL
         -- What a vision model read off a picture is the file's as well (ADR-155).
         OR (a."imageDescription" IS NOT NULL AND NOT a."isCover")
+        -- Gone for good, so its words are too, but the projection may still
+        -- hold them until it was rebuilt; the times below say how long.
+        OR (a."deletedAt" IS NOT NULL AND NOT a."isCover")
       )
       AND (
         a."deletedAt" IS NULL

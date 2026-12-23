@@ -46,7 +46,9 @@ the picture (ADR-096). New words clear the old screening.
 **A refusal is the picture's, an outage is not.** A provider's filter refuses a
 harmless picture now and then. After three refusals, a day apart, the picture stays
 without a description, and the page is found as before. A missing key, a limit or an
-outage counts against no picture.
+outage counts against no picture. A provider may word a spent limit or a wrong model
+name as a refusal too, so from the third different picture refused in a row on, no
+refusal counts until a picture is described again; each is asked about once a day.
 
 **One comparison instead of many announcements.** The sweep compares which pictures
 the search text holds with which it should hold, and re-indexes the pages where the

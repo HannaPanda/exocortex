@@ -17,6 +17,6 @@ describe('extractionPriority', () => {
   });
 
   it('stays inside the range BullMQ accepts', () => {
-    expect(extractionPriority(10_000_000)).toBe(2_097_152);
+    expect(extractionPriority(10_000_000)).toBe(2_097_151);
   });
 });

@@ -4,9 +4,15 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 
 import { AiProviderError } from '@exocortex/ai';
 import { loadDotEnv } from '@exocortex/config';
-import { attachmentDownloadPath, type Settings, settingsSchema } from '@exocortex/contracts';
+import {
+  ATTACHMENT_SEARCH_TEXT_MAX_CHARS,
+  attachmentDownloadPath,
+  type Settings,
+  settingsSchema,
+} from '@exocortex/contracts';
 import {
   createPrismaClient,
+  DELETED_ATTACHMENT_TEXT,
   excerptAttachmentTrust,
   generateOrderKey,
   PostgresSearchAdapter,
@@ -51,7 +57,13 @@ let answer: (label: string) => string = () => 'Ein Papagei sitzt auf einem Fahrr
 const settings = async (): Promise<Settings> =>
   settingsSchema.parse({ 'search.describePictures': on });
 const queues = {
-  enqueue: async (queue: string, payload: Record<string, unknown>) => {
+  enqueue: async (
+    queue: string,
+    payload: Record<string, unknown>,
+    options?: { priority?: number },
+  ) => {
+    // BullMQ's own check: the queue of the first rollout refused every job.
+    if ((options?.priority ?? 0) > 2 ** 21 - 1) throw new Error('Priority out of range');
     jobs.push({ queue, payload });
   },
 } as unknown as QueueRegistry;
@@ -311,6 +323,54 @@ describe('pictures found by what they show', () => {
     const waiting = await row(second.attachmentId);
     expect(waiting.imageDescribeAttempts).toBe(0);
     expect(waiting.imageDescribeRetryAt?.getTime()).toBeGreaterThan(Date.now());
+  });
+
+  it('does not hold it against the pictures when every one of them is refused', async () => {
+    const all = await Promise.all(Array.from({ length: 5 }, () => pageWithPicture()));
+    answer = () => {
+      throw new AiProviderError('ai_vision_unavailable', 'key limit', { status: 403 });
+    };
+    await sweep();
+    const rows = await Promise.all(all.map((page) => row(page.attachmentId)));
+    expect(rows.reduce((sum, picture) => sum + picture.imageDescribeAttempts, 0)).toBe(2);
+    expect(asked).toHaveLength(3);
+  });
+
+  it('finds one whose words had no room beside a long file', async () => {
+    const { documentId, attachmentId } = await pageWithPicture();
+    await prisma.attachment.create({
+      data: {
+        workspaceId,
+        documentId,
+        filename: 'buch.pdf',
+        mimeType: 'application/pdf',
+        byteSize: 1,
+        storageKey: `test/book-${documentId}`,
+        createdById: userId,
+        createdAt: new Date(0),
+        textStatus: 'READY',
+        extractedText: 'Wort '.repeat(ATTACHMENT_SEARCH_TEXT_MAX_CHARS / 5),
+      },
+    });
+    await index(documentId);
+    await sweep();
+    expect((await find('Papagei'))[0]).toMatchObject({ documentId, attachment: { attachmentId } });
+    expect(await sweep()).toBe(0);
+  });
+
+  it('keeps the words foreign after the file is gone, until they are out of the text', async () => {
+    const { documentId, attachmentId } = await pageWithPicture();
+    await sweep();
+    await prisma.attachment.update({
+      where: { id: attachmentId },
+      data: { deletedAt: new Date(), ...DELETED_ATTACHMENT_TEXT },
+    });
+    const excerpt = [{ documentId, snippet: 'Ein <mark>Papagei</mark> sitzt' }];
+    expect((await excerptAttachmentTrust(prisma, strangerId, excerpt))[0]).toMatchObject({
+      trusted: false,
+    });
+    await sweep();
+    expect(await find('Papagei')).toHaveLength(0);
   });
 
   it('lets a picture that times out every time stand behind the others', async () => {

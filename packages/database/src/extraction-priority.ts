@@ -11,8 +11,8 @@ import { type PrismaClient } from './client';
  */
 export const EXTRACTION_FRONT_SLOTS = 3;
 
-/** BullMQ's largest priority; a lower number runs first. */
-const MAX_PRIORITY = 2_097_152;
+/** BullMQ's largest priority, one more is refused; a lower number runs first. */
+const MAX_PRIORITY = 2_097_151;
 
 /**
  * The BullMQ priority for one more of an uploader's files, given how many of

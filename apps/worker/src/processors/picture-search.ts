@@ -14,6 +14,8 @@ import { type ToolImageDescriber } from '../tool-images';
 
 /** After this many refusals a picture stays without a description. */
 export const PICTURE_MAX_ATTEMPTS = 3;
+/** This many different pictures refused without one described between them: not the pictures. */
+const REFUSALS_IN_A_ROW = 3;
 const REFUSED_RETRY_MS = 24 * 60 * 60 * 1000;
 const OUTAGE_RETRY_MS = 30 * 60 * 1000;
 
@@ -36,15 +38,31 @@ export function describesPictures(settings: Settings): boolean {
 }
 
 /**
- * Whether the picture itself is why no description came. A provider's filter
+ * Whether the picture itself may be why no description came. A provider's filter
  * refuses one with a 4xx (one of 38 in the measurement), and asking again and
  * again would change nothing. A key, a limit or an outage says nothing about
- * the picture, so it does not count against it.
+ * the picture, so it does not count against it. The same 4xx can also mean a
+ * spent key limit or a wrong model name, which only shows when picture after
+ * picture gets it; the caller watches for that.
  */
 export function isAboutThePicture(error: unknown): boolean {
   if (error instanceof PictureUnreadableError) return true;
   if (!(error instanceof AiProviderError) || error.status === null) return false;
   return [400, 403, 413, 415, 422].includes(error.status);
+}
+
+/** A picture in a page, not yet described in a language anybody chose. */
+function owedADescription(attachment: {
+  isCover: boolean;
+  mimeType: string;
+  imageDescription: string | null;
+  imageDescriptionLanguage: string | null;
+}): boolean {
+  return (
+    !attachment.isCover &&
+    isAttachmentImageSource(attachment.mimeType) &&
+    (attachment.imageDescription === null || attachment.imageDescriptionLanguage === null)
+  );
 }
 
 /**
@@ -65,6 +83,7 @@ export function createPictureDescription(dependencies: {
 }) {
   const { prisma } = dependencies;
   let pausedUntil = 0;
+  const refusedInARow = new Set<string>();
 
   return async (input: {
     attachment: {
@@ -85,11 +104,7 @@ export function createPictureDescription(dependencies: {
     const { attachment, payload, logger } = input;
     // Asked again here, because the job may have waited behind an import: the
     // workspace may have changed its mind, a run may have described it.
-    if (attachment.documentId === null || attachment.isCover) return;
-    if (!isAttachmentImageSource(attachment.mimeType)) return;
-    if (attachment.imageDescription !== null && attachment.imageDescriptionLanguage !== null) {
-      return;
-    }
+    if (attachment.documentId === null || !owedADescription(attachment)) return;
     if (!describesPictures(await dependencies.settings(attachment.workspaceId))) return;
 
     const later = async (ms: number, attempts?: number): Promise<void> => {
@@ -122,10 +137,17 @@ export function createPictureDescription(dependencies: {
         language: await pictureLanguage(prisma, attachment.workspaceId),
       });
     } catch (error) {
-      const refused = isAboutThePicture(error);
+      const mayBeRefused = isAboutThePicture(error);
       const attempts = attachment.imageDescribeAttempts + 1;
+      if (mayBeRefused && !(error instanceof PictureUnreadableError)) {
+        refusedInARow.add(attachment.id);
+      }
+      const refused = mayBeRefused && refusedInARow.size < REFUSALS_IN_A_ROW;
       if (refused) {
         await later(REFUSED_RETRY_MS, attempts);
+      } else if (mayBeRefused) {
+        pausedUntil = Date.now() + OUTAGE_RETRY_MS;
+        await later(REFUSED_RETRY_MS);
       } else {
         pausedUntil = Date.now() + OUTAGE_RETRY_MS;
         await later(OUTAGE_RETRY_MS);
@@ -140,6 +162,7 @@ export function createPictureDescription(dependencies: {
       });
       return;
     }
+    refusedInARow.clear();
     if (description === null) return;
 
     // Without an answer it stays foreign, which is the safe half (ADR-096).
