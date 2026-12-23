@@ -123,9 +123,12 @@ export async function drawCodeBlocks(
 
 /** The line a fence ends on, or the last one when nobody closed it. */
 function closingLine(lines: readonly string[], start: number, marker: string): number {
-  const close = new RegExp(`^[\\s>]*${marker[0] === '~' ? '~' : '`'}{${marker.length},}\\s*$`);
   for (let index = start + 1; index < lines.length; index += 1) {
-    if (close.test(lines[index] ?? '')) return index;
+    const fence = (lines[index] ?? '').replace(/^[\s>]*/, '').trimEnd();
+    // Nothing but the marker's own character, at least as often as it opened.
+    if (fence.length >= marker.length && fence === (marker[0] ?? '').repeat(fence.length)) {
+      return index;
+    }
   }
   return lines.length - 1;
 }
