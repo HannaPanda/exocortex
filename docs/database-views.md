@@ -770,7 +770,7 @@ share the name; the export writes the title the database carries now.
 
 The entity layer (issue #47) adds no model. An entity is a row in an ordinary
 database — one `Document` with `type: 'COLLECTION'`, its rows `PAGE`s
-underneath ([ADR-011](adr/ADR-011-databases-are-documents.md)) — and that is
+underneath ([ADR-011](adr/ADR-011-database-rows-are-documents.md)) — and that is
 the whole point: a row already has a title, a body, references, a place in the
 tree and a view a person can sort, filter and prune. A typed `Entity` table
 would have needed all of that built again.

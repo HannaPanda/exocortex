@@ -116,6 +116,40 @@ and the gate makes sure it gets written at all.
    summary or `details.p1`, a `ui` without its `where` (or a `where` without a
    `ui`), and words for an id the registry no longer has all go red.
 
+5. **Give it a place in the handbook.** See the next section.
+
+## The handbook
+
+`docs/manual/` is the handbook for people who use eXocortex, in English like the
+rest of the repository. A chapter is a Markdown file somebody writes: what the
+chapter is about, the first steps, who may do what. The descriptions of the
+functions are not written there. A marker names their ids, and
+`scripts/check-manual.mjs` puts the English words of the catalogue between it and
+its end:
+
+```md
+<!-- features: eingang web-clipper -->
+
+(filled in by the script, never edited)
+
+<!-- /features -->
+```
+
+For a new feature:
+
+1. Put its id into the marker of the chapter where somebody would look for it.
+2. Run `node scripts/check-manual.mjs --write`, after `pnpm i18n:translate`,
+   because it takes the English words.
+3. Read the chapter's steps and its section on roles: do they still say what
+   happens?
+
+`build.sh` runs the same script without `--write`. It goes red for a feature in
+no chapter, for a chapter that does not say what the application says, for a
+chapter the index does not name, and for a relative link in `README.md`,
+`AGENTS.md`, `CLAUDE.md` or `docs/` that leads to no file or heading. It cannot
+tell whether the steps are right. Why the handbook is not a part of the
+application of its own: `docs/spikes/in-app-handbook-440.md`.
+
 ## What the gate reads, and what it does not
 
 Three inventories, all out of the source, none of them hand-kept:

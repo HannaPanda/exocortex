@@ -554,7 +554,7 @@ Two steps:
      ([ADR-064](adr/ADR-064-a-local-file-arrives-through-an-upload-ticket.md)).
    - **already public on the web**: `exo_attachment_upload_url`, which fetches
      it here through the same address check web research uses
-     ([ADR-033](adr/ADR-033-web-research-is-two-rest-calls.md)): checked again
+     ([ADR-033](adr/ADR-033-web-research-through-rest.md)): checked again
      on every redirect hop (at most three), the socket pinned to the address
      that was judged (issue #178), 15 seconds per hop, with a user agent naming
      the product (Wikimedia Commons refuses a request without one), cut off at

@@ -43,15 +43,15 @@
  * with nobody having to describe it.
  */
 
-import { readdirSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { collectTools, readBlock, readStringLiteral, repoRoot } from './lib/api-surface.mjs';
+import { collectTools, repoRoot } from './lib/api-surface.mjs';
+import { collectRegistry } from './lib/feature-registry.mjs';
 import { fail, info, ok, step } from './lib/gate-log.mjs';
 import { readNamespace, SOURCE_LOCALE } from './lib/i18n-catalog.mjs';
 import { collectScreens } from './lib/web-screens.mjs';
 
-const REGISTRY_DIR = join(repoRoot, 'packages/features/src/features');
 const AUTOMATION_CONTRACT = join(repoRoot, 'packages/contracts/src/automations.ts');
 
 /**
@@ -94,73 +94,6 @@ function enumMembers(name) {
     cursor += 1;
   }
   return [...source.slice(open, cursor).matchAll(/'([A-Z_]+)'/g)].map((match) => match[1]);
-}
-
-// ---------------------------------------------------------------------------
-// The registry
-// ---------------------------------------------------------------------------
-
-/**
- * Every `defineFeature({ … })` in the registry, read as text.
- *
- * Text and not an import, for the reason every gate here is: this has to run
- * with plain `node` before anything is built. The scan going quiet is what
- * `scripts/gates.test.ts` watches for, and the count below collapsing to zero
- * is what fails the run if it ever does.
- */
-function collectRegistry() {
-  const entries = [];
-  for (const file of readdirSync(REGISTRY_DIR).filter((name) => name.endsWith('.ts'))) {
-    const rel = `packages/features/src/features/${file}`;
-    const source = readFileSync(join(REGISTRY_DIR, file), 'utf8');
-    const opener = /\bdefineFeature\s*\(\s*\{/g;
-    let match;
-    while ((match = opener.exec(source)) !== null) {
-      const block = readBlock(source, opener.lastIndex - 1).text;
-      const id = block.match(/\bid:\s*'([^']+)'/)?.[1];
-      if (id === undefined) continue;
-      entries.push({
-        id,
-        where: `${rel}:${source.slice(0, match.index).split('\n').length}`,
-        hasUi: /\bui:\s*\{/.test(block),
-        tools: stringArray(block, 'tools'),
-        screens: stringArray(block, 'screens'),
-        automationTriggers: stringArray(block, 'automationTriggers'),
-        automationActions: stringArray(block, 'automationActions'),
-      });
-    }
-  }
-  return entries;
-}
-
-/**
- * The string literals of `key: [ … ]` inside a block, or none.
- *
- * `readStringLiteral` rather than a character class, so an apostrophe inside a
- * German summary a few lines above cannot end an entry early.
- */
-function stringArray(block, key) {
-  const start = block.search(new RegExp(`\\b${key}:\\s*\\[`));
-  if (start === -1) return [];
-  const open = block.indexOf('[', start);
-  let depth = 1;
-  let cursor = open + 1;
-  const found = [];
-  while (cursor < block.length && depth > 0) {
-    const char = block[cursor];
-    if (char === '[') depth += 1;
-    else if (char === ']') depth -= 1;
-    else if (char === "'" || char === '"' || char === '`') {
-      const literal = readStringLiteral(block, cursor);
-      if (literal !== null) {
-        found.push(literal.text);
-        cursor = literal.end;
-        continue;
-      }
-    }
-    cursor += 1;
-  }
-  return found;
 }
 
 // ---------------------------------------------------------------------------

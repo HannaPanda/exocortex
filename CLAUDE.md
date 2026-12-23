@@ -86,8 +86,8 @@ file is the contract for automated sessions. Read it before changing code.
     it: it reads the packages, queues, maintenance tasks, compose services and
     systemd units out of the source and fails the build when a document stops
     naming one, plus a list of claims paired with the file that disproves them.
-    Two habits the gate cannot enforce: the README's "What works today" and
-    "Not built" sections describe today, and a sentence calling something
+    Two habits the gate cannot enforce: `docs/what-works.md` and the README's
+    "Not built" section describe today, and a sentence calling something
     planned or deferred is a claim that has to be deleted the day it stops
     being true.
 14. **The licence is PolyForm Noncommercial 1.0.0, and the project is called
@@ -113,6 +113,9 @@ file is the contract for automated sessions. Read it before changing code.
     that date is what tells every reader it is new to them (ADR-040). The gate
     counts, it cannot read: an entry that is complete and wrong passes, which
     is why the summary is written for the person and not for the counter.
+    The entry also gets its place in the handbook (`docs/manual/`): its id in a
+    chapter's marker, then `node scripts/check-manual.mjs --write`, which quotes
+    the English words; the gate goes red without it (issue #440).
 16. **A place or an action a person looks for belongs in the command palette.**
     `Strg + K` is a way into the whole application, not a side feature kept
     up afterwards (issue #148). A feature that brings a screen, a settings
@@ -237,10 +240,10 @@ bash scripts/deploy.sh # build.sh, then a review of the change by a separate
                        # ("Deploy gates" below).
 ```
 
-`build.sh` is the one to reach for: it runs the seventeen hard gates that have no
+`build.sh` is the one to reach for: it runs the eighteen hard gates that have no
 bypass (package boundaries, `.env.example` sync, brand spelling, semantic
 colours, MCP catalogue completeness, capability parity, feature registry
-coverage, command palette coverage, documentation currency, the unit/integration test split, typecheck
+coverage, command palette coverage, the user handbook, documentation currency, the unit/integration test split, typecheck
 coverage, migration reproducibility, message catalogue parity, the message
 keys the code uses, the inline text ratchet, secret scanning, dependency
 advisories) as well as the checks below, in

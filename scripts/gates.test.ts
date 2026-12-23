@@ -757,6 +757,39 @@ describe('feature registry coverage (check-feature-coverage.mjs)', () => {
   });
 });
 
+describe('user handbook (check-manual.mjs)', () => {
+  const CHAPTER = 'docs/manual/search.md';
+
+  it('is green: every feature has its place and every link leads somewhere', () => {
+    expect(gate('check-manual.mjs').status).toBe(0);
+  });
+
+  it('goes red for a feature in no chapter', () => {
+    editFile(CHAPTER, (source) => source.replace('<!-- features: befehlspalette -->', '<!-- -->'));
+    const result = gate('check-manual.mjs');
+    expect(result.status).not.toBe(0);
+    expect(result.output).toContain('"befehlspalette" stands in no chapter');
+  });
+
+  it('goes red when the application says something else than the chapter', () => {
+    editFile('packages/i18n/src/messages/en/features.json', (source) => {
+      const words = JSON.parse(source) as Record<string, Record<string, unknown>>;
+      words['befehlspalette']!.title = 'Gate probe';
+      return `${JSON.stringify(words, null, 2)}\n`;
+    });
+    const result = gate('check-manual.mjs');
+    expect(result.status).not.toBe(0);
+    expect(result.output).toContain(CHAPTER);
+  });
+
+  it('goes red for a link to a heading that is not there', () => {
+    editFile('docs/manual/faq.md', (source) => `${source}\n[x](search.md#gate-probe)\n`);
+    const result = gate('check-manual.mjs');
+    expect(result.status).not.toBe(0);
+    expect(result.output).toContain('search.md#gate-probe names no place');
+  });
+});
+
 describe('command palette coverage (check-palette-coverage.mjs)', () => {
   const NAVIGATION = 'apps/web/src/components/palette/navigation-commands.tsx';
 
