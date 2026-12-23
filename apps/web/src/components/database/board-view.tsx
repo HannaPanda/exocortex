@@ -1,6 +1,6 @@
 'use client';
 
-import { KanbanIcon, PlusIcon, XIcon } from 'lucide-react';
+import { KanbanIcon, PlusIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
 import { createPortal } from 'react-dom';

@@ -60,6 +60,7 @@ export * from './external-mcp';
 export * from './favorites';
 export * from './features';
 export * from './figure';
+export * from './figure-values';
 export * from './foreign-content';
 export * from './formula-evaluate';
 export * from './image-generation';

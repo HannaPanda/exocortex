@@ -1,9 +1,10 @@
 import {
+  type CheckedFigure,
   checkFigure,
-  evaluateFormula,
-  type Figure,
-  type FigureCheck,
+  figureChildren,
   type FigureElement,
+  type FigureValues,
+  figureValues,
   type FormulaValue,
   isFigureLanguage,
 } from '@exocortex/contracts';
@@ -144,8 +145,6 @@ async function diagramPicture(source: string): Promise<Picture> {
   return { svg, width, height, title: title ?? '' };
 }
 
-type Checked = Extract<FigureCheck, { ok: true }>;
-
 const number = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 6 });
 
 function shown(value: FormulaValue): string {
@@ -154,37 +153,24 @@ function shown(value: FormulaValue): string {
 }
 
 /** Reads an element's properties with the figure's state as it starts. */
-function valuesOf({ figure, formulas }: Checked, element: FigureElement) {
-  const read = (name: string): FormulaValue =>
-    Object.hasOwn(figure.state, name) ? (figure.state[name] ?? null) : null;
-  const value = (name: string): FormulaValue => {
-    const prop = element.props[name];
-    if (prop === undefined) return null;
-    if (typeof prop !== 'object') return prop;
-    if ('$bindState' in prop) return read(prop.$bindState.slice(1));
-    const node = formulas.get(prop.$expr);
-    return node === undefined
-      ? null
-      : evaluateFormula(node, { read, formatNumber: (entry) => number.format(entry) });
-  };
-  const num = (name: string): number => {
-    const entry = value(name);
-    return typeof entry === 'number' && Number.isFinite(entry) ? entry : 0;
-  };
-  return { value, num, size: (name: string) => Math.max(0, num(name)) };
+function valuesOf(checked: CheckedFigure, element: FigureElement): FigureValues {
+  return figureValues(checked, element, checked.figure.state, (entry) => number.format(entry));
 }
 
 function escapeXml(text: string): string {
-  return text
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, '');
+  return (
+    text
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;')
+      // What XML has no way to write: control characters but tab and line breaks.
+      .replaceAll(/[^\t\n\r\P{Cc}]|[\uFFFE\uFFFF]/gu, '')
+  );
 }
 
 /** One shape of a `Drawing`, as the browser's `interactive-figure.tsx` draws it. */
-function shapeSvg(checked: Checked, element: FigureElement): string {
+function shapeSvg(checked: CheckedFigure, element: FigureElement): string {
   const { value, num, size } = valuesOf(checked, element);
   const active = value('tone') === 'active';
   const stroke = active ? ACTIVE : PAPER.border;
@@ -204,25 +190,22 @@ function shapeSvg(checked: Checked, element: FigureElement): string {
   }
 }
 
-function drawingPicture(checked: Checked, element: FigureElement, title: string): Picture | null {
+function drawingPicture(
+  checked: CheckedFigure,
+  element: FigureElement,
+  title: string,
+): Picture | null {
   const { size } = valuesOf(checked, element);
   const width = size('width');
   const height = size('height');
   if (width === 0 || height === 0) return null;
-  const shapes = childrenOf(checked.figure, element).map((child) => shapeSvg(checked, child));
+  const shapes = figureChildren(checked.figure, element).map((child) => shapeSvg(checked, child));
   return {
     svg: `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><rect width="100%" height="100%" fill="${PAPER.background}"/>${shapes.join('')}</svg>`,
     width,
     height,
     title,
   };
-}
-
-function childrenOf(figure: Figure, element: FigureElement): FigureElement[] {
-  return element.children.flatMap((id) => {
-    const child = figure.elements[id];
-    return child === undefined ? [] : [child];
-  });
 }
 
 /** An interactive figure as paper can show it: one paragraph or picture per element. */
@@ -241,7 +224,7 @@ async function figureParts(
       case 'Panel': {
         const own = shown(value('title'));
         if (own.trim() !== '') parts.push(`**${line(own)}**`);
-        for (const child of childrenOf(checked.figure, element)) await visit(child, own);
+        for (const child of figureChildren(checked.figure, element)) await visit(child, own);
         return;
       }
       case 'Text':

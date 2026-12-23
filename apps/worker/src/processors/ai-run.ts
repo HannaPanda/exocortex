@@ -1,11 +1,8 @@
 import {
   type AiProvider,
-  chargedProvider,
   type DecisionProvider,
   estimateTokens,
-  type OnCharge,
   type VisionPreprocessor,
-  withFixedModel,
 } from '@exocortex/ai';
 import {
   type AiMessage,
@@ -77,6 +74,7 @@ import {
   withConfiguredEndpoints,
 } from './ai-run/preparation';
 import { prepareRunTools, type RunPolicy } from './ai-run/run-tools';
+import { summaryProviderFor } from './ai-run/summary-provider';
 import { RunTimeline } from './ai-run/timeline';
 import {
   autonomyMessage,
@@ -161,11 +159,6 @@ export interface AiRunDependencies {
    * then recognise in-app paths alone.
    */
   appUrl?: string;
-}
-
-/** A summary is no turn of the run, so its cost is counted beside it (issue #462). */
-function countedSummary(provider: AiProvider, onCharge: OnCharge | undefined): AiProvider {
-  return onCharge === undefined ? provider : chargedProvider(provider, onCharge);
 }
 
 /**
@@ -550,18 +543,8 @@ export function createAiRunProcessor(dependencies: AiRunDependencies) {
     const resolution = await resolveRunProvider({ dependencies, run, payload, logger, timeline });
     if (resolution === null) return;
     // `payer`: the person's own connections, who pays and who pays a fallback (#406).
-    const { provider, key, openRouter, ...payer } = resolution;
-    // A summary is written by the conversation's own model unless a
-    // compaction model is configured, and that one is an OpenRouter slug: a
-    // subscription endpoint would bill it outside the plan, or refuse it.
-    // Nobody to pay OpenRouter: the run's own model summarises (#406).
-    const ownSummary = openRouter ?? withFixedModel(provider, run.model);
-    const byOwnModel = settings['ai.compactionModelSlug'] === null;
-    const summaryScope = (byOwnModel ? payer.billing : key.connection)?.scope ?? 'SYSTEM';
-    const summaryProvider = countedSummary(
-      byOwnModel ? provider : ownSummary,
-      dependencies.charge?.('compaction', summaryScope !== 'SYSTEM'),
-    );
+    const { provider, key, ...payer } = resolution;
+    const summaryProvider = summaryProviderFor({ dependencies, run, settings, resolution });
 
     // The agent profile this run works under, if it is an attempt at work
     // that has one (issue #143): its role, its limits, its tools, and routing

@@ -283,14 +283,10 @@ export function createWorkerRuntime(env: WorkerEnv, logger: Logger): WorkerRunti
     (await aiKeyFor(null, { purpose, principal: { kind: 'system' } })).apiKey;
   const configuredKey = (env.OPENROUTER_API_KEY ?? '').length > 0;
 
-  const { keywordSearch, search } = createSearch(
-    env,
-    logger,
-    prisma,
-    readSettings,
-    systemKeyFor('embedding'),
-    charge,
-  );
+  const { keywordSearch, search } = createSearch(env, logger, prisma, readSettings, {
+    keyFor: systemKeyFor('embedding'),
+    onCharge: charge('embedding', false),
+  });
 
   /*
    * Push notifications (issue #30, ADR-048). The key pair is a credential and
@@ -382,12 +378,14 @@ function createSearch(
   logger: Logger,
   prisma: PrismaClient,
   readSettings: (workspaceId?: string) => Promise<Settings>,
-  embeddingKey: () => Promise<string>,
-  charge: AiSideCharge,
+  embedding: {
+    keyFor: () => Promise<string>;
+    onCharge: ReturnType<AiSideCharge>;
+  },
 ): { keywordSearch: SearchAdapter; search: HybridSearchAdapter } {
   const keywordSearch = new PostgresSearchAdapter(prisma);
   const counted = (provider: EmbeddingProvider | null): EmbeddingProvider | null =>
-    chargedEmbeddings(provider, charge('embedding', false));
+    chargedEmbeddings(provider, embedding.onCharge);
   const search = new HybridSearchAdapter({
     prisma,
     keyword: keywordSearch,
@@ -402,7 +400,7 @@ function createSearch(
           appUrl: env.APP_URL,
           baseUrl: env.OPENROUTER_BASE_URL,
           configured: (env.OPENROUTER_API_KEY ?? '').length > 0,
-          keyFor: embeddingKey,
+          keyFor: embedding.keyFor,
         }),
       ),
     }),

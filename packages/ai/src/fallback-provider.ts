@@ -131,8 +131,7 @@ export function withFallback(
           : AbortSignal.any([request.signal, silence.signal]);
       const iterator = primary.stream({ ...request, signal })[Symbol.asyncIterator]();
       const deadline = Date.now() + (options.firstEventTimeoutMs ?? FIRST_EVENT_TIMEOUT_MS);
-      const held: AiStreamEvent[] = [];
-      let first: IteratorResult<AiStreamEvent> | null = null;
+      let opening: Opening | null = null;
       let next: AiGenerateRequest | null = null;
       let refusedWith: number | null = null;
 
@@ -141,32 +140,17 @@ export function withFallback(
       // an error the caller throws into this generator is never mistaken for
       // the provider's.
       try {
-        while (first === null) {
-          const pending = iterator.next();
-          if (!(await settlesBy(pending, deadline))) {
-            next = rerouted(request, null);
-            if (next !== null) {
-              // Ends the silent request; what it still says is nobody's.
-              pending.catch(() => undefined);
-              silence.abort();
-              break;
-            }
-          }
-          const result = await pending;
-          if (!result.done && result.value.type === 'start') {
-            held.push(result.value);
-            continue;
-          }
-          first = result;
-        }
-        if (
-          first !== null &&
-          !first.done &&
-          first.value.type === 'error' &&
-          isFallbackStatus(first.value.status)
-        ) {
-          refusedWith = first.value.status ?? null;
-          next = rerouted(request, refusedWith);
+        opening = await readOpening(iterator, deadline, () => {
+          next = rerouted(request, null);
+          if (next === null) return false;
+          // Ends the silent request; what it still says is nobody's.
+          silence.abort();
+          return true;
+        });
+        const refusal = openingRefusal(opening);
+        if (refusal !== undefined) {
+          refusedWith = refusal;
+          next = rerouted(request, refusal);
         }
       } catch (error: unknown) {
         const status = refusalStatus(error);
@@ -180,14 +164,16 @@ export function withFallback(
         // Not awaited: a silent provider's generator only returns once its
         // request has let go.
         void iterator.return?.().catch(() => undefined);
-        yield* relayCounted(secondary.stream(next), (cost) =>
-          counted(request, next, refusedWith, cost),
+        const onward: AiGenerateRequest = next;
+        yield* relayCounted(secondary.stream(onward), (cost) =>
+          counted(request, onward, refusedWith, cost),
         );
         return;
       }
-      yield* held;
-      if (first === null || first.done === true) return;
-      yield first.value;
+      if (opening === null) return;
+      yield* opening.held;
+      if (opening.first.done === true) return;
+      yield opening.first.value;
       while (true) {
         const result = await iterator.next();
         if (result.done === true) return;
@@ -195,6 +181,43 @@ export function withFallback(
       }
     },
   };
+}
+
+/** A stream up to its first event that says something. */
+interface Opening {
+  /** The `start` events before it. */
+  held: AiStreamEvent[];
+  first: IteratorResult<AiStreamEvent>;
+}
+
+/**
+ * Reads a stream's opening. When it stays silent past the deadline,
+ * `giveUp` decides: true leaves the stream, false keeps waiting for it.
+ */
+async function readOpening(
+  iterator: AsyncIterator<AiStreamEvent>,
+  deadline: number,
+  giveUp: () => boolean,
+): Promise<Opening | null> {
+  const held: AiStreamEvent[] = [];
+  while (true) {
+    const pending = iterator.next();
+    if (!(await settlesBy(pending, deadline)) && giveUp()) {
+      pending.catch(() => undefined);
+      return null;
+    }
+    const first = await pending;
+    if (first.done === true || first.value.type !== 'start') return { held, first };
+    held.push(first.value);
+  }
+}
+
+/** The status an opening was refused with when another provider may step in, else undefined. */
+function openingRefusal(opening: Opening | null): number | null | undefined {
+  if (opening === null || opening.first.done === true) return undefined;
+  const { value } = opening.first;
+  if (value.type !== 'error' || !isFallbackStatus(value.status)) return undefined;
+  return value.status ?? null;
 }
 
 /** Whether `pending` settles, either way, before `deadline`. */
