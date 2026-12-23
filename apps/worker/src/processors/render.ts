@@ -7,9 +7,10 @@ import {
 import { loadRenderSource, type Prisma, type PrismaClient } from '@exocortex/database';
 import { type ExocortexApiClient } from '@exocortex/mcp-tools';
 import { type JobContext, type RedisEventBus } from '@exocortex/queue';
-import { type ObjectStorage } from '@exocortex/storage';
+import { type ObjectStorage, svgToPng } from '@exocortex/storage';
 
 import { flattenContainers } from './render/containers';
+import { drawCodeBlocks } from './render/drawings';
 import { type LatexRunResult, runLatexPdf } from './render/latex-runner';
 import {
   bindAssetName,
@@ -397,9 +398,12 @@ async function prepareDocument(input: {
   markdown: string;
 }): Promise<PreparedDocument> {
   const collected = collectAttachmentImages(layOutImages(input.markdown));
-  let markdown = collected.markdown;
-  const assets: { name: string; bytes: Uint8Array }[] = [];
-  const notes: string[] = [];
+  // After the attachments' own images are laid out, so that no text out of a
+  // diagram is ever read as one of them.
+  const drawn = await drawCodeBlocks(collected.markdown, svgToPng);
+  let markdown = drawn.markdown;
+  const assets: { name: string; bytes: Uint8Array }[] = [...drawn.assets];
+  const notes: string[] = [...drawn.notes];
 
   for (const id of collected.attachmentIds.slice(0, MAX_ASSETS)) {
     const attachment = await input.prisma.attachment.findUnique({

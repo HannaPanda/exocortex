@@ -338,7 +338,7 @@
     "summary": "Zapisujesz przebieg, harmonogram, wykres kołowy lub mapę myśli jako krótki tekst, a strona pokazuje gotowy obraz. AI też może narysować taki diagram, na czacie i na stronie.",
     "details": {
       "p1": "Diagram to blok kodu z językiem „Diagram (Mermaid)”. Gdy kursor jest w środku, widzisz razem tekst i obraz, a obraz zmienia się w trakcie pisania. W innym przypadku widać tylko obraz. „Pokaż źródło” przywraca tekst, a kliknięcie obrazu go powiększa. Jeśli tekst nie tworzy diagramu, strona podaje wiersz, w którym jest problem.",
-      "p2": "Ten sam obraz pojawia się na czacie, na udostępnionych stronach i przy drukowaniu z przeglądarki. Eksport do Markdown zawiera tekst, który rysuje też wiele innych programów. PDF tworzony przez eXocortex pokazuje na razie tekst zamiast obrazu."
+      "p2": "Ten sam obraz pojawia się na czacie, na udostępnionych stronach i przy drukowaniu z przeglądarki. Eksport do Markdown zawiera tekst, który rysuje też wiele innych programów. PDF tworzony przez eXocortex też pokazuje obraz, w jasnych kolorach do druku."
     },
     "where": "W edytorze przez /Diagram albo wybierając język „Diagram (Mermaid)” w bloku kodu. Na czacie po prostu poproś o diagram."
   },

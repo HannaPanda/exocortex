@@ -338,7 +338,7 @@
     "summary": "Du schreibst einen Ablauf, einen Zeitplan, eine Torte oder eine Mindmap als kurzen Text, und die Seite zeigt das fertige Bild. Auch die KI kann dir so ein Diagramm zeichnen, im Chat und auf einer Seite.",
     "details": {
       "p1": "Das Diagramm ist ein Codeblock mit der Sprache „Diagramm (Mermaid)“. Steht der Cursor darin, siehst du Text und Bild zusammen, und das Bild folgt beim Schreiben. Sonst steht nur das Bild da. „Quelltext zeigen“ holt den Text zurück, ein Klick auf das Bild vergrößert es. Ergibt der Text kein Diagramm, nennt die Seite die Zeile, an der es hakt.",
-      "p2": "Im Chat, auf geteilten Seiten und im Ausdruck aus dem Browser erscheint dasselbe Bild. Der Export als Markdown enthält den Text, den viele andere Programme ebenfalls zeichnen. Das PDF über „Als PDF erzeugen“ zeigt bisher den Text statt des Bildes."
+      "p2": "Im Chat, auf geteilten Seiten und im Ausdruck aus dem Browser erscheint dasselbe Bild. Der Export als Markdown enthält den Text, den viele andere Programme ebenfalls zeichnen. Auch im PDF über „Als PDF veröffentlichen“ steht das Bild, dort in hellen Farben für Papier."
     },
     "where": "Im Editor mit /Diagramm, oder in einem Codeblock die Sprache „Diagramm (Mermaid)“ wählen. Im Chat einfach um ein Diagramm bitten."
   },

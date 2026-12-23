@@ -228,7 +228,7 @@ function orderSubtree(rows: readonly LoadedPage[], rootId: string): OrderedPage[
  * (`apps/worker/src/processors/render`). Raise it when the same page comes out
  * different, so PDFs made before count as outdated and are built again.
  */
-const RENDER_PREPARATION_VERSION = '3';
+const RENDER_PREPARATION_VERSION = '4';
 
 /**
  * The fingerprint two builds are compared by.

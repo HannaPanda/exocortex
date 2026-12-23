@@ -122,6 +122,14 @@ and its frame: `layOutImages` leaves both in the image's title and a small Lua
 filter of ours (`IMAGE_FILTER`) reads them inside the container. No LaTeX is
 ever built from page text.
 
+**Diagrams and figures.** `drawCodeBlocks` (`drawings.ts`, issue #462) turns a
+`mermaid` block into a picture and a `figure` block into its texts, its settings
+and its drawing, the way a reader finds it on opening the page. The pictures are
+drawn in the worker, because the build image has no fonts an SVG could use, and
+travel as PNG files in the archive like any other image. The worker's host
+therefore needs a sans-serif font. A source that cannot be drawn stays a code
+block, and the log says why; so does everything after the fiftieth drawing.
+
 **The cache.** Asking twice for the same page, template and values hands back
 the PDF that already exists. A page or template that has changed since makes the
 old build _stale_, which the dialog shows and which `stale: true` reports.

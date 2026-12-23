@@ -338,7 +338,7 @@
     "summary": "You write a flow, a schedule, a pie chart or a mind map as a short text, and the page shows the finished picture. The AI can draw you one as well, in the chat and on a page.",
     "details": {
       "p1": "The diagram is a code block with the language “Diagram (Mermaid)”. While the cursor is in it, you see text and picture together, and the picture follows as you type. Otherwise only the picture is shown. “Show source” brings the text back, and a click on the picture enlarges it. If the text is not a diagram, the page names the line where the problem is.",
-      "p2": "The same picture appears in the chat, on shared pages and when you print from the browser. The Markdown export contains the text, which many other programs draw as well. The PDF created by eXocortex shows the text instead of the picture for now."
+      "p2": "The same picture appears in the chat, on shared pages and when you print from the browser. The Markdown export contains the text, which many other programs draw as well. The PDF created by eXocortex shows the picture too, in light colours for paper."
     },
     "where": "In the editor with /Diagram, or choose the language “Diagram (Mermaid)” in a code block. In the chat, simply ask for a diagram."
   },

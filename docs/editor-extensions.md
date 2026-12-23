@@ -1277,7 +1277,8 @@ versions and every page tool see its text.
   widget. The source is shown while the caret is in it, while there is no
   picture and after a click on the button; otherwise its text has no size.
 - The chat, shared pages and work items draw through `ChatCodeBlock`.
-- A PDF made by the render job prints the source, not the picture.
+- A PDF made by the render job shows the picture too, in light colours
+  (`docs/render.md`).
 
 Covered by `diagram.test.ts` and `e2e/tests/diagrams.spec.ts`.
 

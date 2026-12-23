@@ -338,7 +338,7 @@
     "summary": "Scrivi un flusso, un calendario, un grafico a torta o una mappa mentale come breve testo, e la pagina mostra l’immagine finita. Anche l’IA può disegnartene uno, nella chat e in una pagina.",
     "details": {
       "p1": "Il diagramma è un blocco di codice con il linguaggio «Diagramma (Mermaid)». Finché il cursore è al suo interno vedi insieme testo e immagine, e l’immagine segue ciò che scrivi. Altrimenti si vede solo l’immagine. «Mostra sorgente» riporta il testo, e un clic sull’immagine la ingrandisce. Se il testo non è un diagramma, la pagina indica la riga del problema.",
-      "p2": "La stessa immagine appare nella chat, nelle pagine condivise e nella stampa dal browser. L’esportazione in Markdown contiene il testo, che molti altri programmi disegnano a loro volta. Il PDF creato da eXocortex mostra per ora il testo al posto dell’immagine."
+      "p2": "La stessa immagine appare nella chat, nelle pagine condivise e nella stampa dal browser. L’esportazione in Markdown contiene il testo, che molti altri programmi disegnano a loro volta. Anche il PDF creato da eXocortex mostra l’immagine, in colori chiari per la carta."
     },
     "where": "Nell’editor con /Diagramma, oppure scegliendo il linguaggio «Diagramma (Mermaid)» in un blocco di codice. Nella chat basta chiedere un diagramma."
   },

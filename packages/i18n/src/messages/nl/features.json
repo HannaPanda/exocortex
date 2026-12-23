@@ -338,7 +338,7 @@
     "summary": "Je schrijft een verloop, een planning, een taartdiagram of een mindmap als korte tekst, en de pagina toont het kant-en-klare plaatje. Ook de AI kan er een voor je tekenen, in de chat en op een pagina.",
     "details": {
       "p1": "Het diagram is een codeblok met de taal ‘Diagram (Mermaid)’. Staat de cursor erin, dan zie je tekst en plaatje samen, en het plaatje volgt terwijl je typt. Anders staat alleen het plaatje er. ‘Bron tonen’ haalt de tekst terug, en een klik op het plaatje vergroot het. Is de tekst geen diagram, dan noemt de pagina de regel waar het misgaat.",
-      "p2": "Hetzelfde plaatje verschijnt in de chat, op gedeelde pagina’s en bij afdrukken vanuit de browser. De Markdown-export bevat de tekst, die veel andere programma’s ook tekenen. De pdf die eXocortex maakt, toont voorlopig de tekst in plaats van het plaatje."
+      "p2": "Hetzelfde plaatje verschijnt in de chat, op gedeelde pagina’s en bij afdrukken vanuit de browser. De Markdown-export bevat de tekst, die veel andere programma’s ook tekenen. Ook de pdf die eXocortex maakt, toont het plaatje, in lichte kleuren voor papier."
     },
     "where": "In de editor met /Diagram, of kies in een codeblok de taal ‘Diagram (Mermaid)’. Vraag in de chat gewoon om een diagram."
   },
