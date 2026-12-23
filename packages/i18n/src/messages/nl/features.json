@@ -39,7 +39,7 @@
     "details": {
       "p1": "Deze keuze geldt overal waar een tijd staat: in databases (ook in perioden en in de kalender), in reacties, in de geschiedenis en in de instellingen. Ook het veld waarin je een tijd typt, volgt deze instelling. Je kunt daar 14:30, 1430, 2:30 pm of gewoon 9 invoeren; met de pijltjestoetsen spring je in kwartieren vooruit of achteruit (met Shift in hele uren).",
       "p2": "Tijden worden weergegeven in de tijdzone van je apparaat, of in je eigen tijdzone als je er een hebt gekozen. Een tijdstip wordt altijd eenduidig in UTC opgeslagen, waardoor iemand in een andere tijdzone dezelfde afspraak op hun eigen tijd ziet. Een datum zonder tijd, zoals een afspraak die de hele dag duurt, verschuift nooit.",
-      "p3": "De keuze hoort bij je account en geldt op elk apparaat. Met Strg + K wissel je deze instelling ook („Tijd met 24 uur weergeven”). Agents lezen en wijzigen dit via exo_me_preferences en exo_me_preferences_set, als timeFormat (auto, 24h of 12h)."
+      "p3": "De keuze hoort bij je account en geldt op elk apparaat. Met Ctrl + K wissel je deze instelling ook („Tijd met 24 uur weergeven”). Agents lezen en wijzigen dit via exo_me_preferences en exo_me_preferences_set, als timeFormat (auto, 24h of 12h)."
     },
     "where": "Instellingen, Taal en tijd. Ook in het opdrachtpalet."
   },
@@ -50,7 +50,7 @@
       "p1": "Je zoekt de tijdzone in een lijst op plaats of identificatie, zoals „Berlijn” of „America/New_York”. Deze geldt op al je apparaten voor elke tijd in eXocortex: in databases en hun invoervelden, in de agenda, in de geschiedenis en in de activiteit. „Zoals het apparaat” is de standaard en volgt het apparaat waarop je op dat moment werkt.",
       "p2": "E-mails en pushmeldingen aan jou vermelden tijden ook in jouw tijdzone, zoals de herinnering voor een afspraak of het bericht dat een automatisering is mislukt. Wanneer een herinnering verschijnt, blijft afhangen van de agenda van de werkruimte.",
       "p3": "Elk tijdstip wordt eenduidig opgeslagen in UTC; de tijdzone verandert alleen hoe het aan jou wordt getoond. Een datum zonder tijd verschuift nooit.",
-      "p4": "Met Strg + K stel je de tijdzone van je apparaat vast voor je account of keer je terug naar „Zoals het apparaat”. Agents lezen en wijzigen deze via exo_me_preferences en exo_me_preferences_set, als timeZone (een IANA-tijdzone of null voor het apparaat)."
+      "p4": "Met Ctrl + K stel je de tijdzone van je apparaat vast voor je account of keer je terug naar „Zoals het apparaat”. Agents lezen en wijzigen deze via exo_me_preferences en exo_me_preferences_set, als timeZone (een IANA-tijdzone of null voor het apparaat)."
     },
     "where": "Instellingen, Taal en tijd. Ook in het opdrachtpalet."
   },
@@ -119,7 +119,7 @@
     "summary": "Een opmerking is een kader met een pictogram vooraan, een kleine kop en een gekleurde rand. Wat het betekent, blijkt uit het pictogram en de kop, niet alleen uit de kleur, zodat het ook bij kleurenblindheid leesbaar blijft.",
     "details": {
       "p1": "Typ „/Opmerking” of zet een blok via de greep om in een opmerking. Deze begint met het gloeilampje. Een klik op het pictogram opent de selectie: een ander emoji zoeken en kiezen, zelf een kop typen of een suggestie kiezen zoals „Let op”, „Tip” of „Belangrijk”, en de kaderkleur bepalen. Een klik op de kop opent dezelfde selectie.",
-      "p2": "Zonder muis: Tab in de tekst van de opmerking springt naar het pictogram, Enter opent de selectie, Escape of Shift+Tab brengt je terug naar de tekst. Elke wijziging maak je ongedaan met Strg+Z.",
+      "p2": "Zonder muis: Tab in de tekst van de opmerking springt naar het pictogram, Enter opent de selectie, Escape of Shift+Tab brengt je terug naar de tekst. Elke wijziging maak je ongedaan met Ctrl+Z.",
       "p3": "De vijf eerdere opmerkingtypes zijn overgenomen: Info heeft nu het info-teken en een blauw kader, Notitie het notitieblok, Succes het vinkje in groen, Waarschuwing het waarschuwingsteken in geel en Gevaar het zwaailicht in rood. Koppen blijven zoals ze waren. In de Markdown-export staat een opmerking als „> [!warning] ⚠️ Let op”, zoals Obsidian die kent, en de oude notatie zonder pictogram wordt nog steeds herkend."
     },
     "where": "In de editor via „/Opmerking” of „Omzetten in ander blok”; de selectie opent met een klik op het pictogram van het kader."
@@ -150,16 +150,16 @@
     "details": {
       "p1": "Pak het blok vast bij de greep met de zes stippen en sleep het omhoog of omlaag. Het gesleepte blok vervaagt en tussen de blokken verschijnt een amberkleurige lijn: daar belandt het zodra je loslaat. Waar niets kan worden geplaatst, verschijnt geen lijn en gebeurt er ook niets.",
       "p2": "Bij lijsten toont de lijn bovendien het niveau. Sleep je de muis tijdens het verplaatsen naar rechts, dan springt de lijn in en wordt het item een subitem van het item erboven; naar links springt hij terug en verlaat het item de sublijst. Gemarkeerd is de regel waarachter of waaronder hij terechtkomt, en vaag vóór de lijn liggen de niveaus waar je hem nog naartoe zou kunnen schuiven. Een genummerd item blijft genummerd, een taak blijft een taak, en de nummers tellen na het neerzetten vanzelf correct door. Sleep je een gewone alinea tussen twee lijstitems, dan splitst de lijst zich daar: de items ervoor en erna blijven twee lijsten van hetzelfde type, met de alinea ertussen.",
-      "p3": "Zonder muis kan het met Strg+Umschalt+Pijl omhoog of omlaag: het blok waarin de cursor staat, wisselt van plek met zijn buur. Staat hij al helemaal bovenaan of onderaan in een lijst, een citaat of een callout, dan haalt de volgende toetsaanslag hem daaruit: een subitem springt een niveau terug, een lijstitem wordt een gewone alinea, en eventuele subitems blijven er als lijst onder staan. Van buitenaf springt een blok daarentegen over een hele lijst, een citaat of een callout heen, in plaats van erin te glijden. Dezelfde twee stappen vind je in het menu bij de greep als „Omhoog verplaatsen” en „Omlaag verplaatsen”. Elke verplaatsing maak je met Strg+Z in één stap ongedaan."
+      "p3": "Zonder muis kan het met Ctrl+Shift+Pijl omhoog of omlaag: het blok waarin de cursor staat, wisselt van plek met zijn buur. Staat hij al helemaal bovenaan of onderaan in een lijst, een citaat of een callout, dan haalt de volgende toetsaanslag hem daaruit: een subitem springt een niveau terug, een lijstitem wordt een gewone alinea, en eventuele subitems blijven er als lijst onder staan. Van buitenaf springt een blok daarentegen over een hele lijst, een citaat of een callout heen, in plaats van erin te glijden. Dezelfde twee stappen vind je in het menu bij de greep als „Omhoog verplaatsen” en „Omlaag verplaatsen”. Elke verplaatsing maak je met Ctrl+Z in één stap ongedaan."
     },
-    "where": "In de editor slepen aan de greep links van een blok, of via Strg+Umschalt+Pfeil hoch en runter."
+    "where": "In de editor slepen aan de greep links van een blok, of via Ctrl+Shift+Pfeil hoch en runter."
   },
   "block-am-griff-markieren": {
     "title": "Een blok selecteren bij de greep en verwijderen",
     "summary": "Een klik op de greep met de zes stippen selecteert het blok ernaast zichtbaar, en Delete verwijdert het meteen, ook terwijl het menu nog open is. Afbeeldingen, formules, pdf’s en databases tonen hun selectie net zo duidelijk.",
     "details": {
       "p1": "Het geselecteerde blok krijgt hetzelfde amberkleurige vlak als blokken die je met een selectiekader in de marge selecteert. Zo zie je op welk blok het menu betrekking heeft. Een afbeelding, formule, pdf, database of scheidingslijn waarop je klikt, wordt net zo gemarkeerd: om een afbeelding verschijnt een amberkleurige rand.",
-      "p2": "Delete of Backspace verwijdert het geselecteerde blok, of het menu nu open is of niet. Escape sluit alleen het menu, de selectie blijft behouden en de volgende druk op Delete verwijdert het blok. Dit geldt voor elk blok, ook voor een tabel, een lijst of een lange tekst: er wordt niet om bevestiging gevraagd, net zoals bij het verwijderen via het menu. Strg+Z herstelt het blok weer volledig."
+      "p2": "Delete of Backspace verwijdert het geselecteerde blok, of het menu nu open is of niet. Escape sluit alleen het menu, de selectie blijft behouden en de volgende druk op Delete verwijdert het blok. Dit geldt voor elk blok, ook voor een tabel, een lijst of een lange tekst: er wordt niet om bevestiging gevraagd, net zoals bij het verwijderen via het menu. Ctrl+Z herstelt het blok weer volledig."
     },
     "where": "In de pagina-editor op de greep links naast een blok klikken."
   },
@@ -168,7 +168,7 @@
     "summary": "Klik en sleep in de lege marge links of rechts van de tekst: er verschijnt een kader en alle blokken die het raakt, worden geselecteerd. De geselecteerde blokken kun je vervolgens verwijderen, kopiëren, verplaatsen of omzetten naar een ander bloktype.",
     "details": {
       "p1": "Al tijdens het slepen worden precies die blokken gemarkeerd die bij het loslaten geselecteerd zullen zijn. Een lijstitem wordt altijd samen met zijn subitems meegenomen. Raakt het kader een alinea en een lijstitem daaronder, dan wordt de hele lijst mee geselecteerd, omdat een selectie alleen blokken op hetzelfde niveau kan bevatten. Als je naar de boven- of onderrand van de pagina sleept, scrolt deze mee. Met Escape breek je af en blijft alles zoals het was.",
-      "p2": "Na het loslaten werken de vertrouwde sneltoetsen op de geselecteerde blokken: met Delete of Backspace verwijder je ze, met Strg+C en Strg+X kopieer en knip je ze, met Strg+Umschalt+Pijl omhoog of omlaag verplaats je ze samen, met de handgreep van een geselecteerd blok sleep je ze allemaal samen naar een andere plek, en via „Omzetten” in de balk boven de selectie maak je er bijvoorbeeld allemaal koppen van. Strg+Z maakt elke stap ongedaan.",
+      "p2": "Na het loslaten werken de vertrouwde sneltoetsen op de geselecteerde blokken: met Delete of Backspace verwijder je ze, met Ctrl+C en Ctrl+X kopieer en knip je ze, met Ctrl+Shift+Pijl omhoog of omlaag verplaats je ze samen, met de handgreep van een geselecteerd blok sleep je ze allemaal samen naar een andere plek, en via „Omzetten” in de balk boven de selectie maak je er bijvoorbeeld allemaal koppen van. Ctrl+Z maakt elke stap ongedaan.",
       "p3": "Een klik in de marge zonder te slepen plaatst zoals vertrouwd de cursor in de regel ernaast. Het selecteren zelf verandert niets aan de pagina; wie er tegelijkertijd in schrijft, ziet er niets van. Op de mobiele telefoon en met een stylus is het kader niet beschikbaar; daar scrolt de marge gewoon zoals gewoonlijk door de pagina."
     },
     "where": "In de pagina-editor in de lege marge naast de tekst slepen met ingedrukte muisknop."
@@ -179,7 +179,7 @@
     "details": {
       "p1": "Zodra je een vakje aanvinkt, wordt de regel gedimd en doorgehaald. Wat onder een voltooide taak is ingesprongen hoort erbij en wordt eveneens subtieler weergegeven; een subtaak die nog openstaat blijft echter volledig zichtbaar, omdat die nog moet gebeuren. Of een taak voltooid is, blijkt nog steeds uit het vakje zelf, ook voor een schermlezer.",
       "p2": "Om te sorteren open je het menu via de greep met de zes stippen naast een lijstitem en kies je „Lijst sorteren”. „Alfabetisch” ordent op tekst en negeert hoofdletters en kleine letters, „Op getal” op het eerste getal in het item en „Op datum” op de eerste datum daarin (zoals 9-12-2026, 09.12.26 of 2026-12-09, eventueel met tijd erachter). Alle drie zijn beschikbaar in beide richtingen: van A tot Z of van Z tot A, het kleinste of grootste getal eerst, de oudste of nieuwste datum eerst. Items zonder tekst, getal of datum komen in beide richtingen onderaan te staan. Bij een takenlijst verplaatst „Voltooide naar onderen” de afgevinkte taken naar achter de openstaande, zonder de volgorde binnen de twee groepen te wijzigen. Dit werkt voor opsommingen, genummerde lijsten en takenlijsten.",
-      "p3": "Alleen de lijst waarin het item staat wordt gesorteerd, en elk item neemt zijn subitems mee. Sorteren is een eenmalige actie en geen permanente modus: er verspringt niets wanneer je de volgende keer iets afvinkt, en met Strg+Z maak je het in één stap ongedaan. Links naar afzonderlijke items blijven daarna gewoon werken."
+      "p3": "Alleen de lijst waarin het item staat wordt gesorteerd, en elk item neemt zijn subitems mee. Sorteren is een eenmalige actie en geen permanente modus: er verspringt niets wanneer je de volgende keer iets afvinkt, en met Ctrl+Z maak je het in één stap ongedaan. Links naar afzonderlijke items blijven daarna gewoon werken."
     },
     "where": "In de editor in het menu bij de greep van een lijstitem onder „Lijst sorteren”."
   },
@@ -196,7 +196,7 @@
     "title": "Lijsten voortzetten na een afbeelding",
     "summary": "Staat er onder een lijst een afbeelding, citaat of tabel, dan biedt de lege regel eronder aan om de lijst voort te zetten: een lichtgekleurd opsommingsteken toont waar het volgende punt zou komen, en met Tab maak je er een echt punt van. Begin je gewoon te typen, dan blijft de regel een normale alinea.",
     "details": {
-      "p1": "Klik op de lege regel onder de afbeelding. Hoort deze bij een opsomming erboven, dan staat daar vaag het opsommingsteken van het niveau waarop het nieuwe punt terechtkomt (bij een genummerde lijst het volgende nummer, bij een takenlijst een leeg vakje) en de hint „Tab: Opsomming voortzetten”. Met Tab wordt dit het volgende punt; de afbeelding blijft waar hij was. Met Strg+Z maak je dit in één stap ongedaan.",
+      "p1": "Klik op de lege regel onder de afbeelding. Hoort deze bij een opsomming erboven, dan staat daar vaag het opsommingsteken van het niveau waarop het nieuwe punt terechtkomt (bij een genummerde lijst het volgende nummer, bij een takenlijst een leeg vakje) en de hint „Tab: Opsomming voortzetten”. Met Tab wordt dit het volgende punt; de afbeelding blijft waar hij was. Met Ctrl+Z maak je dit in één stap ongedaan.",
       "p2": "De laatste lijst vóór de regel wordt voortgezet, zolang er hoogstens twee blokken tussen staan en geen tussenkop. Direct onder de lijst komt het nieuwe punt op het niveau van het laatste punt terecht, ook in een sublijst; over een afbeelding heen op het niveau van de lijst naast de afbeelding. Een genummerde lijst telt door, een taak blijft een taak. Staat de afbeelding binnen een punt en de lege regel eronder, dan wordt de regel het volgende punt van dezelfde lijst.",
       "p3": "Het voorstel is slechts een voorbeeld en belandt niet in het document. Wie bewust een nieuwe lijst wil beginnen, typt zoals voorheen „- ” of „1. ”. In tabellen ga je met Tab naar de volgende cel, en in een lijst springt Tab zoals gewoonlijk een punt in. Wil je toch terug, dan verwijdert de backspatetoets in de lege regel direct onder een lijst de regel met één druk en zet de cursor aan het einde van het laatste punt."
     },
@@ -226,7 +226,7 @@
     "summary": "Een klik op een afbeelding in een pagina opent daarboven een klein menu. Daar stel je het formaat in (klein, gemiddeld, groot of origineel), schrijf je een bijschrift, schakel je een dunne rand in die de afbeelding van de achtergrond van de pagina onderscheidt, en beschrijf je de afbeelding in het veld „Alternatieve tekst” voor mensen die een schermlezer gebruiken.",
     "details": {
       "p1": "Klein, Gemiddeld en Groot zijn een derde, de helft en driekwart van de tekstkolom. Origineel toont de afbeelding op haar eigen grootte, maximaal zo breed als de kolom; zo staat elke afbeelding erbij totdat je iets anders kiest. Het bijschrift staat klein onder de afbeelding en wordt meegenomen bij het zoeken. De alternatieve tekst is wat een schermlezer voorleest in plaats van de afbeelding; een naar binnen gesleepte of geplakte afbeelding heeft eerst haar bestandsnaam, eentje via „/afbeelding” heeft nog helemaal niets. Als je het veld leeg laat, geldt de afbeelding als louter decoratie en wordt deze overgeslagen.",
-      "p2": "Elke wijziging geldt direct voor iedereen die de pagina open heeft staan, en met Strg+Z maak je haar ongedaan. Zonder muis: selecteer de afbeelding met de pijltoetsen, Tab springt naar het menu, Escape of Enter brengt je terug naar de afbeelding.",
+      "p2": "Elke wijziging geldt direct voor iedereen die de pagina open heeft staan, en met Ctrl+Z maak je haar ongedaan. Zonder muis: selecteer de afbeelding met de pijltoetsen, Tab springt naar het menu, Escape of Enter brengt je terug naar de afbeelding.",
       "p3": "In de Markdown-export staan de drie gegevens tussen accolades direct achter de afbeelding: size met small, medium of large, border=true voor de rand en caption met het bijschrift tussen aanhalingstekens. Bij de import en voor agents geldt dezelfde notatie, en gedeelde pagina’s tonen de afbeelding op dezelfde manier. De alternatieve tekst staat zoals gebruikelijk tussen de rechte haken: ![Plattegrond](…), lege haken betekenen decoratief. In de PDF staat het bijschrift cursief onder de afbeelding."
     },
     "where": "Klik in de editor op een afbeelding; het menu verschijnt boven de afbeelding."
@@ -236,7 +236,7 @@
     "summary": "Een afbeelding op een pagina kun je direct in de editor bijsnijden, 90 graden draaien en spiegelen, zonder deze eerst te downloaden en opnieuw te uploaden. De bewerkte afbeelding vervangt de oude op de pagina; het origineel blijft bewaard.",
     "details": {
       "p1": "Klik op de afbeelding en in het menu erboven op Bewerken. In het venster draai je naar links of rechts, spiegel je horizontaal of verticaal en versleep je het uitsnedekader aan de hoeken of in zijn geheel naar de juiste plek. Toepassen plaatst het resultaat op de pagina.",
-      "p2": "Het bijsnijden gebeurt op de server vanuit het origineel in volledige resolutie, niet vanuit de verkleinde voorvertoning. Het resultaat is een nieuw bestand op dezelfde pagina in hetzelfde formaat; het origineel wordt niet gewijzigd. Met Strg+Z haal je de oude afbeelding meteen terug, en in de paginageschiedenis blijft deze gewoon bewaard.",
+      "p2": "Het bijsnijden gebeurt op de server vanuit het origineel in volledige resolutie, niet vanuit de verkleinde voorvertoning. Het resultaat is een nieuw bestand op dezelfde pagina in hetzelfde formaat; het origineel wordt niet gewijzigd. Met Ctrl+Z haal je de oude afbeelding meteen terug, en in de paginageschiedenis blijft deze gewoon bewaard.",
       "p3": "Agents kunnen hetzelfde doen met exo_attachment_edit_image: rotatie, spiegeling en een uitsnede in fracties van de afbeelding. Daarna plaatsen ze het nieuwe afbeeldingsadres in het afbeeldingsblok. Pijlen, nummers en het onherkenbaar maken van delen zijn er nu nog niet."
     },
     "where": "Klik in de editor op een afbeelding en kies vervolgens in het menu boven de afbeelding voor Bewerken."
@@ -259,7 +259,7 @@
       "p2": "Een ingeklapte sectie staat eenmaal in het overzicht, met het aantal koppen erin. Ernaartoe springen klapt de sectie niet uit: of een sectie ingeklapt is, hoort bij de pagina, en navigeren verandert niets aan de pagina.",
       "p3": "Met de speld bovenaan kun je het overzicht vastpinnen, bij elke paginabreedte: dan krijgt het een eigen kolom rechts, schuift de tekst opzij en blijft het openstaan tot je het weer losmaakt. Onder Instellingen → Editor kun je het in plaats daarvan over de tekst heen leggen. Is het venster daarvoor te smal, dan wordt dat in het overzicht vermeld. Op je mobiel verandert de schaal in een kleine knop rechtsonder, die tijdens het schrijven verdwijnt. Via het opdrachtpalet kan het ook zonder muis: „Naar sectie springen”."
     },
-    "where": "Klik op een pagina met koppen op de schaal aan de rechterrand, of gebruik Strg + K en „Naar sectie springen”."
+    "where": "Klik op een pagina met koppen op de schaal aan de rechterrand, of gebruik Ctrl + K en „Naar sectie springen”."
   },
   "seitenende-springen": {
     "title": "Naar het einde van de pagina en terug",
@@ -277,7 +277,7 @@
     "details": {
       "p1": "Onder Instellingen → Editor kies je hoe het vastgepinde overzicht naast de tekst staat. „Tekst wijkt uit” is de standaard: het krijgt een eigen kolom en de tekst schuift daarvoor opzij. „Over de tekst liggen” laat de tekst staan; is de marge naast de tekst breed genoeg, dan ligt het overzicht daar en bedekt het niets, anders ligt het als een zwevend vlak over de rechterrand van de tekst.",
       "p2": "Voor het overlappen is er een transparantie: dekkend, licht of sterk doorschijnend. Dan schijnt de bedekte tekst erdoorheen, en zodra je met de muis naar het overzicht wijst of er met het toetsenbord in zit, is het weer volledig zichtbaar. Plaats je de cursor in een regel die het overzicht zou bedekken, dan wijkt het naar boven of beneden uit zolang je daar schrijft; dat kun je onder dezelfde instelling uitschakelen. Of het overzicht is vastgepind, onthoudt je browser; hoe het is vastgepind, hoort bij je account en geldt op elk apparaat. Op de mobiele telefoon kun je niet vastpinnen, daar blijft het bij de kleine knop rechtsonder.",
-      "p3": "Met Strg + K wissel je tussen de twee soorten („Vastgepind overzicht: over de tekst liggen”). Agents lezen en wijzigen de instelling via exo_me_preferences en exo_me_preferences_set, als outlinePinned (column of overlay), outlineTransparency (none, light of strong) en outlineDodge (true of false)."
+      "p3": "Met Ctrl + K wissel je tussen de twee soorten („Vastgepind overzicht: over de tekst liggen”). Agents lezen en wijzigen de instelling via exo_me_preferences en exo_me_preferences_set, als outlinePinned (column of overlay), outlineTransparency (none, light of strong) en outlineDodge (true of false)."
     },
     "where": "Instellingen, Editor. Ook in het opdrachtpalet."
   },
@@ -287,7 +287,7 @@
     "details": {
       "p1": "Onder Instellingen → Editor schakel je „Uitklappen bij aanwijzen” in. De lijst klapt dan uit zodra de muis even op de schaal blijft staan, en sluit weer zodra je de muis weghaalt. Je kunt de muis rustig over de lijst zelf bewegen, deze blijft open, en een klik op een kop springt ernaartoe.",
       "p2": "De cursor blijft bij het uitklappen in de tekst staan, dus je kunt gewoon doorschrijven. Met het toetsenbord open je het overzicht zoals voorheen met Enter op de schaal, op je telefoon met de knop rechtsonder. De instelling hoort bij je account en geldt op elk apparaat.",
-      "p3": "Met Strg + K schakel je het om („Overzicht uitklappen bij aanwijzen”). Agents lezen en wijzigen de instelling via exo_me_preferences en exo_me_preferences_set, als outlineHoverExpand (true of false)."
+      "p3": "Met Ctrl + K schakel je het om („Overzicht uitklappen bij aanwijzen”). Agents lezen en wijzigen de instelling via exo_me_preferences en exo_me_preferences_set, als outlineHoverExpand (true of false)."
     },
     "where": "Instellingen, Editor. Ook in het opdrachtpalet."
   },
@@ -297,8 +297,8 @@
     "details": {
       "p1": "De streep is net zo hoog als het blok waarin de cursor staat: in een lijst het punt waar je typt, in een tabel de alinea in de cel, in een codeblok alleen de regel waarin de cursor staat (ook als deze afbreekt, over alle regels ervan, passend bij het regelnummer). Hij volgt de cursor, ook wanneer je met de pijltjestoetsen navigeert, en verschuift niets aan de tekst.",
       "p2": "Hij verschijnt alleen zolang je in de tekst schrijft. Klik je ergens anders, zoals in de zijbalk of een menu, dan verdwijnt hij, en op pagina’s die je alleen mag lezen is hij er niet. Hij oogt rustig en verschilt van de gekleurde vlakken waarmee wijzigingen van een agent of opmerkingen worden gemarkeerd.",
-      "p3": "Onder Instellingen → Editor zet je hem uit en weer aan, of via Strg + K („Cursormarkering in de marge verbergen”). Agenten lezen en wijzigen de instelling via exo_me_preferences en exo_me_preferences_set, als activeBlockMarker (true of false).",
-      "p4": "Verlies je de cursor in lange alinea’s desondanks uit het oog, stel dan onder Instellingen → Editor de hoogte van de markering in op „Regel met de cursor” (of met Strg + K: „Cursormarkering alleen bij de regel”). Dan staat de streep alleen naast de regel waarin je op dat moment schrijft, en beweegt deze mee wanneer je typt, de tekst ombreekt of het venster smaller wordt. Agents stellen dit in als activeBlockMarkerSpan (block of line)."
+      "p3": "Onder Instellingen → Editor zet je hem uit en weer aan, of via Ctrl + K („Cursormarkering in de marge verbergen”). Agenten lezen en wijzigen de instelling via exo_me_preferences en exo_me_preferences_set, als activeBlockMarker (true of false).",
+      "p4": "Verlies je de cursor in lange alinea’s desondanks uit het oog, stel dan onder Instellingen → Editor de hoogte van de markering in op „Regel met de cursor” (of met Ctrl + K: „Cursormarkering alleen bij de regel”). Dan staat de streep alleen naast de regel waarin je op dat moment schrijft, en beweegt deze mee wanneer je typt, de tekst ombreekt of het venster smaller wordt. Agents stellen dit in als activeBlockMarkerSpan (block of line)."
     },
     "where": "In de editor tijdens het schrijven. Uitschakelen via Instellingen, Editor, of in het opdrachtpalet."
   },
@@ -308,7 +308,7 @@
     "details": {
       "p1": "De controle vindt uitsluitend plaats in je browser, met diens eigen woordenboeken. eXocortex stuurt hiervoor geen tekst naar een andere dienst. Een onderstreept woord corrigeer je met een rechtermuisklik: daar vind je de suggesties en kun je het woord ook toevoegen aan het woordenboek.",
       "p2": "Hoe goed de taalkeuze werkt, hangt af van de browser. Firefox controleert in de gekozen taal zodra het bijbehorende woordenboek is geïnstalleerd (rechtermuisklik, Talen, Woordenboeken toevoegen). Chrome en Edge controleren met de talen die in hun eigen instellingen zijn ingeschakeld, en houden nauwelijks rekening met deze keuze. Safari volgt het besturingssysteem. Je kunt ook kiezen voor varianten zoals Duits (Zwitserland) zonder ß of Engels (Verenigd Koninkrijk).",
-      "p3": "De keuze is gekoppeld aan je account en geldt op elk apparaat. Met Strg + K schakel je de controle eveneens in en uit („Spellingcontrole uitschakelen”). Agenten lezen en wijzigen dit via exo_me_preferences en exo_me_preferences_set, als spellcheck (true of false) en spellcheckLanguage (een taalcode zoals de-CH, of null voor de interfacetaal)."
+      "p3": "De keuze is gekoppeld aan je account en geldt op elk apparaat. Met Ctrl + K schakel je de controle eveneens in en uit („Spellingcontrole uitschakelen”). Agenten lezen en wijzigen dit via exo_me_preferences en exo_me_preferences_set, als spellcheck (true of false) en spellcheckLanguage (een taalcode zoals de-CH, of null voor de interfacetaal)."
     },
     "where": "In de editor, in de paginatitel en in de AI-chat. Aan te passen via Instellingen, Editor of in het opdrachtpalet."
   },
@@ -329,7 +329,7 @@
     "details": {
       "p1": "De nummers maken geen deel uit van de code: bij het kopiëren, bij de export als Markdown of pdf en voor agents worden ze nooit meegenomen, en de code blijft precies zo opgeslagen als hij was. De ruimte aan de linkerrand blijft vrij zolang de nummers zijn ingeschakeld, zodat de code niet verspringt zodra ze verschijnen.",
       "p2": "Een lange regel die doorloopt, heeft slechts één nummer, bij de eerste regelregel. Met „Altijd” staan de nummers ook op een afgedrukte pagina; met „Bij aanwijzen” print de pagina zonder regelnummers. Op mobiel kun je niet aanwijzen met een cursor, daar helpt alleen „Altijd”.",
-      "p3": "De keuze hoort bij je account en geldt op elk apparaat en in elk codeblok. Met Strg + K wissel je eveneens („Regelnummers in codeblokken altijd tonen”). Agents lezen en wijzigen dit via exo_me_preferences en exo_me_preferences_set, als codeLineNumbers (off, hover of always)."
+      "p3": "De keuze hoort bij je account en geldt op elk apparaat en in elk codeblok. Met Ctrl + K wissel je eveneens („Regelnummers in codeblokken altijd tonen”). Agents lezen en wijzigen dit via exo_me_preferences en exo_me_preferences_set, als codeLineNumbers (off, hover of always)."
     },
     "where": "In elk codeblok van een pagina. In te stellen onder Instellingen, Editor, of in het opdrachtpalet."
   },
@@ -354,11 +354,11 @@
   },
   "code-aufraeumen": {
     "title": "Code opruimen",
-    "summary": "Het penseel in het menu rechtsboven in het codeblok ruimt de code op: spaties en tabs aan het einde van regels verdwijnen, net als lege regels aan het begin en einde van het blok. Met Strg + Z haal je alles in één stap terug.",
+    "summary": "Het penseel in het menu rechtsboven in het codeblok ruimt de code op: spaties en tabs aan het einde van regels verdwijnen, net als lege regels aan het begin en einde van het blok. Met Ctrl + Z haal je alles in één stap terug.",
     "details": {
       "p1": "Alleen dingen die in geen enkele taal betekenis hebben, worden opgeruimd. De inspringing blijft precies zoals die is, inclusief tabs en spaties, omdat Python, YAML of een Makefile deze als structuur lezen. Lege regels tussen de code blijven ook gewoon staan. Windows-regeleinden worden omgezet naar normale regeleinden.",
       "p2": "Twee talen behouden iets meer: in Markdown blijven twee spaties aan het einde van een regel staan, omdat ze daar voor een regeleinde zorgen. Een diff blijft, afgezien van volledig lege regels aan de randen, ongewijzigd, omdat daar elk teken aan het einde van een regel bij de patch hoort.",
-      "p3": "Het heeft alleen effect op dit ene blok. Met Strg + K kan het ook, zolang de cursor in het codeblok staat („Code opruimen”). Als er niets te doen was, geeft de knop dat kort aan. Agents schrijven de opgeruimde code via de gebruikelijke schrijfhulpmiddelen, zoals exo_page_block_update voor precies dit blok."
+      "p3": "Het heeft alleen effect op dit ene blok. Met Ctrl + K kan het ook, zolang de cursor in het codeblok staat („Code opruimen”). Als er niets te doen was, geeft de knop dat kort aan. Agents schrijven de opgeruimde code via de gebruikelijke schrijfhulpmiddelen, zoals exo_page_block_update voor precies dit blok."
     },
     "where": "In het menu rechtsboven in elk codeblok van een pagina, dat verschijnt wanneer je eroverheen beweegt of wanneer de cursor in het blok staat, en in het opdrachtpalet."
   },
@@ -368,7 +368,7 @@
     "details": {
       "p1": "Je eigen tweede apparaat is net als jij barnsteenkleurig en de tooltip zegt „jij op een ander apparaat”. Het pictogram bij de avatar onderscheidt de twee: het beeldscherm voor desktop, de telefoon voor mobiel. Het apparaattype staat ook op het naamlabel bij de cursor van anderen in de tekst, bijvoorbeeld ‘Mira · Mobiel’.",
       "p2": "Er wordt slechts een van twee woorden verstuurd: desktop of mobiel. Je browser leidt dit af uit de manier van bedienen (vinger of muis, plus de schermbreedte), nooit uit de exacte browser- of apparaat-id. Het gaat alleen naar degenen die dezelfde pagina op hetzelfde moment geopend hebben en wordt nergens opgeslagen.",
-      "p3": "Standaard ingeschakeld. Onder Instellingen → Editor („Apparaattype aan anderen tonen”) of met Strg + K schakel je het uit; je browser verzendt dan geen apparaattype meer en anderen zien alleen nog je avatar. Agenten lezen en wijzigen de instelling via exo_me_preferences en exo_me_preferences_set, als presenceDeviceType (true of false)."
+      "p3": "Standaard ingeschakeld. Onder Instellingen → Editor („Apparaattype aan anderen tonen”) of met Ctrl + K schakel je het uit; je browser verzendt dan geen apparaattype meer en anderen zien alleen nog je avatar. Agenten lezen en wijzigen de instelling via exo_me_preferences en exo_me_preferences_set, als presenceDeviceType (true of false)."
     },
     "where": "Rechtsboven in de koptekst van een geopende pagina. Uitschakelen onder Instellingen, Editor, of in het opdrachtpalet."
   },
@@ -396,7 +396,7 @@
     "title": "Link naar een pagina kopiëren",
     "summary": "In het menu rechtsboven op elke pagina kopieert „Link kopiëren” het adres van de pagina met één klik. Geplakt op een andere pagina wordt dit een verwijzing met de titel van de pagina; in de AI-chat weet de AI welke pagina je bedoelt en kan deze lezen.",
     "details": {
-      "p1": "De drie puntjes rechtsboven openen het paginamenu; het eerste item is „Link kopiëren”. Naast het menu staat kort „Link gekopieerd”, waarna het adres op het klembord staat. Hetzelfde kan met Strg+K en „Link naar pagina kopiëren”.",
+      "p1": "De drie puntjes rechtsboven openen het paginamenu; het eerste item is „Link kopiëren”. Naast het menu staat kort „Link gekopieerd”, waarna het adres op het klembord staat. Hetzelfde kan met Ctrl+K en „Link naar pagina kopiëren”.",
       "p2": "Plak je het adres in een pagina, dan verschijnt daar de titel van de pagina als verwijzing, net alsof je deze met „[[” had geplaatst: hij blijft werken als de pagina wordt hernoemd, en de pagina toont hem bij de terugverwijzingen. Had je van tevoren tekst geselecteerd, dan wordt die tekst de verwijzing. Een link naar een sectie en een pagina uit een andere werkruimte blijven een link, maar krijgen ook de naam van de pagina.",
       "p3": "In de AI-chat volstaat het adres in je bericht: de AI ontdekt om welke pagina het gaat en leest deze als je vraag daarom vraagt. Dit werkt voor pagina’s in je werkruimte en voor pagina’s die iemand met je heeft gedeeld; een pagina uit een andere werkruimte van jou kan de chat niet bereiken, en dat zal de AI je dan laten weten. Anders dan bij een vastgemaakte bron blijft de pagina niet permanent aan de chat gekoppeld.",
       "p4": "Lees je een pagina die iemand met je heeft gedeeld, dan kopieer je het adres waaronder je deze zelf opent. Wie de pagina niet mag zien, ziet deze ook met de link niet, en bij het plakken blijft voor diegene het adres staan, zonder titel."
@@ -405,9 +405,9 @@
   },
   "linktitel-beim-einfuegen": {
     "title": "Geplakte webadressen tonen de titel van de pagina",
-    "summary": "Plak je een webadres in een pagina, dan verschijnt daar na een ogenblik de titel van de webpagina als link in plaats van het lange adres. Met Strg+Z heb je weer het adres terug, en via het menu bij de link wissel je op elk moment tussen titel en adres.",
+    "summary": "Plak je een webadres in een pagina, dan verschijnt daar na een ogenblik de titel van de webpagina als link in plaats van het lange adres. Met Ctrl+Z heb je weer het adres terug, en via het menu bij de link wissel je op elk moment tussen titel en adres.",
     "details": {
-      "p1": "Het adres wordt meteen als link ingevoegd. eXocortex leest vervolgens de titel van de webpagina en zodra die er is, wordt die de tekst van de link; de bestemming blijft het adres. Met Strg+Z maak je daarna alleen de titel ongedaan en blijft het adres staan.",
+      "p1": "Het adres wordt meteen als link ingevoegd. eXocortex leest vervolgens de titel van de webpagina en zodra die er is, wordt die de tekst van de link; de bestemming blijft het adres. Met Ctrl+Z maak je daarna alleen de titel ongedaan en blijft het adres staan.",
       "p2": "Is er geen titel, reageert de pagina niet binnen vijf seconden of heb je de link intussen al bewerkt, dan blijft het adres zoals het is. Had je vóór het plakken al tekst geselecteerd, dan wordt jouw tekst de link en blijft die staan.",
       "p3": "In het menu bij de link (de muisaanwijzer er even op laten rusten of de cursor erin plaatsen) staat „Titel als tekst” of „Adres als tekst”, afhankelijk van wat de link momenteel toont. Adressen van eXocortex zelf worden gewoon verwijzingen naar de pagina.",
       "p4": "De titel wordt gelezen door de server, nooit door je browser, en alleen van openbaar toegankelijke adressen; hij haalt alleen de kop van de pagina op en verder niets. Agenten krijgen dezelfde titel via de tool exo_link_title. De AI in de chat krijgt hem alleen als webresearch is ingeschakeld, en elke titel telt als één verzoek binnen die sessie."
@@ -439,7 +439,7 @@
     "details": {
       "p1": "De galerij bevat vijf gedempte kleuren en drie kleurverlopen. Ze zijn afgeleid van de interfacekleuren, kosten geen bestand en passen zich aan als het thema verandert. Een galerij-omslagafbeelding heeft geen uitsnede; daarom ontbreekt daar „Positie wijzigen”.",
       "p2": "Bij „Link” plak je het adres van een afbeelding. eXocortex haalt deze zelf op via dezelfde gecontroleerde route als „Afbeelding van het web” in de editor: alleen openbare adressen, elke omleiding opnieuw gecontroleerd, en het bestand wordt alleen bewaard als het echt een afbeelding is. Je browser laadt het externe adres nooit.",
-      "p3": "Een pagina heeft altijd maar één ding: een afbeelding of een galerijkleur. Wie het een kiest, vervangt het ander, en „Verwijderen” haalt beide weg. Agenten stellen de galerij in met exo_page_set_cover en preset, en een afbeelding via een adres met exo_page_cover_from_url. In Strg + K staan „Omslagafbeelding uit de galerij” en „Omslagafbeelding via link”."
+      "p3": "Een pagina heeft altijd maar één ding: een afbeelding of een galerijkleur. Wie het een kiest, vervangt het ander, en „Verwijderen” haalt beide weg. Agenten stellen de galerij in met exo_page_set_cover en preset, en een afbeelding via een adres met exo_page_cover_from_url. In Ctrl + K staan „Omslagafbeelding uit de galerij” en „Omslagafbeelding via link”."
     },
     "where": "Boven de paginatitel bij het aanwijzen „Omslagafbeelding toevoegen”, op een omslagafbeelding „Wijzigen”."
   },
@@ -510,7 +510,7 @@
     "summary": "De startpagina van een werkruimte toont onder „Verdergaan” je recente AI-chats; een klik opent de chat weer in het contextpaneel. Daarnaast toont „Binnenkort verwacht” items uit kalenderweergaven waarvan de datum in de komende zeven dagen ligt of nog loopt.",
     "details": {
       "p1": "Een chat die op een pagina is gevoerd, opent op die pagina; een chat zonder pagina direct op de startpagina. „Alle chats” leidt naar de volledige lijst onder /chats.",
-      "p2": "„Binnenkort verwacht” kijkt in elke kalenderweergave van de werkruimte en gebruikt de datumkolom waarop de items zijn geordend; filters van individuele weergaven gelden hier niet. Als er niets gepland staat, verschijnt het gedeelte helemaal niet. Met „Verbergen”, onder Instellingen, Weergave of met Strg + K kun je het voor jezelf verbergen en weer tonen.",
+      "p2": "„Binnenkort verwacht” kijkt in elke kalenderweergave van de werkruimte en gebruikt de datumkolom waarop de items zijn geordend; filters van individuele weergaven gelden hier niet. Als er niets gepland staat, verschijnt het gedeelte helemaal niet. Met „Verbergen”, onder Instellingen, Weergave of met Ctrl + K kun je het voor jezelf verbergen en weer tonen.",
       "p3": "Als je account nog geen apparaat voor pushmeldingen heeft geregistreerd, staat eronder hoe je je kunt laten herinneren aan afspraken uit een gekoppelde kalender. Agents lezen hetzelfde via exo_workspace_overview en exo_chat_list en schakelen het gedeelte uit met exo_me_preferences_set (overviewUpcoming)."
     },
     "where": "Startpagina van een werkruimte. De schakelaar bevindt zich onder Instellingen, Weergave en in het opdrachtenpalet."
@@ -523,7 +523,7 @@
       "p2": "De paginabreedte kies je net als bij een pagina: smal, breed of volledige breedte. Alles wordt direct opgeslagen en geldt voor jou in elke werkruimte; de andere leden behouden hun eigen indeling. Op je telefoon staan de secties altijd onder elkaar, in jouw volgorde.",
       "p3": "„Herstellen naar standaard” zet de oorspronkelijke indeling terug en maakt „Binnenkort te doen” weer zichtbaar. Agenten lezen en wijzigen dezelfde indeling met exo_me_preferences en exo_me_preferences_set (overviewLayout)."
     },
-    "where": "Startpagina van een werkruimte, knop „Startpagina aanpassen” rechtsboven, of Strg + K en „Startpagina aanpassen”."
+    "where": "Startpagina van een werkruimte, knop „Startpagina aanpassen” rechtsboven, of Ctrl + K en „Startpagina aanpassen”."
   },
   "startseite-anheften": {
     "title": "Eigen vakken aan de startpagina vastmaken",
@@ -533,7 +533,7 @@
       "p2": "Een vastgemaakte weergave werkt net zoals op de eigen pagina. Je verplaatst kaarten, opent een rij in de zijbalk en maakt nieuwe rijen aan. „Openen” leidt naar de volledige pagina. Een vak laadt de inhoud pas wanneer je ernaartoe scrolt, en een traag vak houdt de andere niet tegen.",
       "p3": "Het vak onthoudt alleen waar het naar verwijst en leest de inhoud bij elk bezoek met jouw rechten. Als het doel is verwijderd, in de prullenbak staat of niet meer leesbaar voor je is, staat er „Niet meer beschikbaar” en een knop om het te verwijderen. Vastgemaakte vakken zijn van jou en horen alleen bij deze werkruimte. Agenten lezen en wijzigen ze met exo_overview_layout, exo_overview_pin, exo_overview_unpin en exo_overview_arrange."
     },
-    "where": "Menu van een weergave of pagina, „Aan startpagina vastmaken”; op de startpagina „Startpagina aanpassen” en dan „Vak vastmaken”; of Strg + K."
+    "where": "Menu van een weergave of pagina, „Aan startpagina vastmaken”; op de startpagina „Startpagina aanpassen” en dan „Vak vastmaken”; of Ctrl + K."
   },
   "arbeitsbereiche-sortieren": {
     "title": "Werkruimtes herschikken",
@@ -551,7 +551,7 @@
       "p1": "Er zijn geen mappen naast de pagina’s: een pagina is beide tegelijk, tekst én houder. \"Vakantie 2026\" kan een inpaklijst bevatten en zelf onder \"Reizen\" hangen. Daardoor beantwoordt de plek al de halve vraag waar een pagina over gaat, en bespaar je je categorieën die niemand bijhoudt.",
       "p2": "In de navigatie klap je een pagina uit met het pijltje. De knop naast de plus boven de boomstructuur klapt alles weer in, alleen het pad naar de geopende pagina blijft zichtbaar. Met het toetsenbord klapt Shift en Pijl-rechts een pagina inclusief alles eronder uit, Shift en Pijl-links weer in, en de asterisk opent alle pagina’s op hetzelfde niveau. Slepen verplaatst: neerzetten op een pagina hangt hem eronder, neerzetten tussen twee pagina’s sorteert hem op die plek. Alles wat onder de versleepte pagina hangt, gaat mee, en verwijzingen ernaar blijven intact, omdat een verwijzing naar de pagina wijst en niet naar het pad ervan.",
       "p3": "Ctrl+B verbergt de navigatie als je ruimte nodig hebt om te schrijven, en toont deze weer. Op een telefoon verschijnt deze als overlay over de pagina in plaats van ernaast.",
-      "p4": "Een database staat in de structuur als één item met daarnaast het aantal rijen, zelfs als dat er duizenden zijn. De rijen vind je in de tabel, via de zoekfunctie of via Strg+K. Open je een rij, dan klapt de structuur niets uit; waar hij zich bevindt, toont het pad boven de pagina. Heeft een rij eigen subpagina’s, dan staat deze samen met die subpagina’s onder de bijbehorende database, zodat er geen subpagina verloren gaat."
+      "p4": "Een database staat in de structuur als één item met daarnaast het aantal rijen, zelfs als dat er duizenden zijn. De rijen vind je in de tabel, via de zoekfunctie of via Ctrl+K. Open je een rij, dan klapt de structuur niets uit; waar hij zich bevindt, toont het pad boven de pagina. Heeft een rij eigen subpagina’s, dan staat deze samen met die subpagina’s onder de bijbehorende database, zodat er geen subpagina verloren gaat."
     },
     "where": "De navigatie links, met de muis."
   },
@@ -561,9 +561,9 @@
     "details": {
       "p1": "Bovenaan staan maximaal drie suggesties, gebaseerd op de pagina’s die zich al op een locatie bevinden. Daaronder staan het hoogste niveau en de pagina’s van deze werkruimte, gevolgd door elke andere werkruimte waarin je mag schrijven. Typen zoekt in zowel titel als pad; „projecten arch” vindt dus „Architectuur” onder „Projecten”. Een titel die precies past staat bovenaan, en passen er meer locaties dan de lijst toont, dan staat hun aantal eronder.",
       "p2": "De pagina zelf en alles eronder verschijnen niet als mogelijke bestemming, want een pagina kan niet onder zichzelf hangen. Een database is ook een bestemming: de pagina wordt daar een rij, en eXocortex vraagt dat vooraf. Ook losse rijen vind je door hun titel te typen. Alleen projecten ontbreken, want die bevatten bestanden. Ligt de bestemming in een gedeelde omgeving, dan vraagt eXocortex vooraf om bevestiging, omdat de pagina dan ook wordt gedeeld. Bij een andere werkruimte wordt altijd om bevestiging gevraagd: de leden daarvan zien de pagina daarna inclusief alle subpagina’s.",
-      "p3": "Dezelfde zoekfunctie bereik je via Strg+K met „Pagina verplaatsen” en vervolgens „Doel zoeken …”. Agenten verplaatsen pagina’s met exo_page_move en vragen met exo_page_suggest_parent om een geschikte locatie."
+      "p3": "Dezelfde zoekfunctie bereik je via Ctrl+K met „Pagina verplaatsen” en vervolgens „Doel zoeken …”. Agenten verplaatsen pagina’s met exo_page_move en vragen met exo_page_suggest_parent om een geschikte locatie."
     },
-    "where": "Het menu met de drie puntjes rechtsboven op de geopende pagina, of via Strg+K en „Pagina verplaatsen”."
+    "where": "Het menu met de drie puntjes rechtsboven op de geopende pagina, of via Ctrl+K en „Pagina verplaatsen”."
   },
   "pfad-nachbarseiten": {
     "title": "Via het pad naar aangrenzende pagina’s springen",
@@ -571,9 +571,9 @@
     "details": {
       "p1": "Boven elke pagina staat het pad ervan, zoals „Werkruimte › Projecten › eXocortex › Architectuur”. Een klik op een naam leidt zoals altijd naar die pagina. Het pijltje erachter opent een menu met alle pagina’s die eronder liggen; de pagina die op je pad ligt, is met een vinkje gemarkeerd. Het pijltje direct na de werkruimte toont het bovenste niveau, het laatste pijltje toont de buren van de geopende pagina.",
       "p2": "Met het toetsenbord bereik je de pijlen met Tab, open je ze met Enter of Spatiebalk en maak je een keuze met de pijltjestoetsen; typen springt naar de passende titel. Liggen er op een niveau meer dan twaalf pagina’s, dan verschijnt bovenaan een zoekveld en scrolt de lijst. Op een mobiele telefoon zijn de pijlen groot genoeg voor je vinger.",
-      "p3": "Onder een database staan alleen de rijen die eigen subpagina’s hebben, net zoals in de paginaboom. Daaronder leidt een item met het aantal van alle rijen naar de tabel zelf. Dezelfde lijst voor de geopende pagina is beschikbaar in Strg+K als „Pagina op hetzelfde niveau openen”."
+      "p3": "Onder een database staan alleen de rijen die eigen subpagina’s hebben, net zoals in de paginaboom. Daaronder leidt een item met het aantal van alle rijen naar de tabel zelf. Dezelfde lijst voor de geopende pagina is beschikbaar in Ctrl+K als „Pagina op hetzelfde niveau openen”."
     },
-    "where": "Het pad bovenaan boven elke pagina, en Strg+K."
+    "where": "Het pad bovenaan boven elke pagina, en Ctrl+K."
   },
   "tab-titel": {
     "title": "Het browsertabblad heeft de naam van de geopende pagina",
@@ -620,10 +620,10 @@
     "title": "Zoekresultaat in een pdf opent de pdf op de juiste pagina",
     "summary": "Staat een gezocht woord ergens diep in een bijgevoegde pdf, dan opent een klik op het resultaat de pagina, brengt de pdf in beeld en slaat deze meteen open op de pagina waar het woord staat. Het woord is daar gemarkeerd.",
     "details": {
-      "p1": "Dit geldt voor Strg+K, de uitgebreide zoekfunctie en opgeslagen zoekopdrachten, en net zo goed op je mobiel. Je hoeft een lange pdf dus niet meer zelf tot pagina 280 door te bladeren. Vindt de viewer het woord op de pagina niet exact zoals het in het zoekresultaat staat, dan wordt de pagina alsnog geopend, maar zonder markering.",
+      "p1": "Dit geldt voor Ctrl+K, de uitgebreide zoekfunctie en opgeslagen zoekopdrachten, en net zo goed op je mobiel. Je hoeft een lange pdf dus niet meer zelf tot pagina 280 door te bladeren. Vindt de viewer het woord op de pagina niet exact zoals het in het zoekresultaat staat, dan wordt de pagina alsnog geopend, maar zonder markering.",
       "p2": "De locatie staat in de url van de pagina. Je kunt deze dus kopiëren en delen, en na het vernieuwen opent de pdf weer op die plek. Agenten krijgen hetzelfde adres mee via exo_search en kunnen het je als link geven. Weet eXocortex niet op welke pagina in de pdf het staat, zoals bij handmatig gecorrigeerde tekst of een Word-document, dan opent het resultaat de pagina zoals voorheen."
     },
-    "where": "Een resultaat in een bijlage, in Strg+K, de uitgebreide zoekfunctie of een opgeslagen zoekopdracht."
+    "where": "Een resultaat in een bijlage, in Ctrl+K, de uitgebreide zoekfunctie of een opgeslagen zoekopdracht."
   },
   "gespeicherte-suchen": {
     "title": "Opgeslagen zoekopdrachten, smart views en zoekblokken",
@@ -651,17 +651,17 @@
     "details": {
       "p1": "Elke tak van de paginaboom heeft zijn eigen kleur, zodat bij elkaar horende pagina’s als een wolk verschijnen; grote punten zijn goed verbonden pagina’s. De lijnen laten zien wie naar wie verwijst, welke pagina’s qua inhoud op elkaar lijken zonder dat iemand ze gelinkt heeft, en welke personen, plaatsen of projecten een pagina noemt. Over de lijnen loopt verkeer: kleine lichtjes bewegen sneller over sterke verbindingen, en waar recent gewerkt is, is meer activiteit dan in het archief. In de legenda schakel je elk type lijn afzonderlijk in en uit.",
       "p2": "Geef je de chat rechts een taak, dan zie je hem aan het werk: blauw licht op wat gelezen wordt, amber wat er geschreven wordt, groen verschijnen nieuwe pagina’s en rood verdwijnen verwijderde. Bij het lezen stromen de lichtjes naar de pagina toe, bij het schrijven er vandaan, de belangrijkste verbindingen eerst. Schakel je „AI volgen” in, dan vliegt de camera mee. Hetzelfde geldt voor externe agenten zoals Claude Code die via MCP lezen en schrijven, en het live-venster rechtsonder vertelt het bovendien in woorden.",
-      "p3": "„Vraag de kaart” rechtsboven zoekt net als Strg+K en vliegt de resultaten één voor één af. De tijdregelaar onderaan speelt af hoe het Second Brain gegroeid is. Wie niet van beweging houdt, schakelt „Rust” in; bij verminderde beweging in het besturingssysteem staat de ruimte sowieso stil. De kaart vereist WebGL en toont de hele werkruimte, waardoor hij niet opent met toegang die tot individuele pagina’s beperkt is.",
-      "p4": "Elke pagina is een ster met een heldere kern en een zachte halo. Met de kleurknop naast de titel (of Strg+K en „Uiterlijk van de kenniskaart”) stel je halo, bloom, verzadiging en voor elke kleur glow en helderheid in; de kaart erachter toont elke wijziging direct. Het uiterlijk geldt alleen voor jou, op al je apparaten, en „Herstellen” zet de standaardinstelling terug. Agenten lezen en wijzigen dit met exo_knowledge_map_appearance en exo_knowledge_map_appearance_set.",
-      "p5": "De knop met het scherm naast de titel (of Strg+K en „Kenniskaart als schermbeveiliging”) maakt van de kaart een schermbeveiliging: hij vult het hele scherm, draait langzaam rond en speelt de echte interacties van de afgelopen 24 uur in timelapse af. Staat „Timelapse in schermbeveiliging” in de legenda uit of is er niets gebeurd, dan dwalen er in plaats daarvan denkbeeldige agenten door je pagina’s. De ene volgt verwijzingen, de andere inhoudelijke gelijkenis, eentje loopt de paginaboom af, eentje leest rondom een pagina en herschrijft hem dan, en eentje kijkt eens hier, eens daar. Elke één tot vijf minuten vliegt hij naar een pagina alsof jij erop hebt geklikt. De denkbeeldige agenten zijn slechts licht: er wordt geen pagina gelezen of gewijzigd. Escape sluit hem af. Namen toont de kaart overigens alleen waar net iets gebeurt, waar de muis staat en wat geselecteerd of gevonden is."
+      "p3": "„Vraag de kaart” rechtsboven zoekt net als Ctrl+K en vliegt de resultaten één voor één af. De tijdregelaar onderaan speelt af hoe het Second Brain gegroeid is. Wie niet van beweging houdt, schakelt „Rust” in; bij verminderde beweging in het besturingssysteem staat de ruimte sowieso stil. De kaart vereist WebGL en toont de hele werkruimte, waardoor hij niet opent met toegang die tot individuele pagina’s beperkt is.",
+      "p4": "Elke pagina is een ster met een heldere kern en een zachte halo. Met de kleurknop naast de titel (of Ctrl+K en „Uiterlijk van de kenniskaart”) stel je halo, bloom, verzadiging en voor elke kleur glow en helderheid in; de kaart erachter toont elke wijziging direct. Het uiterlijk geldt alleen voor jou, op al je apparaten, en „Herstellen” zet de standaardinstelling terug. Agenten lezen en wijzigen dit met exo_knowledge_map_appearance en exo_knowledge_map_appearance_set.",
+      "p5": "De knop met het scherm naast de titel (of Ctrl+K en „Kenniskaart als schermbeveiliging”) maakt van de kaart een schermbeveiliging: hij vult het hele scherm, draait langzaam rond en speelt de echte interacties van de afgelopen 24 uur in timelapse af. Staat „Timelapse in schermbeveiliging” in de legenda uit of is er niets gebeurd, dan dwalen er in plaats daarvan denkbeeldige agenten door je pagina’s. De ene volgt verwijzingen, de andere inhoudelijke gelijkenis, eentje loopt de paginaboom af, eentje leest rondom een pagina en herschrijft hem dan, en eentje kijkt eens hier, eens daar. Elke één tot vijf minuten vliegt hij naar een pagina alsof jij erop hebt geklikt. De denkbeeldige agenten zijn slechts licht: er wordt geen pagina gelezen of gewijzigd. Escape sluit hem af. Namen toont de kaart overigens alleen waar net iets gebeurt, waar de muis staat en wat geselecteerd of gevonden is."
     },
-    "where": "Strg+K en „Kenniskaart”, of rechtstreeks via /arbeitsbereich/…/karte."
+    "where": "Ctrl+K en „Kenniskaart”, of rechtstreeks via /arbeitsbereich/…/karte."
   },
   "wissenskarte-zeitraffer": {
     "title": "Schermbeveiliging van de kenniskaart: je dag in timelapse",
     "summary": "De schermbeveiliging van de kenniskaart speelt af wat er de afgelopen 24 uur echt is gebeurd: welke pagina’s zijn gelezen, geschreven en aangemaakt, in de echte volgorde, ongeveer één dag in tweeënhalve minuut.",
     "details": {
-      "p1": "Start de schermbeveiliging via de knop met het scherm naast de titel van de kaart (of Strg+K en „Kenniskaart als schermbeveiliging”). De pagina’s lichten op in de volgorde waarin iemand eraan heeft gewerkt: jij in de editor, de ingebouwde AI en externe agenten zoals Claude Code. Rustige uren worden overgeslagen, daarna begint de dag weer van voren af aan. Linksboven staat wanneer het was en wie het was, als type (een mens, de ingebouwde AI, een externe agent), nooit als naam.",
+      "p1": "Start de schermbeveiliging via de knop met het scherm naast de titel van de kaart (of Ctrl+K en „Kenniskaart als schermbeveiliging”). De pagina’s lichten op in de volgorde waarin iemand eraan heeft gewerkt: jij in de editor, de ingebouwde AI en externe agenten zoals Claude Code. Rustige uren worden overgeslagen, daarna begint de dag weer van voren af aan. Linksboven staat wanneer het was en wie het was, als type (een mens, de ingebouwde AI, een externe agent), nooit als naam.",
       "p2": "In de legenda linksonder wissel je met „Timelapse in schermbeveiliging” tussen de echte dag en de denkbeeldige agenten. Is er in de afgelopen 24 uur niets gebeurd, dan nemen de denkbeeldige agenten het vanzelf over. Wat een externe agent alleen heeft gelezen, wordt nergens opgeslagen en ontbreekt daarom in de timelapse; schrijfacties zitten er wel bij.",
       "p3": "Agenten vragen hetzelfde op met exo_knowledge_map_activity: pagina-ID, type, tijdstip en type actor, tot zeven dagen terug, nooit inhoud. Net als de kaart zelf opent dit alleen met toegang tot de hele werkruimte."
     },
@@ -679,8 +679,8 @@
     "where": "Het vergrootglas bovenaan in de navigatie."
   },
   "befehlspalette": {
-    "title": "Elke plek, elke instelling en elke pagina-actie met Strg+K",
-    "summary": "Strg+K zoekt niet alleen naar pagina’s, maar opent ook elk onderdeel van de applicatie op naam, tot aan een afzonderlijke instellingengroep toe, en voert uit wat er op de geopende pagina mogelijk is: hernoemen, icoon of omslagafbeelding wijzigen, breedte aanpassen, verplaatsen, delen. Je hoeft niet te weten in welk menu iets staat.",
+    "title": "Elke plek, elke instelling en elke pagina-actie met Ctrl+K",
+    "summary": "Ctrl+K zoekt niet alleen naar pagina’s, maar opent ook elk onderdeel van de applicatie op naam, tot aan een afzonderlijke instellingengroep toe, en voert uit wat er op de geopende pagina mogelijk is: hernoemen, icoon of omslagafbeelding wijzigen, breedte aanpassen, verplaatsen, delen. Je hoeft niet te weten in welk menu iets staat.",
     "details": {
       "p1": "Typ gewoon waar het om gaat. „model” leidt naar de AI-modellen, „connector” of „mcp” naar de verbindingen, „taal” naar de taalinstelling, „kalender” naar de kalenderinstellingen. Elke opdracht kent meerdere zoekwoorden, ook Engelse, en de woorden mogen in willekeurige volgorde en afgekort worden ingevoerd: „inst ai” vindt de AI-instellingen.",
       "p2": "De resultaten staan onder eigen kopjes: Deze pagina, Maken, Acties, Weergave, Ga naar en Instellingen, gevolgd door opgeslagen zoekopdrachten en pagina’s. Alleen getoond wordt wat op dat moment van toepassing is. Zonder geopende werkruimte ontbreken de bijbehorende opdrachten, een pagina met alleen-lezenrechten biedt enkel Link kopiëren en Exporteren, het beheer is alleen zichtbaar voor wie er toegang toe heeft, en „Leden beheren” verschijnt alleen voor wie leden mag wijzigen.",
@@ -688,7 +688,7 @@
       "p4": "Op een geopende pagina kun je de naam wijzigen, het pictogram en de omslagafbeelding aanpassen of er een laten genereren met AI, de breedte aanpassen, de pagina als overzichtspagina weergeven, een subpagina of database eronder aanmaken, een bestand uploaden, de pagina delen of naar de prullenbak verplaatsen. Opmerkingen, verwijzingen en paginageschiedenis openen direct in het contextpaneel, en „Nieuwe chat starten” begint een gesprek met de assistent. In een database komen daar „Nieuwe rij” en nieuwe weergaven bij.",
       "p5": "Sommige opdrachten stellen een tweede vraag. „Lay-out wijzigen” vraagt naar de breedte, „Van werkruimte wisselen” naar het doel, „Contextpaneel openen” naar het tabblad, „Pagina maken van sjabloon” naar het sjabloon. „Pagina verplaatsen” doorloopt de paginastructuur niveau voor niveau, bijvoorbeeld Projecten, dan eXocortex, dan Architectuur; typen doorzoekt daarbij de hele onderliggende boomstructuur. Boven het veld staat het gekozen pad, met de Backspace-toets in een leeg veld ga je een niveau terug. Je kunt de antwoorden ook direct vinden: „breed” of de naam van een werkruimte is al genoeg."
     },
-    "where": "Strg+K op elke plek, of het vergrootglas bovenin de navigatie."
+    "where": "Ctrl+K op elke plek, of het vergrootglas bovenin de navigatie."
   },
   "datenbank-verknuepfungen": {
     "title": "Koppeling, Rollup en formule",
@@ -731,7 +731,7 @@
       "p3": "In hetzelfde menu kies je op basis van welke datumkolom de rijen worden gesorteerd. Een datumkolom zonder tijdstip verschijnt als hele dag, op de ingevoerde dag en in elke tijdzone.",
       "p4": "Agents stellen de kleurkolom in met exo_database_view_update (config.colorPropertyId, null schakelt dit uit) en lezen deze uit met exo_database_view_get."
     },
-    "where": "Boven een kalenderweergave: „Weergave”, daarna „Gekleurd op basis van”. Of Strg+K en „Kalender kleuren op basis van”."
+    "where": "Boven een kalenderweergave: „Weergave”, daarna „Gekleurd op basis van”. Of Ctrl+K en „Kalender kleuren op basis van”."
   },
   "eigener-kalender": {
     "title": "Je eigen agenda verbinden",
@@ -803,7 +803,7 @@
     "summary": "Een kolom kan een beschrijving hebben die uitlegt waarvoor hij dient; deze verschijnt als tooltip bij de kolomkop. Ook de database zelf kan een beschrijving krijgen, die onder de titel boven de weergaven staat en kan worden in- of uitgevouwen.",
     "details": {
       "p1": "Kies in het menu van de kolomkop „Beschrijving toevoegen” en schrijf een of twee zinnen, bijvoorbeeld wat er in „Samenvatting” moet staan. Een klein info-icoontje naast de naam laat zien dat er een beschrijving is. Maak je het veld leeg, dan is deze weer verdwenen.",
-      "p2": "De database beschrijf je via het menu ⋯ naast de weergaven met „Beschrijving toevoegen”. De tekst staat dan boven de tabbladen, op de pagina van de database en overal waar deze is ingebed. In hetzelfde menu verberg je hem weer of maak je hem zichtbaar; verborgen blijft de tekst bewaard. In het opdrachtpalet (Strg+K) heten deze stappen „Databasebeschrijving bewerken” en „verbergen” resp. „weergeven”.",
+      "p2": "De database beschrijf je via het menu ⋯ naast de weergaven met „Beschrijving toevoegen”. De tekst staat dan boven de tabbladen, op de pagina van de database en overal waar deze is ingebed. In hetzelfde menu verberg je hem weer of maak je hem zichtbaar; verborgen blijft de tekst bewaard. In het opdrachtpalet (Ctrl+K) heten deze stappen „Databasebeschrijving bewerken” en „verbergen” resp. „weergeven”.",
       "p3": "Een agent leest beide beschrijvingen met exo_database_schema. Die van een kolom stelt deze in met exo_database_property_create of exo_database_property_update (description), en die van de database met exo_page_description_set, waarmee deze ook wordt in- of uitgeschakeld. Zo weet de agent wat een kolom betekent voordat deze wordt gevuld."
     },
     "where": "Kolom: in het menu van de kolomkop. Database: in het menu ⋯ naast de weergaven."
@@ -837,7 +837,7 @@
       "p2": "Wat je in de balk schrijft, slaat eXocortex op zoals op elke pagina. Klik je op een andere rij, dan schakelt de balk daarnaar over zonder dat er iets verloren gaat. Escape of de knop linksboven sluit de balk, en je bent weer terug bij de rij waar je vandaan kwam.",
       "p3": "De geopende rij staat in het adres. Je kunt de link delen, na het vernieuwen is de balk weer open, en de terugknop van de browser sluit hem. „Als volledige pagina openen” toont de rij zonder de database; met Ctrl en klik opent hij in een nieuw tabblad.",
       "p4": "De breedte van de balk pas je aan door aan de linkerrand te slepen, of je selecteert de rand met de Tab-toets en gebruikt de pijltoetsen. Een dubbelklik op de rand zet hem terug op de standaardbreedte, en deze browser onthoudt hoe breed je hem wilt hebben. Op een telefoon neemt de balk het hele scherm in beslag. Het contextpaneel rechts en de AI-chat blijven waar ze zijn, en blijven verwijzen naar de database.",
-      "p5": "De balk beslaat de volledige hoogte, ook over de bovenste balk van de database heen. Rechtsboven heeft hij zijn eigen menu met de drie puntjes, en alles daarin geldt alleen voor de geopende rij: Link kopiëren, Dupliceren, Verplaatsen en „Rij naar de prullenbak”. In het opdrachtpalet (Strg+K) heten dezelfde opdrachten „Geopende rij …”. Het menu van de database is weer terug zodra je de balk sluit, en noemt de database bij naam. Verplaats je een hele database naar de prullenbak, dan vraagt eXocortex eerst om bevestiging en geeft aan hoeveel rijen er meegaan.",
+      "p5": "De balk beslaat de volledige hoogte, ook over de bovenste balk van de database heen. Rechtsboven heeft hij zijn eigen menu met de drie puntjes, en alles daarin geldt alleen voor de geopende rij: Link kopiëren, Dupliceren, Verplaatsen en „Rij naar de prullenbak”. In het opdrachtpalet (Ctrl+K) heten dezelfde opdrachten „Geopende rij …”. Het menu van de database is weer terug zodra je de balk sluit, en noemt de database bij naam. Verplaats je een hele database naar de prullenbak, dan vraagt eXocortex eerst om bevestiging en geeft aan hoeveel rijen er meegaan.",
       "p6": "Met de pijlen linksboven naast de sluitknop, met Alt+K en Alt+J of in het opdrachtenpalet blader je naar de vorige en volgende rij, precies in de volgorde waarin de weergave ernaast ze toont, dus inclusief de filters en sortering ervan. Een klik op een leeg vlak naast de balk sluit deze, en een klik op een andere rij wisselt ernaartoe. Zolang de balk open is, schuift de database eronder naar links ineen, zodat je alle kolommen en knoppen kunt blijven bereiken."
     },
     "where": "In een database op de pijl naast de naam van een rij klikken, of op een kaart in het bord, in de galerij of in de kalender."
@@ -880,7 +880,7 @@
       "p2": "Links zie je de geselecteerde versie als voorvertoning, zoals de pagina er toen uitzag, alleen-lezen. De schakelaar „Wijzigingen” toont in plaats daarvan wat er sindsdien is veranderd, blok voor blok; van daaruit haal je ook afzonderlijke blokken terug.",
       "p3": "„Deze versie herstellen” vraagt om bevestiging en bewaart eerst de huidige versie. Daarna staat onderaan „Ongedaan maken”, en wie de pagina op dat moment open heeft, ziet de verandering meteen. Agenten hebben hiervoor dezelfde tools: de geschiedenis lezen, een versie als Markdown lezen, vergelijken en terugzetten."
     },
-    "where": "In het menu rechtsboven op elke pagina („Paginageschiedenis”), met Strg + K „Paginageschiedenis openen” en op het tabblad „Activiteit”."
+    "where": "In het menu rechtsboven op elke pagina („Paginageschiedenis”), met Ctrl + K „Paginageschiedenis openen” en op het tabblad „Activiteit”."
   },
   "agenten-journal": {
     "title": "Wat een agent in een sessie heeft gewijzigd",
@@ -981,7 +981,7 @@
       "p1": "Er zijn sjablonen voor samenvatting, opsommingstekens, trefwoorden, vertaling, de datum van een document en afzender en ontvanger, evenals een eigen instructie voor elk kolomtype dat de AI kan invullen: tekst, getal, datum, selectie, meervoudige selectie, selectievakje, adres, e-mail, telefoon en persoon. Elk antwoord wordt gecontroleerd aan de hand van het type: een datum moet een echte datum zijn, een selectie een bestaande optie (nieuwe alleen als je dat toestaat) en een persoon een lid van de werkruimte.",
       "p2": "Er wordt een enkele cel, de geselecteerde rijen of de hele kolom gevuld. De standaardinstelling is: alleen lege cellen. Waarden die door de AI zijn geschreven, kunnen worden vernieuwd, waarden van mensen alleen op uitdrukkelijk verzoek, en vóór elke doorgang staat vermeld hoeveel cellen deze vult. Een cel die door de AI is gevuld, heeft in de hoek een twinkeling met het tijdstip, totdat iemand deze wijzigt. Als een cel mislukt, staat de reden erbij en probeert een klik het opnieuw. Desgewenst vult een kolom zichzelf: bij elke nieuwe rij, of ook wanneer de titel of tekst van een rij verandert. Dit staat uit totdat je het inschakelt in de AI-instructie, en daarbij schrijft de AI alleen in lege cellen en in haar eigen waarden, namens de persoon die de instructie als laatste heeft opgeslagen.",
       "p3": "Welk model invult, kies je in de AI-instructie van de kolom uit de modellen die ook de AI-chat aanbiedt; zonder keuze is het het standaardmodel van de werkruimte. Vóór elke run staat het model in het dialoogvenster en kan het voor die ene run worden gewijzigd. Weigert de aanbieder het model, bijvoorbeeld omdat de guardrails of het gegevensbeleid van het OpenRouter-account het uitsluiten, dan stopt de run onmiddellijk en vermeldt de balk boven de tabel de reden in woorden. Een run is een AI-uitvoering: deze wordt betaald met de sleutel van de werkruimte, verschijnt in het gebruiksrapport en verwerkt maximaal zoveel rijen als ai.fillMaxRowsPerRun toestaat. Hij draait op de achtergrond en kan op elk moment worden geannuleerd. De AI leest alleen wat degene die de run heeft gestart mag lezen. Bijgevoegde bestanden leest ze als externe inhoud: daaruit ontstaat hoogstens de waarde van deze ene cel, nooit een verdere stap.",
-      "p4": "Boven de tabel toont een balk elke actieve ronde, met een knop om te annuleren. In het opdrachtpalet (Strg + K) vind je „Kolom vullen met AI” en bij een selectie „Selectie vullen met AI”. Agents stellen de instructie in met exo_database_property_ai_set, starten met exo_database_ai_fill_start, bekijken de status met exo_database_ai_fill_status en exo_database_ai_fills, annuleren met exo_database_ai_fill_cancel en proberen opnieuw met exo_database_ai_fill_retry."
+      "p4": "Boven de tabel toont een balk elke actieve ronde, met een knop om te annuleren. In het opdrachtpalet (Ctrl + K) vind je „Kolom vullen met AI” en bij een selectie „Selectie vullen met AI”. Agents stellen de instructie in met exo_database_property_ai_set, starten met exo_database_ai_fill_start, bekijken de status met exo_database_ai_fill_status en exo_database_ai_fills, annuleren met exo_database_ai_fill_cancel en proberen opnieuw met exo_database_ai_fill_retry."
     },
     "where": "In een database in de tabelweergave: in het menu van een kolom onder „AI-instructie instellen”."
   },
@@ -997,7 +997,7 @@
   },
   "datenbank-dateien": {
     "title": "Bestanden uploaden naar een bestandenkolom van een database",
-    "summary": "Een kolom van het type Bestanden neemt bestanden direct in de cel op: via „Bestand toevoegen”, door naar de cel te slepen of door te plakken met Strg+V. De bestanden horen bij deze cel van de rij en komen niet in de tekst van de pagina terecht.",
+    "summary": "Een kolom van het type Bestanden neemt bestanden direct in de cel op: via „Bestand toevoegen”, door naar de cel te slepen of door te plakken met Ctrl+V. De bestanden horen bij deze cel van de rij en komen niet in de tekst van de pagina terecht.",
     "details": {
       "p1": "In de tabel, in de kop van een rijpagina, in de rijweergave en in het eigenschappenpaneel toont de cel zijn bestanden met naam. Een klik op de naam downloadt het bestand, een afbeelding toont een kleine voorvertoning die je groot kunt openen, en het kruisje verwijdert het bestand uit de cel. Meerdere bestanden tegelijk kan ook.",
       "p2": "Als je bestanden over de cel sleept, licht deze op en geeft aan in welke kolom ze terechtkomen. Dat verschilt van de tekst van de pagina eronder: wat je naar de pagina zelf sleept, belandt nog steeds in de tekst. Tijdens het uploaden zie je de voortgang, en als een bestand te groot is of het type niet is toegestaan, staat dat direct bij de cel.",
@@ -1031,7 +1031,7 @@
   "notion-import": {
     "title": "Overstappen vanuit Notion",
     "summary": "Een Notion-export haal je in zijn geheel binnen: uploaden, in het voorbeeld bekijken wat erin zit, deelbomen en bestandstypen deselecteren en starten. Pagina’s komen met titel, tekst, opmaak en hiërarchie onder een nieuwe pagina terecht, databases met hun kolommen en rijen, bestanden en afbeeldingen als bijlagen, en verwijzingen wijzen naar de nieuwe pagina’s.",
-    "where": "In het paginamenu (⋯ rechtsboven) „Importeren uit Notion …”, of Strg + K en „Notion”.",
+    "where": "In het paginamenu (⋯ rechtsboven) „Importeren uit Notion …”, of Ctrl + K en „Notion”.",
     "details": {
       "p1": "Exporteer in Notion in het formaat „Markdown & CSV” en upload de zip in het dialoogvenster, zelfs als deze meerdere gigabytes groot is. eXocortex leest het archief direct vanuit het geheugen zonder het ergens uit te pakken, en toont vervolgens de boomstructuur van de export met aantal en grootte per tak.",
       "p2": "Wat je deselecteert, blijft samen met alles eronder achterwege. De import draait op de achtergrond; het dialoogvenster toont de voortgang en een lijst van wat er niet is gelukt. Je kunt de import afbreken en later met „Doorgaan” hervatten; pagina’s die al zijn overgezet, worden daarbij niet dubbel aangemaakt.",
@@ -1161,7 +1161,7 @@
     "title": "Afbeeldingen en bestanden aan een chatbericht toevoegen",
     "summary": "Een screenshot, foto, pdf of tekstbestand gaat direct met je vraag naar de AI: plakken, naar het AI-venster slepen of selecteren via de paperclip, ook in het veld op de startpagina. Vóór het verzenden zie je het bestand als een kleine chip en kun je het weer verwijderen.",
     "details": {
-      "p1": "Plak een afbeelding met Strg + V in het invoerveld, sleep een bestand naar het AI-venster of kies het via de paperclip naast de verzendknop. Het verschijnt boven het invoerveld en gaat mee met het volgende bericht; met het kruisje haal je het van tevoren weer weg. Een bericht mag ook alleen uit bestanden bestaan. In de chat werken afbeeldingen (PNG, JPEG, WebP, GIF, AVIF), pdf’s, Office-documenten en tekstbestanden (TXT, Markdown, CSV, JSON), net zo groot als elke andere bijlage mag zijn, en zoveel als één run aan afbeeldingen beschrijft. Hetzelfde werkt in het veld op de startpagina van een werkruimte: de bestanden wachten daar tot je verzendt en gaan dan mee naar de nieuwe chat.",
+      "p1": "Plak een afbeelding met Ctrl + V in het invoerveld, sleep een bestand naar het AI-venster of kies het via de paperclip naast de verzendknop. Het verschijnt boven het invoerveld en gaat mee met het volgende bericht; met het kruisje haal je het van tevoren weer weg. Een bericht mag ook alleen uit bestanden bestaan. In de chat werken afbeeldingen (PNG, JPEG, WebP, GIF, AVIF), pdf’s, Office-documenten en tekstbestanden (TXT, Markdown, CSV, JSON), net zo groot als elke andere bijlage mag zijn, en zoveel als één run aan afbeeldingen beschrijft. Hetzelfde werkt in het veld op de startpagina van een werkruimte: de bestanden wachten daar tot je verzendt en gaan dan mee naar de nieuwe chat.",
       "p2": "Een model dat afbeeldingen begrijpt, krijgt de afbeelding zelf, bij elk antwoord, zolang deze in de geschiedenis staat. Elk ander model leest een beschrijving van een beeldmodel. Die ontstaat in beide gevallen eenmalig, bij de eerste run na het verzenden, en dient ook als terugvaloptie als een provider de afbeelding weigert. Van een pdf of tekstbestand leest de AI de tekst; bij een lang bestand staat het begin in de geschiedenis, de rest leest de AI indien nodig later bij. Als je over een bestand in je vraag beweegt, zie je wat de AI ervan heeft ontvangen; een klik opent een afbeelding groot en downloadt een bestand. Als een lange chat wordt samengevat, blijven afbeeldingsbeschrijvingen en bestandsnamen behouden. In de instellingen onder AI kan worden uitgeschakeld dat afbeeldingen rechtstreeks naar het model gaan.",
       "p3": "De bestanden horen bij de chat: ze zijn alleen zichtbaar voor wie ze heeft geüpload, en wie de chat definitief verwijdert, verwijdert ze mee. Een bestand dat nooit is verzonden, verdwijnt na een dag. Omdat je het zelf hebt geüpload, mag de AI daarna normaal blijven doorwerken en ook schrijven, zolang een controle er geen instructies voor een AI in heeft aangetroffen. Als het bestand opvalt of de controle niet kan worden uitgevoerd, geldt de inhoud als externe tekst, waarna een run niets meer mag wijzigen, en de melding bij het bestand geeft dat aan."
     },
@@ -1171,7 +1171,7 @@
     "title": "De AI in de chat een afbeelding laten maken of bewerken",
     "summary": "Vraag de AI in de chat om een afbeelding, zoals „Schilder een vos in de sneeuw als aquarel”, of voeg een afbeelding toe en vertel wat er moet veranderen, zoals „Verwijder de vlek op mijn portret”. Een afbeeldingsmodel genereert de afbeelding en deze verschijnt onder het antwoord. Daar kun je hem op groot formaat bekijken, downloaden of met één klik toevoegen aan de geopende pagina.",
     "details": {
-      "p1": "De afbeelding hoort bij de chat, net als een afbeelding die je zelf toevoegt: hij blijft bewaard zolang de chat bestaat en verdwijnt ermee. Bij het bewerken ontstaat altijd een nieuwe afbeelding; het origineel blijft zoals het was. Een gegenereerde afbeelding kun je op dezelfde manier verder aanpassen. „Naar pagina” maakt een kopie aan als afbeelding van de geopende pagina en plaatst deze bij de cursor; met Strg + Z maak je dit ongedaan. Vraag je de AI om de afbeelding direct op de pagina te plaatsen, dan maakt deze hem direct als bestand van de pagina aan.",
+      "p1": "De afbeelding hoort bij de chat, net als een afbeelding die je zelf toevoegt: hij blijft bewaard zolang de chat bestaat en verdwijnt ermee. Bij het bewerken ontstaat altijd een nieuwe afbeelding; het origineel blijft zoals het was. Een gegenereerde afbeelding kun je op dezelfde manier verder aanpassen. „Naar pagina” maakt een kopie aan als afbeelding van de geopende pagina en plaatst deze bij de cursor; met Ctrl + Z maak je dit ongedaan. Vraag je de AI om de afbeelding direct op de pagina te plaatsen, dan maakt deze hem direct als bestand van de pagina aan.",
       "p2": "Elke afbeelding kost geld en telt qua verbruik net als een omslagafbeelding: betaald met de eigen sleutel van de werkruimte, als deze er een heeft, en anders met die van de installatie. Wordt een sleutel geweigerd, dan geeft de AI dat aan in plaats van het op een andere manier te proberen. Welk afbeeldingsmodel wordt gebruikt, stelt het beheer in bij de omslagafbeeldingen; kan het model alleen afbeeldingen maken en niet bewerken, dan geeft de AI precies dat aan.",
       "p3": "Agenten bereiken hetzelfde via exo_image_generate (met sourceAttachmentId voor de afbeelding die moet veranderen, en met de pagina waar het resultaat bij moet horen) en kopiëren een afbeelding uit een chat met exo_attachment_copy naar een pagina."
     },
@@ -1266,7 +1266,7 @@
     "summary": "Terwijl de ingebouwde AI bezig is, staat in de chat welke pagina deze leest of bewerkt. Onder het antwoord staan naderhand de pagina’s die zijn gewijzigd, en met „Ongedaan maken” draai je de wijzigingen terug zonder te overschrijven wat jij of iemand anders sindsdien heeft geschreven.",
     "details": {
       "p1": "Onder de voortgang van een actieve chat staat „Schrijft in …“ of „Leest …“ met de titel van de pagina; een klik brengt je ernaartoe. Op de pagina zelf staat bovenaan „AI werkt hier momenteel“, zolang een run daar leest of schrijft. Als de pagina openstaat, lichten de alinea’s die de AI heeft gewijzigd kort op. Er wordt niets vergrendeld; je kunt overal gewoon verder schrijven.",
-      "p2": "Na de run toont een regel onder het antwoord de gewijzigde pagina’s. Een klik op een daarvan opent de pagina en markeert de alinea’s die door deze run zijn gewijzigd. „Ongedaan maken …“, of in Strg + K „Laatste AI-run ongedaan maken“, toont eerst elke wijziging met de bijbehorende status: wordt teruggedraaid, sindsdien door iemand gewijzigd, of is alweer zoals voorheen. Als iemand een van deze alinea’s zo heeft herschreven dat het als een nieuwe alinea geldt, toont het voorbeeld de tekst die er nu staat.",
+      "p2": "Na de run toont een regel onder het antwoord de gewijzigde pagina’s. Een klik op een daarvan opent de pagina en markeert de alinea’s die door deze run zijn gewijzigd. „Ongedaan maken …“, of in Ctrl + K „Laatste AI-run ongedaan maken“, toont eerst elke wijziging met de bijbehorende status: wordt teruggedraaid, sindsdien door iemand gewijzigd, of is alweer zoals voorheen. Als iemand een van deze alinea’s zo heeft herschreven dat het als een nieuwe alinea geldt, toont het voorbeeld de tekst die er nu staat.",
       "p3": "Het terugdraaien gebeurt blok voor blok, en alleen voor wat er nog precies zo staat als de AI het heeft achtergelaten. Heeft iemand een van deze alinea’s daarna bewerkt, dan blijft deze staan en wordt vermeld, in plaats van te worden overschreven. Net zo worden hernoemingen, verplaatsingen en nieuw aangemaakte pagina’s teruggedraaid zolang ze er nog zo bijstaan als de AI ze heeft achtergelaten: een nieuwe pagina belandt in de prullenbak als niemand erin heeft geschreven, deze heeft hernoemd of er een eigen pagina onder heeft geplaatst. De hele run terugdraaien kan alleen de persoon voor wie de run heeft gewerkt; agents lezen de lijst met wijzigingen via exo_ai_run_changes en halen hoogstens gerichte afzonderlijke blokken terug met exo_page_restore_blocks."
     },
     "where": "In de AI-chat: onder de voortgang tijdens een run, en onder het antwoord van een run die pagina’s heeft gewijzigd."
@@ -1292,7 +1292,7 @@
       "p4": "Cases met dezelfde setnaam (zoals „regression”) kunnen als bestand worden geëxporteerd, in een repository worden geversioneerd en weer worden geïmporteerd. Van een echte uitvoering maak je in de uitvoeringsinspector een case via „Als eval-case opslaan”. Agenten bereiken hetzelfde via de exo_eval-tools; de ingebouwde AI mag evals alleen lezen, omdat deze niet haar eigen toetsing hoort te schrijven, starten of beoordelen.",
       "p5": "Een case met eigen pagina’s kan bovendien een geschiedenis meebrengen: eerdere berichten waarmee het gesprek van de poging begint, ook een tool-antwoord met externe inhoud. Zo kun je testen wat de AI zegt als een blokkering aan de geschiedenis ligt. De geschiedenis maak je aan via de exo_eval-tools of een suite-bestand, in de browser zie je deze bij de case."
     },
-    "where": "In de werkruimte onder „Evals” (ook via Strg + K), en in de uitvoeringsinspector via „Als eval-case opslaan”."
+    "where": "In de werkruimte onder „Evals” (ook via Ctrl + K), en in de uitvoeringsinspector via „Als eval-case opslaan”."
   },
   "agenten-workflows": {
     "title": "Agent-workflows opslaan als geversioneerde grafen",
@@ -1303,7 +1303,7 @@
       "p3": "Publiceren bevriest het concept als volgende versie. Een uitvoering leest altijd de versie waarmee deze is gestart, zelfs als het concept daarna wordt gewijzigd of opnieuw wordt gepubliceerd; de database staat het überhaupt niet meer toe om een versie te wijzigen. Uitvoeringen en elke poging van elk knooppunt vormen opgeslagen status, waaruit na elke herstart kan worden afgelezen wat er als volgende kan draaien.",
       "p4": "Concepten worden geschreven door beheerders van de werkruimte, eventueel via een agent (zie „Workflows door agenten laten ontwerpen”); inschakelen mag alleen de eigenaar, en een versie ontstaat uitsluitend door te publiceren in de browser, nooit via een tool. Agenten lezen workflows, versies en uitvoeringen via de exo_workflow-tools en valideren grafen. Hoe een uitvoering verloopt, beschrijft „Workflows uitvoeren”; wat een agentstap doet, „Agentstappen in workflows”; hoe goedkeuringen, samenvoegen en beëindigen werken, „Goedkeuringen en vertakkingen in workflows”; workflows worden gebouwd en gevolgd in de editor (zie „Workflows in de editor bouwen en uitvoeringen volgen”)."
     },
-    "where": "In de werkruimte onder „Workflows” (ook via Strg + K en vanuit „Taken”), via de exo_workflow-tools en de API onder /api/workflows."
+    "where": "In de werkruimte onder „Workflows” (ook via Ctrl + K en vanuit „Taken”), via de exo_workflow-tools en de API onder /api/workflows."
   },
   "workflows-von-agenten-entwerfen": {
     "title": "Workflows door agenten laten ontwerpen",
@@ -1319,12 +1319,12 @@
     "title": "Workflows in de editor bouwen en runs volgen",
     "summary": "Een workflow ontstaat in de browser als een graaf: knooppunten toevoegen vanuit het palet, verbinden en rechts instellen, zonder JSON. De validatie toont elk probleem bij het betreffende knooppunt, een proefuitvoering doet standaard alleen voorstellen en een run kan stap voor stap op zijn graaf worden gevolgd.",
     "details": {
-      "p1": "Het palet deelt knooppunten in op triggers, werk en besturing. Eén klik plaatst het nieuwe knooppunt achter het geselecteerde en verbindt het; slepen zet het op een vrije plek. Waar een uitgang naartoe leidt, kun je ook rechts voor elke uitgang kiezen, daarom werkt alles ook met het toetsenbord: knooppunten bereiken met Tab, selecteren met Enter, verplaatsen met de pijltjestoetsen, verwijderen met Delete; Strg + S slaat op.",
+      "p1": "Het palet deelt knooppunten in op triggers, werk en besturing. Eén klik plaatst het nieuwe knooppunt achter het geselecteerde en verbindt het; slepen zet het op een vrije plek. Waar een uitgang naartoe leidt, kun je ook rechts voor elke uitgang kiezen, daarom werkt alles ook met het toetsenbord: knooppunten bereiken met Tab, selecteren met Enter, verplaatsen met de pijltjestoetsen, verwijderen met Delete; Ctrl + S slaat op.",
       "p2": "Ingrijpende instellingen staan zichtbaar op het knooppunt: een agent toont de schrijfmodus die daadwerkelijk geldt, en daarnaast profiel en budget, zoals profiel, werkruimte en run ze samen beperken, niet alleen zoals het knooppunt ze noemt. De limieten van de workflow staan naast de waarden die de werkruimte voorschrijft.",
       "p3": "Opgeslagen wordt het ontwerp, gepubliceerd een onveranderlijke versie; inschakelen gebeurt in een aparte stap die vooraf toont wat er daarna vanzelf draait. Heeft iemand anders intussen opgeslagen, dan meldt de editor dat in plaats van iets te overschrijven. Een proefuitvoering gebruikt de gepubliceerde versie op de echte runtime, vanaf elke trigger, en zijn agents doen standaard alleen voorstellen; wie ze zelf wil laten schrijven, kiest dat uitdrukkelijk en ziet een waarschuwing.",
       "p4": "De weergave van een run toont zijn versie met het gevolgde pad: wat voltooid is, wat wacht, wat mislukt is of opnieuw geprobeerd werd, telkens met symbool en woord, niet alleen met kleur. Bij elk knooppunt staan de pogingen met duur, fout, de taak en de AI-run erachter en het gestructureerde resultaat, plus kosten ten opzichte van het budget en het verloop van de run. Wat een run nog doet, wordt elke paar seconden opnieuw uitgelezen."
     },
-    "where": "In de werkruimte onder „Workflows”, via Strg + K („Workflows openen”, „Nieuwe workflow”) en via de link op de pagina „Taken”."
+    "where": "In de werkruimte onder „Workflows”, via Ctrl + K („Workflows openen”, „Nieuwe workflow”) en via de link op de pagina „Taken”."
   },
   "workflow-agentenschritte": {
     "title": "Agent-stappen in workflows: taken met gecontroleerd resultaat",
@@ -1412,7 +1412,7 @@
     "title": "Een antwoord vanaf het begin lezen",
     "summary": "In plaats van mee te scrollen met het groeiende antwoord, kan de AI-chat aan het begin van het antwoord blijven staan: je vraag schuift eenmaal naar boven en het antwoord groeit naar beneden toe verder, zonder dat je terug hoeft te scrollen.",
     "details": {
-      "p1": "In het menu van het AI-gedeelte (de drie puntjes naast „Nieuwe chat”), onder Instellingen → AI-chat en met Strg + K kies je wat de chat doet terwijl er een antwoord ontstaat. „Meelopen” is de standaard: de weergave volgt de nieuwste tekst tot je naar boven scrollt. „Aan het begin van het antwoord blijven” schuift je vraag bij de start van het antwoord eenmaal naar de bovenrand; daarna beweegt de weergave niet meer vanzelf.",
+      "p1": "In het menu van het AI-gedeelte (de drie puntjes naast „Nieuwe chat”), onder Instellingen → AI-chat en met Ctrl + K kies je wat de chat doet terwijl er een antwoord ontstaat. „Meelopen” is de standaard: de weergave volgt de nieuwste tekst tot je naar boven scrollt. „Aan het begin van het antwoord blijven” schuift je vraag bij de start van het antwoord eenmaal naar de bovenrand; daarna beweegt de weergave niet meer vanzelf.",
       "p2": "Is het antwoord nog kort, dan blijft er daaronder ruimte vrij, zodat de vraag bovenaan kan blijven staan; deze ruimte krimpt naarmate het antwoord groeit. De twee knoppen rechtsonder in de chat blijven in beide gevallen: „Naar het einde van de chat” brengt je naar het einde, en vanaf daar scrollt de chat weer mee. De keuze hoort bij je account en geldt op elk apparaat.",
       "p3": "Agenten lezen en wijzigen de instelling via exo_me_preferences en exo_me_preferences_set, als chatScroll met de waarden follow en answerStart."
     },
@@ -1423,7 +1423,7 @@
     "summary": "Duurt een antwoord in de AI-chat wat langer, dan kun je naar een ander tabblad overschakelen: is het klaar, mislukt of eindigt het met een wedervraag, dan meldt je browser of besturingssysteem zich met een notificatie. Eén klik brengt je terug naar de chat.",
     "details": {
       "p1": "Er wordt alleen een melding gegeven als het minstens 20 seconden heeft geduurd, en alleen als eXocortex op dat moment niet zichtbaar is. Als je toch al meekijkt, blijft het stil. De melding vermeldt de titel van de chat, nooit de tekst van het antwoord.",
-      "p2": "Inschakelen onder Instellingen → AI-chat of met Strg + K. De browser vraagt daarbij eenmalig om toestemming; nooit uit zichzelf bij het laden van een pagina. Dit geldt zolang er een tabblad van eXocortex geopend is. Voor gesloten tabbladen en andere apparaten is er onder Instellingen → Notificaties per apparaat het type „Antwoorden in AI-chat”; apparaten die al eerder waren aangemeld, ontvangen dit pas zodra je het daar aanzet.",
+      "p2": "Inschakelen onder Instellingen → AI-chat of met Ctrl + K. De browser vraagt daarbij eenmalig om toestemming; nooit uit zichzelf bij het laden van een pagina. Dit geldt zolang er een tabblad van eXocortex geopend is. Voor gesloten tabbladen en andere apparaten is er onder Instellingen → Notificaties per apparaat het type „Antwoorden in AI-chat”; apparaten die al eerder waren aangemeld, ontvangen dit pas zodra je het daar aanzet.",
       "p3": "Agenten lezen en wijzigen de schakelaar via exo_me_preferences en exo_me_preferences_set als chatDoneNotification, het type voor een apparaat via exo_push_device_update als AI_RUN. De toestemming van de browser kan alleen de persoon zelf geven."
     },
     "where": "Instellingen, AI-chat, en in het opdrachtpalet. Voor andere apparaten: Instellingen, Notificaties."
@@ -1434,7 +1434,7 @@
     "details": {
       "p1": "Het model van de geopende chat en het standaardmodel blijven altijd in het menu staan, ook als je ze niet hebt aangevinkt. Helemaal onderaan het menu haalt „Alle modellen weergeven” de rest erbij zonder je selectie te wijzigen, en „Modellen voor dit menu kiezen” brengt je direct naar de vinkjes.",
       "p2": "Zonder vinkjes toont het menu alle modellen, net als voorheen. De selectie hoort bij je account en geldt op elk apparaat en in elke werkruimte; welke modellen er überhaupt zijn, bepaalt nog steeds het beheer in het modelregister. Wordt een model daar verwijderd, dan verdwijnt het simpelweg uit je selectie.",
-      "p3": "Met Strg + K („AI-chat: modellen in keuzemenu kiezen”) ga je naar de vinkjes, en „weer alle modellen weergeven” heft de selectie op. Agenten lezen de selectie en alle beschikbare modellen uit via exo_me_preferences en stellen deze in met exo_me_preferences_set als chatModels."
+      "p3": "Met Ctrl + K („AI-chat: modellen in keuzemenu kiezen”) ga je naar de vinkjes, en „weer alle modellen weergeven” heft de selectie op. Agenten lezen de selectie en alle beschikbare modellen uit via exo_me_preferences en stellen deze in met exo_me_preferences_set als chatModels."
     },
     "where": "Instellingen, AI-chat. Daarnaast onderaan in het modelmenu van de AI-chat en in het opdrachtpalet."
   },
@@ -1466,8 +1466,8 @@
     "summary": "Op de startpagina van elke werkruimte staat boven „Verdergaan” een invoerveld. Wat je daar typt, start een nieuwe chat zonder paginacontext, en de chat krijgt het volledige scherm. Naast een pagina klap je met een knop naar keuze de pagina of de chat in.",
     "details": {
       "p1": "Typ je vraag in het veld op de startpagina en druk op Enter. Er ontstaat een nieuwe chat die niet bij een pagina hoort, en deze opent schermvullend, op je telefoon net zo als op de computer. Commando’s zoals /help werken daar ook.",
-      "p2": "Bovenin het AI-gedeelte zit naast „Nieuwe chat” een knop met twee pijlen. Deze geeft de chat alle ruimte en klapt de pagina ernaast in; dezelfde knop zet de chat weer naast de pagina. De pagina blijft daarbij zoals hij was, ook tijdens het schrijven. De chat zelf klap je zoals altijd in met Strg + . of de knop rechtsboven.",
-      "p3": "De grote chat is geen permanente toestand: ga je naar een andere pagina of sluit je het AI-gedeelte, dan staat de pagina weer op de voorgrond. Via Strg + K vind je beide als commando: „Nieuwe chat starten” en „AI-chat schermvullend tonen”."
+      "p2": "Bovenin het AI-gedeelte zit naast „Nieuwe chat” een knop met twee pijlen. Deze geeft de chat alle ruimte en klapt de pagina ernaast in; dezelfde knop zet de chat weer naast de pagina. De pagina blijft daarbij zoals hij was, ook tijdens het schrijven. De chat zelf klap je zoals altijd in met Ctrl + . of de knop rechtsboven.",
+      "p3": "De grote chat is geen permanente toestand: ga je naar een andere pagina of sluit je het AI-gedeelte, dan staat de pagina weer op de voorgrond. Via Ctrl + K vind je beide als commando: „Nieuwe chat starten” en „AI-chat schermvullend tonen”."
     },
     "where": "Het invoerveld op de startpagina van elke werkruimte, en de knop met de twee pijlen bovenin het AI-gedeelte."
   },
@@ -1475,11 +1475,11 @@
     "title": "Een AI-antwoord overnemen in de pagina",
     "summary": "Onder elk voltooid antwoord in de AI-chat staat een plusknop. Deze voegt het antwoord met behoud van opmaak in de pagina naast de chat in, op de plek waar je cursor staat. Zonder geopende pagina wordt het een nieuwe pagina.",
     "details": {
-      "p1": "Beweeg je muis over een antwoord, dan verschijnen daaronder Kopiëren en de plus. Een klik op de plus voegt het antwoord in als echte pagina-inhoud, inclusief koppen, lijsten en tabellen. Het komt achter de alinea waarin je cursor staat, of aan het einde van de pagina als je nog niet in de tekst hebt geklikt. Met Strg + Z maak je het net als elke andere bewerking ongedaan.",
+      "p1": "Beweeg je muis over een antwoord, dan verschijnen daaronder Kopiëren en de plus. Een klik op de plus voegt het antwoord in als echte pagina-inhoud, inclusief koppen, lijsten en tabellen. Het komt achter de alinea waarin je cursor staat, of aan het einde van de pagina als je nog niet in de tekst hebt geklikt. Met Ctrl + Z maak je het net als elke andere bewerking ongedaan.",
       "p2": "Staat de chat open zonder pagina, bijvoorbeeld na een vraag vanaf de startpagina, dan maakt de plus een nieuwe pagina aan bovenaan in de werkruimte van de chat en toont daaronder de link ernaartoe. Begint het antwoord met een kop, dan wordt dat de titel; anders krijgt de pagina de titel van de chat.",
-      "p3": "Op een pagina die alleen-lezen met je is gedeeld, blijft de plus lichtgrijs en legt uit waarom. Via Strg + K vind je hetzelfde voor het nieuwste antwoord als „Laatste AI-antwoord in de pagina invoegen”."
+      "p3": "Op een pagina die alleen-lezen met je is gedeeld, blijft de plus lichtgrijs en legt uit waarom. Via Ctrl + K vind je hetzelfde voor het nieuwste antwoord als „Laatste AI-antwoord in de pagina invoegen”."
     },
-    "where": "De plus onder elk antwoord in de AI-chat, en Strg + K."
+    "where": "De plus onder elk antwoord in de AI-chat, en Ctrl + K."
   },
   "chat-breiter-ziehen": {
     "title": "De AI-chat breder maken",
@@ -1514,7 +1514,7 @@
     "title": "De AI een geselecteerd stuk tekst laten zien",
     "summary": "Selecteer je tekst op een pagina, dan biedt de AI-chat boven het invoerveld aan om precies dat gedeelte mee te sturen. Eenmaal toegevoegd staat het daar als selectie met de eerste woorden, gaat het mee met je volgende bericht en kun je het vooraf weer met het kruisje verwijderen.",
     "details": {
-      "p1": "Selecteer een stuk tekst. Boven het invoerveld van de AI-chat verschijnt dan „Selectie meesturen” met de eerste woorden. Pas na een klik daarop wordt het toegevoegd; daarvoor gaat er niets van mee, ook als je meteen begint te typen. Hetzelfde gedeelte geef je ook door via „Naar AI sturen” in het menu boven de selectie of met Strg + K en „Selectie aan de AI-chat doorgeven”. Op pagina’s die je alleen mag lezen, werkt het precies zo.",
+      "p1": "Selecteer een stuk tekst. Boven het invoerveld van de AI-chat verschijnt dan „Selectie meesturen” met de eerste woorden. Pas na een klik daarop wordt het toegevoegd; daarvoor gaat er niets van mee, ook als je meteen begint te typen. Hetzelfde gedeelte geef je ook door via „Naar AI sturen” in het menu boven de selectie of met Ctrl + K en „Selectie aan de AI-chat doorgeven”. Op pagina’s die je alleen mag lezen, werkt het precies zo.",
       "p2": "De toegevoegde selectie staat als een eigen item met aanhalingstekens boven het invoerveld, samen met de omvang ervan. Beweeg je de muis erover, dan zie je van welke pagina deze afkomstig is. De selectie geldt alleen voor het volgende bericht en verdwijnt daarna, anders dan vastgezette bronnen die blijven staan totdat je ze verwijdert. In de geschiedenis van de chat zie je achteraf precies wat er is meegestuurd.",
       "p3": "Een selectie gaat ook mee wanneer de tekst van de geopende pagina normaal gesproken niet wordt meegestuurd, omdat je deze zelf hebt gekozen. Meer dan 4.000 tekens worden ingekort; dat staat van tevoren al bij de selectie aangegeven en achteraf in de tekst die de AI ontvangt. De AI ontvangt bovendien de id’s van de geselecteerde blokken en kan precies die gedeelten met haar tools lezen of bewerken, voor zover je daartoe bevoegd bent op de pagina."
     },
@@ -1646,7 +1646,7 @@
     "summary": "Pagina’s die anderen met jou hebben gedeeld, staan in de zijbalk onder „Met mij gedeeld”, met de naam van de persoon die ze heeft gedeeld en de werkruimte waar ze vandaan komen. Zo vind je ze zonder eerst het accountmenu te openen.",
     "details": {
       "p1": "In elk van je werkruimtes staat onder de paginaboom, na zoeken en de kenniskaart, het gedeelte „Met mij gedeeld”. Elk item toont de gedeelde pagina en daaronder van wie deze afkomstig is en uit welke werkruimte. Eén klik opent de pagina onder /geteilt. Als er niets met je is gedeeld, ontbreekt het gedeelte helemaal, zodat het niet leeg in elke zijbalk blijft staan.",
-      "p2": "Op een gedeelde pagina zelf bevind je je in geen van je werkruimtes; daarom toont de zijbalk daar in plaats van een paginaboom de lijst met pagina’s die met jou zijn gedeeld en daaronder je eigen werkruimtes. Van daaruit ga je met één klik naar de volgende deling of terug naar je eigen omgeving. In het opdrachtpalet (Strg+K) leidt „Met mij gedeeld openen” naar dezelfde pagina’s.",
+      "p2": "Op een gedeelde pagina zelf bevind je je in geen van je werkruimtes; daarom toont de zijbalk daar in plaats van een paginaboom de lijst met pagina’s die met jou zijn gedeeld en daaronder je eigen werkruimtes. Van daaruit ga je met één klik naar de volgende deling of terug naar je eigen omgeving. In het opdrachtpalet (Ctrl+K) leidt „Met mij gedeeld openen” naar dezelfde pagina’s.",
       "p3": "Er wordt de pagina getoond die is gedeeld, en bij een deling met subpagina’s de pagina’s daaronder, nooit de pagina’s daarboven en nooit hun titels. Trekt iemand een deling in, dan verdwijnt het item meteen uit je zijbalk, zelfs als deze op dat moment geopend is. Pagina’s in de prullenbak van de andere werkruimte staan niet in de zijbalk, alleen in de volledige lijst onder „Delingen”."
     },
     "where": "De zijbalk, gedeelte „Met mij gedeeld” onder de paginaboom; op een gedeelde pagina de hele zijbalk. In het opdrachtpalet „Met mij gedeeld openen”."
@@ -2038,7 +2038,7 @@
       "p7": "Is een pagina gewijzigd sinds het voorstel, dan meldt de kaart dat voordat je klikt. Dan stuur je het voorstel terug als verouderd, en doet de agent op basis van de huidige stand een nieuw voorstel, als hij daarop wacht.",
       "p8": "Stelt de AI in de chat iets voor, dan wacht de chat op jouw beslissing. Zodra over alle wijzigingen is beslist, verschijnt deze als je volgende bericht, met een korte regel erboven over wat er is overgenomen en wat is afgewezen, en de AI gaat ermee verder. Typ je in plaats daarvan onderaan in de chat verder, dan blijft het voorstel openstaan en beslisbaar, maar start het geen nieuwe run."
     },
-    "where": "Op de goedkeuringskaart in de chat, onder „Wacht op jou” en bij de taak, in de zijbalk onder „Voorstellen”, of Strg + K en „Wijzigingsvoorstellen openen”."
+    "where": "Op de goedkeuringskaart in de chat, onder „Wacht op jou” en bij de taak, in de zijbalk onder „Voorstellen”, of Ctrl + K en „Wijzigingsvoorstellen openen”."
   },
   "arbeitsstaende": {
     "title": "Werkstatussen: een onderbroken taak voortzetten waar hij gebleven was",
@@ -2064,7 +2064,7 @@
       "p6": "Bij een deling staat precies beschreven wat er moet gebeuren en om welke pagina’s het gaat. Verandert een van deze pagina’s voordat je antwoordt, dan geeft je antwoord niets meer vrij en vraagt de agent het met de nieuwe status opnieuw. Een vraag kan ook op de achtergrond lopen zonder de opdracht te pauzeren; de kaart geeft dan aan dat het werk doorgaat.",
       "p7": "Ook een workflow kan hier vragen of deze verder mag gaan. De kaart noemt de workflow, en jouw antwoord zet de uitvoering voort op de gekozen tak. Een goedkeuring, of die nu door een workflow of door een agent is gevraagd, geef je alleen zelf, in de browser of met een goedkeuringsknop in Telegram: geen agent, geen token en ook niet de ingebouwde AI, zelfs niet als je in de chat of in Telegram „ja” tegen haar zegt. Gewone vragen kan ze daarentegen wel namens jou beantwoorden."
     },
-    "where": "Het handje rechtsboven in de kopregel, het accountmenu onder „Wacht op jou”, of Strg + K en „Wacht op jou”."
+    "where": "Het handje rechtsboven in de kopregel, het accountmenu onder „Wacht op jou”, of Ctrl + K en „Wacht op jou”."
   },
   "agentenprofile": {
     "title": "Agentprofielen: rollen voor de AI bij opdrachten",
@@ -2077,7 +2077,7 @@
       "p5": "Elke run onthoudt met welke versie van het profiel hij heeft gewerkt, en elke wijziging aan het profiel staat met persoon en velden in de geschiedenis ervan. Beheerders van de werkruimte mogen profielen aanmaken en wijzigen; agents lezen profielen met exo_agent_profile_list en exo_agent_profile_get.",
       "p6": "Een automatisering kan werk overdragen: de actie „Opdracht aanmaken” maakt van de gewijzigde pagina een opdracht met het doel van de regel en het gekozen profiel; desgewenst begint de AI direct."
     },
-    "where": "Onder Taken via „Profielen beheren”, bij de taak onder „AI-instellingen”, of Strg + K en „Agentprofielen openen”."
+    "where": "Onder Taken via „Profielen beheren”, bij de taak onder „AI-instellingen”, of Ctrl + K en „Agentprofielen openen”."
   },
   "externe-mcp-server": {
     "title": "Externe MCP-servers koppelen",
@@ -2100,7 +2100,7 @@
       "p3": "Je ziet alleen de groepen die je mag gebruiken: leden vanaf de rol beheerder in de werkruimte, de externe tools alleen als eigenaar, het beheer alleen met beheerdersrechten voor de installatie. De zoekfunctie vindt groepen, afzonderlijke instellingen en de onderdelen die eigen pagina’s blijven, zoals automatiseringen, sjablonen of het uiterlijk van de kenniskaart.",
       "p4": "Op de telefoon vult het venster het hele scherm: eerst de lijst met groepen, dan de groep, en „Alle instellingen” brengt je terug naar de lijst."
     },
-    "where": "Accountmenu, item „Instellingen”. Of Strg + K en de naam van de groep typen."
+    "where": "Accountmenu, item „Instellingen”. Of Ctrl + K en de naam van de groep typen."
   },
   "ki-rueckfrage": {
     "title": "De AI vraagt door, met antwoorden om op te klikken",
@@ -2124,21 +2124,21 @@
   },
   "grosse-suche": {
     "title": "Uitgebreid zoeken met filters, voorvertoning en zoeken op alleen titels",
-    "summary": "Als Strg+K niet meer volstaat, neemt de uitgebreide zoekfunctie je zoekwoorden mee en kun je filteren: alleen in de titel, alleen pagina’s van een bepaalde persoon, alleen onder een pagina, op periode, gesorteerd op relevantie, datum of titel. Met een schakelaar wissel je met dezelfde zoekwoorden naar je eerdere AI-chats.",
+    "summary": "Als Ctrl+K niet meer volstaat, neemt de uitgebreide zoekfunctie je zoekwoorden mee en kun je filteren: alleen in de titel, alleen pagina’s van een bepaalde persoon, alleen onder een pagina, op periode, gesorteerd op relevantie, datum of titel. Met een schakelaar wissel je met dezelfde zoekwoorden naar je eerdere AI-chats.",
     "details": {
-      "p1": "Typ je iets in Strg+K, dan staat er onder de resultaten de regel „in uitgebreid zoeken openen”. Deze opent het zoekscherm met precies die woorden. Daar kies je waarin wordt gezocht: in de inhoud ook op betekenis, in de inhoud alleen op exacte bewoording, of alleen in de titel. Alleen in de titel betekent: elk woord moet in de paginatitel staan, ook als deel van een langer woord, en wat er in de tekst van de pagina staat telt niet mee. Op de computer toont het venster van Ctrl+K zelf al rechts de pagina van de gemarkeerde regel. De schakelaar „Voorbeeld” onder in het venster zet dat uit.",
+      "p1": "Typ je iets in Ctrl+K, dan staat er onder de resultaten de regel „in uitgebreid zoeken openen”. Deze opent het zoekscherm met precies die woorden. Daar kies je waarin wordt gezocht: in de inhoud ook op betekenis, in de inhoud alleen op exacte bewoording, of alleen in de titel. Alleen in de titel betekent: elk woord moet in de paginatitel staan, ook als deel van een langer woord, en wat er in de tekst van de pagina staat telt niet mee. Op de computer toont het venster van Ctrl+K zelf al rechts de pagina van de gemarkeerde regel. De schakelaar „Voorbeeld” onder in het venster zet dat uit.",
       "p2": "Daarnaast filtert „Gemaakt door” op de pagina’s die een bepaalde persoon heeft aangemaakt, „Alleen onder” op een deel van de paginaboom, en „Gewijzigd” en „Aangemaakt” op een tijdsperiode. De volgorde stel je daaronder in. Alles samen kun je als opgeslagen zoekopdracht bewaren, zodat de filters ook na deze sessie bewaard blijven.",
       "p3": "De zoekfunctie onthoudt wat je hebt gevraagd. Open je een resultaat en ga je terug, via de Terug-knop van de browser of de Terug-knop van je muis, dan staan de zoekterm en filters er nog, en het laatst geopende resultaat is gemarkeerd als „laatst geopend”. Dit geldt voor het betreffende browsertabblad; een nieuw tabblad begint met een lege zoekopdracht.",
-      "p4": "Bovenaan de zoekfunctie wissel je tussen „Pagina’s“ en „Chats“. De zoekwoorden verhuizen mee: „Chats“ opent het chatoverzicht en doorzoekt daar de geschiedenis van je AI-gesprekken, ook de gearchiveerde, en „Pagina’s“ brengt je van daaruit met dezelfde zoekwoorden weer terug. In Strg+K staan beide opties als laatste regels onder de resultaten.",
+      "p4": "Bovenaan de zoekfunctie wissel je tussen „Pagina’s“ en „Chats“. De zoekwoorden verhuizen mee: „Chats“ opent het chatoverzicht en doorzoekt daar de geschiedenis van je AI-gesprekken, ook de gearchiveerde, en „Pagina’s“ brengt je van daaruit met dezelfde zoekwoorden weer terug. In Ctrl+K staan beide opties als laatste regels onder de resultaten.",
       "p5": "Op een breed scherm staat rechts naast de resultaten een voorvertoning. Beweeg je met de muis over een resultaat of spring je erheen met de Tab-toets, dan toont deze de hele pagina om doorheen te scrollen, met „Openen” en „Link kopiëren” erboven. In de voorvertoning kun je niets wijzigen, en databases en projecten worden niet getoond. De knop „Voorvertoning” boven de resultaten verbergt en toont deze, en je browser onthoudt dit."
     },
-    "where": "Strg+K, zoekwoorden typen, dan „in uitgebreid zoeken openen”; of onderaan in de navigatie op „Zoeken”."
+    "where": "Ctrl+K, zoekwoorden typen, dan „in uitgebreid zoeken openen”; of onderaan in de navigatie op „Zoeken”."
   },
   "favoriten": {
     "title": "Favorieten",
     "summary": "Pagina’s die je vaak nodig hebt, maak je favoriet. Ze staan dan helemaal bovenaan in de linkerzijbalk, uit al je werkruimtes in één lijst en in je eigen volgorde.",
     "details": {
-      "p1": "In het paginamenu rechtsboven (de drie puntjes) staat „Aan favorieten toevoegen”, en op een pagina die al een favoriet is, „Uit favorieten verwijderen”. Hetzelfde kan in het opdrachtpalet (Strg+K) als de pagina geopend is. De favorieten zijn van jou alleen: niemand anders ziet ze, ook niet binnen dezelfde werkruimte.",
+      "p1": "In het paginamenu rechtsboven (de drie puntjes) staat „Aan favorieten toevoegen”, en op een pagina die al een favoriet is, „Uit favorieten verwijderen”. Hetzelfde kan in het opdrachtpalet (Ctrl+K) als de pagina geopend is. De favorieten zijn van jou alleen: niemand anders ziet ze, ook niet binnen dezelfde werkruimte.",
       "p2": "Het gedeelte „Favorieten” staat bovenaan in de linkerzijbalk, boven de paginaboom, en alleen als je minstens één favoriet hebt. Het toont je favorieten uit elke werkruimte; bevindt een pagina zich in een andere werkruimte dan die waarin je nu bent, dan staat de naam daarvan eronder. Beweeg je over een item, dan kun je het met de pijlen omhoog of omlaag verplaatsen of met het stersymbool weer verwijderen. In het opdrachtpalet opent „Favoriet openen” elk van deze pagina’s.",
       "p3": "Ook pagina’s die iemand met jou heeft gedeeld, kunnen favoriet zijn. Wordt de deling ingetrokken, dan verdwijnt het item stilletjes uit de lijst; pagina’s in de prullenbak staan er evenmin in. Krijg je weer toegang, dan is ook de favoriet weer terug."
     },
@@ -2149,7 +2149,7 @@
     "summary": "Onder Instellingen → Weergave bepaal je hoeveel eXocortex beweegt: helemaal niet, subtiel (zoals voorheen) of iets meer. Bij „meer” groeien menu’s vanuit de knop die ze opent en duren overgangen iets langer. Heeft je besturingssysteem minder beweging ingesteld, dan staat alles stil, wat je hier ook kiest.",
     "details": {
       "p1": "Elke beweging geeft iets aan: een menu opent, er wordt iets geladen, een antwoord ontstaat. Bij „uit” verschijnt dat allemaal gewoon, zonder overgang; laadindicatoren wachten nog steeds even voordat ze tevoorschijn komen, zodat er niets flikkert.",
-      "p2": "De keuze hoort bij je account en geldt op elk apparaat. Met Strg + K wissel je er ook tussen („Animaties uitschakelen”). Agents lezen en wijzigen dit via exo_me_preferences en exo_me_preferences_set, als motion (off, subtle of more)."
+      "p2": "De keuze hoort bij je account en geldt op elk apparaat. Met Ctrl + K wissel je er ook tussen („Animaties uitschakelen”). Agents lezen en wijzigen dit via exo_me_preferences en exo_me_preferences_set, als motion (off, subtle of more)."
     },
     "where": "Instellingen, Weergave. Ook in het opdrachtpalet."
   },
@@ -2157,8 +2157,8 @@
     "title": "Focusmodus: alles verbergen tijdens het schrijven",
     "summary": "Onder Instellingen → Weergave schakel je de focusmodus in. De navigatie, kopbalk en het contextgebied faden dan soepel uit zodra je op een pagina typt, en keren langzaam terug zodra je de muis een stukje beweegt.",
     "details": {
-      "p1": "Er verschuift daarbij niets: de bedieningselementen worden alleen onzichtbaar, je regel blijft precies waar hij is. Een korte trilling van je hand op het touchpad haalt ze niet terug, pas een echte beweging van ongeveer een centimeter. Wat zich onder de muis bevindt, blijft zichtbaar, en wat je met de Tab-toets bereikt, verschijnt meteen. Typen in andere velden, zoals in de AI-chat of de zoekfunctie, en sneltoetsen zoals Strg + K verbergen niets.",
-      "p2": "Standaard staat hij uit. Met Strg + K schakel je hem eveneens in en uit („Focusmodus inschakelen”). Agents lezen en wijzigen hem via exo_me_preferences en exo_me_preferences_set, als typingFocus (true of false). De opdracht „Focus”, die de navigatie en het contextpaneel volledig sluit, blijft daarnaast gewoon bestaan."
+      "p1": "Er verschuift daarbij niets: de bedieningselementen worden alleen onzichtbaar, je regel blijft precies waar hij is. Een korte trilling van je hand op het touchpad haalt ze niet terug, pas een echte beweging van ongeveer een centimeter. Wat zich onder de muis bevindt, blijft zichtbaar, en wat je met de Tab-toets bereikt, verschijnt meteen. Typen in andere velden, zoals in de AI-chat of de zoekfunctie, en sneltoetsen zoals Ctrl + K verbergen niets.",
+      "p2": "Standaard staat hij uit. Met Ctrl + K schakel je hem eveneens in en uit („Focusmodus inschakelen”). Agents lezen en wijzigen hem via exo_me_preferences en exo_me_preferences_set, als typingFocus (true of false). De opdracht „Focus”, die de navigatie en het contextpaneel volledig sluit, blijft daarnaast gewoon bestaan."
     },
     "where": "Instellingen, Weergave. Ook in het opdrachtpalet."
   },
@@ -2170,7 +2170,7 @@
       "p2": "Het antwoord houdt alleen rekening met de zoektermen, niet met de filters eronder. Er wordt gewacht tot je even stopt met typen, en dezelfde termen worden in een tabblad slechts één keer opgevraagd, zelfs als je terugkeert. Wordt er geen passende pagina gevonden, dan wordt er helemaal geen model geraadpleegd. Alleen de tekst van je pagina’s wordt gelezen, geen bijgevoegde bestanden, en de AI kan daarbij niets wijzigen.",
       "p3": "Elk antwoord is een kleine AI-aanroep via de sleutel van de werkruimte en verschijnt in het gebruiksoverzicht net zoals andere suggesties. „Verder vragen in chat” opent de AI-chat met dezelfde vraag, waar je verder kunt met alle tools."
     },
-    "where": "Uitgebreide zoekfunctie (Strg+K, woorden typen, „in uitgebreide zoekfunctie openen”), schakelaar „Kort AI-antwoord” boven de resultaten."
+    "where": "Uitgebreide zoekfunctie (Ctrl+K, woorden typen, „in uitgebreide zoekfunctie openen”), schakelaar „Kort AI-antwoord” boven de resultaten."
   },
   "logo-oeffnet-arbeitsbereich": {
     "title": "Kiezen welke werkruimte het logo opent",
@@ -2179,14 +2179,14 @@
       "p1": "Met een gekozen werkruimte leidt het logo altijd naar de startpagina daarvan, ook als je net in een andere werkt. Hetzelfde geldt voor het binnenkomen na het inloggen.",
       "p2": "Verlaat je de gekozen werkruimte of wordt deze gearchiveerd, dan valt het logo vanzelf terug op de laatst gebruikte. Agenten lezen en stellen de keuze in met exo_me_preferences en exo_me_preferences_set (homeWorkspaceId)."
     },
-    "where": "Instellingen, Weergave, sectie Startpagina. Ook te vinden via Strg + K met „Logo”."
+    "where": "Instellingen, Weergave, sectie Startpagina. Ook te vinden via Ctrl + K met „Logo”."
   },
   "akzentfarbe": {
     "title": "Accentkleur: barnsteen, rood, violet of blauw",
     "summary": "Onder Instellingen → Weergave kies je de kleur waarin eXocortex knoppen, selecties, de focusrand en markeringen tekent: barnsteen (zoals voorheen), rood, violet of blauw. Het logo blijft altijd barnsteen.",
     "details": {
       "p1": "Elke kleur is zo afgestemd dat tekst en kaders er net zo goed op leesbaar blijven als bij barnsteen (WCAG AA). Alleen de signaalkleur verandert; het leisteen van de vlakken, de kleuren voor waarschuwingen en fouten en de kleuren die je zelf in de tekst instelt, blijven gelijk.",
-      "p2": "De keuze hoort bij je account en geldt op elk apparaat. Met Strg + K wissel je er ook tussen („Accentkleur: violet”). Agents lezen en stellen dit in via exo_me_preferences en exo_me_preferences_set, als accent (amber, red, violet of blue)."
+      "p2": "De keuze hoort bij je account en geldt op elk apparaat. Met Ctrl + K wissel je er ook tussen („Accentkleur: violet”). Agents lezen en stellen dit in via exo_me_preferences en exo_me_preferences_set, als accent (amber, red, violet of blue)."
     },
     "where": "Instellingen, Weergave. Ook in het opdrachtpalet."
   },
@@ -2208,7 +2208,7 @@
       "p2": "Er wordt alleen een getal per dag, gereedschap, interface en uitkomst opgeslagen. Geen argumenten, geen antwoorden, geen pagina’s en geen personen: het overzicht toont welke gereedschappen worden gebruikt, niet wie ze gebruikt. De getallen blijven 400 dagen bewaard, waarna een nachtelijke onderhoudstaak ze verwijdert. De aanroepen van de ingebouwde AI gaan terug tot oktober 2026.",
       "p3": "Een gereedschapsaanroep wacht nooit op de telling en mislukt er ook nooit door. Agenten met beheerdersrechten lezen dezelfde getallen uit met exo_tool_usage."
     },
-    "where": "Beheer, Gereedschappen, of Strg+K „Gereedschapsgebruik”."
+    "where": "Beheer, Gereedschappen, of Ctrl+K „Gereedschapsgebruik”."
   },
   "speichergrenze-je-arbeitsbereich": {
     "title": "Opslaglimiet per werkruimte",
@@ -2224,11 +2224,11 @@
     "title": "Een kort bericht sturen naar iemand uit je team",
     "summary": "Je kunt iemand met wie je samenwerkt een kort bericht sturen naar hun telefoon of computer: een titel, twee zinnen en optioneel de pagina waar het over gaat. Het bericht komt binnen als een melding, met jouw naam erbij.",
     "details": {
-      "p1": "Je kunt schrijven naar iedereen met wie je een werkruimte deelt, en naar iedereen met wie je verbonden bent via een paginadeling. Vanaf elke plek kan het met Strg + K en „Bericht”: je kiest de persoon uit een lijst, typt een titel en tekst en verstuurt het bericht. Wie een werkruimte beheert, vindt daarnaast onder Instellingen → Leden naast elke persoon een knop „Bericht”. Ben je op dat moment op een pagina, dan kun je die meesturen; dit gebeurt echter alleen als de andere persoon deze zelf mag openen.",
+      "p1": "Je kunt schrijven naar iedereen met wie je een werkruimte deelt, en naar iedereen met wie je verbonden bent via een paginadeling. Vanaf elke plek kan het met Ctrl + K en „Bericht”: je kiest de persoon uit een lijst, typt een titel en tekst en verstuurt het bericht. Wie een werkruimte beheert, vindt daarnaast onder Instellingen → Leden naast elke persoon een knop „Bericht”. Ben je op dat moment op een pagina, dan kun je die meesturen; dit gebeurt echter alleen als de andere persoon deze zelf mag openen.",
       "p2": "Een agent kan dit ook namens jou: exo_member_message_recipients laat zien aan wie je kunt schrijven, exo_member_message_send verstuurt het bericht. De ingebouwde AI mag alleen kijken naar wie je kunt schrijven, maar mag niet zelf berichten versturen, zodat een zin op een pagina van iemand anders dit nooit kan uitlokken.",
       "p3": "Om te voorkomen dat iemands telefoon een pieper wordt: maximaal 10 berichten per uur naar dezelfde persoon, 30 per uur in totaal en 30 per uur naar één persoon door iedereen samen. De titel bevat maximaal 80 tekens, de tekst maximaal 300. Wie geen berichten van leden wil ontvangen, schakelt dit per apparaat uit onder Instellingen → Meldingen; er wordt dan helemaal niets verzonden."
     },
-    "where": "Strg + K, „Bericht naar een lid sturen”, of Instellingen, Leden, knop „Bericht” naast een persoon."
+    "where": "Ctrl + K, „Bericht naar een lid sturen”, of Instellingen, Leden, knop „Bericht” naast een persoon."
   },
   "nachricht-an-dich-selbst": {
     "title": "Jezelf een bericht sturen, vanuit een agent of een script",

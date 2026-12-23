@@ -18025,8 +18025,7 @@
       "output": "e3445ec8b1af7d62"
     },
     "features.aenderungsvorschlaege.where": {
-      "source": "3847910e61213e77",
-      "output": "b554fdf14f4f5dd1"
+      "source": "3847910e61213e77"
     },
     "features.agenten-aenderungen-sehen.details.p1": {
       "source": "38b753fcda8f7f2d",
@@ -18165,8 +18164,7 @@
       "output": "cc64e7013ac74f42"
     },
     "features.agenten-workflows.where": {
-      "source": "2a3121a1e9f8305e",
-      "output": "a55ae4d6490bde1d"
+      "source": "2a3121a1e9f8305e"
     },
     "features.agentenprofile.details.p1": {
       "source": "2787f11a6931eba7",
@@ -18213,8 +18211,7 @@
       "output": "2cb709d7f00eea01"
     },
     "features.aktiver-block-am-rand.details.p3": {
-      "source": "d97af10af09f47f3",
-      "output": "0a61b4cda55e93b3"
+      "source": "d97af10af09f47f3"
     },
     "features.aktiver-block-am-rand.details.p4": {
       "source": "b9871e3d788dc025",
@@ -18361,8 +18358,7 @@
       "output": "c13937b41c26fe74"
     },
     "features.animationen.details.p2": {
-      "source": "3904ce7d5a73bd33",
-      "output": "a4e494815aef31bd"
+      "source": "3904ce7d5a73bd33"
     },
     "features.animationen.summary": {
       "source": "d3bea789c4eec8d7",
@@ -18780,16 +18776,13 @@
       "output": "0ed94fb3bf85254b"
     },
     "features.befehlspalette.summary": {
-      "source": "9bf57743a3b82e0d",
-      "output": "9a465433c72bddd5"
+      "source": "9bf57743a3b82e0d"
     },
     "features.befehlspalette.title": {
-      "source": "d00765c5ebc56457",
-      "output": "c729f17966f09345"
+      "source": "d00765c5ebc56457"
     },
     "features.befehlspalette.where": {
-      "source": "36c76de849794597",
-      "output": "90cc17ce91696ebf"
+      "source": "36c76de849794597"
     },
     "features.benachrichtigungen-einstellen.details.p1": {
       "source": "b90cde12989bdfb8",
@@ -18956,8 +18949,7 @@
       "output": "889404291290cce9"
     },
     "features.bilder-gestalten.details.p2": {
-      "source": "6938a94ac6ac7668",
-      "output": "8119bb1f9403aae6"
+      "source": "6938a94ac6ac7668"
     },
     "features.bilder-gestalten.details.p3": {
       "source": "ba0f3a9d5e5b9605",
@@ -19048,8 +19040,7 @@
       "output": "c7d837f8531810cf"
     },
     "features.bloecke-mit-rahmen-markieren.details.p2": {
-      "source": "4d41f251391563ed",
-      "output": "2de1adfdab2877ca"
+      "source": "4d41f251391563ed"
     },
     "features.bloecke-mit-rahmen-markieren.details.p3": {
       "source": "fb117bf65a462d9d",
@@ -19076,8 +19067,7 @@
       "output": "e1a3f14718c12da2"
     },
     "features.bloecke-verschieben.details.p3": {
-      "source": "f54ea79e960f9dd6",
-      "output": "d1f63d5f09d40a22"
+      "source": "f54ea79e960f9dd6"
     },
     "features.bloecke-verschieben.summary": {
       "source": "f3369274b68f5623",
@@ -19088,8 +19078,7 @@
       "output": "69dcdaaa859c1475"
     },
     "features.bloecke-verschieben.where": {
-      "source": "1ab2e10ad202e01a",
-      "output": "ca2e0d35f8f91777"
+      "source": "1ab2e10ad202e01a"
     },
     "features.bloecke.details.p1": {
       "source": "ad9abe61a881fcfb",
@@ -19131,8 +19120,7 @@
       "source": "2c3ae764052af51b"
     },
     "features.chat-am-antwortanfang.details.p1": {
-      "source": "b5eb1d6cd66127c5",
-      "output": "ce5d442410ce20e3"
+      "source": "b5eb1d6cd66127c5"
     },
     "features.chat-am-antwortanfang.details.p2": {
       "source": "b7967e9476416ea4",
@@ -19239,8 +19227,7 @@
       "output": "0b666264d12692e3"
     },
     "features.chat-fertig-melden.details.p2": {
-      "source": "db2e14b315d35eb6",
-      "output": "a13e8fc03ec0a098"
+      "source": "db2e14b315d35eb6"
     },
     "features.chat-fertig-melden.details.p3": {
       "source": "85864bcaccb19485",
@@ -19307,8 +19294,7 @@
       "output": "8cdc794dc91f33c3"
     },
     "features.chat-modelle-auswaehlen.details.p3": {
-      "source": "b79ddc1e9a463fb7",
-      "output": "5f037f90e312255a"
+      "source": "b79ddc1e9a463fb7"
     },
     "features.chat-modelle-auswaehlen.summary": {
       "source": "f82d90d729d6a0bb",
@@ -19331,8 +19317,7 @@
       "output": "e7e83f7201929b44"
     },
     "features.chat-ohne-seite.details.p3": {
-      "source": "e7aab9464034aea8",
-      "output": "a88952869046fa94"
+      "source": "e7aab9464034aea8"
     },
     "features.chat-ohne-seite.summary": {
       "source": "92531c6ad82d48dd",
@@ -19451,8 +19436,7 @@
       "output": "919a422d60881308"
     },
     "features.datenbank-beschreibungen.details.p2": {
-      "source": "edf58cce1c880c34",
-      "output": "ca17595f827be1aa"
+      "source": "edf58cce1c880c34"
     },
     "features.datenbank-beschreibungen.details.p3": {
       "source": "02cf9963b838a22b"
@@ -19621,8 +19605,7 @@
       "output": "0fa4a3223fff02fe"
     },
     "features.datenbank-ki-spalten.details.p4": {
-      "source": "89bc8af9a3f85b99",
-      "output": "7f980a5c8d3d6047"
+      "source": "89bc8af9a3f85b99"
     },
     "features.datenbank-ki-spalten.summary": {
       "source": "d299d3c176e8509e",
@@ -19876,8 +19859,7 @@
       "output": "f7be414135d1379c"
     },
     "features.eigene-zeitzone.details.p4": {
-      "source": "19e2704e81bfd44d",
-      "output": "959c89442ccbb086"
+      "source": "19e2704e81bfd44d"
     },
     "features.eigene-zeitzone.summary": {
       "source": "e3a4f324f07ecde2",
@@ -20174,8 +20156,7 @@
       "output": "306137c29f934136"
     },
     "features.favoriten.details.p1": {
-      "source": "b0ac7e7604126579",
-      "output": "c583ffa57a03edf4"
+      "source": "b0ac7e7604126579"
     },
     "features.favoriten.details.p2": {
       "source": "3efe0fffeab389a6",
@@ -20198,12 +20179,10 @@
       "output": "34fbbb94363aa2ce"
     },
     "features.fokus-modus-beim-schreiben.details.p1": {
-      "source": "547c0cc27fbcffd9",
-      "output": "8af53dcf281370ab"
+      "source": "547c0cc27fbcffd9"
     },
     "features.fokus-modus-beim-schreiben.details.p2": {
-      "source": "26e64ad335331a78",
-      "output": "cfcfe637b6b61348"
+      "source": "26e64ad335331a78"
     },
     "features.fokus-modus-beim-schreiben.summary": {
       "source": "c412facab6ee5158",
@@ -20433,8 +20412,7 @@
       "output": "b782960e76f7156e"
     },
     "features.geraetetyp-in-der-praesenz.details.p3": {
-      "source": "3e9881d1b8f4c980",
-      "output": "740ad779c289f8e1"
+      "source": "3e9881d1b8f4c980"
     },
     "features.geraetetyp-in-der-praesenz.summary": {
       "source": "01a0069b2f420bc7",
@@ -20533,8 +20511,7 @@
       "output": "51d001d5fcd10ad5"
     },
     "features.gliederung-ueber-dem-text.details.p3": {
-      "source": "ba187151f20495a9",
-      "output": "fe1c59673e9e42ee"
+      "source": "ba187151f20495a9"
     },
     "features.gliederung-ueber-dem-text.summary": {
       "source": "263e0c00b7e97043",
@@ -20616,32 +20593,28 @@
       "output": "acec2694eb4200c9"
     },
     "features.grosse-suche.details.p4": {
-      "source": "5bb84152ff333d06",
-      "output": "7ec77b3661b2b943"
+      "source": "5bb84152ff333d06"
     },
     "features.grosse-suche.details.p5": {
       "source": "b7bf806068a8ffe6",
       "output": "742856b87fde9c0d"
     },
     "features.grosse-suche.summary": {
-      "source": "6d4432b6c87b5e9d",
-      "output": "764d8631dbb51b86"
+      "source": "6d4432b6c87b5e9d"
     },
     "features.grosse-suche.title": {
       "source": "940e1a16605f328e",
       "output": "8a90e75317a599b5"
     },
     "features.grosse-suche.where": {
-      "source": "b00d348510c3f7fd",
-      "output": "4802bbaa89556fef"
+      "source": "b00d348510c3f7fd"
     },
     "features.hinweisbox.details.p1": {
       "source": "2caa870b79dc358b",
       "output": "0123499dd91c79d9"
     },
     "features.hinweisbox.details.p2": {
-      "source": "4bd188d0b9e0d125",
-      "output": "d80f26341de7e17e"
+      "source": "4bd188d0b9e0d125"
     },
     "features.hinweisbox.details.p3": {
       "source": "cf449c460ce27108",
@@ -20929,8 +20902,7 @@
       "output": "047638fb293c1032"
     },
     "features.ki-lauf-zuruecknehmen.details.p2": {
-      "source": "1e449743f77654dd",
-      "output": "d6921fc8677b31ad"
+      "source": "1e449743f77654dd"
     },
     "features.ki-lauf-zuruecknehmen.details.p3": {
       "source": "52620c03e32b79bd",
@@ -21163,20 +21135,17 @@
       "output": "6cbaeb4e6eccc719"
     },
     "features.kurzzeichen-in-symbole.details.p2": {
-      "source": "e34fcfffa145445d",
-      "output": "622b5fb8f6ddb551"
+      "source": "e34fcfffa145445d"
     },
     "features.kurzzeichen-in-symbole.details.p3": {
       "source": "c26298983e7c72ec",
       "output": "d503b84856e70042"
     },
     "features.kurzzeichen-in-symbole.details.p4": {
-      "source": "12042541d7c71efc",
-      "output": "22d2ce8d97a1e543"
+      "source": "12042541d7c71efc"
     },
     "features.kurzzeichen-in-symbole.summary": {
-      "source": "f0e852dc93a8085c",
-      "output": "4bf67724da86fb30"
+      "source": "f0e852dc93a8085c"
     },
     "features.kurzzeichen-in-symbole.title": {
       "source": "287d37077a07629a",
@@ -21263,8 +21232,7 @@
       "output": "dee7b7f6d751745a"
     },
     "features.linktitel-beim-einfuegen.details.p1": {
-      "source": "67c2ccf7f3d5e221",
-      "output": "01b5950e30df34bb"
+      "source": "67c2ccf7f3d5e221"
     },
     "features.linktitel-beim-einfuegen.details.p2": {
       "source": "da2825fb1a426cb5",
@@ -21279,8 +21247,7 @@
       "output": "c125a3fb584f9abc"
     },
     "features.linktitel-beim-einfuegen.summary": {
-      "source": "108fa00225650dfe",
-      "output": "d7ce0bac27c2b355"
+      "source": "108fa00225650dfe"
     },
     "features.linktitel-beim-einfuegen.title": {
       "source": "f35106e7ec3789ff",
@@ -21351,8 +21318,7 @@
       "output": "71309c877cafca49"
     },
     "features.logo-oeffnet-arbeitsbereich.where": {
-      "source": "6d2a38aec35a8579",
-      "output": "be91d05796ec12e9"
+      "source": "6d2a38aec35a8579"
     },
     "features.markierung-an-ki.details.p1": {
       "source": "4a5096731bcdf8d1",
@@ -21487,8 +21453,7 @@
       "output": "4b19e0efdeb45b37"
     },
     "features.mit-mir-geteilt-in-der-seitenleiste.details.p2": {
-      "source": "4295699c0a541d13",
-      "output": "3f3882d7eec135e3"
+      "source": "4295699c0a541d13"
     },
     "features.mit-mir-geteilt-in-der-seitenleiste.details.p3": {
       "source": "cd81e50ff3da722e",
@@ -21691,8 +21656,7 @@
       "output": "4e0341408f200218"
     },
     "features.pdf-treffer-auf-der-seite-oeffnen.details.p1": {
-      "source": "d38fd0bd286af0a8",
-      "output": "39dcb05cd8af7348"
+      "source": "d38fd0bd286af0a8"
     },
     "features.pdf-treffer-auf-der-seite-oeffnen.details.p2": {
       "source": "95c751b99d60df59",
@@ -21707,8 +21671,7 @@
       "output": "9fb6b891da1c557b"
     },
     "features.pdf-treffer-auf-der-seite-oeffnen.where": {
-      "source": "0cd87786149ead5b",
-      "output": "6e5a8d6068eccb0e"
+      "source": "0cd87786149ead5b"
     },
     "features.pdf-veroeffentlichen.details.p1": {
       "source": "768ac02e7092c230",
@@ -21746,8 +21709,7 @@
       "output": "f4107ed9a5a0ebda"
     },
     "features.pfad-nachbarseiten.details.p3": {
-      "source": "a828061f9516b6ed",
-      "output": "ccebee216a936eaa"
+      "source": "a828061f9516b6ed"
     },
     "features.pfad-nachbarseiten.summary": {
       "source": "170084303fa1c7bb",
@@ -21758,8 +21720,7 @@
       "output": "e2482ad183289aa9"
     },
     "features.pfad-nachbarseiten.where": {
-      "source": "228d59a7d54ab01d",
-      "output": "98eba8f4bb2d262a"
+      "source": "228d59a7d54ab01d"
     },
     "features.projekt-archive.details.p1": {
       "source": "a9b89a10068ab650",
@@ -21903,8 +21864,7 @@
       "output": "45d8e77862393853"
     },
     "features.rechtschreibpruefung.details.p3": {
-      "source": "ffb8de4374524ef3",
-      "output": "9a97f03b66497299"
+      "source": "ffb8de4374524ef3"
     },
     "features.rechtschreibpruefung.summary": {
       "source": "b2c1a42893b344b6",
@@ -21961,8 +21921,7 @@
       "output": "4840da5617176b36"
     },
     "features.seite-verschieben.where": {
-      "source": "73400c6dad66276e",
-      "output": "9e08e8d888dd2f46"
+      "source": "73400c6dad66276e"
     },
     "features.seiten-editor.details.p1": {
       "source": "e3e7306c2763e749",
@@ -22081,8 +22040,7 @@
       "output": "bb8656a2f839744c"
     },
     "features.seitenbaum.details.p4": {
-      "source": "a06d1306b43ec861",
-      "output": "f37399733c519ca9"
+      "source": "a06d1306b43ec861"
     },
     "features.seitenbaum.summary": {
       "source": "cba40f9a202ae8ad",
@@ -22159,8 +22117,7 @@
       "output": "fe4c425818f2108c"
     },
     "features.seitengliederung.where": {
-      "source": "29ce42ea49ed0fc1",
-      "output": "8334e316012df2b4"
+      "source": "29ce42ea49ed0fc1"
     },
     "features.seitenkontext.details.p1": {
       "source": "2aa848e4e00d7ad6",
@@ -22187,8 +22144,7 @@
       "output": "6fe03ddbae1bce4e"
     },
     "features.seitenlink-kopieren.details.p1": {
-      "source": "a6e3fa4b8bf888d9",
-      "output": "8023fc534c9464d8"
+      "source": "a6e3fa4b8bf888d9"
     },
     "features.seitenlink-kopieren.details.p2": {
       "source": "1d075741672d28fb",
@@ -22255,8 +22211,7 @@
       "output": "70a6ae6b139697de"
     },
     "features.seitenverlauf.where": {
-      "source": "dc9935e3011f7f4c",
-      "output": "d4c9626a12b8122f"
+      "source": "dc9935e3011f7f4c"
     },
     "features.selbststaendig-schreiben.details.p1": {
       "source": "5a951258e46cc0ca",
@@ -22423,8 +22378,7 @@
       "output": "86636f1c77fccbef"
     },
     "features.startseite-anheften.where": {
-      "source": "b9ca6d2002e43182",
-      "output": "e268d6918b0d52ac"
+      "source": "b9ca6d2002e43182"
     },
     "features.startseite-anpassen.details.p1": {
       "source": "19d7f38d9ef74347",
@@ -22447,16 +22401,14 @@
       "output": "99be54d5ec067cd8"
     },
     "features.startseite-anpassen.where": {
-      "source": "9a11110ccd15fa51",
-      "output": "4a65db1f806e5d91"
+      "source": "9a11110ccd15fa51"
     },
     "features.startseite-chats-und-faelliges.details.p1": {
       "source": "fe0d759bd786aa5e",
       "output": "b59f4912108cb208"
     },
     "features.startseite-chats-und-faelliges.details.p2": {
-      "source": "7e0a85203acbe190",
-      "output": "dd4b5b3cc544fe83"
+      "source": "7e0a85203acbe190"
     },
     "features.startseite-chats-und-faelliges.details.p3": {
       "source": "e9c9699df9318449",
@@ -22494,8 +22446,7 @@
       "output": "af50fbd033a27889"
     },
     "features.such-kurzantwort.where": {
-      "source": "37d17fb3c4943bf4",
-      "output": "c6f929ab39b44a4d"
+      "source": "37d17fb3c4943bf4"
     },
     "features.suche.details.p1": {
       "source": "65112a9ac84b1bc1",
@@ -22794,8 +22745,7 @@
       "output": "353017bf7a031ac8"
     },
     "features.titelbild-menue.details.p3": {
-      "source": "57ee6dd46f53d934",
-      "output": "265684e3745afcf9"
+      "source": "57ee6dd46f53d934"
     },
     "features.titelbild-menue.summary": {
       "source": "23ef7ea6563aaf46",
@@ -22890,8 +22840,7 @@
       "output": "489297925ee929fb"
     },
     "features.uhrzeit-24-oder-12-stunden.details.p3": {
-      "source": "ffd4d86b7a8bcecb",
-      "output": "746bef911701ee08"
+      "source": "ffd4d86b7a8bcecb"
     },
     "features.uhrzeit-24-oder-12-stunden.summary": {
       "source": "6dc4f49bda5b35eb",
@@ -23202,8 +23151,7 @@
       "output": "f3995653232a50ea"
     },
     "features.wartet-auf-dich.where": {
-      "source": "9e01b218ec5ba02c",
-      "output": "bbb2a3d2037ec6a9"
+      "source": "9e01b218ec5ba02c"
     },
     "features.web-clipper.details.p1": {
       "source": "9fe5a86e2faa1219",
@@ -23382,8 +23330,7 @@
       "output": "b5697054e00a02c3"
     },
     "features.wissenskarte.details.p3": {
-      "source": "0811543a2263e1e7",
-      "output": "43dc28036f88c75e"
+      "source": "0811543a2263e1e7"
     },
     "features.wissenskarte.details.p4": {
       "source": "46c93b44beeb49d0",
@@ -23402,8 +23349,7 @@
       "output": "4ef046571c6f4886"
     },
     "features.wissenskarte.where": {
-      "source": "cd39b1a987908c36",
-      "output": "fff3ca3c9f254973"
+      "source": "cd39b1a987908c36"
     },
     "features.workflow-agentenschritte.details.p1": {
       "source": "88fd6f4f3a4a8f71",
@@ -23434,8 +23380,7 @@
       "output": "7c91f0c243a1ed52"
     },
     "features.workflow-editor.details.p1": {
-      "source": "997cd08db5f3a046",
-      "output": "17cc89ed88129d32"
+      "source": "997cd08db5f3a046"
     },
     "features.workflow-editor.details.p2": {
       "source": "0662f7027bd1c2f3",
@@ -23458,8 +23403,7 @@
       "output": "183a4346e9465aed"
     },
     "features.workflow-editor.where": {
-      "source": "89446bef819593a1",
-      "output": "ee981bc9616603a2"
+      "source": "89446bef819593a1"
     },
     "features.workflow-freigaben.details.p1": {
       "source": "73113ad6708184c5",
@@ -23630,8 +23574,7 @@
       "output": "2ceb252820e421a2"
     },
     "features.zeilen-in-der-seitenleiste.details.p5": {
-      "source": "fb6bb5087bd2edef",
-      "output": "db40a5fe39acd32a"
+      "source": "fb6bb5087bd2edef"
     },
     "features.zeilen-in-der-seitenleiste.details.p6": {
       "source": "2c8f874630d3bb6d",
@@ -54973,8 +54916,7 @@
       "output": "3364895eaf566334"
     },
     "features.aenderungsvorschlaege.where": {
-      "source": "3847910e61213e77",
-      "output": "e8aa98af995956f0"
+      "source": "3847910e61213e77"
     },
     "features.agenten-aenderungen-sehen.details.p1": {
       "source": "38b753fcda8f7f2d",
@@ -55113,8 +55055,7 @@
       "output": "f12b769668df8708"
     },
     "features.agenten-workflows.where": {
-      "source": "2a3121a1e9f8305e",
-      "output": "0d750e30ddf69597"
+      "source": "2a3121a1e9f8305e"
     },
     "features.agentenprofile.details.p1": {
       "source": "2787f11a6931eba7",
@@ -55149,8 +55090,7 @@
       "output": "64393a8bda1798ed"
     },
     "features.agentenprofile.where": {
-      "source": "d0d95b5b6143e92a",
-      "output": "a00ccb172efd98b3"
+      "source": "d0d95b5b6143e92a"
     },
     "features.aktiver-block-am-rand.details.p1": {
       "source": "40e882a3ac8d238a",
@@ -55161,12 +55101,10 @@
       "output": "a555d06e8dcd03ed"
     },
     "features.aktiver-block-am-rand.details.p3": {
-      "source": "d97af10af09f47f3",
-      "output": "39509a8f08b7bccf"
+      "source": "d97af10af09f47f3"
     },
     "features.aktiver-block-am-rand.details.p4": {
-      "source": "b9871e3d788dc025",
-      "output": "f7593249abc800fb"
+      "source": "b9871e3d788dc025"
     },
     "features.aktiver-block-am-rand.summary": {
       "source": "33c52170297693a3",
@@ -55185,8 +55123,7 @@
       "output": "2e6e28de364dd021"
     },
     "features.akzentfarbe.details.p2": {
-      "source": "704de87f09a67cff",
-      "output": "bb06156f19f7c654"
+      "source": "704de87f09a67cff"
     },
     "features.akzentfarbe.summary": {
       "source": "699d4a36ab89f74c",
@@ -55273,8 +55210,7 @@
       "output": "9e47199ad198d739"
     },
     "features.anhaenge-mitdurchsuchen.where": {
-      "source": "535563a4ebcf1cab",
-      "output": "14e4fc15742ca236"
+      "source": "535563a4ebcf1cab"
     },
     "features.anhaenge.details.p1": {
       "source": "b186376a32f2e905",
@@ -55309,8 +55245,7 @@
       "output": "4cc523fbc687c3dc"
     },
     "features.animationen.details.p2": {
-      "source": "3904ce7d5a73bd33",
-      "output": "c54e18d69c57e05e"
+      "source": "3904ce7d5a73bd33"
     },
     "features.animationen.summary": {
       "source": "d3bea789c4eec8d7",
@@ -55560,8 +55495,7 @@
       "output": "1d870f76c830f352"
     },
     "features.aufzaehlung-fortsetzen.details.p1": {
-      "source": "c9b55d9cc12500bb",
-      "output": "5f6c9e6221a3d007"
+      "source": "c9b55d9cc12500bb"
     },
     "features.aufzaehlung-fortsetzen.details.p2": {
       "source": "0b7ac8d0b856a586",
@@ -55728,16 +55662,13 @@
       "output": "e09566da61cc7dfe"
     },
     "features.befehlspalette.summary": {
-      "source": "9bf57743a3b82e0d",
-      "output": "87abbb568cc52273"
+      "source": "9bf57743a3b82e0d"
     },
     "features.befehlspalette.title": {
-      "source": "d00765c5ebc56457",
-      "output": "d60d48ac7ea2608e"
+      "source": "d00765c5ebc56457"
     },
     "features.befehlspalette.where": {
-      "source": "36c76de849794597",
-      "output": "4ba240198704cbc6"
+      "source": "36c76de849794597"
     },
     "features.benachrichtigungen-einstellen.details.p1": {
       "source": "b90cde12989bdfb8",
@@ -55856,8 +55787,7 @@
       "output": "ea6375b221694823"
     },
     "features.bilder-bearbeiten.details.p2": {
-      "source": "b504ea382cd6d0f9",
-      "output": "842a6fafbe9f20b1"
+      "source": "b504ea382cd6d0f9"
     },
     "features.bilder-bearbeiten.details.p3": {
       "source": "3fe83c4b8c5717a1",
@@ -55904,8 +55834,7 @@
       "output": "e12dbb0518c7136b"
     },
     "features.bilder-gestalten.details.p2": {
-      "source": "6938a94ac6ac7668",
-      "output": "bb74e0bd91be6e01"
+      "source": "6938a94ac6ac7668"
     },
     "features.bilder-gestalten.details.p3": {
       "source": "ba0f3a9d5e5b9605",
@@ -55924,8 +55853,7 @@
       "output": "4c37ed9f923935e5"
     },
     "features.bilder-im-chat.details.p1": {
-      "source": "0f8d7b650e2b3706",
-      "output": "b4d7dc741a1198a0"
+      "source": "0f8d7b650e2b3706"
     },
     "features.bilder-im-chat.details.p2": {
       "source": "53248c0fd604459f",
@@ -55976,8 +55904,7 @@
       "output": "76b6e9a1260b32a2"
     },
     "features.block-am-griff-markieren.details.p2": {
-      "source": "cd85c1bb0ba6a30e",
-      "output": "a7a4d96316a6a8a4"
+      "source": "cd85c1bb0ba6a30e"
     },
     "features.block-am-griff-markieren.summary": {
       "source": "ff731f9a341833ab",
@@ -55996,8 +55923,7 @@
       "output": "dc7f1be80ad2497b"
     },
     "features.bloecke-mit-rahmen-markieren.details.p2": {
-      "source": "4d41f251391563ed",
-      "output": "758819971d80dc80"
+      "source": "4d41f251391563ed"
     },
     "features.bloecke-mit-rahmen-markieren.details.p3": {
       "source": "fb117bf65a462d9d",
@@ -56024,8 +55950,7 @@
       "output": "9c6c153f65d7b58f"
     },
     "features.bloecke-verschieben.details.p3": {
-      "source": "f54ea79e960f9dd6",
-      "output": "0e8d120715e7a3b0"
+      "source": "f54ea79e960f9dd6"
     },
     "features.bloecke-verschieben.summary": {
       "source": "f3369274b68f5623",
@@ -56036,8 +55961,7 @@
       "output": "717d0138d226e16b"
     },
     "features.bloecke-verschieben.where": {
-      "source": "1ab2e10ad202e01a",
-      "output": "751416bb3d6f4e95"
+      "source": "1ab2e10ad202e01a"
     },
     "features.bloecke.details.p1": {
       "source": "ad9abe61a881fcfb",
@@ -56187,8 +56111,7 @@
       "output": "6731adaed2c2fed4"
     },
     "features.chat-fertig-melden.details.p2": {
-      "source": "db2e14b315d35eb6",
-      "output": "9c351c9690a7c1b9"
+      "source": "db2e14b315d35eb6"
     },
     "features.chat-fertig-melden.details.p3": {
       "source": "85864bcaccb19485",
@@ -56255,8 +56178,7 @@
       "output": "528baf3098b1ebe8"
     },
     "features.chat-modelle-auswaehlen.details.p3": {
-      "source": "b79ddc1e9a463fb7",
-      "output": "ad4bfac3a3b9903d"
+      "source": "b79ddc1e9a463fb7"
     },
     "features.chat-modelle-auswaehlen.summary": {
       "source": "f82d90d729d6a0bb",
@@ -56275,12 +56197,10 @@
       "output": "943bcf0f90322d1a"
     },
     "features.chat-ohne-seite.details.p2": {
-      "source": "775e3c5e6c50f031",
-      "output": "1d54e30b2253755e"
+      "source": "775e3c5e6c50f031"
     },
     "features.chat-ohne-seite.details.p3": {
-      "source": "e7aab9464034aea8",
-      "output": "24e141db8e46299a"
+      "source": "e7aab9464034aea8"
     },
     "features.chat-ohne-seite.summary": {
       "source": "92531c6ad82d48dd",
@@ -56399,8 +56319,7 @@
       "output": "72c79521f4a18bff"
     },
     "features.datenbank-beschreibungen.details.p2": {
-      "source": "edf58cce1c880c34",
-      "output": "df0840a8472e8ca3"
+      "source": "edf58cce1c880c34"
     },
     "features.datenbank-beschreibungen.details.p3": {
       "source": "02cf9963b838a22b"
@@ -56434,8 +56353,7 @@
       "output": "2963e1d36afbe36c"
     },
     "features.datenbank-dateien.summary": {
-      "source": "80a000a189bc0740",
-      "output": "092e70079ba37d19"
+      "source": "80a000a189bc0740"
     },
     "features.datenbank-dateien.title": {
       "source": "7ea959183fcbda40",
@@ -56569,8 +56487,7 @@
       "output": "46d4856a174fb219"
     },
     "features.datenbank-ki-spalten.details.p4": {
-      "source": "89bc8af9a3f85b99",
-      "output": "32acf5e812e2cc59"
+      "source": "89bc8af9a3f85b99"
     },
     "features.datenbank-ki-spalten.summary": {
       "source": "d299d3c176e8509e",
@@ -56824,8 +56741,7 @@
       "output": "7f9647970f867b5c"
     },
     "features.eigene-zeitzone.details.p4": {
-      "source": "19e2704e81bfd44d",
-      "output": "81ad7b0084e26f62"
+      "source": "19e2704e81bfd44d"
     },
     "features.eigene-zeitzone.summary": {
       "source": "e3a4f324f07ecde2",
@@ -56959,8 +56875,7 @@
       "output": "68f650996e6e9015"
     },
     "features.einstellungen-an-einem-ort.where": {
-      "source": "28369ddff4de3c72",
-      "output": "e2131874dcde8641"
+      "source": "28369ddff4de3c72"
     },
     "features.einstellungen-geltungsbereiche.details.p1": {
       "source": "5c42fd9e836371ba",
@@ -57087,8 +57002,7 @@
       "output": "42491bddb401e44d"
     },
     "features.evals.where": {
-      "source": "53a7c34385ff87ad",
-      "output": "89225f02f53058ab"
+      "source": "53a7c34385ff87ad"
     },
     "features.externe-mcp-server.details.p1": {
       "source": "c22334c3dcfb9eae",
@@ -57122,8 +57036,7 @@
       "output": "136c8b107e0432fa"
     },
     "features.favoriten.details.p1": {
-      "source": "b0ac7e7604126579",
-      "output": "441df21502900d17"
+      "source": "b0ac7e7604126579"
     },
     "features.favoriten.details.p2": {
       "source": "3efe0fffeab389a6",
@@ -57146,12 +57059,10 @@
       "output": "80eb834ba2dcb557"
     },
     "features.fokus-modus-beim-schreiben.details.p1": {
-      "source": "547c0cc27fbcffd9",
-      "output": "67e1c91ffaca6006"
+      "source": "547c0cc27fbcffd9"
     },
     "features.fokus-modus-beim-schreiben.details.p2": {
-      "source": "26e64ad335331a78",
-      "output": "8e76fba8094cd87d"
+      "source": "26e64ad335331a78"
     },
     "features.fokus-modus-beim-schreiben.summary": {
       "source": "c412facab6ee5158",
@@ -57381,8 +57292,7 @@
       "output": "3aeafe8388bfc446"
     },
     "features.geraetetyp-in-der-praesenz.details.p3": {
-      "source": "3e9881d1b8f4c980",
-      "output": "339a1d35399d2716"
+      "source": "3e9881d1b8f4c980"
     },
     "features.geraetetyp-in-der-praesenz.summary": {
       "source": "01a0069b2f420bc7",
@@ -57397,8 +57307,7 @@
       "output": "5d5e725e1fd7e7aa"
     },
     "features.gespeicherte-suchen.details.p1": {
-      "source": "53af39a26f5134b9",
-      "output": "3b275bda0adc0359"
+      "source": "53af39a26f5134b9"
     },
     "features.gespeicherte-suchen.details.p2": {
       "source": "ec254a5a6aa1035b",
@@ -57417,8 +57326,7 @@
       "output": "cb1342f919ca7da7"
     },
     "features.gespeicherte-suchen.where": {
-      "source": "b7d848b2d23d9d2b",
-      "output": "c9ece4645a79aa0f"
+      "source": "b7d848b2d23d9d2b"
     },
     "features.gesperrten-aufruf-freigeben.details.p1": {
       "source": "68d6f435698c3bc6",
@@ -57457,8 +57365,7 @@
       "output": "0ea7b02b7dd314b8"
     },
     "features.gliederung-beim-ueberfahren.details.p3": {
-      "source": "e2b905d44f17628b",
-      "output": "e9cacaf75f678d6f"
+      "source": "e2b905d44f17628b"
     },
     "features.gliederung-beim-ueberfahren.summary": {
       "source": "6e6673df5580b192",
@@ -57481,8 +57388,7 @@
       "output": "da5545cdf7148c07"
     },
     "features.gliederung-ueber-dem-text.details.p3": {
-      "source": "ba187151f20495a9",
-      "output": "44f7dc6b862e1f87"
+      "source": "ba187151f20495a9"
     },
     "features.gliederung-ueber-dem-text.summary": {
       "source": "263e0c00b7e97043",
@@ -57564,24 +57470,21 @@
       "output": "3378febd4b772e16"
     },
     "features.grosse-suche.details.p4": {
-      "source": "5bb84152ff333d06",
-      "output": "ca2c86ee207a99cb"
+      "source": "5bb84152ff333d06"
     },
     "features.grosse-suche.details.p5": {
       "source": "b7bf806068a8ffe6",
       "output": "276976083f53fc2d"
     },
     "features.grosse-suche.summary": {
-      "source": "6d4432b6c87b5e9d",
-      "output": "4c0fadd3556265f4"
+      "source": "6d4432b6c87b5e9d"
     },
     "features.grosse-suche.title": {
       "source": "940e1a16605f328e",
       "output": "9e4fd665d963195d"
     },
     "features.grosse-suche.where": {
-      "source": "b00d348510c3f7fd",
-      "output": "acdac022e49d3254"
+      "source": "b00d348510c3f7fd"
     },
     "features.hinweisbox.details.p1": {
       "source": "2caa870b79dc358b",
@@ -57689,8 +57592,7 @@
       "output": "a6b78c4a8509b7d8"
     },
     "features.kalender-faerben.where": {
-      "source": "85e7df63d25fbc5e",
-      "output": "43aa934022c85661"
+      "source": "85e7df63d25fbc5e"
     },
     "features.kalenderansicht.details.p1": {
       "source": "2ab436070d9db53a",
@@ -57745,16 +57647,14 @@
       "output": "a4dfb89cefa23a41"
     },
     "features.ki-antwort-in-seite.details.p1": {
-      "source": "dd91706ab5e7c8d7",
-      "output": "60bb31e2d24c4b0e"
+      "source": "dd91706ab5e7c8d7"
     },
     "features.ki-antwort-in-seite.details.p2": {
       "source": "595b17544448f67b",
       "output": "cea4e4bfdb810e4e"
     },
     "features.ki-antwort-in-seite.details.p3": {
-      "source": "6f032b4536a804fb",
-      "output": "aa2ee2af975ba1fe"
+      "source": "6f032b4536a804fb"
     },
     "features.ki-antwort-in-seite.summary": {
       "source": "b58af22abd5eae82",
@@ -57765,8 +57665,7 @@
       "output": "51cafac5ced2adee"
     },
     "features.ki-antwort-in-seite.where": {
-      "source": "2b7cfda05851abc1",
-      "output": "faea7021c0007505"
+      "source": "2b7cfda05851abc1"
     },
     "features.ki-chat-geteilte-seiten.details.p1": {
       "source": "ffa99b5fa42cbfbe",
@@ -57988,8 +57887,7 @@
       "output": "77d2f5271169c6ef"
     },
     "features.kommentare.details.p3": {
-      "source": "c9fddb0e585a35e1",
-      "output": "7db09b476de733c5"
+      "source": "c9fddb0e585a35e1"
     },
     "features.kommentare.summary": {
       "source": "4f59b00d5b21a6a1",
@@ -58211,8 +58109,7 @@
       "output": "57f5b4f1414ada29"
     },
     "features.linktitel-beim-einfuegen.details.p1": {
-      "source": "67c2ccf7f3d5e221",
-      "output": "8f6fe52abdb5c4c2"
+      "source": "67c2ccf7f3d5e221"
     },
     "features.linktitel-beim-einfuegen.details.p2": {
       "source": "da2825fb1a426cb5",
@@ -58227,8 +58124,7 @@
       "output": "ccb872b26f50cb70"
     },
     "features.linktitel-beim-einfuegen.summary": {
-      "source": "108fa00225650dfe",
-      "output": "4790032588751217"
+      "source": "108fa00225650dfe"
     },
     "features.linktitel-beim-einfuegen.title": {
       "source": "f35106e7ec3789ff",
@@ -58267,8 +58163,7 @@
       "output": "4b187139fa0109aa"
     },
     "features.listen-sortieren.details.p3": {
-      "source": "66138fc1756bbc93",
-      "output": "23bdc60cbc235ee7"
+      "source": "66138fc1756bbc93"
     },
     "features.listen-sortieren.summary": {
       "source": "4f8d4d4dba26dc70",
@@ -58299,12 +58194,10 @@
       "output": "64ee2da9c5a5565b"
     },
     "features.logo-oeffnet-arbeitsbereich.where": {
-      "source": "6d2a38aec35a8579",
-      "output": "44ede8e7d86e5dcb"
+      "source": "6d2a38aec35a8579"
     },
     "features.markierung-an-ki.details.p1": {
-      "source": "4a5096731bcdf8d1",
-      "output": "a6b92990a90a63b8"
+      "source": "4a5096731bcdf8d1"
     },
     "features.markierung-an-ki.details.p2": {
       "source": "fa462c3b2cfe1680",
@@ -58435,8 +58328,7 @@
       "output": "0dbd98f80bf47789"
     },
     "features.mit-mir-geteilt-in-der-seitenleiste.details.p2": {
-      "source": "4295699c0a541d13",
-      "output": "528d147a5dfabbdf"
+      "source": "4295699c0a541d13"
     },
     "features.mit-mir-geteilt-in-der-seitenleiste.details.p3": {
       "source": "cd81e50ff3da722e",
@@ -58503,8 +58395,7 @@
       "output": "f8ed8bd902c1555e"
     },
     "features.nachricht-an-mitglied.details.p1": {
-      "source": "3527787d48a08154",
-      "output": "7c2ff77d60bc47a0"
+      "source": "3527787d48a08154"
     },
     "features.nachricht-an-mitglied.details.p2": {
       "source": "129dc50260ad9e63",
@@ -58523,8 +58414,7 @@
       "output": "c0c5d2ac01bf59d3"
     },
     "features.nachricht-an-mitglied.where": {
-      "source": "2f885a2806867418",
-      "output": "07217b3156975cf9"
+      "source": "2f885a2806867418"
     },
     "features.notion-import.details.p1": {
       "source": "ebc967771acdd583",
@@ -58559,8 +58449,7 @@
       "output": "a3b4b63a452d2e63"
     },
     "features.notion-import.where": {
-      "source": "c0288cff40bc6860",
-      "output": "32fedaa6699279b6"
+      "source": "c0288cff40bc6860"
     },
     "features.nutzerverwaltung.details.p1": {
       "source": "109536ff3a1dc668",
@@ -58635,8 +58524,7 @@
       "source": "084ae01a0c9981fe"
     },
     "features.pdf-treffer-auf-der-seite-oeffnen.details.p1": {
-      "source": "d38fd0bd286af0a8",
-      "output": "94a35f4c70cfe2ac"
+      "source": "d38fd0bd286af0a8"
     },
     "features.pdf-treffer-auf-der-seite-oeffnen.details.p2": {
       "source": "95c751b99d60df59",
@@ -58651,8 +58539,7 @@
       "output": "de9929b17f698b34"
     },
     "features.pdf-treffer-auf-der-seite-oeffnen.where": {
-      "source": "0cd87786149ead5b",
-      "output": "14a2f019d05fe9d5"
+      "source": "0cd87786149ead5b"
     },
     "features.pdf-veroeffentlichen.details.p1": {
       "source": "768ac02e7092c230",
@@ -58690,8 +58577,7 @@
       "output": "1d0ab03f187897fd"
     },
     "features.pfad-nachbarseiten.details.p3": {
-      "source": "a828061f9516b6ed",
-      "output": "187b824df7d3b092"
+      "source": "a828061f9516b6ed"
     },
     "features.pfad-nachbarseiten.summary": {
       "source": "170084303fa1c7bb",
@@ -58702,8 +58588,7 @@
       "output": "5206ccfbac52aac8"
     },
     "features.pfad-nachbarseiten.where": {
-      "source": "228d59a7d54ab01d",
-      "output": "e69368a5cc332545"
+      "source": "228d59a7d54ab01d"
     },
     "features.projekt-archive.details.p1": {
       "source": "a9b89a10068ab650",
@@ -58847,8 +58732,7 @@
       "output": "6931f883aa5f3f21"
     },
     "features.rechtschreibpruefung.details.p3": {
-      "source": "ffb8de4374524ef3",
-      "output": "c9b265c692a534fc"
+      "source": "ffb8de4374524ef3"
     },
     "features.rechtschreibpruefung.summary": {
       "source": "b2c1a42893b344b6",
@@ -58893,8 +58777,7 @@
       "source": "ef6b526a06c12df2"
     },
     "features.seite-verschieben.details.p3": {
-      "source": "2f325689f41e3321",
-      "output": "bc2f53298f029553"
+      "source": "2f325689f41e3321"
     },
     "features.seite-verschieben.summary": {
       "source": "22ec1047d7f70015",
@@ -58905,8 +58788,7 @@
       "output": "67a0fc7cc966afcc"
     },
     "features.seite-verschieben.where": {
-      "source": "73400c6dad66276e",
-      "output": "043264fd8b22a103"
+      "source": "73400c6dad66276e"
     },
     "features.seiten-editor.details.p1": {
       "source": "e3e7306c2763e749",
@@ -59021,12 +58903,10 @@
       "output": "4d16b9f3f7a454bf"
     },
     "features.seitenbaum.details.p3": {
-      "source": "9822d6ce5d2c283f",
-      "output": "28ac6085f5dd3069"
+      "source": "9822d6ce5d2c283f"
     },
     "features.seitenbaum.details.p4": {
-      "source": "a06d1306b43ec861",
-      "output": "aa9be983530087d3"
+      "source": "a06d1306b43ec861"
     },
     "features.seitenbaum.summary": {
       "source": "cba40f9a202ae8ad",
@@ -59079,8 +58959,7 @@
       "output": "c5bdc30eeacfaf2b"
     },
     "features.seitenende-springen.where": {
-      "source": "6e6aefd6c2724ccb",
-      "output": "4429d2b46a5278c4"
+      "source": "6e6aefd6c2724ccb"
     },
     "features.seitengliederung.details.p1": {
       "source": "eabdbf97e4eada9b",
@@ -59103,8 +58982,7 @@
       "output": "861d9a92aaa58e49"
     },
     "features.seitengliederung.where": {
-      "source": "29ce42ea49ed0fc1",
-      "output": "f5e527dd13d182ac"
+      "source": "29ce42ea49ed0fc1"
     },
     "features.seitenkontext.details.p1": {
       "source": "2aa848e4e00d7ad6",
@@ -59131,8 +59009,7 @@
       "output": "510c52afecc754d9"
     },
     "features.seitenlink-kopieren.details.p1": {
-      "source": "a6e3fa4b8bf888d9",
-      "output": "0156952d8c285dad"
+      "source": "a6e3fa4b8bf888d9"
     },
     "features.seitenlink-kopieren.details.p2": {
       "source": "1d075741672d28fb",
@@ -59199,8 +59076,7 @@
       "output": "f5ef9db316eb2e03"
     },
     "features.seitenverlauf.where": {
-      "source": "dc9935e3011f7f4c",
-      "output": "64c58733330b8212"
+      "source": "dc9935e3011f7f4c"
     },
     "features.selbststaendig-schreiben.details.p1": {
       "source": "5a951258e46cc0ca",
@@ -59399,8 +59275,7 @@
       "output": "eca66f81e9acb7cf"
     },
     "features.startseite-chats-und-faelliges.details.p2": {
-      "source": "7e0a85203acbe190",
-      "output": "b911455402895262"
+      "source": "7e0a85203acbe190"
     },
     "features.startseite-chats-und-faelliges.details.p3": {
       "source": "e9c9699df9318449",
@@ -59438,12 +59313,10 @@
       "output": "fb3519e270aee075"
     },
     "features.such-kurzantwort.where": {
-      "source": "37d17fb3c4943bf4",
-      "output": "79fb5f8c7ed02cf7"
+      "source": "37d17fb3c4943bf4"
     },
     "features.suche.details.p1": {
-      "source": "65112a9ac84b1bc1",
-      "output": "fb9d4aef1d516ff5"
+      "source": "65112a9ac84b1bc1"
     },
     "features.suche.details.p2": {
       "source": "03f596632a3f7861",
@@ -59458,8 +59331,7 @@
       "output": "19b57ff27df66595"
     },
     "features.suche.summary": {
-      "source": "e1cc13d41bf0befd",
-      "output": "35b8c7c890585d29"
+      "source": "e1cc13d41bf0befd"
     },
     "features.suche.title": {
       "source": "c8f4c322636fa735",
@@ -59738,8 +59610,7 @@
       "output": "e8ba9d999212f69c"
     },
     "features.titelbild-menue.details.p3": {
-      "source": "57ee6dd46f53d934",
-      "output": "423ead3b9e326bea"
+      "source": "57ee6dd46f53d934"
     },
     "features.titelbild-menue.summary": {
       "source": "23ef7ea6563aaf46",
@@ -59834,8 +59705,7 @@
       "output": "d9b4273f362f3f08"
     },
     "features.uhrzeit-24-oder-12-stunden.details.p3": {
-      "source": "ffd4d86b7a8bcecb",
-      "output": "fc856af15fa6676b"
+      "source": "ffd4d86b7a8bcecb"
     },
     "features.uhrzeit-24-oder-12-stunden.summary": {
       "source": "6dc4f49bda5b35eb",
@@ -59978,8 +59848,7 @@
       "output": "502398ade82e5317"
     },
     "features.verweise.details.p3": {
-      "source": "042277a61eb35e4e",
-      "output": "c291976d4b2694b1"
+      "source": "042277a61eb35e4e"
     },
     "features.verweise.summary": {
       "source": "a2f678a7d302835a",
@@ -60294,8 +60163,7 @@
       "output": "fd535f5b7d5e3903"
     },
     "features.wissenskarte-zeitraffer.details.p1": {
-      "source": "6b7c3726bf711734",
-      "output": "58e2ae5b92983bc0"
+      "source": "6b7c3726bf711734"
     },
     "features.wissenskarte-zeitraffer.details.p2": {
       "source": "34787c42a088c4d4",
@@ -60326,16 +60194,14 @@
       "output": "224e8d3cf17fee5f"
     },
     "features.wissenskarte.details.p3": {
-      "source": "0811543a2263e1e7",
-      "output": "09c8665ae321e7de"
+      "source": "0811543a2263e1e7"
     },
     "features.wissenskarte.details.p4": {
       "source": "46c93b44beeb49d0",
       "output": "3018bd34e1c069fa"
     },
     "features.wissenskarte.details.p5": {
-      "source": "5a3f994d5903bc8e",
-      "output": "5313149afbdcaf6c"
+      "source": "5a3f994d5903bc8e"
     },
     "features.wissenskarte.summary": {
       "source": "58ab87a6e0256f72",
@@ -60346,8 +60212,7 @@
       "output": "4e6fcf9169214723"
     },
     "features.wissenskarte.where": {
-      "source": "cd39b1a987908c36",
-      "output": "cbe9fdc2efced130"
+      "source": "cd39b1a987908c36"
     },
     "features.workflow-agentenschritte.details.p1": {
       "source": "88fd6f4f3a4a8f71",
@@ -60378,8 +60243,7 @@
       "output": "219fd9a77f647cb2"
     },
     "features.workflow-editor.details.p1": {
-      "source": "997cd08db5f3a046",
-      "output": "a6c7bf8daeb5b1d9"
+      "source": "997cd08db5f3a046"
     },
     "features.workflow-editor.details.p2": {
       "source": "0662f7027bd1c2f3",
@@ -60402,8 +60266,7 @@
       "output": "1f55202bc99a3693"
     },
     "features.workflow-editor.where": {
-      "source": "89446bef819593a1",
-      "output": "3841c8955bfabe32"
+      "source": "89446bef819593a1"
     },
     "features.workflow-freigaben.details.p1": {
       "source": "73113ad6708184c5",
@@ -60574,8 +60437,7 @@
       "output": "5146d7720c19c4af"
     },
     "features.zeilen-in-der-seitenleiste.details.p5": {
-      "source": "fb6bb5087bd2edef",
-      "output": "92aa425f94ac5a1c"
+      "source": "fb6bb5087bd2edef"
     },
     "features.zeilen-in-der-seitenleiste.details.p6": {
       "source": "2c8f874630d3bb6d",
@@ -60602,8 +60464,7 @@
       "output": "403f92a4098f41e7"
     },
     "features.zeilennummern-im-codeblock.details.p3": {
-      "source": "03de9bc8fdef3f62",
-      "output": "9b809514a5585ac9"
+      "source": "03de9bc8fdef3f62"
     },
     "features.zeilennummern-im-codeblock.summary": {
       "source": "713676431283a1e3",
@@ -91896,8 +91757,7 @@
       "output": "c6ecb69535026531"
     },
     "features.aenderungsvorschlaege.where": {
-      "source": "3847910e61213e77",
-      "output": "a4ebfded6f2fa979"
+      "source": "3847910e61213e77"
     },
     "features.agenten-aenderungen-sehen.details.p1": {
       "source": "38b753fcda8f7f2d",
@@ -92084,12 +91944,10 @@
       "output": "9c9cbb4ba0d660bb"
     },
     "features.aktiver-block-am-rand.details.p3": {
-      "source": "d97af10af09f47f3",
-      "output": "fc9db85225f4c4ea"
+      "source": "d97af10af09f47f3"
     },
     "features.aktiver-block-am-rand.details.p4": {
-      "source": "b9871e3d788dc025",
-      "output": "7d31e2f0a71f4f72"
+      "source": "b9871e3d788dc025"
     },
     "features.aktiver-block-am-rand.summary": {
       "source": "33c52170297693a3",
@@ -92108,8 +91966,7 @@
       "output": "c3ba5aac22b70660"
     },
     "features.akzentfarbe.details.p2": {
-      "source": "704de87f09a67cff",
-      "output": "a7954027348a608b"
+      "source": "704de87f09a67cff"
     },
     "features.akzentfarbe.summary": {
       "source": "699d4a36ab89f74c",
@@ -92232,8 +92089,7 @@
       "output": "8dc40c16ba5b51b2"
     },
     "features.animationen.details.p2": {
-      "source": "3904ce7d5a73bd33",
-      "output": "af006b317998aaf3"
+      "source": "3904ce7d5a73bd33"
     },
     "features.animationen.summary": {
       "source": "d3bea789c4eec8d7",
@@ -92479,12 +92335,10 @@
       "output": "1b84fbb32e7aeb6a"
     },
     "features.auftraege.where": {
-      "source": "eae5bf05af43fd07",
-      "output": "3c0eb079f72fcb06"
+      "source": "eae5bf05af43fd07"
     },
     "features.aufzaehlung-fortsetzen.details.p1": {
-      "source": "c9b55d9cc12500bb",
-      "output": "e688b0dbe75e36e8"
+      "source": "c9b55d9cc12500bb"
     },
     "features.aufzaehlung-fortsetzen.details.p2": {
       "source": "0b7ac8d0b856a586",
@@ -92651,16 +92505,13 @@
       "output": "a89fba5f54a950a8"
     },
     "features.befehlspalette.summary": {
-      "source": "9bf57743a3b82e0d",
-      "output": "8b33b0154cccda45"
+      "source": "9bf57743a3b82e0d"
     },
     "features.befehlspalette.title": {
-      "source": "d00765c5ebc56457",
-      "output": "c1278ba827791295"
+      "source": "d00765c5ebc56457"
     },
     "features.befehlspalette.where": {
-      "source": "36c76de849794597",
-      "output": "c774fe29551cd9a2"
+      "source": "36c76de849794597"
     },
     "features.benachrichtigungen-einstellen.details.p1": {
       "source": "b90cde12989bdfb8",
@@ -92779,8 +92630,7 @@
       "output": "7cf8ca2d8c8be9be"
     },
     "features.bilder-bearbeiten.details.p2": {
-      "source": "b504ea382cd6d0f9",
-      "output": "cff4746ef24b7d46"
+      "source": "b504ea382cd6d0f9"
     },
     "features.bilder-bearbeiten.details.p3": {
       "source": "3fe83c4b8c5717a1",
@@ -92827,8 +92677,7 @@
       "output": "db70a1d2e7483d52"
     },
     "features.bilder-gestalten.details.p2": {
-      "source": "6938a94ac6ac7668",
-      "output": "1cdd6abfd4fdb3e9"
+      "source": "6938a94ac6ac7668"
     },
     "features.bilder-gestalten.details.p3": {
       "source": "ba0f3a9d5e5b9605",
@@ -92847,8 +92696,7 @@
       "output": "aa5ea5e2a1ba5798"
     },
     "features.bilder-im-chat.details.p1": {
-      "source": "0f8d7b650e2b3706",
-      "output": "6788f933a6f9cc4f"
+      "source": "0f8d7b650e2b3706"
     },
     "features.bilder-im-chat.details.p2": {
       "source": "53248c0fd604459f",
@@ -92899,8 +92747,7 @@
       "output": "1369b7e35ac98c18"
     },
     "features.block-am-griff-markieren.details.p2": {
-      "source": "cd85c1bb0ba6a30e",
-      "output": "0b3832f48e276a1f"
+      "source": "cd85c1bb0ba6a30e"
     },
     "features.block-am-griff-markieren.summary": {
       "source": "ff731f9a341833ab",
@@ -92919,8 +92766,7 @@
       "output": "e2d251de65153a70"
     },
     "features.bloecke-mit-rahmen-markieren.details.p2": {
-      "source": "4d41f251391563ed",
-      "output": "263d3d9c1ba17dd1"
+      "source": "4d41f251391563ed"
     },
     "features.bloecke-mit-rahmen-markieren.details.p3": {
       "source": "fb117bf65a462d9d",
@@ -92947,8 +92793,7 @@
       "output": "2ad5eeb15ac01406"
     },
     "features.bloecke-verschieben.details.p3": {
-      "source": "f54ea79e960f9dd6",
-      "output": "5f98f78785819be8"
+      "source": "f54ea79e960f9dd6"
     },
     "features.bloecke-verschieben.summary": {
       "source": "f3369274b68f5623",
@@ -93002,8 +92847,7 @@
       "source": "2c3ae764052af51b"
     },
     "features.chat-am-antwortanfang.details.p1": {
-      "source": "b5eb1d6cd66127c5",
-      "output": "b9793da536dfaa28"
+      "source": "b5eb1d6cd66127c5"
     },
     "features.chat-am-antwortanfang.details.p2": {
       "source": "b7967e9476416ea4",
@@ -93110,8 +92954,7 @@
       "output": "6d90ee75e2bb333b"
     },
     "features.chat-fertig-melden.details.p2": {
-      "source": "db2e14b315d35eb6",
-      "output": "9cb7defe92c0e2f9"
+      "source": "db2e14b315d35eb6"
     },
     "features.chat-fertig-melden.details.p3": {
       "source": "85864bcaccb19485",
@@ -93178,8 +93021,7 @@
       "output": "7b583b6c6aef8683"
     },
     "features.chat-modelle-auswaehlen.details.p3": {
-      "source": "b79ddc1e9a463fb7",
-      "output": "c706cac146833c64"
+      "source": "b79ddc1e9a463fb7"
     },
     "features.chat-modelle-auswaehlen.summary": {
       "source": "f82d90d729d6a0bb",
@@ -93198,12 +93040,10 @@
       "output": "d36fcc1637043452"
     },
     "features.chat-ohne-seite.details.p2": {
-      "source": "775e3c5e6c50f031",
-      "output": "a54f6cf0da7cf43d"
+      "source": "775e3c5e6c50f031"
     },
     "features.chat-ohne-seite.details.p3": {
-      "source": "e7aab9464034aea8",
-      "output": "71cb5798a994fecd"
+      "source": "e7aab9464034aea8"
     },
     "features.chat-ohne-seite.summary": {
       "source": "92531c6ad82d48dd",
@@ -93270,12 +93110,10 @@
       "output": "ac79a91f40ab3b8f"
     },
     "features.code-aufraeumen.details.p3": {
-      "source": "edd3027a72ef7509",
-      "output": "58d875d198e02fef"
+      "source": "edd3027a72ef7509"
     },
     "features.code-aufraeumen.summary": {
-      "source": "e43ec033728b1a59",
-      "output": "54ad016b9e9bc630"
+      "source": "e43ec033728b1a59"
     },
     "features.code-aufraeumen.title": {
       "source": "95385944c19afbdc",
@@ -93322,8 +93160,7 @@
       "output": "8eb01a999a26d5ae"
     },
     "features.datenbank-beschreibungen.details.p2": {
-      "source": "edf58cce1c880c34",
-      "output": "932c1029e0591b3e"
+      "source": "edf58cce1c880c34"
     },
     "features.datenbank-beschreibungen.details.p3": {
       "source": "02cf9963b838a22b"
@@ -93357,8 +93194,7 @@
       "output": "9f1ed108b8e9ce69"
     },
     "features.datenbank-dateien.summary": {
-      "source": "80a000a189bc0740",
-      "output": "19f5e06895a78f08"
+      "source": "80a000a189bc0740"
     },
     "features.datenbank-dateien.title": {
       "source": "7ea959183fcbda40",
@@ -93492,8 +93328,7 @@
       "output": "44fcd27cc6a4e94a"
     },
     "features.datenbank-ki-spalten.details.p4": {
-      "source": "89bc8af9a3f85b99",
-      "output": "dc766fb8dd18cca2"
+      "source": "89bc8af9a3f85b99"
     },
     "features.datenbank-ki-spalten.summary": {
       "source": "d299d3c176e8509e",
@@ -93747,8 +93582,7 @@
       "output": "26438ff8b6da1586"
     },
     "features.eigene-zeitzone.details.p4": {
-      "source": "19e2704e81bfd44d",
-      "output": "b09f3a5b8bad8746"
+      "source": "19e2704e81bfd44d"
     },
     "features.eigene-zeitzone.summary": {
       "source": "e3a4f324f07ecde2",
@@ -94010,8 +93844,7 @@
       "output": "743f0e1a1fe4b6a5"
     },
     "features.evals.where": {
-      "source": "53a7c34385ff87ad",
-      "output": "b94256198ee7fae7"
+      "source": "53a7c34385ff87ad"
     },
     "features.externe-mcp-server.details.p1": {
       "source": "c22334c3dcfb9eae",
@@ -94045,8 +93878,7 @@
       "output": "30bcdb09730869c4"
     },
     "features.favoriten.details.p1": {
-      "source": "b0ac7e7604126579",
-      "output": "644eff1d3c621098"
+      "source": "b0ac7e7604126579"
     },
     "features.favoriten.details.p2": {
       "source": "3efe0fffeab389a6",
@@ -94069,12 +93901,10 @@
       "output": "f572a6d30882ed51"
     },
     "features.fokus-modus-beim-schreiben.details.p1": {
-      "source": "547c0cc27fbcffd9",
-      "output": "10799c2a831ac77f"
+      "source": "547c0cc27fbcffd9"
     },
     "features.fokus-modus-beim-schreiben.details.p2": {
-      "source": "26e64ad335331a78",
-      "output": "f7338623de8d14bc"
+      "source": "26e64ad335331a78"
     },
     "features.fokus-modus-beim-schreiben.summary": {
       "source": "c412facab6ee5158",
@@ -94380,8 +94210,7 @@
       "output": "ea20b2be72a8f1d6"
     },
     "features.gliederung-beim-ueberfahren.details.p3": {
-      "source": "e2b905d44f17628b",
-      "output": "4ca8dbc02c79d383"
+      "source": "e2b905d44f17628b"
     },
     "features.gliederung-beim-ueberfahren.summary": {
       "source": "6e6673df5580b192",
@@ -94404,8 +94233,7 @@
       "output": "1465fe5523a26540"
     },
     "features.gliederung-ueber-dem-text.details.p3": {
-      "source": "ba187151f20495a9",
-      "output": "f58912ebb9219d8c"
+      "source": "ba187151f20495a9"
     },
     "features.gliederung-ueber-dem-text.summary": {
       "source": "263e0c00b7e97043",
@@ -94487,32 +94315,28 @@
       "output": "025f189a9d569f1d"
     },
     "features.grosse-suche.details.p4": {
-      "source": "5bb84152ff333d06",
-      "output": "1fa0e69292ae8ecc"
+      "source": "5bb84152ff333d06"
     },
     "features.grosse-suche.details.p5": {
       "source": "b7bf806068a8ffe6",
       "output": "e4684fa2ece5064c"
     },
     "features.grosse-suche.summary": {
-      "source": "6d4432b6c87b5e9d",
-      "output": "ab6f68bddc9b00ce"
+      "source": "6d4432b6c87b5e9d"
     },
     "features.grosse-suche.title": {
       "source": "940e1a16605f328e",
       "output": "2b033a8a847fc544"
     },
     "features.grosse-suche.where": {
-      "source": "b00d348510c3f7fd",
-      "output": "e8b8324ff1290b1a"
+      "source": "b00d348510c3f7fd"
     },
     "features.hinweisbox.details.p1": {
       "source": "2caa870b79dc358b",
       "output": "b23cdf7d16feadc4"
     },
     "features.hinweisbox.details.p2": {
-      "source": "4bd188d0b9e0d125",
-      "output": "9a8f6771a27f792b"
+      "source": "4bd188d0b9e0d125"
     },
     "features.hinweisbox.details.p3": {
       "source": "cf449c460ce27108",
@@ -94612,8 +94436,7 @@
       "output": "487dce13ecfd8c41"
     },
     "features.kalender-faerben.where": {
-      "source": "85e7df63d25fbc5e",
-      "output": "dc2ae960d2b0df84"
+      "source": "85e7df63d25fbc5e"
     },
     "features.kalenderansicht.details.p1": {
       "source": "2ab436070d9db53a",
@@ -94668,16 +94491,14 @@
       "output": "29a573b40e35a78c"
     },
     "features.ki-antwort-in-seite.details.p1": {
-      "source": "dd91706ab5e7c8d7",
-      "output": "7ebb403835f9b9ca"
+      "source": "dd91706ab5e7c8d7"
     },
     "features.ki-antwort-in-seite.details.p2": {
       "source": "595b17544448f67b",
       "output": "2480242dc0559fa0"
     },
     "features.ki-antwort-in-seite.details.p3": {
-      "source": "6f032b4536a804fb",
-      "output": "956fa442c847cb95"
+      "source": "6f032b4536a804fb"
     },
     "features.ki-antwort-in-seite.summary": {
       "source": "b58af22abd5eae82",
@@ -94688,8 +94509,7 @@
       "output": "2016e080d1a2eb48"
     },
     "features.ki-antwort-in-seite.where": {
-      "source": "2b7cfda05851abc1",
-      "output": "b952368df32abc0d"
+      "source": "2b7cfda05851abc1"
     },
     "features.ki-chat-geteilte-seiten.details.p1": {
       "source": "ffa99b5fa42cbfbe",
@@ -94800,8 +94620,7 @@
       "output": "b3bd8f6e1ec7d66e"
     },
     "features.ki-lauf-zuruecknehmen.details.p2": {
-      "source": "1e449743f77654dd",
-      "output": "e3fc99f4d58f74d6"
+      "source": "1e449743f77654dd"
     },
     "features.ki-lauf-zuruecknehmen.details.p3": {
       "source": "52620c03e32b79bd",
@@ -95034,20 +94853,17 @@
       "output": "3d56f4c987fe419e"
     },
     "features.kurzzeichen-in-symbole.details.p2": {
-      "source": "e34fcfffa145445d",
-      "output": "3afafa58723722c1"
+      "source": "e34fcfffa145445d"
     },
     "features.kurzzeichen-in-symbole.details.p3": {
       "source": "c26298983e7c72ec",
       "output": "5f51cfd2f8c7eb0b"
     },
     "features.kurzzeichen-in-symbole.details.p4": {
-      "source": "12042541d7c71efc",
-      "output": "bc4f02870fe96a5a"
+      "source": "12042541d7c71efc"
     },
     "features.kurzzeichen-in-symbole.summary": {
-      "source": "f0e852dc93a8085c",
-      "output": "ba89dff993681ef1"
+      "source": "f0e852dc93a8085c"
     },
     "features.kurzzeichen-in-symbole.title": {
       "source": "287d37077a07629a",
@@ -95134,8 +94950,7 @@
       "output": "c46adeb5d46db83a"
     },
     "features.linktitel-beim-einfuegen.details.p1": {
-      "source": "67c2ccf7f3d5e221",
-      "output": "3e3eb46aa2fca46d"
+      "source": "67c2ccf7f3d5e221"
     },
     "features.linktitel-beim-einfuegen.details.p2": {
       "source": "da2825fb1a426cb5",
@@ -95150,8 +94965,7 @@
       "output": "2d63de03a0684306"
     },
     "features.linktitel-beim-einfuegen.summary": {
-      "source": "108fa00225650dfe",
-      "output": "ce14db8bc35173d4"
+      "source": "108fa00225650dfe"
     },
     "features.linktitel-beim-einfuegen.title": {
       "source": "f35106e7ec3789ff",
@@ -95190,8 +95004,7 @@
       "output": "93caae5c3d650159"
     },
     "features.listen-sortieren.details.p3": {
-      "source": "66138fc1756bbc93",
-      "output": "cb76ded1efbecfd6"
+      "source": "66138fc1756bbc93"
     },
     "features.listen-sortieren.summary": {
       "source": "4f8d4d4dba26dc70",
@@ -95222,12 +95035,10 @@
       "output": "29ba1aeafcde0d18"
     },
     "features.logo-oeffnet-arbeitsbereich.where": {
-      "source": "6d2a38aec35a8579",
-      "output": "dbcce47b8399616c"
+      "source": "6d2a38aec35a8579"
     },
     "features.markierung-an-ki.details.p1": {
-      "source": "4a5096731bcdf8d1",
-      "output": "7e28175f9d55fef1"
+      "source": "4a5096731bcdf8d1"
     },
     "features.markierung-an-ki.details.p2": {
       "source": "fa462c3b2cfe1680",
@@ -95358,8 +95169,7 @@
       "output": "9dc2395073115f00"
     },
     "features.mit-mir-geteilt-in-der-seitenleiste.details.p2": {
-      "source": "4295699c0a541d13",
-      "output": "4d498e0867b82d15"
+      "source": "4295699c0a541d13"
     },
     "features.mit-mir-geteilt-in-der-seitenleiste.details.p3": {
       "source": "cd81e50ff3da722e",
@@ -95426,8 +95236,7 @@
       "output": "85e5989074ade8d4"
     },
     "features.nachricht-an-mitglied.details.p1": {
-      "source": "3527787d48a08154",
-      "output": "4f5803a0ad7619b3"
+      "source": "3527787d48a08154"
     },
     "features.nachricht-an-mitglied.details.p2": {
       "source": "129dc50260ad9e63",
@@ -95446,8 +95255,7 @@
       "output": "a1f186d143c0c843"
     },
     "features.nachricht-an-mitglied.where": {
-      "source": "2f885a2806867418",
-      "output": "076fe28f8506c481"
+      "source": "2f885a2806867418"
     },
     "features.notion-import.details.p1": {
       "source": "ebc967771acdd583",
@@ -95558,8 +95366,7 @@
       "source": "084ae01a0c9981fe"
     },
     "features.pdf-treffer-auf-der-seite-oeffnen.details.p1": {
-      "source": "d38fd0bd286af0a8",
-      "output": "ab116b000441a758"
+      "source": "d38fd0bd286af0a8"
     },
     "features.pdf-treffer-auf-der-seite-oeffnen.details.p2": {
       "source": "95c751b99d60df59",
@@ -95574,8 +95381,7 @@
       "output": "a55179b12162e0db"
     },
     "features.pdf-treffer-auf-der-seite-oeffnen.where": {
-      "source": "0cd87786149ead5b",
-      "output": "4df41a7811997939"
+      "source": "0cd87786149ead5b"
     },
     "features.pdf-veroeffentlichen.details.p1": {
       "source": "768ac02e7092c230",
@@ -95613,8 +95419,7 @@
       "output": "67c71b2d3f766481"
     },
     "features.pfad-nachbarseiten.details.p3": {
-      "source": "a828061f9516b6ed",
-      "output": "16583b267193f0e9"
+      "source": "a828061f9516b6ed"
     },
     "features.pfad-nachbarseiten.summary": {
       "source": "170084303fa1c7bb",
@@ -95625,8 +95430,7 @@
       "output": "f87e0f352be7c315"
     },
     "features.pfad-nachbarseiten.where": {
-      "source": "228d59a7d54ab01d",
-      "output": "8d7624bd1d41f5bd"
+      "source": "228d59a7d54ab01d"
     },
     "features.projekt-archive.details.p1": {
       "source": "a9b89a10068ab650",
@@ -95770,8 +95574,7 @@
       "output": "2cddf6ec9082a390"
     },
     "features.rechtschreibpruefung.details.p3": {
-      "source": "ffb8de4374524ef3",
-      "output": "081043e858282910"
+      "source": "ffb8de4374524ef3"
     },
     "features.rechtschreibpruefung.summary": {
       "source": "b2c1a42893b344b6",
@@ -95816,8 +95619,7 @@
       "source": "ef6b526a06c12df2"
     },
     "features.seite-verschieben.details.p3": {
-      "source": "2f325689f41e3321",
-      "output": "00154e3c460ba107"
+      "source": "2f325689f41e3321"
     },
     "features.seite-verschieben.summary": {
       "source": "22ec1047d7f70015",
@@ -95828,8 +95630,7 @@
       "output": "9c546de3cbbfa1e7"
     },
     "features.seite-verschieben.where": {
-      "source": "73400c6dad66276e",
-      "output": "8d5c539f4a1bc61d"
+      "source": "73400c6dad66276e"
     },
     "features.seiten-editor.details.p1": {
       "source": "e3e7306c2763e749",
@@ -95948,8 +95749,7 @@
       "output": "68ef4d482579ef65"
     },
     "features.seitenbaum.details.p4": {
-      "source": "a06d1306b43ec861",
-      "output": "3c1015d56a293913"
+      "source": "a06d1306b43ec861"
     },
     "features.seitenbaum.summary": {
       "source": "cba40f9a202ae8ad",
@@ -96026,8 +95826,7 @@
       "output": "b2fcdf94b35566c2"
     },
     "features.seitengliederung.where": {
-      "source": "29ce42ea49ed0fc1",
-      "output": "7c10de021f5ed8cf"
+      "source": "29ce42ea49ed0fc1"
     },
     "features.seitenkontext.details.p1": {
       "source": "2aa848e4e00d7ad6",
@@ -96054,8 +95853,7 @@
       "output": "6162f4dfd4c90ed4"
     },
     "features.seitenlink-kopieren.details.p1": {
-      "source": "a6e3fa4b8bf888d9",
-      "output": "c4c1daf7bd4617a6"
+      "source": "a6e3fa4b8bf888d9"
     },
     "features.seitenlink-kopieren.details.p2": {
       "source": "1d075741672d28fb",
@@ -96122,8 +95920,7 @@
       "output": "c17110e7dbf2f392"
     },
     "features.seitenverlauf.where": {
-      "source": "dc9935e3011f7f4c",
-      "output": "2716ce12ef7f850a"
+      "source": "dc9935e3011f7f4c"
     },
     "features.selbststaendig-schreiben.details.p1": {
       "source": "5a951258e46cc0ca",
@@ -96314,16 +96111,14 @@
       "output": "ec2e6e2885394d3a"
     },
     "features.startseite-anpassen.where": {
-      "source": "9a11110ccd15fa51",
-      "output": "ac30cd75af7b54c3"
+      "source": "9a11110ccd15fa51"
     },
     "features.startseite-chats-und-faelliges.details.p1": {
       "source": "fe0d759bd786aa5e",
       "output": "bf1fd51bca82518a"
     },
     "features.startseite-chats-und-faelliges.details.p2": {
-      "source": "7e0a85203acbe190",
-      "output": "c687171b471c9071"
+      "source": "7e0a85203acbe190"
     },
     "features.startseite-chats-und-faelliges.details.p3": {
       "source": "e9c9699df9318449",
@@ -96361,8 +96156,7 @@
       "output": "0c91b3064d3e0516"
     },
     "features.such-kurzantwort.where": {
-      "source": "37d17fb3c4943bf4",
-      "output": "96ed1e3705682f7d"
+      "source": "37d17fb3c4943bf4"
     },
     "features.suche.details.p1": {
       "source": "65112a9ac84b1bc1",
@@ -96661,8 +96455,7 @@
       "output": "54f9247507b6a90e"
     },
     "features.titelbild-menue.details.p3": {
-      "source": "57ee6dd46f53d934",
-      "output": "c26905e052cd1e2d"
+      "source": "57ee6dd46f53d934"
     },
     "features.titelbild-menue.summary": {
       "source": "23ef7ea6563aaf46",
@@ -96757,8 +96550,7 @@
       "output": "8cc21f1a68ac5193"
     },
     "features.uhrzeit-24-oder-12-stunden.details.p3": {
-      "source": "ffd4d86b7a8bcecb",
-      "output": "8ffceb50a5672760"
+      "source": "ffd4d86b7a8bcecb"
     },
     "features.uhrzeit-24-oder-12-stunden.summary": {
       "source": "6dc4f49bda5b35eb",
@@ -97213,12 +97005,10 @@
       "output": "3e43c1064b0f32d3"
     },
     "features.werkzeugnutzung.where": {
-      "source": "206ca76f468de8d8",
-      "output": "26bafa110847f82a"
+      "source": "206ca76f468de8d8"
     },
     "features.wissenskarte-zeitraffer.details.p1": {
-      "source": "6b7c3726bf711734",
-      "output": "dbfbd17fc5917533"
+      "source": "6b7c3726bf711734"
     },
     "features.wissenskarte-zeitraffer.details.p2": {
       "source": "34787c42a088c4d4",
@@ -97249,16 +97039,13 @@
       "output": "b33d666e540120e9"
     },
     "features.wissenskarte.details.p3": {
-      "source": "0811543a2263e1e7",
-      "output": "8ebabc7a69200cf0"
+      "source": "0811543a2263e1e7"
     },
     "features.wissenskarte.details.p4": {
-      "source": "46c93b44beeb49d0",
-      "output": "d02e06d0a5ed0aa6"
+      "source": "46c93b44beeb49d0"
     },
     "features.wissenskarte.details.p5": {
-      "source": "5a3f994d5903bc8e",
-      "output": "6e216a24132b5ce9"
+      "source": "5a3f994d5903bc8e"
     },
     "features.wissenskarte.summary": {
       "source": "58ab87a6e0256f72",
@@ -97269,8 +97056,7 @@
       "output": "7c03ecb4157499a0"
     },
     "features.wissenskarte.where": {
-      "source": "cd39b1a987908c36",
-      "output": "3b26fc0999ba2a91"
+      "source": "cd39b1a987908c36"
     },
     "features.workflow-agentenschritte.details.p1": {
       "source": "88fd6f4f3a4a8f71",
@@ -97497,8 +97283,7 @@
       "output": "cfb17970cc5a9fbb"
     },
     "features.zeilen-in-der-seitenleiste.details.p5": {
-      "source": "fb6bb5087bd2edef",
-      "output": "5d82af7832170c4d"
+      "source": "fb6bb5087bd2edef"
     },
     "features.zeilen-in-der-seitenleiste.details.p6": {
       "source": "2c8f874630d3bb6d",
@@ -97525,8 +97310,7 @@
       "output": "f574342edb58082e"
     },
     "features.zeilennummern-im-codeblock.details.p3": {
-      "source": "03de9bc8fdef3f62",
-      "output": "3c6917d21b28135b"
+      "source": "03de9bc8fdef3f62"
     },
     "features.zeilennummern-im-codeblock.summary": {
       "source": "713676431283a1e3",
@@ -128815,8 +128599,7 @@
       "output": "32bb2d3631801137"
     },
     "features.aenderungsvorschlaege.where": {
-      "source": "3847910e61213e77",
-      "output": "54f2649ebea87c8f"
+      "source": "3847910e61213e77"
     },
     "features.agenten-aenderungen-sehen.details.p1": {
       "source": "38b753fcda8f7f2d",
@@ -128955,8 +128738,7 @@
       "output": "336efde3800c5a42"
     },
     "features.agenten-workflows.where": {
-      "source": "2a3121a1e9f8305e",
-      "output": "9a4bad63905d37e0"
+      "source": "2a3121a1e9f8305e"
     },
     "features.agentenprofile.details.p1": {
       "source": "2787f11a6931eba7",
@@ -128991,8 +128773,7 @@
       "output": "05850b632d643140"
     },
     "features.agentenprofile.where": {
-      "source": "d0d95b5b6143e92a",
-      "output": "4569c721462f79dd"
+      "source": "d0d95b5b6143e92a"
     },
     "features.aktiver-block-am-rand.details.p1": {
       "source": "40e882a3ac8d238a",
@@ -129003,12 +128784,10 @@
       "output": "e87d78b106c07a38"
     },
     "features.aktiver-block-am-rand.details.p3": {
-      "source": "d97af10af09f47f3",
-      "output": "b3d759adab0e0a59"
+      "source": "d97af10af09f47f3"
     },
     "features.aktiver-block-am-rand.details.p4": {
-      "source": "b9871e3d788dc025",
-      "output": "e52c5c370ac9713f"
+      "source": "b9871e3d788dc025"
     },
     "features.aktiver-block-am-rand.summary": {
       "source": "33c52170297693a3",
@@ -129027,8 +128806,7 @@
       "output": "7c08ced6194c1625"
     },
     "features.akzentfarbe.details.p2": {
-      "source": "704de87f09a67cff",
-      "output": "83a44da947cf030c"
+      "source": "704de87f09a67cff"
     },
     "features.akzentfarbe.summary": {
       "source": "699d4a36ab89f74c",
@@ -129151,8 +128929,7 @@
       "output": "b6cb817dea2092ed"
     },
     "features.animationen.details.p2": {
-      "source": "3904ce7d5a73bd33",
-      "output": "40bc04231e664290"
+      "source": "3904ce7d5a73bd33"
     },
     "features.animationen.summary": {
       "source": "d3bea789c4eec8d7",
@@ -129401,8 +129178,7 @@
       "output": "b6e54610efb6e742"
     },
     "features.aufzaehlung-fortsetzen.details.p1": {
-      "source": "c9b55d9cc12500bb",
-      "output": "036ef588126ec88f"
+      "source": "c9b55d9cc12500bb"
     },
     "features.aufzaehlung-fortsetzen.details.p2": {
       "source": "0b7ac8d0b856a586",
@@ -129569,16 +129345,13 @@
       "output": "20b2991cc2b0f20e"
     },
     "features.befehlspalette.summary": {
-      "source": "9bf57743a3b82e0d",
-      "output": "a45a1b8f21d7c9bc"
+      "source": "9bf57743a3b82e0d"
     },
     "features.befehlspalette.title": {
-      "source": "d00765c5ebc56457",
-      "output": "3e00613abb263797"
+      "source": "d00765c5ebc56457"
     },
     "features.befehlspalette.where": {
-      "source": "36c76de849794597",
-      "output": "53a87c1bf64f11b0"
+      "source": "36c76de849794597"
     },
     "features.benachrichtigungen-einstellen.details.p1": {
       "source": "b90cde12989bdfb8",
@@ -129697,8 +129470,7 @@
       "output": "576ad3668c49bc3e"
     },
     "features.bilder-bearbeiten.details.p2": {
-      "source": "b504ea382cd6d0f9",
-      "output": "7be37e59eabde59d"
+      "source": "b504ea382cd6d0f9"
     },
     "features.bilder-bearbeiten.details.p3": {
       "source": "3fe83c4b8c5717a1",
@@ -129717,8 +129489,7 @@
       "output": "6a4c68aae5aed2a6"
     },
     "features.bilder-erzeugen-im-chat.details.p1": {
-      "source": "d03adf78113d80b9",
-      "output": "cb0c04707ade32df"
+      "source": "d03adf78113d80b9"
     },
     "features.bilder-erzeugen-im-chat.details.p2": {
       "source": "9ec118dbf8d3db76",
@@ -129745,8 +129516,7 @@
       "output": "3ea52c39e1c3ef65"
     },
     "features.bilder-gestalten.details.p2": {
-      "source": "6938a94ac6ac7668",
-      "output": "51cd37fce82bc1f3"
+      "source": "6938a94ac6ac7668"
     },
     "features.bilder-gestalten.details.p3": {
       "source": "ba0f3a9d5e5b9605",
@@ -129765,8 +129535,7 @@
       "output": "2986d02b92c47422"
     },
     "features.bilder-im-chat.details.p1": {
-      "source": "0f8d7b650e2b3706",
-      "output": "32605283908d23fe"
+      "source": "0f8d7b650e2b3706"
     },
     "features.bilder-im-chat.details.p2": {
       "source": "53248c0fd604459f",
@@ -129817,8 +129586,7 @@
       "output": "2fda9bd7c6501f16"
     },
     "features.block-am-griff-markieren.details.p2": {
-      "source": "cd85c1bb0ba6a30e",
-      "output": "b6dc18133b7ec36c"
+      "source": "cd85c1bb0ba6a30e"
     },
     "features.block-am-griff-markieren.summary": {
       "source": "ff731f9a341833ab",
@@ -129837,8 +129605,7 @@
       "output": "e344857f977a3ad8"
     },
     "features.bloecke-mit-rahmen-markieren.details.p2": {
-      "source": "4d41f251391563ed",
-      "output": "bec7a31976ecb350"
+      "source": "4d41f251391563ed"
     },
     "features.bloecke-mit-rahmen-markieren.details.p3": {
       "source": "fb117bf65a462d9d",
@@ -129877,8 +129644,7 @@
       "output": "70bfbdd73940740e"
     },
     "features.bloecke-verschieben.where": {
-      "source": "1ab2e10ad202e01a",
-      "output": "1ee05a464d420398"
+      "source": "1ab2e10ad202e01a"
     },
     "features.bloecke.details.p1": {
       "source": "ad9abe61a881fcfb",
@@ -130028,8 +129794,7 @@
       "output": "9ae18b64aa6dd049"
     },
     "features.chat-fertig-melden.details.p2": {
-      "source": "db2e14b315d35eb6",
-      "output": "a4630d387c57bbc2"
+      "source": "db2e14b315d35eb6"
     },
     "features.chat-fertig-melden.details.p3": {
       "source": "85864bcaccb19485",
@@ -130096,8 +129861,7 @@
       "output": "b452f0c642e58457"
     },
     "features.chat-modelle-auswaehlen.details.p3": {
-      "source": "b79ddc1e9a463fb7",
-      "output": "d949d150f5765154"
+      "source": "b79ddc1e9a463fb7"
     },
     "features.chat-modelle-auswaehlen.summary": {
       "source": "f82d90d729d6a0bb",
@@ -130116,12 +129880,10 @@
       "output": "44f20469f7509c55"
     },
     "features.chat-ohne-seite.details.p2": {
-      "source": "775e3c5e6c50f031",
-      "output": "5d4ef5753b4d4088"
+      "source": "775e3c5e6c50f031"
     },
     "features.chat-ohne-seite.details.p3": {
-      "source": "e7aab9464034aea8",
-      "output": "afd8eb9309ef8edf"
+      "source": "e7aab9464034aea8"
     },
     "features.chat-ohne-seite.summary": {
       "source": "92531c6ad82d48dd",
@@ -130188,12 +129950,10 @@
       "output": "0e6f783c59fc36e8"
     },
     "features.code-aufraeumen.details.p3": {
-      "source": "edd3027a72ef7509",
-      "output": "ad7ecd661ebb1991"
+      "source": "edd3027a72ef7509"
     },
     "features.code-aufraeumen.summary": {
-      "source": "e43ec033728b1a59",
-      "output": "95a71f56388e4780"
+      "source": "e43ec033728b1a59"
     },
     "features.code-aufraeumen.title": {
       "source": "95385944c19afbdc",
@@ -130240,8 +130000,7 @@
       "output": "6a95406ada0af202"
     },
     "features.datenbank-beschreibungen.details.p2": {
-      "source": "edf58cce1c880c34",
-      "output": "9f620b7eb028a3a9"
+      "source": "edf58cce1c880c34"
     },
     "features.datenbank-beschreibungen.details.p3": {
       "source": "02cf9963b838a22b"
@@ -130275,8 +130034,7 @@
       "output": "16f320995d030b27"
     },
     "features.datenbank-dateien.summary": {
-      "source": "80a000a189bc0740",
-      "output": "29586379bd2900a9"
+      "source": "80a000a189bc0740"
     },
     "features.datenbank-dateien.title": {
       "source": "7ea959183fcbda40",
@@ -130410,8 +130168,7 @@
       "output": "f553469f378cae0a"
     },
     "features.datenbank-ki-spalten.details.p4": {
-      "source": "89bc8af9a3f85b99",
-      "output": "de65762bbc3e9807"
+      "source": "89bc8af9a3f85b99"
     },
     "features.datenbank-ki-spalten.summary": {
       "source": "d299d3c176e8509e",
@@ -130665,8 +130422,7 @@
       "output": "97ff57adbfd33cdc"
     },
     "features.eigene-zeitzone.details.p4": {
-      "source": "19e2704e81bfd44d",
-      "output": "9ffca8c46891dd03"
+      "source": "19e2704e81bfd44d"
     },
     "features.eigene-zeitzone.summary": {
       "source": "e3a4f324f07ecde2",
@@ -130963,8 +130719,7 @@
       "output": "92c45b5d1aa41e83"
     },
     "features.favoriten.details.p1": {
-      "source": "b0ac7e7604126579",
-      "output": "b724fe62ba0d7fe1"
+      "source": "b0ac7e7604126579"
     },
     "features.favoriten.details.p2": {
       "source": "3efe0fffeab389a6",
@@ -130987,12 +130742,10 @@
       "output": "e88c47dd18291148"
     },
     "features.fokus-modus-beim-schreiben.details.p1": {
-      "source": "547c0cc27fbcffd9",
-      "output": "e42d61282df433ea"
+      "source": "547c0cc27fbcffd9"
     },
     "features.fokus-modus-beim-schreiben.details.p2": {
-      "source": "26e64ad335331a78",
-      "output": "d9a5ed8de60b0c13"
+      "source": "26e64ad335331a78"
     },
     "features.fokus-modus-beim-schreiben.summary": {
       "source": "c412facab6ee5158",
@@ -131222,8 +130975,7 @@
       "output": "8b597b5fce04ab46"
     },
     "features.geraetetyp-in-der-praesenz.details.p3": {
-      "source": "3e9881d1b8f4c980",
-      "output": "a16e078c3011d812"
+      "source": "3e9881d1b8f4c980"
     },
     "features.geraetetyp-in-der-praesenz.summary": {
       "source": "01a0069b2f420bc7",
@@ -131322,8 +131074,7 @@
       "output": "33008a1914136966"
     },
     "features.gliederung-ueber-dem-text.details.p3": {
-      "source": "ba187151f20495a9",
-      "output": "501995bfbdd67ac4"
+      "source": "ba187151f20495a9"
     },
     "features.gliederung-ueber-dem-text.summary": {
       "source": "263e0c00b7e97043",
@@ -131405,32 +131156,28 @@
       "output": "9fb15a922121c9ed"
     },
     "features.grosse-suche.details.p4": {
-      "source": "5bb84152ff333d06",
-      "output": "123eefbfe4fbc781"
+      "source": "5bb84152ff333d06"
     },
     "features.grosse-suche.details.p5": {
       "source": "b7bf806068a8ffe6",
       "output": "9b00b212e6066fc0"
     },
     "features.grosse-suche.summary": {
-      "source": "6d4432b6c87b5e9d",
-      "output": "3c1c8427bf2c3f83"
+      "source": "6d4432b6c87b5e9d"
     },
     "features.grosse-suche.title": {
       "source": "940e1a16605f328e",
       "output": "e7b708ae31077f05"
     },
     "features.grosse-suche.where": {
-      "source": "b00d348510c3f7fd",
-      "output": "9e915828e7fff031"
+      "source": "b00d348510c3f7fd"
     },
     "features.hinweisbox.details.p1": {
       "source": "2caa870b79dc358b",
       "output": "3207a9a23c9adf5a"
     },
     "features.hinweisbox.details.p2": {
-      "source": "4bd188d0b9e0d125",
-      "output": "9b1f648d6436d29c"
+      "source": "4bd188d0b9e0d125"
     },
     "features.hinweisbox.details.p3": {
       "source": "cf449c460ce27108",
@@ -131586,16 +131333,14 @@
       "output": "16fcec7cbe6ad33a"
     },
     "features.ki-antwort-in-seite.details.p1": {
-      "source": "dd91706ab5e7c8d7",
-      "output": "ad09097057eafb13"
+      "source": "dd91706ab5e7c8d7"
     },
     "features.ki-antwort-in-seite.details.p2": {
       "source": "595b17544448f67b",
       "output": "e2a538305bbcbe4d"
     },
     "features.ki-antwort-in-seite.details.p3": {
-      "source": "6f032b4536a804fb",
-      "output": "cc7a87c1487af1a0"
+      "source": "6f032b4536a804fb"
     },
     "features.ki-antwort-in-seite.summary": {
       "source": "b58af22abd5eae82",
@@ -131606,8 +131351,7 @@
       "output": "d9bbb6b7489f93d3"
     },
     "features.ki-antwort-in-seite.where": {
-      "source": "2b7cfda05851abc1",
-      "output": "e35e5555e350f503"
+      "source": "2b7cfda05851abc1"
     },
     "features.ki-chat-geteilte-seiten.details.p1": {
       "source": "ffa99b5fa42cbfbe",
@@ -131718,8 +131462,7 @@
       "output": "132650985350ca08"
     },
     "features.ki-lauf-zuruecknehmen.details.p2": {
-      "source": "1e449743f77654dd",
-      "output": "73140711e55fb485"
+      "source": "1e449743f77654dd"
     },
     "features.ki-lauf-zuruecknehmen.details.p3": {
       "source": "52620c03e32b79bd",
@@ -132052,8 +131795,7 @@
       "output": "3ac8a0e15dde2846"
     },
     "features.linktitel-beim-einfuegen.details.p1": {
-      "source": "67c2ccf7f3d5e221",
-      "output": "0d9ee870bcabe7c1"
+      "source": "67c2ccf7f3d5e221"
     },
     "features.linktitel-beim-einfuegen.details.p2": {
       "source": "da2825fb1a426cb5",
@@ -132068,8 +131810,7 @@
       "output": "6023328fbd2f8251"
     },
     "features.linktitel-beim-einfuegen.summary": {
-      "source": "108fa00225650dfe",
-      "output": "690fe380236e4bf8"
+      "source": "108fa00225650dfe"
     },
     "features.linktitel-beim-einfuegen.title": {
       "source": "f35106e7ec3789ff",
@@ -132108,8 +131849,7 @@
       "output": "ab32a9351c7ae53d"
     },
     "features.listen-sortieren.details.p3": {
-      "source": "66138fc1756bbc93",
-      "output": "3faae82f458334b9"
+      "source": "66138fc1756bbc93"
     },
     "features.listen-sortieren.summary": {
       "source": "4f8d4d4dba26dc70",
@@ -132140,12 +131880,10 @@
       "output": "d9a45882dfdee056"
     },
     "features.logo-oeffnet-arbeitsbereich.where": {
-      "source": "6d2a38aec35a8579",
-      "output": "33def045ebfed72f"
+      "source": "6d2a38aec35a8579"
     },
     "features.markierung-an-ki.details.p1": {
-      "source": "4a5096731bcdf8d1",
-      "output": "5e80961a632135bb"
+      "source": "4a5096731bcdf8d1"
     },
     "features.markierung-an-ki.details.p2": {
       "source": "fa462c3b2cfe1680",
@@ -132276,8 +132014,7 @@
       "output": "46e64b823aeaec74"
     },
     "features.mit-mir-geteilt-in-der-seitenleiste.details.p2": {
-      "source": "4295699c0a541d13",
-      "output": "0c0642cbccc1fd3f"
+      "source": "4295699c0a541d13"
     },
     "features.mit-mir-geteilt-in-der-seitenleiste.details.p3": {
       "source": "cd81e50ff3da722e",
@@ -132344,8 +132081,7 @@
       "output": "a3ffcb284e1e5920"
     },
     "features.nachricht-an-mitglied.details.p1": {
-      "source": "3527787d48a08154",
-      "output": "59cf26be98e325ff"
+      "source": "3527787d48a08154"
     },
     "features.nachricht-an-mitglied.details.p2": {
       "source": "129dc50260ad9e63",
@@ -132364,8 +132100,7 @@
       "output": "f3ff6eb56cd7877a"
     },
     "features.nachricht-an-mitglied.where": {
-      "source": "2f885a2806867418",
-      "output": "d0248c4ff89c183f"
+      "source": "2f885a2806867418"
     },
     "features.notion-import.details.p1": {
       "source": "ebc967771acdd583",
@@ -132476,8 +132211,7 @@
       "source": "084ae01a0c9981fe"
     },
     "features.pdf-treffer-auf-der-seite-oeffnen.details.p1": {
-      "source": "d38fd0bd286af0a8",
-      "output": "2afa481e2eaa2139"
+      "source": "d38fd0bd286af0a8"
     },
     "features.pdf-treffer-auf-der-seite-oeffnen.details.p2": {
       "source": "95c751b99d60df59",
@@ -132492,8 +132226,7 @@
       "output": "825f5dbcaa910bcc"
     },
     "features.pdf-treffer-auf-der-seite-oeffnen.where": {
-      "source": "0cd87786149ead5b",
-      "output": "be8661506d71f0e4"
+      "source": "0cd87786149ead5b"
     },
     "features.pdf-veroeffentlichen.details.p1": {
       "source": "768ac02e7092c230",
@@ -132531,8 +132264,7 @@
       "output": "986a4a0b3eeea2f0"
     },
     "features.pfad-nachbarseiten.details.p3": {
-      "source": "a828061f9516b6ed",
-      "output": "f266ace68b65c6bb"
+      "source": "a828061f9516b6ed"
     },
     "features.pfad-nachbarseiten.summary": {
       "source": "170084303fa1c7bb",
@@ -132543,8 +132275,7 @@
       "output": "7934ff5d324ad0d5"
     },
     "features.pfad-nachbarseiten.where": {
-      "source": "228d59a7d54ab01d",
-      "output": "fd86e56d649065b6"
+      "source": "228d59a7d54ab01d"
     },
     "features.projekt-archive.details.p1": {
       "source": "a9b89a10068ab650",
@@ -132688,8 +132419,7 @@
       "output": "b34a95f2dcb87596"
     },
     "features.rechtschreibpruefung.details.p3": {
-      "source": "ffb8de4374524ef3",
-      "output": "b6b58f658e0d41a8"
+      "source": "ffb8de4374524ef3"
     },
     "features.rechtschreibpruefung.summary": {
       "source": "b2c1a42893b344b6",
@@ -132734,8 +132464,7 @@
       "source": "ef6b526a06c12df2"
     },
     "features.seite-verschieben.details.p3": {
-      "source": "2f325689f41e3321",
-      "output": "eb4e22f25bae08f5"
+      "source": "2f325689f41e3321"
     },
     "features.seite-verschieben.summary": {
       "source": "22ec1047d7f70015",
@@ -132746,8 +132475,7 @@
       "output": "aef11897dc15b742"
     },
     "features.seite-verschieben.where": {
-      "source": "73400c6dad66276e",
-      "output": "aa42fec632974b53"
+      "source": "73400c6dad66276e"
     },
     "features.seiten-editor.details.p1": {
       "source": "e3e7306c2763e749",
@@ -132866,8 +132594,7 @@
       "output": "481400e40dd86acc"
     },
     "features.seitenbaum.details.p4": {
-      "source": "a06d1306b43ec861",
-      "output": "1fe8a100c97554cc"
+      "source": "a06d1306b43ec861"
     },
     "features.seitenbaum.summary": {
       "source": "cba40f9a202ae8ad",
@@ -132944,8 +132671,7 @@
       "output": "d4026630d8d85179"
     },
     "features.seitengliederung.where": {
-      "source": "29ce42ea49ed0fc1",
-      "output": "1493946f387d68f2"
+      "source": "29ce42ea49ed0fc1"
     },
     "features.seitenkontext.details.p1": {
       "source": "2aa848e4e00d7ad6",
@@ -132972,8 +132698,7 @@
       "output": "1338ca4263ec6474"
     },
     "features.seitenlink-kopieren.details.p1": {
-      "source": "a6e3fa4b8bf888d9",
-      "output": "5d4fa08cc1f1594a"
+      "source": "a6e3fa4b8bf888d9"
     },
     "features.seitenlink-kopieren.details.p2": {
       "source": "1d075741672d28fb",
@@ -133040,8 +132765,7 @@
       "output": "137208df18116977"
     },
     "features.seitenverlauf.where": {
-      "source": "dc9935e3011f7f4c",
-      "output": "8d5c8ae7a7d82d8d"
+      "source": "dc9935e3011f7f4c"
     },
     "features.selbststaendig-schreiben.details.p1": {
       "source": "5a951258e46cc0ca",
@@ -133207,8 +132931,7 @@
       "output": "effc6bc7d753ea93"
     },
     "features.startseite-anheften.where": {
-      "source": "b9ca6d2002e43182",
-      "output": "14bc3e5e6597a184"
+      "source": "b9ca6d2002e43182"
     },
     "features.startseite-anpassen.details.p1": {
       "source": "19d7f38d9ef74347",
@@ -133231,16 +132954,14 @@
       "output": "2e517a2747a47c1e"
     },
     "features.startseite-anpassen.where": {
-      "source": "9a11110ccd15fa51",
-      "output": "b7c4e446970d411f"
+      "source": "9a11110ccd15fa51"
     },
     "features.startseite-chats-und-faelliges.details.p1": {
       "source": "fe0d759bd786aa5e",
       "output": "a0d1fbf344c210cb"
     },
     "features.startseite-chats-und-faelliges.details.p2": {
-      "source": "7e0a85203acbe190",
-      "output": "399ba34411af983f"
+      "source": "7e0a85203acbe190"
     },
     "features.startseite-chats-und-faelliges.details.p3": {
       "source": "e9c9699df9318449",
@@ -133278,8 +132999,7 @@
       "output": "7dd2fec07fdf6c0c"
     },
     "features.such-kurzantwort.where": {
-      "source": "37d17fb3c4943bf4",
-      "output": "809534ae240636d3"
+      "source": "37d17fb3c4943bf4"
     },
     "features.suche.details.p1": {
       "source": "65112a9ac84b1bc1",
@@ -133578,8 +133298,7 @@
       "output": "483f670a30abfe72"
     },
     "features.titelbild-menue.details.p3": {
-      "source": "57ee6dd46f53d934",
-      "output": "211f6fec6b425322"
+      "source": "57ee6dd46f53d934"
     },
     "features.titelbild-menue.summary": {
       "source": "23ef7ea6563aaf46",
@@ -133674,8 +133393,7 @@
       "output": "927527c218616170"
     },
     "features.uhrzeit-24-oder-12-stunden.details.p3": {
-      "source": "ffd4d86b7a8bcecb",
-      "output": "05b601952aeacb95"
+      "source": "ffd4d86b7a8bcecb"
     },
     "features.uhrzeit-24-oder-12-stunden.summary": {
       "source": "6dc4f49bda5b35eb",
@@ -133986,8 +133704,7 @@
       "output": "3f129bcc6f853842"
     },
     "features.wartet-auf-dich.where": {
-      "source": "9e01b218ec5ba02c",
-      "output": "bf6ad6218fbda61d"
+      "source": "9e01b218ec5ba02c"
     },
     "features.web-clipper.details.p1": {
       "source": "9fe5a86e2faa1219",
@@ -134130,12 +133847,10 @@
       "output": "abb28637a556fd03"
     },
     "features.werkzeugnutzung.where": {
-      "source": "206ca76f468de8d8",
-      "output": "dd2a3948fa2c9489"
+      "source": "206ca76f468de8d8"
     },
     "features.wissenskarte-zeitraffer.details.p1": {
-      "source": "6b7c3726bf711734",
-      "output": "688184ed1078c77f"
+      "source": "6b7c3726bf711734"
     },
     "features.wissenskarte-zeitraffer.details.p2": {
       "source": "34787c42a088c4d4",
@@ -134166,16 +133881,13 @@
       "output": "70aca29e2f09e20f"
     },
     "features.wissenskarte.details.p3": {
-      "source": "0811543a2263e1e7",
-      "output": "d74a4446fbcb651d"
+      "source": "0811543a2263e1e7"
     },
     "features.wissenskarte.details.p4": {
-      "source": "46c93b44beeb49d0",
-      "output": "0a4a633bdf5270c6"
+      "source": "46c93b44beeb49d0"
     },
     "features.wissenskarte.details.p5": {
-      "source": "5a3f994d5903bc8e",
-      "output": "b5b0c4c1cd4e3b9e"
+      "source": "5a3f994d5903bc8e"
     },
     "features.wissenskarte.summary": {
       "source": "58ab87a6e0256f72",
@@ -134186,8 +133898,7 @@
       "output": "696e8532a3593412"
     },
     "features.wissenskarte.where": {
-      "source": "cd39b1a987908c36",
-      "output": "aac9082ea27a85a1"
+      "source": "cd39b1a987908c36"
     },
     "features.workflow-agentenschritte.details.p1": {
       "source": "88fd6f4f3a4a8f71",
@@ -134218,8 +133929,7 @@
       "output": "ac14dedc4dd188d8"
     },
     "features.workflow-editor.details.p1": {
-      "source": "997cd08db5f3a046",
-      "output": "e216a08bae7d2a23"
+      "source": "997cd08db5f3a046"
     },
     "features.workflow-editor.details.p2": {
       "source": "0662f7027bd1c2f3",
@@ -134242,8 +133952,7 @@
       "output": "5517f2bade7a16be"
     },
     "features.workflow-editor.where": {
-      "source": "89446bef819593a1",
-      "output": "b9564fea6766573e"
+      "source": "89446bef819593a1"
     },
     "features.workflow-freigaben.details.p1": {
       "source": "73113ad6708184c5",
@@ -134414,8 +134123,7 @@
       "output": "b8087e1340ca1631"
     },
     "features.zeilen-in-der-seitenleiste.details.p5": {
-      "source": "fb6bb5087bd2edef",
-      "output": "88b70267ff396481"
+      "source": "fb6bb5087bd2edef"
     },
     "features.zeilen-in-der-seitenleiste.details.p6": {
       "source": "2c8f874630d3bb6d",
@@ -134442,8 +134150,7 @@
       "output": "84d05442a1a2f9e5"
     },
     "features.zeilennummern-im-codeblock.details.p3": {
-      "source": "03de9bc8fdef3f62",
-      "output": "cf090594128e196e"
+      "source": "03de9bc8fdef3f62"
     },
     "features.zeilennummern-im-codeblock.summary": {
       "source": "713676431283a1e3",
@@ -165732,8 +165439,7 @@
       "output": "bf8f4d462edabd08"
     },
     "features.aenderungsvorschlaege.where": {
-      "source": "3847910e61213e77",
-      "output": "063e57bbcc1bf632"
+      "source": "3847910e61213e77"
     },
     "features.agenten-aenderungen-sehen.details.p1": {
       "source": "38b753fcda8f7f2d",
@@ -165872,8 +165578,7 @@
       "output": "407cbf7cca035e09"
     },
     "features.agenten-workflows.where": {
-      "source": "2a3121a1e9f8305e",
-      "output": "b39b833bf2b21759"
+      "source": "2a3121a1e9f8305e"
     },
     "features.agentenprofile.details.p1": {
       "source": "2787f11a6931eba7",
@@ -165908,8 +165613,7 @@
       "output": "18094f545c4ace68"
     },
     "features.agentenprofile.where": {
-      "source": "d0d95b5b6143e92a",
-      "output": "07e8c68682b77c32"
+      "source": "d0d95b5b6143e92a"
     },
     "features.aktiver-block-am-rand.details.p1": {
       "source": "40e882a3ac8d238a",
@@ -165920,12 +165624,10 @@
       "output": "04e481243ef99701"
     },
     "features.aktiver-block-am-rand.details.p3": {
-      "source": "d97af10af09f47f3",
-      "output": "bec7f9d6ffb11b38"
+      "source": "d97af10af09f47f3"
     },
     "features.aktiver-block-am-rand.details.p4": {
-      "source": "b9871e3d788dc025",
-      "output": "113f55d773076fc3"
+      "source": "b9871e3d788dc025"
     },
     "features.aktiver-block-am-rand.summary": {
       "source": "33c52170297693a3",
@@ -165944,8 +165646,7 @@
       "output": "7f677954f726a0c9"
     },
     "features.akzentfarbe.details.p2": {
-      "source": "704de87f09a67cff",
-      "output": "b712e2f8881a9e22"
+      "source": "704de87f09a67cff"
     },
     "features.akzentfarbe.summary": {
       "source": "699d4a36ab89f74c",
@@ -166068,8 +165769,7 @@
       "output": "8a996560294d0747"
     },
     "features.animationen.details.p2": {
-      "source": "3904ce7d5a73bd33",
-      "output": "aa783062473ce73e"
+      "source": "3904ce7d5a73bd33"
     },
     "features.animationen.summary": {
       "source": "d3bea789c4eec8d7",
@@ -166318,8 +166018,7 @@
       "output": "c672c91da4f85935"
     },
     "features.aufzaehlung-fortsetzen.details.p1": {
-      "source": "c9b55d9cc12500bb",
-      "output": "ca10453d5c03c55e"
+      "source": "c9b55d9cc12500bb"
     },
     "features.aufzaehlung-fortsetzen.details.p2": {
       "source": "0b7ac8d0b856a586",
@@ -166486,16 +166185,13 @@
       "output": "ee1b230ee631efd4"
     },
     "features.befehlspalette.summary": {
-      "source": "9bf57743a3b82e0d",
-      "output": "d002174292667ab8"
+      "source": "9bf57743a3b82e0d"
     },
     "features.befehlspalette.title": {
-      "source": "d00765c5ebc56457",
-      "output": "aaa0fcaddaced53a"
+      "source": "d00765c5ebc56457"
     },
     "features.befehlspalette.where": {
-      "source": "36c76de849794597",
-      "output": "922b030b07936a00"
+      "source": "36c76de849794597"
     },
     "features.benachrichtigungen-einstellen.details.p1": {
       "source": "b90cde12989bdfb8",
@@ -166614,8 +166310,7 @@
       "output": "f1639c11bd94ec9d"
     },
     "features.bilder-bearbeiten.details.p2": {
-      "source": "b504ea382cd6d0f9",
-      "output": "d2dded33f6b8e059"
+      "source": "b504ea382cd6d0f9"
     },
     "features.bilder-bearbeiten.details.p3": {
       "source": "3fe83c4b8c5717a1",
@@ -166634,8 +166329,7 @@
       "output": "d5d05dd2f459bf85"
     },
     "features.bilder-erzeugen-im-chat.details.p1": {
-      "source": "d03adf78113d80b9",
-      "output": "e2ed1e1c39f97e76"
+      "source": "d03adf78113d80b9"
     },
     "features.bilder-erzeugen-im-chat.details.p2": {
       "source": "9ec118dbf8d3db76",
@@ -166662,8 +166356,7 @@
       "output": "a500da3d4823550b"
     },
     "features.bilder-gestalten.details.p2": {
-      "source": "6938a94ac6ac7668",
-      "output": "b029d71de031fbca"
+      "source": "6938a94ac6ac7668"
     },
     "features.bilder-gestalten.details.p3": {
       "source": "ba0f3a9d5e5b9605",
@@ -166682,8 +166375,7 @@
       "output": "b14ed22c007d1b48"
     },
     "features.bilder-im-chat.details.p1": {
-      "source": "0f8d7b650e2b3706",
-      "output": "58debcb7488f5471"
+      "source": "0f8d7b650e2b3706"
     },
     "features.bilder-im-chat.details.p2": {
       "source": "53248c0fd604459f",
@@ -166734,8 +166426,7 @@
       "output": "63efdbc329e8871a"
     },
     "features.block-am-griff-markieren.details.p2": {
-      "source": "cd85c1bb0ba6a30e",
-      "output": "1e0094370ebfd98d"
+      "source": "cd85c1bb0ba6a30e"
     },
     "features.block-am-griff-markieren.summary": {
       "source": "ff731f9a341833ab",
@@ -166754,8 +166445,7 @@
       "output": "b7fcfd6825471e5d"
     },
     "features.bloecke-mit-rahmen-markieren.details.p2": {
-      "source": "4d41f251391563ed",
-      "output": "b13c8aa5cabdfcad"
+      "source": "4d41f251391563ed"
     },
     "features.bloecke-mit-rahmen-markieren.details.p3": {
       "source": "fb117bf65a462d9d",
@@ -166782,8 +166472,7 @@
       "output": "8e07d491282b9c44"
     },
     "features.bloecke-verschieben.details.p3": {
-      "source": "f54ea79e960f9dd6",
-      "output": "0acb832aecf16441"
+      "source": "f54ea79e960f9dd6"
     },
     "features.bloecke-verschieben.summary": {
       "source": "f3369274b68f5623",
@@ -166794,8 +166483,7 @@
       "output": "561c5580b5edc730"
     },
     "features.bloecke-verschieben.where": {
-      "source": "1ab2e10ad202e01a",
-      "output": "39879eb102973eb3"
+      "source": "1ab2e10ad202e01a"
     },
     "features.bloecke.details.p1": {
       "source": "ad9abe61a881fcfb",
@@ -166837,8 +166525,7 @@
       "source": "2c3ae764052af51b"
     },
     "features.chat-am-antwortanfang.details.p1": {
-      "source": "b5eb1d6cd66127c5",
-      "output": "ca6ec9e87bdb534a"
+      "source": "b5eb1d6cd66127c5"
     },
     "features.chat-am-antwortanfang.details.p2": {
       "source": "b7967e9476416ea4",
@@ -166945,8 +166632,7 @@
       "output": "9a4a46e8bdc86128"
     },
     "features.chat-fertig-melden.details.p2": {
-      "source": "db2e14b315d35eb6",
-      "output": "972d6f548c754a28"
+      "source": "db2e14b315d35eb6"
     },
     "features.chat-fertig-melden.details.p3": {
       "source": "85864bcaccb19485",
@@ -167013,8 +166699,7 @@
       "output": "116d8e086949ffb7"
     },
     "features.chat-modelle-auswaehlen.details.p3": {
-      "source": "b79ddc1e9a463fb7",
-      "output": "7bd92567e215d770"
+      "source": "b79ddc1e9a463fb7"
     },
     "features.chat-modelle-auswaehlen.summary": {
       "source": "f82d90d729d6a0bb",
@@ -167033,12 +166718,10 @@
       "output": "ce999b55239a5a52"
     },
     "features.chat-ohne-seite.details.p2": {
-      "source": "775e3c5e6c50f031",
-      "output": "d2e8bb9f9179e7d6"
+      "source": "775e3c5e6c50f031"
     },
     "features.chat-ohne-seite.details.p3": {
-      "source": "e7aab9464034aea8",
-      "output": "1e550be27cec1360"
+      "source": "e7aab9464034aea8"
     },
     "features.chat-ohne-seite.summary": {
       "source": "92531c6ad82d48dd",
@@ -167105,12 +166788,10 @@
       "output": "103ea60a318acbec"
     },
     "features.code-aufraeumen.details.p3": {
-      "source": "edd3027a72ef7509",
-      "output": "fe8ed1f8fc2de090"
+      "source": "edd3027a72ef7509"
     },
     "features.code-aufraeumen.summary": {
-      "source": "e43ec033728b1a59",
-      "output": "f899087e411f3f51"
+      "source": "e43ec033728b1a59"
     },
     "features.code-aufraeumen.title": {
       "source": "95385944c19afbdc",
@@ -167157,8 +166838,7 @@
       "output": "dc9e8e908e9adcf6"
     },
     "features.datenbank-beschreibungen.details.p2": {
-      "source": "edf58cce1c880c34",
-      "output": "c6afb0c7d2d47cc5"
+      "source": "edf58cce1c880c34"
     },
     "features.datenbank-beschreibungen.details.p3": {
       "source": "02cf9963b838a22b"
@@ -167192,8 +166872,7 @@
       "output": "466fef837e00e485"
     },
     "features.datenbank-dateien.summary": {
-      "source": "80a000a189bc0740",
-      "output": "2242756868f5d95d"
+      "source": "80a000a189bc0740"
     },
     "features.datenbank-dateien.title": {
       "source": "7ea959183fcbda40",
@@ -167327,8 +167006,7 @@
       "output": "d6a407052bc07b67"
     },
     "features.datenbank-ki-spalten.details.p4": {
-      "source": "89bc8af9a3f85b99",
-      "output": "980fa4ef8ebf1bcd"
+      "source": "89bc8af9a3f85b99"
     },
     "features.datenbank-ki-spalten.summary": {
       "source": "d299d3c176e8509e",
@@ -167582,8 +167260,7 @@
       "output": "604ca1016ef7aa67"
     },
     "features.eigene-zeitzone.details.p4": {
-      "source": "19e2704e81bfd44d",
-      "output": "cf8e91d789674128"
+      "source": "19e2704e81bfd44d"
     },
     "features.eigene-zeitzone.summary": {
       "source": "e3a4f324f07ecde2",
@@ -167717,8 +167394,7 @@
       "output": "79abed2a88e33263"
     },
     "features.einstellungen-an-einem-ort.where": {
-      "source": "28369ddff4de3c72",
-      "output": "bb2a595b39f9d692"
+      "source": "28369ddff4de3c72"
     },
     "features.einstellungen-geltungsbereiche.details.p1": {
       "source": "5c42fd9e836371ba",
@@ -167845,8 +167521,7 @@
       "output": "afd261e9368b4452"
     },
     "features.evals.where": {
-      "source": "53a7c34385ff87ad",
-      "output": "4d1728faa2c3efb4"
+      "source": "53a7c34385ff87ad"
     },
     "features.externe-mcp-server.details.p1": {
       "source": "c22334c3dcfb9eae",
@@ -167880,8 +167555,7 @@
       "output": "50783bb63dc2570d"
     },
     "features.favoriten.details.p1": {
-      "source": "b0ac7e7604126579",
-      "output": "790dbf70360242e1"
+      "source": "b0ac7e7604126579"
     },
     "features.favoriten.details.p2": {
       "source": "3efe0fffeab389a6",
@@ -167904,12 +167578,10 @@
       "output": "10a2a132165a472f"
     },
     "features.fokus-modus-beim-schreiben.details.p1": {
-      "source": "547c0cc27fbcffd9",
-      "output": "dfd743994789690c"
+      "source": "547c0cc27fbcffd9"
     },
     "features.fokus-modus-beim-schreiben.details.p2": {
-      "source": "26e64ad335331a78",
-      "output": "2175481babffa5da"
+      "source": "26e64ad335331a78"
     },
     "features.fokus-modus-beim-schreiben.summary": {
       "source": "c412facab6ee5158",
@@ -168139,8 +167811,7 @@
       "output": "83cfeed4b701cebc"
     },
     "features.geraetetyp-in-der-praesenz.details.p3": {
-      "source": "3e9881d1b8f4c980",
-      "output": "a41b1eaaaf2aa239"
+      "source": "3e9881d1b8f4c980"
     },
     "features.geraetetyp-in-der-praesenz.summary": {
       "source": "01a0069b2f420bc7",
@@ -168215,8 +167886,7 @@
       "output": "0c9d5659bfc5b53d"
     },
     "features.gliederung-beim-ueberfahren.details.p3": {
-      "source": "e2b905d44f17628b",
-      "output": "c50e33ddb90c0c03"
+      "source": "e2b905d44f17628b"
     },
     "features.gliederung-beim-ueberfahren.summary": {
       "source": "6e6673df5580b192",
@@ -168239,8 +167909,7 @@
       "output": "505c9434deb7d88f"
     },
     "features.gliederung-ueber-dem-text.details.p3": {
-      "source": "ba187151f20495a9",
-      "output": "4536cb2cc6403d91"
+      "source": "ba187151f20495a9"
     },
     "features.gliederung-ueber-dem-text.summary": {
       "source": "263e0c00b7e97043",
@@ -168322,32 +167991,28 @@
       "output": "f7a12131fb1dc4ea"
     },
     "features.grosse-suche.details.p4": {
-      "source": "5bb84152ff333d06",
-      "output": "62343f841b749a08"
+      "source": "5bb84152ff333d06"
     },
     "features.grosse-suche.details.p5": {
       "source": "b7bf806068a8ffe6",
       "output": "316bc9479472d487"
     },
     "features.grosse-suche.summary": {
-      "source": "6d4432b6c87b5e9d",
-      "output": "ab26d8466c46d1be"
+      "source": "6d4432b6c87b5e9d"
     },
     "features.grosse-suche.title": {
       "source": "940e1a16605f328e",
       "output": "f05b707ad46da9b9"
     },
     "features.grosse-suche.where": {
-      "source": "b00d348510c3f7fd",
-      "output": "814d40d6badb623e"
+      "source": "b00d348510c3f7fd"
     },
     "features.hinweisbox.details.p1": {
       "source": "2caa870b79dc358b",
       "output": "331952e6c15b142a"
     },
     "features.hinweisbox.details.p2": {
-      "source": "4bd188d0b9e0d125",
-      "output": "415a4fe08f7d6c57"
+      "source": "4bd188d0b9e0d125"
     },
     "features.hinweisbox.details.p3": {
       "source": "cf449c460ce27108",
@@ -168447,8 +168112,7 @@
       "output": "9aeccdfc4494d679"
     },
     "features.kalender-faerben.where": {
-      "source": "85e7df63d25fbc5e",
-      "output": "3f1d3f98bebc8e7f"
+      "source": "85e7df63d25fbc5e"
     },
     "features.kalenderansicht.details.p1": {
       "source": "2ab436070d9db53a",
@@ -168503,16 +168167,14 @@
       "output": "cc86a4740370d0da"
     },
     "features.ki-antwort-in-seite.details.p1": {
-      "source": "dd91706ab5e7c8d7",
-      "output": "e876077137e0c769"
+      "source": "dd91706ab5e7c8d7"
     },
     "features.ki-antwort-in-seite.details.p2": {
       "source": "595b17544448f67b",
       "output": "b6e4ae1f658ba13a"
     },
     "features.ki-antwort-in-seite.details.p3": {
-      "source": "6f032b4536a804fb",
-      "output": "de2cc1557707a3f1"
+      "source": "6f032b4536a804fb"
     },
     "features.ki-antwort-in-seite.summary": {
       "source": "b58af22abd5eae82",
@@ -168523,8 +168185,7 @@
       "output": "5a3d0d17c6ff0347"
     },
     "features.ki-antwort-in-seite.where": {
-      "source": "2b7cfda05851abc1",
-      "output": "b3c7907c5162a027"
+      "source": "2b7cfda05851abc1"
     },
     "features.ki-chat-geteilte-seiten.details.p1": {
       "source": "ffa99b5fa42cbfbe",
@@ -168635,8 +168296,7 @@
       "output": "aab25fc2a167196d"
     },
     "features.ki-lauf-zuruecknehmen.details.p2": {
-      "source": "1e449743f77654dd",
-      "output": "8afa2c4b1b4efda8"
+      "source": "1e449743f77654dd"
     },
     "features.ki-lauf-zuruecknehmen.details.p3": {
       "source": "52620c03e32b79bd",
@@ -168969,8 +168629,7 @@
       "output": "e738ded83aaf0045"
     },
     "features.linktitel-beim-einfuegen.details.p1": {
-      "source": "67c2ccf7f3d5e221",
-      "output": "164e41d8af13fec1"
+      "source": "67c2ccf7f3d5e221"
     },
     "features.linktitel-beim-einfuegen.details.p2": {
       "source": "da2825fb1a426cb5",
@@ -168985,8 +168644,7 @@
       "output": "fea76f820c21edc6"
     },
     "features.linktitel-beim-einfuegen.summary": {
-      "source": "108fa00225650dfe",
-      "output": "e218864525658450"
+      "source": "108fa00225650dfe"
     },
     "features.linktitel-beim-einfuegen.title": {
       "source": "f35106e7ec3789ff",
@@ -169025,8 +168683,7 @@
       "output": "a2d0287d30f755ea"
     },
     "features.listen-sortieren.details.p3": {
-      "source": "66138fc1756bbc93",
-      "output": "5197b36adbcf374d"
+      "source": "66138fc1756bbc93"
     },
     "features.listen-sortieren.summary": {
       "source": "4f8d4d4dba26dc70",
@@ -169057,12 +168714,10 @@
       "output": "cd693cd4345b25b6"
     },
     "features.logo-oeffnet-arbeitsbereich.where": {
-      "source": "6d2a38aec35a8579",
-      "output": "516bf706cbcfb7c1"
+      "source": "6d2a38aec35a8579"
     },
     "features.markierung-an-ki.details.p1": {
-      "source": "4a5096731bcdf8d1",
-      "output": "694a5c26d56c871f"
+      "source": "4a5096731bcdf8d1"
     },
     "features.markierung-an-ki.details.p2": {
       "source": "fa462c3b2cfe1680",
@@ -169193,8 +168848,7 @@
       "output": "a1ff6e0f0c5b6e93"
     },
     "features.mit-mir-geteilt-in-der-seitenleiste.details.p2": {
-      "source": "4295699c0a541d13",
-      "output": "6c07fb72c0d809e0"
+      "source": "4295699c0a541d13"
     },
     "features.mit-mir-geteilt-in-der-seitenleiste.details.p3": {
       "source": "cd81e50ff3da722e",
@@ -169261,8 +168915,7 @@
       "output": "7150fa2dc1fde5ea"
     },
     "features.nachricht-an-mitglied.details.p1": {
-      "source": "3527787d48a08154",
-      "output": "c64bc58da768147b"
+      "source": "3527787d48a08154"
     },
     "features.nachricht-an-mitglied.details.p2": {
       "source": "129dc50260ad9e63",
@@ -169281,8 +168934,7 @@
       "output": "2e70904b022220fb"
     },
     "features.nachricht-an-mitglied.where": {
-      "source": "2f885a2806867418",
-      "output": "683dd4742d02e43a"
+      "source": "2f885a2806867418"
     },
     "features.notion-import.details.p1": {
       "source": "ebc967771acdd583",
@@ -169317,8 +168969,7 @@
       "output": "2f4cdac0137dca91"
     },
     "features.notion-import.where": {
-      "source": "c0288cff40bc6860",
-      "output": "aeb9d3551d948866"
+      "source": "c0288cff40bc6860"
     },
     "features.nutzerverwaltung.details.p1": {
       "source": "109536ff3a1dc668",
@@ -169393,8 +169044,7 @@
       "source": "084ae01a0c9981fe"
     },
     "features.pdf-treffer-auf-der-seite-oeffnen.details.p1": {
-      "source": "d38fd0bd286af0a8",
-      "output": "cb8e1afcbb99da1f"
+      "source": "d38fd0bd286af0a8"
     },
     "features.pdf-treffer-auf-der-seite-oeffnen.details.p2": {
       "source": "95c751b99d60df59",
@@ -169409,8 +169059,7 @@
       "output": "a9f38c83bcc8d156"
     },
     "features.pdf-treffer-auf-der-seite-oeffnen.where": {
-      "source": "0cd87786149ead5b",
-      "output": "9601119a5dd6d5cb"
+      "source": "0cd87786149ead5b"
     },
     "features.pdf-veroeffentlichen.details.p1": {
       "source": "768ac02e7092c230",
@@ -169448,8 +169097,7 @@
       "output": "437a86eb873824a4"
     },
     "features.pfad-nachbarseiten.details.p3": {
-      "source": "a828061f9516b6ed",
-      "output": "382534538999a725"
+      "source": "a828061f9516b6ed"
     },
     "features.pfad-nachbarseiten.summary": {
       "source": "170084303fa1c7bb",
@@ -169460,8 +169108,7 @@
       "output": "e246c91c9e4ceea8"
     },
     "features.pfad-nachbarseiten.where": {
-      "source": "228d59a7d54ab01d",
-      "output": "ff14512ba4fda4ad"
+      "source": "228d59a7d54ab01d"
     },
     "features.projekt-archive.details.p1": {
       "source": "a9b89a10068ab650",
@@ -169605,8 +169252,7 @@
       "output": "ef188ad4382250c8"
     },
     "features.rechtschreibpruefung.details.p3": {
-      "source": "ffb8de4374524ef3",
-      "output": "64fcd316da701b98"
+      "source": "ffb8de4374524ef3"
     },
     "features.rechtschreibpruefung.summary": {
       "source": "b2c1a42893b344b6",
@@ -169651,8 +169297,7 @@
       "source": "ef6b526a06c12df2"
     },
     "features.seite-verschieben.details.p3": {
-      "source": "2f325689f41e3321",
-      "output": "1ec73d74128ca417"
+      "source": "2f325689f41e3321"
     },
     "features.seite-verschieben.summary": {
       "source": "22ec1047d7f70015",
@@ -169663,8 +169308,7 @@
       "output": "f267985b10566144"
     },
     "features.seite-verschieben.where": {
-      "source": "73400c6dad66276e",
-      "output": "76211c06c418114a"
+      "source": "73400c6dad66276e"
     },
     "features.seiten-editor.details.p1": {
       "source": "e3e7306c2763e749",
@@ -169783,8 +169427,7 @@
       "output": "d8466e3b37c1ba35"
     },
     "features.seitenbaum.details.p4": {
-      "source": "a06d1306b43ec861",
-      "output": "c1aebe6957d58a76"
+      "source": "a06d1306b43ec861"
     },
     "features.seitenbaum.summary": {
       "source": "cba40f9a202ae8ad",
@@ -169861,8 +169504,7 @@
       "output": "8863311ca78975a8"
     },
     "features.seitengliederung.where": {
-      "source": "29ce42ea49ed0fc1",
-      "output": "a68f3119744b4ea8"
+      "source": "29ce42ea49ed0fc1"
     },
     "features.seitenkontext.details.p1": {
       "source": "2aa848e4e00d7ad6",
@@ -169889,8 +169531,7 @@
       "output": "e87f24cfd57f8b74"
     },
     "features.seitenlink-kopieren.details.p1": {
-      "source": "a6e3fa4b8bf888d9",
-      "output": "d194656b86be1859"
+      "source": "a6e3fa4b8bf888d9"
     },
     "features.seitenlink-kopieren.details.p2": {
       "source": "1d075741672d28fb",
@@ -169957,8 +169598,7 @@
       "output": "88371157c339a4b0"
     },
     "features.seitenverlauf.where": {
-      "source": "dc9935e3011f7f4c",
-      "output": "b6f3b40379d86f56"
+      "source": "dc9935e3011f7f4c"
     },
     "features.selbststaendig-schreiben.details.p1": {
       "source": "5a951258e46cc0ca",
@@ -170124,8 +169764,7 @@
       "output": "8e16c495b7e6a90e"
     },
     "features.startseite-anheften.where": {
-      "source": "b9ca6d2002e43182",
-      "output": "3e46dc6798516e55"
+      "source": "b9ca6d2002e43182"
     },
     "features.startseite-anpassen.details.p1": {
       "source": "19d7f38d9ef74347",
@@ -170148,16 +169787,14 @@
       "output": "e96de8ad31aa88a5"
     },
     "features.startseite-anpassen.where": {
-      "source": "9a11110ccd15fa51",
-      "output": "698901042dc50615"
+      "source": "9a11110ccd15fa51"
     },
     "features.startseite-chats-und-faelliges.details.p1": {
       "source": "fe0d759bd786aa5e",
       "output": "21e9b6534ddbc3b6"
     },
     "features.startseite-chats-und-faelliges.details.p2": {
-      "source": "7e0a85203acbe190",
-      "output": "69657138103d9e64"
+      "source": "7e0a85203acbe190"
     },
     "features.startseite-chats-und-faelliges.details.p3": {
       "source": "e9c9699df9318449",
@@ -170195,8 +169832,7 @@
       "output": "e80e5e82f1f32365"
     },
     "features.such-kurzantwort.where": {
-      "source": "37d17fb3c4943bf4",
-      "output": "9dd215522447e5b4"
+      "source": "37d17fb3c4943bf4"
     },
     "features.suche.details.p1": {
       "source": "65112a9ac84b1bc1",
@@ -170495,8 +170131,7 @@
       "output": "d3f8f2a354572169"
     },
     "features.titelbild-menue.details.p3": {
-      "source": "57ee6dd46f53d934",
-      "output": "4513f18139201a01"
+      "source": "57ee6dd46f53d934"
     },
     "features.titelbild-menue.summary": {
       "source": "23ef7ea6563aaf46",
@@ -170591,8 +170226,7 @@
       "output": "73a1229a28d51a1d"
     },
     "features.uhrzeit-24-oder-12-stunden.details.p3": {
-      "source": "ffd4d86b7a8bcecb",
-      "output": "15f00d558591e960"
+      "source": "ffd4d86b7a8bcecb"
     },
     "features.uhrzeit-24-oder-12-stunden.summary": {
       "source": "6dc4f49bda5b35eb",
@@ -170903,8 +170537,7 @@
       "output": "d5b98a9e9904bcad"
     },
     "features.wartet-auf-dich.where": {
-      "source": "9e01b218ec5ba02c",
-      "output": "1f76ef6d5e25cd48"
+      "source": "9e01b218ec5ba02c"
     },
     "features.web-clipper.details.p1": {
       "source": "9fe5a86e2faa1219",
@@ -171047,12 +170680,10 @@
       "output": "b36aa0066f644f00"
     },
     "features.werkzeugnutzung.where": {
-      "source": "206ca76f468de8d8",
-      "output": "462b1e5c5aaf1f47"
+      "source": "206ca76f468de8d8"
     },
     "features.wissenskarte-zeitraffer.details.p1": {
-      "source": "6b7c3726bf711734",
-      "output": "86e9046c965731c6"
+      "source": "6b7c3726bf711734"
     },
     "features.wissenskarte-zeitraffer.details.p2": {
       "source": "34787c42a088c4d4",
@@ -171083,16 +170714,13 @@
       "output": "478439d0c326605a"
     },
     "features.wissenskarte.details.p3": {
-      "source": "0811543a2263e1e7",
-      "output": "ae56f5fee7139841"
+      "source": "0811543a2263e1e7"
     },
     "features.wissenskarte.details.p4": {
-      "source": "46c93b44beeb49d0",
-      "output": "44c465cf358a3407"
+      "source": "46c93b44beeb49d0"
     },
     "features.wissenskarte.details.p5": {
-      "source": "5a3f994d5903bc8e",
-      "output": "6b64de337ebfc31c"
+      "source": "5a3f994d5903bc8e"
     },
     "features.wissenskarte.summary": {
       "source": "58ab87a6e0256f72",
@@ -171103,8 +170731,7 @@
       "output": "1944820e655b84ab"
     },
     "features.wissenskarte.where": {
-      "source": "cd39b1a987908c36",
-      "output": "ed2679e247562498"
+      "source": "cd39b1a987908c36"
     },
     "features.workflow-agentenschritte.details.p1": {
       "source": "88fd6f4f3a4a8f71",
@@ -171135,8 +170762,7 @@
       "output": "b3098fcb4799281f"
     },
     "features.workflow-editor.details.p1": {
-      "source": "997cd08db5f3a046",
-      "output": "cbff138bfb06b12b"
+      "source": "997cd08db5f3a046"
     },
     "features.workflow-editor.details.p2": {
       "source": "0662f7027bd1c2f3",
@@ -171159,8 +170785,7 @@
       "output": "f5e0c7864f2d20b3"
     },
     "features.workflow-editor.where": {
-      "source": "89446bef819593a1",
-      "output": "9d982a85fa025a6c"
+      "source": "89446bef819593a1"
     },
     "features.workflow-freigaben.details.p1": {
       "source": "73113ad6708184c5",
@@ -171331,8 +170956,7 @@
       "output": "36207417d41e1f2c"
     },
     "features.zeilen-in-der-seitenleiste.details.p5": {
-      "source": "fb6bb5087bd2edef",
-      "output": "40314865256a8632"
+      "source": "fb6bb5087bd2edef"
     },
     "features.zeilen-in-der-seitenleiste.details.p6": {
       "source": "2c8f874630d3bb6d",
@@ -171359,8 +170983,7 @@
       "output": "e7da99e791474f58"
     },
     "features.zeilennummern-im-codeblock.details.p3": {
-      "source": "03de9bc8fdef3f62",
-      "output": "024246bce4e55d8f"
+      "source": "03de9bc8fdef3f62"
     },
     "features.zeilennummern-im-codeblock.summary": {
       "source": "713676431283a1e3",
@@ -202649,8 +202272,7 @@
       "output": "cd1c7ca7a4ced534"
     },
     "features.aenderungsvorschlaege.where": {
-      "source": "3847910e61213e77",
-      "output": "1f96003823a8c621"
+      "source": "3847910e61213e77"
     },
     "features.agenten-aenderungen-sehen.details.p1": {
       "source": "38b753fcda8f7f2d",
@@ -202789,8 +202411,7 @@
       "output": "ae45c9d5392e762e"
     },
     "features.agenten-workflows.where": {
-      "source": "2a3121a1e9f8305e",
-      "output": "befc402d728f2ec5"
+      "source": "2a3121a1e9f8305e"
     },
     "features.agentenprofile.details.p1": {
       "source": "2787f11a6931eba7",
@@ -202825,8 +202446,7 @@
       "output": "57a9342c2d68d9a9"
     },
     "features.agentenprofile.where": {
-      "source": "d0d95b5b6143e92a",
-      "output": "9fbe825f8e16f318"
+      "source": "d0d95b5b6143e92a"
     },
     "features.aktiver-block-am-rand.details.p1": {
       "source": "40e882a3ac8d238a",
@@ -202837,12 +202457,10 @@
       "output": "2613a01c9641e877"
     },
     "features.aktiver-block-am-rand.details.p3": {
-      "source": "d97af10af09f47f3",
-      "output": "14ce4ddc5c423f13"
+      "source": "d97af10af09f47f3"
     },
     "features.aktiver-block-am-rand.details.p4": {
-      "source": "b9871e3d788dc025",
-      "output": "9bc7686220cf07b8"
+      "source": "b9871e3d788dc025"
     },
     "features.aktiver-block-am-rand.summary": {
       "source": "33c52170297693a3",
@@ -202861,8 +202479,7 @@
       "output": "ca83e656437fe3d9"
     },
     "features.akzentfarbe.details.p2": {
-      "source": "704de87f09a67cff",
-      "output": "b390acaf5853d1fc"
+      "source": "704de87f09a67cff"
     },
     "features.akzentfarbe.summary": {
       "source": "699d4a36ab89f74c",
@@ -202949,8 +202566,7 @@
       "output": "d4e98d6252ebce60"
     },
     "features.anhaenge-mitdurchsuchen.where": {
-      "source": "535563a4ebcf1cab",
-      "output": "9c9eea3a5d8fe315"
+      "source": "535563a4ebcf1cab"
     },
     "features.anhaenge.details.p1": {
       "source": "b186376a32f2e905",
@@ -202985,8 +202601,7 @@
       "output": "92db65118009f3af"
     },
     "features.animationen.details.p2": {
-      "source": "3904ce7d5a73bd33",
-      "output": "4ba7e76ecb67b167"
+      "source": "3904ce7d5a73bd33"
     },
     "features.animationen.summary": {
       "source": "d3bea789c4eec8d7",
@@ -203231,12 +202846,10 @@
       "output": "b00b3c9ae704fac8"
     },
     "features.auftraege.where": {
-      "source": "eae5bf05af43fd07",
-      "output": "31647c9111aa47b7"
+      "source": "eae5bf05af43fd07"
     },
     "features.aufzaehlung-fortsetzen.details.p1": {
-      "source": "c9b55d9cc12500bb",
-      "output": "0f6af765c9336492"
+      "source": "c9b55d9cc12500bb"
     },
     "features.aufzaehlung-fortsetzen.details.p2": {
       "source": "0b7ac8d0b856a586",
@@ -203403,16 +203016,13 @@
       "output": "240b4879145aec98"
     },
     "features.befehlspalette.summary": {
-      "source": "9bf57743a3b82e0d",
-      "output": "c3d9062847edf698"
+      "source": "9bf57743a3b82e0d"
     },
     "features.befehlspalette.title": {
-      "source": "d00765c5ebc56457",
-      "output": "50b80213844cb854"
+      "source": "d00765c5ebc56457"
     },
     "features.befehlspalette.where": {
-      "source": "36c76de849794597",
-      "output": "6203a8d6de809d09"
+      "source": "36c76de849794597"
     },
     "features.benachrichtigungen-einstellen.details.p1": {
       "source": "b90cde12989bdfb8",
@@ -203531,8 +203141,7 @@
       "output": "18248c5e20d9859c"
     },
     "features.bilder-bearbeiten.details.p2": {
-      "source": "b504ea382cd6d0f9",
-      "output": "f71e7fbeeef09bf2"
+      "source": "b504ea382cd6d0f9"
     },
     "features.bilder-bearbeiten.details.p3": {
       "source": "3fe83c4b8c5717a1",
@@ -203551,8 +203160,7 @@
       "output": "2f7441d1b0949ddb"
     },
     "features.bilder-erzeugen-im-chat.details.p1": {
-      "source": "d03adf78113d80b9",
-      "output": "c3dfc9bf6e086d85"
+      "source": "d03adf78113d80b9"
     },
     "features.bilder-erzeugen-im-chat.details.p2": {
       "source": "9ec118dbf8d3db76",
@@ -203579,8 +203187,7 @@
       "output": "7e4af868f0e46b0c"
     },
     "features.bilder-gestalten.details.p2": {
-      "source": "6938a94ac6ac7668",
-      "output": "4c92e2f4c6a8bf94"
+      "source": "6938a94ac6ac7668"
     },
     "features.bilder-gestalten.details.p3": {
       "source": "ba0f3a9d5e5b9605",
@@ -203599,8 +203206,7 @@
       "output": "964ca349de018938"
     },
     "features.bilder-im-chat.details.p1": {
-      "source": "0f8d7b650e2b3706",
-      "output": "b3ab4b63b004ca46"
+      "source": "0f8d7b650e2b3706"
     },
     "features.bilder-im-chat.details.p2": {
       "source": "53248c0fd604459f",
@@ -203651,8 +203257,7 @@
       "output": "44da265e2363cd40"
     },
     "features.block-am-griff-markieren.details.p2": {
-      "source": "cd85c1bb0ba6a30e",
-      "output": "bbb6c9434158e607"
+      "source": "cd85c1bb0ba6a30e"
     },
     "features.block-am-griff-markieren.summary": {
       "source": "ff731f9a341833ab",
@@ -203671,8 +203276,7 @@
       "output": "dcec18c3e163e0a9"
     },
     "features.bloecke-mit-rahmen-markieren.details.p2": {
-      "source": "4d41f251391563ed",
-      "output": "29d777ad266e03af"
+      "source": "4d41f251391563ed"
     },
     "features.bloecke-mit-rahmen-markieren.details.p3": {
       "source": "fb117bf65a462d9d",
@@ -203699,8 +203303,7 @@
       "output": "73a18875d7256d17"
     },
     "features.bloecke-verschieben.details.p3": {
-      "source": "f54ea79e960f9dd6",
-      "output": "ed92cc962d079178"
+      "source": "f54ea79e960f9dd6"
     },
     "features.bloecke-verschieben.summary": {
       "source": "f3369274b68f5623",
@@ -203711,8 +203314,7 @@
       "output": "a8ebf42f18ee6335"
     },
     "features.bloecke-verschieben.where": {
-      "source": "1ab2e10ad202e01a",
-      "output": "e5ed02914424d48c"
+      "source": "1ab2e10ad202e01a"
     },
     "features.bloecke.details.p1": {
       "source": "ad9abe61a881fcfb",
@@ -203754,8 +203356,7 @@
       "source": "2c3ae764052af51b"
     },
     "features.chat-am-antwortanfang.details.p1": {
-      "source": "b5eb1d6cd66127c5",
-      "output": "3199b10a716a7a53"
+      "source": "b5eb1d6cd66127c5"
     },
     "features.chat-am-antwortanfang.details.p2": {
       "source": "b7967e9476416ea4",
@@ -203862,8 +203463,7 @@
       "output": "a5b053132139490b"
     },
     "features.chat-fertig-melden.details.p2": {
-      "source": "db2e14b315d35eb6",
-      "output": "bc51edfa059c32dc"
+      "source": "db2e14b315d35eb6"
     },
     "features.chat-fertig-melden.details.p3": {
       "source": "85864bcaccb19485",
@@ -203930,8 +203530,7 @@
       "output": "e8b1be07de8b7b96"
     },
     "features.chat-modelle-auswaehlen.details.p3": {
-      "source": "b79ddc1e9a463fb7",
-      "output": "1990f05ea1fbf1d6"
+      "source": "b79ddc1e9a463fb7"
     },
     "features.chat-modelle-auswaehlen.summary": {
       "source": "f82d90d729d6a0bb",
@@ -203950,12 +203549,10 @@
       "output": "a454df6d117ce49f"
     },
     "features.chat-ohne-seite.details.p2": {
-      "source": "775e3c5e6c50f031",
-      "output": "6a576b695a1cdf76"
+      "source": "775e3c5e6c50f031"
     },
     "features.chat-ohne-seite.details.p3": {
-      "source": "e7aab9464034aea8",
-      "output": "faf24dda80b28ba8"
+      "source": "e7aab9464034aea8"
     },
     "features.chat-ohne-seite.summary": {
       "source": "92531c6ad82d48dd",
@@ -204022,12 +203619,10 @@
       "output": "460fc9eee19cdeab"
     },
     "features.code-aufraeumen.details.p3": {
-      "source": "edd3027a72ef7509",
-      "output": "7c7c3b0c95052b3b"
+      "source": "edd3027a72ef7509"
     },
     "features.code-aufraeumen.summary": {
-      "source": "e43ec033728b1a59",
-      "output": "8d8549f3ec828052"
+      "source": "e43ec033728b1a59"
     },
     "features.code-aufraeumen.title": {
       "source": "95385944c19afbdc",
@@ -204074,8 +203669,7 @@
       "output": "de8cef7332372a25"
     },
     "features.datenbank-beschreibungen.details.p2": {
-      "source": "edf58cce1c880c34",
-      "output": "a1d8e52333b4a66a"
+      "source": "edf58cce1c880c34"
     },
     "features.datenbank-beschreibungen.details.p3": {
       "source": "02cf9963b838a22b"
@@ -204109,8 +203703,7 @@
       "output": "4c3340095e8826cb"
     },
     "features.datenbank-dateien.summary": {
-      "source": "80a000a189bc0740",
-      "output": "d000029cc318b7bc"
+      "source": "80a000a189bc0740"
     },
     "features.datenbank-dateien.title": {
       "source": "7ea959183fcbda40",
@@ -204244,8 +203837,7 @@
       "output": "885c7b7bfb2812ea"
     },
     "features.datenbank-ki-spalten.details.p4": {
-      "source": "89bc8af9a3f85b99",
-      "output": "7545b8ea5186962d"
+      "source": "89bc8af9a3f85b99"
     },
     "features.datenbank-ki-spalten.summary": {
       "source": "d299d3c176e8509e",
@@ -204499,8 +204091,7 @@
       "output": "ee4171e5033169fd"
     },
     "features.eigene-zeitzone.details.p4": {
-      "source": "19e2704e81bfd44d",
-      "output": "71fbc6cc1ce1a943"
+      "source": "19e2704e81bfd44d"
     },
     "features.eigene-zeitzone.summary": {
       "source": "e3a4f324f07ecde2",
@@ -204634,8 +204225,7 @@
       "output": "55b5d67985a9cea0"
     },
     "features.einstellungen-an-einem-ort.where": {
-      "source": "28369ddff4de3c72",
-      "output": "58cc774110197ac8"
+      "source": "28369ddff4de3c72"
     },
     "features.einstellungen-geltungsbereiche.details.p1": {
       "source": "5c42fd9e836371ba",
@@ -204762,8 +204352,7 @@
       "output": "77c4e7dfaaf67ecf"
     },
     "features.evals.where": {
-      "source": "53a7c34385ff87ad",
-      "output": "1bc22eb6d1e86ecf"
+      "source": "53a7c34385ff87ad"
     },
     "features.externe-mcp-server.details.p1": {
       "source": "c22334c3dcfb9eae",
@@ -204797,8 +204386,7 @@
       "output": "54f15546e3b56e78"
     },
     "features.favoriten.details.p1": {
-      "source": "b0ac7e7604126579",
-      "output": "07c32bb47cbfa841"
+      "source": "b0ac7e7604126579"
     },
     "features.favoriten.details.p2": {
       "source": "3efe0fffeab389a6",
@@ -204821,12 +204409,10 @@
       "output": "ba5371054357c8be"
     },
     "features.fokus-modus-beim-schreiben.details.p1": {
-      "source": "547c0cc27fbcffd9",
-      "output": "b57c409820acdf15"
+      "source": "547c0cc27fbcffd9"
     },
     "features.fokus-modus-beim-schreiben.details.p2": {
-      "source": "26e64ad335331a78",
-      "output": "39b3d574d8e04178"
+      "source": "26e64ad335331a78"
     },
     "features.fokus-modus-beim-schreiben.summary": {
       "source": "c412facab6ee5158",
@@ -205056,8 +204642,7 @@
       "output": "47738d3b0592c4f3"
     },
     "features.geraetetyp-in-der-praesenz.details.p3": {
-      "source": "3e9881d1b8f4c980",
-      "output": "eaf2b4e4c0172de3"
+      "source": "3e9881d1b8f4c980"
     },
     "features.geraetetyp-in-der-praesenz.summary": {
       "source": "01a0069b2f420bc7",
@@ -205072,8 +204657,7 @@
       "output": "0d05290b725d7d1f"
     },
     "features.gespeicherte-suchen.details.p1": {
-      "source": "53af39a26f5134b9",
-      "output": "350507cbde8820c1"
+      "source": "53af39a26f5134b9"
     },
     "features.gespeicherte-suchen.details.p2": {
       "source": "ec254a5a6aa1035b",
@@ -205092,8 +204676,7 @@
       "output": "db89084e9f1fd285"
     },
     "features.gespeicherte-suchen.where": {
-      "source": "b7d848b2d23d9d2b",
-      "output": "3cd212c5316941bf"
+      "source": "b7d848b2d23d9d2b"
     },
     "features.gesperrten-aufruf-freigeben.details.p1": {
       "source": "68d6f435698c3bc6",
@@ -205132,8 +204715,7 @@
       "output": "302f5594aaa48a80"
     },
     "features.gliederung-beim-ueberfahren.details.p3": {
-      "source": "e2b905d44f17628b",
-      "output": "232e09d822a0e330"
+      "source": "e2b905d44f17628b"
     },
     "features.gliederung-beim-ueberfahren.summary": {
       "source": "6e6673df5580b192",
@@ -205156,8 +204738,7 @@
       "output": "3fbf9d8b025b5bf5"
     },
     "features.gliederung-ueber-dem-text.details.p3": {
-      "source": "ba187151f20495a9",
-      "output": "2d37a318e68563fb"
+      "source": "ba187151f20495a9"
     },
     "features.gliederung-ueber-dem-text.summary": {
       "source": "263e0c00b7e97043",
@@ -205239,24 +204820,21 @@
       "output": "6e1ab3592405dc9f"
     },
     "features.grosse-suche.details.p4": {
-      "source": "5bb84152ff333d06",
-      "output": "837d5297a3aa0ab5"
+      "source": "5bb84152ff333d06"
     },
     "features.grosse-suche.details.p5": {
       "source": "b7bf806068a8ffe6",
       "output": "194142644b769812"
     },
     "features.grosse-suche.summary": {
-      "source": "6d4432b6c87b5e9d",
-      "output": "3a1894741c8975ba"
+      "source": "6d4432b6c87b5e9d"
     },
     "features.grosse-suche.title": {
       "source": "940e1a16605f328e",
       "output": "c68c3315156c3b1f"
     },
     "features.grosse-suche.where": {
-      "source": "b00d348510c3f7fd",
-      "output": "68403910c4761c3a"
+      "source": "b00d348510c3f7fd"
     },
     "features.hinweisbox.details.p1": {
       "source": "2caa870b79dc358b",
@@ -205364,8 +204942,7 @@
       "output": "68700e38eb3c221f"
     },
     "features.kalender-faerben.where": {
-      "source": "85e7df63d25fbc5e",
-      "output": "abff7fe78dfbd95b"
+      "source": "85e7df63d25fbc5e"
     },
     "features.kalenderansicht.details.p1": {
       "source": "2ab436070d9db53a",
@@ -205552,8 +205129,7 @@
       "output": "2cc084b6560a9f41"
     },
     "features.ki-lauf-zuruecknehmen.details.p2": {
-      "source": "1e449743f77654dd",
-      "output": "20ea972710eca124"
+      "source": "1e449743f77654dd"
     },
     "features.ki-lauf-zuruecknehmen.details.p3": {
       "source": "52620c03e32b79bd",
@@ -205786,20 +205362,17 @@
       "output": "a9f7abdf69e7e3ac"
     },
     "features.kurzzeichen-in-symbole.details.p2": {
-      "source": "e34fcfffa145445d",
-      "output": "43b4f1fec51e6ef8"
+      "source": "e34fcfffa145445d"
     },
     "features.kurzzeichen-in-symbole.details.p3": {
       "source": "c26298983e7c72ec",
       "output": "b193ea8e42f41417"
     },
     "features.kurzzeichen-in-symbole.details.p4": {
-      "source": "12042541d7c71efc",
-      "output": "19cd6e46f8a82cd2"
+      "source": "12042541d7c71efc"
     },
     "features.kurzzeichen-in-symbole.summary": {
-      "source": "f0e852dc93a8085c",
-      "output": "1644aa60cf123863"
+      "source": "f0e852dc93a8085c"
     },
     "features.kurzzeichen-in-symbole.title": {
       "source": "287d37077a07629a",
@@ -205862,8 +205435,7 @@
       "output": "bb0d980d0f5d9c40"
     },
     "features.link-menue.details.p1": {
-      "source": "e34f5b11905f7be9",
-      "output": "0258ff5ceeffedc8"
+      "source": "e34f5b11905f7be9"
     },
     "features.link-menue.details.p2": {
       "source": "17870be36cb1cdf1",
@@ -205886,8 +205458,7 @@
       "output": "e1b5c3864b459619"
     },
     "features.linktitel-beim-einfuegen.details.p1": {
-      "source": "67c2ccf7f3d5e221",
-      "output": "5500d81c0487845d"
+      "source": "67c2ccf7f3d5e221"
     },
     "features.linktitel-beim-einfuegen.details.p2": {
       "source": "da2825fb1a426cb5",
@@ -205902,8 +205473,7 @@
       "output": "f3b4196667bdccdd"
     },
     "features.linktitel-beim-einfuegen.summary": {
-      "source": "108fa00225650dfe",
-      "output": "d877016be159bc99"
+      "source": "108fa00225650dfe"
     },
     "features.linktitel-beim-einfuegen.title": {
       "source": "f35106e7ec3789ff",
@@ -205942,8 +205512,7 @@
       "output": "c7bd38c9032f7b0e"
     },
     "features.listen-sortieren.details.p3": {
-      "source": "66138fc1756bbc93",
-      "output": "5192612916ae4fcc"
+      "source": "66138fc1756bbc93"
     },
     "features.listen-sortieren.summary": {
       "source": "4f8d4d4dba26dc70",
@@ -205974,12 +205543,10 @@
       "output": "862a3cd62a2a8cad"
     },
     "features.logo-oeffnet-arbeitsbereich.where": {
-      "source": "6d2a38aec35a8579",
-      "output": "b9ac04946a3da1d4"
+      "source": "6d2a38aec35a8579"
     },
     "features.markierung-an-ki.details.p1": {
-      "source": "4a5096731bcdf8d1",
-      "output": "804912a18f87bdf3"
+      "source": "4a5096731bcdf8d1"
     },
     "features.markierung-an-ki.details.p2": {
       "source": "fa462c3b2cfe1680",
@@ -206110,8 +205677,7 @@
       "output": "5230b026bdb6d60a"
     },
     "features.mit-mir-geteilt-in-der-seitenleiste.details.p2": {
-      "source": "4295699c0a541d13",
-      "output": "6f2d1e59ed910e5b"
+      "source": "4295699c0a541d13"
     },
     "features.mit-mir-geteilt-in-der-seitenleiste.details.p3": {
       "source": "cd81e50ff3da722e",
@@ -206178,8 +205744,7 @@
       "output": "1676380ddf06e2a9"
     },
     "features.nachricht-an-mitglied.details.p1": {
-      "source": "3527787d48a08154",
-      "output": "47c97c2d36272c00"
+      "source": "3527787d48a08154"
     },
     "features.nachricht-an-mitglied.details.p2": {
       "source": "129dc50260ad9e63",
@@ -206198,8 +205763,7 @@
       "output": "feda02014865f90c"
     },
     "features.nachricht-an-mitglied.where": {
-      "source": "2f885a2806867418",
-      "output": "a8e1aad0aacaa331"
+      "source": "2f885a2806867418"
     },
     "features.notion-import.details.p1": {
       "source": "ebc967771acdd583",
@@ -206234,8 +205798,7 @@
       "output": "6f767885248ee515"
     },
     "features.notion-import.where": {
-      "source": "c0288cff40bc6860",
-      "output": "00a64247d94ed17c"
+      "source": "c0288cff40bc6860"
     },
     "features.nutzerverwaltung.details.p1": {
       "source": "109536ff3a1dc668",
@@ -206310,8 +205873,7 @@
       "source": "084ae01a0c9981fe"
     },
     "features.pdf-treffer-auf-der-seite-oeffnen.details.p1": {
-      "source": "d38fd0bd286af0a8",
-      "output": "efecfec9f6ee7184"
+      "source": "d38fd0bd286af0a8"
     },
     "features.pdf-treffer-auf-der-seite-oeffnen.details.p2": {
       "source": "95c751b99d60df59",
@@ -206326,8 +205888,7 @@
       "output": "0336b10d42eac6cf"
     },
     "features.pdf-treffer-auf-der-seite-oeffnen.where": {
-      "source": "0cd87786149ead5b",
-      "output": "bfd4e6c21d4d33d4"
+      "source": "0cd87786149ead5b"
     },
     "features.pdf-veroeffentlichen.details.p1": {
       "source": "768ac02e7092c230",
@@ -206365,8 +205926,7 @@
       "output": "56469007c9ce64f0"
     },
     "features.pfad-nachbarseiten.details.p3": {
-      "source": "a828061f9516b6ed",
-      "output": "63b838b644431919"
+      "source": "a828061f9516b6ed"
     },
     "features.pfad-nachbarseiten.summary": {
       "source": "170084303fa1c7bb",
@@ -206377,8 +205937,7 @@
       "output": "a5492d56f00a2221"
     },
     "features.pfad-nachbarseiten.where": {
-      "source": "228d59a7d54ab01d",
-      "output": "8ebac3c099cd89a5"
+      "source": "228d59a7d54ab01d"
     },
     "features.projekt-archive.details.p1": {
       "source": "a9b89a10068ab650",
@@ -206522,8 +206081,7 @@
       "output": "11da5de867dd5751"
     },
     "features.rechtschreibpruefung.details.p3": {
-      "source": "ffb8de4374524ef3",
-      "output": "1a24be3e49ce78ac"
+      "source": "ffb8de4374524ef3"
     },
     "features.rechtschreibpruefung.summary": {
       "source": "b2c1a42893b344b6",
@@ -206568,8 +206126,7 @@
       "source": "ef6b526a06c12df2"
     },
     "features.seite-verschieben.details.p3": {
-      "source": "2f325689f41e3321",
-      "output": "dc732ee417b2d308"
+      "source": "2f325689f41e3321"
     },
     "features.seite-verschieben.summary": {
       "source": "22ec1047d7f70015",
@@ -206580,8 +206137,7 @@
       "output": "a2fa0d13ca93c645"
     },
     "features.seite-verschieben.where": {
-      "source": "73400c6dad66276e",
-      "output": "cdbfb8ec7f3917c3"
+      "source": "73400c6dad66276e"
     },
     "features.seiten-editor.details.p1": {
       "source": "e3e7306c2763e749",
@@ -206696,12 +206252,10 @@
       "output": "457394806f8751c4"
     },
     "features.seitenbaum.details.p3": {
-      "source": "9822d6ce5d2c283f",
-      "output": "ab6faa7403cf2708"
+      "source": "9822d6ce5d2c283f"
     },
     "features.seitenbaum.details.p4": {
-      "source": "a06d1306b43ec861",
-      "output": "247542e437e6756b"
+      "source": "a06d1306b43ec861"
     },
     "features.seitenbaum.summary": {
       "source": "cba40f9a202ae8ad",
@@ -206742,8 +206296,7 @@
       "output": "ba0e6c1312c5de49"
     },
     "features.seitenende-springen.details.p3": {
-      "source": "a6ffb16d19aca964",
-      "output": "fe3549bdb5d5c83c"
+      "source": "a6ffb16d19aca964"
     },
     "features.seitenende-springen.summary": {
       "source": "03bf588bae09da69",
@@ -206754,8 +206307,7 @@
       "output": "2e7808685f292a92"
     },
     "features.seitenende-springen.where": {
-      "source": "6e6aefd6c2724ccb",
-      "output": "5ec807de4425d7d4"
+      "source": "6e6aefd6c2724ccb"
     },
     "features.seitengliederung.details.p1": {
       "source": "eabdbf97e4eada9b",
@@ -206778,8 +206330,7 @@
       "output": "2f0f37d5f4eba727"
     },
     "features.seitengliederung.where": {
-      "source": "29ce42ea49ed0fc1",
-      "output": "dce0f3126f9ad0cc"
+      "source": "29ce42ea49ed0fc1"
     },
     "features.seitenkontext.details.p1": {
       "source": "2aa848e4e00d7ad6",
@@ -206806,8 +206357,7 @@
       "output": "ccdbe41d093961b5"
     },
     "features.seitenlink-kopieren.details.p1": {
-      "source": "a6e3fa4b8bf888d9",
-      "output": "6adbd217ec5d759a"
+      "source": "a6e3fa4b8bf888d9"
     },
     "features.seitenlink-kopieren.details.p2": {
       "source": "1d075741672d28fb",
@@ -206874,8 +206424,7 @@
       "output": "33534d38a8af7aee"
     },
     "features.seitenverlauf.where": {
-      "source": "dc9935e3011f7f4c",
-      "output": "489c7b194bba8446"
+      "source": "dc9935e3011f7f4c"
     },
     "features.selbststaendig-schreiben.details.p1": {
       "source": "5a951258e46cc0ca",
@@ -207065,16 +206614,14 @@
       "output": "3026132c0d706d29"
     },
     "features.startseite-anpassen.where": {
-      "source": "9a11110ccd15fa51",
-      "output": "a1d991d4916de245"
+      "source": "9a11110ccd15fa51"
     },
     "features.startseite-chats-und-faelliges.details.p1": {
       "source": "fe0d759bd786aa5e",
       "output": "bf50df2d2e6b127a"
     },
     "features.startseite-chats-und-faelliges.details.p2": {
-      "source": "7e0a85203acbe190",
-      "output": "f34277bfe84bddef"
+      "source": "7e0a85203acbe190"
     },
     "features.startseite-chats-und-faelliges.details.p3": {
       "source": "e9c9699df9318449",
@@ -207112,12 +206659,10 @@
       "output": "e996de4e13f7dd11"
     },
     "features.such-kurzantwort.where": {
-      "source": "37d17fb3c4943bf4",
-      "output": "34b0ecceb94c610d"
+      "source": "37d17fb3c4943bf4"
     },
     "features.suche.details.p1": {
-      "source": "65112a9ac84b1bc1",
-      "output": "16a3d8e127840cc4"
+      "source": "65112a9ac84b1bc1"
     },
     "features.suche.details.p2": {
       "source": "03f596632a3f7861",
@@ -207132,8 +206677,7 @@
       "output": "26a6e47b077a1eef"
     },
     "features.suche.summary": {
-      "source": "e1cc13d41bf0befd",
-      "output": "14bd1e763856aa77"
+      "source": "e1cc13d41bf0befd"
     },
     "features.suche.title": {
       "source": "c8f4c322636fa735",
@@ -207412,8 +206956,7 @@
       "output": "65f504cf7a82b566"
     },
     "features.titelbild-menue.details.p3": {
-      "source": "57ee6dd46f53d934",
-      "output": "d762177620d73655"
+      "source": "57ee6dd46f53d934"
     },
     "features.titelbild-menue.summary": {
       "source": "23ef7ea6563aaf46",
@@ -207508,8 +207051,7 @@
       "output": "7c03c70741027f2e"
     },
     "features.uhrzeit-24-oder-12-stunden.details.p3": {
-      "source": "ffd4d86b7a8bcecb",
-      "output": "4a5889ce5149852d"
+      "source": "ffd4d86b7a8bcecb"
     },
     "features.uhrzeit-24-oder-12-stunden.summary": {
       "source": "6dc4f49bda5b35eb",
@@ -207652,8 +207194,7 @@
       "output": "735bae9f90250242"
     },
     "features.verweise.details.p3": {
-      "source": "042277a61eb35e4e",
-      "output": "79bcd790f9235756"
+      "source": "042277a61eb35e4e"
     },
     "features.verweise.summary": {
       "source": "a2f678a7d302835a",
@@ -207820,8 +207361,7 @@
       "output": "69613efe0a69a489"
     },
     "features.wartet-auf-dich.where": {
-      "source": "9e01b218ec5ba02c",
-      "output": "30e9e527738b9c63"
+      "source": "9e01b218ec5ba02c"
     },
     "features.web-clipper.details.p1": {
       "source": "9fe5a86e2faa1219",
@@ -207964,12 +207504,10 @@
       "output": "47e62a99298e486e"
     },
     "features.werkzeugnutzung.where": {
-      "source": "206ca76f468de8d8",
-      "output": "344cd062f64f6d93"
+      "source": "206ca76f468de8d8"
     },
     "features.wissenskarte-zeitraffer.details.p1": {
-      "source": "6b7c3726bf711734",
-      "output": "25cd4fe6529d9cba"
+      "source": "6b7c3726bf711734"
     },
     "features.wissenskarte-zeitraffer.details.p2": {
       "source": "34787c42a088c4d4",
@@ -208000,16 +207538,13 @@
       "output": "8ebf198ccffbc293"
     },
     "features.wissenskarte.details.p3": {
-      "source": "0811543a2263e1e7",
-      "output": "d67bd341aeec12b8"
+      "source": "0811543a2263e1e7"
     },
     "features.wissenskarte.details.p4": {
-      "source": "46c93b44beeb49d0",
-      "output": "b49779eece01115e"
+      "source": "46c93b44beeb49d0"
     },
     "features.wissenskarte.details.p5": {
-      "source": "5a3f994d5903bc8e",
-      "output": "cfb1c980f16efd5c"
+      "source": "5a3f994d5903bc8e"
     },
     "features.wissenskarte.summary": {
       "source": "58ab87a6e0256f72",
@@ -208020,8 +207555,7 @@
       "output": "5cac5e265f53f106"
     },
     "features.wissenskarte.where": {
-      "source": "cd39b1a987908c36",
-      "output": "09980b5f8aae84cb"
+      "source": "cd39b1a987908c36"
     },
     "features.workflow-agentenschritte.details.p1": {
       "source": "88fd6f4f3a4a8f71",
@@ -208052,8 +207586,7 @@
       "output": "2981dcdc3dd2735b"
     },
     "features.workflow-editor.details.p1": {
-      "source": "997cd08db5f3a046",
-      "output": "3e784e030715f7f0"
+      "source": "997cd08db5f3a046"
     },
     "features.workflow-editor.details.p2": {
       "source": "0662f7027bd1c2f3",
@@ -208076,8 +207609,7 @@
       "output": "bd9499e46c823a70"
     },
     "features.workflow-editor.where": {
-      "source": "89446bef819593a1",
-      "output": "d504057e4894fe20"
+      "source": "89446bef819593a1"
     },
     "features.workflow-freigaben.details.p1": {
       "source": "73113ad6708184c5",
@@ -208248,8 +207780,7 @@
       "output": "8f868227c0ad74cc"
     },
     "features.zeilen-in-der-seitenleiste.details.p5": {
-      "source": "fb6bb5087bd2edef",
-      "output": "cff4aa8a7cfb174c"
+      "source": "fb6bb5087bd2edef"
     },
     "features.zeilen-in-der-seitenleiste.details.p6": {
       "source": "2c8f874630d3bb6d",
@@ -208276,8 +207807,7 @@
       "output": "73298061111512de"
     },
     "features.zeilennummern-im-codeblock.details.p3": {
-      "source": "03de9bc8fdef3f62",
-      "output": "34bceee37caa17bb"
+      "source": "03de9bc8fdef3f62"
     },
     "features.zeilennummern-im-codeblock.summary": {
       "source": "713676431283a1e3",
@@ -239545,8 +239075,7 @@
       "output": "d15f731d15a44973"
     },
     "features.aenderungsvorschlaege.where": {
-      "source": "3847910e61213e77",
-      "output": "a37af6652e86a85f"
+      "source": "3847910e61213e77"
     },
     "features.agenten-aenderungen-sehen.details.p1": {
       "source": "38b753fcda8f7f2d",
@@ -239685,8 +239214,7 @@
       "output": "a71aae2d1883f65a"
     },
     "features.agenten-workflows.where": {
-      "source": "2a3121a1e9f8305e",
-      "output": "e07e41978bf74cfc"
+      "source": "2a3121a1e9f8305e"
     },
     "features.agentenprofile.details.p1": {
       "source": "2787f11a6931eba7",
@@ -239733,12 +239261,10 @@
       "output": "13de503dc13de855"
     },
     "features.aktiver-block-am-rand.details.p3": {
-      "source": "d97af10af09f47f3",
-      "output": "e4f4ae3cd3ad5a93"
+      "source": "d97af10af09f47f3"
     },
     "features.aktiver-block-am-rand.details.p4": {
-      "source": "b9871e3d788dc025",
-      "output": "74c0604ae459918d"
+      "source": "b9871e3d788dc025"
     },
     "features.aktiver-block-am-rand.summary": {
       "source": "33c52170297693a3",
@@ -239757,8 +239283,7 @@
       "output": "e613a7c0589beea3"
     },
     "features.akzentfarbe.details.p2": {
-      "source": "704de87f09a67cff",
-      "output": "d936bafada09ac42"
+      "source": "704de87f09a67cff"
     },
     "features.akzentfarbe.summary": {
       "source": "699d4a36ab89f74c",
@@ -239845,8 +239370,7 @@
       "output": "7663617678d89368"
     },
     "features.anhaenge-mitdurchsuchen.where": {
-      "source": "535563a4ebcf1cab",
-      "output": "9a2d79145c082d0b"
+      "source": "535563a4ebcf1cab"
     },
     "features.anhaenge.details.p1": {
       "source": "b186376a32f2e905",
@@ -239881,8 +239405,7 @@
       "output": "5a7a2b068320c99a"
     },
     "features.animationen.details.p2": {
-      "source": "3904ce7d5a73bd33",
-      "output": "8ec5f11901ec44af"
+      "source": "3904ce7d5a73bd33"
     },
     "features.animationen.summary": {
       "source": "d3bea789c4eec8d7",
@@ -240127,12 +239650,10 @@
       "output": "34fe3d3cd6fbf535"
     },
     "features.auftraege.where": {
-      "source": "eae5bf05af43fd07",
-      "output": "c9ae2987ba93baec"
+      "source": "eae5bf05af43fd07"
     },
     "features.aufzaehlung-fortsetzen.details.p1": {
-      "source": "c9b55d9cc12500bb",
-      "output": "b8cb13371c54a57a"
+      "source": "c9b55d9cc12500bb"
     },
     "features.aufzaehlung-fortsetzen.details.p2": {
       "source": "0b7ac8d0b856a586",
@@ -240299,16 +239820,13 @@
       "output": "bd7f58e416427c02"
     },
     "features.befehlspalette.summary": {
-      "source": "9bf57743a3b82e0d",
-      "output": "e8522cb3cddfee53"
+      "source": "9bf57743a3b82e0d"
     },
     "features.befehlspalette.title": {
-      "source": "d00765c5ebc56457",
-      "output": "f25ab796dd28c609"
+      "source": "d00765c5ebc56457"
     },
     "features.befehlspalette.where": {
-      "source": "36c76de849794597",
-      "output": "d27c84c2095dafab"
+      "source": "36c76de849794597"
     },
     "features.benachrichtigungen-einstellen.details.p1": {
       "source": "b90cde12989bdfb8",
@@ -240427,8 +239945,7 @@
       "output": "cf832cb502b54a3b"
     },
     "features.bilder-bearbeiten.details.p2": {
-      "source": "b504ea382cd6d0f9",
-      "output": "4994448b7c086f1a"
+      "source": "b504ea382cd6d0f9"
     },
     "features.bilder-bearbeiten.details.p3": {
       "source": "3fe83c4b8c5717a1",
@@ -240447,8 +239964,7 @@
       "output": "cef46d0bca37994a"
     },
     "features.bilder-erzeugen-im-chat.details.p1": {
-      "source": "d03adf78113d80b9",
-      "output": "3506129a0cf5480c"
+      "source": "d03adf78113d80b9"
     },
     "features.bilder-erzeugen-im-chat.details.p2": {
       "source": "9ec118dbf8d3db76",
@@ -240475,8 +239991,7 @@
       "output": "a9198d012c8277b9"
     },
     "features.bilder-gestalten.details.p2": {
-      "source": "6938a94ac6ac7668",
-      "output": "4d126afa7c5ce336"
+      "source": "6938a94ac6ac7668"
     },
     "features.bilder-gestalten.details.p3": {
       "source": "ba0f3a9d5e5b9605",
@@ -240495,8 +240010,7 @@
       "output": "b5cb60c8d5dce652"
     },
     "features.bilder-im-chat.details.p1": {
-      "source": "0f8d7b650e2b3706",
-      "output": "e9a71330bdfc7917"
+      "source": "0f8d7b650e2b3706"
     },
     "features.bilder-im-chat.details.p2": {
       "source": "53248c0fd604459f",
@@ -240547,8 +240061,7 @@
       "output": "f15e014fcc558509"
     },
     "features.block-am-griff-markieren.details.p2": {
-      "source": "cd85c1bb0ba6a30e",
-      "output": "8c476b1204dad18b"
+      "source": "cd85c1bb0ba6a30e"
     },
     "features.block-am-griff-markieren.summary": {
       "source": "ff731f9a341833ab",
@@ -240567,8 +240080,7 @@
       "output": "e5a9ec31f99d2a5f"
     },
     "features.bloecke-mit-rahmen-markieren.details.p2": {
-      "source": "4d41f251391563ed",
-      "output": "a073763a1ef9be6f"
+      "source": "4d41f251391563ed"
     },
     "features.bloecke-mit-rahmen-markieren.details.p3": {
       "source": "fb117bf65a462d9d",
@@ -240607,8 +240119,7 @@
       "output": "a8ddcd5c8af2a96b"
     },
     "features.bloecke-verschieben.where": {
-      "source": "1ab2e10ad202e01a",
-      "output": "23065795d3ed3a18"
+      "source": "1ab2e10ad202e01a"
     },
     "features.bloecke.details.p1": {
       "source": "ad9abe61a881fcfb",
@@ -240650,8 +240161,7 @@
       "source": "2c3ae764052af51b"
     },
     "features.chat-am-antwortanfang.details.p1": {
-      "source": "b5eb1d6cd66127c5",
-      "output": "db0ddfe590f888c1"
+      "source": "b5eb1d6cd66127c5"
     },
     "features.chat-am-antwortanfang.details.p2": {
       "source": "b7967e9476416ea4",
@@ -240758,8 +240268,7 @@
       "output": "97dbc58aa5b33fea"
     },
     "features.chat-fertig-melden.details.p2": {
-      "source": "db2e14b315d35eb6",
-      "output": "a0265e0672a60c72"
+      "source": "db2e14b315d35eb6"
     },
     "features.chat-fertig-melden.details.p3": {
       "source": "85864bcaccb19485",
@@ -240826,8 +240335,7 @@
       "output": "095af0d007e327c9"
     },
     "features.chat-modelle-auswaehlen.details.p3": {
-      "source": "b79ddc1e9a463fb7",
-      "output": "533806ca52b2579c"
+      "source": "b79ddc1e9a463fb7"
     },
     "features.chat-modelle-auswaehlen.summary": {
       "source": "f82d90d729d6a0bb",
@@ -240846,12 +240354,10 @@
       "output": "52a1c7017f7089f4"
     },
     "features.chat-ohne-seite.details.p2": {
-      "source": "775e3c5e6c50f031",
-      "output": "8767996a7af2413a"
+      "source": "775e3c5e6c50f031"
     },
     "features.chat-ohne-seite.details.p3": {
-      "source": "e7aab9464034aea8",
-      "output": "e3b9129d9da39705"
+      "source": "e7aab9464034aea8"
     },
     "features.chat-ohne-seite.summary": {
       "source": "92531c6ad82d48dd",
@@ -240918,12 +240424,10 @@
       "output": "3bd6ec4e810a2bd5"
     },
     "features.code-aufraeumen.details.p3": {
-      "source": "edd3027a72ef7509",
-      "output": "157fe781b744e130"
+      "source": "edd3027a72ef7509"
     },
     "features.code-aufraeumen.summary": {
-      "source": "e43ec033728b1a59",
-      "output": "5617f5525b49da56"
+      "source": "e43ec033728b1a59"
     },
     "features.code-aufraeumen.title": {
       "source": "95385944c19afbdc",
@@ -240970,8 +240474,7 @@
       "output": "f81cf08f1ccac3eb"
     },
     "features.datenbank-beschreibungen.details.p2": {
-      "source": "edf58cce1c880c34",
-      "output": "0c44a0bdedc7fe2d"
+      "source": "edf58cce1c880c34"
     },
     "features.datenbank-beschreibungen.details.p3": {
       "source": "02cf9963b838a22b"
@@ -241005,8 +240508,7 @@
       "output": "6eb9615283b78772"
     },
     "features.datenbank-dateien.summary": {
-      "source": "80a000a189bc0740",
-      "output": "209c75616b60d23e"
+      "source": "80a000a189bc0740"
     },
     "features.datenbank-dateien.title": {
       "source": "7ea959183fcbda40",
@@ -241140,8 +240642,7 @@
       "output": "7b9b441fe23d2772"
     },
     "features.datenbank-ki-spalten.details.p4": {
-      "source": "89bc8af9a3f85b99",
-      "output": "e79d97078e6f2343"
+      "source": "89bc8af9a3f85b99"
     },
     "features.datenbank-ki-spalten.summary": {
       "source": "d299d3c176e8509e",
@@ -241395,8 +240896,7 @@
       "output": "fb9647a49fa2f43f"
     },
     "features.eigene-zeitzone.details.p4": {
-      "source": "19e2704e81bfd44d",
-      "output": "0b50c0a91fbba42a"
+      "source": "19e2704e81bfd44d"
     },
     "features.eigene-zeitzone.summary": {
       "source": "e3a4f324f07ecde2",
@@ -241530,8 +241030,7 @@
       "output": "8708dc12f69a58c7"
     },
     "features.einstellungen-an-einem-ort.where": {
-      "source": "28369ddff4de3c72",
-      "output": "161a228c7aecf6f6"
+      "source": "28369ddff4de3c72"
     },
     "features.einstellungen-geltungsbereiche.details.p1": {
       "source": "5c42fd9e836371ba",
@@ -241658,8 +241157,7 @@
       "output": "7be9fc212ff4570e"
     },
     "features.evals.where": {
-      "source": "53a7c34385ff87ad",
-      "output": "63ea0322a0735731"
+      "source": "53a7c34385ff87ad"
     },
     "features.externe-mcp-server.details.p1": {
       "source": "c22334c3dcfb9eae",
@@ -241693,8 +241191,7 @@
       "output": "1d971dd5eacf7639"
     },
     "features.favoriten.details.p1": {
-      "source": "b0ac7e7604126579",
-      "output": "0fa331d934ebc7b9"
+      "source": "b0ac7e7604126579"
     },
     "features.favoriten.details.p2": {
       "source": "3efe0fffeab389a6",
@@ -241717,12 +241214,10 @@
       "output": "858c1787c68936fb"
     },
     "features.fokus-modus-beim-schreiben.details.p1": {
-      "source": "547c0cc27fbcffd9",
-      "output": "4ea40fa2e52517a4"
+      "source": "547c0cc27fbcffd9"
     },
     "features.fokus-modus-beim-schreiben.details.p2": {
-      "source": "26e64ad335331a78",
-      "output": "3c07380b6c6eb498"
+      "source": "26e64ad335331a78"
     },
     "features.fokus-modus-beim-schreiben.summary": {
       "source": "c412facab6ee5158",
@@ -241952,8 +241447,7 @@
       "output": "ca5794d8be99414d"
     },
     "features.geraetetyp-in-der-praesenz.details.p3": {
-      "source": "3e9881d1b8f4c980",
-      "output": "d3d3ca8ef32c43a4"
+      "source": "3e9881d1b8f4c980"
     },
     "features.geraetetyp-in-der-praesenz.summary": {
       "source": "01a0069b2f420bc7",
@@ -241968,8 +241462,7 @@
       "output": "f59192b3c0cbf00d"
     },
     "features.gespeicherte-suchen.details.p1": {
-      "source": "53af39a26f5134b9",
-      "output": "2d4d7b71201d6883"
+      "source": "53af39a26f5134b9"
     },
     "features.gespeicherte-suchen.details.p2": {
       "source": "ec254a5a6aa1035b",
@@ -241988,8 +241481,7 @@
       "output": "ec00a52c94de939d"
     },
     "features.gespeicherte-suchen.where": {
-      "source": "b7d848b2d23d9d2b",
-      "output": "89c11da96fa5d2cb"
+      "source": "b7d848b2d23d9d2b"
     },
     "features.gesperrten-aufruf-freigeben.details.p1": {
       "source": "68d6f435698c3bc6",
@@ -242028,8 +241520,7 @@
       "output": "1a922c47ae83e443"
     },
     "features.gliederung-beim-ueberfahren.details.p3": {
-      "source": "e2b905d44f17628b",
-      "output": "a3151729d072cd69"
+      "source": "e2b905d44f17628b"
     },
     "features.gliederung-beim-ueberfahren.summary": {
       "source": "6e6673df5580b192",
@@ -242052,8 +241543,7 @@
       "output": "0619ab3fab235691"
     },
     "features.gliederung-ueber-dem-text.details.p3": {
-      "source": "ba187151f20495a9",
-      "output": "953c1407eada9b1a"
+      "source": "ba187151f20495a9"
     },
     "features.gliederung-ueber-dem-text.summary": {
       "source": "263e0c00b7e97043",
@@ -242135,24 +241625,21 @@
       "output": "cb3ed5e10aa585f8"
     },
     "features.grosse-suche.details.p4": {
-      "source": "5bb84152ff333d06",
-      "output": "1e0d5d45e14206f0"
+      "source": "5bb84152ff333d06"
     },
     "features.grosse-suche.details.p5": {
       "source": "b7bf806068a8ffe6",
       "output": "263a56547817b829"
     },
     "features.grosse-suche.summary": {
-      "source": "6d4432b6c87b5e9d",
-      "output": "e20fec3a477b84f1"
+      "source": "6d4432b6c87b5e9d"
     },
     "features.grosse-suche.title": {
       "source": "940e1a16605f328e",
       "output": "e2aeab51f78e182c"
     },
     "features.grosse-suche.where": {
-      "source": "b00d348510c3f7fd",
-      "output": "e76ba24713f64559"
+      "source": "b00d348510c3f7fd"
     },
     "features.hinweisbox.details.p1": {
       "source": "2caa870b79dc358b",
@@ -242260,8 +241747,7 @@
       "output": "b65a24691ff5b008"
     },
     "features.kalender-faerben.where": {
-      "source": "85e7df63d25fbc5e",
-      "output": "d1450b4e5cd44f6a"
+      "source": "85e7df63d25fbc5e"
     },
     "features.kalenderansicht.details.p1": {
       "source": "2ab436070d9db53a",
@@ -242316,16 +241802,14 @@
       "output": "abe55bde3c25cecc"
     },
     "features.ki-antwort-in-seite.details.p1": {
-      "source": "dd91706ab5e7c8d7",
-      "output": "409982b6a7a66b52"
+      "source": "dd91706ab5e7c8d7"
     },
     "features.ki-antwort-in-seite.details.p2": {
       "source": "595b17544448f67b",
       "output": "2940d3bd88608d6b"
     },
     "features.ki-antwort-in-seite.details.p3": {
-      "source": "6f032b4536a804fb",
-      "output": "7dd4aee12298fa2e"
+      "source": "6f032b4536a804fb"
     },
     "features.ki-antwort-in-seite.summary": {
       "source": "b58af22abd5eae82",
@@ -242336,8 +241820,7 @@
       "output": "ebff150d75a92404"
     },
     "features.ki-antwort-in-seite.where": {
-      "source": "2b7cfda05851abc1",
-      "output": "60d8e42be56d0710"
+      "source": "2b7cfda05851abc1"
     },
     "features.ki-chat-geteilte-seiten.details.p1": {
       "source": "ffa99b5fa42cbfbe",
@@ -242448,8 +241931,7 @@
       "output": "71cf139710ba17bd"
     },
     "features.ki-lauf-zuruecknehmen.details.p2": {
-      "source": "1e449743f77654dd",
-      "output": "252cf23245390555"
+      "source": "1e449743f77654dd"
     },
     "features.ki-lauf-zuruecknehmen.details.p3": {
       "source": "52620c03e32b79bd",
@@ -242682,20 +242164,17 @@
       "output": "f1f927df953e5144"
     },
     "features.kurzzeichen-in-symbole.details.p2": {
-      "source": "e34fcfffa145445d",
-      "output": "df00a678f840f918"
+      "source": "e34fcfffa145445d"
     },
     "features.kurzzeichen-in-symbole.details.p3": {
       "source": "c26298983e7c72ec",
       "output": "2eb900e0043a1aad"
     },
     "features.kurzzeichen-in-symbole.details.p4": {
-      "source": "12042541d7c71efc",
-      "output": "2b7507f90b567931"
+      "source": "12042541d7c71efc"
     },
     "features.kurzzeichen-in-symbole.summary": {
-      "source": "f0e852dc93a8085c",
-      "output": "f58d8bae4455f59e"
+      "source": "f0e852dc93a8085c"
     },
     "features.kurzzeichen-in-symbole.title": {
       "source": "287d37077a07629a",
@@ -242758,8 +242237,7 @@
       "output": "319e0a1d0f642355"
     },
     "features.link-menue.details.p1": {
-      "source": "e34f5b11905f7be9",
-      "output": "d6654ee5b97ff67b"
+      "source": "e34f5b11905f7be9"
     },
     "features.link-menue.details.p2": {
       "source": "17870be36cb1cdf1",
@@ -242782,8 +242260,7 @@
       "output": "a123a6f66e216a80"
     },
     "features.linktitel-beim-einfuegen.details.p1": {
-      "source": "67c2ccf7f3d5e221",
-      "output": "159505d78df8e112"
+      "source": "67c2ccf7f3d5e221"
     },
     "features.linktitel-beim-einfuegen.details.p2": {
       "source": "da2825fb1a426cb5",
@@ -242798,8 +242275,7 @@
       "output": "22ac4783e414bebc"
     },
     "features.linktitel-beim-einfuegen.summary": {
-      "source": "108fa00225650dfe",
-      "output": "121cb4cfad380b9a"
+      "source": "108fa00225650dfe"
     },
     "features.linktitel-beim-einfuegen.title": {
       "source": "f35106e7ec3789ff",
@@ -242838,8 +242314,7 @@
       "output": "48e88cd20d431378"
     },
     "features.listen-sortieren.details.p3": {
-      "source": "66138fc1756bbc93",
-      "output": "b613f596ce35e400"
+      "source": "66138fc1756bbc93"
     },
     "features.listen-sortieren.summary": {
       "source": "4f8d4d4dba26dc70",
@@ -242870,12 +242345,10 @@
       "output": "eb7006b6303e5600"
     },
     "features.logo-oeffnet-arbeitsbereich.where": {
-      "source": "6d2a38aec35a8579",
-      "output": "7d0cfbbd88909efd"
+      "source": "6d2a38aec35a8579"
     },
     "features.markierung-an-ki.details.p1": {
-      "source": "4a5096731bcdf8d1",
-      "output": "34b6e4b6e480a844"
+      "source": "4a5096731bcdf8d1"
     },
     "features.markierung-an-ki.details.p2": {
       "source": "fa462c3b2cfe1680",
@@ -243006,8 +242479,7 @@
       "output": "12e179478cd54457"
     },
     "features.mit-mir-geteilt-in-der-seitenleiste.details.p2": {
-      "source": "4295699c0a541d13",
-      "output": "e982794b317cb0ca"
+      "source": "4295699c0a541d13"
     },
     "features.mit-mir-geteilt-in-der-seitenleiste.details.p3": {
       "source": "cd81e50ff3da722e",
@@ -243130,8 +242602,7 @@
       "output": "419562ce5b0c8298"
     },
     "features.notion-import.where": {
-      "source": "c0288cff40bc6860",
-      "output": "b7de10eda1d36ff5"
+      "source": "c0288cff40bc6860"
     },
     "features.nutzerverwaltung.details.p1": {
       "source": "109536ff3a1dc668",
@@ -243206,8 +242677,7 @@
       "source": "084ae01a0c9981fe"
     },
     "features.pdf-treffer-auf-der-seite-oeffnen.details.p1": {
-      "source": "d38fd0bd286af0a8",
-      "output": "888fe20ef1366a13"
+      "source": "d38fd0bd286af0a8"
     },
     "features.pdf-treffer-auf-der-seite-oeffnen.details.p2": {
       "source": "95c751b99d60df59",
@@ -243222,8 +242692,7 @@
       "output": "aa206694a3ade0ef"
     },
     "features.pdf-treffer-auf-der-seite-oeffnen.where": {
-      "source": "0cd87786149ead5b",
-      "output": "1eb18d151345e10f"
+      "source": "0cd87786149ead5b"
     },
     "features.pdf-veroeffentlichen.details.p1": {
       "source": "768ac02e7092c230",
@@ -243261,8 +242730,7 @@
       "output": "2fdd59f22b683d6d"
     },
     "features.pfad-nachbarseiten.details.p3": {
-      "source": "a828061f9516b6ed",
-      "output": "42879a4834f8d7e8"
+      "source": "a828061f9516b6ed"
     },
     "features.pfad-nachbarseiten.summary": {
       "source": "170084303fa1c7bb",
@@ -243273,8 +242741,7 @@
       "output": "e09d1655b04f9338"
     },
     "features.pfad-nachbarseiten.where": {
-      "source": "228d59a7d54ab01d",
-      "output": "2d606b3e1222334a"
+      "source": "228d59a7d54ab01d"
     },
     "features.projekt-archive.details.p1": {
       "source": "a9b89a10068ab650",
@@ -243418,8 +242885,7 @@
       "output": "a0c85fee73d29764"
     },
     "features.rechtschreibpruefung.details.p3": {
-      "source": "ffb8de4374524ef3",
-      "output": "46c5a36da17f4bee"
+      "source": "ffb8de4374524ef3"
     },
     "features.rechtschreibpruefung.summary": {
       "source": "b2c1a42893b344b6",
@@ -243464,8 +242930,7 @@
       "source": "ef6b526a06c12df2"
     },
     "features.seite-verschieben.details.p3": {
-      "source": "2f325689f41e3321",
-      "output": "b2e5258257a8b061"
+      "source": "2f325689f41e3321"
     },
     "features.seite-verschieben.summary": {
       "source": "22ec1047d7f70015",
@@ -243476,8 +242941,7 @@
       "output": "70986e2f337f92fd"
     },
     "features.seite-verschieben.where": {
-      "source": "73400c6dad66276e",
-      "output": "485a2a1de839b86c"
+      "source": "73400c6dad66276e"
     },
     "features.seiten-editor.details.p1": {
       "source": "e3e7306c2763e749",
@@ -243592,12 +243056,10 @@
       "output": "64475f0fdbe78bc2"
     },
     "features.seitenbaum.details.p3": {
-      "source": "9822d6ce5d2c283f",
-      "output": "df95b521de991b54"
+      "source": "9822d6ce5d2c283f"
     },
     "features.seitenbaum.details.p4": {
-      "source": "a06d1306b43ec861",
-      "output": "e1830507a988055b"
+      "source": "a06d1306b43ec861"
     },
     "features.seitenbaum.summary": {
       "source": "cba40f9a202ae8ad",
@@ -243650,8 +243112,7 @@
       "output": "1961295cd95aac51"
     },
     "features.seitenende-springen.where": {
-      "source": "6e6aefd6c2724ccb",
-      "output": "cda38406a7b74f8b"
+      "source": "6e6aefd6c2724ccb"
     },
     "features.seitengliederung.details.p1": {
       "source": "eabdbf97e4eada9b",
@@ -243674,8 +243135,7 @@
       "output": "b4391a686547fb04"
     },
     "features.seitengliederung.where": {
-      "source": "29ce42ea49ed0fc1",
-      "output": "080d44ade2da6cdd"
+      "source": "29ce42ea49ed0fc1"
     },
     "features.seitenkontext.details.p1": {
       "source": "2aa848e4e00d7ad6",
@@ -243702,8 +243162,7 @@
       "output": "02a5696ba603563b"
     },
     "features.seitenlink-kopieren.details.p1": {
-      "source": "a6e3fa4b8bf888d9",
-      "output": "7cd6055719ef0f49"
+      "source": "a6e3fa4b8bf888d9"
     },
     "features.seitenlink-kopieren.details.p2": {
       "source": "1d075741672d28fb",
@@ -243770,8 +243229,7 @@
       "output": "2624dd19943cf868"
     },
     "features.seitenverlauf.where": {
-      "source": "dc9935e3011f7f4c",
-      "output": "7ffa9c702dae68af"
+      "source": "dc9935e3011f7f4c"
     },
     "features.selbststaendig-schreiben.details.p1": {
       "source": "5a951258e46cc0ca",
@@ -243937,8 +243395,7 @@
       "output": "264c3e518a581bb4"
     },
     "features.startseite-anheften.where": {
-      "source": "b9ca6d2002e43182",
-      "output": "ffe3211eff5904dd"
+      "source": "b9ca6d2002e43182"
     },
     "features.startseite-anpassen.details.p1": {
       "source": "19d7f38d9ef74347",
@@ -243961,16 +243418,14 @@
       "output": "b8c0bcca3ebbfb0d"
     },
     "features.startseite-anpassen.where": {
-      "source": "9a11110ccd15fa51",
-      "output": "648d16d07d8c178c"
+      "source": "9a11110ccd15fa51"
     },
     "features.startseite-chats-und-faelliges.details.p1": {
       "source": "fe0d759bd786aa5e",
       "output": "0da879269dc4ffd2"
     },
     "features.startseite-chats-und-faelliges.details.p2": {
-      "source": "7e0a85203acbe190",
-      "output": "521bee5669f48b02"
+      "source": "7e0a85203acbe190"
     },
     "features.startseite-chats-und-faelliges.details.p3": {
       "source": "e9c9699df9318449",
@@ -244008,12 +243463,10 @@
       "output": "03757269c2f06583"
     },
     "features.such-kurzantwort.where": {
-      "source": "37d17fb3c4943bf4",
-      "output": "d28f38107eae394c"
+      "source": "37d17fb3c4943bf4"
     },
     "features.suche.details.p1": {
-      "source": "65112a9ac84b1bc1",
-      "output": "11fc514e36e49590"
+      "source": "65112a9ac84b1bc1"
     },
     "features.suche.details.p2": {
       "source": "03f596632a3f7861",
@@ -244028,8 +243481,7 @@
       "output": "bad7dcbb9fad35ad"
     },
     "features.suche.summary": {
-      "source": "e1cc13d41bf0befd",
-      "output": "501ad38349b21986"
+      "source": "e1cc13d41bf0befd"
     },
     "features.suche.title": {
       "source": "c8f4c322636fa735",
@@ -244308,8 +243760,7 @@
       "output": "0107b924b8b918d0"
     },
     "features.titelbild-menue.details.p3": {
-      "source": "57ee6dd46f53d934",
-      "output": "02ed85fd6d21fb6f"
+      "source": "57ee6dd46f53d934"
     },
     "features.titelbild-menue.summary": {
       "source": "23ef7ea6563aaf46",
@@ -244404,8 +243855,7 @@
       "output": "cf3f107c2635abf1"
     },
     "features.uhrzeit-24-oder-12-stunden.details.p3": {
-      "source": "ffd4d86b7a8bcecb",
-      "output": "71de50baac1da8e7"
+      "source": "ffd4d86b7a8bcecb"
     },
     "features.uhrzeit-24-oder-12-stunden.summary": {
       "source": "6dc4f49bda5b35eb",
@@ -244548,8 +243998,7 @@
       "output": "73f04a79b7952fe1"
     },
     "features.verweise.details.p3": {
-      "source": "042277a61eb35e4e",
-      "output": "2a5508a8c1b8e045"
+      "source": "042277a61eb35e4e"
     },
     "features.verweise.summary": {
       "source": "a2f678a7d302835a",
@@ -244852,12 +244301,10 @@
       "output": "2c97dd657503b2a3"
     },
     "features.werkzeugnutzung.where": {
-      "source": "206ca76f468de8d8",
-      "output": "c16590d761483f20"
+      "source": "206ca76f468de8d8"
     },
     "features.wissenskarte-zeitraffer.details.p1": {
-      "source": "6b7c3726bf711734",
-      "output": "da5cb4633279f917"
+      "source": "6b7c3726bf711734"
     },
     "features.wissenskarte-zeitraffer.details.p2": {
       "source": "34787c42a088c4d4",
@@ -244888,16 +244335,13 @@
       "output": "a934dc661d51d85f"
     },
     "features.wissenskarte.details.p3": {
-      "source": "0811543a2263e1e7",
-      "output": "acc399f84edbc52d"
+      "source": "0811543a2263e1e7"
     },
     "features.wissenskarte.details.p4": {
-      "source": "46c93b44beeb49d0",
-      "output": "36b613daf3ddcdaf"
+      "source": "46c93b44beeb49d0"
     },
     "features.wissenskarte.details.p5": {
-      "source": "5a3f994d5903bc8e",
-      "output": "a7a633d58d7d5308"
+      "source": "5a3f994d5903bc8e"
     },
     "features.wissenskarte.summary": {
       "source": "58ab87a6e0256f72",
@@ -244908,8 +244352,7 @@
       "output": "827ca3fb3280e843"
     },
     "features.wissenskarte.where": {
-      "source": "cd39b1a987908c36",
-      "output": "4c71e08c24fd7037"
+      "source": "cd39b1a987908c36"
     },
     "features.workflow-agentenschritte.details.p1": {
       "source": "88fd6f4f3a4a8f71",
@@ -244940,8 +244383,7 @@
       "output": "4de517e256eb768b"
     },
     "features.workflow-editor.details.p1": {
-      "source": "997cd08db5f3a046",
-      "output": "4c23640c49bcc4c2"
+      "source": "997cd08db5f3a046"
     },
     "features.workflow-editor.details.p2": {
       "source": "0662f7027bd1c2f3",
@@ -244964,8 +244406,7 @@
       "output": "f842599799ef9aac"
     },
     "features.workflow-editor.where": {
-      "source": "89446bef819593a1",
-      "output": "2d8a077a30626b40"
+      "source": "89446bef819593a1"
     },
     "features.workflow-freigaben.details.p1": {
       "source": "73113ad6708184c5",
@@ -245136,8 +244577,7 @@
       "output": "c05805d03106f493"
     },
     "features.zeilen-in-der-seitenleiste.details.p5": {
-      "source": "fb6bb5087bd2edef",
-      "output": "fdcf79d07dd1d0c7"
+      "source": "fb6bb5087bd2edef"
     },
     "features.zeilen-in-der-seitenleiste.details.p6": {
       "source": "2c8f874630d3bb6d",
@@ -245164,8 +244604,7 @@
       "output": "db57fe9535a3c16b"
     },
     "features.zeilennummern-im-codeblock.details.p3": {
-      "source": "03de9bc8fdef3f62",
-      "output": "054ded3a50f4df3e"
+      "source": "03de9bc8fdef3f62"
     },
     "features.zeilennummern-im-codeblock.summary": {
       "source": "713676431283a1e3",

@@ -39,7 +39,7 @@
     "details": {
       "p1": "Wybór ten obowiązuje wszędzie tam, gdzie pojawia się godzina: w bazach danych (również w przedziałach czasowych i w kalendarzu), w komentarzach, w historii i w ustawieniach. Stosuje się do niego także pole, w którym wpisujesz godzinę. Możesz tam wpisać 14:30, 1430, 2:30 pm lub po prostu 9; klawisze strzałek pozwalają przeskakiwać o kwadrans (z klawiszem Shift o pełne godziny).",
       "p2": "Godziny są wyświetlane w strefie czasowej twojego urządzenia lub w twojej własnej, jeśli została wybrana. Każdy punkt w czasie jest zawsze zapisywany jednoznacznie w UTC, dlatego osoba w innej strefie czasowej widzi to samo wydarzenie w swoim lokalnym czasie. Data bez godziny, na przykład wydarzenie całodniowe, nigdy nie ulega przesunięciu.",
-      "p3": "Wybór ten jest powiązany z twoim kontem i działa na każdym urządzeniu. Możesz go również zmienić za pomocą Strg + K („Używaj 24-godzinnego formatu czasu”). Agenci odczytują i ustawiają go za pomocą exo_me_preferences i exo_me_preferences_set, jako timeFormat (auto, 24h lub 12h)."
+      "p3": "Wybór ten jest powiązany z twoim kontem i działa na każdym urządzeniu. Możesz go również zmienić za pomocą Ctrl + K („Używaj 24-godzinnego formatu czasu”). Agenci odczytują i ustawiają go za pomocą exo_me_preferences i exo_me_preferences_set, jako timeFormat (auto, 24h lub 12h)."
     },
     "where": "Ustawienia, Język i godzina. Dodatkowo w palecie poleceń."
   },
@@ -50,7 +50,7 @@
       "p1": "Strefę czasową wyszukasz na liście według miejscowości lub identyfikatora, na przykład „Berlin” lub „America/New_York”. Obowiązuje ona na każdym twoim urządzeniu dla wszystkich godzin w eXocortex: w bazach danych i ich polach wprowadzania, w kalendarzu, w historii oraz w aktywności. Opcja „Taka jak w urządzeniu” jest domyślna i podąża za urządzeniem, z którego aktualnie korzystasz.",
       "p2": "Wiadomości e-mail oraz powiadomienia push wysyłane do ciebie również podają godziny w twojej strefie czasowej, na przykład przypomnienie o terminie lub informację o niepowodzeniu automatyzacji. To, kiedy przypomnienie nadejdzie, nadal zależy od kalendarza obszaru roboczego.",
       "p3": "Każdy punkt w czasie jest zapisywany jednoznacznie w UTC – strefa czasowa zmienia jedynie sposób jego wyświetlania. Data bez godziny nigdy nie ulega przesunięciu.",
-      "p4": "Za pomocą Strg + K możesz zapisać strefę czasową swojego urządzenia na stałe dla konta lub powrócić do opcji „Taka jak w urządzeniu”. Agenci odczytują i ustawiają ją przez exo_me_preferences oraz exo_me_preferences_set jako timeZone (strefa czasowa IANA lub null dla urządzenia)."
+      "p4": "Za pomocą Ctrl + K możesz zapisać strefę czasową swojego urządzenia na stałe dla konta lub powrócić do opcji „Taka jak w urządzeniu”. Agenci odczytują i ustawiają ją przez exo_me_preferences oraz exo_me_preferences_set jako timeZone (strefa czasowa IANA lub null dla urządzenia)."
     },
     "where": "Ustawienia, Język i czas. Także w palecie poleceń."
   },
@@ -150,16 +150,16 @@
     "details": {
       "p1": "Chwyć blok za uchwyt z sześcioma kropkami i przeciągnij go w górę lub w dół. Przeciągany blok stanie się wyblakły, a między blokami pojawi się bursztynowa linia: to tam wyląduje po upuszczeniu. Tam, gdzie nic nie można upuścić, linia się nie pojawi i nic się nie wydarzy.",
       "p2": "W przypadku list linia wskazuje dodatkowo poziom. Jeśli podczas przeciągania przesuniesz kursor myszy w prawo, linia zrobi wcięcie, a element stanie się podelementem punktu powyżej; w lewo – wcięcie się zmniejszy, a punkt opuści podlistę. Podświetlony jest wiersz, za którym lub pod którym wyląduje element, a wyszarzone przed linią są poziomy, na które możesz go jeszcze przesunąć. Punkt ponumerowany pozostaje ponumerowany, zadanie pozostaje zadaniem, a numeracja po upuszczeniu automatycznie liczy dalej poprawnie. Jeśli przeciągniesz zwykły akapit między dwa punkty listy, lista w tym miejscu się podzieli: punkty przed nim i po nim pozostaną dwiema listami tego samego typu, a akapit znajdzie się między nimi.",
-      "p3": "Bez myszy zrobisz to za pomocą Strg+Umschalt+Strzałka w górę lub w dół: blok, w którym znajduje się kursor, zamienia się miejscami ze swoim sąsiadem. Jeśli znajduje się już na samej górze lub na samym dole listy, cytatu lub calloutu, kolejne naciśnięcie wyciąga go stamtąd: podelement cofa się o jeden poziom wcięcia, punkt listy staje się zwykłym akapitem, a jego podelementy pozostają jako lista poniżej. Z kolei blok nadchodzący z zewnątrz przeskakuje całą listę, cytat lub callout, zamiast wsuwać się do środka. Te same dwa kroki są dostępne w menu uchwytu jako „Przesuń w górę” i „Przesuń w dół”. Każde przesunięcie można cofnąć jednym naciśnięciem Strg+Z."
+      "p3": "Bez myszy zrobisz to za pomocą Ctrl+Shift+Strzałka w górę lub w dół: blok, w którym znajduje się kursor, zamienia się miejscami ze swoim sąsiadem. Jeśli znajduje się już na samej górze lub na samym dole listy, cytatu lub calloutu, kolejne naciśnięcie wyciąga go stamtąd: podelement cofa się o jeden poziom wcięcia, punkt listy staje się zwykłym akapitem, a jego podelementy pozostają jako lista poniżej. Z kolei blok nadchodzący z zewnątrz przeskakuje całą listę, cytat lub callout, zamiast wsuwać się do środka. Te same dwa kroki są dostępne w menu uchwytu jako „Przesuń w górę” i „Przesuń w dół”. Każde przesunięcie można cofnąć jednym naciśnięciem Ctrl+Z."
     },
-    "where": "W edytorze: przeciągnij za uchwyt po lewej stronie bloku lub naciśnij Strg+Umschalt+Pfeil hoch i runter."
+    "where": "W edytorze: przeciągnij za uchwyt po lewej stronie bloku lub naciśnij Ctrl+Shift+Pfeil hoch i runter."
   },
   "block-am-griff-markieren": {
     "title": "Zaznaczanie i usuwanie bloku za pomocą uchwytu",
     "summary": "Kliknięcie uchwytu z sześcioma kropkami wyraźnie zaznacza znajdujący się obok blok, a klawisz Delete natychmiast go usuwa, nawet gdy menu jest jeszcze otwarte. Obrazy, formuły, pliki PDF i bazy danych są zaznaczane równie wyraźnie.",
     "details": {
       "p1": "Zaznaczony blok otrzymuje takie samo bursztynowe tło jak bloki zaznaczone za pomocą ramki na marginesie. Dzięki temu widać, na który blok działa menu. Obraz, formuła, plik PDF, baza danych lub separator po kliknięciu zostają wyróżnione w ten sam sposób: wokół obrazu pojawia się bursztynowa ramka.",
-      "p2": "Klawisz Delete lub Backspace usuwa zaznaczony blok, niezależnie od tego, czy menu jest otwarte. Klawisz Escape zamyka tylko menu – zaznaczenie pozostaje, a kolejne naciśnięcie Delete usuwa blok. Dotyczy to każdego bloku, również tabeli, listy czy długiego tekstu: nie pojawia się żadne pytanie z prośbą o potwierdzenie, dokładnie tak samo jak przy usuwaniu przez menu. Skrót Strg+Z przywraca blok w całości."
+      "p2": "Klawisz Delete lub Backspace usuwa zaznaczony blok, niezależnie od tego, czy menu jest otwarte. Klawisz Escape zamyka tylko menu – zaznaczenie pozostaje, a kolejne naciśnięcie Delete usuwa blok. Dotyczy to każdego bloku, również tabeli, listy czy długiego tekstu: nie pojawia się żadne pytanie z prośbą o potwierdzenie, dokładnie tak samo jak przy usuwaniu przez menu. Skrót Ctrl+Z przywraca blok w całości."
     },
     "where": "W edytorze strony kliknij uchwyt po lewej stronie bloku."
   },
@@ -168,7 +168,7 @@
     "summary": "Naciśnij i przytrzymaj przycisk myszy na pustym marginesie po lewej lub prawej stronie tekstu i przeciągnij: pojawi się ramka, a wszystkie bloki, których dotknie, zostaną zaznaczone. Zaznaczone bloki możesz następnie usunąć, skopiować, przenieść lub przekształcić w inny typ bloku.",
     "details": {
       "p1": "Już podczas przeciągania podświetlane są dokładnie te bloki, które zostaną zaznaczone po zwolnieniu przycisku. Element listy jest zawsze uwzględniany wraz z podelementami. Jeśli ramka dotknie akapitu i znajdującego się pod nim elementu listy, zaznaczona zostanie cała lista, ponieważ zaznaczenie może obejmować tylko bloki na tym samym poziomie. Przeciągnięcie do górnej lub dolnej krawędzi strony powoduje jej przewijanie. Escape anuluje zaznaczanie, pozostawiając wszystko bez zmian.",
-      "p2": "Po zwolnieniu przycisku na zaznaczone bloki działają znane sposoby: Delete lub Backspace je usuwa, Strg+C i Strg+X kopiują i wycinają, Strg+Umschalt+Strzałka w górę lub w dół przesuwa je razem, za pomocą uchwytu zaznaczonego bloku przeciągniesz je wszystkie w inne miejsce, a opcja „Przekształć” na pasku nad zaznaczeniem pozwala zmienić je na przykład w nagłówki. Strg+Z cofa każdy krok.",
+      "p2": "Po zwolnieniu przycisku na zaznaczone bloki działają znane sposoby: Delete lub Backspace je usuwa, Ctrl+C i Ctrl+X kopiują i wycinają, Ctrl+Shift+Strzałka w górę lub w dół przesuwa je razem, za pomocą uchwytu zaznaczonego bloku przeciągniesz je wszystkie w inne miejsce, a opcja „Przekształć” na pasku nad zaznaczeniem pozwala zmienić je na przykład w nagłówki. Ctrl+Z cofa każdy krok.",
       "p3": "Kliknięcie marginesu bez przeciągania ustawia kursor w wierszu obok, tak jak dotychczas. Samo zaznaczanie niczego nie zmienia na stronie; osoby piszące na niej w tym samym czasie nic nie widzą. Na telefonie i przy użyciu rysika ramka nie jest dostępna – tam margines służy jak zwykle do przewijania strony."
     },
     "where": "W edytorze stron: przeciągnięcie z wciśniętym przyciskiem myszy po pustym marginesie obok tekstu."
@@ -179,7 +179,7 @@
     "details": {
       "p1": "Gdy zaznaczysz pole wyboru, dany wiersz zostanie przygaszony i przekreślony. Elementy wcięte pod ukończonym zadaniem należą do niego i również zostają przygaszone; podzadanie, które nadal jest otwarte, zachowuje jednak pełny styl tekstu, ponieważ wciąż wymaga wykonania. O tym, czy zadanie jest ukończone, nadal informuje samo pole wyboru, także czytniki ekranu.",
       "p2": "Aby posortować, otwórz menu przy uchwycie z sześcioma kropkami obok elementu listy i wybierz „Sortuj listę”. Opcja „Alfabetycznie” układa według tekstu bez rozróżniania wielkości liter, „Według liczby” według pierwszej liczby w elemencie, a „Według daty” według pierwszej daty w tekście (np. 9.12.2026, 09.12.26 lub 2026-12-09, opcjonalnie z godziną). Wszystkie trzy opcje działają w obu kierunkach: od A do Z lub od Z do A, najmniejsza lub największa liczba na początku, najstarsza lub najnowsza data na początku. Elementy bez tekstu, liczby lub daty trafiają w obu kierunkach na sam koniec. W przypadku listy zadań opcja „Ukończone na dół” przesuwa odznaczone zadania za te otwarte, nie zmieniając kolejności wewnątrz obu grup. Działa to dla list wypunktowanych, numerowanych oraz list zadań.",
-      "p3": "Sortowana jest tylko ta lista, w której znajduje się dany punkt, a każdy punkt zabiera ze sobą swoje podpunkty. Sortowanie to jednorazowa czynność, a nie stały tryb: nic nie przeskakuje samoczynnie przy kolejnym odznaczeniu, a skrót Strg+Z cofa zmianę w jednym kroku. Linki do poszczególnych punktów działają bez zmian."
+      "p3": "Sortowana jest tylko ta lista, w której znajduje się dany punkt, a każdy punkt zabiera ze sobą swoje podpunkty. Sortowanie to jednorazowa czynność, a nie stały tryb: nic nie przeskakuje samoczynnie przy kolejnym odznaczeniu, a skrót Ctrl+Z cofa zmianę w jednym kroku. Linki do poszczególnych punktów działają bez zmian."
     },
     "where": "W edytorze w menu przy uchwycie punktu listy pod pozycją „Sortuj listę”."
   },
@@ -196,7 +196,7 @@
     "title": "Kontynuowanie list po obrazie",
     "summary": "Jeśli pod listą znajduje się obraz, cytat lub tabela, pusty wiersz poniżej proponuje kontynuację listy: blady punkt pokazuje, gdzie pojawiłby się kolejny element, a klawisz Tab zamienia go w prawdziwy punkt. Jeśli po prostu zaczniesz pisać, wiersz pozostanie zwykłym akapitem.",
     "details": {
-      "p1": "Kliknij w pusty wiersz pod obrazem. Jeśli należy on do listy powyżej, pojawi się tam blady znacznik poziomu, na którym wyląduje nowy punkt (w liście numerowanej kolejny numer, w liście zadań puste pole wyboru) oraz wskazówka „Tab: kontynuuj listę”. Klawisz Tab zamienia go w kolejny punkt; obraz pozostaje na swoim miejscu. Skrót Strg+Z cofa to w jednym kroku.",
+      "p1": "Kliknij w pusty wiersz pod obrazem. Jeśli należy on do listy powyżej, pojawi się tam blady znacznik poziomu, na którym wyląduje nowy punkt (w liście numerowanej kolejny numer, w liście zadań puste pole wyboru) oraz wskazówka „Tab: kontynuuj listę”. Klawisz Tab zamienia go w kolejny punkt; obraz pozostaje na swoim miejscu. Skrót Ctrl+Z cofa to w jednym kroku.",
       "p2": "Kontynuowana jest ostatnia lista przed tym wierszem, o ile między nimi znajdują się maksymalnie dwa bloki i żaden nagłówek. Bezpośrednio pod listą nowy punkt trafia na poziom ostatniego elementu, także w podliście; ponad obrazem – na poziom listy obok obrazu. Lista numerowana kontynuuje numerację, a zadanie pozostaje zadaniem. Jeśli obraz znajduje się wewnątrz punktu, a pusty wiersz pod nim, wiersz ten staje się kolejnym punktem tej samej listy.",
       "p3": "Podpowiedź jest tylko podglądem i nie trafia do dokumentu. Jeśli chcesz świadomie rozpocząć nową listę, wpisz jak dotąd „- ” lub „1. ”. W tabelach klawisz Tab przenosi do następnej komórki, a na liście Tab dodaje wcięcie elementu, jak zwykle. Jeśli jednak chcesz cofnąć, Backspace w pustym wierszu tuż pod listą usuwa ten wiersz za jednym naciśnięciem i umieszcza kursor na końcu ostatniego punktu."
     },
@@ -226,7 +226,7 @@
     "summary": "Kliknięcie obrazu na stronie otwiera nad nim małe menu. Możesz tam ustawić rozmiar (mały, średni, duży lub oryginalny), dodać podpis, włączyć cienką ramkę oddzielającą obraz od tła strony oraz opisać obraz w polu „Tekst alternatywny” dla osób korzystających z czytników ekranu.",
     "details": {
       "p1": "Mały, Średni i Duży to jedna trzecia, połowa i trzy czwarte szerokości kolumny tekstu. Oryginalny pokazuje obraz w jego własnym rozmiarze, maksymalnie tak szeroki jak kolumna; tak wygląda każdy obraz, dopóki nie wybierzesz inaczej. Podpis znajduje się małymi literami pod obrazem i jest uwzględniany podczas wyszukiwania. Tekst alternatywny to treść, którą czytnik ekranu odczytuje zamiast obrazu; przeciągnięty lub wklejony obraz początkowo otrzymuje swoją nazwę pliku, a dodany przez „/obraz” nie ma go wcale. Jeśli pozostawisz to pole puste, obraz zostanie uznany za czysto dekoracyjny i pominięty.",
-      "p2": "Każda zmiana jest natychmiast widoczna dla wszystkich osób mających otwartą stronę, a skrót Strg+Z pozwala ją cofnąć. Bez użycia myszy: zaznacz obraz klawiszami strzałek, klawisz Tab przenosi do menu, a Escape lub Enter pozwala wrócić do obrazu.",
+      "p2": "Każda zmiana jest natychmiast widoczna dla wszystkich osób mających otwartą stronę, a skrót Ctrl+Z pozwala ją cofnąć. Bez użycia myszy: zaznacz obraz klawiszami strzałek, klawisz Tab przenosi do menu, a Escape lub Enter pozwala wrócić do obrazu.",
       "p3": "W eksporcie Markdown te trzy informacje znajdują się w nawiasach klamrowych bezpośrednio za obrazem: size z wartościami small, medium lub large, border=true dla ramki oraz caption z podpisem w cudzysłowie. Taki sam zapis obowiązuje przy imporcie i dla agentów, a udostępnione strony wyświetlają obraz w ten sam sposób. Tekst alternatywny znajduje się jak zwykle w nawiasach kwadratowych: ![Rzut kondygnacji](…), a puste nawiasy oznaczają element dekoracyjny. W pliku PDF podpis jest wyświetlany kursywą pod obrazem."
     },
     "where": "W edytorze kliknij obraz; menu pojawi się nad obrazem."
@@ -236,7 +236,7 @@
     "summary": "Obraz na stronie można przyciąć, obrócić o 90 stopni i odbić lustrzanie bezpośrednio w edytorze, bez konieczności pobierania i ponownego przesyłania. Edytowany obraz zastępuje poprzedni na stronie, a oryginał zostaje zachowany.",
     "details": {
       "p1": "Kliknij obraz, a w menu nad nim wybierz „Edytuj”. W oknie możesz obrócić obraz w lewo lub w prawo, odbić go w poziomie lub w pionie oraz przeciągnąć ramkę kadrowania za rogi lub w całości w odpowiednie miejsce. Przycisk „Zastosuj” wstawia wynik na stronę.",
-      "p2": "Kadrowanie odbywa się na serwerze na podstawie oryginału w pełnej rozdzielczości, a nie pomniejszonego podglądu. Wynikiem jest nowy plik na tej samej stronie w tym samym formacie; oryginał pozostaje bez zmian. Skrót Strg+Z natychmiast przywraca stary obraz, a w historii strony jest on nadal dostępny.",
+      "p2": "Kadrowanie odbywa się na serwerze na podstawie oryginału w pełnej rozdzielczości, a nie pomniejszonego podglądu. Wynikiem jest nowy plik na tej samej stronie w tym samym formacie; oryginał pozostaje bez zmian. Skrót Ctrl+Z natychmiast przywraca stary obraz, a w historii strony jest on nadal dostępny.",
       "p3": "Agenci mogą zrobić to samo za pomocą narzędzia exo_attachment_edit_image: obrót, odbicie i kadrowanie jako ułamek wymiarów obrazu. Następnie wstawiają nowy adres obrazu do bloku obrazu. Strzałki, numeracja i zamazywanie fragmentów nie są jeszcze dostępne."
     },
     "where": "W edytorze kliknij obraz, a następnie w menu nad obrazem kliknij „Edytuj”."
@@ -245,7 +245,7 @@
     "title": "Menu przy linku: otwieranie, kopiowanie, edycja",
     "summary": "Gdy najedziesz myszą na link w tekście i chwilę przytrzymasz kursor, pod spodem pojawi się małe menu. Pokazuje ono adres i pozwala na otwarcie, skopiowanie, edycję oraz usunięcie – zarówno w przypadku linków internetowych, jak i odnośników do stron oraz sekcji.",
     "details": {
-      "p1": "To samo menu pojawia się przy linku także wtedy, gdy znajduje się w nim kursor, na przykład po użyciu klawiszy strzałek. Link do sieci otwiera się zawsze w nowej karcie, a odnośnik do tutejszej strony w tej samej karcie (lub w nowej, jeśli użyjesz klawisza Strg albo środkowego przycisku myszy). Menu stanowi dodatkową opcję i niczego ci nie odbiera.",
+      "p1": "To samo menu pojawia się przy linku także wtedy, gdy znajduje się w nim kursor, na przykład po użyciu klawiszy strzałek. Link do sieci otwiera się zawsze w nowej karcie, a odnośnik do tutejszej strony w tej samej karcie (lub w nowej, jeśli użyjesz klawisza Ctrl albo środkowego przycisku myszy). Menu stanowi dodatkową opcję i niczego ci nie odbiera.",
       "p2": "Kopiowanie zapisuje w schowku adres, który działa również poza eXocortex: w przypadku odnośnika do strony jest to jej adres, a w przypadku sekcji – adres strony wraz z sekcją. Jeśli wkleisz taki adres z powrotem na stronę, znów przekształci się on w odnośnik.",
       "p3": "Bez myszy: umieść kursor w linku za pomocą strzałek, klawisz Tab przenosi do menu, strzałki umożliwiają nawigację w nim, a Escape powoduje powrót do tekstu. Na telefonie dotknięcie linku umieszcza w nim kursor, po czym pojawia się menu z opcją otwarcia. Na stronie z uprawnieniami tylko do odczytu menu oferuje otwarcie i skopiowanie."
     },
@@ -259,7 +259,7 @@
       "p2": "Zwinięta sekcja pojawia się w spisie treści raz, z liczbą zawartych w niej nagłówków. Przejście do niej nie powoduje jej rozwinięcia: to, czy sekcja jest zwinięta, jest częścią strony, a nawigacja nie zmienia zawartości strony.",
       "p3": "Ikonka pinezki na górze pozwala przypiąć spis treści przy dowolnej szerokości strony: zyskuje on wtedy osobną kolumnę po prawej stronie, tekst przesuwa się w bok, a spis pozostaje otwarty, dopóki go nie odepniesz. W sekcji Ustawienia → Edytor możesz zamiast tego nałożyć go na tekst. Jeśli okno jest na to zbyt wąskie, w spisie treści pojawi się odpowiednia informacja. Na telefonie skala zamienia się w mały przycisk w prawym dolnym rogu, który znika podczas pisania. Bez myszy zrobisz to przez paletę poleceń: „Przejdź do sekcji”."
     },
-    "where": "Na stronie z nagłówkami kliknij podziałkę przy prawej krawędzi albo naciśnij Strg + K i wybierz „Przejdź do sekcji”."
+    "where": "Na stronie z nagłówkami kliknij podziałkę przy prawej krawędzi albo naciśnij Ctrl + K i wybierz „Przejdź do sekcji”."
   },
   "seitenende-springen": {
     "title": "Na koniec strony i z powrotem",
@@ -267,9 +267,9 @@
     "details": {
       "p1": "Przyciski pojawiają się dopiero wtedy, gdy strona jest co najmniej trzy razy dłuższa niż ekran, i tylko w kierunku, w którym pozostał jeszcze ponad jeden ekran treści. Wyglądają jak przyciski przewijania w czacie AI i znajdują się nad przyciskiem spisu treści, obok przypiętego spisu treści. Gdyby miały zasłaniać tekst, na przykład na telefonie, odsuwają się na bok podczas pisania.",
       "p2": "W przypadku myszy i klawiatury kursor po skoku znajduje się za ostatnim znakiem na stronie, bez tworzenia pustego wiersza; po skoku w górę trafia na początek tekstu. Na telefonie przycisk tylko przewija widok, aby klawiatura ekranowa nie zasłaniała końca, który chcesz zobaczyć. Jeśli dotkniesz miejsca pod ostatnim akapitem, możesz pisać dalej.",
-      "p3": "Za pomocą palety poleceń można to zrobić bez myszy: „Przejdź na koniec strony” i „Przejdź na początek strony”. W samym tekście to samo robią klawisze Strg + Ende i Strg + Pos1. Agenci nie potrzebują przewijania: odczytują długą stronę za pośrednictwem swojej mapy i przechodzą bezpośrednio do potrzebnej sekcji."
+      "p3": "Za pomocą palety poleceń można to zrobić bez myszy: „Przejdź na koniec strony” i „Przejdź na początek strony”. W samym tekście to samo robią klawisze Ctrl + Ende i Ctrl + Pos1. Agenci nie potrzebują przewijania: odczytują długą stronę za pośrednictwem swojej mapy i przechodzą bezpośrednio do potrzebnej sekcji."
     },
-    "where": "W prawym dolnym rogu każdej długiej strony lub za pomocą Strg + K i „Przejdź na koniec strony”."
+    "where": "W prawym dolnym rogu każdej długiej strony lub za pomocą Ctrl + K i „Przejdź na koniec strony”."
   },
   "gliederung-ueber-dem-text": {
     "title": "Przypięty spis treści nad tekstem",
@@ -277,7 +277,7 @@
     "details": {
       "p1": "W sekcji Ustawienia → Edytor wybierasz sposób wyświetlania przypiętego spisu treści obok tekstu. „Tekst ustępuje miejsca” to ustawienie domyślne: spis otrzymuje osobną kolumnę, a tekst przesuwa się na bok. Opcja „Nad tekstem” pozostawia tekst na miejscu; jeśli margines obok tekstu jest wystarczająco szeroki, spis treści znajduje się na nim i niczego nie zasłania, w przeciwnym razie unosi się nad prawym brzegiem tekstu.",
       "p2": "W przypadku nakładania dostępna jest przezroczystość: kryjąca, lekko lub mocno prześwitująca. Wtedy zasłonięty tekst prześwituje, a gdy tylko najedziesz kursorem myszy na konspekt lub przejdziesz do niego za pomocą klawiatury, staje się on znów w pełni widoczny. Jeśli umieścisz kursor w wierszu, który zostałby przez niego zasłonięty, konspekt odsunie się w górę lub w dół na czas pisania; można to wyłączyć w tym samym ustawieniu. To, czy konspekt jest przypięty, zapamiętuje twoja przeglądarka; sposób przypięcia jest powiązany z twoim kontem i obowiązuje na każdym urządzeniu. Na telefonie nie ma przypinania, pozostaje tam mały przycisk w prawym dolnym rogu.",
-      "p3": "Za pomocą Strg + K przełączasz się między tymi dwoma trybami („Przypięty konspekt: nakładaj na tekst”). Agenci odczytują i zmieniają to ustawienie przez exo_me_preferences i exo_me_preferences_set jako outlinePinned (column lub overlay), outlineTransparency (none, light lub strong) oraz outlineDodge (true lub false)."
+      "p3": "Za pomocą Ctrl + K przełączasz się między tymi dwoma trybami („Przypięty konspekt: nakładaj na tekst”). Agenci odczytują i zmieniają to ustawienie przez exo_me_preferences i exo_me_preferences_set jako outlinePinned (column lub overlay), outlineTransparency (none, light lub strong) oraz outlineDodge (true lub false)."
     },
     "where": "Ustawienia, Edytor. Także w palecie poleceń."
   },
@@ -287,7 +287,7 @@
     "details": {
       "p1": "W sekcji Ustawienia → Edytor włączysz opcję „Rozwiń po najechaniu”. Wtedy lista rozwija się, gdy kursor zatrzyma się na chwilę na pasku, i zamyka się, gdy z niego zjedzie. Po samej liście możesz swobodnie poruszać kursorem – pozostanie otwarta, a kliknięcie nagłówka przeniesie cię w odpowiednie miejsce.",
       "p2": "Kursor tekstowy pozostaje w tekście podczas rozwijania, więc można pisać dalej bez przerw. Za pomocą klawiatury konspekt otwiera się tak jak dotychczas – klawiszem Enter na pasku, a na telefonie przyciskiem w prawym dolnym rogu. Ten wybór jest przypisany do twojego konta i obowiązuje na każdym urządzeniu.",
-      "p3": "Możesz to przełączać skrótem Strg + K („Rozwijanie konspektu po najechaniu kursorem”). Agenci odczytują i modyfikują to ustawienie za pomocą exo_me_preferences i exo_me_preferences_set, jako outlineHoverExpand (true lub false)."
+      "p3": "Możesz to przełączać skrótem Ctrl + K („Rozwijanie konspektu po najechaniu kursorem”). Agenci odczytują i modyfikują to ustawienie za pomocą exo_me_preferences i exo_me_preferences_set, jako outlineHoverExpand (true lub false)."
     },
     "where": "Ustawienia, Edytor. Także w palecie poleceń."
   },
@@ -297,8 +297,8 @@
     "details": {
       "p1": "Kreska ma taką wysokość jak blok, w którym znajduje się kursor: na liście jest to punkt, w którym piszesz, w tabeli akapit w komórce, a w bloku kodu tylko linia z kursorem (nawet jeśli się zawija – obejmuje wszystkie jej wiersze, dopasowując się do numeru linii). Podąża za kursorem, również podczas poruszania się strzałkami, i niczego w tekście nie przesuwa.",
       "p2": "Pojawia się tylko podczas pisania w tekście. Jeśli klikniesz gdzie indziej, na przykład na pasek boczny lub w menu, linia znika, a na stronach dostępnych tylko do odczytu w ogóle się nie wyświetla. Ma subtelny wygląd i różni się od kolorowych wyróżnień oznaczających zmiany wprowadzone przez agenta lub komentarze.",
-      "p3": "W sekcji Ustawienia → Edytor możesz ją wyłączyć i ponownie włączyć, albo za pomocą skrótu Strg + K („Ukryj wskaźnik kursora na marginesie”). Agenci odczytują i modyfikują to ustawienie za pomocą exo_me_preferences i exo_me_preferences_set jako activeBlockMarker (true lub false).",
-      "p4": "Jeśli w długich akapitach mimo to tracisz kursor z oczu, w Ustawienia → Edytor zmień wysokość wyróżnienia na „Wiersz z kursorem” (albo za pomocą Strg + K: „Wyróżnienie kursora tylko przy wierszu”). Wtedy kreska pojawi się tylko obok wiersza, w którym akurat piszesz, i przemieszcza się wraz z pisaniem, zawijaniem tekstu lub zwężaniem okna. Agenci ustawiają to jako activeBlockMarkerSpan (block lub line)."
+      "p3": "W sekcji Ustawienia → Edytor możesz ją wyłączyć i ponownie włączyć, albo za pomocą skrótu Ctrl + K („Ukryj wskaźnik kursora na marginesie”). Agenci odczytują i modyfikują to ustawienie za pomocą exo_me_preferences i exo_me_preferences_set jako activeBlockMarker (true lub false).",
+      "p4": "Jeśli w długich akapitach mimo to tracisz kursor z oczu, w Ustawienia → Edytor zmień wysokość wyróżnienia na „Wiersz z kursorem” (albo za pomocą Ctrl + K: „Wyróżnienie kursora tylko przy wierszu”). Wtedy kreska pojawi się tylko obok wiersza, w którym akurat piszesz, i przemieszcza się wraz z pisaniem, zawijaniem tekstu lub zwężaniem okna. Agenci ustawiają to jako activeBlockMarkerSpan (block lub line)."
     },
     "where": "W edytorze podczas pisania. Do wyłączenia w Ustawieniach, w sekcji Edytor lub w palecie poleceń."
   },
@@ -308,18 +308,18 @@
     "details": {
       "p1": "Sprawdzanie odbywa się wyłącznie w twojej przeglądarce, z użyciem jej własnych słowników. eXocortex nie wysyła w tym celu żadnego tekstu do innych usług. Podkreślone słowo poprawisz prawym przyciskiem myszy: tam pojawią się sugestie i możesz też dodać słowo do słownika.",
       "p2": "To, jak dobrze działa wybór języka, zależy od przeglądarki. Firefox sprawdza w wybranym języku, gdy tylko zainstalowany jest jego słownik (prawy przycisk myszy, Języki, Dodaj słowniki). Chrome i Edge sprawdzają w językach włączonych w ich własnych ustawieniach i rzadko uwzględniają ten wybór. Safari opiera się na systemie operacyjnym. Do wyboru są także warianty, takie jak niemiecki (Szwajcaria) bez ß czy angielski (Wielka Brytania).",
-      "p3": "Ten wybór jest przypisany do twojego konta i obowiązuje na każdym urządzeniu. Za pomocą Strg + K możesz również włączać i wyłączać sprawdzanie („Wyłącz sprawdzanie pisowni”). Agenci odczytują i ustawiają je przez exo_me_preferences i exo_me_preferences_set, jako spellcheck (true lub false) oraz spellcheckLanguage (kod języka, np. de-CH, lub null dla języka interfejsu)."
+      "p3": "Ten wybór jest przypisany do twojego konta i obowiązuje na każdym urządzeniu. Za pomocą Ctrl + K możesz również włączać i wyłączać sprawdzanie („Wyłącz sprawdzanie pisowni”). Agenci odczytują i ustawiają je przez exo_me_preferences i exo_me_preferences_set, jako spellcheck (true lub false) oraz spellcheckLanguage (kod języka, np. de-CH, lub null dla języka interfejsu)."
     },
     "where": "W edytorze, w tytule strony i na czacie SI. Konfiguracja w Ustawienia, Edytor lub w palecie poleceń."
   },
   "kurzzeichen-in-symbole": {
     "title": "Skróty takie jak (/) zamieniają się w symbole",
-    "summary": "Gdy wpiszesz (/) w tekście strony, po zamknięciu nawiasu pojawi się ✅, zupełnie jak w Jira. Wciśnięcie Strg + Z zaraz potem przywraca nawiasy. Możesz to wyłączyć w Ustawienia → Edytor.",
+    "summary": "Gdy wpiszesz (/) w tekście strony, po zamknięciu nawiasu pojawi się ✅, zupełnie jak w Jira. Wciśnięcie Ctrl + Z zaraz potem przywraca nawiasy. Możesz to wyłączyć w Ustawienia → Edytor.",
     "details": {
       "p1": "Edytor rozpoznaje następujące skróty: (/) ✅, (x) ❌, (i) ℹ️, (?) ❓, (+) ➕, (-) ➖, (y) 👍, (n) 👎, (!) ⚠️, (*) ⭐, (on) 💡 oraz (flag) 🚩. Działają tylko pisane małymi literami, więc (X) pozostanie bez zmian.",
-      "p2": "Zamianie podlega tylko to, co wpisujesz z klawiatury. Tekst wklejany, pisany przez agenta oraz wszystko wewnątrz bloku kodu lub w kodzie śródwierszowym pozostaje bez zmian. Skrót wpisany bezpośrednio po słowie lub liczbie również nie ulegnie zamianie, dzięki czemu f(x) pozostaje funkcją. Jeśli chcesz zachować nawiasy, naciśnij od razu Strg + Z (lub klawisz Backspace).",
+      "p2": "Zamianie podlega tylko to, co wpisujesz z klawiatury. Tekst wklejany, pisany przez agenta oraz wszystko wewnątrz bloku kodu lub w kodzie śródwierszowym pozostaje bez zmian. Skrót wpisany bezpośrednio po słowie lub liczbie również nie ulegnie zamianie, dzięki czemu f(x) pozostaje funkcją. Jeśli chcesz zachować nawiasy, naciśnij od razu Ctrl + Z (lub klawisz Backspace).",
       "p3": "W polu wprowadzania czatu SI nic nie jest zamieniane: to, co tam piszesz, czyta model, a on rozumie (x) równie dobrze jak ❌.",
-      "p4": "Jeśli często tworzysz wyliczenia takie jak (i), (ii) lub formuły z (x), wyłącz tę opcję w Ustawienia → Edytor albo za pomocą Strg + K („Nie zamieniaj skrótów w symbole”). Ustawienie jest przypisane do twojego konta i obowiązuje na każdym urządzeniu. Agenci odczytują je i ustawiają za pomocą exo_me_preferences oraz exo_me_preferences_set jako symbolShortcuts (true lub false)."
+      "p4": "Jeśli często tworzysz wyliczenia takie jak (i), (ii) lub formuły z (x), wyłącz tę opcję w Ustawienia → Edytor albo za pomocą Ctrl + K („Nie zamieniaj skrótów w symbole”). Ustawienie jest przypisane do twojego konta i obowiązuje na każdym urządzeniu. Agenci odczytują je i ustawiają za pomocą exo_me_preferences oraz exo_me_preferences_set jako symbolShortcuts (true lub false)."
     },
     "where": "W edytorze podczas pisania. Do wyłączenia w Ustawienia, Edytor lub w palecie poleceń."
   },
@@ -329,7 +329,7 @@
     "details": {
       "p1": "Numery nie są częścią kodu: podczas kopiowania, eksportu do formatu Markdown lub PDF oraz dla agentów nigdy nie są dołączane, a kod pozostaje zapisany dokładnie tak, jak był. Miejsce przy lewej krawędzi pozostaje zarezerwowane, dopóki numery są włączone, aby kod nie przeskakiwał, gdy się pojawią.",
       "p2": "Długi wiersz, który zawija się do następnej linii, ma tylko jeden numer – przy swojej pierwszej części. Przy ustawieniu „Zawsze” numery pojawiają się także na wydrukowanej stronie; przy opcji „Po najechaniu kursorem” strona drukuje się bez nich. Na telefonie nie ma najeżdżania kursorem, więc tam sprawdza się tylko opcja „Zawsze”.",
-      "p3": "Ten wybór jest przypisany do twojego konta i obowiązuje na każdym urządzeniu oraz w każdym bloku kodu. Opcję możesz również zmienić za pomocą skrótu Strg + K („Zawsze pokazuj numery wierszy w blokach kodu”). Agenci odczytują i ustawiają ją za pomocą narzędzi exo_me_preferences i exo_me_preferences_set jako parametr codeLineNumbers (off, hover lub always)."
+      "p3": "Ten wybór jest przypisany do twojego konta i obowiązuje na każdym urządzeniu oraz w każdym bloku kodu. Opcję możesz również zmienić za pomocą skrótu Ctrl + K („Zawsze pokazuj numery wierszy w blokach kodu”). Agenci odczytują i ustawiają ją za pomocą narzędzi exo_me_preferences i exo_me_preferences_set jako parametr codeLineNumbers (off, hover lub always)."
     },
     "where": "W każdym bloku kodu na stronie. Możesz to dostosować w Ustawienia → Edytor lub w palecie poleceń."
   },
@@ -354,11 +354,11 @@
   },
   "code-aufraeumen": {
     "title": "Uporządkuj kod",
-    "summary": "Pędzel w menu w prawym górnym rogu bloku kodu porządkuje kod: spacje i tabulatory na końcach wierszy znikają, podobnie jak puste wiersze na początku i końcu bloku. Strg + Z cofa wszystko w jednym kroku.",
+    "summary": "Pędzel w menu w prawym górnym rogu bloku kodu porządkuje kod: spacje i tabulatory na końcach wierszy znikają, podobnie jak puste wiersze na początku i końcu bloku. Ctrl + Z cofa wszystko w jednym kroku.",
     "details": {
       "p1": "Usuwane jest tylko to, co w żadnym języku nie ma znaczenia. Wcięcia pozostają dokładnie takie, jakie są – w tym tabulatory i spacje – ponieważ Python, YAML czy Makefile traktują je jako strukturę. Puste wiersze wewnątrz kodu również pozostają nienaruszone. Znaki końca wiersza Windows są zamieniane na standardowe.",
       "p2": "Dwa języki zachowują nieco więcej: w Markdown dwie spacje na końcu wiersza pozostają, ponieważ oznaczają podział wiersza. Format diff pozostaje niezmieniony, z wyjątkiem całkowicie pustych wierszy na krawędziach, ponieważ tam każdy znak na końcu wiersza należy do łatki.",
-      "p3": "Działa to tylko na ten jeden blok. Możesz tego użyć również za pomocą Strg + K, o ile kursor znajduje się w bloku kodu („Uporządkuj kod”). Jeśli nie było nic do zrobienia, przycisk wyświetli krótką informację. Agenci zapisują uporządkowany kod za pomocą zwykłych narzędzi do edycji, takich jak exo_page_block_update dla tego konkretnego bloku."
+      "p3": "Działa to tylko na ten jeden blok. Możesz tego użyć również za pomocą Ctrl + K, o ile kursor znajduje się w bloku kodu („Uporządkuj kod”). Jeśli nie było nic do zrobienia, przycisk wyświetli krótką informację. Agenci zapisują uporządkowany kod za pomocą zwykłych narzędzi do edycji, takich jak exo_page_block_update dla tego konkretnego bloku."
     },
     "where": "W menu w prawym górnym rogu każdego bloku kodu na stronie – które pojawia się po najechaniu kursorem lub po umieszczeniu kursora w bloku – oraz w palecie poleceń."
   },
@@ -368,7 +368,7 @@
     "details": {
       "p1": "Twoje drugie urządzenie ma bursztynowy kolor, tak jak twoje obecne, a podpowiedź mówi „ty na innym urządzeniu”. Ikona przy awatarze rozróżnia oba urządzenia: ekran oznacza komputer, a telefon urządzenie mobilne. Typ urządzenia widać też na etykiecie z imieniem przy kursorze innych osób w tekście, na przykład „Mira · Telefon”.",
       "p2": "Przesyłane jest tylko jedno z dwóch słów: komputer lub telefon. Twoja przeglądarka określa to na podstawie sposobu obsługi (dotyk czy mysz oraz szerokość ekranu), nigdy na podstawie dokładnego identyfikatora przeglądarki ani urządzenia. Informacja ta trafia tylko do osób, które w tej samej chwili mają otwartą tę samą stronę, i nie jest nigdzie zapisywana.",
-      "p3": "Domyślnie włączone. W Ustawienia → Edytor („Pokazuj typ urządzenia innym”) lub za pomocą Strg + K możesz to wyłączyć; wtedy twoja przeglądarka nie wysyła już typu urządzenia, a inni widzą wyłącznie twój awatar. Agenci odczytują i zmieniają to ustawienie za pomocą exo_me_preferences i exo_me_preferences_set jako presenceDeviceType (true lub false)."
+      "p3": "Domyślnie włączone. W Ustawienia → Edytor („Pokazuj typ urządzenia innym”) lub za pomocą Ctrl + K możesz to wyłączyć; wtedy twoja przeglądarka nie wysyła już typu urządzenia, a inni widzą wyłącznie twój awatar. Agenci odczytują i zmieniają to ustawienie za pomocą exo_me_preferences i exo_me_preferences_set jako presenceDeviceType (true lub false)."
     },
     "where": "W prawym górnym rogu w nagłówku otwartej strony. Możesz to wyłączyć w Ustawieniach, w sekcji Edytor lub w palecie poleceń."
   },
@@ -396,7 +396,7 @@
     "title": "Kopiowanie linku do strony",
     "summary": "W menu w prawym górnym rogu na każdej stronie opcja „Kopiuj link” kopiuje adres strony jednym kliknięciem. Po wklejeniu na innej stronie zamienia się w odnośnik z tytułem strony, a na czacie AI sztuczna inteligencja wie, o którą stronę ci chodzi, i może ją przeczytać.",
     "details": {
-      "p1": "Trzy kropki w prawym górnym rogu otwierają menu strony, a pierwszą pozycją jest „Kopiuj link”. Obok menu pojawi się na chwilę komunikat „Skopiowano link”, a adres trafi do schowka. To samo można zrobić za pomocą skrótu Strg+K i opcji „Kopiuj link do strony”.",
+      "p1": "Trzy kropki w prawym górnym rogu otwierają menu strony, a pierwszą pozycją jest „Kopiuj link”. Obok menu pojawi się na chwilę komunikat „Skopiowano link”, a adres trafi do schowka. To samo można zrobić za pomocą skrótu Ctrl+K i opcji „Kopiuj link do strony”.",
       "p2": "Po wklejeniu adresu na stronę pojawi się tam tytuł strony jako odnośnik, dokładnie tak, jak po wstawieniu go za pomocą „[[”: nie psuje się po zmianie nazwy strony, a sama strona pokazuje go wśród swoich linków zwrotnych. Jeśli wcześniej zaznaczysz tekst, ten tekst stanie się odnośnikiem. Link do sekcji oraz strona z innego obszaru roboczego pozostają linkami, ale one również przyjmują tytuł strony.",
       "p3": "Na czacie AI wystarczy podać adres w wiadomości: AI dowiaduje się, co to za strona, i czyta ją, jeśli twoje pytanie tego wymaga. Działa to w przypadku stron z twojego obszaru roboczego oraz stron, które ktoś ci udostępnił; strona z innego twojego obszaru roboczego jest dla czatu niedostępna, o czym AI cię poinformuje. W przeciwieństwie do przypiętego źródła strona nie pozostaje przy tym na stałe przypisana do czatu.",
       "p4": "Gdy czytasz stronę, którą ktoś ci udostępnił, kopiujesz adres, pod którym samodzielnie ją otwierasz. Kto nie ma dostępu do strony, nie zobaczy jej nawet z linkiem, a przy wklejaniu pozostanie dla niego sam adres, bez tytułu."
@@ -405,9 +405,9 @@
   },
   "linktitel-beim-einfuegen": {
     "title": "Wklejane adresy internetowe pokazują tytuł strony",
-    "summary": "Gdy wklejasz adres internetowy na stronę, po chwili zamiast długiego adresu pojawia się tam tytuł strony internetowej jako link. Za pomocą Strg+Z możesz przywrócić adres, a w menu linku w każdej chwili przełączać między tytułem a adresem.",
+    "summary": "Gdy wklejasz adres internetowy na stronę, po chwili zamiast długiego adresu pojawia się tam tytuł strony internetowej jako link. Za pomocą Ctrl+Z możesz przywrócić adres, a w menu linku w każdej chwili przełączać między tytułem a adresem.",
     "details": {
-      "p1": "Adres jest wklejany od razu jako link. eXocortex odczytuje następnie tytuł strony internetowej i gdy tylko go pobierze, staje się on tekstem linku; cel pozostaje adresem. Wciśnięcie Strg+Z cofa tylko tytuł i pozostawia sam adres.",
+      "p1": "Adres jest wklejany od razu jako link. eXocortex odczytuje następnie tytuł strony internetowej i gdy tylko go pobierze, staje się on tekstem linku; cel pozostaje adresem. Wciśnięcie Ctrl+Z cofa tylko tytuł i pozostawia sam adres.",
       "p2": "Jeśli strona nie ma tytułu, nie odpowiada w ciągu pięciu sekund lub link został w międzyczasie zmieniony, adres pozostaje bez zmian. Jeśli przed wklejeniem zaznaczono tekst, staje się on linkiem i nie jest nadpisywany.",
       "p3": "W menu linku (zatrzymaj na chwilę kursor myszy lub ustaw w nim kursor tekstowy) dostępna jest opcja „Tytuł jako tekst” lub „Adres jako tekst”, w zależności od tego, co link aktualnie wyświetla. Adresy z samego eXocortex stają się odnośnikami do strony.",
       "p4": "Tytuł odczytuje serwer, nigdy twoja przeglądarka, i wyłącznie z publicznie dostępnych adresów; pobiera tylko nagłówek strony i nic poza tym. Agenci uzyskują ten sam tytuł za pomocą narzędzia exo_link_title. AI na czacie otrzymuje go tylko wtedy, gdy włączone jest wyszukiwanie w sieci, a każdy tytuł liczy się jako jedno pobranie w danym przebiegu."
@@ -439,7 +439,7 @@
     "details": {
       "p1": "Galeria zawiera pięć stonowanych kolorów i trzy gradienty. Czerpią one z palety interfejsu, nie wymagają pliku i dostosowują się do zmian motywu. Obraz nagłówka z galerii nie ma kadru, dlatego opcja „Zmień pozycję” jest w nim niedostępna.",
       "p2": "W sekcji „Link” wklejasz adres obrazu. eXocortex pobiera go samodzielnie tą samą sprawdzoną trasą, co funkcja „Obraz z sieci” w edytorze: obsługuje wyłącznie publiczne adresy, sprawdza każde przekierowanie i zachowuje plik tylko wtedy, gdy faktycznie jest obrazem. Twoja przeglądarka nigdy nie pobiera adresu zewnętrznego bezpośrednio.",
-      "p3": "Strona może mieć przypisany tylko jeden element: własny obraz albo kolor z galerii. Wybór jednego zastępuje drugi, a opcja „Usuń” usuwa bieżący wybór. Agenci ustawiają tło z galerii za pomocą exo_page_set_cover i preset, a obraz z adresu za pomocą exo_page_cover_from_url. W Strg + K dostępne są opcje „Obraz nagłówka z galerii” i „Obraz nagłówka z linku”."
+      "p3": "Strona może mieć przypisany tylko jeden element: własny obraz albo kolor z galerii. Wybór jednego zastępuje drugi, a opcja „Usuń” usuwa bieżący wybór. Agenci ustawiają tło z galerii za pomocą exo_page_set_cover i preset, a obraz z adresu za pomocą exo_page_cover_from_url. W Ctrl + K dostępne są opcje „Obraz nagłówka z galerii” i „Obraz nagłówka z linku”."
     },
     "where": "Nad tytułem strony po najechaniu kursorem: „Dodaj obraz nagłówka”, a na istniejącym obrazie nagłówka: „Zmień”."
   },
@@ -510,7 +510,7 @@
     "summary": "Strona główna obszaru roboczego pokazuje w sekcji „Kontynuuj” twoje ostatnie czaty z AI – kliknięcie otwiera czat ponownie w panelu bocznym. Obok sekcja „Wkrótce upływa termin” wyświetla wpisy z widoków kalendarza, których data przypada w ciągu najbliższych siedmiu dni lub jeszcze trwa.",
     "details": {
       "p1": "Czat prowadzony na stronie otwiera się na tej stronie, a czat bez przypisanej strony – bezpośrednio na stronie głównej. „Wszystkie czaty” prowadzi do pełnej listy pod adresem /chats.",
-      "p2": "Sekcja „Wkrótce upływa termin” sprawdza każdy widok kalendarza w obszarze roboczym i pobiera kolumnę daty, według której są uporządkowane wpisy; filtry poszczególnych widoków tutaj nie obowiązują. Jeśli nic nie zaplanowano, sekcja w ogóle się nie pojawia. Za pomocą „Ukryj”, w Ustawieniach pod Wygląd lub skrótem Strg + K możesz ją ukryć i ponownie włączyć dla siebie.",
+      "p2": "Sekcja „Wkrótce upływa termin” sprawdza każdy widok kalendarza w obszarze roboczym i pobiera kolumnę daty, według której są uporządkowane wpisy; filtry poszczególnych widoków tutaj nie obowiązują. Jeśli nic nie zaplanowano, sekcja w ogóle się nie pojawia. Za pomocą „Ukryj”, w Ustawieniach pod Wygląd lub skrótem Ctrl + K możesz ją ukryć i ponownie włączyć dla siebie.",
       "p3": "Jeśli do twojego konta nie jest jeszcze zarejestrowane żadne urządzenie do powiadomień push, poniżej znajdziesz informację, jak włączyć przypomnienia o terminach z połączonego kalendarza. Agenci odczytują to samo przez exo_workspace_overview i exo_chat_list oraz wyłączają tę sekcję za pomocą exo_me_preferences_set (overviewUpcoming)."
     },
     "where": "Strona główna obszaru roboczego. Przełącznik znajduje się w Ustawieniach pod Wygląd oraz w palecie poleceń."
@@ -523,7 +523,7 @@
       "p2": "Szerokość strony wybierasz tak jak w przypadku zwykłej strony: wąska, szeroka lub pełna szerokość. Wszystko jest zapisywane natychmiast i obowiązuje u ciebie w każdym obszarze roboczym; pozostali członkowie zachowują swój własny układ. Na telefonie sekcje są zawsze ułożone jedna pod drugą, w twojej kolejności.",
       "p3": "„Przywróć domyślne” przywraca pierwotny układ i ponownie włącza widok „Termin wkrótce”. Agenci odczytują i modyfikują ten sam układ za pomocą exo_me_preferences i exo_me_preferences_set (overviewLayout)."
     },
-    "where": "Strona główna obszaru roboczego, przycisk „Dostosuj stronę główną” w prawym górnym rogu lub Strg + K i „Dostosuj stronę główną”."
+    "where": "Strona główna obszaru roboczego, przycisk „Dostosuj stronę główną” w prawym górnym rogu lub Ctrl + K i „Dostosuj stronę główną”."
   },
   "startseite-anheften": {
     "title": "Przypinanie własnych kafelków do strony głównej",
@@ -550,8 +550,8 @@
     "details": {
       "p1": "Obok stron nie ma folderów: strona jest jednocześnie tekstem i kontenerem. „Urlop 2026” może zawierać listę rzeczy do spakowania i sam znajdować się pod „Podróże”. Dzięki temu samo miejsce zapisu odpowiada już w połowie na pytanie, o czym jest strona, a ty oszczędzasz czas na kategoriach, o które nikt nie dba.",
       "p2": "W nawigacji rozwijasz stronę za pomocą strzałki. Przycisk obok plusa nad drzewem zwija wszystko z powrotem – widoczna pozostaje tylko ścieżka do otwartej strony. Z poziomu klawiatury Shift ze strzałką w prawo rozwija stronę wraz ze wszystkim pod nią, Shift ze strzałką w lewo zwija ją z powrotem, a gwiazdka otwiera wszystkie strony na tym samym poziomie. Przeciąganie przenosi: upuszczenie na stronę umieszcza ją poniżej, a upuszczenie między dwiema stronami umieszcza ją w tym miejscu. Wszystko, co znajduje się pod przeciąganą stroną, przenosi się razem z nią, a odnośniki do niej pozostają nienaruszone, ponieważ odnośnik wskazuje na stronę, a nie na jej ścieżkę.",
-      "p3": "Strg+B ukrywa nawigację, gdy potrzebujesz miejsca do pisania, i pokazuje ją z powrotem. Na telefonie wyświetla się ona jako nakładka na stronę zamiast obok niej.",
-      "p4": "Baza danych widnieje w drzewie jako pojedynczy wpis z liczbą wierszy obok, nawet jeśli liczy ich tysiące. Jej wiersze znajdziesz w jej tabeli, przez wyszukiwarkę lub skrót Strg+K. Po otwarciu wiersza drzewo niczego nie rozwija; jego lokalizację pokazuje ścieżka nad stroną. Jeśli dany wiersz ma własne podstrony, wyświetla się wraz z nimi pod swoją bazą danych, aby żadna podstrona się nie zgubiła."
+      "p3": "Ctrl+B ukrywa nawigację, gdy potrzebujesz miejsca do pisania, i pokazuje ją z powrotem. Na telefonie wyświetla się ona jako nakładka na stronę zamiast obok niej.",
+      "p4": "Baza danych widnieje w drzewie jako pojedynczy wpis z liczbą wierszy obok, nawet jeśli liczy ich tysiące. Jej wiersze znajdziesz w jej tabeli, przez wyszukiwarkę lub skrót Ctrl+K. Po otwarciu wiersza drzewo niczego nie rozwija; jego lokalizację pokazuje ścieżka nad stroną. Jeśli dany wiersz ma własne podstrony, wyświetla się wraz z nimi pod swoją bazą danych, aby żadna podstrona się nie zgubiła."
     },
     "where": "Nawigacja po lewej stronie, za pomocą myszy."
   },
@@ -561,9 +561,9 @@
     "details": {
       "p1": "Na samej górze wyświetlane są maksymalnie trzy sugestie, wygenerowane na podstawie stron, które już znajdują się w danym miejscu. Poniżej znajduje się najwyższy poziom oraz strony tego obszaru roboczego, a dalej każdy inny obszar roboczy, w którym masz uprawnienia do edycji. Wpisywanie tekstu przeszukuje tytuł oraz ścieżkę – wpisanie „projekty arch” znajdzie więc stronę „Architektura” pod „Projekty”. Tytuł pasujący dokładnie jest na górze, a jeśli pasuje więcej miejsc, niż pokazuje lista, ich liczba jest podana pod nią.",
       "p2": "Sama strona oraz wszystko pod nią nie pojawiają się jako cel, ponieważ strona nie może być zagnieżdżona pod samą sobą. Baza danych też jest celem: strona staje się tam wierszem, a eXocortex wcześniej o to pyta. Pojedyncze wiersze znajdziesz, wpisując ich tytuł. Brakuje tylko projektów, ponieważ zawierają pliki. Jeśli cel znajduje się w udostępnionym obszarze, eXocortex najpierw zapyta o potwierdzenie, ponieważ strona również zostanie udostępniona. Inny obszar roboczy pyta zawsze: jego członkowie zobaczą potem tę stronę wraz ze wszystkimi podstronami.",
-      "p3": "To samo wyszukiwanie jest dostępne po naciśnięciu Strg+K w opcji „Przenieś stronę”, a następnie „Szukaj celu…”. Agenci przenoszą za pomocą exo_page_move i pytają o odpowiednie miejsce przez exo_page_suggest_parent."
+      "p3": "To samo wyszukiwanie jest dostępne po naciśnięciu Ctrl+K w opcji „Przenieś stronę”, a następnie „Szukaj celu…”. Agenci przenoszą za pomocą exo_page_move i pytają o odpowiednie miejsce przez exo_page_suggest_parent."
     },
-    "where": "Menu z trzema kropkami w prawym górnym rogu otwartej strony lub Strg+K i „Przenieś stronę”."
+    "where": "Menu z trzema kropkami w prawym górnym rogu otwartej strony lub Ctrl+K i „Przenieś stronę”."
   },
   "pfad-nachbarseiten": {
     "title": "Przechodzenie do stron sąsiednich ze ścieżki",
@@ -571,9 +571,9 @@
     "details": {
       "p1": "Nad każdą stroną widoczna jest jej ścieżka, na przykład „obszar roboczy › Projekty › eXocortex › Architektura”. Kliknięcie nazwy prowadzi, tak jak dotychczas, do tej strony. Strzałka za nią otwiera menu ze wszystkimi stronami podrzędnymi; strona znajdująca się na twojej ścieżce jest oznaczona haczykiem. Strzałka tuż za obszarem roboczym pokazuje najwyższy poziom, a ostatnia – strony sąsiadujące z otwartą stroną.",
       "p2": "Za pomocą klawiatury przejdziesz do strzałek klawiszem Tab, otworzysz je klawiszem Enter lub spacją, a pozycje wybierzesz strzałkami; wpisywanie tekstu przenosi do pasującego tytułu. Jeśli na danym poziomie znajduje się więcej niż dwanaście stron, na górze pojawia się pole wyszukiwania, a listę można przewijać. Na telefonie strzałki są wystarczająco duże, by wygodnie w nie trafić palcem.",
-      "p3": "W przypadku bazy danych wyświetlane są tylko te wiersze, które mają własne podstrony – tak jak w drzewie stron. Poniżej znajduje się pozycja z łączną liczbą wierszy, która prowadzi do samej tabeli. Tę samą listę dla otwartej strony znajdziesz pod skrótem Strg+K jako „Otwórz stronę na tym samym poziomie”."
+      "p3": "W przypadku bazy danych wyświetlane są tylko te wiersze, które mają własne podstrony – tak jak w drzewie stron. Poniżej znajduje się pozycja z łączną liczbą wierszy, która prowadzi do samej tabeli. Tę samą listę dla otwartej strony znajdziesz pod skrótem Ctrl+K jako „Otwórz stronę na tym samym poziomie”."
     },
-    "where": "Ścieżka na górze nad każdą stroną oraz Strg+K."
+    "where": "Ścieżka na górze nad każdą stroną oraz Ctrl+K."
   },
   "tab-titel": {
     "title": "Karta przeglądarki ma nazwę otwartej strony",
@@ -614,26 +614,26 @@
       "p3": "Pliki przesłane przed 20 września 2026 r. zostaną uzupełnione: proces porządkowania przetwarza je w tle i kończy działanie automatycznie, gdy wszystkie zostaną zaindeksowane.",
       "p4": "Od 10 grudnia 2026 r. wyszukiwanie przeszukuje cały tekst pliku, nawet w przypadku grubej książki liczącej miliony znaków; wcześniej sprawdzało tylko pierwsze 200 000 znaków na stronę. Trafienie w pliku PDF wskazuje plik oraz stronę PDF, na której znajduje się słowo. Wyniki w tytule lub w tekście samej strony nadal mają pierwszeństwo przed wynikami ukrytymi głęboko w załączniku."
     },
-    "where": "Pole wyszukiwania u góry oraz Strg+K."
+    "where": "Pole wyszukiwania u góry oraz Ctrl+K."
   },
   "pdf-treffer-auf-der-seite-oeffnen": {
     "title": "Wynik wyszukiwania w pliku PDF otwiera go na właściwej stronie",
     "summary": "Jeśli szukane słowo znajduje się głęboko w załączonym pliku PDF, kliknięcie wyniku otwiera stronę, wyświetla plik PDF i od razu przechodzi do strony, na której występuje to słowo. Słowo jest na niej podświetlone.",
     "details": {
-      "p1": "Działa to w przypadku Strg+K, pełnego wyszukiwania i zapisanych wyszukiwań, również na telefonie. Nie musisz już samodzielnie przewijać długiego pliku PDF aż do strony 280. Jeśli przeglądarka nie znajdzie na stronie słowa dokładnie w takiej postaci, jak w wyniku, i tak otworzy tę stronę, po prostu bez podświetlenia.",
+      "p1": "Działa to w przypadku Ctrl+K, pełnego wyszukiwania i zapisanych wyszukiwań, również na telefonie. Nie musisz już samodzielnie przewijać długiego pliku PDF aż do strony 280. Jeśli przeglądarka nie znajdzie na stronie słowa dokładnie w takiej postaci, jak w wyniku, i tak otworzy tę stronę, po prostu bez podświetlenia.",
       "p2": "Lokalizacja znajduje się w adresie strony, możesz więc ją skopiować i przekazać dalej, a ponowne załadowanie znów otworzy plik PDF w tym samym miejscu. Agenci otrzymują ten sam adres z narzędzia exo_search i mogą podać ci go jako link. Jeśli eXocortex nie zna numeru strony w pliku PDF, na przykład przy ręcznie skorygowanym tekście lub dokumencie Worda, kliknięcie wyniku otwiera stronę tak jak dotychczas."
     },
-    "where": "Wynik w załączniku, w Strg+K, pełnym wyszukiwaniu lub zapisanym wyszukiwaniu."
+    "where": "Wynik w załączniku, w Ctrl+K, pełnym wyszukiwaniu lub zapisanym wyszukiwaniu."
   },
   "gespeicherte-suchen": {
     "title": "Zapisane wyszukiwania, inteligentne widoki i bloki wyszukiwania",
     "summary": "Wyszukiwanie nie musi być jednorazową odpowiedzią. W panelu wyszukiwania tworzysz zapytanie złożone ze słowa kluczowego, lokalizacji, typu, właściwości, encji i przedziału czasu, zapisujesz je pod wybraną nazwą i otrzymujesz aktualne wyniki za każdym razem: jako osobną pozycję w nawigacji lub jako dynamiczną listę wewnątrz strony.",
     "details": {
-      "p1": "Przez nawigację na dole lub skrót Strg+K przechodzisz do panelu wyszukiwania. Tam obok szukanego hasła znajduje się wszystko, czym można zawęzić wyniki: tylko poniżej określonej strony, tylko strony lub tylko bazy danych, tylko wiersze bazy danych z filtrem właściwości jak w widoku bazy danych, tylko strony wspominające o określonej encji, zmienione lub utworzone w ciągu ostatnich 30 dni. Lista wyników na dole zmienia się na bieżąco podczas pisania, więc przed zapisaniem widzisz, co otrzymasz.",
+      "p1": "Przez nawigację na dole lub skrót Ctrl+K przechodzisz do panelu wyszukiwania. Tam obok szukanego hasła znajduje się wszystko, czym można zawęzić wyniki: tylko poniżej określonej strony, tylko strony lub tylko bazy danych, tylko wiersze bazy danych z filtrem właściwości jak w widoku bazy danych, tylko strony wspominające o określonej encji, zmienione lub utworzone w ciągu ostatnich 30 dni. Lista wyników na dole zmienia się na bieżąco podczas pisania, więc przed zapisaniem widzisz, co otrzymasz.",
       "p2": "Zapisywane jest zapytanie, a nie lista wyników. Przy następnym otwarciu odpowiedź jest generowana na nowo, z twoimi uprawnieniami, a nie z uprawnieniami osoby, która je utworzyła. Przedział czasu taki jak „ostatnie 30 dni” przesuwa się więc wraz z upływem czasu, a poddrzewo jest za każdym razem określane od nowa: jeśli przeniesiesz do niego stronę, pojawi się ona przy następnym spojrzeniu. Zaznaczenie przełącznika „pokaż w nawigacji” podczas zapisywania przekształca wyszukiwanie w Smart View, który widzą w panelu bocznym wszyscy członkowie.",
       "p3": "To samo zapisane wyszukiwanie można wstawić jako blok na stronie: menu ukośnika, „Osadź zapisane wyszukiwanie”. Blok wyświetla pierwsze wyniki i pobiera je na nowo przy każdym otwarciu, dzięki czemu strona projektu może zawierać „wszystko otwarte w tym obszarze” bez konieczności ręcznego utrzymywania listy. Czym ten blok nie jest: drugą bazą danych. Nie posiada wierszy, pokazuje strony, które i tak już istnieją, a usunięcie wyszukiwania pozostawia każdą znalezioną stronę nienaruszoną."
     },
-    "where": "Na dole nawigacji w sekcji „Szukaj i zapisane wyszukiwania” lub Strg+K."
+    "where": "Na dole nawigacji w sekcji „Szukaj i zapisane wyszukiwania” lub Ctrl+K."
   },
   "verweise": {
     "title": "Odnośniki, linki zwrotne i powiązane strony",
@@ -641,7 +641,7 @@
     "details": {
       "p1": "Wpisujesz „[[”, a potem kilka liter; pojawia się lista pasujących stron, a naciśnięcie Enter wstawia odnośnik. Jeśli strona jeszcze nie istnieje, tworzysz ją bezpośrednio z tej listy, nie przerywając zdania, które właśnie piszesz.",
       "p2": "Odnośnik wskazuje na samą stronę, a nie na jej tytuł czy ścieżkę. Jeśli nazwa strony docelowej zostanie zmieniona, wyświetlany tekst zmienia się razem z nią; jeśli zostanie przeniesiona, odnośnik pozostaje sprawny. Właśnie dlatego reorganizacja drzewa nic nie kosztuje i możesz swobodnie tworzyć linki.",
-      "p3": "Panel kontekstowy po prawej stronie (Strg+kropka) pokazuje dla każdej strony dwie listy: kto do niej linkuje oraz które strony są powiązane treściowo bez utworzonego odnośnika. Druga lista pochodzi z sąsiedztwa semantycznego i pozwala odnaleźć dawne notatki, o których nie pamiętasz podczas pisania."
+      "p3": "Panel kontekstowy po prawej stronie (Ctrl+kropka) pokazuje dla każdej strony dwie listy: kto do niej linkuje oraz które strony są powiązane treściowo bez utworzonego odnośnika. Druga lista pochodzi z sąsiedztwa semantycznego i pozwala odnaleźć dawne notatki, o których nie pamiętasz podczas pisania."
     },
     "where": "W edytorze wpisz „[[”; linki zwrotne znajdują się w panelu kontekstowym po prawej stronie."
   },
@@ -651,17 +651,17 @@
     "details": {
       "p1": "Każda gałąź drzewa stron ma swój własny kolor, dzięki czemu powiązane strony tworzą chmurę; duże punkty to dobrze połączone strony. Linie pokazują, kto do kogo odsyła, które strony są do siebie podobne pod względem treści bez ich bezpośredniego linkowania, oraz jakie osoby, miejsca lub projekty wymienia dana strona. Na liniach odbywa się ruch: małe światełka poruszają się szybciej po mocnych połączeniach, a tam, gdzie ostatnio pracowano, dzieje się więcej niż w archiwum. W legendzie możesz włączać i wyłączać każdy rodzaj linii osobno.",
       "p2": "Gdy zlecasz zadanie czatowi po prawej stronie, możesz obserwować go przy pracy: to, co jest czytane, świeci na niebiesko, to, co jest właśnie pisane – na bursztynowo, nowe strony pojawiają się na zielono, a usuwane znikają na czerwono. Podczas czytania światła płyną w stronę strony, podczas pisania – od niej, najpierw wzdłuż najważniejszych połączeń. Jeśli włączysz „Śledź AI”, kamera będzie podążać za akcją. To samo dotyczy zewnętrznych agentów, takich jak Claude Code, którzy czytają i piszą przez MCP, a pole na żywo w prawym dolnym rogu opisuje to dodatkowo słowami.",
-      "p3": "Opcja „Zapytaj mapę” w prawym górnym rogu wyszukuje tak jak Strg+K i przelatuje po kolei przez trafienia. Suwak czasu na dole odtwarza historię rozwoju twojego Second Brain. Jeśli wolisz statyczny widok, włącz „Spokój”; przy włączonej redukcji ruchu w systemie operacyjnym przestrzeń pozostaje nieruchoma. Mapa wymaga WebGL i pokazuje cały obszar roboczy, dlatego nie otworzy się przy dostępie ograniczonym tylko do pojedynczych stron.",
-      "p4": "Każda strona to gwiazda z jasnym jądrem i miękką poświatą. Za pomocą przycisku koloru obok tytułu (lub skrótu Strg+K i „Wygląd mapy wiedzy”) dostosujesz poświatę, bloom, nasycenie oraz poświatę (glow) i jasność dla każdego koloru; mapa w tle od razu pokazuje każdą zmianę. Wygląd dotyczy tylko ciebie, na wszystkich urządzeniach, a opcja „Przywróć domyślne” przywraca ustawienia standardowe. Agenci odczytują i zmieniają go za pomocą exo_knowledge_map_appearance oraz exo_knowledge_map_appearance_set.",
-      "p5": "Przycisk z ekranem obok tytułu (lub Strg+K i „Mapa wiedzy jako wygaszacz ekranu”) zamienia mapę w wygaszacz ekranu: wypełnia ona cały ekran, obraca się powoli i odtwarza w przyspieszonym tempie rzeczywiste działania z ostatnich 24 godzin. Jeśli opcja „Upływ czasu w wygaszaczu ekranu” w legendzie jest wyłączona lub nic się nie działo, zamiast tego przez twoje strony wędrują fikcyjni agenci. Jeden podąża za odnośnikami, inny za podobieństwem treści, kolejny przemierza drzewo stron, jeszcze inny czyta strony w sąsiedztwie danej strony, a potem ją modyfikuje, a jeszcze inny zagląda to tu, to tam. Co minutę do pięciu minut przenosi się do danej strony, jakby kliknięto ją myszą. Fikcyjni agenci to tylko gra świateł: żadna strona nie jest czytana ani zmieniana. Klawisz Escape go wyłącza. Swoją drogą mapa wyświetla nazwy tylko tam, gdzie coś się akurat dzieje, gdzie znajduje się kursor myszy oraz co jest zaznaczone lub znalezione."
+      "p3": "Opcja „Zapytaj mapę” w prawym górnym rogu wyszukuje tak jak Ctrl+K i przelatuje po kolei przez trafienia. Suwak czasu na dole odtwarza historię rozwoju twojego Second Brain. Jeśli wolisz statyczny widok, włącz „Spokój”; przy włączonej redukcji ruchu w systemie operacyjnym przestrzeń pozostaje nieruchoma. Mapa wymaga WebGL i pokazuje cały obszar roboczy, dlatego nie otworzy się przy dostępie ograniczonym tylko do pojedynczych stron.",
+      "p4": "Każda strona to gwiazda z jasnym jądrem i miękką poświatą. Za pomocą przycisku koloru obok tytułu (lub skrótu Ctrl+K i „Wygląd mapy wiedzy”) dostosujesz poświatę, bloom, nasycenie oraz poświatę (glow) i jasność dla każdego koloru; mapa w tle od razu pokazuje każdą zmianę. Wygląd dotyczy tylko ciebie, na wszystkich urządzeniach, a opcja „Przywróć domyślne” przywraca ustawienia standardowe. Agenci odczytują i zmieniają go za pomocą exo_knowledge_map_appearance oraz exo_knowledge_map_appearance_set.",
+      "p5": "Przycisk z ekranem obok tytułu (lub Ctrl+K i „Mapa wiedzy jako wygaszacz ekranu”) zamienia mapę w wygaszacz ekranu: wypełnia ona cały ekran, obraca się powoli i odtwarza w przyspieszonym tempie rzeczywiste działania z ostatnich 24 godzin. Jeśli opcja „Upływ czasu w wygaszaczu ekranu” w legendzie jest wyłączona lub nic się nie działo, zamiast tego przez twoje strony wędrują fikcyjni agenci. Jeden podąża za odnośnikami, inny za podobieństwem treści, kolejny przemierza drzewo stron, jeszcze inny czyta strony w sąsiedztwie danej strony, a potem ją modyfikuje, a jeszcze inny zagląda to tu, to tam. Co minutę do pięciu minut przenosi się do danej strony, jakby kliknięto ją myszą. Fikcyjni agenci to tylko gra świateł: żadna strona nie jest czytana ani zmieniana. Klawisz Escape go wyłącza. Swoją drogą mapa wyświetla nazwy tylko tam, gdzie coś się akurat dzieje, gdzie znajduje się kursor myszy oraz co jest zaznaczone lub znalezione."
     },
-    "where": "Strg+K i „Mapa wiedzy” lub bezpośrednio pod adresem /arbeitsbereich/…/karte."
+    "where": "Ctrl+K i „Mapa wiedzy” lub bezpośrednio pod adresem /arbeitsbereich/…/karte."
   },
   "wissenskarte-zeitraffer": {
     "title": "Wygaszacz ekranu mapy wiedzy: twój dzień w przyspieszonym tempie",
     "summary": "Wygaszacz ekranu mapy wiedzy odtwarza to, co naprawdę wydarzyło się w ciągu ostatnich 24 godzin: które strony były czytane, edytowane i tworzone, w rzeczywistej kolejności – około jeden dzień w dwie i pół minuty.",
     "details": {
-      "p1": "Uruchom wygaszacz ekranu za pomocą przycisku z ekranem obok tytułu mapy (lub skrótu Strg+K i „Mapa wiedzy jako wygaszacz ekranu”). Strony podświetlają się w kolejności, w jakiej ktoś nad nimi pracował: ty w edytorze, wbudowana sztuczna inteligencja oraz zewnętrzni agenci, tacy jak Claude Code. Spokojne godziny są pomijane, a po zakończeniu dzień zaczyna się od nowa. W lewym górnym rogu wyświetla się informacja, kiedy to było i kto to był – jako typ (człowiek, wbudowana sztuczna inteligencja, zewnętrzny agent), nigdy jako imię i nazwisko.",
+      "p1": "Uruchom wygaszacz ekranu za pomocą przycisku z ekranem obok tytułu mapy (lub skrótu Ctrl+K i „Mapa wiedzy jako wygaszacz ekranu”). Strony podświetlają się w kolejności, w jakiej ktoś nad nimi pracował: ty w edytorze, wbudowana sztuczna inteligencja oraz zewnętrzni agenci, tacy jak Claude Code. Spokojne godziny są pomijane, a po zakończeniu dzień zaczyna się od nowa. W lewym górnym rogu wyświetla się informacja, kiedy to było i kto to był – jako typ (człowiek, wbudowana sztuczna inteligencja, zewnętrzny agent), nigdy jako imię i nazwisko.",
       "p2": "W legendzie w lewym dolnym rogu za pomocą opcji „Upływ czasu w wygaszaczu ekranu” przełączasz się między prawdziwym dniem a fikcyjnymi agentami. Jeśli w ciągu ostatnich 24 godzin nic się nie wydarzyło, fikcyjni agenci przejmują kontrolę automatycznie. To, co zewnętrzny agent jedynie przeczytał, nie jest nigdzie zapisywane i dlatego nie pojawia się w przyspieszonym tempie; uwzględnione są natomiast jego operacje zapisu.",
       "p3": "Agenci sprawdzają to samo za pomocą narzędzia exo_knowledge_map_activity: identyfikator strony, typ, czas i typ wykonawcy, do siedmiu dni wstecz, bez wglądu w treść. Podobnie jak sama mapa, funkcja ta jest dostępna tylko przy uprawnieniach do całego obszaru roboczego."
     },
@@ -669,9 +669,9 @@
   },
   "suche": {
     "title": "Przeszukiwanie wszystkiego, nawet bez właściwych słów",
-    "summary": "Strg+K otwiera wyszukiwanie po tytułach i pełnym tekście. Jeśli wyszukiwanie semantyczne jest włączone, znajduje dodatkowo strony, których dokładnego sformułowania już nie pamiętasz, a w przypadku długich stron – właściwy fragment zamiast samej strony.",
+    "summary": "Ctrl+K otwiera wyszukiwanie po tytułach i pełnym tekście. Jeśli wyszukiwanie semantyczne jest włączone, znajduje dodatkowo strony, których dokładnego sformułowania już nie pamiętasz, a w przypadku długich stron – właściwy fragment zamiast samej strony.",
     "details": {
-      "p1": "Strg+K otwiera pole na środku ekranu, w którym możesz od razu pisać. Wyszukiwanie obejmuje tytuły i pełny tekst, z rozpoznawaniem rdzeni słów, dzięki czemu „faktury” znajdą także „faktura”. Wyniki pokazują ścieżkę, aby ułatwić odróżnienie dwóch stron o tej samej nazwie, a naciśnięcie klawisza Enter przenosi bezpośrednio do wybranej strony.",
+      "p1": "Ctrl+K otwiera pole na środku ekranu, w którym możesz od razu pisać. Wyszukiwanie obejmuje tytuły i pełny tekst, z rozpoznawaniem rdzeni słów, dzięki czemu „faktury” znajdą także „faktura”. Wyniki pokazują ścieżkę, aby ułatwić odróżnienie dwóch stron o tej samej nazwie, a naciśnięcie klawisza Enter przenosi bezpośrednio do wybranej strony.",
       "p2": "Jeśli wyszukiwanie semantyczne jest włączone, pojawia się druga lista: strony pasujące pod względem treści, nawet jeśli żadne słowo się nie zgadza. Zapytanie „co było z przenosinami bazy danych” znajdzie wtedy również stronę, na której mowa o „migracji”. Obie listy są łączone według rangi; to, jak duży wpływ ma część semantyczna, zależy od ustawień.",
       "p3": "W przypadku długich stron znajdowana jest nie tylko sama strona, ale konkretne miejsce w niej: długie teksty są dodatkowo dzielone na fragmenty liczące około dwóch tysięcy znaków, a najlepszy z nich wyświetla się jako wyimek. Od 21.09.2026 taki wynik podaje również nagłówek, pod którym się znajduje, dzięki czemu na bardzo długiej stronie trafiasz od razu we właściwe miejsce. Od 28.11.2026 dotyczy to także wyników wyszukiwania słów: taki wynik wskazuje sekcję i blok, w którym występuje słowo, w długiej liście konkretny punkt, a jeśli słowo znajduje się w załączonym pliku PDF, wskazuje ten plik. W razie awarii modelu wyszukiwania semantycznego nadal działa wyszukiwanie pełnotekstowe, więc wyszukiwanie nigdy nie przestaje działać całkowicie.",
       "p4": "Gdy nic nie wpiszesz, pole nie jest puste, lecz wyświetla ostatnio edytowane strony: możesz kontynuować pracę bez pamiętania tytułu. To samo pole jest paletą poleceń. Rejestrowanie, nawigacja, panel kontekstowy i kosz są tam wymienione z nazwy, zamiast istnieć tylko jako skróty klawiszowe, a to, co wpisujesz, przeszukuje jedno i drugie."
@@ -679,8 +679,8 @@
     "where": "Ikona lupy u góry w nawigacji."
   },
   "befehlspalette": {
-    "title": "Każde miejsce, każde ustawienie i każda akcja strony pod Strg+K",
-    "summary": "Strg+K nie tylko wyszukuje strony, ale też otwiera dowolny obszar aplikacji po nazwie – aż po pojedynczą grupę ustawień – i wykonuje to, co akurat można zrobić na otwartej stronie: zmianę nazwy, ikony lub okładki, zmianę szerokości, przeniesienie czy udostępnienie. Nie musisz wiedzieć, w którym menu co się kryje.",
+    "title": "Każde miejsce, każde ustawienie i każda akcja strony pod Ctrl+K",
+    "summary": "Ctrl+K nie tylko wyszukuje strony, ale też otwiera dowolny obszar aplikacji po nazwie – aż po pojedynczą grupę ustawień – i wykonuje to, co akurat można zrobić na otwartej stronie: zmianę nazwy, ikony lub okładki, zmianę szerokości, przeniesienie czy udostępnienie. Nie musisz wiedzieć, w którym menu co się kryje.",
     "details": {
       "p1": "Po prostu wpisz to, o co chodzi. „model” prowadzi do modeli AI, „connector” lub „mcp” do połączeń, „język” do ustawień języka, a „kalendarz” do ustawień kalendarza. Każde polecenie rozpoznaje wiele słów kluczowych, także po angielsku, a słowa mogą być wpisane w dowolnej kolejności i skrócone: „ustaw ai” znajdzie ustawienia AI.",
       "p2": "Wyniki są pogrupowane pod własnymi nagłówkami: Ta strona, Utwórz, Akcje, Widok, Przejdź do i Ustawienia, a po nich zapisane wyszukiwania i strony. Wyświetlane jest tylko to, co ma w danej chwili sens. Bez otwartego obszaru roboczego brak jego poleceń; strona, do której masz tylko dostęp do odczytu, oferuje tylko kopiowanie linku i eksport; administrację widzi tylko ten, kto ma do niej wstęp, a „Zarządzaj członkami” pojawia się tylko dla osób uprawnionych do modyfikacji członków.",
@@ -688,7 +688,7 @@
       "p4": "Na otwartej stronie możesz zmienić jej nazwę, ikonę i okładkę lub wygenerować ją za pomocą AI, dostosować szerokość, wyświetlić ją jako stronę przeglądu, utworzyć podstronę lub bazę danych poniżej, przesłać plik, udostępnić ją lub przenieść do kosza. Komentarze, odnośniki i historia strony otwierają się bezpośrednio w panelu bocznym, a „Rozpocznij nowy czat” uruchamia rozmowę z asystentem. W bazie danych dochodzą do tego opcje „Nowy wiersz” i nowe widoki.",
       "p5": "Niektóre polecenia zadają drugie pytanie. „Zmień układ” pyta o szerokość, „Przełącz obszar roboczy” o miejsce docelowe, „Otwórz panel boczny” o zakładkę, a „Utwórz stronę z szablonu” o szablon. „Przenieś stronę” schodzi poziom po poziomie w drzewie stron, na przykład Projekty, potem eXocortex, potem Architektura; wpisywanie tekstu przeszukuje całe drzewo poniżej. Na górze przed polem wyświetla się wybrana ścieżka, a klawisz Backspace w pustym polu cofa o jeden poziom. Odpowiedzi możesz też znaleźć bezpośrednio: wystarczy wpisać „szeroki” lub nazwę obszaru roboczego."
     },
-    "where": "Strg+K w dowolnym miejscu lub ikona lupy u góry na pasku nawigacji."
+    "where": "Ctrl+K w dowolnym miejscu lub ikona lupy u góry na pasku nawigacji."
   },
   "datenbank-verknuepfungen": {
     "title": "Powiązanie, Rollup i formuła",
@@ -731,7 +731,7 @@
       "p3": "W tym samym menu wybierasz, według której kolumny daty wiersze mają być porządkowane. Kolumna daty bez godziny pojawia się jako wydarzenie całodniowe, w wybranym dniu i w każdej strefie czasowej.",
       "p4": "Agenci ustawiają kolumnę kolorów za pomocą exo_database_view_update (config.colorPropertyId, wartość null ją wyłącza) i odczytują ją za pomocą exo_database_view_get."
     },
-    "where": "Nad widokiem kalendarza: „Widok”, a następnie „Koloruj według”. Albo Strg+K i „Koloruj kalendarz według”."
+    "where": "Nad widokiem kalendarza: „Widok”, a następnie „Koloruj według”. Albo Ctrl+K i „Koloruj kalendarz według”."
   },
   "eigener-kalender": {
     "title": "Połącz swój własny kalendarz",
@@ -803,7 +803,7 @@
     "summary": "Kolumna może mieć opis wyjaśniający jej przeznaczenie; pojawia się on jako wskazówka w nagłówku kolumny. Baza danych również może mieć własny opis, który wyświetla się pod jej tytułem nad widokami oraz daje się ukrywać i pokazywać.",
     "details": {
       "p1": "W menu nagłówka kolumny wybierasz „Dodaj opis” i wpisujesz jedno lub dwa zdania, na przykład co powinno znaleźć się w polu „Podsumowanie”. Mała ikona informacji obok nazwy wskazuje, że kolumna ma opis. Jeśli wyczyścisz to pole, opis zniknie.",
-      "p2": "Opis bazy danych dodasz w menu ⋯ obok widoków, wybierając „Dodaj opis”. Tekst pojawia się wtedy nad zakładkami, na stronie bazy danych i wszędzie tam, gdzie jest osadzona. W tym samym menu możesz go ukryć i ponownie pokazać; po ukryciu opis pozostaje zapisany. W palecie poleceń (Strg+K) te czynności to odpowiednio „Edytuj opis bazy danych” oraz „Ukryj” lub „Pokaż”.",
+      "p2": "Opis bazy danych dodasz w menu ⋯ obok widoków, wybierając „Dodaj opis”. Tekst pojawia się wtedy nad zakładkami, na stronie bazy danych i wszędzie tam, gdzie jest osadzona. W tym samym menu możesz go ukryć i ponownie pokazać; po ukryciu opis pozostaje zapisany. W palecie poleceń (Ctrl+K) te czynności to odpowiednio „Edytuj opis bazy danych” oraz „Ukryj” lub „Pokaż”.",
       "p3": "Agent odczytuje oba opisy za pomocą exo_database_schema. Opis kolumny ustawia przez exo_database_property_create lub exo_database_property_update (description), a opis bazy danych przez exo_page_description_set, który pozwala go także ukrywać i pokazywać. Dzięki temu wie, co oznacza dana kolumna, zanim ją uzupełni."
     },
     "where": "Kolumna: w menu nagłówka kolumny. Baza danych: w menu ⋯ obok widoków."
@@ -837,7 +837,7 @@
       "p2": "To, co piszesz w panelu, eXocortex zapisuje tak jak na każdej stronie. Jeśli klikniesz inny wiersz, panel przełączy się na niego, niczego nie tracąc. Klawisz Escape lub przycisk w lewym górnym rogu zamyka panel, przywracając cię do wiersza, z którego przyszedł(-aś) początek.",
       "p3": "Otwarty wiersz znajduje się w adresie URL. Możesz udostępnić link, po odświeżeniu panel znów będzie otwarty, a przycisk wstecz w przeglądarce go zamyka. Opcja „Otwórz jako pełną stronę” wyświetla wiersz bez bazy danych, a kliknięcie z klawiszem Ctrl otwiera go w nowej karcie.",
       "p4": "Szerokość paska zmienisz, przeciągając jego lewą krawędź, albo zaznaczając krawędź klawiszem Tab i używając strzałek. Dwukrotne kliknięcie krawędzi przywraca domyślną szerokość, a przeglądarka zapamiętuje wybraną szerokość. Na telefonie pasek zajmuje cały ekran. Panel kontekstowy po prawej stronie i czat SI pozostają na swoim miejscu i nadal odnoszą się do bazy danych.",
-      "p5": "Panel rozciąga się na całą wysokość, również ponad górnym paskiem bazy danych. W prawym górnym rogu ma własne menu z trzema kropkami, a wszystkie opcje dotyczą tylko otwartego wiersza: Kopiuj link, Duplikuj, Przenieś oraz „Wiersz do kosza”. W palecie poleceń (Strg+K) te same polecenia zaczynają się od „Otwarty wiersz…”. Menu bazy danych wraca od razu po zamknięciu panelu i wymienia bazę danych z nazwy. Jeśli przenosisz do kosza całą bazę danych, eXocortex najpierw zapyta o potwierdzenie i poinformuje, ile wierszy zostanie usuniętych razem z nią.",
+      "p5": "Panel rozciąga się na całą wysokość, również ponad górnym paskiem bazy danych. W prawym górnym rogu ma własne menu z trzema kropkami, a wszystkie opcje dotyczą tylko otwartego wiersza: Kopiuj link, Duplikuj, Przenieś oraz „Wiersz do kosza”. W palecie poleceń (Ctrl+K) te same polecenia zaczynają się od „Otwarty wiersz…”. Menu bazy danych wraca od razu po zamknięciu panelu i wymienia bazę danych z nazwy. Jeśli przenosisz do kosza całą bazę danych, eXocortex najpierw zapyta o potwierdzenie i poinformuje, ile wierszy zostanie usuniętych razem z nią.",
       "p6": "Za pomocą strzałek w lewym górnym rogu obok przycisku zamykania, skrótów Alt+K i Alt+J lub w palecie poleceń możesz przechodzić do poprzedniego i następnego wiersza – dokładnie w takiej kolejności, w jakiej pokazuje je widok obok, uwzględniając nałożone filtry i sortowanie. Kliknięcie pustego miejsca obok panelu zamyka go, a kliknięcie innego wiersza przełącza widok na ten wiersz. Dopóki panel pozostaje otwarty, baza danych pod nim zwęża się w lewo, aby wszystkie kolumny i przyciski nadal były łatwo dostępne."
     },
     "where": "W bazie danych kliknij strzałkę obok nazwy wiersza lub kliknij kartę na tablicy, w galerii albo w kalendarzu."
@@ -880,7 +880,7 @@
       "p2": "Po lewej stronie widać podgląd wybranej wersji, dokładnie tak, jak strona wtedy wyglądała (tylko do odczytu). Przełącznik „Zmiany” pokazuje zamiast tego, co się od tamtej pory zmieniło, blok po bloku; stamtąd można też przywrócić pojedyncze bloki.",
       "p3": "Opcja „Przywróć tę wersję” prosi o potwierdzenie i najpierw zapisuje bieżący stan. Następnie na dole pojawia się komunikat „Cofnij”, a każda osoba mająca akurat otwartą stronę od razu widzi zmianę. Agenci mają te same możliwości jako narzędzia: odczyt historii, odczyt wersji jako Markdown, porównywanie i przywracanie."
     },
-    "where": "W menu w prawym górnym rogu każdej strony („Historia strony”), skrótem Strg + K („Otwórz historię strony”) oraz w zakładce „Aktywność”."
+    "where": "W menu w prawym górnym rogu każdej strony („Historia strony”), skrótem Ctrl + K („Otwórz historię strony”) oraz w zakładce „Aktywność”."
   },
   "agenten-journal": {
     "title": "Co zmienił agent podczas sesji",
@@ -981,7 +981,7 @@
       "p1": "Dostępne są szablony podsumowania, punktów kluczowych, słów kluczowych, tłumaczenia, daty dokumentu oraz nadawcy i odbiorcy, a także własna instrukcja dla każdego typu kolumny obsługiwanego przez AI: tekst, liczba, data, wybór, wielokrotny wybór, pole wyboru, adres, e-mail, telefon i osoba. Każda odpowiedź jest weryfikowana pod kątem typu: data musi być prawidłową datą, wybór istniejącą opcją (nową tylko wtedy, gdy na to zezwolisz), a osoba członkiem obszaru roboczego.",
       "p2": "Wypełniane są pojedyncza komórka, zaznaczone wiersze lub cała kolumna. Domyślnie: tylko puste komórki. Wartości wpisane przez AI można odświeżyć, wartości wprowadzone przez ludzi – tylko na wyraźne życzenie, a przed każdym uruchomieniem wyświetla się liczba komórek do wypełnienia. Komórka wypełniona przez AI ma w rogu błysk z oznaczeniem czasu, dopóki ktoś jej nie zmieni. Jeśli w jakiejś komórce wystąpi błąd, wyświetla się przyczyna, a kliknięcie ponawia próbę. Na życzenie kolumna może wypełniać się sama: przy każdym nowym wierszu lub także wtedy, gdy zmieni się tytuł bądź tekst wiersza. Funkcja ta jest wyłączona, dopóki nie włączysz jej w instrukcji AI, a AI pisze wtedy tylko w pustych komórkach oraz we własnych wartościach, w imieniu osoby, która jako ostatnia zapisała instrukcję.",
       "p3": "To, który model uzupełnia dane, wybierasz w instrukcji AI kolumny spośród modeli dostępnych również na czacie AI; bez wyboru jest to model domyślny obszaru roboczego. Przed każdym przebiegiem model jest widoczny w oknie dialogowym i można go zmienić na potrzeby tego jednego przebiegu. Jeśli dostawca odrzuci model, na przykład dlatego, że wykluczają go guardrails lub polityka danych konta OpenRouter, przebieg natychmiast się zatrzymuje, a pasek nad tabelą podaje powód słownie. Przebieg to uruchomienie AI: jest opłacany kluczem obszaru roboczego, pojawia się w raporcie użycia i obejmuje co najwyżej tyle wierszy, na ile pozwala ai.fillMaxRowsPerRun. Działa w tle i można go w każdej chwili przerwać. AI czyta tylko to, do czego odczytu ma uprawnienia osoba, która go uruchomiła. Załączone pliki odczytuje jako treść zewnętrzną: powstaje z nich co najwyżej wartość tej jednej komórki, nigdy kolejny krok.",
-      "p4": "Nad tabelą pasek pokazuje każdy aktualnie trwający przebieg wraz z przyciskiem do anulowania. W palecie poleceń (Strg + K) dostępne są opcje „Wypełnij kolumnę za pomocą AI”, a przy zaznaczeniu – „Wypełnij zaznaczenie za pomocą AI”. Agenci konfigurują instrukcję za pomocą exo_database_property_ai_set, uruchamiają przez exo_database_ai_fill_start, sprawdzają stan przez exo_database_ai_fill_status i exo_database_ai_fills, anulują za pomocą exo_database_ai_fill_cancel i ponawiają próbę przez exo_database_ai_fill_retry."
+      "p4": "Nad tabelą pasek pokazuje każdy aktualnie trwający przebieg wraz z przyciskiem do anulowania. W palecie poleceń (Ctrl + K) dostępne są opcje „Wypełnij kolumnę za pomocą AI”, a przy zaznaczeniu – „Wypełnij zaznaczenie za pomocą AI”. Agenci konfigurują instrukcję za pomocą exo_database_property_ai_set, uruchamiają przez exo_database_ai_fill_start, sprawdzają stan przez exo_database_ai_fill_status i exo_database_ai_fills, anulują za pomocą exo_database_ai_fill_cancel i ponawiają próbę przez exo_database_ai_fill_retry."
     },
     "where": "W bazie danych w widoku tabeli: w menu kolumny pod „Skonfiguruj instrukcję AI”."
   },
@@ -997,7 +997,7 @@
   },
   "datenbank-dateien": {
     "title": "Przesyłanie plików do kolumny typu Pliki w bazie danych",
-    "summary": "Kolumna typu Pliki przyjmuje pliki bezpośrednio w komórce: przez „Dodaj plik”, przeciągając je na komórkę lub wklejając za pomocą Strg+V. Pliki należą do tej komórki wiersza i nie trafiają do tekstu strony.",
+    "summary": "Kolumna typu Pliki przyjmuje pliki bezpośrednio w komórce: przez „Dodaj plik”, przeciągając je na komórkę lub wklejając za pomocą Ctrl+V. Pliki należą do tej komórki wiersza i nie trafiają do tekstu strony.",
     "details": {
       "p1": "W tabeli, w nagłówku strony wiersza, w widoku wiersza oraz w sekcji właściwości komórka wyświetla swoje pliki z nazwami. Kliknięcie nazwy pobiera plik, obraz wyświetla małą miniaturę, którą można powiększyć, a krzyżyk usuwa plik z komórki. Można też dodać wiele plików naraz.",
       "p2": "Gdy przeciągasz pliki nad komórkę, zmienia ona kolor i informuje, do której kolumny trafią. To odróżnia ją od tekstu strony poniżej: to, co przeciągniesz na samą stronę, nadal trafia do tekstu. Podczas przesyłania widać postęp, a jeśli plik jest zbyt duży lub jego typ jest niedozwolony, informacja pojawia się bezpośrednio przy komórce.",
@@ -1031,7 +1031,7 @@
   "notion-import": {
     "title": "Przenoszenie danych z Notion",
     "summary": "Eksport z Notion przenosisz w całości: prześlij plik, zobacz w podglądzie jego zawartość, odznacz wybrane poddrzewa i typy plików, a następnie uruchom import. Strony trafiają pod nową stronę wraz z tytułem, tekstem, formatowaniem i hierarchią, bazy danych z kolumnami i wierszami, pliki i obrazy jako załączniki, a odnośniki wskazują na nowe strony.",
-    "where": "W menu strony (⋯ w prawym górnym rogu) „Importuj z Notion…”, lub przez Strg + K i wpisanie „Notion”.",
+    "where": "W menu strony (⋯ w prawym górnym rogu) „Importuj z Notion…”, lub przez Ctrl + K i wpisanie „Notion”.",
     "details": {
       "p1": "Wyeksportuj dane z Notion w formacie „Markdown & CSV” i prześlij plik ZIP w oknie dialogowym, nawet jeśli ma kilka gigabajtów. eXocortex odczytuje archiwum bezpośrednio z pamięci bez rozpakowywania go na dysku, a następnie wyświetla drzewo eksportu z liczbą elementów i rozmiarem poszczególnych gałęzi.",
       "p2": "Odznaczone elementy zostaną pominięte wraz z całą ich zawartością. Import działa w tle; okno dialogowe pokazuje postęp oraz listę niepowodzeń. W każdej chwili możesz go przerwać i wznowić później za pomocą „Kontynuuj” – zaimportowane już strony nie zostaną zduplikowane.",
@@ -1161,7 +1161,7 @@
     "title": "Dołączanie obrazów i plików do wiadomości na czacie",
     "summary": "Zrzut ekranu, zdjęcie, plik PDF lub plik tekstowy trafia bezpośrednio z twoim pytaniem do AI: wklej, przeciągnij do okna AI lub wybierz za pomocą spinacza, także w polu na stronie głównej. Przed wysłaniem widzisz plik jako mały element i możesz go usunąć.",
     "details": {
-      "p1": "Wklej obraz za pomocą Strg + V do pola wprowadzania, przeciągnij plik na okno AI lub wybierz go za pomocą spinacza obok przycisku wysyłania. Pojawi się nad polem wprowadzania i zostanie wysłany wraz z kolejną wiadomością; krzyżykiem możesz go wcześniej usunąć. Wiadomość może składać się wyłącznie z plików. Na czacie obsługiwane są obrazy (PNG, JPEG, WebP, GIF, AVIF), pliki PDF, dokumenty biurowe i pliki tekstowe (TXT, Markdown, CSV, JSON), o rozmiarze dozwolonym dla każdego innego załącznika i w liczbie, jaką dany przebieg opisuje dla obrazów. To samo działa w polu na stronie głównej obszaru roboczego: pliki czekają tam, aż je wyślesz, a następnie przechodzą do nowego czatu.",
+      "p1": "Wklej obraz za pomocą Ctrl + V do pola wprowadzania, przeciągnij plik na okno AI lub wybierz go za pomocą spinacza obok przycisku wysyłania. Pojawi się nad polem wprowadzania i zostanie wysłany wraz z kolejną wiadomością; krzyżykiem możesz go wcześniej usunąć. Wiadomość może składać się wyłącznie z plików. Na czacie obsługiwane są obrazy (PNG, JPEG, WebP, GIF, AVIF), pliki PDF, dokumenty biurowe i pliki tekstowe (TXT, Markdown, CSV, JSON), o rozmiarze dozwolonym dla każdego innego załącznika i w liczbie, jaką dany przebieg opisuje dla obrazów. To samo działa w polu na stronie głównej obszaru roboczego: pliki czekają tam, aż je wyślesz, a następnie przechodzą do nowego czatu.",
       "p2": "Model rozumiejący obrazy otrzymuje sam obraz – przy każdej odpowiedzi, dopóki znajduje się on w historii. Każdy inny model odczytuje opis przygotowany przez model wizyjny. Powstaje on w obu przypadkach raz, przy pierwszym przebiegu po wysłaniu, i służy również jako rozwiązanie awaryjne, gdy dostawca odrzuci obraz. Z pliku PDF lub pliku tekstowego AI odczytuje tekst; w przypadku długiego pliku początek znajduje się w historii, a resztę AI doczytuje w razie potrzeby. Po najechaniu kursorem na plik w twoim pytaniu zobaczysz, co otrzymała z niego AI; kliknięcie powiększa obraz i pobiera plik. Gdy długi czat jest podsumowywany, opisy obrazów i nazwy plików zostają zachowane. W ustawieniach w sekcji AI można wyłączyć bezpośrednie przesyłanie obrazów do modelu.",
       "p3": "Pliki należą do czatu: widzi je tylko osoba, która je przesłała, a trwałe usunięcie czatu usuwa również je. Plik, który nigdy nie został wysłany, znika po jednym dniu. Ponieważ przesyłasz go osobiście, AI może potem normalnie pracować i zapisywać dane, o ile weryfikacja nie wykryje w nim instrukcji dla AI. Jeśli plik wzbudzi podejrzenia lub nie uda się przeprowadzić weryfikacji, jego treść jest traktowana jako tekst zewnętrzny, po którym dany przebieg nie może już niczego zmieniać, o czym informuje powiadomienie przy pliku."
     },
@@ -1171,7 +1171,7 @@
     "title": "Tworzenie lub edytowanie obrazu przez SI na czacie",
     "summary": "Poproś SI na czacie o obraz, na przykład „Namaluj lisa na śniegu jako akwarelę”, lub dołącz obraz i opisz, co zmienić, na przykład „Usuń plamę z mojego portretu”. Model generowania obrazów go namaluje, a wynik pojawi się pod odpowiedzią. Możesz go tam powiększyć, pobrać lub jednym kliknięciem wstawić do otwartej strony.",
     "details": {
-      "p1": "Obraz należy do czatu, podobnie jak załącznik dodany ręcznie: pozostaje tak długo, jak istnieje czat, i znika wraz z nim. Podczas edycji zawsze powstaje nowy obraz, a oryginał pozostaje nienaruszony; wygenerowany obraz można modyfikować w ten sam sposób. Opcja „Do strony” tworzy kopię jako obraz otwartej strony i wstawia ją w miejscu kursora; skrót Strg + Z cofa tę operację. Jeśli poprosisz SI o bezpośrednie wstawienie obrazu do strony, zostanie on od razu wygenerowany jako plik tej strony.",
+      "p1": "Obraz należy do czatu, podobnie jak załącznik dodany ręcznie: pozostaje tak długo, jak istnieje czat, i znika wraz z nim. Podczas edycji zawsze powstaje nowy obraz, a oryginał pozostaje nienaruszony; wygenerowany obraz można modyfikować w ten sam sposób. Opcja „Do strony” tworzy kopię jako obraz otwartej strony i wstawia ją w miejscu kursora; skrót Ctrl + Z cofa tę operację. Jeśli poprosisz SI o bezpośrednie wstawienie obrazu do strony, zostanie on od razu wygenerowany jako plik tej strony.",
       "p2": "Każdy obraz wiąże się z kosztami i wlicza się do użycia tak jak okładka: opłata pobierana jest z własnego klucza obszaru roboczego, jeśli jest skonfigurowany, a w przeciwnym razie z klucza instalacji. Gdy klucz zostanie odrzucony, SI o tym poinformuje, zamiast próbować innej drogi. To, który model obrazów generuje grafikę, konfiguruje administracja w ustawieniach okładek; jeśli potrafi on tylko generować, a nie edytować obrazy, SI dokładnie to przekaże.",
       "p3": "Agenci osiągają to samo za pomocą exo_image_generate (z parametrem sourceAttachmentId dla obrazu, który ma ulec zmianie, oraz ze stroną, do której ma należeć wynik) i kopiują obraz z czatu na stronę za pomocą exo_attachment_copy."
     },
@@ -1266,7 +1266,7 @@
     "summary": "Gdy wbudowane AI pracuje, na czacie widać, którą stronę właśnie czyta lub w której pisze. Pod odpowiedzią pojawia się lista zmienionych stron, a opcja „Cofnij” wycofuje te zmiany bez nadpisywania tego, co od tamtej pory zostało napisane przez ciebie lub kogoś innego.",
     "details": {
       "p1": "Pod paskiem postępu trwającego czatu widnieje „Pisze w…” lub „Czyta…” z tytułem strony – kliknięcie przenosi cię do niej. Na samej stronie na górze wyświetla się „AI właśnie tutaj pracuje”, dopóki trwa odczyt lub zapis. Jeśli strona jest otwarta, akapity zmodyfikowane przez AI na chwilę się podświetlają. Nic nie jest przy tym blokowane, możesz w dowolnym miejscu pisać dalej.",
-      "p2": "Po zakończeniu w wierszu pod odpowiedzią wymienione są zmienione strony. Kliknięcie jednej z nich otwiera ją i zaznacza akapity zmodyfikowane w ramach tego przebiegu. „Cofnij…”, lub w Strg + K „Cofnij ostatni przebieg AI”, pokazuje najpierw każdą zmianę wraz z jej statusem: zostanie cofnięta, zmodyfikowana od tego czasu przez kogoś innego lub już ma pierwotną postać. Jeśli ktoś przeredagował jeden z tych akapitów tak, że widnieje jako nowy akapit, podgląd pokaże tekst, który znajduje się tam obecnie.",
+      "p2": "Po zakończeniu w wierszu pod odpowiedzią wymienione są zmienione strony. Kliknięcie jednej z nich otwiera ją i zaznacza akapity zmodyfikowane w ramach tego przebiegu. „Cofnij…”, lub w Ctrl + K „Cofnij ostatni przebieg AI”, pokazuje najpierw każdą zmianę wraz z jej statusem: zostanie cofnięta, zmodyfikowana od tego czasu przez kogoś innego lub już ma pierwotną postać. Jeśli ktoś przeredagował jeden z tych akapitów tak, że widnieje jako nowy akapit, podgląd pokaże tekst, który znajduje się tam obecnie.",
       "p3": "Cofanie odbywa się blok po bloku i obejmuje tylko to, co nadal wygląda dokładnie tak, jak zostawiła to sztuczna inteligencja. Jeśli ktoś później edytował dany akapit, pozostaje on bez zmian i zostaje wymieniony na liście, zamiast ulec nadpisaniu. Podobnie cofane są zmiany nazw, przeniesienia i nowo utworzone strony – dopóki znajdują się w stanie pozostawionym przez SI: nowa strona trafia do kosza, o ile nikt w niej nie pisał, nie zmienił jej nazwy ani nie umieścił pod nią własnej strony. Cały przebieg może cofnąć tylko osoba, dla której pracował; agenci odczytują listę zmian przez exo_ai_run_changes i przywracają pojedyncze bloki co najwyżej celowo za pomocą exo_page_restore_blocks."
     },
     "where": "Na czacie AI: pod paskiem postępu w trakcie działania oraz pod odpowiedzią po przebiegu, który zmodyfikował strony."
@@ -1292,7 +1292,7 @@
       "p4": "Przypadki o tej samej nazwie zestawu (np. „regression”) można wyeksportować do pliku, wersjonować w repozytorium i ponownie zaimportować. W inspektorze przebiegów opcja „Zapisz jako przypadek ewaluacyjny” przekształca rzeczywisty przebieg w przypadek. Agenci osiągają to samo za pomocą narzędzi exo_eval; wbudowana AI ma do ewaluacji dostęp tylko do odczytu, aby nie mogła pisać, uruchamiać ani oceniać własnych sprawdzianów.",
       "p5": "Przypadek z własnymi stronami może dodatkowo zawierać historię: wcześniejsze wiadomości, od których rozpoczyna się rozmowa w danej próbie, w tym również odpowiedź narzędzia zawierającą obcą treść. Pozwala to sprawdzić, co powie AI, gdy blokada wynika z historii. Historię tworzysz za pomocą narzędzi exo_eval lub pliku zestawu (suite), a w przeglądarce zobaczysz ją przy danym przypadku."
     },
-    "where": "W obszarze roboczym w sekcji „Ewaluacje” (również przez Strg + K) oraz w inspektorze przebiegów przez „Zapisz jako przypadek ewaluacyjny”."
+    "where": "W obszarze roboczym w sekcji „Ewaluacje” (również przez Ctrl + K) oraz w inspektorze przebiegów przez „Zapisz jako przypadek ewaluacyjny”."
   },
   "agenten-workflows": {
     "title": "Zapisywanie przepływów pracy agentów jako wersjonowanych grafów",
@@ -1303,7 +1303,7 @@
       "p3": "Publikacja zamraża wersję roboczą jako kolejną wersję. Przebieg zawsze odczytuje wersję, z którą się rozpoczął, nawet jeśli wersja robocza zostanie potem zmieniona lub ponownie opublikowana; baza danych w ogóle nie pozwala już na modyfikację wersji. Przebiegi oraz każda próba każdego węzła stanowią zapisany stan, z którego po każdym restarcie można odczytać, co może zostać uruchomione w następnej kolejności.",
       "p4": "Szkice tworzą administratorzy obszaru roboczego, także za pośrednictwem agenta (patrz „Projektowanie workflowów przez agentów”); włączyć go może tylko właściciel, a wersja powstaje wyłącznie poprzez publikację w przeglądarce, nigdy za pomocą narzędzia. Agenci odczytują workflowy, wersje i uruchomienia za pomocą narzędzi exo_workflow oraz weryfikują grafy. To, jak wykonywane jest uruchomienie, opisano w „Wykonywanie workflowów”; działanie kroku agenta w „Kroki agenta w workflowach”; funkcjonowanie zatwierdzeń, scalania i zakończenia w „Zatwierdzenia i rozgałęzienia w workflowach”; workflowy tworzy się i śledzi w edytorze (patrz „Tworzenie workflowów w edytorze i śledzenie uruchomień”)."
     },
-    "where": "W obszarze roboczym w sekcji „Workflowy” (również przez Strg + K i z poziomu „Zadania”), przez narzędzia exo_workflow oraz przez interfejs pod adresem /api/workflows."
+    "where": "W obszarze roboczym w sekcji „Workflowy” (również przez Ctrl + K i z poziomu „Zadania”), przez narzędzia exo_workflow oraz przez interfejs pod adresem /api/workflows."
   },
   "workflows-von-agenten-entwerfen": {
     "title": "Projektowanie workflowów przez agentów",
@@ -1319,12 +1319,12 @@
     "title": "Budowanie workflowów w edytorze i śledzenie uruchomień",
     "summary": "Workflow powstaje w przeglądarce jako graf: dodawaj węzły z palety, łącz je i konfiguruj po prawej stronie – bez pisania JSON-a. Walidacja wskazuje każdy problem przy danym węźle, przebieg próbny domyślnie tylko proponuje zmiany, a każde uruchomienie można śledzić krok po kroku na jego grafie.",
     "details": {
-      "p1": "Paleta grupuje węzły według wyzwalaczy, pracy i sterowania. Kliknięcie dołącza nowy węzeł za zaznaczonym i tworzy połączenie, a przeciągnięcie umieszcza go w pustym miejscu. Cel każdego wyjścia można też wybrać po prawej stronie, dzięki czemu wszystko da się obsłużyć z klawiatury: przechodź między węzłami za pomocą Tab, wybieraj klawiszem Enter, przesuwaj strzałkami i usuwaj klawiszem Delete; Strg + S zapisuje zmiany.",
+      "p1": "Paleta grupuje węzły według wyzwalaczy, pracy i sterowania. Kliknięcie dołącza nowy węzeł za zaznaczonym i tworzy połączenie, a przeciągnięcie umieszcza go w pustym miejscu. Cel każdego wyjścia można też wybrać po prawej stronie, dzięki czemu wszystko da się obsłużyć z klawiatury: przechodź między węzłami za pomocą Tab, wybieraj klawiszem Enter, przesuwaj strzałkami i usuwaj klawiszem Delete; Ctrl + S zapisuje zmiany.",
       "p2": "Istotne ustawienia są widoczne bezpośrednio na węźle: agent pokazuje rzeczywiście obowiązujący tryb zapisu, a tuż obok profil i budżet – tak jak wspólnie ograniczają je profil, obszar roboczy i uruchomienie, a nie tylko jak określa je sam węzeł. Limity workflowu są wyświetlane obok wartości zdefiniowanych przez obszar roboczy.",
       "p3": "Zapisywany jest szkic, publikowana jest niezmienna wersja, a włączenie następuje w osobnym kroku, który wcześniej pokazuje, co będzie uruchamiać się automatycznie. Jeśli w międzyczasie ktoś inny zapisze zmiany, edytor poinformuje o tym zamiast nadpisywać dane. Przebieg próbny wykonuje opublikowaną wersję w rzeczywistym środowisku uruchomieniowym z dowolnego wyzwalacza, a jego agenci domyślnie tylko proponują zmiany; aby pozwolić im na bezpośredni zapis, trzeba to wyraźnie wybrać i potwierdzić ostrzeżenie.",
       "p4": "Widok uruchomienia przedstawia jego wersję wraz z przebytą ścieżką: co zostało ukończone, co oczekuje, co zakończyło się błędem lub zostało ponowione – za każdym razem za pomocą symbolu i słowa, nie tylko koloru. Przy każdym węźle widać jego próby wraz z czasem trwania, błędem, powiązanym zadaniem i przebiegiem AI oraz ustrukturyzowanym wynikiem, a także koszty w odniesieniu do budżetu i historię uruchomienia. Bieżący stan uruchomienia jest odświeżany co kilka sekund."
     },
-    "where": "W obszarze roboczym w sekcji „Workflowy”, przez Strg + K („Otwórz workflowy”, „Nowy workflow”) oraz przez link na stronie „Zadania”."
+    "where": "W obszarze roboczym w sekcji „Workflowy”, przez Ctrl + K („Otwórz workflowy”, „Nowy workflow”) oraz przez link na stronie „Zadania”."
   },
   "workflow-agentenschritte": {
     "title": "Kroki agenta w przepływach pracy: zadania ze sprawdzonym wynikiem",
@@ -1412,7 +1412,7 @@
     "title": "Czytanie odpowiedzi od samego początku",
     "summary": "Zamiast przewijać ekran wraz z pojawiającym się tekstem, czat AI może pozostać na początku odpowiedzi: twoje pytanie przesuwa się raz na samą górę, a odpowiedź rozwija się w dół, bez konieczności przewijania z powrotem.",
     "details": {
-      "p1": "W menu panelu AI (trzy kropki obok „Nowy czat”), w Ustawienia → Czat AI oraz za pomocą Strg + K możesz wybrać zachowanie czatu podczas generowania odpowiedzi. „Podążaj za tekstem” to opcja domyślna: widok śledzi najnowszy tekst, dopóki nie przewiniesz do góry. „Zostań na początku odpowiedzi” przesuwa twoje pytanie na górną krawędź tuż po rozpoczęciu generowania, a potem widok nie przesuwa się już samoczynnie.",
+      "p1": "W menu panelu AI (trzy kropki obok „Nowy czat”), w Ustawienia → Czat AI oraz za pomocą Ctrl + K możesz wybrać zachowanie czatu podczas generowania odpowiedzi. „Podążaj za tekstem” to opcja domyślna: widok śledzi najnowszy tekst, dopóki nie przewiniesz do góry. „Zostań na początku odpowiedzi” przesuwa twoje pytanie na górną krawędź tuż po rozpoczęciu generowania, a potem widok nie przesuwa się już samoczynnie.",
       "p2": "Gdy odpowiedź jest jeszcze krótka, pod spodem pozostaje puste miejsce, aby pytanie mogło pozostać na górze; przestrzeń ta zmniejsza się wraz z wydłużaniem się odpowiedzi. Dwa przyciski w prawym dolnym rogu czatu pozostają w obu przypadkach: „Do końca czatu” przenosi cię na sam dół i od tego momentu czat znów podąża za tekstem. Ten wybór jest przypisany do twojego konta i obowiązuje na każdym urządzeniu.",
       "p3": "Agenci odczytują i zmieniają to ustawienie za pomocą exo_me_preferences i exo_me_preferences_set, jako chatScroll z wartościami follow oraz answerStart."
     },
@@ -1423,7 +1423,7 @@
     "summary": "Jeśli odpowiedź na czacie AI zajmuje więcej czasu, możesz przejść do innej karty: gdy będzie gotowa, zakończy się błędem lub pytaniem do ciebie, przeglądarka lub system operacyjny wyświetli powiadomienie. Jedno kliknięcie przeniesie cię z powrotem do czatu.",
     "details": {
       "p1": "Powiadomienie pojawia się tylko wtedy, gdy generowanie trwało co najmniej 20 sekund i eXocortex nie jest w danej chwili widoczny. Jeśli i tak patrzysz na ekran, nic się nie wyświetla. Powiadomienie zawiera tytuł czatu, nigdy treść odpowiedzi.",
-      "p2": "Funkcję włączysz w sekcji Ustawienia → Czat AI lub za pomocą Strg + K. Przeglądarka poprosi wtedy raz o zgodę – nigdy nie robi tego sama przy ładowaniu strony. Działa to tak długo, jak otwarta jest karta eXocortex. Dla zamkniętych kart i innych urządzeń w sekcji Ustawienia → Powiadomienia dostępny jest dla każdego urządzenia typ „Odpowiedzi na czacie AI”; urządzenia zarejestrowane wcześniej zaczną je otrzymywać dopiero po włączeniu tej opcji.",
+      "p2": "Funkcję włączysz w sekcji Ustawienia → Czat AI lub za pomocą Ctrl + K. Przeglądarka poprosi wtedy raz o zgodę – nigdy nie robi tego sama przy ładowaniu strony. Działa to tak długo, jak otwarta jest karta eXocortex. Dla zamkniętych kart i innych urządzeń w sekcji Ustawienia → Powiadomienia dostępny jest dla każdego urządzenia typ „Odpowiedzi na czacie AI”; urządzenia zarejestrowane wcześniej zaczną je otrzymywać dopiero po włączeniu tej opcji.",
       "p3": "Agenci odczytują i zmieniają to ustawienie za pomocą exo_me_preferences i exo_me_preferences_set jako chatDoneNotification, a typ dla urządzenia za pomocą exo_push_device_update jako AI_RUN. Zgody przeglądarki może udzielić wyłącznie sam użytkownik."
     },
     "where": "Ustawienia, Czat AI oraz w palecie poleceń. Dla innych urządzeń: Ustawienia, Powiadomienia."
@@ -1434,7 +1434,7 @@
     "details": {
       "p1": "Model otwartego czatu oraz model domyślny zawsze pozostają w menu, nawet jeśli nie są zaznaczone. Na samym dole menu opcja „Pokaż wszystkie modele” wyświetla pozostałe bez zmiany twojego wyboru, a „Wybierz modele dla tego menu” prowadzi bezpośrednio do listy z polami wyboru.",
       "p2": "Gdy nic nie jest zaznaczone, menu pokazuje wszystkie modele, tak jak dotychczas. Wybór jest powiązany z twoim kontem i obowiązuje na każdym urządzeniu oraz w każdym obszarze roboczym; to, jakie modele są w ogóle dostępne, nadal określa administracja w rejestrze modeli. Jeśli usunie dany model, po prostu znika on z twojego wyboru.",
-      "p3": "Za pomocą Strg+K („Czat AI: wybierz modele w menu wyboru”) przejdziesz do pól wyboru, a opcja „ponownie pokaż wszystkie modele” resetuje wybór. Agenci odczytują ten wybór oraz wszystkie dostępne modele przez exo_me_preferences i ustawiają je za pomocą exo_me_preferences_set jako chatModels."
+      "p3": "Za pomocą Ctrl+K („Czat AI: wybierz modele w menu wyboru”) przejdziesz do pól wyboru, a opcja „ponownie pokaż wszystkie modele” resetuje wybór. Agenci odczytują ten wybór oraz wszystkie dostępne modele przez exo_me_preferences i ustawiają je za pomocą exo_me_preferences_set jako chatModels."
     },
     "where": "Ustawienia, Czat AI. Ponadto na dole menu modeli na czacie AI oraz w palecie poleceń."
   },
@@ -1466,8 +1466,8 @@
     "summary": "Na stronie startowej każdego obszaru roboczego, nad „Kontynuuj”, znajduje się pole wprowadzania. To, co tam wpiszesz, rozpocznie nowy czat bez powiązania ze stroną, a czat zajmie cały ekran. Obok strony możesz za pomocą przycisku zwinąć stronę albo czat.",
     "details": {
       "p1": "Wpisz swoje pytanie w pole na stronie startowej i naciśnij Enter. Powstanie nowy czat, który nie należy do żadnej strony, i otworzy się na pełnym ekranie – tak samo na telefonie, jak i na komputerze. Działają tam również polecenia takie jak /help.",
-      "p2": "Na górze panelu AI, obok „Nowy czat”, znajduje się przycisk z dwiema strzałkami. Daje on czatowi całe dostępne miejsce i zwija stronę obok; ten sam przycisk przywraca czat z powrotem obok strony. Strona pozostaje przy tym w takim stanie, w jakim była, również podczas pisania. Sam czat zwijasz jak dotychczas za pomocą Strg + . lub przycisku w prawym górnym rogu.",
-      "p3": "Duży czat nie jest stanem trwałym: jeśli przejdziesz na inną stronę lub zamkniesz panel AI, strona znów znajdzie się na pierwszym planie. Przez Strg + K znajdziesz oba polecenia: „Rozpocznij nowy czat” oraz „Pokaż czat AI na pełnym ekranie”."
+      "p2": "Na górze panelu AI, obok „Nowy czat”, znajduje się przycisk z dwiema strzałkami. Daje on czatowi całe dostępne miejsce i zwija stronę obok; ten sam przycisk przywraca czat z powrotem obok strony. Strona pozostaje przy tym w takim stanie, w jakim była, również podczas pisania. Sam czat zwijasz jak dotychczas za pomocą Ctrl + . lub przycisku w prawym górnym rogu.",
+      "p3": "Duży czat nie jest stanem trwałym: jeśli przejdziesz na inną stronę lub zamkniesz panel AI, strona znów znajdzie się na pierwszym planie. Przez Ctrl + K znajdziesz oba polecenia: „Rozpocznij nowy czat” oraz „Pokaż czat AI na pełnym ekranie”."
     },
     "where": "Pole wprowadzania na stronie startowej każdego obszaru roboczego oraz przycisk z dwiema strzałkami na górze panelu AI."
   },
@@ -1514,7 +1514,7 @@
     "title": "Pokazywanie zaznaczonego fragmentu AI",
     "summary": "Gdy zaznaczysz tekst na stronie, czat AI nad polem wprowadzania zaoferuje dołączenie dokładnie tego fragmentu. Po zatwierdzeniu pojawi się tam jako zaznaczenie z pierwszymi słowami, zostanie wysłany z twoją następną wiadomością, a wcześniej można go usunąć krzyżykiem.",
     "details": {
-      "p1": "Zaznacz fragment w tekście. Nad polem wprowadzania czatu AI pojawi się wtedy „Dołącz zaznaczenie” z jego pierwszymi słowami. Dopiero kliknięcie go dołącza; wcześniej nic z tego nie zostanie wysłane, nawet jeśli od razu zaczniesz pisać. Ten sam fragment możesz przekazać za pomocą „Wyślij do AI” w menu nad zaznaczeniem lub za pomocą Strg + K i „Przekaż zaznaczenie do czatu AI”. Na stronach tylko do odczytu działa to dokładnie tak samo.",
+      "p1": "Zaznacz fragment w tekście. Nad polem wprowadzania czatu AI pojawi się wtedy „Dołącz zaznaczenie” z jego pierwszymi słowami. Dopiero kliknięcie go dołącza; wcześniej nic z tego nie zostanie wysłane, nawet jeśli od razu zaczniesz pisać. Ten sam fragment możesz przekazać za pomocą „Wyślij do AI” w menu nad zaznaczeniem lub za pomocą Ctrl + K i „Przekaż zaznaczenie do czatu AI”. Na stronach tylko do odczytu działa to dokładnie tak samo.",
       "p2": "Dołączone zaznaczenie widnieje jako osobny wpis w cudzysłowie nad polem wprowadzania, wraz z jego rozmiarem. Po najechaniu kursorem zobaczysz, z której strony pochodzi. Dotyczy tylko następnej wiadomości i potem znika – inaczej niż przypięte źródła, które pozostają do momentu ich odpięcia. W historii czatu widać potem dokładnie, co zostało przesłane.",
       "p3": "Zaznaczenie jest dołączane także wtedy, gdy tekst otwartej strony nie jest domyślnie przekazywany, ponieważ decydujesz o tym samodzielnie. Fragmenty dłuższe niż 4000 znaków są skracane, co jest widoczne przy zaznaczeniu jeszcze przed wysłaniem, a potem w tekście, który otrzymuje AI. AI otrzymuje ponadto identyfikatory zaznaczonych bloków i może za pomocą swoich narzędzi odczytywać lub zmieniać dokładnie te miejsca, o ile masz do tego uprawnienia na danej stronie."
     },
@@ -1646,7 +1646,7 @@
     "summary": "Strony udostępnione ci przez innych znajdują się na pasku bocznym w sekcji „Udostępnione dla mnie”, wraz z imieniem i nazwiskiem osoby udostępniającej oraz obszarem roboczym, z którego pochodzą. Dzięki temu znajdziesz je bez otwierania menu konta.",
     "details": {
       "p1": "W każdym z twoich obszarów roboczych pod drzewem stron, za wyszukiwarką i mapą wiedzy, znajduje się sekcja „Udostępnione dla mnie”. Każdy wpis wskazuje udostępnioną stronę, a poniżej – od kogo pochodzi i z jakiego obszaru roboczego. Kliknięcie otwiera ją pod /geteilt. Jeśli nic ci nie udostępniono, sekcja ta w ogóle się nie wyświetla, aby nie zajmować pustego miejsca na każdym pasku bocznym.",
-      "p2": "Na samej udostępnionej stronie nie znajdujesz się w żadnym ze swoich obszarów roboczych, dlatego pasek boczny zamiast drzewa stron pokazuje listę stron udostępnionych dla ciebie, a pod nią twoje własne obszary robocze. Stamtąd jednym kliknięciem przejdziesz do kolejnego udostępnienia lub z powrotem do swojego obszaru. W palecie poleceń (Strg+K) opcja „Otwórz udostępnione dla mnie” prowadzi do tych samych stron.",
+      "p2": "Na samej udostępnionej stronie nie znajdujesz się w żadnym ze swoich obszarów roboczych, dlatego pasek boczny zamiast drzewa stron pokazuje listę stron udostępnionych dla ciebie, a pod nią twoje własne obszary robocze. Stamtąd jednym kliknięciem przejdziesz do kolejnego udostępnienia lub z powrotem do swojego obszaru. W palecie poleceń (Ctrl+K) opcja „Otwórz udostępnione dla mnie” prowadzi do tych samych stron.",
       "p3": "Pokazywana jest strona, która została udostępniona, a w przypadku udostępnienia z podstronami także strony znajdujące się pod nią – nigdy strony nadrzędne ani ich tytuły. Jeśli ktoś wycofa udostępnienie, wpis natychmiast znika z twojego paska bocznego, nawet jeśli jest on akurat otwarty. Strony znajdujące się w koszu cudzego obszaru roboczego nie pojawiają się na pasku bocznym, a jedynie na pełnej liście w sekcji „Udostępnienia”."
     },
     "where": "Pasek boczny, sekcja „Udostępnione dla mnie” pod drzewem stron; na udostępnionej stronie cały pasek boczny. W palecie poleceń opcja „Otwórz udostępnione dla mnie”."
@@ -2012,7 +2012,7 @@
       "p4": "Każda zmiana jest zapisywana w historii wraz z nazwą autora, a w przypadku agenta także z jego programem. Zadania można dzielić na podzadania.",
       "p5": "Agenci pracują za pomocą exo_work_item_list, exo_work_item_get, exo_work_item_create, exo_work_item_update, exo_work_item_note, exo_work_item_start_run oraz exo_work_item_delete."
     },
-    "where": "Pasek boczny w sekcji „Zadania” albo Strg + K i „Otwórz zadania” bądź „Nowe zadanie”."
+    "where": "Pasek boczny w sekcji „Zadania” albo Ctrl + K i „Otwórz zadania” bądź „Nowe zadanie”."
   },
   "teilauftraege": {
     "title": "Podzadania: dzielenie pracy i delegowanie jej do AI, agentów lub ludzi",
@@ -2038,7 +2038,7 @@
       "p7": "Jeśli strona zmieniła się od czasu utworzenia propozycji, karta poinformuje cię o tym, zanim klikniesz. Wtedy odrzucasz propozycję jako nieaktualną, a agent – jeśli na to czeka – przedstawi nową propozycję na podstawie bieżącego stanu.",
       "p8": "Gdy AI zaproponuje coś na czacie, czat czeka na twoją decyzję. Gdy tylko zapadnie decyzja o wszystkich zmianach, pojawi się ona jako twoja kolejna wiadomość z krótkim wierszem informującym o tym, co zostało przyjęte, a co odrzucone, a AI przejdzie do dalszej pracy. Jeśli zamiast tego będziesz pisać dalej na dole czatu, propozycja pozostanie otwarta i możliwa do rozstrzygnięcia, ale nie uruchomi kolejnego przebiegu."
     },
-    "where": "Na karcie zatwierdzenia na czacie, w sekcji „Czeka na ciebie” i przy zadaniu, na pasku bocznym w sekcji „Propozycje” lub przez Strg + K i „Otwórz propozycje zmian”."
+    "where": "Na karcie zatwierdzenia na czacie, w sekcji „Czeka na ciebie” i przy zadaniu, na pasku bocznym w sekcji „Propozycje” lub przez Ctrl + K i „Otwórz propozycje zmian”."
   },
   "arbeitsstaende": {
     "title": "Stany prac: wznawianie przerwanego zadania w miejscu, w którym zostało zatrzymane",
@@ -2064,7 +2064,7 @@
       "p6": "W przypadku udostępnienia wyraźnie widać, co ma się wydarzyć i których stron to dotyczy. Jeśli którakolwiek z tych stron zmieni się, zanim odpowiesz, twoja odpowiedź niczego już nie udostępnia, a agent zapyta ponownie, uwzględniając nowy stan. Pytanie może też pojawić się w tle, bez wstrzymywania zadania; na karcie pojawi się wtedy informacja, że praca toczy się dalej.",
       "p7": "Również przepływ pracy może tutaj zapytać, czy może kontynuować. Karta wskazuje dany przepływ, a twoja odpowiedź wznawia jego działanie na wybranej gałęzi. Zatwierdzenia – niezależnie od tego, czy prosi o nie przepływ pracy, czy agent – udzielasz wyłącznie ty osobiście, w przeglądarce lub przyciskiem zatwierdzenia w Telegramie: żaden agent, żaden token ani wbudowana SI, nawet jeśli napiszesz jej na czacie lub w Telegramie „tak”. Zwykłe pytania uzupełniające może natomiast odpowiadać w twoim imieniu."
     },
-    "where": "Dłoń w prawym górnym rogu nagłówka, menu konta w sekcji „Czeka na ciebie” lub Strg + K i „Czeka na ciebie”."
+    "where": "Dłoń w prawym górnym rogu nagłówka, menu konta w sekcji „Czeka na ciebie” lub Ctrl + K i „Czeka na ciebie”."
   },
   "agentenprofile": {
     "title": "Profile agentów: role dla AI w zadaniach",
@@ -2077,7 +2077,7 @@
       "p5": "Każde uruchomienie zapamiętuje wersję profilu, z którą pracowało, a każda zmiana w profilu jest odnotowywana w jego historii wraz z autorem i polami. Tworzyć i modyfikować profile mogą administratorzy obszaru roboczego; agenci odczytują profile za pomocą exo_agent_profile_list i exo_agent_profile_get.",
       "p6": "Automatyzacja może przekazywać pracę: akcja „Utwórz zadanie” zamienia zmienioną stronę w zadanie z celem reguły i wybranym profilem – na życzenie AI zaczyna działać natychmiast."
     },
-    "where": "W sekcji Zadania poprzez „Zarządzaj profilami”, przy zadaniu w „Ustawienia AI” lub przez Strg + K i „Otwórz profile agentów”."
+    "where": "W sekcji Zadania poprzez „Zarządzaj profilami”, przy zadaniu w „Ustawienia AI” lub przez Ctrl + K i „Otwórz profile agentów”."
   },
   "externe-mcp-server": {
     "title": "Podłączanie zewnętrznych serwerów MCP",
@@ -2100,7 +2100,7 @@
       "p3": "Widoczne są tylko te grupy, do których masz uprawnienia: członkowie od roli administratora w obszarze roboczym, narzędzia zewnętrzne tylko z rolą właściciela, a administracja tylko z uprawnieniami administratora instalacji. Wyszukiwarka znajduje grupy, pojedyncze ustawienia oraz sekcje pozostające osobnymi stronami, takie jak automatyzacje, szablony czy wygląd mapy wiedzy.",
       "p4": "Na telefonie okno wypełnia cały ekran: najpierw lista grup, potem sama grupa, a przycisk „Wszystkie ustawienia” przenosi z powrotem do listy."
     },
-    "where": "Menu konta, pozycja „Ustawienia”. Albo Strg + K i wpisanie nazwy grupy."
+    "where": "Menu konta, pozycja „Ustawienia”. Albo Ctrl + K i wpisanie nazwy grupy."
   },
   "ki-rueckfrage": {
     "title": "AI dopytuje z odpowiedziami do kliknięcia",
@@ -2124,21 +2124,21 @@
   },
   "grosse-suche": {
     "title": "Zaawansowane wyszukiwanie z filtrami, podglądem i szukaniem tylko w tytułach",
-    "summary": "Gdy Strg+K już nie wystarcza, zaawansowane wyszukiwanie przenosi twoje słowa kluczowe i pozwala zawęzić wyniki: tylko w tytule, tylko strony określonej osoby, tylko poniżej danej strony, według zakresu dat, z sortowaniem po trafności, dacie lub tytule. Jeden przełącznik pozwala przejść z tymi samymi słowami do twoich wcześniejszych czatów z AI.",
+    "summary": "Gdy Ctrl+K już nie wystarcza, zaawansowane wyszukiwanie przenosi twoje słowa kluczowe i pozwala zawęzić wyniki: tylko w tytule, tylko strony określonej osoby, tylko poniżej danej strony, według zakresu dat, z sortowaniem po trafności, dacie lub tytule. Jeden przełącznik pozwala przejść z tymi samymi słowami do twoich wcześniejszych czatów z AI.",
     "details": {
-      "p1": "Gdy wpisujesz coś w Strg+K, pod wynikami pojawia się wiersz „Otwórz w zaawansowanym wyszukiwaniu”. Otwiera on panel wyszukiwania z dokładnie tymi słowami. Tam wybierasz zakres wyszukiwania: w treści także według znaczenia, w treści tylko według dosłownego brzmienia lub tylko w tytule. „Tylko w tytule” oznacza: każde słowo musi znajdować się w tytule strony, również jako część dłuższego słowa, a treść strony nie jest brana pod uwagę. Na komputerze już okno Ctrl+K pokazuje po prawej stronę zaznaczonego wiersza. Przełącznik „Podgląd” na dole okna to wyłącza.",
+      "p1": "Gdy wpisujesz coś w Ctrl+K, pod wynikami pojawia się wiersz „Otwórz w zaawansowanym wyszukiwaniu”. Otwiera on panel wyszukiwania z dokładnie tymi słowami. Tam wybierasz zakres wyszukiwania: w treści także według znaczenia, w treści tylko według dosłownego brzmienia lub tylko w tytule. „Tylko w tytule” oznacza: każde słowo musi znajdować się w tytule strony, również jako część dłuższego słowa, a treść strony nie jest brana pod uwagę. Na komputerze już okno Ctrl+K pokazuje po prawej stronę zaznaczonego wiersza. Przełącznik „Podgląd” na dole okna to wyłącza.",
       "p2": "Oprócz tego opcja „Utworzone przez” zawęża wyniki do stron utworzonych przez konkretną osobę, „Tylko poniżej” do określonej części drzewa stron, a „Zmodyfikowano” i „Utworzono” do wybranego przedziału czasu. Kolejność sortowania ustawiasz poniżej. Wszystko to można zachować jako zapisane wyszukiwanie, dzięki czemu filtry pozostaną dostępne również po zakończeniu tej sesji.",
       "p3": "Wyszukiwanie pamięta twoje zapytanie. Jeśli otworzysz wynik i wrócisz przyciskiem wstecz w przeglądarce lub na myszy, wyszukiwane hasło i filtry nadal tam będą, a ostatnio otwarty wynik zostanie oznaczony jako „ostatnio otwarty”. Dotyczy to danej karty przeglądarki; nowa karta zaczyna się od pustego wyszukiwania.",
-      "p4": "U góry wyszukiwarki możesz przełączać się między „Strony” a „Czaty”. Wpisywane słowa przechodzą razem z tobą: „Czaty” otwiera przegląd czatów i przeszukuje historię twoich rozmów z AI, w tym zarchiwizowane, a „Strony” prowadzi stamtąd z powrotem z tymi samymi słowami. W Strg+K obie te ścieżki są widoczne jako ostatnie wiersze pod wynikami.",
+      "p4": "U góry wyszukiwarki możesz przełączać się między „Strony” a „Czaty”. Wpisywane słowa przechodzą razem z tobą: „Czaty” otwiera przegląd czatów i przeszukuje historię twoich rozmów z AI, w tym zarchiwizowane, a „Strony” prowadzi stamtąd z powrotem z tymi samymi słowami. W Ctrl+K obie te ścieżki są widoczne jako ostatnie wiersze pod wynikami.",
       "p5": "Na szerokim ekranie po prawej stronie wyników wyświetla się podgląd. Gdy najedziesz kursorem myszy na wynik lub przejdziesz do niego klawiszem Tab, zobaczysz całą stronę do przewijania, z opcjami „Otwórz” i „Kopiuj link” u góry. W podglądzie nie można niczego edytować; nie pokazuje on także baz danych ani projektów. Przełącznik „Podgląd” nad wynikami pozwala go ukryć i pokazać, a przeglądarka zapamiętuje ten wybór."
     },
-    "where": "Strg+K, wpisz słowa, a następnie „Otwórz w zaawansowanym wyszukiwaniu”; lub w dolnej części nawigacji „Szukaj”."
+    "where": "Ctrl+K, wpisz słowa, a następnie „Otwórz w zaawansowanym wyszukiwaniu”; lub w dolnej części nawigacji „Szukaj”."
   },
   "favoriten": {
     "title": "Ulubione",
     "summary": "Strony, których często używasz, możesz dodać do ulubionych. Znajdą się one wtedy na samej górze lewego paska – ze wszystkich twoich obszarów roboczych na jednej liście i w wybranej przez ciebie kolejności.",
     "details": {
-      "p1": "W menu strony w prawym górnym rogu (trzy kropki) znajduje się opcja „Dodaj do ulubionych”, a na stronie będącej już ulubioną – „Usuń z ulubionych”. To samo można zrobić w palecie poleceń (Strg+K), gdy strona jest otwarta. Ulubione należą tylko do ciebie: nikt inny ich nie widzi, nawet w tym samym obszarze roboczym.",
+      "p1": "W menu strony w prawym górnym rogu (trzy kropki) znajduje się opcja „Dodaj do ulubionych”, a na stronie będącej już ulubioną – „Usuń z ulubionych”. To samo można zrobić w palecie poleceń (Ctrl+K), gdy strona jest otwarta. Ulubione należą tylko do ciebie: nikt inny ich nie widzi, nawet w tym samym obszarze roboczym.",
       "p2": "Sekcja „Ulubione” znajduje się na górze lewego paska, nad drzewem stron, i pojawia się tylko wtedy, gdy masz co najmniej jeden ulubiony element. Pokazuje twoje ulubione ze wszystkich obszarów roboczych; jeśli strona znajduje się w innym obszarze niż ten, w którym aktualnie jesteś, pod spodem wyświetla się jego nazwa. Po najechaniu kursorem na wpis możesz przesunąć go w górę lub w dół za pomocą strzałek albo usunąć go ikoną gwiazdki. W palecie poleceń polecenie „Otwórz ulubioną” otwiera każdą z tych stron.",
       "p3": "Ulubionymi mogą być także strony udostępnione ci przez kogoś innego. Jeśli udostępnienie zostanie cofnięte, wpis po cichu zniknie z listy; strony w koszu również się na niej nie pojawiają. Gdy dostęp powróci, ulubiona strona znów będzie widoczna."
     },
@@ -2149,7 +2149,7 @@
     "summary": "W sekcji Ustawienia → Wygląd decydujesz, jak bardzo porusza się eXocortex: wcale, subtelnie (tak jak dotychczas) lub nieco więcej. Przy opcji „więcej” menu rozwijają się z przycisku, który je otwiera, a przejścia trwają nieco dłużej. Jeśli w twoim systemie operacyjnym włączono redukcję ruchu, wszystko pozostaje nieruchome, bez względu na wybrany tu wariant.",
     "details": {
       "p1": "Każdy ruch coś sygnalizuje: menu się otwiera, coś się ładuje, powstaje odpowiedź. Przy opcji „wyłączone” wszystko po prostu się pojawia, bez przejść; wskaźniki ładowania wciąż czekają jednak chwilę, zanim się ukażą, aby nic nie migotało.",
-      "p2": "Wybór jest przypisany do twojego konta i obowiązuje na każdym urządzeniu. Możesz go zmienić również za pomocą Strg + K („Wyłącz animacje”). Agenci odczytują i ustawiają go za pomocą exo_me_preferences i exo_me_preferences_set jako motion (off, subtle lub more)."
+      "p2": "Wybór jest przypisany do twojego konta i obowiązuje na każdym urządzeniu. Możesz go zmienić również za pomocą Ctrl + K („Wyłącz animacje”). Agenci odczytują i ustawiają go za pomocą exo_me_preferences i exo_me_preferences_set jako motion (off, subtle lub more)."
     },
     "where": "Ustawienia, Wygląd. Ponadto w palecie poleceń."
   },
@@ -2157,8 +2157,8 @@
     "title": "Tryb skupienia: ukrywanie wszystkiego podczas pisania",
     "summary": "W sekcji Ustawienia → Wygląd możesz włączyć tryb skupienia. Wtedy nawigacja, pasek nagłówka i panel kontekstowy płynnie zanikają, gdy tylko zaczniesz pisać na stronie, i powoli wracają po przesunięciu myszy o kawałek.",
     "details": {
-      "p1": "Nic się przy tym nie przesuwa: elementy interfejsu stają się po prostu niewidoczne, a twój wiersz tekstu pozostaje dokładnie tam, gdzie jest. Krótkie drgnięcie dłoni na touchpadzie ich nie przywróci – dopiero wyraźny ruch o około centymetr. To, co znajduje się pod kursorem myszy, pozostaje widoczne, a elementy zaznaczone klawiszem Tab pojawiają się natychmiast. Pisanie w innych polach, na przykład na czacie AI lub w wyszukiwarce, oraz skróty klawiszowe, takie jak Strg + K, niczego nie ukrywają.",
-      "p2": "Domyślnie funkcja ta jest wyłączona. Za pomocą Strg + K możesz ją również włączać i wyłączać („Włącz tryb skupienia”). Agenci odczytują i ustawiają ją przez exo_me_preferences i exo_me_preferences_set jako typingFocus (true lub false). Polecenie „Fokus”, które całkowicie zamyka nawigację i panel kontekstowy, nadal działa niezależnie."
+      "p1": "Nic się przy tym nie przesuwa: elementy interfejsu stają się po prostu niewidoczne, a twój wiersz tekstu pozostaje dokładnie tam, gdzie jest. Krótkie drgnięcie dłoni na touchpadzie ich nie przywróci – dopiero wyraźny ruch o około centymetr. To, co znajduje się pod kursorem myszy, pozostaje widoczne, a elementy zaznaczone klawiszem Tab pojawiają się natychmiast. Pisanie w innych polach, na przykład na czacie AI lub w wyszukiwarce, oraz skróty klawiszowe, takie jak Ctrl + K, niczego nie ukrywają.",
+      "p2": "Domyślnie funkcja ta jest wyłączona. Za pomocą Ctrl + K możesz ją również włączać i wyłączać („Włącz tryb skupienia”). Agenci odczytują i ustawiają ją przez exo_me_preferences i exo_me_preferences_set jako typingFocus (true lub false). Polecenie „Fokus”, które całkowicie zamyka nawigację i panel kontekstowy, nadal działa niezależnie."
     },
     "where": "Ustawienia, Wygląd. Ponadto w palecie poleceń."
   },
@@ -2170,7 +2170,7 @@
       "p2": "Odpowiedź uwzględnia tylko wyszukiwane słowa, a nie filtry poniżej. Czeka chwilę po zakończeniu wpisywania, a te same słowa są w danej karcie odpytywane tylko raz, nawet po powrocie. Jeśli nie ma pasującej strony, żaden model nie jest odpytywany. Odczytywany jest tylko tekst twoich stron, bez załączonych plików, a AI nie może przy tym niczego zmienić.",
       "p3": "Każda odpowiedź to małe wywołanie AI z użyciem klucza obszaru roboczego i pojawia się w przeglądzie użycia tak jak inne sugestie. „Kontynuuj pytanie na czacie” otwiera czat AI z tym samym pytaniem, gdzie możesz kontynuować z użyciem wszystkich narzędzi."
     },
-    "where": "Wyszukiwanie zaawansowane (Strg+K, wpisz słowa, „otwórz w wyszukiwaniu zaawansowanym”), przełącznik „Krótka odpowiedź AI” nad wynikami."
+    "where": "Wyszukiwanie zaawansowane (Ctrl+K, wpisz słowa, „otwórz w wyszukiwaniu zaawansowanym”), przełącznik „Krótka odpowiedź AI” nad wynikami."
   },
   "logo-oeffnet-arbeitsbereich": {
     "title": "Wybór obszaru roboczego otwieranego przez logo",
@@ -2179,14 +2179,14 @@
       "p1": "Po wybraniu obszaru roboczego logo zawsze prowadzi do jego strony startowej, nawet jeśli pracujesz akurat w innym. To samo dotyczy pierwszego widoku po zalogowaniu.",
       "p2": "Jeśli opuścisz wybrany obszar roboczy lub zostanie on zarchiwizowany, logo automatycznie powróci do otwierania ostatnio używanego. Agenci odczytują i ustawiają ten wybór za pomocą exo_me_preferences i exo_me_preferences_set (homeWorkspaceId)."
     },
-    "where": "Ustawienia, Wygląd, sekcja Strona startowa. Do znalezienia także przez Strg + K po wpisaniu „Logo”."
+    "where": "Ustawienia, Wygląd, sekcja Strona startowa. Do znalezienia także przez Ctrl + K po wpisaniu „Logo”."
   },
   "akzentfarbe": {
     "title": "Kolor akcentu: bursztynowy, czerwony, fioletowy lub niebieski",
     "summary": "W sekcji Ustawienia → Wygląd wybierasz kolor, w którym eXocortex wyświetla przyciski, zaznaczenie, obramowanie fokusu i wyróżnienia: bursztynowy (jak dotychczas), czerwony, fioletowy lub niebieski. Logo zawsze pozostaje bursztynowe.",
     "details": {
       "p1": "Każdy kolor jest dobrany tak, aby tekst i obramowania pozostały na nim tak samo czytelne, jak w przypadku bursztynowego (WCAG AA). Zmienia się tylko kolor wiodący; grafit powierzchni, kolory ostrzeżeń i błędów oraz kolory ustawione przez ciebie w samym tekście pozostają bez zmian.",
-      "p2": "Wybór jest powiązany z twoim kontem i obowiązuje na każdym urządzeniu. Możesz go zmienić również za pomocą Strg + K („Kolor akcentu: fioletowy”). Agenci odczytują i ustawiają go przez exo_me_preferences i exo_me_preferences_set jako accent (amber, red, violet lub blue)."
+      "p2": "Wybór jest powiązany z twoim kontem i obowiązuje na każdym urządzeniu. Możesz go zmienić również za pomocą Ctrl + K („Kolor akcentu: fioletowy”). Agenci odczytują i ustawiają go przez exo_me_preferences i exo_me_preferences_set jako accent (amber, red, violet lub blue)."
     },
     "where": "Ustawienia, Wygląd. Ponadto w palecie poleceń."
   },
@@ -2208,7 +2208,7 @@
       "p2": "Zapisywana jest jedynie liczba dla danego dnia, narzędzia, interfejsu i wyniku. Żadnych argumentów, odpowiedzi, stron ani osób: zestawienie pokazuje, które narzędzia są potrzebne, a nie to, kto z nich korzysta. Liczby te są przechowywane przez 400 dni, po czym nocna konserwacja je usuwa. Wywołania wbudowanej AI sięgają wstecz do października 2026 roku.",
       "p3": "Wywołanie narzędzia nigdy nie czeka na zliczenie ani przez nie nie zawodzi. Agenci z uprawnieniami administratora odczytują te same liczby za pomocą exo_tool_usage."
     },
-    "where": "Administracja, Narzędzia lub Strg+K „Użycie narzędzi”."
+    "where": "Administracja, Narzędzia lub Ctrl+K „Użycie narzędzi”."
   },
   "speichergrenze-je-arbeitsbereich": {
     "title": "Limit pamięci na obszar roboczy",
@@ -2224,11 +2224,11 @@
     "title": "Wysyłanie krótkiej wiadomości do osoby z zespołu",
     "summary": "Możesz wysłać osobie, z którą współpracujesz, krótką wiadomość na telefon lub komputer: tytuł, dwa zdania i opcjonalnie stronę, o którą chodzi. Wiadomość przychodzi jako powiadomienie, poprzedzone twoim imieniem i nazwiskiem.",
     "details": {
-      "p1": "Pisać możesz do każdego, z kim dzielisz obszar roboczy, oraz do każdego, z kim łączy cię udostępnienie strony. Z dowolnego miejsca zrobisz to przez Strg + K i „Wiadomość”: wybierasz osobę z listy, wpisujesz tytuł oraz treść i wysyłasz. Osoby zarządzające obszarem roboczym znajdą dodatkowo w Ustawienia → Członkowie przycisk „Wiadomość” obok każdej osoby. Jeśli jesteś akurat na jakiejś stronie, możesz ją dołączyć; zostanie jednak przesłana tylko wtedy, gdy druga osoba ma do niej uprawnienia dostępu.",
+      "p1": "Pisać możesz do każdego, z kim dzielisz obszar roboczy, oraz do każdego, z kim łączy cię udostępnienie strony. Z dowolnego miejsca zrobisz to przez Ctrl + K i „Wiadomość”: wybierasz osobę z listy, wpisujesz tytuł oraz treść i wysyłasz. Osoby zarządzające obszarem roboczym znajdą dodatkowo w Ustawienia → Członkowie przycisk „Wiadomość” obok każdej osoby. Jeśli jesteś akurat na jakiejś stronie, możesz ją dołączyć; zostanie jednak przesłana tylko wtedy, gdy druga osoba ma do niej uprawnienia dostępu.",
       "p2": "Agent działający w twoim imieniu też to potrafi: exo_member_message_recipients wskazuje, do kogo możesz napisać, a exo_member_message_send wysyła wiadomość. Wbudowane AI może jedynie sprawdzić, do kogo masz możliwość napisania, ale nie może wysyłać wiadomości samodzielnie – dzięki temu żadne zdanie na cudzej stronie nie zmusi go do takiego działania.",
       "p3": "Aby niczyj telefon nie zamienił się w pager: maksymalnie 10 wiadomości na godzinę do tej samej osoby, 30 na godzinę łącznie i 30 na godzinę do jednej osoby od wszystkich łącznie. Tytuł może mieć maksymalnie 80 znaków, a treść maksymalnie 300. Osoby, które nie chcą otrzymywać wiadomości od członków, mogą je wyłączyć dla danego urządzenia w Ustawienia → Powiadomienia; wtedy nic nie zostanie wysłane."
     },
-    "where": "Strg + K, „Wyślij wiadomość do członka” lub Ustawienia, Członkowie, przycisk „Wiadomość” obok danej osoby."
+    "where": "Ctrl + K, „Wyślij wiadomość do członka” lub Ustawienia, Członkowie, przycisk „Wiadomość” obok danej osoby."
   },
   "nachricht-an-dich-selbst": {
     "title": "Wysyłanie wiadomości do siebie z agenta lub skryptu",

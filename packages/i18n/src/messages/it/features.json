@@ -39,7 +39,7 @@
     "details": {
       "p1": "La scelta si applica ovunque compaia un orario: nei database (anche negli intervalli di tempo e nel calendario), nei commenti, nella cronologia e nelle impostazioni. Anche il campo in cui inserisci un orario la segue. Lì puoi digitare 14:30, 1430, 2:30 pm o semplicemente 9; con i tasti freccia puoi avanzare di un quarto d’ora alla volta (con Maiusc di ore intere).",
       "p2": "Gli orari vengono mostrati nel fuso orario del tuo dispositivo o nel tuo fuso orario personalizzato, se ne hai scelto uno. Un momento temporale viene sempre memorizzato in modo univoco in UTC; per questo motivo, chiunque si trovi in un altro fuso orario vede lo stesso appuntamento nella propria ora locale. Una data senza orario, come un evento dell’intera giornata, non viene mai spostata.",
-      "p3": "La scelta è associata al tuo account ed è valida su qualsiasi dispositivo. Puoi modificarla anche con Strg + K („Usa formato orario a 24 ore”). Gli agenti la leggono e la impostano tramite exo_me_preferences ed exo_me_preferences_set, con il parametro timeFormat (auto, 24h o 12h)."
+      "p3": "La scelta è associata al tuo account ed è valida su qualsiasi dispositivo. Puoi modificarla anche con Ctrl + K („Usa formato orario a 24 ore”). Gli agenti la leggono e la impostano tramite exo_me_preferences ed exo_me_preferences_set, con il parametro timeFormat (auto, 24h o 12h)."
     },
     "where": "Impostazioni, Lingua e ora. Anche nella tavolozza dei comandi."
   },
@@ -50,7 +50,7 @@
       "p1": "Puoi cercare il fuso orario in un elenco per località o identificatore, ad esempio „Berlin“ o „America/New_York“. Questo fuso orario vale su ciascuno dei tuoi dispositivi per ogni orario in eXocortex: nei database e nei rispettivi campi di input, nel calendario, nella cronologia e nelle attività. „Come il dispositivo“ è l’opzione predefinita e segue il dispositivo che stai usando.",
       "p2": "Anche le email e le notifiche push inviate a te indicano gli orari nel tuo fuso orario, ad esempio il promemoria di un appuntamento o l’avviso del fallimento di un’automazione. Il momento in cui arriva un promemoria continua a basarsi sul calendario dell’area di lavoro.",
       "p3": "Ogni momento temporale viene memorizzato in modo univoco in UTC; il fuso orario modifica solo il modo in cui ti viene mostrato. Una data senza orario non viene mai spostata.",
-      "p4": "Con Strg + K puoi impostare il fuso orario del tuo dispositivo per il tuo account o tornare a „Come il dispositivo“. Gli agenti possono leggerlo e impostarlo tramite exo_me_preferences ed exo_me_preferences_set, come timeZone (un fuso orario IANA o null per il dispositivo)."
+      "p4": "Con Ctrl + K puoi impostare il fuso orario del tuo dispositivo per il tuo account o tornare a „Come il dispositivo“. Gli agenti possono leggerlo e impostarlo tramite exo_me_preferences ed exo_me_preferences_set, come timeZone (un fuso orario IANA o null per il dispositivo)."
     },
     "where": "Impostazioni, Lingua e ora. Inoltre nella tavolozza dei comandi."
   },
@@ -119,7 +119,7 @@
     "summary": "Un avviso è un riquadro con un’icona davanti, una piccola intestazione e un bordo colorato. Il suo significato è indicato dall’icona e dall’intestazione, non solo dal colore, così da rimanere comprensibile anche in caso di daltonismo.",
     "details": {
       "p1": "Digita «/Avviso» o trasforma un blocco in un avviso tramite la maniglia. Inizia con la lampadina. Un clic sull’icona apre la selezione: cerca e scegli un’altra emoji, digita liberamente un’intestazione o usa un suggerimento come «Attenzione», «Suggerimento» o «Importante», e imposta il colore del bordo. Un clic sull’intestazione apre la stessa selezione.",
-      "p2": "Senza mouse: premendo Tab nel testo dell’avviso passi alla sua icona, Invio apre la selezione, Escape o Maiusc+Tab riportano al testo. Ogni modifica si annulla con Strg+Z.",
+      "p2": "Senza mouse: premendo Tab nel testo dell’avviso passi alla sua icona, Invio apre la selezione, Escape o Maiusc+Tab riportano al testo. Ogni modifica si annulla con Ctrl+Z.",
       "p3": "I cinque tipi di avviso precedenti sono stati mantenuti: Info ha ora il simbolo di informazione e un bordo blu, Nota il taccuino, Successo la spunta verde, Avvertimento il segnale di pericolo in giallo e Pericolo la luce lampeggiante in rosso. Le intestazioni restano invariate. Nell’esportazione Markdown un avviso appare come «> [!warning] ⚠️ Achtung», nel formato riconosciuto da Obsidian, e la vecchia sintassi senza icona continua a essere letta."
     },
     "where": "Nell’editor tramite «/Avviso» o «Trasforma in un altro blocco»; la selezione si apre cliccando sull’icona del riquadro."
@@ -152,14 +152,14 @@
       "p2": "Nelle liste, la linea mostra anche il livello. Se durante lo spostamento trascini il mouse verso destra, la linea rientra e la voce diventa un sottopunto della voce sovrastante; verso sinistra la linea sporge, e la voce esce dalla sottolista. La riga dietro o sotto cui atterra viene evidenziata, mentre prima della linea appaiono attenuate le posizioni di livello in cui potresti ancora spostarla. Un punto numerato rimane numerato, un’attività rimane un’attività, e i numeri continuano a contare correttamente da soli dopo il rilascio. Se trascini un paragrafo normale tra due punti di una lista, la lista si divide lì: i punti prima e dopo rimangono due liste dello stesso tipo, con il paragrafo in mezzo.",
       "p3": "Senza mouse puoi usare Ctrl+Maiusc+Freccia su o giù: il blocco in cui si trova il cursore si scambia con il suo vicino. Se si trova già all’inizio o alla fine di una lista, di una citazione o di un callout, la pressione successiva lo estrae da lì: un sottopunto sale di un livello, un punto dell’elenco diventa un normale paragrafo e i suoi sottopunti rimangono come lista sottostante. Arrivando dall’esterno, invece, un blocco salta oltre un’intera lista, citazione o callout, invece di scivolarvi dentro. Gli stessi due passaggi si trovano nel menu della maniglia come «Sposta verso l’alto» e «Sposta verso il basso». Ogni spostamento può essere annullato in un solo passaggio con Ctrl+Z."
     },
-    "where": "Nell’editor trascinando la maniglia a sinistra di un blocco, oppure con Strg+Umschalt+Freccia su e giù."
+    "where": "Nell’editor trascinando la maniglia a sinistra di un blocco, oppure con Ctrl+Maiusc+Freccia su e giù."
   },
   "block-am-griff-markieren": {
     "title": "Selezionare ed eliminare un blocco tramite la maniglia",
     "summary": "Un clic sulla maniglia a sei punti seleziona visibilmente il blocco adiacente, e Canc lo elimina subito, anche mentre il menu è ancora aperto. Immagini, formule, PDF e database mostrano la selezione con la stessa chiarezza.",
     "details": {
       "p1": "Il blocco selezionato assume la stessa area color ambra dei blocchi selezionati trascinando un riquadro dal bordo. In questo modo vedi su quale blocco agisce il menu. Un’immagine, una formula, un PDF, un database o una linea di separazione su cui fai clic vengono evidenziati allo stesso modo: attorno a un’immagine compare una cornice ambra.",
-      "p2": "Canc o Backspace elimina il blocco selezionato, sia che il menu sia aperto o meno. Escape chiude solo il menu, la selezione rimane e la successiva pressione di Canc elimina il blocco. Questo vale per qualsiasi blocco, anche per una tabella, un elenco o un testo lungo: non viene richiesta alcuna conferma, esattamente come quando si elimina tramite il menu. Strg+Z ripristina completamente il blocco."
+      "p2": "Canc o Backspace elimina il blocco selezionato, sia che il menu sia aperto o meno. Escape chiude solo il menu, la selezione rimane e la successiva pressione di Canc elimina il blocco. Questo vale per qualsiasi blocco, anche per una tabella, un elenco o un testo lungo: non viene richiesta alcuna conferma, esattamente come quando si elimina tramite il menu. Ctrl+Z ripristina completamente il blocco."
     },
     "where": "Nell’editor di pagina, fare clic sulla maniglia a sinistra di un blocco."
   },
@@ -168,7 +168,7 @@
     "summary": "Premi il pulsante del mouse nel margine vuoto a sinistra o a destra del testo e trascina: compare un riquadro e tutti i blocchi che tocca vengono selezionati. Puoi quindi eliminare, copiare, spostare o convertire i blocchi selezionati in un altro tipo di blocco.",
     "details": {
       "p1": "Già mentre trascini, vengono evidenziati esattamente i blocchi che saranno selezionati al rilascio. Una voce di elenco include sempre i suoi sottopunti. Se il riquadro tocca un paragrafo e una voce di elenco sottostante, viene selezionata l’intera lista, poiché una selezione può comprendere solo blocchi dello stesso livello. Se trascini verso il bordo superiore o inferiore della pagina, questa scorre di conseguenza. Con Escape annulli tutto e la pagina rimane com’era.",
-      "p2": "Dopo il rilascio, sui blocchi selezionati funzionano i comandi consueti: Canc o Backspace li elimina, Strg+C e Strg+X li copiano e li tagliano, Strg+Umschalt+Freccia su o giù li sposta insieme, trascinando la maniglia di un blocco selezionato li sposti tutti insieme in un altro punto e tramite „Converti“ nella barra sopra la selezione puoi trasformarli, ad esempio, tutti in intestazioni. Strg+Z annulla ogni passaggio.",
+      "p2": "Dopo il rilascio, sui blocchi selezionati funzionano i comandi consueti: Canc o Backspace li elimina, Ctrl+C e Ctrl+X li copiano e li tagliano, Ctrl+Maiusc+Freccia su o giù li sposta insieme, trascinando la maniglia di un blocco selezionato li sposti tutti insieme in un altro punto e tramite „Converti“ nella barra sopra la selezione puoi trasformarli, ad esempio, tutti in intestazioni. Ctrl+Z annulla ogni passaggio.",
       "p3": "Un clic nel margine senza trascinare posiziona come sempre il cursore nella riga accanto. La selezione in sé non modifica la pagina; chiunque stia scrivendo contemporaneamente non noterà nulla. Su smartphone e con la penna digitale il riquadro non è disponibile: lì toccare il margine fa scorrere la pagina come al solito."
     },
     "where": "Nell’editor di pagina, trascinare tenendo premuto il pulsante del mouse nel margine vuoto accanto al testo."
@@ -179,7 +179,7 @@
     "details": {
       "p1": "Non appena spunti una casella, la riga viene attenuata e barrata. Gli elementi rientrati sotto un’attività completata appartengono a essa e vengono anch’essi attenuati; tuttavia, una sottoattività ancora aperta rimane con il carattere normale, poiché deve essere ancora svolta. Lo stato di completamento dell’attività continua a essere indicato dalla casella stessa, anche per gli screen reader.",
       "p2": "Per ordinare, apri il menu dalla maniglia con i sei punti accanto a una voce dell’elenco e scegli «Ordina elenco». «Alfabetico» ordina in base al testo senza fare distinzione tra maiuscole e minuscole, «Per numero» in base al primo numero presente nella voce e «Per data» in base alla prima data al suo interno (ad esempio 9.12.2026, 09.12.26 o 2026-12-09, anche con l’ora a seguire). Tutte e tre le opzioni sono disponibili in entrambe le direzioni: dalla A alla Z o dalla Z alla A, dal numero più piccolo o più grande per primo, dalla data più vecchia o più recente per prima. Le voci prive di testo, numero o data finiscono in fondo in entrambe le direzioni. In un elenco di attività, «Completate in fondo» sposta le attività spuntate dopo quelle aperte, senza modificare l’ordine interno ai due gruppi. Funziona per elenchi puntati, elenchi numerati ed elenchi di attività.",
-      "p3": "Viene ordinato solo l’elenco in cui si trova la voce, e ogni voce porta con sé i propri elementi secondari. L’ordinamento è un’operazione singola e non una modalità permanente: nulla si sposta alla spunta successiva, e Strg+Z annulla l’operazione in un unico passaggio. I collegamenti alle singole voci continuano a funzionare anche dopo."
+      "p3": "Viene ordinato solo l’elenco in cui si trova la voce, e ogni voce porta con sé i propri elementi secondari. L’ordinamento è un’operazione singola e non una modalità permanente: nulla si sposta alla spunta successiva, e Ctrl+Z annulla l’operazione in un unico passaggio. I collegamenti alle singole voci continuano a funzionare anche dopo."
     },
     "where": "Nell’editor, nel menu della maniglia di una voce dell’elenco alla voce «Ordina elenco»."
   },
@@ -196,7 +196,7 @@
     "title": "Continuare gli elenchi dopo un’immagine",
     "summary": "Se sotto un elenco c’è un’immagine, una citazione o una tabella, la riga vuota successiva propone di continuare l’elenco: un punto sbiadito mostra dove andrebbe la voce successiva e con Tab la rende effettiva. Se inizi semplicemente a digitare, la riga rimane un normale paragrafo.",
     "details": {
-      "p1": "Fai clic sulla riga vuota sotto l’immagine. Se appartiene a un elenco precedente, lì compare in modo tenue il marcatore del livello su cui finirà la nuova voce (per un elenco numerato il numero successivo, per una lista di attività una casella vuota) e l’indicazione «Tab: continua l’elenco». Premendo Tab diventa la voce successiva; l’immagine rimane dov’era. Strg+Z annulla l’operazione in un solo passaggio.",
+      "p1": "Fai clic sulla riga vuota sotto l’immagine. Se appartiene a un elenco precedente, lì compare in modo tenue il marcatore del livello su cui finirà la nuova voce (per un elenco numerato il numero successivo, per una lista di attività una casella vuota) e l’indicazione «Tab: continua l’elenco». Premendo Tab diventa la voce successiva; l’immagine rimane dov’era. Ctrl+Z annulla l’operazione in un solo passaggio.",
       "p2": "Viene continuato l’ultimo elenco precedente alla riga, purché ci siano al massimo due blocchi intermedi e nessun titolo. Direttamente sotto l’elenco, la nuova voce si posiziona al livello dell’ultima voce, anche in un sottoelenco; scavalcando un’immagine, al livello dell’elenco accanto all’immagine. Un elenco numerato continua il conteggio, un’attività rimane un’attività. Se l’immagine si trova all’interno di una voce e la riga vuota sotto di essa, la riga diventa la voce successiva dello stesso elenco.",
       "p3": "Il suggerimento è solo un’anteprima e non finisce nel documento. Se vuoi iniziare intenzionalmente un nuovo elenco, digita come sempre «- » o «1. ». Nelle tabelle, Tab continua a spostarsi alla cella successiva, e all’interno di un elenco Tab fa rientrare una voce come di consueto. Se vuoi comunque tornare indietro, il tasto Backspace in una riga vuota subito sotto un elenco rimuove la riga con una sola pressione e posiziona il cursore alla fine dell’ultima voce."
     },
@@ -226,7 +226,7 @@
     "summary": "Un clic su un’immagine in una pagina apre un piccolo menu sopra di essa. Lì puoi impostare le dimensioni (piccola, media, grande o originale), scrivere una didascalia, attivare un bordo sottile che separi l’immagine dallo sfondo della pagina e descrivere l’immagine nel campo «Testo alternativo» per chi usa uno screen reader.",
     "details": {
       "p1": "Piccolo, Medio e Grande corrispondono a un terzo, alla metà e a tre quarti della colonna di testo. Originale mostra l’immagine nelle sue dimensioni effettive, al massimo larga quanto la colonna; ogni immagine viene mostrata così finché non scegli un’altra opzione. La didascalia compare in piccolo sotto l’immagine e viene indicizzata nella ricerca. Il testo alternativo è ciò che uno screen reader legge al posto dell’immagine; un’immagine trascinata o incollata include inizialmente il nome del file, mentre una inserita tramite «/bild» non ne ha ancora alcuno. Se lasci il campo vuoto, l’immagine viene considerata puramente decorativa e viene ignorata.",
-      "p2": "Ogni modifica ha effetto immediato per chiunque abbia aperta la pagina, e Strg+Z la annulla. Senza mouse: seleziona l’immagine con i tasti freccia, Tab passa al menu, Invio o Esc riportano all’immagine.",
+      "p2": "Ogni modifica ha effetto immediato per chiunque abbia aperta la pagina, e Ctrl+Z la annulla. Senza mouse: seleziona l’immagine con i tasti freccia, Tab passa al menu, Invio o Esc riportano all’immagine.",
       "p3": "Nell’esportazione Markdown, le tre impostazioni compaiono tra parentesi graffe direttamente dopo l’immagine: size con small, medium o large, border=true per il bordo e caption con la didascalia tra virgolette. Per l’importazione e per gli agenti vale la stessa notazione, e le pagine condivise mostrano l’immagine allo stesso modo. Il testo alternativo si trova come di consueto tra parentesi quadre: ![Planimetria](…); le parentesi vuote indicano un elemento decorativo. Nel PDF, la didascalia appare in corsivo sotto l’immagine."
     },
     "where": "Nell’editor fai clic su un’immagine; il menu compare sopra l’immagine."
@@ -236,7 +236,7 @@
     "summary": "Un’immagine su una pagina può essere ritagliata, ruotata di 90 gradi e specchiata direttamente nell’editor, senza doverla scaricare e ricaricare. L’immagine modificata sostituisce quella precedente sulla pagina, mentre l’originale viene conservato.",
     "details": {
       "p1": "Fai clic sull’immagine e seleziona Modifica nel menu sovrastante. Nella finestra puoi ruotarla a sinistra o a destra, specchiarla in orizzontale o in verticale e trascinare la cornice di ritaglio dagli angoli o per intero nella posizione desiderata. Applica inserisce il risultato nella pagina.",
-      "p2": "Il ritaglio viene eseguito sul server a partire dall’originale a piena risoluzione, non dall’anteprima rimpicciolita. Il risultato è un nuovo file sulla stessa pagina nello stesso formato; l’originale non viene modificato. Con Strg+Z puoi ripristinare subito la vecchia immagine, che resta comunque disponibile nella cronologia della pagina.",
+      "p2": "Il ritaglio viene eseguito sul server a partire dall’originale a piena risoluzione, non dall’anteprima rimpicciolita. Il risultato è un nuovo file sulla stessa pagina nello stesso formato; l’originale non viene modificato. Con Ctrl+Z puoi ripristinare subito la vecchia immagine, che resta comunque disponibile nella cronologia della pagina.",
       "p3": "Gli agenti possono fare lo stesso con exo_attachment_edit_image: rotazione, specchiatura e un ritaglio specificato in proporzioni dell’immagine. Successivamente inseriscono il nuovo indirizzo dell’immagine nel blocco immagine. Frecce, numeri e l’oscuramento di aree non sono ancora disponibili."
     },
     "where": "Nell’editor fai clic su un’immagine, poi su Modifica nel menu sopra l’immagine."
@@ -259,7 +259,7 @@
       "p2": "Una sezione compressa compare una sola volta nella struttura, insieme al numero di intestazioni al suo interno. Raggiungerla con un salto non la espande: lo stato compresso fa parte della pagina e la navigazione non modifica i contenuti della pagina.",
       "p3": "Con lo spillo in alto puoi fissare la struttura, a qualsiasi larghezza di pagina: ottiene così una colonna dedicata a destra, il testo si sposta di lato e rimane aperta finché non la sblocchi. Sotto Impostazioni → Editor puoi invece sovrapporla al testo. Se la finestra è troppo stretta, la struttura stessa te lo segnala. Su smartphone, la scala diventa un piccolo pulsante in basso a destra che scompare durante la scrittura. Tramite la tavolozza dei comandi puoi usarla anche senza mouse: «Vai alla sezione»."
     },
-    "where": "Su una pagina con intestazioni fai clic sulla scala sul bordo destro, oppure premi Strg + K e seleziona «Vai alla sezione»."
+    "where": "Su una pagina con intestazioni fai clic sulla scala sul bordo destro, oppure premi Ctrl + K e seleziona «Vai alla sezione»."
   },
   "seitenende-springen": {
     "title": "A fine pagina e ritorno",
@@ -277,7 +277,7 @@
     "details": {
       "p1": "Sotto Impostazioni → Editor scegli come posizionare la struttura fissata rispetto al testo. «Il testo si sposta» è l’impostazione predefinita: la struttura ottiene una colonna dedicata e il testo si sposta di lato. «Sovrapponi al testo» lascia il testo fermo; se il margine accanto al testo è abbastanza largo, la struttura si posiziona lì senza coprire nulla, altrimenti si posiziona come superficie fluttuante sopra il bordo destro del testo.",
       "p2": "Per la sovrapposizione puoi scegliere la trasparenza: opaca, leggermente o fortemente trasparente. In questo modo il testo nascosto traspare e, non appena passi con il mouse sulla struttura o ci entri con la tastiera, torna a essere completamente visibile. Se sposti il cursore su una riga che verrebbe coperta, la struttura si sposta verso l’alto o verso il basso finché scrivi lì; puoi disattivare questo comportamento dalla stessa impostazione. Il browser ricorda se la struttura è fissata; la modalità di fissaggio è invece legata al tuo account e si applica su ogni dispositivo. Sul telefono non è possibile fissarla: rimane il piccolo pulsante in basso a destra.",
-      "p3": "Con Strg + K puoi passare da una modalità all’altra („Struttura fissata: sovrapposta al testo”). Gli agenti leggono e impostano questa preferenza tramite exo_me_preferences ed exo_me_preferences_set, come outlinePinned (column o overlay), outlineTransparency (none, light o strong) e outlineDodge (true o false)."
+      "p3": "Con Ctrl + K puoi passare da una modalità all’altra („Struttura fissata: sovrapposta al testo”). Gli agenti leggono e impostano questa preferenza tramite exo_me_preferences ed exo_me_preferences_set, come outlinePinned (column o overlay), outlineTransparency (none, light o strong) e outlineDodge (true o false)."
     },
     "where": "Impostazioni, Editor. Anche nella tavolozza dei comandi."
   },
@@ -297,8 +297,8 @@
     "details": {
       "p1": "La linea è alta quanto il blocco in cui si trova il cursore: in un elenco corrisponde al punto in cui scrivi, in una tabella al paragrafo nella cella, in un blocco di codice solo alla riga in cui si trova il cursore (anche se va a capo, su tutte le sue righe, in corrispondenza del numero di riga). Segue il cursore anche quando ti sposti con i tasti freccia e non sposta nulla nel testo.",
       "p2": "Compare solo mentre scrivi nel testo. Se fai clic altrove, ad esempio nella barra laterale o in un menu, scompare, e non è presente nelle pagine accessibili in sola lettura. Ha uno stile sobrio e si distingue dalle aree colorate usate per contrassegnare le modifiche di un agente o i commenti.",
-      "p3": "Puoi disattivarlo e riattivarlo in Impostazioni → Editor, oppure con Strg + K („Nascondi contrassegno del cursore a margine”). Gli agenti leggono e impostano questa preferenza tramite exo_me_preferences ed exo_me_preferences_set, come activeBlockMarker (true o false).",
-      "p4": "Se perdi comunque di vista il cursore nei paragrafi lunghi, imposta in Impostazioni → Editor l’altezza dell’evidenziazione su „Riga con il cursore“ (oppure con Strg + K: „Evidenziazione cursore solo sulla riga“). In questo modo il tratto si troverà solo accanto alla riga in cui stai scrivendo e si sposterà mentre digiti, quando il testo va a capo o se la finestra si restringe. Gli agenti impostano questa opzione come activeBlockMarkerSpan (block o line)."
+      "p3": "Puoi disattivarlo e riattivarlo in Impostazioni → Editor, oppure con Ctrl + K („Nascondi contrassegno del cursore a margine”). Gli agenti leggono e impostano questa preferenza tramite exo_me_preferences ed exo_me_preferences_set, come activeBlockMarker (true o false).",
+      "p4": "Se perdi comunque di vista il cursore nei paragrafi lunghi, imposta in Impostazioni → Editor l’altezza dell’evidenziazione su „Riga con il cursore“ (oppure con Ctrl + K: „Evidenziazione cursore solo sulla riga“). In questo modo il tratto si troverà solo accanto alla riga in cui stai scrivendo e si sposterà mentre digiti, quando il testo va a capo o se la finestra si restringe. Gli agenti impostano questa opzione come activeBlockMarkerSpan (block o line)."
     },
     "where": "Nell’editor durante la scrittura. Si disattiva in Impostazioni, Editor o nella tavolozza dei comandi."
   },
@@ -308,7 +308,7 @@
     "details": {
       "p1": "Il controllo avviene solo nel tuo browser, con i suoi dizionari interni. eXocortex non invia alcun testo a servizi esterni a questo scopo. Puoi correggere una parola sottolineata facendo clic con il tasto destro: lì troverai i suggerimenti e potrai anche aggiungere la parola al dizionario.",
       "p2": "L’efficacia della selezione della lingua dipende dal browser. Firefox esegue il controllo nella lingua selezionata non appena il relativo dizionario è installato (tasto destro, Lingue, Aggiungi dizionari). Chrome ed Edge controllano con le lingue attivate nelle loro impostazioni e raramente seguono questa selezione. Safari segue il sistema operativo. Sono disponibili anche varianti come tedesco (Svizzera) senza ß o inglese (Regno Unito).",
-      "p3": "La scelta è legata al tuo account e vale su qualsiasi dispositivo. Con Strg + K puoi anche attivare e disattivare il controllo („Disattiva controllo ortografico“). Gli agenti possono leggerla e impostarla tramite exo_me_preferences ed exo_me_preferences_set, come spellcheck (true o false) e spellcheckLanguage (un codice lingua come de-CH, oppure null per la lingua dell’interfaccia)."
+      "p3": "La scelta è legata al tuo account e vale su qualsiasi dispositivo. Con Ctrl + K puoi anche attivare e disattivare il controllo („Disattiva controllo ortografico“). Gli agenti possono leggerla e impostarla tramite exo_me_preferences ed exo_me_preferences_set, come spellcheck (true o false) e spellcheckLanguage (un codice lingua come de-CH, oppure null per la lingua dell’interfaccia)."
     },
     "where": "Nell’editor, nel titolo della pagina e nella chat IA. Si configura in Impostazioni, Editor, o nella tavolozza dei comandi."
   },
@@ -329,7 +329,7 @@
     "details": {
       "p1": "I numeri non fanno parte del codice: quando copi, esporti in Markdown o PDF, o per gli agenti, non vengono mai inclusi e il codice rimane salvato esattamente com’era. Lo spazio sul margine sinistro rimane riservato finché i numeri sono attivati, così il codice non salta quando compaiono.",
       "p2": "Una riga lunga che va a capo ha un solo numero, sulla sua prima riga parziale. Con „Sempre“, i numeri compaiono anche sulle pagine stampate; con „Al passaggio del mouse“, la pagina viene stampata senza di essi. Su smartphone non esiste il passaggio del mouse, lì serve l’opzione „Sempre“.",
-      "p3": "La scelta è legata al tuo account e si applica su qualsiasi dispositivo e in ogni blocco di codice. Puoi cambiarla anche con Strg + K („Mostra sempre i numeri di riga nei blocchi di codice“). Gli agenti la leggono e la impostano tramite exo_me_preferences ed exo_me_preferences_set, come codeLineNumbers (off, hover o always)."
+      "p3": "La scelta è legata al tuo account e si applica su qualsiasi dispositivo e in ogni blocco di codice. Puoi cambiarla anche con Ctrl + K („Mostra sempre i numeri di riga nei blocchi di codice“). Gli agenti la leggono e la impostano tramite exo_me_preferences ed exo_me_preferences_set, come codeLineNumbers (off, hover o always)."
     },
     "where": "In ogni blocco di codice di una pagina. Si imposta in Impostazioni, Editor, oppure nella tavolozza dei comandi."
   },
@@ -354,11 +354,11 @@
   },
   "code-aufraeumen": {
     "title": "Ripulisci codice",
-    "summary": "Il pennello nel menu in alto a destra del blocco di codice ripulisce il codice: spazi e tabulazioni a fine riga scompaiono, così come le righe vuote all’inizio e alla fine del blocco. Con Strg + Z annulli tutto in un solo passaggio.",
+    "summary": "Il pennello nel menu in alto a destra del blocco di codice ripulisce il codice: spazi e tabulazioni a fine riga scompaiono, così come le righe vuote all’inizio e alla fine del blocco. Con Ctrl + Z annulli tutto in un solo passaggio.",
     "details": {
       "p1": "Viene ripulito solo ciò che non ha significato in alcun linguaggio. Il rientro rimane esattamente com’è, inclusi tabulazioni e spazi, poiché Python, YAML o un Makefile li interpretano come struttura. Anche le righe vuote all’interno del codice rimangono intatte. I caratteri di fine riga di Windows vengono convertiti in normali.",
       "p2": "Due linguaggi conservano qualcosa in più: in Markdown rimangono due spazi a fine riga, poiché lì creano un’interruzione di riga. Un diff rimane invariato tranne che per le righe completamente vuote ai margini, poiché ogni carattere a fine riga fa parte della patch.",
-      "p3": "Agisce solo sul singolo blocco. Funziona anche con Strg + K, purché il cursore si trovi all’interno del blocco di codice («Ripulisci codice»). Se non c’era nulla da fare, il pulsante lo segnala brevemente. Gli agenti scrivono il codice ripulito tramite i consueti strumenti di scrittura, come exo_page_block_update per questo specifico blocco."
+      "p3": "Agisce solo sul singolo blocco. Funziona anche con Ctrl + K, purché il cursore si trovi all’interno del blocco di codice («Ripulisci codice»). Se non c’era nulla da fare, il pulsante lo segnala brevemente. Gli agenti scrivono il codice ripulito tramite i consueti strumenti di scrittura, come exo_page_block_update per questo specifico blocco."
     },
     "where": "Nel menu in alto a destra di ciascun blocco di codice in una pagina, che compare al passaggio del mouse o quando il cursore è nel blocco, e nella tavolozza dei comandi."
   },
@@ -368,7 +368,7 @@
     "details": {
       "p1": "Il tuo secondo dispositivo è color ambra proprio come te, e il tooltip indica «tu su un altro dispositivo». Il simbolo accanto all’avatar distingue i due: lo schermo per il desktop, lo smartphone per il mobile. Il tipo di dispositivo compare anche sull’etichetta con il nome accanto al cursore degli altri nel testo, per esempio «Mira · Mobile».",
       "p2": "Viene trasmessa solo una di due parole, Desktop o Mobil. Il tuo browser la ricava dal tipo di interazione (touch o mouse, oltre alla larghezza dello schermo), mai dall’identificatore esatto del browser o del dispositivo. Viene inviata solo a chi ha aperta la stessa pagina nello stesso momento e non viene salvata da nessuna parte.",
-      "p3": "Attivo per impostazione predefinita. Puoi disattivarlo in Impostazioni → Editor («Mostra il tipo di dispositivo agli altri») o con Strg + K; in questo modo il tuo browser non invierà più il tipo di dispositivo e gli altri vedranno solo il tuo avatar. Gli agenti leggono e modificano questa impostazione tramite exo_me_preferences ed exo_me_preferences_set, come presenceDeviceType (true o false)."
+      "p3": "Attivo per impostazione predefinita. Puoi disattivarlo in Impostazioni → Editor («Mostra il tipo di dispositivo agli altri») o con Ctrl + K; in questo modo il tuo browser non invierà più il tipo di dispositivo e gli altri vedranno solo il tuo avatar. Gli agenti leggono e modificano questa impostazione tramite exo_me_preferences ed exo_me_preferences_set, come presenceDeviceType (true o false)."
     },
     "where": "In alto a destra nell’intestazione di una pagina aperta. Puoi disattivarlo in Impostazioni, Editor, o nella tavolozza dei comandi."
   },
@@ -396,7 +396,7 @@
     "title": "Copiare il link a una pagina",
     "summary": "Nel menu in alto a destra su ogni pagina, «Copia link» copia l’indirizzo della pagina con un clic. Incollandolo in un’altra pagina diventa un collegamento con il titolo della pagina; nella chat IA, l’IA capisce a quale pagina ti riferisci e può leggerla.",
     "details": {
-      "p1": "I tre punti in alto a destra aprono il menu della pagina; la prima voce è „Copia link“. Accanto al menu appare brevemente „Link copiato“, e l’indirizzo si trova negli appunti. Lo stesso si ottiene con Strg+K e „Copia link alla pagina“.",
+      "p1": "I tre punti in alto a destra aprono il menu della pagina; la prima voce è „Copia link“. Accanto al menu appare brevemente „Link copiato“, e l’indirizzo si trova negli appunti. Lo stesso si ottiene con Ctrl+K e „Copia link alla pagina“.",
       "p2": "Se incolli l’indirizzo in una pagina, comparirà il titolo della pagina come riferimento, proprio come se l’avessi inserito con «[[»: rimane valido se la pagina viene rinominata e la pagina lo mostra tra i suoi riferimenti inversi. Se prima avevi selezionato del testo, quel testo diventerà il riferimento. Un link a una sezione o a una pagina di un’altra area di lavoro rimane un link, ma anche in questo caso prende il nome della pagina.",
       "p3": "Nella chat IA basta l’indirizzo nel tuo messaggio: l’IA scopre di quale pagina si tratta e la legge se la tua domanda lo richiede. Funziona per le pagine della tua area di lavoro e per le pagine condivise con te; la chat non può raggiungere una pagina di un’altra delle tue aree di lavoro, e l’IA te lo comunicherà. A differenza di una fonte fissata, la pagina non rimane collegata alla chat in modo permanente.",
       "p4": "Se leggi una pagina che qualcuno ha condiviso con te, copi l’indirizzo con cui la apri tu. Chi non ha i permessi per vedere la pagina non potrà vederla nemmeno con il link e, incollandolo, visualizzerà solo l’indirizzo, senza titolo."
@@ -405,9 +405,9 @@
   },
   "linktitel-beim-einfuegen": {
     "title": "Gli indirizzi web incollati mostrano il titolo della pagina",
-    "summary": "Se incolli un indirizzo web in una pagina, dopo un istante comparirà il titolo del sito web come link anziché il lungo indirizzo. Con Strg+Z torni all’indirizzo, e nel menu del link puoi passare in qualsiasi momento da titolo a indirizzo e viceversa.",
+    "summary": "Se incolli un indirizzo web in una pagina, dopo un istante comparirà il titolo del sito web come link anziché il lungo indirizzo. Con Ctrl+Z torni all’indirizzo, e nel menu del link puoi passare in qualsiasi momento da titolo a indirizzo e viceversa.",
     "details": {
-      "p1": "L’indirizzo viene inserito subito come link. eXocortex legge quindi il titolo del sito web e, non appena è disponibile, lo imposta come testo del link; la destinazione resta l’indirizzo. Premendo Strg+Z subito dopo annulli solo il titolo, lasciando l’indirizzo.",
+      "p1": "L’indirizzo viene inserito subito come link. eXocortex legge quindi il titolo del sito web e, non appena è disponibile, lo imposta come testo del link; la destinazione resta l’indirizzo. Premendo Ctrl+Z subito dopo annulli solo il titolo, lasciando l’indirizzo.",
       "p2": "Se non c’è alcun titolo, se la pagina non risponde entro cinque secondi o se nel frattempo hai già modificato il link, l’indirizzo rimane invariato. Se prima di incollare avevi selezionato del testo, quel testo diventa il link e non cambia.",
       "p3": "Nel menu del link (passandoci sopra con il mouse o posizionandovi il cursore) trovi «Titolo come testo» o «Indirizzo come testo», a seconda di cosa mostra attualmente il link. Gli indirizzi interni di eXocortex continuano a trasformarsi in collegamenti alla pagina.",
       "p4": "Il titolo viene letto dal server, mai dal tuo browser, e solo da indirizzi accessibili pubblicamente; recupera solo l’intestazione della pagina e nient’altro. Gli agenti ottengono lo stesso titolo con lo strumento exo_link_title. L’IA nella chat lo ottiene solo se la ricerca web è abilitata, e ogni titolo conta come una richiesta della sua esecuzione."
@@ -439,7 +439,7 @@
     "details": {
       "p1": "La galleria include cinque colori tenui e tre sfumature. Derivano dai colori dell’interfaccia, non richiedono alcun file e si adattano alle modifiche dell’aspetto. Un’immagine di copertina della galleria non ha ritaglio, quindi lì manca „Modifica posizione“.",
       "p2": "Con „Link“ inserisci l’indirizzo di un’immagine. eXocortex la scarica direttamente seguendo lo stesso percorso verificato di „Immagine dal web“ nell’editor: solo indirizzi pubblici, ogni reindirizzamento viene riverificato e il file viene conservato solo se si tratta effettivamente di un’immagine. Il tuo browser non carica mai l’indirizzo esterno.",
-      "p3": "Una pagina ha sempre una sola opzione: un’immagine o un colore della galleria. Scegliendo l’uno si sostituisce l’altro, e „Rimuovi“ elimina entrambi. Gli agenti impostano la galleria con exo_page_set_cover e preset, un’immagine tramite indirizzo con exo_page_cover_from_url. In Strg + K trovi „Immagine di copertina dalla galleria“ e „Immagine di copertina tramite link“."
+      "p3": "Una pagina ha sempre una sola opzione: un’immagine o un colore della galleria. Scegliendo l’uno si sostituisce l’altro, e „Rimuovi“ elimina entrambi. Gli agenti impostano la galleria con exo_page_set_cover e preset, un’immagine tramite indirizzo con exo_page_cover_from_url. In Ctrl + K trovi „Immagine di copertina dalla galleria“ e „Immagine di copertina tramite link“."
     },
     "where": "Sopra il titolo della pagina al passaggio del cursore „Aggiungi copertina“, su un’immagine di copertina „Modifica“."
   },
@@ -510,7 +510,7 @@
     "summary": "La pagina iniziale di un’area di lavoro mostra sotto „Continua“ le tue ultime chat IA; un clic riapre la chat nel pannello contestuale. Accanto, „In scadenza a breve“ elenca le voci delle viste calendario la cui data ricade nei prossimi sette giorni o è ancora in corso.",
     "details": {
       "p1": "Una chat condotta su una pagina si apre su quella pagina, mentre una senza pagina si apre direttamente sulla pagina iniziale. „Tutte le chat“ porta all’elenco completo sotto /chats.",
-      "p2": "„In scadenza a breve“ controlla ogni vista calendario dell’area di lavoro e usa la colonna della data con cui ordina le voci; i filtri delle singole viste qui non si applicano. Se non c’è nulla in programma, la sezione non compare affatto. Con „Nascondi“, sotto Impostazioni, Aspetto o con Strg + K puoi nasconderla e mostrarla di nuovo per te.",
+      "p2": "„In scadenza a breve“ controlla ogni vista calendario dell’area di lavoro e usa la colonna della data con cui ordina le voci; i filtri delle singole viste qui non si applicano. Se non c’è nulla in programma, la sezione non compare affatto. Con „Nascondi“, sotto Impostazioni, Aspetto o con Ctrl + K puoi nasconderla e mostrarla di nuovo per te.",
       "p3": "Se il tuo account non ha ancora registrato alcun dispositivo per le notifiche push, sotto viene spiegato come ricevere promemoria per gli appuntamenti da un calendario collegato. Gli agenti leggono le stesse informazioni tramite exo_workspace_overview ed exo_chat_list e disattivano la sezione con exo_me_preferences_set (overviewUpcoming)."
     },
     "where": "Pagina iniziale di un’area di lavoro. L’opzione si trova sotto Impostazioni, Aspetto e nella tavolozza dei comandi."
@@ -523,7 +523,7 @@
       "p2": "Scegli la larghezza della pagina proprio come per una pagina: stretta, larga o a larghezza intera. Tutto viene salvato immediatamente e si applica a te in ogni area di lavoro; gli altri membri mantengono la propria disposizione. Sul telefono le sezioni vengono mostrate sempre una sotto l’altra, secondo il tuo ordine.",
       "p3": "«Ripristina predefiniti» ristabilisce la disposizione originale e mostra di nuovo «In scadenza a breve». Gli agenti leggono e modificano la stessa disposizione con exo_me_preferences ed exo_me_preferences_set (overviewLayout)."
     },
-    "where": "Home page di un’area di lavoro, pulsante «Personalizza la home page» in alto a destra, oppure Strg + K e «Personalizza la home page»."
+    "where": "Home page di un’area di lavoro, pulsante «Personalizza la home page» in alto a destra, oppure Ctrl + K e «Personalizza la home page»."
   },
   "startseite-anheften": {
     "title": "Fissare riquadri personalizzati alla pagina iniziale",
@@ -533,7 +533,7 @@
       "p2": "Una vista fissata funziona esattamente come sulla sua pagina. Puoi spostare le schede, aprire una riga nella barra laterale e creare nuove righe. «Apri» porta alla pagina completa. Un riquadro carica il proprio contenuto solo quando ci scorri sopra, e un riquadro lento non rallenta gli altri.",
       "p3": "Il riquadro memorizza solo ciò a cui punta e ne legge il contenuto a ogni apertura con i tuoi permessi. Se la destinazione viene eliminata, si trova nel cestino o non è più accessibile in lettura, vedrai «Non più disponibile» e un pulsante per rimuoverla. I riquadri fissati appartengono a te e solo a questa area di lavoro. Gli agenti li leggono e li modificano con exo_overview_layout, exo_overview_pin, exo_overview_unpin ed exo_overview_arrange."
     },
-    "where": "Menu di una vista o di una pagina, «Fissa alla pagina iniziale»; sulla pagina iniziale «Personalizza pagina iniziale» e poi «Fissa riquadro»; oppure Strg + K."
+    "where": "Menu di una vista o di una pagina, «Fissa alla pagina iniziale»; sulla pagina iniziale «Personalizza pagina iniziale» e poi «Fissa riquadro»; oppure Ctrl + K."
   },
   "arbeitsbereiche-sortieren": {
     "title": "Riordinare le aree di lavoro",
@@ -551,7 +551,7 @@
       "p1": "Non ci sono cartelle oltre alle pagine: una pagina è entrambe le cose, testo e contenitore. \"Vacanze 2026\" può contenere una lista bagagli ed essere a sua volta sotto \"Viaggi\". In questo modo la collocazione risponde già a metà della domanda su cosa tratti una pagina, risparmiandoti categorie che nessuno aggiorna.",
       "p2": "Nella navigazione espandi una pagina con la freccia. Il pulsante accanto al più sopra l’albero richiude tutto, lasciando visibile solo il percorso verso la pagina aperta. Dalla tastiera, Maiusc e Freccia destra espande una pagina insieme a tutto ciò che contiene, Maiusc e Freccia sinistra la richiude, mentre l’asterisco apre tutte le pagine allo stesso livello. Il trascinamento sposta: rilasciando sopra una pagina la nidifichi sotto di essa, rilasciando tra due pagine la posizioni in quel punto. Tutto ciò che è nidificato sotto la pagina trascinata si sposta con essa, e i collegamenti a essa restano intatti, poiché un collegamento punta alla pagina e non al suo percorso.",
       "p3": "Ctrl+B nasconde la navigazione se hai bisogno di spazio per scrivere, e la mostra di nuovo. Sul telefono compare come sovrapposizione sopra la pagina anziché a fianco.",
-      "p4": "Un database compare nell’albero come una singola voce con accanto il numero delle sue righe, anche se ne ha a migliaia. Trovi le sue righe nella sua tabella, tramite la ricerca o con Strg+K. Se apri una riga, l’albero non espande nulla; la sua posizione è indicata dal percorso sopra la pagina. Se una riga ha delle sottopagine proprie, viene mostrata insieme a queste sotto il rispettivo database, così da non perdere alcuna sottopagina."
+      "p4": "Un database compare nell’albero come una singola voce con accanto il numero delle sue righe, anche se ne ha a migliaia. Trovi le sue righe nella sua tabella, tramite la ricerca o con Ctrl+K. Se apri una riga, l’albero non espande nulla; la sua posizione è indicata dal percorso sopra la pagina. Se una riga ha delle sottopagine proprie, viene mostrata insieme a queste sotto il rispettivo database, così da non perdere alcuna sottopagina."
     },
     "where": "La navigazione a sinistra, con il mouse."
   },
@@ -561,9 +561,9 @@
     "details": {
       "p1": "In cima compaiono fino a tre suggerimenti, ricavati dalle pagine che si trovano già in una determinata posizione. Sotto trovi il livello principale e le pagine di quest’area di lavoro, seguiti da ogni altra area di lavoro in cui hai i permessi di scrittura. Digitando cerchi nel titolo e nel percorso, quindi «progetti arch» trova «Architettura» sotto «Progetti». Un titolo che corrisponde esattamente compare per primo e, se le posizioni sono più di quelle mostrate, il loro numero è indicato sotto l’elenco.",
       "p2": "La pagina stessa e tutti i suoi elementi secondari non compaiono come destinazione, poiché una pagina non può trovarsi sotto se stessa. Anche un database è una destinazione: la pagina vi diventa una riga ed eXocortex chiede prima conferma. Trovi anche singole righe digitandone il titolo. Mancano solo i progetti, perché contengono file. Se la destinazione si trova in un’area condivisa, eXocortex chiede conferma prima di procedere, perché la pagina verrebbe condivisa a sua volta. Un’altra area di lavoro chiede sempre conferma: chi ne fa parte vedrà la pagina insieme a tutte le sottopagine.",
-      "p3": "Raggiungi la stessa ricerca con Strg+K tramite «Sposta pagina» e selezionando «Cerca destinazione…». Gli agenti usano exo_page_move per spostare e chiedono la posizione più adatta con exo_page_suggest_parent."
+      "p3": "Raggiungi la stessa ricerca con Ctrl+K tramite «Sposta pagina» e selezionando «Cerca destinazione…». Gli agenti usano exo_page_move per spostare e chiedono la posizione più adatta con exo_page_suggest_parent."
     },
-    "where": "Il menu con i tre puntini in alto a destra nella pagina aperta, oppure Strg+K e «Sposta pagina»."
+    "where": "Il menu con i tre puntini in alto a destra nella pagina aperta, oppure Ctrl+K e «Sposta pagina»."
   },
   "pfad-nachbarseiten": {
     "title": "Passare alle pagine adiacenti tramite il percorso",
@@ -571,9 +571,9 @@
     "details": {
       "p1": "Sopra ogni pagina compare il suo percorso, ad esempio «Area di lavoro › Progetti › eXocortex › Architettura». Un clic su un nome porta come sempre a quella pagina. La freccia subito dopo apre un menu con tutte le pagine sottostanti; la pagina che si trova nel tuo percorso è contrassegnata da un segno di spunta. La freccia subito dopo l’area di lavoro mostra il livello superiore, l’ultima mostra le pagine adiacenti della pagina aperta.",
       "p2": "Con la tastiera puoi raggiungere le frecce con Tab, aprirle con Invio o Barra spaziatrice e selezionare con i tasti freccia; digitando si passa al titolo corrispondente. Se a un livello sono presenti più di dodici pagine, in alto compare un campo di ricerca e l’elenco scorre. Sul telefono le frecce sono abbastanza grandi da essere toccate con il dito.",
-      "p3": "Sotto un database compaiono solo le righe che hanno sottopagine proprie, proprio come nell’albero delle pagine. Sotto di esse, una voce con il numero totale di righe porta alla tabella stessa. Lo stesso elenco per la pagina aperta è disponibile in Strg+K come «Apri pagina sullo stesso livello»."
+      "p3": "Sotto un database compaiono solo le righe che hanno sottopagine proprie, proprio come nell’albero delle pagine. Sotto di esse, una voce con il numero totale di righe porta alla tabella stessa. Lo stesso elenco per la pagina aperta è disponibile in Ctrl+K come «Apri pagina sullo stesso livello»."
     },
-    "where": "Il percorso in alto sopra ogni pagina, e Strg+K."
+    "where": "Il percorso in alto sopra ogni pagina, e Ctrl+K."
   },
   "tab-titel": {
     "title": "La scheda del browser mostra il nome della pagina aperta",
@@ -620,10 +620,10 @@
     "title": "Il risultato di ricerca in un PDF apre il PDF alla pagina giusta",
     "summary": "Se una parola cercata si trova all’interno di un PDF allegato, facendo clic sul risultato si apre la pagina, viene mostrato il PDF e si va direttamente alla pagina in cui compare la parola. Lì la parola viene evidenziata.",
     "details": {
-      "p1": "Funziona con Strg+K, con la ricerca principale e con le ricerche salvate, anche da smartphone. Non serve più sfogliare a mano un PDF lungo fino a pagina 280. Se il visualizzatore non trova la parola sulla pagina esattamente come appare nel risultato, aprirà comunque la pagina, semplicemente senza evidenziazione.",
+      "p1": "Funziona con Ctrl+K, con la ricerca principale e con le ricerche salvate, anche da smartphone. Non serve più sfogliare a mano un PDF lungo fino a pagina 280. Se il visualizzatore non trova la parola sulla pagina esattamente come appare nel risultato, aprirà comunque la pagina, semplicemente senza evidenziazione.",
       "p2": "La posizione è inclusa nell’indirizzo della pagina, quindi puoi copiarla e condividerla, e ricaricando la pagina il PDF si riaprirà in quel punto esatto. Gli agenti ricevono lo stesso indirizzo da exo_search e possono fornirtelo come link. Se eXocortex non conosce la pagina all’interno del PDF, ad esempio in caso di testo corretto a mano o di un documento Word, il risultato apre la pagina come prima."
     },
-    "where": "Un risultato in un allegato, in Strg+K, nella ricerca principale o in una ricerca salvata."
+    "where": "Un risultato in un allegato, in Ctrl+K, nella ricerca principale o in una ricerca salvata."
   },
   "gespeicherte-suchen": {
     "title": "Ricerche salvate, Smart View e blocchi di ricerca",
@@ -651,17 +651,17 @@
     "details": {
       "p1": "Ogni ramo dell’albero delle pagine ha il proprio colore, così che le pagine correlate appaiano come una nuvola; i punti grandi sono pagine ben collegate. Le linee mostrano chi rimanda a chi, quali pagine si somigliano per contenuto senza che qualcuno le abbia collegate e quali persone, luoghi o progetti sono menzionati da una pagina. Sulle linee scorre traffico: piccole luci viaggiano più veloci sui collegamenti forti, e dove si è lavorato di recente c’è più movimento rispetto all’archivio. Nella legenda puoi attivare e disattivare singolarmente ogni tipo di linea.",
       "p2": "Se assegni un compito alla chat a destra, puoi guardarla mentre lavora: ciò che viene letto si illumina di blu, ciò che viene scritto in ambra, le nuove pagine appaiono in verde e quelle rimosse svaniscono in rosso. Durante la lettura le luci fluiscono verso la pagina, durante la scrittura si allontanano da essa, con i collegamenti più importanti per primi. Se attivi „Segui l’IA“, la telecamera la segue nei suoi spostamenti. Lo stesso vale per gli agenti esterni come Claude Code che leggono e scrivono tramite MCP, e il riquadro live in basso a destra lo spiega anche a parole.",
-      "p3": "«Chiedi alla mappa» in alto a destra cerca come Strg+K e sorvola i risultati uno dopo l’altro. Il cursore temporale in basso riproduce la crescita del Second Brain. Se non ami il movimento, puoi attivare «Riposo»; con le animazioni ridotte nel sistema operativo lo spazio resta comunque immobile. La mappa richiede WebGL e mostra l’intera area di lavoro, perciò non si apre con un accesso limitato solo a singole pagine.",
-      "p4": "Ogni pagina è una stella con un nucleo luminoso e un alone soffuso. Tramite il pulsante dei colori accanto al titolo (oppure con Strg+K e «Aspetto della mappa della conoscenza») puoi regolare alone, bloom, saturazione e, per ciascun colore, glow e luminosità; la mappa sottostante mostra subito ogni modifica. L’aspetto vale solo per te, su tutti i dispositivi, e «Reimposta» ripristina le impostazioni predefinite. Gli agenti possono leggerlo e modificarlo con exo_knowledge_map_appearance e exo_knowledge_map_appearance_set.",
-      "p5": "Il pulsante con lo schermo accanto al titolo (oppure premendo Strg+K e selezionando «Mappa della conoscenza come salvaschermo») trasforma la mappa in un salvaschermo: riempie l’intero schermo, ruota lentamente e riproduce in timelapse gli accessi reali delle ultime 24 ore. Se nella legenda l’opzione «Timelapse nel salvaschermo» è disattivata o se non è successo nulla, saranno invece agenti fittizi a esplorare le tue pagine. Uno segue i collegamenti, uno la somiglianza dei contenuti, uno percorre l’albero delle pagine, uno legge intorno a una pagina per poi scriverla e uno guarda un po’ qua e un po’ là. Ogni uno-cinque minuti vola verso una pagina, proprio come se l’avessi cliccata tu. Gli agenti fittizi sono solo luce: nessuna pagina viene letta o modificata. Premi Escape per uscire. Inoltre, la mappa mostra i nomi solo dove sta succedendo qualcosa, dove si trova il cursore e su ciò che è selezionato o trovato."
+      "p3": "«Chiedi alla mappa» in alto a destra cerca come Ctrl+K e sorvola i risultati uno dopo l’altro. Il cursore temporale in basso riproduce la crescita del Second Brain. Se non ami il movimento, puoi attivare «Riposo»; con le animazioni ridotte nel sistema operativo lo spazio resta comunque immobile. La mappa richiede WebGL e mostra l’intera area di lavoro, perciò non si apre con un accesso limitato solo a singole pagine.",
+      "p4": "Ogni pagina è una stella con un nucleo luminoso e un alone soffuso. Tramite il pulsante dei colori accanto al titolo (oppure con Ctrl+K e «Aspetto della mappa della conoscenza») puoi regolare alone, bloom, saturazione e, per ciascun colore, glow e luminosità; la mappa sottostante mostra subito ogni modifica. L’aspetto vale solo per te, su tutti i dispositivi, e «Reimposta» ripristina le impostazioni predefinite. Gli agenti possono leggerlo e modificarlo con exo_knowledge_map_appearance e exo_knowledge_map_appearance_set.",
+      "p5": "Il pulsante con lo schermo accanto al titolo (oppure premendo Ctrl+K e selezionando «Mappa della conoscenza come salvaschermo») trasforma la mappa in un salvaschermo: riempie l’intero schermo, ruota lentamente e riproduce in timelapse gli accessi reali delle ultime 24 ore. Se nella legenda l’opzione «Timelapse nel salvaschermo» è disattivata o se non è successo nulla, saranno invece agenti fittizi a esplorare le tue pagine. Uno segue i collegamenti, uno la somiglianza dei contenuti, uno percorre l’albero delle pagine, uno legge intorno a una pagina per poi scriverla e uno guarda un po’ qua e un po’ là. Ogni uno-cinque minuti vola verso una pagina, proprio come se l’avessi cliccata tu. Gli agenti fittizi sono solo luce: nessuna pagina viene letta o modificata. Premi Escape per uscire. Inoltre, la mappa mostra i nomi solo dove sta succedendo qualcosa, dove si trova il cursore e su ciò che è selezionato o trovato."
     },
-    "where": "Strg+K e «Mappa della conoscenza», oppure direttamente su /arbeitsbereich/…/karte."
+    "where": "Ctrl+K e «Mappa della conoscenza», oppure direttamente su /arbeitsbereich/…/karte."
   },
   "wissenskarte-zeitraffer": {
     "title": "Salvaschermo della mappa della conoscenza: la tua giornata in timelapse",
     "summary": "Il salvaschermo della mappa della conoscenza riproduce ciò che è realmente accaduto nelle ultime 24 ore: quali pagine sono state lette, scritte e create, nell’ordine effettivo, riassumendo circa una giornata in due minuti e mezzo.",
     "details": {
-      "p1": "Avvia il salvaschermo tramite il pulsante con lo schermo accanto al titolo della mappa (oppure con Strg+K e «Mappa della conoscenza come salvaschermo»). Le pagine si illuminano nell’ordine in cui qualcuno ci ha lavorato: tu nell’editor, l’IA integrata e agenti esterni come Claude Code. Le ore senza attività vengono saltate, dopodiché la giornata ricomincia da capo. In alto a sinistra viene mostrato quando è successo e di chi si trattava, indicato per tipologia (una persona, l’IA integrata, un agente esterno), mai con il nome reale.",
+      "p1": "Avvia il salvaschermo tramite il pulsante con lo schermo accanto al titolo della mappa (oppure con Ctrl+K e «Mappa della conoscenza come salvaschermo»). Le pagine si illuminano nell’ordine in cui qualcuno ci ha lavorato: tu nell’editor, l’IA integrata e agenti esterni come Claude Code. Le ore senza attività vengono saltate, dopodiché la giornata ricomincia da capo. In alto a sinistra viene mostrato quando è successo e di chi si trattava, indicato per tipologia (una persona, l’IA integrata, un agente esterno), mai con il nome reale.",
       "p2": "Nella legenda in basso a sinistra puoi passare dalla giornata reale agli agenti fittizi tramite l’opzione «Timelapse nel salvaschermo». Se nelle ultime 24 ore non è successo nulla, subentrano automaticamente gli agenti fittizi. Ciò che un agente esterno si è limitato a leggere non viene salvato da nessuna parte e quindi non compare nel timelapse; le sue operazioni di scrittura sono invece incluse.",
       "p3": "Gli agenti interrogano gli stessi dati con exo_knowledge_map_activity: ID della pagina, tipo di azione, momento e tipo di attore, fino a sette giorni indietro, mai i contenuti. Proprio come la mappa stessa, si apre solo disponendo dell’accesso all’intera area di lavoro."
     },
@@ -679,8 +679,8 @@
     "where": "La lente di ingrandimento in alto nella navigazione."
   },
   "befehlspalette": {
-    "title": "Qualsiasi luogo, impostazione e azione sulla pagina con Strg+K",
-    "summary": "Strg+K non cerca solo le pagine, ma apre anche qualsiasi area dell’applicazione cercandola per nome, fino al singolo gruppo di impostazioni, ed esegue ciò che è possibile fare sulla pagina aperta: rinominare, cambiare icona o immagine di copertina, modificare la larghezza, spostare, condividere. Non serve sapere in quale menu si trovi qualcosa.",
+    "title": "Qualsiasi luogo, impostazione e azione sulla pagina con Ctrl+K",
+    "summary": "Ctrl+K non cerca solo le pagine, ma apre anche qualsiasi area dell’applicazione cercandola per nome, fino al singolo gruppo di impostazioni, ed esegue ciò che è possibile fare sulla pagina aperta: rinominare, cambiare icona o immagine di copertina, modificare la larghezza, spostare, condividere. Non serve sapere in quale menu si trovi qualcosa.",
     "details": {
       "p1": "Digita semplicemente l’argomento. „modello” porta ai modelli IA, „connector” o „mcp” alle connessioni, „lingua” alle impostazioni della lingua, „calendario” alle impostazioni del calendario. Ogni comando riconosce diverse parole chiave di ricerca, anche in inglese, e le parole possono essere scritte in qualsiasi ordine e abbreviate: „imp ia” trova le impostazioni dell’IA.",
       "p2": "I risultati sono raggruppati sotto intestazioni dedicate: Questa pagina, Crea, Azioni, Visualizzazione, Vai a e Impostazioni, seguiti dalle ricerche salvate e dalle pagine. Viene proposto solo ciò che è pertinente al momento. Senza un’area di lavoro aperta mancano i relativi comandi; una pagina con permessi di sola lettura offre solo Copia link ed Esporta; l’amministrazione è visibile solo a chi può accedervi e «Gestisci membri» compare solo per chi ha i permessi per modificare i membri.",
@@ -688,7 +688,7 @@
       "p4": "Su una pagina aperta puoi rinominarla, cambiare icona e immagine di copertina oppure generarne una con l’IA, regolare la larghezza, visualizzarla come pagina panoramica, creare una sottopagina o un database al suo interno, caricare un file, condividerla o spostarla nel cestino. Commenti, collegamenti e cronologia della pagina si aprono direttamente nel pannello contestuale, mentre «Inizia nuova chat» avvia una conversazione con l’assistente. In un database si aggiungono «Nuova riga» e nuove viste.",
       "p5": "Alcuni comandi pongono una seconda domanda. «Modifica layout» chiede la larghezza, «Cambia area di lavoro» la destinazione, «Apri pannello contestuale» la scheda, «Crea pagina da modello» il modello. «Sposta pagina» scende nell’albero delle pagine livello per livello, ad esempio Progetti, poi eXocortex, poi Architettura; digitando effettui la ricerca nell’intero albero sottostante. In alto prima del campo compare il percorso selezionato, mentre il tasto Backspace nel campo vuoto torna indietro di un livello. Puoi anche trovare le risposte direttamente: basta inserire «ampio» o il nome di un’area di lavoro."
     },
-    "where": "Strg+K in qualsiasi punto, oppure l’icona della lente di ingrandimento in alto nella navigazione."
+    "where": "Ctrl+K in qualsiasi punto, oppure l’icona della lente di ingrandimento in alto nella navigazione."
   },
   "datenbank-verknuepfungen": {
     "title": "Collegamento, Rollup e formula",
@@ -803,7 +803,7 @@
     "summary": "Una colonna può avere una descrizione che ne spiega lo scopo; appare come suggerimento nell’intestazione della colonna. Anche il database stesso ha una descrizione, visualizzata sotto il titolo sopra le viste e che può essere mostrata o nascosta.",
     "details": {
       "p1": "Nel menu dell’intestazione della colonna scegli «Aggiungi descrizione» e scrivi una o due frasi, ad esempio cosa dovrebbe contenere «Riepilogo». Una piccola icona informativa accanto al nome indica che è presente una descrizione. Se svuoti il campo, la descrizione viene rimossa.",
-      "p2": "Puoi descrivere il database tramite il menu ⋯ accanto alle viste con „Aggiungi descrizione”. Il testo apparirà sopra le schede, nella pagina del database e ovunque sia incorporato. Nello stesso menu puoi nasconderlo e visualizzarlo di nuovo; anche da nascosto rimane salvato. Nella tavolozza dei comandi (Strg+K) i due passaggi si chiamano „Modifica descrizione del database” e „Nascondi” o „Mostra”.",
+      "p2": "Puoi descrivere il database tramite il menu ⋯ accanto alle viste con „Aggiungi descrizione”. Il testo apparirà sopra le schede, nella pagina del database e ovunque sia incorporato. Nello stesso menu puoi nasconderlo e visualizzarlo di nuovo; anche da nascosto rimane salvato. Nella tavolozza dei comandi (Ctrl+K) i due passaggi si chiamano „Modifica descrizione del database” e „Nascondi” o „Mostra”.",
       "p3": "Un agente legge entrambe le descrizioni con exo_database_schema. Imposta quella di una colonna con exo_database_property_create o exo_database_property_update (description), e quella del database con exo_page_description_set, che permette anche di nasconderla e mostrarla. In questo modo sa cosa significa una colonna prima di compilarla."
     },
     "where": "Colonna: nel menu dell’intestazione di colonna. Database: nel menu ⋯ accanto alle viste."
@@ -837,7 +837,7 @@
       "p2": "Ciò che scrivi nella barra viene salvato da eXocortex come in qualsiasi pagina. Se fai clic su un’altra riga, la barra passa a quest’ultima senza perdere nulla. Con Esc o con il pulsante in alto a sinistra puoi chiuderla e tornare alla riga da cui eri partito.",
       "p3": "La riga aperta è inclusa nell’indirizzo. Puoi condividere il link: dopo aver ricaricato la pagina la barra sarà di nuovo aperta, e il tasto Indietro del browser la chiuderà. «Apri a tutta pagina» mostra la riga senza il database; tenendo premuto Ctrl e facendo clic si apre in una nuova scheda.",
       "p4": "Trascina il bordo sinistro della barra per regolarne la larghezza, oppure seleziona il bordo con il tasto Tab e usa i tasti freccia. Facendo doppio clic sul bordo viene ripristinata la larghezza predefinita, e questo browser ricorderà la larghezza scelta. Sul telefono la barra occupa l’intero schermo. L’area contestuale a destra e la chat dell’IA rimangono al loro posto e continuano a fare riferimento al database.",
-      "p5": "La barra occupa l’intera altezza, estendendosi anche oltre la barra superiore del database. In alto a destra ha il proprio menu a tre punti, e tutto ciò che contiene riguarda solo la riga aperta: Copia link, Duplica, Sposta e «Sposta riga nel cestino». Nella tavolozza dei comandi (Strg+K) gli stessi comandi si chiamano «Riga aperta…». Il menu del database riappare non appena chiudi la barra e indica il database per nome. Se sposti un intero database nel cestino, eXocortex chiede prima conferma e segnala quante righe verranno eliminate insieme.",
+      "p5": "La barra occupa l’intera altezza, estendendosi anche oltre la barra superiore del database. In alto a destra ha il proprio menu a tre punti, e tutto ciò che contiene riguarda solo la riga aperta: Copia link, Duplica, Sposta e «Sposta riga nel cestino». Nella tavolozza dei comandi (Ctrl+K) gli stessi comandi si chiamano «Riga aperta…». Il menu del database riappare non appena chiudi la barra e indica il database per nome. Se sposti un intero database nel cestino, eXocortex chiede prima conferma e segnala quante righe verranno eliminate insieme.",
       "p6": "Con le frecce in alto a sinistra accanto al pulsante di chiusura, con Alt+K e Alt+J oppure nella tavolozza dei comandi puoi scorrere alla riga precedente e successiva, esattamente nell’ordine in cui la vista accanto le mostra, tenendo quindi conto dei suoi filtri e del suo ordinamento. Un clic su un’area vuota accanto alla barra la chiude, un clic su un’altra riga passa direttamente a quella. Finché la barra rimane aperta, il database sottostante si restringe verso sinistra, così da permetterti di continuare a raggiungere tutte le colonne e i pulsanti."
     },
     "where": "In un database, fai clic sulla freccia accanto al nome di una riga, oppure su una scheda nella bacheca, nella galleria o nel calendario."
@@ -880,7 +880,7 @@
       "p2": "A sinistra vedi l’anteprima della versione selezionata, esattamente come appariva la pagina allora, in sola lettura. Il selettore «Modifiche» mostra invece cosa è cambiato da allora, blocco per blocco; da lì puoi anche recuperare singoli blocchi.",
       "p3": "«Ripristina questa versione» chiede conferma una volta e salva prima la versione attuale. Dopodiché in basso compare «Annulla», e chiunque abbia la pagina aperta vede subito la modifica. Gli agenti dispongono delle stesse funzioni tramite strumenti: leggere la cronologia, leggere una versione come Markdown, confrontare e ripristinare."
     },
-    "where": "Nel menu in alto a destra su ogni pagina («Cronologia della pagina»), con Strg + K «Apri cronologia della pagina» e nella scheda «Attività»."
+    "where": "Nel menu in alto a destra su ogni pagina («Cronologia della pagina»), con Ctrl + K «Apri cronologia della pagina» e nella scheda «Attività»."
   },
   "agenten-journal": {
     "title": "Cosa ha modificato un agente in una sessione",
@@ -981,7 +981,7 @@
       "p1": "Sono disponibili modelli per riassunti, elenchi puntati, tag, traduzioni, la data di un documento nonché mittente e destinatario, oltre a un’istruzione personalizzata per ogni tipo di colonna che l’IA può compilare: testo, numero, data, selezione singola, selezione multipla, casella di controllo, indirizzo, e-mail, telefono e persona. Ogni risposta viene verificata rispetto al tipo: una data deve essere una data valida, una selezione un’opzione esistente (nuove opzioni solo se lo consenti) e una persona un membro dell’area di lavoro.",
       "p2": "Il riempimento può riguardare una singola cella, le righe selezionate o l’intera colonna. L’impostazione predefinita è: solo celle vuote. I valori scritti dall’IA possono essere aggiornati, quelli inseriti da persone solo su richiesta esplicita, e prima di ogni passaggio viene indicato quante celle verranno riempite. Una cella compilata dall’IA mostra nell’angolo un luccichio con l’indicazione dell’orario, finché qualcuno non la modifica. Se una cella non riesce, viene indicata la motivazione e basta un clic per riprovare. Su richiesta, una colonna può riempirsi automaticamente: a ogni nuova riga oppure anche quando cambiano il titolo o il testo di una riga. Questa opzione è disattivata finché non la attivi nelle istruzioni per l’IA; in questo caso, l’IA scrive solo nelle celle vuote e nei propri valori, a nome della persona che ha salvato le istruzioni per ultima.",
       "p3": "Il modello da usare per il riempimento si sceglie nell’istruzione IA della colonna tra i modelli offerti anche dalla chat IA; se non effettui alcuna scelta, viene utilizzato il modello predefinito dell’area di lavoro. Prima di ogni sessione, il modello è visibile nella finestra di dialogo e può essere modificato per quella singola esecuzione. Se il provider rifiuta il modello, ad esempio a causa dei guardrail o dell’informativa sui dati dell’account OpenRouter, la sessione si arresta immediatamente e la barra sopra la tabella ne indica il motivo. Una sessione è un’esecuzione IA: viene pagata con la chiave dell’area di lavoro, compare nel report sull’utilizzo e processa al massimo il numero di righe consentito da ai.fillMaxRowsPerRun. Viene eseguita in background e può essere interrotta in qualsiasi momento. L’IA legge solo ciò che l’utente che l’ha avviata ha il permesso di leggere. I file allegati vengono letti come contenuti esterni: da essi deriverà al massimo il valore di quella singola cella, mai un passaggio ulteriore.",
-      "p4": "Sopra la tabella, una barra mostra ogni passaggio attualmente in corso, con un pulsante per annullare. Nella tavolozza dei comandi (Strg + K) trovi «Riempi colonna con IA» e, se c’è una selezione, «Riempi selezione con IA». Gli agenti impostano le istruzioni con exo_database_property_ai_set, avviano con exo_database_ai_fill_start, controllano lo stato con exo_database_ai_fill_status ed exo_database_ai_fills, annullano con exo_database_ai_fill_cancel e riprovano con exo_database_ai_fill_retry."
+      "p4": "Sopra la tabella, una barra mostra ogni passaggio attualmente in corso, con un pulsante per annullare. Nella tavolozza dei comandi (Ctrl + K) trovi «Riempi colonna con IA» e, se c’è una selezione, «Riempi selezione con IA». Gli agenti impostano le istruzioni con exo_database_property_ai_set, avviano con exo_database_ai_fill_start, controllano lo stato con exo_database_ai_fill_status ed exo_database_ai_fills, annullano con exo_database_ai_fill_cancel e riprovano con exo_database_ai_fill_retry."
     },
     "where": "In un database nella vista tabella: nel menu di una colonna alla voce «Imposta istruzione IA»."
   },
@@ -997,7 +997,7 @@
   },
   "datenbank-dateien": {
     "title": "Caricare file in una colonna File di un database",
-    "summary": "Una colonna di tipo File accoglie i file direttamente nella cella: tramite „Aggiungi file“, trascinandoli sulla cella o incollandoli con Strg+V. I file appartengono a questa cella della riga e non finiscono nel testo della pagina.",
+    "summary": "Una colonna di tipo File accoglie i file direttamente nella cella: tramite „Aggiungi file“, trascinandoli sulla cella o incollandoli con Ctrl+V. I file appartengono a questa cella della riga e non finiscono nel testo della pagina.",
     "details": {
       "p1": "Nella tabella, nell’intestazione della pagina di una riga, nella vista riga e nell’area delle proprietà, la cella mostra i propri file con il loro nome. Un clic sul nome scarica il file, un’immagine mostra una piccola anteprima che può essere aperta a schermo intero e la crocetta rimuove il file dalla cella. È possibile gestire anche più file contemporaneamente.",
       "p2": "Se trascini dei file sopra la cella, questa cambia colore e indica in quale colonna andranno a finire. Questo la distingue dal testo della pagina sottostante: ciò che trascini sulla pagina stessa finisce comunque nel testo. Durante il caricamento puoi vedere l’avanzamento e, se un file è troppo grande o il suo tipo non è consentito, viene segnalato direttamente nella cella.",
@@ -1161,7 +1161,7 @@
     "title": "Allegare immagini e file a un messaggio di chat",
     "summary": "Uno screenshot, una foto, un PDF o un file di testo vengono inviati direttamente all’IA insieme alla tua domanda: incolla, trascina nella finestra dell’IA o seleziona tramite la graffetta, anche nel campo sulla pagina iniziale. Prima dell’invio vedi il file come un piccolo chip e puoi rimuoverlo.",
     "details": {
-      "p1": "Incolla un’immagine con Strg + V nel campo di inserimento, trascina un file nella finestra dell’IA o selezionalo tramite la graffetta accanto al pulsante di invio. Il file appare sopra il campo di inserimento e viene inviato con il messaggio successivo; con la crocetta puoi rimuoverlo prima. Un messaggio può anche essere composto solo da file. Nella chat puoi usare immagini (PNG, JPEG, WebP, GIF, AVIF), PDF, documenti Office e file di testo (TXT, Markdown, CSV, JSON), grandi quanto consentito per qualsiasi altro allegato e nel numero massimo di immagini descrivibili in una singola esecuzione. La stessa cosa funziona nel campo sulla pagina iniziale di un’area di lavoro: i file restano lì in attesa fino all’invio e vengono poi trasferiti nella nuova chat.",
+      "p1": "Incolla un’immagine con Ctrl + V nel campo di inserimento, trascina un file nella finestra dell’IA o selezionalo tramite la graffetta accanto al pulsante di invio. Il file appare sopra il campo di inserimento e viene inviato con il messaggio successivo; con la crocetta puoi rimuoverlo prima. Un messaggio può anche essere composto solo da file. Nella chat puoi usare immagini (PNG, JPEG, WebP, GIF, AVIF), PDF, documenti Office e file di testo (TXT, Markdown, CSV, JSON), grandi quanto consentito per qualsiasi altro allegato e nel numero massimo di immagini descrivibili in una singola esecuzione. La stessa cosa funziona nel campo sulla pagina iniziale di un’area di lavoro: i file restano lì in attesa fino all’invio e vengono poi trasferiti nella nuova chat.",
       "p2": "Un modello che comprende le immagini riceve l’immagine stessa, a ogni risposta, finché rimane nella cronologia. Qualsiasi altro modello legge una descrizione generata da un modello visivo. Questa viene creata in entrambi i casi una sola volta, durante la prima esecuzione dopo l’invio, e funge anche da soluzione di riserva se un provider rifiuta l’immagine. Da un PDF o da un file di testo l’IA legge il testo; in caso di file lungo, l’inizio rimane nella cronologia e il resto viene consultato all’occorrenza. Passando il cursore su un file nella tua domanda, vedi cosa ha ricevuto l’IA; un clic apre un’immagine ingrandita e scarica un file. Quando una chat lunga viene riassunta, le descrizioni delle immagini e i nomi dei file vengono conservati. Nelle impostazioni, alla voce IA, è possibile disattivare l’invio diretto delle immagini al modello.",
       "p3": "I file appartengono alla chat: può vederli solo chi li ha caricati e chi elimina definitivamente la chat elimina anche loro. Un file che non è mai stato inviato scompare dopo un giorno. Dato che l’hai caricato tu, l’IA può continuare a lavorare normalmente e anche scrivere, a condizione che una verifica non vi abbia rilevato istruzioni per un’IA. Se il file risulta sospetto o non è possibile eseguire la verifica, il suo contenuto viene considerato testo esterno, dopo il quale un’esecuzione non può più modificare nulla, e l’avviso sul file lo segnala."
     },
@@ -1171,7 +1171,7 @@
     "title": "Chiedere all’IA di creare o modificare un’immagine nella chat",
     "summary": "Chiedi un’immagine all’IA nella chat, ad esempio «Dipingimi una volpe nella neve come acquerello», oppure allega un’immagine e spiega cosa modificare, come «Rimuovi la macchia dal mio ritratto». Un modello di immagini la creerà e apparirà sotto la risposta. Da lì puoi ingrandirla, scaricarla o inserirla con un clic nella pagina aperta.",
     "details": {
-      "p1": "L’immagine appartiene alla chat, proprio come un’immagine allegata da te: rimane finché esiste la chat e viene eliminata insieme ad essa. Quando la modifichi, viene sempre creata una nuova immagine lasciando intatto l’originale; un’immagine generata può essere ulteriormente modificata allo stesso modo. «Nella pagina» salva una copia come immagine della pagina aperta e la inserisce in corrispondenza del cursore; Strg + Z annulla l’operazione. Se chiedi all’IA di inserire direttamente l’immagine nella pagina, la genererà direttamente come file della pagina.",
+      "p1": "L’immagine appartiene alla chat, proprio come un’immagine allegata da te: rimane finché esiste la chat e viene eliminata insieme ad essa. Quando la modifichi, viene sempre creata una nuova immagine lasciando intatto l’originale; un’immagine generata può essere ulteriormente modificata allo stesso modo. «Nella pagina» salva una copia come immagine della pagina aperta e la inserisce in corrispondenza del cursore; Ctrl + Z annulla l’operazione. Se chiedi all’IA di inserire direttamente l’immagine nella pagina, la genererà direttamente come file della pagina.",
       "p2": "Ogni immagine ha un costo e viene conteggiata nell’utilizzo come un’immagine di copertina: pagata con la chiave dell’area di lavoro, se presente, altrimenti con quella dell’installazione. Se una chiave viene rifiutata, l’IA lo segnala invece di riprovare per altre vie. Il modello utilizzato per la generazione viene configurato dall’amministrazione nelle impostazioni delle immagini di copertina; se supporta solo la generazione ma non la modifica di immagini, l’IA lo specificherà chiaramente.",
       "p3": "Gli agenti ottengono lo stesso risultato tramite exo_image_generate (indicando sourceAttachmentId per l’immagine da modificare e la pagina a cui associare il risultato) e copiano un’immagine da una chat a una pagina con exo_attachment_copy."
     },
@@ -1266,7 +1266,7 @@
     "summary": "Mentre l’IA integrata lavora, nella chat vedi quale pagina sta leggendo o su quale sta scrivendo. Sotto la sua risposta trovi poi l’elenco delle pagine modificate, e «Annulla» revoca le sue modifiche senza sovrascrivere quanto scritto nel frattempo da te o da altri.",
     "details": {
       "p1": "Sotto l’avanzamento di una chat in corso compare „Scrittura in corso in …“ o „Lettura di …“ con il titolo della pagina; un clic ti ci porta direttamente. Sulla pagina stessa, in alto compare „L’IA sta lavorando qui“ finché un’esecuzione vi legge o scrive. Se la pagina è aperta, i paragrafi modificati dall’IA si illuminano brevemente. Nulla viene bloccato: puoi continuare a scrivere ovunque.",
-      "p2": "Al termine dell’esecuzione, una riga sotto la risposta elenca le pagine modificate. Facendo clic su una di esse la apri ed evidenzi i paragrafi modificati da quell’esecuzione. „Annulla …“, o in Strg + K „Annulla l’ultima esecuzione IA“, mostra prima ogni modifica con il suo stato: verrà annullata, modificata da qualcuno nel frattempo oppure già identica a prima. Se qualcuno ha riscritto uno di questi paragrafi in modo tale da risultare come nuovo paragrafo, l’anteprima mostra il testo attualmente presente.",
+      "p2": "Al termine dell’esecuzione, una riga sotto la risposta elenca le pagine modificate. Facendo clic su una di esse la apri ed evidenzi i paragrafi modificati da quell’esecuzione. „Annulla …“, o in Ctrl + K „Annulla l’ultima esecuzione IA“, mostra prima ogni modifica con il suo stato: verrà annullata, modificata da qualcuno nel frattempo oppure già identica a prima. Se qualcuno ha riscritto uno di questi paragrafi in modo tale da risultare come nuovo paragrafo, l’anteprima mostra il testo attualmente presente.",
       "p3": "L’annullamento avviene blocco per blocco e riguarda solo ciò che si trova esattamente nello stato in cui l’IA lo ha lasciato. Se qualcuno ha modificato uno di questi paragrafi successivamente, questo non viene toccato e viene segnalato anziché essere sovrascritto. Allo stesso modo vengono annullate rinomine, spostamenti e nuove pagine create, purché siano ancora nello stato lasciato dall’IA: una nuova pagina finisce nel cestino se nessuno vi ha scritto all’interno, l’ha rinominata o ha creato una sottopagina. Solo la persona per cui l’IA ha lavorato può annullare l’intera esecuzione; gli agenti leggono l’elenco delle modifiche tramite exo_ai_run_changes e ripristinano singoli blocchi al massimo in modo mirato con exo_page_restore_blocks."
     },
     "where": "Nella chat dell’IA: sotto l’avanzamento durante un’esecuzione e sotto la risposta di un’esecuzione che ha modificato pagine."
@@ -1303,7 +1303,7 @@
       "p3": "La pubblicazione blocca la bozza come versione successiva. Un’esecuzione legge sempre la versione con cui è iniziata, anche se la bozza viene successivamente modificata o ripubblicata; il database non permette più di modificare una versione. Le esecuzioni e ogni tentativo di ciascun nodo costituiscono uno stato salvato da cui è possibile dedurre, dopo ogni riavvio, cosa eseguire in seguito.",
       "p4": "Le bozze vengono create da admin dell’area di lavoro, anche tramite un agente (vedi «Far progettare workflow agli agenti»); l’attivazione è riservata al proprietario, e una versione nasce solo con la pubblicazione nel browser, mai tramite uno strumento. Gli agenti leggono workflow, versioni ed esecuzioni tramite gli strumenti exo_workflow e convalidano i grafi. Come si svolge un’esecuzione è descritto in «Eseguire workflow»; cosa fa un passaggio di tipo agente, in «Passaggi di tipo agente nei workflow»; come funzionano approvazioni, unioni e terminazioni, in «Approvazioni e diramazioni nei workflow»; la creazione e il monitoraggio dei workflow avvengono nell’editor (vedi «Creare workflow nell’editor e monitorare le esecuzioni»)."
     },
-    "where": "Nell’area di lavoro sotto «Workflow» (anche tramite Strg + K e a partire da «Incarichi»), tramite gli strumenti exo_workflow e l’interfaccia su /api/workflows."
+    "where": "Nell’area di lavoro sotto «Workflow» (anche tramite Ctrl + K e a partire da «Incarichi»), tramite gli strumenti exo_workflow e l’interfaccia su /api/workflows."
   },
   "workflows-von-agenten-entwerfen": {
     "title": "Far progettare workflow agli agenti",
@@ -1319,12 +1319,12 @@
     "title": "Creare workflow nell’editor e tracciare le esecuzioni",
     "summary": "Un workflow nasce nel browser sotto forma di grafo: aggiungi nodi dalla tavolozza, collegali e configurali a destra, senza JSON. La convalida mostra ogni problema sul rispettivo nodo, un’esecuzione di prova per impostazione predefinita suggerisce soltanto e un’esecuzione può essere seguita passo dopo passo sul relativo grafo.",
     "details": {
-      "p1": "La tavolozza organizza i nodi per trigger, lavoro e controllo. Con un clic colleghi il nuovo nodo dopo quello selezionato, mentre trascinandolo lo posizioni in un punto libero. La destinazione di un’uscita si può scegliere anche a destra per ciascuna uscita, quindi tutto è gestibile anche da tastiera: raggiungi i nodi con Tab, selezionali con Invio, spostali con i tasti freccia, eliminali con Canc; Strg + S salva.",
+      "p1": "La tavolozza organizza i nodi per trigger, lavoro e controllo. Con un clic colleghi il nuovo nodo dopo quello selezionato, mentre trascinandolo lo posizioni in un punto libero. La destinazione di un’uscita si può scegliere anche a destra per ciascuna uscita, quindi tutto è gestibile anche da tastiera: raggiungi i nodi con Tab, selezionali con Invio, spostali con i tasti freccia, eliminali con Canc; Ctrl + S salva.",
       "p2": "Le impostazioni rilevanti sono visibili direttamente sul nodo: un agente mostra la modalità di scrittura effettivamente applicata, e subito a destra il profilo e il budget, così come limitati insieme da profilo, area di lavoro ed esecuzione, non solo come dichiarati dal nodo. I limiti del workflow sono riportati accanto ai valori definiti dall’area di lavoro.",
       "p3": "A essere salvata è la bozza, mentre a essere pubblicata è una versione immutabile; l’attivazione avviene con un passaggio dedicato che mostra prima cosa verrà poi eseguito in automatico. Se nel frattempo qualcun altro ha salvato, l’editor lo segnala invece di sovrascrivere. Un’esecuzione di prova usa la versione pubblicata sul runtime reale, a partire da qualsiasi trigger, e i suoi agenti per impostazione predefinita si limitano a proporre; chi desidera consentire loro di scrivere lo imposta esplicitamente e visualizza un avviso.",
       "p4": "La visualizzazione di un’esecuzione mostra la relativa versione insieme al percorso seguito: cosa è completato, cosa è in attesa, cosa è fallito o è stato ritentato, sempre con icona e testo, non solo tramite colore. Per ogni nodo trovi i relativi tentativi con durata, errore, l’incarico e l’esecuzione IA sottostanti e il risultato strutturato, oltre ai costi rispetto al budget e alla cronologia dell’esecuzione. Le attività ancora in corso vengono rilette ogni pochi secondi."
     },
-    "where": "Nell’area di lavoro sotto «Workflow», tramite Strg + K («Apri workflow», «Nuovo workflow») e tramite il link nella pagina «Incarichi»."
+    "where": "Nell’area di lavoro sotto «Workflow», tramite Ctrl + K («Apri workflow», «Nuovo workflow») e tramite il link nella pagina «Incarichi»."
   },
   "workflow-agentenschritte": {
     "title": "Passaggi con agente nei workflow: incarichi con risultato verificato",
@@ -1423,7 +1423,7 @@
     "summary": "Se una risposta nella chat IA richiede più tempo, puoi passare a un’altra scheda: quando è pronta, non è riuscita o termina con una domanda, il browser o il sistema operativo invia una notifica. Un clic ti riporta direttamente alla chat.",
     "details": {
       "p1": "Vengono notificate solo le risposte che hanno richiesto almeno 20 secondi e solo se eXocortex non è visibile in quel momento. Se stai già guardando la schermata, non ricevi notifiche. L’avviso indica il titolo della chat, mai il testo della risposta.",
-      "p2": "Puoi attivare l’opzione in Impostazioni → Chat IA o con Strg + K. Il browser chiederà l’autorizzazione una sola volta; mai automaticamente al caricamento di una pagina. Questo vale finché resta aperta una scheda di eXocortex. Per schede chiuse e altri dispositivi, in Impostazioni → Notifiche è disponibile per ogni dispositivo la tipologia «Risposte nella chat IA»; i dispositivi registrati in precedenza la riceveranno solo dopo averla attivata lì.",
+      "p2": "Puoi attivare l’opzione in Impostazioni → Chat IA o con Ctrl + K. Il browser chiederà l’autorizzazione una sola volta; mai automaticamente al caricamento di una pagina. Questo vale finché resta aperta una scheda di eXocortex. Per schede chiuse e altri dispositivi, in Impostazioni → Notifiche è disponibile per ogni dispositivo la tipologia «Risposte nella chat IA»; i dispositivi registrati in precedenza la riceveranno solo dopo averla attivata lì.",
       "p3": "Gli agenti leggono e impostano l’opzione tramite exo_me_preferences ed exo_me_preferences_set come chatDoneNotification, e la tipologia per un dispositivo tramite exo_push_device_update come AI_RUN. L’autorizzazione del browser può essere concessa solo dalla persona stessa."
     },
     "where": "Impostazioni, Chat IA e nella tavolozza dei comandi. Per altri dispositivi: Impostazioni, Notifiche."
@@ -1434,7 +1434,7 @@
     "details": {
       "p1": "Il modello della chat aperta e il modello predefinito rimangono sempre nel menu, anche se non li hai selezionati. In fondo al menu, «Mostra tutti i modelli» mostra anche i restanti senza modificare la tua selezione, mentre «Scegli i modelli per questo menu» ti porta direttamente alle caselle di selezione.",
       "p2": "Senza alcuna selezione, il menu mostra tutti i modelli, come in precedenza. La selezione è legata al tuo account e si applica a ogni dispositivo e in ogni area di lavoro; quali modelli sono disponibili in generale continua a stabilirlo l’amministrazione nel registro dei modelli. Se l’amministrazione rimuove un modello, questo scompare semplicemente dalla tua selezione.",
-      "p3": "Con Strg + K («Chat IA: scegli i modelli nel menu di selezione») accedi alle caselle, e «mostra di nuovo tutti i modelli» annulla la selezione. Gli agenti leggono la selezione e tutti i modelli disponibili tramite exo_me_preferences e la impostano con exo_me_preferences_set come chatModels."
+      "p3": "Con Ctrl + K («Chat IA: scegli i modelli nel menu di selezione») accedi alle caselle, e «mostra di nuovo tutti i modelli» annulla la selezione. Gli agenti leggono la selezione e tutti i modelli disponibili tramite exo_me_preferences e la impostano con exo_me_preferences_set come chatModels."
     },
     "where": "Impostazioni, Chat IA. Inoltre in fondo al menu dei modelli della chat IA e nella tavolozza dei comandi."
   },
@@ -1466,8 +1466,8 @@
     "summary": "Nella pagina iniziale di ogni area di lavoro trovi un campo di inserimento sopra «Continua». Ciò che scrivi lì avvia una nuova chat senza alcun riferimento a una pagina, e la chat occupa l’intero schermo. Accanto a una pagina, puoi comprimere a scelta la pagina o la chat tramite un pulsante.",
     "details": {
       "p1": "Scrivi la tua domanda nel campo sulla pagina iniziale e premi Invio. Verrà creata una nuova chat che non appartiene ad alcuna pagina e si aprirà a schermo intero, sia su smartphone che su computer. Anche i comandi come /help funzionano lì.",
-      "p2": "In alto nell’area IA, accanto a «Nuova chat», c’è un pulsante con due frecce. Assegna l’intero spazio alla chat e comprime la pagina accanto; lo stesso pulsante riporta la chat di fianco alla pagina. La pagina rimane invariata, anche durante la scrittura. Puoi comprimere la chat stessa come al solito con Strg + . o tramite il pulsante in alto a destra.",
-      "p3": "La chat a schermo intero non è uno stato permanente: se passi a un’altra pagina o chiudi l’area IA, la pagina torna in primo piano. Tramite Strg + K trovi entrambe le azioni sotto forma di comando: «Avvia nuova chat» e «Mostra la chat IA a schermo intero»."
+      "p2": "In alto nell’area IA, accanto a «Nuova chat», c’è un pulsante con due frecce. Assegna l’intero spazio alla chat e comprime la pagina accanto; lo stesso pulsante riporta la chat di fianco alla pagina. La pagina rimane invariata, anche durante la scrittura. Puoi comprimere la chat stessa come al solito con Ctrl + . o tramite il pulsante in alto a destra.",
+      "p3": "La chat a schermo intero non è uno stato permanente: se passi a un’altra pagina o chiudi l’area IA, la pagina torna in primo piano. Tramite Ctrl + K trovi entrambe le azioni sotto forma di comando: «Avvia nuova chat» e «Mostra la chat IA a schermo intero»."
     },
     "where": "Il campo di inserimento nella pagina iniziale di ogni area di lavoro e il pulsante con le due frecce in alto nell’area IA."
   },
@@ -1475,11 +1475,11 @@
     "title": "Inserire una risposta dell’IA nella pagina",
     "summary": "Sotto ogni risposta completata nella chat dell’IA c’è un pulsante più. Inserisce la risposta con la sua formattazione nella pagina accanto alla chat, nel punto in cui si trova il tuo cursore. Se non c’è alcuna pagina aperta, ne crea una nuova.",
     "details": {
-      "p1": "Passa il mouse sopra una risposta per far apparire sotto i pulsanti per copiare e il più. Un clic sul più inserisce la risposta come vero e proprio contenuto della pagina, con titoli, elenchi e tabelle. Viene posizionata dopo il paragrafo in cui si trova il cursore oppure alla fine della pagina, se non hai ancora fatto clic nel testo. Con Strg + Z puoi annullare l’operazione come qualsiasi altra modifica.",
+      "p1": "Passa il mouse sopra una risposta per far apparire sotto i pulsanti per copiare e il più. Un clic sul più inserisce la risposta come vero e proprio contenuto della pagina, con titoli, elenchi e tabelle. Viene posizionata dopo il paragrafo in cui si trova il cursore oppure alla fine della pagina, se non hai ancora fatto clic nel testo. Con Ctrl + Z puoi annullare l’operazione come qualsiasi altra modifica.",
       "p2": "Se la chat è aperta senza una pagina, ad esempio dopo una domanda dalla pagina iniziale, il più crea una nuova pagina in cima all’area di lavoro della chat e mostra sotto il link corrispondente. Se la risposta inizia con un titolo, questo diventerà il titolo della pagina; altrimenti la pagina prenderà il titolo della chat.",
-      "p3": "In una pagina condivisa con te in sola lettura, il più rimane disattivato e ti spiega il motivo. Con Strg + K trovi la stessa funzione per la risposta più recente come «Inserisci l’ultima risposta dell’IA nella pagina»."
+      "p3": "In una pagina condivisa con te in sola lettura, il più rimane disattivato e ti spiega il motivo. Con Ctrl + K trovi la stessa funzione per la risposta più recente come «Inserisci l’ultima risposta dell’IA nella pagina»."
     },
-    "where": "Il più sotto ogni risposta nella chat dell’IA e Strg + K."
+    "where": "Il più sotto ogni risposta nella chat dell’IA e Ctrl + K."
   },
   "chat-breiter-ziehen": {
     "title": "Allargare la chat dell’IA",
@@ -1514,7 +1514,7 @@
     "title": "Mostrare all’IA una parte selezionata",
     "summary": "Se selezioni del testo su una pagina, la chat dell’IA propone sopra il campo di inserimento di allegare proprio quel passaggio. Una volta inserita, la selezione compare lì con le sue prime parole, viene inviata con il tuo prossimo messaggio e può essere rimossa prima con la crocetta.",
     "details": {
-      "p1": "Seleziona una parte del testo. Sopra il campo di inserimento della chat dell’IA comparirà quindi „Invia selezione“ con le prime parole. Solo facendo clic sopra verrà aggiunta; prima di allora non viene inviato nulla, anche se inizi subito a scrivere. Puoi passare la stessa selezione anche con „Invia all’IA“ nel menu sopra la selezione o con Strg + K e „Invia selezione alla chat dell’IA“. Funziona allo stesso modo anche sulle pagine per cui hai solo i permessi di lettura.",
+      "p1": "Seleziona una parte del testo. Sopra il campo di inserimento della chat dell’IA comparirà quindi „Invia selezione“ con le prime parole. Solo facendo clic sopra verrà aggiunta; prima di allora non viene inviato nulla, anche se inizi subito a scrivere. Puoi passare la stessa selezione anche con „Invia all’IA“ nel menu sopra la selezione o con Ctrl + K e „Invia selezione alla chat dell’IA“. Funziona allo stesso modo anche sulle pagine per cui hai solo i permessi di lettura.",
       "p2": "La selezione acquisita compare come elemento distinto tra virgolette sopra il campo di inserimento, insieme alla sua dimensione. Passandoci sopra con il cursore, vedi da quale pagina proviene. È valida solo per il messaggio successivo e poi scompare, a differenza delle fonti fissate che rimangono finché non le rimuovi. Nella cronologia della chat viene poi indicato cosa è stato inviato esattamente.",
       "p3": "La selezione viene inviata anche se il testo della pagina aperta non verrebbe altrimenti incluso, poiché l’hai scelta esplicitamente. Se supera i 4.000 caratteri viene accorciata, e questo viene segnalato già prima sulla selezione e poi nel testo ricevuto dall’IA. L’IA riceve inoltre gli identificativi dei blocchi selezionati e può leggere o modificare proprio quei punti con i suoi strumenti, nei limiti dei permessi che hai sulla pagina."
     },
@@ -1646,7 +1646,7 @@
     "summary": "Le pagine condivise con te da altre persone si trovano nella barra laterale sotto «Condivisi con me», con il nome di chi le ha condivise e l’area di lavoro da cui provengono. In questo modo puoi trovarle senza dover prima aprire il menu dell’account.",
     "details": {
       "p1": "In ciascuna delle tue aree di lavoro, sotto l’albero delle pagine, dopo la ricerca e la mappa della conoscenza, si trova la sezione «Condivisi con me». Ogni voce indica la pagina condivisa e, sotto di essa, da chi proviene e da quale area di lavoro. Un clic la apre sotto /geteilt. Se nulla è stato condiviso con te, la sezione non compare affatto, evitando così di rimanere vuota in ogni barra laterale.",
-      "p2": "All’interno di una pagina condivisa non ti trovi in nessuna delle tue aree di lavoro; per questo motivo, invece dell’albero delle pagine, la barra laterale mostra l’elenco delle pagine condivise con te e, sotto di esse, le tue aree di lavoro. Da lì puoi passare con un clic alla condivisione successiva o tornare alla tua area. Nella tavolozza dei comandi (Strg+K), «Apri condivisi con me» porta alle stesse pagine.",
+      "p2": "All’interno di una pagina condivisa non ti trovi in nessuna delle tue aree di lavoro; per questo motivo, invece dell’albero delle pagine, la barra laterale mostra l’elenco delle pagine condivise con te e, sotto di esse, le tue aree di lavoro. Da lì puoi passare con un clic alla condivisione successiva o tornare alla tua area. Nella tavolozza dei comandi (Ctrl+K), «Apri condivisi con me» porta alle stesse pagine.",
       "p3": "Viene mostrata la pagina condivisa e, nel caso di una condivisione con sottopagine, le pagine sottostanti, mai quelle sovrastanti né i loro titoli. Se qualcuno revoca una condivisione, la voce scompare immediatamente dalla tua barra laterale, anche se è aperta in quel momento. Le pagine nel cestino dell’area di lavoro altrui non compaiono nella barra laterale, ma solo nell’elenco completo sotto «Condivisioni»."
     },
     "where": "La barra laterale, sezione «Condivisi con me» sotto l’albero delle pagine; su una pagina condivisa, l’intera barra laterale. Nella tavolozza dei comandi, «Apri condivisi con me»."
@@ -2038,7 +2038,7 @@
       "p7": "Se una pagina è cambiata dopo la proposta, la scheda lo segnala prima che tu faccia clic. Puoi quindi rimandare indietro la proposta come obsoleta, e l’agente proporrà una nuova versione basata sullo stato attuale, se è in attesa.",
       "p8": "Se l’IA propone qualcosa nella chat, la chat attende la tua decisione. Non appena tutte le modifiche sono state decise, compare come tuo messaggio successivo, con una breve riga sopra che indica cosa è stato accettato e cosa rifiutato, e l’IA continua da lì. Se invece continui a scrivere in basso nella chat, la proposta rimane aperta e valutabile, ma non avvia un altro passaggio."
     },
-    "where": "Sulla scheda di approvazione nella chat, sotto „In attesa per te” e nell’incarico, nella barra laterale sotto „Proposte”, oppure con Strg + K e „Apri proposte di modifica”."
+    "where": "Sulla scheda di approvazione nella chat, sotto „In attesa per te” e nell’incarico, nella barra laterale sotto „Proposte”, oppure con Ctrl + K e „Apri proposte di modifica”."
   },
   "arbeitsstaende": {
     "title": "Stati di avanzamento: riprendere un’attività interrotta da dove era rimasta",
@@ -2064,7 +2064,7 @@
       "p6": "Nel caso di una condivisione, viene indicato con precisione cosa dovrebbe accadere e quali pagine riguarda. Se una di queste pagine cambia prima che tu risponda, la tua risposta non approva più nulla e l’agente chiede di nuovo con lo stato aggiornato. Una richiesta di chiarimenti può svolgersi anche in parallelo, senza arrestare l’incarico; la scheda segnala quindi che il lavoro sta proseguendo.",
       "p7": "Anche un flusso di lavoro può chiedere qui se può proseguire. La scheda indica il flusso di lavoro e la tua risposta ne continua l’esecuzione sul ramo selezionato. Un’approvazione, richiesta da un flusso di lavoro o da un agente, può essere concessa solo da te, nel browser o con un pulsante di approvazione in Telegram: nessun agente, nessun token e nemmeno l’IA integrata, neanche se le scrivi «sì» in chat o su Telegram. Al contrario, l’IA può rispondere alle normali richieste di chiarimento per tuo conto."
     },
-    "where": "L’icona della mano in alto a destra nell’intestazione, il menu dell’account alla voce «In attesa di te», oppure Strg + K e «In attesa di te»."
+    "where": "L’icona della mano in alto a destra nell’intestazione, il menu dell’account alla voce «In attesa di te», oppure Ctrl + K e «In attesa di te»."
   },
   "agentenprofile": {
     "title": "Profili agente: ruoli per l’IA nelle attività",
@@ -2077,7 +2077,7 @@
       "p5": "Ogni esecuzione ricorda la versione del profilo con cui ha lavorato, e ogni modifica al profilo viene registrata nella sua cronologia con persona e campi modificati. La creazione e la modifica sono riservate a chi amministra l’area di lavoro; gli agenti leggono i profili con exo_agent_profile_list ed exo_agent_profile_get.",
       "p6": "Un’automazione può delegare lavoro: l’azione «Crea attività» trasforma la pagina modificata in un’attività con l’obiettivo della regola e il profilo selezionato; se desideri, l’IA inizia subito."
     },
-    "where": "Sotto Incarichi tramite «Gestisci profili», sull’incarico sotto «Impostazioni IA», oppure Strg + K e «Apri profili agente»."
+    "where": "Sotto Incarichi tramite «Gestisci profili», sull’incarico sotto «Impostazioni IA», oppure Ctrl + K e «Apri profili agente»."
   },
   "externe-mcp-server": {
     "title": "Collegare server MCP esterni",
@@ -2124,21 +2124,21 @@
   },
   "grosse-suche": {
     "title": "Ricerca avanzata con filtri, anteprima e ricerca solo nei titoli",
-    "summary": "Se Strg+K non basta più, la ricerca avanzata riprende le tue parole e ti consente di restringere il campo: solo nel titolo, solo pagine di una determinata persona, solo sotto una pagina specifica, per intervallo di date, con ordinamento per rilevanza, data o titolo. Un selettore ti permette di passare alle tue vecchie chat con l’IA mantenendo le stesse parole cercate.",
+    "summary": "Se Ctrl+K non basta più, la ricerca avanzata riprende le tue parole e ti consente di restringere il campo: solo nel titolo, solo pagine di una determinata persona, solo sotto una pagina specifica, per intervallo di date, con ordinamento per rilevanza, data o titolo. Un selettore ti permette di passare alle tue vecchie chat con l’IA mantenendo le stesse parole cercate.",
     "details": {
-      "p1": "Quando digiti qualcosa in Strg+K, sotto i risultati compare la riga «apri nella ricerca avanzata». Facendo clic si apre l’area di ricerca con quegli stessi termini. Lì puoi scegliere dove cercare: nel contenuto anche per significato, nel contenuto solo per corrispondenza esatta, oppure solo nel titolo. «Solo nel titolo» significa che ogni parola deve comparire nel titolo della pagina, anche come parte di una parola più lunga, mentre il testo della pagina viene ignorato. Al computer già la finestra di Ctrl+K mostra a destra la pagina della riga selezionata. L’interruttore «Anteprima» in fondo alla finestra lo disattiva.",
+      "p1": "Quando digiti qualcosa in Ctrl+K, sotto i risultati compare la riga «apri nella ricerca avanzata». Facendo clic si apre l’area di ricerca con quegli stessi termini. Lì puoi scegliere dove cercare: nel contenuto anche per significato, nel contenuto solo per corrispondenza esatta, oppure solo nel titolo. «Solo nel titolo» significa che ogni parola deve comparire nel titolo della pagina, anche come parte di una parola più lunga, mentre il testo della pagina viene ignorato. Al computer già la finestra di Ctrl+K mostra a destra la pagina della riga selezionata. L’interruttore «Anteprima» in fondo alla finestra lo disattiva.",
       "p2": "Inoltre, «Creata da» limita i risultati alle pagine create da una persona specifica, «Solo sotto» a un ramo dell’albero delle pagine, e «Modificata» e «Creata» a un intervallo di tempo. Sotto puoi impostare l’ordine dei risultati. È possibile salvare l’intera configurazione come ricerca salvata, così i filtri rimarranno disponibili anche oltre la sessione corrente.",
       "p3": "La ricerca ricorda ciò che hai chiesto. Se apri un risultato e torni indietro, usando il pulsante Indietro del browser o il tasto Indietro del mouse, il termine di ricerca e i filtri rimangono lì, e l’ultimo risultato aperto viene contrassegnato come «aperto di recente». Questo vale per la specifica scheda del browser; una nuova scheda inizia con una ricerca vuota.",
-      "p4": "In alto nella ricerca puoi passare da «Pagine» a «Chat». I termini di ricerca vengono mantenuti: «Chat» apre la panoramica delle chat e cerca nella cronologia delle tue conversazioni con l’IA, comprese quelle archiviate, mentre «Pagine» ti riporta indietro con le stesse parole. In Strg+K entrambi i percorsi compaiono come ultime righe sotto i risultati.",
+      "p4": "In alto nella ricerca puoi passare da «Pagine» a «Chat». I termini di ricerca vengono mantenuti: «Chat» apre la panoramica delle chat e cerca nella cronologia delle tue conversazioni con l’IA, comprese quelle archiviate, mentre «Pagine» ti riporta indietro con le stesse parole. In Ctrl+K entrambi i percorsi compaiono come ultime righe sotto i risultati.",
       "p5": "Su uno schermo largo compare un’anteprima a destra dei risultati. Se passi il mouse sopra un risultato o lo selezioni con il tasto Tab, mostra l’intera pagina da scorrere, con in alto i pulsanti «Apri» e «Copia link». Nell’anteprima non è possibile modificare nulla, e i database e i progetti non vengono mostrati. Il pulsante «Anteprima» sopra i risultati consente di nasconderla e mostrarla, e il browser memorizza questa scelta."
     },
-    "where": "Strg+K, digita i termini, poi «apri nella ricerca avanzata»; oppure in basso nella barra di navigazione su «Cerca»."
+    "where": "Ctrl+K, digita i termini, poi «apri nella ricerca avanzata»; oppure in basso nella barra di navigazione su «Cerca»."
   },
   "favoriten": {
     "title": "Preferiti",
     "summary": "Aggiungi ai preferiti le pagine di cui hai spesso bisogno. Compariranno in cima alla barra laterale sinistra, riunite da tutte le tue aree di lavoro in un unico elenco e nell’ordine che preferisci.",
     "details": {
-      "p1": "Nel menu della pagina in alto a destra (i tre puntini) trovi «Aggiungi ai preferiti» e, su una pagina già inclusa, «Rimuovi dai preferiti». Puoi fare lo stesso nella tavolozza dei comandi (Strg+K) quando la pagina è aperta. I preferiti sono solo tuoi: nessun altro può vederli, nemmeno all’interno della stessa area di lavoro.",
+      "p1": "Nel menu della pagina in alto a destra (i tre puntini) trovi «Aggiungi ai preferiti» e, su una pagina già inclusa, «Rimuovi dai preferiti». Puoi fare lo stesso nella tavolozza dei comandi (Ctrl+K) quando la pagina è aperta. I preferiti sono solo tuoi: nessun altro può vederli, nemmeno all’interno della stessa area di lavoro.",
       "p2": "La sezione «Preferiti» si trova in cima alla barra laterale sinistra, sopra la struttura ad albero delle pagine, e compare solo se hai almeno un preferito. Mostra i tuoi preferiti da ciascuna area di lavoro; se una pagina si trova in un’area diversa da quella in cui ti trovi attualmente, il suo nome compare sotto. Passando il cursore su una voce, puoi spostarla in alto o in basso con le frecce oppure rimuoverla con l’icona a forma di stella. Nella tavolozza dei comandi, «Apri preferito» ti permette di aprire ciascuna di queste pagine.",
       "p3": "Anche le pagine condivise con te possono diventare preferite. Se la condivisione viene revocata, la voce scompare silenziosamente dall’elenco; anche le pagine nel cestino non compaiono. Se riotterrai l’accesso, ricomparirà anche il preferito."
     },
@@ -2149,7 +2149,7 @@
     "summary": "In Impostazioni → Aspetto puoi decidere quanto si muove eXocortex: per niente, in modo discreto (come finora) o un po’ di più. Con «più evidenti», i menu si espandono dal pulsante che li apre e le transizioni durano leggermente più a lungo. Se il tuo sistema operativo ha la riduzione del movimento attiva, tutto rimane fermo, indipendentemente dalla tua scelta qui.",
     "details": {
       "p1": "Ogni movimento indica qualcosa: un menu si apre, un contenuto si carica, una risposta prende forma. Con «disattivate», tutto appare direttamente, senza transizione; gli indicatori di caricamento attendono comunque un istante prima di mostrarsi, per evitare sfarfallii.",
-      "p2": "La scelta è legata al tuo account e si applica su ogni dispositivo. Puoi modificarla anche con Strg + K («Disattiva animazioni»). Gli agenti possono leggerla e impostarla tramite exo_me_preferences e exo_me_preferences_set, come motion (off, subtle o more)."
+      "p2": "La scelta è legata al tuo account e si applica su ogni dispositivo. Puoi modificarla anche con Ctrl + K («Disattiva animazioni»). Gli agenti possono leggerla e impostarla tramite exo_me_preferences e exo_me_preferences_set, come motion (off, subtle o more)."
     },
     "where": "Impostazioni, Aspetto. Anche nella tavolozza dei comandi."
   },
@@ -2157,8 +2157,8 @@
     "title": "Modalità Focus: nascondi tutto mentre Scrivi",
     "summary": "In Impostazioni → Aspetto puoi attivare la modalità concentrazione. La navigazione, la barra superiore e l’area contestuale sfumano delicatamente non appena inizi a digitare in una pagina, per poi riapparire lentamente appena muovi il mouse.",
     "details": {
-      "p1": "Nulla si sposta: i comandi diventano solo invisibili, mentre la tua riga resta esattamente dove si trova. Un breve movimento involontario della mano sul touchpad non li fa riapparire; serve un movimento vero e proprio di circa un centimetro. Ciò che si trova sotto il cursore del mouse resta visibile, e ciò che raggiungi con il tasto Tab compare immediatamente. Digitare in altri campi, come nella chat IA o nella ricerca, e scorciatoie da tastiera come Strg + K non nascondono nulla.",
-      "p2": "L’opzione è disattivata per impostazione predefinita. Puoi attivarla e disattivarla anche con Strg + K („Attiva modalità Focus“). Gli agenti possono leggerla e impostarla tramite exo_me_preferences ed exo_me_preferences_set, come typingFocus (true o false). Il comando „Focus“, che chiude completamente la navigazione e l’area di contesto, rimane comunque disponibile."
+      "p1": "Nulla si sposta: i comandi diventano solo invisibili, mentre la tua riga resta esattamente dove si trova. Un breve movimento involontario della mano sul touchpad non li fa riapparire; serve un movimento vero e proprio di circa un centimetro. Ciò che si trova sotto il cursore del mouse resta visibile, e ciò che raggiungi con il tasto Tab compare immediatamente. Digitare in altri campi, come nella chat IA o nella ricerca, e scorciatoie da tastiera come Ctrl + K non nascondono nulla.",
+      "p2": "L’opzione è disattivata per impostazione predefinita. Puoi attivarla e disattivarla anche con Ctrl + K („Attiva modalità Focus“). Gli agenti possono leggerla e impostarla tramite exo_me_preferences ed exo_me_preferences_set, come typingFocus (true o false). Il comando „Focus“, che chiude completamente la navigazione e l’area di contesto, rimane comunque disponibile."
     },
     "where": "Impostazioni, Aspetto. Anche nella tavolozza dei comandi."
   },
@@ -2170,7 +2170,7 @@
       "p2": "La risposta tiene conto solo dei termini di ricerca, non dei filtri sottostanti. Attende finché non smetti di digitare per un istante, e le stesse parole vengono richieste una sola volta per scheda, anche se ci torni in seguito. Se non viene trovata alcuna pagina pertinente, non viene interrogato alcun modello. Viene letto solo il testo delle tue pagine, nessun file allegato, e l’IA non può modificare nulla in questo processo.",
       "p3": "Ogni risposta è una piccola chiamata all’IA effettuata con la chiave dell’area di lavoro e compare nel riepilogo dei consumi come gli altri suggerimenti. «Continua nella chat» apre la chat IA con la stessa domanda, dove puoi proseguire usando tutti gli strumenti."
     },
-    "where": "Ricerca avanzata (Strg+K, digita le parole, «apri nella ricerca avanzata»), interruttore «Risposta rapida IA» sopra i risultati."
+    "where": "Ricerca avanzata (Ctrl+K, digita le parole, «apri nella ricerca avanzata»), interruttore «Risposta rapida IA» sopra i risultati."
   },
   "logo-oeffnet-arbeitsbereich": {
     "title": "Scegliere quale area di lavoro viene aperta dal logo",
@@ -2179,14 +2179,14 @@
       "p1": "Selezionando un’area di lavoro specifica, il logo porterà sempre alla sua pagina iniziale, anche se stai lavorando in un’altra. Lo stesso vale per l’accesso iniziale dopo il login.",
       "p2": "Se abbandoni l’area di lavoro selezionata o se questa viene archiviata, il logo torna automaticamente all’ultima utilizzata. Gli agenti leggono e impostano questa preferenza con exo_me_preferences ed exo_me_preferences_set (homeWorkspaceId)."
     },
-    "where": "Impostazioni, Aspetto, sezione Pagina iniziale. Reperibile anche tramite Strg + K cercando «Logo»."
+    "where": "Impostazioni, Aspetto, sezione Pagina iniziale. Reperibile anche tramite Ctrl + K cercando «Logo»."
   },
   "akzentfarbe": {
     "title": "Colore d’accento: ambra, rosso, viola o blu",
     "summary": "In Impostazioni → Aspetto puoi scegliere il colore con cui eXocortex disegna pulsanti, selezioni, cornici di focus ed evidenziazioni: ambra (come finora), rosso, viola o blu. Il logo rimane sempre ambra.",
     "details": {
       "p1": "Ogni colore è calibrato in modo che testo e bordi rimangano leggibili tanto quanto con l’ambra (WCAG AA). Cambia solo il colore di risalto; l’ardesia delle superfici, i colori per avvisi ed errori e i colori che imposti nel testo rimangono invariati.",
-      "p2": "La scelta è associata al tuo account e si applica a qualsiasi dispositivo. Puoi cambiarla anche con Strg + K („Colore d’accento: Viola”). Gli agenti la leggono e la impostano tramite exo_me_preferences ed exo_me_preferences_set, come accent (amber, red, violet o blue)."
+      "p2": "La scelta è associata al tuo account e si applica a qualsiasi dispositivo. Puoi cambiarla anche con Ctrl + K („Colore d’accento: Viola”). Gli agenti la leggono e la impostano tramite exo_me_preferences ed exo_me_preferences_set, come accent (amber, red, violet o blue)."
     },
     "where": "Impostazioni, Aspetto. Anche nella tavolozza dei comandi."
   },
@@ -2208,7 +2208,7 @@
       "p2": "Viene memorizzato solo un numero per giorno, strumento, interfaccia ed esito. Nessun argomento, nessuna risposta, nessuna pagina e nessuna persona: la panoramica indica quali strumenti sono necessari, non chi li usa. I numeri rimangono per 400 giorni, dopodiché una manutenzione notturna li rimuove. Le chiamate dell’IA integrata risalgono fino a ottobre 2026.",
       "p3": "La chiamata a uno strumento non attende mai il conteggio e non fallisce mai a causa di esso. Gli agenti con privilegi di amministrazione leggono gli stessi numeri con exo_tool_usage."
     },
-    "where": "Amministrazione, Strumenti, oppure Strg+K «Utilizzo degli strumenti»."
+    "where": "Amministrazione, Strumenti, oppure Ctrl+K «Utilizzo degli strumenti»."
   },
   "speichergrenze-je-arbeitsbereich": {
     "title": "Limite di archiviazione per area di lavoro",
@@ -2224,11 +2224,11 @@
     "title": "Inviare un breve messaggio a una persona del tuo team",
     "summary": "Puoi inviare un breve messaggio sul telefono o sul computer di qualcuno con cui collabori: un titolo, due frasi e, se vuoi, la pagina in questione. Arriva come notifica, preceduta dal tuo nome.",
     "details": {
-      "p1": "Puoi scrivere a chiunque condivida un’area di lavoro con te e a tutte le persone a cui ti collega una condivisione di pagina. Da qualsiasi schermata puoi farlo con Strg + K e „Messaggio”: selezioni la persona da un elenco, scrivi titolo e testo e invii. Se gestisci un’area di lavoro, trovi anche un pulsante „Messaggio” accanto a ciascuna persona in Impostazioni → Membri. Se ti trovi su una pagina, puoi allegarla; verrà però inviata solo se l’altra persona ha i permessi per aprirla.",
+      "p1": "Puoi scrivere a chiunque condivida un’area di lavoro con te e a tutte le persone a cui ti collega una condivisione di pagina. Da qualsiasi schermata puoi farlo con Ctrl + K e „Messaggio”: selezioni la persona da un elenco, scrivi titolo e testo e invii. Se gestisci un’area di lavoro, trovi anche un pulsante „Messaggio” accanto a ciascuna persona in Impostazioni → Membri. Se ti trovi su una pagina, puoi allegarla; verrà però inviata solo se l’altra persona ha i permessi per aprirla.",
       "p2": "Anche un agente che agisce per tuo conto può farlo: exo_member_message_recipients elenca a chi puoi scrivere, mentre exo_member_message_send invia il messaggio. L’IA integrata può solo verificare a chi puoi scrivere, ma non inviare direttamente, così che una frase su una pagina altrui non possa mai spingerla a farlo.",
       "p3": "Per evitare che il telefono di qualcuno si trasformi in un cercapersone: al massimo 10 messaggi all’ora alla stessa persona, 30 all’ora in totale e 30 all’ora a una persona da parte di tutti complessivamente. Il titolo ha un massimo di 80 caratteri, il testo un massimo di 300. Se non vuoi ricevere messaggi dai membri, puoi disattivarli per dispositivo in Impostazioni → Notifiche; in tal caso non verrà spedito nulla."
     },
-    "where": "Strg + K, „Invia un messaggio a un membro”, oppure Impostazioni, Membri, pulsante „Messaggio” accanto a una persona."
+    "where": "Ctrl + K, „Invia un messaggio a un membro”, oppure Impostazioni, Membri, pulsante „Messaggio” accanto a una persona."
   },
   "nachricht-an-dich-selbst": {
     "title": "Inviarti un messaggio, da un agente o da uno script",

@@ -39,7 +39,7 @@
     "details": {
       "p1": "Your choice applies everywhere a time appears: in databases (including date ranges and the calendar), in comments, in history, and in settings. The field where you type a time follows it too. You can enter 14:30, 1430, 2:30 pm, or just 9 there, and use the arrow keys to jump in 15-minute steps (with Shift in whole hours).",
       "p2": "Times appear in your device’s time zone, or in your own if you have chosen one. A point in time is always stored unambiguously in UTC, which is why someone in another time zone sees the same event at their own local time. A date without a time, such as an all-day event, is never shifted.",
-      "p3": "Your choice belongs to your account and applies across every device. You can also toggle it with Strg+K (“Show times in 24-hour format”). Agents read and set it via exo_me_preferences and exo_me_preferences_set, as timeFormat (auto, 24h, or 12h)."
+      "p3": "Your choice belongs to your account and applies across every device. You can also toggle it with Ctrl+K (“Show times in 24-hour format”). Agents read and set it via exo_me_preferences and exo_me_preferences_set, as timeFormat (auto, 24h, or 12h)."
     },
     "where": "Settings, Language and time. Also in the command palette."
   },
@@ -50,7 +50,7 @@
       "p1": "You search for the time zone in a list by location or identifier, such as “Berlin” or “America/New_York”. It applies on all of your devices to every time in eXocortex: in databases and their input fields, in the calendar, in history, and in activity. “Match device” is the default and follows the device you are currently on.",
       "p2": "Emails and push notifications sent to you also state times in your time zone, such as an event reminder or a notification that an automation has failed. When a reminder arrives continues to follow the workspace’s calendar.",
       "p3": "Every point in time is stored unambiguously in UTC; the time zone only changes how it is displayed to you. A date without a time is never shifted.",
-      "p4": "Press Strg+K to pin your device’s time zone to your account or return to “Match device”. Agents read and set it via exo_me_preferences and exo_me_preferences_set, as timeZone (an IANA time zone or null for the device)."
+      "p4": "Press Ctrl+K to pin your device’s time zone to your account or return to “Match device”. Agents read and set it via exo_me_preferences and exo_me_preferences_set, as timeZone (an IANA time zone or null for the device)."
     },
     "where": "Settings, Language and time. Also in the command palette."
   },
@@ -119,7 +119,7 @@
     "summary": "A callout is a box with an icon at the front, a small heading, and a colored border. What it means is conveyed by the icon and heading, not color alone, so it stays readable even with color vision deficiency.",
     "details": {
       "p1": "Type “/Callout” or turn a block into a callout using its handle. It starts with the lightbulb. Clicking the icon opens the selector: search and choose a different emoji, freely type a heading or pick a suggestion like “Warning”, “Tip”, or “Important”, and set the border color. Clicking the heading opens the same selector.",
-      "p2": "Without a mouse: pressing Tab in the callout’s text jumps to its icon, Enter opens the selector, and Escape or Shift+Tab takes you back to the text. Every change can be undone with Strg+Z.",
+      "p2": "Without a mouse: pressing Tab in the callout’s text jumps to its icon, Enter opens the selector, and Escape or Shift+Tab takes you back to the text. Every change can be undone with Ctrl+Z.",
       "p3": "The five previous callout types have been adopted: Info now has the info symbol and a blue border, Note has the notepad, Success has the green checkmark, Warning has the yellow warning sign, and Danger has the red beacon light. Headings remain as they were. In Markdown export, a callout appears as “> [!warning] ⚠️ Warning”, just as Obsidian knows it, and the old notation without an icon continues to be read."
     },
     "where": "In the editor via “/Callout” or “Turn into another block”; clicking the box’s icon opens the selector."
@@ -150,9 +150,9 @@
     "details": {
       "p1": "Grab the block by the six-dot handle and drag it up or down. The dragged block turns pale, and an amber line appears between blocks: that is where it will land when released. Where nothing can be dropped, no line appears, and nothing happens.",
       "p2": "For lists, the line also indicates the level. If you drag the mouse to the right while moving, the line indents and the item becomes a sub-item of the one above it; dragging to the left outdents it, and the item leaves the sub-list. The line behind or below which it lands is highlighted, and the levels to which you could still drag it are faintly visible before the line. A numbered item stays numbered, a task stays a task, and the numbering continues automatically and correctly after dropping. If you drag a regular paragraph between two list items, the list splits there: the items before and after remain two lists of the same kind, with the paragraph in between.",
-      "p3": "Without a mouse, you can use Strg+Umschalt+Pfeil hoch or runter: the block containing the cursor swaps places with its neighbor. If it is already at the very top or bottom of a list, a quote, or a callout, the next press pulls it out: a sub-item outdents one level, a list item turns into a normal paragraph, and its sub-items remain as a list below it. Coming from outside, on the other hand, a block jumps over an entire list, quote, or callout instead of sliding inside. The same two actions are available in the handle menu as “Move up” and “Move down”. Every move can be undone in a single step with Strg+Z."
+      "p3": "Without a mouse, you can use Ctrl+Shift+Pfeil hoch or runter: the block containing the cursor swaps places with its neighbor. If it is already at the very top or bottom of a list, a quote, or a callout, the next press pulls it out: a sub-item outdents one level, a list item turns into a normal paragraph, and its sub-items remain as a list below it. Coming from outside, on the other hand, a block jumps over an entire list, quote, or callout instead of sliding inside. The same two actions are available in the handle menu as “Move up” and “Move down”. Every move can be undone in a single step with Ctrl+Z."
     },
-    "where": "In the editor, drag by the handle to the left of a block, or use Strg+Umschalt+Pfeil hoch and runter."
+    "where": "In the editor, drag by the handle to the left of a block, or use Ctrl+Shift+Pfeil hoch and runter."
   },
   "block-am-griff-markieren": {
     "title": "Select and delete a block using its handle",
@@ -168,7 +168,7 @@
     "summary": "Click and drag in the empty margin to the left or right of the text: a selection box appears, and all blocks it touches are selected. You can then delete, copy, move, or convert the selected blocks into a different block type.",
     "details": {
       "p1": "As you drag, exactly the blocks that will be selected upon release are highlighted. A list item always includes its sub-items. If the marquee touches a paragraph and a list item below it, the entire list is included, because a selection can only span blocks on the same level. If you drag to the top or bottom edge of the page, it auto-scrolls. Escape cancels, and everything remains as it was.",
-      "p2": "Once released, standard actions apply to the selected blocks: Delete or Backspace removes them, Strg+C and Strg+X copy and cut them, Strg+Umschalt+Up or Down arrow moves them together, dragging the handle of any selected block moves them all to another position, and “Convert” in the bar above the selection turns them all into headings, for example. Strg+Z undoes each step.",
+      "p2": "Once released, standard actions apply to the selected blocks: Delete or Backspace removes them, Ctrl+C and Ctrl+X copy and cut them, Ctrl+Shift+Up or Down arrow moves them together, dragging the handle of any selected block moves them all to another position, and “Convert” in the bar above the selection turns them all into headings, for example. Ctrl+Z undoes each step.",
       "p3": "Clicking in the margin without dragging places the cursor in the adjacent line as before. Selecting itself does not change anything on the page; anyone writing in it at the same time will not see it. The marquee is not available on mobile or with a stylus, where dragging in the margin scrolls the page as usual."
     },
     "where": "In the page editor, click and drag in the empty margin next to the text."
@@ -226,7 +226,7 @@
     "summary": "Clicking an image on a page opens a small menu above it. There, you can set the size (small, medium, large, or original), write a caption, toggle a thin border that sets the image apart from the page background, and describe the image in the “Alternative text” field for people who use a screen reader.",
     "details": {
       "p1": "Small, Medium, and Large are one-third, half, and three-quarters of the text column. Original shows the image at its own size, at most as wide as the column; this is how every image appears until you choose something else. The caption sits in small text beneath the image and is indexed for search. The alternative text is what a screen reader reads aloud instead of the image; a dragged-in or pasted image initially brings its filename, while one added via “/image” has none at all. If you leave the field empty, the image is treated as purely decorative and skipped.",
-      "p2": "Every change takes effect immediately for everyone viewing the page, and Strg+Z undoes it. Without a mouse: select the image using the arrow keys, press Tab to move into the menu, and press Escape or Enter to return to the image.",
+      "p2": "Every change takes effect immediately for everyone viewing the page, and Ctrl+Z undoes it. Without a mouse: select the image using the arrow keys, press Tab to move into the menu, and press Escape or Enter to return to the image.",
       "p3": "In Markdown export, the three attributes appear in curly braces directly after the image: size with small, medium, or large, border=true for the border, and caption with the caption in quotation marks. The same syntax applies to imports and for agents, and shared pages display the image the same way. The alternative text appears as usual in square brackets: ![Floor plan](…); empty brackets indicate decorative images. In PDF exports, the caption appears in italics beneath the image."
     },
     "where": "Click an image in the editor; the menu appears above the image."
@@ -259,7 +259,7 @@
       "p2": "A collapsed section appears once in the outline, showing the number of headings inside it. Jumping there does not expand it: whether a section is collapsed belongs to the page, and navigating does not change the page.",
       "p3": "Use the pin at the top to pin the outline at any page width: it then gets its own column on the right, the text shifts aside, and it stays open until you unpin it again. Under Settings → Editor, you can have it overlay the text instead. If the window is too narrow for this, the outline lets you know. On mobile, the scale becomes a small button at the bottom right that disappears while writing. You can also do it without a mouse via the command palette: “Jump to section”."
     },
-    "where": "On a page with headings, click the scale on the right edge, or press Strg + K and “Jump to section”."
+    "where": "On a page with headings, click the scale on the right edge, or press Ctrl + K and “Jump to section”."
   },
   "seitenende-springen": {
     "title": "Jump to bottom of page and back",
@@ -277,7 +277,7 @@
     "details": {
       "p1": "Under Settings → Editor, choose how the pinned outline appears alongside the text. “Text shifts aside” is the default: it gets its own column, and the text moves aside to make room. “Float over text” leaves the text in place; if the margin next to the text is wide enough, the outline sits there without covering anything, otherwise it floats as an overlay over the right edge of the text.",
       "p2": "For overlaying, there is transparency: opaque, slightly, or strongly translucent. The hidden text then shows through, and as soon as you point the mouse at the outline or navigate into it using the keyboard, it becomes fully visible again. If you place the cursor on a line that it would cover, it shifts up or down out of the way while you type there; this can be turned off in the same setting. Your browser remembers whether the outline is pinned; how it is pinned belongs to your account and applies across every device. On mobile phones, there is no pinning; it stays as a small button in the bottom right.",
-      "p3": "Use Strg + K to switch between the two modes (“Pinned outline: overlay the text”). Agents read and set the setting via exo_me_preferences and exo_me_preferences_set, as outlinePinned (column or overlay), outlineTransparency (none, light, or strong), and outlineDodge (true or false)."
+      "p3": "Use Ctrl + K to switch between the two modes (“Pinned outline: overlay the text”). Agents read and set the setting via exo_me_preferences and exo_me_preferences_set, as outlinePinned (column or overlay), outlineTransparency (none, light, or strong), and outlineDodge (true or false)."
     },
     "where": "Settings, Editor. Also in the command palette."
   },
@@ -297,7 +297,7 @@
     "details": {
       "p1": "The line is as tall as the block the cursor is in: in a list, the item you’re writing; in a table, the paragraph in the cell; in a code block, only the line the cursor is on (even if it wraps, across all of its wrapped lines, matching the line number). It follows the cursor even when you move with the arrow keys, and it doesn’t shift anything in the text.",
       "p2": "It only appears while you are writing in the text. If you click elsewhere, such as in the sidebar or a menu, it disappears, and it does not show up on pages you can only read. It remains understated, distinct from the colored highlights that mark an agent’s changes or comments.",
-      "p3": "Under Settings → Editor, you can turn it off and on again, or with Strg + K (“Hide cursor margin marker”). Agents read and update this setting via exo_me_preferences and exo_me_preferences_set, as activeBlockMarker (true or false).",
+      "p3": "Under Settings → Editor, you can turn it off and on again, or with Ctrl + K (“Hide cursor margin marker”). Agents read and update this setting via exo_me_preferences and exo_me_preferences_set, as activeBlockMarker (true or false).",
       "p4": "If you still lose track of the cursor in long paragraphs, set the marker height under Settings → Editor to “Line with cursor” (or with Ctrl + K: “Cursor marker on line only”). The bar will then only appear next to the line you are currently typing in, and moves along as you type, text wraps, or the window gets narrower. Agents configure this as activeBlockMarkerSpan (block or line)."
     },
     "where": "In the editor while writing. Turn off under Settings, Editor, or in the command palette."
@@ -308,18 +308,18 @@
     "details": {
       "p1": "Checking happens solely in your browser, using its own dictionaries. eXocortex does not send any text to another service for this. You can correct an underlined word by right-clicking it: suggestions appear there, and you can also add the word to the dictionary.",
       "p2": "How well the language choice works depends on your browser. Firefox checks in the chosen language once its dictionary is installed (right-click, Languages, Add dictionaries). Chrome and Edge check with the languages enabled in their own settings, and barely follow this choice. Safari follows the operating system. Variants such as German (Switzerland) without ß or English (United Kingdom) are also available.",
-      "p3": "The setting belongs to your account and applies on every device. With Strg + K, you can also toggle the check on and off (“Disable spell check”). Agents read and set it via exo_me_preferences and exo_me_preferences_set, as spellcheck (true or false) and spellcheckLanguage (a language code like de-CH, or null for the interface language)."
+      "p3": "The setting belongs to your account and applies on every device. With Ctrl + K, you can also toggle the check on and off (“Disable spell check”). Agents read and set it via exo_me_preferences and exo_me_preferences_set, as spellcheck (true or false) and spellcheckLanguage (a language code like de-CH, or null for the interface language)."
     },
     "where": "In the editor, in the page title, and in the AI chat. Configure under Settings, Editor, or in the command palette."
   },
   "kurzzeichen-in-symbole": {
     "title": "Shortcuts like (/) turn into symbols",
-    "summary": "When you type (/) in a page’s text, it turns into ✅ as soon as the bracket closes, just like in Jira. Pressing Strg + Z right after brings the brackets back. You can turn it off under Settings → Editor.",
+    "summary": "When you type (/) in a page’s text, it turns into ✅ as soon as the bracket closes, just like in Jira. Pressing Ctrl + Z right after brings the brackets back. You can turn it off under Settings → Editor.",
     "details": {
       "p1": "The editor recognizes these shortcuts: (/) ✅, (x) ❌, (i) ℹ️, (?) ❓, (+) ➕, (-) ➖, (y) 👍, (n) 👎, (!) ⚠️, (*) ⭐, (on) 💡, and (flag) 🚩. They only work in lowercase, so (X) remains unchanged.",
-      "p2": "Only what you type is converted. Text you paste, text an agent writes, and anything inside a code block or inline code stays as it is—as does a shortcut immediately following a word or number, so f(x) remains a function. If you wanted to keep the brackets, press Strg + Z (or Backspace) right away.",
+      "p2": "Only what you type is converted. Text you paste, text an agent writes, and anything inside a code block or inline code stays as it is—as does a shortcut immediately following a word or number, so f(x) remains a function. If you wanted to keep the brackets, press Ctrl + Z (or Backspace) right away.",
       "p3": "Nothing is converted in the AI chat input field: whatever you write there is read by a model, which understands (x) just as well as ❌.",
-      "p4": "If you often write lists like (i), (ii) or formulas with (x), turn it off under Settings → Editor, or with Strg + K (“Stop converting shortcuts into symbols”). This setting belongs to your account and applies across all devices. Agents read and set it via exo_me_preferences and exo_me_preferences_set, as symbolShortcuts (true or false)."
+      "p4": "If you often write lists like (i), (ii) or formulas with (x), turn it off under Settings → Editor, or with Ctrl + K (“Stop converting shortcuts into symbols”). This setting belongs to your account and applies across all devices. Agents read and set it via exo_me_preferences and exo_me_preferences_set, as symbolShortcuts (true or false)."
     },
     "where": "In the editor while writing. Turn off under Settings, Editor, or in the command palette."
   },
@@ -368,7 +368,7 @@
     "details": {
       "p1": "Your own second device is amber like you, and the tooltip says “you on another device”. The badge on the avatar distinguishes between the two: the screen for desktop, the mobile phone for mobile. The device type is also on the name tag at other people’s cursors in the text, for example “Mira · Mobile”.",
       "p2": "Only one of two words is transmitted: desktop or mobile. Your browser derives it from the input method (touch or mouse, plus the screen width), never from the precise browser or device identifier. It is only sent to those who have the same page open at the exact same moment, and is not stored anywhere.",
-      "p3": "Enabled by default. You can turn it off under Settings → Editor (“Show device type to others”) or with Strg + K; then your browser no longer sends any device type, and others only see your avatar. Agents read and set the preference via exo_me_preferences and exo_me_preferences_set, as presenceDeviceType (true or false)."
+      "p3": "Enabled by default. You can turn it off under Settings → Editor (“Show device type to others”) or with Ctrl + K; then your browser no longer sends any device type, and others only see your avatar. Agents read and set the preference via exo_me_preferences and exo_me_preferences_set, as presenceDeviceType (true or false)."
     },
     "where": "Top right in the header of an open page. Turn it off under Settings, Editor, or in the command palette."
   },
@@ -396,7 +396,7 @@
     "title": "Copy link to a page",
     "summary": "In the menu at the top right of every page, “Copy link” copies the page’s address with a single click. Pasted into another page, it turns into a link with the page’s title; in AI chat, the AI knows which page you mean and can read it.",
     "details": {
-      "p1": "The three dots at the top right open the page menu; the first entry is “Copy link”. “Link copied” briefly appears next to the menu, and the address is in your clipboard. You can do the same via Strg+K and “Copy link to page”.",
+      "p1": "The three dots at the top right open the page menu; the first entry is “Copy link”. “Link copied” briefly appears next to the menu, and the address is in your clipboard. You can do the same via Ctrl+K and “Copy link to page”.",
       "p2": "When you paste the address into a page, the page’s title appears as a link, just as if you had inserted it with “[[”: it stays intact if the page is renamed, and the page lists it under its backlinks. If you had selected text beforehand, that text becomes the link. A link to a section or a page from another workspace remains a standard link, but it will also be named after the page.",
       "p3": "In AI chat, having the address in your message is enough: the AI learns which page it is and reads it if your question needs it. This works for pages in your workspace and for pages shared with you; the chat cannot reach a page from another one of your workspaces, and the AI will tell you if so. Unlike a pinned source, the page does not stay permanently attached to the chat.",
       "p4": "If you are reading a page shared with you, you copy the address where you open it yourself. Anyone not allowed to view the page cannot see it via the link either, and when pasting, it remains a plain address for them, without a title."
@@ -405,9 +405,9 @@
   },
   "linktitel-beim-einfuegen": {
     "title": "Pasted web addresses show the page title",
-    "summary": "When you paste a web address into a page, after a moment the title of the website appears as the link instead of the long address. With Strg+Z you get the address back, and you can switch between title and address at any time in the link menu.",
+    "summary": "When you paste a web address into a page, after a moment the title of the website appears as the link instead of the long address. With Ctrl+Z you get the address back, and you can switch between title and address at any time in the link menu.",
     "details": {
-      "p1": "The address is pasted immediately as a link. eXocortex then reads the title of the website, and as soon as it is available, it becomes the link text; the destination remains the address. A subsequent Strg+Z only undoes the title and leaves the address in place.",
+      "p1": "The address is pasted immediately as a link. eXocortex then reads the title of the website, and as soon as it is available, it becomes the link text; the destination remains the address. A subsequent Ctrl+Z only undoes the title and leaves the address in place.",
       "p2": "If there is no title, the page does not respond within five seconds, or you have already modified the link in the meantime, the address remains as it is. If you had selected text before pasting, your text becomes the link and stays.",
       "p3": "In the menu on the link (hover with the mouse or place the cursor inside), you will see “Title as text” or “Address as text”, depending on what the link is currently showing. Addresses from eXocortex itself continue to turn into references to the page.",
       "p4": "The server reads the title, never your browser, and only from publicly reachable addresses; it fetches only the head of the page and nothing else. Agents get the same title using the exo_link_title tool. The AI in chat only gets it if web search is enabled, and each title counts as one fetch of its run."
@@ -439,7 +439,7 @@
     "details": {
       "p1": "The gallery offers five muted colors and three gradients. They are drawn from the interface’s colors, require no file, and adapt whenever the theme changes. A gallery cover image has no crop area, so “Reposition” is not available there.",
       "p2": "With “Link”, you paste the URL of an image. eXocortex fetches it directly using the same verified route as “Image from the web” in the editor: public addresses only, every redirect re-verified, and the file is kept only if it is genuinely an image. Your browser never contacts the external address directly.",
-      "p3": "A page holds only one at a time: an image or a gallery color. Choosing one replaces the other, and “Remove” clears both. Agents set the gallery using exo_page_set_cover and preset, or an image by URL using exo_page_cover_from_url. In Strg + K, you’ll find “Cover image from gallery” and “Cover image via link”."
+      "p3": "A page holds only one at a time: an image or a gallery color. Choosing one replaces the other, and “Remove” clears both. Agents set the gallery using exo_page_set_cover and preset, or an image by URL using exo_page_cover_from_url. In Ctrl + K, you’ll find “Cover image from gallery” and “Cover image via link”."
     },
     "where": "Above the page title on hover under “Add cover”, or on a cover image under “Change”."
   },
@@ -510,7 +510,7 @@
     "summary": "Under “Continue”, the workspace home shows your recent AI chats; clicking one reopens the chat in the context panel. Next to it, “Due soon” lists items from calendar views whose date falls within the next seven days or is still ongoing.",
     "details": {
       "p1": "A chat conducted on a page opens on that page; one without a page opens directly on the home page. “All chats” takes you to the full list at /chats.",
-      "p2": "“Due soon” looks into every calendar view in the workspace and takes the date column by which it orders its entries; filters from individual views do not apply here. If nothing is coming up, the section does not appear at all. You can hide and show it for yourself via “Hide”, under Settings, Appearance, or with Strg + K.",
+      "p2": "“Due soon” looks into every calendar view in the workspace and takes the date column by which it orders its entries; filters from individual views do not apply here. If nothing is coming up, the section does not appear at all. You can hide and show it for yourself via “Hide”, under Settings, Appearance, or with Ctrl + K.",
       "p3": "If your account does not have a device registered for push notifications yet, it explains underneath how to get reminders for events from a connected calendar. Agents read the same information via exo_workspace_overview and exo_chat_list, and disable the section with exo_me_preferences_set (overviewUpcoming)."
     },
     "where": "Workspace home page. The toggle is located under Settings, Appearance, and in the command palette."
@@ -523,7 +523,7 @@
       "p2": "You choose the page width just like on a page: narrow, wide, or full width. Everything saves immediately and applies to you across every workspace; other members keep their own layout. On mobile, sections are always stacked vertically, in your chosen order.",
       "p3": "“Reset to default” restores the original layout and shows “Due soon” again. Agents read and change the same layout using exo_me_preferences and exo_me_preferences_set (overviewLayout)."
     },
-    "where": "Workspace home page, “Customize home page” button at the top right, or Strg + K and “Customize home page”."
+    "where": "Workspace home page, “Customize home page” button at the top right, or Ctrl + K and “Customize home page”."
   },
   "startseite-anheften": {
     "title": "Pin custom boxes to the home page",
@@ -533,7 +533,7 @@
       "p2": "A pinned view works just like it does on its page. You can move cards, open a row in the sidebar, and create new rows. “Open” takes you to the full page. A box loads its content only when you scroll to it, so a slow box won’t hold up the others.",
       "p3": "The box only remembers what it points to, reading its content on each visit using your permissions. If the target is deleted, in the trash, or no longer readable for you, it says “No longer available” with a button to remove it. Pinned boxes belong to you and only to this workspace. Agents read and modify them with exo_overview_layout, exo_overview_pin, exo_overview_unpin, and exo_overview_arrange."
     },
-    "where": "Menu of a view or page, “Pin to home page”; on the home page via “Customize home page” and then “Pin box”; or Strg + K."
+    "where": "Menu of a view or page, “Pin to home page”; on the home page via “Customize home page” and then “Pin box”; or Ctrl + K."
   },
   "arbeitsbereiche-sortieren": {
     "title": "Reorder workspaces",
@@ -551,7 +551,7 @@
       "p1": "There are no folders alongside pages: a page is both at once, text and container. \"Vacation 2026\" can contain a packing list and sit under \"Trips\" itself. Because of this, filing already answers half the question of what a page is about, and you save yourself categories nobody maintains.",
       "p2": "In the navigation, you expand a page using the arrow. The button next to the plus above the tree collapses everything again, leaving only the path to the open page visible. With the keyboard, Shift and Right Arrow expands a page including everything beneath it, Shift and Left Arrow collapses it again, and the asterisk opens all pages on the same level. Dragging moves things: dropping onto a page nests it underneath, dropping between two pages places it right there. Everything beneath the dragged page moves along with it, and references to it remain intact because a reference points to the page itself, not to its path.",
       "p3": "Ctrl+B hides the navigation when you need room to write, and brings it back. On a phone, it sits as an overlay on top of the page instead of next to it.",
-      "p4": "A database appears in the tree as a single entry with the number of its rows next to it, even if it has thousands. You can find its rows in its table, via search, or with Strg+K. When you open a row, the tree does not expand anything; where it is located is shown by the breadcrumb path above the page. If a row has its own subpages, it appears along with them under its database so that no subpage gets lost."
+      "p4": "A database appears in the tree as a single entry with the number of its rows next to it, even if it has thousands. You can find its rows in its table, via search, or with Ctrl+K. When you open a row, the tree does not expand anything; where it is located is shown by the breadcrumb path above the page. If a row has its own subpages, it appears along with them under its database so that no subpage gets lost."
     },
     "where": "The navigation on the left, using the mouse."
   },
@@ -563,7 +563,7 @@
       "p2": "The page itself and everything beneath it do not appear as targets, since a page cannot be placed under itself. A database is a target too: the page becomes a row there, and eXocortex asks beforehand. You can also find individual rows by typing their title. Only projects are left out, as they hold files. If the destination is in a shared area, eXocortex asks beforehand because the page will then be shared as well. Another workspace always prompts for confirmation: its members will see the page along with all subpages afterward.",
       "p3": "You can reach the same search via Ctrl+K under “Move page” and then “Search destination …”. Agents move pages using exo_page_move and ask for suitable locations using exo_page_suggest_parent."
     },
-    "where": "The three-dot menu at the top right of the open page, or Strg+K and “Move page”."
+    "where": "The three-dot menu at the top right of the open page, or Ctrl+K and “Move page”."
   },
   "pfad-nachbarseiten": {
     "title": "Jump to sibling pages via the breadcrumb path",
@@ -571,9 +571,9 @@
     "details": {
       "p1": "Above every page is its path, such as “Workspace › Projects › eXocortex › Architecture”. Clicking a name takes you to that page as before. The arrow after it opens a menu with all the pages beneath it; the page currently on your path is marked with a checkmark. The arrow right after the workspace shows the top level, while the last one shows the neighbors of the open page.",
       "p2": "Using the keyboard, you can reach the arrows with Tab, open them with Enter or Space, and navigate with the arrow keys; typing jumps to the matching title. If a level has more than twelve pages, a search field appears at the top and the list scrolls. On mobile, the arrows are large enough for your finger.",
-      "p3": "Under a database, only rows with their own subpages appear, just like in the page tree. Below them, an entry with the total number of rows leads to the table itself. The same list for the open page is available in Strg+K as “Open page on the same level”."
+      "p3": "Under a database, only rows with their own subpages appear, just like in the page tree. Below them, an entry with the total number of rows leads to the table itself. The same list for the open page is available in Ctrl+K as “Open page on the same level”."
     },
-    "where": "The path at the top of every page, and Strg+K."
+    "where": "The path at the top of every page, and Ctrl+K."
   },
   "tab-titel": {
     "title": "The browser tab shows the name of the open page",
@@ -620,10 +620,10 @@
     "title": "Search result in a PDF opens the PDF on the right page",
     "summary": "If a searched word is deep inside an attached PDF, clicking the result opens the page, brings the PDF into view, and immediately opens it to the page where the word appears. The word is highlighted there.",
     "details": {
-      "p1": "This applies to Strg+K, the full search, and saved searches, on mobile just the same. So you no longer have to flip through a long PDF to page 280 yourself. If the viewer cannot find the word on the page exactly as it appears in the result, it still opens the page, just without highlighting.",
+      "p1": "This applies to Ctrl+K, the full search, and saved searches, on mobile just the same. So you no longer have to flip through a long PDF to page 280 yourself. If the viewer cannot find the word on the page exactly as it appears in the result, it still opens the page, just without highlighting.",
       "p2": "The location is included in the page address, so you can copy and share it, and reloading opens the PDF there again. Agents receive the same address from exo_search and can give it to you as a link. If eXocortex does not know the page in the PDF, such as with manually corrected text or a Word document, the result opens the page as before."
     },
-    "where": "A result in an attachment, in Strg+K, the full search, or a saved search."
+    "where": "A result in an attachment, in Ctrl+K, the full search, or a saved search."
   },
   "gespeicherte-suchen": {
     "title": "Saved searches, smart views, and search blocks",
@@ -651,11 +651,11 @@
     "details": {
       "p1": "Each branch of the page tree has its own color, so related pages appear as a cloud; large dots are well-connected pages. The lines show who links to whom, which pages are similar in content without anyone having linked them, and which people, places, or projects a page mentions. Traffic runs along the lines: little lights travel faster on strong connections, and where work was done most recently, there is more activity than in the archive. In the legend, you can toggle each line type on and off individually.",
       "p2": "When you give the chat on the right a task, you can watch it work: what is being read glows blue, what is currently being written glows amber, new pages appear in green, and removed ones disappear in red. When reading, the lights flow toward the page, and when writing, away from it—the most important connections first. If you turn on “Follow AI”, the camera flies along. The same goes for external agents like Claude Code reading and writing via MCP, and the live box at the bottom right explains it in words as well.",
-      "p3": "“Ask the map” at the top right searches just like Strg+K and flies through the matches one by one. The time slider at the bottom replays how your second brain grew. If you do not like motion, turn on “Still”; with reduced motion enabled in your operating system, the space stays still anyway. The map requires WebGL and displays the entire workspace, so it does not open with access restricted only to individual pages.",
+      "p3": "“Ask the map” at the top right searches just like Ctrl+K and flies through the matches one by one. The time slider at the bottom replays how your second brain grew. If you do not like motion, turn on “Still”; with reduced motion enabled in your operating system, the space stays still anyway. The map requires WebGL and displays the entire workspace, so it does not open with access restricted only to individual pages.",
       "p4": "Each page is a star with a bright core and a soft halo. Use the color button next to the title (or Ctrl+K and “Knowledge map appearance”) to adjust halo, bloom, saturation, and the glow and brightness for each color; the map behind it reflects every change immediately. The appearance applies only to you, across all devices, and “Reset” restores the default. Agents read and modify it with exo_knowledge_map_appearance and exo_knowledge_map_appearance_set.",
       "p5": "The screen button next to the title (or Ctrl+K and “Knowledge map as screensaver”) turns the map into a screensaver: it fills the whole screen, rotates slowly, and replays the actual activity of the last 24 hours in fast motion. If “Timelapse in screensaver” is turned off in the legend or nothing has happened, fictional agents browse your pages instead. One follows links, one content similarity, one walks the page tree, one reads around a page and then edits it, and one looks here and there. Every one to five minutes, it flies to a page as if you had clicked it. The fictional agents are just light: no page is read or modified. Escape exits it. By the way, the map only shows names where something is happening right now, where the mouse hovers, and what is selected or found."
     },
-    "where": "Strg+K and “Knowledge map”, or directly at /arbeitsbereich/…/karte."
+    "where": "Ctrl+K and “Knowledge map”, or directly at /arbeitsbereich/…/karte."
   },
   "wissenskarte-zeitraffer": {
     "title": "Knowledge map screensaver: your day in timelapse",
@@ -679,8 +679,8 @@
     "where": "The magnifying glass at the top of the navigation."
   },
   "befehlspalette": {
-    "title": "Every place, setting, and page action with Strg+K",
-    "summary": "Strg+K doesn’t just search pages; it also opens any area of the application by name, right down to individual setting groups, and runs whatever is possible on the open page: rename, change icon or cover image, switch width, move, share. You don’t need to know which menu something is tucked into.",
+    "title": "Every place, setting, and page action with Ctrl+K",
+    "summary": "Ctrl+K doesn’t just search pages; it also opens any area of the application by name, right down to individual setting groups, and runs whatever is possible on the open page: rename, change icon or cover image, switch width, move, share. You don’t need to know which menu something is tucked into.",
     "details": {
       "p1": "Just type what it’s about. “model” leads to AI models, “connector” or “mcp” to connections, “language” to language settings, “calendar” to calendar settings. Each command recognizes multiple keywords, including German ones, and words can appear in any order and abbreviated: “sett ai” finds AI settings.",
       "p2": "The results appear under distinct headings: This page, Create, Actions, View, Go to, and Settings, followed by saved searches and pages. Only what is currently relevant is offered. Without an open workspace, its commands are missing; a page you can only read offers only copy link and export; administration is visible only to those allowed to enter it; and “Manage members” appears only for those who are permitted to change members.",
@@ -688,7 +688,7 @@
       "p4": "On an open page, you can rename it, change the icon and cover image or generate one with AI, adjust the width, display it as an overview page, create a subpage or database beneath it, upload a file, share it, or move it to the trash. Comments, backlinks, and page history open directly in the context panel, “Start new chat” begins a conversation with the assistant. In a database, “New row” and new views are also available.",
       "p5": "Some commands ask a follow-up question. “Change layout” asks for the width, “Switch workspace” for the destination, “Open context panel” for the tab, “Create page from template” for the template. “Move page” navigates down the page tree level by level, such as Projects, then eXocortex, then Architecture; typing searches across the entire tree beneath it. The chosen path appears above the input field, and pressing backspace in an empty field goes back one level. You can also find the answers directly: “wide” or the name of a workspace is enough."
     },
-    "where": "Strg+K from anywhere, or the magnifying glass at the top of the navigation."
+    "where": "Ctrl+K from anywhere, or the magnifying glass at the top of the navigation."
   },
   "datenbank-verknuepfungen": {
     "title": "Relation, Rollup, and formula",
@@ -803,7 +803,7 @@
     "summary": "A column can have a description explaining what it is for; it appears as a hint on the column header. The database itself also gets a description that appears under its title above the views and can be shown or hidden.",
     "details": {
       "p1": "In the column header menu, choose “Add description” and write a sentence or two, such as what belongs in “Summary”. A small info icon next to the name shows that a description exists. If you clear the field, it is removed.",
-      "p2": "You describe the database in the ⋯ menu next to the views using “Add description”. The text then appears above the tabs, on the database page, and anywhere it is embedded. You can hide and show it again in the same menu; it stays saved while hidden. In the command palette (Strg+K), the two steps are called “Edit database description” and “Hide” or “Show”.",
+      "p2": "You describe the database in the ⋯ menu next to the views using “Add description”. The text then appears above the tabs, on the database page, and anywhere it is embedded. You can hide and show it again in the same menu; it stays saved while hidden. In the command palette (Ctrl+K), the two steps are called “Edit database description” and “Hide” or “Show”.",
       "p3": "An agent reads both descriptions with exo_database_schema. It sets a column’s description with exo_database_property_create or exo_database_property_update (description), and the database description with exo_page_description_set, which also hides and shows it. That way, it knows what a column means before filling it."
     },
     "where": "Column: in the column header menu. Database: in the ⋯ menu next to the views."
@@ -837,7 +837,7 @@
       "p2": "Whatever you write in the sidebar, eXocortex saves just like on any page. If you click another row, the sidebar switches to it without losing anything. Escape or the button at the top left closes it, and you are right back at the row you came from.",
       "p3": "The open row is included in the URL. You can share the link, the sidebar stays open after reloading, and the browser’s back button closes it. “Open as full page” shows the row without the database; Ctrl-clicking opens it in a new tab.",
       "p4": "You drag the sidebar’s left edge to adjust its width, or select the edge with the Tab key and use the arrow keys. Double-clicking the edge resets it to the default width, and this browser remembers how wide you want it. On your phone, the sidebar takes up the entire screen. The context area on the right and the AI chat stay where they are and continue talking about the database.",
-      "p5": "The bar extends over the entire height, including above the database’s top bar. In the top right corner, it has its own three-dot menu, and everything in it applies only to the open row: Copy link, Duplicate, Move, and “Move row to trash”. In the command palette (Strg+K), these same commands are called “Open row …”. The database menu returns as soon as you close the bar and refers to the database by name. If you move an entire database to the trash, eXocortex asks first and tells you how many rows will go with it.",
+      "p5": "The bar extends over the entire height, including above the database’s top bar. In the top right corner, it has its own three-dot menu, and everything in it applies only to the open row: Copy link, Duplicate, Move, and “Move row to trash”. In the command palette (Ctrl+K), these same commands are called “Open row …”. The database menu returns as soon as you close the bar and refers to the database by name. If you move an entire database to the trash, eXocortex asks first and tells you how many rows will go with it.",
       "p6": "Using the arrows at the top left next to the close button, Alt+K and Alt+J, or the command palette, you can navigate to the previous and next row, exactly in the order the adjacent view displays them—taking its filters and sorting into account. Clicking on an empty space next to the sidebar closes it, while clicking another row switches to it. While the sidebar is open, the database underneath shrinks to the left so you can still reach all columns and buttons."
     },
     "where": "In a database, click the arrow next to a row’s name, or click a card on a board, in the gallery, or in the calendar."
@@ -880,7 +880,7 @@
       "p2": "On the left, you see the selected version as a read-only preview, exactly as the page looked at the time. The “Changes” toggle shows instead what has changed since then, block by block; from there, you can also restore individual blocks.",
       "p3": "“Restore this version” asks for confirmation once and backs up the current version first. Afterwards, “Undo” appears at the bottom, and anyone who currently has the page open sees the change immediately. Agents have the same capabilities as tools: read the history, read a version as Markdown, compare, and restore."
     },
-    "where": "In the menu at the top right of every page (“Page history”), with Strg + K “Open page history”, and in the “Activity” tab."
+    "where": "In the menu at the top right of every page (“Page history”), with Ctrl + K “Open page history”, and in the “Activity” tab."
   },
   "agenten-journal": {
     "title": "What an agent changed in a session",
@@ -981,7 +981,7 @@
       "p1": "There are templates for summaries, bullet points, tags, translations, document dates, as well as sender and recipient, plus custom prompts for every column type the AI can fill: text, number, date, select, multi-select, checkbox, address, email, phone, and person. Each response is validated against the type: a date must be a real date, a select value must be an existing option (new ones only if you allow it), and a person must be a member of the workspace.",
       "p2": "You can populate a single cell, the selected rows, or the entire column. By default, it fills empty cells only. Values written by the AI can be refreshed, human-written values only if explicitly requested, and before each run, it shows how many cells it will fill. A cell populated by the AI shows a sparkle with the timestamp in the corner until someone edits it. If a cell fails, the reason is displayed, and a click retries it. If desired, a column can fill itself automatically: on every new row, or whenever a row’s title or body changes. This is turned off until you enable it in the AI instructions, and when enabled, the AI only writes to empty cells and its own values, on behalf of the person who last saved the instruction.",
       "p3": "You choose which model fills from the column’s AI prompt, selecting from the same models offered in the AI chat; without a choice, it uses the workspace’s default model. Before each run, the model is displayed in the dialog and can be switched for this single run. If the provider rejects the model—for instance, because guardrails or the data policy of the OpenRouter account exclude it—the run stops immediately and the bar above the table explains the reason in words. A run is an AI run: it is paid for with the workspace’s key, appears in the usage report, and handles at most as many rows as ai.fillMaxRowsPerRun allows. It runs in the background and can be canceled at any time. The AI only reads what the person who started it is allowed to read. It reads attached files as untrusted content: this results at most in the value of that single cell, never in a further step.",
-      "p4": "Above the table, a bar shows each currently running pass, with a button to cancel. In the command palette (Strg + K), you’ll find “Fill column with AI” and, when rows are selected, “Fill selection with AI”. Agents configure instructions with exo_database_property_ai_set, start with exo_database_ai_fill_start, monitor progress with exo_database_ai_fill_status and exo_database_ai_fills, cancel with exo_database_ai_fill_cancel, and retry with exo_database_ai_fill_retry."
+      "p4": "Above the table, a bar shows each currently running pass, with a button to cancel. In the command palette (Ctrl + K), you’ll find “Fill column with AI” and, when rows are selected, “Fill selection with AI”. Agents configure instructions with exo_database_property_ai_set, start with exo_database_ai_fill_start, monitor progress with exo_database_ai_fill_status and exo_database_ai_fills, cancel with exo_database_ai_fill_cancel, and retry with exo_database_ai_fill_retry."
     },
     "where": "In a database in table view: in a column’s menu under “Set up AI instruction”."
   },
@@ -1266,7 +1266,7 @@
     "summary": "While the built-in AI is working, the chat shows which page it is currently reading or writing to. Afterwards, the pages it changed are listed under its reply, and “Undo” reverts its changes without overwriting what you or anyone else has written since.",
     "details": {
       "p1": "Under the progress of an ongoing chat, it says “Writing to …” or “Reading …” with the title of the page; clicking it takes you there. On the page itself, it says “AI is currently working here” at the top as long as a run is reading or writing there. If the page is open, the paragraphs modified by the AI briefly light up. Nothing is locked during this, so you can continue writing anywhere.",
-      "p2": "After the run, a line below the response lists the modified pages. Clicking one opens it and highlights the paragraphs modified by this run. “Undo…”, or in Strg + K “Undo last AI run”, first shows each change along with its status: will be reverted, modified by someone since, or already as it was before. If someone rewrote one of these paragraphs so that it appears as a new paragraph, the preview shows the text currently there.",
+      "p2": "After the run, a line below the response lists the modified pages. Clicking one opens it and highlights the paragraphs modified by this run. “Undo…”, or in Ctrl + K “Undo last AI run”, first shows each change along with its status: will be reverted, modified by someone since, or already as it was before. If someone rewrote one of these paragraphs so that it appears as a new paragraph, the preview shows the text currently there.",
       "p3": "Reverting is done block by block, and only for content that is still exactly as the AI left it. If someone edited one of these paragraphs afterwards, it stays intact and is noted instead of being overwritten. Renames, moves, and newly created pages are reverted in the same way, as long as they are still exactly as the AI left them: a new page is moved to the trash if no one has written in it, renamed it, or placed their own page beneath it. Only the person for whom it ran can revert the entire run; agents read the list of changes via exo_ai_run_changes and at most restore individual blocks selectively with exo_page_restore_blocks."
     },
     "where": "In the AI chat: under the progress during a run, and under the reply of a run that changed pages."
@@ -1303,7 +1303,7 @@
       "p3": "Publishing freezes the draft as the next version. A run always reads the version it started with, even if the draft is modified or republished afterwards; the database does not allow modifying a version at all. Runs and every attempt of each node are saved state, from which what can run next can be determined after every restart.",
       "p4": "Workspace admins write drafts, including via an agent (see “Having agents draft workflows”); only the owner may enable them, and a version is only created by publishing in the browser, never via a tool. Agents read workflows, versions, and runs using the exo_workflow tools and validate graphs. How a run executes is described in “Running workflows”; what an agent step does, in “Agent steps in workflows”; how approvals, merging, and ending work, in “Approvals and branching in workflows”; workflows are built and tracked in the editor (see “Building workflows in the editor and tracking runs”)."
     },
-    "where": "In the workspace under “Workflows” (also via Strg + K and from “Jobs”), via the exo_workflow tools, and through the API at /api/workflows."
+    "where": "In the workspace under “Workflows” (also via Ctrl + K and from “Jobs”), via the exo_workflow tools, and through the API at /api/workflows."
   },
   "workflows-von-agenten-entwerfen": {
     "title": "Having agents draft workflows",
@@ -1319,12 +1319,12 @@
     "title": "Build workflows in the editor and track runs",
     "summary": "A workflow is created in the browser as a graph: add nodes from the palette, connect them, and configure them on the right, without JSON. Validation shows every issue on the affected node, a test run only suggests by default, and a run can be tracked step by step on its graph.",
     "details": {
-      "p1": "The palette organizes nodes by triggers, work, and control. Clicking appends the new node after the selected one and connects it, while dragging places it on an empty spot. Where an output leads can also be chosen on the right for each output, so everything works via keyboard too: reach nodes with Tab, select with Enter, move with the arrow keys, delete with Delete; Strg + S saves.",
+      "p1": "The palette organizes nodes by triggers, work, and control. Clicking appends the new node after the selected one and connects it, while dragging places it on an empty spot. Where an output leads can also be chosen on the right for each output, so everything works via keyboard too: reach nodes with Tab, select with Enter, move with the arrow keys, delete with Delete; Ctrl + S saves.",
       "p2": "High-impact settings are visible directly on the node: an agent shows the write mode that actually applies, and right next to it the profile and budget as constrained together by profile, workspace, and run, not just how the node names them. The workflow’s limits appear alongside the values specified by the workspace.",
       "p3": "Saving stores the draft, publishing creates an immutable version, and enabling happens in a separate step that previews what will then run automatically. If someone else has saved in the meantime, the editor lets you know instead of overwriting anything. A test run takes the published version on the real runtime, starting from any trigger, and its agents only suggest by default; if you want them to write directly, you must choose so explicitly and will see a warning.",
       "p4": "The run view shows its version along with the path taken: what is finished, what is waiting, what failed or was retried, each with an icon and word, not just color. For each node, you find its attempts with duration, error, the job and AI run behind it, and the structured result, plus costs compared to the budget and the run history. Whatever a run is still doing updates every few seconds."
     },
-    "where": "In the workspace under “Workflows”, via Strg + K (“Open workflows”, “New workflow”), and via the link on the “Jobs” page."
+    "where": "In the workspace under “Workflows”, via Ctrl + K (“Open workflows”, “New workflow”), and via the link on the “Jobs” page."
   },
   "workflow-agentenschritte": {
     "title": "Agent steps in workflows: Tasks with verified results",
@@ -1412,7 +1412,7 @@
     "title": "Read an answer from its start",
     "summary": "Instead of auto-scrolling with the growing answer, the AI chat can stay at the beginning of the answer: your question moves to the top once, and the answer grows downwards without you having to scroll back.",
     "details": {
-      "p1": "In the menu of the AI panel (the three dots next to “New chat”), under Settings → AI chat, and with Strg + K, you choose what the chat does while an answer is being generated. “Auto-scroll” is the default: the view follows the newest text until you scroll up. “Stay at answer start” moves your question to the top edge once when the answer begins, after which the view no longer moves on its own.",
+      "p1": "In the menu of the AI panel (the three dots next to “New chat”), under Settings → AI chat, and with Ctrl + K, you choose what the chat does while an answer is being generated. “Auto-scroll” is the default: the view follows the newest text until you scroll up. “Stay at answer start” moves your question to the top edge once when the answer begins, after which the view no longer moves on its own.",
       "p2": "While the answer is still short, space remains underneath so the question can stay at the top; this space shrinks as the answer grows. The two buttons at the bottom right of the chat remain in both cases: “To chat end” takes you to the bottom, and from there the chat resumes auto-scrolling. The choice belongs to your account and applies across every device.",
       "p3": "Agents read and set the preference via exo_me_preferences and exo_me_preferences_set, as chatScroll with the values follow and answerStart."
     },
@@ -1423,7 +1423,7 @@
     "summary": "If a reply in AI chat takes longer, you can switch to another tab: when it is done, has failed, or ends with a follow-up question, your browser or operating system sends a notification. One click brings you back to the chat.",
     "details": {
       "p1": "You are only notified about runs that took at least 20 seconds, and only when eXocortex is not currently visible. If you are watching anyway, it stays quiet. The notification states the title of the chat, never the text of the reply.",
-      "p2": "Turn it on under Settings → AI Chat or with Strg + K. The browser asks for permission once; never on its own when loading a page. This applies as long as an eXocortex tab is open. For closed tabs and other devices, Settings → Notifications offers the “AI chat replies” type per device; devices registered beforehand will only receive them once you turn them on there.",
+      "p2": "Turn it on under Settings → AI Chat or with Ctrl + K. The browser asks for permission once; never on its own when loading a page. This applies as long as an eXocortex tab is open. For closed tabs and other devices, Settings → Notifications offers the “AI chat replies” type per device; devices registered beforehand will only receive them once you turn them on there.",
       "p3": "Agents read and set the toggle via exo_me_preferences and exo_me_preferences_set as chatDoneNotification, and the type for a device via exo_push_device_update as AI_RUN. Only the person themselves can grant the browser’s permission."
     },
     "where": "Settings, AI Chat, and in the command palette. For other devices: Settings, Notifications."
@@ -1434,7 +1434,7 @@
     "details": {
       "p1": "The model of the open chat and the default model always remain in the menu, even if you have not checked them. At the very bottom of the menu, “Show all models” brings up the rest without changing your selection, and “Choose models for this menu” takes you directly to the checkboxes.",
       "p2": "Without any checkboxes ticked, the menu shows all models, just like before. The selection belongs to your account and applies across every device and workspace; which models are available at all is still determined by administration in the model registry. If it removes a model, it simply disappears from your selection.",
-      "p3": "Use Strg + K (“AI Chat: Choose models for selection menu”) to get to the checkboxes, and “Show all models again” clears the selection. Agents read the selection and all available models via exo_me_preferences and set them with exo_me_preferences_set as chatModels."
+      "p3": "Use Ctrl + K (“AI Chat: Choose models for selection menu”) to get to the checkboxes, and “Show all models again” clears the selection. Agents read the selection and all available models via exo_me_preferences and set them with exo_me_preferences_set as chatModels."
     },
     "where": "Settings, AI Chat. Also at the bottom of the AI chat model menu and in the command palette."
   },
@@ -1467,7 +1467,7 @@
     "details": {
       "p1": "Type your question into the field on the home page and press Enter. A new chat is created that does not belong to any page, and it opens in full screen, on mobile just like on the computer. Commands like /help work there as well.",
       "p2": "At the top of the AI pane, next to “New chat”, there is a button with two arrows. It gives the chat the entire space and collapses the page next to it; the same button puts the chat back next to the page. The page remains as it was, even while typing. You collapse the chat itself as before with Ctrl + . or the button at the top right.",
-      "p3": "The expanded chat is not a permanent state: if you go to another page or close the AI pane, the page takes center stage again. Via Strg+K you can find both as commands: “Start new chat” and “Show AI chat in full screen”."
+      "p3": "The expanded chat is not a permanent state: if you go to another page or close the AI pane, the page takes center stage again. Via Ctrl+K you can find both as commands: “Start new chat” and “Show AI chat in full screen”."
     },
     "where": "The input field on the home page of each workspace, and the button with the two arrows at the top of the AI pane."
   },
@@ -1646,7 +1646,7 @@
     "summary": "Pages that others have shared with you appear in the sidebar under “Shared with me”, along with the name of the person who shared them and the workspace they come from. This helps you find them without having to open the account menu first.",
     "details": {
       "p1": "In each of your workspaces, below the page tree, after search and the knowledge map, you will find the “Shared with me” section. Each entry displays the shared page and, below it, who shared it and from which workspace. Clicking it opens the page under /geteilt. If nothing has been shared with you, the section is omitted entirely so it does not sit empty in every sidebar.",
-      "p2": "On a shared page itself, you are not inside any of your workspaces, so the sidebar there shows the list of pages shared with you instead of a page tree, followed by your own workspaces. From there, you can switch to the next share or back to your own workspace with a single click. In the command palette (Strg+K), “Open shared with me” leads to the same pages.",
+      "p2": "On a shared page itself, you are not inside any of your workspaces, so the sidebar there shows the list of pages shared with you instead of a page tree, followed by your own workspaces. From there, you can switch to the next share or back to your own workspace with a single click. In the command palette (Ctrl+K), “Open shared with me” leads to the same pages.",
       "p3": "What is shown is the page that was shared, and for a share with subpages, the pages beneath it—never the pages above it and never their titles. If someone revokes a share, the entry disappears immediately from your sidebar, even if it is currently open. Pages in the other workspace’s trash do not appear in the sidebar, only in the full list under “Shares”."
     },
     "where": "The sidebar, “Shared with me” section below the page tree; on a shared page, the entire sidebar. In the command palette, “Open shared with me”."
@@ -2038,7 +2038,7 @@
       "p7": "If a page has changed since the suggestion was made, the card tells you before you click. You can then return the suggestion as outdated, and the agent suggests changes anew based on the current state if it is waiting for that.",
       "p8": "If the AI suggests something in the chat, the chat waits for your decision. As soon as all changes have been decided on, it appears as your next message, with a small line above it showing what was accepted and what was rejected, and the AI continues with that. If you instead keep writing at the bottom of the chat, the suggestion remains open and can still be decided, but does not start another run."
     },
-    "where": "On the approval card in chat, under “Waiting on you” and on the task, in the sidebar under “Suggestions”, or Strg + K and “Open suggested changes”."
+    "where": "On the approval card in chat, under “Waiting on you” and on the task, in the sidebar under “Suggestions”, or Ctrl + K and “Open suggested changes”."
   },
   "arbeitsstaende": {
     "title": "Work checkpoints: resume an interrupted task right where it left off",
@@ -2064,7 +2064,7 @@
       "p6": "For a share, it says precisely what is supposed to happen and which pages are affected. If one of those pages changes before you answer, your reply will no longer approve anything, and the agent asks again with the updated state. A question can also run in the background without pausing the task; the card will then let you know that work continues.",
       "p7": "A workflow can also ask here whether it may proceed. The card names the workflow, and your answer resumes its run on the chosen branch. An approval, whether requested by a workflow or by an agent, is granted only by you yourself, in the browser or via an approval button in Telegram: no agent, no token, and not the built-in AI either, even if you write “yes” to it in chat or Telegram. Ordinary questions, on the other hand, it can answer on your behalf."
     },
-    "where": "The hand icon at the top right of the header, the account menu under “Waiting for you”, or Strg + K and “Waiting for you”."
+    "where": "The hand icon at the top right of the header, the account menu under “Waiting for you”, or Ctrl + K and “Waiting for you”."
   },
   "agentenprofile": {
     "title": "Agent profiles: Roles for the AI on tasks",
@@ -2124,21 +2124,21 @@
   },
   "grosse-suche": {
     "title": "Full search with filters, preview, and title-only search",
-    "summary": "When Strg+K is no longer enough, advanced search carries your words over and lets you narrow things down: title only, only pages by a specific person, only below a page, by time period, sorted by relevance, date, or title. A toggle switches to your old AI chats using the same words.",
+    "summary": "When Ctrl+K is no longer enough, advanced search carries your words over and lets you narrow things down: title only, only pages by a specific person, only below a page, by time period, sorted by relevance, date, or title. A toggle switches to your old AI chats using the same words.",
     "details": {
-      "p1": "When you type something in Strg+K, the line “open in full search” appears below the results. It opens the search area with those exact terms. There, you choose what to search in: in content including by meaning, in content by exact wording only, or only in the title. Title-only means every word must appear in the page title—even as part of a longer word—and anything in the page’s body text doesn’t count. On a computer, the Ctrl+K window itself shows the page behind the marked row on the right. The “Preview” switch at the bottom of the window turns that off.",
+      "p1": "When you type something in Ctrl+K, the line “open in full search” appears below the results. It opens the search area with those exact terms. There, you choose what to search in: in content including by meaning, in content by exact wording only, or only in the title. Title-only means every word must appear in the page title—even as part of a longer word—and anything in the page’s body text doesn’t count. On a computer, the Ctrl+K window itself shows the page behind the marked row on the right. The “Preview” switch at the bottom of the window turns that off.",
       "p2": "In addition, “Created by” narrows down to pages created by a specific person, “Only beneath” to a part of the page tree, and “Modified” and “Created” to a time range. You configure the order below. You can save everything together as a saved search so your filters stay preserved beyond this session.",
       "p3": "Search remembers what you asked. If you open a result and go back, using the browser’s back button or the back button on your mouse, your search terms and filters are still there, and the most recently opened result is marked as “recently opened”. This applies to the respective browser tab; a new tab starts with a blank search.",
-      "p4": "At the top of the search, you toggle between “Pages” and “Chats”. The words carry over: “Chats” opens the chat overview and searches the history of your AI conversations there, including archived ones, while “Pages” brings you back from there with the same words. In Strg+K, both paths appear as the last lines beneath the results.",
+      "p4": "At the top of the search, you toggle between “Pages” and “Chats”. The words carry over: “Chats” opens the chat overview and searches the history of your AI conversations there, including archived ones, while “Pages” brings you back from there with the same words. In Ctrl+K, both paths appear as the last lines beneath the results.",
       "p5": "On a wide screen, a preview appears to the right of the results. If you hover over a result with the mouse or navigate to it using the Tab key, it shows the entire page to scroll through, with “Open” and “Copy link” above it. Nothing can be edited in the preview, and it does not show databases or projects. The “Preview” toggle above the results hides and shows it, and your browser remembers this preference."
     },
-    "where": "Strg+K, type words, then “open in full search”; or in the navigation at the bottom under “Search”."
+    "where": "Ctrl+K, type words, then “open in full search”; or in the navigation at the bottom under “Search”."
   },
   "favoriten": {
     "title": "Favorites",
     "summary": "Turn pages you need often into favorites. They will appear right at the top of the left sidebar, in a single list across all your workspaces and in your own custom order.",
     "details": {
-      "p1": "In the page menu in the top right (the three dots), you will find “Add to favorites”, and on a page that is already a favorite, “Remove from favorites”. The same works in the command palette (Strg+K) when the page is open. Favorites belong to you alone: nobody else sees them, not even in the same workspace.",
+      "p1": "In the page menu in the top right (the three dots), you will find “Add to favorites”, and on a page that is already a favorite, “Remove from favorites”. The same works in the command palette (Ctrl+K) when the page is open. Favorites belong to you alone: nobody else sees them, not even in the same workspace.",
       "p2": "The “Favorites” section appears at the top of the left sidebar, above the page tree, and only when you have at least one favorite. It shows your favorites from every workspace; if a page is located in a workspace other than the one you are currently in, its name is shown underneath. Hovering over an entry lets you move it up or down using the arrows, or remove it with the star icon. In the command palette, “Open favorite” opens any of these pages.",
       "p3": "Pages that someone has shared with you can also be favorites. If the share is revoked, the entry quietly disappears from the list; pages in the trash do not appear there either. If access is restored, the favorite returns as well."
     },
@@ -2149,7 +2149,7 @@
     "summary": "Under Settings → Appearance, you can choose how much eXocortex moves: not at all, subtle (the default so far), or a bit more. With “more”, menus grow out of the button that opens them, and transitions run slightly longer. If your operating system has reduced motion turned on, everything stays still regardless of what you choose here.",
     "details": {
       "p1": "Every motion conveys something: a menu opens, something loads, a response takes shape. With “off”, all of this simply appears without any transition; loading indicators still wait briefly before showing up so nothing flickers.",
-      "p2": "Your choice is tied to your account and applies on every device. You can also switch it using Strg + K (“Turn off animations”). Agents read and set it via exo_me_preferences and exo_me_preferences_set, as motion (off, subtle, or more)."
+      "p2": "Your choice is tied to your account and applies on every device. You can also switch it using Ctrl + K (“Turn off animations”). Agents read and set it via exo_me_preferences and exo_me_preferences_set, as motion (off, subtle, or more)."
     },
     "where": "Settings, Appearance. Also in the command palette."
   },
@@ -2157,8 +2157,8 @@
     "title": "Focus mode: hide everything while typing",
     "summary": "Under Settings → Appearance, you can turn on focus mode. Then navigation, header, and context area smoothly fade out as soon as you type into a page, and slowly return as soon as you move the mouse a little bit.",
     "details": {
-      "p1": "Nothing shifts in the process: the controls simply become invisible, and your line stays exactly where it is. A slight twitch of your hand on the touchpad won’t bring them back, only a deliberate movement of about a centimeter. Whatever is under the mouse stays visible, and anything you reach with the Tab key appears immediately. Typing in other fields, like the AI chat or search, and keyboard shortcuts like Strg + K won’t fade anything out.",
-      "p2": "It is turned off by default. You can also toggle it on and off using Strg + K (“Turn on focus mode”). Agents read and set it via exo_me_preferences and exo_me_preferences_set, as typingFocus (true or false). The “Focus” command, which closes navigation and the context panel completely, remains available alongside it."
+      "p1": "Nothing shifts in the process: the controls simply become invisible, and your line stays exactly where it is. A slight twitch of your hand on the touchpad won’t bring them back, only a deliberate movement of about a centimeter. Whatever is under the mouse stays visible, and anything you reach with the Tab key appears immediately. Typing in other fields, like the AI chat or search, and keyboard shortcuts like Ctrl + K won’t fade anything out.",
+      "p2": "It is turned off by default. You can also toggle it on and off using Ctrl + K (“Turn on focus mode”). Agents read and set it via exo_me_preferences and exo_me_preferences_set, as typingFocus (true or false). The “Focus” command, which closes navigation and the context panel completely, remains available alongside it."
     },
     "where": "Settings, Appearance. Also in the command palette."
   },
@@ -2170,7 +2170,7 @@
       "p2": "The answer only considers the search terms, not the filters below. It waits until you pause typing, and the same terms are only queried once per tab, even if you navigate back. If no matching page is found, no model is queried at all. Only the text of your pages is read, no attached files, and the AI cannot change anything.",
       "p3": "Each answer is a small AI request on the workspace’s key and appears in the usage overview like other suggestions. “Continue in chat” opens the AI chat with the same question, where you can keep going with all tools."
     },
-    "where": "Full search (Strg+K, type words, “open in full search”), “AI quick answer” toggle above the results."
+    "where": "Full search (Ctrl+K, type words, “open in full search”), “AI quick answer” toggle above the results."
   },
   "logo-oeffnet-arbeitsbereich": {
     "title": "Choose which workspace the logo opens",
@@ -2179,7 +2179,7 @@
       "p1": "With a chosen workspace, the logo always takes you to its start page, even if you are currently working in a different one. The same applies when you first sign in.",
       "p2": "If you leave the chosen workspace or if it is archived, the logo automatically falls back to the last-used one. Agents read and set this choice using exo_me_preferences and exo_me_preferences_set (homeWorkspaceId)."
     },
-    "where": "Settings, Appearance, Start page section. Can also be found via Strg + K with “Logo”."
+    "where": "Settings, Appearance, Start page section. Can also be found via Ctrl + K with “Logo”."
   },
   "akzentfarbe": {
     "title": "Accent color: amber, red, violet, or blue",
