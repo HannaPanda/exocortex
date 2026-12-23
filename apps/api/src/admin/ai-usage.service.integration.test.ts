@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { loadDotEnv } from '@exocortex/config';
-import { createPrismaClient, type PrismaClient } from '@exocortex/database';
+import { AiSideUsageTally, createPrismaClient, type PrismaClient } from '@exocortex/database';
 
 import { AiUsageService } from './ai-usage.service';
 
@@ -319,5 +319,47 @@ describe('the usage report with page covers', () => {
     expect(image).toMatchObject({ model: 'mock/draws-and-chats', runs: 1 });
     expect(image?.cost.measuredMicroUsd).toBe(38_700);
     expect(chat).toMatchObject({ model: 'mock/draws-and-chats', runs: 1 });
+  });
+
+  it('names what ran beside the runs, added up over the days and the payers', async () => {
+    const at = (date: string) => new Date(`${date}T12:00:00.000Z`);
+    const call = {
+      purpose: 'embedding' as const,
+      model: 'mock/beside',
+      ownKey: false,
+      inputTokens: 10,
+      outputTokens: 0,
+      costMicroUsd: 0.25,
+    };
+    // Two writers, as the API and the worker are, adding to the same row.
+    for (let writer = 0; writer < 2; writer += 1) {
+      const tally = new AiSideUsageTally(prisma, {
+        onError: (error) => {
+          throw error;
+        },
+      });
+      tally.record({ ...call, at: at('1999-03-01') });
+      tally.record({ ...call, at: at('1999-03-02'), ownKey: true, costMicroUsd: null });
+      tally.record({ ...call, at: at('1999-03-04') });
+      await tally.stop();
+    }
+    const usage = await service.usage({
+      from: at('1999-03-01').toISOString(),
+      to: at('1999-03-03').toISOString(),
+    });
+    expect(usage.beside).toEqual([
+      {
+        purpose: 'embedding',
+        model: 'mock/beside',
+        calls: 4,
+        unpricedCalls: 2,
+        inputTokens: 40,
+        outputTokens: 0,
+        costMicroUsd: 0.5,
+        ownKeyMicroUsd: 0,
+      },
+    ]);
+    expect(usage.runs).toBe(0);
+    await prisma.aiSideUsageDay.deleteMany({ where: { model: 'mock/beside' } });
   });
 });

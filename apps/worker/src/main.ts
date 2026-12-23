@@ -80,6 +80,7 @@ function installShutdown(
       // The calls counted since the last flush, written while the database
       // connection is still open (issue #402).
       await runtime.toolUsage.stop();
+      await runtime.sideUsage.stop();
       await runtime.prisma.$disconnect();
       await tracing?.shutdown();
       logger.info('Worker stopped cleanly');

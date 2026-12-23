@@ -1,6 +1,7 @@
 export * from './account-deletion';
 export * from './agent-profiles';
 export * from './ai-model-routes';
+export * from './ai-side-usage';
 export * from './app-devices';
 export * from './attachment-search-passages';
 export * from './attention';

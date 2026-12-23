@@ -1761,6 +1761,13 @@ describes each of them.
   `tasks/get` and `tasks/cancel` is the ordinary REST call as the caller, and what
   is out of reach reads "Unknown task". A failed build is a completed task with an
   error as its result; everybody else gets the answer they always got.
+- ADR-153: a model call without a run of its own is counted by the day.
+  `ai_side_usage_day` holds day, purpose, model and whether the deployment paid,
+  with calls, tokens and the price the provider named: no person, page or
+  workspace, 400 days. `chargedProvider`, `chargedDecisions` and
+  `chargedEmbeddings` wrap the provider where it is built, so a new caller is
+  counted without knowing it; a call that writes an `ai_run` row is never wrapped.
+  The usage report shows it apart from the runs (`beside`) and adds it to nothing.
   Full list: `docs/adr/`.
 
 ## How to extend the system

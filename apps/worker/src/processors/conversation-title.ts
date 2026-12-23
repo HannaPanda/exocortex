@@ -4,10 +4,10 @@ import {
   type QUEUE_NAMES,
   type Settings,
 } from '@exocortex/contracts';
-import { type PrismaClient } from '@exocortex/database';
+import { type AiSideCharge, type PrismaClient } from '@exocortex/database';
 import { type JobHandler } from '@exocortex/queue';
 
-import { chooseCompanion, type CompanionProviderFor } from '../companion';
+import { chooseCompanion, type CompanionProviderFor, countedCompanion } from '../companion';
 
 /**
  * Suggests a title for a conversation because its owner asked (issue #233).
@@ -33,6 +33,8 @@ export interface ConversationTitleDependencies {
    * connection their next message would use pays (ADR-090, ADR-091, ADR-129).
    */
   providerFor: CompanionProviderFor;
+  /** Counts the call, which has no run (issue #462); absent in tests. */
+  charge?: AiSideCharge;
 }
 
 const TITLE_PROMPT =
@@ -166,7 +168,7 @@ export function createConversationTitleProcessor(
         reason: companion.reason === 'key_unreadable' ? 'key_unreadable' : 'provider_failed',
       };
     }
-    const { provider } = companion;
+    const provider = countedCompanion(companion, 'title', dependencies.charge);
 
     let raw: string;
     try {

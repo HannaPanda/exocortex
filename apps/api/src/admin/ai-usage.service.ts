@@ -19,6 +19,8 @@ import { AI_RUN_STATUS_TO_CONTRACT } from '../ai/run-mapper';
 import { AppError } from '../common/app-error';
 import { PRISMA } from '../platform/platform-tokens';
 
+import { readSideUsage } from './ai-side-usage';
+
 const DAY_MS = 24 * 60 * 60 * 1000;
 const DEFAULT_RANGE_MS = 30 * DAY_MS;
 /** A year and a day. Long enough for "the last year", short enough to stay one query. */
@@ -145,6 +147,7 @@ export class AiUsageService {
       errorRows,
       dailyRows,
       percentiles,
+      beside,
     ] = await Promise.all([
       this.totals(from, to),
       this.byStatus(from, to),
@@ -154,6 +157,7 @@ export class AiUsageService {
       this.byErrorCode(from, to),
       this.daily(from, to),
       this.durationPercentiles(from, to),
+      readSideUsage(this.prisma, from, to),
     ]);
 
     const byStatus = emptyStatusCounts();
@@ -172,6 +176,7 @@ export class AiUsageService {
       toolIterations: toInt(totals.toolIterations),
       prunedRuns: toInt(totals.prunedRuns),
       byModel: modelRows.map(toModelRow),
+      beside,
       byConnection: connectionRows.map(toConnectionRow),
       byWorkspace: workspaceRows.map(toWorkspaceRow),
       byErrorCode: errorRows.map((row): AiUsageErrorRow => ({

@@ -458,7 +458,27 @@
       "noCode": "bez kodu"
     },
     "noErrorsTitle": "Brak błędów w tym okresie",
-    "noErrorsDescription": "Żadne uruchomienie nie zakończyło się niepowodzeniem ani przekroczeniem limitu czasu."
+    "noErrorsDescription": "Żadne uruchomienie nie zakończyło się niepowodzeniem ani przekroczeniem limitu czasu.",
+    "beside": {
+      "title": "Praca poboczna",
+      "caption": "Wywołania bez własnego przebiegu, razem {cost}. Nie są ujęte w liczbach powyżej. Liczone od 23.12.2026.",
+      "purposeColumn": "Cel",
+      "calls": "Wywołania",
+      "tokens": "Tokeny (wejście / wyjście)",
+      "cost": "Koszt",
+      "unpriced": "{count, plural, one {# wywołanie bez ceny} few {# wywołania bez ceny} many {# wywołań bez ceny} other {# wywołania bez ceny}}",
+      "purpose": {
+        "embedding": "Wyszukiwanie według znaczenia",
+        "decision": "Decyzje AI",
+        "vision": "Opisywanie obrazów",
+        "compaction": "Streszczanie czatów",
+        "title": "Tytuły czatów",
+        "memory": "Pamięć",
+        "overview": "Strony przeglądowe",
+        "automation": "Automatyzacje",
+        "checkpoint": "Zapis rozmów"
+      }
+    }
   },
   "list": {
     "sortAscending": "Sortuj rosnąco",

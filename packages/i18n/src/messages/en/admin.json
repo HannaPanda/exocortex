@@ -458,7 +458,27 @@
       "noCode": "no code"
     },
     "noErrorsTitle": "No errors in this period",
-    "noErrorsDescription": "No run failed and none timed out."
+    "noErrorsDescription": "No run failed and none timed out.",
+    "beside": {
+      "title": "Work on the side",
+      "caption": "Calls without a run of their own, {cost} in total. They are not included in the figures above. Counted since 23 December 2026.",
+      "purposeColumn": "Purpose",
+      "calls": "Calls",
+      "tokens": "Tokens (in / out)",
+      "cost": "Cost",
+      "unpriced": "{count, plural, one {# call without a price} other {# calls without a price}}",
+      "purpose": {
+        "embedding": "Search by meaning",
+        "decision": "AI decisions",
+        "vision": "Describing pictures",
+        "compaction": "Summarising chats",
+        "title": "Chat titles",
+        "memory": "Memory",
+        "overview": "Overview pages",
+        "automation": "Automations",
+        "checkpoint": "Conversation checkpoints"
+      }
+    }
   },
   "list": {
     "sortAscending": "Sort ascending",

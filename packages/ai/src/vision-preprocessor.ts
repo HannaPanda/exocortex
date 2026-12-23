@@ -1,5 +1,7 @@
 import { type Logger } from '@exocortex/logger';
 
+import { type OnCharge } from './charged';
+import { type CompletionUsage, readCompletionTokens } from './completion-usage';
 import { AiProviderError } from './provider';
 
 export interface VisionPreprocessorOptions {
@@ -10,6 +12,8 @@ export interface VisionPreprocessorOptions {
   /** Public application URL, sent as `HTTP-Referer` as OpenRouter recommends. */
   appUrl: string;
   logger: Logger;
+  /** Told what each description used (issue #462). */
+  onCharge?: OnCharge;
 }
 
 export interface DescribeImageInput {
@@ -85,7 +89,16 @@ export class VisionPreprocessor {
 
       const payload = (await response.json()) as {
         choices?: { message?: { content?: string } }[];
+        usage?: CompletionUsage;
       };
+      const { inputTokens, outputTokens } = readCompletionTokens(payload.usage);
+      const cost = payload.usage?.cost;
+      this.options.onCharge?.({
+        model: this.options.model,
+        inputTokens,
+        outputTokens,
+        costMicroUsd: cost === undefined ? null : cost * 1_000_000,
+      });
       return payload.choices?.[0]?.message?.content ?? '';
     } finally {
       if (timeout !== null) clearTimeout(timeout);
@@ -120,6 +133,7 @@ export class VisionPreprocessor {
         max_tokens: budget.maxTokens,
         ...(budget.reasoning === undefined ? {} : { reasoning: budget.reasoning }),
         temperature: 0.2,
+        usage: { include: true },
       }),
       signal,
     });

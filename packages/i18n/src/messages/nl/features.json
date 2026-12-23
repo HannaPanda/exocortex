@@ -1967,7 +1967,8 @@
     "details": {
       "p1": "Elke run wordt geregistreerd: welk model, welke provider, hoeveel tokens erin (en hoeveel daarvan uit het cachegeheugen) en eruit gingen, hoeveel van de uitvoer redeneren (reasoning) was, wat het heeft gekost en waar het bij hoorde. Het overzicht vat dit samen per werkruimte en tijdsperiode. De reasoning wordt weergegeven zoals de provider deze meldt, als onderdeel van de uitvoer; meldt deze niets, dan staat er „niet gemeld” en nooit een nul.",
       "p2": "Hiermee beantwoord je vragen die anders pas op de factuur aan het einde van de maand duidelijk worden: welke werkruimte verbruikt het meest, welke automatisering is duurder dan gedacht, en heeft de overstap naar een kleiner model geloond.",
-      "p3": "De cijfers zijn daadwerkelijke boekingen en geen schatting; ze zijn afkomstig van de facturatie van de provider per call. De volledige verzoeken en antwoorden worden slechts voor een instelbare periode bewaard, de cijfers blijven behouden."
+      "p3": "De cijfers zijn daadwerkelijke boekingen en geen schatting; ze zijn afkomstig van de facturatie van de provider per call. De volledige verzoeken en antwoorden worden slechts voor een instelbare periode bewaard, de cijfers blijven behouden.",
+      "p4": "Sommig werk heeft geen eigen run: zoeken op betekenis, beschrijvingen van afbeeldingen, het geheugen of de overzichtspagina’s. Die kosten staan in een eigen tabel, ‘Werk op de achtergrond’. Ze zitten niet in de cijfers erboven."
     },
     "where": "Beheer, Gebruik."
   },

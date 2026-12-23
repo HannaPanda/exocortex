@@ -458,7 +458,27 @@
       "noCode": "sin código"
     },
     "noErrorsTitle": "No hay errores en este periodo",
-    "noErrorsDescription": "Ninguna ejecución ha fallado ni ha agotado el tiempo de espera."
+    "noErrorsDescription": "Ninguna ejecución ha fallado ni ha agotado el tiempo de espera.",
+    "beside": {
+      "title": "Trabajo adicional",
+      "caption": "Llamadas sin ejecución propia, {cost} en total. No están incluidas en las cifras de arriba. Se cuentan desde el 23/12/2026.",
+      "purposeColumn": "Para qué",
+      "calls": "Llamadas",
+      "tokens": "Tokens (entrada / salida)",
+      "cost": "Coste",
+      "unpriced": "{count, plural, one {# llamada sin precio} many {# llamadas sin precio} other {# llamadas sin precio}}",
+      "purpose": {
+        "embedding": "Búsqueda por significado",
+        "decision": "Decisiones de la IA",
+        "vision": "Descripción de imágenes",
+        "compaction": "Resumen de chats",
+        "title": "Títulos de chats",
+        "memory": "Memoria",
+        "overview": "Páginas de resumen",
+        "automation": "Automatizaciones",
+        "checkpoint": "Copia de conversaciones"
+      }
+    }
   },
   "list": {
     "sortAscending": "Ordenar de forma ascendente",

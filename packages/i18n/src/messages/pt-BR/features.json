@@ -1967,7 +1967,8 @@
     "details": {
       "p1": "Cada execução é registrada: qual modelo, qual provedor, quantos tokens de entrada (e quantos deles vieram do cache) e de saída, quanto da saída foi raciocínio (Reasoning), quanto custou e a que pertencia. A visão geral resume isso por espaço de trabalho e período. O raciocínio é exibido como o provedor o relata, como parte da saída; se ele não relatar nada, constará „não informado” e nunca um zero.",
       "p2": "Com isso, você responde a dúvidas que antes só a fatura do provedor esclarecia no fim do mês: qual espaço de trabalho consome mais, qual automação está saindo mais cara do que o previsto ou se valeu a pena migrar para um modelo menor.",
-      "p3": "Os valores representam lançamentos reais, não estimativas, obtidos diretamente da tarifação por chamada de cada provedor. O histórico completo de requisições e respostas é mantido apenas por um período configurável, mas os dados numéricos permanecem."
+      "p3": "Os valores representam lançamentos reais, não estimativas, obtidos diretamente da tarifação por chamada de cada provedor. O histórico completo de requisições e respostas é mantido apenas por um período configurável, mas os dados numéricos permanecem.",
+      "p4": "Alguns trabalhos não têm execução própria: a busca por significado, as descrições de imagens, a memória ou as páginas de visão geral. Esses custos têm uma tabela própria, “Trabalho paralelo”. Eles não estão incluídos nos números acima dela."
     },
     "where": "Administração, Uso."
   },

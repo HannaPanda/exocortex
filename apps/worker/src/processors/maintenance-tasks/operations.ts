@@ -1,4 +1,5 @@
 import {
+  AI_SIDE_USAGE_RETENTION_DAYS,
   DECISION_RECORD_RETENTION_DAYS,
   TOOL_USAGE_RETENTION_DAYS,
   toolUsageDay,
@@ -187,6 +188,12 @@ export const pruneToolUsage: MaintenanceTask = async ({ prisma, logger }) => {
     where: { day: { lt: new Date(`${before}T00:00:00.000Z`) } },
   });
   if (pruned.count > 0) logger.info('Old tool usage days pruned', { rows: pruned.count });
+
+  // The model calls beside the runs are the same kind of number (issue #462).
+  const beside = await prisma.aiSideUsageDay.deleteMany({
+    where: { day: { lt: new Date(Date.now() - AI_SIDE_USAGE_RETENTION_DAYS * DAY_MS) } },
+  });
+  if (beside.count > 0) logger.info('Old side usage days pruned', { rows: beside.count });
 };
 
 /**

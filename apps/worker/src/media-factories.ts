@@ -12,6 +12,7 @@ import {
 } from '@exocortex/ai';
 import { type WorkerEnv } from '@exocortex/config';
 import { type Settings } from '@exocortex/contracts';
+import { type AiSideCharge } from '@exocortex/database';
 import { type Logger } from '@exocortex/logger';
 
 /**
@@ -28,6 +29,7 @@ import { type Logger } from '@exocortex/logger';
 export function createMediaFactories(
   env: WorkerEnv,
   logger: Logger,
+  charge: AiSideCharge,
   /**
    * The deployment's key for the hosted PDF reader, resolved per call as
    * `system` (issue #406, stage 3). Absent in tests, which read the
@@ -96,6 +98,7 @@ export function createMediaFactories(
         apiKey,
         baseUrl: env.OPENROUTER_BASE_URL,
         model: effectiveModel,
+        onCharge: charge('vision', true),
       });
     }
     if (!visionPreprocessorCache.has(cacheKey)) {
@@ -107,6 +110,7 @@ export function createMediaFactories(
           apiKey: env.OPENROUTER_API_KEY ?? '',
           baseUrl: env.OPENROUTER_BASE_URL,
           model: effectiveModel,
+          onCharge: charge('vision', false),
         }),
       );
     }

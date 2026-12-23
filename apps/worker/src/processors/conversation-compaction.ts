@@ -4,11 +4,11 @@ import {
   type QUEUE_NAMES,
   type Settings,
 } from '@exocortex/contracts';
-import { type PrismaClient } from '@exocortex/database';
+import { type AiSideCharge, type PrismaClient } from '@exocortex/database';
 import { type JobHandler, type RedisEventBus } from '@exocortex/queue';
 
 import { compactOnRequest } from '../compaction';
-import { chooseCompanion, type CompanionProviderFor } from '../companion';
+import { chooseCompanion, type CompanionProviderFor, countedCompanion } from '../companion';
 
 export interface ConversationCompactionDependencies {
   prisma: PrismaClient;
@@ -19,6 +19,8 @@ export interface ConversationCompactionDependencies {
    * connection their next message would use pays (ADR-090, ADR-091, ADR-129).
    */
   providerFor: CompanionProviderFor;
+  /** Counts the call, which has no run (issue #462); absent in tests. */
+  charge?: AiSideCharge;
 }
 
 /**
@@ -94,7 +96,7 @@ export function createConversationCompactionProcessor(
         await settle(error);
         return { outcome: error };
       }
-      const { provider } = companion;
+      const provider = countedCompanion(companion, 'compaction', dependencies.charge);
 
       const result = await compactOnRequest({
         prisma,

@@ -197,12 +197,13 @@ function startCoreWorkers(env: WorkerEnv, runtime: WorkerRuntime, logger: Logger
       callApprovalClientFor: buildCallApprovalClientFactory(env),
       sandboxSocket: env.EXOCORTEX_SANDBOX_SOCKET,
       visionPreprocessorFor,
-      decisionsFor: decisionProviderFactory(env, logger),
+      decisionsFor: decisionProviderFactory(env, logger, runtime.charge),
       modelRegistry,
       queues,
       search: { hybrid: search, keyword: keywordSearch },
       appUrl: env.APP_URL,
       toolUsage,
+      charge: runtime.charge,
     }),
     onFailed: async (payload, job, error) => {
       if (payload === null) return;
@@ -260,6 +261,7 @@ function startCoreWorkers(env: WorkerEnv, runtime: WorkerRuntime, logger: Logger
       bus,
       settings: readSettings,
       providerFor,
+      charge: runtime.charge,
     }),
   });
 
@@ -276,6 +278,7 @@ function startCoreWorkers(env: WorkerEnv, runtime: WorkerRuntime, logger: Logger
       prisma,
       settings: readSettings,
       providerFor,
+      charge: runtime.charge,
     }),
   });
 

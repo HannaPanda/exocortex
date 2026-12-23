@@ -1,6 +1,7 @@
 import {
   type AiOpsObserver,
   type AiProvider,
+  chargedProvider,
   createAiProvider,
   createPresetProvider,
   createPresetProviderWithFallback,
@@ -20,6 +21,7 @@ import {
 import { type WorkerEnv } from '@exocortex/config';
 import {
   type AiConnectionScope,
+  type AiSidePurpose,
   INFERENCE_POLICIES,
   type InferencePrincipal,
   type InferencePurpose,
@@ -29,7 +31,7 @@ import {
   routeConnectionFor,
   sharedInferencePolicy,
 } from '@exocortex/contracts';
-import { type OpsRecorder, type PrismaClient } from '@exocortex/database';
+import { type AiSideCharge, type OpsRecorder, type PrismaClient } from '@exocortex/database';
 import { type Logger } from '@exocortex/logger';
 
 import {
@@ -114,7 +116,7 @@ export type CompanionKeyResolver = (
 
 /** A provider for background work: every request resolved again, as `system` unless named. */
 export type BackgroundProviderFactory = (
-  purpose: InferencePurpose,
+  purpose: Extract<InferencePurpose, AiSidePurpose>,
   scope?: {
     workspaceId?: string | null;
     principal?: InferencePrincipal;
@@ -130,6 +132,8 @@ interface RunProvidersInput {
   providerRoutingFor: (model: string) => Promise<ProviderRouting>;
   deploymentOpenRouter: AiProvider;
   fallbackEnabled: () => Promise<boolean>;
+  /** Counts the background calls, which have no run to be counted by (issue #462). */
+  charge: AiSideCharge;
 }
 
 type ProviderForFn = (
@@ -577,6 +581,28 @@ class RunProviders {
    * owner's personal workspace).
    */
   readonly backgroundProvider: BackgroundProviderFactory = (purpose, scope = {}) => {
+    const { deploymentOpenRouter, charge } = this.input;
+    // Built per call, because only the call knows whose key it was paid with.
+    const forOneCall = (): AiProvider => {
+      let ownKey = false;
+      const routed = this.routedBackground(purpose, scope, (paidByOwn) => {
+        ownKey = paidByOwn;
+      });
+      return chargedProvider(routed, (figures) => charge(purpose, ownKey)(figures));
+    };
+    return {
+      id: deploymentOpenRouter.id,
+      capabilities: deploymentOpenRouter.capabilities,
+      generate: (request) => forOneCall().generate(request),
+      stream: (request) => forOneCall().stream(request),
+    };
+  };
+
+  private routedBackground(
+    purpose: InferencePurpose,
+    scope: NonNullable<Parameters<BackgroundProviderFactory>[1]>,
+    onKey: (ownKey: boolean) => void,
+  ): AiProvider {
     const { prisma, env, logger, ops, deploymentOpenRouter, fallbackEnabled } = this.input;
     const principal = scope.principal ?? { kind: 'system' };
     const policy = scope.policy ?? INFERENCE_POLICIES[purpose];
@@ -601,6 +627,7 @@ class RunProviders {
               : routeConnectionFor({ route: personal.route, candidates: personal.own, provider }),
           policy,
         });
+        onKey(key.usedOwnKey);
         return { apiKey: key.apiKey, personal: key.connection?.scope === 'USER' };
       },
       openRouterFor: (apiKey, personal) => {
@@ -614,7 +641,7 @@ class RunProviders {
       appUrl: env.APP_URL,
       ops,
     });
-  };
+  }
 }
 
 export function createRunProviders(input: RunProvidersInput): {

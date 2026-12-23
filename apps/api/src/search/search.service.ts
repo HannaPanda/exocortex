@@ -1,8 +1,10 @@
 import { Inject, Injectable, Optional } from '@nestjs/common';
 
 import {
+  chargedEmbeddings,
   createEmbeddingClient,
   createKeyedEmbeddingProvider,
+  type EmbeddingProvider,
   localEmbeddingProvider,
 } from '@exocortex/ai';
 import {
@@ -19,6 +21,8 @@ import {
   semanticSearchOptions,
 } from '@exocortex/contracts';
 import {
+  type AiSideUsageTally,
+  chargeTo,
   collectAncestors,
   type EmbeddingClient,
   HybridSearchAdapter,
@@ -31,7 +35,7 @@ import {
 import { type Logger } from '@exocortex/logger';
 
 import { API_ENV, LOGGER } from '../common/logger.provider';
-import { PRISMA } from '../platform/platform.module';
+import { AI_SIDE_USAGE, PRISMA } from '../platform/platform.module';
 import { SettingsService } from '../platform/settings.service';
 
 import { excerptAttachmentTrust } from './excerpt-trust';
@@ -191,22 +195,27 @@ function embeddingClientFor(
   env: ApiEnv,
   logger: Logger,
   prisma: PrismaClient,
+  sideUsage: AiSideUsageTally,
 ): EmbeddingClient | null {
+  const counted = (provider: EmbeddingProvider | null): EmbeddingProvider | null =>
+    chargedEmbeddings(provider, chargeTo(sideUsage)('embedding', false));
   return createEmbeddingClient({
-    local: localEmbeddingProvider(env.EMBEDDING_LOCAL_BASE_URL),
-    openrouter: createKeyedEmbeddingProvider({
-      providerId: env.AI_PROVIDER,
-      logger,
-      appUrl: env.APP_URL,
-      baseUrl: env.OPENROUTER_BASE_URL,
-      configured: (env.OPENROUTER_API_KEY ?? '').length > 0,
-      keyFor: () =>
-        resolveDeploymentSecret(prisma, {
-          purpose: 'embedding',
-          provider: 'openrouter',
-          environment: { OPENROUTER_API_KEY: env.OPENROUTER_API_KEY },
-        }),
-    }),
+    local: counted(localEmbeddingProvider(env.EMBEDDING_LOCAL_BASE_URL)),
+    openrouter: counted(
+      createKeyedEmbeddingProvider({
+        providerId: env.AI_PROVIDER,
+        logger,
+        appUrl: env.APP_URL,
+        baseUrl: env.OPENROUTER_BASE_URL,
+        configured: (env.OPENROUTER_API_KEY ?? '').length > 0,
+        keyFor: () =>
+          resolveDeploymentSecret(prisma, {
+            purpose: 'embedding',
+            provider: 'openrouter',
+            environment: { OPENROUTER_API_KEY: env.OPENROUTER_API_KEY },
+          }),
+      }),
+    ),
   });
 }
 
@@ -223,17 +232,18 @@ function semanticAllowedFor(
 
 export const searchAdapterProvider = {
   provide: SEARCH_ADAPTER,
-  inject: [PRISMA, API_ENV, LOGGER, SettingsService],
+  inject: [PRISMA, API_ENV, LOGGER, SettingsService, AI_SIDE_USAGE],
   useFactory: (
     prisma: PrismaClient,
     env: ApiEnv,
     logger: Logger,
     settings: SettingsService,
+    sideUsage: AiSideUsageTally,
   ): SearchAdapter =>
     new HybridSearchAdapter({
       prisma,
       keyword: new PostgresSearchAdapter(prisma),
-      embeddings: embeddingClientFor(env, logger, prisma),
+      embeddings: embeddingClientFor(env, logger, prisma, sideUsage),
       options: async () => semanticSearchOptions(await settings.get()),
       logger,
       semanticAllowed: semanticAllowedFor(prisma),
@@ -242,16 +252,17 @@ export const searchAdapterProvider = {
 
 export const passageSearchProvider = {
   provide: PASSAGE_SEARCH,
-  inject: [PRISMA, API_ENV, LOGGER, SettingsService],
+  inject: [PRISMA, API_ENV, LOGGER, SettingsService, AI_SIDE_USAGE],
   useFactory: (
     prisma: PrismaClient,
     env: ApiEnv,
     logger: Logger,
     settings: SettingsService,
+    sideUsage: AiSideUsageTally,
   ): PassageSearchPort =>
     new PostgresPassageSearch({
       prisma,
-      embeddings: embeddingClientFor(env, logger, prisma),
+      embeddings: embeddingClientFor(env, logger, prisma, sideUsage),
       options: async () => semanticSearchOptions(await settings.get()),
       logger,
       semanticAllowed: semanticAllowedFor(prisma),

@@ -60,6 +60,7 @@ let sharedWorkspaceId: string;
 let personalWorkspaceId: string;
 let aliceRouterId: string;
 const sent: string[] = [];
+const counted: { purpose: string; ownKey: boolean }[] = [];
 
 function providers() {
   return createRunProviders({
@@ -70,6 +71,7 @@ function providers() {
     providerRoutingFor: async () => ({}),
     deploymentOpenRouter: providerWithKey(env, logger, deploymentSecret, async () => ({}), ops),
     fallbackEnabled: async () => false,
+    charge: (purpose, ownKey) => () => void counted.push({ purpose, ownKey }),
   });
 }
 
@@ -165,16 +167,22 @@ const ask = {
 };
 
 describe('background work never spends a person’s own key', () => {
-  it.each([...BACKGROUND_INFERENCE_PURPOSES])(
+  // The PDF reader builds its own client and writes its own row.
+  it.each(BACKGROUND_INFERENCE_PURPOSES.filter((purpose) => purpose !== 'extraction'))(
     'sends %s with the deployment key, even when the call names Alice',
     async (purpose) => {
       const { backgroundProvider } = providers();
+      counted.length = 0;
       await backgroundProvider(purpose).generate(ask);
       await backgroundProvider(purpose, {
         workspaceId: sharedWorkspaceId,
         principal: { kind: 'user', userId: aliceId },
       }).generate(ask);
       expect(sent).toEqual([`Bearer ${deploymentSecret}`, `Bearer ${deploymentSecret}`]);
+      expect(counted).toEqual([
+        { purpose, ownKey: false },
+        { purpose, ownKey: false },
+      ]);
     },
   );
 
@@ -218,6 +226,7 @@ describe('an automation', () => {
       ask,
     );
     expect(sent).toEqual([`Bearer ${aliceSecret}`]);
+    expect(counted.at(-1)).toEqual({ purpose: 'automation', ownKey: true });
   });
 
   it("filling a column automatically in a shared workspace never reaches Alice's key", async () => {

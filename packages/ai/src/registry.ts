@@ -1,6 +1,7 @@
 import { type ProviderRouting } from '@exocortex/contracts';
 import { type Logger } from '@exocortex/logger';
 
+import { type OnCharge } from './charged';
 import { ChatCompletionsProvider } from './chat-completions-provider';
 import { withFallback } from './fallback-provider';
 import {
@@ -104,6 +105,8 @@ export interface CreateVisionPreprocessorOptions {
   baseUrl: string;
   /** No model configured means "skip vision preprocessing". */
   model?: string;
+  /** Told what each description used (issue #462). */
+  onCharge?: OnCharge;
 }
 
 /**
@@ -125,6 +128,7 @@ export function createVisionPreprocessor(
     model: options.model,
     appUrl: options.appUrl,
     logger: options.logger,
+    ...(options.onCharge === undefined ? {} : { onCharge: options.onCharge }),
   });
 }
 

@@ -272,6 +272,43 @@ export const aiUsageDaySchema = z.object({
 });
 export type AiUsageDay = z.infer<typeof aiUsageDaySchema>;
 
+/**
+ * Model calls without a run of their own (issue #462, ADR-153), by what they
+ * were for. A run's own turns are never in here.
+ */
+export const AI_SIDE_PURPOSES = [
+  /** Vectors for the search, for a page and for a question. */
+  'embedding',
+  /** Jev's yes or no: which tools a run is offered, whether a file is safe. */
+  'decision',
+  /** A picture put into words for a model that sees none. */
+  'vision',
+  /** A chat summarised so that it fits again. */
+  'compaction',
+  /** A chat's title, suggested when somebody asks for one. */
+  'title',
+  'memory',
+  'overview',
+  'automation',
+  'checkpoint',
+] as const;
+export type AiSidePurpose = (typeof AI_SIDE_PURPOSES)[number];
+
+export const aiUsageSideRowSchema = z.object({
+  purpose: z.enum(AI_SIDE_PURPOSES),
+  model: z.string(),
+  calls: z.number().int().nonnegative(),
+  /** Calls the provider named no price for; `costMicroUsd` lacks them. */
+  unpricedCalls: z.number().int().nonnegative(),
+  inputTokens: z.number().int().nonnegative(),
+  outputTokens: z.number().int().nonnegative(),
+  /** As reported by the provider, never estimated. */
+  costMicroUsd: z.number().nonnegative(),
+  /** The part a workspace's or a person's own connection paid. */
+  ownKeyMicroUsd: z.number().nonnegative(),
+});
+export type AiUsageSideRow = z.infer<typeof aiUsageSideRowSchema>;
+
 export const aiUsageResponseSchema = z.object({
   from: isoDateTimeSchema,
   to: isoDateTimeSchema,
@@ -308,6 +345,11 @@ export const aiUsageResponseSchema = z.object({
    */
   byWorkspace: z.array(aiUsageWorkspaceRowSchema),
   byErrorCode: z.array(aiUsageErrorRowSchema),
+  /**
+   * What ran beside the runs, the costliest first. Counted since 2026-12-23,
+   * by whole UTC days, and in none of the figures above.
+   */
+  beside: z.array(aiUsageSideRowSchema),
   daily: z.array(aiUsageDaySchema),
 });
 export type AiUsageResponse = z.infer<typeof aiUsageResponseSchema>;

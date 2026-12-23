@@ -1,17 +1,14 @@
 import { type ToolUsageOutcome, type ToolUsageSurface } from '@exocortex/contracts';
 
 import { Prisma, type PrismaClient } from './client';
+import { Tally, type TallyOptions, utcDay } from './tally';
 
 /**
  * The tool call counter (issue #402, ADR-125).
  *
  * A call is added to a map in memory and nothing else happens on the way: no
  * query, no promise the caller waits for, nothing that can throw back into a
- * tool call. Every few seconds the map is written as one upsert that adds to
- * the day's rows. A write that fails is reported through `onError` and its
- * numbers are dropped, because a counter that retried would have to decide
- * how long to hold calls nobody will ever ask about, and a counter is never
- * worth a growing buffer in the process serving the calls.
+ * tool call (`Tally`).
  *
  * Names and numbers only: the key is day, tool, surface, outcome and the
  * dispatcher that ran it. No argument, answer, page or person reaches here.
@@ -30,19 +27,6 @@ export interface ToolUsageEntry {
 
 /** How long tool usage rows are kept (`prune-tool-usage`): a year and a month to compare with. */
 export const TOOL_USAGE_RETENTION_DAYS = 400;
-
-/** How often a tally writes what it holds. */
-const DEFAULT_FLUSH_MS = 15_000;
-
-/** The most distinct rows one flush writes; anything beyond waits for the next one. */
-const MAX_ROWS_PER_FLUSH = 500;
-
-/**
- * A tally that never grows past this many distinct rows between two flushes.
- * There are a few hundred tools, three surfaces and three outcomes; reaching
- * it means something is wrong, and the calls past it are dropped and said so.
- */
-const MAX_PENDING_ROWS = 5_000;
 
 const SURFACE_COLUMN: Record<ToolUsageSurface, string> = {
   ai: 'AI',
@@ -69,7 +53,7 @@ export interface ToolUsageRow {
 
 /** The UTC day of a moment, as `YYYY-MM-DD`. */
 export function toolUsageDay(at: Date): string {
-  return at.toISOString().slice(0, 10);
+  return utcDay(at);
 }
 
 /**
@@ -93,94 +77,32 @@ export async function writeToolUsageRows(
       "lastCalledAt" = GREATEST("tool_usage_day"."lastCalledAt", EXCLUDED."lastCalledAt")`;
 }
 
-export interface ToolUsageTallyOptions {
-  /** Told about a flush that could not be written; its calls are gone. */
-  onError: (error: unknown, droppedCalls: number) => void;
-  flushMs?: number;
-}
+export type ToolUsageTallyOptions = TallyOptions;
 
-export class ToolUsageTally {
-  private pending = new Map<string, ToolUsageRow>();
-  private timer: ReturnType<typeof setInterval> | null = null;
-  private flushing: Promise<void> = Promise.resolve();
-  private overflowReported = false;
-
-  constructor(
-    private readonly prisma: PrismaClient,
-    private readonly options: ToolUsageTallyOptions,
-  ) {}
-
-  /** Counts one call. Synchronous and total: it cannot fail the call it counts. */
-  record(entry: ToolUsageEntry): void {
-    try {
-      const at = entry.at ?? new Date();
-      const day = toolUsageDay(at);
-      const via = entry.via ?? '';
-      const key = `${day}\u0000${entry.tool}\u0000${entry.surface}\u0000${entry.outcome}\u0000${via}`;
-      const row = this.pending.get(key);
-      if (row !== undefined) {
-        row.calls += 1;
-        if (at > row.lastCalledAt) row.lastCalledAt = at;
-        return;
-      }
-      if (this.pending.size >= MAX_PENDING_ROWS) {
-        if (!this.overflowReported) {
-          this.overflowReported = true;
-          this.options.onError(new Error('The tool usage tally is full; calls are dropped'), 1);
-        }
-        return;
-      }
-      this.pending.set(key, {
-        day,
-        tool: entry.tool,
-        surface: entry.surface,
-        outcome: entry.outcome,
-        via,
-        calls: 1,
-        lastCalledAt: at,
-      });
-    } catch (error) {
-      // A counter never fails the call it counts (issue #402): whatever went
-      // wrong here is reported and the call goes on uncounted.
-      this.options.onError(error, 1);
-    }
-  }
-
-  /** Writes what is pending. Never throws; a failed write is reported and dropped. */
-  flush(): Promise<void> {
-    this.flushing = this.flushing.then(() => this.writePending());
-    return this.flushing;
-  }
-
-  /** Flushes every `flushMs` until `stop`. The timer never keeps the process alive. */
-  start(): void {
-    if (this.timer !== null) return;
-    this.timer = setInterval(() => void this.flush(), this.options.flushMs ?? DEFAULT_FLUSH_MS);
-    this.timer.unref();
-  }
-
-  /** Stops the timer and writes what is still pending. */
-  async stop(): Promise<void> {
-    if (this.timer !== null) clearInterval(this.timer);
-    this.timer = null;
-    await this.flush();
-  }
-
-  private async writePending(): Promise<void> {
-    while (this.pending.size > 0) {
-      const batch = [...this.pending.entries()].slice(0, MAX_ROWS_PER_FLUSH);
-      for (const [key] of batch) this.pending.delete(key);
-      this.overflowReported = false;
-      const rows = batch.map(([, row]) => row);
-      try {
-        await writeToolUsageRows(this.prisma, rows);
-      } catch (error) {
-        this.options.onError(
-          error,
-          rows.reduce((sum, row) => sum + row.calls, 0),
-        );
-        return;
-      }
-    }
+export class ToolUsageTally extends Tally<ToolUsageEntry, ToolUsageRow> {
+  constructor(prisma: PrismaClient, options: ToolUsageTallyOptions) {
+    super(
+      {
+        keyOf: (entry, at) =>
+          [toolUsageDay(at), entry.tool, entry.surface, entry.outcome, entry.via ?? ''].join(
+            '\u0000',
+          ),
+        rowOf: (entry, at) => ({
+          day: toolUsageDay(at),
+          tool: entry.tool,
+          surface: entry.surface,
+          outcome: entry.outcome,
+          via: entry.via ?? '',
+          calls: 1,
+          lastCalledAt: at,
+        }),
+        add: (row, _entry, at) => {
+          row.calls += 1;
+          if (at > row.lastCalledAt) row.lastCalledAt = at;
+        },
+        write: (rows) => writeToolUsageRows(prisma, rows),
+      },
+      options,
+    );
   }
 }

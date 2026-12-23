@@ -286,6 +286,22 @@ function renderUsage(usage: AiUsageResponse): string {
     );
   }
 
+  if (usage.beside.length > 0) {
+    sections.push(
+      ['Nebenarbeit ohne eigenen Lauf (in den Zahlen oben nicht enthalten):']
+        .concat(
+          usage.beside.map(
+            (row) =>
+              `- ${row.purpose}, ${row.model}: ${String(row.calls)} Aufrufe, ` +
+              `${(row.costMicroUsd / 1_000_000).toFixed(6)} USD` +
+              `${row.unpricedCalls === 0 ? '' : ` (${String(row.unpricedCalls)} ohne gemeldeten Preis)`}, ` +
+              `Tokens ${String(row.inputTokens)} hinein, ${String(row.outputTokens)} hinaus`,
+          ),
+        )
+        .join('\n'),
+    );
+  }
+
   if (usage.prunedRuns > 0) {
     sections.push(
       `Hinweis: bei ${String(usage.prunedRuns)} Läufen wurden Frage und Antwort durch die ` +
@@ -314,7 +330,9 @@ export const aiUsageTool: AnyToolDefinition = defineTool({
     'Median und 95. Perzentil, Aufschlüsselung nach Modell, nach Arbeitsbereich (je Art, mit dem ' +
     'Anteil des eigenen und des Installationsschlüssels) und nach der Verbindung, die bezahlt ' +
     'hat (Installation, Arbeitsbereich; die eigenen Verbindungen von Personen nur als eine ' +
-    'Summe ohne Namen), und die Fehlercodes mit ihrer Häufigkeit. Ohne Angabe die letzten ' +
+    'Summe ohne Namen), die Fehlercodes mit ihrer Häufigkeit, und getrennt davon die Kosten der ' +
+    'Nebenarbeit ohne eigenen Lauf (Suche, Entscheidungen, Bildbeschreibungen, Gedächtnis, ' +
+    'Übersichtsseiten und Ähnliches). Ohne Angabe die letzten ' +
     '30 Tage. Braucht Administratorrechte. Die eigene Nutzung je eigener Verbindung liefert ' +
     'exo_ai_usage_mine.',
   inputSchema: z.object({

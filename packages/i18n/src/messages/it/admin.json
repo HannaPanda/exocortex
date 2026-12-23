@@ -458,7 +458,27 @@
       "noCode": "senza codice"
     },
     "noErrorsTitle": "Nessun errore in questo periodo",
-    "noErrorsDescription": "Nessuna esecuzione è fallita e nessuna è andata in timeout."
+    "noErrorsDescription": "Nessuna esecuzione è fallita e nessuna è andata in timeout.",
+    "beside": {
+      "title": "Lavoro secondario",
+      "caption": "Chiamate senza un’esecuzione propria, {cost} in totale. Non sono comprese nelle cifre sopra. Contate dal 23/12/2026.",
+      "purposeColumn": "Scopo",
+      "calls": "Chiamate",
+      "tokens": "Token (entrata / uscita)",
+      "cost": "Costo",
+      "unpriced": "{count, plural, one {# chiamata senza prezzo} many {# chiamate senza prezzo} other {# chiamate senza prezzo}}",
+      "purpose": {
+        "embedding": "Ricerca per significato",
+        "decision": "Decisioni dell’IA",
+        "vision": "Descrizione di immagini",
+        "compaction": "Riassunto delle chat",
+        "title": "Titoli delle chat",
+        "memory": "Memoria",
+        "overview": "Pagine di panoramica",
+        "automation": "Automazioni",
+        "checkpoint": "Salvataggio delle conversazioni"
+      }
+    }
   },
   "list": {
     "sortAscending": "Ordinamento crescente",

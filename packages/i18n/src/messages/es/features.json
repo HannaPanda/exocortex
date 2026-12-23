@@ -1967,7 +1967,8 @@
     "details": {
       "p1": "Se registra cada ejecución: qué modelo, qué proveedor, cuántos tokens de entrada (y cuántos de ellos de la caché) y de salida, qué parte de la salida fue razonamiento (reasoning), cuánto costó y a qué pertenecía. La vista general lo resume por espacio de trabajo y periodo. El razonamiento aparece tal como lo notifica el proveedor, como parte de la salida; si no notifica nada, pone «no notificado» y nunca un cero.",
       "p2": "Con esto respondes a preguntas que de otro modo solo resuelve la factura del proveedor a final de mes: qué espacio de trabajo consume más, qué automatización resulta más cara de lo previsto o si ha valido la pena cambiar a un modelo más pequeño.",
-      "p3": "Los números son registros contables reales y no estimaciones: proceden de la facturación del proveedor por cada llamada. Las solicitudes y respuestas completas solo se conservan durante un tiempo configurable; los datos numéricos permanecen."
+      "p3": "Los números son registros contables reales y no estimaciones: proceden de la facturación del proveedor por cada llamada. Las solicitudes y respuestas completas solo se conservan durante un tiempo configurable; los datos numéricos permanecen.",
+      "p4": "Hay trabajo sin ejecución propia: la búsqueda por significado, las descripciones de imágenes, la memoria o las páginas de resumen. Esos costes tienen su propia tabla, «Trabajo adicional». No están incluidos en las cifras de encima."
     },
     "where": "Administración, Uso."
   },

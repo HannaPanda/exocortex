@@ -1058,6 +1058,9 @@ as one upsert every 15 seconds and on shutdown (`ToolUsageTally` in
 `packages/database`). They carry names and numbers only, so nothing about a
 person ages out here.
 
+The same task deletes the `ai_side_usage_day` rows of that age (issue #462,
+ADR-153), which `AiSideUsageTally` fills the same way.
+
 ### `prune-decision-records`: how long the shadow measurements stay
 
 Issue #108, ADR-127. Daily at 04:57 UTC, deletes the `decision_record` rows

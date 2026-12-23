@@ -458,7 +458,27 @@
       "noCode": "zonder code"
     },
     "noErrorsTitle": "Geen fouten in deze periode",
-    "noErrorsDescription": "Geen run is mislukt en geen enkele kreeg een time-out."
+    "noErrorsDescription": "Geen run is mislukt en geen enkele kreeg een time-out.",
+    "beside": {
+      "title": "Werk op de achtergrond",
+      "caption": "Aanroepen zonder eigen run, samen {cost}. Ze zitten niet in de cijfers hierboven. Geteld sinds 23-12-2026.",
+      "purposeColumn": "Waarvoor",
+      "calls": "Aanroepen",
+      "tokens": "Tokens (in / uit)",
+      "cost": "Kosten",
+      "unpriced": "{count, plural, one {# aanroep zonder prijs} other {# aanroepen zonder prijs}}",
+      "purpose": {
+        "embedding": "Zoeken op betekenis",
+        "decision": "Beslissingen van de AI",
+        "vision": "Afbeeldingen beschrijven",
+        "compaction": "Chats samenvatten",
+        "title": "Chattitels",
+        "memory": "Geheugen",
+        "overview": "Overzichtspagina’s",
+        "automation": "Automatiseringen",
+        "checkpoint": "Gespreksback-up"
+      }
+    }
   },
   "list": {
     "sortAscending": "Oplopend sorteren",

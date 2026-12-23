@@ -1,7 +1,11 @@
-import { type DecisionProvider, OpenRouterDecisionProvider } from '@exocortex/ai';
+import { chargedDecisions, type DecisionProvider, OpenRouterDecisionProvider } from '@exocortex/ai';
 import { type WorkerEnv } from '@exocortex/config';
 import { QUEUE_NAMES } from '@exocortex/contracts';
-import { createDecisionRecorder, type DecisionRecorder } from '@exocortex/database';
+import {
+  type AiSideCharge,
+  createDecisionRecorder,
+  type DecisionRecorder,
+} from '@exocortex/database';
 import { type Logger } from '@exocortex/logger';
 import { createTypedWorker } from '@exocortex/queue';
 
@@ -16,16 +20,20 @@ import { type WorkerRuntime } from './runtime';
 export function decisionProviderFactory(
   env: WorkerEnv,
   logger: Logger,
+  charge: AiSideCharge,
 ): (apiKey: string) => DecisionProvider | null {
   return (apiKey) =>
     env.AI_PROVIDER !== 'openrouter' || apiKey.length === 0
       ? null
-      : new OpenRouterDecisionProvider({
-          apiKey,
-          baseUrl: env.OPENROUTER_BASE_URL,
-          logger,
-          appUrl: env.APP_URL,
-        });
+      : chargedDecisions(
+          new OpenRouterDecisionProvider({
+            apiKey,
+            baseUrl: env.OPENROUTER_BASE_URL,
+            logger,
+            appUrl: env.APP_URL,
+          }),
+          charge('decision', apiKey !== (env.OPENROUTER_API_KEY ?? '')),
+        );
 }
 
 /**
@@ -38,10 +46,10 @@ export function decisionProviderFactory(
 export function keyedDecisionProvider(
   env: WorkerEnv,
   logger: Logger,
-  input: { configured: boolean; keyFor: () => Promise<string> },
+  input: { configured: boolean; keyFor: () => Promise<string>; charge: AiSideCharge },
 ): DecisionProvider | null {
   if (env.AI_PROVIDER !== 'openrouter' || !input.configured) return null;
-  const build = decisionProviderFactory(env, logger);
+  const build = decisionProviderFactory(env, logger, input.charge);
   return {
     id: 'openrouter',
     async decide(request) {

@@ -458,7 +458,27 @@
       "noCode": "ohne Code"
     },
     "noErrorsTitle": "Keine Fehler in diesem Zeitraum",
-    "noErrorsDescription": "Kein Lauf ist gescheitert und keiner lief in eine Zeitüberschreitung."
+    "noErrorsDescription": "Kein Lauf ist gescheitert und keiner lief in eine Zeitüberschreitung.",
+    "beside": {
+      "title": "Nebenarbeit",
+      "caption": "Aufrufe ohne eigenen Lauf, zusammen {cost}. In den Zahlen oben sind sie nicht enthalten. Gezählt wird seit dem 23.12.2026.",
+      "purposeColumn": "Wofür",
+      "calls": "Aufrufe",
+      "tokens": "Tokens (rein / raus)",
+      "cost": "Kosten",
+      "unpriced": "{count, plural, one {# Aufruf ohne Preis} other {# Aufrufe ohne Preis}}",
+      "purpose": {
+        "embedding": "Suche nach Bedeutung",
+        "decision": "Entscheidungen der KI",
+        "vision": "Bilder beschreiben",
+        "compaction": "Chats zusammenfassen",
+        "title": "Chat-Titel",
+        "memory": "Gedächtnis",
+        "overview": "Übersichtsseiten",
+        "automation": "Automationen",
+        "checkpoint": "Gesprächssicherung"
+      }
+    }
   },
   "list": {
     "sortAscending": "Aufsteigend sortieren",

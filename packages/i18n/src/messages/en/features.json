@@ -1967,7 +1967,8 @@
     "details": {
       "p1": "Every run is recorded: which model, which provider, how many tokens in (and how many of those from the cache) and out, how much of the output was reasoning, what it cost, and what it belonged to. The overview summarizes this by workspace and time period. Reasoning is listed as reported by the provider, as part of the output; if the provider reports nothing, it says “not reported” and never zero.",
       "p2": "This answers the questions usually only answered by a provider bill at the end of the month: which workspace consumes the most, which automation is more expensive than expected, whether switching to a smaller model was worth it.",
-      "p3": "The numbers are actual records, not estimates; they come from the provider’s per-call billing. Complete requests and responses are kept only for a configurable duration, while the numbers remain."
+      "p3": "The numbers are actual records, not estimates; they come from the provider’s per-call billing. Complete requests and responses are kept only for a configurable duration, while the numbers remain.",
+      "p4": "Some work has no run of its own: search by meaning, picture descriptions, memory or overview pages. These costs have their own table, “Work on the side”. They are not included in the figures above it."
     },
     "where": "Administration, Usage."
   },

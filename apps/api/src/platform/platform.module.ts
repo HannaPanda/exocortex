@@ -2,13 +2,20 @@ import { Global, Inject, Injectable, Module, type OnApplicationShutdown } from '
 
 import {
   type AiProvider,
+  chargedProvider,
   createAiProvider,
   createProviderRoutingResolver,
   routeByModelWithKeys,
 } from '@exocortex/ai';
 import { resolveDeploymentSecret, WorkspaceAccessService } from '@exocortex/auth';
 import { type ApiEnv } from '@exocortex/config';
-import { createOpsRecorder, createPrismaClient, type PrismaClient } from '@exocortex/database';
+import {
+  AiSideUsageTally,
+  chargeTo,
+  createOpsRecorder,
+  createPrismaClient,
+  type PrismaClient,
+} from '@exocortex/database';
 import { type Logger } from '@exocortex/logger';
 import { createMailerFromEnv, type Mailer } from '@exocortex/mail';
 import { QueueRegistry } from '@exocortex/queue';
@@ -21,6 +28,7 @@ import { OutboxService } from '../common/outbox.service';
 import {
   AI_DEFAULT_MODEL,
   AI_PROVIDER,
+  AI_SIDE_USAGE,
   MAILER,
   OBJECT_STORAGE,
   PRISMA,
@@ -28,7 +36,7 @@ import {
 } from './platform-tokens';
 import { SettingsService } from './settings.service';
 
-export { AI_DEFAULT_MODEL, AI_PROVIDER, MAILER, OBJECT_STORAGE, PRISMA, QUEUES };
+export { AI_DEFAULT_MODEL, AI_PROVIDER, AI_SIDE_USAGE, MAILER, OBJECT_STORAGE, PRISMA, QUEUES };
 
 /**
  * Owns every long-lived infrastructure connection and closes them again on
@@ -40,6 +48,7 @@ export class PlatformLifecycle implements OnApplicationShutdown {
     @Inject(PRISMA) private readonly prisma: PrismaClient,
     @Inject(QUEUES) private readonly queues: QueueRegistry,
     @Inject(MAILER) private readonly mailer: Mailer,
+    @Inject(AI_SIDE_USAGE) private readonly sideUsage: AiSideUsageTally,
     @Inject(LOGGER) private readonly logger: Logger,
   ) {}
 
@@ -51,6 +60,8 @@ export class PlatformLifecycle implements OnApplicationShutdown {
     await this.queues.close().catch((error: unknown) => {
       this.logger.error('Failed to close queues', error);
     });
+    // What was counted since the last write, while the database is still open.
+    await this.sideUsage.stop();
     await this.prisma.$disconnect().catch((error: unknown) => {
       this.logger.error('Failed to disconnect Prisma', error);
     });
@@ -89,13 +100,30 @@ export class PlatformLifecycle implements OnApplicationShutdown {
         }),
     },
     {
+      provide: AI_SIDE_USAGE,
+      inject: [PRISMA, LOGGER],
+      useFactory: (prisma: PrismaClient, logger: Logger): AiSideUsageTally => {
+        const tally = new AiSideUsageTally(prisma, {
+          onError: (error, droppedCalls) => {
+            logger.warn('Model calls beside the runs could not be counted', {
+              droppedCalls,
+              reason: error instanceof Error ? error.message : String(error),
+            });
+          },
+        });
+        tally.start();
+        return tally;
+      },
+    },
+    {
       provide: AI_PROVIDER,
-      inject: [API_ENV, LOGGER, PRISMA, SettingsService],
+      inject: [API_ENV, LOGGER, PRISMA, SettingsService, AI_SIDE_USAGE],
       useFactory: (
         env: ApiEnv,
         logger: Logger,
         prisma: PrismaClient,
         settings: SettingsService,
+        sideUsage: AiSideUsageTally,
       ): AiProvider => {
         // The same observer the worker hands its providers (issue #385): a
         // checkpoint summary refused or rerouted counts like any other turn.
@@ -139,7 +167,7 @@ export class PlatformLifecycle implements OnApplicationShutdown {
           OPENROUTER_API_KEY: env.OPENROUTER_API_KEY,
           CLINE_API_KEY: env.CLINE_API_KEY,
         };
-        return routeByModelWithKeys({
+        const routed = routeByModelWithKeys({
           base: openRouterFor(env.OPENROUTER_API_KEY ?? ''),
           providerOf: async (slug) =>
             (await prisma.aiModel.findUnique({ where: { slug }, select: { provider: true } }))
@@ -158,6 +186,7 @@ export class PlatformLifecycle implements OnApplicationShutdown {
           appUrl: env.APP_URL,
           ops,
         });
+        return chargedProvider(routed, chargeTo(sideUsage)('checkpoint', false));
       },
     },
     {
@@ -212,6 +241,7 @@ export class PlatformLifecycle implements OnApplicationShutdown {
     QUEUES,
     OBJECT_STORAGE,
     AI_PROVIDER,
+    AI_SIDE_USAGE,
     AI_DEFAULT_MODEL,
     MAILER,
     WorkspaceAccessService,

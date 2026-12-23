@@ -717,6 +717,16 @@ ADR-090), and the per-model table lists a model's pictures and its runs as two
 rows (`kind`: `image` / `chat`). The range defaults to thirty days and may
 not exceed a year.
 
+**What ran beside the runs** (issue #462,
+[ADR-153](adr/ADR-153-what-runs-beside-a-run-is-counted-by-the-day.md)) is the
+table "Nebenarbeit" (`beside`): the model calls that write no `ai_run` row, by
+purpose and model. That is the search by meaning, Jev's decisions, picture
+descriptions, chat summaries and titles, the memory, overview pages, automation
+rules and memory checkpoints. They are in none of the figures above them. The
+price is what the provider named and never an estimate, so calls without one are
+counted apart. The count starts on 2026-12-23 and knows whole UTC days only. It
+holds no person, page or workspace, and it is kept 400 days.
+
 **Which workspace** (issue #262) is the table "Nach Arbeitsbereich": one line
 per workspace and kind, the costliest workspace first, with what the
 deployment's key paid (`deploymentRuns`, `deploymentMicroUsd`) beside what the

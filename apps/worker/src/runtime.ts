@@ -1,9 +1,11 @@
 import {
+  chargedEmbeddings,
   createEmbeddingClient,
   createKeyedEmbeddingProvider,
   createProviderRoutingResolver,
   type DecisionProvider,
   type DocumentTextExtractor,
+  type EmbeddingProvider,
   type ImageGenerator,
   localEmbeddingProvider,
   type PdfDocumentInfoReader,
@@ -19,6 +21,9 @@ import {
   type Settings,
 } from '@exocortex/contracts';
 import {
+  type AiSideCharge,
+  AiSideUsageTally,
+  chargeTo,
   createOpsRecorder,
   createPrismaClient,
   HybridSearchAdapter,
@@ -146,6 +151,12 @@ export interface WorkerRuntime {
    */
   toolUsage: ToolUsageTally;
   /**
+   * Counts the model calls no run accounts for (issue #462, ADR-153), on the
+   * same terms: written every few seconds, stopped by `main.ts`.
+   */
+  sideUsage: AiSideUsageTally;
+  charge: AiSideCharge;
+  /**
    * How an encrypted notification reaches a device (issue #30, ADR-048).
    *
    * Null on a deployment with no VAPID key pair, which is the ordinary state
@@ -243,7 +254,19 @@ export function createWorkerRuntime(env: WorkerEnv, logger: Logger): WorkerRunti
   const fallbackEnabled = async (): Promise<boolean> =>
     (await readSettings())['ai.subscriptionFallback'];
 
+  const sideUsage = new AiSideUsageTally(prisma, {
+    onError: (error, droppedCalls) => {
+      logger.warn('Model calls beside the runs could not be counted', {
+        droppedCalls,
+        reason: error instanceof Error ? error.message : String(error),
+      });
+    },
+  });
+  sideUsage.start();
+  const charge = chargeTo(sideUsage);
+
   const { aiKeyFor, providerFor, companionKeyFor, backgroundProvider } = createRunProviders({
+    charge,
     prisma,
     env,
     logger,
@@ -266,6 +289,7 @@ export function createWorkerRuntime(env: WorkerEnv, logger: Logger): WorkerRunti
     prisma,
     readSettings,
     systemKeyFor('embedding'),
+    charge,
   );
 
   /*
@@ -295,6 +319,7 @@ export function createWorkerRuntime(env: WorkerEnv, logger: Logger): WorkerRunti
       keyedDecisionProvider(env, logger, {
         configured: configuredKey,
         keyFor: systemKeyFor(purpose),
+        charge,
       }),
     companionKeyFor,
     providerFor,
@@ -314,6 +339,8 @@ export function createWorkerRuntime(env: WorkerEnv, logger: Logger): WorkerRunti
     }),
     ops,
     toolUsage,
+    sideUsage,
+    charge,
     pushSender: vapidKeys === null ? null : createPushSender({ keys: vapidKeys }),
     // One transport for the process, closed on shutdown by `main.ts`.
     mailer: createMailerFromEnv({
@@ -324,7 +351,7 @@ export function createWorkerRuntime(env: WorkerEnv, logger: Logger): WorkerRunti
       password: env.SMTP_PASSWORD,
       logger,
     }),
-    ...createMediaFactories(env, logger, systemKeyFor('extraction')),
+    ...createMediaFactories(env, logger, charge, systemKeyFor('extraction')),
     modelRegistry: (slug) => readModelRow(prisma, slug),
     publishProgress: createProgressPublisher(bus),
     credentialKey,
@@ -356,23 +383,28 @@ function createSearch(
   prisma: PrismaClient,
   readSettings: (workspaceId?: string) => Promise<Settings>,
   embeddingKey: () => Promise<string>,
+  charge: AiSideCharge,
 ): { keywordSearch: SearchAdapter; search: HybridSearchAdapter } {
   const keywordSearch = new PostgresSearchAdapter(prisma);
+  const counted = (provider: EmbeddingProvider | null): EmbeddingProvider | null =>
+    chargedEmbeddings(provider, charge('embedding', false));
   const search = new HybridSearchAdapter({
     prisma,
     keyword: keywordSearch,
     // The index and every query in one model space, paid by the deployment's
     // connection and never a person's (issue #406, stage 3; ADR-020).
     embeddings: createEmbeddingClient({
-      local: localEmbeddingProvider(env.EMBEDDING_LOCAL_BASE_URL),
-      openrouter: createKeyedEmbeddingProvider({
-        providerId: env.AI_PROVIDER,
-        logger,
-        appUrl: env.APP_URL,
-        baseUrl: env.OPENROUTER_BASE_URL,
-        configured: (env.OPENROUTER_API_KEY ?? '').length > 0,
-        keyFor: embeddingKey,
-      }),
+      local: counted(localEmbeddingProvider(env.EMBEDDING_LOCAL_BASE_URL)),
+      openrouter: counted(
+        createKeyedEmbeddingProvider({
+          providerId: env.AI_PROVIDER,
+          logger,
+          appUrl: env.APP_URL,
+          baseUrl: env.OPENROUTER_BASE_URL,
+          configured: (env.OPENROUTER_API_KEY ?? '').length > 0,
+          keyFor: embeddingKey,
+        }),
+      ),
     }),
     options: async () => semanticSearchOptions(await readSettings()),
     logger,

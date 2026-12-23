@@ -211,7 +211,8 @@ export class OpenRouterEmbeddingProvider implements EmbeddingProvider {
       vectors,
       model: parsed.data.model ?? request.model,
       totalTokens: usage?.total_tokens ?? usage?.prompt_tokens ?? 0,
-      costMicroUsd: usage?.cost === undefined ? null : Math.round(usage.cost * 1_000_000),
+      // Not rounded: a question costs a fraction of a micro-dollar.
+      costMicroUsd: usage?.cost === undefined ? null : usage.cost * 1_000_000,
     };
   }
 }

@@ -458,7 +458,27 @@
       "noCode": "sem código"
     },
     "noErrorsTitle": "Nenhum erro neste período",
-    "noErrorsDescription": "Nenhuma execução falhou e nenhuma atingiu o tempo limite."
+    "noErrorsDescription": "Nenhuma execução falhou e nenhuma atingiu o tempo limite.",
+    "beside": {
+      "title": "Trabalho paralelo",
+      "caption": "Chamadas sem execução própria, {cost} no total. Elas não estão incluídas nos números acima. Contadas desde 23/12/2026.",
+      "purposeColumn": "Finalidade",
+      "calls": "Chamadas",
+      "tokens": "Tokens (entrada / saída)",
+      "cost": "Custo",
+      "unpriced": "{count, plural, one {# chamada sem preço} many {# chamadas sem preço} other {# chamadas sem preço}}",
+      "purpose": {
+        "embedding": "Busca por significado",
+        "decision": "Decisões da IA",
+        "vision": "Descrição de imagens",
+        "compaction": "Resumo de chats",
+        "title": "Títulos de chats",
+        "memory": "Memória",
+        "overview": "Páginas de visão geral",
+        "automation": "Automações",
+        "checkpoint": "Registro de conversas"
+      }
+    }
   },
   "list": {
     "sortAscending": "Ordenar de forma crescente",

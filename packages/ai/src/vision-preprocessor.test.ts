@@ -102,6 +102,32 @@ describe('VisionPreprocessor and reasoning models (issue #204)', () => {
     expect(bodyOf(fetchMock.mock.calls[0]).reasoning).toEqual({ effort: 'none' });
   });
 
+  it('tells what a description used', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue(
+        new Response(
+          JSON.stringify({
+            choices: [{ message: { content: 'Ein Diff.' } }],
+            usage: { prompt_tokens: 900, completion_tokens: 80, cost: 0.00012 },
+          }),
+        ),
+      ),
+    );
+    const charges: unknown[] = [];
+    await new VisionPreprocessor({
+      apiKey: 'test-key',
+      baseUrl: 'https://openrouter.test/api/v1',
+      model: 'vendor/thinking-model',
+      appUrl: 'https://exocortex.test',
+      logger: fakeLogger(),
+      onCharge: (charge) => charges.push(charge),
+    }).describeImage(input);
+    expect(charges).toEqual([
+      { model: 'vendor/thinking-model', inputTokens: 900, outputTokens: 80, costMicroUsd: 120 },
+    ]);
+  });
+
   it('asks again with room to think when reasoning cannot be switched off', async () => {
     const fetchMock = vi
       .fn()

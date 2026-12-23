@@ -458,7 +458,27 @@
       "noCode": "sans code"
     },
     "noErrorsTitle": "Aucune erreur sur cette période",
-    "noErrorsDescription": "Aucune exécution n’a échoué et aucune n’a dépassé le délai imparti."
+    "noErrorsDescription": "Aucune exécution n’a échoué et aucune n’a dépassé le délai imparti.",
+    "beside": {
+      "title": "Travail annexe",
+      "caption": "Appels sans exécution propre, {cost} au total. Ils ne sont pas compris dans les chiffres ci-dessus. Comptés depuis le 23/12/2026.",
+      "purposeColumn": "Usage",
+      "calls": "Appels",
+      "tokens": "Tokens (entrée / sortie)",
+      "cost": "Coût",
+      "unpriced": "{count, plural, one {# appel sans prix} many {# appels sans prix} other {# appels sans prix}}",
+      "purpose": {
+        "embedding": "Recherche par le sens",
+        "decision": "Décisions de l’IA",
+        "vision": "Description d’images",
+        "compaction": "Résumé de chats",
+        "title": "Titres de chats",
+        "memory": "Mémoire",
+        "overview": "Pages d’aperçu",
+        "automation": "Automatisations",
+        "checkpoint": "Sauvegarde de conversations"
+      }
+    }
   },
   "list": {
     "sortAscending": "Trier par ordre croissant",

@@ -1,5 +1,6 @@
-import { type AiProvider } from '@exocortex/ai';
-import { type InferencePurpose } from '@exocortex/contracts';
+import { type AiProvider, chargedProvider } from '@exocortex/ai';
+import { type AiSidePurpose, type InferencePurpose } from '@exocortex/contracts';
+import { type AiSideCharge } from '@exocortex/database';
 
 import {
   AiConnectionRefusedError,
@@ -82,4 +83,15 @@ export async function chooseCompanion(input: {
     // as the deployment's, whatever key the workspace brought.
     billing: billingOf(resolved.primary ?? resolved.key.connection),
   };
+}
+
+/** The companion's provider, its calls counted beside the runs when it writes no row (issue #462). */
+export function countedCompanion(
+  companion: Extract<CompanionChoice, { ok: true }>,
+  purpose: AiSidePurpose,
+  charge: AiSideCharge | undefined,
+): AiProvider {
+  if (charge === undefined) return companion.provider;
+  const ownKey = companion.billing !== null && companion.billing.scope !== 'SYSTEM';
+  return chargedProvider(companion.provider, charge(purpose, ownKey));
 }

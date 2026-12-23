@@ -7103,3 +7103,28 @@ model OverviewPin {
   @@index([workspaceId])
   @@map("overview_pin")
 }
+
+/// What model calls without an `ai_run` of their own cost, per day, purpose,
+/// model and payer (issue #462, ADR-153): embeddings, decisions, picture
+/// descriptions, summaries and background work. Numbers only: never a text, a
+/// page, a workspace or a person. Rows older than 400 days are deleted by
+/// `prune-tool-usage`.
+model AiSideUsageDay {
+  /// The UTC day the calls fell on.
+  day           DateTime @db.Date
+  /// `AI_SIDE_PURPOSES` in the contracts.
+  purpose       String
+  model         String
+  /// Paid by a workspace's or a person's connection, not the deployment's.
+  ownKey        Boolean
+  calls         Int
+  /// Calls the provider named no price for.
+  unpricedCalls Int
+  inputTokens   BigInt
+  outputTokens  BigInt
+  /// Not whole: embedding a question costs a fraction of a micro-dollar.
+  costMicroUsd  Float
+
+  @@id([day, purpose, model, ownKey])
+  @@map("ai_side_usage_day")
+}
