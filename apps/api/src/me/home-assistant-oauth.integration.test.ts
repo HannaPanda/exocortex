@@ -23,7 +23,8 @@ import { MAILER } from '../platform/platform.module';
  * `resource`. The application listens on a port of its own, because the MCP
  * endpoint reaches the REST API over loopback.
  */
-const PORT = 20_000 + Math.floor(Math.random() * 20_000);
+// Below 32768, where the system takes the ports of outgoing connections from.
+const PORT = 20_000 + Math.floor(Math.random() * 12_000);
 process.env.API_PORT = String(PORT);
 process.env.SERVICE_TOKEN_SECRET ??= randomBytes(32).toString('hex');
 loadDotEnv();

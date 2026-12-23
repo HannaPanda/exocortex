@@ -18,7 +18,8 @@ import { configureApiHttp, createApiAdapter } from '../http-app';
  * application, a real token and the official client with a person's answer
  * scripted. The switch is turned at the browser only.
  */
-const PORT = 20_000 + Math.floor(Math.random() * 20_000);
+// Below 32768, where the system takes the ports of outgoing connections from.
+const PORT = 20_000 + Math.floor(Math.random() * 12_000);
 process.env.API_PORT = String(PORT);
 process.env.SERVICE_TOKEN_SECRET ??= randomBytes(32).toString('hex');
 loadDotEnv();
