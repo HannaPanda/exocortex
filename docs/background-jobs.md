@@ -1633,7 +1633,7 @@ sweeps and the next change pick the work up.
 | Memory consolidation                                        | That memory area is skipped                                                                                                               | The next night                        |
 | Memory checkpoint (API)                                     | Refused with `ai_own_key_required`, so the agent knows nothing was stored                                                                 | The agent's next call                 |
 | Automation with `AI_RUN`, automatic AI column               | The run ends with the diagnosis                                                                                                           | The rule's next firing                |
-| Search and memory shadows                                   | Nothing is asked, nothing recorded                                                                                                        | The next search or session            |
+| Search and memory shadows                                   | Nothing is asked; the record says `unavailable`                                                                                           | The next search or session            |
 
 What a person asks for (a chat, a title, a picture, a voice message) runs on
 their own connection or the workspace's and answers at once when neither exists.
