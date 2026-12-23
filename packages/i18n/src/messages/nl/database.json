@@ -463,7 +463,8 @@
     "clear": "Selectie opheffen",
     "trashConfirmTitle": "{count, plural, one {Eén rij naar de prullenbak verplaatsen?} other {# rijen naar de prullenbak verplaatsen?}}",
     "trashConfirmDescription": "{count, plural, one {De rij verhuist naar de prullenbak, inclusief de onderliggende pagina’s.} other {De # rijen verhuizen naar de prullenbak, inclusief de onderliggende pagina’s.}} Van daaruit kun je ze stuk voor stuk terugzetten.",
-    "aiFill": "Invullen met AI"
+    "aiFill": "Invullen met AI",
+    "failed": "{done, plural, =0 {Dat is niet gelukt: {reason}} one {Slechts # rij is klaar: {reason} De rest is nog geselecteerd ({count}).} other {Slechts # rijen zijn klaar: {reason} De rest is nog geselecteerd ({count}).}}"
   },
   "aiFill": {
     "configTitle": "AI-instructie voor „{name}”",

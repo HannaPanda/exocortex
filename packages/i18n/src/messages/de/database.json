@@ -463,7 +463,8 @@
     "clear": "Auswahl aufheben",
     "trashConfirmTitle": "{count, plural, one {Eine Zeile in den Papierkorb legen?} other {# Zeilen in den Papierkorb legen?}}",
     "trashConfirmDescription": "{count, plural, one {Die Zeile kommt in den Papierkorb, samt den Seiten darunter.} other {Die # Zeilen kommen in den Papierkorb, samt den Seiten darunter.}} Von dort holst du jede einzeln zurück.",
-    "aiFill": "Mit KI ausfüllen"
+    "aiFill": "Mit KI ausfüllen",
+    "failed": "{done, plural, =0 {Das hat nicht geklappt: {reason}} one {Nur # Zeile ist fertig: {reason} Der Rest ist noch ausgewählt ({count}).} other {Nur # Zeilen sind fertig: {reason} Der Rest ist noch ausgewählt ({count}).}}"
   },
   "aiFill": {
     "configTitle": "KI-Anweisung für „{name}“",

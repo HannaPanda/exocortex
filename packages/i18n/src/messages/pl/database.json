@@ -463,7 +463,8 @@
     "clear": "Odznacz wszystko",
     "trashConfirmTitle": "{count, plural, one {Przenieść wiersz do kosza?} few {Przenieść # wiersze do kosza?} many {Przenieść # wierszy do kosza?} other {Przenieść # wiersza do kosza?}}",
     "trashConfirmDescription": "{count, plural, one {Wiersz trafi do kosza wraz ze znajdującymi się pod nim stronami.} few {# wiersze trafią do kosza wraz ze znajdującymi się pod nimi stronami.} many {# wierszy trafi do kosza wraz ze znajdującymi się pod nimi stronami.} other {# wiersza trafi do kosza wraz ze znajdującymi się pod nimi stronami.}} Stamtąd możesz przywrócić każdy z nich pojedynczo.",
-    "aiFill": "Wypełnij z użyciem AI"
+    "aiFill": "Wypełnij z użyciem AI",
+    "failed": "{done, plural, =0 {Nie udało się: {reason}} one {Gotowy jest tylko # wiersz: {reason} Reszta jest nadal zaznaczona ({count}).} few {Gotowe są tylko # wiersze: {reason} Reszta jest nadal zaznaczona ({count}).} many {Gotowych jest tylko # wierszy: {reason} Reszta jest nadal zaznaczona ({count}).} other {Gotowe jest tylko # wiersza: {reason} Reszta jest nadal zaznaczona ({count}).}}"
   },
   "aiFill": {
     "configTitle": "Instrukcja AI dla „{name}”",

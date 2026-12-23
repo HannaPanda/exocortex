@@ -13,6 +13,7 @@ import {
   useTrashDatabaseRows,
   useUpdateDatabaseRows,
 } from '@/lib/api/database-queries';
+import { RowBatchError } from '@/lib/api/row-batches';
 import { useDocumentHrefs } from '@/lib/document-href-context';
 
 import { aiColumns, type AiFillControls } from './ai-fill';
@@ -28,6 +29,7 @@ import {
   toggleAllRows,
 } from './row-selection';
 import { bulkWritableProperties, RowSelectionBar } from './row-selection-bar';
+import { ViewNotice } from './view-notice';
 
 /**
  * Whether an Escape belongs to something other than the selection: a field
@@ -110,6 +112,14 @@ export function useRowActions({
   const busy = updateRows.isPending || duplicateRows.isPending || trashRows.isPending;
   const clear = React.useCallback(() => setSelection(EMPTY_ROW_SELECTION), []);
 
+  const [failure, setFailure] = React.useState<RowBatchError | null>(null);
+  // What is already done is let go of, so that trying again does only the rest.
+  const failed = React.useCallback((error: unknown): void => {
+    const batch = error instanceof RowBatchError ? error : new RowBatchError(0, [], error);
+    setFailure(batch);
+    if (batch.done > 0) setSelection({ ids: new Set(batch.left), anchor: null });
+  }, []);
+
   // Escape lets go of the selection, unless it was meant for something else.
   React.useEffect(() => {
     if (selectedIds.length === 0) return undefined;
@@ -132,28 +142,40 @@ export function useRowActions({
         });
         if (!confirmed) return;
       }
-      await trashRows.mutateAsync(ids);
+      setFailure(null);
+      try {
+        await trashRows.mutateAsync(ids);
+      } catch (error) {
+        failed(error);
+        return;
+      }
       setSelection((current) => ({
         ids: new Set([...current.ids].filter((id) => !ids.includes(id))),
         anchor: current.anchor !== null && ids.includes(current.anchor) ? null : current.anchor,
       }));
     },
-    [confirmDialog, t, trashRows],
+    [confirmDialog, failed, t, trashRows],
   );
 
   const duplicate = React.useCallback(
     (ids: string[]): void => {
-      if (ids.length > 0) duplicateRows.mutate(ids);
+      if (ids.length === 0) return;
+      setFailure(null);
+      duplicateRows.mutate(ids, { onError: failed });
     },
-    [duplicateRows],
+    [duplicateRows, failed],
   );
 
   const setValue = React.useCallback(
     (propertyId: string, value: CellValue): void => {
       if (selectedIds.length === 0) return;
-      updateRows.mutate({ rowIds: selectedIds, values: [{ propertyId, value }] });
+      setFailure(null);
+      updateRows.mutate(
+        { rowIds: selectedIds, values: [{ propertyId, value }] },
+        { onError: failed },
+      );
     },
-    [selectedIds, updateRows],
+    [failed, selectedIds, updateRows],
   );
 
   const actionsFor = (row: DatabaseRow): RowHandleActions => {
@@ -196,22 +218,38 @@ export function useRowActions({
       setSelection((current) => clickRow(current, order, rowId, range)),
     toggleAll: () => setSelection((current) => toggleAllRows(current, order)),
     actionsFor,
-    bar:
-      readOnly || selectedIds.length === 0 ? null : (
-        <RowSelectionBar
-          rows={selectedRows}
-          properties={properties}
-          busy={busy}
-          editing={editing}
-          onEdit={setEditing}
-          onSetValue={setValue}
-          aiColumns={fillable}
-          onAiFill={(property) => ai?.fill(property, selectedIds)}
-          onDuplicate={() => duplicate(selectedIds)}
-          onTrash={() => void trash(selectedIds)}
-          onClear={clear}
+    bar: (
+      <>
+        {readOnly || selectedIds.length === 0 ? null : (
+          <RowSelectionBar
+            rows={selectedRows}
+            properties={properties}
+            busy={busy}
+            editing={editing}
+            onEdit={setEditing}
+            onSetValue={setValue}
+            aiColumns={fillable}
+            onAiFill={(property) => ai?.fill(property, selectedIds)}
+            onDuplicate={() => duplicate(selectedIds)}
+            onTrash={() => void trash(selectedIds)}
+            onClear={clear}
+          />
+        )}
+        <ViewNotice
+          testId="row-action-notice"
+          failure={
+            failure === null
+              ? null
+              : t('failed', {
+                  done: failure.done,
+                  reason: failure.message,
+                  count: failure.left.length,
+                })
+          }
+          onDismiss={() => setFailure(null)}
         />
-      ),
+      </>
+    ),
     dialogs: (
       <>
         {confirmDialog.element}

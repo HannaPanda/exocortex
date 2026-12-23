@@ -463,7 +463,8 @@
     "clear": "Deseleziona",
     "trashConfirmTitle": "{count, plural, one {Spostare una riga nel cestino?} many {Spostare # righe nel cestino?} other {Spostare # righe nel cestino?}}",
     "trashConfirmDescription": "{count, plural, one {La riga finirà nel cestino, insieme alle pagine sottostanti.} many {Le # righe finiranno nel cestino, insieme alle pagine sottostanti.} other {Le # righe finiranno nel cestino, insieme alle pagine sottostanti.}} Da lì puoi ripristinare ciascuna singolarmente.",
-    "aiFill": "Compila con l’IA"
+    "aiFill": "Compila con l’IA",
+    "failed": "{done, plural, =0 {Non ha funzionato: {reason}} one {Solo # riga è pronta: {reason} Il resto è ancora selezionato ({count}).} many {Solo # righe sono pronte: {reason} Il resto è ancora selezionato ({count}).} other {Solo # righe sono pronte: {reason} Il resto è ancora selezionato ({count}).}}"
   },
   "aiFill": {
     "configTitle": "Istruzione IA per «{name}»",

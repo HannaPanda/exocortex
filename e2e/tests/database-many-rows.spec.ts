@@ -214,6 +214,21 @@ test.describe('a database with more rows than one page (issue #447)', () => {
     }).toPass({ timeout: 30_000 });
     await page.getByTestId('select-all-rows').click();
     await expect(page.getByTestId('selection-count')).toContainText(String(ROWS));
+
+    // An action that stops partway says so, and keeps only the rest selected.
+    let requests = 0;
+    await page.route('**/rows/duplicate', async (route) => {
+      requests += 1;
+      await route.fulfill(requests === 1 ? { json: { rows: [] } } : { status: 500, json: {} });
+    });
+    await page.getByTestId('selection-duplicate').click();
+    await expect(page.getByTestId('row-action-notice')).toContainText('Nur 100 Zeilen sind fertig');
+    await expect(page.getByTestId('selection-count')).toContainText('150');
+    await page.unroute('**/rows/duplicate');
+    await page.getByTestId('row-action-notice').getByRole('button').click();
+    await page.getByTestId('select-all-rows').click();
+    await expect(page.getByTestId('selection-count')).toContainText(String(ROWS));
+
     await page.getByTestId('selection-trash').click();
     await page.getByTestId('destructive-confirm-button').click();
     await expect(rows).toHaveCount(0, { timeout: 90_000 });

@@ -463,7 +463,8 @@
     "clear": "Limpar seleção",
     "trashConfirmTitle": "{count, plural, one {Mover uma linha para a lixeira?} many {Mover # linhas para a lixeira?} other {Mover # linhas para a lixeira?}}",
     "trashConfirmDescription": "{count, plural, one {A linha vai para a lixeira, junto com as páginas abaixo dela.} many {As # linhas vão para a lixeira, junto com as páginas abaixo delas.} other {As # linhas vão para a lixeira, junto com as páginas abaixo delas.}} De lá, você pode restaurar cada uma individualmente.",
-    "aiFill": "Preencher com IA"
+    "aiFill": "Preencher com IA",
+    "failed": "{done, plural, =0 {Não deu certo: {reason}} one {Só # linha está pronta: {reason} O restante continua selecionado ({count}).} many {Só # linhas estão prontas: {reason} O restante continua selecionado ({count}).} other {Só # linhas estão prontas: {reason} O restante continua selecionado ({count}).}}"
   },
   "aiFill": {
     "configTitle": "Instrução de IA para “{name}”",

@@ -463,7 +463,8 @@
     "clear": "Clear selection",
     "trashConfirmTitle": "{count, plural, one {Move one row to the trash?} other {Move # rows to the trash?}}",
     "trashConfirmDescription": "{count, plural, one {The row will be moved to the trash, along with any pages inside it.} other {The # rows will be moved to the trash, along with any pages inside them.}} You can restore each one individually from there.",
-    "aiFill": "Fill with AI"
+    "aiFill": "Fill with AI",
+    "failed": "{done, plural, =0 {That did not work: {reason}} one {Only # row is done: {reason} The rest is still selected ({count}).} other {Only # rows are done: {reason} The rest is still selected ({count}).}}"
   },
   "aiFill": {
     "configTitle": "AI instruction for “{name}”",

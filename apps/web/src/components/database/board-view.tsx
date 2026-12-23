@@ -45,6 +45,7 @@ import { useRowPeek, useRowPeekOrder } from './row-peek';
 import { type BoardLayout, useBoardLayout } from './use-board-layout';
 import { useBoardMoves } from './use-board-moves';
 import { BOARD_COLUMN_ATTRIBUTE, type CarryChange, useCardDrag } from './use-card-drag';
+import { ViewNotice } from './view-notice';
 
 interface BoardViewProps {
   workspaceId: string;
@@ -240,7 +241,8 @@ function BoardColumns({
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <BoardNotice
+      <ViewNotice
+        testId="board-notice"
         failure={
           moves.failure === null
             ? null
@@ -511,36 +513,6 @@ function DropLine({ edge, follow }: { edge: 'before' | 'after'; follow: boolean 
         edge === 'before' ? '-top-1.25' : '-bottom-1.25',
       )}
     />
-  );
-}
-
-/** Why a card went back, or why it did not move: said above the board. */
-function BoardNotice({
-  failure,
-  hint,
-  onDismiss,
-}: {
-  failure: string | null;
-  hint: string | null;
-  onDismiss: () => void;
-}) {
-  const t = useTranslations('database.board');
-  const text = failure ?? hint;
-  if (text === null) return null;
-  return (
-    <div
-      role={failure === null ? 'status' : 'alert'}
-      data-testid="board-notice"
-      className={cn(
-        'flex items-center gap-1 px-3 pt-2 text-sm',
-        failure === null ? 'text-muted-foreground' : 'text-destructive-text',
-      )}
-    >
-      <span className="min-w-0 flex-1">{text}</span>
-      <Button variant="ghost" size="icon-sm" aria-label={t('dismiss')} onClick={onDismiss}>
-        <XIcon className="size-3.5" />
-      </Button>
-    </div>
   );
 }
 

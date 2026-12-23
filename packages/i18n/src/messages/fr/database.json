@@ -463,7 +463,8 @@
     "clear": "Désélectionner",
     "trashConfirmTitle": "{count, plural, one {Mettre une ligne à la corbeille ?} many {Mettre # lignes à la corbeille ?} other {Mettre # lignes à la corbeille ?}}",
     "trashConfirmDescription": "{count, plural, one {La ligne ira dans la corbeille, ainsi que ses sous-pages.} many {Les # lignes iront dans la corbeille, ainsi que leurs sous-pages.} other {Les # lignes iront dans la corbeille, ainsi que leurs sous-pages.}} Tu pourras les restaurer une par une depuis là-bas.",
-    "aiFill": "Remplir avec l’IA"
+    "aiFill": "Remplir avec l’IA",
+    "failed": "{done, plural, =0 {Cela n’a pas fonctionné : {reason}} one {Seule # ligne est terminée : {reason} Le reste est toujours sélectionné ({count}).} many {Seules # lignes sont terminées : {reason} Le reste est toujours sélectionné ({count}).} other {Seules # lignes sont terminées : {reason} Le reste est toujours sélectionné ({count}).}}"
   },
   "aiFill": {
     "configTitle": "Instruction IA pour « {name} »",

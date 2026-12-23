@@ -15,7 +15,6 @@ import {
   type CreateDatabasePropertyRequest,
   type CreateDatabaseRowRequest,
   type CreateDatabaseViewRequest,
-  DATABASE_ROW_BATCH_MAX,
   DATABASE_ROWS_PAGE_MAX,
   type DatabaseBoardColumns,
   type DatabaseProperty,
@@ -41,6 +40,7 @@ import {
 import { apiRequest } from './client';
 import { refreshDatabaseRows } from './database-rows-refresh';
 import { queryKeys } from './query-keys';
+import { inRowBatches } from './row-batches';
 
 export const databaseQueryKeys = {
   properties: (documentId: string) => ['database', documentId, 'properties'] as const,
@@ -605,23 +605,6 @@ function invalidateAfterRowBatch(
   // The sidebar's tree follows through the `document.*` events every row
   // created or archived announces.
   void client.invalidateQueries({ queryKey: queryKeys.document(documentId) });
-}
-
-/**
- * One request per hundred rows, one after another (issue #447): a view shows
- * more rows than the batch routes take at once. Each request is checked as a
- * whole; when a later one is refused, the rows of the earlier ones stay
- * changed, which is why the callers read the rows again either way.
- */
-async function inRowBatches<T>(
-  rowIds: readonly string[],
-  send: (rowIds: string[]) => Promise<T>,
-): Promise<T[]> {
-  const answers: T[] = [];
-  for (let start = 0; start < rowIds.length; start += DATABASE_ROW_BATCH_MAX) {
-    answers.push(await send(rowIds.slice(start, start + DATABASE_ROW_BATCH_MAX)));
-  }
-  return answers;
 }
 
 /** The same values for every selected row. */

@@ -463,7 +463,8 @@
     "clear": "Deseleccionar",
     "trashConfirmTitle": "{count, plural, one {¿Mover una fila a la papelera?} many {¿Mover # filas a la papelera?} other {¿Mover # filas a la papelera?}}",
     "trashConfirmDescription": "{count, plural, one {La fila se moverá a la papelera, incluidas las páginas que contiene.} many {Las # filas se moverán a la papelera, incluidas las páginas que contienen.} other {Las # filas se moverán a la papelera, incluidas las páginas que contienen.}} Podrás restaurar cada una de ellas por separado desde allí.",
-    "aiFill": "Rellenar con IA"
+    "aiFill": "Rellenar con IA",
+    "failed": "{done, plural, =0 {No ha funcionado: {reason}} one {Solo # fila está lista: {reason} El resto sigue seleccionado ({count}).} many {Solo # filas están listas: {reason} El resto sigue seleccionado ({count}).} other {Solo # filas están listas: {reason} El resto sigue seleccionado ({count}).}}"
   },
   "aiFill": {
     "configTitle": "Instrucción de IA para «{name}»",
