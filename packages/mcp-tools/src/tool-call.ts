@@ -42,9 +42,17 @@ export function createToolCallAnswerer(input: {
       const confirmed = held.state === 'confirmed';
       const ran = await input.callTool(tool, params.arguments ?? {}, { confirmed });
       // The description announces two calls, and the model saw only one.
-      const text = confirmed
-        ? `${ran.text}\n\n(Die Person hat der Rückfrage im Programm zugestimmt.)`
-        : ran.text;
+      const text = [
+        ran.text,
+        ...(confirmed ? ['(Die Person hat der Rückfrage im Programm zugestimmt.)'] : []),
+        // Only an MCP host can have drawn it; the built-in AI never comes by here.
+        ...(tool.viewUri !== undefined && ran.isError !== true
+          ? [
+              '(Unterstützt dein Programm MCP Apps, sieht die Person die Figur schon bei diesem ' +
+                'Aufruf. Der Codeblock in der Antwort entfällt dann.)',
+            ]
+          : []),
+      ].join('\n\n');
       result = taskForCall(request, tool, ran) ?? toMcpResult({ ...ran, text });
     }
     return id === undefined || id === null ? null : { jsonrpc: '2.0', id, result };

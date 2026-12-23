@@ -2,6 +2,7 @@ import { z } from 'zod';
 
 import { checkFigureResponseSchema, FIGURE_LIMITS } from '@exocortex/contracts';
 
+import { FIGURE_VIEW_URI } from '../app-view.js';
 import { type AnyToolDefinition, defineTool } from '../tool.js';
 
 /**
@@ -44,6 +45,7 @@ export const figureCheckTool: AnyToolDefinition = defineTool({
   surfaces: ['mcp', 'ai'],
   domain: 'figures',
   mutating: false,
+  viewUri: FIGURE_VIEW_URI,
   async execute(client, input) {
     const response = await client.request({
       method: 'POST',

@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { type ToolUsageCall } from '@exocortex/contracts';
 
 import { announceAgentSession, clientLabelFrom } from './agent-session.js';
+import { readAppView } from './app-view.js';
 import { needsConfirmation, personQuestion } from './ask-person.js';
 import { createToolCallAnswerer } from './tool-call.js';
 export { toMcpResult } from './tool-result.js';
@@ -447,6 +448,7 @@ export function createMcpRequestHandler(options: McpRequestHandlerOptions): McpR
           const outcome = await dispatchContextMethod({
             client,
             context,
+            views: new Set(listed.flatMap((tool) => tool.viewUri ?? [])),
             subscriptions,
             method: request.method,
             params: isRecord(request.params) ? request.params : {},
@@ -543,6 +545,8 @@ type ContextOutcome = { result: unknown } | { code: number; message: string };
 async function dispatchContextMethod(input: {
   client: ExocortexApiClient;
   context: boolean;
+  /** The views the tools of this connection name; no other is served. */
+  views: ReadonlySet<string>;
   subscriptions: ResourceSubscriptions | undefined;
   method: string;
   params: Record<string, unknown>;
@@ -558,7 +562,8 @@ async function dispatchContextMethod(input: {
 
     case 'resources/read': {
       const uri = typeof params.uri === 'string' ? params.uri : '';
-      const contents = context ? await readMcpResource(client, uri) : null;
+      const view = input.views.has(uri) ? readAppView(uri) : null;
+      const contents = view ?? (context ? await readMcpResource(client, uri) : null);
       return contents === null
         ? { code: JSON_RPC_ERROR_CODES.resourceNotFound, message: `Resource not found: ${uri}` }
         : { result: contents };
@@ -637,6 +642,7 @@ export function toMcpToolList(tools: readonly AnyToolDefinition[]): {
   description: string;
   inputSchema: unknown;
   annotations: McpToolAnnotations;
+  _meta?: { ui: { resourceUri: string; visibility: string[] } };
 }[] {
   return tools.map((tool) => ({
     name: tool.name,
@@ -660,5 +666,9 @@ export function toMcpToolList(tools: readonly AnyToolDefinition[]): {
       // said twice, and two flags would eventually disagree.
       openWorldHint: tool.untrustedOutput === 'web',
     },
+    // `visibility` keeps the tool the model's: the view may not call it.
+    ...(tool.viewUri === undefined
+      ? {}
+      : { _meta: { ui: { resourceUri: tool.viewUri, visibility: ['model'] } } }),
   }));
 }

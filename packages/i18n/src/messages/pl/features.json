@@ -347,7 +347,8 @@
     "summary": "Poproś AI o kalkulator, małą symulację albo rysunek do przejścia krok po kroku. Dostajesz suwaki, przełączniki i rysunek, który od razu reaguje, na czacie lub na stronie.",
     "details": {
       "p1": "Przykład: „Zrób mi kalkulator odsetek z suwakami dla kapitału, stopy i lat”. Gdy przesuwasz suwak, liczy twoja przeglądarka. Nie kosztuje to kolejnego wywołania AI i nikt inny nie widzi twojego ustawienia. Po ponownym wczytaniu figura zaczyna od początku.",
-      "p2": "Figura to blok kodu z językiem „Interaktywna figura”. Można ją kopiować, przenosić i pokazywać przez link udostępniania jak każdy inny blok. „Pokaż źródło” pokazuje opis, z którego jest rysowana. Aby ją zmienić, powiedz AI, co ma być inaczej. Są stałe elementy i nie ma dowolnego programu: suwak, przełącznik, przycisk kroku, tekst i proste kształty."
+      "p2": "Figura to blok kodu z językiem „Interaktywna figura”. Można ją kopiować, przenosić i pokazywać przez link udostępniania jak każdy inny blok. „Pokaż źródło” pokazuje opis, z którego jest rysowana. Aby ją zmienić, powiedz AI, co ma być inaczej. Są stałe elementy i nie ma dowolnego programu: suwak, przełącznik, przycisk kroku, tekst i proste kształty.",
+      "p3": "Figurę może pokazać także inny program AI, jeśli jest połączony z eXocortex i obsługuje MCP Apps. Pojawia się wtedy w jego czacie, gotowa do użycia. Programy bez MCP Apps nadal otrzymują tekst."
     },
     "where": "Poproś o nią na czacie, także słowami „na tej stronie”. Agenci sprawdzają figurę narzędziem exo_figure_check."
   },

@@ -1,6 +1,6 @@
 # ADR-149: a figure is a checked definition, not a program
 
-- Status: accepted for steps 1 and 2; steps 3 and 4 proposed
+- Status: accepted; steps 1, 2 and 4 are live, step 3 waits for somebody to ask for it
 - Date: 2026-12-22
 
 ## Context
@@ -16,7 +16,7 @@ block with the language `mermaid` shows its drawing with the source one click
 away. The drawing is an `<img>` holding the SVG, never markup in the page: a
 browser runs and loads nothing from an image. It needs no new node, so versions, permissions, search, export and every
 page tool hold as they are. The library loads only where such a block is, in
-its strict mode. A PDF made by the render job still prints the source.
+its strict mode. A PDF made by the render job draws it too.
 
 **Interactive figures are a definition: a tree of elements from a closed
 catalogue, a flat state, and formulas.** `json-render` draws it with our own
@@ -50,7 +50,8 @@ is a separate decision with its own proof.
 
 **MCP Apps come after #444.** Their packages need the 2.x protocol packages.
 Until then a tool's answer describes the figure in words, which is also what a
-host without that support has to get.
+host without that support has to get. How they came is
+[ADR-154](ADR-154-a-figure-in-somebody-elses-chat.md).
 
 ## Order
 

@@ -108,6 +108,11 @@ export interface ToolDefinition<TInput> {
    */
   irreversible?: boolean;
   /**
+   * The view an MCP host may draw for a call (`app-view.ts`, ADR-154). It is
+   * shown to the person and never called back: the tool stays the model's alone.
+   */
+  viewUri?: string;
+  /**
    * Where the text this tool returns comes from, when that is not this
    * deployment (issue #56, ADR-030).
    *
@@ -263,6 +268,8 @@ export interface AnyToolDefinition {
   destructive: boolean;
   /** See `ToolDefinition.irreversible`. Always `false` for a read-only tool. */
   irreversible: boolean;
+  /** See `ToolDefinition.viewUri`. */
+  viewUri?: string;
   /** See `ToolDefinition.untrustedOutput`. `null` when the tool returns this deployment's own text. */
   untrustedOutput: UntrustedOrigin | null;
   jsonSchema: unknown;
@@ -355,6 +362,7 @@ export function defineTool<TInput>(definition: ToolDefinition<TInput>): AnyToolD
     // A tool that changes nothing cannot destroy anything, whatever it claims.
     destructive: definition.mutating && (definition.destructive ?? false),
     irreversible: definition.mutating && (definition.irreversible ?? false),
+    ...(definition.viewUri === undefined ? {} : { viewUri: definition.viewUri }),
     untrustedOutput: definition.untrustedOutput ?? null,
     jsonSchema,
     hasTarget: definition.target !== undefined,

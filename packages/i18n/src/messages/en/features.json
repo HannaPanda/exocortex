@@ -347,7 +347,8 @@
     "summary": "Ask the AI for a calculator, a small simulation or a drawing to click through. You get sliders, switches and a drawing that follows at once, right in the chat or on a page.",
     "details": {
       "p1": "An example: “Build me an interest calculator with sliders for capital, rate and years.” When you move one, your own browser does the calculation. It costs no further AI call, and nobody else sees your setting. After a reload, the figure starts from the beginning.",
-      "p2": "The figure is a code block with the language “Interactive figure”. It can be copied, moved and shown through a share link like any other block. “Show source” shows the description it is drawn from. To change it, tell the AI what should be different. There are fixed building blocks and no free program: slider, switch, step button, text and simple shapes."
+      "p2": "The figure is a code block with the language “Interactive figure”. It can be copied, moved and shown through a share link like any other block. “Show source” shows the description it is drawn from. To change it, tell the AI what should be different. There are fixed building blocks and no free program: slider, switch, step button, text and simple shapes.",
+      "p3": "Another AI program can show the figure too, if it is connected to eXocortex and supports MCP Apps. It then stands in that program's chat, ready to use. Programs without MCP Apps still get text."
     },
     "where": "Ask for one in the chat, also with “on this page”. Agents check a figure with exo_figure_check."
   },

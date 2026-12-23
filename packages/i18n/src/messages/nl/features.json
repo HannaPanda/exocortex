@@ -347,7 +347,8 @@
     "summary": "Vraag de AI om een rekenhulp, een kleine simulatie of een tekening om stap voor stap te doorlopen. Je krijgt schuifregelaars, schakelaars en een tekening die meteen meebeweegt, in de chat of op een pagina.",
     "details": {
       "p1": "Een voorbeeld: ‘Maak een rentecalculator met schuifregelaars voor kapitaal, rente en jaren.’ Als je schuift, rekent je eigen browser. Het kost geen extra AI-aanroep en niemand anders ziet jouw instelling. Na het herladen begint de figuur opnieuw.",
-      "p2": "De figuur is een codeblok met de taal ‘Interactieve figuur’. Je kunt hem kopiëren, verplaatsen en via een deellink tonen zoals elk ander blok. ‘Bron tonen’ toont de beschrijving waaruit hij wordt getekend. Wil je hem veranderen, zeg de AI dan wat er anders moet. Er zijn vaste bouwstenen en geen vrij programma: schuifregelaar, schakelaar, stapknop, tekst en eenvoudige vormen."
+      "p2": "De figuur is een codeblok met de taal ‘Interactieve figuur’. Je kunt hem kopiëren, verplaatsen en via een deellink tonen zoals elk ander blok. ‘Bron tonen’ toont de beschrijving waaruit hij wordt getekend. Wil je hem veranderen, zeg de AI dan wat er anders moet. Er zijn vaste bouwstenen en geen vrij programma: schuifregelaar, schakelaar, stapknop, tekst en eenvoudige vormen.",
+      "p3": "Ook een ander AI-programma kan de figuur tonen, als het met eXocortex is verbonden en MCP Apps ondersteunt. Ze staat dan bruikbaar in de chat van dat programma. Programma's zonder MCP Apps krijgen nog steeds tekst."
     },
     "where": "Vraag erom in de chat, ook met ‘op deze pagina’. Agenten controleren een figuur met exo_figure_check."
   },

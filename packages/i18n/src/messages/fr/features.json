@@ -347,7 +347,8 @@
     "summary": "Demande à l’IA un calculateur, une petite simulation ou un dessin à parcourir étape par étape. Tu obtiens des curseurs, des interrupteurs et un dessin qui réagit aussitôt, dans le chat ou sur une page.",
     "details": {
       "p1": "Un exemple : « Fais-moi un calculateur d’intérêts avec des curseurs pour le capital, le taux et les années. » Quand tu les déplaces, c’est ton navigateur qui calcule. Cela ne coûte aucun autre appel à l’IA, et personne d’autre ne voit ton réglage. Après un rechargement, la figure repart du début.",
-      "p2": "La figure est un bloc de code avec le langage « Figure interactive ». Elle se copie, se déplace et se montre par un lien de partage comme tout autre bloc. « Afficher la source » montre la description dont elle est tirée. Pour la modifier, dis à l’IA ce qui doit changer. Il y a des éléments fixes et aucun programme libre : curseur, interrupteur, bouton d’étape, texte et formes simples."
+      "p2": "La figure est un bloc de code avec le langage « Figure interactive ». Elle se copie, se déplace et se montre par un lien de partage comme tout autre bloc. « Afficher la source » montre la description dont elle est tirée. Pour la modifier, dis à l’IA ce qui doit changer. Il y a des éléments fixes et aucun programme libre : curseur, interrupteur, bouton d’étape, texte et formes simples.",
+      "p3": "Un autre programme d'IA peut aussi afficher la figure s'il est connecté à eXocortex et prend en charge MCP Apps. Elle apparaît alors dans son chat, prête à l'emploi. Les programmes sans MCP Apps reçoivent toujours du texte."
     },
     "where": "Demande-la dans le chat, aussi avec « sur cette page ». Les agents vérifient une figure avec exo_figure_check."
   },

@@ -347,7 +347,8 @@
     "summary": "Pide a la IA una calculadora, una pequeña simulación o un dibujo para ir paso a paso. Recibes controles deslizantes, interruptores y un dibujo que responde al instante, en el chat o en una página.",
     "details": {
       "p1": "Un ejemplo: «Hazme una calculadora de intereses con controles para capital, tipo y años». Al moverlos calcula tu propio navegador. No cuesta otra llamada a la IA y nadie más ve tu ajuste. Al recargar, la figura vuelve al principio.",
-      "p2": "La figura es un bloque de código con el lenguaje «Figura interactiva». Se puede copiar, mover y mostrar con un enlace compartido como cualquier otro bloque. «Mostrar código» muestra la descripción de la que se dibuja. Para cambiarla, dile a la IA qué debe ser distinto. Hay piezas fijas y ningún programa libre: control deslizante, interruptor, botón de paso, texto y formas sencillas."
+      "p2": "La figura es un bloque de código con el lenguaje «Figura interactiva». Se puede copiar, mover y mostrar con un enlace compartido como cualquier otro bloque. «Mostrar código» muestra la descripción de la que se dibuja. Para cambiarla, dile a la IA qué debe ser distinto. Hay piezas fijas y ningún programa libre: control deslizante, interruptor, botón de paso, texto y formas sencillas.",
+      "p3": "Otro programa de IA también puede mostrar la figura si está conectado a eXocortex y admite MCP Apps. Aparece entonces en su chat, lista para usar. Los programas sin MCP Apps siguen recibiendo texto."
     },
     "where": "Pídela en el chat, también con «en esta página». Los agentes comprueban una figura con exo_figure_check."
   },

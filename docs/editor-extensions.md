@@ -1300,11 +1300,16 @@ with a tree of elements, a flat state and formulas (issue #424, ADR-149).
   `exo_figure_check` carries the format for agents; its domain `figures` is
   offered when a task's words ask for it (`mentionsFigures`).
 
-A new element: an entry in `FIGURE_CATALOG`, a component in `REGISTRY`, a word
-in the description of `exo_figure_check`, and an example on `/design-system`.
+A figure is drawn in three places from the same check: here, in the PDF
+(`apps/worker/src/processors/render/drawings.ts`) and in the chat of an MCP host
+(`packages/mcp-tools/figure-app/view.ts`, ADR-154).
 
-Covered by `figure.test.ts`, `formula-evaluate.test.ts` and
-`e2e/tests/diagrams.spec.ts`.
+A new element: an entry in `FIGURE_CATALOG`, a component in `REGISTRY`, a shape
+in the other two, a word in the description of `exo_figure_check`, and an example
+on `/design-system`.
+
+Covered by `figure.test.ts`, `formula-evaluate.test.ts`,
+`e2e/tests/diagrams.spec.ts` and `e2e/tests/mcp-figure-view.spec.ts`.
 
 ## Tidying a code block
 

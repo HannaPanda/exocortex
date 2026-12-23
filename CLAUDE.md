@@ -1768,6 +1768,13 @@ describes each of them.
   `chargedEmbeddings` wrap the provider where it is built, so a new caller is
   counted without knowing it; a call that writes an `ai_run` row is never wrapped.
   The usage report shows it apart from the runs (`beside`) and adds it to nothing.
+- ADR-154: a figure is drawn in an MCP host's chat by one view. `exo_figure_check`
+  names `ui://exocortex/figure` (MCP Apps), one HTML document with everything
+  inline, bundled from `packages/mcp-tools/figure-app` with the same `checkFigure`.
+  It gets the call's arguments from the host, asks for no right and no address,
+  calls no tool (`visibility: ['model']`) and holds nobody's data. The name goes to
+  every client, because HTTP keeps no handshake to look it up in; the answer stays
+  text. No other tool gets a view without somebody asking.
   Full list: `docs/adr/`.
 
 ## How to extend the system

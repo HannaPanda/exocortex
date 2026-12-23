@@ -1,0 +1,6 @@
+{
+  // The figure view runs in a browser frame, everything else here in Node.
+  "extends": "../../tsconfig.react.json",
+  "compilerOptions": { "noEmit": true },
+  "include": ["figure-app/**/*.ts"]
+}

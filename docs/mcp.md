@@ -1992,6 +1992,14 @@ that nginx rule is added.
   [ADR-152](adr/ADR-152-a-pdf-export-as-a-task.md)); every other tool answers at once.
   Skills and uploads are not announced. What each would bring, and in which order, is
   decided in `docs/spikes/mcp-2026-07-28-412.md` (issue #412).
+- **One view, drawn by the client (MCP Apps).** `exo_figure_check` names
+  `ui://exocortex/figure`, one HTML document a host with
+  `io.modelcontextprotocol/ui` draws in a sandboxed frame beside the answer
+  (issue #424, [ADR-154](adr/ADR-154-a-figure-in-somebody-elses-chat.md)).
+  Its source is `packages/mcp-tools/figure-app/`, bundled by that package's
+  `build` into `dist/figure-app.html`. It loads nothing, calls no tool and
+  holds no data. A tool gets a view with `viewUri` in its definition and an
+  entry in `app-view.ts`; `resources/list` does not show it.
 - **Commenting is not editing.** The comment tools are the catalogue's answer to a problem `exo_page_write`
   cannot solve: an assistant asked to review a page has, until now, had only
   one way to say something — by changing the page. `exo_comment_create` lets it

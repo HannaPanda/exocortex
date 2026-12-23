@@ -1,4 +1,5 @@
 export * from './agent-session.js';
+export * from './app-view.js';
 export * from './catalog.js';
 export * from './client.js';
 export * from './compact-executable.js';

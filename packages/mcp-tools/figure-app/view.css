@@ -1,0 +1,110 @@
+:root {
+  color-scheme: light dark;
+  --text: var(--color-text-primary, light-dark(#1d1b18, #f2efe9));
+  --quiet: var(--color-text-secondary, light-dark(#6b655c, #a8a196));
+  --edge: var(--color-border-primary, light-dark(#b8b1a5, #6b655c));
+  --surface: var(--color-background-secondary, light-dark(#ffffff, #2a2723));
+  --active: light-dark(#a85c00, #f0a030);
+}
+body {
+  margin: 0;
+  padding: 12px;
+  color: var(--text);
+  background: transparent;
+  font: 14px/1.5 var(--font-sans, system-ui, sans-serif);
+}
+section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+h2,
+p {
+  margin: 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+h2 {
+  font-weight: 600;
+}
+.note,
+output {
+  color: var(--quiet);
+  font-variant-numeric: tabular-nums;
+}
+.slider {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  max-width: 28rem;
+}
+.slider input {
+  grid-column: 1 / -1;
+  min-height: 24px;
+  margin: 0;
+}
+input {
+  accent-color: var(--active);
+}
+.toggle,
+.player {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 10px;
+}
+.toggle input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+button {
+  min-height: 32px;
+  padding: 4px 12px;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  color: inherit;
+  background: var(--surface);
+  font: inherit;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 2px solid var(--active);
+  outline-offset: 2px;
+}
+svg {
+  width: 100%;
+  height: auto;
+}
+.shape {
+  fill: var(--surface);
+  stroke: var(--edge);
+  transition: all 0.2s;
+}
+.shape.active {
+  fill: var(--active);
+  stroke: var(--active);
+}
+line.shape {
+  stroke-linecap: round;
+}
+rect.shape {
+  rx: 3px;
+}
+text.shape {
+  fill: var(--text);
+  stroke: none;
+  font-size: 12px;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+text.shape.active {
+  fill: var(--text);
+  font-weight: 600;
+}
+@media (prefers-reduced-motion: reduce) {
+  .shape {
+    transition: none;
+  }
+}
