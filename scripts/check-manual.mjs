@@ -53,7 +53,7 @@ const plain = (text) =>
 /** The registry's shortcuts are partly German sentences; the plain keys are for everybody. */
 const keysOf = (entry) =>
   entry.shortcuts
-    .filter((keys) => /^(?:Strg|Umschalt|Alt)(?:\+\S+)+$/.test(keys))
+    .filter((keys) => /^(?:Strg|Umschalt|Alt)\+\S+$/.test(keys))
     .map((keys) => keys.replaceAll('Strg', 'Ctrl').replaceAll('Umschalt', 'Shift'));
 
 /** One feature: what it is for, how it works, and where to find it. */

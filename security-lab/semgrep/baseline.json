@@ -460,9 +460,9 @@
     },
     {
       "rule": "detect-non-literal-regexp",
-      "path": "scripts/check-feature-coverage.mjs",
+      "path": "scripts/lib/feature-registry.mjs",
       "reason": "A build gate on the repository's own source; the key is an identifier from the feature registry.",
-      "reviewed": "2026-12-17"
+      "reviewed": "2026-12-23"
     },
     {
       "rule": "prototype-pollution-loop",
@@ -594,6 +594,24 @@
       "rule": "html-in-template-string",
       "path": "apps/worker/src/processors/render/drawings.ts",
       "reason": "The SVG of an interactive figure for a page's PDF (issue #462): every tag is this module's own, a number is a finite number (`num`, `size`), a colour is one of the module's constants and the one text passes escapeXml. sharp turns it into a PNG in the worker; it never reaches a browser.",
+      "reviewed": "2026-12-23"
+    },
+    {
+      "rule": "html-in-template-string",
+      "path": "packages/mcp-tools/figure-app/build.mjs",
+      "reason": "A build script writes the figure's view as one file (ADR-154): the style and the script it inserts are the bundler's output from this repository, and a bundle that would end its own script element is refused two lines above.",
+      "reviewed": "2026-12-23"
+    },
+    {
+      "rule": "html-in-template-string",
+      "path": "scripts/check-manual.mjs",
+      "reason": "The handbook's generator writes Markdown files of this repository from its own catalogue (issue #440); the anchor is a feature id from the registry, and the result is reviewed in the diff, never served by the application.",
+      "reviewed": "2026-12-23"
+    },
+    {
+      "rule": "raw-html-join",
+      "path": "scripts/check-manual.mjs",
+      "reason": "The handbook's generator writes Markdown files of this repository from its own catalogue (issue #440); the anchor is a feature id from the registry, and the result is reviewed in the diff, never served by the application.",
       "reviewed": "2026-12-23"
     }
   ]
