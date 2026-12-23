@@ -324,7 +324,9 @@ export const agentPageReadPayloadSchema = z.object({
  * without an image, so it most likely cannot draw. `key_refused`: the key that
  * was to pay for the picture was refused (issue #252). `key_unreadable`: the
  * workspace has a key of its own that this deployment cannot read, so nothing
- * was drawn and no other key stepped in (issue #260). `failed`: anything else.
+ * was drawn and no other key stepped in (issue #260). `own_key_required`: the
+ * deployment's key may not pay here and nobody brought one (issue #418).
+ * `failed`: anything else.
  */
 export const documentCoverErrorDetailSchema = z.discriminatedUnion('code', [
   z.object({ code: z.literal('unavailable') }),
@@ -341,6 +343,7 @@ export const documentCoverErrorDetailSchema = z.discriminatedUnion('code', [
     /** Why the workspace's stored key cannot be read (issue #260); see `aiRunKeyUnreadableArgsSchema`. */
     reason: aiRunKeyUnreadableArgsSchema.shape.reason,
   }),
+  z.object({ code: z.literal('own_key_required') }),
   z.object({ code: z.literal('failed') }),
 ]);
 export type DocumentCoverErrorDetail = z.infer<typeof documentCoverErrorDetailSchema>;

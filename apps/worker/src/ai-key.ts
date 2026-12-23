@@ -31,10 +31,11 @@ import { type Logger } from '@exocortex/logger';
  * companion calls inside it are paid for by the workspace's key when it has
  * one, and so is a page cover drawn for the workspace (issue #252, ADR-090);
  * the deployment-wide machinery around them (search embeddings, memory
- * capture and consolidation) stays on the deployment key.
- * Embeddings must, under ADR-020: index and query have to live in one vector
- * space, and two accounts embedding under two keys against one index is the
- * failure that looks exactly like a healthy deployment finding nothing.
+ * capture and consolidation) stays on the deployment key, unless the
+ * workspace may not use it (`ai.deploymentKeyAllowed`, issue #418, ADR-156):
+ * then the workspace's own key pays for that work, or it rests.
+ * The vector space is the model's and not the account's, so an index written
+ * under two keys is still one index.
  *
  * Since issue #406 (ADR-129) the choice is `resolveInferenceConnection`'s:
  * this file asks it, then reads the one secret it chose. The rules above are
@@ -106,6 +107,23 @@ export function billingColumns(billing: RunBilling | null): {
 
 /** The error code of a run refused for a workspace key it cannot read (issue #260). */
 export const AI_KEY_UNREADABLE = 'ai_key_unreadable';
+
+/** Whether the environment holds a key behind the deployment's OpenRouter connection. */
+export function hasDeploymentKey(env: Pick<WorkerEnv, 'OPENROUTER_API_KEY'>): boolean {
+  return (env.OPENROUTER_API_KEY ?? '').length > 0;
+}
+
+/** The resolver's refusal where only the deployment's key could have paid (issue #418). */
+const DEPLOYMENT_KEY_REFUSED = 'deployment_key_not_allowed' satisfies InferenceRefusalCode;
+
+/**
+ * Whether nothing was asked because somebody has to bring a key first (issue
+ * #418). Background work ends quietly on it: nothing failed, and trying again
+ * changes nothing until a key is stored.
+ */
+export function needsOwnKey(error: unknown): boolean {
+  return error instanceof AiConnectionRefusedError && error.code === DEPLOYMENT_KEY_REFUSED;
+}
 
 /** Why a workspace's own key cannot be read; the run and the cover say which. */
 export type WorkspaceKeyUnreadableReason = AiRunKeyUnreadableArgs['reason'];
@@ -291,11 +309,24 @@ export function createAiKeyResolver(input: {
     if (!resolution.ok || connection === null) {
       const code = resolution.ok ? 'no_connection' : resolution.code;
       const scope = resolution.ok ? null : resolution.scope;
-      input.logger.error(
-        'Refusing a model call: no provider connection may pay for it',
-        undefined,
-        { workspaceId: workspaceId ?? undefined, purpose: request.purpose, provider, code, scope },
-      );
+      const facts = {
+        workspaceId: workspaceId ?? undefined,
+        purpose: request.purpose,
+        provider,
+        code,
+        scope,
+      };
+      // A workspace without a key of its own where the deployment's may not be
+      // used is a setting at work, not a fault (issue #418).
+      if (code === DEPLOYMENT_KEY_REFUSED) {
+        input.logger.info('Not making a model call: no own key, and none may step in', facts);
+      } else {
+        input.logger.error(
+          'Refusing a model call: no provider connection may pay for it',
+          undefined,
+          facts,
+        );
+      }
       throw new AiConnectionRefusedError(
         code,
         scope,

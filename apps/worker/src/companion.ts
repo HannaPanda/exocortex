@@ -5,6 +5,7 @@ import { type AiSideCharge } from '@exocortex/database';
 import {
   AiConnectionRefusedError,
   billingOf,
+  needsOwnKey,
   type ResolvedRunProvider,
   type RunBilling,
   type RunIdentity,
@@ -24,8 +25,19 @@ export type CompanionProviderFor = (
 
 export type CompanionChoice =
   | { ok: true; provider: AiProvider; model: string; billing: RunBilling | null }
-  /** `refused`: no connection may pay for it; the caller degrades rather than failing loudly. */
-  | { ok: false; reason: 'key_unreadable' | 'refused' };
+  /**
+   * `refused`: no connection may pay for it; the caller degrades rather than
+   * failing loudly. `own_key_required`: only the deployment's could, and it may
+   * not (issue #418).
+   */
+  | { ok: false; reason: 'key_unreadable' | 'own_key_required' | 'refused' };
+
+/** Why a companion was left out, as the person who asked is told. */
+export function companionFailure(
+  reason: Extract<CompanionChoice, { ok: false }>['reason'],
+): 'key_unreadable' | 'own_key_required' | 'provider_failed' {
+  return reason === 'refused' ? 'provider_failed' : reason;
+}
 
 /**
  * Who answers a companion of a person's chat: a title, a page symbol, the
@@ -62,6 +74,7 @@ export async function chooseCompanion(input: {
   } catch (error: unknown) {
     if (error instanceof WorkspaceKeyUnreadableError)
       return { ok: false, reason: 'key_unreadable' };
+    if (needsOwnKey(error)) return { ok: false, reason: 'own_key_required' };
     if (error instanceof AiConnectionRefusedError) return { ok: false, reason: 'refused' };
     throw error;
   }

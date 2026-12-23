@@ -161,6 +161,7 @@
       "loadError": "No se pudo cargar el estado de la lectura en voz alta.",
       "offHere": "La lectura en voz alta está desactivada en este servidor.",
       "noKey": "Falta una clave de ElevenLabs para la lectura en voz alta. Añade una conexión propia en «Proveedores de IA» o pide a la administración una clave para el servidor.",
+      "ownKeyRequired": "Para leer en voz alta hace falta una clave propia de ElevenLabs: la clave del servidor no puede pagar aquí. Añade una conexión propia en «Proveedores de IA».",
       "providerNotAllowed": "No has permitido ElevenLabs en «Proveedores de IA». Por eso no se leerá nada en voz alta.",
       "connectionRefused": "Tu conexión con ElevenLabs está desactivada o hay varias. Deja exactamente una activada en «Proveedores de IA».",
       "intro": "Debajo de cada respuesta completada en el chat hay un altavoz para leerla en voz alta. Antes de poder usarlo, debes dar tu consentimiento aquí.",
@@ -517,6 +518,10 @@
       "speechModel": {
         "label": "Modelo para la lectura en voz alta",
         "help": "El modelo de ElevenLabs que lee en voz alta, por ejemplo eleven_flash_v2_5 (rápido, mitad de precio por carácter) o eleven_multilingual_v2. Cambiar de modelo requiere que cada persona vuelva a dar su consentimiento."
+      },
+      "deploymentKeyAllowed": {
+        "label": "La clave de la instalación puede pagar",
+        "help": "Desactivado significa que solo paga una clave propia, la de una persona o la del espacio de trabajo. Si no hay ninguna, no se envía nada. El trabajo en segundo plano solo lo paga la clave del espacio de trabajo, nunca la de una persona. Si falta, queda en pausa: la búsqueda solo encuentra palabras y los archivos sin revisar se consideran ajenos. Los servicios de este servidor siguen funcionando. Un espacio de trabajo solo puede desactivarlo, nunca activarlo en contra de la instalación."
       }
     },
     "memory": {
@@ -1078,6 +1083,7 @@
     "readOnly": "La persona propietaria de este espacio de trabajo puede guardar una clave propia. Quienes trabajan aquí no notarán nada salvo la factura.",
     "loading": "Cargando clave…",
     "unavailable": "Esta instalación no puede guardar claves propias: le falta la clave para el cifrado. Mientras sea así, todas las solicitudes pasarán por la clave de la instalación.",
+    "unavailableOwnOnly": "Esta instalación no puede guardar claves propias: le falta la clave para el cifrado. La clave de la instalación no puede pagar aquí, así que la IA está en pausa. Solo puede solucionarlo quien gestiona la instalación.",
     "ownKey": "Clave propia",
     "endsWith": "termina en {hint}",
     "hintUnknown": "desconocido",
@@ -1085,13 +1091,16 @@
     "lastUsed": "usada por última vez el {date}",
     "deploymentKey": "Clave de la instalación",
     "deploymentKeyHint": "Las ejecuciones de IA aquí se facturan a la instalación.",
+    "noKey": "Sin clave",
+    "noKeyHint": "La clave de la instalación no puede pagar aquí. Hasta que introduzcas una, la IA solo funciona con las conexiones propias de cada persona. El trabajo en segundo plano está en pausa y la búsqueda solo encuentra palabras.",
     "inputLabel": "Clave de OpenRouter",
     "placeholderReplace": "Introduce una nueva clave",
     "replace": "Reemplazar",
     "save": "Guardar",
     "remove": "Eliminar clave",
     "saved": "Guardado. A partir de la próxima ejecución se utilizará esta clave.",
-    "footnote": "La clave se almacena cifrada y nunca se vuelve a mostrar. Paga las ejecuciones de IA de este espacio de trabajo. La búsqueda sigue usando la clave de la instalación, ya que todos los embeddings deben estar en el mismo espacio vectorial."
+    "footnote": "La clave se almacena cifrada y nunca se vuelve a mostrar. Paga las ejecuciones de IA de este espacio de trabajo. La búsqueda sigue usando la clave de la instalación, ya que todos los embeddings deben estar en el mismo espacio vectorial.",
+    "footnoteOwnOnly": "La clave se almacena cifrada y nunca se vuelve a mostrar. Paga todo lo que la IA hace para este espacio de trabajo, también la búsqueda y el trabajo en segundo plano."
   },
   "workspace": {
     "loading": "Cargando espacio de trabajo…",
@@ -1102,7 +1111,7 @@
     "saved": "Guardado.",
     "aiKey": {
       "title": "Clave propia para la IA",
-      "description": "Sin una clave propia, las solicitudes de este espacio de trabajo pasan por la de la instalación."
+      "description": "Sin una clave propia, las solicitudes de este espacio de trabajo pasan por la de la instalación, si esta puede pagar aquí."
     },
     "aiRules": {
       "title": "Reglas de IA",

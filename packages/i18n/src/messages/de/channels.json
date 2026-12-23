@@ -79,6 +79,7 @@
       "disabled": "Sprachnachrichten sind auf diesem Server ausgeschaltet. Schreib mir bitte.",
       "unavailable": "Sprachnachrichten sind in deinem Arbeitsbereich nicht eingeschaltet, und du hast keinen eigenen KI-Zugang dafür. Schreib mir bitte, oder sieh hier nach: {url}",
       "connectionRefused": "Der KI-Zugang für Sprachnachrichten nimmt gerade nichts an. Sieh hier nach: {url}",
+      "ownKeyRequired": "Für Sprachnachrichten fehlt ein eigener KI-Zugang: Der Schlüssel des Servers darf hier nicht zahlen. Schreib mir bitte, oder sieh hier nach: {url}",
       "tooLong": "Sprachnachrichten nehme ich bis {minutes} Minuten an. Teil sie bitte auf oder schreib mir.",
       "tooLarge": "Diese Sprachnachricht ist zu groß für mich. Teil sie bitte auf oder schreib mir.",
       "unsupported": "Diese Aufnahme kann ich nicht lesen. Schick sie bitte als normale Sprachnachricht.",

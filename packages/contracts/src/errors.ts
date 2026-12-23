@@ -196,6 +196,8 @@ export const API_ERROR_CODES = [
    */
   'ai_privacy_from_run',
   'memory_unavailable',
+  /** Only the deployment's key could pay, and it may not here (issue #418). */
+  'ai_own_key_required',
   /**
    * Nobody in this memory area answers to the name a message was addressed to
    * (issue #51). Its own code because the caller is usually a model: the
@@ -758,6 +760,7 @@ export const API_ERROR_STATUS: Record<ApiErrorCode, number> = {
   // The deployment has no memory area configured, or switched it off. 503,
   // not 404: the route exists and will work once somebody names a workspace.
   memory_unavailable: 503,
+  ai_own_key_required: 409,
   // The addressee is not a member of this memory area. 404 rather than 403:
   // there is nobody to refuse access on behalf of, the name simply answers to
   // no account here.

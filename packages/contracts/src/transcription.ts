@@ -55,6 +55,8 @@ export type TranscriptionStatus = z.infer<typeof transcriptionStatusSchema>;
  * - `empty`: the model heard no words;
  * - `connection_refused`, `key_unreadable`: the connection that should pay
  *   cannot (switched off, not released, a key that does not decrypt);
+ * - `own_key_required`: only the deployment's key could have paid, and it may
+ *   not (issue #418);
  * - `provider_failed`, `timed_out`: the provider answered with an error or
  *   not in time;
  * - `download_failed`: Telegram did not hand the file over;
@@ -71,6 +73,7 @@ export const TRANSCRIPTION_ERROR_CODES = [
   'empty',
   'connection_refused',
   'key_unreadable',
+  'own_key_required',
   'provider_failed',
   'timed_out',
   'download_failed',

@@ -34,6 +34,8 @@ export interface MaintenanceContext {
   linkBackfillBatchSize: number;
   /** Documents per embedding request inside a backfill run. */
   embeddingBackfillBatchSize: number;
+  /** Whether the environment holds a key behind the deployment's OpenRouter connection. */
+  deploymentEmbeds: boolean;
   /** Where the OpenRouter catalogue is read from, for the model route refresh (ADR-032). */
   openRouterBaseUrl: string;
   /** Public base URL, so a notification can link back to the page it is about. */

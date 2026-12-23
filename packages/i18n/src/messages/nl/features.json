@@ -2370,5 +2370,14 @@
       "p4": "Agenten lezen de lijst met exo_foreign_content en trekken een markering in met exo_foreign_mark_revoke."
     },
     "where": "Instellingen, Externe inhoud."
+  },
+  "ki-ohne-installationsschluessel": {
+    "title": "AI alleen met een eigen sleutel gebruiken",
+    "summary": "Wie de installatie beheert, kan vastleggen dat de AI-sleutel ervan niets betaalt. Dan betaalt de eigen sleutel van een persoon of die van de werkruimte, of er wordt niets verzonden. Een werkruimte kan dit ook alleen voor zichzelf vastleggen.",
+    "details": {
+      "p1": "De schakelaar heet „Sleutel van de installatie mag betalen” en staat aan, net als voorheen. Staat hij uit en ontbreekt een eigen sleutel, dan zegt elke AI-functie wat er ontbreekt en waar je het invoert: je eigen verbinding onder „AI-providers”, of de sleutel van de werkruimte in de instellingen daarvan onder „AI”. Dat geldt ook voor afbeeldingen, spraakberichten en voorlezen.",
+      "p2": "Achtergrondwerk wordt alleen betaald met de sleutel van de werkruimte, nooit met die van één persoon. Ontbreekt die, dan staat het stil: de zoekfunctie vindt alleen woorden, overzichtspagina’s krijgen geen inleiding en niet-gecontroleerde bestanden gelden als vreemd. Wat op de server zelf draait, blijft werken. Agents lezen de stand met exo_ai_privacy."
+    },
+    "where": "Beheer, Instellingen (voor de installatie) en instellingen van de werkruimte, AI (voor de werkruimte)."
   }
 }

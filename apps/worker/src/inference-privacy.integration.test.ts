@@ -2,7 +2,7 @@ import { randomBytes } from 'node:crypto';
 
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
-import { encryptCredential, workspaceAllowsProvider } from '@exocortex/auth';
+import { embeddingWorkspaceFor, encryptCredential } from '@exocortex/auth';
 import { loadDotEnv, type WorkerEnv } from '@exocortex/config';
 import {
   aiConnectionSecretPurpose,
@@ -189,9 +189,9 @@ describe('the lists of allowed providers, asked on every call', () => {
         );
         expect((refused as AiConnectionRefusedError).code).toBe('provider_not_allowed_workspace');
       }
-      expect(await workspaceAllowsProvider(prisma, shared, 'openrouter')).toBe(false);
+      expect(await embeddingWorkspaceFor(prisma, [shared], true)).toBeNull();
       // Another workspace is untouched.
-      expect(await workspaceAllowsProvider(prisma, other, 'openrouter')).toBe(true);
+      expect(await embeddingWorkspaceFor(prisma, [other], true)).toBe(other);
     } finally {
       await prisma.workspaceSetting.deleteMany({ where: { workspaceId: shared } });
     }
@@ -213,7 +213,7 @@ describe('the lists of allowed providers, asked on every call', () => {
       embeddings,
       options: async () => ({ model: 'test/embedding', weight: 0.5 }) as never,
       logger,
-      semanticAllowed: (workspaceId) => workspaceAllowsProvider(prisma, workspaceId, 'openrouter'),
+      embeddingWorkspace: (workspaceIds) => embeddingWorkspaceFor(prisma, workspaceIds, true),
     });
     try {
       const written = await search.writeEmbeddings(

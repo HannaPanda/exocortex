@@ -67,7 +67,7 @@ describe('a hosted provider that never answers', () => {
       local: null,
     })!;
     const ask = (purpose: 'query' | 'document') =>
-      client.embed({ texts: ['a'], model: 'm', correlationId: 'c', purpose });
+      client.embed({ texts: ['a'], model: 'm', correlationId: 'c', purpose, workspaceId: 'w' });
 
     for (let index = 0; index < QUERY_FAILURES_BEFORE_PAUSE + 2; index += 1) {
       await expect(ask('query')).rejects.toMatchObject({ code: 'ai_embedding_unavailable' });

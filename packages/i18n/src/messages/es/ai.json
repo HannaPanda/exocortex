@@ -107,6 +107,7 @@
         "empty": "No se han detectado palabras en la grabación.",
         "connection_refused": "El acceso de IA para mensajes de voz no acepta peticiones en este momento.",
         "key_unreadable": "No se puede leer la clave del acceso de IA.",
+        "own_key_required": "La clave de la instalación no puede pagar aquí y no hay ninguna propia. Añade una conexión propia en tus ajustes, en «Proveedores de IA», o pide al propietario del espacio de trabajo que introduzca una clave en sus ajustes, en «IA».",
         "provider_failed": "La transcripción acaba de fallar. Inténtalo de nuevo, por favor.",
         "timed_out": "La transcripción ha tardado demasiado tiempo. Inténtalo de nuevo, por favor.",
         "download_failed": "La grabación no ha llegado.",
@@ -175,6 +176,7 @@
       "nothing_to_compact": "No había nada que resumir: en el contexto había como máximo un mensaje.",
       "provider_failed": "No se pudo resumir el historial; el modelo no respondió. Se mantiene como estaba; inténtalo de nuevo con /compact.",
       "key_unreadable": "No se resumió el historial: no se puede leer la clave de IA propia de este espacio de trabajo.",
+      "own_key_required": "El historial no se ha resumido. La clave de la instalación no puede pagar aquí y no hay ninguna propia. Añade una conexión propia en tus ajustes, en «Proveedores de IA», o pide al propietario del espacio de trabajo que introduzca una clave en sus ajustes, en «IA».",
       "abandoned": "Se canceló el resumen. El historial se mantiene como estaba; inténtalo de nuevo con /compact."
     },
     "cancelFailed": "No se ha podido cancelar la ejecución.",
@@ -364,6 +366,7 @@
       "nothing_to_name": "En este chat aún no hay nada a partir de lo cual sugerir un título.",
       "provider_failed": "El modelo no ha devuelto un título válido. Inténtalo de nuevo en un momento.",
       "key_unreadable": "La clave de IA propia de este espacio de trabajo no se puede leer, por lo que no es posible generar una sugerencia.",
+      "own_key_required": "La clave de la instalación no puede pagar aquí y no hay ninguna propia. Añade una conexión propia en tus ajustes, en «Proveedores de IA», o pide al propietario del espacio de trabajo que introduzca una clave en sus ajustes, en «IA».",
       "timed_out": "La sugerencia ha tardado demasiado. Inténtalo de nuevo en un momento.",
       "error": "No se ha podido generar la sugerencia."
     }

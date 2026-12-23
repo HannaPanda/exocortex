@@ -41,6 +41,7 @@ import {
   type ChosenConnection,
   createAiConnectionSecrets,
   createAiKeyResolver,
+  needsOwnKey,
   type ResolvedAiKey,
   type ResolvedRunProvider,
   type RunIdentity,
@@ -426,7 +427,8 @@ class RunProviders {
   /**
    * The OpenRouter key of the payer a shared subscription run's companions and
    * its ADR-083 fallback use, or `null` when OpenRouter may not see the
-   * content (stage 4). Any other refusal stops the run, as before.
+   * content (stage 4) or only the deployment's key is left, which may not pay
+   * (issue #418). Any other refusal stops the run, as before.
    */
   private async sharedCompanionKey(scope: CallScope): Promise<ResolvedAiKey | null> {
     try {
@@ -439,7 +441,8 @@ class RunProviders {
       if (
         error instanceof AiConnectionRefusedError &&
         (error.code === 'provider_not_allowed_person' ||
-          error.code === 'provider_not_allowed_workspace')
+          error.code === 'provider_not_allowed_workspace' ||
+          needsOwnKey(error))
       ) {
         return null;
       }

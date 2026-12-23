@@ -28,6 +28,8 @@ import { type AnyToolDefinition, defineTool } from '../tool.js';
 const REASONS: Record<SpeechBlock, string> = {
   disabled: 'auf diesem Server ausgeschaltet (Einstellung „Vorlesen erlauben“)',
   unavailable: 'kein Schlüssel: weder eine eigene ElevenLabs-Verbindung noch einer des Servers',
+  own_key_required:
+    'der Schlüssel des Servers darf hier nicht zahlen, und die Person hat keine eigene ElevenLabs-Verbindung',
   provider_not_allowed: 'die Person oder der Arbeitsbereich erlaubt ElevenLabs nicht',
   connection_refused: 'die eigene Verbindung ist abgeschaltet, oder es gibt mehrere',
   consent_required: 'die Person hat nicht (oder nicht für diese Bedingungen) eingewilligt',

@@ -549,6 +549,7 @@
       "view": "View",
       "textErrors": {
         "pdfDisabled": "PDF text extraction is disabled on this installation.",
+        "ownKeyRequired": "The installation’s key may not pay for this workspace, and it has none of its own. The workspace’s owner can enter a key in its settings under “AI”.",
         "officeDisabled": "Office file text extraction is disabled on this installation.",
         "tooLarge": "The file is larger than the limit up to which files are extracted.",
         "noTextLayer": "The PDF does not have a readable text layer.",

@@ -161,6 +161,7 @@
       "loadError": "Der Stand des Vorlesens ließ sich nicht laden.",
       "offHere": "Auf diesem Server ist das Vorlesen ausgeschaltet.",
       "noKey": "Zum Vorlesen fehlt ein Schlüssel von ElevenLabs. Leg unter „KI-Anbieter“ eine eigene Verbindung an, oder bitte die Verwaltung um einen Schlüssel für den Server.",
+      "ownKeyRequired": "Zum Vorlesen fehlt ein eigener Schlüssel von ElevenLabs: Der Schlüssel des Servers darf hier nicht zahlen. Leg unter „KI-Anbieter“ eine eigene Verbindung an.",
       "providerNotAllowed": "Du hast ElevenLabs unter „KI-Anbieter“ nicht erlaubt. Deshalb wird nichts vorgelesen.",
       "connectionRefused": "Deine ElevenLabs-Verbindung ist abgeschaltet, oder es gibt mehrere. Lass unter „KI-Anbieter“ genau eine eingeschaltet.",
       "intro": "Unter jeder fertigen Antwort im Chat steht ein Lautsprecher, der sie vorliest. Bevor das geht, willigst du hier einmal ein.",
@@ -517,6 +518,10 @@
       "speechModel": {
         "label": "Modell zum Vorlesen",
         "help": "Das Modell bei ElevenLabs, das vorliest, zum Beispiel eleven_flash_v2_5 (schnell, halber Zeichenpreis) oder eleven_multilingual_v2. Ein anderes Modell verlangt von jeder Person eine neue Einwilligung."
+      },
+      "deploymentKeyAllowed": {
+        "label": "Schlüssel der Installation darf zahlen",
+        "help": "Aus heißt: Es zahlt nur ein eigener Schlüssel, der einer Person oder der des Arbeitsbereichs. Fehlt er, wird nichts angefragt. Arbeit im Hintergrund zahlt nur der Schlüssel des Arbeitsbereichs, nie der einer Person. Fehlt der, ruht sie: Die Suche findet dann nur noch Wörter, und ungeprüfte Dateien gelten als fremd. Dienste auf diesem Server laufen weiter. Ein Arbeitsbereich kann das nur ausschalten, nie gegen die Installation einschalten."
       }
     },
     "memory": {
@@ -1078,6 +1083,7 @@
     "readOnly": "Einen eigenen Schlüssel hinterlegt die Besitzerin oder der Besitzer dieses Arbeitsbereichs. Wer hier arbeitet, merkt davon nichts außer der Rechnung.",
     "loading": "Schlüssel wird geladen …",
     "unavailable": "Diese Installation kann keine eigenen Schlüssel speichern: ihr fehlt der Schlüssel zum Verschlüsseln. Solange das so ist, laufen alle Anfragen über den Schlüssel der Installation.",
+    "unavailableOwnOnly": "Diese Installation kann keine eigenen Schlüssel speichern: ihr fehlt der Schlüssel zum Verschlüsseln. Der Schlüssel der Installation darf hier nicht zahlen, deshalb ruht die KI. Beheben kann das nur, wer die Installation betreibt.",
     "ownKey": "Eigener Schlüssel",
     "endsWith": "endet auf {hint}",
     "hintUnknown": "unbekannt",
@@ -1085,13 +1091,16 @@
     "lastUsed": "zuletzt benutzt am {date}",
     "deploymentKey": "Schlüssel der Installation",
     "deploymentKeyHint": "KI-Läufe hier gehen auf die Rechnung der Installation.",
+    "noKey": "Kein Schlüssel",
+    "noKeyHint": "Der Schlüssel der Installation darf hier nicht zahlen. Bis du einen einträgst, geht KI nur mit den eigenen Verbindungen der Leute hier. Arbeit im Hintergrund ruht, und die Suche findet nur Wörter.",
     "inputLabel": "OpenRouter-Schlüssel",
     "placeholderReplace": "Neuen Schlüssel eingeben",
     "replace": "Ersetzen",
     "save": "Speichern",
     "remove": "Schlüssel entfernen",
     "saved": "Gespeichert. Ab dem nächsten Lauf geht es über diesen Schlüssel.",
-    "footnote": "Der Schlüssel wird verschlüsselt abgelegt und nie wieder angezeigt. Er bezahlt die KI-Läufe dieses Arbeitsbereichs. Die Suche bleibt beim Schlüssel der Installation, weil alle Einbettungen im selben Vektorraum liegen müssen."
+    "footnote": "Der Schlüssel wird verschlüsselt abgelegt und nie wieder angezeigt. Er bezahlt die KI-Läufe dieses Arbeitsbereichs. Die Suche bleibt beim Schlüssel der Installation, weil alle Einbettungen im selben Vektorraum liegen müssen.",
+    "footnoteOwnOnly": "Der Schlüssel wird verschlüsselt abgelegt und nie wieder angezeigt. Er bezahlt alles, was die KI für diesen Arbeitsbereich tut, auch die Suche und die Arbeit im Hintergrund."
   },
   "workspace": {
     "loading": "Arbeitsbereich wird geladen …",
@@ -1102,7 +1111,7 @@
     "saved": "Gespeichert.",
     "aiKey": {
       "title": "Eigener Schlüssel für die KI",
-      "description": "Ohne eigenen Schlüssel laufen die Anfragen dieses Arbeitsbereichs über den der Installation."
+      "description": "Ohne eigenen Schlüssel laufen die Anfragen dieses Arbeitsbereichs über den der Installation, wenn der hier zahlen darf."
     },
     "aiRules": {
       "title": "KI-Regeln",

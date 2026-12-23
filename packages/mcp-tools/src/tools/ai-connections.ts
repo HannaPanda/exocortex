@@ -337,6 +337,18 @@ const TRAINING_WORDS: Record<string, string> = {
   depends_on_routed_provider: 'hängt vom Anbieter ab, an den weitergeleitet wird',
 };
 
+/** Whose key pays in a workspace, and what to do where nobody's does (issue #418). */
+function describePayer(workspace: NonNullable<AiPrivacyResponse['workspace']>): string {
+  if (workspace.deploymentKeyAllowed) {
+    return workspace.workspaceKey
+      ? 'Der Arbeitsbereich hat einen eigenen KI-Schlüssel; für Hintergrundarbeit zahlt der Schlüssel der Installation.'
+      : 'Der Arbeitsbereich hat keinen eigenen KI-Schlüssel; dann zahlt der Schlüssel der Installation.';
+  }
+  return workspace.workspaceKey
+    ? 'Der Schlüssel der Installation darf hier nicht zahlen. Es zahlen die eigene Verbindung der Person und der Schlüssel des Arbeitsbereichs.'
+    : 'Der Schlüssel der Installation darf hier nicht zahlen, und der Arbeitsbereich hat keinen eigenen. KI geht nur mit einer eigenen Verbindung der Person (Einstellungen, KI-Anbieter); Hintergrundarbeit ruht, bis der Besitzer in den Arbeitsbereich-Einstellungen unter „KI“ einen Schlüssel einträgt.';
+}
+
 function describePrivacy(privacy: AiPrivacyResponse): string {
   const list = (providers: readonly string[] | null) =>
     providers === null
@@ -346,6 +358,7 @@ function describePrivacy(privacy: AiPrivacyResponse): string {
   if (privacy.workspace !== null) {
     lines.push(
       `Inhalte des Arbeitsbereichs dürfen sehen: ${list(privacy.workspace.allowedProviders)}.`,
+      describePayer(privacy.workspace),
     );
   }
   lines.push('Datenverarbeitung laut Anbieter (keine Rechtsberatung):');

@@ -8,7 +8,12 @@ import { type AiSideCharge, type PrismaClient } from '@exocortex/database';
 import { type JobHandler, type RedisEventBus } from '@exocortex/queue';
 
 import { compactOnRequest } from '../compaction';
-import { chooseCompanion, type CompanionProviderFor, countedCompanion } from '../companion';
+import {
+  chooseCompanion,
+  companionFailure,
+  type CompanionProviderFor,
+  countedCompanion,
+} from '../companion';
 
 export interface ConversationCompactionDependencies {
   prisma: PrismaClient;
@@ -92,7 +97,7 @@ export function createConversationCompactionProcessor(
           conversationId: conversation.id,
           reason: companion.reason,
         });
-        const error = companion.reason === 'key_unreadable' ? 'key_unreadable' : 'provider_failed';
+        const error = companionFailure(companion.reason);
         await settle(error);
         return { outcome: error };
       }

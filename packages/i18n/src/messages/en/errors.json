@@ -80,6 +80,7 @@
     "ai_connection_route_invalid": "The order includes a connection that doesn’t exist or doesn’t belong to you.",
     "ai_privacy_from_run": "Only you decide which providers can see your tasks: in the browser or with your own token via MCP, never the built-in AI.",
     "memory_unavailable": "No memory area has been set for this account yet. You can designate one in a workspace’s settings.",
+    "ai_own_key_required": "The installation’s key may not pay for this workspace, and it has none of its own. The workspace’s owner can enter a key in its settings under “AI”.",
     "agent_message_recipient_unknown": "There is nobody with this name in this memory area. Messages only go to accounts that share the same area.",
     "entity_layer_unavailable": "No database has been configured for entities yet. You can set this up in the administration area.",
     "entity_exists": "An entity with this name already exists. Add the new spelling as an alias there.",

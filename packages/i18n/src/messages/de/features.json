@@ -2370,5 +2370,14 @@
       "p4": "Agenten lesen die Liste mit exo_foreign_content und nehmen eine Markierung mit exo_foreign_mark_revoke zurück."
     },
     "where": "Einstellungen, Fremdinhalte."
+  },
+  "ki-ohne-installationsschluessel": {
+    "title": "KI nur mit eigenem Schlüssel laufen lassen",
+    "summary": "Wer die Installation betreibt, kann festlegen, dass ihr KI-Schlüssel nichts bezahlt. Dann zahlt der eigene Schlüssel einer Person oder der des Arbeitsbereichs, oder es wird nichts angefragt. Ein Arbeitsbereich kann das auch nur für sich so festlegen.",
+    "details": {
+      "p1": "Der Schalter heißt „Schlüssel der Installation darf zahlen“ und ist an, so wie bisher. Ist er aus und fehlt ein eigener Schlüssel, sagt dir jede KI-Funktion, was fehlt und wo du es einträgst: deine eigene Verbindung unter „KI-Anbieter“, oder den Schlüssel des Arbeitsbereichs in seinen Einstellungen unter „KI“. Das gilt auch für Bilder, Sprachnachrichten und Vorlesen.",
+      "p2": "Arbeit im Hintergrund zahlt nur der Schlüssel des Arbeitsbereichs, nie der einer einzelnen Person. Fehlt er, ruht sie: Die Suche findet nur Wörter, Übersichtsseiten bekommen keinen Vorspann, und ungeprüfte Dateien gelten als fremd. Was auf dem Server selbst läuft, läuft weiter. Agenten lesen den Stand mit exo_ai_privacy."
+    },
+    "where": "Verwaltung, Einstellungen (für die Installation) und Einstellungen des Arbeitsbereichs, KI (für den Arbeitsbereich)."
   }
 }

@@ -79,6 +79,7 @@
       "disabled": "Voice messages are turned off on this server. Please write to me instead.",
       "unavailable": "Voice messages aren’t enabled in your workspace, and you don’t have your own AI access for them. Please write to me instead, or check here: {url}",
       "connectionRefused": "The AI access for voice messages isn’t accepting anything right now. Check here: {url}",
+      "ownKeyRequired": "Voice messages need an AI access of your own: the server’s key may not pay here. Please write to me instead, or check here: {url}",
       "tooLong": "I accept voice messages up to {minutes} minutes long. Please split it up or write to me.",
       "tooLarge": "This voice message is too large for me. Please split it up or write to me.",
       "unsupported": "I can’t read this recording. Please send it as a regular voice message.",

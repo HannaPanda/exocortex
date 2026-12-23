@@ -61,8 +61,16 @@ export function chargedDecisions(provider: DecisionProvider, onCharge: OnCharge)
   };
 }
 
+/** Null, where a deployment has no provider, stays null. */
 export function chargedEmbeddings(
-  /** Null where a deployment has none, which stays null. */
+  provider: EmbeddingProvider,
+  onCharge: OnCharge,
+): EmbeddingProvider;
+export function chargedEmbeddings(
+  provider: EmbeddingProvider | null,
+  onCharge: OnCharge,
+): EmbeddingProvider | null;
+export function chargedEmbeddings(
   provider: EmbeddingProvider | null,
   onCharge: OnCharge,
 ): EmbeddingProvider | null {

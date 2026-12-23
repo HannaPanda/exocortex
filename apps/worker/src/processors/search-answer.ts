@@ -8,7 +8,7 @@ import {
 } from '@exocortex/contracts';
 import { type JobHandler } from '@exocortex/queue';
 
-import { chooseCompanion, type CompanionProviderFor } from '../companion';
+import { chooseCompanion, companionFailure, type CompanionProviderFor } from '../companion';
 
 import { type ImageRunRecorder } from './image-run';
 
@@ -116,7 +116,7 @@ export function createSearchAnswerProcessor(
       });
       return {
         outcome: 'failed',
-        reason: companion.reason === 'key_unreadable' ? 'key_unreadable' : 'provider_failed',
+        reason: companionFailure(companion.reason),
       };
     }
     const { provider, model } = companion;

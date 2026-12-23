@@ -170,6 +170,7 @@
       "ai_unavailable": "Die KI ist in diesem Arbeitsbereich ausgeschaltet oder hat kein Modell.",
       "provider_failed": "Das Modell hat diesmal nicht geantwortet.",
       "key_unreadable": "Der eigene KI-Schlüssel dieses Arbeitsbereichs lässt sich nicht lesen.",
+      "own_key_required": "Der Schlüssel der Installation darf hier nicht zahlen, und es gibt keinen eigenen. Leg in deinen Einstellungen unter „KI-Anbieter“ eine eigene Verbindung an, oder bitte den Besitzer des Arbeitsbereichs, in dessen Einstellungen unter „KI“ einen Schlüssel einzutragen.",
       "timed_out": "Die Antwort kam nicht rechtzeitig.",
       "error": "Die Kurzantwort ließ sich nicht abrufen."
     }

@@ -25,6 +25,7 @@ import {
 } from './decision-workers';
 import { createExternalToolLoader } from './external-mcp-tools';
 import { startMaintenanceWorkers } from './maintenance-workers';
+import { pictureDescriber } from './picture-describer';
 import { createAiRunProcessor } from './processors/ai-run';
 import { createAttachmentTextProcessor } from './processors/attachment-text';
 import { createAutomationProcessor } from './processors/automation';
@@ -414,8 +415,8 @@ function startMemoryWorkers(env: WorkerEnv, runtime: WorkerRuntime, logger: Logg
       apiClientFor: runtime.apiClientFor,
       settings: runtime.readSettings,
       defaultModel: env.OPENROUTER_DEFAULT_MODEL ?? null,
-      // The gate's shadow (issue #108) on the deployment's key, like the distiller.
-      decisions: runtime.backgroundDecisions('memory'),
+      // The gate's shadow (issue #108), paid like the distiller.
+      decisionsIn: runtime.backgroundDecisions('memory'),
       recordDecision: decisionRecorder(runtime, logger),
     }),
   });
@@ -506,30 +507,10 @@ function startMediaWorkers(env: WorkerEnv, runtime: WorkerRuntime, logger: Logge
       officeExtractor,
       documentInfo: pdfDocumentInfo,
       settings: readSettings,
-      // The deployment's connection, like the extraction engines in front of
-      // it, resolved per call as `system` (issue #406, stage 3).
-      decisions: runtime.backgroundDecisions('decision'),
-      // The same connection and purpose as reading a file (issue #463).
-      describePicture: async (correlationId) => {
-        const { apiKey } = await runtime.aiKeyFor(null, {
-          purpose: 'extraction',
-          principal: { kind: 'system' },
-        });
-        const vision = runtime.visionPreprocessorFor(null, apiKey);
-        if (vision === null) return null;
-        return {
-          model: vision.model,
-          describe: (image, label, language) =>
-            vision.describeImage({
-              data: Buffer.from(image.data, 'base64'),
-              mimeType: image.mimeType,
-              label,
-              language,
-              correlationId,
-              timeoutMs: 30_000,
-            }),
-        };
-      },
+      // Paid like the extraction engines in front of it, resolved per call as
+      // `system` for the file's workspace (issues #406, #418).
+      decisionsIn: runtime.backgroundDecisions('decision'),
+      describePicture: pictureDescriber(runtime),
     }),
     onFailed: async (payload, job, error) => {
       if (payload === null) return;

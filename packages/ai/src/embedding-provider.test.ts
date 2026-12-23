@@ -57,6 +57,7 @@ describe('MockEmbeddingProvider', () => {
       input: ['erster Text', 'zweiter Text'],
       model: 'irrelevant',
       correlationId: 'c1',
+      workspaceId: 'w',
     });
 
     expect(result.vectors).toHaveLength(2);
@@ -70,6 +71,7 @@ describe('MockEmbeddingProvider', () => {
       model: 'irrelevant',
       dimensions: 16,
       correlationId: 'c1',
+      workspaceId: 'w',
     });
 
     expect(result.vectors[0]).toHaveLength(16);
@@ -102,6 +104,7 @@ describe('OpenRouterEmbeddingProvider', () => {
       model: 'openai/text-embedding-3-small',
       dimensions: 1536,
       correlationId: 'c1',
+      workspaceId: 'w',
     });
 
     const body = JSON.parse(String(fetchMock.mock.calls[0]?.[1]?.body)) as {
@@ -129,6 +132,7 @@ describe('OpenRouterEmbeddingProvider', () => {
       input: ['erster', 'zweiter'],
       model: 'm',
       correlationId: 'c1',
+      workspaceId: 'w',
     });
 
     expect(result.vectors).toEqual([[1], [2]]);
@@ -140,7 +144,7 @@ describe('OpenRouterEmbeddingProvider', () => {
     );
 
     await expect(
-      provider.embed({ input: ['a', 'b'], model: 'm', correlationId: 'c1' }),
+      provider.embed({ input: ['a', 'b'], model: 'm', correlationId: 'c1', workspaceId: 'w' }),
     ).rejects.toThrow(AiProviderError);
   });
 
@@ -173,7 +177,7 @@ describe('OpenRouterEmbeddingProvider', () => {
     );
 
     await expect(
-      provider.embed({ input: ['a'], model: 'm', correlationId: 'c1' }),
+      provider.embed({ input: ['a'], model: 'm', correlationId: 'c1', workspaceId: 'w' }),
     ).rejects.toMatchObject({ code: EMBEDDING_INPUT_TOO_LONG, status: 400 });
   });
 
@@ -183,7 +187,7 @@ describe('OpenRouterEmbeddingProvider', () => {
     );
 
     await expect(
-      provider.embed({ input: ['a'], model: 'm', correlationId: 'c1' }),
+      provider.embed({ input: ['a'], model: 'm', correlationId: 'c1', workspaceId: 'w' }),
     ).rejects.toMatchObject({ code: 'ai_embedding_unavailable' });
   });
 
@@ -268,6 +272,7 @@ describe('createEmbeddingClient', () => {
       texts: [passage, long],
       model: 'm',
       correlationId: 'c1',
+      workspaceId: 'w',
     });
 
     expect(vectors).toHaveLength(2);
@@ -281,7 +286,12 @@ describe('createEmbeddingClient', () => {
     const client = createEmbeddingClient({ openrouter: provider, local: null });
 
     await expect(
-      client?.embed({ texts: ['x'.repeat(20_000)], model: 'm', correlationId: 'c1' }),
+      client?.embed({
+        texts: ['x'.repeat(20_000)],
+        model: 'm',
+        correlationId: 'c1',
+        workspaceId: 'w',
+      }),
     ).rejects.toMatchObject({ code: EMBEDDING_INPUT_TOO_LONG });
     expect(calls).toHaveLength(2);
   });
@@ -293,7 +303,7 @@ describe('createEmbeddingClient', () => {
     const client = createEmbeddingClient({ openrouter: provider, local: null });
 
     await expect(
-      client?.embed({ texts: ['a'], model: 'm', correlationId: 'c1' }),
+      client?.embed({ texts: ['a'], model: 'm', correlationId: 'c1', workspaceId: 'w' }),
     ).rejects.toMatchObject({ code: 'ai_embedding_unavailable' });
     expect(calls).toHaveLength(1);
   });

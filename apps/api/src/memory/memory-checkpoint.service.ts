@@ -3,7 +3,6 @@ import { createHash } from 'node:crypto';
 import { Inject, Injectable } from '@nestjs/common';
 
 import {
-  type AiProvider,
   distillAnswerMissing,
   MAX_DISTILL_NOTE_TOKENS,
   MAX_DISTILL_TRANSCRIPT_CHARS,
@@ -12,6 +11,7 @@ import {
   renderDistillContext,
   transcriptTail,
 } from '@exocortex/ai';
+import { InferenceConnectionRefusedError } from '@exocortex/auth';
 import {
   type MemoryCheckpointMessage,
   type MemoryCheckpointRequest,
@@ -25,7 +25,8 @@ import { type Logger } from '@exocortex/logger';
 
 import { AppError } from '../common/app-error';
 import { LOGGER } from '../common/logger.provider';
-import { AI_DEFAULT_MODEL, AI_PROVIDER, PRISMA } from '../platform/platform.module';
+import { type CheckpointProviderFor } from '../platform/checkpoint-provider';
+import { AI_DEFAULT_MODEL, BACKGROUND_AI_PROVIDER, PRISMA } from '../platform/platform.module';
 import { SettingsService } from '../platform/settings.service';
 
 import { MemoryService } from './memory.service';
@@ -82,7 +83,7 @@ export class MemoryCheckpointService {
     @Inject(PRISMA) private readonly prisma: PrismaClient,
     @Inject(LOGGER) private readonly logger: Logger,
     @Inject(AI_DEFAULT_MODEL) private readonly defaultModel: string,
-    @Inject(AI_PROVIDER) private readonly provider: AiProvider,
+    @Inject(BACKGROUND_AI_PROVIDER) private readonly providerFor: CheckpointProviderFor,
     private readonly settings: SettingsService,
     private readonly memory: MemoryService,
   ) {}
@@ -169,6 +170,7 @@ export class MemoryCheckpointService {
     }
 
     const note = await this.distil({
+      workspaceId,
       messages: fresh,
       project,
       client: input.request.client,
@@ -266,6 +268,7 @@ export class MemoryCheckpointService {
    * error it never sees is the one outcome that loses the conversation.
    */
   private async distil(input: {
+    workspaceId: string;
     messages: readonly MemoryCheckpointMessage[];
     project: string;
     client: string;
@@ -305,17 +308,32 @@ export class MemoryCheckpointService {
       hint: input.hint,
     });
 
-    const result = await this.provider.generate({
-      messages: [
-        { role: 'system', content: MEMORY_CHECKPOINT_PROMPT },
-        { role: 'user', content: `${context}\n\n---\n\n${transcript}` },
-      ],
-      model,
-      maxOutputTokens: MAX_DISTILL_NOTE_TOKENS,
-      temperature: 0.2,
-      correlationId: input.correlationId,
-      timeoutMs: CHECKPOINT_TIMEOUT_MS,
-    });
+    const result = await this.providerFor(input.workspaceId)
+      .generate({
+        messages: [
+          { role: 'system', content: MEMORY_CHECKPOINT_PROMPT },
+          { role: 'user', content: `${context}\n\n---\n\n${transcript}` },
+        ],
+        model,
+        maxOutputTokens: MAX_DISTILL_NOTE_TOKENS,
+        temperature: 0.2,
+        correlationId: input.correlationId,
+        timeoutMs: CHECKPOINT_TIMEOUT_MS,
+      })
+      .catch((error: unknown) => {
+        // Nobody may pay (issue #418): said as such, so whoever set the agent
+        // up reads what is missing rather than a failed provider.
+        if (
+          error instanceof InferenceConnectionRefusedError &&
+          error.code === 'deployment_key_not_allowed'
+        ) {
+          throw new AppError(
+            'ai_own_key_required',
+            "The deployment's key may not pay for this memory area and it has none of its own; store one in the workspace's settings under KI",
+          );
+        }
+        throw error;
+      });
 
     // An empty answer is a model that ran out of budget or failed, not one that
     // found nothing to keep. A checkpoint may never report the second when it

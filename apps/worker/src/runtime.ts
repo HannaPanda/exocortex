@@ -3,15 +3,13 @@ import {
   createEmbeddingClient,
   createKeyedEmbeddingProvider,
   createProviderRoutingResolver,
-  type DecisionProvider,
   type DocumentTextExtractor,
-  type EmbeddingProvider,
   type ImageGenerator,
   localEmbeddingProvider,
   type PdfDocumentInfoReader,
   type VisionPreprocessor,
 } from '@exocortex/ai';
-import { parseCredentialKey, workspaceAllowsProvider } from '@exocortex/auth';
+import { embeddingWorkspaceFor, parseCredentialKey } from '@exocortex/auth';
 import { type WorkerEnv } from '@exocortex/config';
 import {
   type BackgroundInferencePurpose,
@@ -39,7 +37,13 @@ import { type ExocortexApiClient } from '@exocortex/mcp-tools';
 import { QueueRegistry, RedisEventBus } from '@exocortex/queue';
 import { type ObjectStorage, S3ObjectStorage } from '@exocortex/storage';
 
-import { type AiKeyResolver, type ResolvedRunProvider, type RunIdentity } from './ai-key';
+import {
+  type AiKeyResolver,
+  hasDeploymentKey,
+  type ResolvedAiKey,
+  type ResolvedRunProvider,
+  type RunIdentity,
+} from './ai-key';
 import {
   buildApiClientFactory,
   buildRunApiClientFactory,
@@ -50,10 +54,11 @@ import {
   type CalendarCredentials,
   createCalendarCredentialResolver,
 } from './calendar/credentials';
-import { keyedDecisionProvider } from './decision-workers';
+import { createWorkspaceDecisions } from './decision-workers';
 import { createProgressPublisher, type JobProgressEvent } from './job-progress';
 import { createMediaFactories } from './media-factories';
 import { readModelRow } from './model-registry';
+import { type PdfEngine } from './pdf-engine';
 import { type ResolvedModelRow } from './processors/ai-run';
 import { createPushSender, type PushSender } from './push/send';
 import { vapidKeysFromEnv } from './push/vapid';
@@ -65,6 +70,7 @@ import {
 } from './run-provider';
 import { createSettingsReader } from './settings-reader';
 import { type ToolRunnerFactory } from './tool-runner';
+import { type WorkspaceDecisions } from './workspace-decisions';
 
 export { type JobProgressEvent } from './job-progress';
 
@@ -93,10 +99,10 @@ export interface WorkerRuntime {
   backgroundProvider: BackgroundProviderFactory;
   /**
    * A Decisions API client for background work of one purpose (screening a
-   * file, the search and memory shadows), its key resolved per call as
-   * `system`, or `null` without a deployment key.
+   * file, the search and memory shadows), asked per workspace whose content it
+   * is about.
    */
-  backgroundDecisions: (purpose: BackgroundInferencePurpose) => DecisionProvider | null;
+  backgroundDecisions: (purpose: BackgroundInferencePurpose) => WorkspaceDecisions;
   /**
    * Whose OpenRouter key pays for a picture drawn for a person (issue #406,
    * stage 3), or `null` when the picture belongs to a personal run and none
@@ -191,7 +197,7 @@ export interface WorkerRuntime {
    */
   visionPreprocessorFor: (modelSlug: string | null, apiKey?: string) => VisionPreprocessor | null;
   pdfDocumentInfo: PdfDocumentInfoReader;
-  pdfExtractorChain: (settings: Settings) => readonly DocumentTextExtractor[];
+  pdfExtractorChain: (settings: Settings, workspaceId: string) => Promise<readonly PdfEngine[]>;
   /**
    * The local office converter (issue #38). One instance rather than a
    * factory: it reads no settings and holds no credential, so there is
@@ -276,16 +282,18 @@ export function createWorkerRuntime(env: WorkerEnv, logger: Logger): WorkerRunti
     fallbackEnabled,
   });
 
-  // The deployment's key for one background purpose, resolved per call as
-  // `system` (issue #406, stage 3): what the embeddings, the decisions and
-  // the hosted PDF reader are paid with.
-  const systemKeyFor = (purpose: BackgroundInferencePurpose) => async (): Promise<string> =>
-    (await aiKeyFor(null, { purpose, principal: { kind: 'system' } })).apiKey;
-  const configuredKey = (env.OPENROUTER_API_KEY ?? '').length > 0;
+  // The key for one background purpose and the workspace whose content the
+  // call carries, resolved per call as `system` (issue #406, stage 3; issue
+  // #418): the deployment's, or the workspace's own where the deployment's may
+  // not be used. The embeddings, the decisions and the hosted PDF reader.
+  const backgroundKeyFor =
+    (purpose: BackgroundInferencePurpose) =>
+    (workspaceId: string): Promise<ResolvedAiKey> =>
+      aiKeyFor(workspaceId, { purpose, principal: { kind: 'system' } });
 
   const { keywordSearch, search } = createSearch(env, logger, prisma, readSettings, {
-    keyFor: systemKeyFor('embedding'),
-    onCharge: charge('embedding', false),
+    keyFor: backgroundKeyFor('embedding'),
+    charge,
   });
 
   /*
@@ -312,9 +320,8 @@ export function createWorkerRuntime(env: WorkerEnv, logger: Logger): WorkerRunti
     bus,
     backgroundProvider,
     backgroundDecisions: (purpose) =>
-      keyedDecisionProvider(env, logger, {
-        configured: configuredKey,
-        keyFor: systemKeyFor(purpose),
+      createWorkspaceDecisions(env, logger, {
+        keyFor: async (workspaceId) => (await backgroundKeyFor(purpose)(workspaceId)).apiKey,
         charge,
       }),
     companionKeyFor,
@@ -347,7 +354,7 @@ export function createWorkerRuntime(env: WorkerEnv, logger: Logger): WorkerRunti
       password: env.SMTP_PASSWORD,
       logger,
     }),
-    ...createMediaFactories(env, logger, charge, systemKeyFor('extraction')),
+    ...createMediaFactories(env, logger, charge, backgroundKeyFor('extraction')),
     modelRegistry: (slug) => readModelRow(prisma, slug),
     publishProgress: createProgressPublisher(bus),
     credentialKey,
@@ -379,38 +386,43 @@ function createSearch(
   prisma: PrismaClient,
   readSettings: (workspaceId?: string) => Promise<Settings>,
   embedding: {
-    keyFor: () => Promise<string>;
-    onCharge: ReturnType<AiSideCharge>;
+    keyFor: (workspaceId: string) => Promise<ResolvedAiKey>;
+    charge: AiSideCharge;
   },
 ): { keywordSearch: SearchAdapter; search: HybridSearchAdapter } {
   const keywordSearch = new PostgresSearchAdapter(prisma);
-  const counted = (provider: EmbeddingProvider | null): EmbeddingProvider | null =>
-    chargedEmbeddings(provider, embedding.onCharge);
+  const local = localEmbeddingProvider(env.EMBEDDING_LOCAL_BASE_URL);
   const search = new HybridSearchAdapter({
     prisma,
     keyword: keywordSearch,
-    // The index and every query in one model space, paid by the deployment's
-    // connection and never a person's (issue #406, stage 3; ADR-020).
+    // The index and every query in one model space, never paid by a person
+    // (issue #406, stage 3; ADR-020).
     embeddings: createEmbeddingClient({
-      local: counted(localEmbeddingProvider(env.EMBEDDING_LOCAL_BASE_URL)),
-      openrouter: counted(
-        createKeyedEmbeddingProvider({
-          providerId: env.AI_PROVIDER,
-          logger,
-          appUrl: env.APP_URL,
-          baseUrl: env.OPENROUTER_BASE_URL,
-          configured: (env.OPENROUTER_API_KEY ?? '').length > 0,
-          keyFor: embedding.keyFor,
-        }),
-      ),
+      local: chargedEmbeddings(local, embedding.charge('embedding', false)),
+      openrouter: createKeyedEmbeddingProvider({
+        providerId: env.AI_PROVIDER,
+        logger,
+        appUrl: env.APP_URL,
+        baseUrl: env.OPENROUTER_BASE_URL,
+        // A stored key can pay where the deployment has none (issue #418).
+        configured: hasDeploymentKey(env) || (env.CREDENTIAL_ENCRYPTION_KEY ?? '').length > 0,
+        keyFor: async (workspaceId) => {
+          const key = await embedding.keyFor(workspaceId);
+          return { apiKey: key.apiKey, ownKey: key.usedOwnKey };
+        },
+        onCharge: (ownKey) => embedding.charge('embedding', ownKey),
+      }),
     }),
     options: async () => semanticSearchOptions(await readSettings()),
     logger,
     // The embedding provider sees a workspace's pages only when the
-    // workspace allows it (issue #406, stage 4); otherwise full text alone. A
-    // local model is no provider: nothing leaves this deployment.
-    semanticAllowed: async (workspaceId, model) =>
-      isLocalEmbeddingModel(model) || workspaceAllowsProvider(prisma, workspaceId, 'openrouter'),
+    // workspace allows it (issue #406, stage 4) and somebody may pay (issue
+    // #418); otherwise full text alone. A local model is no provider: nothing
+    // leaves this deployment.
+    embeddingWorkspace: async (workspaceIds, model) =>
+      isLocalEmbeddingModel(model)
+        ? (workspaceIds[0] ?? null)
+        : embeddingWorkspaceFor(prisma, workspaceIds, hasDeploymentKey(env)),
   });
   return { keywordSearch, search };
 }

@@ -45,14 +45,16 @@ export const suggestedPageIconSchema = z
  * no text to read. `ai_unavailable`: the AI is switched off or no model is
  * configured for the workspace that would pay. `provider_failed`: the model
  * did not answer, or answered no usable symbol. `key_unreadable`: the
- * workspace's own key cannot be read (ADR-091). `timed_out`: the worker did
- * not answer in time.
+ * workspace's own key cannot be read (ADR-091). `own_key_required`:
+ * the deployment's key may not pay here and nobody brought one (issue #418).
+ * `timed_out`: the worker did not answer in time.
  */
 export const pageIconSuggestionFailureSchema = z.enum([
   'nothing_to_suggest',
   'ai_unavailable',
   'provider_failed',
   'key_unreadable',
+  'own_key_required',
   'timed_out',
 ]);
 export type PageIconSuggestionFailure = z.infer<typeof pageIconSuggestionFailureSchema>;

@@ -20,7 +20,9 @@ import { type DecisionRecorder, type OpsRecorder } from '@exocortex/database';
 import { type ExocortexApiClient } from '@exocortex/mcp-tools';
 import { type JobContext } from '@exocortex/queue';
 
+import { needsOwnKey } from '../ai-key';
 import { startMemoryGateShadow } from '../memory-gate';
+import { type WorkspaceDecisions } from '../workspace-decisions';
 
 /** The distiller gets its own timeout: nobody is waiting, but nothing may hang forever. */
 const DISTILL_TIMEOUT_MS = 120_000;
@@ -50,11 +52,11 @@ export interface MemoryCaptureDependencies {
    */
   defaultModel: string | null;
   /**
-   * The decision engine for the gate's shadow (issue #108, ADR-127), on the
-   * deployment's key like the distiller; `null` without one. Absent in tests
-   * that do not care, which is the same as the setting being off.
+   * The decision engine for the gate's shadow (issue #108, ADR-127), paid like
+   * the distiller. Absent in tests that do not care, which is the same as the
+   * setting being off.
    */
-  decisions?: DecisionProvider | null;
+  decisionsIn?: WorkspaceDecisions | null;
   recordDecision?: DecisionRecorder;
 }
 
@@ -120,12 +122,8 @@ export function createMemoryCaptureProcessor(dependencies: MemoryCaptureDependen
       dependencies.recordDecision === undefined
         ? null
         : startMemoryGateShadow({
-            // Not where the memory area does not allow OpenRouter (issue #406, stage 4).
-            enabled:
-              settings['ai.decisionsEnabled'] &&
-              settings['memory.captureGateShadow'] &&
-              settings['ai.providerOpenrouterAllowed'],
-            decisions: dependencies.decisions ?? null,
+            enabled: gateShadowOn(settings),
+            decisions: await gateDecisions(dependencies, settings, payload.workspaceId),
             transcript,
             transcriptChars: payload.transcript.length,
             workspaceId: payload.workspaceId,
@@ -145,6 +143,25 @@ export function createMemoryCaptureProcessor(dependencies: MemoryCaptureDependen
     await gate?.finish(result, usage);
     return result;
   };
+}
+
+/** Not where the memory area does not allow OpenRouter (issue #406, stage 4). */
+function gateShadowOn(settings: Settings): boolean {
+  return (
+    settings['ai.decisionsEnabled'] &&
+    settings['memory.captureGateShadow'] &&
+    settings['ai.providerOpenrouterAllowed']
+  );
+}
+
+/** Who answers the gate's shadow for this memory area; nobody is asked while it is off. */
+async function gateDecisions(
+  dependencies: MemoryCaptureDependencies,
+  settings: Settings,
+  workspaceId: string,
+): Promise<DecisionProvider | null> {
+  if (!gateShadowOn(settings)) return null;
+  return (await dependencies.decisionsIn?.(workspaceId)) ?? null;
 }
 
 interface DistilContext {
@@ -195,6 +212,8 @@ async function distilAndWrite(
       return settle(failed('distill_failed'));
     }
   } catch (error) {
+    // Nothing failed: this memory area has nobody to pay (issue #418).
+    if (needsOwnKey(error)) return settle({ outcome: 'own_key_required', documentId: null });
     logger.warn('Memory capture failed to distil the session', {
       project: payload.projectKey,
       model,

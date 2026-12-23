@@ -43,6 +43,8 @@ export const speechVoiceIdSchema = z.string().regex(/^[A-Za-z0-9]{8,64}$/u);
 export const SPEECH_BLOCKS = [
   'disabled',
   'unavailable',
+  /** The server's key may not pay here, and the person has none (issue #418). */
+  'own_key_required',
   'provider_not_allowed',
   'connection_refused',
   'consent_required',

@@ -276,6 +276,8 @@ describe('which providers may see what', () => {
     expect(read.workspace).toEqual({
       workspaceId: shared,
       allowedProviders: ['openrouter', 'synthetic', 'elevenlabs'],
+      deploymentKeyAllowed: true,
+      workspaceKey: false,
     });
     // Bert is no member of Anna's own workspace: no answer about it.
     const foreign = await privacy.read(bert, annasOwn).then(

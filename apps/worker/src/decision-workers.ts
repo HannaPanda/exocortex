@@ -9,8 +9,10 @@ import {
 import { type Logger } from '@exocortex/logger';
 import { createTypedWorker } from '@exocortex/queue';
 
+import { AiConnectionRefusedError, WorkspaceKeyUnreadableError } from './ai-key';
 import { createDecisionShadowProcessor } from './processors/decision-shadow';
 import { type WorkerRuntime } from './runtime';
+import { type WorkspaceDecisions } from './workspace-decisions';
 
 /**
  * Who answers the tool routing (issue #206): OpenRouter's Decisions API with
@@ -37,26 +39,27 @@ export function decisionProviderFactory(
 }
 
 /**
- * A Decisions API client whose key is resolved on every call (issue #406,
- * stage 3): background decisions (screening a file's text, the search and
- * memory shadows) are paid by the deployment's connection, chosen by the
- * resolver as `system`, and stop when that connection is switched off. `null`
- * under the mock provider or without a deployment key, as before.
+ * The Decisions API for background work (issue #406, stage 3): screening a
+ * file's text, the search and memory shadows. Asked per workspace and per job,
+ * so the resolver, as `system`, says whose key pays for this content (issue
+ * #418). `null` when nobody may pay, under the mock provider or without a key:
+ * a file then stays foreign and a shadow measures nothing.
  */
-export function keyedDecisionProvider(
+export function createWorkspaceDecisions(
   env: WorkerEnv,
   logger: Logger,
-  input: { configured: boolean; keyFor: () => Promise<string>; charge: AiSideCharge },
-): DecisionProvider | null {
-  if (env.AI_PROVIDER !== 'openrouter' || !input.configured) return null;
+  input: { keyFor: (workspaceId: string) => Promise<string>; charge: AiSideCharge },
+): WorkspaceDecisions {
   const build = decisionProviderFactory(env, logger, input.charge);
-  return {
-    id: 'openrouter',
-    async decide(request) {
-      const provider = build(await input.keyFor());
-      if (provider === null) throw new Error('No key may pay for this decision');
-      return provider.decide(request);
-    },
+  return async (workspaceId) => {
+    if (env.AI_PROVIDER !== 'openrouter') return null;
+    try {
+      return build(await input.keyFor(workspaceId));
+    } catch (error: unknown) {
+      if (error instanceof AiConnectionRefusedError || error instanceof WorkspaceKeyUnreadableError)
+        return null;
+      throw error;
+    }
   };
 }
 
@@ -80,8 +83,8 @@ export function decisionRecorder(runtime: WorkerRuntime, logger: Logger): Decisi
 
 /**
  * Searches judged in shadow mode (issue #108, ADR-127): one Decisions API
- * call per search on the deployment's connection (resolved as `system`, issue
- * #406), one record, nothing sent back.
+ * call per search, paid as the resolver says for `system` (issues #406,
+ * #418), one record, nothing sent back.
  * Concurrency 2 and one attempt: nobody waits for it, and a retry would pay
  * twice for a measurement.
  */
@@ -96,7 +99,7 @@ export function startDecisionShadowWorker(
     logger,
     concurrency: 2,
     handler: createDecisionShadowProcessor({
-      decisions: runtime.backgroundDecisions('decision'),
+      decisionsIn: runtime.backgroundDecisions('decision'),
       settings: runtime.readSettings,
       record: decisionRecorder(runtime, logger),
     }),

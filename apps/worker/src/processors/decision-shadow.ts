@@ -1,7 +1,6 @@
 import {
   decisionConfidence,
   decisionFailureOutcome,
-  type DecisionProvider,
   judgeSearchHits,
   SEARCH_DROP_THRESHOLD,
   type SearchJudgement,
@@ -11,9 +10,11 @@ import { type DecisionOutcome, type QUEUE_NAMES, type Settings } from '@exocorte
 import { type DecisionRecorder } from '@exocortex/database';
 import { type JobHandler } from '@exocortex/queue';
 
+import { type WorkspaceDecisions } from '../workspace-decisions';
+
 export interface DecisionShadowDependencies {
-  /** OpenRouter's Decisions API on the deployment's key; `null` without one. */
-  decisions: DecisionProvider | null;
+  /** OpenRouter's Decisions API for the workspace that searched; `null` with nobody to pay. */
+  decisionsIn: WorkspaceDecisions | null;
   settings: (workspaceId?: string) => Promise<Settings>;
   record: DecisionRecorder;
 }
@@ -43,13 +44,14 @@ export function createDecisionShadowProcessor(
       return;
     }
 
+    const decisions = (await dependencies.decisionsIn?.(payload.workspaceId)) ?? null;
     const hits = payload.candidates;
     let judgement: SearchJudgement | null = null;
     let outcome: DecisionOutcome = 'unavailable';
-    if (dependencies.decisions !== null) {
+    if (decisions !== null) {
       try {
         judgement = await judgeSearchHits({
-          decisions: dependencies.decisions,
+          decisions,
           query: payload.query,
           hits,
           correlationId: payload.correlationId,
@@ -77,7 +79,7 @@ export function createDecisionShadowProcessor(
       workspaceId: payload.workspaceId,
       model: judgement?.model ?? null,
       provider: judgement?.provider ?? null,
-      inputChars: dependencies.decisions === null ? 0 : sentChars,
+      inputChars: decisions === null ? 0 : sentChars,
       inputTokens: judgement?.inputTokens ?? null,
       latencyMs: judgement?.latencyMs ?? null,
       costMicroUsd: judgement?.costMicroUsd ?? null,

@@ -59,6 +59,8 @@ export function SpeechSettingsSection() {
         <Hint>{t('providerNotAllowed')}</Hint>
       ) : status.data.blockedBy === 'connection_refused' ? (
         <Hint>{t('connectionRefused')}</Hint>
+      ) : status.data.blockedBy === 'own_key_required' ? (
+        <Hint>{t('ownKeyRequired')}</Hint>
       ) : status.data.terms === null ? (
         <Hint>{t('noKey')}</Hint>
       ) : (

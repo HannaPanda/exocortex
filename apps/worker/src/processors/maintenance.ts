@@ -94,6 +94,8 @@ export interface MaintenanceDependencies {
   linkBackfillBatchSize?: number;
   /** Documents per embedding request inside a backfill run. */
   embeddingBackfillBatchSize?: number;
+  /** Whether the environment holds an OpenRouter key; absent means it does. */
+  deploymentEmbeds?: boolean;
   /** Where the OpenRouter catalogue is read from (ADR-032). */
   openRouterBaseUrl: string;
   /** Public base URL, so a notification can link back to the page it is about. */
@@ -189,6 +191,7 @@ export function createMaintenanceProcessor(dependencies: MaintenanceDependencies
       outboxBatchSize: dependencies.outboxBatchSize ?? 100,
       orphanedCoverGraceMs: dependencies.orphanedCoverGraceMs ?? 60 * 60 * 1000,
       linkBackfillBatchSize: dependencies.linkBackfillBatchSize ?? 50,
+      deploymentEmbeds: dependencies.deploymentEmbeds ?? true,
       embeddingBackfillBatchSize: dependencies.embeddingBackfillBatchSize ?? EMBEDDING_BATCH_SIZE,
       payload,
       logger,

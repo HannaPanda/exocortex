@@ -549,6 +549,7 @@
       "view": "Ansehen",
       "textErrors": {
         "pdfDisabled": "Das Auslesen von PDFs ist in dieser Installation abgeschaltet.",
+        "ownKeyRequired": "Der Schlüssel der Installation darf für diesen Arbeitsbereich nicht zahlen, und er hat keinen eigenen. Der Besitzer des Arbeitsbereichs kann in dessen Einstellungen unter „KI“ einen Schlüssel eintragen.",
         "officeDisabled": "Das Auslesen von Office-Dateien ist in dieser Installation abgeschaltet.",
         "tooLarge": "Die Datei ist größer als die Grenze, bis zu der Dateien ausgelesen werden.",
         "noTextLayer": "Die PDF hat keine lesbare Textebene.",

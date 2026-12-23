@@ -12,7 +12,7 @@ import {
 import { type ExocortexApiClient } from '@exocortex/mcp-tools';
 import { type JobContext, type RedisEventBus } from '@exocortex/queue';
 
-import { type ResolvedAiKey, WorkspaceKeyUnreadableError } from '../ai-key';
+import { needsOwnKey, type ResolvedAiKey, WorkspaceKeyUnreadableError } from '../ai-key';
 import { type CompanionKeyResolver } from '../run-provider';
 
 import { keyRefusalReason } from './ai-run/provider-refusal';
@@ -59,6 +59,8 @@ function coverErrorMessage(detail: DocumentCoverErrorDetail): string {
       return detail.reason === 'noEncryptionKey'
         ? "The workspace's own key cannot be read: this deployment has no usable encryption key."
         : "The workspace's own key cannot be decrypted and has to be entered again.";
+    case 'own_key_required':
+      return "The deployment's key may not pay here, and no key of the workspace or the person is stored.";
     case 'failed':
       return 'The cover could not be generated.';
   }
@@ -202,6 +204,10 @@ export function createDocumentCoverProcessor(dependencies: DocumentCoverDependen
           'failed',
           enabled ? { code: 'key_unreadable', reason: error.reason } : { code: 'unavailable' },
         );
+        return;
+      }
+      if (needsOwnKey(error)) {
+        await publish('failed', { code: enabled ? 'own_key_required' : 'unavailable' });
         return;
       }
       logger.error('Could not resolve whose key pays for the cover', error, {

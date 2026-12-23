@@ -170,6 +170,7 @@
       "ai_unavailable": "AI is turned off in this workspace or has no model configured.",
       "provider_failed": "The model didn’t respond this time.",
       "key_unreadable": "This workspace’s custom AI key cannot be read.",
+      "own_key_required": "The installation’s key may not pay here, and there is no key of your own. Add a connection of your own in your settings under “AI Providers”, or ask the workspace’s owner to enter a key in its settings under “AI”.",
       "timed_out": "The answer didn’t arrive in time.",
       "error": "Could not retrieve the quick answer."
     }

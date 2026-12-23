@@ -1786,6 +1786,13 @@ describes each of them.
   `describe-pictures` sweep hands out ten per run and compares search text with
   setting, which is how switching off works. A refusal counts against the picture
   (three times), an outage never. Covers, chats, SVG and projects stay out.
+- ADR-156: with `ai.deploymentKeyAllowed` off, the deployment pays for nothing.
+  The resolver takes `SYSTEM` out of every policy, a caller's own included, so no
+  call site can go round it; work that ran on the deployment alone is paid by the
+  workspace's own key and never by a person's, or it rests
+  (`deployment_key_not_allowed`, `needsOwnKey`; the table in
+  `docs/background-jobs.md`). On by default, a workspace only switches it off.
+  Services on this host are not providers and go on.
   Full list: `docs/adr/`.
 
 ## How to extend the system

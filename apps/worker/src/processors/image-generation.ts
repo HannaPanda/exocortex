@@ -11,10 +11,11 @@ import {
   uploadAttachmentResponseSchema,
   uploadChatAttachmentResponseSchema,
 } from '@exocortex/contracts';
+import { type Logger } from '@exocortex/logger';
 import { type ExocortexApiClient } from '@exocortex/mcp-tools';
 import { type JobContext } from '@exocortex/queue';
 
-import { type ResolvedAiKey, WorkspaceKeyUnreadableError } from '../ai-key';
+import { needsOwnKey, type ResolvedAiKey, WorkspaceKeyUnreadableError } from '../ai-key';
 import { type CompanionKeyResolver } from '../run-provider';
 
 import { coverFailure } from './document-cover';
@@ -120,6 +121,17 @@ async function uploadPicture(
   return uploaded.attachment.id;
 }
 
+/** Why no key could be chosen, as the request is told. While pictures are off, that is the reason. */
+function keyFailure(error: unknown, enabled: boolean, logger: Logger): ImageGenerationError {
+  if (error instanceof WorkspaceKeyUnreadableError) {
+    logger.warn('Picture refused: the workspace key cannot be read', { reason: error.reason });
+    return enabled ? { code: 'key_unreadable', reason: error.reason } : { code: 'unavailable' };
+  }
+  if (needsOwnKey(error)) return { code: enabled ? 'own_key_required' : 'unavailable' };
+  logger.error('Could not resolve whose key pays for the picture', error);
+  return { code: 'failed' };
+}
+
 /**
  * Draws a picture somebody asked for outside a page cover (issue #350,
  * ADR-106) and hands it to the API.
@@ -151,17 +163,7 @@ export function createImageGenerationProcessor(dependencies: ImageGenerationDepe
         anchorRunId: payload.target.runId ?? null,
       });
     } catch (error: unknown) {
-      if (error instanceof WorkspaceKeyUnreadableError) {
-        logger.warn('Picture refused: the workspace key cannot be read', { reason: error.reason });
-        return {
-          outcome: 'failed',
-          error: enabled
-            ? { code: 'key_unreadable', reason: error.reason }
-            : { code: 'unavailable' },
-        };
-      }
-      logger.error('Could not resolve whose key pays for the picture', error);
-      return { outcome: 'failed', error: { code: 'failed' } };
+      return { outcome: 'failed', error: keyFailure(error, enabled, logger) };
     }
 
     const generator =

@@ -16,6 +16,7 @@ import {
   resolveInferenceConnection,
   sharedInferencePolicy,
   USER_CONNECTION_PURPOSES,
+  withoutDeploymentKey,
   WORKSPACE_CONNECTION_PURPOSES,
 } from './inference-connections';
 
@@ -418,5 +419,94 @@ describe('the embedding space of an index', () => {
     expect(
       compareEmbeddingSpaces(indexed, { ...indexed, model: 'google/gemini-embedding-001' }),
     ).toEqual({ compatible: true });
+  });
+});
+
+/** Issue #418 (ADR-156): with the switch off the deployment pays for nothing. */
+describe('where the deployment’s key may not pay', () => {
+  const alicesCall = { principal: alice, workspaceId: 'workspace-a', provider: 'openrouter' };
+  const everybody = [system, workspaceA, aliceRouter, bobRouter];
+  const isBackground = (purpose: InferencePurpose): boolean =>
+    (BACKGROUND_INFERENCE_PURPOSES as readonly string[]).includes(purpose);
+
+  it.each([...INFERENCE_PURPOSES])('sends no %s call over the deployment', (purpose) => {
+    // Every set of connections somebody could have, and every policy a caller
+    // could name for itself.
+    for (const candidates of [[system], [system, workspaceA], [system, aliceRouter], everybody]) {
+      for (const policy of [undefined, ['SYSTEM'], ['USER', 'WORKSPACE', 'SYSTEM']] as const) {
+        for (const principal of [alice, { kind: 'system' }, { kind: 'unattributed' }] as const) {
+          const resolution = resolveInferenceConnection({
+            request: { ...alicesCall, principal, purpose },
+            candidates,
+            policy,
+            deploymentKeyAllowed: false,
+          });
+          expect(resolution.ok && resolution.scope === 'SYSTEM').toBe(false);
+        }
+      }
+    }
+    expect(
+      resolveInferenceConnection({
+        request: { ...alicesCall, purpose, connectionId: 'sys-openrouter' },
+        candidates: everybody,
+        deploymentKeyAllowed: false,
+      }).ok,
+    ).toBe(false);
+  });
+
+  it.each([...INFERENCE_PURPOSES])('says for %s that a key of one’s own is missing', (purpose) => {
+    expect(
+      resolveInferenceConnection({
+        request: { ...alicesCall, purpose },
+        candidates: [system, bobRouter],
+        deploymentKeyAllowed: false,
+      }),
+    ).toMatchObject({ ok: false, code: 'deployment_key_not_allowed' });
+  });
+
+  it.each([...BACKGROUND_INFERENCE_PURPOSES])(
+    'pays %s with the workspace’s key, never with a person’s',
+    (purpose) => {
+      const request = { ...alicesCall, purpose };
+      expect(
+        resolveInferenceConnection({ request, candidates: everybody, deploymentKeyAllowed: false }),
+      ).toMatchObject({ ok: true, connectionId: 'ws-a' });
+      expect(
+        resolveInferenceConnection({
+          request,
+          candidates: [system, aliceRouter],
+          deploymentKeyAllowed: false,
+        }),
+      ).toMatchObject({ ok: false, code: 'deployment_key_not_allowed' });
+    },
+  );
+
+  it('keeps the order of what a person or a workspace could already pay for', () => {
+    for (const purpose of INFERENCE_PURPOSES.filter((entry) => !isBackground(entry))) {
+      expect(withoutDeploymentKey(INFERENCE_POLICIES[purpose])).toEqual(
+        INFERENCE_POLICIES[purpose].filter((scope) => scope !== 'SYSTEM'),
+      );
+    }
+    expect(withoutDeploymentKey(['SYSTEM'])).toEqual(['WORKSPACE']);
+    expect(withoutDeploymentKey([])).toEqual([]);
+  });
+
+  it('keeps the reason a connection of one’s own has for not serving', () => {
+    expect(
+      resolveInferenceConnection({
+        request: { ...alicesCall, purpose: 'chat' },
+        candidates: [system, { ...aliceRouter, status: 'DISABLED' }],
+        deploymentKeyAllowed: false,
+      }),
+    ).toMatchObject({ ok: false, code: 'connection_disabled' });
+  });
+
+  it('changes nothing while the key is allowed', () => {
+    for (const purpose of INFERENCE_PURPOSES) {
+      const input = { request: { ...alicesCall, purpose }, candidates: everybody };
+      expect(resolveInferenceConnection({ ...input, deploymentKeyAllowed: true })).toEqual(
+        resolveInferenceConnection(input),
+      );
+    }
   });
 });

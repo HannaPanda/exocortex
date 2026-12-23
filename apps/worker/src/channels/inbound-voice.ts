@@ -59,6 +59,8 @@ export function voiceRefusalText(
       return t('telegram.voice.disabled');
     case 'unavailable':
       return t('telegram.voice.unavailable', { url });
+    case 'own_key_required':
+      return t('telegram.voice.ownKeyRequired', { url });
     case 'connection_refused':
     case 'key_unreadable':
       return t('telegram.voice.connectionRefused', { url });

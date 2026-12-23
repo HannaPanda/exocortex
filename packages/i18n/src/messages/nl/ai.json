@@ -107,6 +107,7 @@
         "empty": "In de opname waren geen woorden te horen.",
         "connection_refused": "De AI-toegang voor spraakberichten accepteert momenteel niets.",
         "key_unreadable": "De sleutel van de AI-toegang kan niet worden gelezen.",
+        "own_key_required": "De sleutel van de installatie mag hier niet betalen, en er is geen eigen sleutel. Voeg in je instellingen onder „AI-providers” een eigen verbinding toe, of vraag de eigenaar van de werkruimte om in de instellingen daarvan onder „AI” een sleutel in te voeren.",
         "provider_failed": "Het transcriberen is mislukt. Probeer het alsjeblieft nog eens.",
         "timed_out": "Het transcriberen duurde te lang. Probeer het alsjeblieft nog eens.",
         "download_failed": "De opname kwam niet aan.",
@@ -175,6 +176,7 @@
       "nothing_to_compact": "Er viel niets samen te vatten: er stond hoogstens één bericht in de context.",
       "provider_failed": "De geschiedenis kon niet worden samengevat, het model reageerde niet. Hij blijft zoals hij was; probeer het opnieuw met /compact.",
       "key_unreadable": "De geschiedenis is niet samengevat: de eigen AI-sleutel van deze werkruimte kan niet worden gelezen.",
+      "own_key_required": "Het verloop is niet samengevat. De sleutel van de installatie mag hier niet betalen, en er is geen eigen sleutel. Voeg in je instellingen onder „AI-providers” een eigen verbinding toe, of vraag de eigenaar van de werkruimte om in de instellingen daarvan onder „AI” een sleutel in te voeren.",
       "abandoned": "Het samenvatten is afgebroken. De geschiedenis blijft zoals hij was; probeer het opnieuw met /compact."
     },
     "cancelFailed": "De uitvoering kon niet worden geannuleerd.",
@@ -364,6 +366,7 @@
       "nothing_to_name": "In deze chat staat nog niets waar een titel uit kan worden afgeleid.",
       "provider_failed": "Het model heeft geen bruikbare titel geleverd. Probeer het zo meteen nog eens.",
       "key_unreadable": "De eigen AI-sleutel van deze werkruimte is niet leesbaar, daarom kan er geen voorstel worden gedaan.",
+      "own_key_required": "De sleutel van de installatie mag hier niet betalen, en er is geen eigen sleutel. Voeg in je instellingen onder „AI-providers” een eigen verbinding toe, of vraag de eigenaar van de werkruimte om in de instellingen daarvan onder „AI” een sleutel in te voeren.",
       "timed_out": "Het voorstel duurde te lang. Probeer het zo meteen nog eens.",
       "error": "Het voorstel is mislukt."
     }

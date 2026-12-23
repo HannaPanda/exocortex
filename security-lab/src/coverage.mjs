@@ -125,6 +125,16 @@ export const COVERAGE = [
     ],
   },
   {
+    id: 'own-key',
+    title: 'The installation’s key pays for nothing where it may not (ADR-156)',
+    stage: 1,
+    lab: ['own-key.spec.ts'],
+    elsewhere: [
+      'packages/contracts/src/inference-policies.test.ts',
+      'apps/worker/src/no-deployment-key.integration.test.ts',
+    ],
+  },
+  {
     id: 'telegram',
     title:
       '#211: a linked Telegram chat widens nothing (webhook, senders, run rights, foreign text, approvals, approval buttons, files, voice messages, drawn pictures, unlinking, notify scope)',

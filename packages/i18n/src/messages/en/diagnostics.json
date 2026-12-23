@@ -65,7 +65,7 @@
     "undecryptable": "This workspace has configured its own AI key, but this installation can no longer decrypt it. As a result, no request was sent and no other key was used as a fallback: this run did not cost anyone anything.",
     "noEncryptionKey": "This workspace has configured its own AI key, but this installation is missing the key needed to read it. As a result, no request was sent and no other key was used as a fallback: this run did not cost anyone anything.",
     "hint": {
-      "undecryptable": "Whoever manages the key can re-enter it in the workspace settings under “AI”. If it is removed there, requests will use the installation’s key again.",
+      "undecryptable": "Whoever manages the key can re-enter it in the workspace settings under “AI”. If it is removed there, requests will use the installation’s key again, if it may pay here.",
       "noEncryptionKey": "Only the person who runs this installation can fix this (the CREDENTIAL_ENCRYPTION_KEY setting). Afterwards, the workspace’s key must be re-entered."
     }
   },
@@ -81,11 +81,12 @@
     "scope_not_allowed": "The selected connection for {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} must not be used for chat.",
     "provider_not_allowed_person": "You have not allowed {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} to see your tasks. The request to {model} was therefore not sent and was not passed on to another provider either.",
     "provider_not_allowed_workspace": "This workspace does not allow {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} to see its content. The request to {model} was therefore not sent and was not passed on to another provider either.",
+    "deployment_key_not_allowed": "There is no key of your own for {model} at {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}}, neither yours nor the workspace’s. The installation’s key may not pay here.",
     "nobodyPaid": "Nothing was requested, and no other key stepped in: this run did not cost anyone anything.",
     "hint": {
       "no_connection": "Add your own {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} connection in your settings under “AI Providers”, or choose another model.",
       "connection_not_found": "Send the message again: what is now configured in your settings under “AI Providers” will apply.",
-      "connection_disabled": "Turn the connection back on in your settings under “AI Providers”, or delete it: without a personal connection, chat runs through the workspace or installation again.",
+      "connection_disabled": "Turn the connection back on in your settings under “AI Providers”, or delete it: without a personal connection, chat runs through the workspace or installation again, where its key may pay here.",
       "connection_revoked": "Delete the connection in your settings under “AI Providers” or create a new one.",
       "purpose_not_allowed": "Whoever manages the connection can enable it for chat. Until then, choosing another model will help.",
       "connection_ambiguous": "Set an order for chat in your settings under “AI Providers”: the first {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} connection in it will answer the request.",
@@ -93,7 +94,8 @@
       "workspace_required": "Only whoever operates the installation can fix this.",
       "scope_not_allowed": "Choose a different connection for chat in your settings under “AI Providers”.",
       "provider_not_allowed_person": "In your settings under “AI providers”, you can choose which providers are allowed to see your tasks. Otherwise, using a model from an allowed provider will help.",
-      "provider_not_allowed_workspace": "Owners and admins of the workspace specify which providers are allowed to see its content in its settings under “AI”. Otherwise, using a model from an allowed provider will help."
+      "provider_not_allowed_workspace": "Owners and admins of the workspace specify which providers are allowed to see its content in its settings under “AI”. Otherwise, using a model from an allowed provider will help.",
+      "deployment_key_not_allowed": "Add a connection of your own in your settings under “AI Providers”, or ask the workspace’s owner to enter a key in its settings under “AI”. Or choose a model that already has a key."
     }
   },
   "personalProviderFailed": {

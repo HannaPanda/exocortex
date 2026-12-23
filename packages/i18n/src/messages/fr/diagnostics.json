@@ -65,7 +65,7 @@
     "undecryptable": "Cet espace de travail a configuré sa propre clé d’IA, mais l’installation ne peut plus la déchiffrer. Rien n’a donc été demandé et aucune autre clé n’a pris le relais : cette exécution n’a rien coûté à personne.",
     "noEncryptionKey": "Cet espace de travail a configuré sa propre clé d’IA, mais il manque à l’installation la clé permettant de la lire. Rien n’a donc été demandé et aucune autre clé n’a pris le relais : cette exécution n’a rien coûté à personne.",
     "hint": {
-      "undecryptable": "La personne qui gère la clé peut la saisir à nouveau dans les paramètres de l’espace de travail, sous « IA ». Si elle y est supprimée, les requêtes passeront à nouveau par la clé de l’installation.",
+      "undecryptable": "La personne qui gère la clé peut la saisir à nouveau dans les paramètres de l’espace de travail, sous « IA ». Si elle y est supprimée, les requêtes passeront à nouveau par la clé de l’installation si elle peut payer ici.",
       "noEncryptionKey": "Seule la personne qui administre l’installation peut corriger cela (le paramètre CREDENTIAL_ENCRYPTION_KEY). Ensuite, la clé de l’espace de travail devra être saisie à nouveau."
     }
   },
@@ -81,11 +81,12 @@
     "scope_not_allowed": "La connexion choisie pour {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} ne peut pas être utilisée pour le chat.",
     "provider_not_allowed_person": "Tu n’as pas autorisé {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} à voir tes requêtes. La demande à {model} n’a donc pas été envoyée ni transmise à un autre fournisseur.",
     "provider_not_allowed_workspace": "Cet espace de travail n’autorise pas {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} à voir son contenu. La demande à {model} n’a donc pas été envoyée ni transmise à un autre fournisseur.",
+    "deployment_key_not_allowed": "Il n’y a pas de clé pour {model} chez {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}}, ni la tienne ni celle de l’espace de travail. La clé de l’installation ne peut pas payer ici.",
     "nobodyPaid": "Aucune requête n’a été effectuée et aucune autre clé n’a pris le relais : cette exécution n’a rien coûté à personne.",
     "hint": {
       "no_connection": "Ajoute ta propre connexion {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} dans tes paramètres sous « Fournisseurs d’IA », ou choisis un autre modèle.",
       "connection_not_found": "Renvoie le message : la configuration actuelle dans tes paramètres sous « Fournisseurs d’IA » sera alors prise en compte.",
-      "connection_disabled": "Réactive la connexion dans tes paramètres sous « Fournisseurs d’IA » ou supprime-la : sans connexion personnelle, le chat repasse par l’espace de travail ou l’installation.",
+      "connection_disabled": "Réactive la connexion dans tes paramètres sous « Fournisseurs d’IA » ou supprime-la : sans connexion personnelle, le chat repasse par l’espace de travail ou l’installation si sa clé peut payer ici.",
       "connection_revoked": "Supprime la connexion dans tes paramètres sous « Fournisseurs d’IA » ou crées-en une nouvelle.",
       "purpose_not_allowed": "La personne qui gère la connexion peut l’autoriser pour le chat. En attendant, tu peux utiliser un autre modèle.",
       "connection_ambiguous": "Définis un ordre de priorité pour le chat dans tes paramètres sous « Fournisseurs d’IA » : la première connexion {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} de la liste répondra à la demande.",
@@ -93,7 +94,8 @@
       "workspace_required": "Seule la personne qui administre l’installation peut résoudre ce problème.",
       "scope_not_allowed": "Choisis une autre connexion pour le chat dans tes paramètres sous « Fournisseurs d’IA ».",
       "provider_not_allowed_person": "Dans tes paramètres, sous « Fournisseurs d’IA », tu peux définir quels fournisseurs ont le droit de voir tes requêtes. Sinon, choisis un modèle d’un fournisseur que tu as autorisé.",
-      "provider_not_allowed_workspace": "Les propriétaires et admins de l’espace de travail définissent les fournisseurs autorisés à voir le contenu dans ses paramètres, sous « IA ». Sinon, choisis un modèle d’un fournisseur autorisé."
+      "provider_not_allowed_workspace": "Les propriétaires et admins de l’espace de travail définissent les fournisseurs autorisés à voir le contenu dans ses paramètres, sous « IA ». Sinon, choisis un modèle d’un fournisseur autorisé.",
+      "deployment_key_not_allowed": "Ajoute ta propre connexion dans tes paramètres sous « Fournisseurs d’IA », ou demande au propriétaire de l’espace de travail de saisir une clé dans ses paramètres sous « IA ». Ou choisis un modèle pour lequel une clé existe déjà."
     }
   },
   "personalProviderFailed": {

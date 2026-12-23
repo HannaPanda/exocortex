@@ -549,6 +549,7 @@
       "view": "Visualizza",
       "textErrors": {
         "pdfDisabled": "L’estrazione dai PDF è disattivata in questa installazione.",
+        "ownKeyRequired": "La chiave dell’installazione non può pagare per quest’area di lavoro, che non ne ha una propria. Il proprietario dell’area di lavoro può inserire una chiave nelle relative impostazioni sotto «IA».",
         "officeDisabled": "L’estrazione dai file Office è disattivata in questa installazione.",
         "tooLarge": "Il file supera la dimensione massima prevista per l’estrazione.",
         "noTextLayer": "Il PDF non ha un livello di testo leggibile.",

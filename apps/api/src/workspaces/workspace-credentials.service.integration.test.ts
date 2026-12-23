@@ -16,6 +16,7 @@ import { createLogger, type Logger } from '@exocortex/logger';
 
 import { AppError } from '../common/app-error';
 import { OutboxService } from '../common/outbox.service';
+import { SettingsService } from '../platform/settings.service';
 
 import { WorkspaceCredentialsService } from './workspace-credentials.service';
 
@@ -60,6 +61,7 @@ function readStored(row: Awaited<ReturnType<typeof storedConnections>>[number]):
 
 let service: WorkspaceCredentialsService;
 let withoutKey: WorkspaceCredentialsService;
+let settings: SettingsService;
 let ownerId: string;
 let adminId: string;
 let workspaceId: string;
@@ -68,13 +70,21 @@ beforeAll(async () => {
   prisma = createPrismaClient({ databaseUrl: process.env.DATABASE_URL });
   const access = new WorkspaceAccessService(prisma);
   const outbox = new OutboxService(prisma, logger);
+  settings = new SettingsService(prisma, logger, outbox);
   service = new WorkspaceCredentialsService(
     prisma,
     envWith(deploymentKey.toString('base64')),
     access,
     outbox,
+    settings,
   );
-  withoutKey = new WorkspaceCredentialsService(prisma, envWith(undefined), access, outbox);
+  withoutKey = new WorkspaceCredentialsService(
+    prisma,
+    envWith(undefined),
+    access,
+    outbox,
+    settings,
+  );
 
   const suffix = Date.now().toString(36);
   const [owner, admin] = await Promise.all([
@@ -252,6 +262,20 @@ describe('reading and removing', () => {
       hint: '',
     });
     expect(response.available).toBe(true);
+  });
+
+  it('says whether the deployment’s key may step in where none is stored (issue #418)', async () => {
+    expect((await service.list(workspaceId, ownerId)).deploymentKeyAllowed).toBe(true);
+    await prisma.workspaceSetting.create({
+      data: { workspaceId, key: 'ai.deploymentKeyAllowed', value: false },
+    });
+    settings.invalidateWorkspace(workspaceId);
+    try {
+      expect((await service.list(workspaceId, ownerId)).deploymentKeyAllowed).toBe(false);
+    } finally {
+      await prisma.workspaceSetting.deleteMany({ where: { workspaceId } });
+      settings.invalidateWorkspace(workspaceId);
+    }
   });
 
   it('reports an unconfigured deployment so the form can say why', async () => {

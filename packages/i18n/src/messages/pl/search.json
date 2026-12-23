@@ -170,6 +170,7 @@
       "ai_unavailable": "Sztuczna inteligencja jest wyłączona w tym obszarze roboczym lub brak przypisanego modelu.",
       "provider_failed": "Tym razem model nie odpowiedział.",
       "key_unreadable": "Nie można odczytać własnego klucza SI tego obszaru roboczego.",
+      "own_key_required": "Klucz instalacji nie może tu płacić, a własnego klucza nie ma. Dodaj własne połączenie w swoich ustawieniach w sekcji „Dostawcy AI” albo poproś właściciela obszaru roboczego o wpisanie klucza w jego ustawieniach w sekcji „AI”.",
       "timed_out": "Odpowiedź nie nadeszła na czas.",
       "error": "Nie udało się pobrać szybkiej odpowiedzi."
     }

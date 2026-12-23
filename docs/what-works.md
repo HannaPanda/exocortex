@@ -348,7 +348,9 @@ what is deliberately missing in the [README](../README.md#not-built).
   ends): a person's own key pays their chats, is never usable by anybody else,
   and only the person's own order steps in when it refuses before answering;
   a connection switched off or deleted while a run waited refuses that run
-  (#406, #405, ADR-129)
+  (#406, #405, ADR-129). An installation or
+  a single workspace can take the installation's own key out: then a person's or
+  the workspace's key pays, or nothing is sent (#418, ADR-156)
 - work items for delegated work: a goal, acceptance criteria, context and
   result pages, a budget and a due date, handed between people, agent
   accounts and the built-in AI in any direction, with a status that is a

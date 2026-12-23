@@ -63,6 +63,8 @@ export const overviewErrorDetailSchema = z.discriminatedUnion('code', [
   z.object({ code: z.literal('no_children') }),
   /** More sub-pages than `overview.maxChildren`; the list stays, no intro is composed. */
   z.object({ code: z.literal('too_many_children'), maxChildren: z.number().int().nonnegative() }),
+  /** Only the deployment's key could pay, and it may not here (issue #418). */
+  z.object({ code: z.literal('own_key_required') }),
   /** The model call failed; the reason is in the worker's log. */
   z.object({ code: z.literal('composition_failed') }),
 ]);
@@ -75,6 +77,8 @@ export function overviewErrorMessage(detail: OverviewErrorDetail): string {
       return 'This overview page has no sub-pages yet.';
     case 'too_many_children':
       return `This overview page has more than ${detail.maxChildren} sub-pages; the list stays complete, no intro is composed.`;
+    case 'own_key_required':
+      return "The deployment's key may not pay for this workspace, and it has none of its own.";
     case 'composition_failed':
       return 'The intro could not be composed.';
   }

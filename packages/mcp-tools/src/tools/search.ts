@@ -223,6 +223,8 @@ const SEARCH_ANSWER_FAILURE: Record<SearchAnswerFailure, string> = {
   nothing_found: 'Keine Seite passt zu der Frage; es wurde kein Modell gefragt.',
   ai_unavailable: 'Die KI ist für diesen Arbeitsbereich ausgeschaltet oder ohne Modell.',
   provider_failed: 'Das Modell hat nicht oder leer geantwortet.',
+  own_key_required:
+    'Der Schlüssel der Installation darf hier nicht zahlen, und es gibt keinen eigenen. Die Person legt unter Einstellungen, KI-Anbieter eine eigene Verbindung an, oder der Besitzer trägt in den Arbeitsbereich-Einstellungen unter „KI“ einen Schlüssel ein.',
   key_unreadable: 'Der eigene KI-Schlüssel des Arbeitsbereichs ist nicht lesbar.',
   timed_out: 'Die Antwort kam nicht rechtzeitig.',
 };

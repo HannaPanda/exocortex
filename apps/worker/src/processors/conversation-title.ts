@@ -7,7 +7,12 @@ import {
 import { type AiSideCharge, type PrismaClient } from '@exocortex/database';
 import { type JobHandler } from '@exocortex/queue';
 
-import { chooseCompanion, type CompanionProviderFor, countedCompanion } from '../companion';
+import {
+  chooseCompanion,
+  companionFailure,
+  type CompanionProviderFor,
+  countedCompanion,
+} from '../companion';
 
 /**
  * Suggests a title for a conversation because its owner asked (issue #233).
@@ -165,7 +170,7 @@ export function createConversationTitleProcessor(
       });
       return {
         outcome: 'failed',
-        reason: companion.reason === 'key_unreadable' ? 'key_unreadable' : 'provider_failed',
+        reason: companionFailure(companion.reason),
       };
     }
     const provider = countedCompanion(companion, 'title', dependencies.charge);

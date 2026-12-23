@@ -2370,5 +2370,14 @@
       "p4": "Les agents lisent la liste avec exo_foreign_content et révoquent un marquage avec exo_foreign_mark_revoke."
     },
     "where": "Paramètres, Contenus externes."
+  },
+  "ki-ohne-installationsschluessel": {
+    "title": "Utiliser l’IA uniquement avec sa propre clé",
+    "summary": "La personne qui gère l’installation peut décider que sa clé IA ne paie rien. C’est alors la clé d’une personne ou celle de l’espace de travail qui paie, ou rien n’est envoyé. Un espace de travail peut aussi le décider pour lui seul.",
+    "details": {
+      "p1": "Le réglage s’appelle « La clé de l’installation peut payer » et il est activé, comme avant. S’il est désactivé et qu’il manque une clé, chaque fonction d’IA t’indique ce qui manque et où le saisir : ta propre connexion sous « Fournisseurs d’IA », ou la clé de l’espace de travail dans ses paramètres sous « IA ». Cela vaut aussi pour les images, les messages vocaux et la lecture à voix haute.",
+      "p2": "Le travail en arrière-plan n’est payé que par la clé de l’espace de travail, jamais par celle d’une personne. Sans elle, il est en pause : la recherche ne trouve que des mots, les pages d’aperçu n’ont pas d’introduction et les fichiers non vérifiés sont considérés comme étrangers. Ce qui tourne sur le serveur lui-même continue. Les agents lisent l’état avec exo_ai_privacy."
+    },
+    "where": "Administration, Paramètres (pour l’installation) et paramètres de l’espace de travail, IA (pour l’espace de travail)."
   }
 }

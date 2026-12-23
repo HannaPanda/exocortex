@@ -304,6 +304,8 @@ function seenAs(file: AiConversationMessage['attachments'][number]): string {
 const COMPACTION_ERROR_LINE: Record<AiConversationCompactionError, string> = {
   nothing_to_compact: 'es gab nichts zusammenzufassen',
   provider_failed: 'das Modell hat nicht geantwortet',
+  own_key_required:
+    'der Schlüssel der Installation darf hier nicht zahlen, und es gibt keinen eigenen (Einstellungen, KI-Anbieter, oder Arbeitsbereich-Einstellungen, KI)',
   key_unreadable: 'der eigene KI-Schlüssel des Arbeitsbereichs ist nicht lesbar',
   abandoned: 'abgebrochen',
 };

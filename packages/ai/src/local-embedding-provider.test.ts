@@ -104,6 +104,7 @@ describe('LocalEmbeddingProvider (issue #153)', () => {
       texts: ['9'.repeat(9_000)],
       model: 'local/embeddinggemma-2:270m@256',
       correlationId: 'c',
+      workspaceId: 'w',
     });
     expect(answer).toHaveLength(1);
     expect(bodies).toHaveLength(2);
@@ -117,7 +118,12 @@ describe('createEmbeddingClient with two providers', () => {
     const { bodies, provider } = server((body) => vectors(body));
     const client = createEmbeddingClient({ openrouter: null, local: provider })!;
     await expect(
-      client.embed({ texts: ['a'], model: 'openai/text-embedding-3-small', correlationId: 'c' }),
+      client.embed({
+        texts: ['a'],
+        model: 'openai/text-embedding-3-small',
+        correlationId: 'c',
+        workspaceId: 'w',
+      }),
     ).rejects.toMatchObject({ code: 'ai_embedding_unavailable' });
     expect(bodies).toHaveLength(0);
     expect(createEmbeddingClient({ openrouter: null, local: null })).toBeNull();

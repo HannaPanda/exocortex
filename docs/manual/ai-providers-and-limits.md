@@ -15,7 +15,7 @@ Which company sees your text, who pays, and what the AI is not allowed to do.
 
 ## Keys and providers
 
-<!-- features: eigene-ki-verbindungen ki-anbieter-freigeben -->
+<!-- features: eigene-ki-verbindungen ki-anbieter-freigeben ki-ohne-installationsschluessel -->
 
 <a id="eigene-ki-verbindungen"></a>
 
@@ -53,6 +53,19 @@ Agents read both lists with `exo_ai_privacy` and set your own with `exo_ai_priva
 - **Where:** Settings, AI providers (your list) and Workspace settings, AI (the workspace’s list).
 - **Settings:** `ai.providerOpenrouterAllowed`, `ai.providerSyntheticAllowed`, `ai.providerClineAllowed`, `ai.providerElevenlabsAllowed`
 - **For agents:** `exo_ai_privacy`, `exo_ai_privacy_set`
+
+<a id="ki-ohne-installationsschluessel"></a>
+
+### Run AI only on your own key
+
+**Whoever runs the installation can decide that its AI key pays for nothing. Then a person’s or the workspace’s own key pays, or nothing is sent. A workspace can also decide this just for itself.**
+
+The switch is called “Installation’s key may pay” and is on, as before. If it is off and there is no key of your own, every AI function tells you what is missing and where to enter it: your own connection under “AI Providers”, or the workspace’s key in its settings under “AI”. This also applies to images, voice messages, and reading aloud.
+
+Background work is paid only by the workspace’s key, never by an individual person’s. If it is missing, that work pauses: search only finds words, overview pages get no introduction, and unchecked files count as foreign. Anything running on the server itself keeps running. Agents read the state with `exo_ai_privacy`.
+
+- **Where:** Administration, Settings (for the installation) and Workspace settings, AI (for the workspace).
+- **Settings:** `ai.deploymentKeyAllowed`
 
 <!-- /features -->
 

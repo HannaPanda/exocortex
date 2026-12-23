@@ -79,6 +79,7 @@
       "disabled": "Les messages vocaux sont désactivés sur ce serveur. Écris-moi plutôt par texte.",
       "unavailable": "Les messages vocaux ne sont pas activés dans ton espace de travail et tu n’as pas d’accès IA configuré pour cela. Écris-moi plutôt par texte, ou regarde ici : {url}",
       "connectionRefused": "L’accès IA pour les messages vocaux n’accepte rien pour le moment. Regarde ici : {url}",
+      "ownKeyRequired": "Les messages vocaux nécessitent ton propre accès IA : la clé du serveur ne peut pas payer ici. Écris-moi plutôt par texte, ou regarde ici : {url}",
       "tooLong": "J’accepte les messages vocaux jusqu’à {minutes} minutes. Découpe-les s’il te plaît, ou écris-moi.",
       "tooLarge": "Ce message vocal est trop volumineux pour moi. Découpe-le s’il te plaît, ou écris-moi.",
       "unsupported": "Je ne peux pas lire cet enregistrement. Envoie-le sous forme de message vocal standard, s’il te plaît.",

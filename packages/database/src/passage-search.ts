@@ -19,7 +19,12 @@ import {
   indexedAt,
 } from './embedding-space-guard';
 import { keywordMatchSql } from './search';
-import { type EmbeddingClient, type SemanticOptions } from './semantic-search';
+import {
+  askEmbeddingWorkspace,
+  type EmbeddingClient,
+  type EmbeddingWorkspacePort,
+  type SemanticOptions,
+} from './semantic-search';
 
 /**
  * Where one request may look: a workspace, and within it either everything
@@ -72,11 +77,10 @@ export interface PostgresPassageSearchOptions {
   options: () => Promise<SemanticOptions | null>;
   logger: Logger;
   /**
-   * Whether a workspace allows the embedding provider to see its content
-   * (issue #406, stage 4). The query is embedded only when every workspace
-   * asked allows it; otherwise the answer is the keyword passages alone.
+   * See `EmbeddingWorkspacePort`. The question is embedded only when every
+   * workspace asked allows it; otherwise the keyword passages are the answer.
    */
-  semanticAllowed?: (workspaceId: string, model: string) => Promise<boolean>;
+  embeddingWorkspace?: EmbeddingWorkspacePort;
 }
 
 interface KeywordRow {
@@ -156,16 +160,22 @@ export class PostgresPassageSearch implements PassageSearchPort {
     const keyword = keywordPassageList(await this.keywordPages(query), tokens);
 
     const semanticOptions = this.deps.embeddings === null ? null : await this.deps.options();
-    if (
-      semanticOptions === null ||
-      !(await this.semanticAllowedFor(query, semanticOptions.model))
-    ) {
+    const workspaceId =
+      semanticOptions === null
+        ? null
+        : await askEmbeddingWorkspace(
+            this.deps.embeddingWorkspace,
+            query.scopes.map((scope) => scope.workspaceId),
+            semanticOptions.model,
+            this.deps.logger,
+          );
+    if (semanticOptions === null || workspaceId === null) {
       return { candidates: fusePassages(keyword, [], 0), stages: ['keyword'] };
     }
 
     let semantic: RankedPassage[];
     try {
-      semantic = await this.semanticPassages(query, semanticOptions);
+      semantic = await this.semanticPassages(query, semanticOptions, workspaceId);
     } catch (error) {
       this.deps.logger.warn('Semantic passage search failed, answering from full-text only', {
         reason: error instanceof Error ? error.message : String(error),
@@ -227,23 +237,6 @@ export class PostgresPassageSearch implements PassageSearchPort {
     }));
   }
 
-  /** Whether every workspace of the query allows the embedding provider (stage 4). */
-  private async semanticAllowedFor(query: PassageSearchQuery, model: string): Promise<boolean> {
-    const check = this.deps.semanticAllowed;
-    if (check === undefined) return true;
-    try {
-      for (const scope of query.scopes) {
-        if (!(await check(scope.workspaceId, model))) return false;
-      }
-      return true;
-    } catch (error) {
-      this.deps.logger.warn('Could not read which providers a workspace allows; keyword only', {
-        reason: error instanceof Error ? error.message : String(error),
-      });
-      return false;
-    }
-  }
-
   /**
    * The nearest passage rows, not folded to one per page.
    *
@@ -260,6 +253,8 @@ export class PostgresPassageSearch implements PassageSearchPort {
   private async semanticPassages(
     query: PassageSearchQuery,
     semantic: SemanticOptions,
+    /** The workspace the question is embedded for. */
+    workspaceId: string,
   ): Promise<RankedPassage[]> {
     const client = this.deps.embeddings;
     if (client === null) return [];
@@ -271,6 +266,7 @@ export class PostgresPassageSearch implements PassageSearchPort {
       model: semantic.model,
       correlationId: 'context-compile',
       purpose: 'query',
+      workspaceId,
     });
     if (vector === undefined || vector.length !== space.dimensions) return [];
     const distance = cosineDistance(space.dimensions);

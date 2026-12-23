@@ -132,6 +132,7 @@
       "ai_unavailable": "Vorschläge brauchen die KI, und die ist hier ausgeschaltet oder ohne Modell.",
       "provider_failed": "Das Modell hat keinen brauchbaren Vorschlag geliefert. Versuch es noch einmal.",
       "key_unreadable": "Der eigene KI-Schlüssel dieses Arbeitsbereichs ist nicht lesbar. Bitte in den Einstellungen neu eintragen.",
+      "own_key_required": "Der Schlüssel der Installation darf hier nicht zahlen, und es gibt keinen eigenen. Leg in deinen Einstellungen unter „KI-Anbieter“ eine eigene Verbindung an, oder bitte den Besitzer des Arbeitsbereichs, in dessen Einstellungen unter „KI“ einen Schlüssel einzutragen.",
       "timed_out": "Der Vorschlag hat zu lange gedauert. Versuch es noch einmal.",
       "error": "Die Anfrage ist fehlgeschlagen."
     }
@@ -193,6 +194,7 @@
         "undecryptable": "Dieser Arbeitsbereich hat einen eigenen KI-Schlüssel hinterlegt, den die Installation nicht mehr entschlüsseln kann. Es wurde kein Bild angefragt, und es ist kein anderer Schlüssel eingesprungen. Wer den Schlüssel verwaltet, trägt ihn in den Arbeitsbereich-Einstellungen unter „KI“ neu ein.",
         "noEncryptionKey": "Dieser Arbeitsbereich hat einen eigenen KI-Schlüssel hinterlegt, aber der Installation fehlt der Schlüssel, mit dem sie ihn lesen könnte. Es wurde kein Bild angefragt, und es ist kein anderer Schlüssel eingesprungen. Beheben kann das nur, wer die Installation betreibt."
       },
+      "own_key_required": "Es wurde kein Bild angefragt. Der Schlüssel der Installation darf hier nicht zahlen, und es gibt keinen eigenen. Leg in deinen Einstellungen unter „KI-Anbieter“ eine eigene Verbindung an, oder bitte den Besitzer des Arbeitsbereichs, in dessen Einstellungen unter „KI“ einen Schlüssel einzutragen.",
       "failed": "Das Titelbild konnte nicht erzeugt werden. Bitte erneut versuchen."
     }
   },
@@ -210,7 +212,8 @@
     "errors": {
       "no_children": "Diese Übersichtsseite hat noch keine Unterseiten.",
       "too_many_children": "Diese Übersichtsseite hat mehr als {maxChildren} Unterseiten. Die Liste unten bleibt vollständig, ein Vorspann wird nicht erzeugt.",
-      "composition_failed": "Der Vorspann konnte nicht erzeugt werden."
+      "composition_failed": "Der Vorspann konnte nicht erzeugt werden.",
+      "own_key_required": "Der Vorspann ruht. Der Schlüssel der Installation darf für diesen Arbeitsbereich nicht zahlen, und er hat keinen eigenen. Der Besitzer des Arbeitsbereichs kann in dessen Einstellungen unter „KI“ einen Schlüssel eintragen."
     }
   },
   "propertiesDialog": {

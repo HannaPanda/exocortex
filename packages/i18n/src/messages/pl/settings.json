@@ -161,6 +161,7 @@
       "loadError": "Nie udało się załadować stanu czytania na głos.",
       "offHere": "Na tym serwerze czytanie na głos jest wyłączone.",
       "noKey": "Do czytania na głos brakuje klucza ElevenLabs. Dodaj własne połączenie w sekcji „Dostawcy AI” lub poproś administrację o klucz dla serwera.",
+      "ownKeyRequired": "Do czytania na głos potrzebny jest własny klucz ElevenLabs: klucz serwera nie może tu płacić. Dodaj własne połączenie w sekcji „Dostawcy AI”.",
       "providerNotAllowed": "ElevenLabs nie ma twojej zgody w sekcji „Dostawcy AI”. Z tego powodu nic nie będzie czytane na głos.",
       "connectionRefused": "Twoje połączenie z ElevenLabs jest wyłączone albo jest ich kilka. Pozostaw dokładnie jedno włączone w sekcji „Dostawcy AI”.",
       "intro": "Pod każdą gotową odpowiedzią na czacie znajduje się głośnik, który czyta ją na głos. Zanim to zadziała, musisz tutaj jednorazowo wyrazić zgodę.",
@@ -517,6 +518,10 @@
       "speechModel": {
         "label": "Model do czytania na głos",
         "help": "Model w ElevenLabs, który czyta na głos, na przykład eleven_flash_v2_5 (szybki, połowa ceny za znak) lub eleven_multilingual_v2. Zmiana modelu wymaga ponownego wyrażenia zgody przez każdą osobę."
+      },
+      "deploymentKeyAllowed": {
+        "label": "Klucz instalacji może płacić",
+        "help": "Wyłączone oznacza, że płaci tylko własny klucz: osoby lub obszaru roboczego. Jeśli go brakuje, nic nie jest wysyłane. Za pracę w tle płaci tylko klucz obszaru roboczego, nigdy klucz osoby. Gdy go brakuje, praca w tle jest wstrzymana: wyszukiwanie znajduje wtedy tylko słowa, a niesprawdzone pliki są traktowane jako obce. Usługi na tym serwerze działają dalej. Obszar roboczy może to tylko wyłączyć, nigdy włączyć wbrew instalacji."
       }
     },
     "memory": {
@@ -1078,6 +1083,7 @@
     "readOnly": "Własny klucz dodaje właściciel lub właścicielka tego obszaru roboczego. Osoby tu pracujące zauważą to wyłącznie na rachunku.",
     "loading": "Ładowanie klucza…",
     "unavailable": "Ta instalacja nie może zapisywać własnych kluczy: brakuje jej klucza do szyfrowania. Dopóki tak jest, wszystkie zapytania korzystają z klucza instalacji.",
+    "unavailableOwnOnly": "Ta instalacja nie może zapisywać własnych kluczy: brakuje jej klucza do szyfrowania. Klucz instalacji nie może tu płacić, więc AI jest wstrzymane. Naprawić to może tylko osoba prowadząca instalację.",
     "ownKey": "Własny klucz",
     "endsWith": "kończy się na {hint}",
     "hintUnknown": "nieznany",
@@ -1085,13 +1091,16 @@
     "lastUsed": "ostatnio użyty: {date}",
     "deploymentKey": "Klucz instalacji",
     "deploymentKeyHint": "Uruchomienia AI w tym miejscu obciążają rachunek instalacji.",
+    "noKey": "Brak klucza",
+    "noKeyHint": "Klucz instalacji nie może tu płacić. Dopóki go nie wpiszesz, AI działa tylko z własnymi połączeniami osób. Praca w tle jest wstrzymana, a wyszukiwanie znajduje tylko słowa.",
     "inputLabel": "Klucz OpenRouter",
     "placeholderReplace": "Wprowadź nowy klucz",
     "replace": "Zastąp",
     "save": "Zapisz",
     "remove": "Usuń klucz",
     "saved": "Zapisano. Od następnego uruchomienia używany będzie ten klucz.",
-    "footnote": "Klucz jest przechowywany w postaci zaszyfrowanej i nigdy więcej nie zostanie wyświetlony. Pokrywa on koszty zadań AI tego obszaru roboczego. Wyszukiwanie nadal korzysta z klucza instalacji, ponieważ wszystkie osadzenia muszą znajdować się w tej samej przestrzeni wektorowej."
+    "footnote": "Klucz jest przechowywany w postaci zaszyfrowanej i nigdy więcej nie zostanie wyświetlony. Pokrywa on koszty zadań AI tego obszaru roboczego. Wyszukiwanie nadal korzysta z klucza instalacji, ponieważ wszystkie osadzenia muszą znajdować się w tej samej przestrzeni wektorowej.",
+    "footnoteOwnOnly": "Klucz jest przechowywany w postaci zaszyfrowanej i nigdy więcej nie zostanie wyświetlony. Pokrywa wszystko, co AI robi dla tego obszaru roboczego, także wyszukiwanie i pracę w tle."
   },
   "workspace": {
     "loading": "Ładowanie obszaru roboczego…",
@@ -1102,7 +1111,7 @@
     "saved": "Zapisano.",
     "aiKey": {
       "title": "Własny klucz AI",
-      "description": "Bez własnego klucza zapytania z tego obszaru roboczego korzystają z klucza instalacji."
+      "description": "Bez własnego klucza zapytania z tego obszaru roboczego korzystają z klucza instalacji, jeśli może on tu płacić."
     },
     "aiRules": {
       "title": "Reguły AI",

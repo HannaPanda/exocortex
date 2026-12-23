@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 
-import { workspacesRefusingProvider } from '@exocortex/auth';
+import { workspacesWithoutEmbedding } from '@exocortex/auth';
 import { type ApiEnv } from '@exocortex/config';
 import {
   type EmbeddingIndex,
@@ -42,7 +42,7 @@ export class EmbeddingIndexesService {
       this.settings.get(),
       this.named(),
       countEmbeddingIndexes(this.prisma),
-      workspacesRefusingProvider(this.prisma, 'openrouter'),
+      workspacesWithoutEmbedding(this.prisma, (this.env.OPENROUTER_API_KEY ?? '').length > 0),
     ]);
     const byKey = new Map(counts.map((entry) => [entry.key, entry]));
     const indexes: EmbeddingIndex[] = [];

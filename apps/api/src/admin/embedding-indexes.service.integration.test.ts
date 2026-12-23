@@ -73,7 +73,8 @@ beforeAll(async () => {
   };
   service = new EmbeddingIndexesService(
     prisma,
-    env,
+    // Somebody has to be able to pay before a page counts as owed a vector.
+    { ...env, OPENROUTER_API_KEY: 'test-key' },
     createLogger({ name: 'embedding-indexes-test', level: 'silent' }),
     { get: async () => settings } as unknown as SettingsService,
   );

@@ -92,6 +92,14 @@ export const AI_FEATURES: readonly RegisteredFeature[] = [
     tools: ['exo_ai_privacy', 'exo_ai_privacy_set'],
   }),
   defineFeature({
+    id: 'ki-ohne-installationsschluessel',
+    area: 'ki',
+    since: '2026-12-23',
+    references: ['#418', 'ADR-156'],
+    ui: { path: '/admin/einstellungen' },
+    settings: ['ai.deploymentKeyAllowed'],
+  }),
+  defineFeature({
     id: 'chat-ohne-seite',
     area: 'ki',
     since: '2026-11-26',

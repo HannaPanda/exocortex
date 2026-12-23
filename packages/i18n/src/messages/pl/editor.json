@@ -549,6 +549,7 @@
       "view": "Podgląd",
       "textErrors": {
         "pdfDisabled": "Wyodrębnianie z plików PDF jest wyłączone w tej instalacji.",
+        "ownKeyRequired": "Klucz instalacji nie może płacić za ten obszar roboczy, a on nie ma własnego. Właściciel obszaru roboczego może wpisać klucz w jego ustawieniach w sekcji „AI”.",
         "officeDisabled": "Wyodrębnianie z plików pakietu Office jest wyłączone w tej instalacji.",
         "tooLarge": "Plik przekracza limit rozmiaru plików do wyodrębniania tekstu.",
         "noTextLayer": "Plik PDF nie ma czytelnej warstwy tekstowej.",

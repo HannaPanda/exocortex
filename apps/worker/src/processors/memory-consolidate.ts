@@ -10,6 +10,8 @@ import { type OpsRecorder, type PrismaClient } from '@exocortex/database';
 import { type ExocortexApiClient } from '@exocortex/mcp-tools';
 import { type JobContext } from '@exocortex/queue';
 
+import { needsOwnKey } from '../ai-key';
+
 /**
  * What the judge is asked for.
  *
@@ -148,6 +150,8 @@ export function createMemoryConsolidateProcessor(dependencies: MemoryConsolidate
       });
       answer = result.text;
     } catch (error) {
+      // Nobody may pay for this memory area (issue #418): the notes stay as they are.
+      if (needsOwnKey(error)) return;
       logger.warn('Memory consolidation could not judge the notes', {
         project: payload.projectKey,
         model,

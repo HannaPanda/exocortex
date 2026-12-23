@@ -4853,6 +4853,9 @@
       "source": "c0adb9f1e984cf6d",
       "output": "fc89ddd285bb7b40"
     },
+    "ai.composer.voice.errors.own_key_required": {
+      "source": "13ee161f3c7504f4"
+    },
     "ai.composer.voice.errors.provider_failed": {
       "source": "d0a83bef2afe7118",
       "output": "b1ad1691b20a0d57"
@@ -5120,6 +5123,9 @@
     "ai.conversations.suggestTitleFailed.nothing_to_name": {
       "source": "18495b992be61ba7",
       "output": "dae3a463a931b9ff"
+    },
+    "ai.conversations.suggestTitleFailed.own_key_required": {
+      "source": "13ee161f3c7504f4"
     },
     "ai.conversations.suggestTitleFailed.provider_failed": {
       "source": "f1294c1e4a313dfe",
@@ -5591,6 +5597,9 @@
     "ai.run.compactionFailed.nothing_to_compact": {
       "source": "09e73831517991fd",
       "output": "da6035d8f44ee393"
+    },
+    "ai.run.compactionFailed.own_key_required": {
+      "source": "dcfa87a88d1495b9"
     },
     "ai.run.compactionFailed.provider_failed": {
       "source": "0a11637d1e458d66",
@@ -8372,6 +8381,9 @@
       "source": "8553daa9f6dd88d0",
       "output": "e1ad77a517d5443b"
     },
+    "channels.telegram.voice.ownKeyRequired": {
+      "source": "072113d9a8f11861"
+    },
     "channels.telegram.voice.tooLarge": {
       "source": "e30be4a33637fcfd",
       "output": "111256b9a01b5c3f"
@@ -10615,13 +10627,15 @@
       "source": "c968dd9ba4f35757",
       "output": "eba342afd10c86eb"
     },
+    "diagnostics.connectionRefused.deployment_key_not_allowed": {
+      "source": "9a8cc120b6d31263"
+    },
     "diagnostics.connectionRefused.hint.connection_ambiguous": {
       "source": "1496fdfda6f13356",
       "output": "c97bd4feeeb47319"
     },
     "diagnostics.connectionRefused.hint.connection_disabled": {
-      "source": "453c2160841be781",
-      "output": "6ed332881985a1fc"
+      "source": "06e1f8c2329a58b1"
     },
     "diagnostics.connectionRefused.hint.connection_not_found": {
       "source": "b905a36c7becea03",
@@ -10630,6 +10644,9 @@
     "diagnostics.connectionRefused.hint.connection_revoked": {
       "source": "7f3dd83455706364",
       "output": "122effdb68b3cbec"
+    },
+    "diagnostics.connectionRefused.hint.deployment_key_not_allowed": {
+      "source": "09602e0a5714e3df"
     },
     "diagnostics.connectionRefused.hint.no_connection": {
       "source": "2535ac7249de0a3c",
@@ -10760,8 +10777,7 @@
       "output": "63e15f9eaf5c7244"
     },
     "diagnostics.keyUnreadable.hint.undecryptable": {
-      "source": "17a7af269140f03a",
-      "output": "450fca3cb1620391"
+      "source": "9bd9cc116ecd3a16"
     },
     "diagnostics.keyUnreadable.noEncryptionKey": {
       "source": "6abcf92b5ff2cac4",
@@ -12342,6 +12358,9 @@
       "source": "3b9bde0fd1d6586f",
       "output": "70917d0fee33d280"
     },
+    "document.cover.generationErrors.own_key_required": {
+      "source": "47c89ea6e253dd80"
+    },
     "document.cover.generationErrors.unavailable": {
       "source": "4475c80e0bd2fe45",
       "output": "dc4eceed23ba2128"
@@ -12569,6 +12588,9 @@
     "document.iconPicker.suggestFailed.nothing_to_suggest": {
       "source": "bafafa061fb591c1",
       "output": "cfc4410c804e2a40"
+    },
+    "document.iconPicker.suggestFailed.own_key_required": {
+      "source": "13ee161f3c7504f4"
     },
     "document.iconPicker.suggestFailed.provider_failed": {
       "source": "ee74ccdfebe21b04",
@@ -12965,6 +12987,9 @@
     "document.overview.errors.no_children": {
       "source": "a0160c3a94e41cf4",
       "output": "800ddb806156717c"
+    },
+    "document.overview.errors.own_key_required": {
+      "source": "4d442e68a6419c8e"
     },
     "document.overview.errors.too_many_children": {
       "source": "8709fc9dcc97732d",
@@ -14826,6 +14851,9 @@
       "source": "bc9da8ee15bc1018",
       "output": "e1c5ab3addf78e7e"
     },
+    "editor.nodeViews.media.textErrors.ownKeyRequired": {
+      "source": "a49e1601cedbbc36"
+    },
     "editor.nodeViews.media.textErrors.pdfDisabled": {
       "source": "cb33bf274939500f",
       "output": "2ba919f2fc9b54a7"
@@ -15933,6 +15961,9 @@
     "errors.codes.ai_no_eligible_provider": {
       "source": "0fc3d29894225ab5",
       "output": "85f6b2875f45d89f"
+    },
+    "errors.codes.ai_own_key_required": {
+      "source": "a49e1601cedbbc36"
     },
     "errors.codes.ai_privacy_from_run": {
       "source": "9f67d3f4a5ef7e68",
@@ -20937,6 +20968,21 @@
     "features.ki-lauf-zuruecknehmen.where": {
       "source": "90f7d882803754e9",
       "output": "94546e8551ea175d"
+    },
+    "features.ki-ohne-installationsschluessel.details.p1": {
+      "source": "3abc345224586fec"
+    },
+    "features.ki-ohne-installationsschluessel.details.p2": {
+      "source": "bb3c60d51c690b4c"
+    },
+    "features.ki-ohne-installationsschluessel.summary": {
+      "source": "6d183625e4243b46"
+    },
+    "features.ki-ohne-installationsschluessel.title": {
+      "source": "782ce4143cea0ba3"
+    },
+    "features.ki-ohne-installationsschluessel.where": {
+      "source": "34a90d9ccfda5f81"
     },
     "features.ki-regeln.details.p1": {
       "source": "1d4b488d9bf780c7"
@@ -26740,6 +26786,9 @@
       "source": "dce8ea1d18a776e1",
       "output": "c5dba00d2a2d142f"
     },
+    "search.answer.failure.own_key_required": {
+      "source": "13ee161f3c7504f4"
+    },
     "search.answer.failure.provider_failed": {
       "source": "e649fa2ad35e6f0e",
       "output": "7de46dc63dd866da"
@@ -27551,6 +27600,9 @@
       "source": "e3660e0c0cb00e4c",
       "output": "fb61b4a90065f7b5"
     },
+    "settings.chat.speech.ownKeyRequired": {
+      "source": "05de344f6ea02e5b"
+    },
     "settings.chat.speech.providerNotAllowed": {
       "source": "713de891b8783a85",
       "output": "68edf113374c4893"
@@ -27647,6 +27699,9 @@
       "source": "06072457a7a91be0",
       "output": "31acb61f39ea02c0"
     },
+    "settings.credentials.footnoteOwnOnly": {
+      "source": "a52f4dd5aeb52fc7"
+    },
     "settings.credentials.hintUnknown": {
       "source": "a418e69e9fbe3f5e",
       "output": "b23a6a8439c0dde5"
@@ -27666,6 +27721,12 @@
     "settings.credentials.neverUsed": {
       "source": "2ecd36574afd8bae",
       "output": "dd57c2813b0bcaeb"
+    },
+    "settings.credentials.noKey": {
+      "source": "fdd58990be5de215"
+    },
+    "settings.credentials.noKeyHint": {
+      "source": "c7c51c629d92f85d"
     },
     "settings.credentials.ownKey": {
       "source": "45efb73619f00c5e",
@@ -27698,6 +27759,9 @@
     "settings.credentials.unavailable": {
       "source": "aeeae94b85c9a18e",
       "output": "59a6f150348ce22c"
+    },
+    "settings.credentials.unavailableOwnOnly": {
+      "source": "336e4864079d1a56"
     },
     "settings.dialog.admin.groups": {
       "source": "0f40520de644e83b",
@@ -28779,6 +28843,12 @@
     "settings.keys.ai.defaultModelSlug.label": {
       "source": "be0d52b29512aea8",
       "output": "3840d9d29421c46c"
+    },
+    "settings.keys.ai.deploymentKeyAllowed.help": {
+      "source": "ea6de565c8080f24"
+    },
+    "settings.keys.ai.deploymentKeyAllowed.label": {
+      "source": "4093c67659de76e5"
     },
     "settings.keys.ai.enabled.help": {
       "source": "ae029f1502d2d368",
@@ -30432,8 +30502,7 @@
       "output": "470e7ee2a5795561"
     },
     "settings.workspace.aiKey.description": {
-      "source": "4b137628b5692dcb",
-      "output": "f14c22d26b3330ad"
+      "source": "f1bf3e975579c687"
     },
     "settings.workspace.aiKey.title": {
       "source": "73c771b347a82ae8",
@@ -41768,6 +41837,9 @@
       "source": "c0adb9f1e984cf6d",
       "output": "9a9e6f35226ab3f2"
     },
+    "ai.composer.voice.errors.own_key_required": {
+      "source": "13ee161f3c7504f4"
+    },
     "ai.composer.voice.errors.provider_failed": {
       "source": "d0a83bef2afe7118",
       "output": "1e55f93d9e1072dd"
@@ -42035,6 +42107,9 @@
     "ai.conversations.suggestTitleFailed.nothing_to_name": {
       "source": "18495b992be61ba7",
       "output": "6b81e86191fc249b"
+    },
+    "ai.conversations.suggestTitleFailed.own_key_required": {
+      "source": "13ee161f3c7504f4"
     },
     "ai.conversations.suggestTitleFailed.provider_failed": {
       "source": "f1294c1e4a313dfe",
@@ -42506,6 +42581,9 @@
     "ai.run.compactionFailed.nothing_to_compact": {
       "source": "09e73831517991fd",
       "output": "70c24a3440a296dd"
+    },
+    "ai.run.compactionFailed.own_key_required": {
+      "source": "dcfa87a88d1495b9"
     },
     "ai.run.compactionFailed.provider_failed": {
       "source": "0a11637d1e458d66",
@@ -45287,6 +45365,9 @@
       "source": "8553daa9f6dd88d0",
       "output": "6a32216dc75550ed"
     },
+    "channels.telegram.voice.ownKeyRequired": {
+      "source": "072113d9a8f11861"
+    },
     "channels.telegram.voice.tooLarge": {
       "source": "e30be4a33637fcfd",
       "output": "2a36bfd2bc6ca3e4"
@@ -47530,13 +47611,15 @@
       "source": "c968dd9ba4f35757",
       "output": "1cfd7e882130577b"
     },
+    "diagnostics.connectionRefused.deployment_key_not_allowed": {
+      "source": "9a8cc120b6d31263"
+    },
     "diagnostics.connectionRefused.hint.connection_ambiguous": {
       "source": "1496fdfda6f13356",
       "output": "35a800e4fa335d18"
     },
     "diagnostics.connectionRefused.hint.connection_disabled": {
-      "source": "453c2160841be781",
-      "output": "bff950f764f8531a"
+      "source": "06e1f8c2329a58b1"
     },
     "diagnostics.connectionRefused.hint.connection_not_found": {
       "source": "b905a36c7becea03",
@@ -47545,6 +47628,9 @@
     "diagnostics.connectionRefused.hint.connection_revoked": {
       "source": "7f3dd83455706364",
       "output": "045e9090b3a8e151"
+    },
+    "diagnostics.connectionRefused.hint.deployment_key_not_allowed": {
+      "source": "09602e0a5714e3df"
     },
     "diagnostics.connectionRefused.hint.no_connection": {
       "source": "2535ac7249de0a3c",
@@ -47675,8 +47761,7 @@
       "output": "025abf6eecc9aa6f"
     },
     "diagnostics.keyUnreadable.hint.undecryptable": {
-      "source": "17a7af269140f03a",
-      "output": "d6d4e758efad471a"
+      "source": "9bd9cc116ecd3a16"
     },
     "diagnostics.keyUnreadable.noEncryptionKey": {
       "source": "6abcf92b5ff2cac4",
@@ -49257,6 +49342,9 @@
       "source": "3b9bde0fd1d6586f",
       "output": "321045ed71f1e02b"
     },
+    "document.cover.generationErrors.own_key_required": {
+      "source": "47c89ea6e253dd80"
+    },
     "document.cover.generationErrors.unavailable": {
       "source": "4475c80e0bd2fe45",
       "output": "ded03d3538090a10"
@@ -49484,6 +49572,9 @@
     "document.iconPicker.suggestFailed.nothing_to_suggest": {
       "source": "bafafa061fb591c1",
       "output": "2f731ec5d1bc43ca"
+    },
+    "document.iconPicker.suggestFailed.own_key_required": {
+      "source": "13ee161f3c7504f4"
     },
     "document.iconPicker.suggestFailed.provider_failed": {
       "source": "ee74ccdfebe21b04",
@@ -49880,6 +49971,9 @@
     "document.overview.errors.no_children": {
       "source": "a0160c3a94e41cf4",
       "output": "2eb9b9db471cc568"
+    },
+    "document.overview.errors.own_key_required": {
+      "source": "4d442e68a6419c8e"
     },
     "document.overview.errors.too_many_children": {
       "source": "8709fc9dcc97732d",
@@ -51741,6 +51835,9 @@
       "source": "bc9da8ee15bc1018",
       "output": "cdeeb757e8994b2c"
     },
+    "editor.nodeViews.media.textErrors.ownKeyRequired": {
+      "source": "a49e1601cedbbc36"
+    },
     "editor.nodeViews.media.textErrors.pdfDisabled": {
       "source": "cb33bf274939500f",
       "output": "130ee7da643f6707"
@@ -52848,6 +52945,9 @@
     "errors.codes.ai_no_eligible_provider": {
       "source": "0fc3d29894225ab5",
       "output": "7d4291068c5b3cf4"
+    },
+    "errors.codes.ai_own_key_required": {
+      "source": "a49e1601cedbbc36"
     },
     "errors.codes.ai_privacy_from_run": {
       "source": "9f67d3f4a5ef7e68",
@@ -57836,6 +57936,21 @@
     "features.ki-lauf-zuruecknehmen.where": {
       "source": "90f7d882803754e9",
       "output": "3dd256f196a96946"
+    },
+    "features.ki-ohne-installationsschluessel.details.p1": {
+      "source": "3abc345224586fec"
+    },
+    "features.ki-ohne-installationsschluessel.details.p2": {
+      "source": "bb3c60d51c690b4c"
+    },
+    "features.ki-ohne-installationsschluessel.summary": {
+      "source": "6d183625e4243b46"
+    },
+    "features.ki-ohne-installationsschluessel.title": {
+      "source": "782ce4143cea0ba3"
+    },
+    "features.ki-ohne-installationsschluessel.where": {
+      "source": "34a90d9ccfda5f81"
     },
     "features.ki-regeln.details.p1": {
       "source": "1d4b488d9bf780c7"
@@ -63626,6 +63741,9 @@
       "source": "dce8ea1d18a776e1",
       "output": "6ec946901472c502"
     },
+    "search.answer.failure.own_key_required": {
+      "source": "13ee161f3c7504f4"
+    },
     "search.answer.failure.provider_failed": {
       "source": "e649fa2ad35e6f0e",
       "output": "5a9c0ae0a55ae42e"
@@ -64437,6 +64555,9 @@
       "source": "e3660e0c0cb00e4c",
       "output": "47f6ac279dc867ca"
     },
+    "settings.chat.speech.ownKeyRequired": {
+      "source": "05de344f6ea02e5b"
+    },
     "settings.chat.speech.providerNotAllowed": {
       "source": "713de891b8783a85",
       "output": "38fdd46ec78ce4bb"
@@ -64533,6 +64654,9 @@
       "source": "06072457a7a91be0",
       "output": "31c6bd0f13ef9e51"
     },
+    "settings.credentials.footnoteOwnOnly": {
+      "source": "a52f4dd5aeb52fc7"
+    },
     "settings.credentials.hintUnknown": {
       "source": "a418e69e9fbe3f5e",
       "output": "4b061e983b277ca2"
@@ -64552,6 +64676,12 @@
     "settings.credentials.neverUsed": {
       "source": "2ecd36574afd8bae",
       "output": "c084edc5420e56dc"
+    },
+    "settings.credentials.noKey": {
+      "source": "fdd58990be5de215"
+    },
+    "settings.credentials.noKeyHint": {
+      "source": "c7c51c629d92f85d"
     },
     "settings.credentials.ownKey": {
       "source": "45efb73619f00c5e",
@@ -64584,6 +64714,9 @@
     "settings.credentials.unavailable": {
       "source": "aeeae94b85c9a18e",
       "output": "937ae0bdb191aa32"
+    },
+    "settings.credentials.unavailableOwnOnly": {
+      "source": "336e4864079d1a56"
     },
     "settings.dialog.admin.groups": {
       "source": "0f40520de644e83b",
@@ -65665,6 +65798,12 @@
     "settings.keys.ai.defaultModelSlug.label": {
       "source": "be0d52b29512aea8",
       "output": "a1e90f7fdbbf8c0a"
+    },
+    "settings.keys.ai.deploymentKeyAllowed.help": {
+      "source": "ea6de565c8080f24"
+    },
+    "settings.keys.ai.deploymentKeyAllowed.label": {
+      "source": "4093c67659de76e5"
     },
     "settings.keys.ai.enabled.help": {
       "source": "ae029f1502d2d368",
@@ -67318,8 +67457,7 @@
       "output": "942ef1dfd3de7971"
     },
     "settings.workspace.aiKey.description": {
-      "source": "4b137628b5692dcb",
-      "output": "921a11784bf278fc"
+      "source": "f1bf3e975579c687"
     },
     "settings.workspace.aiKey.title": {
       "source": "73c771b347a82ae8",
@@ -78653,6 +78791,9 @@
       "source": "c0adb9f1e984cf6d",
       "output": "4dfee30185eeee2f"
     },
+    "ai.composer.voice.errors.own_key_required": {
+      "source": "13ee161f3c7504f4"
+    },
     "ai.composer.voice.errors.provider_failed": {
       "source": "d0a83bef2afe7118",
       "output": "5089d1ddfccdab98"
@@ -78920,6 +79061,9 @@
     "ai.conversations.suggestTitleFailed.nothing_to_name": {
       "source": "18495b992be61ba7",
       "output": "151ba10e36109805"
+    },
+    "ai.conversations.suggestTitleFailed.own_key_required": {
+      "source": "13ee161f3c7504f4"
     },
     "ai.conversations.suggestTitleFailed.provider_failed": {
       "source": "f1294c1e4a313dfe",
@@ -79391,6 +79535,9 @@
     "ai.run.compactionFailed.nothing_to_compact": {
       "source": "09e73831517991fd",
       "output": "7b86c10568f0af3d"
+    },
+    "ai.run.compactionFailed.own_key_required": {
+      "source": "dcfa87a88d1495b9"
     },
     "ai.run.compactionFailed.provider_failed": {
       "source": "0a11637d1e458d66",
@@ -82172,6 +82319,9 @@
       "source": "8553daa9f6dd88d0",
       "output": "d30abbd876db73ef"
     },
+    "channels.telegram.voice.ownKeyRequired": {
+      "source": "072113d9a8f11861"
+    },
     "channels.telegram.voice.tooLarge": {
       "source": "e30be4a33637fcfd",
       "output": "b41db34f87e80f08"
@@ -84415,13 +84565,15 @@
       "source": "c968dd9ba4f35757",
       "output": "eb2411edb76d1ca2"
     },
+    "diagnostics.connectionRefused.deployment_key_not_allowed": {
+      "source": "9a8cc120b6d31263"
+    },
     "diagnostics.connectionRefused.hint.connection_ambiguous": {
       "source": "1496fdfda6f13356",
       "output": "5c6cd62f33db1f3e"
     },
     "diagnostics.connectionRefused.hint.connection_disabled": {
-      "source": "453c2160841be781",
-      "output": "4ad1491bfc67d718"
+      "source": "06e1f8c2329a58b1"
     },
     "diagnostics.connectionRefused.hint.connection_not_found": {
       "source": "b905a36c7becea03",
@@ -84430,6 +84582,9 @@
     "diagnostics.connectionRefused.hint.connection_revoked": {
       "source": "7f3dd83455706364",
       "output": "ad170de1aa7a4f58"
+    },
+    "diagnostics.connectionRefused.hint.deployment_key_not_allowed": {
+      "source": "09602e0a5714e3df"
     },
     "diagnostics.connectionRefused.hint.no_connection": {
       "source": "2535ac7249de0a3c",
@@ -84560,8 +84715,7 @@
       "output": "c6921c279ad74967"
     },
     "diagnostics.keyUnreadable.hint.undecryptable": {
-      "source": "17a7af269140f03a",
-      "output": "221ca4860770f4ed"
+      "source": "9bd9cc116ecd3a16"
     },
     "diagnostics.keyUnreadable.noEncryptionKey": {
       "source": "6abcf92b5ff2cac4",
@@ -86129,6 +86283,9 @@
       "source": "3b9bde0fd1d6586f",
       "output": "d2a8f0a6981438ce"
     },
+    "document.cover.generationErrors.own_key_required": {
+      "source": "47c89ea6e253dd80"
+    },
     "document.cover.generationErrors.unavailable": {
       "source": "4475c80e0bd2fe45",
       "output": "882b056e1a6648bb"
@@ -86356,6 +86513,9 @@
     "document.iconPicker.suggestFailed.nothing_to_suggest": {
       "source": "bafafa061fb591c1",
       "output": "248e4f2b5717382d"
+    },
+    "document.iconPicker.suggestFailed.own_key_required": {
+      "source": "13ee161f3c7504f4"
     },
     "document.iconPicker.suggestFailed.provider_failed": {
       "source": "ee74ccdfebe21b04",
@@ -86752,6 +86912,9 @@
     "document.overview.errors.no_children": {
       "source": "a0160c3a94e41cf4",
       "output": "ad04e689c9d0d103"
+    },
+    "document.overview.errors.own_key_required": {
+      "source": "4d442e68a6419c8e"
     },
     "document.overview.errors.too_many_children": {
       "source": "8709fc9dcc97732d",
@@ -88606,6 +88769,9 @@
       "source": "bc9da8ee15bc1018",
       "output": "69a057911987255b"
     },
+    "editor.nodeViews.media.textErrors.ownKeyRequired": {
+      "source": "a49e1601cedbbc36"
+    },
     "editor.nodeViews.media.textErrors.pdfDisabled": {
       "source": "cb33bf274939500f",
       "output": "d858790cde08c57c"
@@ -89713,6 +89879,9 @@
     "errors.codes.ai_no_eligible_provider": {
       "source": "0fc3d29894225ab5",
       "output": "7c48ab6fbba891b2"
+    },
+    "errors.codes.ai_own_key_required": {
+      "source": "a49e1601cedbbc36"
     },
     "errors.codes.ai_privacy_from_run": {
       "source": "9f67d3f4a5ef7e68",
@@ -94703,6 +94872,21 @@
     "features.ki-lauf-zuruecknehmen.where": {
       "source": "90f7d882803754e9",
       "output": "6b5c898336f7f3e4"
+    },
+    "features.ki-ohne-installationsschluessel.details.p1": {
+      "source": "3abc345224586fec"
+    },
+    "features.ki-ohne-installationsschluessel.details.p2": {
+      "source": "bb3c60d51c690b4c"
+    },
+    "features.ki-ohne-installationsschluessel.summary": {
+      "source": "6d183625e4243b46"
+    },
+    "features.ki-ohne-installationsschluessel.title": {
+      "source": "782ce4143cea0ba3"
+    },
+    "features.ki-ohne-installationsschluessel.where": {
+      "source": "34a90d9ccfda5f81"
     },
     "features.ki-regeln.details.p1": {
       "source": "1d4b488d9bf780c7"
@@ -100496,6 +100680,9 @@
       "source": "dce8ea1d18a776e1",
       "output": "f94f92f570c225a1"
     },
+    "search.answer.failure.own_key_required": {
+      "source": "13ee161f3c7504f4"
+    },
     "search.answer.failure.provider_failed": {
       "source": "e649fa2ad35e6f0e",
       "output": "97a6805202629ff8"
@@ -101307,6 +101494,9 @@
       "source": "e3660e0c0cb00e4c",
       "output": "4327b4588138e8d5"
     },
+    "settings.chat.speech.ownKeyRequired": {
+      "source": "05de344f6ea02e5b"
+    },
     "settings.chat.speech.providerNotAllowed": {
       "source": "713de891b8783a85",
       "output": "9282e221471b7c2a"
@@ -101403,6 +101593,9 @@
       "source": "06072457a7a91be0",
       "output": "b249451ffadd0c33"
     },
+    "settings.credentials.footnoteOwnOnly": {
+      "source": "a52f4dd5aeb52fc7"
+    },
     "settings.credentials.hintUnknown": {
       "source": "a418e69e9fbe3f5e",
       "output": "d5b7f78a77e704ed"
@@ -101422,6 +101615,12 @@
     "settings.credentials.neverUsed": {
       "source": "2ecd36574afd8bae",
       "output": "3739050d80dbdc9f"
+    },
+    "settings.credentials.noKey": {
+      "source": "fdd58990be5de215"
+    },
+    "settings.credentials.noKeyHint": {
+      "source": "c7c51c629d92f85d"
     },
     "settings.credentials.ownKey": {
       "source": "45efb73619f00c5e",
@@ -101454,6 +101653,9 @@
     "settings.credentials.unavailable": {
       "source": "aeeae94b85c9a18e",
       "output": "eb69a185efe315b1"
+    },
+    "settings.credentials.unavailableOwnOnly": {
+      "source": "336e4864079d1a56"
     },
     "settings.dialog.admin.groups": {
       "source": "0f40520de644e83b",
@@ -102535,6 +102737,12 @@
     "settings.keys.ai.defaultModelSlug.label": {
       "source": "be0d52b29512aea8",
       "output": "5758d1577e505772"
+    },
+    "settings.keys.ai.deploymentKeyAllowed.help": {
+      "source": "ea6de565c8080f24"
+    },
+    "settings.keys.ai.deploymentKeyAllowed.label": {
+      "source": "4093c67659de76e5"
     },
     "settings.keys.ai.enabled.help": {
       "source": "ae029f1502d2d368",
@@ -104185,8 +104393,7 @@
       "output": "92a21dabc7c630cf"
     },
     "settings.workspace.aiKey.description": {
-      "source": "4b137628b5692dcb",
-      "output": "c4ca3d3475cbc7d3"
+      "source": "f1bf3e975579c687"
     },
     "settings.workspace.aiKey.title": {
       "source": "73c771b347a82ae8",
@@ -115519,6 +115726,9 @@
       "source": "c0adb9f1e984cf6d",
       "output": "9429d7785944ca44"
     },
+    "ai.composer.voice.errors.own_key_required": {
+      "source": "13ee161f3c7504f4"
+    },
     "ai.composer.voice.errors.provider_failed": {
       "source": "d0a83bef2afe7118",
       "output": "22f737a48d637651"
@@ -115786,6 +115996,9 @@
     "ai.conversations.suggestTitleFailed.nothing_to_name": {
       "source": "18495b992be61ba7",
       "output": "54f13e54ef2cfb32"
+    },
+    "ai.conversations.suggestTitleFailed.own_key_required": {
+      "source": "13ee161f3c7504f4"
     },
     "ai.conversations.suggestTitleFailed.provider_failed": {
       "source": "f1294c1e4a313dfe",
@@ -116257,6 +116470,9 @@
     "ai.run.compactionFailed.nothing_to_compact": {
       "source": "09e73831517991fd",
       "output": "ba75893484ef00a5"
+    },
+    "ai.run.compactionFailed.own_key_required": {
+      "source": "dcfa87a88d1495b9"
     },
     "ai.run.compactionFailed.provider_failed": {
       "source": "0a11637d1e458d66",
@@ -119038,6 +119254,9 @@
       "source": "8553daa9f6dd88d0",
       "output": "6d0d00cfde2c04e8"
     },
+    "channels.telegram.voice.ownKeyRequired": {
+      "source": "072113d9a8f11861"
+    },
     "channels.telegram.voice.tooLarge": {
       "source": "e30be4a33637fcfd",
       "output": "9af33b2e1a82b7d7"
@@ -121281,13 +121500,15 @@
       "source": "c968dd9ba4f35757",
       "output": "6364381ffe3d29fe"
     },
+    "diagnostics.connectionRefused.deployment_key_not_allowed": {
+      "source": "9a8cc120b6d31263"
+    },
     "diagnostics.connectionRefused.hint.connection_ambiguous": {
       "source": "1496fdfda6f13356",
       "output": "355f4ef4bc623d9f"
     },
     "diagnostics.connectionRefused.hint.connection_disabled": {
-      "source": "453c2160841be781",
-      "output": "8f6cbc125f469119"
+      "source": "06e1f8c2329a58b1"
     },
     "diagnostics.connectionRefused.hint.connection_not_found": {
       "source": "b905a36c7becea03",
@@ -121296,6 +121517,9 @@
     "diagnostics.connectionRefused.hint.connection_revoked": {
       "source": "7f3dd83455706364",
       "output": "de0042cfae51d27b"
+    },
+    "diagnostics.connectionRefused.hint.deployment_key_not_allowed": {
+      "source": "09602e0a5714e3df"
     },
     "diagnostics.connectionRefused.hint.no_connection": {
       "source": "2535ac7249de0a3c",
@@ -121426,8 +121650,7 @@
       "output": "74e9a25da070ab00"
     },
     "diagnostics.keyUnreadable.hint.undecryptable": {
-      "source": "17a7af269140f03a",
-      "output": "f8b8bd52a3878b5c"
+      "source": "9bd9cc116ecd3a16"
     },
     "diagnostics.keyUnreadable.noEncryptionKey": {
       "source": "6abcf92b5ff2cac4",
@@ -122995,6 +123218,9 @@
       "source": "3b9bde0fd1d6586f",
       "output": "a1dcadda579f77a1"
     },
+    "document.cover.generationErrors.own_key_required": {
+      "source": "47c89ea6e253dd80"
+    },
     "document.cover.generationErrors.unavailable": {
       "source": "4475c80e0bd2fe45",
       "output": "f20f8fba748ba48f"
@@ -123222,6 +123448,9 @@
     "document.iconPicker.suggestFailed.nothing_to_suggest": {
       "source": "bafafa061fb591c1",
       "output": "5f3b3b00f5b04bb4"
+    },
+    "document.iconPicker.suggestFailed.own_key_required": {
+      "source": "13ee161f3c7504f4"
     },
     "document.iconPicker.suggestFailed.provider_failed": {
       "source": "ee74ccdfebe21b04",
@@ -123618,6 +123847,9 @@
     "document.overview.errors.no_children": {
       "source": "a0160c3a94e41cf4",
       "output": "99d352232e449b59"
+    },
+    "document.overview.errors.own_key_required": {
+      "source": "4d442e68a6419c8e"
     },
     "document.overview.errors.too_many_children": {
       "source": "8709fc9dcc97732d",
@@ -125472,6 +125704,9 @@
       "source": "bc9da8ee15bc1018",
       "output": "3833993abc7fec33"
     },
+    "editor.nodeViews.media.textErrors.ownKeyRequired": {
+      "source": "a49e1601cedbbc36"
+    },
     "editor.nodeViews.media.textErrors.pdfDisabled": {
       "source": "cb33bf274939500f",
       "output": "775a92295192f6da"
@@ -126579,6 +126814,9 @@
     "errors.codes.ai_no_eligible_provider": {
       "source": "0fc3d29894225ab5",
       "output": "31c628f2a09743b4"
+    },
+    "errors.codes.ai_own_key_required": {
+      "source": "a49e1601cedbbc36"
     },
     "errors.codes.ai_privacy_from_run": {
       "source": "9f67d3f4a5ef7e68",
@@ -131569,6 +131807,21 @@
     "features.ki-lauf-zuruecknehmen.where": {
       "source": "90f7d882803754e9",
       "output": "35a6f7b6e38c13fc"
+    },
+    "features.ki-ohne-installationsschluessel.details.p1": {
+      "source": "3abc345224586fec"
+    },
+    "features.ki-ohne-installationsschluessel.details.p2": {
+      "source": "bb3c60d51c690b4c"
+    },
+    "features.ki-ohne-installationsschluessel.summary": {
+      "source": "6d183625e4243b46"
+    },
+    "features.ki-ohne-installationsschluessel.title": {
+      "source": "782ce4143cea0ba3"
+    },
+    "features.ki-ohne-installationsschluessel.where": {
+      "source": "34a90d9ccfda5f81"
     },
     "features.ki-regeln.details.p1": {
       "source": "1d4b488d9bf780c7"
@@ -137360,6 +137613,9 @@
       "source": "dce8ea1d18a776e1",
       "output": "7451d3e155698d03"
     },
+    "search.answer.failure.own_key_required": {
+      "source": "13ee161f3c7504f4"
+    },
     "search.answer.failure.provider_failed": {
       "source": "e649fa2ad35e6f0e",
       "output": "3c08cf2d818d593f"
@@ -138171,6 +138427,9 @@
       "source": "e3660e0c0cb00e4c",
       "output": "219273c49072754d"
     },
+    "settings.chat.speech.ownKeyRequired": {
+      "source": "05de344f6ea02e5b"
+    },
     "settings.chat.speech.providerNotAllowed": {
       "source": "713de891b8783a85",
       "output": "8c262ccce0061488"
@@ -138267,6 +138526,9 @@
       "source": "06072457a7a91be0",
       "output": "152c7bef53cfd13b"
     },
+    "settings.credentials.footnoteOwnOnly": {
+      "source": "a52f4dd5aeb52fc7"
+    },
     "settings.credentials.hintUnknown": {
       "source": "a418e69e9fbe3f5e",
       "output": "a1b0c35284dccf03"
@@ -138286,6 +138548,12 @@
     "settings.credentials.neverUsed": {
       "source": "2ecd36574afd8bae",
       "output": "e8ca6704f650713d"
+    },
+    "settings.credentials.noKey": {
+      "source": "fdd58990be5de215"
+    },
+    "settings.credentials.noKeyHint": {
+      "source": "c7c51c629d92f85d"
     },
     "settings.credentials.ownKey": {
       "source": "45efb73619f00c5e",
@@ -138318,6 +138586,9 @@
     "settings.credentials.unavailable": {
       "source": "aeeae94b85c9a18e",
       "output": "b10e7a7976e5092e"
+    },
+    "settings.credentials.unavailableOwnOnly": {
+      "source": "336e4864079d1a56"
     },
     "settings.dialog.admin.groups": {
       "source": "0f40520de644e83b",
@@ -139399,6 +139670,12 @@
     "settings.keys.ai.defaultModelSlug.label": {
       "source": "be0d52b29512aea8",
       "output": "28be58a3b7074b59"
+    },
+    "settings.keys.ai.deploymentKeyAllowed.help": {
+      "source": "ea6de565c8080f24"
+    },
+    "settings.keys.ai.deploymentKeyAllowed.label": {
+      "source": "4093c67659de76e5"
     },
     "settings.keys.ai.enabled.help": {
       "source": "ae029f1502d2d368",
@@ -141049,8 +141326,7 @@
       "output": "3caad03a61ac2669"
     },
     "settings.workspace.aiKey.description": {
-      "source": "4b137628b5692dcb",
-      "output": "fc566f6fb58a346a"
+      "source": "f1bf3e975579c687"
     },
     "settings.workspace.aiKey.title": {
       "source": "73c771b347a82ae8",
@@ -152383,6 +152659,9 @@
       "source": "c0adb9f1e984cf6d",
       "output": "a46d679b273a394d"
     },
+    "ai.composer.voice.errors.own_key_required": {
+      "source": "13ee161f3c7504f4"
+    },
     "ai.composer.voice.errors.provider_failed": {
       "source": "d0a83bef2afe7118",
       "output": "ede3cde09932fbb7"
@@ -152650,6 +152929,9 @@
     "ai.conversations.suggestTitleFailed.nothing_to_name": {
       "source": "18495b992be61ba7",
       "output": "43da0371b41ef589"
+    },
+    "ai.conversations.suggestTitleFailed.own_key_required": {
+      "source": "13ee161f3c7504f4"
     },
     "ai.conversations.suggestTitleFailed.provider_failed": {
       "source": "f1294c1e4a313dfe",
@@ -153121,6 +153403,9 @@
     "ai.run.compactionFailed.nothing_to_compact": {
       "source": "09e73831517991fd",
       "output": "5c763a430c178957"
+    },
+    "ai.run.compactionFailed.own_key_required": {
+      "source": "dcfa87a88d1495b9"
     },
     "ai.run.compactionFailed.provider_failed": {
       "source": "0a11637d1e458d66",
@@ -155902,6 +156187,9 @@
       "source": "8553daa9f6dd88d0",
       "output": "43308c573b9a9c22"
     },
+    "channels.telegram.voice.ownKeyRequired": {
+      "source": "072113d9a8f11861"
+    },
     "channels.telegram.voice.tooLarge": {
       "source": "e30be4a33637fcfd",
       "output": "a3e4e4d65219a336"
@@ -158145,13 +158433,15 @@
       "source": "c968dd9ba4f35757",
       "output": "63db68173bb612cc"
     },
+    "diagnostics.connectionRefused.deployment_key_not_allowed": {
+      "source": "9a8cc120b6d31263"
+    },
     "diagnostics.connectionRefused.hint.connection_ambiguous": {
       "source": "1496fdfda6f13356",
       "output": "320bb9bd7c178919"
     },
     "diagnostics.connectionRefused.hint.connection_disabled": {
-      "source": "453c2160841be781",
-      "output": "c7f3a2c58eeab33f"
+      "source": "06e1f8c2329a58b1"
     },
     "diagnostics.connectionRefused.hint.connection_not_found": {
       "source": "b905a36c7becea03",
@@ -158160,6 +158450,9 @@
     "diagnostics.connectionRefused.hint.connection_revoked": {
       "source": "7f3dd83455706364",
       "output": "28d70cd136d9be7b"
+    },
+    "diagnostics.connectionRefused.hint.deployment_key_not_allowed": {
+      "source": "09602e0a5714e3df"
     },
     "diagnostics.connectionRefused.hint.no_connection": {
       "source": "2535ac7249de0a3c",
@@ -158290,8 +158583,7 @@
       "output": "1828236b348017c6"
     },
     "diagnostics.keyUnreadable.hint.undecryptable": {
-      "source": "17a7af269140f03a",
-      "output": "499e808f9ab45760"
+      "source": "9bd9cc116ecd3a16"
     },
     "diagnostics.keyUnreadable.noEncryptionKey": {
       "source": "6abcf92b5ff2cac4",
@@ -159859,6 +160151,9 @@
       "source": "3b9bde0fd1d6586f",
       "output": "8a56ae0d955300e3"
     },
+    "document.cover.generationErrors.own_key_required": {
+      "source": "47c89ea6e253dd80"
+    },
     "document.cover.generationErrors.unavailable": {
       "source": "4475c80e0bd2fe45",
       "output": "85e3413faf7c590b"
@@ -160086,6 +160381,9 @@
     "document.iconPicker.suggestFailed.nothing_to_suggest": {
       "source": "bafafa061fb591c1",
       "output": "f6906ff0564d933e"
+    },
+    "document.iconPicker.suggestFailed.own_key_required": {
+      "source": "13ee161f3c7504f4"
     },
     "document.iconPicker.suggestFailed.provider_failed": {
       "source": "ee74ccdfebe21b04",
@@ -160482,6 +160780,9 @@
     "document.overview.errors.no_children": {
       "source": "a0160c3a94e41cf4",
       "output": "143b75c04f2e62b9"
+    },
+    "document.overview.errors.own_key_required": {
+      "source": "4d442e68a6419c8e"
     },
     "document.overview.errors.too_many_children": {
       "source": "8709fc9dcc97732d",
@@ -162336,6 +162637,9 @@
       "source": "bc9da8ee15bc1018",
       "output": "075963545b19d5be"
     },
+    "editor.nodeViews.media.textErrors.ownKeyRequired": {
+      "source": "a49e1601cedbbc36"
+    },
     "editor.nodeViews.media.textErrors.pdfDisabled": {
       "source": "cb33bf274939500f",
       "output": "5bfb69ed8a74a1c9"
@@ -163443,6 +163747,9 @@
     "errors.codes.ai_no_eligible_provider": {
       "source": "0fc3d29894225ab5",
       "output": "715957d719f35541"
+    },
+    "errors.codes.ai_own_key_required": {
+      "source": "a49e1601cedbbc36"
     },
     "errors.codes.ai_privacy_from_run": {
       "source": "9f67d3f4a5ef7e68",
@@ -168427,6 +168734,21 @@
     "features.ki-lauf-zuruecknehmen.where": {
       "source": "90f7d882803754e9",
       "output": "3b86c5f6739c0be0"
+    },
+    "features.ki-ohne-installationsschluessel.details.p1": {
+      "source": "3abc345224586fec"
+    },
+    "features.ki-ohne-installationsschluessel.details.p2": {
+      "source": "bb3c60d51c690b4c"
+    },
+    "features.ki-ohne-installationsschluessel.summary": {
+      "source": "6d183625e4243b46"
+    },
+    "features.ki-ohne-installationsschluessel.title": {
+      "source": "782ce4143cea0ba3"
+    },
+    "features.ki-ohne-installationsschluessel.where": {
+      "source": "34a90d9ccfda5f81"
     },
     "features.ki-regeln.details.p1": {
       "source": "1d4b488d9bf780c7"
@@ -174217,6 +174539,9 @@
       "source": "dce8ea1d18a776e1",
       "output": "9da6f65cd718fcb1"
     },
+    "search.answer.failure.own_key_required": {
+      "source": "13ee161f3c7504f4"
+    },
     "search.answer.failure.provider_failed": {
       "source": "e649fa2ad35e6f0e",
       "output": "9243c340e5a05335"
@@ -175028,6 +175353,9 @@
       "source": "e3660e0c0cb00e4c",
       "output": "00fed43ae7560f54"
     },
+    "settings.chat.speech.ownKeyRequired": {
+      "source": "05de344f6ea02e5b"
+    },
     "settings.chat.speech.providerNotAllowed": {
       "source": "713de891b8783a85",
       "output": "645b9b9ef4717e0b"
@@ -175124,6 +175452,9 @@
       "source": "06072457a7a91be0",
       "output": "6c9c1f6a75e8809d"
     },
+    "settings.credentials.footnoteOwnOnly": {
+      "source": "a52f4dd5aeb52fc7"
+    },
     "settings.credentials.hintUnknown": {
       "source": "a418e69e9fbe3f5e",
       "output": "b12df4a5a07d2ef3"
@@ -175143,6 +175474,12 @@
     "settings.credentials.neverUsed": {
       "source": "2ecd36574afd8bae",
       "output": "e9f731f2bae51601"
+    },
+    "settings.credentials.noKey": {
+      "source": "fdd58990be5de215"
+    },
+    "settings.credentials.noKeyHint": {
+      "source": "c7c51c629d92f85d"
     },
     "settings.credentials.ownKey": {
       "source": "45efb73619f00c5e",
@@ -175175,6 +175512,9 @@
     "settings.credentials.unavailable": {
       "source": "aeeae94b85c9a18e",
       "output": "9540c62bdb88c0f1"
+    },
+    "settings.credentials.unavailableOwnOnly": {
+      "source": "336e4864079d1a56"
     },
     "settings.dialog.admin.groups": {
       "source": "0f40520de644e83b",
@@ -176256,6 +176596,12 @@
     "settings.keys.ai.defaultModelSlug.label": {
       "source": "be0d52b29512aea8",
       "output": "73e75ff64bcaede8"
+    },
+    "settings.keys.ai.deploymentKeyAllowed.help": {
+      "source": "ea6de565c8080f24"
+    },
+    "settings.keys.ai.deploymentKeyAllowed.label": {
+      "source": "4093c67659de76e5"
     },
     "settings.keys.ai.enabled.help": {
       "source": "ae029f1502d2d368",
@@ -177906,8 +178252,7 @@
       "output": "75f6a3fa99b14cb5"
     },
     "settings.workspace.aiKey.description": {
-      "source": "4b137628b5692dcb",
-      "output": "c383a718a8977287"
+      "source": "f1bf3e975579c687"
     },
     "settings.workspace.aiKey.title": {
       "source": "73c771b347a82ae8",
@@ -189240,6 +189585,9 @@
       "source": "c0adb9f1e984cf6d",
       "output": "8223cc4aa38acd3c"
     },
+    "ai.composer.voice.errors.own_key_required": {
+      "source": "13ee161f3c7504f4"
+    },
     "ai.composer.voice.errors.provider_failed": {
       "source": "d0a83bef2afe7118",
       "output": "8fef2b78c65b1c80"
@@ -189507,6 +189855,9 @@
     "ai.conversations.suggestTitleFailed.nothing_to_name": {
       "source": "18495b992be61ba7",
       "output": "133cafcbfc34cbd2"
+    },
+    "ai.conversations.suggestTitleFailed.own_key_required": {
+      "source": "13ee161f3c7504f4"
     },
     "ai.conversations.suggestTitleFailed.provider_failed": {
       "source": "f1294c1e4a313dfe",
@@ -189978,6 +190329,9 @@
     "ai.run.compactionFailed.nothing_to_compact": {
       "source": "09e73831517991fd",
       "output": "372e3922b2f58056"
+    },
+    "ai.run.compactionFailed.own_key_required": {
+      "source": "dcfa87a88d1495b9"
     },
     "ai.run.compactionFailed.provider_failed": {
       "source": "0a11637d1e458d66",
@@ -192759,6 +193113,9 @@
       "source": "8553daa9f6dd88d0",
       "output": "6c72034fe1955f6d"
     },
+    "channels.telegram.voice.ownKeyRequired": {
+      "source": "072113d9a8f11861"
+    },
     "channels.telegram.voice.tooLarge": {
       "source": "e30be4a33637fcfd",
       "output": "baa7224ea920f469"
@@ -195002,13 +195359,15 @@
       "source": "c968dd9ba4f35757",
       "output": "cb935803ae917284"
     },
+    "diagnostics.connectionRefused.deployment_key_not_allowed": {
+      "source": "9a8cc120b6d31263"
+    },
     "diagnostics.connectionRefused.hint.connection_ambiguous": {
       "source": "1496fdfda6f13356",
       "output": "9655476286a5f7cc"
     },
     "diagnostics.connectionRefused.hint.connection_disabled": {
-      "source": "453c2160841be781",
-      "output": "3b95c2f503a03c85"
+      "source": "06e1f8c2329a58b1"
     },
     "diagnostics.connectionRefused.hint.connection_not_found": {
       "source": "b905a36c7becea03",
@@ -195017,6 +195376,9 @@
     "diagnostics.connectionRefused.hint.connection_revoked": {
       "source": "7f3dd83455706364",
       "output": "3cf0301fcfd70ba3"
+    },
+    "diagnostics.connectionRefused.hint.deployment_key_not_allowed": {
+      "source": "09602e0a5714e3df"
     },
     "diagnostics.connectionRefused.hint.no_connection": {
       "source": "2535ac7249de0a3c",
@@ -195147,8 +195509,7 @@
       "output": "198418ba972b8c39"
     },
     "diagnostics.keyUnreadable.hint.undecryptable": {
-      "source": "17a7af269140f03a",
-      "output": "5003d5662c61e152"
+      "source": "9bd9cc116ecd3a16"
     },
     "diagnostics.keyUnreadable.noEncryptionKey": {
       "source": "6abcf92b5ff2cac4",
@@ -196716,6 +197077,9 @@
       "source": "3b9bde0fd1d6586f",
       "output": "c92f831d0004f316"
     },
+    "document.cover.generationErrors.own_key_required": {
+      "source": "47c89ea6e253dd80"
+    },
     "document.cover.generationErrors.unavailable": {
       "source": "4475c80e0bd2fe45",
       "output": "9663633310c6a819"
@@ -196943,6 +197307,9 @@
     "document.iconPicker.suggestFailed.nothing_to_suggest": {
       "source": "bafafa061fb591c1",
       "output": "9baee1aa2f064024"
+    },
+    "document.iconPicker.suggestFailed.own_key_required": {
+      "source": "13ee161f3c7504f4"
     },
     "document.iconPicker.suggestFailed.provider_failed": {
       "source": "ee74ccdfebe21b04",
@@ -197339,6 +197706,9 @@
     "document.overview.errors.no_children": {
       "source": "a0160c3a94e41cf4",
       "output": "07cb25346ecafa3f"
+    },
+    "document.overview.errors.own_key_required": {
+      "source": "4d442e68a6419c8e"
     },
     "document.overview.errors.too_many_children": {
       "source": "8709fc9dcc97732d",
@@ -199193,6 +199563,9 @@
       "source": "bc9da8ee15bc1018",
       "output": "6dd473e4e0bd446a"
     },
+    "editor.nodeViews.media.textErrors.ownKeyRequired": {
+      "source": "a49e1601cedbbc36"
+    },
     "editor.nodeViews.media.textErrors.pdfDisabled": {
       "source": "cb33bf274939500f",
       "output": "cab292b980136865"
@@ -200300,6 +200673,9 @@
     "errors.codes.ai_no_eligible_provider": {
       "source": "0fc3d29894225ab5",
       "output": "32f9b88e7847eada"
+    },
+    "errors.codes.ai_own_key_required": {
+      "source": "a49e1601cedbbc36"
     },
     "errors.codes.ai_privacy_from_run": {
       "source": "9f67d3f4a5ef7e68",
@@ -205284,6 +205660,21 @@
     "features.ki-lauf-zuruecknehmen.where": {
       "source": "90f7d882803754e9",
       "output": "4b1acadd6da0b43f"
+    },
+    "features.ki-ohne-installationsschluessel.details.p1": {
+      "source": "3abc345224586fec"
+    },
+    "features.ki-ohne-installationsschluessel.details.p2": {
+      "source": "bb3c60d51c690b4c"
+    },
+    "features.ki-ohne-installationsschluessel.summary": {
+      "source": "6d183625e4243b46"
+    },
+    "features.ki-ohne-installationsschluessel.title": {
+      "source": "782ce4143cea0ba3"
+    },
+    "features.ki-ohne-installationsschluessel.where": {
+      "source": "34a90d9ccfda5f81"
     },
     "features.ki-regeln.details.p1": {
       "source": "1d4b488d9bf780c7"
@@ -211065,6 +211456,9 @@
       "source": "dce8ea1d18a776e1",
       "output": "7dd2222f42307e78"
     },
+    "search.answer.failure.own_key_required": {
+      "source": "13ee161f3c7504f4"
+    },
     "search.answer.failure.provider_failed": {
       "source": "e649fa2ad35e6f0e",
       "output": "89a0dc3fdb8ad21f"
@@ -211876,6 +212270,9 @@
       "source": "e3660e0c0cb00e4c",
       "output": "36b2455bec9b51ad"
     },
+    "settings.chat.speech.ownKeyRequired": {
+      "source": "05de344f6ea02e5b"
+    },
     "settings.chat.speech.providerNotAllowed": {
       "source": "713de891b8783a85",
       "output": "3d11f91e1e744f6f"
@@ -211972,6 +212369,9 @@
       "source": "06072457a7a91be0",
       "output": "9b9f2a7fba580e59"
     },
+    "settings.credentials.footnoteOwnOnly": {
+      "source": "a52f4dd5aeb52fc7"
+    },
     "settings.credentials.hintUnknown": {
       "source": "a418e69e9fbe3f5e",
       "output": "393832a22c575e7f"
@@ -211991,6 +212391,12 @@
     "settings.credentials.neverUsed": {
       "source": "2ecd36574afd8bae",
       "output": "4e565c300fabebfc"
+    },
+    "settings.credentials.noKey": {
+      "source": "fdd58990be5de215"
+    },
+    "settings.credentials.noKeyHint": {
+      "source": "c7c51c629d92f85d"
     },
     "settings.credentials.ownKey": {
       "source": "45efb73619f00c5e",
@@ -212023,6 +212429,9 @@
     "settings.credentials.unavailable": {
       "source": "aeeae94b85c9a18e",
       "output": "da340171bde5e7d1"
+    },
+    "settings.credentials.unavailableOwnOnly": {
+      "source": "336e4864079d1a56"
     },
     "settings.dialog.admin.groups": {
       "source": "0f40520de644e83b",
@@ -213104,6 +213513,12 @@
     "settings.keys.ai.defaultModelSlug.label": {
       "source": "be0d52b29512aea8",
       "output": "9eb2f5c42014921d"
+    },
+    "settings.keys.ai.deploymentKeyAllowed.help": {
+      "source": "ea6de565c8080f24"
+    },
+    "settings.keys.ai.deploymentKeyAllowed.label": {
+      "source": "4093c67659de76e5"
     },
     "settings.keys.ai.enabled.help": {
       "source": "ae029f1502d2d368",
@@ -214754,8 +215169,7 @@
       "output": "7a56be42464f1a96"
     },
     "settings.workspace.aiKey.description": {
-      "source": "4b137628b5692dcb",
-      "output": "5e8766c529b4b382"
+      "source": "f1bf3e975579c687"
     },
     "settings.workspace.aiKey.title": {
       "source": "73c771b347a82ae8",
@@ -226088,6 +226502,9 @@
       "source": "c0adb9f1e984cf6d",
       "output": "fc4ffccbc72ade27"
     },
+    "ai.composer.voice.errors.own_key_required": {
+      "source": "13ee161f3c7504f4"
+    },
     "ai.composer.voice.errors.provider_failed": {
       "source": "d0a83bef2afe7118",
       "output": "14473150c51e25d6"
@@ -226355,6 +226772,9 @@
     "ai.conversations.suggestTitleFailed.nothing_to_name": {
       "source": "18495b992be61ba7",
       "output": "90a20786f0f8dd4e"
+    },
+    "ai.conversations.suggestTitleFailed.own_key_required": {
+      "source": "13ee161f3c7504f4"
     },
     "ai.conversations.suggestTitleFailed.provider_failed": {
       "source": "f1294c1e4a313dfe",
@@ -226826,6 +227246,9 @@
     "ai.run.compactionFailed.nothing_to_compact": {
       "source": "09e73831517991fd",
       "output": "0ea1c745736b04d0"
+    },
+    "ai.run.compactionFailed.own_key_required": {
+      "source": "dcfa87a88d1495b9"
     },
     "ai.run.compactionFailed.provider_failed": {
       "source": "0a11637d1e458d66",
@@ -229594,6 +230017,9 @@
       "source": "8553daa9f6dd88d0",
       "output": "2bf67742d70c80d6"
     },
+    "channels.telegram.voice.ownKeyRequired": {
+      "source": "072113d9a8f11861"
+    },
     "channels.telegram.voice.tooLarge": {
       "source": "e30be4a33637fcfd",
       "output": "c6b73b60b84472a1"
@@ -231837,13 +232263,15 @@
       "source": "c968dd9ba4f35757",
       "output": "d19700ba21b18fca"
     },
+    "diagnostics.connectionRefused.deployment_key_not_allowed": {
+      "source": "9a8cc120b6d31263"
+    },
     "diagnostics.connectionRefused.hint.connection_ambiguous": {
       "source": "1496fdfda6f13356",
       "output": "9f7a5474926657b9"
     },
     "diagnostics.connectionRefused.hint.connection_disabled": {
-      "source": "453c2160841be781",
-      "output": "9bdcfafb0763facf"
+      "source": "06e1f8c2329a58b1"
     },
     "diagnostics.connectionRefused.hint.connection_not_found": {
       "source": "b905a36c7becea03",
@@ -231852,6 +232280,9 @@
     "diagnostics.connectionRefused.hint.connection_revoked": {
       "source": "7f3dd83455706364",
       "output": "c4543b35078f4bb1"
+    },
+    "diagnostics.connectionRefused.hint.deployment_key_not_allowed": {
+      "source": "09602e0a5714e3df"
     },
     "diagnostics.connectionRefused.hint.no_connection": {
       "source": "2535ac7249de0a3c",
@@ -231982,8 +232413,7 @@
       "output": "957ae06e6df9cf18"
     },
     "diagnostics.keyUnreadable.hint.undecryptable": {
-      "source": "17a7af269140f03a",
-      "output": "fb3f3d9fe7d14ca3"
+      "source": "9bd9cc116ecd3a16"
     },
     "diagnostics.keyUnreadable.noEncryptionKey": {
       "source": "6abcf92b5ff2cac4",
@@ -233551,6 +233981,9 @@
       "source": "3b9bde0fd1d6586f",
       "output": "a92c63f538ccd144"
     },
+    "document.cover.generationErrors.own_key_required": {
+      "source": "47c89ea6e253dd80"
+    },
     "document.cover.generationErrors.unavailable": {
       "source": "4475c80e0bd2fe45",
       "output": "24cbc9d1b750895d"
@@ -233778,6 +234211,9 @@
     "document.iconPicker.suggestFailed.nothing_to_suggest": {
       "source": "bafafa061fb591c1",
       "output": "0cbf4cbb61bb5122"
+    },
+    "document.iconPicker.suggestFailed.own_key_required": {
+      "source": "13ee161f3c7504f4"
     },
     "document.iconPicker.suggestFailed.provider_failed": {
       "source": "ee74ccdfebe21b04",
@@ -234174,6 +234610,9 @@
     "document.overview.errors.no_children": {
       "source": "a0160c3a94e41cf4",
       "output": "b6386d3889cb4f93"
+    },
+    "document.overview.errors.own_key_required": {
+      "source": "4d442e68a6419c8e"
     },
     "document.overview.errors.too_many_children": {
       "source": "8709fc9dcc97732d",
@@ -236028,6 +236467,9 @@
       "source": "bc9da8ee15bc1018",
       "output": "7d96b3cba9593f83"
     },
+    "editor.nodeViews.media.textErrors.ownKeyRequired": {
+      "source": "a49e1601cedbbc36"
+    },
     "editor.nodeViews.media.textErrors.pdfDisabled": {
       "source": "cb33bf274939500f",
       "output": "ee200b47338530e7"
@@ -237135,6 +237577,9 @@
     "errors.codes.ai_no_eligible_provider": {
       "source": "0fc3d29894225ab5",
       "output": "cd9219aeb903151d"
+    },
+    "errors.codes.ai_own_key_required": {
+      "source": "a49e1601cedbbc36"
     },
     "errors.codes.ai_privacy_from_run": {
       "source": "9f67d3f4a5ef7e68",
@@ -242110,6 +242555,21 @@
     "features.ki-lauf-zuruecknehmen.where": {
       "source": "90f7d882803754e9",
       "output": "60152872ab85f587"
+    },
+    "features.ki-ohne-installationsschluessel.details.p1": {
+      "source": "3abc345224586fec"
+    },
+    "features.ki-ohne-installationsschluessel.details.p2": {
+      "source": "bb3c60d51c690b4c"
+    },
+    "features.ki-ohne-installationsschluessel.summary": {
+      "source": "6d183625e4243b46"
+    },
+    "features.ki-ohne-installationsschluessel.title": {
+      "source": "782ce4143cea0ba3"
+    },
+    "features.ki-ohne-installationsschluessel.where": {
+      "source": "34a90d9ccfda5f81"
     },
     "features.ki-regeln.details.p1": {
       "source": "1d4b488d9bf780c7"
@@ -247886,6 +248346,9 @@
       "source": "dce8ea1d18a776e1",
       "output": "23ff7365d1f47294"
     },
+    "search.answer.failure.own_key_required": {
+      "source": "13ee161f3c7504f4"
+    },
     "search.answer.failure.provider_failed": {
       "source": "e649fa2ad35e6f0e",
       "output": "ab695490833ec01a"
@@ -248686,6 +249149,9 @@
     "settings.chat.speech.offHere": {
       "source": "e3660e0c0cb00e4c"
     },
+    "settings.chat.speech.ownKeyRequired": {
+      "source": "05de344f6ea02e5b"
+    },
     "settings.chat.speech.providerNotAllowed": {
       "source": "713de891b8783a85"
     },
@@ -248773,6 +249239,9 @@
       "source": "06072457a7a91be0",
       "output": "01995f99f40a6a3c"
     },
+    "settings.credentials.footnoteOwnOnly": {
+      "source": "a52f4dd5aeb52fc7"
+    },
     "settings.credentials.hintUnknown": {
       "source": "a418e69e9fbe3f5e",
       "output": "f00aff1c8f41c037"
@@ -248792,6 +249261,12 @@
     "settings.credentials.neverUsed": {
       "source": "2ecd36574afd8bae",
       "output": "7100eb113fd042d0"
+    },
+    "settings.credentials.noKey": {
+      "source": "fdd58990be5de215"
+    },
+    "settings.credentials.noKeyHint": {
+      "source": "c7c51c629d92f85d"
     },
     "settings.credentials.ownKey": {
       "source": "45efb73619f00c5e",
@@ -248824,6 +249299,9 @@
     "settings.credentials.unavailable": {
       "source": "aeeae94b85c9a18e",
       "output": "ad8879bd0470c2a9"
+    },
+    "settings.credentials.unavailableOwnOnly": {
+      "source": "336e4864079d1a56"
     },
     "settings.dialog.admin.groups": {
       "source": "0f40520de644e83b",
@@ -249904,6 +250382,12 @@
     "settings.keys.ai.defaultModelSlug.label": {
       "source": "be0d52b29512aea8",
       "output": "91c637c807f499f9"
+    },
+    "settings.keys.ai.deploymentKeyAllowed.help": {
+      "source": "ea6de565c8080f24"
+    },
+    "settings.keys.ai.deploymentKeyAllowed.label": {
+      "source": "4093c67659de76e5"
     },
     "settings.keys.ai.enabled.help": {
       "source": "ae029f1502d2d368",
@@ -251548,8 +252032,7 @@
       "output": "d8fcb85a3306a446"
     },
     "settings.workspace.aiKey.description": {
-      "source": "4b137628b5692dcb",
-      "output": "7cdc1ba1e5e7375e"
+      "source": "f1bf3e975579c687"
     },
     "settings.workspace.aiKey.title": {
       "source": "73c771b347a82ae8",

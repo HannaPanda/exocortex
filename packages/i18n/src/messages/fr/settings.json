@@ -161,6 +161,7 @@
       "loadError": "Impossible de charger l’état de la lecture à voix haute.",
       "offHere": "La lecture à voix haute est désactivée sur ce serveur.",
       "noKey": "Il manque une clé ElevenLabs pour la lecture à voix haute. Ajoute ta propre connexion sous « Fournisseurs d’IA », ou demande une clé de serveur à l’administration.",
+      "ownKeyRequired": "La lecture à voix haute nécessite ta propre clé ElevenLabs : la clé du serveur ne peut pas payer ici. Ajoute ta propre connexion sous « Fournisseurs d’IA ».",
       "providerNotAllowed": "Tu n’as pas autorisé ElevenLabs sous « Fournisseurs d’IA ». La lecture à voix haute est donc désactivée.",
       "connectionRefused": "Ta connexion ElevenLabs est désactivée, ou il y en a plusieurs. N’en laisse qu’une seule activée sous « Fournisseurs d’IA ».",
       "intro": "Sous chaque réponse terminée dans le chat se trouve un haut-parleur qui la lit à voix haute. Pour pouvoir l’utiliser, donne ton accord ici une fois pour toutes.",
@@ -517,6 +518,10 @@
       "speechModel": {
         "label": "Modèle pour la lecture à voix haute",
         "help": "Le modèle chez ElevenLabs qui effectue la lecture, par exemple eleven_flash_v2_5 (rapide, prix par caractère divisé par deux) ou eleven_multilingual_v2. Un autre modèle exige un nouveau consentement de chaque personne."
+      },
+      "deploymentKeyAllowed": {
+        "label": "La clé de l’installation peut payer",
+        "help": "Désactivé signifie que seule une clé propre paie, celle d’une personne ou celle de l’espace de travail. S’il n’y en a pas, rien n’est envoyé. Le travail en arrière-plan n’est payé que par la clé de l’espace de travail, jamais par celle d’une personne. Sans elle, il est en pause : la recherche ne trouve alors que des mots, et les fichiers non vérifiés sont considérés comme étrangers. Les services de ce serveur continuent. Un espace de travail peut seulement désactiver ce réglage, jamais l’activer contre l’installation."
       }
     },
     "memory": {
@@ -1078,6 +1083,7 @@
     "readOnly": "La personne propriétaire de cet espace de travail peut renseigner sa propre clé. Pour les personnes travaillant ici, rien ne change, hormis la facture.",
     "loading": "Chargement de la clé…",
     "unavailable": "Cette installation ne peut pas enregistrer de clés personnalisées : il lui manque la clé de chiffrement. Tant que c’est le cas, toutes les requêtes utilisent la clé de l’installation.",
+    "unavailableOwnOnly": "Cette installation ne peut pas enregistrer de clés personnalisées : il lui manque la clé de chiffrement. La clé de l’installation ne peut pas payer ici, l’IA est donc en pause. Seule la personne qui gère l’installation peut y remédier.",
     "ownKey": "Clé personnalisée",
     "endsWith": "se termine par {hint}",
     "hintUnknown": "inconnu",
@@ -1085,13 +1091,16 @@
     "lastUsed": "dernière utilisation le {date}",
     "deploymentKey": "Clé de l’installation",
     "deploymentKeyHint": "Les exécutions de l’IA ici sont facturées à l’installation.",
+    "noKey": "Aucune clé",
+    "noKeyHint": "La clé de l’installation ne peut pas payer ici. Tant que tu n’en saisis pas, l’IA ne fonctionne qu’avec les connexions personnelles. Le travail en arrière-plan est en pause et la recherche ne trouve que des mots.",
     "inputLabel": "Clé OpenRouter",
     "placeholderReplace": "Saisir une nouvelle clé",
     "replace": "Remplacer",
     "save": "Enregistrer",
     "remove": "Supprimer la clé",
     "saved": "Enregistré. À partir de la prochaine exécution, cette clé sera utilisée.",
-    "footnote": "La clé est stockée de manière chiffrée et ne sera plus jamais affichée. Elle règle les exécutions de l’IA pour cet espace de travail. La recherche continue d’utiliser la clé de l’installation, car tous les plongements doivent se trouver dans le même espace vectoriel."
+    "footnote": "La clé est stockée de manière chiffrée et ne sera plus jamais affichée. Elle règle les exécutions de l’IA pour cet espace de travail. La recherche continue d’utiliser la clé de l’installation, car tous les plongements doivent se trouver dans le même espace vectoriel.",
+    "footnoteOwnOnly": "La clé est stockée de manière chiffrée et ne sera plus jamais affichée. Elle règle tout ce que l’IA fait pour cet espace de travail, y compris la recherche et le travail en arrière-plan."
   },
   "workspace": {
     "loading": "Chargement de l’espace de travail…",
@@ -1102,7 +1111,7 @@
     "saved": "Enregistré.",
     "aiKey": {
       "title": "Clé personnalisée pour l’IA",
-      "description": "Sans clé personnalisée, les requêtes de cet espace de travail passent par celle de l’installation."
+      "description": "Sans clé personnalisée, les requêtes de cet espace de travail passent par celle de l’installation, si elle peut payer ici."
     },
     "aiRules": {
       "title": "Règles de l’IA",

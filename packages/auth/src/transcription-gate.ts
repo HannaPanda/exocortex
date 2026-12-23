@@ -43,6 +43,7 @@ export interface TranscriptionGate {
 
 /** The resolver's refusal, in the words a voice message is refused with. */
 export function transcriptionRefusalOf(code: string): TranscriptionErrorCode {
+  if (code === 'deployment_key_not_allowed') return 'own_key_required';
   return code === 'no_connection' || code === 'principal_required' || code === 'workspace_required'
     ? 'unavailable'
     : 'connection_refused';

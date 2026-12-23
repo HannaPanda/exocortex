@@ -29,7 +29,6 @@ export function WorkspaceCredentialsForm({ workspaceId, isOwner }: WorkspaceCred
   const store = useSetWorkspaceCredential(workspaceId);
   const remove = useRemoveWorkspaceCredential(workspaceId);
   const t = useTranslations('settings.credentials');
-  const format = useFormatter();
 
   const [secret, setSecret] = React.useState('');
   const [saved, setSaved] = React.useState(false);
@@ -56,10 +55,13 @@ export function WorkspaceCredentialsForm({ workspaceId, isOwner }: WorkspaceCred
         ? remove.error.code
         : undefined;
 
+  const deploymentPays = query.data.deploymentKeyAllowed;
   if (!query.data.available) {
     return (
       <Alert data-testid="workspace-credentials-unavailable">
-        <AlertDescription>{t('unavailable')}</AlertDescription>
+        <AlertDescription>
+          {t(deploymentPays ? 'unavailable' : 'unavailableOwnOnly')}
+        </AlertDescription>
       </Alert>
     );
   }
@@ -86,35 +88,7 @@ export function WorkspaceCredentialsForm({ workspaceId, isOwner }: WorkspaceCred
         </Alert>
       ) : null}
 
-      <div className="flex items-center gap-2">
-        {openRouter?.configured === true ? (
-          <>
-            <Badge variant="secondary" data-testid="workspace-credential-state">
-              {t('ownKey')}
-            </Badge>
-            <span className="text-xs text-muted-foreground">
-              {t('endsWith', { hint: openRouter.hint === '' ? t('hintUnknown') : openRouter.hint })}
-              {' · '}
-              {openRouter.lastUsedAt === null
-                ? t('neverUsed')
-                : t('lastUsed', {
-                    date: format.dateTime(new Date(openRouter.lastUsedAt), {
-                      day: 'numeric',
-                      month: 'numeric',
-                      year: 'numeric',
-                    }),
-                  })}
-            </span>
-          </>
-        ) : (
-          <>
-            <Badge variant="outline" data-testid="workspace-credential-state">
-              {t('deploymentKey')}
-            </Badge>
-            <span className="text-xs text-muted-foreground">{t('deploymentKeyHint')}</span>
-          </>
-        )}
-      </div>
+      <PayingKey credential={openRouter} deploymentPays={deploymentPays} />
 
       <div className="flex max-w-md gap-2">
         <div className="flex-1">
@@ -165,9 +139,49 @@ export function WorkspaceCredentialsForm({ workspaceId, isOwner }: WorkspaceCred
         </p>
       ) : null}
 
-      <p className="text-xs text-muted-foreground">{t('footnote')}</p>
+      <p className="text-xs text-muted-foreground">
+        {t(deploymentPays ? 'footnote' : 'footnoteOwnOnly')}
+      </p>
     </div>
   );
+}
+
+/** Whose key pays here: the workspace's, the deployment's, or nobody's (issue #418). */
+function PayingKey({ credential, deploymentPays }: PayingKeyProps) {
+  const t = useTranslations('settings.credentials');
+  const format = useFormatter();
+  const own = credential?.configured === true ? credential : null;
+  const lastUsed =
+    own === null || own.lastUsedAt === null
+      ? t('neverUsed')
+      : t('lastUsed', {
+          date: format.dateTime(new Date(own.lastUsedAt), {
+            day: 'numeric',
+            month: 'numeric',
+            year: 'numeric',
+          }),
+        });
+
+  return (
+    <div className="flex items-center gap-2">
+      <Badge
+        variant={own === null ? 'outline' : 'secondary'}
+        data-testid="workspace-credential-state"
+      >
+        {own === null ? t(deploymentPays ? 'deploymentKey' : 'noKey') : t('ownKey')}
+      </Badge>
+      <span className="text-xs text-muted-foreground">
+        {own === null
+          ? t(deploymentPays ? 'deploymentKeyHint' : 'noKeyHint')
+          : `${t('endsWith', { hint: own.hint === '' ? t('hintUnknown') : own.hint })} · ${lastUsed}`}
+      </span>
+    </div>
+  );
+}
+
+interface PayingKeyProps {
+  credential: WorkspaceCredential | undefined;
+  deploymentPays: boolean;
 }
 
 interface WorkspaceCredentialsFormProps {

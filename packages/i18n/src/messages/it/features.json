@@ -2370,5 +2370,14 @@
       "p4": "Gli agenti leggono l’elenco con exo_foreign_content e revocano un contrassegno con exo_foreign_mark_revoke."
     },
     "where": "Impostazioni, Contenuti esterni."
+  },
+  "ki-ohne-installationsschluessel": {
+    "title": "Usare l’IA solo con una chiave propria",
+    "summary": "Chi gestisce l’installazione può stabilire che la sua chiave IA non paghi nulla. In tal caso paga la chiave di una persona o quella dell’area di lavoro, oppure non viene inviato nulla. Anche un’area di lavoro può stabilirlo solo per sé.",
+    "details": {
+      "p1": "L’impostazione si chiama «La chiave dell’installazione può pagare» ed è attiva, come finora. Se è disattivata e manca una chiave propria, ogni funzione IA ti dice cosa manca e dove inserirlo: la tua connessione alla voce „Provider IA“, oppure la chiave dell’area di lavoro nelle relative impostazioni sotto «IA». Vale anche per immagini, messaggi vocali e lettura ad alta voce.",
+      "p2": "Il lavoro in background è pagato solo dalla chiave dell’area di lavoro, mai da quella di una singola persona. Se manca, resta in pausa: la ricerca trova solo parole, le pagine di panoramica non ricevono un’introduzione e i file non verificati sono considerati estranei. Ciò che gira sul server stesso continua a funzionare. Gli agenti leggono lo stato con exo_ai_privacy."
+    },
+    "where": "Amministrazione, Impostazioni (per l’installazione) e impostazioni dell’area di lavoro, IA (per l’area di lavoro)."
   }
 }

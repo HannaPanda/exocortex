@@ -23,6 +23,8 @@ export type AiConversationRole = z.infer<typeof aiConversationRoleSchema>;
  * - `provider_failed`: the summariser answered with an error or not at all.
  * - `key_unreadable`: the workspace's own key could not be read (ADR-091);
  *   nothing was sent.
+ * - `own_key_required`: the deployment's key may not pay here and nobody
+ *   brought one (issue #418).
  * - `abandoned`: the job ended without saying how, or the request outlived
  *   its lease without a worker taking it.
  */
@@ -30,6 +32,7 @@ export const aiConversationCompactionErrorSchema = z.enum([
   'nothing_to_compact',
   'provider_failed',
   'key_unreadable',
+  'own_key_required',
   'abandoned',
 ]);
 export type AiConversationCompactionError = z.infer<typeof aiConversationCompactionErrorSchema>;
@@ -610,12 +613,14 @@ export const AI_CONVERSATION_SUGGESTED_TITLE_MAX_CHARS = 60;
  * conversation holds no message of the person or the assistant yet.
  * `provider_failed`: the model did not answer, or answered nothing usable.
  * `key_unreadable`: the workspace's own AI key cannot be read (ADR-091).
- * `timed_out`: the worker did not answer in time.
+ * `own_key_required`: the deployment's key may not pay here and nobody
+ * brought one (issue #418). `timed_out`: the worker did not answer in time.
  */
 export const aiConversationTitleSuggestionFailureSchema = z.enum([
   'nothing_to_name',
   'provider_failed',
   'key_unreadable',
+  'own_key_required',
   'timed_out',
 ]);
 export type AiConversationTitleSuggestionFailure = z.infer<

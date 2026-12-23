@@ -414,6 +414,16 @@ export const settingsSchema = z.object({
   'ai.providerClineAllowed': z.boolean().default(true),
   'ai.providerElevenlabsAllowed': z.boolean().default(true),
   /**
+   * Whether the deployment's own provider keys may pay for work at all (issue
+   * #418, ADR-156). On by default, the behaviour before. Off means that no
+   * model call carrying a person's or a workspace's content goes out on a key
+   * of whoever runs this deployment: a person's or the workspace's own key
+   * pays, or nothing is sent. A workspace may only switch it off
+   * (`SETTING_CEILINGS`). Read by the resolver on every call. A model on this
+   * host (`local/`, Docling) needs no key and is not affected.
+   */
+  'ai.deploymentKeyAllowed': z.boolean().default(true),
+  /**
    * Seconds one request to an external MCP server may take, connect and
    * handshake included. The server is somebody else's, and a call that waits
    * for it holds a worker slot the whole time.
@@ -1278,6 +1288,7 @@ export const SETTING_SCOPES = {
   'ai.providerSyntheticAllowed': 'workspace',
   'ai.providerClineAllowed': 'workspace',
   'ai.providerElevenlabsAllowed': 'workspace',
+  'ai.deploymentKeyAllowed': 'workspace',
   'ai.externalMcpTimeoutSeconds': 'deployment',
   'memory.enabled': 'deployment',
   'memory.captureModelSlug': 'workspace',
@@ -1479,6 +1490,8 @@ export const SETTING_CEILINGS: readonly WorkspaceSettingKey[] = [
   'ai.providerSyntheticAllowed',
   'ai.providerClineAllowed',
   'ai.providerElevenlabsAllowed',
+  /* Whose key may pay: a workspace may only refuse the deployment's. */
+  'ai.deploymentKeyAllowed',
   'ai.webResearchMaxChars',
   'ai.webResearchMaxFetchesPerRun',
   'ai.webSearchMaxResults',

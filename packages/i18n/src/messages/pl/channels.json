@@ -79,6 +79,7 @@
       "disabled": "Wiadomości głosowe są wyłączone na tym serwerze. Napisz do mnie, proszę.",
       "unavailable": "Wiadomości głosowe nie są włączone w twoim obszarze roboczym i nie masz własnego dostępu do AI dla tej funkcji. Napisz do mnie, proszę, lub zajrzyj tutaj: {url}",
       "connectionRefused": "Dostęp do AI dla wiadomości głosowych w tej chwili niczego nie przyjmuje. Zajrzyj tutaj: {url}",
+      "ownKeyRequired": "Wiadomości głosowe wymagają własnego dostępu do AI: klucz serwera nie może tu płacić. Napisz do mnie, proszę, lub zajrzyj tutaj: {url}",
       "tooLong": "Przyjmuję wiadomości głosowe o długości do {minutes} min. Podziel nagranie na części lub napisz do mnie.",
       "tooLarge": "Ta wiadomość głosowa jest dla mnie za duża. Podziel nagranie na części lub napisz do mnie.",
       "unsupported": "Nie potrafię odczytać tego nagrania. Prześlij je, proszę, jako zwykłą wiadomość głosową.",

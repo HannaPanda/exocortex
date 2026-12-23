@@ -1613,6 +1613,31 @@ A deployment with no relay is not a failure state: `createMailerFromEnv` hands
 back a mailer that logs what it would have sent, so every job succeeds and says
 so. See `docs/mail.md`.
 
+## Without a key: what rests where the deployment's may not pay
+
+Issue #418, ADR-156. With `ai.deploymentKeyAllowed` off, work nobody asked for
+in person is paid by the workspace's own key and never by a person's. Where the
+workspace has none, each job ends quietly, logs one `info` line and is not
+retried; nobody is notified, because nothing broke. Once a key is stored, the
+sweeps and the next change pick the work up.
+
+| Work                                                        | Without a key                                                                                                                             | Picked up again                       |
+| ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| Vectors (`search-indexing`, `backfill-embeddings`, a query) | No vector is written or asked for; the search answers from full text. A `local/…` model goes on.                                          | `backfill-embeddings`                 |
+| Screening a file (`attachment-text`, `screen-attachments`)  | The text is read and stored, the file stays unscreened and therefore foreign                                                              | `screen-attachments`                  |
+| Hosted PDF reader                                           | Left out of the chain. With Docling the file is read as usual; where the hosted reader is the only engine, the file says `ownKeyRequired` | Read the file again by hand           |
+| Pictures described (`describe-pictures`)                    | Not described, not counted as a refusal                                                                                                   | The same sweep                        |
+| Overview pages (`document-overview`)                        | The plain list of children, and the page says why (`own_key_required`)                                                                    | The next change, or a refresh by hand |
+| Cover of an overview page                                   | Not drawn                                                                                                                                 | The next refresh                      |
+| Memory capture                                              | The session is not kept; the outcome is `own_key_required`                                                                                | Not: a session is captured once       |
+| Memory consolidation                                        | That memory area is skipped                                                                                                               | The next night                        |
+| Memory checkpoint (API)                                     | Refused with `ai_own_key_required`, so the agent knows nothing was stored                                                                 | The agent's next call                 |
+| Automation with `AI_RUN`, automatic AI column               | The run ends with the diagnosis                                                                                                           | The rule's next firing                |
+| Search and memory shadows                                   | Nothing is asked, nothing recorded                                                                                                        | The next search or session            |
+
+What a person asks for (a chat, a title, a picture, a voice message) runs on
+their own connection or the workspace's and answers at once when neither exists.
+
 ## Guarantees
 
 - **Runtime-validated payloads.** `QueueRegistry.enqueue` parses with zod before

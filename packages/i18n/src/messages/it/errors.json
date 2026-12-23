@@ -80,6 +80,7 @@
     "ai_connection_route_invalid": "L’ordine include una connessione che non esiste o che non ti appartiene.",
     "ai_privacy_from_run": "Solo tu stabilisci quali provider possono vedere i tuoi incarichi: nel browser o con il tuo token personale tramite MCP, mai l’IA integrata.",
     "memory_unavailable": "Per questo account non è ancora stata definita un’area di memoria. Puoi impostarne una nelle impostazioni di un’area di lavoro.",
+    "ai_own_key_required": "La chiave dell’installazione non può pagare per quest’area di lavoro, che non ne ha una propria. Il proprietario dell’area di lavoro può inserire una chiave nelle relative impostazioni sotto «IA».",
     "agent_message_recipient_unknown": "In quest’area di memoria non c’è nessuno con questo nome. I messaggi possono essere inviati solo agli account che condividono la stessa area.",
     "entity_layer_unavailable": "Non è ancora stato configurato alcun database per le entità. Puoi farlo nell’area di amministrazione.",
     "entity_exists": "Un’entità con questo nome esiste già. Aggiungi la nuova grafia come alias dell’entità esistente.",

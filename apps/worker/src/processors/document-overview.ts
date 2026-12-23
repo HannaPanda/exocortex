@@ -15,6 +15,8 @@ import {
 } from '@exocortex/database';
 import { type JobContext, type QueueRegistry, type RedisEventBus } from '@exocortex/queue';
 
+import { needsOwnKey } from '../ai-key';
+
 import {
   type Composition,
   digestSystemPrompt,
@@ -46,6 +48,7 @@ const MAX_ANSWER_TOKENS = 700;
 const COMPOSE_TIMEOUT_MS = 90_000;
 /** What a failed composition says on the page. The reason itself is in the log. */
 const COMPOSITION_FAILED: OverviewErrorDetail = { code: 'composition_failed' };
+const OWN_KEY_REQUIRED: OverviewErrorDetail = { code: 'own_key_required' };
 /** How far the cascade may walk up the tree before it gives up. */
 const MAX_CASCADE_DEPTH = 8;
 
@@ -181,6 +184,15 @@ async function composeAndStore(input: {
   try {
     composition = await compose({ dependencies, page, children, model, payload });
   } catch (error) {
+    if (needsOwnKey(error)) {
+      // Nobody may pay here (issue #418): the page says so and keeps what it
+      // has; the hashes stay untouched, so the next change asks again.
+      await writeDigest(dependencies.prisma, page.id, {
+        lastError: storeOverviewError(OWN_KEY_REQUIRED),
+        failedAt: new Date(),
+      });
+      return { status: 'unchanged', error: OWN_KEY_REQUIRED };
+    }
     logger.warn('Overview composition failed', {
       documentId: page.id,
       model,

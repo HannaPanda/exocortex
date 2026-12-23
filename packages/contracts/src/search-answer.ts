@@ -40,14 +40,16 @@ export type SearchAnswerSource = z.infer<typeof searchAnswerSourceSchema>;
  * model was asked and nothing was paid. `ai_unavailable`: the AI is switched
  * off or no model is configured for the workspace. `provider_failed`: the
  * model did not answer, or answered nothing. `key_unreadable`: the
- * workspace's own key cannot be read (ADR-091). `timed_out`: the worker did
- * not answer in time.
+ * workspace's own key cannot be read (ADR-091). `own_key_required`:
+ * the deployment's key may not pay here and nobody brought one (issue #418).
+ * `timed_out`: the worker did not answer in time.
  */
 export const searchAnswerFailureSchema = z.enum([
   'nothing_found',
   'ai_unavailable',
   'provider_failed',
   'key_unreadable',
+  'own_key_required',
   'timed_out',
 ]);
 export type SearchAnswerFailure = z.infer<typeof searchAnswerFailureSchema>;

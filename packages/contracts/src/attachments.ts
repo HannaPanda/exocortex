@@ -451,6 +451,8 @@ export type CreateDownloadTicketResponse = z.infer<typeof createDownloadTicketRe
  */
 export const ATTACHMENT_TEXT_ERROR_CODES = [
   'pdfDisabled',
+  /** Only a hosted reader is set up, and nobody here may pay for it (issue #418). */
+  'ownKeyRequired',
   'officeDisabled',
   'tooLarge',
   'noTextLayer',

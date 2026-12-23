@@ -161,6 +161,7 @@
       "loadError": "Could not load the read-aloud status.",
       "offHere": "Read aloud is turned off on this server.",
       "noKey": "An ElevenLabs key is missing to read aloud. Set up your own connection under “AI providers”, or ask administration for a server key.",
+      "ownKeyRequired": "Reading aloud needs an ElevenLabs key of your own: the server’s key may not pay here. Add your own connection under “AI Providers”.",
       "providerNotAllowed": "You haven’t allowed ElevenLabs under “AI providers”. Because of this, nothing will be read aloud.",
       "connectionRefused": "Your ElevenLabs connection is turned off, or there are multiple ones. Keep exactly one turned on under “AI providers”.",
       "intro": "Beneath every finished response in chat, there is a speaker icon to read it aloud. Before that works, you consent once here.",
@@ -517,6 +518,10 @@
       "speechModel": {
         "label": "Read-aloud model",
         "help": "The model at ElevenLabs that reads aloud, for example eleven_flash_v2_5 (fast, half character price) or eleven_multilingual_v2. A different model requires renewed consent from each person."
+      },
+      "deploymentKeyAllowed": {
+        "label": "Installation’s key may pay",
+        "help": "Off means: only a key of their own pays, a person’s or the workspace’s. If there is none, nothing is sent. Background work is paid only by the workspace’s key, never by a person’s. If that is missing, it pauses: search then only finds words, and unchecked files count as foreign. Services on this server keep running. A workspace can only turn this off, never on against the installation."
       }
     },
     "memory": {
@@ -1078,6 +1083,7 @@
     "readOnly": "Only the owner of this workspace can add a custom key. People working here won’t notice anything different except for the billing.",
     "loading": "Loading key …",
     "unavailable": "This deployment cannot store custom keys: it is missing the encryption key. Until then, all requests will use the deployment’s key.",
+    "unavailableOwnOnly": "This deployment cannot store custom keys: it is missing the encryption key. The installation’s key may not pay here, so AI is paused. Only whoever runs the installation can fix this.",
     "ownKey": "Custom key",
     "endsWith": "ends with {hint}",
     "hintUnknown": "unknown",
@@ -1085,13 +1091,16 @@
     "lastUsed": "last used on {date}",
     "deploymentKey": "Deployment key",
     "deploymentKeyHint": "AI runs here are billed to the deployment.",
+    "noKey": "No key",
+    "noKeyHint": "The installation’s key may not pay here. Until you enter one, AI only works with people’s own connections. Background work is paused, and search only finds words.",
     "inputLabel": "OpenRouter key",
     "placeholderReplace": "Enter new key",
     "replace": "Replace",
     "save": "Save",
     "remove": "Remove key",
     "saved": "Saved. Starting with the next run, this key will be used.",
-    "footnote": "The key is stored encrypted and will never be shown again. It pays for this workspace’s AI runs. Search still uses the deployment key, because all embeddings must stay in the same vector space."
+    "footnote": "The key is stored encrypted and will never be shown again. It pays for this workspace’s AI runs. Search still uses the deployment key, because all embeddings must stay in the same vector space.",
+    "footnoteOwnOnly": "The key is stored encrypted and will never be shown again. It pays for everything AI does for this workspace, including search and background work."
   },
   "workspace": {
     "loading": "Loading workspace …",
@@ -1102,7 +1111,7 @@
     "saved": "Saved.",
     "aiKey": {
       "title": "Custom AI key",
-      "description": "Without a custom key, requests from this workspace will use the deployment’s key."
+      "description": "Without a custom key, requests from this workspace will use the deployment’s key, if that key may pay here."
     },
     "aiRules": {
       "title": "AI rules",

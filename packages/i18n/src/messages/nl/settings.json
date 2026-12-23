@@ -161,6 +161,7 @@
       "loadError": "De status van het voorlezen kon niet worden geladen.",
       "offHere": "Op deze server is voorlezen uitgeschakeld.",
       "noKey": "Om voor te lezen ontbreekt een sleutel van ElevenLabs. Maak onder „AI-providers” een eigen verbinding aan, of vraag het beheer om een sleutel voor de server.",
+      "ownKeyRequired": "Voor voorlezen heb je een eigen sleutel van ElevenLabs nodig: de sleutel van de server mag hier niet betalen. Voeg onder „AI-providers” een eigen verbinding toe.",
       "providerNotAllowed": "Je hebt ElevenLabs onder „AI-providers” niet toegestaan. Daarom wordt er niets voorgelezen.",
       "connectionRefused": "Je ElevenLabs-verbinding is uitgeschakeld, of er zijn er meerdere. Zorg dat er onder „AI-providers” precies één is ingeschakeld.",
       "intro": "Onder elk voltooid antwoord in de chat staat een luidspreker die het voorleest. Voordat dit werkt, geef je hier eenmalig toestemming.",
@@ -517,6 +518,10 @@
       "speechModel": {
         "label": "Model voor voorlezen",
         "help": "Het model bij ElevenLabs dat voorleest, bijvoorbeeld eleven_flash_v2_5 (snel, halve prijs per teken) of eleven_multilingual_v2. Een ander model vereist opnieuw toestemming van iedereen."
+      },
+      "deploymentKeyAllowed": {
+        "label": "Sleutel van de installatie mag betalen",
+        "help": "Uit betekent: alleen een eigen sleutel betaalt, die van een persoon of die van de werkruimte. Ontbreekt die, dan wordt er niets verzonden. Achtergrondwerk wordt alleen betaald met de sleutel van de werkruimte, nooit met die van een persoon. Ontbreekt die, dan staat het stil: de zoekfunctie vindt dan alleen nog woorden, en niet-gecontroleerde bestanden gelden als vreemd. Diensten op deze server blijven werken. Een werkruimte kan dit alleen uitschakelen, nooit tegen de installatie in inschakelen."
       }
     },
     "memory": {
@@ -1078,6 +1083,7 @@
     "readOnly": "Een eigen sleutel wordt ingesteld door de eigenaar van deze werkruimte. Wie hier werkt, merkt er niets van behalve op de factuur.",
     "loading": "Sleutel wordt geladen …",
     "unavailable": "Deze installatie kan geen eigen sleutels opslaan: de sleutel om te versleutelen ontbreekt. Zolang dat zo is, lopen alle verzoeken via de sleutel van de installatie.",
+    "unavailableOwnOnly": "Deze installatie kan geen eigen sleutels opslaan: de sleutel om te versleutelen ontbreekt. De sleutel van de installatie mag hier niet betalen, daarom staat AI stil. Alleen wie de installatie beheert, kan dit oplossen.",
     "ownKey": "Eigen sleutel",
     "endsWith": "eindigt op {hint}",
     "hintUnknown": "onbekend",
@@ -1085,13 +1091,16 @@
     "lastUsed": "laatst gebruikt op {date}",
     "deploymentKey": "Sleutel van de installatie",
     "deploymentKeyHint": "AI-runs hier gaan op rekening van de installatie.",
+    "noKey": "Geen sleutel",
+    "noKeyHint": "De sleutel van de installatie mag hier niet betalen. Tot je er een invoert, werkt AI alleen met de eigen verbindingen van mensen hier. Achtergrondwerk staat stil en de zoekfunctie vindt alleen woorden.",
     "inputLabel": "OpenRouter-sleutel",
     "placeholderReplace": "Nieuwe sleutel invoeren",
     "replace": "Vervangen",
     "save": "Opslaan",
     "remove": "Sleutel verwijderen",
     "saved": "Opgeslagen. Vanaf de volgende run verloopt alles via deze sleutel.",
-    "footnote": "De sleutel wordt versleuteld opgeslagen en nooit meer weergegeven. Hiermee worden de AI-runs van deze werkruimte betaald. De zoekfunctie blijft de sleutel van de installatie gebruiken, omdat alle embeddings in dezelfde vectorruimte moeten liggen."
+    "footnote": "De sleutel wordt versleuteld opgeslagen en nooit meer weergegeven. Hiermee worden de AI-runs van deze werkruimte betaald. De zoekfunctie blijft de sleutel van de installatie gebruiken, omdat alle embeddings in dezelfde vectorruimte moeten liggen.",
+    "footnoteOwnOnly": "De sleutel wordt versleuteld opgeslagen en nooit meer weergegeven. Hiermee wordt alles betaald wat AI voor deze werkruimte doet, ook de zoekfunctie en het achtergrondwerk."
   },
   "workspace": {
     "loading": "Werkruimte wordt geladen …",
@@ -1102,7 +1111,7 @@
     "saved": "Opgeslagen.",
     "aiKey": {
       "title": "Eigen sleutel voor de AI",
-      "description": "Zonder eigen sleutel lopen de verzoeken van deze werkruimte via die van de installatie."
+      "description": "Zonder eigen sleutel lopen de verzoeken van deze werkruimte via die van de installatie, als die hier mag betalen."
     },
     "aiRules": {
       "title": "AI-regels",

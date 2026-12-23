@@ -125,7 +125,7 @@ explicit list of scopes (ADR-129). Three families:
 - **Background work** (rows 13 and 22 to 31): the principal is `system` and
   the policy `SYSTEM`, resolved again on every call (`backgroundProvider`,
   `backgroundDecisions`, the keyed embedding provider and PDF reader in the
-  worker, `resolveDeploymentSecret` in the API). An automation (row 13) is
+  worker, `resolveBackgroundSecret` in the API). An automation (row 13) is
   the exception: the owner's own connection pays in the owner's personal
   workspace (its only member), `WORKSPACE` → `SYSTEM` without a person
   anywhere else (`automationInferencePolicy`). An overview page's cover
@@ -169,7 +169,7 @@ deployment's only where the workspace switched voice messages on
 | 24  | `memory`                       | Memory capture, `processors/memory-capture.ts` (`backgroundProvider('memory')`)                                                                                    | a person (`POST /api/memory/capture`)              | `system`                                                                                       | DEP         |
 | 25  | `memory`                       | Memory gate in shadow, `memory-gate.ts` → `decision-shadow.ts` (`backgroundDecisions('memory')`)                                                                   | the capture                                        | `system`                                                                                       | DEP         |
 | 26  | `memory`                       | Nightly consolidation, `processors/memory-consolidate.ts` (`backgroundProvider('memory')`)                                                                         | the system                                         | `system`                                                                                       | DEP         |
-| 27  | `checkpoint`                   | Checkpoint summary in the API, `api/src/memory/memory-checkpoint.service.ts` (`platform.module.ts` `AI_PROVIDER`, `resolveDeploymentSecret`)                       | a person (`POST /api/memory/checkpoint`)           | `system`                                                                                       | DEP         |
+| 27  | `checkpoint`                   | Checkpoint summary in the API, `api/src/memory/memory-checkpoint.service.ts` (`checkpoint-provider.ts`, `resolveBackgroundSecret`)                                 | a person (`POST /api/memory/checkpoint`)           | `system`                                                                                       | DEP         |
 | 28  | `decision`                     | Search relevance in shadow, `processors/decision-shadow.ts` (`backgroundDecisions('decision')`)                                                                    | a person's search, debounced                       | `system`                                                                                       | DEP         |
 | 29  | `extraction`                   | Hosted PDF reader, `processors/attachment-text.ts` (`media-factories.ts`, key resolved per call)                                                                   | a person's upload or re-read                       | `system`                                                                                       | DEP         |
 | 30  | `decision`                     | Screening a file's text, `attachment-screening.ts` (`backgroundDecisions('decision')`)                                                                             | an upload, a correction, or the screening sweep    | `system`                                                                                       | DEP         |
@@ -267,6 +267,29 @@ shown to the owner only and never stored; Synthetic's figures are shown as it
 names them and are marked "unmeasured, issue #405" until a real key measured
 them.
 
+**Where the deployment's key may not pay** (issue #418, ADR-156). With
+`ai.deploymentKeyAllowed` off, for the deployment or for one workspace, the
+resolver takes `SYSTEM` out of every policy, a caller's own list of scopes
+included (`withoutDeploymentKey`), so no entry point above can reach it:
+
+- P, P/shared, P/voice and WS keep what is left of their order: the person's
+  own connection, then the workspace's.
+- DEP becomes the workspace's own connection and never a person's. The
+  screening, the vectors, memory and overview pages of a workspace belong to
+  the workspace.
+- `speech` (row 33) has no workspace scope, so only the person's own
+  ElevenLabs connection reads out.
+- With nobody left the answer is `deployment_key_not_allowed`, and nothing is
+  sent. A run ends with the `connectionRefused` diagnosis, a button answers
+  `own_key_required`, the API `ai_own_key_required`. What each background job
+  does then is the table in [background-jobs.md](background-jobs.md).
+- What runs on this host is not a provider and goes on: Docling, the office
+  converter, a `local/…` embedding model, SearXNG and Steel.
+
+`apps/worker/src/no-deployment-key.integration.test.ts` asks for every purpose
+as every kind of principal and judges the bearer tokens that would have left;
+`security-lab/suite/own-key.spec.ts` shows it over HTTP.
+
 **The run inspector** (`GET /api/ai/runs/:runId/inspection`, `exo_ai_run_inspect`)
 answers `billing`: the provider, the connection (name and scope; a person's
 own only to that person), the payer, the routing reason, how many connections
@@ -299,7 +322,7 @@ workspace's content on the deployment's key asks that workspace's list too:
 overview pages and memory resolve `backgroundProvider(purpose, { workspaceId })`
 per job, the hosted PDF reader leaves the chain, the file screening and the
 two shadows are skipped, the API's checkpoint summary distils nothing, and
-the embeddings (`semanticAllowed` on `HybridSearchAdapter` and
+the embeddings (`embeddingWorkspace` on `HybridSearchAdapter` and
 `PostgresPassageSearch`) write no vector and answer from full text. `exo_ai_privacy`
 reads both lists and what each provider says about the data
 (`AI_PROVIDER_DATA_PROCESSING` in `packages/contracts/src/ai-privacy.ts`: land,

@@ -80,6 +80,7 @@
     "ai_connection_route_invalid": "De volgorde bevat een verbinding die niet bestaat of niet van jou is.",
     "ai_privacy_from_run": "Welke providers je opdrachten mogen zien, bepaal alleen jij: in de browser of met je eigen token via MCP, nooit de ingebouwde AI.",
     "memory_unavailable": "Voor dit account is nog geen geheugengebied ingesteld. In de instellingen van een werkruimte kan er een als zodanig worden aangewezen.",
+    "ai_own_key_required": "De sleutel van de installatie mag niet voor deze werkruimte betalen, en die heeft er zelf geen. De eigenaar van de werkruimte kan in de instellingen daarvan onder „AI” een sleutel invoeren.",
     "agent_message_recipient_unknown": "In dit geheugengebied is er niemand met deze naam. Berichten gaan alleen naar accounts die hetzelfde gebied delen.",
     "entity_layer_unavailable": "Er is nog geen database ingesteld voor entiteiten. Dit kan worden ingesteld in het beheergedeelte.",
     "entity_exists": "Er bestaat al een entiteit met deze naam. Voeg de nieuwe schrijfwijze daar toe als alias.",

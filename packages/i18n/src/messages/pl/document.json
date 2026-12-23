@@ -132,6 +132,7 @@
       "ai_unavailable": "Sugestie wymagają AI, a ta funkcja jest tutaj wyłączona lub nie ma skonfigurowanego modelu.",
       "provider_failed": "Model nie zwrócił odpowiedniej propozycji. Spróbuj jeszcze raz.",
       "key_unreadable": "Własny klucz AI tego obszaru roboczego jest nieczytelny. Wprowadź go ponownie w ustawieniach.",
+      "own_key_required": "Klucz instalacji nie może tu płacić, a własnego klucza nie ma. Dodaj własne połączenie w swoich ustawieniach w sekcji „Dostawcy AI” albo poproś właściciela obszaru roboczego o wpisanie klucza w jego ustawieniach w sekcji „AI”.",
       "timed_out": "Generowanie propozycji trwało zbyt długo. Spróbuj jeszcze raz.",
       "error": "Żądanie się nie powiodło."
     }
@@ -193,6 +194,7 @@
         "undecryptable": "Ten obszar roboczy ma zapisany własny klucz AI, którego ta instalacja nie może już odszyfrować. Żaden obraz nie został zażądany i żaden inny klucz go nie zastąpił. Osoba zarządzająca kluczem musi wprowadzić go ponownie w ustawieniach obszaru roboczego w sekcji „AI”.",
         "noEncryptionKey": "Ten obszar roboczy ma zapisany własny klucz AI, ale instalacji brakuje klucza potrzebnego do jego odczytania. Żaden obraz nie został zażądany i żaden inny klucz go nie zastąpił. Problem ten może rozwiązać tylko osoba zarządzająca instalacją."
       },
+      "own_key_required": "Nie zamówiono żadnego obrazu. Klucz instalacji nie może tu płacić, a własnego klucza nie ma. Dodaj własne połączenie w swoich ustawieniach w sekcji „Dostawcy AI” albo poproś właściciela obszaru roboczego o wpisanie klucza w jego ustawieniach w sekcji „AI”.",
       "failed": "Nie udało się wygenerować okładki. Spróbuj ponownie."
     }
   },
@@ -210,7 +212,8 @@
     "errors": {
       "no_children": "Ta strona przeglądowa nie ma jeszcze żadnych podstron.",
       "too_many_children": "Ta strona przeglądowa ma więcej niż {maxChildren} podstron. Poniższa lista pozostaje kompletna, ale wstęp nie zostanie wygenerowany.",
-      "composition_failed": "Nie udało się wygenerować wstępu."
+      "composition_failed": "Nie udało się wygenerować wstępu.",
+      "own_key_required": "Wstęp jest wstrzymany. Klucz instalacji nie może płacić za ten obszar roboczy, a on nie ma własnego. Właściciel obszaru roboczego może wpisać klucz w jego ustawieniach w sekcji „AI”."
     }
   },
   "propertiesDialog": {

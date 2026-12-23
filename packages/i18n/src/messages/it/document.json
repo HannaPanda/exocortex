@@ -132,6 +132,7 @@
       "ai_unavailable": "I suggerimenti richiedono l’IA, che al momento è disattivata o priva di modello.",
       "provider_failed": "Il modello non ha fornito alcun suggerimento utile. Riprova.",
       "key_unreadable": "La chiave IA personalizzata di questa area di lavoro non è leggibile. Inseriscila di nuovo nelle impostazioni.",
+      "own_key_required": "La chiave dell’installazione qui non può pagare e non ce n’è una personale. Aggiungi una tua connessione nelle impostazioni alla voce „Provider IA“, oppure chiedi al proprietario dell’area di lavoro di inserire una chiave nelle relative impostazioni sotto «IA».",
       "timed_out": "La richiesta del suggerimento ha impiegato troppo tempo. Riprova.",
       "error": "La richiesta non è andata a buon fine."
     }
@@ -193,6 +194,7 @@
         "undecryptable": "Questa area di lavoro ha impostato una propria chiave IA che l’installazione non riesce più a decifrare. Non è stata richiesta alcuna immagine e non è subentrata nessun’altra chiave. Chi gestisce la chiave può inserirla di nuovo nelle impostazioni dell’area di lavoro alla voce «IA».",
         "noEncryptionKey": "Questa area di lavoro ha impostato una propria chiave IA, ma all’installazione manca la chiave necessaria per leggerla. Non è stata richiesta alcuna immagine e non è subentrata nessun’altra chiave. Questo problema può essere risolto solo da chi gestisce l’installazione."
       },
+      "own_key_required": "Non è stata richiesta alcuna immagine. La chiave dell’installazione qui non può pagare e non ce n’è una personale. Aggiungi una tua connessione nelle impostazioni alla voce „Provider IA“, oppure chiedi al proprietario dell’area di lavoro di inserire una chiave nelle relative impostazioni sotto «IA».",
       "failed": "Impossibile generare l’immagine di copertina. Riprova più tardi."
     }
   },
@@ -210,7 +212,8 @@
     "errors": {
       "no_children": "Questa pagina panoramica non ha ancora sottopagine.",
       "too_many_children": "Questa pagina panoramica ha più di {maxChildren} sottopagine. L’elenco sottostante rimane completo, ma non verrà generata un’introduzione.",
-      "composition_failed": "Impossibile generare l’introduzione."
+      "composition_failed": "Impossibile generare l’introduzione.",
+      "own_key_required": "L’introduzione è in pausa. La chiave dell’installazione non può pagare per quest’area di lavoro, che non ne ha una propria. Il proprietario dell’area di lavoro può inserire una chiave nelle relative impostazioni sotto «IA»."
     }
   },
   "propertiesDialog": {

@@ -132,6 +132,7 @@
       "ai_unavailable": "Les suggestions nécessitent l’IA, et celle-ci est désactivée ou sans modèle configuré ici.",
       "provider_failed": "Le modèle n’a renvoyé aucune suggestion exploitable. Réessaie.",
       "key_unreadable": "La clé d’IA propre à cet espace de travail est illisible. Merci de la saisir à nouveau dans les paramètres.",
+      "own_key_required": "La clé de l’installation ne peut pas payer ici, et il n’y a pas de clé personnelle. Ajoute ta propre connexion dans tes paramètres sous « Fournisseurs d’IA », ou demande au propriétaire de l’espace de travail de saisir une clé dans ses paramètres sous « IA ».",
       "timed_out": "La suggestion a pris trop de temps. Réessaie.",
       "error": "La requête a échoué."
     }
@@ -193,6 +194,7 @@
         "undecryptable": "Cet espace de travail a configuré sa propre clé d’IA, mais l’installation ne peut plus la déchiffrer. Aucune image n’a été demandée et aucune autre clé n’a pris le relais. La personne qui gère la clé peut la saisir à nouveau dans les paramètres de l’espace de travail, sous « IA ».",
         "noEncryptionKey": "Cet espace de travail a configuré sa propre clé d’IA, mais l’installation n’a pas la clé nécessaire pour la lire. Aucune image n’a été demandée et aucune autre clé n’a pris le relais. Seule la personne qui gère l’installation peut résoudre ce problème."
       },
+      "own_key_required": "Aucune image n’a été demandée. La clé de l’installation ne peut pas payer ici, et il n’y a pas de clé personnelle. Ajoute ta propre connexion dans tes paramètres sous « Fournisseurs d’IA », ou demande au propriétaire de l’espace de travail de saisir une clé dans ses paramètres sous « IA ».",
       "failed": "Impossible de générer l’image de couverture. Merci de réessayer."
     }
   },
@@ -210,7 +212,8 @@
     "errors": {
       "no_children": "Cette page de vue d’ensemble n’a pas encore de sous-pages.",
       "too_many_children": "Cette page de vue d’ensemble compte plus de {maxChildren} sous-pages. La liste ci-dessous reste complète, mais aucun texte d’introduction n’est généré.",
-      "composition_failed": "Impossible de générer l’introduction."
+      "composition_failed": "Impossible de générer l’introduction.",
+      "own_key_required": "L’introduction est en pause. La clé de l’installation ne peut pas payer pour cet espace de travail, et il n’a pas la sienne. Le propriétaire de l’espace de travail peut saisir une clé dans ses paramètres sous « IA »."
     }
   },
   "propertiesDialog": {

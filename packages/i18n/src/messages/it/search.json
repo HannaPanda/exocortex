@@ -170,6 +170,7 @@
       "ai_unavailable": "L’IA è disattivata in questa area di lavoro o non ha un modello.",
       "provider_failed": "Questa volta il modello non ha risposto.",
       "key_unreadable": "Impossibile leggere la chiave IA personalizzata di questa area di lavoro.",
+      "own_key_required": "La chiave dell’installazione qui non può pagare e non ce n’è una personale. Aggiungi una tua connessione nelle impostazioni alla voce „Provider IA“, oppure chiedi al proprietario dell’area di lavoro di inserire una chiave nelle relative impostazioni sotto «IA».",
       "timed_out": "La risposta non è arrivata in tempo.",
       "error": "Impossibile recuperare la risposta breve."
     }

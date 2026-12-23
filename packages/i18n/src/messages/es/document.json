@@ -132,6 +132,7 @@
       "ai_unavailable": "Las sugerencias requieren IA, y aquí está desactivada o no tiene un modelo asignado.",
       "provider_failed": "El modelo no ha devuelto ninguna sugerencia útil. Inténtalo de nuevo.",
       "key_unreadable": "No se puede leer la clave de IA propia de este espacio de trabajo. Vuelve a introducirla en los ajustes.",
+      "own_key_required": "La clave de la instalación no puede pagar aquí y no hay ninguna propia. Añade una conexión propia en tus ajustes, en «Proveedores de IA», o pide al propietario del espacio de trabajo que introduzca una clave en sus ajustes, en «IA».",
       "timed_out": "La sugerencia ha tardado demasiado. Inténtalo de nuevo.",
       "error": "La solicitud ha fallado."
     }
@@ -193,6 +194,7 @@
         "undecryptable": "Este espacio de trabajo tiene guardada su propia clave de IA, pero la instalación ya no puede descifrarla. No se ha solicitado ninguna imagen y no se ha recurrido a otra clave. La persona que administre la clave debe volver a introducirla en los ajustes del espacio de trabajo, en «IA».",
         "noEncryptionKey": "Este espacio de trabajo tiene guardada su propia clave de IA, pero a la instalación le falta la clave necesaria para poder leerla. No se ha solicitado ninguna imagen y no se ha recurrido a otra clave. Solo puede solucionarlo quien administre la instalación."
       },
+      "own_key_required": "No se ha solicitado ninguna imagen. La clave de la instalación no puede pagar aquí y no hay ninguna propia. Añade una conexión propia en tus ajustes, en «Proveedores de IA», o pide al propietario del espacio de trabajo que introduzca una clave en sus ajustes, en «IA».",
       "failed": "No se ha podido generar la imagen de portada. Inténtalo de nuevo."
     }
   },
@@ -210,7 +212,8 @@
     "errors": {
       "no_children": "Esta página de resumen aún no tiene subpáginas.",
       "too_many_children": "Esta página de resumen tiene más de {maxChildren} subpáginas. La lista de abajo permanece completa, pero no se generará una entradilla.",
-      "composition_failed": "No se ha podido generar la entradilla."
+      "composition_failed": "No se ha podido generar la entradilla.",
+      "own_key_required": "La introducción está en pausa. La clave de la instalación no puede pagar por este espacio de trabajo y este no tiene una propia. El propietario del espacio de trabajo puede introducir una clave en sus ajustes, en «IA»."
     }
   },
   "propertiesDialog": {

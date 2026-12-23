@@ -79,6 +79,7 @@
       "disabled": "I messaggi vocali sono disattivati su questo server. Per favore, scrivimi un messaggio di testo.",
       "unavailable": "I messaggi vocali non sono attivati nella tua area di lavoro e non hai un accesso IA personale per questo scopo. Per favore, scrivimi un messaggio di testo oppure controlla qui: {url}",
       "connectionRefused": "L’accesso IA per i messaggi vocali al momento non accetta richieste. Controlla qui: {url}",
+      "ownKeyRequired": "Per i messaggi vocali serve un tuo accesso IA: la chiave del server qui non può pagare. Per favore, scrivimi un messaggio di testo oppure controlla qui: {url}",
       "tooLong": "Accetto messaggi vocali fino a {minutes} minuti. Per favore, dividili o scrivimi un messaggio di testo.",
       "tooLarge": "Questo messaggio vocale è troppo grande per me. Per favore, dividilo o scrivimi un messaggio di testo.",
       "unsupported": "Non riesco a leggere questa registrazione. Per favore, inviala come un normale messaggio vocale.",

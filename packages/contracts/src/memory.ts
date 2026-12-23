@@ -364,6 +364,8 @@ export const memoryCaptureOutcomeSchema = z.enum([
   'feature_disabled',
   /** The worker has no `SERVICE_TOKEN_SECRET`, so it cannot write as anybody. */
   'service_token_missing',
+  /** The deployment's key may not pay for the memory area and it has none of its own (issue #418). */
+  'own_key_required',
   /** The model call failed or timed out. */
   'distill_failed',
   /** The model answered, but writing the note through the API failed. */

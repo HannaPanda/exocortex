@@ -1,21 +1,9 @@
 import { Global, Inject, Injectable, Module, type OnApplicationShutdown } from '@nestjs/common';
 
-import {
-  type AiProvider,
-  chargedProvider,
-  createAiProvider,
-  createProviderRoutingResolver,
-  routeByModelWithKeys,
-} from '@exocortex/ai';
-import { resolveDeploymentSecret, WorkspaceAccessService } from '@exocortex/auth';
+import { type AiProvider } from '@exocortex/ai';
+import { WorkspaceAccessService } from '@exocortex/auth';
 import { type ApiEnv } from '@exocortex/config';
-import {
-  AiSideUsageTally,
-  chargeTo,
-  createOpsRecorder,
-  createPrismaClient,
-  type PrismaClient,
-} from '@exocortex/database';
+import { AiSideUsageTally, createPrismaClient, type PrismaClient } from '@exocortex/database';
 import { type Logger } from '@exocortex/logger';
 import { createMailerFromEnv, type Mailer } from '@exocortex/mail';
 import { QueueRegistry } from '@exocortex/queue';
@@ -25,10 +13,12 @@ import { currentConfinedWorkspace, currentPageScopeRestriction } from '../common
 import { API_ENV, apiEnvProvider, LOGGER, loggerProvider } from '../common/logger.provider';
 import { OutboxService } from '../common/outbox.service';
 
+import { type CheckpointProviderFor, createCheckpointProviders } from './checkpoint-provider';
 import {
   AI_DEFAULT_MODEL,
   AI_PROVIDER,
   AI_SIDE_USAGE,
+  BACKGROUND_AI_PROVIDER,
   MAILER,
   OBJECT_STORAGE,
   PRISMA,
@@ -36,7 +26,16 @@ import {
 } from './platform-tokens';
 import { SettingsService } from './settings.service';
 
-export { AI_DEFAULT_MODEL, AI_PROVIDER, AI_SIDE_USAGE, MAILER, OBJECT_STORAGE, PRISMA, QUEUES };
+export {
+  AI_DEFAULT_MODEL,
+  AI_PROVIDER,
+  AI_SIDE_USAGE,
+  BACKGROUND_AI_PROVIDER,
+  MAILER,
+  OBJECT_STORAGE,
+  PRISMA,
+  QUEUES,
+};
 
 /**
  * Owns every long-lived infrastructure connection and closes them again on
@@ -116,78 +115,16 @@ export class PlatformLifecycle implements OnApplicationShutdown {
       },
     },
     {
-      provide: AI_PROVIDER,
+      provide: BACKGROUND_AI_PROVIDER,
       inject: [API_ENV, LOGGER, PRISMA, SettingsService, AI_SIDE_USAGE],
-      useFactory: (
-        env: ApiEnv,
-        logger: Logger,
-        prisma: PrismaClient,
-        settings: SettingsService,
-        sideUsage: AiSideUsageTally,
-      ): AiProvider => {
-        // The same observer the worker hands its providers (issue #385): a
-        // checkpoint summary refused or rerouted counts like any other turn.
-        const ops = createOpsRecorder(prisma, (what, error) => {
-          logger.warn('Could not record an operational event', {
-            what,
-            reason: error instanceof Error ? error.message : String(error),
-          });
-        });
-        // The same preferences the worker sends (ADR-063): a checkpoint
-        // summary is an OpenRouter request like any other.
-        const providerRoutingFor = createProviderRoutingResolver({
-          readGlobal: async () => (await settings.get())['ai.providerRouting'],
-          readOverride: async (slug) =>
-            (
-              await prisma.aiModel.findUnique({
-                where: { slug },
-                select: { providerRouting: true },
-              })
-            )?.providerRouting ?? null,
-        });
-        const openRouterFor = (apiKey: string): AiProvider =>
-          createAiProvider({
-            providerId: env.AI_PROVIDER,
-            logger,
-            appUrl: env.APP_URL,
-            ops,
-            openRouter: {
-              apiKey,
-              baseUrl: env.OPENROUTER_BASE_URL,
-              defaultModel: env.OPENROUTER_DEFAULT_MODEL,
-            },
-            providerRoutingFor,
-          });
-        // The only model call the API makes is the checkpoint summary, work
-        // nobody asks for in person: the deployment's connection pays,
-        // chosen by the resolver as `system` on every call (issue #406,
-        // stage 3). The registry row decides who serves its model (#187);
-        // Synthetic has no deployment connection, so it is refused.
-        const environment = {
-          OPENROUTER_API_KEY: env.OPENROUTER_API_KEY,
-          CLINE_API_KEY: env.CLINE_API_KEY,
-        };
-        const routed = routeByModelWithKeys({
-          base: openRouterFor(env.OPENROUTER_API_KEY ?? ''),
-          providerOf: async (slug) =>
-            (await prisma.aiModel.findUnique({ where: { slug }, select: { provider: true } }))
-              ?.provider ?? null,
-          keyFor: async (provider) => ({
-            apiKey: await resolveDeploymentSecret(prisma, {
-              purpose: 'checkpoint',
-              provider,
-              environment,
-            }),
-            personal: false,
-          }),
-          openRouterFor,
-          fallbackEnabled: async () => (await settings.get())['ai.subscriptionFallback'],
-          logger,
-          appUrl: env.APP_URL,
-          ops,
-        });
-        return chargedProvider(routed, chargeTo(sideUsage)('checkpoint', false));
-      },
+      useFactory: createCheckpointProviders,
+    },
+    {
+      // Names the provider a new run is recorded with; the API itself sends
+      // nothing through it.
+      provide: AI_PROVIDER,
+      inject: [BACKGROUND_AI_PROVIDER],
+      useFactory: (providerFor: CheckpointProviderFor): AiProvider => providerFor(null),
     },
     {
       provide: MAILER,
@@ -241,6 +178,7 @@ export class PlatformLifecycle implements OnApplicationShutdown {
     QUEUES,
     OBJECT_STORAGE,
     AI_PROVIDER,
+    BACKGROUND_AI_PROVIDER,
     AI_SIDE_USAGE,
     AI_DEFAULT_MODEL,
     MAILER,

@@ -107,6 +107,7 @@
         "empty": "Nenhuma palavra foi ouvida na gravação.",
         "connection_refused": "O acesso à IA para mensagens de voz não está aceitando conexões no momento.",
         "key_unreadable": "Não foi possível ler a chave de acesso à IA.",
+        "own_key_required": "A chave da instalação não pode pagar aqui, e não há uma chave própria. Adicione uma conexão própria nas suas configurações, em „Provedores de IA“, ou peça a quem é proprietário do espaço de trabalho que insira uma chave nas configurações dele, em „IA“.",
         "provider_failed": "A transcrição falhou no momento. Tente novamente.",
         "timed_out": "A transcrição demorou demais. Tente novamente.",
         "download_failed": "A gravação não chegou.",
@@ -175,6 +176,7 @@
       "nothing_to_compact": "Não havia nada para resumir: o contexto continha no máximo uma mensagem.",
       "provider_failed": "Não foi possível resumir o histórico, o modelo não respondeu. Ele continua como estava; tente novamente com /compact.",
       "key_unreadable": "O histórico não foi resumido: não foi possível ler a chave de IA deste espaço de trabalho.",
+      "own_key_required": "O histórico não foi resumido. A chave da instalação não pode pagar aqui, e não há uma chave própria. Adicione uma conexão própria nas suas configurações, em „Provedores de IA“, ou peça a quem é proprietário do espaço de trabalho que insira uma chave nas configurações dele, em „IA“.",
       "abandoned": "O resumo foi cancelado. O histórico continua como estava; tente novamente com /compact."
     },
     "cancelFailed": "Não foi possível cancelar a execução.",
@@ -364,6 +366,7 @@
       "nothing_to_name": "Ainda não há nada nesta conversa que possa gerar um título.",
       "provider_failed": "O modelo não gerou um título utilizável. Tente novamente em instantes.",
       "key_unreadable": "Não foi possível ler a chave de IA própria deste espaço de trabalho, por isso não há sugestão.",
+      "own_key_required": "A chave da instalação não pode pagar aqui, e não há uma chave própria. Adicione uma conexão própria nas suas configurações, em „Provedores de IA“, ou peça a quem é proprietário do espaço de trabalho que insira uma chave nas configurações dele, em „IA“.",
       "timed_out": "A sugestão demorou demais. Tente novamente em instantes.",
       "error": "Não foi possível gerar uma sugestão."
     }

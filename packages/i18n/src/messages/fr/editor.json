@@ -549,6 +549,7 @@
       "view": "Afficher",
       "textErrors": {
         "pdfDisabled": "L’extraction de PDF est désactivée sur cette installation.",
+        "ownKeyRequired": "La clé de l’installation ne peut pas payer pour cet espace de travail, et il n’a pas la sienne. Le propriétaire de l’espace de travail peut saisir une clé dans ses paramètres sous « IA ».",
         "officeDisabled": "L’extraction de fichiers Office est désactivée sur cette installation.",
         "tooLarge": "Le fichier dépasse la taille maximale autorisée pour l’extraction.",
         "noTextLayer": "Le PDF ne contient aucune couche de texte lisible.",

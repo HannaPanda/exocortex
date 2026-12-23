@@ -192,6 +192,8 @@ const ICON_SUGGESTION_FAILURE: Record<PageIconSuggestionFailure, string> = {
     'Die Seite hat weder Titel noch Text, aus dem sich ein Symbol ableiten ließe.',
   ai_unavailable: 'Die KI ist für den zahlenden Arbeitsbereich ausgeschaltet oder ohne Modell.',
   provider_failed: 'Das Modell hat nicht oder ohne brauchbares Symbol geantwortet.',
+  own_key_required:
+    'Der Schlüssel der Installation darf hier nicht zahlen, und es gibt keinen eigenen. Die Person legt unter Einstellungen, KI-Anbieter eine eigene Verbindung an, oder der Besitzer trägt in den Arbeitsbereich-Einstellungen unter „KI“ einen Schlüssel ein.',
   key_unreadable: 'Der eigene KI-Schlüssel des Arbeitsbereichs ist nicht lesbar.',
   timed_out: 'Der Vorschlag kam nicht rechtzeitig.',
 };

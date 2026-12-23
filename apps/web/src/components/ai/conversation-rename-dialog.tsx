@@ -29,7 +29,13 @@ type SuggestionNote =
   | { kind: 'suggested' }
   | {
       kind: 'failed';
-      reason: 'nothing_to_name' | 'provider_failed' | 'key_unreadable' | 'timed_out' | 'error';
+      reason:
+        | 'nothing_to_name'
+        | 'provider_failed'
+        | 'key_unreadable'
+        | 'own_key_required'
+        | 'timed_out'
+        | 'error';
     };
 
 /**

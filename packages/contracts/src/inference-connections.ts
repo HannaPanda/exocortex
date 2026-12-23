@@ -207,6 +207,23 @@ export const INFERENCE_POLICIES: Readonly<Record<InferencePurpose, readonly AiCo
   };
 
 /**
+ * What a policy leaves where the deployment's key may not be used at all
+ * (`ai.deploymentKeyAllowed` off, issue #418, ADR-156).
+ *
+ * The deployment's scope goes and nothing is put in its place for a call a
+ * person or a workspace could already pay for. Background work, which runs on
+ * the deployment's connection only, belongs to the workspace whose content it
+ * carries, so that workspace's own connection pays it or nobody does; never a
+ * person's, whose key is not the workspace's to spend.
+ */
+export function withoutDeploymentKey(
+  policy: readonly AiConnectionScope[],
+): readonly AiConnectionScope[] {
+  const own = policy.filter((scope) => scope !== 'SYSTEM');
+  return own.length === 0 && policy.length > 0 ? ['WORKSPACE'] : own;
+}
+
+/**
  * The purposes no person asks for in person (issue #406, stage 3): background
  * work whose principal is `system`. Their policy never lists `USER`, so not
  * even the person who last edited a page pays for its overview, its index or
@@ -278,11 +295,15 @@ export function transcriptionInferencePolicy(
 
 /**
  * The purposes a workspace's own connection is released for: every purpose
- * whose policy reaches `WORKSPACE`. A migrated workspace key and a key stored
- * through `/api/workspaces/:id/credentials` carry exactly these.
+ * whose policy reaches `WORKSPACE`, and the background work it pays for where
+ * the deployment's key may not be used (`withoutDeploymentKey`, issue #418).
+ * The release alone moves nothing: while the deployment's key is allowed, the
+ * policy of that work names the deployment and nobody else.
  */
 export const WORKSPACE_CONNECTION_PURPOSES: readonly InferencePurpose[] = INFERENCE_PURPOSES.filter(
-  (purpose) => INFERENCE_POLICIES[purpose].includes('WORKSPACE'),
+  (purpose) =>
+    INFERENCE_POLICIES[purpose].includes('WORKSPACE') ||
+    (BACKGROUND_INFERENCE_PURPOSES as readonly InferencePurpose[]).includes(purpose),
 );
 
 /**
@@ -385,6 +406,12 @@ export const INFERENCE_REFUSAL_CODES = [
   'provider_not_allowed_person',
   /** The call's workspace does not allow this provider to see its content (stage 4). */
   'provider_not_allowed_workspace',
+  /**
+   * Only the deployment's connection could have paid, and its key may not be
+   * used for this work (`ai.deploymentKeyAllowed` off, issue #418). Somebody
+   * has to bring a key of their own; until then nothing is sent.
+   */
+  'deployment_key_not_allowed',
 ] as const;
 export type InferenceRefusalCode = (typeof INFERENCE_REFUSAL_CODES)[number];
 
@@ -553,20 +580,38 @@ export function resolveInferenceConnection(input: {
    * call before any connection is looked at.
    */
   allowlist?: ProviderAllowlist;
+  /**
+   * Whether the deployment's key may pay at all (issue #418). Absent allows
+   * it. `false` takes the deployment out of every policy, the one a caller
+   * passes included, so no call site can reach it by naming its own scopes.
+   */
+  deploymentKeyAllowed?: boolean;
 }): InferenceResolution {
-  return (
-    allowlistRefusal(input.allowlist, input.request.provider) ?? resolveAllowedConnection(input)
-  );
+  const refusal = allowlistRefusal(input.allowlist, input.request.provider);
+  if (refusal !== null) return refusal;
+  const policy = input.policy ?? INFERENCE_POLICIES[input.request.purpose];
+  if (input.deploymentKeyAllowed !== false || !policy.includes('SYSTEM')) {
+    return resolveAllowedConnection({ ...input, policy });
+  }
+  const resolution = resolveAllowedConnection({ ...input, policy: withoutDeploymentKey(policy) });
+  if (resolution.ok) return resolution;
+  // What the deployment would have paid for a moment ago is refused for that
+  // reason; a connection of the caller's own that exists and cannot serve
+  // keeps the reason it has.
+  const onlyDeployment =
+    resolution.code === 'no_connection' ||
+    resolution.code === 'workspace_required' ||
+    (resolution.code === 'scope_not_allowed' && resolution.scope === 'SYSTEM');
+  return onlyDeployment ? { ...resolution, code: 'deployment_key_not_allowed' } : resolution;
 }
 
 /** The resolver once the provider is allowed: reach, policy, status and purpose. */
 function resolveAllowedConnection(input: {
   request: InferenceResolutionRequest;
   candidates: readonly InferenceConnectionCandidate[];
-  policy?: readonly AiConnectionScope[];
+  policy: readonly AiConnectionScope[];
 }): InferenceResolution {
-  const { request } = input;
-  const policy = input.policy ?? INFERENCE_POLICIES[request.purpose];
+  const { request, policy } = input;
   const reachable = input.candidates
     .filter((candidate) => candidate.provider === request.provider)
     .filter((candidate) => reaches(request, candidate))

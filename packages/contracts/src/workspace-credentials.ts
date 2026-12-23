@@ -39,6 +39,12 @@ export const workspaceCredentialListResponseSchema = z.object({
    * deployment has no encryption key" instead of failing on save.
    */
   available: z.boolean(),
+  /**
+   * Whether the deployment's key steps in where this workspace has none
+   * (`ai.deploymentKeyAllowed`, issue #418). `false` with nothing configured
+   * means the AI does not run here until somebody stores a key.
+   */
+  deploymentKeyAllowed: z.boolean(),
 });
 export type WorkspaceCredentialListResponse = z.infer<typeof workspaceCredentialListResponseSchema>;
 

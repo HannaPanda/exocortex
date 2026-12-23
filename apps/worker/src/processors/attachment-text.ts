@@ -1,5 +1,4 @@
 import {
-  type DecisionProvider,
   type DocumentTextExtractor,
   mergeDocumentTextMetadata,
   OfficeExtractionRefused,
@@ -15,13 +14,15 @@ import {
   keptPageStarts,
   QUEUE_NAMES,
   type Settings,
-  SYSTEM_CONNECTION_IDS,
 } from '@exocortex/contracts';
 import { Prisma, type PrismaClient } from '@exocortex/database';
 import { type JobContext, type QueueRegistry } from '@exocortex/queue';
 import { type ObjectStorage } from '@exocortex/storage';
 
+import { type RunBilling } from '../ai-key';
 import { screenAttachment } from '../attachment-screening';
+import { hostedPdfWanted, type PdfEngine } from '../pdf-engine';
+import { type WorkspaceDecisions } from '../workspace-decisions';
 
 import { createImageRunRecorder, type ImageRunRecorder } from './image-run';
 import { createPictureDescription, type PictureDescriberFactory } from './picture-search';
@@ -58,7 +59,10 @@ export interface AttachmentTextDependencies {
    * OpenRouter engine returns nothing for a scan, and Docling behind it reads
    * the same file through OCR.
    */
-  extractors: (settings: Settings) => readonly DocumentTextExtractor[];
+  extractors: (
+    settings: Settings,
+    workspaceId: string,
+  ) => readonly PdfEngine[] | Promise<readonly PdfEngine[]>;
   /**
    * The local converter for the office formats (issue #38).
    *
@@ -79,10 +83,10 @@ export interface AttachmentTextDependencies {
   settings: (workspaceId?: string) => Promise<Settings>;
   /**
    * Who answers the screening question about the extracted text (ADR-096),
-   * on the deployment's key like the extraction itself; `null` when there is
-   * nobody to ask, which leaves every file foreign.
+   * paid like the extraction itself; `null` when there is nobody to ask,
+   * which leaves every file foreign.
    */
-  decisions: DecisionProvider | null;
+  decisionsIn: WorkspaceDecisions | null;
   /**
    * Writes the `ai_run` row for a call of a paid engine (issue #384). The
    * hosted engine is paid by the length of the document, so it is accounted
@@ -223,14 +227,16 @@ async function screenStoredText(input: {
     input.attachment.extractedText ??
     input.attachment.imageDescription;
   if (text === null) return;
-  // The screening question goes to OpenRouter on the deployment's connection;
-  // a workspace that does not allow OpenRouter to see its content gets no
-  // question, and its file stays foreign (issue #406, stage 4; ADR-096).
+  // The screening question goes to OpenRouter; a workspace that does not allow
+  // OpenRouter to see its content (issue #406, stage 4) or has nobody to pay
+  // (issue #418) gets no question, and its file stays foreign (ADR-096).
   const settings = await input.dependencies.settings(input.payload.workspaceId);
   const allowed = settings['ai.providerOpenrouterAllowed'];
   await screenAttachment({
     prisma: input.dependencies.prisma,
-    decisions: allowed ? input.dependencies.decisions : null,
+    decisions: allowed
+      ? ((await input.dependencies.decisionsIn?.(input.payload.workspaceId)) ?? null)
+      : null,
     attachmentId: input.attachment.id,
     text,
     correlationId: input.payload.correlationId,
@@ -282,15 +288,24 @@ async function readAttachment(context: EngineContext): Promise<Buffer> {
 
 async function extractFromPdf(context: EngineContext): Promise<ExtractionOutcome> {
   const { dependencies, attachment, settings, payload, logger } = context;
-  const extractors = dependencies.extractors(settings);
+  const extractors = await dependencies.extractors(settings, attachment.workspaceId);
 
   if (extractors.length === 0 || !settings['ai.pdfExtractionEnabled']) {
+    const ownKeyMissing =
+      settings['ai.pdfExtractionEnabled'] &&
+      !settings['ai.deploymentKeyAllowed'] &&
+      settings['ai.providerOpenrouterAllowed'] &&
+      hostedPdfWanted(settings);
     await dependencies.prisma.attachment.update({
       where: { id: attachment.id },
       data: {
         textStatus: 'FAILED',
-        textExtractionError: 'PDF extraction is not configured',
-        textErrorCode: 'pdfDisabled' satisfies AttachmentTextErrorCode,
+        textExtractionError: ownKeyMissing
+          ? 'No key of this workspace may pay for the hosted PDF reader'
+          : 'PDF extraction is not configured',
+        textErrorCode: (ownKeyMissing
+          ? 'ownKeyRequired'
+          : 'pdfDisabled') satisfies AttachmentTextErrorCode,
         textTruncated: false,
         textWaitingSince: null,
         textRetryAt: null,
@@ -331,7 +346,7 @@ async function extractFromPdf(context: EngineContext): Promise<ExtractionOutcome
     { data, filename: attachment.filename, correlationId: payload.correlationId },
     logger,
     attachment.id,
-    (usage) => recordExtractionRun(context, usage),
+    (usage, billing) => recordExtractionRun(context, usage, billing),
   );
 
   // Every engine threw: nothing was learned about the file, the engine is
@@ -418,7 +433,11 @@ async function waitForEngine(
 }
 
 /** One `ai_run` row for a call of the paid hosted engine (issue #384). */
-async function recordExtractionRun(context: EngineContext, usage: AiUsage): Promise<void> {
+async function recordExtractionRun(
+  context: EngineContext,
+  usage: AiUsage,
+  billing: RunBilling | null,
+): Promise<void> {
   const record =
     context.dependencies.recordRun ??
     createImageRunRecorder({ prisma: context.dependencies.prisma, logger: context.logger });
@@ -433,11 +452,7 @@ async function recordExtractionRun(context: EngineContext, usage: AiUsage): Prom
     provider: usage.provider,
     model: usage.model,
     usage,
-    // Background work, on the deployment's connection (issue #406, stage 3).
-    billing:
-      SYSTEM_CONNECTION_IDS.openrouter === undefined
-        ? null
-        : { connectionId: SYSTEM_CONNECTION_IDS.openrouter, scope: 'SYSTEM', reason: 'policy' },
+    billing,
     status: 'COMPLETED',
     errorCode: null,
     diagnosis: null,
@@ -591,11 +606,11 @@ interface ExtractorChainResult {
  * text can still be the only source of part of the answer.
  */
 async function runExtractorChain(
-  extractors: readonly DocumentTextExtractor[],
+  extractors: readonly PdfEngine[],
   input: { data: Buffer; filename: string; correlationId: string },
   logger: JobContext<typeof QUEUE_NAMES.attachmentText>['logger'],
   attachmentId: string,
-  recordUsage: (usage: AiUsage) => Promise<void>,
+  recordUsage: (usage: AiUsage, billing: RunBilling | null) => Promise<void>,
 ): Promise<ExtractorChainResult> {
   const attempted: (DocumentTextMetadata | null)[] = [];
   let firstError: unknown = null;
@@ -617,7 +632,9 @@ async function runExtractorChain(
       continue;
     }
     // Paid for whether or not it found anything.
-    if (result.usage !== undefined && result.usage !== null) await recordUsage(result.usage);
+    if (result.usage !== undefined && result.usage !== null) {
+      await recordUsage(result.usage, candidate.paidBy?.() ?? null);
+    }
     if (result.text !== null) {
       return {
         text: result.text,

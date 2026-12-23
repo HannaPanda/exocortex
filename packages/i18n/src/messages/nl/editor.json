@@ -549,6 +549,7 @@
       "view": "Bekijken",
       "textErrors": {
         "pdfDisabled": "Het uitlezen van pdf’s is uitgeschakeld in deze installatie.",
+        "ownKeyRequired": "De sleutel van de installatie mag niet voor deze werkruimte betalen, en die heeft er zelf geen. De eigenaar van de werkruimte kan in de instellingen daarvan onder „AI” een sleutel invoeren.",
         "officeDisabled": "Het uitlezen van Office-bestanden is uitgeschakeld in deze installatie.",
         "tooLarge": "Het bestand is groter dan de limiet voor het uitlezen van bestanden.",
         "noTextLayer": "De pdf heeft geen leesbare tekstlaag.",

@@ -107,6 +107,7 @@
         "empty": "In der Aufnahme waren keine Worte zu hören.",
         "connection_refused": "Der KI-Zugang für Sprachnachrichten nimmt gerade nichts an.",
         "key_unreadable": "Der Schlüssel des KI-Zugangs lässt sich nicht lesen.",
+        "own_key_required": "Der Schlüssel der Installation darf hier nicht zahlen, und es gibt keinen eigenen. Leg in deinen Einstellungen unter „KI-Anbieter“ eine eigene Verbindung an, oder bitte den Besitzer des Arbeitsbereichs, in dessen Einstellungen unter „KI“ einen Schlüssel einzutragen.",
         "provider_failed": "Das Umschreiben ist gerade fehlgeschlagen. Versuch es bitte noch einmal.",
         "timed_out": "Das Umschreiben hat zu lange gedauert. Versuch es bitte noch einmal.",
         "download_failed": "Die Aufnahme kam nicht an.",
@@ -175,6 +176,7 @@
       "nothing_to_compact": "Es gab nichts zusammenzufassen: im Kontext stand höchstens eine Nachricht.",
       "provider_failed": "Der Verlauf konnte nicht zusammengefasst werden, das Modell hat nicht geantwortet. Er bleibt, wie er war; versuch es mit /compact noch einmal.",
       "key_unreadable": "Der Verlauf wurde nicht zusammengefasst: der eigene KI-Schlüssel dieses Arbeitsbereichs lässt sich nicht lesen.",
+      "own_key_required": "Der Verlauf wurde nicht zusammengefasst. Der Schlüssel der Installation darf hier nicht zahlen, und es gibt keinen eigenen. Leg in deinen Einstellungen unter „KI-Anbieter“ eine eigene Verbindung an, oder bitte den Besitzer des Arbeitsbereichs, in dessen Einstellungen unter „KI“ einen Schlüssel einzutragen.",
       "abandoned": "Das Zusammenfassen wurde abgebrochen. Der Verlauf bleibt, wie er war; versuch es mit /compact noch einmal."
     },
     "cancelFailed": "Der Lauf konnte nicht abgebrochen werden.",
@@ -364,6 +366,7 @@
       "nothing_to_name": "In diesem Chat steht noch nichts, woraus sich ein Titel ergeben könnte.",
       "provider_failed": "Das Modell hat keinen brauchbaren Titel geliefert. Versuch es gleich noch einmal.",
       "key_unreadable": "Der eigene KI-Schlüssel dieses Arbeitsbereichs ist nicht lesbar, deshalb gibt es keinen Vorschlag.",
+      "own_key_required": "Der Schlüssel der Installation darf hier nicht zahlen, und es gibt keinen eigenen. Leg in deinen Einstellungen unter „KI-Anbieter“ eine eigene Verbindung an, oder bitte den Besitzer des Arbeitsbereichs, in dessen Einstellungen unter „KI“ einen Schlüssel einzutragen.",
       "timed_out": "Der Vorschlag hat zu lange gedauert. Versuch es gleich noch einmal.",
       "error": "Der Vorschlag hat nicht geklappt."
     }

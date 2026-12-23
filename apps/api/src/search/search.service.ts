@@ -4,13 +4,12 @@ import {
   chargedEmbeddings,
   createEmbeddingClient,
   createKeyedEmbeddingProvider,
-  type EmbeddingProvider,
   localEmbeddingProvider,
 } from '@exocortex/ai';
 import {
-  resolveDeploymentSecret,
+  embeddingWorkspaceFor,
+  resolveBackgroundSecret,
   WorkspaceAccessService,
-  workspaceAllowsProvider,
 } from '@exocortex/auth';
 import { type ApiEnv } from '@exocortex/config';
 import {
@@ -25,6 +24,7 @@ import {
   chargeTo,
   collectAncestors,
   type EmbeddingClient,
+  type EmbeddingWorkspacePort,
   HybridSearchAdapter,
   type PassageSearchPort,
   PostgresPassageSearch,
@@ -185,11 +185,10 @@ export const keywordSearchAdapterProvider = {
 };
 
 /**
- * The query's embeddings, in the index's model space and paid by the
- * deployment's connection, chosen by the resolver as `system` on every call
- * (issue #406, stage 3). A person's own key never embeds a query: index and
- * query have to share one space (ADR-020), and a refusal answers from full
- * text.
+ * The query's embeddings, in the index's model space, paid as the resolver
+ * says for `system` and the workspace that is searched, on every call (issue
+ * #406, stage 3; issue #418). A person's own key never embeds a query, and a
+ * refusal answers from full text.
  */
 function embeddingClientFor(
   env: ApiEnv,
@@ -197,37 +196,45 @@ function embeddingClientFor(
   prisma: PrismaClient,
   sideUsage: AiSideUsageTally,
 ): EmbeddingClient | null {
-  const counted = (provider: EmbeddingProvider | null): EmbeddingProvider | null =>
-    chargedEmbeddings(provider, chargeTo(sideUsage)('embedding', false));
+  const charge = chargeTo(sideUsage);
   return createEmbeddingClient({
-    local: counted(localEmbeddingProvider(env.EMBEDDING_LOCAL_BASE_URL)),
-    openrouter: counted(
-      createKeyedEmbeddingProvider({
-        providerId: env.AI_PROVIDER,
-        logger,
-        appUrl: env.APP_URL,
-        baseUrl: env.OPENROUTER_BASE_URL,
-        configured: (env.OPENROUTER_API_KEY ?? '').length > 0,
-        keyFor: () =>
-          resolveDeploymentSecret(prisma, {
-            purpose: 'embedding',
-            provider: 'openrouter',
-            environment: { OPENROUTER_API_KEY: env.OPENROUTER_API_KEY },
-          }),
-      }),
+    local: chargedEmbeddings(
+      localEmbeddingProvider(env.EMBEDDING_LOCAL_BASE_URL),
+      charge('embedding', false),
     ),
+    openrouter: createKeyedEmbeddingProvider({
+      providerId: env.AI_PROVIDER,
+      logger,
+      appUrl: env.APP_URL,
+      baseUrl: env.OPENROUTER_BASE_URL,
+      // A stored key can pay where the deployment has none (issue #418).
+      configured:
+        (env.OPENROUTER_API_KEY ?? '').length > 0 ||
+        (env.CREDENTIAL_ENCRYPTION_KEY ?? '').length > 0,
+      keyFor: (workspaceId) =>
+        resolveBackgroundSecret(prisma, {
+          purpose: 'embedding',
+          provider: 'openrouter',
+          workspaceId,
+          environment: { OPENROUTER_API_KEY: env.OPENROUTER_API_KEY },
+          credentialKey: env.CREDENTIAL_ENCRYPTION_KEY,
+        }),
+      onCharge: (ownKey) => charge('embedding', ownKey),
+    }),
   });
 }
 
 /**
  * Only where the workspace allows the embedding provider (issue #406, stage
- * 4). A local model is no provider: nothing leaves this deployment (ADR-146).
+ * 4) and somebody may pay (issue #418). A local model is no provider: nothing
+ * leaves this deployment (ADR-146).
  */
-function semanticAllowedFor(
-  prisma: PrismaClient,
-): (workspaceId: string, model: string) => Promise<boolean> {
-  return async (workspaceId, model) =>
-    isLocalEmbeddingModel(model) || workspaceAllowsProvider(prisma, workspaceId, 'openrouter');
+function embeddingWorkspacePort(prisma: PrismaClient, env: ApiEnv): EmbeddingWorkspacePort {
+  const deploymentKeyPresent = (env.OPENROUTER_API_KEY ?? '').length > 0;
+  return async (workspaceIds, model) =>
+    isLocalEmbeddingModel(model)
+      ? (workspaceIds[0] ?? null)
+      : embeddingWorkspaceFor(prisma, workspaceIds, deploymentKeyPresent);
 }
 
 export const searchAdapterProvider = {
@@ -246,7 +253,7 @@ export const searchAdapterProvider = {
       embeddings: embeddingClientFor(env, logger, prisma, sideUsage),
       options: async () => semanticSearchOptions(await settings.get()),
       logger,
-      semanticAllowed: semanticAllowedFor(prisma),
+      embeddingWorkspace: embeddingWorkspacePort(prisma, env),
     }),
 };
 
@@ -265,6 +272,6 @@ export const passageSearchProvider = {
       embeddings: embeddingClientFor(env, logger, prisma, sideUsage),
       options: async () => semanticSearchOptions(await settings.get()),
       logger,
-      semanticAllowed: semanticAllowedFor(prisma),
+      embeddingWorkspace: embeddingWorkspacePort(prisma, env),
     }),
 };

@@ -107,6 +107,7 @@
         "empty": "Non si sentiva alcuna parola nella registrazione.",
         "connection_refused": "L’accesso IA per i messaggi vocali al momento non accetta richieste.",
         "key_unreadable": "Impossibile leggere la chiave dell’accesso IA.",
+        "own_key_required": "La chiave dell’installazione qui non può pagare e non ce n’è una personale. Aggiungi una tua connessione nelle impostazioni alla voce „Provider IA“, oppure chiedi al proprietario dell’area di lavoro di inserire una chiave nelle relative impostazioni sotto «IA».",
         "provider_failed": "Trascrizione non riuscita. Riprova tra poco.",
         "timed_out": "La trascrizione ha richiesto troppo tempo. Riprova tra poco.",
         "download_failed": "La registrazione non è arrivata.",
@@ -175,6 +176,7 @@
       "nothing_to_compact": "Non c’era nulla da riassumere: nel contesto c’era al massimo un messaggio.",
       "provider_failed": "Impossibile riassumere la cronologia: il modello non ha risposto. Rimane invariata; riprova con /compact.",
       "key_unreadable": "La cronologia non è stata riassunta: impossibile leggere la chiave IA personalizzata di questa area di lavoro.",
+      "own_key_required": "La cronologia non è stata riassunta. La chiave dell’installazione qui non può pagare e non ce n’è una personale. Aggiungi una tua connessione nelle impostazioni alla voce „Provider IA“, oppure chiedi al proprietario dell’area di lavoro di inserire una chiave nelle relative impostazioni sotto «IA».",
       "abandoned": "Il riassunto è stato interrotto. La cronologia rimane invariata; riprova con /compact."
     },
     "cancelFailed": "Impossibile annullare l’esecuzione.",
@@ -364,6 +366,7 @@
       "nothing_to_name": "In questa chat non c’è ancora nulla da cui poter ricavare un titolo.",
       "provider_failed": "Il modello non ha fornito un titolo utilizzabile. Riprova tra poco.",
       "key_unreadable": "La chiave IA personalizzata di questa area di lavoro non è leggibile, perciò non è possibile generare un suggerimento.",
+      "own_key_required": "La chiave dell’installazione qui non può pagare e non ce n’è una personale. Aggiungi una tua connessione nelle impostazioni alla voce „Provider IA“, oppure chiedi al proprietario dell’area di lavoro di inserire una chiave nelle relative impostazioni sotto «IA».",
       "timed_out": "La generazione del suggerimento ha richiesto troppo tempo. Riprova tra poco.",
       "error": "Non è stato possibile generare un suggerimento."
     }

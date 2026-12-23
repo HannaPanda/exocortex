@@ -35,6 +35,8 @@ const REASONS: Record<TranscriptionErrorCode, string> = {
   unsupported_format: 'kein lesbares Audioformat',
   empty: 'keine Worte gehört',
   connection_refused: 'die zahlende Verbindung nimmt nichts an',
+  own_key_required:
+    'der Schlüssel der Installation darf hier nicht zahlen, und es gibt keinen eigenen (Einstellungen, KI-Anbieter, oder Arbeitsbereich-Einstellungen, KI)',
   key_unreadable: 'der Schlüssel der Verbindung lässt sich nicht lesen',
   provider_failed: 'der Anbieter hat mit einem Fehler geantwortet',
   timed_out: 'der Anbieter hat nicht rechtzeitig geantwortet',

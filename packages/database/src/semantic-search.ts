@@ -54,6 +54,8 @@ export interface EmbeddingClient {
     model: string;
     correlationId: string;
     purpose?: 'query' | 'document';
+    /** Whose content or question the texts are; decides whose key pays (issue #418). */
+    workspaceId: string;
   }): Promise<readonly (readonly number[])[]>;
 }
 
@@ -335,36 +337,42 @@ export interface HybridSearchAdapterOptions {
    */
   options: () => Promise<SemanticOptions | null>;
   logger: Logger;
-  /**
-   * Whether a workspace allows the embedding provider to see its content
-   * (issue #406, stage 4). Asked before every query embedding and every
-   * write; a workspace that does not is answered from full text and gets no
-   * vectors, exactly as a deployment without semantic search. Absent allows
-   * every workspace.
-   */
-  semanticAllowed?: (workspaceId: string, model: string) => Promise<boolean>;
+  /** See `EmbeddingWorkspacePort`. */
+  embeddingWorkspace?: EmbeddingWorkspacePort;
 }
 
 /**
- * Whether the embedding provider may see a workspace's content; `true` when
- * nobody restricted it. A failing check counts as a refusal: nothing is sent
- * that might not have been allowed.
+ * Which of the workspaces a call carries it is made for, or `null` when it
+ * may not be made: one of them does not allow the embedding provider to see
+ * its content (issue #406, stage 4), or nobody may pay for it (issue #418).
+ * Asked before every query embedding and every write; a workspace that is
+ * refused is answered from full text and gets no vectors, exactly as a
+ * deployment without semantic search. Absent allows every workspace.
  */
-async function embeddingAllowed(
-  check: ((workspaceId: string, model: string) => Promise<boolean>) | undefined,
-  workspaceId: string,
+export type EmbeddingWorkspacePort = (
+  workspaceIds: readonly string[],
+  model: string,
+) => Promise<string | null>;
+
+/**
+ * Asks the port. A failing check counts as a refusal: nothing is sent that
+ * might not have been allowed.
+ */
+export async function askEmbeddingWorkspace(
+  port: EmbeddingWorkspacePort | undefined,
+  workspaceIds: readonly string[],
   model: string,
   logger: Logger,
-): Promise<boolean> {
-  if (check === undefined) return true;
+): Promise<string | null> {
+  if (port === undefined) return workspaceIds[0] ?? null;
   try {
-    return await check(workspaceId, model);
+    return await port(workspaceIds, model);
   } catch (error) {
-    logger.warn('Could not read which providers a workspace allows; not embedding', {
-      workspaceId,
+    logger.warn('Could not read whether a workspace may be embedded; not embedding', {
+      workspaceIds: [...workspaceIds],
       reason: error instanceof Error ? error.message : String(error),
     });
-    return false;
+    return null;
   }
 }
 
@@ -390,17 +398,15 @@ export class HybridSearchAdapter implements SearchAdapter, RelatedDocumentsPort 
     const keywordHits = await this.deps.keyword.search(query);
     const semantic = await this.resolveOptions();
     if (semantic === null || query.query.trim().length === 0) return keywordHits;
-    // The workspace does not allow the embedding provider: full text alone.
-    if (
-      !(await embeddingAllowed(
-        this.deps.semanticAllowed,
-        query.workspaceId,
-        semantic.model,
-        this.deps.logger,
-      ))
-    ) {
-      return keywordHits;
-    }
+    // The workspace does not allow the embedding provider, or nobody may pay:
+    // full text alone.
+    const allowed = await askEmbeddingWorkspace(
+      this.deps.embeddingWorkspace,
+      [query.workspaceId],
+      semantic.model,
+      this.deps.logger,
+    );
+    if (allowed === null) return keywordHits;
 
     let vectorHits: SearchHit[];
     try {
@@ -507,15 +513,10 @@ export class HybridSearchAdapter implements SearchAdapter, RelatedDocumentsPort 
     const space = embeddingSpaceOf(model);
     const key = space.model;
 
-    // Only pages of workspaces that allow the embedding provider are sent to
-    // it (issue #406, stage 4); the others keep their full-text row alone.
-    const allowedWorkspaces = new Set<string>();
-    for (const workspaceId of new Set(inputs.map((input) => input.workspaceId))) {
-      if (await embeddingAllowed(this.deps.semanticAllowed, workspaceId, model, this.deps.logger)) {
-        allowedWorkspaces.add(workspaceId);
-      }
-    }
-    const allowed = inputs.filter((input) => allowedWorkspaces.has(input.workspaceId));
+    // Only pages of workspaces that allow the embedding provider and have
+    // somebody to pay are sent to it (issues #406, #418); the others keep
+    // their full-text row alone.
+    const allowed = await this.embeddable(inputs, model);
     if (allowed.length === 0) return 0;
 
     const targets = allowed.flatMap((input) =>
@@ -578,16 +579,10 @@ export class HybridSearchAdapter implements SearchAdapter, RelatedDocumentsPort 
     }
     if (pending.length === 0) return 0;
 
-    const vectors = await this.embedAll(
-      client,
-      pending.map((target) => target.text),
-      model,
-      `index-${pending[0]?.documentId ?? 'batch'}`,
-    );
-
+    const vectors = await this.embedPerWorkspace(client, pending, allowed, model);
     const byDocument = new Map<string, { target: EmbeddingTarget; vector: readonly number[] }[]>();
-    for (const [position, target] of pending.entries()) {
-      const vector = vectors[position];
+    for (const target of pending) {
+      const vector = vectors.get(target);
       if (vector === undefined) continue;
       if (vector.length !== space.dimensions) {
         throw new Error(
@@ -616,6 +611,45 @@ export class HybridSearchAdapter implements SearchAdapter, RelatedDocumentsPort 
       written += entries.length;
     }
     return written;
+  }
+
+  /** The pages whose workspace may have them embedded (`embeddingWorkspace`). */
+  private async embeddable(
+    inputs: readonly IndexDocumentInput[],
+    model: string,
+  ): Promise<IndexDocumentInput[]> {
+    const { embeddingWorkspace, logger } = this.deps;
+    const allowed = new Set<string>();
+    for (const id of new Set(inputs.map((input) => input.workspaceId))) {
+      const answer = await askEmbeddingWorkspace(embeddingWorkspace, [id], model, logger);
+      if (answer !== null) allowed.add(id);
+    }
+    return inputs.filter((input) => allowed.has(input.workspaceId));
+  }
+
+  /**
+   * The vector of each target. A request carries one workspace's pages,
+   * because that workspace decides whose key pays for it (issue #418).
+   */
+  private async embedPerWorkspace(
+    client: EmbeddingClient,
+    targets: readonly EmbeddingTarget[],
+    inputs: readonly IndexDocumentInput[],
+    model: string,
+  ): Promise<Map<EmbeddingTarget, readonly number[] | undefined>> {
+    const vectors = new Map<EmbeddingTarget, readonly number[] | undefined>();
+    for (const workspaceId of new Set(inputs.map((input) => input.workspaceId))) {
+      const pages = new Set(
+        inputs.flatMap((input) => (input.workspaceId === workspaceId ? [input.documentId] : [])),
+      );
+      const own = targets.filter((target) => pages.has(target.documentId));
+      if (own.length === 0) continue;
+      const texts = own.map((target) => target.text);
+      const label = `index-${own[0]?.documentId ?? 'batch'}`;
+      const answer = await this.embedAll(client, texts, model, workspaceId, label);
+      for (const [position, target] of own.entries()) vectors.set(target, answer[position]);
+    }
+    return vectors;
   }
 
   /**
@@ -653,12 +687,13 @@ export class HybridSearchAdapter implements SearchAdapter, RelatedDocumentsPort 
     client: EmbeddingClient,
     texts: readonly string[],
     model: string,
+    workspaceId: string,
     correlationId: string,
   ): Promise<readonly (readonly number[] | undefined)[]> {
     const vectors: (readonly number[] | undefined)[] = [];
     for (let start = 0; start < texts.length; start += EMBEDDING_REQUEST_TEXTS) {
       const slice = texts.slice(start, start + EMBEDDING_REQUEST_TEXTS);
-      const answer = await client.embed({ texts: slice, model, correlationId });
+      const answer = await client.embed({ texts: slice, model, correlationId, workspaceId });
       for (let index = 0; index < slice.length; index += 1) vectors.push(answer[index]);
     }
     return vectors;
@@ -766,6 +801,7 @@ export class HybridSearchAdapter implements SearchAdapter, RelatedDocumentsPort 
       model: semantic.model,
       correlationId: `search-${query.workspaceId}`,
       purpose: 'query',
+      workspaceId: query.workspaceId,
     });
     if (vector === undefined || vector.length !== space.dimensions) return [];
     const distance = cosineDistance(space.dimensions);

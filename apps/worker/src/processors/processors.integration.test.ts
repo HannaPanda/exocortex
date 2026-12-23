@@ -1345,6 +1345,68 @@ describe('semantic search', () => {
     }
   }, 60_000);
 
+  it('goes on with the others when one workspace’s own key is refused (issue #418)', async () => {
+    semanticModel = null;
+    const documentId = await indexedPage('Hinter dem kaputten Schlüssel', 'Ein Text von vorher.');
+    const broken = await prisma.workspace.create({
+      data: {
+        name: 'Kaputter Schlüssel',
+        slug: `broken-${documentId}`,
+        documents: {
+          create: { title: 'Neuer', orderKey: 'a0', createdById: userId, updatedById: userId },
+        },
+      },
+      include: { documents: true },
+    });
+    const brokenPage = broken.documents[0]!.id;
+    await prisma.$executeRaw`
+      INSERT INTO "document_search_index" ("documentId", "workspaceId", "title", "plainText", "updatedAt")
+      VALUES (${brokenPage}, ${broken.id}, 'Neuer', 'Text', now() + interval '1 day')
+    `;
+
+    // The provider refuses this workspace's key, and only this one's.
+    const asked: string[] = [];
+    const refusing: typeof search = Object.create(search);
+    refusing.writeEmbeddings = async (inputs, model) => {
+      const workspaces = new Set(inputs.map((input) => input.workspaceId));
+      asked.push(...workspaces);
+      if (workspaces.has(broken.id)) throw new Error('401 from the provider');
+      return search.writeEmbeddings(inputs, model);
+    };
+
+    semanticModel = TEST_EMBEDDING_MODEL;
+    try {
+      const processor = createMaintenanceProcessor({
+        openRouterBaseUrl: OPENROUTER_TEST_BASE_URL,
+        appUrl: APP_TEST_URL,
+        prisma,
+        queues,
+        storage: recordingStorage(),
+        bus,
+        search: refusing,
+        embeddingBackfillBatchSize: 1,
+        settings: stubSettings({
+          'search.semanticEnabled': true,
+          'search.embeddingModelSlug': TEST_EMBEDDING_MODEL,
+        }),
+      });
+      await processor(
+        contextFor<'maintenance'>({
+          correlationId: 'backfill-418',
+          task: 'backfill-embeddings',
+          workspaceId: null,
+          documentId: null,
+        }).context,
+      );
+      expect(await prisma.documentEmbedding.count({ where: { documentId } })).toBe(1);
+      expect(await prisma.documentEmbedding.count({ where: { documentId: brokenPage } })).toBe(0);
+      expect(asked.filter((id) => id === broken.id)).toHaveLength(1);
+    } finally {
+      semanticModel = null;
+      await prisma.workspace.delete({ where: { id: broken.id } });
+    }
+  }, 60_000);
+
   it('reaches the older pages behind one that has nothing to embed (issue #153)', async () => {
     semanticModel = TEST_EMBEDDING_MODEL;
     const blank = await indexedPage('Nur Leerzeichen', 'Text');
@@ -5369,7 +5431,7 @@ describe('attachment text extraction', () => {
     const clean = screeningDecisions(0.01);
     const processorWith = (decisions: DecisionProvider) =>
       createAttachmentTextProcessor({
-        decisions,
+        decisionsIn: async () => decisions,
         prisma,
         queues,
         officeExtractor: refusingOfficeExtractor,
@@ -5418,7 +5480,7 @@ describe('attachment text extraction', () => {
   it('marks a non-PDF attachment as NOT_APPLICABLE', async () => {
     const attachmentId = await createAttachment({ mimeType: 'image/png' });
     const processor = createAttachmentTextProcessor({
-      decisions: null,
+      decisionsIn: null,
       prisma,
       queues,
       officeExtractor: refusingOfficeExtractor,
@@ -5444,7 +5506,7 @@ describe('attachment text extraction', () => {
   it('fails with a clear reason when no extractor is configured', async () => {
     const attachmentId = await createAttachment({ mimeType: 'application/pdf' });
     const processor = createAttachmentTextProcessor({
-      decisions: null,
+      decisionsIn: null,
       prisma,
       queues,
       officeExtractor: refusingOfficeExtractor,
@@ -5473,7 +5535,7 @@ describe('attachment text extraction', () => {
     const attachmentId = await createAttachment({ mimeType: 'application/pdf' });
     const calls: string[] = [];
     const processor = createAttachmentTextProcessor({
-      decisions: null,
+      decisionsIn: null,
       prisma,
       queues,
       officeExtractor: refusingOfficeExtractor,
@@ -5530,7 +5592,7 @@ describe('attachment text extraction', () => {
     // one should get its turn, so a throw must not end the chain.
     const attachmentId = await createAttachment({ mimeType: 'application/pdf' });
     const processor = createAttachmentTextProcessor({
-      decisions: null,
+      decisionsIn: null,
       prisma,
       queues,
       officeExtractor: refusingOfficeExtractor,
@@ -5564,7 +5626,7 @@ describe('attachment text extraction', () => {
   it('waits for the engine when every engine throws, and gives up after 24 hours (issue #384)', async () => {
     const attachmentId = await createAttachment({ mimeType: 'application/pdf' });
     const processor = createAttachmentTextProcessor({
-      decisions: null,
+      decisionsIn: null,
       prisma,
       queues,
       officeExtractor: refusingOfficeExtractor,
@@ -5621,7 +5683,7 @@ describe('attachment text extraction', () => {
       },
     });
     const processor = createAttachmentTextProcessor({
-      decisions: null,
+      decisionsIn: null,
       prisma,
       queues,
       officeExtractor: refusingOfficeExtractor,
@@ -5652,7 +5714,7 @@ describe('attachment text extraction', () => {
     const attachmentId = await createAttachment({ mimeType: 'application/pdf' });
     const recorded: { kind?: string; model: string; outputTokens: number | undefined }[] = [];
     const processor = createAttachmentTextProcessor({
-      decisions: null,
+      decisionsIn: null,
       prisma,
       queues,
       officeExtractor: refusingOfficeExtractor,
@@ -5705,7 +5767,7 @@ describe('attachment text extraction', () => {
     const attachmentId = await createAttachment({ mimeType: 'application/pdf' });
     let secondCalled = false;
     const processor = createAttachmentTextProcessor({
-      decisions: null,
+      decisionsIn: null,
       prisma,
       queues,
       officeExtractor: refusingOfficeExtractor,
@@ -5743,7 +5805,7 @@ describe('attachment text extraction', () => {
     // one just because it is the only one that knows the title.
     const attachmentId = await createAttachment({ mimeType: 'application/pdf' });
     const processor = createAttachmentTextProcessor({
-      decisions: null,
+      decisionsIn: null,
       prisma,
       queues,
       officeExtractor: refusingOfficeExtractor,
@@ -5798,7 +5860,7 @@ describe('attachment text extraction', () => {
   it('keeps the dictionary when no engine finds any text', async () => {
     const attachmentId = await createAttachment({ mimeType: 'application/pdf' });
     const processor = createAttachmentTextProcessor({
-      decisions: null,
+      decisionsIn: null,
       prisma,
       queues,
       officeExtractor: refusingOfficeExtractor,
@@ -5842,7 +5904,7 @@ describe('attachment text extraction', () => {
     });
     let calls = 0;
     const processor = createAttachmentTextProcessor({
-      decisions: null,
+      decisionsIn: null,
       prisma,
       queues,
       officeExtractor: refusingOfficeExtractor,
@@ -5901,7 +5963,7 @@ describe('attachment text extraction', () => {
       },
     });
     const processor = createAttachmentTextProcessor({
-      decisions: null,
+      decisionsIn: null,
       prisma,
       queues,
       officeExtractor: refusingOfficeExtractor,
@@ -5932,7 +5994,7 @@ describe('attachment text extraction', () => {
     const attachmentId = await createAttachment({ mimeType: 'application/pdf' });
     const longText = 'a'.repeat(ATTACHMENT_TEXT_MAX_CHARS + 1);
     const processor = createAttachmentTextProcessor({
-      decisions: null,
+      decisionsIn: null,
       prisma,
       queues,
       officeExtractor: refusingOfficeExtractor,
@@ -5956,7 +6018,7 @@ describe('attachment text extraction', () => {
     expect(truncated.extractedText).toHaveLength(ATTACHMENT_TEXT_MAX_CHARS);
 
     const processorShort = createAttachmentTextProcessor({
-      decisions: null,
+      decisionsIn: null,
       prisma,
       queues,
       officeExtractor: refusingOfficeExtractor,
@@ -5999,7 +6061,7 @@ describe('attachment text extraction', () => {
     it('reads a Word document through the office converter', async () => {
       const attachmentId = await createAttachment({ mimeType: DOCX });
       const processor = createAttachmentTextProcessor({
-        decisions: null,
+        decisionsIn: null,
         prisma,
         queues,
         officeExtractor: {
@@ -6034,7 +6096,7 @@ describe('attachment text extraction', () => {
       // attempt, so the reason is written to the row and the job is done.
       const attachmentId = await createAttachment({ mimeType: DOCX });
       const processor = createAttachmentTextProcessor({
-        decisions: null,
+        decisionsIn: null,
         prisma,
         queues,
         officeExtractor: {
@@ -6067,7 +6129,7 @@ describe('attachment text extraction', () => {
     it('retries a converter that broke rather than blaming the document', async () => {
       const attachmentId = await createAttachment({ mimeType: DOCX });
       const processor = createAttachmentTextProcessor({
-        decisions: null,
+        decisionsIn: null,
         prisma,
         queues,
         officeExtractor: {
@@ -6103,7 +6165,7 @@ describe('attachment text extraction', () => {
       // left FAILED with a retry button that could never do anything.
       const attachmentId = await createAttachment({ mimeType: 'image/png' });
       const processor = createAttachmentTextProcessor({
-        decisions: null,
+        decisionsIn: null,
         prisma,
         queues,
         officeExtractor: refusingOfficeExtractor,

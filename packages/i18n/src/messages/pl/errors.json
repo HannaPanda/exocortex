@@ -80,6 +80,7 @@
     "ai_connection_route_invalid": "Kolejność wskazuje połączenie, które nie istnieje lub nie należy do ciebie.",
     "ai_privacy_from_run": "Tylko ty decydujesz, którzy dostawcy mogą widzieć twoje zadania: w przeglądarce lub z własnym tokenem przez MCP, nigdy wbudowane AI.",
     "memory_unavailable": "Dla tego konta nie wyznaczono jeszcze obszaru pamięci. Można go wskazać w ustawieniach obszaru roboczego.",
+    "ai_own_key_required": "Klucz instalacji nie może płacić za ten obszar roboczy, a on nie ma własnego. Właściciel obszaru roboczego może wpisać klucz w jego ustawieniach w sekcji „AI”.",
     "agent_message_recipient_unknown": "W tym obszarze pamięci nie ma nikogo o tej nazwie. Wiadomości można wysyłać tylko do kont współdzielących ten sam obszar.",
     "entity_layer_unavailable": "Dla encji nie zdefiniowano jeszcze bazy danych. Można to uzupełnić w panelu administracyjnym.",
     "entity_exists": "Encja o tej nazwie już istnieje. Dodaj nową pisownię jako alias.",

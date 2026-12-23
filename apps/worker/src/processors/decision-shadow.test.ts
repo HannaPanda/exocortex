@@ -85,7 +85,7 @@ describe('decision shadow processor (issue #108)', () => {
   it('records each hit with its rank, probability and what a rerank would do', async () => {
     const { records, record } = recorder();
     const process = createDecisionShadowProcessor({
-      decisions: decisions({ r1: 0.9, r2: 0.03, r3: 0.6 }),
+      decisionsIn: async () => decisions({ r1: 0.9, r2: 0.03, r3: 0.6 }),
       settings: async () => settingsWith(shadowOn),
       record,
     });
@@ -125,12 +125,12 @@ describe('decision shadow processor (issue #108)', () => {
       decide: async () => Promise.reject(new Error(`asked ${++asked}`)),
     };
     await createDecisionShadowProcessor({
-      decisions: counting,
+      decisionsIn: async () => counting,
       settings: async () => settingsWith([]),
       record,
     })(job());
     await createDecisionShadowProcessor({
-      decisions: counting,
+      decisionsIn: async () => counting,
       settings: async () =>
         settingsWith([...shadowOn, { key: 'ai.decisionsEnabled', value: false }]),
       record,
@@ -144,7 +144,7 @@ describe('decision shadow processor (issue #108)', () => {
     const timeout = new Error('late');
     timeout.name = 'TimeoutError';
     await createDecisionShadowProcessor({
-      decisions: decisions(timeout),
+      decisionsIn: async () => decisions(timeout),
       settings: async () => settingsWith(shadowOn),
       record,
     })(job());

@@ -79,6 +79,7 @@
       "disabled": "Spraakberichten zijn uitgeschakeld op deze server. Stuur me alsjeblieft een getypt bericht.",
       "unavailable": "Spraakberichten zijn niet ingeschakeld in je werkruimte, en je hebt er geen eigen AI-toegang voor ingesteld. Stuur me alsjeblieft een getypt bericht, of kijk hier: {url}",
       "connectionRefused": "De AI-toegang voor spraakberichten accepteert op dit moment geen verzoeken. Kijk hier: {url}",
+      "ownKeyRequired": "Voor spraakberichten heb je eigen AI-toegang nodig: de sleutel van de server mag hier niet betalen. Stuur me alsjeblieft een getypt bericht, of kijk hier: {url}",
       "tooLong": "Spraakberichten accepteer ik tot {minutes} minuten. Splits het bericht alsjeblieft op of stuur een getypt bericht.",
       "tooLarge": "Dit spraakbericht is te groot voor mij. Splits het bericht alsjeblieft op of stuur een getypt bericht.",
       "unsupported": "Deze opname kan ik niet lezen. Stuur het alsjeblieft als een normaal spraakbericht.",

@@ -130,7 +130,15 @@ export class AiPrivacyService {
       await this.access.requireRole(workspaceId, userId);
       const settings = await this.settings.getForWorkspace(workspaceId);
       const allowed = workspaceProviderAllowlist(settings);
-      workspace = { workspaceId, allowedProviders: allowed === null ? null : [...allowed] };
+      const ownKey = await this.prisma.aiProviderConnection.count({
+        where: { scope: 'WORKSPACE', workspaceId, status: 'ACTIVE' },
+      });
+      workspace = {
+        workspaceId,
+        allowedProviders: allowed === null ? null : [...allowed],
+        deploymentKeyAllowed: settings['ai.deploymentKeyAllowed'],
+        workspaceKey: ownKey > 0,
+      };
     }
     const own = (user?.aiProviderAllowlist ?? []).filter(isConnectionProvider);
     return {

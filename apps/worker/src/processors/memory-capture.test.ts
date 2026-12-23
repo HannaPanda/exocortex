@@ -251,7 +251,10 @@ describe('memory capture gate in shadow mode (issue #108)', () => {
       apiClientFor,
       settings: async () => settingsWith([]),
       defaultModel: 'test/model',
-      decisions: { id: 'fake', decide: async () => Promise.reject(new Error(`asked ${++asked}`)) },
+      decisionsIn: async () => ({
+        id: 'fake',
+        decide: async () => Promise.reject(new Error(`asked ${++asked}`)),
+      }),
       recordDecision: record,
     });
     await process(job());
@@ -267,7 +270,7 @@ describe('memory capture gate in shadow mode (issue #108)', () => {
       apiClientFor,
       settings: async () => settingsWith(shadowOn),
       defaultModel: 'test/model',
-      decisions: decisionsAnswering(0.05),
+      decisionsIn: async () => decisionsAnswering(0.05),
       recordDecision: record,
     });
 
@@ -297,7 +300,7 @@ describe('memory capture gate in shadow mode (issue #108)', () => {
       apiClientFor,
       settings: async () => settingsWith(shadowOn),
       defaultModel: 'test/model',
-      decisions: decisionsAnswering(new Error('upstream down')),
+      decisionsIn: async () => decisionsAnswering(new Error('upstream down')),
       recordDecision: record,
     });
 
@@ -319,7 +322,7 @@ describe('memory capture gate in shadow mode (issue #108)', () => {
       apiClientFor,
       settings: async () => settingsWith(shadowOn),
       defaultModel: 'test/model',
-      decisions: null,
+      decisionsIn: null,
       recordDecision: record,
     });
     await withoutEngine(job());
@@ -331,7 +334,7 @@ describe('memory capture gate in shadow mode (issue #108)', () => {
       settings: async () =>
         settingsWith([...shadowOn, { key: 'ai.decisionsEnabled', value: false }]),
       defaultModel: 'test/model',
-      decisions: decisionsAnswering(0.9),
+      decisionsIn: async () => decisionsAnswering(0.9),
       recordDecision: record,
     });
     await killed(job());

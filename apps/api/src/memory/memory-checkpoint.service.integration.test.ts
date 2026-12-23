@@ -179,7 +179,7 @@ beforeAll(async () => {
     prisma,
     logger,
     'stub/model',
-    provider,
+    () => provider,
     settingsService,
     memory,
   );

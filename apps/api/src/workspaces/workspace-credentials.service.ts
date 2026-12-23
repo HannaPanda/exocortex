@@ -24,6 +24,7 @@ import { AppError } from '../common/app-error';
 import { API_ENV } from '../common/logger.provider';
 import { OutboxService } from '../common/outbox.service';
 import { PRISMA } from '../platform/platform-tokens';
+import { SettingsService } from '../platform/settings.service';
 
 /** Which connection provider each purpose of the #52 route stands for. */
 const PROVIDER_OF_PURPOSE: Readonly<Record<WorkspaceCredentialPurpose, 'openrouter'>> = {
@@ -60,6 +61,7 @@ export class WorkspaceCredentialsService {
     @Inject(API_ENV) private readonly env: ApiEnv,
     private readonly access: WorkspaceAccessService,
     private readonly outbox: OutboxService,
+    private readonly settings: SettingsService,
   ) {}
 
   /**
@@ -113,7 +115,12 @@ export class WorkspaceCredentialsService {
       };
     });
 
-    return { credentials, available: this.encryptionKey() !== null };
+    const settings = await this.settings.getForWorkspace(workspaceId);
+    return {
+      credentials,
+      available: this.encryptionKey() !== null,
+      deploymentKeyAllowed: settings['ai.deploymentKeyAllowed'],
+    };
   }
 
   async set(input: {
@@ -182,6 +189,7 @@ export class WorkspaceCredentialsService {
             hint,
             createdById: input.actorUserId,
             lastUsedAt: null,
+            purposes: [...WORKSPACE_CONNECTION_PURPOSES],
             status: 'ACTIVE',
             statusChangedAt: null,
           },

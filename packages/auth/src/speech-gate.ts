@@ -60,6 +60,7 @@ function consentOf(profile: SpeechProfile | null): SpeechConsent | null {
 
 function blockOf(code: string): SpeechBlock {
   if (code === 'no_connection') return 'unavailable';
+  if (code === 'deployment_key_not_allowed') return 'own_key_required';
   return code.startsWith('provider_not_allowed') ? 'provider_not_allowed' : 'connection_refused';
 }
 

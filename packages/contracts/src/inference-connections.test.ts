@@ -106,7 +106,7 @@ describe('the lists stay in step', () => {
     ]);
   });
 
-  it('releases a workspace connection for exactly the purposes whose policy reaches a workspace', () => {
+  it('releases a workspace connection for the purposes whose policy reaches a workspace, and for background work (issue #418)', () => {
     expect(WORKSPACE_CONNECTION_PURPOSES).toEqual([
       'chat',
       'image',
@@ -116,6 +116,12 @@ describe('the lists stay in step', () => {
       'compaction',
       'fill',
       'automation',
+      'checkpoint',
+      'memory',
+      'overview',
+      'decision',
+      'embedding',
+      'extraction',
       'transcription',
     ]);
   });

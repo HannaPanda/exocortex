@@ -2370,5 +2370,14 @@
       "p4": "Los agentes leen la lista con exo_foreign_content y revocan una marca con exo_foreign_mark_revoke."
     },
     "where": "Ajustes, Contenido externo."
+  },
+  "ki-ohne-installationsschluessel": {
+    "title": "Usar la IA solo con una clave propia",
+    "summary": "Quien gestiona la instalación puede decidir que su clave de IA no pague nada. Entonces paga la clave de una persona o la del espacio de trabajo, o no se envía nada. Un espacio de trabajo también puede decidirlo solo para sí.",
+    "details": {
+      "p1": "El ajuste se llama «La clave de la instalación puede pagar» y está activado, como hasta ahora. Si está desactivado y falta una clave propia, cada función de IA te dice qué falta y dónde introducirlo: tu propia conexión en «Proveedores de IA» o la clave del espacio de trabajo en sus ajustes, en «IA». También se aplica a imágenes, mensajes de voz y lectura en voz alta.",
+      "p2": "El trabajo en segundo plano solo lo paga la clave del espacio de trabajo, nunca la de una persona. Si falta, queda en pausa: la búsqueda solo encuentra palabras, las páginas de resumen no reciben introducción y los archivos sin revisar se consideran ajenos. Lo que funciona en el propio servidor sigue funcionando. Los agentes leen el estado con exo_ai_privacy."
+    },
+    "where": "Administración, Ajustes (para la instalación) y ajustes del espacio de trabajo, IA (para el espacio de trabajo)."
   }
 }

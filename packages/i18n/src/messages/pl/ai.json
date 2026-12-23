@@ -107,6 +107,7 @@
         "empty": "W nagraniu nie było słychać żadnych słów.",
         "connection_refused": "Dostęp do AI dla wiadomości głosowych niczego teraz nie przyjmuje.",
         "key_unreadable": "Nie można odczytać klucza dostępu do AI.",
+        "own_key_required": "Klucz instalacji nie może tu płacić, a własnego klucza nie ma. Dodaj własne połączenie w swoich ustawieniach w sekcji „Dostawcy AI” albo poproś właściciela obszaru roboczego o wpisanie klucza w jego ustawieniach w sekcji „AI”.",
         "provider_failed": "Transkrypcja nie powiodła się. Spróbuj ponownie.",
         "timed_out": "Transkrypcja trwała zbyt długo. Spróbuj ponownie.",
         "download_failed": "Nagranie nie dotarło.",
@@ -175,6 +176,7 @@
       "nothing_to_compact": "Nie było nic do podsumowania: w kontekście znajdowała się co najwyżej jedna wiadomość.",
       "provider_failed": "Nie udało się podsumować historii, model nie odpowiedział. Pozostaje bez zmian; spróbuj ponownie za pomocą /compact.",
       "key_unreadable": "Historia nie została podsumowana: nie można odczytać własnego klucza AI tego obszaru roboczego.",
+      "own_key_required": "Historia nie została podsumowana. Klucz instalacji nie może tu płacić, a własnego klucza nie ma. Dodaj własne połączenie w swoich ustawieniach w sekcji „Dostawcy AI” albo poproś właściciela obszaru roboczego o wpisanie klucza w jego ustawieniach w sekcji „AI”.",
       "abandoned": "Podsumowywanie zostało przerwane. Historia pozostaje bez zmian; spróbuj ponownie za pomocą /compact."
     },
     "cancelFailed": "Nie udało się anulować działania.",
@@ -364,6 +366,7 @@
       "nothing_to_name": "W tej rozmowie nie ma jeszcze nic, z czego można by stworzyć tytuł.",
       "provider_failed": "Model nie zwrócił odpowiedniego tytułu. Spróbuj ponownie za chwilę.",
       "key_unreadable": "Własny klucz AI tego obszaru roboczego jest nieczytelny, dlatego nie można wygenerować propozycji.",
+      "own_key_required": "Klucz instalacji nie może tu płacić, a własnego klucza nie ma. Dodaj własne połączenie w swoich ustawieniach w sekcji „Dostawcy AI” albo poproś właściciela obszaru roboczego o wpisanie klucza w jego ustawieniach w sekcji „AI”.",
       "timed_out": "Generowanie propozycji trwało zbyt długo. Spróbuj ponownie za chwilę.",
       "error": "Nie udało się wygenerować propozycji."
     }

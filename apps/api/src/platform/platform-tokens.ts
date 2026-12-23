@@ -10,6 +10,8 @@ export const PRISMA = Symbol('EXOCORTEX_PRISMA');
 export const QUEUES = Symbol('EXOCORTEX_QUEUES');
 export const OBJECT_STORAGE = Symbol('EXOCORTEX_OBJECT_STORAGE');
 export const AI_PROVIDER = Symbol('EXOCORTEX_AI_PROVIDER');
+/** `CheckpointProviderFor`: the API's own model call, per workspace that pays. */
+export const BACKGROUND_AI_PROVIDER = Symbol('EXOCORTEX_BACKGROUND_AI_PROVIDER');
 /** Counts the model calls no run accounts for (issue #462, ADR-153). */
 export const AI_SIDE_USAGE = Symbol('EXOCORTEX_AI_SIDE_USAGE');
 export const AI_DEFAULT_MODEL = Symbol('EXOCORTEX_AI_DEFAULT_MODEL');

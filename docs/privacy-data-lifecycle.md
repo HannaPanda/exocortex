@@ -243,6 +243,11 @@ The limits that apply to every row:
 - **A person's key pays only for that person.** No role, share or admin reach
   uses it, background work never does, and an automation does only in the
   owner's personal workspace.
+- **The deployment's keys can be taken out altogether.** With
+  `ai.deploymentKeyAllowed` off (issue #418, ADR-156), every row above is sent
+  on a person's or the workspace's own contract with the provider, or not at
+  all. The operator is then no party to it. The table below is not affected:
+  the mail relay, push services and the rest stay the operator's.
 - **What a provider does with the data is its own terms.** The settings show
   what a provider says (land, retention, training, the day it was read, from
   `AI_PROVIDER_DATA_PROCESSING`); for Synthetic, read on 2026-12-16: API

@@ -65,7 +65,7 @@
     "undecryptable": "Este espaço de trabalho configurou uma chave de IA própria, mas a instalação não consegue mais descriptografá-la. Por isso, nada foi solicitado e nenhuma outra chave foi usada como alternativa: esta execução não custou nada a ninguém.",
     "noEncryptionKey": "Este espaço de trabalho configurou uma chave de IA própria, mas a instalação não possui a chave necessária para lê-la. Por isso, nada foi solicitado e nenhuma outra chave foi usada como alternativa: esta execução não custou nada a ninguém.",
     "hint": {
-      "undecryptable": "Quem gerencia a chave pode inseri-la novamente nas configurações do espaço de trabalho, em „IA“. Se ela for removida de lá, as solicitações voltarão a usar a chave da instalação.",
+      "undecryptable": "Quem gerencia a chave pode inseri-la novamente nas configurações do espaço de trabalho, em „IA“. Se ela for removida de lá, as solicitações voltarão a usar a chave da instalação, se ela puder pagar aqui.",
       "noEncryptionKey": "Apenas quem opera a instalação pode resolver isso (a configuração CREDENTIAL_ENCRYPTION_KEY). Depois disso, a chave do espaço de trabalho precisará ser inserida novamente."
     }
   },
@@ -81,11 +81,12 @@
     "scope_not_allowed": "A conexão selecionada para {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} não pode ser usada para o chat.",
     "provider_not_allowed_person": "Você não permitiu que {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} veja suas tarefas. Por isso, a solicitação para {model} não foi feita e também não foi repassada para outro provedor.",
     "provider_not_allowed_workspace": "Este espaço de trabalho não permite que {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} veja seus conteúdos. Por isso, a solicitação para {model} não foi feita e também não foi repassada para outro provedor.",
+    "deployment_key_not_allowed": "Não há chave própria para {model} em {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}}, nem sua nem do espaço de trabalho. A chave da instalação não pode pagar aqui.",
     "nobodyPaid": "Nada foi solicitado e nenhuma outra chave foi usada como alternativa: esta execução não gerou custos para ninguém.",
     "hint": {
       "no_connection": "Crie uma conexão pessoal com {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} nas suas configurações em „Provedores de IA“ ou escolha outro modelo.",
       "connection_not_found": "Envie a mensagem novamente: será aplicada a configuração que estiver agora em „Provedores de IA“ nas suas configurações.",
-      "connection_disabled": "Reative a conexão nas suas configurações em „Provedores de IA“ ou exclua-a: sem uma conexão pessoal, o chat voltará a usar o espaço de trabalho ou a instalação.",
+      "connection_disabled": "Reative a conexão nas suas configurações em „Provedores de IA“ ou exclua-a: sem uma conexão pessoal, o chat voltará a usar o espaço de trabalho ou a instalação, se a chave dela puder pagar aqui.",
       "connection_revoked": "Exclua a conexão nas suas configurações em „Provedores de IA“ ou crie uma nova.",
       "purpose_not_allowed": "Quem gerencia a conexão pode liberá-la para o chat. Até lá, tente usar outro modelo.",
       "connection_ambiguous": "Defina uma ordem de prioridade para o chat nas suas configurações em „Provedores de IA“: a primeira conexão com {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} da lista responderá à solicitação.",
@@ -93,7 +94,8 @@
       "workspace_required": "Apenas quem administra a instalação pode resolver isso.",
       "scope_not_allowed": "Escolha outra conexão para o chat nas suas configurações em „Provedores de IA“.",
       "provider_not_allowed_person": "Nas suas configurações, em „Provedores de IA“, você define quais provedores podem ver suas tarefas. Caso contrário, tente um modelo de um provedor permitido.",
-      "provider_not_allowed_workspace": "Quem administra ou é proprietário do espaço de trabalho define quais provedores podem ver os conteúdos nas configurações dele, em „IA“. Caso contrário, tente um modelo de um provedor permitido."
+      "provider_not_allowed_workspace": "Quem administra ou é proprietário do espaço de trabalho define quais provedores podem ver os conteúdos nas configurações dele, em „IA“. Caso contrário, tente um modelo de um provedor permitido.",
+      "deployment_key_not_allowed": "Adicione uma conexão própria nas suas configurações, em „Provedores de IA“, ou peça a quem é proprietário do espaço de trabalho que insira uma chave nas configurações dele, em „IA“. Ou escolha um modelo para o qual já exista uma chave."
     }
   },
   "personalProviderFailed": {

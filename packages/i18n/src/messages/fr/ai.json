@@ -107,6 +107,7 @@
         "empty": "Aucune parole n’a été détectée dans l’enregistrement.",
         "connection_refused": "L’accès IA pour les messages vocaux n’accepte aucune requête pour le moment.",
         "key_unreadable": "Impossible de lire la clé de l’accès IA.",
+        "own_key_required": "La clé de l’installation ne peut pas payer ici, et il n’y a pas de clé personnelle. Ajoute ta propre connexion dans tes paramètres sous « Fournisseurs d’IA », ou demande au propriétaire de l’espace de travail de saisir une clé dans ses paramètres sous « IA ».",
         "provider_failed": "La transcription a échoué. Réessaie s’il te plaît.",
         "timed_out": "La transcription a pris trop de temps. Réessaie s’il te plaît.",
         "download_failed": "L’enregistrement n’a pas pu être reçu.",
@@ -175,6 +176,7 @@
       "nothing_to_compact": "Il n’y avait rien à résumer : le contexte ne contenait tout au plus qu’un seul message.",
       "provider_failed": "Impossible de résumer l’historique, le modèle n’a pas répondu. Il reste inchangé ; réessaie avec /compact.",
       "key_unreadable": "L’historique n’a pas été résumé : la clé d’IA propre à cet espace de travail ne peut pas être lue.",
+      "own_key_required": "L’historique n’a pas été résumé. La clé de l’installation ne peut pas payer ici, et il n’y a pas de clé personnelle. Ajoute ta propre connexion dans tes paramètres sous « Fournisseurs d’IA », ou demande au propriétaire de l’espace de travail de saisir une clé dans ses paramètres sous « IA ».",
       "abandoned": "Le résumé a été interrompu. L’historique reste inchangé ; réessaie avec /compact."
     },
     "cancelFailed": "Impossible d’annuler l’exécution.",
@@ -364,6 +366,7 @@
       "nothing_to_name": "Cette conversation ne contient pas encore assez d’éléments pour suggérer un titre.",
       "provider_failed": "Le modèle n’a pas renvoyé de titre utilisable. Réessaie dans un instant.",
       "key_unreadable": "La clé d’IA personnalisée de cet espace de travail est illisible, impossible de proposer une suggestion.",
+      "own_key_required": "La clé de l’installation ne peut pas payer ici, et il n’y a pas de clé personnelle. Ajoute ta propre connexion dans tes paramètres sous « Fournisseurs d’IA », ou demande au propriétaire de l’espace de travail de saisir une clé dans ses paramètres sous « IA ».",
       "timed_out": "La suggestion a pris trop de temps. Réessaie dans un instant.",
       "error": "La suggestion a échoué."
     }

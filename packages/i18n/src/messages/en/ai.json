@@ -107,6 +107,7 @@
         "empty": "No spoken words were heard in the recording.",
         "connection_refused": "The AI access for voice messages is not accepting requests right now.",
         "key_unreadable": "The AI access key cannot be read.",
+        "own_key_required": "The installation’s key may not pay here, and there is no key of your own. Add a connection of your own in your settings under “AI Providers”, or ask the workspace’s owner to enter a key in its settings under “AI”.",
         "provider_failed": "Transcription just failed. Please try again.",
         "timed_out": "Transcription took too long. Please try again.",
         "download_failed": "The recording did not arrive.",
@@ -175,6 +176,7 @@
       "nothing_to_compact": "There was nothing to summarize: the context contained at most one message.",
       "provider_failed": "The history could not be summarized because the model did not respond. It remains as it was; try again with /compact.",
       "key_unreadable": "The history was not summarized: this workspace’s custom AI key cannot be read.",
+      "own_key_required": "The conversation was not summarised. The installation’s key may not pay here, and there is no key of your own. Add a connection of your own in your settings under “AI Providers”, or ask the workspace’s owner to enter a key in its settings under “AI”.",
       "abandoned": "Summarization was canceled. The history remains as it was; try again with /compact."
     },
     "cancelFailed": "The run could not be cancelled.",
@@ -364,6 +366,7 @@
       "nothing_to_name": "There is nothing in this chat yet that a title could be based on.",
       "provider_failed": "The model did not return a usable title. Please try again in a moment.",
       "key_unreadable": "This workspace’s custom AI key cannot be read, so no suggestion could be generated.",
+      "own_key_required": "The installation’s key may not pay here, and there is no key of your own. Add a connection of your own in your settings under “AI Providers”, or ask the workspace’s owner to enter a key in its settings under “AI”.",
       "timed_out": "The suggestion took too long. Please try again in a moment.",
       "error": "The suggestion didn’t work."
     }

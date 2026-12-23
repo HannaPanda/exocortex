@@ -161,6 +161,7 @@
       "loadError": "Não foi possível carregar o estado da leitura em voz alta.",
       "offHere": "A leitura em voz alta está desativada neste servidor.",
       "noKey": "Falta uma chave da ElevenLabs para a leitura em voz alta. Crie uma conexão própria em “Provedores de IA” ou peça à administração uma chave para o servidor.",
+      "ownKeyRequired": "Para ler em voz alta é preciso uma chave própria da ElevenLabs: a chave do servidor não pode pagar aqui. Adicione uma conexão própria em „Provedores de IA“.",
       "providerNotAllowed": "Você não permitiu a ElevenLabs em “Provedores de IA”. Por isso, nada é lido em voz alta.",
       "connectionRefused": "A sua conexão com a ElevenLabs está desativada, ou há mais de uma. Deixe exatamente uma ativada em “Provedores de IA”.",
       "intro": "Abaixo de cada resposta pronta no chat há um alto-falante que a lê em voz alta. Antes disso, você dá o seu consentimento aqui uma vez.",
@@ -517,6 +518,10 @@
       "speechModel": {
         "label": "Modelo para a leitura em voz alta",
         "help": "O modelo da ElevenLabs que lê em voz alta, por exemplo eleven_flash_v2_5 (rápido, metade do preço por caractere) ou eleven_multilingual_v2. Outro modelo exige um novo consentimento de cada pessoa."
+      },
+      "deploymentKeyAllowed": {
+        "label": "A chave da instalação pode pagar",
+        "help": "Desativado significa que só paga uma chave própria, de uma pessoa ou do espaço de trabalho. Se não houver, nada é enviado. O trabalho em segundo plano só é pago pela chave do espaço de trabalho, nunca pela de uma pessoa. Se ela faltar, ele fica em pausa: a busca passa a encontrar só palavras, e arquivos não verificados contam como externos. Os serviços deste servidor continuam. Um espaço de trabalho só pode desativar isto, nunca ativar contra a instalação."
       }
     },
     "memory": {
@@ -1078,6 +1083,7 @@
     "readOnly": "Uma chave própria é configurada pela pessoa proprietária deste espaço de trabalho. Quem trabalha aqui não percebe nada além da fatura.",
     "loading": "Carregando chave…",
     "unavailable": "Esta instalação não pode salvar chaves próprias: falta a chave de criptografia. Enquanto for assim, todas as solicitações usarão a chave da instalação.",
+    "unavailableOwnOnly": "Esta instalação não pode salvar chaves próprias: falta a chave de criptografia. A chave da instalação não pode pagar aqui, por isso a IA está em pausa. Só quem opera a instalação pode resolver isso.",
     "ownKey": "Chave própria",
     "endsWith": "termina em {hint}",
     "hintUnknown": "desconhecido",
@@ -1085,13 +1091,16 @@
     "lastUsed": "usada pela última vez em {date}",
     "deploymentKey": "Chave da instalação",
     "deploymentKeyHint": "As execuções de IA aqui vão para a fatura da instalação.",
+    "noKey": "Sem chave",
+    "noKeyHint": "A chave da instalação não pode pagar aqui. Até você inserir uma, a IA só funciona com as conexões próprias de cada pessoa. O trabalho em segundo plano está em pausa, e a busca só encontra palavras.",
     "inputLabel": "Chave do OpenRouter",
     "placeholderReplace": "Inserir nova chave",
     "replace": "Substituir",
     "save": "Salvar",
     "remove": "Remover chave",
     "saved": "Salvo. A partir da próxima execução, esta chave será usada.",
-    "footnote": "A chave é armazenada de forma criptografada e nunca mais será exibida. Ela paga pelas execuções de IA deste espaço de trabalho. A busca continuará usando a chave da instalação, pois todas as incorporações precisam estar no mesmo espaço vetorial."
+    "footnote": "A chave é armazenada de forma criptografada e nunca mais será exibida. Ela paga pelas execuções de IA deste espaço de trabalho. A busca continuará usando a chave da instalação, pois todas as incorporações precisam estar no mesmo espaço vetorial.",
+    "footnoteOwnOnly": "A chave é armazenada de forma criptografada e nunca mais será exibida. Ela paga tudo o que a IA faz para este espaço de trabalho, inclusive a busca e o trabalho em segundo plano."
   },
   "workspace": {
     "loading": "Carregando espaço de trabalho…",
@@ -1102,7 +1111,7 @@
     "saved": "Salvo.",
     "aiKey": {
       "title": "Chave própria para a IA",
-      "description": "Sem uma chave própria, as solicitações deste espaço de trabalho usam a da instalação."
+      "description": "Sem uma chave própria, as solicitações deste espaço de trabalho usam a da instalação, se ela puder pagar aqui."
     },
     "aiRules": {
       "title": "Regras de IA",

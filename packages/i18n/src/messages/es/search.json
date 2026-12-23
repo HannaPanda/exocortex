@@ -170,6 +170,7 @@
       "ai_unavailable": "La IA está desactivada en este espacio de trabajo o no tiene ningún modelo asignado.",
       "provider_failed": "El modelo no ha respondido esta vez.",
       "key_unreadable": "No se puede leer la clave de IA propia de este espacio de trabajo.",
+      "own_key_required": "La clave de la instalación no puede pagar aquí y no hay ninguna propia. Añade una conexión propia en tus ajustes, en «Proveedores de IA», o pide al propietario del espacio de trabajo que introduzca una clave en sus ajustes, en «IA».",
       "timed_out": "La respuesta no ha llegado a tiempo.",
       "error": "No se ha podido obtener la respuesta rápida."
     }

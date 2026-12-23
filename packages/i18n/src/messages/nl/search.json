@@ -170,6 +170,7 @@
       "ai_unavailable": "De AI is uitgeschakeld in deze werkruimte of heeft geen model.",
       "provider_failed": "Het model heeft deze keer niet geantwoord.",
       "key_unreadable": "De eigen AI-sleutel van deze werkruimte kan niet worden gelezen.",
+      "own_key_required": "De sleutel van de installatie mag hier niet betalen, en er is geen eigen sleutel. Voeg in je instellingen onder „AI-providers” een eigen verbinding toe, of vraag de eigenaar van de werkruimte om in de instellingen daarvan onder „AI” een sleutel in te voeren.",
       "timed_out": "Het antwoord kwam niet op tijd.",
       "error": "Het korte antwoord kon niet worden opgehaald."
     }

@@ -132,6 +132,7 @@
       "ai_unavailable": "Suggestions require AI, which is turned off here or missing a model.",
       "provider_failed": "The model didn’t return a usable suggestion. Try again.",
       "key_unreadable": "This workspace’s own AI key can’t be read. Please enter it again in the settings.",
+      "own_key_required": "The installation’s key may not pay here, and there is no key of your own. Add a connection of your own in your settings under “AI Providers”, or ask the workspace’s owner to enter a key in its settings under “AI”.",
       "timed_out": "The suggestion took too long. Try again.",
       "error": "The request failed."
     }
@@ -193,6 +194,7 @@
         "undecryptable": "This workspace has stored its own AI key, which the installation can no longer decrypt. No image was requested, and no fallback key was used. Whoever manages the key can re-enter it in the workspace settings under “AI”.",
         "noEncryptionKey": "This workspace has stored its own AI key, but the installation is missing the key needed to read it. No image was requested, and no fallback key was used. Only whoever runs the installation can fix this."
       },
+      "own_key_required": "No image was requested. The installation’s key may not pay here, and there is no key of your own. Add a connection of your own in your settings under “AI Providers”, or ask the workspace’s owner to enter a key in its settings under “AI”.",
       "failed": "The cover image could not be generated. Please try again."
     }
   },
@@ -210,7 +212,8 @@
     "errors": {
       "no_children": "This overview page does not have any sub-pages yet.",
       "too_many_children": "This overview page has more than {maxChildren} sub-pages. The list below remains complete, but an introduction is not generated.",
-      "composition_failed": "The introduction could not be generated."
+      "composition_failed": "The introduction could not be generated.",
+      "own_key_required": "The introduction is paused. The installation’s key may not pay for this workspace, and it has none of its own. The workspace’s owner can enter a key in its settings under “AI”."
     }
   },
   "propertiesDialog": {

@@ -80,6 +80,7 @@
     "ai_connection_route_invalid": "A ordem indica uma conexão que não existe ou que não pertence a você.",
     "ai_privacy_from_run": "Quais provedores podem ver suas tarefas é você quem decide: no navegador ou com seu próprio token via MCP, nunca a IA integrada.",
     "memory_unavailable": "Nenhuma área de memória foi definida para esta conta ainda. É possível definir uma nas configurações de um espaço de trabalho.",
+    "ai_own_key_required": "A chave da instalação não pode pagar por este espaço de trabalho, e ele não tem uma própria. Quem é proprietário do espaço de trabalho pode inserir uma chave nas configurações dele, em „IA“.",
     "agent_message_recipient_unknown": "Não há ninguém com este nome nesta área de memória. As mensagens só vão para contas que compartilham a mesma área.",
     "entity_layer_unavailable": "Nenhum banco de dados foi configurado para entidades ainda. Isso pode ser feito na área de administração.",
     "entity_exists": "Já existe uma entidade com este nome. Adicione a nova grafia lá como um alias.",

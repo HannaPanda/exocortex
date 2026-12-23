@@ -1,5 +1,9 @@
 import { AiTranscriptionTimeoutError, type Transcriber } from '@exocortex/ai';
-import { loadTranscriptionGate, type TranscriptionGate } from '@exocortex/auth';
+import {
+  loadTranscriptionGate,
+  type TranscriptionGate,
+  transcriptionRefusalOf,
+} from '@exocortex/auth';
 import {
   type AiUsage,
   type AudioFormat,
@@ -217,7 +221,7 @@ async function payingKey(
   } catch (error: unknown) {
     if (error instanceof WorkspaceKeyUnreadableError) return 'key_unreadable';
     if (error instanceof AiConnectionRefusedError) {
-      return error.code === 'no_connection' ? 'unavailable' : 'connection_refused';
+      return transcriptionRefusalOf(error.code);
     }
     throw error;
   }

@@ -1,4 +1,4 @@
-import { AiProviderError, type DecisionProvider } from '@exocortex/ai';
+import { AiProviderError } from '@exocortex/ai';
 import { isAttachmentImageSource, QUEUE_NAMES, type Settings } from '@exocortex/contracts';
 import { type PrismaClient } from '@exocortex/database';
 import { type JobContext, type QueueRegistry } from '@exocortex/queue';
@@ -11,6 +11,7 @@ import {
   writePictureDescription,
 } from '../picture-description';
 import { type ToolImageDescriber } from '../tool-images';
+import { type WorkspaceDecisions } from '../workspace-decisions';
 
 /** After this many refusals a picture stays without a description. */
 export const PICTURE_MAX_ATTEMPTS = 3;
@@ -20,10 +21,12 @@ const REFUSED_RETRY_MS = 24 * 60 * 60 * 1000;
 const OUTAGE_RETRY_MS = 30 * 60 * 1000;
 
 /**
- * Who describes a picture nobody asked about, on the deployment's key as
- * `system` like the reading of a file; `null` without a vision model.
+ * Who describes a picture nobody asked about, paid like the reading of a file
+ * (`system`, for the picture's workspace); `null` without a vision model or
+ * with nobody to pay.
  */
 export type PictureDescriberFactory = (
+  workspaceId: string,
   correlationId: string,
 ) => Promise<{ describe: ToolImageDescriber; model: string | null } | null>;
 
@@ -78,7 +81,7 @@ export function createPictureDescription(dependencies: {
   storage: ObjectStorage;
   queues: QueueRegistry;
   settings: (workspaceId?: string) => Promise<Settings>;
-  decisions: DecisionProvider | null;
+  decisionsIn: WorkspaceDecisions | null;
   describePicture?: PictureDescriberFactory | null;
 }) {
   const { prisma } = dependencies;
@@ -123,7 +126,9 @@ export function createPictureDescription(dependencies: {
 
     let description: string | null;
     try {
-      const describer = (await dependencies.describePicture?.(payload.correlationId)) ?? null;
+      const describer =
+        (await dependencies.describePicture?.(attachment.workspaceId, payload.correlationId)) ??
+        null;
       if (describer === null) {
         await later(OUTAGE_RETRY_MS);
         return;
@@ -168,7 +173,7 @@ export function createPictureDescription(dependencies: {
     // Without an answer it stays foreign, which is the safe half (ADR-096).
     await screenAttachment({
       prisma,
-      decisions: dependencies.decisions,
+      decisions: (await dependencies.decisionsIn?.(attachment.workspaceId)) ?? null,
       attachmentId: attachment.id,
       text: description,
       correlationId: payload.correlationId,

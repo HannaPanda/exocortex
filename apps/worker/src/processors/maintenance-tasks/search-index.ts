@@ -1,4 +1,4 @@
-import { workspacesRefusingProvider } from '@exocortex/auth';
+import { workspacesWithoutEmbedding } from '@exocortex/auth';
 import {
   ATTACHMENT_SEARCH_TEXT_MAX_CHARS,
   isLocalEmbeddingModel,
@@ -321,7 +321,9 @@ async function backfillIndex(
   const batchSize = local ? LOCAL_BACKFILL_BATCH_SIZE : context.embeddingBackfillBatchSize;
   // Their pages are never written, so a batch made of them would settle
   // nothing and end every run before a page that is owed one.
-  const refusing = local ? [] : await workspacesRefusingProvider(prisma, 'openrouter');
+  const passedOver = local
+    ? []
+    : await workspacesWithoutEmbedding(prisma, context.deploymentEmbeds);
 
   // Pages the vector index has never seen under the model that is
   // currently configured, plus the long ones that have a whole-document
@@ -380,7 +382,7 @@ async function backfillIndex(
         -- would fill every batch and stop the sweep before any real page.
         AND ${OWED_AN_EMBEDDING}
         ${scope}
-        ${outsideWorkspaces(refusing)}
+        ${outsideWorkspaces(passedOver)}
         ${unsettled.length === 0 ? Prisma.empty : Prisma.sql`AND index."documentId" NOT IN (${Prisma.join(unsettled)})`}
       ORDER BY index."updatedAt" DESC
       LIMIT ${batchSize}
@@ -406,9 +408,13 @@ async function backfillIndex(
       await reportProgress(10, 'backfillingEmbeddings');
       progressed = true;
     }
-    seen += pending.length;
+    // One workspace at a time: each may be paid by a key of its own, and one
+    // that is refused must not keep the others waiting (issue #418).
+    const workspaceId = pending[0]?.workspaceId ?? '';
+    const batch = pending.filter((page) => page.workspaceId === workspaceId);
+    seen += batch.length;
     try {
-      const written = await search.writeEmbeddings(pending, model);
+      const written = await search.writeEmbeddings(batch, model);
       embedded += written;
       if (written === 0) {
         // The batch is owed work that writing does not settle -- a page of
@@ -416,22 +422,24 @@ async function backfillIndex(
         // passage to cut. The same batch would come back for the rest of the
         // run and hide every older page, so the run goes on without it.
         logger.warn('A batch of embeddings settled nothing, passing over it', {
-          batch: pending.length,
-          documentId: pending[0]?.documentId,
+          batch: batch.length,
+          documentId: batch[0]?.documentId,
         });
-        unsettled.push(...pending.map((page) => page.documentId));
+        unsettled.push(...batch.map((page) => page.documentId));
       }
     } catch (error) {
       // A batch the model refuses (a rate limit, an exhausted account)
       // must not fail the job into a retry loop. Nothing was written for
-      // it, so the next run sees it again. A refusal for length does not
+      // it, so the next run sees it again; the rest of this one passes the
+      // workspace over. A refusal for length does not
       // end up here: the embedding client answers it once with the byte
       // bound, which settles the page (issue #329).
       logger.warn('Could not backfill a batch of embeddings', {
-        batch: pending.length,
+        workspaceId,
+        batch: batch.length,
         reason: error instanceof Error ? error.message : String(error),
       });
-      break;
+      passedOver.push(workspaceId);
     }
   }
   if (!progressed) return;

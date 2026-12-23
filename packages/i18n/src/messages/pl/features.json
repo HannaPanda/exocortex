@@ -2370,5 +2370,14 @@
       "p4": "Agenci odczytują listę za pomocą exo_foreign_content i cofają oznaczenie za pomocą exo_foreign_mark_revoke."
     },
     "where": "Ustawienia, Treści zewnętrzne."
+  },
+  "ki-ohne-installationsschluessel": {
+    "title": "Używanie AI tylko z własnym kluczem",
+    "summary": "Osoba prowadząca instalację może ustalić, że jej klucz AI za nic nie płaci. Wtedy płaci własny klucz osoby lub obszaru roboczego albo nic nie jest wysyłane. Obszar roboczy może ustalić to także tylko dla siebie.",
+    "details": {
+      "p1": "Przełącznik nazywa się „Klucz instalacji może płacić” i jest włączony, tak jak dotąd. Gdy jest wyłączony i brakuje własnego klucza, każda funkcja AI mówi, czego brakuje i gdzie to wpisać: własne połączenie w sekcji „Dostawcy AI” albo klucz obszaru roboczego w jego ustawieniach w sekcji „AI”. Dotyczy to także obrazów, wiadomości głosowych i czytania na głos.",
+      "p2": "Za pracę w tle płaci tylko klucz obszaru roboczego, nigdy klucz pojedynczej osoby. Gdy go brakuje, praca jest wstrzymana: wyszukiwanie znajduje tylko słowa, strony przeglądowe nie dostają wstępu, a niesprawdzone pliki są traktowane jako obce. To, co działa na samym serwerze, działa dalej. Agenci odczytują stan za pomocą exo_ai_privacy."
+    },
+    "where": "Administracja, Ustawienia (dla instalacji) i ustawienia obszaru roboczego, AI (dla obszaru roboczego)."
   }
 }

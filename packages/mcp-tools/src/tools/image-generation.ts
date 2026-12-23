@@ -33,6 +33,8 @@ export function imageErrorText(error: ImageGenerationError): string {
       return error.reason === 'credits'
         ? `Der ${error.ownKey ? 'eigene Schlüssel des Arbeitsbereichs' : 'Schlüssel der Installation'} hat kein Guthaben mehr. Nicht wiederholen.`
         : `Der ${error.ownKey ? 'eigene Schlüssel des Arbeitsbereichs' : 'Schlüssel der Installation'} wurde abgelehnt. Nicht wiederholen.`;
+    case 'own_key_required':
+      return 'Der Schlüssel der Installation darf hier nicht zahlen, und es gibt keinen eigenen. Die Person legt unter Einstellungen, KI-Anbieter eine eigene Verbindung an, oder der Besitzer trägt in den Arbeitsbereich-Einstellungen unter „KI“ einen Schlüssel ein. Nicht wiederholen.';
     case 'key_unreadable':
       return 'Der eigene Schlüssel des Arbeitsbereichs lässt sich nicht lesen und muss neu eingetragen werden. Nicht wiederholen.';
     case 'timed_out':

@@ -161,6 +161,7 @@
       "loadError": "Impossibile caricare lo stato della lettura ad alta voce.",
       "offHere": "La lettura ad alta voce è disattivata su questo server.",
       "noKey": "Per la lettura ad alta voce manca una chiave di ElevenLabs. Aggiungi una connessione personale sotto «Fornitori IA», oppure chiedi all’amministrazione una chiave per il server.",
+      "ownKeyRequired": "Per la lettura ad alta voce serve una tua chiave ElevenLabs: la chiave del server qui non può pagare. Aggiungi una tua connessione alla voce „Provider IA“.",
       "providerNotAllowed": "Non hai autorizzato ElevenLabs sotto «Fornitori IA». Per questo motivo non verrà letto nulla ad alta voce.",
       "connectionRefused": "La tua connessione a ElevenLabs è disattivata, oppure ce ne sono diverse. Lasciane attiva esattamente una sotto «Fornitori IA».",
       "intro": "Sotto ogni risposta completata nella chat c’è un altoparlante per leggerla ad alta voce. Prima di poterlo usare, dai qui il tuo consenso una volta sola.",
@@ -517,6 +518,10 @@
       "speechModel": {
         "label": "Modello per la lettura ad alta voce",
         "help": "Il modello di ElevenLabs che legge ad alta voce, ad esempio eleven_flash_v2_5 (veloce, costo per carattere dimezzato) o eleven_multilingual_v2. Un modello diverso richiede un nuovo consenso da parte di ciascuna persona."
+      },
+      "deploymentKeyAllowed": {
+        "label": "La chiave dell’installazione può pagare",
+        "help": "Disattivato significa che paga solo una chiave propria, di una persona o dell’area di lavoro. Se manca, non viene inviato nulla. Il lavoro in background è pagato solo dalla chiave dell’area di lavoro, mai da quella di una persona. Se manca, resta in pausa: la ricerca trova solo parole e i file non verificati sono considerati estranei. I servizi su questo server continuano a funzionare. Un’area di lavoro può solo disattivarlo, mai attivarlo contro l’installazione."
       }
     },
     "memory": {
@@ -1078,6 +1083,7 @@
     "readOnly": "Solo chi possiede quest’area di lavoro può impostare una chiave personalizzata. Chi lavora qui non noterà alcuna differenza, se non nella fatturazione.",
     "loading": "Caricamento della chiave in corso…",
     "unavailable": "Questa installazione non può salvare chiavi personalizzate: manca la chiave di cifratura. Fintanto che la situazione rimane invariata, tutte le richieste passeranno tramite la chiave dell’installazione.",
+    "unavailableOwnOnly": "Questa installazione non può salvare chiavi personalizzate: manca la chiave di cifratura. La chiave dell’installazione qui non può pagare, quindi l’IA è in pausa. Può risolverlo solo chi gestisce l’installazione.",
     "ownKey": "Chiave personalizzata",
     "endsWith": "termina con {hint}",
     "hintUnknown": "sconosciuto",
@@ -1085,13 +1091,16 @@
     "lastUsed": "usata l’ultima volta il {date}",
     "deploymentKey": "Chiave dell’installazione",
     "deploymentKeyHint": "Le esecuzioni dell’IA qui vengono addebitate all’installazione.",
+    "noKey": "Nessuna chiave",
+    "noKeyHint": "La chiave dell’installazione qui non può pagare. Finché non ne inserisci una, l’IA funziona solo con le connessioni personali. Il lavoro in background è in pausa e la ricerca trova solo parole.",
     "inputLabel": "Chiave OpenRouter",
     "placeholderReplace": "Inserisci una nuova chiave",
     "replace": "Sostituisci",
     "save": "Salva",
     "remove": "Rimuovi chiave",
     "saved": "Salvata. Dalla prossima esecuzione verrà usata questa chiave.",
-    "footnote": "La chiave viene memorizzata cifrata e non verrà mai più mostrata. Copre i costi delle esecuzioni dell’IA per quest’area di lavoro. La ricerca continua a usare la chiave dell’installazione, poiché tutti gli embedding devono risiedere nello stesso spazio vettoriale."
+    "footnote": "La chiave viene memorizzata cifrata e non verrà mai più mostrata. Copre i costi delle esecuzioni dell’IA per quest’area di lavoro. La ricerca continua a usare la chiave dell’installazione, poiché tutti gli embedding devono risiedere nello stesso spazio vettoriale.",
+    "footnoteOwnOnly": "La chiave viene memorizzata cifrata e non verrà mai più mostrata. Paga tutto ciò che l’IA fa per quest’area di lavoro, compresi la ricerca e il lavoro in background."
   },
   "workspace": {
     "loading": "Caricamento dell’area di lavoro in corso…",
@@ -1102,7 +1111,7 @@
     "saved": "Salvato.",
     "aiKey": {
       "title": "Chiave personalizzata per l’IA",
-      "description": "Senza una chiave personalizzata, le richieste di quest’area di lavoro passeranno tramite quella dell’installazione."
+      "description": "Senza una chiave personalizzata, le richieste di quest’area di lavoro passeranno tramite quella dell’installazione, se qui può pagare."
     },
     "aiRules": {
       "title": "Regole dell’IA",

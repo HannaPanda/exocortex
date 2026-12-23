@@ -5,6 +5,7 @@ import { z } from 'zod';
 import { type EmbeddingInput, parseEmbeddingModel, wordEmbeddingInput } from '@exocortex/contracts';
 import { type Logger } from '@exocortex/logger';
 
+import { chargedEmbeddings, type OnCharge } from './charged';
 import {
   boundEmbeddingInputByBytes,
   EMBEDDING_MAX_INPUT_TOKENS,
@@ -58,6 +59,8 @@ export interface EmbeddingRequest {
   correlationId: string;
   /** A question somebody waits for, or pages being indexed: decides how long is waited. */
   purpose?: 'query' | 'document';
+  /** The workspace the call is made for; a hosted provider's key depends on it (issue #418). */
+  workspaceId?: string;
   signal?: AbortSignal;
 }
 
@@ -310,10 +313,18 @@ export function createEmbeddingClient(providers: EmbeddingProviders): {
     model: string;
     correlationId: string;
     purpose?: 'query' | 'document';
+    workspaceId: string;
   }): Promise<readonly (readonly number[])[]>;
 } | null {
   if (providers.openrouter === null && providers.local === null) return null;
-  const pauses = { openrouter: new QueryPause(), local: new QueryPause() };
+  // One pause per payer for the hosted provider: a workspace whose own key ran
+  // out must not stop everybody else's questions (issue #418).
+  const pauses = new Map<string, QueryPause>();
+  const pauseFor = (payer: string): QueryPause => {
+    const known = pauses.get(payer) ?? new QueryPause();
+    pauses.set(payer, known);
+    return known;
+  };
   return {
     prepare: (input, slug) => {
       const model = parseEmbeddingModel(slug);
@@ -344,6 +355,7 @@ export function createEmbeddingClient(providers: EmbeddingProviders): {
             dimensions: model.dimensions,
             correlationId,
             purpose: input.purpose ?? 'document',
+            workspaceId: input.workspaceId,
           })
         ).vectors;
       const answer = async () => {
@@ -360,7 +372,8 @@ export function createEmbeddingClient(providers: EmbeddingProviders): {
           return send(bounded, `${input.correlationId}-bounded`);
         }
       };
-      return input.purpose === 'query' ? pauses[model.provider].run(answer) : answer();
+      if (input.purpose !== 'query') return answer();
+      return pauseFor(model.provider === 'local' ? 'local' : input.workspaceId).run(answer);
     },
   };
 }
@@ -396,18 +409,22 @@ export function createEmbeddingProvider(
 
 /**
  * The embedding provider with its key resolved on every request (issue #406,
- * stage 3), or `null` when this deployment has no embedding key at all.
+ * stage 3), or `null` when no key could ever be there.
  *
- * `keyFor` is the connection resolver's answer for the purpose `embedding`:
- * the deployment's connection, never a person's, so the index and every query
- * stay in one model space paid by one account (ADR-020). A connection switched
- * off stops the next request, and the hybrid adapter answers from full text.
+ * `keyFor` is the connection resolver's answer for the purpose `embedding` and
+ * the workspace the call is made for: the deployment's connection, or the
+ * workspace's own where the deployment's key may not be used (issue #418);
+ * never a person's. The model is the same whoever pays, so index and query
+ * stay in one space (ADR-020). A connection switched off stops the next
+ * request, and the hybrid adapter answers from full text. It counts its own
+ * calls (ADR-153), because only the call knows who paid.
  */
 export function createKeyedEmbeddingProvider(
   options: Omit<CreateEmbeddingProviderOptions, 'apiKey'> & {
-    /** Whether the deployment holds an embedding key; without one nothing is ever asked. */
+    /** Whether any key can exist here, the deployment's or a stored one; without one nothing is ever asked. */
     configured: boolean;
-    keyFor: () => Promise<string>;
+    keyFor: (workspaceId: string) => Promise<{ apiKey: string; ownKey: boolean }>;
+    onCharge: (ownKey: boolean) => OnCharge;
   },
 ): EmbeddingProvider | null {
   if (options.providerId === 'mock') return new MockEmbeddingProvider();
@@ -415,13 +432,20 @@ export function createKeyedEmbeddingProvider(
   return {
     id: 'openrouter',
     async embed(request) {
+      if (request.workspaceId === undefined) {
+        throw new AiProviderError(
+          'ai_embedding_unavailable',
+          'A hosted embedding call has to name the workspace it is made for.',
+        );
+      }
+      const { apiKey, ownKey } = await options.keyFor(request.workspaceId);
       const provider = new OpenRouterEmbeddingProvider({
-        apiKey: await options.keyFor(),
+        apiKey,
         baseUrl: options.baseUrl,
         logger: options.logger,
         appUrl: options.appUrl,
       });
-      return provider.embed(request);
+      return chargedEmbeddings(provider, options.onCharge(ownKey)).embed(request);
     },
   };
 }

@@ -247,6 +247,33 @@ the stored rows unreadable: the workspaces that brought a key get no runs and
 no covers until the value is restored or their owners enter the key again
 (ADR-091); every other workspace keeps running on the deployment key.
 
+#### Whose key pays: three kinds of installation (issue #418, ADR-156)
+
+`ai.deploymentKeyAllowed` ("Schlüssel der Installation darf zahlen") decides it,
+for the whole installation under `/admin/einstellungen` or for one workspace in
+its settings. It is on by default, and an update never changes it.
+
+| Installation                                                                                           | Setting                   | What it needs                                                                                                                            |
+| ------------------------------------------------------------------------------------------------------ | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| A household or a team, one operator pays                                                               | on                        | A key in the environment. Nothing else.                                                                                                  |
+| Mixed: the operator pays, one workspace must not run on that account                                   | on, off in that workspace | That workspace's own key, entered by its owner                                                                                           |
+| Several independent customers or groups, where the operator must be neither payer nor contract partner | off                       | `CREDENTIAL_ENCRYPTION_KEY`, so that people and workspaces can store keys. No provider key in the environment is needed, best keep none. |
+
+Before switching it off, know what stops where no key is stored: background
+work rests ([background-jobs.md](background-jobs.md), "Without a key"), search
+finds words only, and a file nobody screened counts as foreign, so a run that
+read it may only propose changes (ADR-030). Existing vectors stay stored and are
+not asked. Switching it on again catches up by itself.
+
+People see it where they meet it: every AI function answers that a key is
+missing and where to enter one, the workspace's key form says that nothing steps
+in, and `exo_ai_privacy` tells agents (`deploymentKeyAllowed`, `workspaceKey`).
+
+The switch is about model providers. The mail relay, the browsers' push
+services, Telegram and the other recipients in
+[privacy-data-lifecycle.md](privacy-data-lifecycle.md) ("Who receives data") are
+contracts of the operator in every mode, and each has its own switch there.
+
 **Keeping, backing up and rotating the key** (issue #406). The key lives in
 `.env` only, never in the database: the database holds ciphertext bound to
 scope, owner and provider, and is useless without it. The six-hourly backup
@@ -325,6 +352,7 @@ the deliberate way back onto the deployment key.
 | `ai.compactionModelSlug`                      | string \| null                 | `null`                              | Model that writes the summary. Null reuses the conversation's model.                                                                                                                                                                                                                                                                                                                                                                                       |
 | `ai.providerRouting`                          | object                         | `{}`                                | OpenRouter's `provider` object for every request (issue #135, ADR-063): `sort` (`throughput`, `latency`, `price`), `ignore`, `only`, and any other key it accepts, passed through. A model overrides single keys in the registry. Edited as a form, unknown keys as JSON (#201). Deployment-wide. Empty leaves the choice to OpenRouter.                                                                                                                   |
 | `ai.subscriptionFallback`                     | boolean                        | `false`                             | Whether a turn a subscription provider (a model registered with `provider: cline`, issue #187) refuses before answering -- 402, 408, 429, 5xx or no answer at all -- goes to the model's OpenRouter equivalent instead. Deployment-wide. Off fails the run, so a used-up plan never spends money on another account unasked.                                                                                                                               |
+| `ai.deploymentKeyAllowed`                     | boolean                        | `true`                              | Whether the installation's own keys (OpenRouter, Cline, ElevenLabs) may pay for anything (issue #418, ADR-156). Off, only a person's or the workspace's own key pays, for every purpose, pictures and voice messages included; background work is paid by the workspace's key alone. Without one nothing is sent. Workspace-scoped; a workspace may only switch it off. See "Whose key pays" below.                                                        |
 | `ai.providerOpenrouterAllowed`                | boolean                        | `true`                              | Whether OpenRouter may see the content of a workspace (issue #406, stage 4, ADR-129). Off refuses every call carrying the workspace's content (`provider_not_allowed_workspace`), the deployment's key included: overview pages, memory, the hosted PDF reader and the file screening skip it, and the search answers from full text. Workspace-scoped; a workspace may only switch it off, a deployment that switches it off does so for every workspace. |
 | `ai.providerSyntheticAllowed`                 | boolean                        | `true`                              | The same for Synthetic.                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | `ai.providerClineAllowed`                     | boolean                        | `true`                              | The same for Cline.                                                                                                                                                                                                                                                                                                                                                                                                                                        |

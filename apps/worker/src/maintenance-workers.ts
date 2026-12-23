@@ -3,6 +3,7 @@ import { QUEUE_NAMES } from '@exocortex/contracts';
 import { type Logger } from '@exocortex/logger';
 import { createTypedWorker } from '@exocortex/queue';
 
+import { hasDeploymentKey } from './ai-key';
 import { createMaintenanceProcessor } from './processors/maintenance';
 import { type QueueWorker } from './queue-workers';
 import { type WorkerRuntime } from './runtime';
@@ -26,6 +27,7 @@ export function startMaintenanceWorkers(
     search,
     settings: readSettings,
     openRouterBaseUrl: env.OPENROUTER_BASE_URL,
+    deploymentEmbeds: hasDeploymentKey(env),
     appUrl: env.APP_URL,
   });
   const worker = { redisUrl: env.REDIS_URL, logger, concurrency: 1, handler };

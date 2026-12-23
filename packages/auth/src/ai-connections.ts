@@ -2,6 +2,7 @@ import {
   type AiConnectionScope,
   aiConnectionSecretPurpose,
   type AiConnectionStatus,
+  type BackgroundInferencePurpose,
   type InferenceConnectionCandidate,
   type InferenceResolution,
   type InferenceResolutionRequest,
@@ -10,7 +11,6 @@ import {
   PROVIDER_ALLOW_SETTINGS,
   type ProviderAllowlist,
   providerAllowlistOf,
-  providerRefusedBy,
   resolveInferenceConnection,
   resolveSettings,
   routeConnectionFor,
@@ -18,7 +18,7 @@ import {
 } from '@exocortex/contracts';
 import { type PrismaClient } from '@exocortex/database';
 
-import { CredentialCipherError, decryptCredential } from './credential-cipher';
+import { CredentialCipherError, decryptCredential, parseCredentialKey } from './credential-cipher';
 
 /**
  * The database half of choosing a provider connection (issue #406, ADR-129).
@@ -145,20 +145,32 @@ export async function pinChatConnection(
   return resolution.ok && resolution.scope === 'USER' ? resolution.connectionId : null;
 }
 
-const PROVIDER_ALLOW_KEYS: readonly string[] = Object.values(PROVIDER_ALLOW_SETTINGS);
+const RULE_KEYS: readonly string[] = [
+  ...Object.values(PROVIDER_ALLOW_SETTINGS),
+  'ai.deploymentKeyAllowed',
+];
+
+/** What stands above any choice of connection for one call. */
+export interface InferenceRules {
+  allowlist: ProviderAllowlist;
+  /** `ai.deploymentKeyAllowed` for the call's workspace, or the deployment's own for a call of none. */
+  deploymentKeyAllowed: boolean;
+}
 
 /**
- * The providers one call may reach (issue #406, stage 4): the list of the
- * person it runs for and the list of the workspace whose content it carries.
+ * The rules one call stands under: the providers it may reach (issue #406,
+ * stage 4), which is the list of the person it runs for and the list of the
+ * workspace whose content it carries, and whether the deployment's key may pay
+ * for it (issue #418).
  * Read on every call, like the connections, so a provider switched off stops
  * the next call, a job that waited included. A call that carries no person
  * (`system`, `unattributed`) has no person's list; one of no workspace has no
  * workspace's list beyond the deployment's own switches.
  */
-export async function loadProviderAllowlist(
+export async function loadInferenceRules(
   prisma: PrismaClient,
   request: Pick<InferenceResolutionRequest, 'principal' | 'workspaceId'>,
-): Promise<ProviderAllowlist> {
+): Promise<InferenceRules> {
   const [user, rows, workspaceRows] = await Promise.all([
     request.principal.kind === 'user'
       ? prisma.user.findUnique({
@@ -167,60 +179,109 @@ export async function loadProviderAllowlist(
         })
       : null,
     prisma.setting.findMany({
-      where: { key: { in: [...PROVIDER_ALLOW_KEYS] } },
+      where: { key: { in: [...RULE_KEYS] } },
       select: { key: true, value: true },
     }),
     request.workspaceId === null
       ? []
       : prisma.workspaceSetting.findMany({
-          where: { workspaceId: request.workspaceId, key: { in: [...PROVIDER_ALLOW_KEYS] } },
+          where: { workspaceId: request.workspaceId, key: { in: [...RULE_KEYS] } },
           select: { key: true, value: true },
         }),
   ]);
-  // Only the three switches are read, so every other key resolves to its
+  // Only these switches are read, so every other key resolves to its
   // default here; the clamp (`SETTING_CEILINGS`) keeps a workspace from
   // allowing what the deployment switched off.
   const { settings } = resolveSettings({ rows, workspaceRows });
-  return providerAllowlistOf({ person: user?.aiProviderAllowlist ?? null, workspace: settings });
+  return {
+    allowlist: providerAllowlistOf({
+      person: user?.aiProviderAllowlist ?? null,
+      workspace: settings,
+    }),
+    deploymentKeyAllowed: settings['ai.deploymentKeyAllowed'],
+  };
+}
+
+/** The provider half of `loadInferenceRules`, for a choice among a person's own connections. */
+export async function loadProviderAllowlist(
+  prisma: PrismaClient,
+  request: Pick<InferenceResolutionRequest, 'principal' | 'workspaceId'>,
+): Promise<ProviderAllowlist> {
+  return (await loadInferenceRules(prisma, request)).allowlist;
 }
 
 /**
- * Whether a workspace allows `provider` to see its content (issue #406, stage
- * 4), asked by work that carries a workspace's content but no person: the
- * embeddings of its pages and of a search in it. The deployment's switches
- * hold here too.
+ * Which workspace a hosted embedding call is made for (issue #406, stage 4;
+ * issue #418), or `null` when it may not be made: every workspace whose
+ * content or question it carries has to allow the provider and have somebody
+ * to pay. One of them pays; where one of them refuses the deployment's key,
+ * that is the one asked for, so the deployment's key never sees its question.
+ * `deploymentKeyPresent`: whether the environment holds a key behind the
+ * deployment's connection; the row alone does not say so.
  */
-export async function workspaceAllowsProvider(
+export async function embeddingWorkspaceFor(
   prisma: PrismaClient,
-  workspaceId: string,
-  provider: string,
-): Promise<boolean> {
-  const allowlist = await loadProviderAllowlist(prisma, {
-    principal: { kind: 'system' },
-    workspaceId,
-  });
-  return providerRefusedBy(allowlist, provider) === null;
+  workspaceIds: readonly string[],
+  deploymentKeyPresent: boolean,
+): Promise<string | null> {
+  let chosen: string | null = null;
+  let onOwnKey = false;
+  for (const workspaceId of workspaceIds) {
+    const { resolution } = await resolveStoredAiConnection(prisma, {
+      principal: { kind: 'system' },
+      workspaceId,
+      purpose: 'embedding',
+      provider: 'openrouter',
+    });
+    if (!resolution.ok || (resolution.scope === 'SYSTEM' && !deploymentKeyPresent)) return null;
+    if (chosen === null || (!onOwnKey && resolution.scope === 'WORKSPACE')) {
+      chosen = workspaceId;
+      onOwnKey = resolution.scope === 'WORKSPACE';
+    }
+  }
+  return chosen;
 }
 
 /**
- * The workspaces whose content `provider` may not see, for a query over the
- * whole deployment that has to leave their pages out.
+ * The workspaces whose pages get no hosted vector, for a query over the whole
+ * deployment that has to leave them out: the provider may not see them, or
+ * nobody may pay. The same resolver, with everything loaded once.
  */
-export async function workspacesRefusingProvider(
+export async function workspacesWithoutEmbedding(
   prisma: PrismaClient,
-  provider: string,
+  deploymentKeyPresent: boolean,
 ): Promise<string[]> {
   const select = { key: true, value: true } as const;
-  const where = { key: { in: [...PROVIDER_ALLOW_KEYS] } };
-  const [rows, workspaces] = await Promise.all([
+  const where = { key: { in: [...RULE_KEYS] } };
+  const [rows, workspaces, connections] = await Promise.all([
     prisma.setting.findMany({ where, select }),
     prisma.workspace.findMany({ select: { id: true, settings: { where, select } } }),
+    prisma.aiProviderConnection.findMany({
+      where: { provider: 'openrouter', scope: { in: ['SYSTEM', 'WORKSPACE'] } },
+      select: CONNECTION_SELECT,
+    }),
   ]);
+  const shared = connections.filter((connection) => connection.workspaceId === null);
+  const own = new Map<string, StoredAiConnection[]>();
+  for (const connection of connections) {
+    if (connection.workspaceId === null) continue;
+    own.set(connection.workspaceId, [...(own.get(connection.workspaceId) ?? []), connection]);
+  }
   return workspaces
-    .filter(({ settings: workspaceRows }) => {
+    .filter(({ id, settings: workspaceRows }) => {
       const { settings } = resolveSettings({ rows, workspaceRows });
-      const allowlist = providerAllowlistOf({ person: null, workspace: settings });
-      return providerRefusedBy(allowlist, provider) !== null;
+      const resolution = resolveInferenceConnection({
+        request: {
+          principal: { kind: 'system' },
+          workspaceId: id,
+          purpose: 'embedding',
+          provider: 'openrouter',
+        },
+        candidates: [...shared, ...(own.get(id) ?? [])],
+        allowlist: providerAllowlistOf({ person: null, workspace: settings }),
+        deploymentKeyAllowed: settings['ai.deploymentKeyAllowed'],
+      });
+      return !resolution.ok || (resolution.scope === 'SYSTEM' && !deploymentKeyPresent);
     })
     .map(({ id }) => id);
 }
@@ -240,11 +301,11 @@ export async function resolveStoredAiConnection(
   request: InferenceResolutionRequest,
   policy?: readonly AiConnectionScope[],
 ): Promise<StoredAiConnectionResolution> {
-  const [candidates, allowlist] = await Promise.all([
+  const [candidates, rules] = await Promise.all([
     loadAiConnectionCandidates(prisma, request),
-    loadProviderAllowlist(prisma, request),
+    loadInferenceRules(prisma, request),
   ]);
-  const resolution = resolveInferenceConnection({ request, candidates, policy, allowlist });
+  const resolution = resolveInferenceConnection({ request, candidates, policy, ...rules });
   const connection = resolution.ok
     ? (candidates.find((candidate) => candidate.id === resolution.connectionId) ?? null)
     : null;
@@ -340,38 +401,33 @@ export class InferenceConnectionRefusedError extends Error {
 }
 
 /**
- * The deployment's key for background work nobody asked for in person (issue
+ * The key that pays for background work nobody asked for in person (issue
  * #406, stage 3): the checkpoint summary, the API's query embeddings.
  *
- * Asked through the resolver with the principal `system` and nothing but the
- * deployment's scope, so a person's or a workspace's connection is out of
- * reach whatever the purpose's policy says, and a deployment connection that
- * was switched off stops the call. Resolved again on every call; the answer is
- * the environment variable the row names, as before issue #406.
+ * Asked through the resolver as `system`, so a person's connection is out of
+ * reach whatever the purpose's policy says, and a connection that was switched
+ * off stops the call. The deployment's connection pays; where its key may not
+ * be used for the workspace (issue #418), the workspace's own does, or the
+ * call is refused. Resolved again on every call.
  */
-export async function resolveDeploymentSecret(
+export async function resolveBackgroundSecret(
   prisma: PrismaClient,
   input: {
-    purpose: InferenceResolutionRequest['purpose'];
+    purpose: BackgroundInferencePurpose;
     provider: string;
     environment: Readonly<Record<string, string | undefined>>;
-    /**
-     * The workspace whose content the call carries (issue #406, stage 4): only
-     * its list of allowed providers is asked; the deployment still pays.
-     */
-    contentWorkspaceId?: string | null;
+    /** `CREDENTIAL_ENCRYPTION_KEY` as the environment holds it; read only for a stored key. */
+    credentialKey: string | undefined;
+    /** The workspace whose content the call carries, `null` only when it carries none. */
+    workspaceId: string | null;
   },
-): Promise<string> {
-  const { resolution, connection } = await resolveStoredAiConnection(
-    prisma,
-    {
-      principal: { kind: 'system' },
-      workspaceId: input.contentWorkspaceId ?? null,
-      purpose: input.purpose,
-      provider: input.provider,
-    },
-    ['SYSTEM'],
-  );
+): Promise<{ apiKey: string; ownKey: boolean }> {
+  const { resolution, connection } = await resolveStoredAiConnection(prisma, {
+    principal: { kind: 'system' },
+    workspaceId: input.workspaceId,
+    purpose: input.purpose,
+    provider: input.provider,
+  });
   if (!resolution.ok || connection === null) {
     throw new InferenceConnectionRefusedError(
       resolution.ok ? 'no_connection' : resolution.code,
@@ -379,9 +435,13 @@ export async function resolveDeploymentSecret(
       input.provider,
     );
   }
-  return readAiConnectionSecret({
-    connection,
-    encryptionKey: null,
-    environment: input.environment,
-  });
+  // Parsed only where it is needed: a malformed key must not stop the calls the
+  // deployment's own connection pays, which hold nothing to decrypt.
+  const encryptionKey =
+    connection.credentialRef === null ? parseCredentialKey(input.credentialKey) : null;
+  const { environment } = input;
+  return {
+    apiKey: readAiConnectionSecret({ connection, encryptionKey, environment }),
+    ownKey: connection.scope !== 'SYSTEM',
+  };
 }

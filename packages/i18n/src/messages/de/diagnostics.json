@@ -65,7 +65,7 @@
     "undecryptable": "Dieser Arbeitsbereich hat einen eigenen KI-Schlüssel hinterlegt, aber die Installation kann ihn nicht mehr entschlüsseln. Deshalb wurde nichts angefragt, und es ist auch kein anderer Schlüssel eingesprungen: dieser Lauf hat niemandem etwas gekostet.",
     "noEncryptionKey": "Dieser Arbeitsbereich hat einen eigenen KI-Schlüssel hinterlegt, aber der Installation fehlt der Schlüssel, mit dem sie ihn lesen könnte. Deshalb wurde nichts angefragt, und es ist auch kein anderer Schlüssel eingesprungen: dieser Lauf hat niemandem etwas gekostet.",
     "hint": {
-      "undecryptable": "Wer den Schlüssel verwaltet, trägt ihn in den Arbeitsbereich-Einstellungen unter „KI“ neu ein. Wird er dort entfernt, laufen die Anfragen wieder über den Schlüssel der Installation.",
+      "undecryptable": "Wer den Schlüssel verwaltet, trägt ihn in den Arbeitsbereich-Einstellungen unter „KI“ neu ein. Wird er dort entfernt, laufen die Anfragen wieder über den Schlüssel der Installation, wenn der hier zahlen darf.",
       "noEncryptionKey": "Beheben kann das nur, wer die Installation betreibt (die Einstellung CREDENTIAL_ENCRYPTION_KEY). Danach muss der Schlüssel des Arbeitsbereichs neu eingetragen werden."
     }
   },
@@ -81,11 +81,12 @@
     "scope_not_allowed": "Die gewählte Verbindung für {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} darf für den Chat nicht verwendet werden.",
     "provider_not_allowed_person": "Du hast {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} nicht erlaubt, deine Aufträge zu sehen. Die Anfrage an {model} wurde deshalb nicht gestellt und auch nicht an einen anderen Anbieter weitergegeben.",
     "provider_not_allowed_workspace": "Dieser Arbeitsbereich erlaubt {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}} nicht, seine Inhalte zu sehen. Die Anfrage an {model} wurde deshalb nicht gestellt und auch nicht an einen anderen Anbieter weitergegeben.",
+    "deployment_key_not_allowed": "Für {model} gibt es keinen eigenen Schlüssel bei {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}}, weder deinen noch einen des Arbeitsbereichs. Der Schlüssel der Installation darf hier nicht zahlen.",
     "nobodyPaid": "Es wurde nichts angefragt, und es ist auch kein anderer Schlüssel eingesprungen: dieser Lauf hat niemandem etwas gekostet.",
     "hint": {
       "no_connection": "Leg in deinen Einstellungen unter „KI-Anbieter“ eine eigene {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}}-Verbindung an, oder wähle ein anderes Modell.",
       "connection_not_found": "Schick die Nachricht noch einmal: dann gilt, was jetzt in deinen Einstellungen unter „KI-Anbieter“ steht.",
-      "connection_disabled": "Schalte die Verbindung in deinen Einstellungen unter „KI-Anbieter“ wieder ein, oder lösche sie: ohne eigene Verbindung läuft der Chat wieder über den Arbeitsbereich oder die Installation.",
+      "connection_disabled": "Schalte die Verbindung in deinen Einstellungen unter „KI-Anbieter“ wieder ein, oder lösche sie: ohne eigene Verbindung läuft der Chat wieder über den Arbeitsbereich oder die Installation, soweit deren Schlüssel hier zahlen darf.",
       "connection_revoked": "Lösche die Verbindung in deinen Einstellungen unter „KI-Anbieter“ oder lege eine neue an.",
       "purpose_not_allowed": "Wer die Verbindung verwaltet, kann sie für den Chat freigeben. Bis dahin hilft ein anderes Modell.",
       "connection_ambiguous": "Leg in deinen Einstellungen unter „KI-Anbieter“ eine Reihenfolge für den Chat fest: die erste {provider, select, openrouter {OpenRouter} cline {Cline} synthetic {Synthetic} other {{provider}}}-Verbindung darin beantwortet die Anfrage.",
@@ -93,7 +94,8 @@
       "workspace_required": "Beheben kann das nur, wer die Installation betreibt.",
       "scope_not_allowed": "Wähle in deinen Einstellungen unter „KI-Anbieter“ eine andere Verbindung für den Chat.",
       "provider_not_allowed_person": "In deinen Einstellungen unter „KI-Anbieter“ legst du fest, welche Anbieter deine Aufträge sehen dürfen. Sonst hilft ein Modell eines Anbieters, den du erlaubt hast.",
-      "provider_not_allowed_workspace": "Welche Anbieter die Inhalte sehen dürfen, legen Eigentümer und Admins des Arbeitsbereichs in seinen Einstellungen unter „KI“ fest. Sonst hilft ein Modell eines erlaubten Anbieters."
+      "provider_not_allowed_workspace": "Welche Anbieter die Inhalte sehen dürfen, legen Eigentümer und Admins des Arbeitsbereichs in seinen Einstellungen unter „KI“ fest. Sonst hilft ein Modell eines erlaubten Anbieters.",
+      "deployment_key_not_allowed": "Leg in deinen Einstellungen unter „KI-Anbieter“ eine eigene Verbindung an, oder bitte den Besitzer des Arbeitsbereichs, in dessen Einstellungen unter „KI“ einen Schlüssel einzutragen. Oder wähle ein Modell, für das es schon einen Schlüssel gibt."
     }
   },
   "personalProviderFailed": {

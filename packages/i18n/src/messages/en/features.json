@@ -2370,5 +2370,14 @@
       "p4": "Agents read the list with exo_foreign_content and revoke a marking with exo_foreign_mark_revoke."
     },
     "where": "Settings, Foreign content."
+  },
+  "ki-ohne-installationsschluessel": {
+    "title": "Run AI only on your own key",
+    "summary": "Whoever runs the installation can decide that its AI key pays for nothing. Then a person’s or the workspace’s own key pays, or nothing is sent. A workspace can also decide this just for itself.",
+    "details": {
+      "p1": "The switch is called “Installation’s key may pay” and is on, as before. If it is off and there is no key of your own, every AI function tells you what is missing and where to enter it: your own connection under “AI Providers”, or the workspace’s key in its settings under “AI”. This also applies to images, voice messages, and reading aloud.",
+      "p2": "Background work is paid only by the workspace’s key, never by an individual person’s. If it is missing, that work pauses: search only finds words, overview pages get no introduction, and unchecked files count as foreign. Anything running on the server itself keeps running. Agents read the state with exo_ai_privacy."
+    },
+    "where": "Administration, Settings (for the installation) and Workspace settings, AI (for the workspace)."
   }
 }

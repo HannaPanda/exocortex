@@ -144,6 +144,14 @@ export const aiPrivacyResponseSchema = z.object({
     .object({
       workspaceId: idSchema,
       allowedProviders: z.array(aiConnectionProviderSchema).nullable(),
+      /**
+       * Whether the deployment's key may pay for work here (issue #418). With
+       * `false` a person's own connection or `workspaceKey` pays, or nothing
+       * is sent.
+       */
+      deploymentKeyAllowed: z.boolean(),
+      /** Whether the workspace has an active key of its own. */
+      workspaceKey: z.boolean(),
     })
     .nullable(),
   /** Every provider a connection can point at, with what its terms say about the data. */

@@ -79,6 +79,7 @@
       "disabled": "Mensagens de voz estão desativadas neste servidor. Por favor, envie por escrito.",
       "unavailable": "Mensagens de voz não estão ativadas no seu espaço de trabalho e você não tem um acesso próprio de IA para isso. Por favor, envie por escrito ou confira aqui: {url}",
       "connectionRefused": "O acesso de IA para mensagens de voz não está aceitando conexões no momento. Confira aqui: {url}",
+      "ownKeyRequired": "Mensagens de voz precisam de um acesso próprio de IA: a chave do servidor não pode pagar aqui. Por favor, envie por escrito ou confira aqui: {url}",
       "tooLong": "Aceito mensagens de voz de até {minutes} minutos. Por favor, divida o áudio ou envie por escrito.",
       "tooLarge": "Esta mensagem de voz é grande demais para mim. Por favor, divida o áudio ou envie por escrito.",
       "unsupported": "Não consigo ler esta gravação. Por favor, envie como uma mensagem de voz normal.",
