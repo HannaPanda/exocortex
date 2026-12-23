@@ -2513,6 +2513,16 @@ model Attachment {
   imageDescribedAt      DateTime?
   /// The model that wrote `imageDescription`.
   imageDescriptionModel String?
+  /// The locale `imageDescription` was asked for in (issue #463, ADR-155).
+  /// Null for one written before that, or in a chat, whose language nobody
+  /// chose; the picture search writes such a one again, once.
+  imageDescriptionLanguage String?
+  /// How often the picture itself was the reason no description came: refused
+  /// by the provider's filter, or not readable. Three times is the end of it.
+  imageDescribeAttempts Int      @default(0)
+  /// Not to be asked about again before this; also the sweep's lease while a
+  /// job for the picture is queued.
+  imageDescribeRetryAt  DateTime?
 
   /// The screening of the effective text or the picture's description for
   /// instructions addressed to an AI (ADR-096). Null until it was asked; only

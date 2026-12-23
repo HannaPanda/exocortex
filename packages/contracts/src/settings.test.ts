@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { SETTING_ZERO_MEANS } from './setting-zero';
 import {
   exceedsSettingCeiling,
   limitedValueOf,
@@ -9,7 +10,6 @@ import {
   SETTING_NUMBER_RANGES,
   SETTING_SCOPES,
   SETTING_VALUE_RANKS,
-  SETTING_ZERO_MEANS,
   type SettingKey,
   settingsSchema,
   WORKSPACE_SETTING_KEYS,

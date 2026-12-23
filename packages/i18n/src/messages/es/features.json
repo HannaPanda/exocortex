@@ -625,6 +625,16 @@
     },
     "where": "Un resultado dentro de un archivo adjunto, en Ctrl+K, en la búsqueda general o en una búsqueda guardada."
   },
+  "bilder-ueber-ihren-inhalt-finden": {
+    "title": "Encontrar imágenes en páginas por su contenido",
+    "summary": "La búsqueda encuentra una foto o una captura de pantalla por lo que muestra, aunque el archivo solo se llame «IMG_0423.jpg».",
+    "details": {
+      "p1": "Un modelo de visión escribe una descripción de cada imagen de tus páginas e incluye el texto legible de la imagen. La búsqueda la trata como el texto de un archivo: buscas «tienda junto al lago» y llegas a la página, justo a la imagen.",
+      "p2": "Viene desactivado, porque para ello las imágenes se envían a un proveedor de IA. Cada espacio de trabajo decide por sí mismo. Al activarlo también se incluyen las imágenes existentes, diez cada dos minutos, empezando por las más recientes. Si lo desactivas, las descripciones desaparecen de la búsqueda.",
+      "p3": "Las descripciones se escriben en el idioma que ha elegido el propietario del espacio de trabajo. Las imágenes de portada, las de los chats y los dibujos SVG quedan fuera. Si el proveedor rechaza una imagen tres veces, se queda sin descripción."
+    },
+    "where": "Los ajustes del espacio de trabajo, en la sección Búsqueda. Después, el campo de búsqueda de arriba y Ctrl+K."
+  },
   "gespeicherte-suchen": {
     "title": "Búsquedas guardadas, Smart Views y bloques de búsqueda",
     "summary": "Una búsqueda no tiene por qué quedarse en una respuesta puntual. En la sección de búsqueda compones una consulta combinando término de búsqueda, ubicación, tipo, propiedades, entidad y período, la guardas con un nombre y obtienes resultados actualizados cada vez: como una entrada propia en la navegación o como una lista viva en medio de una página.",

@@ -24,6 +24,7 @@ import { type ObjectStorage } from '@exocortex/storage';
 import { screenAttachment } from '../attachment-screening';
 
 import { createImageRunRecorder, type ImageRunRecorder } from './image-run';
+import { createPictureDescription, type PictureDescriberFactory } from './picture-search';
 
 /** How long a PDF waits for a failing text engine before it is given up (issue #384). */
 export const EXTRACTION_WAIT_MAX_MS = 24 * 60 * 60 * 1000;
@@ -89,6 +90,8 @@ export interface AttachmentTextDependencies {
    * the picture's recorder writes it; a test hands in its own.
    */
   recordRun?: ImageRunRecorder;
+  /** Who describes a picture for the search (issue #463); `null` when nobody can. */
+  describePicture?: PictureDescriberFactory | null;
 }
 
 /**
@@ -118,6 +121,7 @@ export interface AttachmentTextDependencies {
  */
 export function createAttachmentTextProcessor(dependencies: AttachmentTextDependencies) {
   const { prisma } = dependencies;
+  const describePicture = createPictureDescription(dependencies);
 
   return async ({
     payload,
@@ -135,6 +139,11 @@ export function createAttachmentTextProcessor(dependencies: AttachmentTextDepend
     // (ADR-096), after a correction or for a row from before the screening.
     if (payload.reason === 'screen') {
       await screenStoredText({ dependencies, attachment, payload, logger });
+      return;
+    }
+
+    if (payload.reason === 'describe') {
+      await describePicture({ attachment, payload, logger });
       return;
     }
 
@@ -200,11 +209,19 @@ export function createAttachmentTextProcessor(dependencies: AttachmentTextDepend
 /** Screens the text a reader of this row would get: the correction, else the machine result. */
 async function screenStoredText(input: {
   dependencies: AttachmentTextDependencies;
-  attachment: { id: string; extractedText: string | null; correctedText: string | null };
+  attachment: {
+    id: string;
+    extractedText: string | null;
+    correctedText: string | null;
+    imageDescription: string | null;
+  };
   payload: JobContext<typeof QUEUE_NAMES.attachmentText>['payload'];
   logger: JobContext<typeof QUEUE_NAMES.attachmentText>['logger'];
 }): Promise<void> {
-  const text = input.attachment.correctedText ?? input.attachment.extractedText;
+  const text =
+    input.attachment.correctedText ??
+    input.attachment.extractedText ??
+    input.attachment.imageDescription;
   if (text === null) return;
   // The screening question goes to OpenRouter on the deployment's connection;
   // a workspace that does not allow OpenRouter to see its content gets no

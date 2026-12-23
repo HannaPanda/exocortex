@@ -12,6 +12,7 @@ import { isContainerImageReference } from './container-image';
 import { parseEmbeddingModel } from './embedding-model';
 import { legalLinkSettingSchema } from './legal';
 import { providerRoutingSchema } from './provider-routing';
+import { SETTING_ZERO_MEANS, ZERO_MEANS_LIMITED } from './setting-zero';
 import { isUsableTimeZone } from './zoned-time';
 
 /**
@@ -618,6 +619,14 @@ export const settingsSchema = z.object({
    * text leaves the deployment, not about the vector space.
    */
   'search.rerankShadow': z.boolean().default(false),
+  /**
+   * Has the pictures on the workspace's pages described by the vision model
+   * and puts the descriptions into the search text (issue #463, ADR-155). Off
+   * by default, because the pictures then leave the deployment without
+   * anybody asking about them. Switched off, no further picture goes out and
+   * the descriptions leave the search text again; they stay on their rows.
+   */
+  'search.describePictures': z.boolean().default(false),
   'mcp.enabled': z.boolean().default(true),
   'mcp.maxSearchResults': z.number().int().min(1).max(100).default(20),
   /**
@@ -1301,6 +1310,7 @@ export const SETTING_SCOPES = {
   'search.semanticWeightPercent': 'deployment',
   // Whose text goes to the decision engine is the workspace's question.
   'search.rerankShadow': 'workspace',
+  'search.describePictures': 'workspace',
   'mcp.enabled': 'deployment',
   'mcp.maxSearchResults': 'deployment',
   'mcp.writeConfirmationRequired': 'deployment',
@@ -1572,46 +1582,6 @@ export const SETTING_NUMBER_RANGES: Readonly<Partial<Record<SettingKey, SettingN
       return [[key, { min: minValue, max: maxValue }] as const];
     }),
   );
-
-/**
- * What a stored 0 means for the numeric settings where 0 is no amount at all
- * (issue #202): a retention that never clears, a half-life with no decay.
- *
- * Listed by key rather than read off a `*Days` suffix, because other day
- * counts know no such zero. The form shows these as a switch beside the
- * number, so nobody reads 0 as "delete at once"; storage and API keep the 0.
- */
-export type SettingZeroMeaning = 'unlimited' | 'noDecay';
-
-export const SETTING_ZERO_MEANS: Readonly<Partial<Record<SettingKey, SettingZeroMeaning>>> = {
-  'ai.runPayloadRetentionDays': 'unlimited',
-  'memory.retentionDays': 'unlimited',
-  'agents.journalRetentionDays': 'unlimited',
-  'automations.runRetentionDays': 'unlimited',
-  'render.jobRetentionDays': 'unlimited',
-  'projects.buildRetentionDays': 'unlimited',
-  'memory.factHalfLifeDays': 'noDecay',
-  'attachments.workspaceStorageLimitBytes': 'unlimited',
-  'retention.expiredSessionDays': 'unlimited',
-  'retention.revokedAccessDays': 'unlimited',
-  'retention.auditLogDays': 'unlimited',
-  'retention.deletionReceiptDays': 'unlimited',
-  'retention.outboxDays': 'unlimited',
-  'retention.aiRunEventDays': 'unlimited',
-  'retention.inactiveChatDays': 'unlimited',
-  'retention.weeklySnapshotDays': 'unlimited',
-  'retention.trashDays': 'unlimited',
-  'retention.deletedFileDays': 'unlimited',
-};
-
-/**
- * What switching "unlimited" off gives a setting whose default is the 0
- * itself, when 30 of its unit would be nonsense: 30 bytes of storage are no
- * limit anybody means.
- */
-const ZERO_MEANS_LIMITED: Readonly<Partial<Record<SettingKey, number>>> = {
-  'attachments.workspaceStorageLimitBytes': 10 * 1_024 * 1_024 * 1_024,
-};
 
 /** The amount a setting of `SETTING_ZERO_MEANS` gets back when its switch goes off. */
 const ZERO_MEANS_FALLBACK = 30;

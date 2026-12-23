@@ -101,6 +101,7 @@ export * from './saved-queries';
 export * from './search';
 export * from './search-answer';
 export * from './self-notice';
+export * from './setting-zero';
 export * from './settings';
 export * from './settings-requests';
 export * from './shares';

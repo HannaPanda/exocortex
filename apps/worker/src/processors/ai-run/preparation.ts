@@ -402,11 +402,12 @@ export function resolveImageDescriber(input: {
   if (preprocessor === null) return null;
   return {
     model: slug,
-    describe: async (image, label) =>
+    describe: async (image, label, language) =>
       preprocessor.describeImage({
         data: Buffer.from(image.data, 'base64'),
         mimeType: image.mimeType,
         label,
+        language,
         correlationId: input.correlationId,
         timeoutMs: 30_000,
       }),

@@ -1,4 +1,5 @@
 import { assertPolicy, canDeleteAttachment, type WorkspaceAccessService } from '@exocortex/auth';
+import { isAttachmentImageSource } from '@exocortex/contracts';
 import { DELETED_ATTACHMENT_TEXT, type PrismaClient } from '@exocortex/database';
 import { type Logger } from '@exocortex/logger';
 import { type QueueRegistry } from '@exocortex/queue';
@@ -117,7 +118,11 @@ export async function deleteAttachment(
   }
 
   // Its text leaves the page's search projection and passages (issue #387).
-  if (context.attachment.textStatus === 'READY') {
+  // So does a picture's description, where it is in there (ADR-155).
+  if (
+    context.attachment.textStatus === 'READY' ||
+    isAttachmentImageSource(context.attachment.mimeType)
+  ) {
     await reindexPageOfAttachment(deps.queues, context.attachment, input.correlationId);
   }
 }

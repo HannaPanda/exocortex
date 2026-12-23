@@ -625,6 +625,16 @@
     },
     "where": "A result in an attachment, in Ctrl+K, the full search, or a saved search."
   },
+  "bilder-ueber-ihren-inhalt-finden": {
+    "title": "Find pictures on pages by what they show",
+    "summary": "Search finds a photo or a screenshot by what is in it, even if the file is only called “IMG_0423.jpg”.",
+    "details": {
+      "p1": "A vision model writes a description of every picture on your pages and includes readable text from the picture. Search treats it like the text of a file: you search for “tent by the lake” and land on the page, right at the picture.",
+      "p2": "It is off by default, because the pictures are sent to an AI provider for this. Each workspace decides for itself. Once it is on, existing pictures are covered too, ten every two minutes, newest first. If you switch it off again, the descriptions disappear from search.",
+      "p3": "Descriptions are written in the language the workspace owner has chosen. Cover images, pictures from chats and SVG drawings are left out. If the provider refuses a picture three times, it stays without a description."
+    },
+    "where": "The workspace settings, in the Search section. After that, the search field at the top and Ctrl+K."
+  },
   "gespeicherte-suchen": {
     "title": "Saved searches, smart views, and search blocks",
     "summary": "A search does not have to remain a one-time answer. In the search area, you assemble a query from search term, location, type, properties, entity, and date range, save it under a name, and get it answered afresh every time: as a dedicated entry in the navigation or as a live list right inside a page.",

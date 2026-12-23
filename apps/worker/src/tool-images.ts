@@ -11,8 +11,15 @@ import { type ToolImage, type ToolResult } from '@exocortex/mcp-tools';
  * just as a PDF can (ADR-030).
  */
 
-/** Describes one picture. `label` is the file's name, a hint only. */
-export type ToolImageDescriber = (image: ToolImage, label: string) => Promise<string>;
+/**
+ * Describes one picture. `label` is the file's name, a hint only; `language`
+ * the English name of the language to write in, the model's choice without.
+ */
+export type ToolImageDescriber = (
+  image: ToolImage,
+  label: string,
+  language?: string,
+) => Promise<string>;
 
 const NO_DESCRIBER =
   'Das Bild kann in diesem Lauf nicht angesehen werden: das gewählte Modell sieht keine Bilder, ' +

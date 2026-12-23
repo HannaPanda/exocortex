@@ -625,6 +625,16 @@
     },
     "where": "Ein Treffer in einem Anhang, in Strg+K, der großen Suche oder einer gespeicherten Suche."
   },
+  "bilder-ueber-ihren-inhalt-finden": {
+    "title": "Bilder auf Seiten über ihren Inhalt finden",
+    "summary": "Die Suche findet ein Foto oder einen Screenshot über das, was darauf zu sehen ist, auch wenn die Datei nur „IMG_0423.jpg“ heißt.",
+    "details": {
+      "p1": "Ein Bildmodell schreibt zu jedem Bild auf deinen Seiten eine Beschreibung und übernimmt dabei auch lesbaren Text aus dem Bild. Die Suche behandelt sie wie den Text einer Datei: Du suchst „Zelt am See“ und landest auf der Seite, direkt bei dem Bild.",
+      "p2": "Ab Werk ist das aus, weil die Bilder dafür an einen KI-Anbieter gehen. Jeder Arbeitsbereich entscheidet das für sich. Nach dem Einschalten kommen auch die vorhandenen Bilder dran, zehn alle zwei Minuten, die neuesten zuerst. Schaltest du es wieder aus, verschwinden die Beschreibungen aus der Suche.",
+      "p3": "Beschrieben wird in der Sprache, die der Besitzer des Arbeitsbereichs eingestellt hat. Titelbilder, Bilder aus Chats und SVG-Zeichnungen bleiben außen vor. Lehnt der Anbieter ein Bild dreimal ab, bleibt es ohne Beschreibung."
+    },
+    "where": "Einstellungen des Arbeitsbereichs, im Abschnitt Suche. Danach das Suchfeld oben und Strg+K."
+  },
   "gespeicherte-suchen": {
     "title": "Gespeicherte Suchen, Smart Views und Suchblöcke",
     "summary": "Eine Suche muss keine einmalige Antwort bleiben. Im Suchbereich stellst du eine Abfrage aus Suchbegriff, Ort, Art, Eigenschaften, Entität und Zeitraum zusammen, speicherst sie unter einem Namen und bekommst sie jedes Mal neu beantwortet: als eigener Eintrag in der Navigation oder als lebende Liste mitten in einer Seite.",

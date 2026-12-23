@@ -639,6 +639,10 @@
       "rerankShadow": {
         "label": "Faire évaluer les résultats par Jev à titre d’essai",
         "help": "Après chaque recherche, Jev vérifie en arrière-plan si les pages trouvées correspondent à la requête, et les réponses sont enregistrées à côté de l’ordre des résultats. Il s’agit d’un galop d’essai : les résultats et leur ordre ne changent pas, et la recherche n’attend pas cette vérification. En contrepartie, la requête de recherche, les titres et les extraits de texte des résultats sont envoyés à OpenRouter."
+      },
+      "describePictures": {
+        "label": "Trouver les images par leur contenu",
+        "help": "Un modèle de vision décrit les images de vos pages, et la recherche les trouve ensuite d’après ce qu’elles montrent. Pour cela, les images sont envoyées à OpenRouter. Les images de couverture et celles des chats sont exclues. Si tu le désactives, plus aucune image n’est envoyée et les descriptions disparaissent de la recherche."
       }
     },
     "mcp": {

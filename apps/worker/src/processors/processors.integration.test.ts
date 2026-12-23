@@ -336,7 +336,7 @@ async function materializeAndIndex(documentId: string): Promise<void> {
       reason: 'manual',
     }).context,
   );
-  await createIndexDocumentProcessor({ prisma, search })(
+  await createIndexDocumentProcessor({ prisma, search, settings: stubSettings() })(
     contextFor<'search-indexing'>({
       correlationId: 'test-block-map',
       documentId,
@@ -613,7 +613,7 @@ describe('search indexing', () => {
       }).context,
     );
 
-    const indexer = createIndexDocumentProcessor({ prisma, search });
+    const indexer = createIndexDocumentProcessor({ prisma, search, settings: stubSettings() });
     const payload = {
       correlationId: 'test-5',
       documentId,
@@ -660,7 +660,9 @@ describe('search indexing', () => {
     });
 
     await expect(
-      createIndexDocumentProcessor({ prisma, search: deletingSearch })(context),
+      createIndexDocumentProcessor({ prisma, search: deletingSearch, settings: stubSettings() })(
+        context,
+      ),
     ).resolves.toBeUndefined();
     expect(progress.at(-1)).toBe(100);
     expect(await prisma.documentSearchIndex.count({ where: { documentId } })).toBe(0);
@@ -784,7 +786,7 @@ describe('search indexing', () => {
       },
     });
 
-    await createIndexDocumentProcessor({ prisma, search })(
+    await createIndexDocumentProcessor({ prisma, search, settings: stubSettings() })(
       contextFor<'search-indexing'>({
         correlationId: 'test-attachment-search',
         documentId,
@@ -835,7 +837,11 @@ describe('search indexing', () => {
         textPageStarts: pages.map((_, index) => index * pageLength),
       },
     });
-    const indexer = createIndexDocumentProcessor({ prisma, search: keywordSearch });
+    const indexer = createIndexDocumentProcessor({
+      prisma,
+      search: keywordSearch,
+      settings: stubSettings(),
+    });
     const payload = {
       correlationId: 'test-attachment-passages',
       documentId,
@@ -915,7 +921,7 @@ describe('search indexing', () => {
       },
     });
 
-    await createIndexDocumentProcessor({ prisma, search })(
+    await createIndexDocumentProcessor({ prisma, search, settings: stubSettings() })(
       contextFor<'search-indexing'>({
         correlationId: 'test-attachment-correction',
         documentId,
@@ -957,7 +963,7 @@ describe('search indexing', () => {
       },
     });
 
-    await createIndexDocumentProcessor({ prisma, search })(
+    await createIndexDocumentProcessor({ prisma, search, settings: stubSettings() })(
       contextFor<'search-indexing'>({
         correlationId: 'test-attachment-pending',
         documentId,
@@ -977,7 +983,7 @@ describe('search indexing', () => {
 
   it('removes the projection of a deleted document', async () => {
     const documentId = await createDocument();
-    const indexer = createIndexDocumentProcessor({ prisma, search });
+    const indexer = createIndexDocumentProcessor({ prisma, search, settings: stubSettings() });
     await indexer(
       contextFor<'search-indexing'>({
         correlationId: 'test-6',
@@ -1013,7 +1019,7 @@ describe('search indexing', () => {
     );
     await prisma.document.update({ where: { id: documentId }, data: { archivedAt: new Date() } });
 
-    const indexer = createIndexDocumentProcessor({ prisma, search });
+    const indexer = createIndexDocumentProcessor({ prisma, search, settings: stubSettings() });
     await indexer(
       contextFor<'search-indexing'>({
         correlationId: 'test-7',
@@ -1061,7 +1067,7 @@ describe('semantic search', () => {
         content: { create: { yjsState: Buffer.from([]), plainText: body } },
       },
     });
-    await createIndexDocumentProcessor({ prisma, search })(
+    await createIndexDocumentProcessor({ prisma, search, settings: stubSettings() })(
       contextFor<'search-indexing'>({
         correlationId: 'semantic',
         documentId: document.id,
@@ -1087,7 +1093,7 @@ describe('semantic search', () => {
       expect(first.textHash).not.toBeNull();
 
       // Re-indexing the same text must leave the row exactly as it was.
-      await createIndexDocumentProcessor({ prisma, search })(
+      await createIndexDocumentProcessor({ prisma, search, settings: stubSettings() })(
         contextFor<'search-indexing'>({
           correlationId: 'semantic',
           documentId,
@@ -1129,7 +1135,7 @@ describe('semantic search', () => {
       );
 
       // Re-indexing the same text pays for nothing, passages included.
-      await createIndexDocumentProcessor({ prisma, search })(
+      await createIndexDocumentProcessor({ prisma, search, settings: stubSettings() })(
         contextFor<'search-indexing'>({
           correlationId: 'semantic',
           documentId,
@@ -1156,7 +1162,7 @@ describe('semantic search', () => {
         where: { documentId },
         data: { plainText: 'Nur noch ein Satz über Ablage.' },
       });
-      await createIndexDocumentProcessor({ prisma, search })(
+      await createIndexDocumentProcessor({ prisma, search, settings: stubSettings() })(
         contextFor<'search-indexing'>({
           correlationId: 'semantic',
           documentId,
@@ -1605,7 +1611,7 @@ describe('related documents', () => {
         content: { create: { yjsState: Buffer.from([]), plainText: body } },
       },
     });
-    await createIndexDocumentProcessor({ prisma, search })(
+    await createIndexDocumentProcessor({ prisma, search, settings: stubSettings() })(
       contextFor<'search-indexing'>({
         correlationId: 'related',
         documentId: document.id,
@@ -1802,7 +1808,7 @@ describe('a passage says which section it came from', () => {
   }
 
   async function reindex(documentId: string): Promise<void> {
-    await createIndexDocumentProcessor({ prisma, search })(
+    await createIndexDocumentProcessor({ prisma, search, settings: stubSettings() })(
       contextFor<'search-indexing'>({
         correlationId: 'anchors',
         documentId,

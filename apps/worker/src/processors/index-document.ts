@@ -1,4 +1,8 @@
-import { ATTACHMENT_SEARCH_TEXT_MAX_CHARS, type QUEUE_NAMES } from '@exocortex/contracts';
+import {
+  ATTACHMENT_SEARCH_TEXT_MAX_CHARS,
+  type QUEUE_NAMES,
+  type Settings,
+} from '@exocortex/contracts';
 import {
   type AttachmentPassageSource,
   type PassageAnchor,
@@ -21,6 +25,8 @@ import { asProseMirrorDocument } from './document-links';
 export interface IndexingDependencies {
   prisma: PrismaClient;
   search: SearchAdapter;
+  /** Read only for a page with a described picture (issue #463). */
+  settings: (workspaceId: string) => Promise<Pick<Settings, 'search.describePictures'>>;
 }
 
 /**
@@ -31,7 +37,7 @@ export interface IndexingDependencies {
  * their projection.
  */
 export function createIndexDocumentProcessor(dependencies: IndexingDependencies) {
-  const { prisma, search } = dependencies;
+  const { prisma, search, settings } = dependencies;
 
   return async ({
     payload,
@@ -48,14 +54,24 @@ export function createIndexDocumentProcessor(dependencies: IndexingDependencies)
         title: true,
         description: true,
         archivedAt: true,
+        type: true,
         parent: { select: { type: true } },
         content: { select: { plainText: true, proseMirrorJson: true } },
         attachments: {
-          where: { deletedAt: null, textStatus: 'READY' },
+          where: {
+            deletedAt: null,
+            OR: [{ textStatus: 'READY' }, { imageDescription: { not: null }, isCover: false }],
+          },
           // Oldest first, so which attachments fit inside the budget below is
           // stable across runs rather than shuffling on every reindex.
           orderBy: { createdAt: 'asc' },
-          select: { id: true, filename: true, extractedText: true, correctedText: true },
+          select: {
+            id: true,
+            filename: true,
+            extractedText: true,
+            correctedText: true,
+            imageDescription: true,
+          },
         },
       },
     });
@@ -71,7 +87,12 @@ export function createIndexDocumentProcessor(dependencies: IndexingDependencies)
 
     // A page without materialized content is still findable by its title.
     const pageText = document.content?.plainText ?? '';
-    const attachments = collectAttachmentText(document.attachments);
+    const attachments = collectAttachmentText(
+      document.attachments,
+      document.attachments.some((file) => file.imageDescription !== null) &&
+        document.type !== 'PROJECT' &&
+        (await settings(document.workspaceId))['search.describePictures'],
+    );
     const attachmentText = attachments.text;
     const text = attachmentText.length === 0 ? pageText : `${pageText}\n\n${attachmentText}`;
     const plainText = projectedText(text, document.description);
@@ -271,6 +292,9 @@ function blockMapOf(input: {
  * What does not fit is no longer lost (issue #387, ADR-112): every file whose
  * text reaches past the budget is handed back in `overflow`, with how much of
  * it the projection holds, and its rest is indexed as passages of its own.
+ *
+ * A picture has no text of its own; what a vision model saw in it stands in
+ * for it where the workspace wants its pictures found (issue #463, ADR-155).
  */
 function collectAttachmentText(
   attachments: readonly {
@@ -278,7 +302,9 @@ function collectAttachmentText(
     filename: string;
     extractedText: string | null;
     correctedText: string | null;
+    imageDescription: string | null;
   }[],
+  withPictures: boolean,
 ): {
   text: string;
   segments: AttachmentTextSegment[];
@@ -290,7 +316,10 @@ function collectAttachmentText(
   let at = 0;
   let remaining = ATTACHMENT_SEARCH_TEXT_MAX_CHARS;
   for (const attachment of attachments) {
-    const text = attachment.correctedText ?? attachment.extractedText;
+    const text =
+      attachment.correctedText ??
+      attachment.extractedText ??
+      (withPictures ? attachment.imageDescription : null);
     if (text === null || text.length === 0) continue;
     const carried = Math.min(text.length, remaining);
     if (carried < text.length) {

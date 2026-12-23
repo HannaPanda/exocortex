@@ -173,7 +173,7 @@ function startCoreWorkers(env: WorkerEnv, runtime: WorkerRuntime, logger: Logger
     redisUrl: env.REDIS_URL,
     logger,
     concurrency: 4,
-    handler: createIndexDocumentProcessor({ prisma, search }),
+    handler: createIndexDocumentProcessor({ prisma, search, settings: readSettings }),
   });
 
   const ai = createTypedWorker({
@@ -509,6 +509,27 @@ function startMediaWorkers(env: WorkerEnv, runtime: WorkerRuntime, logger: Logge
       // The deployment's connection, like the extraction engines in front of
       // it, resolved per call as `system` (issue #406, stage 3).
       decisions: runtime.backgroundDecisions('decision'),
+      // The same connection and purpose as reading a file (issue #463).
+      describePicture: async (correlationId) => {
+        const { apiKey } = await runtime.aiKeyFor(null, {
+          purpose: 'extraction',
+          principal: { kind: 'system' },
+        });
+        const vision = runtime.visionPreprocessorFor(null, apiKey);
+        if (vision === null) return null;
+        return {
+          model: vision.model,
+          describe: (image, label, language) =>
+            vision.describeImage({
+              data: Buffer.from(image.data, 'base64'),
+              mimeType: image.mimeType,
+              label,
+              language,
+              correlationId,
+              timeoutMs: 30_000,
+            }),
+        };
+      },
     }),
     onFailed: async (payload, job, error) => {
       if (payload === null) return;

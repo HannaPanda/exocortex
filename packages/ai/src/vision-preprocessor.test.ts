@@ -53,6 +53,46 @@ describe('VisionPreprocessor', () => {
     expect(imagePart?.image_url?.url).toBe('data:image/png;base64,AQID');
   });
 
+  it('asks for the description in the language it is given', async () => {
+    const fetchMock = vi
+      .fn()
+      .mockImplementation(async () =>
+        Promise.resolve(
+          new Response(JSON.stringify({ choices: [{ message: { content: 'Ein Hund.' } }] })),
+        ),
+      );
+    vi.stubGlobal('fetch', fetchMock);
+    const preprocessor = new VisionPreprocessor({
+      apiKey: 'test-key',
+      baseUrl: 'https://openrouter.test/api/v1',
+      model: 'qwen/qwen3.7-flash',
+      appUrl: 'https://exocortex.test',
+      logger: fakeLogger(),
+    });
+    await preprocessor.describeImage({ ...input, language: 'German', label: 'hund.png' });
+    await preprocessor.describeImage(input);
+    const prompts = fetchMock.mock.calls.map((call) => {
+      const body = JSON.parse((call as [string, RequestInit])[1].body as string) as {
+        messages: { content: { text?: string }[] }[];
+      };
+      return body.messages[0]?.content[0]?.text ?? '';
+    });
+    expect(prompts[0]).toMatch(/Write in German\.\n\nFilename: hund\.png$/);
+    expect(prompts[1]).not.toContain('Write in');
+  });
+
+  it('keeps the status of a refusal, so a caller can tell a picture from an outage', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('filtered', { status: 403 })));
+    const preprocessor = new VisionPreprocessor({
+      apiKey: 'test-key',
+      baseUrl: 'https://openrouter.test/api/v1',
+      model: 'qwen/qwen3.7-flash',
+      appUrl: 'https://exocortex.test',
+      logger: fakeLogger(),
+    });
+    await expect(preprocessor.describeImage(input)).rejects.toMatchObject({ status: 403 });
+  });
+
   it('throws AiProviderError on a non-OK response', async () => {
     vi.stubGlobal(
       'fetch',

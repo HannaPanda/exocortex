@@ -21,11 +21,24 @@ export const screenAttachments: MaintenanceTask = async ({ prisma, queues, paylo
   const rows = await prisma.attachment.findMany({
     where: {
       deletedAt: null,
-      textStatus: 'READY',
       ...(payload.workspaceId === null ? {} : { workspaceId: payload.workspaceId }),
-      OR: [
-        { screening: null },
-        { screening: 'FAILED', screenedAt: { lt: new Date(Date.now() - FAILED_SCREEN_RETRY_MS) } },
+      AND: [
+        {
+          OR: [
+            { textStatus: 'READY' },
+            // A picture on a page has its description instead (ADR-155).
+            { imageDescriptionLanguage: { not: null }, documentId: { not: null } },
+          ],
+        },
+        {
+          OR: [
+            { screening: null },
+            {
+              screening: 'FAILED',
+              screenedAt: { lt: new Date(Date.now() - FAILED_SCREEN_RETRY_MS) },
+            },
+          ],
+        },
       ],
     },
     orderBy: { createdAt: 'asc' },

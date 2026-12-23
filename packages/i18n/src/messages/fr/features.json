@@ -625,6 +625,16 @@
     },
     "where": "Un résultat dans une pièce jointe, dans Ctrl+K, la recherche principale ou une recherche enregistrée."
   },
+  "bilder-ueber-ihren-inhalt-finden": {
+    "title": "Trouver les images des pages par leur contenu",
+    "summary": "La recherche trouve une photo ou une capture d’écran d’après ce qu’elle montre, même si le fichier s’appelle seulement « IMG_0423.jpg ».",
+    "details": {
+      "p1": "Un modèle de vision rédige une description de chaque image de tes pages et y reprend le texte lisible de l’image. La recherche la traite comme le texte d’un fichier : tu cherches « tente au bord du lac » et tu arrives sur la page, directement à l’image.",
+      "p2": "C’est désactivé par défaut, car les images sont pour cela envoyées à un fournisseur d’IA. Chaque espace de travail décide pour lui-même. Une fois activé, les images existantes sont aussi traitées, dix toutes les deux minutes, les plus récentes d’abord. Si tu le désactives, les descriptions disparaissent de la recherche.",
+      "p3": "Les descriptions sont rédigées dans la langue choisie par le propriétaire de l’espace de travail. Les images de couverture, celles des chats et les dessins SVG sont exclus. Si le fournisseur refuse une image trois fois, elle reste sans description."
+    },
+    "where": "Les paramètres de l’espace de travail, section Recherche. Ensuite, le champ de recherche en haut et Ctrl+K."
+  },
   "gespeicherte-suchen": {
     "title": "Recherches enregistrées, vues dynamiques et blocs de recherche",
     "summary": "Une recherche n’est pas nécessairement une réponse ponctuelle. Dans la section de recherche, tu composes une requête à partir d’un terme, d’un emplacement, d’un type, de propriétés, d’une entité et d’une période, tu l’enregistres sous un nom et tu obtiens un résultat actualisé à chaque fois : comme entrée dédiée dans la navigation ou comme liste vivante au cœur d’une page.",

@@ -639,6 +639,10 @@
       "rerankShadow": {
         "label": "Test-evaluate search hits with Jev",
         "help": "After each search, Jev checks in the background whether the found pages match the search query, and the responses are recorded alongside the ranking order. This is a dry run: the results and their order do not change, and the search does not wait for it. In exchange, the search query, titles, and text snippets of the results are sent to OpenRouter."
+      },
+      "describePictures": {
+        "label": "Find pictures by what they show",
+        "help": "A vision model describes the pictures on your pages, and search then finds them by what they show. For this, the pictures are sent to OpenRouter. Cover images and pictures from chats are left out. If you switch it off again, no further picture is sent and the descriptions disappear from search."
       }
     },
     "mcp": {

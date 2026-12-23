@@ -639,6 +639,10 @@
       "rerankShadow": {
         "label": "Zoekresultaten bij wijze van proef door Jev laten beoordelen",
         "help": "Na elke zoekopdracht controleert Jev op de achtergrond of de gevonden pagina’s bij de zoekopdracht passen, en de antwoorden worden naast de volgorde vastgelegd. Dit is een proef: de resultaten en hun volgorde veranderen niet, en de zoekopdracht wacht er niet op. Hiervoor worden de zoekopdracht, de titels en de tekstfragmenten van de resultaten naar OpenRouter gestuurd."
+      },
+      "describePictures": {
+        "label": "Afbeeldingen vinden op wat erop staat",
+        "help": "Een beeldmodel beschrijft de afbeeldingen op jullie pagina’s, en de zoekfunctie vindt ze dan op wat erop te zien is. Daarvoor gaan de afbeeldingen naar OpenRouter. Omslagafbeeldingen en afbeeldingen uit chats blijven buiten beschouwing. Zet je het weer uit, dan wordt er geen afbeelding meer verstuurd en verdwijnen de beschrijvingen uit de zoekresultaten."
       }
     },
     "mcp": {

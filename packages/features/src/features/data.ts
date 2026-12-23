@@ -325,4 +325,12 @@ export const DATA_FEATURES: readonly RegisteredFeature[] = [
     // Kein eigener Werkzeugeintrag: exo_search nennt die Adresse nur mit, das
     // Werkzeug gehört zur Suche. Ein Werkzeug hat genau einen Eintrag.
   }),
+  defineFeature({
+    id: 'bilder-ueber-ihren-inhalt-finden',
+    area: 'suche',
+    since: '2026-12-23',
+    references: ['#463', 'ADR-155'],
+    ui: {},
+    settings: ['search.describePictures'],
+  }),
 ];

@@ -21,6 +21,12 @@ export interface DescribeImageInput {
   mimeType: string;
   /** Filename or similar, folded into the prompt as a hint only. */
   label?: string;
+  /**
+   * The language to write in, by its English name ("German"); the model's
+   * choice without one. A description is found by a search far more often in
+   * the language of the pages around it (docs/spikes/multimodal-embeddings-158.md).
+   */
+  language?: string;
   signal?: AbortSignal;
   timeoutMs?: number;
   correlationId: string;
@@ -60,12 +66,21 @@ export class VisionPreprocessor {
     this.options = options;
   }
 
+  /** The model asked, which a stored description names as its author. */
+  get model(): string {
+    return this.options.model;
+  }
+
   async describeImage(input: DescribeImageInput): Promise<string> {
     const dataUri = `data:${input.mimeType};base64,${Buffer.from(input.data).toString('base64')}`;
+    const instruction =
+      input.language === undefined
+        ? DESCRIBE_PROMPT
+        : `${DESCRIBE_PROMPT} Write in ${input.language}.`;
     const prompt =
       input.label === undefined || input.label.length === 0
-        ? DESCRIBE_PROMPT
-        : `${DESCRIBE_PROMPT}\n\nFilename: ${input.label}`;
+        ? instruction
+        : `${instruction}\n\nFilename: ${input.label}`;
 
     const controller = input.timeoutMs === undefined ? null : new AbortController();
     const timeout =
@@ -147,6 +162,7 @@ export class VisionPreprocessor {
     return new AiProviderError(
       'ai_vision_unavailable',
       `Vision model responded with ${status}: ${detail.slice(0, 200)}`,
+      { status },
     );
   }
 }

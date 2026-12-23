@@ -625,6 +625,16 @@
     },
     "where": "Wynik w załączniku, w Ctrl+K, pełnym wyszukiwaniu lub zapisanym wyszukiwaniu."
   },
+  "bilder-ueber-ihren-inhalt-finden": {
+    "title": "Znajdowanie obrazów na stronach po ich treści",
+    "summary": "Wyszukiwarka znajduje zdjęcie lub zrzut ekranu po tym, co przedstawia, nawet jeśli plik nazywa się tylko „IMG_0423.jpg”.",
+    "details": {
+      "p1": "Model wizyjny pisze opis każdego obrazu na twoich stronach i przenosi do niego także czytelny tekst z obrazu. Wyszukiwarka traktuje go jak tekst pliku: szukasz „namiot nad jeziorem” i trafiasz na stronę, prosto do obrazu.",
+      "p2": "Domyślnie jest to wyłączone, ponieważ obrazy trafiają w tym celu do dostawcy AI. Każdy obszar roboczy decyduje o tym sam. Po włączeniu opisywane są też istniejące obrazy, dziesięć co dwie minuty, od najnowszych. Po wyłączeniu opisy znikają z wyszukiwania.",
+      "p3": "Opisy powstają w języku wybranym przez właściciela obszaru roboczego. Obrazy okładek, obrazy z czatów i rysunki SVG są pomijane. Jeśli dostawca odrzuci obraz trzy razy, pozostaje on bez opisu."
+    },
+    "where": "Ustawienia obszaru roboczego, sekcja Wyszukiwanie. Potem pole wyszukiwania u góry i Ctrl+K."
+  },
   "gespeicherte-suchen": {
     "title": "Zapisane wyszukiwania, inteligentne widoki i bloki wyszukiwania",
     "summary": "Wyszukiwanie nie musi być jednorazową odpowiedzią. W panelu wyszukiwania tworzysz zapytanie złożone ze słowa kluczowego, lokalizacji, typu, właściwości, encji i przedziału czasu, zapisujesz je pod wybraną nazwą i otrzymujesz aktualne wyniki za każdym razem: jako osobną pozycję w nawigacji lub jako dynamiczną listę wewnątrz strony.",

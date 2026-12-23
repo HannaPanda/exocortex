@@ -13,6 +13,7 @@ import {
 import {
   attachmentDownloadPath,
   type DeletedFilesResponse,
+  isAttachmentImageSource,
   QUEUE_NAMES,
   type RestoredFilePlace,
   type RestoreFileResponse,
@@ -232,7 +233,7 @@ export class DeletedFilesService {
         },
         await attachmentTextJobOptions(this.prisma, attachmentId, 'upload'),
       );
-    } else if (textStatus === 'READY') {
+    } else if (textStatus === 'READY' || isAttachmentImageSource(attachment.mimeType)) {
       await reindexPageOfAttachment(this.queues, attachment, input.correlationId);
     }
 

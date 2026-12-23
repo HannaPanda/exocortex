@@ -625,6 +625,16 @@
     },
     "where": "Een resultaat in een bijlage, in Ctrl+K, de uitgebreide zoekfunctie of een opgeslagen zoekopdracht."
   },
+  "bilder-ueber-ihren-inhalt-finden": {
+    "title": "Afbeeldingen op pagina’s vinden op wat erop staat",
+    "summary": "De zoekfunctie vindt een foto of schermafbeelding op wat erop te zien is, ook als het bestand alleen “IMG_0423.jpg” heet.",
+    "details": {
+      "p1": "Een beeldmodel schrijft bij elke afbeelding op je pagina’s een beschrijving en neemt daarin ook leesbare tekst uit de afbeelding over. De zoekfunctie behandelt die als de tekst van een bestand: je zoekt “tent bij het meer” en komt op de pagina uit, precies bij de afbeelding.",
+      "p2": "Standaard staat dit uit, omdat de afbeeldingen hiervoor naar een AI-aanbieder gaan. Elke werkruimte beslist dat zelf. Na het inschakelen komen ook bestaande afbeeldingen aan de beurt, tien per twee minuten, de nieuwste eerst. Zet je het weer uit, dan verdwijnen de beschrijvingen uit de zoekresultaten.",
+      "p3": "De beschrijving is in de taal die de eigenaar van de werkruimte heeft ingesteld. Omslagafbeeldingen, afbeeldingen uit chats en SVG-tekeningen blijven buiten beschouwing. Weigert de aanbieder een afbeelding drie keer, dan blijft die zonder beschrijving."
+    },
+    "where": "De instellingen van de werkruimte, in het onderdeel Zoeken. Daarna het zoekveld bovenaan en Ctrl+K."
+  },
   "gespeicherte-suchen": {
     "title": "Opgeslagen zoekopdrachten, smart views en zoekblokken",
     "summary": "Een zoekopdracht hoeft geen eenmalig antwoord te blijven. In het zoekgedeelte stel je een query samen uit zoekterm, locatie, type, eigenschappen, entiteit en periode, slaat deze op onder een naam en krijgt deze elke keer opnieuw beantwoord: als eigen item in de navigatie of als actieve lijst midden op een pagina.",

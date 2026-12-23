@@ -116,6 +116,7 @@ export class AttachmentCopyService {
         imageDescription: source.imageDescription,
         imageDescribedAt: source.imageDescribedAt,
         imageDescriptionModel: source.imageDescriptionModel,
+        imageDescriptionLanguage: source.imageDescriptionLanguage,
         ...text,
       },
       select: { id: true },

@@ -53,6 +53,8 @@ export async function attachmentTextJobOptions(
   reason: AttachmentTextJob['reason'],
 ): Promise<{ priority?: number }> {
   if (ALWAYS_FRONT.has(reason)) return {};
+  // Nobody waits for a picture's description, so it stands behind every text.
+  if (reason === 'describe') return { priority: MAX_PRIORITY };
   const row = await prisma.attachment.findUnique({
     where: { id: attachmentId },
     select: { createdById: true },

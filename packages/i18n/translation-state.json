@@ -18991,6 +18991,24 @@
       "source": "95bf93404d4706fe",
       "output": "c668377724f673cf"
     },
+    "features.bilder-ueber-ihren-inhalt-finden.details.p1": {
+      "source": "2cc4fdc9cf999d3f"
+    },
+    "features.bilder-ueber-ihren-inhalt-finden.details.p2": {
+      "source": "55308d15fbd57c6e"
+    },
+    "features.bilder-ueber-ihren-inhalt-finden.details.p3": {
+      "source": "a393f71ac028d92f"
+    },
+    "features.bilder-ueber-ihren-inhalt-finden.summary": {
+      "source": "a32d50c0fcc0f1ad"
+    },
+    "features.bilder-ueber-ihren-inhalt-finden.title": {
+      "source": "0d0ac12f69e8b076"
+    },
+    "features.bilder-ueber-ihren-inhalt-finden.where": {
+      "source": "2c72bab8f7ee14e6"
+    },
     "features.bilder-verstehen.details.p1": {
       "source": "f82402770f75d3b3",
       "output": "4f9fd20f139e7b55"
@@ -29723,6 +29741,12 @@
     "settings.keys.retention.weeklySnapshotDays.label": {
       "source": "59f68f7f31ef0aa5",
       "output": "341e950bedb945b7"
+    },
+    "settings.keys.search.describePictures.help": {
+      "source": "14578a5b6f749bc1"
+    },
+    "settings.keys.search.describePictures.label": {
+      "source": "cc134fe01b6d7df8"
     },
     "settings.keys.search.embeddingModelSlug.help": {
       "source": "c84a84ee0191cf90"
@@ -55875,6 +55899,24 @@
       "source": "95bf93404d4706fe",
       "output": "9ba91f2a235c9caa"
     },
+    "features.bilder-ueber-ihren-inhalt-finden.details.p1": {
+      "source": "2cc4fdc9cf999d3f"
+    },
+    "features.bilder-ueber-ihren-inhalt-finden.details.p2": {
+      "source": "55308d15fbd57c6e"
+    },
+    "features.bilder-ueber-ihren-inhalt-finden.details.p3": {
+      "source": "a393f71ac028d92f"
+    },
+    "features.bilder-ueber-ihren-inhalt-finden.summary": {
+      "source": "a32d50c0fcc0f1ad"
+    },
+    "features.bilder-ueber-ihren-inhalt-finden.title": {
+      "source": "0d0ac12f69e8b076"
+    },
+    "features.bilder-ueber-ihren-inhalt-finden.where": {
+      "source": "2c72bab8f7ee14e6"
+    },
     "features.bilder-verstehen.details.p1": {
       "source": "f82402770f75d3b3",
       "output": "7e8fe06401509357"
@@ -66585,6 +66627,12 @@
     "settings.keys.retention.weeklySnapshotDays.label": {
       "source": "59f68f7f31ef0aa5",
       "output": "81aec5cfa210e375"
+    },
+    "settings.keys.search.describePictures.help": {
+      "source": "14578a5b6f749bc1"
+    },
+    "settings.keys.search.describePictures.label": {
+      "source": "cc134fe01b6d7df8"
     },
     "settings.keys.search.embeddingModelSlug.help": {
       "source": "c84a84ee0191cf90"
@@ -92718,6 +92766,24 @@
       "source": "95bf93404d4706fe",
       "output": "a787c37fa7a22b98"
     },
+    "features.bilder-ueber-ihren-inhalt-finden.details.p1": {
+      "source": "2cc4fdc9cf999d3f"
+    },
+    "features.bilder-ueber-ihren-inhalt-finden.details.p2": {
+      "source": "55308d15fbd57c6e"
+    },
+    "features.bilder-ueber-ihren-inhalt-finden.details.p3": {
+      "source": "a393f71ac028d92f"
+    },
+    "features.bilder-ueber-ihren-inhalt-finden.summary": {
+      "source": "a32d50c0fcc0f1ad"
+    },
+    "features.bilder-ueber-ihren-inhalt-finden.title": {
+      "source": "0d0ac12f69e8b076"
+    },
+    "features.bilder-ueber-ihren-inhalt-finden.where": {
+      "source": "2c72bab8f7ee14e6"
+    },
     "features.bilder-verstehen.details.p1": {
       "source": "f82402770f75d3b3",
       "output": "b3da792eda43f79e"
@@ -103428,6 +103494,12 @@
     "settings.keys.retention.weeklySnapshotDays.label": {
       "source": "59f68f7f31ef0aa5",
       "output": "4bc0f31756eab523"
+    },
+    "settings.keys.search.describePictures.help": {
+      "source": "14578a5b6f749bc1"
+    },
+    "settings.keys.search.describePictures.label": {
+      "source": "cc134fe01b6d7df8"
     },
     "settings.keys.search.embeddingModelSlug.help": {
       "source": "c84a84ee0191cf90"
@@ -129557,6 +129629,24 @@
       "source": "95bf93404d4706fe",
       "output": "52229ccc00939a1d"
     },
+    "features.bilder-ueber-ihren-inhalt-finden.details.p1": {
+      "source": "2cc4fdc9cf999d3f"
+    },
+    "features.bilder-ueber-ihren-inhalt-finden.details.p2": {
+      "source": "55308d15fbd57c6e"
+    },
+    "features.bilder-ueber-ihren-inhalt-finden.details.p3": {
+      "source": "a393f71ac028d92f"
+    },
+    "features.bilder-ueber-ihren-inhalt-finden.summary": {
+      "source": "a32d50c0fcc0f1ad"
+    },
+    "features.bilder-ueber-ihren-inhalt-finden.title": {
+      "source": "0d0ac12f69e8b076"
+    },
+    "features.bilder-ueber-ihren-inhalt-finden.where": {
+      "source": "2c72bab8f7ee14e6"
+    },
     "features.bilder-verstehen.details.p1": {
       "source": "f82402770f75d3b3",
       "output": "8fb63c6371c26b43"
@@ -140268,6 +140358,12 @@
     "settings.keys.retention.weeklySnapshotDays.label": {
       "source": "59f68f7f31ef0aa5",
       "output": "532b0d6a662c6807"
+    },
+    "settings.keys.search.describePictures.help": {
+      "source": "14578a5b6f749bc1"
+    },
+    "settings.keys.search.describePictures.label": {
+      "source": "cc134fe01b6d7df8"
     },
     "settings.keys.search.embeddingModelSlug.help": {
       "source": "c84a84ee0191cf90"
@@ -166397,6 +166493,24 @@
       "source": "95bf93404d4706fe",
       "output": "b977c598243e6fdb"
     },
+    "features.bilder-ueber-ihren-inhalt-finden.details.p1": {
+      "source": "2cc4fdc9cf999d3f"
+    },
+    "features.bilder-ueber-ihren-inhalt-finden.details.p2": {
+      "source": "55308d15fbd57c6e"
+    },
+    "features.bilder-ueber-ihren-inhalt-finden.details.p3": {
+      "source": "a393f71ac028d92f"
+    },
+    "features.bilder-ueber-ihren-inhalt-finden.summary": {
+      "source": "a32d50c0fcc0f1ad"
+    },
+    "features.bilder-ueber-ihren-inhalt-finden.title": {
+      "source": "0d0ac12f69e8b076"
+    },
+    "features.bilder-ueber-ihren-inhalt-finden.where": {
+      "source": "2c72bab8f7ee14e6"
+    },
     "features.bilder-verstehen.details.p1": {
       "source": "f82402770f75d3b3",
       "output": "84a27d652a1d4cb4"
@@ -177101,6 +177215,12 @@
     "settings.keys.retention.weeklySnapshotDays.label": {
       "source": "59f68f7f31ef0aa5",
       "output": "988332b4ba19339a"
+    },
+    "settings.keys.search.describePictures.help": {
+      "source": "14578a5b6f749bc1"
+    },
+    "settings.keys.search.describePictures.label": {
+      "source": "cc134fe01b6d7df8"
     },
     "settings.keys.search.embeddingModelSlug.help": {
       "source": "c84a84ee0191cf90"
@@ -203228,6 +203348,24 @@
       "source": "95bf93404d4706fe",
       "output": "683d33cd7691070f"
     },
+    "features.bilder-ueber-ihren-inhalt-finden.details.p1": {
+      "source": "2cc4fdc9cf999d3f"
+    },
+    "features.bilder-ueber-ihren-inhalt-finden.details.p2": {
+      "source": "55308d15fbd57c6e"
+    },
+    "features.bilder-ueber-ihren-inhalt-finden.details.p3": {
+      "source": "a393f71ac028d92f"
+    },
+    "features.bilder-ueber-ihren-inhalt-finden.summary": {
+      "source": "a32d50c0fcc0f1ad"
+    },
+    "features.bilder-ueber-ihren-inhalt-finden.title": {
+      "source": "0d0ac12f69e8b076"
+    },
+    "features.bilder-ueber-ihren-inhalt-finden.where": {
+      "source": "2c72bab8f7ee14e6"
+    },
     "features.bilder-verstehen.details.p1": {
       "source": "f82402770f75d3b3",
       "output": "24f73f4391f66a6f"
@@ -213925,6 +214063,12 @@
     "settings.keys.retention.weeklySnapshotDays.label": {
       "source": "59f68f7f31ef0aa5",
       "output": "9cc2f36fb6033f23"
+    },
+    "settings.keys.search.describePictures.help": {
+      "source": "14578a5b6f749bc1"
+    },
+    "settings.keys.search.describePictures.label": {
+      "source": "cc134fe01b6d7df8"
     },
     "settings.keys.search.embeddingModelSlug.help": {
       "source": "c84a84ee0191cf90"
@@ -240032,6 +240176,24 @@
       "source": "95bf93404d4706fe",
       "output": "d281cf41fd2e4589"
     },
+    "features.bilder-ueber-ihren-inhalt-finden.details.p1": {
+      "source": "2cc4fdc9cf999d3f"
+    },
+    "features.bilder-ueber-ihren-inhalt-finden.details.p2": {
+      "source": "55308d15fbd57c6e"
+    },
+    "features.bilder-ueber-ihren-inhalt-finden.details.p3": {
+      "source": "a393f71ac028d92f"
+    },
+    "features.bilder-ueber-ihren-inhalt-finden.summary": {
+      "source": "a32d50c0fcc0f1ad"
+    },
+    "features.bilder-ueber-ihren-inhalt-finden.title": {
+      "source": "0d0ac12f69e8b076"
+    },
+    "features.bilder-ueber-ihren-inhalt-finden.where": {
+      "source": "2c72bab8f7ee14e6"
+    },
     "features.bilder-verstehen.details.p1": {
       "source": "f82402770f75d3b3",
       "output": "f4a4b3d52204f10c"
@@ -250695,6 +250857,12 @@
     "settings.keys.retention.weeklySnapshotDays.label": {
       "source": "59f68f7f31ef0aa5",
       "output": "6093a672507fc4f4"
+    },
+    "settings.keys.search.describePictures.help": {
+      "source": "14578a5b6f749bc1"
+    },
+    "settings.keys.search.describePictures.label": {
+      "source": "cc134fe01b6d7df8"
     },
     "settings.keys.search.embeddingModelSlug.help": {
       "source": "c84a84ee0191cf90"

@@ -422,6 +422,13 @@ export const maintenanceJobSchema = jobBase.extend({
      */
     'retry-waiting-attachments',
     /**
+     * Has the pictures on pages described where the workspace switched it on,
+     * a few per run, and re-indexes the pages whose search text and
+     * descriptions disagree, which is also how switching it off takes effect
+     * (issue #463, ADR-155).
+     */
+    'describe-pictures',
+    /**
      * Tells the admins at once about a model the subscription does not cover
      * (once per model and day) and a model nobody serves any more (once until
      * it answers again), from the `ops_event` rows (issue #385). Every
@@ -507,8 +514,10 @@ export const attachmentTextJobSchema = jobBase.extend({
    * extracted attachment alone. `screen` extracts nothing: it asks the
    * screening question of the text the row already has (ADR-096), after a
    * person corrected it or for a row from before the screening existed.
+   * `describe` is for a picture, which has no text: it asks the vision model
+   * what the picture shows, for the search (issue #463, ADR-155).
    */
-  reason: z.enum(['upload', 'requested', 'retry', 'forced', 'screen']),
+  reason: z.enum(['upload', 'requested', 'retry', 'forced', 'screen', 'describe']),
 });
 export type AttachmentTextJob = z.infer<typeof attachmentTextJobSchema>;
 

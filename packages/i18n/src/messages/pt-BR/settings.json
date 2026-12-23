@@ -639,6 +639,10 @@
       "rerankShadow": {
         "label": "Deixar Jev avaliar os resultados em modo de teste",
         "help": "Após cada busca, Jev verifica em segundo plano se as páginas encontradas correspondem à consulta de busca, e as respostas são registradas junto com a ordem. Trata-se de um teste: os resultados e a ordem deles não mudam, e a busca não espera por isso. Em contrapartida, a consulta de busca, os títulos e os trechos de texto dos resultados são enviados para o OpenRouter."
+      },
+      "describePictures": {
+        "label": "Encontrar imagens pelo conteúdo",
+        "help": "Um modelo de visão descreve as imagens das suas páginas, e a busca passa a encontrá-las pelo que mostram. Para isso, as imagens são enviadas ao OpenRouter. Imagens de capa e imagens de chats ficam de fora. Se você desativar, nenhuma outra imagem é enviada e as descrições somem da busca."
       }
     },
     "mcp": {

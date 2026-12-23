@@ -96,7 +96,11 @@ export async function excerptAttachmentTrust(
     FROM "attachment" a
     LEFT JOIN "document_search_index" i ON i."documentId" = a."documentId"
     WHERE a."documentId" = ANY(${pageIds}::text[])
-      AND COALESCE(a."correctedText", a."extractedText") IS NOT NULL
+      AND (
+        COALESCE(a."correctedText", a."extractedText") IS NOT NULL
+        -- What a vision model read off a picture is the file's as well (ADR-155).
+        OR (a."imageDescription" IS NOT NULL AND NOT a."isCover")
+      )
       AND (
         a."deletedAt" IS NULL
         OR a."deletedAt" > (now() AT TIME ZONE 'UTC') - INTERVAL '1 hour'

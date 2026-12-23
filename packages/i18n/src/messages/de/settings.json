@@ -639,6 +639,10 @@
       "rerankShadow": {
         "label": "Treffer probeweise von Jev bewerten lassen",
         "help": "Nach jeder Suche prüft Jev im Hintergrund, ob die gefundenen Seiten zur Suchanfrage passen, und die Antworten werden neben der Reihenfolge festgehalten. Das ist ein Probelauf: Die Treffer und ihre Reihenfolge ändern sich nicht, und die Suche wartet nicht darauf. Dafür gehen die Suchanfrage, die Titel und die Textausschnitte der Treffer an OpenRouter."
+      },
+      "describePictures": {
+        "label": "Bilder über ihren Inhalt finden",
+        "help": "Ein Bildmodell beschreibt die Bilder auf euren Seiten, und die Suche findet sie dann über das, was zu sehen ist. Dafür gehen die Bilder an OpenRouter. Titelbilder und Bilder aus Chats bleiben außen vor. Schaltest du es wieder aus, wird kein weiteres Bild verschickt, und die Beschreibungen verschwinden aus der Suche."
       }
     },
     "mcp": {

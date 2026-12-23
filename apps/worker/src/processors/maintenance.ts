@@ -43,6 +43,7 @@ import {
 } from './maintenance-tasks/operations';
 import { dispatchOutbox } from './maintenance-tasks/outbox';
 import { refreshStaleOverviews } from './maintenance-tasks/overview-sweep';
+import { describePictures } from './maintenance-tasks/pictures';
 import { applyRetention } from './maintenance-tasks/retention';
 import {
   backfillAttachmentSearchPassages,
@@ -125,6 +126,7 @@ const TASKS: Record<MaintenanceTaskName, MaintenanceTask> = {
   'backfill-attachment-search-text': backfillAttachmentSearchText,
   'screen-attachments': screenAttachments,
   'retry-waiting-attachments': retryWaitingAttachments,
+  'describe-pictures': describePictures,
   'notify-operations': notifyOperations,
   'send-operations-digest': sendOperationsDigest,
   'prune-operations': pruneOperations,

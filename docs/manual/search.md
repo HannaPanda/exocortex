@@ -26,7 +26,7 @@ place in the application and runs the actions of the page you are on.
 
 ## Finding pages and files
 
-<!-- features: suche grosse-suche anhaenge-mitdurchsuchen pdf-treffer-auf-der-seite-oeffnen such-kurzantwort -->
+<!-- features: suche grosse-suche anhaenge-mitdurchsuchen pdf-treffer-auf-der-seite-oeffnen bilder-ueber-ihren-inhalt-finden such-kurzantwort -->
 
 <a id="suche"></a>
 
@@ -93,6 +93,21 @@ This applies to Ctrl+K, the full search, and saved searches, on mobile just the 
 The location is included in the page address, so you can copy and share it, and reloading opens the PDF there again. Agents receive the same address from `exo_search` and can give it to you as a link. If eXocortex does not know the page in the PDF, such as with manually corrected text or a Word document, the result opens the page as before.
 
 - **Where:** A result in an attachment, in Ctrl+K, the full search, or a saved search.
+
+<a id="bilder-ueber-ihren-inhalt-finden"></a>
+
+### Find pictures on pages by what they show
+
+**Search finds a photo or a screenshot by what is in it, even if the file is only called “IMG\_0423.jpg”.**
+
+A vision model writes a description of every picture on your pages and includes readable text from the picture. Search treats it like the text of a file: you search for “tent by the lake” and land on the page, right at the picture.
+
+It is off by default, because the pictures are sent to an AI provider for this. Each workspace decides for itself. Once it is on, existing pictures are covered too, ten every two minutes, newest first. If you switch it off again, the descriptions disappear from search.
+
+Descriptions are written in the language the workspace owner has chosen. Cover images, pictures from chats and SVG drawings are left out. If the provider refuses a picture three times, it stays without a description.
+
+- **Where:** The workspace settings, in the Search section. After that, the search field at the top and Ctrl+K.
+- **Settings:** `search.describePictures`
 
 <a id="such-kurzantwort"></a>
 

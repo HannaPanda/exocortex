@@ -578,6 +578,9 @@ export class QueueRegistry {
     // PDFs whose text engine failed are tried again when their growing gap
     // is over, for up to 24 hours.
     await schedule('retry-waiting-attachments', { every: 60_000 });
+    // Every two minutes, ten pictures at most (issue #463, ADR-155): one
+    // indexed query per run where no workspace has it switched on.
+    await schedule('describe-pictures', { every: 120_000 });
     // Every minute, two indexed queries while nothing happened (issue #385):
     // a model the subscription refuses or nobody serves is news at once.
     await schedule('notify-operations', { every: 60_000 });

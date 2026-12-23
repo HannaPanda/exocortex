@@ -1778,6 +1778,14 @@ describes each of them.
   calls no tool (`visibility: ['model']`) and holds nobody's data. The name goes to
   every client, because HTTP keeps no handshake to look it up in; the answer stays
   text. No other tool gets a view without somebody asking.
+- ADR-155: a picture on a page is found by a description, not by a picture vector.
+  `search.describePictures` is per workspace and off, because the pictures leave
+  the deployment. There is one description per picture (`imageDescription`, in the
+  workspace owner's language, `writePictureDescription` the only writer for pages);
+  it stands in the search text like a file's text and is foreign like it. The
+  `describe-pictures` sweep hands out ten per run and compares search text with
+  setting, which is how switching off works. A refusal counts against the picture
+  (three times), an outage never. Covers, chats, SVG and projects stay out.
   Full list: `docs/adr/`.
 
 ## How to extend the system

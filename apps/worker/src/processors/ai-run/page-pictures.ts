@@ -1,19 +1,19 @@
 import { type AiImageInput, type DecisionProvider } from '@exocortex/ai';
 import {
-  ATTACHMENT_IMAGE_DEFAULT_MAX_EDGE,
-  ATTACHMENT_IMAGE_MAX_BYTES,
   type AttachmentTrust,
   attachmentTrustFor,
   attachmentTrustNote,
+  DEFAULT_LOCALE,
   fenceUntrustedContent,
   isAttachmentImageSource,
   screeningFromColumn,
 } from '@exocortex/contracts';
 import { type PrismaClient, validFileMarks } from '@exocortex/database';
 import { type ProseMirrorNode } from '@exocortex/editor';
-import { type ObjectStorage, renderImageForAgent } from '@exocortex/storage';
+import { type ObjectStorage } from '@exocortex/storage';
 
 import { screenAttachment } from '../../attachment-screening';
+import { pictureLanguage, writePictureDescription } from '../../picture-description';
 import { type ToolImageDescriber } from '../../tool-images';
 
 import { UNSEEN_PICTURE } from './chat-attachments';
@@ -172,6 +172,8 @@ export async function describePagePictures(input: {
   pictures: readonly PagePicture[];
   readerId: string;
   ownWorkspace: boolean;
+  /** Whose language a description is written in (ADR-155). */
+  workspaceId: string;
   documentId: string;
   correlationId: string;
   logger: {
@@ -181,35 +183,24 @@ export async function describePagePictures(input: {
 }): Promise<PagePicture[]> {
   const { prisma, describer, logger } = input;
   const result: PagePicture[] = [];
+  const language = input.pictures.some((picture) => picture.description === null)
+    ? await pictureLanguage(prisma, input.workspaceId)
+    : DEFAULT_LOCALE;
   for (const picture of input.pictures) {
     let current = picture;
     if (current.description === null && describer !== null) {
       try {
-        const stream = await input.storage.getObject({ key: current.storageKey });
-        const chunks: Buffer[] = [];
-        for await (const chunk of stream) chunks.push(chunk as Buffer);
-        // Scaled like the image read an agent gets (ADR-088): a twelve-megapixel
-        // photo is bandwidth and tokens a vision model does not use.
-        const image = await renderImageForAgent(Buffer.concat(chunks), current.mimeType, {
-          maxEdge: ATTACHMENT_IMAGE_DEFAULT_MAX_EDGE,
-          maxBytes: ATTACHMENT_IMAGE_MAX_BYTES,
+        const written = await writePictureDescription({
+          prisma,
+          storage: input.storage,
+          describer,
+          picture: current,
+          previous: null,
+          language,
         });
-        const description = (
-          await describer.describe(
-            { data: image.body.toString('base64'), mimeType: image.mimeType },
-            current.filename,
-          )
-        ).trim();
-        if (description.length === 0) throw new Error('empty description');
-        await prisma.attachment.update({
-          where: { id: current.id },
-          data: {
-            imageDescription: description,
-            imageDescribedAt: new Date(),
-            imageDescriptionModel: describer.model,
-          },
-        });
-        current = { ...current, description };
+        if (written === null) throw new Error('the picture changed or went meanwhile');
+        // New words, so whatever a screening said was about other ones.
+        current = { ...current, description: written, screening: null };
       } catch (error) {
         logger.info('Skipping a page picture that could not be described', {
           documentId: input.documentId,

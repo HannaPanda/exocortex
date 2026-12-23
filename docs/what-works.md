@@ -263,7 +263,8 @@ what is deliberately missing in the [README](../README.md#not-built).
 - PostgreSQL full-text search with trigram-tolerant titles and highlighted
   snippets, fused by reciprocal rank with `pgvector` nearest neighbours when
   semantic search is on (ADR-020); the text extracted from a page's attachments
-  is part of what it is found by, so a PDF is findable by a sentence inside it;
+  is part of what it is found by, so a PDF is findable by a sentence inside it,
+  and a picture by what it shows where the workspace switched that on (ADR-155);
   a hit names where it stands: a keyword hit its block (in a long list the list
   point) and section, or the attached file, a semantic hit its section
   (ADR-058, ADR-100)

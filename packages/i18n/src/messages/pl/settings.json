@@ -639,6 +639,10 @@
       "rerankShadow": {
         "label": "Próbnie oceniaj wyniki przez Jev",
         "help": "Po każdym wyszukiwaniu Jev sprawdza w tle, czy znalezione strony pasują do zapytania, a odpowiedzi są zapisywane obok kolejności wyników. To jest przebieg próbny: wyniki i ich kolejność się nie zmieniają, a wyszukiwanie na to nie czeka. W zamian zapytanie, tytuły i fragmenty tekstu wyników trafiają do OpenRouter."
+      },
+      "describePictures": {
+        "label": "Znajdowanie obrazów po ich treści",
+        "help": "Model wizyjny opisuje obrazy na waszych stronach, a wyszukiwarka znajduje je potem po tym, co przedstawiają. W tym celu obrazy trafiają do OpenRouter. Obrazy okładek i obrazy z czatów są pomijane. Po wyłączeniu żaden kolejny obraz nie jest wysyłany, a opisy znikają z wyszukiwania."
       }
     },
     "mcp": {
