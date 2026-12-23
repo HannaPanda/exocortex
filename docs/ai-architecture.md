@@ -39,8 +39,9 @@ Stream events are typed: `start`, `delta`, `usage`, `done`, `error`.
   whose registry row names a preset in `provider` runs through it;
   `createPresetProvider` builds it. `withFallback` hands a turn the preset
   refused before answering (402, 408, 429, 5xx, no answer, 90 seconds of
-  silence on a stream) to the model's
-  OpenRouter equivalent, and only when `ai.subscriptionFallback` is on. A
+  silence on a stream; a tool call that is being written is not silence, and
+  `tool_call_started` says so) to the model's OpenRouter equivalent, and only
+  when `ai.subscriptionFallback` is on. A
   configured compaction model always stays on OpenRouter. The jobs that call
   a model by a setting (memory capture and consolidation, overview pages,
   automations, the API's checkpoint summary) get a provider wrapped in

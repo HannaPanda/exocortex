@@ -95,6 +95,8 @@ describe('OpenRouterProvider.stream', () => {
       type: 'tool_calls',
       toolCalls: [{ id: 'call_1', name: 'exo_search', argumentsJson: '{"q":"Termine"}' }],
     });
+    // Said once, at the first fragment, so a long call is not taken for silence.
+    expect(events.filter((event) => event.type === 'tool_call_started')).toHaveLength(1);
     expect(events.at(-1)).toEqual({ type: 'done', text: '', finishReason: 'tool_calls' });
   });
 

@@ -137,6 +137,13 @@ export type AiStreamEvent =
    * to say that a silence is thinking rather than a stall (issue #6).
    */
   | { type: 'reasoning'; text: string }
+  /**
+   * The first fragment of the answer's first tool call has arrived. The calls
+   * themselves follow in one `tool_calls` event at the end, which can be
+   * minutes later for a long page write; until then this is the only sign that
+   * the provider is working. Sent at most once per stream.
+   */
+  | { type: 'tool_call_started' }
   | { type: 'tool_calls'; toolCalls: readonly AiToolCall[] }
   | { type: 'usage'; usage: AiUsage }
   | { type: 'done'; text: string; finishReason: AiGenerateResult['finishReason'] }

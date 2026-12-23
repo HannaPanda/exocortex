@@ -667,7 +667,11 @@ export class ChatCompletionsProvider implements AiProvider {
       events.push({ type: 'delta', text: delta.content, sequence: state.sequence });
     }
     if (delta?.tool_calls !== undefined) {
+      const before = state.partialToolCalls.size;
       mergeToolCallDeltas(state.partialToolCalls, delta.tool_calls);
+      if (before === 0 && state.partialToolCalls.size > 0) {
+        events.push({ type: 'tool_call_started' });
+      }
     }
     // Intermediate chunks carry `finish_reason: null`; only a string ends the answer.
     if (typeof choice?.finish_reason === 'string') {

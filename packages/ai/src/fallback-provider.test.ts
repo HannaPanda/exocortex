@@ -227,6 +227,31 @@ describe('withFallback (issue #187)', () => {
     expect(fellBack).toHaveBeenCalledWith({ status: null, model: 'm', fallbackModel: 'other' });
   });
 
+  it('leaves a turn with a provider that is writing a long tool call', async () => {
+    const primary = scripted('cline', []);
+    primary.provider.stream = async function* () {
+      yield { type: 'start', model: 'm', provider: 'cline' };
+      yield { type: 'tool_call_started' };
+      await new Promise((resolve) => setTimeout(resolve, 60));
+      yield { type: 'tool_calls', toolCalls: [{ id: '1', name: 'write', argumentsJson: '{}' }] };
+      yield { type: 'done', text: '', finishReason: 'tool_calls' };
+    };
+    const secondary = scripted('openrouter', answer);
+    const provider = withFallback(primary.provider, secondary.provider, {
+      logger,
+      modelFor: () => 'other',
+      firstEventTimeoutMs: 20,
+    });
+    const events = await collect(provider.stream({ messages: [], model: 'm', correlationId: 'c' }));
+    expect(events.map((event) => event.type)).toEqual([
+      'start',
+      'tool_call_started',
+      'tool_calls',
+      'done',
+    ]);
+    expect(secondary.requests).toHaveLength(0);
+  });
+
   it('keeps waiting for a silent provider nobody can stand in for', async () => {
     const primary = scripted('cline', []);
     primary.provider.stream = async function* () {
