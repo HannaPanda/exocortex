@@ -38,7 +38,8 @@ Stream events are typed: `start`, `delta`, `usage`, `done`, `error`.
   on a fixed address, today `cline` (Cline Pass, key `CLINE_API_KEY`). A model
   whose registry row names a preset in `provider` runs through it;
   `createPresetProvider` builds it. `withFallback` hands a turn the preset
-  refused before answering (402, 408, 429, 5xx, no answer) to the model's
+  refused before answering (402, 408, 429, 5xx, no answer, 90 seconds of
+  silence on a stream) to the model's
   OpenRouter equivalent, and only when `ai.subscriptionFallback` is on. A
   configured compaction model always stays on OpenRouter. The jobs that call
   a model by a setting (memory capture and consolidation, overview pages,

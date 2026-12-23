@@ -190,6 +190,60 @@ describe('withFallback (issue #187)', () => {
     expect(events).toEqual(answer);
   });
 
+  /** A provider that opens its stream and then says nothing until it is aborted. */
+  function silent(id: string) {
+    const primary = scripted(id, []);
+    let aborted = false;
+    primary.provider.stream = async function* (request) {
+      primary.requests.push(request);
+      yield { type: 'start', model: 'm', provider: id };
+      await new Promise((_resolve, reject) => {
+        request.signal?.addEventListener('abort', () => {
+          aborted = true;
+          reject(new Error('aborted'));
+        });
+      });
+    };
+    return { ...primary, wasAborted: () => aborted };
+  }
+
+  it('hands on a turn the provider stays silent on, and ends the silent request', async () => {
+    const primary = silent('cline');
+    const secondary = scripted('openrouter', [
+      { type: 'delta', text: 'hi', sequence: 0 },
+      { type: 'done', text: 'hi', finishReason: 'stop' },
+    ]);
+    const fellBack = vi.fn();
+    const provider = withFallback(primary.provider, secondary.provider, {
+      logger,
+      modelFor: () => 'other',
+      firstEventTimeoutMs: 20,
+      onFellBack: fellBack,
+    });
+    const events = await collect(provider.stream({ messages: [], model: 'm', correlationId: 'c' }));
+    expect(events.map((event) => event.type)).toEqual(['delta', 'done']);
+    expect(primary.wasAborted()).toBe(true);
+    expect(secondary.requests[0]?.signal).toBeUndefined();
+    expect(fellBack).toHaveBeenCalledWith({ status: null, model: 'm', fallbackModel: 'other' });
+  });
+
+  it('keeps waiting for a silent provider nobody can stand in for', async () => {
+    const primary = scripted('cline', []);
+    primary.provider.stream = async function* () {
+      await new Promise((resolve) => setTimeout(resolve, 60));
+      yield { type: 'delta', text: 'late', sequence: 0 };
+    };
+    const secondary = scripted('openrouter', []);
+    const provider = withFallback(primary.provider, secondary.provider, {
+      logger,
+      modelFor: () => null,
+      firstEventTimeoutMs: 10,
+    });
+    const events = await collect(provider.stream({ messages: [], model: 'm', correlationId: 'c' }));
+    expect(events).toEqual([{ type: 'delta', text: 'late', sequence: 0 }]);
+    expect(secondary.requests).toHaveLength(0);
+  });
+
   it('does not fall back from a cancelled run', async () => {
     const controller = new AbortController();
     controller.abort();

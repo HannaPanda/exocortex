@@ -20,12 +20,22 @@ export function isFallbackStatus(status: number | null | undefined): boolean {
   return status === 402 || status === 408 || status === 429 || status >= 500;
 }
 
+/**
+ * How long a streamed turn may stay silent, reasoning included, before the next
+ * provider is asked. Measured on this deployment's 3400 turns: 99 of 100 were
+ * finished altogether after 31 seconds, and the ones that hung sat out the
+ * upstream's own 300 seconds first.
+ */
+export const FIRST_EVENT_TIMEOUT_MS = 90_000;
+
 export interface FallbackOptions {
   logger: Logger;
   /** The secondary's model for the primary's, or null when there is none to fall back to. */
   modelFor: (model: string | undefined) => string | null;
   /** Told about every turn the secondary answered, so it is counted, not only logged (issue #385). */
   ops?: AiOpsObserver;
+  /** `FIRST_EVENT_TIMEOUT_MS` unless a test says otherwise. */
+  firstEventTimeoutMs?: number;
   /**
    * Told the moment a turn is handed on, before the secondary is asked
    * (issue #406): the run records which connection stepped in and why. Never
@@ -38,7 +48,8 @@ export interface FallbackOptions {
  * A provider that hands a refused turn to a second one (issue #187).
  *
  * Only a refusal before the answer began counts: an error status on the
- * response itself, or a request that never reached the upstream. Once a single
+ * response itself, a request that never reached the upstream, or a stream that
+ * says nothing at all for `FIRST_EVENT_TIMEOUT_MS`. Once a single
  * fragment has arrived the turn belongs to the primary, because replaying it
  * elsewhere could write twice what the first half already set in motion. The
  * secondary reports its own `start` and usage, so the run records truthfully
@@ -113,7 +124,13 @@ export function withFallback(
     },
 
     async *stream(request: AiGenerateRequest): AsyncIterable<AiStreamEvent> {
-      const iterator = primary.stream(request)[Symbol.asyncIterator]();
+      const silence = new AbortController();
+      const signal =
+        request.signal === undefined
+          ? silence.signal
+          : AbortSignal.any([request.signal, silence.signal]);
+      const iterator = primary.stream({ ...request, signal })[Symbol.asyncIterator]();
+      const deadline = Date.now() + (options.firstEventTimeoutMs ?? FIRST_EVENT_TIMEOUT_MS);
       const held: AiStreamEvent[] = [];
       let first: IteratorResult<AiStreamEvent> | null = null;
       let next: AiGenerateRequest | null = null;
@@ -125,14 +142,29 @@ export function withFallback(
       // the provider's.
       try {
         while (first === null) {
-          const result = await iterator.next();
+          const pending = iterator.next();
+          if (!(await settlesBy(pending, deadline))) {
+            next = rerouted(request, null);
+            if (next !== null) {
+              // Ends the silent request; what it still says is nobody's.
+              pending.catch(() => undefined);
+              silence.abort();
+              break;
+            }
+          }
+          const result = await pending;
           if (!result.done && result.value.type === 'start') {
             held.push(result.value);
             continue;
           }
           first = result;
         }
-        if (!first.done && first.value.type === 'error' && isFallbackStatus(first.value.status)) {
+        if (
+          first !== null &&
+          !first.done &&
+          first.value.type === 'error' &&
+          isFallbackStatus(first.value.status)
+        ) {
           refusedWith = first.value.status ?? null;
           next = rerouted(request, refusedWith);
         }
@@ -145,7 +177,9 @@ export function withFallback(
       }
 
       if (next !== null) {
-        await iterator.return?.();
+        // Not awaited: a silent provider's generator only returns once its
+        // request has let go.
+        void iterator.return?.().catch(() => undefined);
         yield* relayCounted(secondary.stream(next), (cost) =>
           counted(request, next, refusedWith, cost),
         );
@@ -161,6 +195,23 @@ export function withFallback(
       }
     },
   };
+}
+
+/** Whether `pending` settles, either way, before `deadline`. */
+async function settlesBy(pending: Promise<unknown>, deadline: number): Promise<boolean> {
+  let timer: NodeJS.Timeout | undefined;
+  const late = new Promise<false>((resolve) => {
+    timer = setTimeout(() => resolve(false), Math.max(0, deadline - Date.now()));
+  });
+  const settled = pending.then(
+    () => true as const,
+    () => true as const,
+  );
+  try {
+    return await Promise.race([settled, late]);
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 /**
