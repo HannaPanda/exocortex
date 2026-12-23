@@ -72,7 +72,9 @@ async function queueUndescribed(
         AND (a."imageDescription" IS NULL OR a."imageDescriptionLanguage" IS NULL)
         AND a."imageDescribeAttempts" < ${PICTURE_MAX_ATTEMPTS}
         AND (a."imageDescribeRetryAt" IS NULL OR a."imageDescribeRetryAt" < ${new Date()})
-      ORDER BY a."createdAt" DESC
+      -- Never asked about first, then whoever waited longest: a picture that
+      -- runs into the timeout every time must not stand in front of the rest.
+      ORDER BY a."imageDescribeRetryAt" ASC NULLS FIRST, a."createdAt" DESC
       LIMIT ${DESCRIBE_BATCH}
       FOR UPDATE OF a SKIP LOCKED
     )

@@ -57,7 +57,15 @@ export async function writePictureDescription(input: {
   language: Locale;
 }): Promise<string | null> {
   const { prisma, picture, describer } = input;
-  const stream = await input.storage.getObject({ key: picture.storageKey });
+  const stream = await input.storage
+    .getObject({ key: picture.storageKey })
+    .catch((error: unknown) => {
+      // A file that is gone will not come back; a storage that is down will.
+      const cause = error instanceof Error ? error.cause : undefined;
+      throw cause instanceof Error && cause.name === 'NoSuchKey'
+        ? new PictureUnreadableError(error)
+        : error;
+    });
   const chunks: Buffer[] = [];
   for await (const chunk of stream) chunks.push(chunk as Buffer);
   // Scaled like the image read an agent gets (ADR-088): a twelve-megapixel

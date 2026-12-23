@@ -43,6 +43,7 @@ let userId: string;
 let strangerId: string;
 let workspaceId: string;
 let on = true;
+let missing = false;
 let jobs: { queue: string; payload: Record<string, unknown> }[] = [];
 let asked: { label: string; language: string | undefined }[] = [];
 let answer: (label: string) => string = () => 'Ein Papagei sitzt auf einem Fahrradlenker.';
@@ -77,6 +78,7 @@ afterAll(async () => {
 
 beforeEach(async () => {
   on = true;
+  missing = false;
   jobs = [];
   asked = [];
   answer = () => 'Ein Papagei sitzt auf einem Fahrradlenker.';
@@ -173,7 +175,13 @@ async function sweep(): Promise<number> {
     settings,
     decisions: null,
     describePicture: describer,
-    storage: { getObject: async () => Readable.from([PNG]) },
+    storage: {
+      getObject: async () => {
+        if (!missing) return Readable.from([PNG]);
+        const cause = Object.assign(new Error('gone'), { name: 'NoSuchKey' });
+        throw new Error('Failed to read object', { cause });
+      },
+    },
   } as unknown as AttachmentTextDependencies);
   jobs = [];
   await describePictures({
@@ -303,6 +311,33 @@ describe('pictures found by what they show', () => {
     const waiting = await row(second.attachmentId);
     expect(waiting.imageDescribeAttempts).toBe(0);
     expect(waiting.imageDescribeRetryAt?.getTime()).toBeGreaterThan(Date.now());
+  });
+
+  it('lets a picture that times out every time stand behind the others', async () => {
+    const slow = await pageWithPicture();
+    answer = () => {
+      throw new Error('timeout');
+    };
+    await sweep();
+    await prisma.attachment.update({
+      where: { id: slow.attachmentId },
+      data: { imageDescribeRetryAt: new Date(0), createdAt: new Date(Date.now() + 60_000) },
+    });
+    const others = await Promise.all(Array.from({ length: 10 }, () => pageWithPicture()));
+    answer = () => 'Ein Papagei sitzt auf einem Fahrradlenker.';
+    await sweep();
+    expect((await row(slow.attachmentId)).imageDescription).toBeNull();
+    for (const other of others) {
+      expect((await row(other.attachmentId)).imageDescription).not.toBeNull();
+    }
+  });
+
+  it('counts a file missing from the storage against that picture alone', async () => {
+    const { attachmentId } = await pageWithPicture();
+    missing = true;
+    await sweep();
+    expect(asked).toHaveLength(0);
+    expect((await row(attachmentId)).imageDescribeAttempts).toBe(1);
   });
 
   it('drops the words of a deleted picture, and does not describe it afterwards', async () => {
