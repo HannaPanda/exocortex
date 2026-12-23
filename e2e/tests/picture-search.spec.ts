@@ -33,20 +33,13 @@ test('a picture on a page is found by the words in it', async ({ page }) => {
   const decided = configured.overriddenKeys.includes('search.describePictures');
   const before = configured.settings['search.describePictures'];
 
-  const drawn = await page.evaluate((text) => {
-    const canvas = document.createElement('canvas');
-    canvas.width = 900;
-    canvas.height = 500;
-    const context = canvas.getContext('2d');
-    if (context === null) throw new Error('no canvas');
-    context.fillStyle = 'white';
-    context.fillRect(0, 0, 900, 500);
-    context.fillStyle = 'black';
-    context.font = 'bold 64px sans-serif';
-    context.fillText(text, 60, 200);
-    context.fillText('Eingang links', 60, 320);
-    return canvas.toDataURL('image/png').split(',')[1] ?? '';
-  }, word);
+  const sheet = await page.context().newPage();
+  await sheet.setViewportSize({ width: 900, height: 500 });
+  await sheet.setContent(
+    `<h1 style="font:bold 64px sans-serif">${word}</h1><h1>Eingang links</h1>`,
+  );
+  const drawn = await sheet.screenshot({ type: 'png' });
+  await sheet.close();
 
   const created = await page.request.post(`/api/workspaces/${workspaceId}/documents`, {
     headers,
@@ -70,7 +63,7 @@ test('a picture on a page is found by the words in it', async ({ page }) => {
     await page.setInputFiles('[data-testid="block-file-input"]', {
       name: 'IMG_0423.png',
       mimeType: 'image/png',
-      buffer: Buffer.from(drawn, 'base64'),
+      buffer: drawn,
     });
     await expect(page.locator('.exocortex-editor img[src*="/api/attachments/"]')).toBeVisible();
 
