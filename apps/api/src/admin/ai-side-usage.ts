@@ -5,6 +5,10 @@ function isSidePurpose(value: string): value is AiSidePurpose {
   return (AI_SIDE_PURPOSES as readonly string[]).includes(value);
 }
 
+function startOfDay(moment: Date): Date {
+  return new Date(`${moment.toISOString().slice(0, 10)}T00:00:00.000Z`);
+}
+
 /**
  * What ran beside the runs in a window (issue #462, ADR-153), the costliest
  * first. The counter keeps whole UTC days, so every day the window touches
@@ -15,10 +19,13 @@ export async function readSideUsage(
   from: Date,
   to: Date,
 ): Promise<AiUsageSideRow[]> {
-  const firstDay = new Date(`${from.toISOString().slice(0, 10)}T00:00:00.000Z`);
+  // `day` is a date, so a moment is compared as its day: with `lt: to` the day
+  // `to` falls on, usually today, would be left out.
+  const firstDay = startOfDay(from);
+  const lastDay = startOfDay(new Date(to.getTime() - 1));
   const groups = await prisma.aiSideUsageDay.groupBy({
     by: ['purpose', 'model', 'ownKey'],
-    where: { day: { gte: firstDay, lt: to } },
+    where: { day: { gte: firstDay, lte: lastDay } },
     _sum: {
       calls: true,
       unpricedCalls: true,

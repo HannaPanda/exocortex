@@ -23,8 +23,12 @@ export function summaryProviderFor(input: {
   const { provider, key, openRouter, billing } = input.resolution;
   const byOwnModel = input.settings['ai.compactionModelSlug'] === null;
   const scope = (byOwnModel ? billing : key.connection)?.scope ?? 'SYSTEM';
-  const writer = byOwnModel ? provider : (openRouter ?? withFixedModel(provider, input.run.model));
   // A summary is no turn of the run, so its cost is counted beside it (#462).
   const onCharge = input.dependencies.charge?.('compaction', scope !== 'SYSTEM');
-  return onCharge === undefined ? writer : chargedProvider(writer, onCharge);
+  const counted = (writer: AiProvider): AiProvider =>
+    onCharge === undefined ? writer : chargedProvider(writer, onCharge);
+  if (byOwnModel) return counted(provider);
+  if (openRouter) return counted(openRouter);
+  // Counted inside, so the model written down is the one that was called.
+  return withFixedModel(counted(provider), input.run.model);
 }

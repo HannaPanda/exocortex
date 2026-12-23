@@ -340,6 +340,8 @@ describe('the usage report with page covers', () => {
       });
       tally.record({ ...call, at: at('1999-03-01') });
       tally.record({ ...call, at: at('1999-03-02'), ownKey: true, costMicroUsd: null });
+      // The window ends at noon of this day, which counts all the same.
+      tally.record({ ...call, at: at('1999-03-03') });
       tally.record({ ...call, at: at('1999-03-04') });
       await tally.stop();
     }
@@ -351,11 +353,11 @@ describe('the usage report with page covers', () => {
       {
         purpose: 'embedding',
         model: 'mock/beside',
-        calls: 4,
+        calls: 6,
         unpricedCalls: 2,
-        inputTokens: 40,
+        inputTokens: 60,
         outputTokens: 0,
-        costMicroUsd: 0.5,
+        costMicroUsd: 1,
         ownKeyMicroUsd: 0,
       },
     ]);
