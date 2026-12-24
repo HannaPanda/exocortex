@@ -4,9 +4,9 @@ import { PlusIcon, XIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import {
-  isLegalLinkAddress,
   isLocale,
   LEGAL_LINK_KINDS,
+  legalLinkSettingSchema,
   type Locale,
   LOCALE_ENDONYMS,
   type Settings,
@@ -50,14 +50,12 @@ export function LegalTranslationsField({
   const inputs = used.flatMap((locale) =>
     LEGAL_LINK_KINDS.map((kind) => ({
       key: `${locale}-${kind}`,
-      wrong: isWrong(translations[locale]?.[kind] ?? ''),
+      wrong: described['aria-invalid'] && isWrong(translations[locale]?.[kind] ?? ''),
     })),
   );
   // A refused save focuses the element with the row's id: the address that is
   // wrong, otherwise the select, and the first address once no language is left.
-  const target =
-    (described['aria-invalid'] ? inputs.find((input) => input.wrong) : undefined) ??
-    (free.length === 0 ? inputs[0] : undefined);
+  const target = inputs.find((input) => input.wrong) ?? (free.length === 0 ? inputs[0] : undefined);
   const inputId = (key: string) => (target?.key === key ? id : `${id}-${key}`);
 
   const remove = (locale: Locale) => {
@@ -136,10 +134,9 @@ export function LegalTranslationsField({
   );
 }
 
-/** What the API refuses; an empty address is "no page in this language". */
+/** What the API refuses. Asked after a refused save only, never while drawing an ordinary form. */
 function isWrong(address: string): boolean {
-  const trimmed = address.trim();
-  return trimmed !== '' && !isLegalLinkAddress(trimmed);
+  return !legalLinkSettingSchema.safeParse(address).success;
 }
 
 /** While somebody types, an address may be unfinished, so only the shape is asked. */
