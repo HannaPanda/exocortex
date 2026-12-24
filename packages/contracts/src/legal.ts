@@ -1,5 +1,7 @@
 import { z } from 'zod';
 
+import { DEFAULT_LOCALE, type Locale, localeSchema } from './locale';
+
 /**
  * Where the operator's own legal pages are (issue #149).
  *
@@ -27,6 +29,45 @@ export const legalLinkSettingSchema = z
   .refine((value) => value === '' || isLegalLinkAddress(value), {
     message: 'Must be an https address, a path on this deployment or empty',
   });
+
+/**
+ * The same pages in other languages: per interface language the addresses that
+ * differ. Empty means this language has no version of that page.
+ */
+export const legalTranslationSchema = z.object({
+  imprint: legalLinkSettingSchema.default(''),
+  privacy: legalLinkSettingSchema.default(''),
+  terms: legalLinkSettingSchema.default(''),
+});
+export const legalTranslationsSchema = z.partialRecord(localeSchema, legalTranslationSchema);
+export type LegalTranslations = z.infer<typeof legalTranslationsSchema>;
+
+/** The addresses the settings hold: the ordinary ones and those per language. */
+export interface LegalAddresses {
+  standard: Readonly<Record<LegalLinkKind, string>>;
+  translations: LegalTranslations;
+}
+
+/**
+ * The links for a reader. Their own language's address first. A reader of a
+ * language without one gets the English page rather than the ordinary one,
+ * which more people can read, except where the interface speaks its default
+ * language: that is what the ordinary address is written in.
+ */
+export function legalLinksFor(
+  { standard, translations }: LegalAddresses,
+  locale: Locale = DEFAULT_LOCALE,
+): LegalLinksResponse['links'] {
+  return LEGAL_LINK_KINDS.map((kind) => {
+    const own = translations[locale]?.[kind] ?? '';
+    const english = locale === DEFAULT_LOCALE ? '' : (translations.en?.[kind] ?? '');
+    return { kind, url: own || english || standard[kind] };
+  }).filter((link) => link.url !== '');
+}
+
+/** `GET /api/legal-links?locale=en`; without a language the default one's links. */
+export const legalLinksQuerySchema = z.object({ locale: localeSchema.optional() });
+export type LegalLinksQuery = z.infer<typeof legalLinksQuerySchema>;
 
 /** `GET /api/legal-links`: only the links the operator set, in a fixed order. */
 export const legalLinksResponseSchema = z.object({

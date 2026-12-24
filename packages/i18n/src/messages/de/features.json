@@ -1836,7 +1836,8 @@
     "summary": "Wer eine Installation betreibt, kann Impressum, Datenschutzhinweise und Nutzungsbedingungen verlinken. Die Links sind auch ohne Anmeldung zu sehen.",
     "details": {
       "p1": "In der Verwaltung trägst du unter „Rechtliches“ bis zu drei Adressen ein. Das kann eine Seite deiner Website sein oder eine Seite aus eXocortex, die du per Link freigegeben hast.",
-      "p2": "Die Links stehen auf der Anmeldeseite, unter geteilten Seiten, unten in der Hilfe und in den Einstellungen. Auch die Befehlspalette öffnet sie. Fertige Rechtstexte liefert eXocortex nicht mit, weil sie vom Betrieb abhängen."
+      "p2": "Die Links stehen auf der Anmeldeseite, unter geteilten Seiten, unten in der Hilfe und in den Einstellungen. Auch die Befehlspalette öffnet sie. Fertige Rechtstexte liefert eXocortex nicht mit, weil sie vom Betrieb abhängen.",
+      "p3": "Unter „Andere Sprachen“ hinterlegst du dieselben Seiten zum Beispiel auf Englisch. Jeder Mensch bekommt die Fassung in der Sprache seiner Oberfläche. Fehlt sie, kommt die englische Fassung und sonst deine Standardadresse."
     },
     "where": "Einstellungen, Verwaltung, Gruppe „Rechtliches“."
   },

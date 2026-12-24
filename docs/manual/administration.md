@@ -84,8 +84,10 @@ In the administration, under “Legal”, you enter up to three addresses. Each 
 
 The links appear on the sign-in page, below shared pages, at the bottom of the help and in the settings. The command palette opens them too. eXocortex ships no ready-made legal texts, because they depend on how it is run.
 
+Under “Other languages” you can add the same pages in English, for example. Everyone gets the version in the language of their interface. If there is none, they get the English version, and otherwise your default address.
+
 - **Where:** Settings, Administration, group “Legal”.
-- **Settings:** `legal.imprintUrl`, `legal.privacyUrl`, `legal.termsUrl`
+- **Settings:** `legal.imprintUrl`, `legal.privacyUrl`, `legal.termsUrl`, `legal.translations`
 
 <a id="aufbewahrungsfristen"></a>
 

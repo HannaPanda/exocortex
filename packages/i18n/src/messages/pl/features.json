@@ -1836,7 +1836,8 @@
     "summary": "Osoba prowadząca instalację może dodać linki do noty prawnej, informacji o prywatności i warunków korzystania. Widać je także bez logowania.",
     "details": {
       "p1": "W administracji, w grupie „Informacje prawne”, wpisujesz do trzech adresów. Może to być strona twojej witryny albo strona z eXocortex udostępniona linkiem.",
-      "p2": "Linki są na stronie logowania, pod udostępnionymi stronami, na dole pomocy i w ustawieniach. Otwiera je też paleta poleceń. eXocortex nie dostarcza gotowych tekstów prawnych, bo zależą one od sposobu prowadzenia."
+      "p2": "Linki są na stronie logowania, pod udostępnionymi stronami, na dole pomocy i w ustawieniach. Otwiera je też paleta poleceń. eXocortex nie dostarcza gotowych tekstów prawnych, bo zależą one od sposobu prowadzenia.",
+      "p3": "W sekcji „Inne języki” możesz dodać te same strony na przykład po angielsku. Każda osoba otrzymuje wersję w języku swojego interfejsu. Jeśli jej brakuje, pojawia się wersja angielska, a w razie jej braku Twój adres domyślny."
     },
     "where": "Ustawienia, Administracja, grupa „Informacje prawne”."
   },

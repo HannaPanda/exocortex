@@ -422,7 +422,8 @@ in the sense of data protection.
 
 Imprint, privacy notice and terms are the operator's own texts. Three settings name
 where they are: `legal.imprintUrl`, `legal.privacyUrl`, `legal.termsUrl` (group
-"Rechtliches"; an https address or a path such as `/freigabe/…`, empty by default).
+"Rechtliches"; an https address or a path such as `/freigabe/…`, empty by default),
+and `legal.translations` names the same pages in other languages.
 The links are shown signed out below the sign-in, below every shared page, and
 inside in the help, the settings and the command palette. `GET /api/legal-links`
 answers them without a session. No text is shipped: one that does not match the

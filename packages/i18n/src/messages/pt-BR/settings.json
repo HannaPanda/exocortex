@@ -924,6 +924,10 @@
       "termsUrl": {
         "label": "Termos de uso",
         "help": "Endereço dos seus termos de uso, se você tiver. A licença do software não os substitui."
+      },
+      "translations": {
+        "label": "Outros idiomas",
+        "help": "Endereços das mesmas páginas em outros idiomas. Quem usa o eXocortex em um desses idiomas recebe essa versão. Se faltar um idioma, aparece a versão em inglês e, se não houver, o endereço acima. Em alemão, vale sempre o endereço acima, a menos que você informe um próprio aqui."
       }
     }
   },
@@ -1374,5 +1378,10 @@
       "empty": "Sem preferências: o OpenRouter escolhe livremente.",
       "invalid": "Visível apenas quando as informações forem válidas."
     }
+  },
+  "legalTranslations": {
+    "add": "Adicionar idioma",
+    "remove": "Remover {language}",
+    "none": "Por enquanto, todos recebem as mesmas páginas."
   }
 }

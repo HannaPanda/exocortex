@@ -607,7 +607,16 @@ Under Einstellungen → Rechtliches (`?gruppe=legal`) sit `legal.imprintUrl`,
 Each takes an https address or a path on this deployment, so a page shared by
 link works. What is set is shown below the sign-in, below shared pages, in the
 help, in the settings and in the command palette, and `GET /api/legal-links`
-answers it without a session. The texts are the operator's; what they have to
+answers it without a session.
+
+`legal.translations` ("Andere Sprachen") holds the same pages in other interface
+languages, any of the three per language. The reader's language decides
+(`legalLinksFor` in `packages/contracts/src/legal.ts`): its own address, else the
+English one, else the ordinary address. German is the source language, so a German
+reader never falls back to English. The browser asks with `?locale=`; without it
+the route answers as for German.
+
+The texts are the operator's; what they have to
 cover is listed in `docs/privacy-data-lifecycle.md` ("What a browser stores",
 "Who receives data").
 

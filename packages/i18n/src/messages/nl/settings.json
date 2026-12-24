@@ -924,6 +924,10 @@
       "termsUrl": {
         "label": "Gebruiksvoorwaarden",
         "help": "Adres van je gebruiksvoorwaarden, als je die hebt. De licentie van de software vervangt ze niet."
+      },
+      "translations": {
+        "label": "Andere talen",
+        "help": "Adressen van dezelfde pagina’s in andere talen. Wie eXocortex in een van deze talen gebruikt, krijgt die versie. Ontbreekt een taal, dan komt de Engelse versie en anders het adres hierboven. In het Duits geldt altijd het adres hierboven, tenzij je hier een eigen adres invult."
       }
     }
   },
@@ -1374,5 +1378,10 @@
       "empty": "Geen voorkeuren: OpenRouter kiest vrij.",
       "invalid": "Pas zichtbaar wanneer de gegevens geldig zijn."
     }
+  },
+  "legalTranslations": {
+    "add": "Taal toevoegen",
+    "remove": "{language} verwijderen",
+    "none": "Tot nu toe krijgt iedereen dezelfde pagina’s."
   }
 }

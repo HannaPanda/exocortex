@@ -1836,7 +1836,8 @@
     "summary": "Whoever runs an installation can link an imprint, a privacy notice and terms of use. The links are visible without signing in.",
     "details": {
       "p1": "In the administration, under “Legal”, you enter up to three addresses. Each can be a page of your website or a page from eXocortex that you shared by link.",
-      "p2": "The links appear on the sign-in page, below shared pages, at the bottom of the help and in the settings. The command palette opens them too. eXocortex ships no ready-made legal texts, because they depend on how it is run."
+      "p2": "The links appear on the sign-in page, below shared pages, at the bottom of the help and in the settings. The command palette opens them too. eXocortex ships no ready-made legal texts, because they depend on how it is run.",
+      "p3": "Under “Other languages” you can add the same pages in English, for example. Everyone gets the version in the language of their interface. If there is none, they get the English version, and otherwise your default address."
     },
     "where": "Settings, Administration, group “Legal”."
   },

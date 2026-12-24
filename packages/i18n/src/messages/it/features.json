@@ -1836,7 +1836,8 @@
     "summary": "Chi gestisce un’installazione può collegare note legali, informativa sulla privacy e condizioni d’uso. I link sono visibili anche senza accesso.",
     "details": {
       "p1": "Nell’amministrazione, in «Note legali», inserisci fino a tre indirizzi. Può essere una pagina del tuo sito o una pagina di eXocortex che hai condiviso tramite link.",
-      "p2": "I link compaiono nella pagina di accesso, sotto le pagine condivise, in fondo alla guida e nelle impostazioni. Anche la tavolozza dei comandi li apre. eXocortex non fornisce testi legali pronti, perché dipendono dalla gestione."
+      "p2": "I link compaiono nella pagina di accesso, sotto le pagine condivise, in fondo alla guida e nelle impostazioni. Anche la tavolozza dei comandi li apre. eXocortex non fornisce testi legali pronti, perché dipendono dalla gestione.",
+      "p3": "In «Altre lingue» puoi aggiungere le stesse pagine, per esempio in inglese. Ogni persona riceve la versione nella lingua della propria interfaccia. Se manca, riceve la versione inglese e altrimenti il tuo indirizzo predefinito."
     },
     "where": "Impostazioni, Amministrazione, gruppo «Note legali»."
   },

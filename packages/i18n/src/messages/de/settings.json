@@ -924,6 +924,10 @@
       "termsUrl": {
         "label": "Nutzungsbedingungen",
         "help": "Adresse deiner Nutzungsbedingungen, falls du welche hast. Die Lizenz der Software ist kein Ersatz dafür."
+      },
+      "translations": {
+        "label": "Andere Sprachen",
+        "help": "Adressen derselben Seiten in anderen Sprachen. Wer eXocortex in einer dieser Sprachen benutzt, bekommt diese Fassung. Fehlt eine Sprache, kommt die englische Fassung und sonst die Adresse von oben. Auf Deutsch gilt immer die Adresse von oben, außer du trägst hier eine eigene ein."
       }
     }
   },
@@ -1374,5 +1378,10 @@
       "empty": "Keine Vorgaben: OpenRouter wählt frei.",
       "invalid": "Erst sichtbar, wenn die Angaben gültig sind."
     }
+  },
+  "legalTranslations": {
+    "add": "Sprache hinzufügen",
+    "remove": "{language} entfernen",
+    "none": "Bisher bekommen alle dieselben Seiten."
   }
 }

@@ -1836,7 +1836,8 @@
     "summary": "La personne qui exploite une installation peut ajouter des liens vers les mentions légales, la politique de confidentialité et les conditions d’utilisation. Ils sont visibles sans connexion.",
     "details": {
       "p1": "Dans l’administration, sous « Mentions légales », tu saisis jusqu’à trois adresses. Ce peut être une page de ton site ou une page d’eXocortex que tu as partagée par lien.",
-      "p2": "Les liens apparaissent sur la page de connexion, sous les pages partagées, en bas de l’aide et dans les réglages. La palette de commandes les ouvre aussi. eXocortex ne fournit pas de textes juridiques tout prêts, car ils dépendent de l’exploitation."
+      "p2": "Les liens apparaissent sur la page de connexion, sous les pages partagées, en bas de l’aide et dans les réglages. La palette de commandes les ouvre aussi. eXocortex ne fournit pas de textes juridiques tout prêts, car ils dépendent de l’exploitation.",
+      "p3": "Sous « Autres langues », tu peux ajouter les mêmes pages en anglais, par exemple. Chaque personne reçoit la version dans la langue de son interface. Si elle n’existe pas, c’est la version anglaise, et sinon ton adresse par défaut."
     },
     "where": "Réglages, Administration, groupe « Mentions légales »."
   },

@@ -1836,7 +1836,8 @@
     "summary": "Quem opera uma instalação pode vincular o aviso legal, o aviso de privacidade e os termos de uso. Os links aparecem também sem login.",
     "details": {
       "p1": "Na administração, em “Informações legais”, você informa até três endereços. Pode ser uma página do seu site ou uma página do eXocortex que você compartilhou por link.",
-      "p2": "Os links aparecem na página de login, abaixo das páginas compartilhadas, no fim da ajuda e nas configurações. A paleta de comandos também os abre. O eXocortex não traz textos jurídicos prontos, porque eles dependem da operação."
+      "p2": "Os links aparecem na página de login, abaixo das páginas compartilhadas, no fim da ajuda e nas configurações. A paleta de comandos também os abre. O eXocortex não traz textos jurídicos prontos, porque eles dependem da operação.",
+      "p3": "Em “Outros idiomas”, você pode adicionar as mesmas páginas em inglês, por exemplo. Cada pessoa recebe a versão no idioma da própria interface. Se ela não existir, recebe a versão em inglês e, se também não houver, o seu endereço padrão."
     },
     "where": "Configurações, Administração, grupo “Informações legais”."
   },

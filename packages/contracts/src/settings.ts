@@ -10,7 +10,7 @@ import {
 } from './ai-trust';
 import { isContainerImageReference } from './container-image';
 import { parseEmbeddingModel } from './embedding-model';
-import { legalLinkSettingSchema } from './legal';
+import { legalLinkSettingSchema, legalTranslationsSchema } from './legal';
 import { providerRoutingSchema } from './provider-routing';
 import { SETTING_ZERO_MEANS, ZERO_MEANS_LIMITED } from './setting-zero';
 import { isUsableTimeZone } from './zoned-time';
@@ -1124,6 +1124,8 @@ export const settingsSchema = z.object({
   'legal.imprintUrl': legalLinkSettingSchema.default(''),
   'legal.privacyUrl': legalLinkSettingSchema.default(''),
   'legal.termsUrl': legalLinkSettingSchema.default(''),
+  /** The same pages in other languages; which one a reader gets is `legalLinksFor`. */
+  'legal.translations': legalTranslationsSchema.default({}),
 });
 
 export type Settings = z.infer<typeof settingsSchema>;
@@ -1427,6 +1429,7 @@ export const SETTING_SCOPES = {
   'legal.imprintUrl': 'deployment',
   'legal.privacyUrl': 'deployment',
   'legal.termsUrl': 'deployment',
+  'legal.translations': 'deployment',
 } satisfies Record<SettingKey, SettingScope>;
 
 /** A key a workspace may override. Derived from `SETTING_SCOPES`, not repeated. */

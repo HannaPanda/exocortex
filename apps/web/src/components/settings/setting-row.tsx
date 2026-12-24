@@ -32,6 +32,7 @@ import { useCountUnitWord } from '@/components/settings/count-unit';
 import { EntityDatabaseField } from '@/components/settings/entity-database-field';
 import { FractionSettingField } from '@/components/settings/fraction-setting-field';
 import { HourSettingField } from '@/components/settings/hour-setting-field';
+import { LegalTranslationsField } from '@/components/settings/legal-translations-field';
 import { ModelSettingField } from '@/components/settings/model-setting-field';
 import { useSettingCopy } from '@/components/settings/setting-copy';
 import { TextSettingField } from '@/components/settings/text-setting-field';
@@ -574,6 +575,10 @@ export function SettingRow({
           if (next !== undefined) onChange(next);
         }}
       />
+    );
+  } else if (settingKey === 'legal.translations') {
+    control = (
+      <LegalTranslationsField id={id} value={value} onChange={onChange} described={described} />
     );
   } else {
     control = (
