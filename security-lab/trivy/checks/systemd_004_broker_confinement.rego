@@ -27,7 +27,9 @@ required := {
 	"RestrictAddressFamilies": "AF_UNIX",
 	"IPAddressDeny": "any",
 	"CapabilityBoundingSet": "",
-	"InaccessiblePaths": "/var/www",
+	# The unit is a template (issue #417): scripts/render-deploy.mjs fills in the
+	# directory the repository lies in, and its test checks the result.
+	"InaccessiblePaths": "@EXOCORTEX_PARENT@",
 }
 
 deny contains res if {

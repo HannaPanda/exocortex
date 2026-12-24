@@ -37,6 +37,11 @@ describe('deployValues', () => {
 describe('the files under deploy/', () => {
   const rendered = renderAll(join(import.meta.dirname, '..', 'deploy'), deployValues(installation));
 
+  it('hide the directory of the repository from the container broker', () => {
+    const broker = rendered.find(([path]) => path.endsWith('exocortex-sandbox.service'));
+    expect(broker?.[1].split('\n')).toContain('InaccessiblePaths=/srv/apps');
+  });
+
   it('leave no placeholder and name no host of their own', () => {
     expect(rendered.length).toBeGreaterThan(6);
     for (const [path, text] of rendered) {
