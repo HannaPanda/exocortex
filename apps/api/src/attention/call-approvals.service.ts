@@ -43,8 +43,8 @@ const SWEEP_BATCH = 50;
  * the answer marks it `pending` in the statement that settles the item, and
  * this hands the item's id to the `approved-call` queue. The browser's answer
  * waits for the outcome (`run`), up to `CALL_APPROVAL_WAIT_MS`, so its card
- * says what happened; a Telegram press does not wait (`start`), so the
- * messenger's queue is never held up by a slow server (issue #441).
+ * says what happened; a Telegram press and a signed decision of the app do not
+ * wait (`start`), so neither is held up by a slow server (issues #441, #438).
  *
  * Either way the chat or the work item goes on once the call has ended, and
  * not before: `AttentionCarryOnService` holds a run's answers back while one

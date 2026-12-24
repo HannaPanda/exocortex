@@ -216,9 +216,10 @@ dich"), one list across every workspace.
 - **An approved call carries on when it ends, not when it is answered**
   (issue #441, ADR-141 addendum). The browser's answer still waits up to
   `CALL_APPROVAL_WAIT_MS` (`CallApprovalsService.run`), so its card says what
-  happened; a Telegram press does not wait (`CallApprovalsService.start`,
-  `resolve` with `via: approval_button` and the press's `channelUpdateRowId`):
-  the press is answered at once ("läuft"), and the worker queues
+  happened; a Telegram press and a signed decision of the app do not wait
+  (`CallApprovalsService.start`; `resolve` with `via: app_signature`, or with
+  `via: approval_button` and the press's `channelUpdateRowId`). A press is
+  answered at once ("läuft"), and the worker queues
   `approval_notice` on `channel-inbound` when the call ends, which draws the
   notice again from the item, with the outcome and never the call's answer.
   `ChatQuestionAnswersService` and `WorkItemResumeService` post nothing while

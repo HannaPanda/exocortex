@@ -408,10 +408,12 @@ export class AppDecisionsService {
       });
       changesetMoved = changeset === null || changeset.contentHash !== row.changesetHash;
     }
-    if (moved.length > 0 || changesetMoved || (await this.callMoved(row))) {
+    const callMoved = await this.callMoved(row);
+    if (moved.length > 0 || changesetMoved || callMoved) {
+      const what = callMoved ? 'The call' : 'A page';
       throw new AppError(
         'app_decision_revision_changed',
-        'A page this decision is about changed after the challenge was issued; nothing was decided',
+        `${what} this decision is about changed after the challenge was issued; nothing was decided`,
         { documentIds: moved.map((page) => page.documentId) },
       );
     }
