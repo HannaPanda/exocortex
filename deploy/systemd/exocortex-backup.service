@@ -1,19 +1,18 @@
 [Unit]
 Description=Encrypted eXocortex snapshot to MEGA
-Documentation=file:///var/www/exocortex/deploy/README.md
+Documentation=file://@EXOCORTEX_ROOT@/deploy/README.md
 After=network-online.target docker.service
 Wants=network-online.target
 OnFailure=exocortex-backup-alert@%n.service
 
 [Service]
 Type=oneshot
-# Runs as johanna, not as root: the MEGA session lives in her ~/.megaCmd and
+# Runs as the repository's owner, not as root: the MEGA session lives in its ~/.megaCmd and
 # the docker group gives the script everything it needs to read the volumes.
-User=johanna
-Group=johanna
-Environment=HOME=/home/johanna
-WorkingDirectory=/var/www/exocortex
-ExecStart=/var/www/exocortex/deploy/backup-to-mega.sh
+User=@EXOCORTEX_USER@
+Group=@EXOCORTEX_USER@
+WorkingDirectory=@EXOCORTEX_ROOT@
+ExecStart=@EXOCORTEX_ROOT@/deploy/backup-to-mega.sh
 # A dump plus the objects that are new since the last run. Usually minutes;
 # the first run after a large import uploads gigabytes, so the ceiling sits
 # just under the six-hour interval. A run still going when the timer fires is
@@ -24,7 +23,7 @@ StandardError=journal
 SyslogIdentifier=exocortex-backup
 
 # Hardening. ProtectHome stays off: the MEGA session and the agent memory
-# config both live under /home/johanna.
+# config both live in that home directory.
 NoNewPrivileges=true
 PrivateTmp=true
 ProtectSystem=full

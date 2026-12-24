@@ -41,7 +41,7 @@ import { memoryWorkspaceFor } from './memory-workspace';
  * open in the middle of a conversation somebody is having with it, so the
  * budget is what a person will sit through before the reply, not what the
  * reverse proxy allows (`/api/` gets 300 seconds in
- * `deploy/nginx/exocortex.app.conf`). A checkpoint that cannot be written in
+ * `deploy/nginx/exocortex.conf`). A checkpoint that cannot be written in
  * forty-five seconds is better reported as failed: the caller keeps its
  * transcript and tries again at the next compaction.
  */

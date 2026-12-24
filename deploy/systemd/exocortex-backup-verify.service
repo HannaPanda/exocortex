@@ -1,17 +1,16 @@
 [Unit]
 Description=Restore the newest MEGA snapshots into scratch databases
-Documentation=file:///var/www/exocortex/deploy/README.md
+Documentation=file://@EXOCORTEX_ROOT@/deploy/README.md
 After=network-online.target docker.service
 Wants=network-online.target
 OnFailure=exocortex-backup-alert@%n.service
 
 [Service]
 Type=oneshot
-User=johanna
-Group=johanna
-Environment=HOME=/home/johanna
-WorkingDirectory=/var/www/exocortex
-ExecStart=/var/www/exocortex/deploy/backup-restore-test.sh
+User=@EXOCORTEX_USER@
+Group=@EXOCORTEX_USER@
+WorkingDirectory=@EXOCORTEX_ROOT@
+ExecStart=@EXOCORTEX_ROOT@/deploy/backup-restore-test.sh
 # Streams and checks every object of the newest snapshot from MEGA and writes
 # a sample back into a throwaway MinIO: the time is proportional to the
 # bucket, the disk space to BACKUP_VERIFY_SAMPLE_BYTES (issue #272, step 2b).

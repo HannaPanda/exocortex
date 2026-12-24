@@ -1,6 +1,6 @@
 [Unit]
 Description=Weekly restore test of the newest eXocortex snapshot
-Documentation=file:///var/www/exocortex/deploy/README.md
+Documentation=file://@EXOCORTEX_ROOT@/deploy/README.md
 
 [Timer]
 # Sunday morning, after the 01:15 snapshot has landed.

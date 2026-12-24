@@ -112,7 +112,7 @@ authorization mechanism.
   would enumerate accounts.
 - Those limits are only worth anything if the client address cannot be chosen by
   the client. Two things guarantee that, and both are load-bearing: every
-  location in `deploy/nginx/exocortex.app.conf` that proxies sets
+  location in `deploy/nginx/exocortex.conf` that proxies sets
   `X-Forwarded-For` (and `X-Real-IP`) to `$remote_addr` itself rather than
   appending to what the caller sent, and Fastify runs with
   `trustProxy: 'loopback'`, so a forwarded header is only read at all when the

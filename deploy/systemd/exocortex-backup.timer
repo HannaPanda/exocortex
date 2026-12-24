@@ -1,6 +1,6 @@
 [Unit]
 Description=Six-hourly eXocortex snapshot to MEGA
-Documentation=file:///var/www/exocortex/deploy/README.md
+Documentation=file://@EXOCORTEX_ROOT@/deploy/README.md
 
 [Timer]
 # 01:15, 07:15, 13:15, 19:15 UTC. Off the hour so it does not land on the

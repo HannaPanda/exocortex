@@ -1,6 +1,6 @@
 [Unit]
 Description=Check the CI on master every half hour (issue #192)
-Documentation=file:///var/www/exocortex/deploy/README.md
+Documentation=file://@EXOCORTEX_ROOT@/deploy/README.md
 
 [Timer]
 # A run takes about a quarter of an hour, so a red build is heard about

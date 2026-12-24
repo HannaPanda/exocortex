@@ -1,20 +1,19 @@
 [Unit]
 Description=Ask GitHub whether the CI on master is red, and say so (eXocortex notify route, Hermes as fallback)
-Documentation=file:///var/www/exocortex/deploy/README.md
+Documentation=file://@EXOCORTEX_ROOT@/deploy/README.md
 After=network-online.target
 Wants=network-online.target
 
 [Service]
 Type=oneshot
-User=johanna
-Group=johanna
+User=@EXOCORTEX_USER@
+Group=@EXOCORTEX_USER@
 # gh reads its token from ~/.config/gh, hermes its channel from ~/.hermes;
 # eXocortex is reached over loopback with the notify-only token
 # EXOCORTEX_HOST_NOTIFY_TOKEN, read from the repository's .env inside
 # deploy/notify-lib.sh (issue #211, ADR-135 addendum).
-Environment=HOME=/home/johanna
-WorkingDirectory=/var/www/exocortex
-ExecStart=/var/www/exocortex/deploy/ci-status.sh --alert
+WorkingDirectory=@EXOCORTEX_ROOT@
+ExecStart=@EXOCORTEX_ROOT@/deploy/ci-status.sh --alert
 # 1 is the answer "red", already delivered; 2 is "GitHub could not be asked",
 # which the next run retries. Neither is a broken unit.
 SuccessExitStatus=1 2

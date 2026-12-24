@@ -1,6 +1,6 @@
 [Unit]
 Description=Pull Infisical-managed secrets into the Exocortex .env
-Documentation=file:///var/www/exocortex/deploy/README.md
+Documentation=file://@EXOCORTEX_ROOT@/deploy/README.md
 After=network-online.target
 Wants=network-online.target
 
@@ -10,8 +10,8 @@ Type=oneshot
 # rule. The script keeps the .env's ownership (it truncates in place) and hands
 # the backup back to that owner.
 User=root
-WorkingDirectory=/var/www/exocortex
-ExecStart=/var/www/exocortex/deploy/infisical-sync-reload.sh
+WorkingDirectory=@EXOCORTEX_ROOT@
+ExecStart=@EXOCORTEX_ROOT@/deploy/infisical-sync-reload.sh
 StandardOutput=journal
 StandardError=journal
 SyslogIdentifier=exocortex-infisical-sync
@@ -21,7 +21,7 @@ SyslogIdentifier=exocortex-infisical-sync
 NoNewPrivileges=true
 PrivateTmp=true
 ProtectSystem=full
-ReadWritePaths=/var/www/exocortex
+ReadWritePaths=@EXOCORTEX_ROOT@
 ProtectKernelTunables=true
 ProtectControlGroups=true
 RestrictSUIDSGID=true

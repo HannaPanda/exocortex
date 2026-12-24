@@ -133,7 +133,7 @@ fi
 if [ "$delivered" -eq 0 ]; then
   out="$(mktemp -t ci-alert-XXXXXX)"
   # --to is mandatory, see backup-alert.sh: without it hermes exits 0 and sends nothing.
-  /home/johanna/.local/bin/hermes send --to telegram --subject "$subject" "$body" > "$out" 2>&1 || true
+  $HOME/.local/bin/hermes send --to telegram --subject "$subject" "$body" > "$out" 2>&1 || true
   if grep -q '^Sent' "$out"; then
     echo "Alert delivered through Hermes: $(head -n 1 "$out")"
   else

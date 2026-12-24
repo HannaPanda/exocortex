@@ -1,6 +1,6 @@
 [Unit]
 Description=eXocortex container broker (the only holder of the Docker socket)
-Documentation=file:///var/www/exocortex/deploy/README.md
+Documentation=file://@EXOCORTEX_ROOT@/deploy/README.md
 Requires=exocortex-sandbox.socket
 After=docker.service exocortex-sandbox.socket
 
@@ -11,7 +11,7 @@ After=docker.service exocortex-sandbox.socket
 # read-only root, no mounts, no pull.
 #
 # It runs from a root-owned copy under /usr/local/lib, never from the
-# repository: /var/www/exocortex is writable by the very processes this
+# repository: @EXOCORTEX_ROOT@ is writable by the very processes this
 # protects against, and code they could edit would be code with the Docker
 # socket the next time this unit starts. `deploy.sh` installs the copy.
 [Service]
@@ -38,7 +38,7 @@ PrivateTmp=true
 PrivateDevices=true
 ProtectSystem=strict
 ProtectHome=true
-InaccessiblePaths=/var/www
+InaccessiblePaths=@EXOCORTEX_PARENT@
 ProtectKernelTunables=true
 ProtectKernelModules=true
 ProtectKernelLogs=true

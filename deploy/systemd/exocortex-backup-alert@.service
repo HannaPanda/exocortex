@@ -1,13 +1,12 @@
 [Unit]
 Description=Telegram alert for a failed %i
-Documentation=file:///var/www/exocortex/deploy/README.md
+Documentation=file://@EXOCORTEX_ROOT@/deploy/README.md
 
 [Service]
 Type=oneshot
-User=johanna
-Group=johanna
-Environment=HOME=/home/johanna
-ExecStart=/var/www/exocortex/deploy/backup-alert.sh %i
+User=@EXOCORTEX_USER@
+Group=@EXOCORTEX_USER@
+ExecStart=@EXOCORTEX_ROOT@/deploy/backup-alert.sh %i
 # Twenty seconds for eXocortex to take the alert, ninety waiting for it to be
 # reported delivered, then Hermes. Bounded, so an alarm that hangs is ended
 # rather than left running.

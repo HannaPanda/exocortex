@@ -67,7 +67,7 @@ out="$(mktemp -t backup-alert-XXXXXX)"
 # --to is mandatory. Without it hermes prints its usage and sends nothing, and
 # it still exits 0 while doing so, so the alarm fails without a trace.
 # BACKUP_ALERT_HERMES is for the script's own test, which must not send.
-"${BACKUP_ALERT_HERMES:-/home/johanna/.local/bin/hermes}" send \
+"${BACKUP_ALERT_HERMES:-$HOME/.local/bin/hermes}" send \
   --to telegram \
   --subject "$subject" \
   "$body" > "$out" 2>&1 || true

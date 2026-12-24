@@ -1,6 +1,6 @@
 [Unit]
 Description=Nightly Infisical secret sync for Exocortex
-Documentation=file:///var/www/exocortex/deploy/README.md
+Documentation=file://@EXOCORTEX_ROOT@/deploy/README.md
 
 [Timer]
 # Nightly, off the hour so it does not collide with the 03:00 maintenance sweep.

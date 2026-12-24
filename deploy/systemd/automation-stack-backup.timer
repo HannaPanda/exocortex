@@ -1,6 +1,6 @@
 [Unit]
 Description=Daily automation-stack snapshot to MEGA
-Documentation=file:///var/www/exocortex/deploy/README.md
+Documentation=file://@EXOCORTEX_ROOT@/deploy/README.md
 
 [Timer]
 # Once a day at 02:15 UTC: Windmill flows and Infisical secrets change far less

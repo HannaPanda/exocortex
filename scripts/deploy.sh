@@ -375,6 +375,18 @@ if [ "$DRY_RUN" -eq 1 ]; then
   exit 0
 fi
 
+# --- 2c. This host's units and nginx configuration ---------------------------
+# The files under deploy/systemd and deploy/nginx are templates (issue #417).
+# What they are filled with -- the repository's place, its owner, the host name
+# in APP_URL -- is read from the installation itself, so there is nothing to
+# configure. Before the migrations, so a value or a placeholder that does not
+# fit stops the deploy while nothing on the live system has changed.
+step "Step 2c — units and nginx for this host"
+RENDERED_DIR=$(mktemp -d)
+node scripts/render-deploy.mjs --out "$RENDERED_DIR" \
+  || fail "The units and the nginx configuration could not be filled in" "Nothing has been changed. See: node scripts/render-deploy.mjs --show"
+ok "Filled in for this host."
+
 # --- 3. Migrations -----------------------------------------------------------
 # `migrate status` first, so what is about to be applied is on screen before it
 # is applied. Never `migrate dev` against this database: it offers a reset when
@@ -405,9 +417,9 @@ fi
 # --- 5. nginx ----------------------------------------------------------------
 step "Step 5 — nginx"
 refuse_if_moved "the steps above ran; this one and everything after it did not"
-NGINX_SRC="deploy/nginx/exocortex.app.conf"
+NGINX_SRC="$RENDERED_DIR/nginx/exocortex.conf"
 NGINX_DST="/etc/nginx/sites-available/exocortex"
-if changed_since_deploy "$NGINX_SRC" || ! sudo diff -q "$NGINX_SRC" "$NGINX_DST" >/dev/null 2>&1; then
+if ! sudo diff -q "$NGINX_SRC" "$NGINX_DST" >/dev/null 2>&1; then
   # `nginx -t` can only test what is installed, so the new file has to go in
   # before it can be judged. The backup is what makes that safe: a rejected
   # configuration is put back immediately, because otherwise sites-available
@@ -420,7 +432,7 @@ if changed_since_deploy "$NGINX_SRC" || ! sudo diff -q "$NGINX_SRC" "$NGINX_DST"
     sudo cp "$BACKUP" "$NGINX_DST"
     rm -f "$BACKUP"
     fail "nginx rejected the configuration" \
-      "The previously installed file has been put back and nginx was never reloaded, so the site is still up on the old configuration. Fix $NGINX_SRC and re-run."
+      "The previously installed file has been put back and nginx was never reloaded, so the site is still up on the old configuration. Fix deploy/nginx/exocortex.conf and re-run."
   fi
   rm -f "$BACKUP"
   sudo systemctl reload nginx
@@ -526,8 +538,8 @@ step "Step 5d — systemd units"
 refuse_if_moved "the steps above ran; this one and everything after it did not"
 UNITS_CHANGED=0
 for unit in "${UNITS[@]}"; do
-  if ! sudo diff -q "deploy/systemd/$unit.service" "/etc/systemd/system/$unit.service" >/dev/null 2>&1; then
-    sudo cp "deploy/systemd/$unit.service" "/etc/systemd/system/$unit.service"
+  if ! sudo diff -q "$RENDERED_DIR/systemd/$unit.service" "/etc/systemd/system/$unit.service" >/dev/null 2>&1; then
+    sudo cp "$RENDERED_DIR/systemd/$unit.service" "/etc/systemd/system/$unit.service"
     info "$unit.service installed"
     UNITS_CHANGED=1
   fi
@@ -567,8 +579,8 @@ for file in packages/sandbox/dist/*.js; do
   fi
 done
 for unit in exocortex-sandbox.socket exocortex-sandbox.service; do
-  if ! sudo diff -q "deploy/systemd/$unit" "/etc/systemd/system/$unit" >/dev/null 2>&1; then
-    sudo cp "deploy/systemd/$unit" "/etc/systemd/system/$unit"
+  if ! sudo diff -q "$RENDERED_DIR/systemd/$unit" "/etc/systemd/system/$unit" >/dev/null 2>&1; then
+    sudo cp "$RENDERED_DIR/systemd/$unit" "/etc/systemd/system/$unit"
     info "$unit installed"
     SANDBOX_CHANGED=1
   fi
@@ -880,6 +892,7 @@ ok "Ready, and all four units active, with the container broker beside them."
 # Last, and only here. A deploy that fell over halfway leaves no green marker
 # behind, so the next run re-does everything rather than believing this one.
 printf '%s' "$HEAD_SHA" > "$MARKER"
+rm -rf -- "${RENDERED_DIR:?}"
 
 # --- 9. Old web releases -----------------------------------------------------
 # Only now, with the new release answering: the newest three stay, so there is

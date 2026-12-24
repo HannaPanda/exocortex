@@ -1,6 +1,6 @@
 // The harness's stand-in for nginx, with fault injection (issue #166).
 //
-// It routes exactly like deploy/nginx/exocortex.app.conf (/collab to the
+// It routes exactly like deploy/nginx/exocortex.conf (/collab to the
 // collaboration server, /realtime, /api/, /health/ and /docs to the API,
 // everything else to the web app) and, like nginx, answers 502 when the
 // upstream refuses the connection -- which is what a browser sees during a

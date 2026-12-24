@@ -28,7 +28,7 @@ import { describe, expect, it } from 'vitest';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
-const CONFIGURATIONS = ['deploy/nginx/exocortex.app.conf', 'security-lab/gateway/nginx.conf'];
+const CONFIGURATIONS = ['deploy/nginx/exocortex.conf', 'security-lab/gateway/nginx.conf'];
 
 /** The headers a proxied request must carry, and the value two of them must have. */
 const REQUIRED: Readonly<Record<string, string | null>> = {

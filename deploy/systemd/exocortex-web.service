@@ -1,15 +1,15 @@
 [Unit]
 Description=Exocortex web frontend (Next.js)
-Documentation=file:///var/www/exocortex/docs/local-development.md
+Documentation=file://@EXOCORTEX_ROOT@/docs/local-development.md
 After=network-online.target exocortex-api.service
 Wants=network-online.target
 
 [Service]
 Type=simple
-User=johanna
-Group=johanna
-WorkingDirectory=/var/www/exocortex/apps/web
-# Configuration is read from /var/www/exocortex/.env by @exocortex/config.
+User=@EXOCORTEX_USER@
+Group=@EXOCORTEX_USER@
+WorkingDirectory=@EXOCORTEX_ROOT@/apps/web
+# Configuration is read from @EXOCORTEX_ROOT@/.env by @exocortex/config.
 Environment=NODE_ENV=production
 # Serve the release scripts/deploy.sh switched to, never the .next directory a
 # build writes into while this process is running (issue #130).
@@ -35,12 +35,13 @@ PrivateTmp=true
 # process that could edit it would reach root at the next deploy. None of the
 # four writes anything there at run time; scratch space is the private /tmp.
 ProtectSystem=strict
-# `true`, not `read-only`: these services run as `johanna`, so a read-only
+# `true`, not `read-only`: these services run as the account that
+# owns the repository, so a read-only
 # /home still hands anything that achieves code execution here the SSH private
 # keys in ~/.ssh and the MCP tokens in ~/.claude.json. Nothing under /home is
-# needed -- the code lives in /var/www/exocortex and its configuration comes
-# from the .env there. It also hides /run/user, and with it johanna's own
-# systemd manager, which could otherwise start an unconfined process for her.
+# needed -- the code lives in @EXOCORTEX_ROOT@ and its configuration comes
+# from the .env there. It also hides /run/user, and with it that account's own
+# systemd manager, which could otherwise start an unconfined process for it.
 ProtectHome=true
 ProtectKernelTunables=true
 ProtectControlGroups=true
