@@ -1,8 +1,10 @@
 import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 import { parse } from 'dotenv';
 import { describe, expect, it } from 'vitest';
 
+import { findRepositoryRoot } from './dotenv';
 import {
   EnvironmentValidationError,
   loadApiEnv,
@@ -33,7 +35,7 @@ const validApiEnv = {
 describe('.env.example', () => {
   // What `deploy/README.md` tells a new installation to do: copy the file, fill
   // in the secrets. Everything still empty has to count as not set.
-  const example = parse(readFileSync(new URL('../../../.env.example', import.meta.url)));
+  const example = parse(readFileSync(join(findRepositoryRoot() ?? '', '.env.example')));
   const copied = {
     ...example,
     BETTER_AUTH_SECRET: 'a'.repeat(64),

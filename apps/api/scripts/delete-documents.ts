@@ -118,7 +118,7 @@ async function main(): Promise<void> {
       console.log('\nDry run: nothing deleted.');
       return;
     }
-    if (documents.length === 0) return;
+    if (documents.length === 0 && attachments.length === 0) return;
 
     let objectsRemoved = 0;
     let objectsFailed = 0;
@@ -137,12 +137,16 @@ async function main(): Promise<void> {
     // Subpages cascade from their parent, so some of these rows are already
     // gone by the time the statement reaches them. `deleteMany` does not mind,
     // and its answer is what actually went.
-    const removed = await prisma.document.deleteMany({ where });
     // Attachments do not: `Attachment.documentId` is `SetNull`, so an upload
     // whose page just vanished would stay behind as a row pointing at nothing.
-    const removedAttachments = await prisma.attachment.deleteMany({
-      where: { workspaceId: workspace.id, createdAt: { gte: options.createdAfter } },
-    });
+    // Both in one transaction: a run interrupted between them left such a row,
+    // and the weekly restore test then missed its object in the snapshot.
+    const [removed, removedAttachments] = await prisma.$transaction([
+      prisma.document.deleteMany({ where }),
+      prisma.attachment.deleteMany({
+        where: { workspaceId: workspace.id, createdAt: { gte: options.createdAfter } },
+      }),
+    ]);
 
     console.log(
       `\n${removed.count} pages deleted, ${removedAttachments.count} attachments, ` +
