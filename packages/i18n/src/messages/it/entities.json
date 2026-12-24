@@ -64,7 +64,7 @@
     "name": "Nome",
     "type": "Tipo",
     "aliases": "Alias",
-    "aliasesPlaceholder": "fpb2, PandaMorbido 2",
+    "aliasesPlaceholder": "srv-2, Server 2",
     "aliasesHint": "Separati da virgola. Tutte le varianti che una pagina potrebbe usare.",
     "note": "Nota",
     "cancel": "Annulla",

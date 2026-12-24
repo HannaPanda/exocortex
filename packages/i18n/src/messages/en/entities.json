@@ -64,7 +64,7 @@
     "name": "Name",
     "type": "Type",
     "aliases": "Aliases",
-    "aliasesPlaceholder": "fpb2, Fluffy Panda 2",
+    "aliasesPlaceholder": "srv-2, Server 2",
     "aliasesHint": "Comma-separated. Any spelling a page might use.",
     "note": "Note",
     "cancel": "Cancel",

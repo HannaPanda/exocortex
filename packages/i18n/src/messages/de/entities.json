@@ -64,7 +64,7 @@
     "name": "Name",
     "type": "Typ",
     "aliases": "Aliasse",
-    "aliasesPlaceholder": "fpb2, Flauschipanda 2",
+    "aliasesPlaceholder": "srv-2, Server 2",
     "aliasesHint": "Mit Komma getrennt. Jede Schreibweise, die eine Seite benutzen könnte.",
     "note": "Notiz",
     "cancel": "Abbrechen",

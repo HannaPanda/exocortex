@@ -64,7 +64,7 @@
     "name": "Naam",
     "type": "Type",
     "aliases": "Aliassen",
-    "aliasesPlaceholder": "fpb2, Fluffypanda 2",
+    "aliasesPlaceholder": "srv-2, Server 2",
     "aliasesHint": "Kommagescheiden. Elke schrijfwijze die op een pagina kan voorkomen.",
     "note": "Notitie",
     "cancel": "Annuleren",

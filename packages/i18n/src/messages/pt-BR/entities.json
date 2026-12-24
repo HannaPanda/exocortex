@@ -64,7 +64,7 @@
     "name": "Nome",
     "type": "Tipo",
     "aliases": "Aliases",
-    "aliasesPlaceholder": "fpb2, Pandinha 2",
+    "aliasesPlaceholder": "srv-2, Server 2",
     "aliasesHint": "Separados por vírgula. Qualquer grafia que uma página possa usar.",
     "note": "Nota",
     "cancel": "Cancelar",

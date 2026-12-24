@@ -98,9 +98,20 @@ async function main(): Promise<void> {
     // Archived pages included: they are rows and objects like any other, and
     // "in the trash" is not "gone".
     const documents = await prisma.document.findMany({ where, select: { id: true } });
+    // Only the files of these pages, and the ones on no page and in no chat,
+    // which an interrupted run leaves behind. A file somebody put on an older
+    // page in the meantime stays, like the page.
+    const filesOfThesePages = {
+      workspaceId: workspace.id,
+      createdAt: { gte: options.createdAfter },
+      OR: [
+        { documentId: { in: documents.map((document) => document.id) } },
+        { documentId: null, conversationId: null },
+      ],
+    };
     const attachments = await prisma.attachment.findMany({
-      where: { workspaceId: workspace.id, createdAt: { gte: options.createdAfter } },
-      select: { storageKey: true, previewKey: true },
+      where: filesOfThesePages,
+      select: { id: true, storageKey: true, previewKey: true },
     });
     const keys = attachments.flatMap((attachment) =>
       [attachment.storageKey, attachment.previewKey].filter((key): key is string => key !== null),
@@ -139,12 +150,12 @@ async function main(): Promise<void> {
     // and its answer is what actually went.
     // Attachments do not: `Attachment.documentId` is `SetNull`, so an upload
     // whose page just vanished would stay behind as a row pointing at nothing.
-    // Both in one transaction: a run interrupted between them left such a row,
-    // and the weekly restore test then missed its object in the snapshot.
+    // Both in one transaction, so nothing ends between them; the objects went
+    // first, and a run that stops before this line is finished by the next one.
     const [removed, removedAttachments] = await prisma.$transaction([
       prisma.document.deleteMany({ where }),
       prisma.attachment.deleteMany({
-        where: { workspaceId: workspace.id, createdAt: { gte: options.createdAfter } },
+        where: { id: { in: attachments.map((attachment) => attachment.id) } },
       }),
     ]);
 

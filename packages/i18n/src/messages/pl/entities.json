@@ -64,7 +64,7 @@
     "name": "Nazwa",
     "type": "Typ",
     "aliases": "Aliasy",
-    "aliasesPlaceholder": "fpb2, Puszysta Panda 2",
+    "aliasesPlaceholder": "srv-2, Server 2",
     "aliasesHint": "Rozdzielone przecinkami. Każda pisownia, która może pojawić się na stronie.",
     "note": "Notatka",
     "cancel": "Anuluj",

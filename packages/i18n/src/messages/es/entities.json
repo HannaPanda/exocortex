@@ -64,7 +64,7 @@
     "name": "Nombre",
     "type": "Tipo",
     "aliases": "Alias",
-    "aliasesPlaceholder": "fpb2, Pandita 2",
+    "aliasesPlaceholder": "srv-2, Server 2",
     "aliasesHint": "Separados por comas. Cualquier variante que pueda usarse en una página.",
     "note": "Nota",
     "cancel": "Cancelar",

@@ -64,7 +64,7 @@
     "name": "Nom",
     "type": "Type",
     "aliases": "Alias",
-    "aliasesPlaceholder": "fpb2, Pandadoux 2",
+    "aliasesPlaceholder": "srv-2, Server 2",
     "aliasesHint": "Séparés par une virgule. Toutes les variantes qu’une page pourrait employer.",
     "note": "Note",
     "cancel": "Annuler",
