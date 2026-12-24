@@ -1648,8 +1648,8 @@ describes each of them.
   lifetime and an external tool's fingerprint; at most three open per run,
   one per hash. Only a person answers it, where the values are seen: the
   browser, or a Telegram button under a notice that carries every value
-  whole (an exception to ADR-135); the app is refused
-  (`app_decision_call_in_browser`); typing releases it. "Ausführen" writes `callOutcome: pending` in the
+  whole (an exception to ADR-135), or the app once it names the hash of the
+  call it showed (#438; without it `app_decision_call_in_browser`); typing releases it. "Ausführen" writes `callOutcome: pending` in the
   settling statement, the API waits on the `approved-call` queue, the worker
   claims it once, checks the hash and the external approval, and runs it
   through a fresh loop (`heldRunnerInput`) as the person under every check

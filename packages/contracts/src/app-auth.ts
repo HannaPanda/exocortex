@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 import { attentionItemSchema, resolveAttentionSchema } from './attention';
+import { callApprovalSubjectSchema } from './call-approvals';
 import { changesetDecisionResponseSchema, decideChangesetRequestSchema } from './changesets';
 import { idSchema, isoDateTimeSchema } from './primitives';
 
@@ -166,6 +167,12 @@ export const appDecisionChallengeRequestSchema = z.discriminatedUnion('kind', [
     .object({
       kind: z.literal('attention'),
       attentionItemId: idSchema,
+      /**
+       * `attentionItem.call.hash` of the refused call the app has shown with
+       * every value (ADR-141). An app that does not show calls does not send
+       * it, and is sent to the browser.
+       */
+      callSha256: callApprovalSubjectSchema.shape.hash.optional(),
     })
     .extend(resolveAttentionSchema.shape),
   z

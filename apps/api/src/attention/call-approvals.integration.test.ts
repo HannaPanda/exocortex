@@ -472,7 +472,7 @@ describe('an approval of a refused call', () => {
     expect(queued).toEqual([]);
   });
 
-  it('runs on a Telegram button, and is no decision for the app, which shows no values', async () => {
+  it('runs on a Telegram button and on the app’s signature, and neither waits for it', async () => {
     const pressed = await presented({ args: '{"kg":71}' });
     const { attentionItem } = await answer(pressed.id, 'execute', { via: 'approval_button' });
     // Handed over, not waited for (issue #441).
@@ -482,15 +482,12 @@ describe('an approval of a refused call', () => {
 
     started.length = 0;
     const signed = await presented({ args: '{"kg":70}' });
-    expect(await codeOf(answer(signed.id, 'execute', { via: 'app_signature' }))).toBe(
-      'app_decision_call_in_browser',
-    );
-    expect(queued).toEqual([]);
-    const { attentionItem: still } = await attention.get({
-      attentionItemId: signed.id,
-      userId: ownerId,
+    const { attentionItem: decided } = await answer(signed.id, 'execute', {
+      via: 'app_signature',
     });
-    expect(still.status).toBe('open');
+    expect(decided.resolution?.callOutcome).toBe('pending');
+    expect(started.map((entry) => entry.attentionItemId)).toEqual([signed.id]);
+    expect(queued).toEqual([]);
   });
 });
 

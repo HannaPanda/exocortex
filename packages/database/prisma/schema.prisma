@@ -757,6 +757,8 @@ model AppDecisionChallenge {
   changeIds       String[]
   /// The hash the handed-in changeset was bound to when the challenge was issued.
   changesetHash   String?
+  /// The hash of the refused call the person was shown (ADR-141).
+  callHash        String?
   /// `[{ documentId, revision }]`: the pages and the revisions the person saw.
   pages           Json
   expiresAt       DateTime

@@ -49,7 +49,7 @@ import {
   notPrivateToOthers,
 } from './attention-privacy';
 import {
-  assertCallDecidableVia,
+  assertCallRecipient,
   parseSubject,
   type StaleReason,
   staleSubject,
@@ -664,7 +664,7 @@ export class AttentionService {
     via: AnswerPath,
   ): Promise<void> {
     assertApprovalAnswerable(row, actor, via);
-    assertCallDecidableVia(row, via, actor.userId);
+    assertCallRecipient(row, actor.userId);
     // A chat's item is its recipient's to answer, and nobody stands in for
     // them, whatever their role (issue #420). Whoever gets this far may read
     // it (`loadReadable`), so a refusal here says no rather than "gone".

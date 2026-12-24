@@ -91,14 +91,15 @@ export class CallApprovalsService implements OnModuleInit, OnModuleDestroy {
   /**
    * Hands an approved call to the worker the way its answer arrived. The
    * browser's answer waits for it, so the card says what happened; a
-   * Telegram press does not (issue #441), and nobody has to: the chat or the
+   * Telegram press (issue #441) and the app's signed decision (issue #438) do
+   * not, and nobody has to: the chat or the
    * work goes on when the call ends, whoever learns of it first.
    */
   async handOver(
     attentionItemId: string,
     answer: { via: string; correlationId: string; channelUpdateRowId?: string },
   ): Promise<void> {
-    if (answer.via === 'approval_button') {
+    if (answer.via === 'approval_button' || answer.via === 'app_signature') {
       await this.start(attentionItemId, answer.correlationId, answer.channelUpdateRowId);
     } else {
       await this.run(attentionItemId, answer.correlationId);

@@ -198,6 +198,8 @@ export const attentionCallSchema = z.object({
     .nullable(),
   /** Every value, as text; never markup. */
   values: z.array(callApprovalValueSchema),
+  /** SHA-256 over tool and arguments; the app names the call it showed by it (issue #438). */
+  hash: callApprovalSubjectSchema.shape.hash,
   expiresAt: isoDateTimeSchema,
   /** True once the time to answer has run out. */
   expired: z.boolean(),

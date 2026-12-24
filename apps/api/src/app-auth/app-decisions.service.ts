@@ -93,6 +93,7 @@ export class AppDecisionsService {
       noteSha256: noteDigest(request.note),
       changeIds: bound.changeIds,
       changesetSha256: bound.changesetHash,
+      callSha256: bound.callHash,
       pages: bound.pages,
       issuedAt,
       expiresAt,
@@ -126,6 +127,7 @@ export class AppDecisionsService {
           note: request.note ?? null,
           changeIds: [...bound.changeIds],
           changesetHash: bound.changesetHash,
+          callHash: bound.callHash,
           pages: bound.pages as unknown as Prisma.InputJsonValue,
           expiresAt,
         },
@@ -307,14 +309,8 @@ export class AppDecisionsService {
         { changesetId: subject.changesetId },
       );
     }
-    // The app shows an item's title, not a refused call's values; the person
-    // decides those where they see them (issue #427, ADR-141).
-    if (subject?.kind === 'call') {
-      throw new AppError(
-        'app_decision_call_in_browser',
-        'An approval of a refused call is decided in the browser, where its values are shown',
-      );
-    }
+    const callHash = subject?.kind === 'call' ? subject.hash : null;
+    assertCallWasShown(callHash, request.callSha256);
     const pageIds = subject?.kind === 'pages' ? subject.pages.map((page) => page.documentId) : [];
     return {
       subject: { kind: 'attention' as const, id: request.attentionItemId },
@@ -322,6 +318,7 @@ export class AppDecisionsService {
       optionId: request.optionId ?? null,
       changeIds: [] as string[],
       changesetHash: null,
+      callHash,
       pages: await this.revisions(pageIds),
     };
   }
@@ -372,6 +369,7 @@ export class AppDecisionsService {
       optionId: null,
       changeIds: wanted === undefined ? [] : [...wanted],
       changesetHash: row.contentHash,
+      callHash: null,
       pages: await this.revisions(pageIds),
     };
   }
@@ -392,7 +390,8 @@ export class AppDecisionsService {
 
   /**
    * Every page the decision touches still stands where the person saw it,
-   * and a proposal still hashes the same: otherwise nothing is decided.
+   * and a proposal or a refused call still hashes the same: otherwise nothing
+   * is decided.
    */
   private async assertUnchanged(row: ClaimedChallenge): Promise<void> {
     const bound = parseBoundPages(row.pages);
@@ -409,13 +408,27 @@ export class AppDecisionsService {
       });
       changesetMoved = changeset === null || changeset.contentHash !== row.changesetHash;
     }
-    if (moved.length > 0 || changesetMoved) {
+    if (moved.length > 0 || changesetMoved || (await this.callMoved(row))) {
       throw new AppError(
         'app_decision_revision_changed',
         'A page this decision is about changed after the challenge was issued; nothing was decided',
         { documentIds: moved.map((page) => page.documentId) },
       );
     }
+  }
+
+  /**
+   * Whether the item is about another call than the one the person signed for
+   * (ADR-141). Nothing rewrites a frozen call, so this is the belt under that.
+   */
+  private async callMoved(row: ClaimedChallenge): Promise<boolean> {
+    if (row.attentionItemId === null) return false;
+    const item = await this.prisma.attentionItem.findUnique({
+      where: { id: row.attentionItemId },
+      select: { subject: true },
+    });
+    const subject = parseSubject(item?.subject ?? null);
+    return (subject?.kind === 'call' ? subject.hash : null) !== row.callHash;
   }
 
   private async claim(challengeHash: string): Promise<ClaimedChallenge | null> {
@@ -431,6 +444,26 @@ export class AppDecisionsService {
 type ClaimedChallenge = NonNullable<
   Awaited<ReturnType<PrismaClient['appDecisionChallenge']['findUnique']>>
 >;
+
+/**
+ * A refused call is decided where its values are seen (ADR-141), so the app
+ * names the call it has shown by its hash. One that names none does not show
+ * calls, and its person decides in the browser; one that names another call,
+ * or a call for an item that has none, showed something else.
+ */
+function assertCallWasShown(stored: string | null, shown: string | undefined): void {
+  if (stored === (shown ?? null)) return;
+  if (stored !== null && shown === undefined) {
+    throw new AppError(
+      'app_decision_call_in_browser',
+      'This app did not name the call it showed (callSha256); decide it in the browser, where its values are shown',
+    );
+  }
+  throw new AppError(
+    'app_decision_revision_changed',
+    'The call the app showed is not the call this approval is about; nothing was decided',
+  );
+}
 
 function parseBoundPages(value: Prisma.JsonValue): BoundPage[] {
   if (!Array.isArray(value)) return [];

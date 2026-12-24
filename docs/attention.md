@@ -199,8 +199,9 @@ dich"), one list across every workspace.
   buttons apply (`channelApprovalButtonOptions` takes subject kind `call`),
   but only under a notice that carries every value whole
   (`channels/call-notice.ts`); values that do not fit take no buttons. The
-  app shows no values and decides none (`app_decision_call_in_browser`, in
-  `AppDecisionsService` and in `assertMayAnswer`).
+  app decides one once it has shown it: it names `call.hash`, and an app that
+  names none is sent to the browser (`app_decision_call_in_browser`, in
+  `AppDecisionsService`).
   `resolve` settles an expired one or one whose chat is gone as obsolete;
   "Ausführen" writes `callOutcome: pending` in the settling statement, and
   `CallApprovalsService.run` waits on the `approved-call` queue, which

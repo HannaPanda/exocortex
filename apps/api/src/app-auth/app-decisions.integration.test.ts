@@ -1,4 +1,11 @@
-import { type KeyObject, randomBytes, scryptSync, sign, X509Certificate } from 'node:crypto';
+import {
+  createHash,
+  type KeyObject,
+  randomBytes,
+  scryptSync,
+  sign,
+  X509Certificate,
+} from 'node:crypto';
 
 import { type NestFastifyApplication } from '@nestjs/platform-fastify';
 import { Test } from '@nestjs/testing';
@@ -334,6 +341,59 @@ async function approval(pageId: string): Promise<string> {
   });
   expect(raised.status, JSON.stringify(raised.body)).toBe(201);
   return String((raised.body.attentionItem as { id: string }).id);
+}
+
+/** An approval of a refused call in the person's chat, as the worker's loop raises it. */
+async function callApproval(): Promise<{ id: string; hash: string }> {
+  const conversation = await prisma.aiConversation.create({
+    data: { workspaceId, createdById: userId },
+  });
+  const run = await prisma.aiRun.create({
+    data: {
+      workspaceId,
+      createdById: userId,
+      provider: 'mock',
+      model: 'mock/model',
+      messages: [],
+      conversationId: conversation.id,
+      status: 'COMPLETED',
+    },
+  });
+  const tool = 'exo_comment_create';
+  const args = JSON.stringify({ body: `Notiz ${randomBytes(4).toString('hex')}` });
+  const hash = createHash('sha256').update(`${tool}\n${args}`).digest('hex');
+  const item = await prisma.attentionItem.create({
+    data: {
+      workspaceId,
+      kind: 'APPROVAL',
+      status: 'OPEN',
+      title: 'Aufruf freigeben',
+      urgency: 'NORMAL',
+      recipientId: userId,
+      raisedByKind: 'ASSISTANT',
+      raisedById: userId,
+      system: false,
+      aiRunId: run.id,
+      options: [
+        { id: 'execute', label: null },
+        { id: 'skip', label: null },
+      ],
+      noteMode: 'NONE',
+      blocking: true,
+      action: 'Genau diesen Aufruf einmal ausführen.',
+      subject: {
+        kind: 'call',
+        tool,
+        arguments: args,
+        hash,
+        call: 1,
+        expiresAt: new Date(Date.now() + 60 * 60 * 1_000).toISOString(),
+        external: null,
+      },
+      dedupeKey: `call:${workspaceId}:${userId}:${hash}`,
+    },
+  });
+  return { id: item.id, hash };
 }
 
 /** A question that is no approval: options, and a free answer in words. */
@@ -792,6 +852,28 @@ describe('deciding with a signature', () => {
     expect(JSON.stringify(stored.resolution)).toContain('mittel');
   });
 
+  it('runs a refused call the app has shown, bound to its hash', async () => {
+    const device = await readyDevice();
+    const { id, hash } = await callApproval();
+    const shown = await call('GET', `/api/attention/${id}`, { bearer: device.access });
+    const item = shown.body.attentionItem as { call: { hash: string; values: unknown[] } };
+    expect(item.call.hash).toBe(hash);
+    expect(item.call.values).toHaveLength(1);
+    const { challenge, decision } = await decide(device, {
+      kind: 'attention',
+      attentionItemId: id,
+      optionId: 'execute',
+      callSha256: item.call.hash,
+    });
+    expect(String(challenge.body.challenge).split('\n')).toContain(`call-sha256:${hash}`);
+    expect(decision.status, JSON.stringify(decision.body)).toBeLessThan(300);
+    // Answered at once: the call itself runs in the worker.
+    expect(decision.body.attentionItem).toMatchObject({
+      status: 'resolved',
+      resolution: { optionId: 'execute', callOutcome: 'pending' },
+    });
+  });
+
   it('stores only the hash of a challenge', async () => {
     const device = await readyDevice();
     const itemId = await question();
@@ -955,6 +1037,38 @@ describe('every refusal', () => {
     expect((await prisma.attentionItem.findUniqueOrThrow({ where: { id: itemId } })).status).toBe(
       'OPEN',
     );
+  });
+
+  it('a refused call the app did not show, or showed otherwise, is not decided', async () => {
+    const device = await readyDevice();
+    const { id, hash } = await callApproval();
+    const request = { kind: 'attention', attentionItemId: id, optionId: 'execute' };
+    const unnamed = await challengeFor(device, request);
+    expect(unnamed.body.code).toBe('app_decision_call_in_browser');
+    const another = await challengeFor(device, { ...request, callSha256: 'ab'.repeat(32) });
+    expect(another.body.code).toBe('app_decision_revision_changed');
+    const plain = await challengeFor(device, {
+      ...request,
+      attentionItemId: await approval(await page('Text')),
+      optionId: 'approve',
+      callSha256: hash,
+    });
+    expect(plain.body.code).toBe('app_decision_revision_changed');
+
+    // The call behind the item is another one when the signature comes back.
+    const challenge = await challengeFor(device, { ...request, callSha256: hash });
+    const row = await prisma.attentionItem.findUniqueOrThrow({ where: { id } });
+    await prisma.attentionItem.update({
+      where: { id },
+      data: { subject: { ...(row.subject as object), hash: 'cd'.repeat(32) } },
+    });
+    const text = String(challenge.body.challenge);
+    const answer = await call('POST', '/api/app-device/decisions', {
+      bearer: device.access,
+      json: { challenge: text, signature: signText(text, device.key) },
+    });
+    expect(answer.body.code).toBe('app_decision_revision_changed');
+    expect((await prisma.attentionItem.findUniqueOrThrow({ where: { id } })).status).toBe('OPEN');
   });
 
   it('switched off: no challenge, no decision, and the key is gone', async () => {

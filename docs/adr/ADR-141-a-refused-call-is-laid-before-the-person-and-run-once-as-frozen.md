@@ -225,3 +225,27 @@ assistant still holds the open work, because otherwise nothing posts it. A call 
 
 The consequences above change accordingly: a work item's run offers the
 approval, and no call is reported as still running.
+
+## Addendum (2026-12-24, issue #438): the app decides a call it has shown
+
+Points 4 and 5 refused the app because it showed a title and not the call. The
+rule behind that stays: a decision is made where the values are seen. What is
+new is a way for the app to say it showed them. The item's `call` carries the
+subject's `hash`, and the app sends it back as `callSha256` when it asks for
+the challenge. Without it the refusal stays `app_decision_call_in_browser`, so
+an app version that knows nothing of calls cannot have one approved blind, and
+nobody has to keep a list of versions. Another hash is
+`app_decision_revision_changed`.
+
+The hash is a line of the signed text (`call-sha256`, only where there is a
+call, so every other challenge reads as before), is stored with the challenge
+and is compared with the item again when the signature comes back. The worker
+still checks the hash against tool and arguments before it runs anything.
+
+The server cannot see a screen, so this is a statement of the attested app and
+no proof. It is the same trust ADR-140 already puts in that app when it shows
+an option or a proposal.
+
+The app's answer does not wait for the call, like a Telegram press (issue
+#441): a phone that gives up on a slow request would find its challenge spent
+and not know what happened.

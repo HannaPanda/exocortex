@@ -148,6 +148,7 @@ function callOf(value: Prisma.JsonValue | null, now: Date = new Date()): Attenti
             toolTitle: subject.external.toolTitle,
           },
     values: callApprovalValues(subject.arguments),
+    hash: subject.hash,
     expiresAt: subject.expiresAt,
     expired: Date.parse(subject.expiresAt) <= now.getTime(),
   };

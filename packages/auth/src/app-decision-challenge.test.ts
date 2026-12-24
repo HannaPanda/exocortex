@@ -20,6 +20,7 @@ const fields: DecisionChallengeFields = {
   noteSha256: null,
   changeIds: ['c2', 'c1'],
   changesetSha256: 'ab'.repeat(32),
+  callSha256: null,
   pages: [
     { documentId: 'pageB', revision: '2026-12-21T10:00:00.000Z' },
     { documentId: 'pageA', revision: null },
@@ -74,6 +75,12 @@ describe('renderDecisionChallenge', () => {
     });
     expect(text).not.toContain('heute');
     expect(text).toContain(`note-sha256:${noteDigest('Ja, aber nur heute') ?? ''}`);
+  });
+
+  it('names a refused call by its hash, on a line only such a decision has', () => {
+    const call = renderDecisionChallenge({ ...fields, callSha256: 'cd'.repeat(32) });
+    expect(call.split('\n')).toContain(`call-sha256:${'cd'.repeat(32)}`);
+    expect(renderDecisionChallenge(fields)).not.toContain('call-sha256');
   });
 
   it('hashes with a domain of its own', () => {

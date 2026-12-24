@@ -343,6 +343,7 @@ with one of
 ```json
 { "kind": "attention", "attentionItemId": "…", "optionId": "approve" }
 { "kind": "attention", "attentionItemId": "…", "note": "Lieber erst morgen" }
+{ "kind": "attention", "attentionItemId": "…", "optionId": "execute", "callSha256": "…" }
 { "kind": "changeset", "changesetId": "…", "decision": "apply" }
 { "kind": "changeset", "changesetId": "…", "decision": "reject", "changeIds": ["…"], "note": "…" }
 ```
@@ -397,6 +398,7 @@ option:<option id> | -
 note-sha256:<hex SHA-256 of the note> | -
 changes:<change ids, sorted, comma-separated> | -
 changeset-sha256:<the proposal's content hash> | -
+call-sha256:<hash of the refused call>   (this line only for such an approval)
 pages:<documentId>@<revision>,… (sorted by id; `none` for a page without content) | -
 issued:<ISO time>
 expires:<ISO time>
@@ -405,6 +407,29 @@ expires:<ISO time>
 The note itself never appears in the text, only its hash. The server keeps
 only the hash of the text; what is decided comes from its own row, never
 from the text.
+
+**An approval of a refused call** (ADR-141) is an attention item whose `call`
+is set (`GET /api/attention/:id`). It runs one tool call with exactly the
+values it carries, once. Before the app offers "Ausführen" it shows:
+
+1. the tool: `call.external.serverName` and `toolTitle` or `toolName` for an
+   external one, `call.tool` otherwise;
+2. **every** entry of `call.values`, name and text, as plain text and never as
+   markup; a long value may be folded, with the whole of it one tap away;
+3. a warning that the values may have been shaped by foreign text the
+   assistant had read;
+4. nothing to decide once `call.expired` is true.
+
+Then it asks for the challenge with `callSha256` set to the `call.hash` it
+showed. That is how the app says it showed the call: without it the answer is
+`app_decision_call_in_browser`, and an app version that does not know calls
+should link to the browser there. Another hash than the item's is
+`app_decision_revision_changed`. The hash is signed with the rest and compared
+again when the signature comes back.
+
+The answer does not wait for the call: `resolution.callOutcome` is `pending`.
+Read the item again until it is `executed`, `failed`, `refused`, `not_started`
+or `lost`; the chat goes on by itself when the call ends.
 
 **Never retry a decision by itself.** A challenge works once: the server
 deletes it before it checks anything, so a second attempt with the same
@@ -430,7 +455,8 @@ the same codes.
 | `409 app_decision_challenge_invalid`              | unknown, used already, or issued to another device                | new challenge, new prompt                                     |
 | `410 app_decision_challenge_expired`              | older than two minutes                                            | new challenge, new prompt                                     |
 | `403 app_decision_signature_invalid`              | not this device key's signature over this text                    | delete the key, ask to switch on again                        |
-| `409 app_decision_revision_changed`               | a bound page changed (or the proposal) since the challenge        | nothing was decided: reload, show again                       |
+| `409 app_decision_revision_changed`               | a bound page, the proposal or the call is not the one shown       | nothing was decided: reload, show again                       |
+| `409 app_decision_call_in_browser`                | an approval of a refused call, asked for without `callSha256`     | show the call first, or link to the browser                   |
 | `403 app_device_revoked`                          | the device was signed out while the request was on its way        | delete tokens and key, sign in again                          |
 | `401 api_token_invalid`                           | the device is revoked (the usual way to find out)                 | delete tokens and key, sign in again                          |
 | `403 app_device_only`                             | the route was called with anything but the app's own token        | (a bug in the caller)                                         |

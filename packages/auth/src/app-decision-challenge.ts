@@ -42,6 +42,8 @@ export interface DecisionChallengeFields {
   changeIds: readonly string[];
   /** The hash a handed-in changeset is bound to (ADR-070). */
   changesetSha256: string | null;
+  /** The hash of the refused call an approval runs (ADR-141); null for everything else. */
+  callSha256: string | null;
   /** Every page the decision touches, at the revision the person saw. */
   pages: readonly { documentId: string; revision: string | null }[];
   issuedAt: Date;
@@ -83,6 +85,8 @@ export function renderDecisionChallenge(fields: DecisionChallengeFields): string
     `note-sha256:${fields.noteSha256 ?? '-'}`,
     `changes:${changes.length === 0 ? '-' : changes.map(clean).join(',')}`,
     `changeset-sha256:${fields.changesetSha256 ?? '-'}`,
+    // Only where there is one, so every other decision's text stays as it was.
+    ...(fields.callSha256 === null ? [] : [`call-sha256:${clean(fields.callSha256)}`]),
     `pages:${pages.length === 0 ? '-' : pages.join(',')}`,
     `issued:${fields.issuedAt.toISOString()}`,
     `expires:${fields.expiresAt.toISOString()}`,

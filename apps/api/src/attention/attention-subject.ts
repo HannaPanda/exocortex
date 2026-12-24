@@ -310,23 +310,16 @@ export async function staleSubject(
 
 /**
  * A refused call is decided where its values are shown (issue #427,
- * ADR-141): the browser's card, or a Telegram notice that carries them. The
- * app shows an item's title, not the call, so its signature decides none.
- * And only by its recipient (issue #441): the call runs in that person's
+ * ADR-141): the browser's card, a Telegram notice that carries them, or the app,
+ * which names the call it showed before it may sign (`AppDecisionsService`,
+ * issue #438). Here it is only about who: only by its recipient (issue #441): the call runs in that person's
  * name, so on a work item nobody who manages the work stands in for them.
  */
-export function assertCallDecidableVia(
+export function assertCallRecipient(
   row: { subject: Prisma.JsonValue | null; recipientId: string | null },
-  via: string,
   userId: string,
 ) {
   if (parseSubject(row.subject)?.kind !== 'call') return;
-  if (via === 'app_signature') {
-    throw new AppError(
-      'app_decision_call_in_browser',
-      'An approval of a refused call is decided in the browser, where its values are shown',
-    );
-  }
   if (row.recipientId !== userId) {
     throw AppError.forbidden('Only the person this was put to answers it');
   }
