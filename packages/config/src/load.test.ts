@@ -1,6 +1,15 @@
+import { readFileSync } from 'node:fs';
+
+import { parse } from 'dotenv';
 import { describe, expect, it } from 'vitest';
 
-import { EnvironmentValidationError, loadApiEnv, loadWorkerEnv } from './load';
+import {
+  EnvironmentValidationError,
+  loadApiEnv,
+  loadCollaborationEnv,
+  loadWebEnv,
+  loadWorkerEnv,
+} from './load';
 
 const validApiEnv = {
   NODE_ENV: 'test',
@@ -20,6 +29,25 @@ const validApiEnv = {
   PUBLIC_API_URL: 'http://localhost:3211',
   PUBLIC_COLLABORATION_URL: 'ws://localhost:3212',
 };
+
+describe('.env.example', () => {
+  // What `deploy/README.md` tells a new installation to do: copy the file, fill
+  // in the secrets. Everything still empty has to count as not set.
+  const example = parse(readFileSync(new URL('../../../.env.example', import.meta.url)));
+  const copied = {
+    ...example,
+    BETTER_AUTH_SECRET: 'a'.repeat(64),
+    COLLABORATION_TICKET_SECRET: 'b'.repeat(64),
+  };
+
+  it('starts every process once the secrets are filled in', () => {
+    expect(Object.values(example)).toContain('');
+    expect(() => loadApiEnv(copied)).not.toThrow();
+    expect(() => loadCollaborationEnv(copied)).not.toThrow();
+    expect(() => loadWebEnv(copied)).not.toThrow();
+    expect(loadWorkerEnv(copied).CALDAV_URL).toBeUndefined();
+  });
+});
 
 describe('loadApiEnv', () => {
   it('accepts a complete environment and applies defaults', () => {

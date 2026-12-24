@@ -30,12 +30,22 @@ export class EnvironmentValidationError extends Error {
 
 export type EnvironmentSource = Record<string, string | undefined>;
 
+/**
+ * An empty line in `.env` means "not set". A fresh installation copies
+ * `.env.example`, where every optional variable stands as `NAME=`, and an
+ * empty string would fail the check for an address or a length and keep the
+ * process from starting (issue #417).
+ */
+function withoutBlanks(source: EnvironmentSource): EnvironmentSource {
+  return Object.fromEntries(Object.entries(source).filter(([, value]) => value?.trim() !== ''));
+}
+
 function parseWith<TSchema extends z.ZodType>(
   processName: string,
   schema: TSchema,
   source: EnvironmentSource,
 ): z.infer<TSchema> {
-  const result = schema.safeParse(source);
+  const result = schema.safeParse(withoutBlanks(source));
   if (!result.success) {
     const issues = result.error.issues.map((issue) => {
       const path = issue.path.length > 0 ? issue.path.join('.') : '(root)';

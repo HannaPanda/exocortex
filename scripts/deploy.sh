@@ -383,8 +383,13 @@ fi
 # fit stops the deploy while nothing on the live system has changed.
 step "Step 2c — units and nginx for this host"
 RENDERED_DIR=$(mktemp -d)
-node scripts/render-deploy.mjs --out "$RENDERED_DIR" \
-  || fail "The units and the nginx configuration could not be filled in" "Nothing has been changed. See: node scripts/render-deploy.mjs --show"
+# Called again right before each step that installs one of these files as root,
+# so what is installed comes from the tree `refuse_if_moved` has just checked.
+render_for_this_host() {
+  node scripts/render-deploy.mjs --out "$RENDERED_DIR" \
+    || fail "The units and the nginx configuration could not be filled in" "$1 See: node scripts/render-deploy.mjs --show"
+}
+render_for_this_host "Nothing has been changed."
 ok "Filled in for this host."
 
 # --- 3. Migrations -----------------------------------------------------------
@@ -417,9 +422,13 @@ fi
 # --- 5. nginx ----------------------------------------------------------------
 step "Step 5 — nginx"
 refuse_if_moved "the steps above ran; this one and everything after it did not"
+render_for_this_host "The steps above ran; this one and everything after it did not."
 NGINX_SRC="$RENDERED_DIR/nginx/exocortex.conf"
 NGINX_DST="/etc/nginx/sites-available/exocortex"
-if ! sudo diff -q "$NGINX_SRC" "$NGINX_DST" >/dev/null 2>&1; then
+# The second question repeats a reload that failed: by then the installed file
+# is already the new one, and only the marker, not yet moved, still says so.
+if ! sudo diff -q "$NGINX_SRC" "$NGINX_DST" >/dev/null 2>&1 \
+  || changed_since_deploy 'deploy/nginx/exocortex.conf'; then
   # `nginx -t` can only test what is installed, so the new file has to go in
   # before it can be judged. The backup is what makes that safe: a rejected
   # configuration is put back immediately, because otherwise sites-available
@@ -536,6 +545,7 @@ switch_web_release() {
 # restart below is what takes the new definition into use.
 step "Step 5d — systemd units"
 refuse_if_moved "the steps above ran; this one and everything after it did not"
+render_for_this_host "The steps above ran; this one and everything after it did not."
 UNITS_CHANGED=0
 for unit in "${UNITS[@]}"; do
   if ! sudo diff -q "$RENDERED_DIR/systemd/$unit.service" "/etc/systemd/system/$unit.service" >/dev/null 2>&1; then
@@ -562,6 +572,7 @@ fi
 # reach Docker, so its broker has to be listening already.
 step "Step 5e — container broker"
 refuse_if_moved "the steps above ran; this one and everything after it did not"
+render_for_this_host "The steps above ran; this one and everything after it did not."
 SANDBOX_USER=exocortex-sandbox
 SANDBOX_DIR=/usr/local/lib/exocortex-sandbox
 if ! getent passwd "$SANDBOX_USER" >/dev/null; then

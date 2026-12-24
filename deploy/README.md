@@ -149,12 +149,14 @@ COLLABORATION_INTERNAL_URL=http://127.0.0.1:3212
 SERVICE_TOKEN_SECRET=<64 hex characters>
 SERVICE_TOKEN_TTL_SECONDS=300
 
-# Sessions, collaboration tickets and stored credentials: three different
-# values, each from `openssl rand -hex 32`. Losing CREDENTIAL_ENCRYPTION_KEY
-# loses every key and calendar password people have stored.
+# Sessions and collaboration tickets: two different values, each from
+# `openssl rand -hex 32`.
 BETTER_AUTH_SECRET=<64 hex characters>
 COLLABORATION_TICKET_SECRET=<64 hex characters>
-CREDENTIAL_ENCRYPTION_KEY=<64 hex characters>
+
+# Encrypts the keys and calendar passwords people store; losing it loses them
+# all. Another format: `openssl rand -base64 32`.
+CREDENTIAL_ENCRYPTION_KEY=<44 base64 characters>
 
 # The relay mail goes through, and the sender it accepts.
 SMTP_HOST=smtp.example.org

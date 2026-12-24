@@ -303,6 +303,12 @@ socket and need no password.
    holds the decisions against a stand-in for `claude`, and that
    `deploy.sh` asks before every live step.
 
+Before the migrations comes step 2c: `scripts/render-deploy.mjs` fills the
+templates under `deploy/systemd` and `deploy/nginx` from the repository's
+place, its owner and `APP_URL`. A value that does not fit stops the deploy
+while nothing has changed. The files are filled in again right before each step
+that installs some of them as root.
+
 9. **Migrations.** `prisma migrate status` first so the pending list is on screen,
    then `pnpm db:migrate` (`prisma migrate deploy`). Never `migrate dev` against
    this database: it offers a reset when it sees drift, and the drift it sees
@@ -358,8 +364,8 @@ socket and need no password.
     copied as files: Node resolves a package's own imports from its real path,
     and only the real path inside `.pnpm` has its dependencies beside it.
 
-14. **systemd units.** The four service units are installed from
-    `deploy/systemd/` when they differ, followed by `daemon-reload`, which
+14. **systemd units.** The four service units, filled in by step
+    2c, are installed when they differ, followed by `daemon-reload`, which
     restarts nothing. Without it a web unit that lagged behind would quietly
     keep serving the directory the next build writes into.
 
