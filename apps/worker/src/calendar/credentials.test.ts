@@ -12,7 +12,7 @@ const account = {
   provider: 'caldav',
   userId: 'user-000001',
   username: 'johanna',
-  credentialRef: 'MAILBOX_CALDAV_PASSWORD' as string | null,
+  credentialRef: 'CALDAV_PASSWORD' as string | null,
   baseUrl: null as string | null,
   secretCiphertext: null,
   secretIv: null,
@@ -25,7 +25,7 @@ const encryptionKey = Buffer.alloc(32, 7);
 describe('createCalendarCredentialResolver', () => {
   const resolve = createCalendarCredentialResolver({
     environment: {
-      MAILBOX_CALDAV_PASSWORD: 'geheim',
+      CALDAV_PASSWORD: 'geheim',
       DATABASE_URL: 'postgres://user:pw@host/db',
       EMPTY_PASSWORD: '   ',
     },
@@ -53,13 +53,13 @@ describe('createCalendarCredentialResolver', () => {
     // The row decides which variable is read and the value goes out in an
     // Authorization header, so this is what keeps DATABASE_URL at home.
     expect(resolve({ ...account, credentialRef: 'DATABASE_URL' })).toBeNull();
-    expect(resolve({ ...account, credentialRef: 'mailbox_caldav_password' })).toBeNull();
+    expect(resolve({ ...account, credentialRef: 'caldav_password' })).toBeNull();
   });
 
   it('answers null for an empty variable or when no address is known', () => {
     expect(resolve({ ...account, credentialRef: 'EMPTY_PASSWORD' })).toBeNull();
     const withoutDefault = createCalendarCredentialResolver({
-      environment: { MAILBOX_CALDAV_PASSWORD: 'geheim' },
+      environment: { CALDAV_PASSWORD: 'geheim' },
       defaultBaseUrl: undefined,
       encryptionKey: null,
       logger,

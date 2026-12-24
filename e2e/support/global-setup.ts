@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { chromium, type FullConfig } from '@playwright/test';
 
 import { BASIC_AUTH_CREDENTIALS } from './basic-auth';
+import { testBaseUrl } from './env';
 import { requireSeedCredentials, SEED_USERS, type SeedUserKey } from './fixtures';
 import { recordRunScope } from './run-scope';
 
@@ -57,7 +58,7 @@ export default async function globalSetup(config: FullConfig): Promise<void> {
   requireSeedCredentials();
   mkdirSync(AUTH_STATE_DIRECTORY, { recursive: true });
 
-  const baseURL = config.projects[0]?.use.baseURL ?? 'https://exocortex.app';
+  const baseURL = config.projects[0]?.use.baseURL ?? testBaseUrl();
   const httpCredentials = BASIC_AUTH_CREDENTIALS;
   // Taken before the first sign-in, so nothing the run creates falls outside the
   // window the teardown cleans up.

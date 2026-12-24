@@ -1,5 +1,6 @@
 import { expect, type Page, test } from '@playwright/test';
 
+import { testBaseUrl } from '../support/env';
 import { requireSeedCredentials, waitForCollaboration, workspaceIdFrom } from '../support/fixtures';
 import { storageStatePath } from '../support/global-setup';
 
@@ -25,7 +26,7 @@ function origin(page: Page): { origin: string } {
   return { origin: new URL(page.url() === 'about:blank' ? BASE_URL : page.url()).origin };
 }
 
-const BASE_URL = process.env.E2E_BASE_URL ?? 'https://exocortex.app';
+const BASE_URL = testBaseUrl();
 
 async function setPreferences(page: Page, body: Record<string, unknown>): Promise<void> {
   const response = await page.request.patch('/api/me/preferences', {

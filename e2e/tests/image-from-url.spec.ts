@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 
+import { testBaseUrl } from '../support/env';
 import { createPage, requireSeedCredentials } from '../support/fixtures';
 import { storageStatePath } from '../support/global-setup';
 
@@ -37,7 +38,7 @@ test.describe('an image from the web', () => {
     await expect(page.getByRole('alert')).toBeVisible();
     await expect(input).toBeVisible();
 
-    const address = new URL('/icons/icon-192.png', baseURL ?? 'https://exocortex.app').toString();
+    const address = new URL('/icons/icon-192.png', baseURL ?? testBaseUrl()).toString();
     await input.fill(address);
     await page.getByTestId('block-prompt-submit').click();
     await expect(input).toBeHidden({ timeout: 30_000 });

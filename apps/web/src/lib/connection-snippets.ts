@@ -1,3 +1,6 @@
+/** Stands in for this deployment's address until the browser has told it. */
+export const PENDING_ORIGIN = 'https://exocortex.example';
+
 /**
  * The copy-and-paste lines that connect an agent to this deployment.
  *
@@ -97,7 +100,7 @@ export function connectionSnippets(origin: string, token: string | null): Connec
       code: `mcp_servers:
   exocortex:
     command: node
-    args: ['/var/www/exocortex/apps/mcp/dist/main.js']
+    args: ['/path/to/exocortex/apps/mcp/dist/main.js']
     env:
       EXOCORTEX_API_URL: '${origin}'
       EXOCORTEX_API_TOKEN: '${secret}'`,

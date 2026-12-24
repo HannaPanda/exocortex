@@ -36,11 +36,10 @@ PATCH /api/admin/users/:userId   {"role":"ADMIN"}
 
 # Or directly, when no admin exists yet to promote with:
 psql -h 127.0.0.1 -p 5433 -U exocortex -d exocortex \
-  -c "UPDATE \"user\" SET role='ADMIN' WHERE email='johanna@hannapanda.de';"
+  -c "UPDATE \"user\" SET role='ADMIN' WHERE email='you@example.org';"
 ```
 
-`pnpm db:seed` also promotes the production admin email it knows about, so a
-freshly seeded deployment always has one.
+`pnpm db:seed` does the same for the existing account `SEED_ADMIN_EMAIL` names.
 
 ## Who is here: invitations and account status
 

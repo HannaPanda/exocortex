@@ -267,9 +267,9 @@ class TestConfig:
         config = ProviderConfig.from_mapping({"token": "committed"}, environ={})
         assert config.token == ""
 
-    def test_falls_back_to_the_public_deployment(self):
+    def test_assumes_no_deployment(self):
         config = ProviderConfig.from_mapping({}, environ={})
-        assert config.base_url == "https://exocortex.app"
+        assert config.base_url == ""
 
 
 def test_the_request_body_is_json_serialisable():

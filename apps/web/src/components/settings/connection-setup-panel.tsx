@@ -15,7 +15,7 @@ import {
   CardTitle,
 } from '@exocortex/ui';
 
-import { connectionSnippets, TOKEN_PLACEHOLDER } from '@/lib/connection-snippets';
+import { connectionSnippets, PENDING_ORIGIN, TOKEN_PLACEHOLDER } from '@/lib/connection-snippets';
 
 import { CopyBlock } from './copy-block';
 
@@ -49,7 +49,7 @@ export function ConnectionSetupPanel({ freshSecret, onForgetSecret }: Connection
   const t = useTranslations('account.setup');
 
   const snippets = React.useMemo(
-    () => connectionSnippets(origin ?? 'https://exocortex.app', freshSecret),
+    () => connectionSnippets(origin ?? PENDING_ORIGIN, freshSecret),
     [origin, freshSecret],
   );
 

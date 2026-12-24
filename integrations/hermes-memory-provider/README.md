@@ -17,7 +17,7 @@ In **dasselbe** Python-Environment, in dem Hermes läuft:
 
 ```bash
 ~/.hermes/hermes-agent/venv/bin/python -m pip install \
-  /var/www/exocortex/integrations/hermes-memory-provider
+  /pfad/zu/exocortex/integrations/hermes-memory-provider
 ```
 
 Das Paket hat keine Laufzeitabhängigkeiten, auch nicht Hermes selbst: es läuft
@@ -50,7 +50,7 @@ Alles andere steht unter `memory.exocortex` in `~/.hermes/config.yaml`:
 memory:
   provider: exocortex
   exocortex:
-    base_url: http://127.0.0.1:3211 # oder https://exocortex.app von außerhalb
+    base_url: http://127.0.0.1:3211 # oder die öffentliche Adresse deiner Installation; Pflichtangabe
     project: hermes
     prefetch_enabled: false
 
@@ -72,7 +72,7 @@ passendes Token anlegen:
 
 ```bash
 pnpm --filter @exocortex/api token:create -- \
-  --email agent-memory@exocortex.app --name "Hermes memory provider" --scopes read,write
+  --email agent-memory@example.org --name "Hermes memory provider" --scopes read,write
 ```
 
 **`checkpoint_required` erst einschalten, wenn der Rest läuft.** Der Schalter tut
@@ -123,7 +123,7 @@ nginx wie alles andere. Jede Agentenlaufzeit, die ein Bearer-Token halten kann,
 checkpointet darüber, auch über das öffentliche Netz:
 
 ```bash
-curl -X POST https://exocortex.app/api/memory/checkpoint \
+curl -X POST https://<deine-adresse>/api/memory/checkpoint \
   -H "authorization: Bearer $EXOCORTEX_API_TOKEN" \
   -H 'content-type: application/json' \
   -d '{"project":"mein-agent","client":"other","sessionId":"abc-123",

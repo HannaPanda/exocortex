@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 import { recordWorkspace } from '../support/created-workspaces';
-import { requireSeedCredentials, signIn, workspaceIdFrom } from '../support/fixtures';
+import { requireSeedCredentials, SEED_USERS, signIn, workspaceIdFrom } from '../support/fixtures';
 
 test.beforeAll(() => {
   requireSeedCredentials();
@@ -10,7 +10,7 @@ test.beforeAll(() => {
 test.describe('authentication', () => {
   test('rejects wrong credentials with a German message', async ({ page }) => {
     await page.goto('/anmelden');
-    await page.getByLabel('E-Mail-Adresse').fill('johanna@exocortex.app');
+    await page.getByLabel('E-Mail-Adresse').fill(SEED_USERS.johanna.email);
     await page.getByLabel('Passwort').fill('definitely-not-the-password');
     await page.getByTestId('signin-submit').click();
     await expect(page.getByTestId('signin-error')).toContainText('falsch');

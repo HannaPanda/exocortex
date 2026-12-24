@@ -336,7 +336,7 @@ export function createWorkerRuntime(env: WorkerEnv, logger: Logger): WorkerRunti
     runApiClientFor: buildRunApiClientFactory(env),
     resolveCalendarCredentials: createCalendarCredentialResolver({
       environment: process.env,
-      defaultBaseUrl: env.MAILBOX_CALDAV_URL,
+      defaultBaseUrl: env.CALDAV_URL ?? env.MAILBOX_CALDAV_URL,
       encryptionKey: credentialKey,
       logger,
     }),

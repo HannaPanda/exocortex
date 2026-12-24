@@ -66,7 +66,7 @@ dazu. Für mehr Einzelheiten gibt es das Diagnoseprotokoll (Plugin-Option
 Statt der Plugin-Konfiguration geht auch `~/.claude/exocortex-memory.json`:
 
 ```json
-{ "apiUrl": "https://exocortex.app", "token": "exo_…" }
+{ "apiUrl": "https://exocortex.example.org", "token": "exo_…" }
 ```
 
 Das ist der Weg für alle, die die Hooks ohne Plugin benutzen, und der einzige,

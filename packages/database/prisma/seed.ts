@@ -19,15 +19,28 @@ import { generateOrderKey } from '../src/order-key';
 loadDotEnv();
 
 interface SeedUser {
-  email: string;
+  mailbox: string;
   name: string;
   passwordEnvVariable: string;
 }
 
 const SEED_USERS: SeedUser[] = [
-  { email: 'johanna@exocortex.app', name: 'Johanna', passwordEnvVariable: 'SEED_JOHANNA_PASSWORD' },
-  { email: 'stefan@exocortex.app', name: 'Stefan', passwordEnvVariable: 'SEED_STEFAN_PASSWORD' },
+  { mailbox: 'johanna', name: 'Johanna', passwordEnvVariable: 'SEED_JOHANNA_PASSWORD' },
+  { mailbox: 'stefan', name: 'Stefan', passwordEnvVariable: 'SEED_STEFAN_PASSWORD' },
 ];
+
+/**
+ * The sample accounts live under the deployment's own host name, so seeding
+ * never makes an account under somebody else's domain. A host that is no
+ * domain (`localhost`, an address) gets the reserved `exocortex.test`.
+ * `e2e/support/env.ts` derives the same addresses.
+ */
+function seedEmail(mailbox: string): string {
+  const appUrl = process.env.APP_URL ?? '';
+  const host = URL.canParse(appUrl) ? new URL(appUrl).hostname : '';
+  const isDomain = /^[a-z0-9.-]+\.[a-z]{2,}$/iu.test(host);
+  return `${mailbox}@${isDomain ? host : 'exocortex.test'}`;
+}
 
 /**
  * Better Auth's default password hasher is scrypt with the format
@@ -122,20 +135,18 @@ async function createPageTree(
 }
 
 /**
- * The production administrator. Promoting her to the global ADMIN role must be
- * reproducible from the seed script, but the seed script must never create her:
- * she already exists in production and seeding must stay safe to run there.
+ * Makes one existing account a global admin, when `SEED_ADMIN_EMAIL` names it.
+ * It never creates the account: seeding must stay safe to run on a deployment
+ * that already has people in it.
  */
-const PRODUCTION_ADMIN_EMAIL = 'johanna@hannapanda.de';
-
-async function promoteProductionAdmin(prisma: PrismaClient): Promise<void> {
+async function promoteAdmin(prisma: PrismaClient): Promise<void> {
+  const email = (process.env.SEED_ADMIN_EMAIL ?? '').trim().toLowerCase();
+  if (email.length === 0) return;
   const result = await prisma.user.updateMany({
-    where: { email: PRODUCTION_ADMIN_EMAIL, role: { not: 'ADMIN' } },
+    where: { email, role: { not: 'ADMIN' } },
     data: { role: 'ADMIN' },
   });
-  if (result.count > 0) {
-    console.log(`  promoted ${PRODUCTION_ADMIN_EMAIL} to ADMIN`);
-  }
+  if (result.count > 0) console.log(`  promoted ${email} to ADMIN`);
 }
 
 async function main(): Promise<void> {
@@ -143,23 +154,24 @@ async function main(): Promise<void> {
   const printedCredentials: { email: string; password: string }[] = [];
 
   try {
-    await promoteProductionAdmin(prisma);
+    await promoteAdmin(prisma);
 
     const users = [];
     for (const seedUser of SEED_USERS) {
+      const email = seedEmail(seedUser.mailbox);
       const fromEnvironment = process.env[seedUser.passwordEnvVariable];
       const password =
         fromEnvironment !== undefined && fromEnvironment.length >= 12
           ? fromEnvironment
           : generatePassword();
       if (fromEnvironment === undefined || fromEnvironment.length < 12) {
-        printedCredentials.push({ email: seedUser.email, password });
+        printedCredentials.push({ email, password });
       }
 
       const user = await prisma.user.upsert({
-        where: { email: seedUser.email },
+        where: { email },
         create: {
-          email: seedUser.email,
+          email,
           name: seedUser.name,
           emailVerified: true,
         },

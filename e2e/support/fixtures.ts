@@ -9,7 +9,7 @@ import {
 } from '@playwright/test';
 
 import { BASIC_AUTH_CREDENTIALS } from './basic-auth';
-import { loadRepositoryEnv } from './env';
+import { loadRepositoryEnv, seedEmail } from './env';
 import { storageStatePath } from './global-setup';
 
 // Before `SEED_USERS` below reads them. Idempotent, and an already-set variable
@@ -30,12 +30,12 @@ loadRepositoryEnv();
  */
 export const SEED_USERS = {
   johanna: {
-    email: 'johanna@exocortex.app',
+    email: seedEmail('johanna'),
     name: 'Johanna',
     password: process.env.SEED_JOHANNA_PASSWORD ?? '',
   },
   stefan: {
-    email: 'stefan@exocortex.app',
+    email: seedEmail('stefan'),
     name: 'Stefan',
     password: process.env.SEED_STEFAN_PASSWORD ?? '',
   },

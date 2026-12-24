@@ -171,9 +171,12 @@ or leave them empty and the script generates one-time passwords and prints them:
 
 ```text
   One-time development credentials (not stored anywhere else):
-    johanna@exocortex.app  <generated>
-    stefan@exocortex.app   <generated>
+    johanna@exocortex.test  <generated>
+    stefan@exocortex.test   <generated>
 ```
+
+The two are sample people. Their addresses take the host of `APP_URL`, or
+`exocortex.test` where that is no domain.
 
 The seed is idempotent: re-running it rebuilds the example pages and resets the
 credentials.
@@ -183,7 +186,7 @@ example pages in a workspace people are working in. To issue a new password for
 one account and change nothing else:
 
 ```bash
-pnpm db:provision-user --email johanna@exocortex.app --reset-password
+pnpm db:provision-user --email <address> --reset-password
 ```
 
 It prints the password once. Put it back into `.env` under
@@ -191,7 +194,7 @@ It prints the password once. Put it back into `.env` under
 suite reads it from.
 
 **These two accounts are not the person who runs the deployment.** They are
-`johanna@exocortex.app` and `stefan@exocortex.app` in the _eXocortex Team_
+`johanna@` and `stefan@` the deployment's host in the _eXocortex Team_
 workspace, and the suite creates and deletes pages as them; pointing it at a real
 account would let it loose in a real workspace. They are also ordinary users
 globally — `invitations.spec.ts` asserts that a signed-in seed user gets 403 from
@@ -346,7 +349,7 @@ interface has moved on far enough that the pictures no longer show it.
      --name "Demo User" --workspace "Field Notes"
    ```
 
-2. Take the pictures (against `E2E_BASE_URL`, default `https://exocortex.app`).
+2. Take the pictures (against `E2E_BASE_URL`, default `APP_URL`).
    The script fills the workspace with made-up English pages, links and a task
    database, then writes five WebP files of 1600 × 1000 pixels into
    `docs/images/readme/`. The AI picture costs one real run of the default

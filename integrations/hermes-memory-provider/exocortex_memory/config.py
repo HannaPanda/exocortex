@@ -12,7 +12,10 @@ import os
 from dataclasses import dataclass
 from typing import Any, Mapping
 
-DEFAULT_BASE_URL = "https://exocortex.app"
+DEFAULT_BASE_URL = ""
+"""None: the address names whose server a conversation is sent to, so it is
+always said and never assumed. Without it the provider is unavailable."""
+
 DEFAULT_CLIENT = "hermes"
 DEFAULT_PROJECT = "hermes"
 
@@ -118,9 +121,8 @@ def config_schema() -> list[dict[str, Any]]:
         {
             "key": "base_url",
             "description": "Address of the eXocortex deployment",
-            "default": DEFAULT_BASE_URL,
+            "required": True,
             "type": "text",
-            "url": "https://exocortex.app",
         },
         {
             "key": "project",

@@ -44,7 +44,7 @@ import { ApiError } from '@/lib/api/client';
 import { useDocumentTree } from '@/lib/api/document-queries';
 import { messageForCode } from '@/lib/api/error-messages';
 import { useWorkspaces } from '@/lib/api/workspace-queries';
-import { connectionSnippets } from '@/lib/connection-snippets';
+import { connectionSnippets, PENDING_ORIGIN } from '@/lib/connection-snippets';
 import { useFormatter } from '@/lib/formatter';
 
 import { AskPersonHint, AskPersonSwitch } from './ask-person-switch';
@@ -444,7 +444,7 @@ export function ApiTokenPanel({ onTokenCreated }: ApiTokenPanelProps = {}) {
  * `window.location.origin` so a self-hosted deployment names itself.
  */
 function claudeCodeCommand(secret: string): string {
-  const origin = typeof window === 'undefined' ? 'https://exocortex.app' : window.location.origin;
+  const origin = typeof window === 'undefined' ? PENDING_ORIGIN : window.location.origin;
   const snippet = connectionSnippets(origin, secret).find((entry) => entry.id === 'claude-code');
   return snippet?.code ?? '';
 }

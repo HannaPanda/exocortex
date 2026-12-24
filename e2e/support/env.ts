@@ -48,3 +48,22 @@ export function loadRepositoryEnv(): void {
     process.env[key] = quoted ? raw.slice(1, -1) : raw;
   }
 }
+
+/**
+ * The deployment the suite runs against: `E2E_BASE_URL`, otherwise the
+ * `APP_URL` of the repository's `.env`. There is no address to fall back to
+ * after that, because the suite creates and deletes pages.
+ */
+export function testBaseUrl(): string {
+  loadRepositoryEnv();
+  for (const candidate of [process.env.E2E_BASE_URL, process.env.APP_URL]) {
+    if (candidate !== undefined && candidate.length > 0) return candidate;
+  }
+  throw new Error('Set E2E_BASE_URL, or APP_URL in the repository .env: the deployment to test.');
+}
+
+/** A sample account's address, derived the way `packages/database/prisma/seed.ts` does. */
+export function seedEmail(mailbox: string): string {
+  const host = new URL(testBaseUrl()).hostname;
+  return `${mailbox}@${/^[a-z0-9.-]+\.[a-z]{2,}$/iu.test(host) ? host : 'exocortex.test'}`;
+}

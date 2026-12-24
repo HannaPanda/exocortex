@@ -3411,7 +3411,7 @@ model CalendarAccount {
   /// The login as the provider knows it. Also matched against ATTENDEE to read
   /// our own participation status out of an invitation.
   username         String
-  /// Name of the env key holding the credentials, e.g. `MAILBOX_CALDAV_PASSWORD`.
+  /// Name of the env key holding the credentials, e.g. `CALDAV_PASSWORD`.
   /// Indirection on purpose: rotating the secret never touches this row.
   /// Null for an account a person connected themselves.
   credentialRef    String?

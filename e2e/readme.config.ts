@@ -1,9 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
 import { BASIC_AUTH_CREDENTIALS } from './support/basic-auth';
-import { loadRepositoryEnv } from './support/env';
-
-loadRepositoryEnv();
+import { testBaseUrl } from './support/env';
 
 /**
  * Takes the screenshots in the README (issue #190) from a running deployment.
@@ -18,7 +16,7 @@ loadRepositoryEnv();
  * suite: no seeded accounts, no global setup and teardown, its own account in
  * a workspace of its own, and an English browser.
  */
-const baseURL = process.env.E2E_BASE_URL ?? 'https://exocortex.app';
+const baseURL = testBaseUrl();
 
 export default defineConfig({
   testDir: './readme',

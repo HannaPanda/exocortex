@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { findDocumentAddresses, parseDocumentAddress } from './document-address';
 
 const ORIGIN = 'https://exocortex.app';
-const WS = 'vi26cktojtuqb2grzj11i5fs';
+const WS = 'ws0000000000000000000001';
 const DOC = 'cx6fk0cu8mwyq2hd3k1lp0ab';
 
 describe('parseDocumentAddress', () => {

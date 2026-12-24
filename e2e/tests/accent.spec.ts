@@ -1,5 +1,6 @@
 import { expect, type Page, test } from '@playwright/test';
 
+import { testBaseUrl } from '../support/env';
 import { requireSeedCredentials } from '../support/fixtures';
 import { storageStatePath } from '../support/global-setup';
 
@@ -19,7 +20,7 @@ test.beforeAll(() => {
   requireSeedCredentials();
 });
 
-const BASE_URL = process.env.E2E_BASE_URL ?? 'https://exocortex.app';
+const BASE_URL = testBaseUrl();
 
 /** The API refuses a write without the page's origin (CSRF). */
 function origin(page: Page): { origin: string } {

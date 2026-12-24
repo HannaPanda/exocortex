@@ -23,7 +23,7 @@ Beim Aktivieren fragt Claude Code nach zwei Werten:
 
 | Wert                     | Woher                                                                                                                           |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
-| Adresse deines eXocortex | Die aus der Browser-Zeile, ohne Pfad. Für die öffentliche Instanz `https://exocortex.app`.                                      |
+| Adresse deines eXocortex | Die aus der Browser-Zeile, ohne Pfad. Zum Beispiel `https://exocortex.example.org`.                                             |
 | API-Token                | In der Oberfläche unter **Einstellungen, Verbindungen** anlegen, Recht **Lesen und schreiben**. Es wird genau einmal angezeigt. |
 
 Danach:

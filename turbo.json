@@ -36,6 +36,7 @@
     "SERVICE_TOKEN_TTL_SECONDS",
     "SEED_JOHANNA_PASSWORD",
     "SEED_STEFAN_PASSWORD",
+    "SEED_ADMIN_EMAIL",
     "CI"
   ],
   "tasks": {
