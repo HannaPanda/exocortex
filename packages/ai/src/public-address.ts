@@ -5,9 +5,8 @@ import { isIP, type LookupFunction } from 'node:net';
 /**
  * Whether an address a model chose may be fetched (issue #26).
  *
- * The Steel browser runs on this host, inside the same Docker network as
- * Grafana, Windmill, Infisical and Loki. A fetch it performs starts *inside*
- * the perimeter: nginx never sees it, fail2ban never sees it, and a request to
+ * The Steel browser runs beside the application, often on a server that hosts
+ * other services too. A fetch it performs starts *inside* the perimeter: nginx never sees it, fail2ban never sees it, and a request to
  * `http://grafana:3000/` is answered (measured 2026-09-18). So the only place
  * this can be stopped is before the address reaches Steel, which is here.
  *

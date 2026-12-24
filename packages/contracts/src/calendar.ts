@@ -8,8 +8,8 @@ import { idSchema, isoDateTimeSchema } from './primitives';
  * `PAGE` row underneath it, and the appointment's time is a DATE property with
  * `isRange: true` (see `databaseDatePropertyConfigSchema`).
  *
- * The deployment's own account names an environment key; the secret lives in
- * Infisical and reaches the worker through the `.env` (deploy/README.md). A
+ * The deployment's own account names an environment key; the secret
+ * stays in the deployment's `.env`, and only the worker reads it. A
  * person's own account sends its password inward once and never gets it back
  * (issue #379, below).
  */

@@ -170,7 +170,7 @@ dependency advisory check among them), the
 sequential build and the checks; `bash scripts/deploy.sh` adds a review of the change by a separate
 Claude process (no approval, no rollout), migrations, nginx, the units and the readiness probes. On the deployment host a commit reaches `master` on GitHub only after it is live; a push hook holds that order. `.github/workflows/build.yml` runs the same script on every
 push and pull request, on a machine that has never seen this repository before
-— [`deploy/README.md`](deploy/README.md) says what that adds and what it does
+— [`docs/release-pipeline.md`](docs/release-pipeline.md) says what that adds and what it does
 not.
 
 ## Repository layout
@@ -252,7 +252,8 @@ tools/                the Claude Code plugin: MCP server, memory hooks, setup sk
 | [`docs/design-system-inventory.md`](docs/design-system-inventory.md)   | what the interface owns, what is canonical, duplicate or undecided                     |
 | [`AGENTS.md`](AGENTS.md)                                               | rules for automated agents, including the documentation rule                           |
 | [`CLAUDE.md`](CLAUDE.md)                                               | rules for Claude Code sessions                                                         |
-| [`deploy/README.md`](deploy/README.md)                                 | production deployment on this host                                                     |
+| [`docs/release-pipeline.md`](docs/release-pipeline.md)                 | build, review gate, deploy and push hook of the maintainers' own installation          |
+| [`deploy/README.md`](deploy/README.md)                                 | running eXocortex on a server of your own                                              |
 
 [launch]: docs/security-launch-checklist.md
 

@@ -31,7 +31,7 @@
 # On this host the build is sequential on purpose. The four units keep serving
 # while it runs, there are 16 GB shared with everything else on the machine, and
 # the Next.js build on its own is enough to summon the OOM killer. See
-# `deploy/README.md`.
+# `docs/release-pipeline.md`.
 #
 # The heavy steps -- each package's build, the linters, the typecheck, the
 # tests -- also run inside a memory limit of their own (`scripts/memory-scope.sh`,

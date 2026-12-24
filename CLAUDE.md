@@ -252,7 +252,7 @@ runs inside a memory limit of its own (`scripts/memory-scope.sh`, issue #325):
 `EXOCORTEX_BUILD_MEMORY_MAX` (default 5G) for builds, linters and tests,
 `EXOCORTEX_TYPECHECK_MEMORY_MAX` (default 4G) for the typecheck, `off` for
 none, and no limit where there is no systemd user session (the CI runner).
-`deploy/README.md` explains what each step does.
+`docs/release-pipeline.md` explains what each step does.
 
 The same script is the whole of `.github/workflows/build.yml`: the CI installs
 Node, pnpm and nothing else, then runs `bash scripts/build.sh`. A check that has
@@ -358,7 +358,7 @@ deletion of master; other branches pass. The Claude Code guard
 (`deploy/claude-guard/`, in the managed settings of every session on this
 host) refuses the ways round both, and the habits of #419. When one of them
 refuses, its message names the allowed way; a refusal of ordinary work is a
-fault to report on #422, never something to work round. `deploy/README.md`
+fault to report on #422, never something to work round. `docs/release-pipeline.md`
 describes each of them.
 
 ## Architectural decisions you must not silently reverse
@@ -1546,7 +1546,7 @@ describes each of them.
   and reopened, resent once as plain text on a parse refusal; "typing" is a
   chain of claimed beats on `channel-inbound`, capped at 30 minutes. A run
   cannot set a `TELEGRAM` pair (`channel_from_run`); token and webhook
-  secret come from Infisical, and the sync restarts only the unit that reads
+  secret come from the host's secret manager, whose sync restarts only the unit that reads
   a changed key.
 - ADR-136: a voice message is the person's text, and its sound is not kept.
   Off until three said yes: the deployment (`ai.transcriptionAllowed`,
@@ -1830,6 +1830,14 @@ Each of these has a step-by-step recipe:
 | new workflow node type, its editor form, a run status    | `docs/workflows.md`         |
 
 ## Deployment on this machine
+
+The files under `deploy/systemd` and `deploy/nginx` are templates;
+`scripts/render-deploy.mjs` fills in the repository's place, its owner and the
+host name out of `APP_URL`, and `deploy.sh` installs the result (issue #417).
+Nothing under `deploy/`, `apps/` or `packages/` may name this one host. What
+only concerns this server (secret manager, neighbouring services, their backups)
+lives in the private repository `exocortex-ops`, cloned to
+`/var/www/exocortex-ops`.
 
 `exocortex.app` is served by nginx with TLS in front of four
 systemd units (`exocortex-web`, `exocortex-api`, `exocortex-collaboration`,

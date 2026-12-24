@@ -105,7 +105,7 @@ what is deliberately missing in the [README](../README.md#not-built).
   against the chosen files before the start, and a run that dies with the
   worker resumes without creating a page twice
 - attachments in S3-compatible storage (MinIO locally; the deployment keeps
-  them in an external bucket at Hetzner since issue #272, with the local MinIO
+  them in an external bucket since issue #272, with the local MinIO
   as the way back and every backup snapshot mirroring the bucket; the
   administration shows what each workspace stores, under Speicher, and can
   hold each workspace to a storage limit) with

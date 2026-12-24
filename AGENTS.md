@@ -73,8 +73,8 @@ same commit series**:
 | a setting, its scope, its ceiling                                                   | `docs/admin.md`, `.env.example` if it has a bootstrap fallback                                                                                            |
 | a deployment unit, a container, an nginx route, a backup                            | `deploy/README.md`                                                                                                                                        |
 | a token, a control variant, a reusable UI pattern, focus or responsive behaviour    | `DESIGN.md`, its example on `/design-system`, `docs/design-system-inventory.md`, the screenshot baselines                                                 |
-| a hard gate, a check in `build.sh`, the CI workflow                                 | `deploy/README.md`, the command tables in `README.md` and `CLAUDE.md`                                                                                     |
-| the review gate, the push hook, the Claude Code guard, the order of deploy and push | `deploy/README.md`, "Deploy gates" in `CLAUDE.md`                                                                                                         |
+| a hard gate, a check in `build.sh`, the CI workflow                                 | `docs/release-pipeline.md`, the command tables in `README.md` and `CLAUDE.md`                                                                             |
+| the review gate, the push hook, the Claude Code guard, the order of deploy and push | `docs/release-pipeline.md`, "Deploy gates" in `CLAUDE.md`                                                                                                 |
 | the licence, or what a contribution may be used for                                 | `LICENSE`, `CONTRIBUTING.md`, `LICENSE-GRANTS.md`, `README.md`                                                                                            |
 | a compose service or a host port                                                    | `docs/local-development.md`                                                                                                                               |
 | an MCP or AI tool                                                                   | `docs/mcp.md`                                                                                                                                             |
@@ -120,12 +120,12 @@ same script is all `.github/workflows/build.yml` runs, so a green run here and a
 green run in CI mean the same thing — and a new check belongs in the script, not
 in the workflow.
 
-Rolling out and pushing follow one order on this host, for every agent and every
+Rolling out and pushing follow one order on the maintainers' host, for every agent and every
 commit: `bash scripts/deploy.sh` (a separate, read-only Claude reviews the diff
 since the live commit, and nothing goes live without its approval), then the
 push, only after the deploy reported `<sha> is live`. The push hook refuses a
 push to master whose commit is not live yet; never go round it or the review.
-"Deploy gates" in `CLAUDE.md` has the steps, `deploy/README.md` the details.
+"Deploy gates" in `CLAUDE.md` has the steps, `docs/release-pipeline.md` the details.
 
 The individual commands still exist while iterating:
 

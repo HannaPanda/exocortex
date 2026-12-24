@@ -796,7 +796,7 @@ and the entity profile reads it on the hot path of every recall. The matcher
 lives in `packages/editor/src/entity-matching.ts` so the API and the worker
 cannot disagree about which names exist.
 
-**Relations between entities are ordinary references.** Writing `[[fpb2]]` on
+**Relations between entities are ordinary references.** Writing `[[Server 2]]` on
 the Orielle page is how somebody already says "runs on", and the reference index
 (issue #33) already resolves it. `GET /api/entities/:id` reads the relations off
 that index rather than off a `RELATION` column, and that is still true now that

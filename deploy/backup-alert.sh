@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tells Johanna that a backup unit failed.
+# Tells the person who runs this server that a backup unit failed.
 #
 #   deploy/backup-alert.sh <unit>          what OnFailure= runs
 #   deploy/backup-alert.sh --test [unit]   the same path with a message marked

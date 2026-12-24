@@ -3388,7 +3388,7 @@ enum CalendarEventOrigin {
 /// One remote calendar account, of one of two kinds (issue #379, ADR-109).
 ///
 /// The deployment's own: `credentialRef` names the environment key that holds
-/// the secret (source of truth is Infisical, see deploy/README.md), and the
+/// the secret (in the deployment's `.env`), and the
 /// row is written by hand. A person's own: connected in their settings, the
 /// password stored in the `secret*` columns, AES-256-GCM like a workspace key
 /// (packages/auth/src/credential-cipher.ts), bound to owner, address and login

@@ -9,7 +9,7 @@
 #
 # Sends the text on stdin to `POST /api/me/notify` over loopback, with the
 # `notify`-only token `EXOCORTEX_HOST_NOTIFY_TOKEN` from the repository's
-# `.env` (managed in Infisical). The message reaches the token owner's own
+# `.env`. The message reaches the token owner's own
 # channels: the devices that hear agent messages and the linked Telegram chat.
 #
 # Without `EXOCORTEX_NOTIFY_WAIT` it trusts the answer: at least one delivery
@@ -24,7 +24,7 @@
 #   1  not taken: no token, the API not answering, a refusal, nobody listening,
 #      or every target reported failed or dropped
 #   2  taken, but no target reported `sent` within the wait
-# The caller falls back to whatever else it has (Hermes on this host) on
+# The caller falls back to whatever else it has (Hermes, by default) on
 # anything but 0.
 #
 # The token never reaches a command line, an environment of another process

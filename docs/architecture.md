@@ -214,7 +214,7 @@ Attachments, their previews and rendered files are objects in one S3-compatible
 bucket, named by the `S3_*` variables and reached only through `ObjectStorage`
 (`packages/storage`). Which provider answers is configuration, not code:
 development uses the MinIO from `docker-compose.yml`, the deployment has used an
-external bucket at Hetzner Object Storage since issue #272 (the endpoint and the
+external bucket of a hosting provider since issue #272 (the endpoint and the
 keys live in `.env` and nowhere else). Keys are always built by the server
 (`buildAttachmentKey`), and every download starts at the API, so a bucket is
 never public and its address never reaches a page. A client sees a presigned

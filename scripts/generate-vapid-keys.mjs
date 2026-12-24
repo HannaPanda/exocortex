@@ -24,7 +24,7 @@ const point = Buffer.concat([
 process.stdout.write(
   [
     '# Web Push application server keys (issue #30, ADR-048).',
-    '# Paste both lines into .env; the private half belongs in Infisical too.',
+    '# Paste both lines into .env; the private half belongs in your secret manager too.',
     '#',
     '# Generating a new pair invalidates every device that has already agreed to',
     '# be notified. They all have to say yes again, so do this once.',

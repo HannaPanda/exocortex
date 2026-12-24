@@ -289,7 +289,7 @@ back to the deployment's key, and each owner enters their key again, which
 re-encrypts it under the new value. Rotate the provider keys themselves at the
 provider: a person replaces theirs under Einstellungen → KI-Anbieter
 ("Bearbeiten"), a workspace's OWNER in the workspace settings, and the
-deployment's in Infisical or `.env`.
+deployment's in `.env`.
 
 What a workspace key pays for is **runs**: the model call and the vision
 companion calls inside it, and since issue #252 (ADR-090) the **cover images**
@@ -845,7 +845,7 @@ and for the storage limit below.
 ### Storage limit per workspace
 
 `attachments.workspaceStorageLimitBytes` (issue #272, step 1c; 0 is none, the
-default, Johanna 2026-12-10). It is an ordinary workspace-scoped setting with
+default, 2026-12-10). It is an ordinary workspace-scoped setting with
 a ceiling (ADR-023): the deployment's value is what every workspace inherits
 and the most any may have, and a workspace may hold itself to less in its
 own settings. The ceiling's 0 is the loosest value, not the smallest
@@ -855,7 +855,7 @@ for none gets the deployment's.
 
 Where it is set: the deployment's in the settings form (group Anhänge) or on
 `/admin/speicher`, a workspace's own only on `/admin/speicher` (issue #272,
-step 1d, Johanna 2026-12-11). It is the one key in `SETTING_ADMIN_HELD`: the
+step 1d, 2026-12-11). It is the one key in `SETTING_ADMIN_HELD`: the
 workspace's settings show it read-only, with its value and whether an admin
 set one, and `PATCH /api/workspaces/:id/settings` refuses setting or
 resetting it with `setting_admin_only` (403), for the workspace's owner and a
@@ -925,7 +925,7 @@ holds (`docs/notifications.md`).
 
 ```bash
 pnpm --filter @exocortex/api token:create -- \
-  --email johanna@hannapanda.de --name "Hermes MCP" --days 365
+  --email you@example.org --name "Hermes MCP" --days 365
 ```
 
 The raw value is printed on the last line and **never again**: only its SHA-256

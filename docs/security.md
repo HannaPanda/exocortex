@@ -815,7 +815,7 @@ person, so the link is treated like a credential:
   outside the deployment reaches a chat, and only its own owner's: the
   delivery names the person and the chat is read from their link when it is
   sent. This host's CI and backup alerts use it with a `notify`-only token
-  (`EXOCORTEX_HOST_NOTIFY_TOKEN`, from Infisical) that `deploy/notify-lib.sh`
+  (`EXOCORTEX_HOST_NOTIFY_TOKEN`) that `deploy/notify-lib.sh`
   reads inside its own process and hands to curl on stdin, never on a command
   line. The `host_alert` table of slice B, which let a script write into the
   database, is gone (ADR-135 addendum).
