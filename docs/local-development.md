@@ -519,8 +519,9 @@ the run leaves two kinds of thing behind:
   `pnpm --filter @exocortex/api workspaces:delete -- --ids-file e2e/.created-workspaces`
 - **the pages it created in the seeded workspace it signed in to**, which cannot
   be deleted with the workspace because that workspace has to survive. The
-  teardown removes everything in it that is newer than the moment the run
-  started; the window is in `e2e/.run-scope`:
+  teardown removes the pages in it that are newer than the moment the run
+  started, with their files. A file uploaded to an older page or into a chat
+  stays. The window is in `e2e/.run-scope`:
   `pnpm --filter @exocortex/api documents:delete -- --workspace <id> --created-after <iso>`
 
 A window rather than a list of page ids, because tests create pages through the

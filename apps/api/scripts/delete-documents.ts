@@ -151,7 +151,8 @@ async function main(): Promise<void> {
     // Attachments do not: `Attachment.documentId` is `SetNull`, so an upload
     // whose page just vanished would stay behind as a row pointing at nothing.
     // Both in one transaction, so nothing ends between them; the objects went
-    // first, and a run that stops before this line is finished by the next one.
+    // first, so a run that stops before this line has to be repeated with the
+    // same `--created-after`.
     const [removed, removedAttachments] = await prisma.$transaction([
       prisma.document.deleteMany({ where }),
       prisma.attachment.deleteMany({
