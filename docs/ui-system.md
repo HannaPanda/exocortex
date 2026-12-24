@@ -566,7 +566,8 @@ VoiceOver on Safari (macOS, iOS) and notes the combination tested:
 - a picture with alt text reads it, a decorative one is skipped
 - presence and connection state are announced in words, not only in colour
 
-These are a checklist, not a claim of conformance: eXocortex aims at WCAG 2.2
+Nobody has walked this list yet: the project has no screen reader user (issue
+#151, closed 2026-12-24). These are a checklist, not a claim of conformance: eXocortex aims at WCAG 2.2
 AA (`PRODUCT.md`) and does not state that it meets it.
 
 A section is shot alone on the page (`isolate-section.css` hides the others)
