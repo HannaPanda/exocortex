@@ -4,6 +4,7 @@ import { PlusIcon, XIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import {
+  isLegalLinkAddress,
   isLocale,
   LEGAL_LINK_KINDS,
   type Locale,
@@ -46,6 +47,19 @@ export function LegalTranslationsField({
   const used = SUPPORTED_LOCALES.filter((locale) => translations[locale] !== undefined);
   const free = SUPPORTED_LOCALES.filter((locale) => translations[locale] === undefined);
 
+  const inputs = used.flatMap((locale) =>
+    LEGAL_LINK_KINDS.map((kind) => ({
+      key: `${locale}-${kind}`,
+      wrong: isWrong(translations[locale]?.[kind] ?? ''),
+    })),
+  );
+  // A refused save focuses the element with the row's id: the address that is
+  // wrong, otherwise the select, and the first address once no language is left.
+  const target =
+    (described['aria-invalid'] ? inputs.find((input) => input.wrong) : undefined) ??
+    (free.length === 0 ? inputs[0] : undefined);
+  const inputId = (key: string) => (target?.key === key ? id : `${id}-${key}`);
+
   const remove = (locale: Locale) => {
     const { [locale]: _gone, ...rest } = translations;
     onChange(rest);
@@ -61,14 +75,17 @@ export function LegalTranslationsField({
           </legend>
           {LEGAL_LINK_KINDS.map((kind) => (
             <div key={kind} className="flex flex-col gap-1">
-              <Label htmlFor={`${id}-${locale}-${kind}`}>{tKeys(`${kind}Url.label`)}</Label>
+              <Label htmlFor={inputId(`${locale}-${kind}`)}>{tKeys(`${kind}Url.label`)}</Label>
               <Input
-                id={`${id}-${locale}-${kind}`}
+                id={inputId(`${locale}-${kind}`)}
                 type="text"
                 autoComplete="off"
                 spellCheck={false}
                 value={translations[locale]?.[kind] ?? ''}
-                {...described}
+                aria-describedby={described['aria-describedby']}
+                aria-invalid={
+                  described['aria-invalid'] && isWrong(translations[locale]?.[kind] ?? '')
+                }
                 onChange={(event) =>
                   onChange({
                     ...translations,
@@ -98,7 +115,11 @@ export function LegalTranslationsField({
             if (isLocale(next)) onChange({ ...translations, [next]: EMPTY });
           }}
         >
-          <SelectTrigger id={id} className="w-full" {...described}>
+          <SelectTrigger
+            id={target === undefined ? id : `${id}-add`}
+            className="w-full"
+            aria-describedby={described['aria-describedby']}
+          >
             <PlusIcon aria-hidden className="size-4 text-muted-foreground" />
             <SelectValue>{() => t('add')}</SelectValue>
           </SelectTrigger>
@@ -113,6 +134,12 @@ export function LegalTranslationsField({
       )}
     </div>
   );
+}
+
+/** What the API refuses; an empty address is "no page in this language". */
+function isWrong(address: string): boolean {
+  const trimmed = address.trim();
+  return trimmed !== '' && !isLegalLinkAddress(trimmed);
 }
 
 /** While somebody types, an address may be unfinished, so only the shape is asked. */

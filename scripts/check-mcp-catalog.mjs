@@ -82,7 +82,7 @@ const EXEMPT = [
   {
     route: 'GET /api/legal-links',
     reason:
-      "The addresses of the operator's imprint, privacy notice and terms (issue #149), shown to a person before they sign in and in the footers. They are three deployment settings an administrator sets, exempt like the rest of `/api/admin/settings*`, and there is nothing an agent does with them.",
+      "The addresses of the operator's imprint, privacy notice and terms (issue #149), shown to a person before they sign in and in the footers. They are deployment settings an administrator sets, per language, exempt like the rest of `/api/admin/settings*`, and there is nothing an agent does with them.",
   },
   {
     route: 'POST /api/features/seen',
